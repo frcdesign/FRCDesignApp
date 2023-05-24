@@ -9,7 +9,7 @@ studio.add_import("stdFrameUi.fs", "backend", True)
 
 # enums
 wall_thickness = (
-    custom_enum_factory.add_enum(
+    CUSTOM_ENUM_FACTORY.add_enum(
         "WallThickness", parent=studio, value_type=LookupEnumValue
     )
     .add_value("ONE_SIXTEENTH", user_name="1/16 in", lookup_value=inch(0.0625))
@@ -19,14 +19,14 @@ wall_thickness = (
 )
 
 fit = (
-    enum_factory.add_enum("HoleFit", parent=studio)
+    ENUM_FACTORY.add_enum("HoleFit", parent=studio)
     .add_value("CLOSE")
     .add_value("FREE")
     .make()
 )
 
 hole_size = (
-    custom_enum_factory.add_enum("HoleSize", parent=studio)
+    CUSTOM_ENUM_FACTORY.add_enum("HoleSize", parent=studio)
     .add_value("NO_8", user_name="#8")
     .add_value("NO_10", user_name="#10")
     .make()
@@ -42,20 +42,20 @@ hole_size = (
 # pattern_method_predicates = enum_predicates(pattern_method, parent=studio)
 
 tube_size = (
-    custom_enum_factory.add_enum("TubeSize", parent=studio, generate_predicates=True)
+    CUSTOM_ENUM_FACTORY.add_enum("TubeSize", parent=studio, generate_predicates=True)
     .add_value("ONE_BY_ONE", user_name="1x1")
     .add_value("TWO_BY_ONE", user_name="2x1")
     .make()
 )
 
 tube_type = (
-    custom_enum_factory.add_enum("TubeType", parent=studio, generate_predicates=True)
+    CUSTOM_ENUM_FACTORY.add_enum("TubeType", parent=studio, generate_predicates=True)
     .add_value("MAX_TUBE", user_name="MAXTube")
     .make()
 )
 
 max_pattern_type = (
-    enum_factory.add_enum("MaxTubePatternType", parent=studio)
+    ENUM_FACTORY.add_enum("MaxTubePatternType", parent=studio)
     .add_value("NONE")
     .add_value("GRID")
     .add_value("MAX")
@@ -63,7 +63,7 @@ max_pattern_type = (
 )
 
 max_tube_profile = (
-    enum_factory.add_enum("MaxTubeProfileType", parent=studio, annotate=False)
+    ENUM_FACTORY.add_enum("MaxTubeProfileType", parent=studio, annotate=False)
     .add_value("ONE_BY_ONE")
     .add_value("TWO_BY_ONE")
     .add_value("TWO_BY_ONE_LIGHT")
@@ -71,14 +71,14 @@ max_tube_profile = (
 )
 
 tube_face = (
-    enum_factory.add_enum("TubeFace", parent=studio, annotate=False)
+    ENUM_FACTORY.add_enum("TubeFace", parent=studio, annotate=False)
     .add_value("FIRST")
     .add_value("SECOND")
     .make()
 )
 
 two_inch_face = (
-    enum_factory.add_enum(
+    ENUM_FACTORY.add_enum(
         "TwoInchFaceHoleCount", parent=studio, value_type=LookupEnumValue
     )
     .add_value("FOUR", user_name="Four holes", lookup_value=4)
@@ -90,7 +90,7 @@ two_inch_face = (
 )
 
 one_inch_face = (
-    enum_factory.add_enum(
+    ENUM_FACTORY.add_enum(
         "OneInchFaceHoleCount", parent=studio, value_type=LookupEnumValue
     )
     .add_value("TWO", user_name="Two holes", lookup_value=2)
@@ -292,7 +292,7 @@ studio.add(
             "hasHoles",
             user_name="Holes",
             default=True,
-            drive_group_test=~has_predrilled_holes,
+            test=~has_predrilled_holes,
         ).add(tube_face_predicate, hole_predicate),
     ),
     UiPredicate("robotFrame").add(
@@ -337,7 +337,7 @@ Const(
 #     # Although its technically 5mm, we fudge to allow close fit holes
 # ).add(Return(inch(0.196)))
 
-get_one_inch_face_hole_count = EnumLookupFunction(
+get_one_inch_face_hole_count = enum_lookup_function(
     "getOneInchFaceHoleCount",
     one_inch_face,
     parent=studio,
@@ -358,7 +358,7 @@ get_first_face_width = Function(
     Return(definition("firstFaceWidth")),
 )
 
-get_two_inch_face_hole_count = EnumLookupFunction(
+get_two_inch_face_hole_count = enum_lookup_function(
     "getTwoInchFaceHoleCount",
     two_inch_face,
     parent=studio,
@@ -587,11 +587,10 @@ get_second_face_pattern_definition = Function(
     ),
 )
 
-get_wall_thickness = EnumLookupFunction(
+get_wall_thickness = enum_lookup_function(
     "getWallThickness",
     wall_thickness,
     parent=studio,
-    predicate_dict={"CUSTOM": wall_thickness["CUSTOM"]},
     return_type=Type.VALUE,
 )
 

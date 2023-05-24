@@ -3,28 +3,28 @@ from library import *
 studio = Studio("robotPulleyUi.gen.fs", "backend")
 
 pulley_fit = (
-    custom_enum_factory.add_enum("Fit", parent=studio)
+    CUSTOM_ENUM_FACTORY.add_enum("Fit", parent=studio)
     .add_value("CLOSE")
     .add_value("FREE")
     .make()
 )
 
 flange_type = (
-    custom_enum_factory.add_enum("FlangeType", parent=studio)
+    CUSTOM_ENUM_FACTORY.add_enum("FlangeType", parent=studio)
     .add_value("STANDARD")
     .add_value("LARGE")
     .make()
 )
 
 flange_width_control = (
-    enum_factory.add_enum("widthControl", parent=studio)
+    ENUM_FACTORY.add_enum("widthControl", parent=studio)
     .add_value("FLANGE_WIDTH")
     .add_value("PULLEY_WIDTH")
     .make()
 )
 
 flange_diameter_control = (
-    enum_factory.add_enum("FlangeDiameterControl", parent=studio)
+    ENUM_FACTORY.add_enum("FlangeDiameterControl", parent=studio)
     .add_value("OFFSET")
     .add_value("OUTER_DIAMETER")
     .make()
