@@ -3,7 +3,7 @@
 import pathlib
 
 from library.api import api_base, conf
-from library.api.endpoint import documents, feature_studios
+from library.api.endpoints import documents, feature_studios
 from library.transform import transform
 
 
