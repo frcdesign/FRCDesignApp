@@ -118,11 +118,13 @@ is the only place either is built:
   carries, and what Onshape is sent (`onshapeOverrides`), so a derived feature
   shows the collapsed value.
 - A **`ConfigurationKey`** is derived from a selection for one purpose: naming
-  its thumbnail. It holds what the selection overrides, canonically spelled
+  what is stored of a configuration, its thumbnail and, for a generated part,
+  its STEP file. It holds what the selection overrides, canonically spelled
   (base units, hidden parameters left out), so selections rendering the same
-  part share a render. `DEFAULT_CONFIGURATION_KEY` (the empty string) overrides
-  nothing. Never store a key in place of the selection it came from, and never
-  send one to Onshape as a configuration, not even for a thumbnail.
+  part share a render and a file. `DEFAULT_CONFIGURATION_KEY` (the empty
+  string) overrides nothing. Never store a key in place of the selection it
+  came from, and never send one to Onshape as a configuration, not even for a
+  thumbnail.
 
 `docs/architecture/configurations.md` covers the rest of the area.
 

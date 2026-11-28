@@ -22,12 +22,11 @@ export async function putThumbnail(
     bucket: R2Bucket,
     key: string,
     thumbnail: ArrayBuffer,
-    metadata: ThumbnailMetadata,
-    contentType = "image/gif"
+    metadata: ThumbnailMetadata
 ): Promise<void> {
     await bucket.put(key, thumbnail, {
         httpMetadata: {
-            contentType,
+            contentType: "image/gif",
             cacheControl: immutableCacheControl(CachePolicy.PUBLIC_CACHE)
         },
         customMetadata: metadata
