@@ -43,8 +43,7 @@ uv run fs build fasteners                         # build its Part Studios in th
 uv run fs build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
 uv run fs build fasteners --diagnose              # find what Onshape refuses in a configuration
 uv run fs release fasteners --minor               # a soft release to its frontend document (on cert)
-uv run fs release fasteners --minor --hard        # a hard release: also version the frontend
-uv run fs publish fasteners                       # version the frontend for its soft release, once checked
+uv run fs publish fasteners                       # on main: version the frontend for its soft release
 uv run fs release fasteners --to library          # a test release, to a library (any branch)
 uv run fs configuration <url>                     # print a Part Studio's configuration as Onshape stores it
 uv run fs features <url>                          # print its features as Onshape stores them, namespaces and all
@@ -120,11 +119,9 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    the document's version, so the records it indexes are always those of the version it loads.
 5. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
    each tab), and writes the definition's `EXPORTS` again.
-6. A hard release (`--hard`) also creates the version in the frontend document (`Fasteners - v1.2.0`), and tags the
-   release in git, by the set's name (`fasteners/v1.2.0`, `ftcFasteners/v1.0.0`).
-
-A soft release, the default, stops at 5 (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check the
-Part Studios in the frontend, then `fs publish fasteners` versions it and tags the release, as a hard release would.
+A release on `cert` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
+the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
+(`Fasteners - v1.2.0`), and tags the release in git by the set's name (`fasteners/v1.2.0`, `ftcFasteners/v1.0.0`).
 FRCDesignApp loads the frontend's version (or holds it for approval). Releases are numbered by the backend document's
 versions.
 

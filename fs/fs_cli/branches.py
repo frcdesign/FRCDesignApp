@@ -2,8 +2,9 @@
 
 Every branch works in the backend's main workspace: `fs push` from any of them writes it. Releasing to a frontend
 document runs only on `main_branch` (set in [tool.fs]), and only once it's what GitHub has: HEAD is origin's
-`main_branch`, and what's released is committed (`check_synced_with_origin`). Every release first pushes what it
-releases over Onshape's, so it's what's in the repo, whatever else the workspace holds. A release to a library document
+`main_branch`, and what's released is committed (`check_synced_with_origin`). With a `publish_branch`, releases there
+are soft, and `fs publish` runs only on `publish_branch`. Every release first pushes what it releases over Onshape's, so
+it's what's in the repo, whatever else the workspace holds. A release to a library document
 runs on any branch. See docs/featurescripts/fs-cli.md#branches.
 """
 
@@ -29,14 +30,32 @@ def branch_name(config: Config) -> str | None:
 
 def check_main_branch(config: Config) -> None:
     """Refuses a release to a frontend document off the main branch (when [tool.fs] sets one)."""
-    if config.main_branch is None:
+    _check_branch(config, config.main_branch)
+
+
+def check_publish_branch(config: Config) -> None:
+    """Refuses `fs publish` off the publish branch, or the main branch when there's none."""
+    _check_branch(config, config.publish_branch or config.main_branch)
+
+
+def check_hard(config: Config) -> None:
+    """Refuses a hard release where the publish branch makes releases hard."""
+    if config.publish_branch is not None and config.publish_branch != config.main_branch:
+        raise BranchError(
+            f"Releases on {config.main_branch} are soft: {config.publish_branch} makes them hard, publishing them "
+            "once they reach it."
+        )
+
+
+def _check_branch(config: Config, required: str | None) -> None:
+    if required is None:
         return
     branch = branch_name(config)
     if branch is None:
         raise BranchError(f"fs works on a git branch: check one out, or name it in {BRANCH_VARIABLE}.")
-    if branch != config.main_branch:
+    if branch != required:
         raise BranchError(
-            f"This runs only on {config.main_branch}, so that what it releases is what's on GitHub (a release to a "
+            f"This runs only on {required}, so that what it releases is what's on GitHub (a release to a "
             "library document, `--to DOC`, runs on any branch)."
         )
 

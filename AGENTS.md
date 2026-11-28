@@ -278,6 +278,18 @@ Type-check with `npm run tsc`, which is `tsc -b`. The root `tsconfig.json` only
 references the frontend, backend, test and tooling projects, so `tsc -p .`
 checks no files and passes whatever is wrong.
 
+# Pushing to main
+
+`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`main` deploys production and publishes every soft FeatureScript release on
+`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/cert`.
+
+If that holds non-trivial work from another branch than the one being shipped,
+stop and ask before pushing, naming those commits. That's a feature, a
+migration, or a soft FeatureScript release. Ask even when told to push: a
+hotfix headed for production may sweep a feature along with it.
+
 # Tests
 
 `npm test` runs three Vitest projects. A backend test that needs bindings (D1,

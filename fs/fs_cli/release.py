@@ -522,6 +522,42 @@ def soft_releases(workspace: Workspace, names: set[str] | None = None) -> list[S
     return missing[::-1]
 
 
+def unmodeled_examples(workspace: Workspace, releases: list[SoftRelease]) -> list[SoftRelease]:
+    """The FeatureScripts' soft releases whose example in the frontend is missing or has no features, which publishing
+    would version empty. One whose studio isn't synced with a file here goes unchecked."""
+    studios = {feature_name_for(studio.name): studio for studio in workspace.remote.list_studios(workspace.instance)}
+    files = {element_id: entry.file for element_id, entry in workspace.state.studios.items()}
+    tabs: dict[str, list[FrontendTab]] = {}
+    unmodeled = []
+    for release in releases:
+        released = parse_version_name(release.version.name)
+        if release.part_set is not None or released is None:
+            continue
+        studio = studios.get(released.feature_name)
+        file = files.get(studio.element_id) if studio is not None else None
+        path = workspace.config.code_dir / file if file is not None else None
+        if studio is None or path is None or not path.is_file():
+            continue
+        document = release.document
+        target = workspace.instance_of(document)
+        remote = workspace.remote_for(document)
+        if document.name not in tabs:
+            tabs[document.name] = remote.frontend_tabs(target)
+        studio_id = next(
+            (
+                tab.element_id
+                for tab in tabs[document.name]
+                if tab.name == studio.name and tab.element_type == "FEATURESTUDIO"
+            ),
+            None,
+        )
+        name = frontend.feature_type_name(path.read_text(encoding="utf-8")) or released.feature_name
+        example = frontend.find_example(tabs[document.name], studio_id, name)
+        if example is None or not remote.has_features(target, example.element_id):
+            unmodeled.append(release)
+    return unmodeled
+
+
 def _versioned_feature(name: str) -> str | None:
     """The feature a backend version releases (`Robot frame - v1.3.0`) or deprecates (`DEPRECATED Robot frame`), or
     None for other versions."""

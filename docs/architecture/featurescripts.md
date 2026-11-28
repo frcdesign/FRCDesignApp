@@ -374,10 +374,10 @@ reads one file for every feature:
    example in the frontend workspace as the app does
    ([Finding the example](#finding-the-example)), and creates an empty Part
    Studio named `<Feature Type Name>` if there is none, saying so: "Created
-   Robot frame; model an example in it before publishing."
-3. `--publish` refuses while that example was created by this same release,
-   so an empty example is never published. `fs sync-versions` publishes it
-   once it's modeled.
+   Robot frame; model an example in it before its release is hard (`fs publish`)."
+3. A release on cert is soft. Once it reaches main, `fs publish` versions the
+   frontend, holding back a feature whose example has no features, so an
+   empty example is never in a frontend version.
 4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
    output, e.g. `robotFrameIcon.svg`), to an image tab named
    `<Feature Type Name> icon.svg`, creating it on the first release and

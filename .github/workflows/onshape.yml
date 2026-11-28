@@ -1,12 +1,12 @@
-# Makes the releases cert asks for in releases/: each pushes what it releases over Onshape's, as it is on cert, then
-# versions it (see docs/featurescripts/fs-cli.md#branches). Spends the API allocation of the account whose keys are in the
-# ONSHAPE_ACCESS_KEY and ONSHAPE_SECRET_KEY secrets, and pushes what releasing commits to cert with the deploy key in
-# DEPLOY_KEY (see docs/featurescripts/fs-cli.md#the-onshape-workflow).
+# Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On cert, makes the soft releases
+# releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
+# them hard and tagging them. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
+# ONSHAPE_SECRET_KEY secrets.
 name: Onshape
 
 on:
   push:
-    branches: [cert]
+    branches: [cert, main]
     # What a release reads; a push of the app alone has nothing to release
     paths:
       - releases/**
@@ -18,7 +18,7 @@ on:
       - .github/workflows/onshape.yml
   workflow_dispatch:
 
-# One at a time, so two merges can't both version a document
+# One at a time, so two runs can't both version a document
 concurrency:
   group: onshape
   cancel-in-progress: false
@@ -28,9 +28,9 @@ permissions:
   contents: write
 
 jobs:
-  onshape:
+  release:
     # Not for what a run of it pushed (which a deploy key's push starts again): it releases nothing new
-    if: github.event.head_commit.author.name != 'github-actions[bot]'
+    if: github.ref_name == 'cert' && github.event.head_commit.author.name != 'github-actions[bot]'
     runs-on: ubuntu-latest
     env:
       API_ACCESS_KEY: ${{ secrets.ONSHAPE_ACCESS_KEY }}
@@ -56,3 +56,25 @@ jobs:
         run: uv run fs releases --run
       - name: Push what releasing committed
         run: git push origin HEAD:cert
+
+  publish:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    env:
+      API_ACCESS_KEY: ${{ secrets.ONSHAPE_ACCESS_KEY }}
+      API_SECRET_KEY: ${{ secrets.ONSHAPE_SECRET_KEY }}
+      FS_BRANCH: main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Tags go on the newest commit whose file is as released
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # Fails, once the rest are published, if an example is still empty; run it again once it's modeled
+      - name: Publish the soft releases
+        run: uv run fs publish --yes

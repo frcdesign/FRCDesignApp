@@ -98,6 +98,10 @@ def load(config: Config, path: pathlib.Path) -> ReleaseFile:
     hard = data.get("hard", False)
     if not isinstance(hard, bool):
         raise ReleaseFileError(f"{where}: hard is true or false.")
+    if hard and config.publish_branch not in (None, config.main_branch):
+        raise ReleaseFileError(
+            f"{where}: releases on {config.main_branch} are soft, and {config.publish_branch} makes them hard: leave out hard."
+        )
     if part_set is not None:
         if part_set.frontend is None:
             raise ReleaseFileError(f"{where}: the {name} part set has no frontend document ([tool.fs.parts.{name}] frontend).")

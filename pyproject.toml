@@ -36,6 +36,9 @@ frontend = "frontend"
 github = "https://github.com/frcdesign/FRCDesignApp"
 # The git branch releases to frontend documents run on, once it's what GitHub has (see docs/featurescripts/fs-cli.md#branches).
 main_branch = "cert"
+# The git branch soft releases are published on (`fs publish`): releases on main_branch are soft, and reaching it makes
+# them hard.
+publish_branch = "main"
 # The icon (in `path`) FRCDesignApp shows for a released feature with no icon of its own: the robot icon.
 default_icon = "core/robotIcon.svg"
 

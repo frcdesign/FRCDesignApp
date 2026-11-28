@@ -178,6 +178,10 @@ class Remote(Protocol):
         """Every tab in tab-bar order, with its folders (see fs/fs_cli/frontend.py)."""
         ...
 
+    def has_features(self, instance: InstancePath, element_id: str) -> bool:
+        """Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open)."""
+        ...
+
     def create_part_studio(self, instance: InstancePath, name: str) -> str:
         """Creates an empty Part Studio at the top level; returns its element id."""
         ...
@@ -314,6 +318,9 @@ class OnshapeRemote:
             # See `studio_folders`: without the tree, an example is found by its name alone
             root = None
         return tabs_in_order(tabs, root)
+
+    def has_features(self, instance: InstancePath, element_id: str) -> bool:
+        return bool(part_studios.get_features(self.api, ElementPath.from_path(instance, element_id))["features"])
 
     def create_part_studio(self, instance: InstancePath, name: str) -> str:
         return part_studios.create_part_studio(self.api, instance, name)["id"]

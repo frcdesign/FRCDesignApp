@@ -19,7 +19,7 @@ import sys
 from fs_lsp.formatter import format_source, is_generated
 from fs_lsp.project import Module, Project
 
-from fs_cli.branches import BranchError, check_main_branch, check_synced_with_origin
+from fs_cli.branches import BranchError, check_hard, check_main_branch, check_publish_branch, check_synced_with_origin
 from fs_cli.config import Config, ConfigError, Document, PartSet, Role, load_config
 from fs_cli.release_files import RELEASES_FOLDER, ReleaseFileError, pending
 from fs_cli.gen import GenerateError, generate
@@ -39,6 +39,7 @@ from fs_cli.release import (
     tag_release,
     tag_versions,
     soft_releases,
+    unmodeled_examples,
 )
 from fs_cli.remote import OnshapeRemote, Remote, file_name_for, is_local
 from fs_cli.renames import (
@@ -573,6 +574,8 @@ def main(argv: list[str] | None = None, remote: Remote | None = None) -> int:
                 return OFFLINE_COMMANDS[args.command](config, args)
             if args.command in MAIN_COMMANDS:
                 check_main_branch(config)
+            if args.command == "publish":
+                check_publish_branch(config)
             connect = None if remote is not None else lambda document: _onshape_remote(args.log, document)
             if remote is None:
                 remote = _onshape_remote(args.log, config.backend_document)
@@ -598,8 +601,8 @@ def _online(args: argparse.Namespace) -> bool:
 
 
 # Commands which release to frontend documents, so run only on the main branch (see fs/fs_cli/branches.py). `fs release`
-# checks for itself, since a release to a library runs on any branch.
-MAIN_COMMANDS = {"deprecate", "publish", "releases"}
+# checks for itself, since a release to a library runs on any branch, and `fs publish` runs on the publish branch.
+MAIN_COMMANDS = {"deprecate", "releases"}
 
 
 def _onshape_remote(log: bool, document: Document) -> OnshapeRemote:
@@ -1329,6 +1332,8 @@ def release(workspace: Workspace, args: argparse.Namespace) -> int:
                 )
     if document.role is Role.FRONTEND:
         check_main_branch(config)
+        if args.hard:
+            check_hard(config)
         # `fs releases --run` checks once, before its first release commits
         if not getattr(args, "checked", False):
             check_synced_with_origin(config, release_paths(workspace, script))
@@ -1419,7 +1424,7 @@ def release_part_set(workspace: Workspace, part_set: PartSet, document: Document
 
 SOFT_RELEASED = (
     "It's a soft release: its frontend isn't versioned, so people's documents don't update to it yet. Once it's "
-    "checked there, `fs publish` versions the frontend for it, and tags it in git, as a hard release (--hard) would have."
+    "checked there, `fs publish` on the publish branch versions the frontend for it, and tags it in git."
 )
 
 
@@ -1428,6 +1433,8 @@ def _release_kind(released: object, hard: bool) -> str:
 
 
 def deprecate(workspace: Workspace, args: argparse.Namespace) -> int:
+    if args.hard:
+        check_hard(workspace.config)
     plan = plan_deprecate(workspace, args.script, args.keep_backend)
     studio = plan.studio
     print(f"Deprecating {studio.path}:")
@@ -1469,6 +1476,14 @@ def publish(workspace: Workspace, args: argparse.Namespace) -> int:
     if not releases:
         print("There are no soft releases to publish: every frontend has its release versions.")
         return 0
+    unmodeled = unmodeled_examples(workspace, releases)
+    if unmodeled:
+        print("Held back, as their examples in the frontend are empty (model them, then publish again):")
+        for release in unmodeled:
+            print(f"  {release.version.name}")
+        releases = [release for release in releases if release not in unmodeled]
+        if not releases:
+            return 1
     print("Soft releases, whose frontends don't have their versions:")
     for release in releases:
         description = f": {release.version.description}" if release.version.description else ""
@@ -1483,7 +1498,7 @@ def publish(workspace: Workspace, args: argparse.Namespace) -> int:
     print(f"Created {_plural(len(releases), 'version')}.")
     # They're hard releases now
     tag_versions(workspace, releases, not args.no_push_tags)
-    return 0
+    return 1 if unmodeled else 0
 
 
 def pull_std(workspace: Workspace, args: argparse.Namespace) -> int:
