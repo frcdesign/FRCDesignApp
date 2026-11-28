@@ -1,9 +1,11 @@
 /**
- * Deletes a document's stored thumbnails nothing points at any more. Nothing
- * else expires them, so an edited or removed element would leave its
- * thumbnails behind for good.
+ * Deletes a document's stored thumbnails, and generated parts' STEP files,
+ * nothing points at any more. Nothing else expires them, so an edited or
+ * removed element would leave its files behind for good.
  */
 import { eq, inArray } from "drizzle-orm";
+import { EXPORT_PREFIX, parseExportKey } from "../download/keys";
+import { PART_FILES_SOURCE } from "../generated-parts/part-files";
 import { chunkForInArray } from "../../db/chunk";
 import { type Db } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
@@ -53,20 +55,43 @@ export async function deleteStaleThumbnails(
 
     let deleted = 0;
     for (const elementId of elementIds) {
-        for (const kind of ["default", "config"]) {
+        const listings = [
+            {
+                prefix: `${THUMBNAIL_PREFIX}default/${elementId}/`,
+                parse: parseThumbnailKey,
+                renders: false
+            },
+            {
+                prefix: `${THUMBNAIL_PREFIX}config/${elementId}/`,
+                parse: parseThumbnailKey,
+                renders: true
+            },
+            {
+                prefix: `${EXPORT_PREFIX}${elementId}/`,
+                parse: parseExportKey,
+                renders: false
+            }
+        ];
+        for (const { prefix, parse, renders } of listings) {
+            const dropping = renders && scope.dropRenders === true;
             let cursor: string | undefined;
             do {
                 const listed = await bucket.list({
-                    prefix: `${THUMBNAIL_PREFIX}${kind}/${elementId}/`,
+                    prefix,
                     limit: R2_BATCH,
-                    cursor
+                    cursor,
+                    ...(dropping && { include: ["customMetadata"] })
                 });
                 const stale = listed.objects
                     .filter((object) => {
-                        if (kind === "config" && scope.dropRenders) {
+                        // Copied from a release's files, which a forced reload copies again
+                        if (
+                            dropping &&
+                            object.customMetadata?.source !== PART_FILES_SOURCE
+                        ) {
                             return true;
                         }
-                        const subject = parseThumbnailKey(object.key);
+                        const subject = parse(object.key);
                         return (
                             subject &&
                             !live.has(subjectKey(subject)) &&

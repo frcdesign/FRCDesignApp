@@ -75,9 +75,11 @@ link reopens it.
   body, the url. A value that doesn't evaluate is left as given, so the input
   can say why.
 - **Configuration key** (`ConfigurationKey`): derived from a selection only to
-  name its thumbnail. It holds what the selection overrides, canonically spelled
-  (base units, hidden parameters and derivation variables left out), so
-  selections that render the same part share a render. A parameter is hidden
+  name what is stored of a configuration: its thumbnail and, for a generated
+  part, its STEP file ([download.md](./download.md)). It holds what the
+  selection overrides, canonically spelled (base units, hidden parameters and
+  derivation variables left out), so selections that render the same part
+  share a render and a file. A parameter is hidden
   when its condition doesn't hold, or when it's a list none of whose options
   show (`appliedValues`).
   `DEFAULT_CONFIGURATION_KEY` is the empty string.
@@ -211,8 +213,10 @@ record for a selection, since records name only what enumeration varied.
   that was typed, which is the cost. Base units would read `0.127 m` there, so
   the parameter's own unit is used, and full precision keeps the canonical form
   unchanged.
-- **Keys exist only for thumbnails.** Anything else built on a key would inherit
-  its lossy canonicalization; comparisons use `canonicalValues`.
+- **Keys exist only to name stored files.** Thumbnails, and generated parts'
+  STEP files, whose selections that build the same part export the same file.
+  Anything else built on a key would inherit its lossy canonicalization;
+  comparisons use `canonicalValues`.
 - **Roles by name.** Onshape doesn't mark a parameter's purpose, so recognized
   names are stored as `role` at load.
 - **Derivation variables are filled in the menu.** Onshape takes a repeated

@@ -1,8 +1,9 @@
 /**
  * The files robot-code uploads to the parts bucket (`PARTS`) for a release, in
- * the folder its manifest names (`partFiles`): each configuration's thumbnails,
- * and an index of them. A load copies them into `BLOB` under the keys the app
- * already serves from, so serving and cleanup don't know where they came from.
+ * the folder its manifest names (`partFiles`): each configuration's thumbnails
+ * and STEP file, and an index of them. A load copies them into `BLOB` under the
+ * keys the app serves from, so serving and cleanup don't know where they came
+ * from.
  */
 import { z } from "zod";
 import { createLimiter } from "../../lib/limiter";
@@ -12,21 +13,28 @@ import {
     DEFAULT_CONFIGURATION_KEY
 } from "../configurations/contract";
 import { toKey, toSelection } from "../configurations/selection";
+import { exportKey } from "../download/keys";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { thumbnailKey, type ThumbnailSubject } from "../thumbnails/keys";
-import { putThumbnail } from "../thumbnails/store";
+import { CachePolicy, immutableCacheControl } from "../../lib/cache";
 import { GeneratedManifestError, MAX_STEP_RESULT_BYTES } from "./manifest";
 
 export const PART_FILES_INDEX = "index.json";
 
 /**
- * Configurations copied per Workflow step. Each costs four R2 calls, so a batch
+ * Configurations copied per Workflow step. Each costs six R2 calls, so a batch
  * stays well inside cert's 1,000-subrequest limit (`wrangler.jsonc`).
  */
 export const PART_FILES_BATCH = 100;
 
 /** An invocation holds at most six connections waiting for headers; R2 calls count. */
 const COPIES_AT_ONCE = 6;
+
+/** A copied object's `source`, so a forced reload's drop of Onshape's renders keeps it. */
+export const PART_FILES_SOURCE = "part-files";
+
+/** A configuration's STEP file, in the index's `files`. */
+const STEP = "step";
 
 const indexSchema = z
     .object({
@@ -42,13 +50,15 @@ const indexSchema = z
     })
     .loose();
 
+const SIZES = [ThumbnailSize.SMALL, ThumbnailSize.LARGE];
+const KINDS = [...SIZES, STEP] as const;
+type FileKind = (typeof KINDS)[number];
+
 /** One configuration's files, by kind, each a path within the release's folder. */
 export interface ConfigurationFiles {
     configuration: Record<string, string>;
-    files: Partial<Record<ThumbnailSize, string>>;
+    files: Partial<Record<FileKind, string>>;
 }
-
-const SIZES = [ThumbnailSize.SMALL, ThumbnailSize.LARGE];
 
 /** A studio's configurations from its release's index, as small as a step can return. */
 export async function readStudioFiles(
@@ -72,8 +82,8 @@ export async function readStudioFiles(
         .map((entry) => ({
             configuration: entry.configuration,
             files: Object.fromEntries(
-                SIZES.flatMap((size) =>
-                    entry.files[size] ? [[size, entry.files[size]]] : []
+                KINDS.flatMap((kind) =>
+                    entry.files[kind] ? [[kind, entry.files[kind]]] : []
                 )
             )
         }));
@@ -101,52 +111,83 @@ export async function copyPartFiles(
 ): Promise<boolean> {
     const limit = createLimiter(COPIES_AT_ONCE);
     const copied = await Promise.all(
-        configurations.map((each) => {
+        configurations.map(async (each) => {
             const key = toKey(
                 toSelection(each.configuration, parameters),
                 parameters
             );
-            return Promise.all(
-                SIZES.map(async (size) => {
-                    const source = each.files[size];
-                    if (!source) return false;
-                    await limit(() =>
-                        copyThumbnail(
+            const step = each.files[STEP];
+            const [thumbnails] = await Promise.all([
+                Promise.all(
+                    SIZES.map(async (size) => {
+                        const source = each.files[size];
+                        if (!source) return false;
+                        await limit(() =>
+                            copyFile(
+                                parts,
+                                blob,
+                                `${partFiles}/${source}`,
+                                thumbnailKey(
+                                    subject.elementId,
+                                    subject.microversionId,
+                                    size,
+                                    key
+                                ),
+                                subject,
+                                key,
+                                "image/png"
+                            )
+                        );
+                        return key === DEFAULT_CONFIGURATION_KEY;
+                    })
+                ),
+                step &&
+                    limit(() =>
+                        copyFile(
                             parts,
                             blob,
-                            `${partFiles}/${source}`,
+                            `${partFiles}/${step}`,
+                            exportKey(
+                                subject.elementId,
+                                subject.microversionId,
+                                key
+                            ),
                             subject,
-                            size,
-                            key
+                            key,
+                            "model/step"
                         )
-                    );
-                    return key === DEFAULT_CONFIGURATION_KEY;
-                })
-            );
+                    )
+            ]);
+            return thumbnails;
         })
     );
     return copied.some((sizes) => sizes.every(Boolean));
 }
 
-async function copyThumbnail(
+async function copyFile(
     parts: R2Bucket,
     blob: R2Bucket,
     source: string,
-    { elementId, microversionId }: ThumbnailSubject,
-    size: ThumbnailSize,
-    configurationKey: ConfigurationKey
+    destination: string,
+    { microversionId }: ThumbnailSubject,
+    configurationKey: ConfigurationKey,
+    contentType: string
 ): Promise<void> {
     const object = await parts.get(source);
     if (!object) {
         throw new Error(`Missing part file: ${source}`);
     }
-    await putThumbnail(
-        blob,
-        thumbnailKey(elementId, microversionId, size, configurationKey),
-        await object.arrayBuffer(),
-        { microversionId, configurationKey },
-        "image/png"
-    );
+    await blob.put(destination, await object.arrayBuffer(), {
+        httpMetadata: {
+            contentType,
+            cacheControl: immutableCacheControl(CachePolicy.PUBLIC_CACHE)
+        },
+        customMetadata: {
+            microversionId,
+            configurationKey,
+            source: PART_FILES_SOURCE
+        }
+    });
 }
 
 /** Each batch a step of its own, so one copy stays inside an invocation's limits. */
