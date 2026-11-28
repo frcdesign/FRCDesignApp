@@ -17,6 +17,12 @@ which `ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
 offer what they did before FTC's.
 
+`fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
+Studio, Retainer, is two more part sets. `[tool.fs.parts.retainers]` is FRC's, configured by `retainerTables.py`,
+writing `retainers.gen.json`, and released into FRCDesignLib's shafts document. `[tool.fs.parts.ftcRetainers]` is FTC's,
+configured by `ftcRetainerTables.py`, writing `ftcRetainers.gen.json`, and released into ConfigLib's shafts document.
+`fastenerTables.py`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
+
 Unreleased. It's a part set (`[tool.fs.parts.fasteners]`, see docs/parts.md), not released to the frontend document:
 its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.py`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
@@ -132,12 +138,27 @@ and where it's sold both ways needs several.
    a cosmetic thread up from the origin, to a nylock's insert.
 4. Adds the mate connector, deletes the sketches, names the part, and colors a nylock's insert white.
 
+`fastenerRetainer` makes e-clips and retaining rings, its Type, named for the shaft each goes on. FRC's e-clips are
+FRCDesign's E-Clip's: 2 mm, 3/16 in, 3/8 in, and 1/2 in, from McMaster-Carr and from WCP (2 mm) or AndyMark (the rest); its
+bowed one, unused, is left out. Its retaining rings are FRCDesign's External Retaining Ring's: 3/8 in and 1/2 in, from
+McMaster-Carr and WCP. Both are measured from the models FRCDesign's derive. FTC has e-clips alone, so its studio has no
+Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/ftc-fasteners.md). Generic has every size. Its Part Studio is the
+`retainers` and `ftcRetainers` part sets' (see the summary).
+
+1. Extrudes its profile (`eClipProfile` or `retainingRingProfile`) up from the origin, opening along X, with a ring's holes
+   (`retainingRingHole`): its fillets are computed (`filletToCircle`), not solved or added after.
+2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
+
 Threads are cosmetic: the parts are for fit and clearance.
 
 There are no `try`s.
 
 ## Issues found
 
+- Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
+  regenerate as one part, named.
+- AndyMark's, WCP's, and FRC's Generic retainers are modeled as McMaster-Carr's, as FRCDesign's are. AndyMark's and WCP's
+  have no links.
 - Tried in Onshape (FeatureScript 3095, in a scratch Part Studio, not yet in the released studios): each kind of
   screw, washer, and nut regenerates as one part with its mate connector at the origin pointing up, named, and with
   its part number.
