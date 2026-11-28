@@ -24,6 +24,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/manifest.ts`               | The released manifest: `findManifestTabs`, `parseManifest`, `generatedTabs`, `releasedStudio`, `releasedCatalog` |
 | `src/backend/features/generated-parts/store.ts`                  | `saveGeneratedSet`, `getGeneratedSet`, `generatedFeatures`: the stored catalogs                                  |
 | `src/backend/features/generated-parts/records.ts`                | `generatedConfiguration`: a studio's records as a load stores them                                               |
+| `src/backend/features/generated-parts/part-files.ts`             | `readStudioFiles`, `copyPartFiles`: the release's files in `PARTS`, copied into `BLOB`                           |
 | `src/backend/lib/onshape/endpoints/blob-elements.ts`             | `getBlobText`: a file tab's contents                                                                             |
 | `src/backend/features/load/load-group.ts`                        | `readGeneratedTabsStep`: which tabs the version's manifests name, storing each's catalog                         |
 | `src/backend/features/load/load-insertable.ts`                   | `probeInsertable`: a generated tab's records come from `generatedConfiguration`                                  |
@@ -48,7 +49,29 @@ Each release writes the manifest into the library document as a file tab named
   second on its top where it has one (`topMateConnector`, a washer's);
 - its records.
 
-The rest of the manifest is the set's catalog, which Auto Assembly reads.
+The manifest also names `partFiles`, when the release uploaded its files: its
+folder in the parts bucket. The rest of the manifest is the set's catalog,
+which Auto Assembly reads.
+
+### Part files
+
+robot-code renders every configuration offline when it releases a set. It
+uploads the files to an R2 bucket of its own, bound here as `PARTS`
+(`frcdesign-parts`), in a folder per release that never changes once written:
+
+```
+<set>/v<version>/index.json
+<set>/v<version>/<set>/<studio>/<choices>.300x300.png
+<set>/v<version>/<set>/<studio>/<choices>.70x40.png
+test/<set>/<branch>-<commit>/...      test releases
+```
+
+The index has an entry per configuration: its `studio` (the manifest's key
+under `studios`), its `configuration` (parameter id to option id, a selection
+as `toSelection` reads it) and its `files`. robot-code checks the index lists
+every configuration the records list. The app derives each key itself, so
+robot-code never computes one. A manifest without `partFiles` loads as
+before: Onshape renders its thumbnails.
 
 ## Storage
 
@@ -87,7 +110,8 @@ kept here: a load reads them from the version it loads, in Onshape.
    which tab is which set's studio (`generatedTabs`), since a step returns at
    most 1 MiB. An invalid manifest fails the group's load at once
    (`NonRetryableError`).
-3. Each such tab's `InsertableTarget` carries its `generated` set and key.
+3. Each such tab's `InsertableTarget` carries its `generated` set and key,
+   and the manifest's `partFiles`.
 
 `probeInsertable`, after reading the tab's configuration (one Onshape call):
 
@@ -100,7 +124,9 @@ kept here: a load reads them from the version it loads, in Onshape.
    configuration is probed, and `decideIndexing` isn't consulted.
 
 The default parts are still read, for the thumbnail and the composite check.
-So is fasten info.
+So is fasten info. With `partFiles`, the load copies every configuration's
+thumbnails from `PARTS` (see
+[thumbnails.md](./thumbnails.md#generated-parts-thumbnails-during-a-load)).
 
 Insert and fasten is always on for a generated tab. Every load sets it, and
 the toggle refuses to change it (`refuseGenerated`). Its mate connector is the
@@ -148,6 +174,8 @@ insert and fasten switch. The library list's rows don't mark it.
   connector: insert and fasten names it by that feature's id.
 - A set's stored catalog is the one released in the version its group last
   loaded.
+- A generated tab's stored files come from the release its manifest names.
+  The app only reads `PARTS`; robot-code only writes it.
 
 ## Failure and recovery
 
@@ -157,6 +185,7 @@ insert and fasten switch. The library list's rows don't mark it.
 | Failed to find manifest's part studio | That tab's load fails                              | Release the set again                                     |
 | Manifest too large                    | That tab's load fails                              | Split what the step returns (records apart from the rest) |
 | Catalog not one Auto Assembly reads   | Auto Assembly says no fasteners are loaded         | Release the set and deploy the app together               |
+| Part files missing or unreadable      | Onshape renders the default; the rest on demand    | Release the set again                                     |
 
 ## Decisions
 
@@ -174,6 +203,10 @@ insert and fasten switch. The library list's rows don't mark it.
   part set needs no app change.
 - **The catalog is stored at load.** What Auto Assembly offers is what the
   library loaded, so a release reaches it with the group's next load.
+- **Part files in R2, named by the manifest.** robot-code writes a release's
+  files to its own bucket, never to D1: they change nothing until a load of
+  the version naming them copies them. So a library shows a release's files
+  once it loads that version, and test releases and reloads work unchanged.
 - **A flag on the insertable, and the rest in `generated_sets`.** An insertable
   only needs to know it's generated. What belongs to the whole set (its
   catalog, and which tab and feature each studio is) is stored once, with the

@@ -20,7 +20,12 @@ import type { FastenInfo } from "../library/insertables/fasten";
 import type { ThumbnailUrls } from "../thumbnails/contract";
 import type { Vendor } from "../library/vendors";
 import { configurations, insertables } from "../../db/schema";
-import { uploadThumbnails } from "../thumbnails/store";
+import { thumbnailUrls, uploadThumbnails } from "../thumbnails/store";
+import {
+    batches,
+    copyPartFiles,
+    readStudioFiles
+} from "../generated-parts/part-files";
 import { getConfiguration } from "../../lib/onshape/endpoints/configurations";
 import { getParts } from "../../lib/onshape/endpoints/parts";
 import { checkInsertable } from "../build-checker/checks";
@@ -101,7 +106,12 @@ export async function loadInsertable(
 
     // Nothing is asked for an empty studio, which renders to nothing at all.
     const thumbnailUrls = probed.hasParts
-        ? await uploadThumbnailsStep(
+        ? ((await copyPartFilesSteps(
+              ctx,
+              target,
+              probed.configuration.parameters
+          )) ??
+          (await uploadThumbnailsStep(
               ctx,
               `thumbnail-${insertableId}`,
               async () =>
@@ -112,7 +122,7 @@ export async function loadInsertable(
                       target.elementWorkspacePath,
                       target.microversionId
                   )
-          )
+          )))
         : null;
 
     const parsed: ParsedInsertable = {
@@ -212,6 +222,65 @@ async function probeInsertable(
             ...fasten.buildIssues
         )
     };
+}
+
+/**
+ * A generated studio's thumbnails, every configuration's, copied from the files
+ * its release uploaded. Undefined when it has none, or they lack the default's,
+ * which the load then asks Onshape for.
+ */
+async function copyPartFilesSteps(
+    ctx: LoadContext,
+    { insertableId, generated, elementPath, microversionId }: InsertableTarget,
+    parameters: ConfigurationParameter[]
+): Promise<ThumbnailUrls | undefined> {
+    const partFiles = generated?.partFiles;
+    if (!generated || partFiles === undefined) {
+        return undefined;
+    }
+    const subject = { elementId: elementPath.elementId, microversionId };
+    try {
+        const configurations = await ctx.step.do(
+            `part-files-${insertableId}`,
+            async () => {
+                try {
+                    return await readStudioFiles(
+                        ctx.env.PARTS,
+                        partFiles,
+                        generated.key
+                    );
+                } catch (error) {
+                    // Every retry would read the same index
+                    if (error instanceof GeneratedManifestError) {
+                        throw new NonRetryableError(error.message);
+                    }
+                    throw error;
+                }
+            }
+        );
+        let hasDefault = false;
+        for (const [index, batch] of batches(configurations).entries()) {
+            const copied = await ctx.step.do(
+                `part-files-${insertableId}-${index}`,
+                () =>
+                    copyPartFiles(
+                        ctx.env.PARTS,
+                        ctx.env.BLOB,
+                        partFiles,
+                        batch,
+                        subject,
+                        parameters
+                    )
+            );
+            hasDefault ||= copied;
+        }
+        return hasDefault
+            ? thumbnailUrls(subject.elementId, subject.microversionId)
+            : undefined;
+    } catch (error) {
+        console.error(`Failed to copy part files: ${partFiles}`, error);
+        return undefined;
+    }
 }
 
 /** Its studio's part of the manifest released beside it, as a step returns at most 1 MiB. */

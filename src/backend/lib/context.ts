@@ -16,6 +16,8 @@ export interface AppBindings {
     ASSETS: Fetcher;
     /** Thumbnails and search indexes; prefixes keep them apart. */
     BLOB: R2Bucket;
+    /** robot-code's part sets' files, which loads copy into `BLOB`; only ever read. See `generated-parts/part-files.ts`. */
+    PARTS: R2Bucket;
     /** One instance per group being loaded at a time; see `load/jobs.ts`. */
     RELOAD_LIBRARY_WORKFLOW: Workflow<ReloadParams>;
     /** One instance per configuration being rendered; see `requestRender`. */
