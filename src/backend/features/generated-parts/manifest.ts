@@ -13,7 +13,7 @@ import {
 export const RELEASED_MANIFEST_SUFFIX = ".parts.json";
 
 /** The most a Workflow step returns, which a studio's part of a manifest has to fit in. */
-const MAX_STEP_RESULT_BYTES = 1024 * 1024;
+export const MAX_STEP_RESULT_BYTES = 1024 * 1024;
 
 const recordSchema = z.object({
     values: z.record(z.string(), z.string()),
@@ -37,7 +37,11 @@ const studioSchema = z.object({
 });
 
 const manifestSchema = z
-    .object({ studios: z.record(z.string(), studioSchema) })
+    .object({
+        studios: z.record(z.string(), studioSchema),
+        /** The release's folder in the parts bucket (`part-files.ts`); without it, Onshape renders and exports the set. */
+        partFiles: z.string().optional()
+    })
     .loose();
 
 /** A tab a manifest names: which set's studio it is, which manifest says so, and its name there. */
@@ -47,6 +51,8 @@ export interface GeneratedTab {
     manifestElementId: string;
     /** Shown in place of the tab's name, which a release leaves as it finds it. */
     name?: string;
+    /** Its release's folder in the parts bucket, where robot-code uploaded its files. */
+    partFiles?: string;
 }
 
 /**
@@ -113,7 +119,15 @@ export function generatedTabs(
     return Object.fromEntries(
         Object.entries(manifest.studios).map(([key, studio]) => [
             studio.elementId,
-            { set, key, manifestElementId, name: studio.name }
+            {
+                set,
+                key,
+                manifestElementId,
+                name: studio.name,
+                ...(manifest.partFiles !== undefined && {
+                    partFiles: manifest.partFiles
+                })
+            }
         ])
     );
 }

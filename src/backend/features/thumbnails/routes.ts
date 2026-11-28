@@ -120,7 +120,8 @@ thumbnailRoutes.post(
                 c.env.BLOB,
                 onshapeApi,
                 libraryId,
-                insertableId
+                insertableId,
+                c.env.PARTS
             );
         } else if (groupId) {
             await reloadGroupThumbnail(

@@ -27,6 +27,7 @@ import { OnshapeApiError } from "../../lib/onshape/client";
 import { ThumbnailSize } from "./contract";
 import { thumbnailKey } from "./keys";
 import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
+import { saveGeneratedSet } from "../generated-parts/store";
 
 const db = getDb(env.DB);
 const MAIN_WORKSPACE = "w-main";
@@ -90,6 +91,58 @@ describe("reloading a thumbnail", () => {
         const row = await readRow();
         expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
         expect(row?.buildIssues).toEqual([]);
+    });
+
+    it("copies a generated part's from its release's files, asking Onshape nothing", async () => {
+        const calls = mockThumbnails(rendered);
+        await saveInsertable(
+            db,
+            target,
+            parsedInsertable({ isGenerated: true })
+        );
+        await saveGeneratedSet(db, {
+            libraryId: TEST_LIBRARY_ID,
+            set: "fasteners",
+            groupId: TEST_GROUP_ID,
+            features: {
+                screw: { elementId: target.elementPath.elementId, type: "s" }
+            },
+            catalog: { partFiles: "fasteners/v1.0.0" }
+        });
+        await env.PARTS.put(
+            "fasteners/v1.0.0/index.json",
+            JSON.stringify({
+                configurations: [
+                    {
+                        studio: "screw",
+                        configuration: {},
+                        files: { "300x300": "large.png", "70x40": "small.png" }
+                    }
+                ]
+            })
+        );
+        await env.PARTS.put("fasteners/v1.0.0/large.png", "large");
+        await env.PARTS.put("fasteners/v1.0.0/small.png", "small");
+
+        await reloadInsertableThumbnail(
+            db,
+            env.BLOB,
+            MOCK_ONSHAPE_API,
+            TEST_LIBRARY_ID,
+            target.insertableId,
+            env.PARTS
+        );
+
+        expect(calls).not.toHaveBeenCalled();
+        const stored = await env.BLOB.get(
+            thumbnailKey(
+                target.elementPath.elementId,
+                target.microversionId,
+                ThumbnailSize.LARGE
+            )
+        );
+        expect(await stored?.text()).toBe("large");
+        expect((await readRow())?.buildIssues).toEqual([]);
     });
 
     it("reads from the version, and the document's workspace when that fails", async () => {

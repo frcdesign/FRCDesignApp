@@ -50,6 +50,11 @@
         {
             "binding": "BLOB",
             "bucket_name": "frc-design-app-dev-blob"
+        },
+        {
+            // robot-code's part sets' files, which loads copy into BLOB; read only.
+            "binding": "PARTS",
+            "bucket_name": "frcdesign-parts"
         }
     ],
     "workflows": [
@@ -149,6 +154,11 @@
                 {
                     "binding": "BLOB",
                     "bucket_name": "frc-design-app-cert-blob"
+                },
+                {
+                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    "binding": "PARTS",
+                    "bucket_name": "frcdesign-parts"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
@@ -227,6 +237,11 @@
                 {
                     "binding": "BLOB",
                     "bucket_name": "frc-design-app-prod-blob"
+                },
+                {
+                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    "binding": "PARTS",
+                    "bucket_name": "frcdesign-parts"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
