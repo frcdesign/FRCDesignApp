@@ -323,7 +323,7 @@ wheels = [
 ]
 
 [[package]]
-name = "robot-code"
+name = "featurescripts"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

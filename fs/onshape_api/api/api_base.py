@@ -27,7 +27,7 @@ class ApiQueryArgs(TypedDict):
 
 
 API_VERSION = 16
-"""The Onshape API version used. onshape_api/reference/openapi.json describes the current version."""
+"""The Onshape API version used. fs/onshape_api/reference/openapi.json describes the current version."""
 
 
 def get_api_base_args() -> ApiArgs:
@@ -100,7 +100,7 @@ class Api(ABC):
             headers: Extra headers to add to the request.
             anonymous: Whether to try the request without credentials first. Onshape answers some requests
                 about documents anyone with the link can open (public or link-shared) anonymously (see
-                onshape_api/README.md), and those don't count against the API limits of the credentials' owner.
+                fs/onshape_api/README.md), and those don't count against the API limits of the credentials' owner.
                 If the document turns out not to be, the request is made again with credentials, and later
                 anonymous requests about it skip straight to that.
             fallback: With anonymous, False to raise Onshape's refusal (an ApiError with a status in

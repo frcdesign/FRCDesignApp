@@ -9,7 +9,7 @@ from fs_cli.config import load_config
 from fs_cli.configurations import part_set_views
 from fs_cli.configured_studios import configured_studios
 
-ROOT = pathlib.Path(__file__).parents[2]
+ROOT = pathlib.Path(__file__).parents[3]
 CONFIG = load_config(ROOT)
 
 

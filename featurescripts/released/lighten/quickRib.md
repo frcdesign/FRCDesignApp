@@ -8,7 +8,7 @@ run from points to an edge, meeting it square, or where a manipulator puts them.
 | File | What it is |
 | --- | --- |
 | `quickRib.fs` | The feature: its dialog, editing logic, and manipulators, and the ribs: finding them (`getQuickRibs`), sketching them (`sketchQuickRibs`), the edge ribs' manipulators, the toggle points for deleting ribs and deleting what makes them (`deleteRibs`), finding Face to use, and clearing invalid selections |
-| `quickRibIcon.py`, `quickRibIcon.svg` | Its icon (`fs gen` writes the `.svg`): a hub and spokes, white circles joined by gray ribs (see `docs/icons.md`) |
+| `quickRibIcon.py`, `quickRibIcon.svg` | Its icon (`fs gen` writes the `.svg`): a hub and spokes, white circles joined by gray ribs (see `docs/featurescripts/icons.md`) |
 | `../../../tests/featurescript/quickRib_test.fs` | Tests of the lines and circles it draws (`chainSegments`, `hubSegments`, `hubCircleRadius`), ribs' sources, repeats, and toggle points (`ribsOf`, `chainParts`, `hubParts`), deleting ribs' sources (`chainPieces`, `deleteRibSources`), what Quick add would add (`chainRibs`, `hubRibs`), and the Add ribs and Delete ribs buttons |
 
 ## Changelog

@@ -1,8 +1,8 @@
-"""Researching COTS parts with FRCDesign's usage data (see docs/cots-research.md).
+"""Researching COTS parts with FRCDesign's usage data (see docs/featurescripts/cots-research.md).
 
 FRCDesign (https://app.frcdesign.org) is an Onshape app whose libraries hold most of the COTS parts FRC and FTC teams
 use. The endpoints used here need no sign-in (and aren't Onshape's, so they don't count against Onshape's API limits);
-docs/cots-research.md lists the others:
+docs/featurescripts/cots-research.md lists the others:
 
 - `/api/library-version/library/{library}`: the library's current version, which the data below is cached by.
 - `/api/library-data/library/{library}?v={version}`: its groups and parts ("insertables").

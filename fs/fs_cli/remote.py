@@ -175,7 +175,7 @@ class Remote(Protocol):
         ...
 
     def frontend_tabs(self, instance: InstancePath) -> list[FrontendTab]:
-        """Every tab in tab-bar order, with its folders (see fs_cli/frontend.py)."""
+        """Every tab in tab-bar order, with its folders (see fs/fs_cli/frontend.py)."""
         ...
 
     def create_part_studio(self, instance: InstancePath, name: str) -> str:

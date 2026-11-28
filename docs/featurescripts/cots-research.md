@@ -22,7 +22,7 @@ adding if it's cheap to, and a handful usually isn't. Configuration usage says w
 the default), and which to leave out. The part numbers (with names and vendor links) FRCDesign's configurations
 carry are a good starting point, but check them against the vendor (below): some are out of date.
 
-FRCDesign's API (`https://app.frcdesign.org/api`; see `fs_cli/cots.py`), in case `fs cots` doesn't show what you
+FRCDesign's API (`https://app.frcdesign.org/api`; see `fs/fs_cli/cots.py`), in case `fs cots` doesn't show what you
 need. These work without signing in; `{date}`s are like `2026-01-31`:
 
 | Endpoint | Returns |

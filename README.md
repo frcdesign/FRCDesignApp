@@ -7,6 +7,10 @@ The app is a Cloudflare Worker (`src/backend`) serving an API and a React SPA
 (`src/frontend`), which runs both in Onshape's element right panel and directly
 in a browser. See `AGENTS.md` for how `src` is laid out.
 
+The FeatureScripts the app's FeatureScripts tab lists live here too, in
+`featurescripts/`, with the `fs` tooling that pushes and releases them in
+`fs/`. See [fs/README.md](fs/README.md) to set them up.
+
 ## Overview
 
 This repo is intended to be run with VSCode on Linux using WSL Ubuntu.

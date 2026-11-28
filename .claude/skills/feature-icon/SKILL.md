@@ -1,14 +1,14 @@
 ---
 name: feature-icon
-description: Draw or change a feature's icon in Onshape's style, from shapes in Python (fs_cli/icons.py), and show variations side by side. Use when the user asks for a feature icon, or to change, compare, or tweak one.
+description: Draw or change a feature's icon in Onshape's style, from shapes in Python (fs/fs_cli/icons.py), and show variations side by side. Use when the user asks for a feature icon, or to change, compare, or tweak one.
 ---
 
 # Drawing a feature icon
 
-Read `docs/icons.md` first: Onshape's style, the drawing functions, and lessons from earlier icons. All of this is
+Read `docs/featurescripts/icons.md` first: Onshape's style, the drawing functions, and lessons from earlier icons. All of this is
 offline: never `fs push` (which uploads icons) without the user's say-so.
 
-1. Find what to base it on: our icons (`featurescripts/**/*.svg`) and Onshape's (`onshape_icons/feature/`, more in its
+1. Find what to base it on: our icons (`featurescripts/**/*.svg`) and Onshape's (`fs/onshape_icons/feature/`, more in its
    sprite; see the doc). Save Onshape icons you use there, named.
 2. Draw a few variations: a definition per variation (`ICON = Icon()...`), each in the scratchpad while trying them,
    rendered with `fs_cli.icons` (`ICON.render()` to a file), or written beside the feature with `uv run fs gen`.

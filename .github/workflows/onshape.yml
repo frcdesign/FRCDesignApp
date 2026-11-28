@@ -1,12 +1,21 @@
-# Makes the releases main asks for in releases/: each pushes what it releases over Onshape's, as it is on main, then
-# versions it (see docs/fs-cli.md#branches). Spends the API allocation of the account whose keys are in the
-# ONSHAPE_ACCESS_KEY and ONSHAPE_SECRET_KEY secrets, and pushes what releasing commits to main with the deploy key in
-# DEPLOY_KEY (see docs/fs-cli.md#the-onshape-workflow).
+# Makes the releases cert asks for in releases/: each pushes what it releases over Onshape's, as it is on cert, then
+# versions it (see docs/featurescripts/fs-cli.md#branches). Spends the API allocation of the account whose keys are in the
+# ONSHAPE_ACCESS_KEY and ONSHAPE_SECRET_KEY secrets, and pushes what releasing commits to cert with the deploy key in
+# DEPLOY_KEY (see docs/featurescripts/fs-cli.md#the-onshape-workflow).
 name: Onshape
 
 on:
   push:
-    branches: [main]
+    branches: [cert]
+    # What a release reads; a push of the app alone has nothing to release
+    paths:
+      - releases/**
+      - featurescripts/**
+      - fs/**
+      - pyproject.toml
+      - uv.lock
+      - fs-studios.json
+      - .github/workflows/onshape.yml
   workflow_dispatch:
 
 # One at a time, so two merges can't both version a document
@@ -26,13 +35,13 @@ jobs:
     env:
       API_ACCESS_KEY: ${{ secrets.ONSHAPE_ACCESS_KEY }}
       API_SECRET_KEY: ${{ secrets.ONSHAPE_SECRET_KEY }}
-      FS_BRANCH: main
+      FS_BRANCH: cert
     steps:
       - uses: actions/checkout@v4
         with:
           # fs recognizes Onshape's code in git history
           fetch-depth: 0
-          # Pushes with the deploy key in DEPLOY_KEY, which main's ruleset lets bypass its pull requests (the
+          # Pushes with the deploy key in DEPLOY_KEY, which cert's ruleset lets bypass its pull requests (the
           # workflow's own token can't be); without it, with the token
           ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: astral-sh/setup-uv@v6
@@ -46,4 +55,4 @@ jobs:
       - name: Make the releases asked for
         run: uv run fs releases --run
       - name: Push what releasing committed
-        run: git push origin HEAD:main
+        run: git push origin HEAD:cert

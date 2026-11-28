@@ -70,7 +70,7 @@ Timings vary by 10 to 20% between runs.
 ## Logging
 
 `core/logging.fs`'s `logLine`, `logEntities`, and `logEdges` do something only when the Part Studio has a variable
-`#logging` of `true` (see `docs/featurescript-style.md`'s "Logging"). In the backend document, the Variables tab sets
+`#logging` of `true` (see `docs/featurescripts/featurescript-style.md`'s "Logging"). In the backend document, the Variables tab sets
 it for every Part Studio and Assembly:
 https://cad.onshape.com/documents/00dd11dabe44da2db458f898/w/6c20cd994b174cc99668701f/e/e2b8ba54a0346828f8db39b1
 
@@ -112,4 +112,4 @@ leaving them changed afterwards. Don't spend calls putting every value back; jus
 was working.
 
 Close a Feature Studio's tab in Onshape before changing it this way (or reload it after), as with `fs push` (see
-`docs/fs-cli.md`).
+`docs/featurescripts/fs-cli.md`).

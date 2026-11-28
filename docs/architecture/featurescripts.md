@@ -6,14 +6,14 @@ still the design below.
 ## Purpose
 
 A tab of the app, beside the libraries, that lists the released FeatureScripts
-in the public frontend document (robot-code's `frontend` in `[tool.fs]`),
+in the public frontend document (`frontend` in `pyproject.toml`'s `[tool.fs]`),
 grouped by category: the folder each is in there, such as Lightening, Basic
 operations or Parts. It shows each one by its icon and name, lets a
 signed-in person favorite it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
 GitHub, and takes feedback on it, as a part's **Report an issue** does. What it
-knows of each feature comes from one file robot-code's release writes into the
+knows of each feature comes from one file `fs release` writes into the
 frontend document, [the manifest](#the-manifest). A feature is added from the
 frontend document's latest version; the manifest, its example and its icon
 are read from the frontend workspace, so the owner can edit them there without
@@ -21,7 +21,7 @@ cutting a version.
 
 It is its own area, not a library. A library is many documents of parts,
 curated by an admin team, with configurations, and is measured in uses of
-parts. FeatureScripts are one document, released by the owner from robot-code,
+parts. FeatureScripts are one document, released by the owner with `fs release`,
 with no configurations, and are measured in features added. They share the
 infrastructure underneath, made generic where it is library-shaped today (see
 [Shared infrastructure](#shared-infrastructure)), and none of the library's
@@ -316,7 +316,7 @@ them, and they hold no foreign key into the rest; added to
 | `microversion_id`         | Its microversion in the version, which goes into the namespace a Part Studio imports it by |
 | `feature_type`            | From the manifest: the exported constant, e.g. `robotFrame`, a Part Studio's type          |
 | `name`                    | From the manifest: the Feature Type Name, e.g. `Robot frame`, never the tab name           |
-| `description`             | From the manifest, its credit already cut by robot-code                                    |
+| `description`             | From the manifest, its credit already cut by `fs release`                                  |
 | `release_version`         | From the manifest, e.g. `1.3.0`; shown to the owner alone                                  |
 | `source_url`              | From the manifest: the released file on GitHub at its release's tag                        |
 | `example_element_id`      | The feature's example Part Studio in the workspace (`findExample`); null without one       |
@@ -351,7 +351,7 @@ them, and they hold no foreign key into the rest; added to
   decide what to load.
 
 **Onshape**: the manifest, `featurescripts.json`, an image-and-file (blob)
-tab in the frontend workspace, in any folder, written by robot-code's release
+tab in the frontend workspace, in any folder, written by `fs release`
 and edited by hand; see [The manifest](#the-manifest).
 
 **Webhooks**: one `onshape_webhooks` row, subject
@@ -362,7 +362,7 @@ and edited by hand; see [The manifest](#the-manifest).
 
 ## Flows
 
-### Releasing (robot-code)
+### Releasing (`fs release`)
 
 `fs release` keeps the manifest whole, so the app pairs nothing by name and
 reads one file for every feature:
@@ -419,7 +419,7 @@ place, so only step 1 can find its example.
 ### The manifest
 
 `featurescripts.json`, anywhere in the frontend document, is the whole
-contract between robot-code and the app: everything the app shows of a feature
+contract between `fs release` and the app: everything the app shows of a feature
 but its category (a folder) and its example (a Part Studio found by name and
 place).
 Written by `fs release` and `fs deprecate`, and by the owner by hand in the
@@ -438,7 +438,7 @@ tab-bar order in any folder (`findManifestTab`).
             "description": "Add tube, channel, angle, or extrusion along an edge, or extrude it from a point.",
             "version": "1.3.0",
             "iconElementId": "…",
-            "sourceUrl": "https://github.com/robot-education/robot-code/blob/robotFrame/v1.3.0/featurescripts/released/frame/robotFrame.fs"
+            "sourceUrl": "https://github.com/frcdesign/FRCDesignApp/blob/cert/featurescripts/released/frame/robotFrame.fs"
         }
     ]
 }
@@ -446,7 +446,7 @@ tab-bar order in any folder (`findManifestTab`).
 
 | Field             | What it is                                                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `schemaVersion`   | Bumped by robot-code when a field's meaning changes; the app refuses one it doesn't know rather than guess               |
+| `schemaVersion`   | Bumped by `fs release` when a field's meaning changes; the app refuses one it doesn't know rather than guess             |
 | `studioElementId` | The frontend Feature Studio's tab; what an entry is keyed by                                                             |
 | `featureType`     | The constant `defineFeature` is exported as, read from the source                                                        |
 | `name`            | The Feature Type Name                                                                                                    |
@@ -691,7 +691,7 @@ short has little use for them.
 - An example is a Part Studio in the **frontend workspace**, found by
   `findExample` alone, and an icon the tab the manifest names there. Only the
   Feature Studio a Part Studio adds comes from the version.
-- The credit line is never shown: robot-code cuts it before writing the
+- The credit line is never shown: `fs release` cuts it before writing the
   description.
 - An icon is only ever shown as an image, never inlined into the page.
 - One load runs at a time, and only the run holding the load releases it.
@@ -740,7 +740,7 @@ short has little use for them.
 - **New versions, not edits, and no approval.** The webhook listens for
   `onshape.model.lifecycle.createversion` rather than `changed`: a release is
   final only once its frontend version exists, and it was reviewed in
-  robot-code before that. So a new version loads at once. An edit to the
+  its pull request before that. So a new version loads at once. An edit to the
   workspace waits for the owner's **Reload**: modeling an example is many
   edits, and each load would render its thumbnail again.
 - **The manifest, examples and icons from the workspace; the feature from the
@@ -752,7 +752,7 @@ short has little use for them.
   published shows its new description and version number while the old
   release is still what's added. A first release not yet published has no
   studio in the version and stays out of the list.
-- **A manifest the release writes.** robot-code already knows everything the
+- **A manifest the release writes.** `fs release` already knows everything the
   app shows: each feature's constant, name, description, version, file and
   the tabs it made. Writing that into the frontend document as it releases
   makes the version the app loads carry its own description, read in one call,
@@ -804,7 +804,7 @@ Type Description"` is already written for every released feature, and is
 - **Hiding keeps favorites.** A library's hide removes the part from everyone's
   favorites; a FeatureScript's leaves them, only left out of the list while
   hidden, so showing it again loses nothing. A new feature starts shown: a
-  release is already reviewed in robot-code.
+  release is already reviewed in its pull request.
 - **Favorites without a configuration or an order.** A feature has nothing to
   configure, and a list this short is ordered well enough by when each was
   favorited.

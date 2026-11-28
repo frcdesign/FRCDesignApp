@@ -1,5 +1,5 @@
 """Robot gear's icon: a thin spur gear of eight teeth with a hex bore all the way through it, as Robot spacer's is. `fs gen`
-writes it to robotGearIcon.svg (see docs/icons.md).
+writes it to robotGearIcon.svg (see docs/featurescripts/icons.md).
 """
 
 import math

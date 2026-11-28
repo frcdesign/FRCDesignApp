@@ -33,7 +33,7 @@ it.
    - how errors are found and reported, and what's checked where;
    - every `try`: what it guards, and what happens when what it tries fails. Call out fallbacks (doing something else
      when an operation fails) as such; they're to be removed (see "No fallbacks or retries" in
-     `docs/featurescript-style.md`).
+     `docs/featurescripts/featurescript-style.md`).
 5. **Issues found**: anything noticed while writing it which looks wrong (bugs, confusing wording, inconsistent
    behavior), for review. Fix them separately, then remove them from the list.
 

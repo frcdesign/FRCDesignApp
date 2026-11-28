@@ -2,7 +2,7 @@
 
 The shared modules behind Robot frame and Robot nut strip: what a length of stock is (`Stock`), how it's placed along
 an edge, on a face, between holes, or extruded from a point (`placeStock`), the dialog for placing it (`stockLocationPredicate`,
-`tieHolesPredicate`), and how it's built. See `docs/feature-writeups.md` for what writeups cover.
+`tieHolesPredicate`), and how it's built. See `docs/featurescripts/feature-writeups.md` for what writeups cover.
 
 | File | What it is |
 | --- | --- |

@@ -1,6 +1,6 @@
 """Robot lighten's icon: the plate icon (../plate/Plate_v2.svg) lightened. A hole in each corner, centered on the
 corner's round, and one pocket between them, leaving a wall of one thickness along the edges and around the holes,
-rounded where they meet. `fs gen` writes it to robotLightenIcon.svg (see docs/icons.md).
+rounded where they meet. `fs gen` writes it to robotLightenIcon.svg (see docs/featurescripts/icons.md).
 """
 
 from fs_cli.icons import (

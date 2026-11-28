@@ -10,11 +10,11 @@ audit page. All are offline: none of them call the Onshape API (never `fs push`,
 the user's say-so).
 
 1. `uv run fs format <files>` and `uv run fs check <files>`: no new problems.
-2. `uv run pytest -q tests/featurescript`: FeatureScript which computes values (math, tables, editing logic,
-   manipulator change functions, sketches) is tested with the evaluator (see `docs/testing.md`). If you changed the
+2. `uv run pytest -q fs/tests/featurescript`: FeatureScript which computes values (math, tables, editing logic,
+   manipulator change functions, sketches) is tested with the evaluator (see `docs/featurescripts/testing.md`). If you changed the
    tooling too, run every test (`uv run pytest -q`).
 3. The writeup (the `.md` beside the `.fs`) matches the change: strings, execution order, and `try`s (see
-   `docs/feature-writeups.md`).
+   `docs/featurescripts/feature-writeups.md`).
 4. `uv run fs audit <feature>.fs --artifact -o <scratchpad>/<feature>Audit.html --open`. Run from VS Code, that shows
    it in VS Code's feature preview (the same sections, with the language server drawing the dialog), and says so: then
    don't publish the page. Otherwise it says it isn't in VS Code: publish it as an Artifact (the Artifact tool, with
@@ -27,7 +27,7 @@ the user's say-so).
    each choice shows (a long press shows a parameter's tooltip by touch), in any combination: the page compiles the
    precondition's conditions to JavaScript and draws the dialog itself. Setting a parameter back to its default unsets it. Array items can't be added there;
    `uv run fs ui <file> --set name=value` renders any state as a PNG. For a part set's Feature Studio (fasteners,
-   bearings), it shows each of its Part Studios' configuration panels instead, as Onshape will (see docs/parts.md).
+   bearings), it shows each of its Part Studios' configuration panels instead, as Onshape will (see docs/featurescripts/parts.md).
 
 The page also lists every option of each lookup table the feature's parameters use (a row per path through its
 levels, without values), to glance through rather than clicking through the dialog. For a writeup, `uv run fs table <file or folder> --name <table> --md`

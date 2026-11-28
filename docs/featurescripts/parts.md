@@ -12,7 +12,7 @@ evaluator, and imports of `core/` all work as usual.
 ## Declaring one
 
 ```toml
-[tool.fs.documents.frcdesignlib-fasteners]   # the frontend document it's released into (see docs/fs-cli.md#documents)
+[tool.fs.documents.frcdesignlib-fasteners]   # the frontend document it's released into (see docs/featurescripts/fs-cli.md#documents)
 role = "frontend"
 url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 
@@ -42,7 +42,7 @@ frontend = "configlib-fasteners"
 uv run fs build fasteners                         # build its Part Studios in the backend workspace
 uv run fs build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
 uv run fs build fasteners --diagnose              # find what Onshape refuses in a configuration
-uv run fs release fasteners --minor               # a soft release to its frontend document (on main)
+uv run fs release fasteners --minor               # a soft release to its frontend document (on cert)
 uv run fs release fasteners --minor --hard        # a hard release: also version the frontend
 uv run fs publish fasteners                       # version the frontend for its soft release, once checked
 uv run fs release fasteners --to library          # a test release, to a library (any branch)

@@ -43,7 +43,7 @@ const EDIT_DELAY_MS = 250;
  * server renders them, keeping the parsed std library between renders. The dialog follows edits to the file, saved
  * or not, and the other tabs follow saved files.
  *
- * The dialog works like Onshape's (see fs_cli/dialog_page.js, which the server gives it): clicking a tab, checkbox,
+ * The dialog works like Onshape's (see fs/fs_cli/dialog_page.js, which the server gives it): clicking a tab, checkbox,
  * button, or dropdown option, or entering a value, changes that parameter (as `fs ui --set` does), which shows and
  * hides the parameters which depend on it; groups and array items open and close; and array items can be added and
  * removed.
@@ -339,7 +339,7 @@ a { color: var(--accent); }
 
 /**
  * Shows renders and audits, and sends changes back. The dialog's controls are made to work by `dialogPage` (from
- * fs_cli/dialog_page.js); which groups and array items were toggled, and the tab shown, are kept across renders (and
+ * fs/fs_cli/dialog_page.js); which groups and array items were toggled, and the tab shown, are kept across renders (and
  * reloads).
  */
 const SCRIPT = `

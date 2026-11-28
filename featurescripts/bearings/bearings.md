@@ -17,7 +17,7 @@ its manifest, `ftcBearings.gen.json`, and released into ConfigLib's document. Th
 ConfigLib), REV's from its FTC catalog, and AndyMark's its store tags for FTC. Each set's studio offers its own
 vendors' bearings alone.
 
-Unreleased. They're part sets (`[tool.fs.parts.bearings]` and `[tool.fs.parts.ftcBearings]`, see docs/parts.md), not
+Unreleased. They're part sets (`[tool.fs.parts.bearings]` and `[tool.fs.parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
 has two, Bearing and Specialty Bearing (below), FTC's one, Bearing.
 FRC's is released into the FRCDesignLib document the fasteners are, FTC's into ConfigLib's.
@@ -61,7 +61,7 @@ manifest lists both, each with its records. FTC's are few enough for one, Bearin
 
 Each configuration asks Vendor, then Type (Flanged or Radial), Bore (Hex, Rounded hex, Round, or REX), Size
 (1/2 in and 3/8 in, then the rest from smallest), Dimensions (outer diameter by width), and Seal (Shielded, Sealed,
-or Open), each laid out by `LookupTable` (see docs/fs-cli.md's "Configured Part Studios"): an
+or Open), each laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's "Configured Part Studios"): an
 input shows only where the vendor makes more than one of its options with the choices before it, so Dimensions shows
 only where a size comes in more than one, and Seal only where those dimensions come both shielded and sealed. An open
 bearing is narrower than its shielded one (FR6 is 0.219 in wide, FR6ZZ 0.281 in), so it's chosen by its dimensions and
@@ -121,7 +121,7 @@ designation's standard. None is assumed.
    (`id + "topMateConnector"`); and its bottom, on its bottom face, pointing down (`id + "bottomMateConnector"`). What's
    stacked on its shaft (a spacer, a collar, another bearing) sits against these. A radial bearing's top is where it
    seats, so it makes no top connector: its records in the manifest name `mateConnector` as their `topMateConnector`,
-   in place of the studio's (see docs/parts.md). Then it deletes the sketches, sets the part's properties
+   in place of the studio's (see docs/featurescripts/parts.md). Then it deletes the sketches, sets the part's properties
    (`setBearingProperties`), and colors a shielded bearing's shields and a sealed one's seals.
 
 Bores are their shafts' nominal sizes, with no clearance, as the vendors' models have them. Balls aren't modeled: the

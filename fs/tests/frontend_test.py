@@ -1,4 +1,4 @@
-"""Tests for fs_cli/frontend.py: what a release keeps in the frontend document for FRCDesignApp."""
+"""Tests for fs/fs_cli/frontend.py: what a release keeps in the frontend document for FRCDesignApp."""
 
 from fs_cli.frontend import (
     FrontendTab,

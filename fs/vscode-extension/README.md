@@ -1,6 +1,6 @@
 # FeatureScript for VS Code
 
-Onshape FeatureScript support for the [robot-code](https://github.com/robot-education/robot-code) repo:
+Onshape FeatureScript support for this repo's FeatureScripts:
 highlighting, navigation, hovers, completions, diagnostics, formatting, and commands for pushing to Onshape. The
 repo's README says how to install it.
 
@@ -20,7 +20,7 @@ The extension provides:
 - Go to Definition and Find References across files (imports are resolved through `fs-studios.json`), highlights,
   and workspace symbol search (Ctrl+T). Go to Definition also works on the function names in a feature's
   `"Manipulator Change Function"` and `"Editing Logic Function"`, and on `"UIHint"` strings
-- Go to Definition into std (`std/`, the copy `fs pull-std` keeps): on its functions, constants, enums and their
+- Go to Definition into std (`fs/std/`, the copy `fs pull-std` keeps): on its functions, constants, enums and their
   members, types, and the files imports of it refer to. Find References on a std symbol lists where the repo uses it
   (as `fs refs` does). Std's files navigate the same way, and get no diagnostics or formatting. Completions, hovers,
   and signature help for std come from an index of it built by `fs pull-std`, which is quick to load; its files are
@@ -34,7 +34,7 @@ The extension provides:
   items can be added and removed. Clicking a number selects it all. Hovering over a parameter shows a tooltip like
   Onshape's (its name, a number's value, and its description), with its default and UI hints under it. The language
   server renders it, keeping the parsed std library between renders, so it updates in tens of milliseconds; the
-  script making its controls work is `fs_cli/dialog_page.js` (shared with `fs audit`'s page), which the server gives
+  script making its controls work is `fs/fs_cli/dialog_page.js` (shared with `fs audit`'s page), which the server gives
   it, so changing that needs only **Restart Language Server**. `fs audit --open`, run from VS Code, opens it
 - Hovers with doc comments laid out like Onshape's [FsDoc](https://cad.onshape.com/FsDoc/library.html) (for std
   symbols too), signatures, enum variants, feature definition fields, a feature's parameter on `definition.x` (how it's
@@ -71,7 +71,7 @@ It starts the language server with `.venv/bin/fs-lsp` (`.venv\Scripts\fs-lsp.exe
 - The grammar is edited in `syntaxes/featurescript.tmLanguage.yaml`; `npm run build`
   regenerates the JSON.
 - The server's knowledge of the Onshape standard library lives in `server/fs_lsp/data/`, generated
-  from `std/`. See "The std library" in `docs/fs-cli.md` to update it.
+  from `fs/std/`. See "The std library" in `docs/featurescripts/fs-cli.md` to update it.
 
 Much of this folder is based on
 [gatrall/featurescript-language-support](https://github.com/gatrall/featurescript-language-support) (MIT, see

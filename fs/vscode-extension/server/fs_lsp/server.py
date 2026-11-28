@@ -1,6 +1,6 @@
 """The FeatureScript language server.
 
-Run with `uv run fs-lsp` (stdio). The VS Code extension in vscode-extension/ starts it
+Run with `uv run fs-lsp` (stdio). The VS Code extension in fs/vscode-extension/ starts it
 automatically.
 """
 
@@ -757,7 +757,7 @@ def _workspace_projects(ls: FeatureScriptServer) -> list[Project]:
     return ls.projects
 
 
-# A feature's dialog, as `fs ui` renders it, for the extension's preview (see vscode-extension/src/uiPreview.ts).
+# A feature's dialog, as `fs ui` renders it, for the extension's preview (see fs/vscode-extension/src/uiPreview.ts).
 # Rendering here, rather than with `fs ui`, keeps the parsed std library between renders, and renders unsaved changes.
 RENDER_UI = "featurescript/renderUi"
 # What the preview's page needs from the repo, so changing it doesn't mean reinstalling the extension
@@ -787,7 +787,7 @@ async def audit(ls: FeatureScriptServer, params) -> dict:
     path = _path(uri) if uri else None
     found = ls.project_module(uri) if path else None
     if path is None or found is None:
-        return {"error": "Open a FeatureScript file in the robot-code repo to audit it."}
+        return {"error": "Open a FeatureScript file in the repo to audit it."}
     project, module = found
     writeup = path.with_suffix(".md")
 
@@ -818,7 +818,7 @@ async def render_ui(ls: FeatureScriptServer, params) -> dict:
     path = _path(uri) if uri else None
     found = ls.project_module(uri) if path else None
     if path is None or found is None:
-        return {"error": "Open a FeatureScript file in the robot-code repo to preview it.", "features": []}
+        return {"error": "Open a FeatureScript file in the repo to preview it.", "features": []}
     project, _ = found
     settings = {str(key): str(value) for key, value in _param(params, "settings") or []}
     theme = _param(params, "theme") or "dark"

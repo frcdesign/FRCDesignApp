@@ -3,7 +3,7 @@
 Each vendor's frames are chosen by profile (tube, with channel and extrusion, or angle) where it sells more than one,
 then by size, then (where a size comes in more than one) by hole pattern, then by wall
 thickness. A choice with only one option is kept when it says something (like the wall thickness), and left out when
-it wouldn't (like goBILDA's series), so tables vary in depth. Options follow FRCDesign's (see docs/cots-research.md),
+it wouldn't (like goBILDA's series), so tables vary in depth. Options follow FRCDesign's (see docs/featurescripts/cots-research.md),
 checked against the vendors' drawings and CAD (in vendor/).
 
 Each entry is a profile `width` (along X) by `height` (along Y), with walls `wallX` thick on its sides facing X and

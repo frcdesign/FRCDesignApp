@@ -1,4 +1,4 @@
-"""Tests for fs_cli/library.py: FRCDesignLib's parts as features' tables declare them."""
+"""Tests for fs/fs_cli/library.py: FRCDesignLib's parts as features' tables declare them."""
 
 import pytest
 

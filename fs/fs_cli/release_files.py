@@ -1,6 +1,6 @@
-"""Releases asked for by files in the repo, which run once their branch is merged into main.
+"""Releases asked for by files in the repo, which run once their branch is merged into the main branch.
 
-A branch asks for a release by adding a file to `releases/` (see docs/fs-cli.md#release-files), reviewed with its code:
+A branch asks for a release by adding a file to `releases/` (see docs/featurescripts/fs-cli.md#release-files), reviewed with its code:
 
     # releases/frame-hubs.toml
     name = "robotFrame"         # a FeatureScript or a part set, as `fs release NAME` takes it

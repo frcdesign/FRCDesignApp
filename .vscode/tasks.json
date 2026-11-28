@@ -61,6 +61,38 @@
         "kind": "build",
         "isDefault": true
       }
+    },
+    {
+      "label": "fs push",
+      "type": "shell",
+      "command": "uv run fs push",
+      "problemMatcher": []
+    },
+    {
+      "label": "fs pull",
+      "type": "shell",
+      "command": "uv run fs pull",
+      "problemMatcher": []
+    },
+    {
+      "label": "fs status",
+      "type": "shell",
+      "command": "uv run fs status",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build FeatureScript extension",
+      "type": "npm",
+      "script": "build",
+      "path": "fs/vscode-extension",
+      "problemMatcher": []
+    },
+    {
+      "label": "Install FeatureScript extension",
+      "type": "npm",
+      "script": "install-extension",
+      "path": "fs/vscode-extension",
+      "problemMatcher": []
     }
     // {
     //     "label": "Launch db",

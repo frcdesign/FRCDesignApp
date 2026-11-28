@@ -4,7 +4,7 @@ Every branch works in the backend's main workspace: `fs push` from any of them w
 document runs only on `main_branch` (set in [tool.fs]), and only once it's what GitHub has: HEAD is origin's
 `main_branch`, and what's released is committed (`check_synced_with_origin`). Every release first pushes what it
 releases over Onshape's, so it's what's in the repo, whatever else the workspace holds. A release to a library document
-runs on any branch. See docs/fs-cli.md#branches.
+runs on any branch. See docs/featurescripts/fs-cli.md#branches.
 """
 
 from __future__ import annotations

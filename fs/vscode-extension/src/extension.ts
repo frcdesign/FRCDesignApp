@@ -5,7 +5,7 @@ import { LanguageClient, type LanguageClientOptions, type ServerOptions } from "
 import { UiPreview, featureNames } from "./uiPreview";
 
 const CONFIG_FILE = "pyproject.toml";
-// Where `fs audit --open` asks for a feature's preview (see fs_cli/audit.py's OPEN_REQUEST)
+// Where `fs audit --open` asks for a feature's preview (see fs/fs_cli/audit.py's OPEN_REQUEST)
 const OPEN_REQUEST = ".fs-audit/open.json";
 
 let client: LanguageClient | undefined;
@@ -35,7 +35,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       const target = uri ?? vscode.window.activeTextEditor?.document.uri;
       const root = repoRoot();
       if (!target || target.scheme !== "file" || !root || !isRepoRoot(root)) {
-        void vscode.window.showWarningMessage("Open a FeatureScript file defining a feature in the robot-code repo to preview it.");
+        void vscode.window.showWarningMessage("Open a FeatureScript file defining a feature in the repo to preview it.");
         return;
       }
       UiPreview.show(target, () => client);
@@ -169,7 +169,7 @@ async function stopClient(): Promise<void> {
 async function runFs(fsArgs: string[]): Promise<void> {
   const root = repoRoot();
   if (!root || !isRepoRoot(root)) {
-    void vscode.window.showWarningMessage(`Open the robot-code repo (whose ${CONFIG_FILE} has a [tool.fs] table) to use FeatureScript commands.`);
+    void vscode.window.showWarningMessage(`Open the repo (whose ${CONFIG_FILE} has a [tool.fs] table) to use FeatureScript commands.`);
     return;
   }
   // The CLI reads files from disk

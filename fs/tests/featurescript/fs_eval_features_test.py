@@ -1,5 +1,5 @@
 """Tests of features' internal functions, evaluated in their modules' scopes (where what they don't export is
-visible too). Exported functions are tested in FeatureScript, in tests/featurescript."""
+visible too). Exported functions are tested in FeatureScript, in fs/tests/featurescript."""
 
 import pytest
 

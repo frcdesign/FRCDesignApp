@@ -92,7 +92,11 @@ The `/app` route reads Onshape's parameters off the url once per page load, into
 
 ## Codebase Map
 
-The source lives in two directories under `src/`: `backend/` (the Cloudflare
+The FeatureScripts and their tooling sit beside the app: `featurescripts/` (the
+FeatureScripts), `fs/` (the `fs` command and the VS Code extension) and
+`docs/featurescripts/` (how they work); see [fs/README.md](../fs/README.md).
+
+The app's source lives in two directories under `src/`: `backend/` (the Cloudflare
 Worker) and `frontend/` (the React SPA). There is no shared directory — the
 backend owns the contract, and the frontend imports it through `@backend/*`.
 
@@ -122,7 +126,7 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
     - `version-manager/` — links between Onshape workspaces and the pushes and pulls along them; see [architecture/version-manager.md](./architecture/version-manager.md)
     - `auto-assembly/` — sizing and inserting fasteners in an assembly's holes, from the fasteners FRCDesignLib loaded; see [architecture/auto-assembly.md](./architecture/auto-assembly.md)
     - `mass-analysis/` — an assembly's mass by part from its BOM, and the parts with none; see [architecture/mass-analysis.md](./architecture/mass-analysis.md)
-    - `generated-parts/` — library parts FeatureScript generates, whose records robot-code writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
+    - `generated-parts/` — library parts FeatureScript generates, whose records `fs release` writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
     - `feedback/` — reports posted to the FRCDesign Discord; see [architecture/feedback.md](./architecture/feedback.md)
     - `download/` — STEP downloads for the standalone app, exported by Onshape as the signed-in caller; see [architecture/download.md](./architecture/download.md)
     - `favorites/`, `recents/`, `search/`, `analytics/`, `insert-location/`

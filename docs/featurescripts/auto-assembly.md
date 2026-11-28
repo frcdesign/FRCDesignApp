@@ -1,10 +1,10 @@
 # Auto Assembly from FeatureScripts, and simplification
 
-**Status: Robot motor declares its part and allows simplification, untried in Onshape.** On main: the annotations and
-their checks, `core/autoAssembly.fs`, `core/simplify.fs`, the library snapshots (`fs_cli/library.py`) and Robot motor.
+**Status: Robot motor declares its part and allows simplification, untried in Onshape.** On cert: the annotations and
+their checks, `core/autoAssembly.fs`, `core/simplify.fs`, the library snapshots (`fs/fs_cli/library.py`) and Robot motor.
 Robot bearing and Robot bushing, and FRCDesignApp's **Assemble FeatureScript parts**, are on their branches
 (`claude/featurescript-auto-assembly-rb4du7` in each repo). Not yet: Robot gear, Robot lighten, Robot shaft's hardware,
-and the app's simplification. This is the contract between robot-code's FeatureScripts and FRCDesignApp for two
+and the app's simplification. This is the contract between the FeatureScripts and the app for two
 things built together:
 
 - **Declared parts**: a FeatureScript names the library part that goes where it cut something, and Auto Assembly puts
@@ -40,12 +40,12 @@ feature builds too.
     among others.
 
   None of them has a mate connector yet (`supportsFasten` is false for every one).
-- **The FeatureScripts tab** reads `featurescripts.json`, the manifest robot-code's `fs release` writes into the
+- **The FeatureScripts tab** reads `featurescripts.json`, the manifest `fs release` writes into the
   frontend document (FRCDesignApp's `docs/architecture/featurescripts.md`).
 - **Robot motor** (`featurescripts/motor/`, unreleased) cuts a motor's or gearbox's mounting face into plates, and
   with Block motor brings in FRCDesign's Block Motor, derived from its document, or an envelope of its own for motors
   Block Motor doesn't have (the Minion and Yellow Jackets), with a mate connector on its face.
-- **2023's `auto-assembly` branch** of this repo prototyped declared parts: mate connectors carrying an attribute
+- **2023's `auto-assembly` branch** of robot-code prototyped declared parts: mate connectors carrying an attribute
   naming a part, read by evaluating FeatureScript, inserted and fastened by a Python script.
 
 ## Declared parts
@@ -169,7 +169,7 @@ Swapping back, to an Auto Assembly body, is the same in reverse, which simplific
 
 ### Keeping referenced parts stable
 
-robot-code's release writes, in `featurescripts.json`, every library product its features' tables reference: each
+`fs release` writes, in `featurescripts.json`, every library product its features' tables reference: each
 studio's document and element, and the parameter and option ids used. The app reads it with the rest of the manifest,
 and then:
 
@@ -202,7 +202,7 @@ version. A gear's product also sets its teeth, pitch and bore.
 
 A large robot's assembly regenerates slowly, mostly because of detail nobody needs while laying out the robot: gear
 teeth, lightening pockets, belt and chain teeth, and hundreds of screws. Simplification is one switch that turns that
-detail off, everywhere at once. It acts on two things only: robot-code's FeatureScripts, which build less, and
+detail off, everywhere at once. It acts on two things only: the FeatureScripts, which build less, and
 FRCDesignLib's hardware in assemblies, which is suppressed. It never suppresses or changes anyone's other features.
 
 ### The switch: the Simplified configuration parameter
@@ -334,7 +334,7 @@ Simplified Model on when the assembly is simplified.
 ## Robot bearing and Robot bushing
 
 Robot bearing hat is renamed **Robot bearing**: its Feature Type Name and its file (`fs mv` to
-`bearing/robotBearing.fs`), never its constant, `robotBearingHat`, which documents store (`docs/featurescript-style.md`,
+`bearing/robotBearing.fs`), never its constant, `robotBearingHat`, which documents store (`docs/featurescripts/featurescript-style.md`,
 "Released feature constants"). **Robot bushing** is new. They share their placement in `core/bearing.fs`; Robot bushing
 is Robot bearing without retention.
 
@@ -435,7 +435,7 @@ export const robotMotor = defineFeature(...);
 ```
 
 Both keys are ours: Onshape ignores annotation keys it doesn't know, as it ignores `"Set By"`. `fs release` reads them
-as it reads `"Feature Type Name"` (`fs_cli/frontend.py`), and writes them into the feature's manifest entry, beside the
+as it reads `"Feature Type Name"` (`fs/fs_cli/frontend.py`), and writes them into the feature's manifest entry, beside the
 products its tables reference:
 
 ```

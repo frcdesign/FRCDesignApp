@@ -2,7 +2,7 @@
 value's English message is the comment above it.
 
 `python -m fs_cli.std_errors WORD...` lists the errors whose message or name has every word (any case), to find the
-std error closest to one of ours (see docs/featurescript-style.md's "Model errors on std's").
+std error closest to one of ours (see docs/featurescripts/featurescript-style.md's "Model errors on std's").
 """
 
 import pathlib

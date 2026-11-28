@@ -8,7 +8,7 @@ import runpy
 from fs_cli.gen import generate
 from fs_cli.sketches import Arc, FitSpline, Line, Sketch, SketchMap
 
-CODE = pathlib.Path(__file__).parents[2] / "featurescripts"
+CODE = pathlib.Path(__file__).parents[3] / "featurescripts"
 
 
 def test_checked_in_files_are_up_to_date():

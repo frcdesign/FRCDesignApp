@@ -67,7 +67,7 @@ export interface ParsedInsertable {
     /** The element's own part data; null when nothing was probed. */
     partMetadata: PartMetadata | null;
     configuration: Configuration;
-    /** Whether it's a Part Studio robot-code generates, rather than one modeled by hand. */
+    /** Whether it's a Part Studio `fs` generates, rather than one modeled by hand. */
     isGenerated: boolean;
 }
 
@@ -147,7 +147,7 @@ async function probeInsertable(
 
     const parameters = await parseConfigurationStep(ctx, target);
 
-    // Its records are robot-code's, released with its configuration
+    // Its records are its manifest's, released with its configuration
     const released = target.generated
         ? await readReleasedStudioStep(ctx, target, target.generated)
         : undefined;

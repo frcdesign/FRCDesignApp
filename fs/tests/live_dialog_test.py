@@ -22,7 +22,7 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs node
 # What clicking a control sets
 SETTING = re.compile(r"data-set='([^']*)' data-value='([^']*)'")
 
-CODE = pathlib.Path(__file__).parents[1] / "featurescripts"
+CODE = pathlib.Path(__file__).parents[2] / "featurescripts"
 
 
 def feature(name: str) -> pathlib.Path:

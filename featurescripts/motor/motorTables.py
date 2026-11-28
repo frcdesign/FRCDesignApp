@@ -7,7 +7,7 @@ looking at the face (its shaft toward you): angles go counterclockwise from the 
 A motor's block model is FRCDesign's Block Motor (its `blockMotor` option, turned `blockAngle` to line up with its
 holes), or for motors that has none, an envelope of the motor's own (`bodyDiameter` and the rest).
 
-Each FRC entry declares the library's own motor or gearbox for Auto Assembly (`product`, see `fs_cli/library.py`), from
+Each FRC entry declares the library's own motor or gearbox for Auto Assembly (`product`, see `fs/fs_cli/library.py`), from
 the snapshot in `vendor/frcdesign-motors.json`, which `uv run python featurescripts/motor/motorTables.py fetch` refreshes.
 FTC's come from ConfigLib, which FRCDesignApp doesn't load yet, so they declare nothing.
 """
@@ -51,7 +51,7 @@ PARTS = library.load(SNAPSHOT)
 
 
 def product(name: str, options: dict[str, str] | None = None) -> dict[str, str]:
-    """The library's part an entry declares (see `fs_cli/library.py`)."""
+    """The library's part an entry declares (see `fs/fs_cli/library.py`)."""
     return {"product": library.product(PARTS, name, options)}
 
 

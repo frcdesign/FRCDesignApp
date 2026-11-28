@@ -18,7 +18,7 @@ feature takes flat enums with no conditions, each wired to a configuration
 input of the same options, and the configuration's visibility conditions show
 only what's made.
 
-robot-code (`robot-education/robot-code`) owns everything the catalog says:
+The FeatureScripts own everything the catalog says:
 `featurescripts/fasteners/fastenerTables.py` generates the features'
 FeatureScript data, the Part Studios' configurations, and the manifest released
 beside them. The fasteners are a
@@ -1532,7 +1532,7 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   the fastener studios, on a picked screw's axis within its length, and the
   mates naming them.
 - The catalog and studios are the ones FRCDesignLib last loaded from
-  robot-code's released manifest; nothing here edits them, and a run reads
+  the released manifest; nothing here edits them, and a run reads
   them once, at its start.
 - Only standard fasteners are inserted: a length, nut or washer the catalog says
   its vendor makes.
@@ -1572,18 +1572,18 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 
 ## Failure and recovery
 
-| Failure                              | Result                                                                | Recovery                                               |
-| ------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------ |
-| No fasteners are loaded              | The panel says so; insert answers 503                                 | Release them in robot-code, load the Fasteners group   |
-| The hole scan fails in a Part Studio | Index fails, naming Onshape's notice; the rest is skipped             | Fix the Part Studio, or skip what's in it              |
-| No hole, or nothing fits             | That hole's plan is **no fit**, with why                              | Change the options or the hole                         |
-| The insert fails                     | Nothing is inserted; fastening is skipped                             | Run it again                                           |
-| A mate fails partway                 | The parts so far stay, some unmated                                   | Mate the rest by hand, or undo and run again           |
-| Removing replaced parts fails        | Nothing is inserted; any parts and mates already deleted stay deleted | Undo in Onshape, or run again picking the holes' edges |
-| Onshape rate-limits briefly          | The step waits its `Retry-After`, retries, then fails as above        | Run it again                                           |
-| Onshape locks the user out           | The step fails at once, saying how long the wait is                   | Run it again after the wait                            |
-| A check or prepare answers 429       | The panel stops checking until the wait is over, and says how long    | Wait; the panel resumes on its own                     |
-| The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                           |
+| Failure                              | Result                                                                | Recovery                                                 |
+| ------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| No fasteners are loaded              | The panel says so; insert answers 503                                 | Release them with `fs release`, load the Fasteners group |
+| The hole scan fails in a Part Studio | Index fails, naming Onshape's notice; the rest is skipped             | Fix the Part Studio, or skip what's in it                |
+| No hole, or nothing fits             | That hole's plan is **no fit**, with why                              | Change the options or the hole                           |
+| The insert fails                     | Nothing is inserted; fastening is skipped                             | Run it again                                             |
+| A mate fails partway                 | The parts so far stay, some unmated                                   | Mate the rest by hand, or undo and run again             |
+| Removing replaced parts fails        | Nothing is inserted; any parts and mates already deleted stay deleted | Undo in Onshape, or run again picking the holes' edges   |
+| Onshape rate-limits briefly          | The step waits its `Retry-After`, retries, then fails as above        | Run it again                                             |
+| Onshape locks the user out           | The step fails at once, saying how long the wait is                   | Run it again after the wait                              |
+| A check or prepare answers 429       | The panel stops checking until the wait is over, and says how long    | Wait; the panel resumes on its own                       |
+| The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                             |
 
 ## Decisions
 
@@ -1643,8 +1643,8 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   each becoming a tool of its own. What is fastener-specific keeps the
   fastener name (`FastenerSet`, `FastenerKind`, the catalog and planner); a
   run, its tasks and its status are `AssemblyJob*` and `AssemblyTask*`.
-- **The fasteners come from the loaded library.** robot-code holds the
-  FeatureScript and its tooling, and releases a manifest beside the Part
+- **The fasteners come from the loaded library.** `featurescripts/` holds
+  the FeatureScript, and `fs release` releases a manifest beside the Part
   Studios; the library's load stores its catalog with the studios, so what
   Auto Assembly offers is what FRCDesignLib has loaded, and a release reaches
   it without a deploy.

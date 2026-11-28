@@ -18,7 +18,7 @@ A feature's `definition` is a map, and each parameter its precondition declares 
 - Every parameter declared anywhere in the precondition (in any branch of an `if`, or in a predicate it calls) is a key
   with a value, its default until it's set, whether or not it's shown, and it keeps its value while it's hidden.
 - A condition can only read parameters declared before it, earlier in the precondition (or in the predicates called
-  before it): FsDoc's conditions are comparisons of "prior boolean and enum parameters" (`docs/fsdoc/uispec.md`). So
+  before it): FsDoc's conditions are comparisons of "prior boolean and enum parameters" (`docs/featurescripts/fsdoc/uispec.md`). So
   what decides whether a parameter is shown comes above it in the dialog: to show something by a choice made lower
   down, move the choice up (Robot gear's Root fillet is shown by Gear type, at the top, not by Simplified bevels, in
   Other options). `fs check` reports a condition reading a parameter declared after it (`parameter-order`).
@@ -142,7 +142,7 @@ export function robotFrameEditLogic(context is Context, id is Id, oldDefinition 
 - **The function takes just the definition**, `(definition is map)`, and returns the parameter's type. It doesn't need
   the part studio (that's for editing logic itself), so it can be worked out without Onshape.
 - **The tools follow it**: `fs ui`, `fs audit`'s page, and the VS Code preview don't run editing logic, but they run a
-  "Set By" function with the evaluator (`fs_cli/set_by.py`), so the dialog shows what Onshape would: choosing a
+  "Set By" function with the evaluator (`fs/fs_cli/set_by.py`), so the dialog shows what Onshape would: choosing a
   custom tube with no rows of holes hides the hole parameters. The audit page has its value for every combination of the choices it reads.
   The preview reads the files as they're saved.
 - **`fs check` checks it**: the function exists, takes the definition, and returns the parameter's type; the parameter
@@ -343,7 +343,7 @@ annotation (`"Manipulator Change Function" : "stockManipulatorChange"`) rather t
 
 Don't pick margins by eye ("5% past", "at least 0.1 mm", "1.05 times the radius"). Whether two things are the same, or
 touch, is std's call: `TOLERANCE.zeroLength` for geometry, `TOLERANCE.booleanDefaultTolerance` for what booleans treat
-as touching (both unitless, in meters; see `docs/std-functions.md`). Make tools exactly as big as they need to be
+as touching (both unitless, in meters; see `docs/featurescripts/std-functions.md`). Make tools exactly as big as they need to be
 (`evBox3d` with `"tight" : true`): a cut ending flush with a part's face cuts through, as booleans treat faces within
 their tolerance as the same (Robot lighten's Through all relies on this; it's yet to be tried in Onshape). Where something can't be smaller than a tolerance (a hole left by thickening an arc
 toward its center), compare against that tolerance.
@@ -369,7 +369,7 @@ inputs, so retrying it never helps. Don't write fallbacks either (`try` one oper
 Pick the one operation which works and use it. Catching an error is fine to replace it with a clearer one (or to show
 what failed before rethrowing), and a `try silent` guard is fine in editing logic, which mustn't throw while the dialog
 is being filled in; but say so in a comment, and call out every `try` in the feature's writeup (see
-`docs/feature-writeups.md`).
+`docs/featurescripts/feature-writeups.md`).
 
 ## Errors
 
@@ -474,7 +474,7 @@ feature shows what failed itself (see "Failing, and carrying on").
   operation's own display where it has one.
 - **Model errors on std's.** For each error, warning, and info, find the std error closest to it, and write ours in its
   form and words, so features read like Onshape's own. `python -m fs_cli.std_errors WORD...` searches std's errors'
-  messages (from `std/errorstringenum.gen.fs`, where each is the comment above its `ErrorStringEnum` value). Std's
+  messages (from `fs/std/errorstringenum.gen.fs`, where each is the comment above its `ErrorStringEnum` value). Std's
   forms: "Select faces to remove.", "Failed to fillet selections.", "Could not offset selected faces as requested.",
   "Limit face must be parallel to face being moved.", "Selected offset is too large, decrease the value.",
   "Selections do not enclose a region."; sentence case throughout, parameters' names too ("change wall thickness
@@ -681,7 +681,7 @@ Onshape warns about a variable which is set but never used. Name one you don't n
   "Hidden parameters set by editing logic").
 - A feature's `vendor` is the first parameter its dialog shows after its horizontal enums, and a `<part>Vendor`
   (`screwVendor`) comes before the rest of its part's (`screwHead`); see "Vendor goes first".
-- `"Auto Assembly"` and `"Simplification"`, keys of ours in a feature's annotation (see `docs/auto-assembly.md`), are
+- `"Auto Assembly"` and `"Simplification"`, keys of ours in a feature's annotation (see `docs/featurescripts/auto-assembly.md`), are
   `true` or `false`, only in a feature's annotation, and true exactly when it does what they say: declares parts
   (`declarePart` is called in its file or a project file it imports) or allows simplification (its precondition
   declares `allowSimplification`, by `simplificationPredicate`).
@@ -714,7 +714,7 @@ Onshape warns about a variable which is set but never used. Name one you don't n
 ## Doc comments
 
 Write doc comments like the std library's, which the hovers and signature help lay out like FsDoc
-(see `vscode-extension/server/fs_lsp/fsdoc.py`):
+(see `fs/vscode-extension/server/fs_lsp/fsdoc.py`):
 
 ```
 /**

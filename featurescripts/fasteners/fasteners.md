@@ -11,7 +11,7 @@ fetch`: the enums and data in `fastenerTables.gen.fs`, the Part Studios' configu
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
 
-FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMark; see docs/ftc-fasteners.md) are the
+FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMark; see docs/featurescripts/ftc-fasteners.md) are the
 same features and tables, offered by Part Studios of their own: a second part set (`[tool.fs.parts.ftcFasteners]`),
 which `ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog, writing its manifest,
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
@@ -23,7 +23,7 @@ writing `retainers.gen.json`, and released into FRCDesignLib's shafts document. 
 configured by `ftcRetainerTables.py`, writing `ftcRetainers.gen.json`, and released into ConfigLib's shafts document.
 `fastenerTables.py`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
 
-Unreleased. It's a part set (`[tool.fs.parts.fasteners]`, see docs/parts.md), not released to the frontend document:
+Unreleased. It's a part set (`[tool.fs.parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
 its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.py`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
 releases them into its frontend, FRCDesignLib's Fasteners document, recording where they are in
@@ -86,7 +86,7 @@ Finish for a nut (FRC's nuts come in zinc plating alone, so their configuration 
 Screws, washers, and nuts have their own finish enums (`ScrewFinish`, `WasherFinish`, `NutFinish`), so no dialog offers
 a finish its kind never comes in.
 So each Part Studio wires every parameter to a configuration input of the same options, and the configuration's
-visibility conditions, not the dialog, show only what's made, laid out by `LookupTable` (see docs/fs-cli.md's
+visibility conditions, not the dialog, show only what's made, laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's
 "Configured Part Studios"): an input shows only where more than one of its options is made with the choices before it,
 so Length shows the lengths the chosen vendor makes in the chosen size, head, and finish, and Finish shows only where
 there's a choice of finish. An input with one option anywhere is fixed and left out: McMaster-Carr makes every nut, so
@@ -142,7 +142,7 @@ and where it's sold both ways needs several.
 FRCDesign's E-Clip's: 2 mm, 3/16 in, 3/8 in, and 1/2 in, from McMaster-Carr and from WCP (2 mm) or AndyMark (the rest); its
 bowed one, unused, is left out. Its retaining rings are FRCDesign's External Retaining Ring's: 3/8 in and 1/2 in, from
 McMaster-Carr and WCP. Both are measured from the models FRCDesign's derive. FTC has e-clips alone, so its studio has no
-Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/ftc-fasteners.md). Generic has every size. Its Part Studio is the
+Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.md). Generic has every size. Its Part Studio is the
 `retainers` and `ftcRetainers` part sets' (see the summary).
 
 1. Extrudes its profile (`eClipProfile` or `retainingRingProfile`) up from the origin, opening along X, with a ring's holes

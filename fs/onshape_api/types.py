@@ -1,7 +1,7 @@
 """Hand-written subsets of the Onshape API's response shapes: only the fields we read.
 
-For a field's real shape, read (or regenerate) onshape_api/reference/openapi.json; see
-onshape_api/reference/generate.py. Schema names from the definition are noted on each type.
+For a field's real shape, read (or regenerate) fs/onshape_api/reference/openapi.json; see
+fs/onshape_api/reference/generate.py. Schema names from the definition are noted on each type.
 """
 
 from __future__ import annotations

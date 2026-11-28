@@ -8,9 +8,14 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-const DOC_DIRS = ["docs", "docs/architecture", "docs/strings"];
-const ROOT_FILES = ["AGENTS.md", "README.md"];
-const CHECKED_ROOTS = ["src/", "docs/", "drizzle/", "scripts/"];
+const DOC_DIRS = [
+    "docs",
+    "docs/architecture",
+    "docs/strings",
+    "docs/featurescripts"
+];
+const ROOT_FILES = ["AGENTS.md", "README.md", "fs/AGENTS.md", "fs/README.md"];
+const CHECKED_ROOTS = ["src/", "docs/", "drizzle/", "scripts/", "fs/"];
 
 function docFiles() {
     const files = [...ROOT_FILES];
@@ -29,7 +34,7 @@ function namedPaths(text) {
         for (const token of code.split(/[\s,]+/)) {
             if (!CHECKED_ROOTS.some((root) => token.startsWith(root))) continue;
             if (/[*{}<>]/.test(token)) continue;
-            paths.push(token.replace(/[.:;)]+$/, ""));
+            paths.push(token.replace(/#.*$/, "").replace(/[.:;)]+$/, ""));
         }
     }
     return paths;

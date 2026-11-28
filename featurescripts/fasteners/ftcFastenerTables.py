@@ -3,7 +3,7 @@ after editing fastenerTables.py, which holds them.
 
 They're FRC's features and tables (fasteners.fs, fastenerTables.gen.fs), configured to offer FTC's metric sizes alone, as
 a part set of their own (`[tool.fs.parts.ftcFasteners]`) released into ConfigLib's document: this sets its studios and
-writes its manifest for FRCDesign, ftcFasteners.gen.json, as fastenerTables.py does FRC's. See docs/ftc-fasteners.md
+writes its manifest for FRCDesign, ftcFasteners.gen.json, as fastenerTables.py does FRC's. See docs/featurescripts/ftc-fasteners.md
 for where its parts come from.
 """
 

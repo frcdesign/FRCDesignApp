@@ -1,11 +1,12 @@
-# Robot Code
+# FeatureScripts
 
-The source of truth for my Onshape FeatureScripts. Every FeatureScript lives in the Robot backend document in
+The source of truth for FRCDesign's Onshape FeatureScripts. Every FeatureScript lives in the Robot backend document in
 Onshape, and is checked in here as a `.fs` file. They're edited locally in VS Code (with real language support),
 pushed to the backend document with the `fs` command, and released to the public frontend document with
 `fs release`.
 
-The Robot Manager Onshape app previously lived here; its final state is preserved at the
+They came from [robot-code](https://github.com/robot-education/robot-code), whose history is part of this repo's. The
+Robot Manager Onshape app lived there; its final state is preserved at its
 [`robot-manager-final`](https://github.com/robot-education/robot-code/tree/robot-manager-final) tag.
 
 ## Layout
@@ -15,14 +16,14 @@ The Robot Manager Onshape app previously lived here; its final state is preserve
 | `featurescripts/`          | The backend document's Feature Studios, plus the Python lookup table sources         |
 | `featurescripts/released/` | Released FeatureScripts, each with its own files                                     |
 | `featurescripts/core/`     | Modules shared between FeatureScripts                                                |
-| `fs_cli/`                  | The `fs` command                                                                     |
-| `fs_eval/`                 | A FeatureScript evaluator, for testing FeatureScript without Onshape                 |
-| `onshape_api/`             | A small Onshape REST API client; see [its README](onshape_api/README.md)             |
-| `std/`                     | A read-only copy of the Onshape std library, for reference                           |
-| `onshape_icons/`           | Onshape's UI icons, for `fs ui`; browse them with its `index.html`                   |
-| `docs/`                    | How the tools work, conventions for writing FeatureScripts, their writeups and icons |
-| `tests/`                   | Tests of the tools, and FeatureScript tests                                          |
-| `vscode-extension/`        | The VS Code extension and its Python language server; see [its README](vscode-extension/README.md) |
+| `fs/fs_cli/`                  | The `fs` command                                                                     |
+| `fs/fs_eval/`                 | A FeatureScript evaluator, for testing FeatureScript without Onshape                 |
+| `fs/onshape_api/`             | A small Onshape REST API client; see [its README](onshape_api/README.md)             |
+| `fs/std/`                     | A read-only copy of the Onshape std library, for reference                           |
+| `fs/onshape_icons/`           | Onshape's UI icons, for `fs ui`; browse them with its `index.html`                   |
+| `docs/featurescripts/`                    | How the tools work, conventions for writing FeatureScripts, their writeups and icons |
+| `fs/tests/`                   | Tests of the tools, and FeatureScript tests                                          |
+| `fs/vscode-extension/`        | The VS Code extension and its Python language server; see [its README](vscode-extension/README.md) |
 | `pyproject.toml`           | Python dependencies, plus the `[tool.fs]` table configuring the documents            |
 
 ## Setup
@@ -79,7 +80,7 @@ The Robot Manager Onshape app previously lived here; its final state is preserve
 4. Install the FeatureScript VS Code extension, then reload VS Code:
 
     ```
-    cd vscode-extension
+    cd fs/vscode-extension
     npm ci
     npm run install-extension
     ```
@@ -124,10 +125,10 @@ uv run pytest                # run the tests
 
 Every command takes `--help`. More:
 
-- [docs/fs-cli.md](docs/fs-cli.md): the `fs` command: syncing with Onshape, checking, generated files, releasing,
+- [docs/featurescripts/fs-cli.md](../docs/featurescripts/fs-cli.md): the `fs` command: syncing with Onshape, checking, generated files, releasing,
   and the std library
-- [docs/testing.md](docs/testing.md): testing FeatureScript with the evaluator, and running the tests
-- [docs/featurescript-style.md](docs/featurescript-style.md): conventions for writing FeatureScripts
-- [docs/feature-writeups.md](docs/feature-writeups.md) and [docs/icons.md](docs/icons.md): features' writeups and
+- [docs/featurescripts/testing.md](../docs/featurescripts/testing.md): testing FeatureScript with the evaluator, and running the tests
+- [docs/featurescripts/featurescript-style.md](../docs/featurescripts/featurescript-style.md): conventions for writing FeatureScripts
+- [docs/featurescripts/feature-writeups.md](../docs/featurescripts/feature-writeups.md) and [docs/featurescripts/icons.md](../docs/featurescripts/icons.md): features' writeups and
   icons
-- [vscode-extension/README.md](vscode-extension/README.md): the extension's features, and developing it
+- [fs/vscode-extension/README.md](vscode-extension/README.md): the extension's features, and developing it

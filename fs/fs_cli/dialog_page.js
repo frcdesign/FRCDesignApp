@@ -1,8 +1,8 @@
 /**
  * Makes a feature's dialog, as fs_cli.ui.Renderer writes it, work as Onshape's does: dropdowns open, groups and array
  * items open and close, clicking a control (or entering a value) sets it, and hovering over a parameter (or a long
- * press, by touch) shows its tooltip. It's shared by `fs audit`'s page (fs_cli/audit.py) and VS Code's feature panel
- * (vscode-extension/src/uiPreview.ts), which draw the dialog differently, so each gives it a `host`:
+ * press, by touch) shows its tooltip. It's shared by `fs audit`'s page (fs/fs_cli/audit.py) and VS Code's feature panel
+ * (fs/vscode-extension/src/uiPreview.ts), which draw the dialog differently, so each gives it a `host`:
  *
  *   set(key, value)     a control was set, as `fs ui --set` takes it
  *   remove(key, index)  an array's item was removed; without it, array items can't be added or removed, and `note`

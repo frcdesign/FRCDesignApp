@@ -1,4 +1,4 @@
-"""Tests for fs fsdoc's copy of Onshape's FeatureScript guide (fs_cli/fsdoc.py), on pages written here."""
+"""Tests for fs fsdoc's copy of Onshape's FeatureScript guide (fs/fs_cli/fsdoc.py), on pages written here."""
 
 from fs_cli.fsdoc import BASE, convert, crawl
 

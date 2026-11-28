@@ -32,7 +32,7 @@ export interface InsertableBuildStatus extends IndexingSettings {
     supportsFasten: boolean;
     /** An admin turned fastening off; otherwise it is on wherever a connector is found. */
     fastenDisabled: boolean;
-    /** A Part Studio robot-code generates, which indexes every configuration itself. */
+    /** A Part Studio `fs` generates, which indexes every configuration itself. */
     isGenerated: boolean;
     vendors: Vendor[];
     /** Empty for an element without configurations. */

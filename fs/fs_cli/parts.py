@@ -11,7 +11,7 @@ the same, but it's built and released with its Part Studios:
   release in git, as `fs publish` does for a soft one later. With `--to`, it does the same to a library document, a
   test release, and versions it, but numbers, records, and tags nothing.
 
-See docs/parts.md.
+See docs/featurescripts/parts.md.
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def part_set_definitions(workspace: Workspace, part_set: PartSet) -> list[tuple[
         raise UsageError(f"Nothing in {part_set.folder}/ configures a Part Studio (a definition's STUDIOS).")
     problems = [problem for _, studios in found for studio in studios for problem in studio.problems()]
     if problems:
-        raise UsageError("The configurations break their rules (see docs/fs-cli.md's \"Configured Part Studios\"):\n  " + "\n  ".join(problems))
+        raise UsageError("The configurations break their rules (see docs/featurescripts/fs-cli.md's \"Configured Part Studios\"):\n  " + "\n  ".join(problems))
     return found
 
 

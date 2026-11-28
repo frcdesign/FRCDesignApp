@@ -1,5 +1,5 @@
 // Captures the feature dialog open in Onshape as a self-contained HTML file, for comparing `fs ui` with Onshape and
-// for updating fs_cli/onshape_ui/ (see README.md). Open a feature's dialog in Onshape (usually UI test bench, from
+// for updating fs/fs_cli/onshape_ui/ (see README.md). Open a feature's dialog in Onshape (usually UI test bench, from
 // featurescripts/uiTestBench/uiTestBench.fs), then paste this into DevTools' console. It downloads
 // "<feature type>.html": the dialog's markup (with what's typed and checked in it), the style rules which apply to it
 // (and the theme's variables), and the icons it uses. Save it as featurescripts/uiTestBench/uiTestBench.html and run

@@ -9,7 +9,7 @@ This is the source of three things, which must agree:
 - The configurations of the Part Studios exposing those features, one per kind (`STUDIOS`), which
   `fs build fasteners` (in the backend, as `<Part> (TEST)`) and `fs release fasteners` (in FRCDesignLib's
   Fasteners document)
-  build: an input per feature parameter, laid out from what's made by `LookupTable`'s rules (see docs/fs-cli.md's
+  build: an input per feature parameter, laid out from what's made by `LookupTable`'s rules (see docs/featurescripts/fs-cli.md's
   "Configured Part Studios"): Length shows only the lengths the chosen vendor makes in the chosen size, head, and
   finish, and only where there's more than one.
 - fasteners.gen.json: the same catalog for FRCDesign, with each studio's configuration as Onshape answers it, which
@@ -28,7 +28,7 @@ Each part has one mate connector, where it seats: FRCDesign fastens a screw or n
 sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
 
 FTC's metric parts come from McMaster-Carr's tables (vendor/mcmaster-metric.json), goBILDA's and REV's stores and
-models, and AndyMark's store; docs/ftc-fasteners.md has how each was measured and chosen.
+models, and AndyMark's store; docs/featurescripts/ftc-fasteners.md has how each was measured and chosen.
 
 Dimensions are nominal (ASME B18.3 screws, SAE washers, hex and nylon-insert lock nuts; ISO 4762, 7380 and 10642 for
 FTC's): close enough to check fit and clearance, not to make the parts. Clearance holes are std's (`ANSI_V2ClearanceHoleTable`), and tap drills std's
@@ -169,7 +169,7 @@ HEADS = {
     "NO_8_32": {"SOCKET": Head(0.27, 0.164, 9 / 64), "BUTTON": Head(0.312, 0.087, 3 / 32), "FLAT": Head(0.359, 0.115, 3 / 32, True)},
     "NO_10_32": {"SOCKET": Head(0.312, 0.19, 5 / 32), "BUTTON": Head(0.375, 0.102, 1 / 8), "FLAT": Head(0.411, 0.132, 1 / 8, True)},
     "QUARTER_20": {"SOCKET": Head(0.375, 0.25, 3 / 16), "BUTTON": Head(0.437, 0.132, 5 / 32), "FLAT": Head(0.531, 0.153, 5 / 32, True)},
-    # ISO 4762, 7380 and 10642, which McMaster-Carr's and goBILDA's models measure to (docs/ftc-fasteners.md); a flat
+    # ISO 4762, 7380 and 10642, which McMaster-Carr's and goBILDA's models measure to (docs/featurescripts/ftc-fasteners.md); a flat
     # head sits in a 90 degree countersink. M3's hex heads are REV's hex caps, M4's goBILDA's.
     "M3": {
         "SOCKET": Head(5.5, 3, 2.5, unit="mm"),
@@ -463,7 +463,7 @@ Length = Fraction | Millimeters
 
 
 # FTC's metric screws: McMaster-Carr's (vendor/mcmaster-metric.json, transcribed from its tables), goBILDA's and REV's
-# (from their stores and models; see docs/ftc-fasteners.md), and AndyMark's (its store, as for FRC)
+# (from their stores and models; see docs/featurescripts/ftc-fasteners.md), and AndyMark's (its store, as for FRC)
 
 MCMASTER_METRIC = json.loads((FOLDER / "vendor" / "mcmaster-metric.json").read_text())
 STAINLESS = MATERIALS["Stainless Steel"]
@@ -595,7 +595,7 @@ def _andymark_metric_screws() -> Screws:
     return screws
 
 
-# Finishes in the order FTC's studios list them, cheapest first (docs/ftc-fasteners.md): McMaster-Carr's stainless
+# Finishes in the order FTC's studios list them, cheapest first (docs/featurescripts/ftc-fasteners.md): McMaster-Carr's stainless
 # socket and button heads cost no more than its others, and its zinc-plated nuts and washers least
 METRIC_SCREW_FINISHES = ["STAINLESS", "ZINC_PLATED", "BLACK"]
 METRIC_FINISHES = ["ZINC_PLATED", "STAINLESS", "BLACK"]
@@ -1008,7 +1008,7 @@ WasherType = Enum("WasherType", list(_WASHER_TYPES), _WASHER_TYPES)
 
 # E-clips: FRC's are FRCDesign's E-Clip's (in its Shaft & Bearing Accessories document),
 # in each of its flat sizes and vendors, measured from the models it's made of, McMaster-Carr's; FTC's are the ones goBILDA's
-# REX shafts come with (docs/ftc-fasteners.md)
+# REX shafts come with (docs/featurescripts/ftc-fasteners.md)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1488,7 +1488,7 @@ FRC = Catalog(
         ("GENERIC", "E_CLIP", "IN_1_2"),
     ),
 )
-# FTC's, from what's inserted most from ConfigLib (docs/ftc-fasteners.md): M4 socket heads, nylocks and washers, from the
+# FTC's, from what's inserted most from ConfigLib (docs/featurescripts/ftc-fasteners.md): M4 socket heads, nylocks and washers, from the
 # first vendor making each, in its cheapest finish; ConfigLib doesn't count lengths
 FTC = Catalog(
     METRIC,

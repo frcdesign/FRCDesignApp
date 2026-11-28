@@ -3,7 +3,7 @@ fs gen` after editing fastenerTables.py, which holds them.
 
 They're the fasteners' Retainer feature and tables (fasteners.fs, fastenerTables.gen.fs), configured to offer FTC's
 alone, as a part set of their own (`[tool.fs.parts.ftcRetainers]`) released into ConfigLib's shafts document: this sets
-its studio and writes its manifest for FRCDesign, ftcRetainers.gen.json. See docs/ftc-fasteners.md for where they come
+its studio and writes its manifest for FRCDesign, ftcRetainers.gen.json. See docs/featurescripts/ftc-fasteners.md for where they come
 from.
 """
 

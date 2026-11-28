@@ -9,8 +9,8 @@ is committed. Nothing in the target is deleted.
 
 A document with keys of its own (an Onshape Enterprise's) is reached with them, on its own domain, and every
 request is signed. Otherwise anyone with its link must be able to open it (it's public or link-shared): with the
-usual keys, tabs are listed with anonymous requests (see onshape_api/README.md#anonymous-requests), which only work for
-those. See docs/fs-cli.md#pushing-to-another-backend.
+usual keys, tabs are listed with anonymous requests (see fs/onshape_api/README.md#anonymous-requests), which only work for
+those. See docs/featurescripts/fs-cli.md#pushing-to-another-backend.
 """
 
 from __future__ import annotations

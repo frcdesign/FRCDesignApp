@@ -3,7 +3,7 @@ releases FeatureScripts and part sets to their frontend documents (or, to try th
 
 The repo is the source of truth, so `fs push` is the everyday command. `fs pull` and
 `fs sync` exist for the occasional edit made directly in Onshape. Images (for icons) are synced with
-image tabs the same way (see fs_cli/images.py). The documents are named in [tool.fs.documents] (see fs_cli/config.py).
+image tabs the same way (see fs/fs_cli/images.py). The documents are named in [tool.fs.documents] (see fs/fs_cli/config.py).
 """
 
 from __future__ import annotations
@@ -386,13 +386,13 @@ def make_parser() -> argparse.ArgumentParser:
 
     command(
         "fsdoc",
-        "copy Onshape's FeatureScript guide (cad.onshape.com/FsDoc: the guide, language reference, and tutorials) to docs/fsdoc as Markdown (no Onshape API calls)",
+        "copy Onshape's FeatureScript guide (cad.onshape.com/FsDoc: the guide, language reference, and tutorials) to docs/featurescripts/fsdoc as Markdown (no Onshape API calls)",
         targets=False,
     )
 
     step_command = command(
         "step",
-        "trim a vendor's STEP file of an extrusion or tube down to the cross section it's read for (see fs_cli/step.py), to keep in the repo",
+        "trim a vendor's STEP file of an extrusion or tube down to the cross section it's read for (see fs/fs_cli/step.py), to keep in the repo",
         targets=False,
     )
     step_command.add_argument("file", help="the STEP file")
@@ -406,7 +406,7 @@ def make_parser() -> argparse.ArgumentParser:
         "save a picture of icons side by side, big and as Onshape shows them, on light and dark (no API calls)",
         targets=False,
     )
-    icons_command.add_argument("icons", nargs="+", help="the icons' .svg files (e.g. onshape_icons/feature/rib.svg)")
+    icons_command.add_argument("icons", nargs="+", help="the icons' .svg files (e.g. fs/onshape_icons/feature/rib.svg)")
     icons_command.add_argument("-o", "--output", default="icons.png", help="where to save the picture (default: icons.png)")
 
     gen_command = command(
@@ -597,7 +597,7 @@ def _online(args: argparse.Namespace) -> bool:
     return getattr(args, "run", False)
 
 
-# Commands which release to frontend documents, so run only on the main branch (see fs_cli/branches.py). `fs release`
+# Commands which release to frontend documents, so run only on the main branch (see fs/fs_cli/branches.py). `fs release`
 # checks for itself, since a release to a library runs on any branch.
 MAIN_COMMANDS = {"deprecate", "publish", "releases"}
 
@@ -756,7 +756,7 @@ def push(workspace: Workspace, args: argparse.Namespace) -> int:
 
 
 def push_to(config: Config, args: argparse.Namespace, remote: Remote, document: Document) -> int:
-    """`fs push --to DOC`: the targets, with what they import, to another backend (see fs_cli/push_to.py). Reaches it
+    """`fs push --to DOC`: the targets, with what they import, to another backend (see fs/fs_cli/push_to.py). Reaches it
     with its own keys if it has them (`remote` stands in for either, in tests)."""
     from fs_cli.push_to import plan_push_to, run_push_to
 
@@ -1694,7 +1694,7 @@ def fsdoc(config: Config, args: argparse.Namespace) -> int:
         response.encoding = "utf-8"
         return response.text
 
-    folder = config.root / "docs" / "fsdoc"
+    folder = config.root / "docs" / "featurescripts" / "fsdoc"
     pages = crawl(fetch)
     written = set()
     for page, markdown in sorted(pages.items()):

@@ -4,7 +4,7 @@ A release (after pushing what it releases, see `cli.push_for_release`):
     1. Creates a version named e.g. "Robot frame - v1.3.0" in the backend document.
     2. Points the frontend document's Feature Studio of the same name at that version, using a
        small generated studio that re-exports the backend studio.
-    3. Keeps the frontend document's side of FRCDesignApp's FeatureScripts tab (see fs_cli/frontend.py): creates an
+    3. Keeps the frontend document's side of FRCDesignApp's FeatureScripts tab (see fs/fs_cli/frontend.py): creates an
        empty example Part Studio named for the feature if it has none, writes its icon, and its entry in
        featurescripts.json.
     4. A hard release (`--hard`) also creates the version in the frontend document, which is what people's documents

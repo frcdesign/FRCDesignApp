@@ -1,5 +1,5 @@
 """Robot shaft's icon: a long rounded hex shaft (like REX), going back from bottom right to top left, with a tapped
-hole in its end. `fs gen` writes it to robotShaftIcon.svg (see docs/icons.md).
+hole in its end. `fs gen` writes it to robotShaftIcon.svg (see docs/featurescripts/icons.md).
 """
 
 import math

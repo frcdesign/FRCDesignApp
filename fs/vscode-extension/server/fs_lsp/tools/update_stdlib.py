@@ -646,8 +646,8 @@ def find_matching_brace(text: str, open_offset: int) -> int:
 # Sources
 
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[4]
-STD_DIR = REPO_ROOT / "std"
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[5]
+STD_DIR = REPO_ROOT / "fs" / "std"
 
 
 def read_source_dir(root: pathlib.Path) -> list[SourceFile]:

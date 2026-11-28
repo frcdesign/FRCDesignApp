@@ -6,7 +6,7 @@ them, and std's own features rely on them. `fs doc NAME` shows any of them; comp
 An internal function can change between std versions more freely than a public one. That's a reason to check its
 source when bumping std (`fs refs NAME` finds where it's used), not a reason to avoid it.
 
-Each is in `std/<module>.fs`. Those marked † are internal. Not every module is exported by `common.fs` (which most
+Each is in `fs/std/<module>.fs`. Those marked † are internal. Not every module is exported by `common.fs` (which most
 files import): a name from one which isn't (like `ModifyFilletType`, in `modifyFillet.fs`) needs that module imported
 too. `fs check` says so ("isn't defined in this file or anything it imports"); Onshape says "Variable ... not found"
 only when it runs.
@@ -38,7 +38,7 @@ Decide whether two things are the same, or touch, by std's tolerances, never by 
 | `getUnstableIncrementingId` † | feature | A function making ids under a prefix, numbered as it's called, each disambiguated by the query it's for |
 | `getFeatureName` †, `getLastActiveId` † | feature | The feature's name and the last active feature's id (undocumented) |
 | `arrayParameterId` † | error | An array item's parameter id, for errors (as `faultyArrayParameterId`) |
-| `ErrorStringEnum` † | errorstringenum | Std's errors; each one's message is the comment above it in `std/errorstringenum.gen.fs`. `python -m fs_cli.std_errors WORD...` searches them (see the style guide's "Model errors on std's") |
+| `ErrorStringEnum` † | errorstringenum | Std's errors; each one's message is the comment above it in `fs/std/errorstringenum.gen.fs`. `python -m fs_cli.std_errors WORD...` searches them (see the style guide's "Model errors on std's") |
 | `processError` †, `reportFeatureError` † | error | What `defineFeature` does with a thrown error, and reporting a std error enum |
 | `getAllVariables` † | context | Every variable (configuration variables too) as a map |
 | `mapLookup` † | containers | `try (a.b.c)` without logging a warning |

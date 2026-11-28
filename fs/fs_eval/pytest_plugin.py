@@ -1,7 +1,7 @@
 """Runs FeatureScript tests with pytest: each exported function named `test...` (taking no arguments) in a
-`*_test.fs` file is a test, which fails if it throws (see `tests/featurescript/testing.fs` for what to throw with).
+`*_test.fs` file is a test, which fails if it throws (see `fs/tests/featurescript/testing.fs` for what to throw with).
 
-Enabled in `tests/conftest.py`, which imports `pytest_collect_file` from here.
+Enabled in `fs/tests/conftest.py`, which imports `pytest_collect_file` from here.
 """
 
 from __future__ import annotations

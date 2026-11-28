@@ -1,8 +1,8 @@
 """A copy of Onshape's FeatureScript guide (https://cad.onshape.com/FsDoc/) as Markdown, for reference offline.
 
 `fs fsdoc` crawls the guide from its index, following links to other FsDoc pages (the guide, the language reference,
-and the tutorials), and writes each page's body as Markdown to `docs/fsdoc/`, at the page's path (`uispec.html` to
-`docs/fsdoc/uispec.md`). The standard library documentation (`library.html`) is left out: it's generated from std's
+and the tutorials), and writes each page's body as Markdown to `docs/featurescripts/fsdoc/`, at the page's path (`uispec.html` to
+`docs/featurescripts/fsdoc/uispec.md`). The standard library documentation (`library.html`) is left out: it's generated from std's
 doc comments, which are in `std/` (and which `fs doc` shows). Images stay on Onshape: they're linked by their URLs.
 """
 
@@ -248,5 +248,5 @@ def crawl(fetch: Callable[[str], str], start: str = START) -> dict[str, str]:
 
 
 def markdown_path(page: str) -> str:
-    """Where a page's copy goes, under docs/fsdoc: `tutorials/x.html` to `tutorials/x.md`."""
+    """Where a page's copy goes, under docs/featurescripts/fsdoc: `tutorials/x.html` to `tutorials/x.md`."""
     return page[: -len(".html")] + ".md"

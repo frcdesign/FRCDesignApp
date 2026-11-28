@@ -2,7 +2,7 @@
 
 An icon definition is a Python file in the code folder, beside the feature, which sets ICON to an `Icon`; `fs gen`
 writes it to the .svg file of the same name (released/lighten/robotLightenIcon.py writes released/lighten/robotLightenIcon.svg), and
-`fs icons` shows icons side by side, big and at the size Onshape shows them. See docs/icons.md.
+`fs icons` shows icons side by side, big and at the size Onshape shows them. See docs/featurescripts/icons.md.
 
 Icons are 20 units square, drawn in Onshape's oblique view: the face toward you, with what's behind it going back up
 and to the left. Shapes are shapely geometry in those units (y down, as in SVG), so they can be combined, offset

@@ -226,7 +226,7 @@ def ui_predicate(name: str, description: str, chosen: Callable[[Adapter], bool])
     """A predicate which is true when the chosen adapter is one of those chosen() picks.
 
     Preconditions show parameters based on these, rather than on hidden parameters set by editing
-    logic (see docs/featurescript-style.md).
+    logic (see docs/featurescripts/featurescript-style.md).
     """
     terms = []
     for vendor, (_, _, parameter) in VENDORS.items():

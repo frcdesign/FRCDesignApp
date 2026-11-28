@@ -1,6 +1,6 @@
 """Quick rib's icon: a hub and spokes, as it sketches them: white circles (the holes it's given) joined by ribs, in
 Onshape's rib color (as its Rib icon has), all in one outline. The circles are big and the outline thin, so they still
-read at 20 px on Onshape's dark theme. `fs gen` writes it to quickRibIcon.svg (see docs/icons.md).
+read at 20 px on Onshape's dark theme. `fs gen` writes it to quickRibIcon.svg (see docs/featurescripts/icons.md).
 """
 
 from shapely.geometry import LineString

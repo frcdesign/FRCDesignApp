@@ -1,10 +1,10 @@
 # Tests, FeatureScript checks, and release files, before anything reaches Onshape (no API calls)
-name: Checks
+name: FeatureScripts
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [cert]
 
 jobs:
   checks:

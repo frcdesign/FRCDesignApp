@@ -2417,7 +2417,7 @@ def test_run_releases_makes_each_release_once(repo, onshape, capsys, tmp_path_fa
     assert onshape.versions_by_document["back"][-1].name == "Robot frame - v0.2.0"
 
 
-# FRCDesignApp's side of a release (fs_cli/frontend.py)
+# FRCDesignApp's side of a release (fs/fs_cli/frontend.py)
 
 ICON_SVG = b"<svg/>"
 def app_frame(repo, onshape) -> str:

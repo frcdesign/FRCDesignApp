@@ -13,7 +13,7 @@ and releases features. Every command takes `--help`. For tests and the evaluator
   [Pushing to another backend](#pushing-to-another-backend)) and part sets built there (`fs build SET --to DOC`).
 - **library**: for loading into a test FRCDesignApp. `fs release NAME --to DOC` releases a FeatureScript or a part set
   there, from any branch, unnumbered (see [Releasing](#releasing)).
-- **frontend**: user facing. Releases go there, numbered, from main: FeatureScripts' to `[tool.fs] frontend`, and each
+- **frontend**: user facing. Releases go there, numbered, from the main branch: FeatureScripts' to `[tool.fs] frontend`, and each
   part set's to its own (`[tool.fs.parts.<set>] frontend`): FRCDesignLib's and ConfigLib's documents, one per part set.
 
 ```toml
@@ -148,7 +148,7 @@ This is the way to try out a change in Onshape: push just the FeatureScripts you
 rather than everything to the backend (with plain `fs push`), unless the test needs every FeatureScript in one document.
 It leaves the backend, the local files, `fs-studios.json`, and git as they are (nothing is committed), so it can be
 run as often as you like from any branch. `fs build SET --to DOC` builds a part set there the same way (see
-[docs/parts.md](parts.md)).
+[docs/featurescripts/parts.md](parts.md)).
 
 - The target's tabs are matched with files by name (`robotFrame.fs`, or `robotFrame`): a tab of the same name is
   overwritten, without checking whether it changed in Onshape, and a missing one is created at the top level. Nothing
@@ -198,7 +198,7 @@ uv run fs status             # what differs, and what to do about it
 uv run fs diff               # unified diff of Onshape vs. the repo
 uv run fs pull               # bring Onshape changes into the repo
 uv run fs sync               # pull Onshape-only changes and push local-only changes
-uv run fs update-std --push  # bump `FeatureScript NNNN;` and std imports to the std version in std/
+uv run fs update-std --push  # bump `FeatureScript NNNN;` and std imports to the std version in fs/std/
 ```
 
 Every command takes the same kinds of targets as `fs push`, and `--help` lists each one's options.
@@ -245,7 +245,7 @@ Onshape limits API calls per year (2,500 per user on Standard/Free plans; see
 Onshape answers without credentials for documents anyone with the link can open, public or link-shared (listing tabs,
 downloading images, and reading a tab's metadata), are made anonymously, so they don't count (for any other document,
 they fall back to signed calls, which do). The backend and frontend documents are public; see
-[the Onshape API](../onshape_api/README.md#anonymous-requests). The counts below are of the calls which count:
+[the Onshape API](../../fs/onshape_api/README.md#anonymous-requests). The counts below are of the calls which count:
 
 - Listing the backend document's tabs: 1 anonymous call. Every command that talks to Onshape does this first, to
   get each tab's microversion.
@@ -280,8 +280,8 @@ whatever was pushed last, from wherever, and a studio someone's still working on
 fine, as releases don't take what's there: each pushes what it releases first.
 
 - Releasing to a frontend document (`release`, `publish`, `deprecate`, and `releases --run`) runs only on the main
-  branch (`main_branch` in `[tool.fs]`, robot-code's `main`). `release` and `releases --run` also run only once it's
-  what GitHub has: they fetch origin, and refuse unless HEAD is origin's main and what's released has no changes but
+  branch (`main_branch` in `[tool.fs]`, here `cert`, the branch pull requests merge into). `release` and `releases --run` also run only once it's
+  what GitHub has: they fetch origin, and refuse unless HEAD is origin's main branch and what's released has no changes but
   what's committed. A release to a library (`release NAME --to DOC`), to try it out, runs from any branch.
 - Every release pushes what it releases over Onshape's first: the FeatureScript (a part set's), and every studio and
   image it imports, directly or not, in import order (so each import names the version just pushed), overwriting
@@ -293,7 +293,7 @@ A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
 ### Release files
 
 A branch asks for a release by adding a file to `releases/`, reviewed with its code; `fs releases --run` makes it once
-the branch is merged into main:
+the branch is merged into the main branch:
 
 ```toml
 # releases/frame-hubs.toml
@@ -318,27 +318,27 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 
 ### The Onshape workflow
 
-`.github/workflows/checks.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
-`.github/workflows/onshape.yml` runs on each push to main, one run at a time: the same checks, then `fs releases --run`,
-and a push of what it committed to main. It doesn't push anything else to Onshape. A run whose commit isn't origin's main
+`.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
+`.github/workflows/onshape.yml` runs on each push to cert that changes the FeatureScripts or their tooling, one run at a time: the same checks, then `fs releases --run`,
+and a push of what it committed to cert. It doesn't push anything else to Onshape. A run whose commit isn't origin's cert
 any more (another push came after it) fails its releases, and the next run makes them. It needs:
 
 - The secrets `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
   and the frontend documents, whose allocation a run spends only on releases (a release's calls, plus one a studio it
   pushes). A frontend document with `keys` needs those too, set in the workflow's environment.
-- Its commits pushed to main past main's ruleset, which requires a pull request: the workflow's own token can't
+- Its commits pushed to cert past cert's ruleset, which requires a pull request: the workflow's own token can't
   bypass a repository ruleset (GitHub Actions isn't offered in its bypass list), so it pushes with a deploy key. Make
   a key pair (`ssh-keygen -t ed25519 -f onshape-deploy -N "" -C "Onshape workflow"`), add `onshape-deploy.pub` under
   the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the secret
   `DEPLOY_KEY`, add Deploy keys to the ruleset's bypass list (Always allow), and delete both files. Without it, a run's
-  releases are made, and only its push fails (GH013), leaving their files on main; delete them in a pull request, and
+  releases are made, and only its push fails (GH013), leaving their files on cert; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
 
 ## Checking and navigating
 
 Conventions for writing FeatureScripts (UI state predicates, where horizontal enums go, and so on) are in
-[docs/featurescript-style.md](featurescript-style.md).
+[docs/featurescripts/featurescript-style.md](featurescript-style.md).
 
 These read the repo only (no API calls). Imports between studios are resolved through `fs-studios.json`.
 
@@ -358,7 +358,7 @@ uv run fs ui featurescripts/nutStrip/robotNutStrip.fs --set placement=POINT   # 
 uv run fs eval "getSprocketRadius(0.25 * inch, 16) / inch" -m chain/robotChain.fs   # evaluate an expression (see below)
 uv run fs table featurescripts/released/shaft --name frcShaft   # lookup tables as rows (--md, or --html page.html)
 uv run fs audit featurescripts/released/lighten/robotLighten.fs   # one page: its working dialog, writeup, and problems (--open: in VS Code)
-uv run fs cots 'hex shaft' --details   # how often teams use COTS parts, from FRCDesign (see docs/cots-research.md)
+uv run fs cots 'hex shaft' --details   # how often teams use COTS parts, from FRCDesign (see docs/featurescripts/cots-research.md)
 uv run fs step REV-21-2162.STEP featurescripts/frame/vendor/REV-21-2162.STEP   # keep only a vendor STEP file's cross section
 ```
 
@@ -369,7 +369,7 @@ one page of every table, with a filter, to audit them in a browser.
 
 `fs audit` writes one page (`.fs-audit/<feature>.html`, or `-o`) to audit a feature by: its dialog, which works,
 the lookup tables its parameters use (every option at once, without their values), its writeup, and its file's
-`fs check` problems. The page draws the dialog itself (`fs_cli/live_dialog.py`): the precondition is compiled to a
+`fs check` problems. The page draws the dialog itself (`fs/fs_cli/live_dialog.py`): the precondition is compiled to a
 tree of its groups, parameters, and `if`s, whose conditions become JavaScript (what doesn't depend on the definition
 is evaluated first, as `fs ui` evaluates it), and each parameter is rendered once for each of its values. The page
 walks the tree with the current settings and lays the dialog out as `fs ui` does, so any combination of choices, and
@@ -379,18 +379,18 @@ shows its description, default, and UI hints. Array items can't be added there (
 
 VS Code's feature preview is the same page, with the language server drawing the dialog instead (so it follows unsaved
 edits, and array items can be added): it has tabs for the lookup tables, writeup, and problems (`audit_sections` in
-`fs_cli/audit.py`), and `fs_cli/dialog_page.js` makes both dialogs' controls and tooltips work. Run from VS Code (its
+`fs/fs_cli/audit.py`), and `fs/fs_cli/dialog_page.js` makes both dialogs' controls and tooltips work. Run from VS Code (its
 terminal, or Claude Code in it), `fs audit --open` shows the feature's preview there: it writes `.fs-audit/open.json`,
 which the extension watches for.
 
-A part set's feature (see [docs/parts.md](parts.md)) is used through its Part Studios' configurations, not its own
+A part set's feature (see [docs/featurescripts/parts.md](parts.md)) is used through its Part Studios' configurations, not its own
 dialog, so for a Feature Studio in a part set's folder the page and the preview show those in the dialog's place: a
 panel for each Part Studio using one of its features (on the page each in turn; in VS Code's preview each chosen as a
 file's features are), with Onshape's styles and its inputs as dropdowns (a checkbox's as a checkbox). Choosing options
 shows what the configuration shows with them: an option shows while a rule controlling it holds, and an input shows
 while its condition holds and it has an option shown; a hidden input keeps its value, which later conditions read.
 Where a choice is hidden, the panel shows the first option shown (what Onshape shows there isn't documented).
-`fs_cli/configurations.py` reads a configuration from Onshape's JSON (`parse_configuration`: what
+`fs/fs_cli/configurations.py` reads a configuration from Onshape's JSON (`parse_configuration`: what
 `ConfiguredStudio.configuration_body` writes, or what `fs configuration URL` reads back from Onshape) and works out
 what it shows (`Configuration.state`), and the page's script (its `RUNTIME`) does the same; a test checks the two draw
 alike, and another that every configuration a part set's manifest lists shows its own choices. The panels are read
@@ -409,7 +409,7 @@ Onshape's own markup and styled with Onshape's own styles and icons (in its dark
 the same, down to the layout of rows. It needs Chromium, which it finds in Playwright's browsers folder, on the path,
 or through `CHROMIUM`.
 
-The styles and icons are in `fs_cli/onshape_ui/`, extracted from a capture of Onshape with UI test bench's dialog open
+The styles and icons are in `fs/fs_cli/onshape_ui/`, extracted from a capture of Onshape with UI test bench's dialog open
 (`featurescripts/uiTestBench/uiTestBench.html`): the rules which apply to the dialog's elements, and the theme variables
 they use. To update them, capture the dialog again (below), save it over that file, and run `uv run --group onshape-ui
 python -m fs_cli.onshape_ui.extract featurescripts/uiTestBench/uiTestBench.html`.
@@ -418,10 +418,10 @@ Arrays start empty, as in a new feature; `--set holes=2` shows two items, and `-
 item's depth. `featurescripts/uiTestBench/uiTestBench.local.fs` has one
 of every kind of parameter and UI hint (and groups nested in groups), for comparing `fs ui` with Onshape (`uv run fs ui
 featurescripts/uiTestBench/uiTestBench.local.fs --set items=2`). To capture how Onshape draws a dialog, open it in Onshape and
-paste `fs_cli/ui_capture.js` into DevTools' console: it downloads the dialog as a self-contained HTML file, with what's
+paste `fs/fs_cli/ui_capture.js` into DevTools' console: it downloads the dialog as a self-contained HTML file, with what's
 typed and checked in it, the CSS rules which apply to it, and the icons it uses. It only reads the page.
 
-`fs format` formats like the std library (see `vscode-extension/server/fs_lsp/formatter.py`): it keeps line breaks,
+`fs format` formats like the std library (see `fs/vscode-extension/server/fs_lsp/formatter.py`): it keeps line breaks,
 indents blocks (Allman style, 4 spaces), keeps continuation lines where they are relative to their statement's first
 line (std indents those several ways), and fixes spacing (`f(a, b)`, `if (x)`, `a == b`, `{ "key" : value }`). Only
 whitespace changes; generated `.gen.fs` files are left to `fs gen`. Formatting std's own files changes about 2% of
@@ -452,10 +452,10 @@ Lookup tables and sketch profiles (the `*.gen.fs` files) are generated from Pyth
 `featurescripts/released/belt/robotBeltTables.py` generates `featurescripts/released/belt/robotBeltTables.gen.fs`. Each definition
 sets `CONTENTS` to a list of items:
 
-- `Enum`s and `Table`s (lookup tables) from [`fs_cli/tables.py`](../fs_cli/tables.py)
+- `Enum`s and `Table`s (lookup tables) from [`fs/fs_cli/tables.py`](../../fs/fs_cli/tables.py)
 - `Sketch`es and `SketchMap`s of profiles (`SketchDataArray`s, see `core/sketchData.fs`) built from lines, arcs,
-  and fit splines with [`fs_cli/sketches.py`](../fs_cli/sketches.py), e.g. `released/splineProfile/splineProfiles.py`. A
-  profile can also be read from a vendor's STEP model with [`fs_cli/step.py`](../fs_cli/step.py), which turns the
+  and fit splines with [`fs/fs_cli/sketches.py`](../../fs/fs_cli/sketches.py), e.g. `released/splineProfile/splineProfiles.py`. A
+  profile can also be read from a vendor's STEP model with [`fs/fs_cli/step.py`](../../fs/fs_cli/step.py), which turns the
   outer loop of a planar face into lines, arcs, and fit splines (through enough points to stay within 0.0002" of
   B-spline edges); see `released/printAdapter/printAdapterProfiles.py`, which keeps vendor models and drawings in
   `printAdapter/vendor/`.
@@ -492,9 +492,9 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 
 `ConfiguredStudio.problems()` checks the configuration as it's written against these rules and the shape Onshape takes
 conditions in (below); `fs build` and `fs release` refuse a set with any before they send Onshape anything, and
-`tests/featurescript/fasteners_manifest_test.py` checks the fasteners' studios as generated. When Onshape refuses a
+`fs/tests/featurescript/fasteners_manifest_test.py` checks the fasteners' studios as generated. When Onshape refuses a
 configuration these allow, `fs build SET --diagnose` finds which input's rules, and what it refused becomes a rule here.
-A definition describes one as a `ConfiguredStudio` (see [`fs_cli/configured_studios.py`](../fs_cli/configured_studios.py))
+A definition describes one as a `ConfiguredStudio` (see [`fs/fs_cli/configured_studios.py`](../../fs/fs_cli/configured_studios.py))
 in its `STUDIOS`, and the feature's enums come from the same definition, so the two can't drift apart. The Part
 Studios are built, not made by hand: a build finds each one's tab by name (`tab`, the studio's name capitalized by
 default), creating it if it's missing, and deletes the feature a build inserted before: its configured parameters name
@@ -508,7 +508,7 @@ Onshape stored on insert, for it and each of its enums: a feature from a Feature
 document's (as a release's is) is stored under another namespace than it's inserted with, and Onshape refuses an
 update naming any other, "Feature does not match". A refusal names the
 step Onshape refused, and a feature that fails to regenerate in its default configuration stops the build. `fs build` and
-`fs release` build them, for part sets (see [docs/parts.md](parts.md)).
+`fs release` build them, for part sets (see [docs/featurescripts/parts.md](parts.md)).
 Onshape takes a visibility condition only as its UI makes one, an AND of inputs each one of some values, and refuses
 any other with a 409 ("The change would result in the feature list becoming invalid"). So the combinations which show
 an option are factored by input, earliest first (or by `factor_first`), into such conditions, each a rule controlling
@@ -517,13 +517,13 @@ rest always, since Onshape hides an option no rule controls. Onshape also refuse
 the inputs before it are at theirs, as the studio checks. A List with none of its options shown is
 hidden, so a List's own visibility is folded into its options'. A checkbox has no options, and shows by a single
 condition, which the studio checks; one needing more is a `switch`. `fs build SET --diagnose` finds a part of a
-configuration Onshape refuses (see [docs/parts.md](parts.md)). `ConfiguredStudio.manifest()` gives what FRCDesign reads of
+configuration Onshape refuses (see [docs/featurescripts/parts.md](parts.md)). `ConfiguredStudio.manifest()` gives what FRCDesign reads of
 a studio outside Onshape: its feature and the id the feature gives its mate connector. FRCDesign reads the configuration
 from the tab.
 
 Feature icons are generated the same way: a definition which sets `ICON` (an `fs_cli.icons.Icon`, drawn from shapely
 shapes) is written to the `.svg` of the same name, e.g. `released/lighten/robotLightenIcon.py` to `released/lighten/robotLightenIcon.svg`;
-`fs icons` saves a picture of icons side by side to compare them. See [docs/icons.md](icons.md).
+`fs icons` saves a picture of icons side by side to compare them. See [docs/featurescripts/icons.md](icons.md).
 
 After editing one:
 
@@ -534,7 +534,7 @@ uv run fs push               # push them
 
 Every `.py` file in `featurescripts/` is a definition. One configuring Part Studios from another definition's tables
 sets `STUDIOS` (and `EXPORTS`) without `CONTENTS`, and writes no `.gen.fs` file (`fasteners/ftcFastenerTables.py`). Generated files keep their `FeatureScript` version
-(`fs update-std` changes it); new ones use the std version in `std/`. Tests fail if a checked-in `.gen.fs` file is
+(`fs update-std` changes it); new ones use the std version in `fs/std/`. Tests fail if a checked-in `.gen.fs` file is
 out of date, or a profile isn't a closed loop.
 
 Sketch entities are named by their position in a profile, and those names end up in the ids of the faces they
@@ -543,7 +543,7 @@ takes an `order` to keep the order a profile was released with.
 
 ## Releasing
 
-`fs release NAME` releases a FeatureScript, or a part set with its Part Studios (see [docs/parts.md](parts.md)), to its
+`fs release NAME` releases a FeatureScript, or a part set with its Part Studios (see [docs/featurescripts/parts.md](parts.md)), to its
 frontend document, as a soft release unless it's `--hard` (see [Soft and hard releases](#soft-and-hard-releases)); with
 `--to DOC`, a test release, to a library instead. NAME is a part set's name in `[tool.fs.parts]`, or
 else a FeatureScript, by name or file (a part set's own FeatureScript is released with its part set, so naming it is
@@ -614,7 +614,7 @@ FRCDesignApp's FeatureScripts tab lists what `featurescripts.json`, a file tab i
 FRCDesignApp, a library), names, and takes the rest from the document's layout: a feature's category is the folder its frontend studio is in, and its
 example is a Part Studio. It reads all of that from the frontend workspace, and adds each feature from the latest
 frontend version, so the manifest, examples, and icons can be edited by hand there without a version, and show on the
-app's next load. A release keeps that side of the frontend document (`fs_cli/frontend.py`):
+app's next load. A release keeps that side of the frontend document (`fs/fs_cli/frontend.py`):
 
 - **The example**: a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
@@ -623,13 +623,13 @@ app's next load. A release keeps that side of the frontend document (`fs_cli/fro
   it has one, so an empty example is never in a frontend version: release soft, model the example, then `fs publish`.
 - **The icon**: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as `core/robotFeature.fs`
   exports `RobotIcon`, the robot icon of features without their own), written to `<Feature Type Name> icon.svg`.
-  A feature with none gets `[tool.fs] default_icon` (robot-code's is `core/robotIcon.svg`, the robot icon); only with
+  A feature with none gets `[tool.fs] default_icon` (here `core/robotIcon.svg`, the robot icon); only with
   neither is its entry's `iconElementId` null, which the app shows as a generic icon.
 - **Its entry in `featurescripts.json`**, replacing the one for the same frontend studio: the exported constant, the
   name, the description (the `"Feature Type Description"` literal, so `~ CREDIT` is cut, with each `<br>` a line break),
   the version, the icon tab, whether it declares parts for Auto Assembly and allows simplification (`autoAssembly`
   and `simplification`, from its `"Auto Assembly"` and `"Simplification"` annotation keys; see
-  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's main branch (the latest code, so
+  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `cert` (the latest code, so
   it doesn't depend on tags, which older releases lack). A studio exporting no `defineFeature` gets none.
 
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
@@ -652,7 +652,7 @@ uv run fs mark-released robotFrame       # mark one released (--remove unmarks i
 ```
 
 `uv run fs changes robotShaft` diffs a released FeatureScript, and every Feature Studio it imports, against the version
-of its last release (`--stat` lists only the files which changed). See [docs/feature-writeups.md](feature-writeups.md)
+of its last release (`--stat` lists only the files which changed). See [docs/featurescripts/feature-writeups.md](feature-writeups.md)
 for how it's used.
 
 ### Deprecating
@@ -674,19 +674,19 @@ first. Without `--hard`, `fs publish` creates its frontend version later.
 
 ## Onshape's FeatureScript guide
 
-`docs/fsdoc/` is a copy of [Onshape's FeatureScript guide](https://cad.onshape.com/FsDoc/) as Markdown: the guide, the
-language reference, and the tutorials, each page at its path there (`uispec.html` is `docs/fsdoc/uispec.md`), linking
+`docs/featurescripts/fsdoc/` is a copy of [Onshape's FeatureScript guide](https://cad.onshape.com/FsDoc/) as Markdown: the guide, the
+language reference, and the tutorials, each page at its path there (`uispec.html` is `docs/featurescripts/fsdoc/uispec.md`), linking
 to each other. `uv run fs fsdoc` copies it again (it makes no Onshape API calls). The standard library's documentation
-(`library.html`) is left out, as it's generated from std's doc comments in `std/` (see `fs doc`), and images are linked
+(`library.html`) is left out, as it's generated from std's doc comments in `fs/std/` (see `fs doc`), and images are linked
 on Onshape rather than copied.
 
 ## The std library
 
-`std/` holds a copy of the Onshape std library ([MIT](../std/LICENSE.txt)); `std/std.json` records its version. To
+`fs/std/` holds a copy of the Onshape std library ([MIT](../../fs/std/LICENSE.txt)); `fs/std/std.json` records its version. To
 move to the latest std:
 
 ```
-uv run fs pull-std           # update std/ (and the language server's index of it)
+uv run fs pull-std           # update fs/std/ (and the language server's index of it)
 uv run fs update-std --push  # move your FeatureScripts to that version and push them
 ```
 
@@ -695,11 +695,11 @@ which costs no Onshape API calls. If the mirror lags behind Onshape, `fs pull-st
 Onshape instead. That records each std file's microversion and only downloads files whose microversion changed,
 but note that every std release bumps the version numbers in every std file, so pulling a new release from
 Onshape still downloads all ~265 files (1 API call each). `uv run python -m fs_lsp.tools.update_stdlib` just
-regenerates the language server's index from `std/`.
+regenerates the language server's index from `fs/std/`.
 
 ## The Onshape API
 
-`onshape_api/reference/openapi.json` is a trimmed, committed copy of Onshape's API definition (the one behind the
+`fs/onshape_api/reference/openapi.json` is a trimmed, committed copy of Onshape's API definition (the one behind the
 [Glassworks API explorer](https://cad.onshape.com/glassworks/explorer)), covering just the endpoints we call.
-`onshape_api/types.py` hand-types the parts of those responses we read. See the
-[onshape_api README](../onshape_api/README.md) for how to add an endpoint.
+`fs/onshape_api/types.py` hand-types the parts of those responses we read. See the
+[onshape_api README](../../fs/onshape_api/README.md) for how to add an endpoint.

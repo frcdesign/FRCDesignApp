@@ -4,7 +4,7 @@ Run `uv run fs gen` after editing.
 
 A fit's clearance across is how much bigger std's clearance hole is than the inch fastener nearest the spline's size
 (8 mm, nearest 5/16 in.: see `standardFitClearance` in core/fit.fs, and `ANSI_V2ClearanceHoleTable` in std's
-holetables.gen.fs). tests/featurescript/fit_test.fs checks these are what `standardFitClearance` gives.
+holetables.gen.fs). fs/tests/featurescript/fit_test.fs checks these are what `standardFitClearance` gives.
 """
 
 import pathlib

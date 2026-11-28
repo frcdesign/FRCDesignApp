@@ -5,7 +5,7 @@ the hole pattern chosen for faces with several (any of which can be skipped, by 
 instances), and one for its pilot. For motors with a block model, it can also bring in a block motor: FRCDesign's Block
 Motor, derived from its document, or for motors it doesn't have (the Minion and Yellow Jackets), an envelope of our
 own; either way one part with a mate connector on its face. Each FRC motor and gearbox is declared for FRCDesignApp's
-Auto Assembly as the library's own (see `docs/auto-assembly.md`): on the part it's mounted to, and on its block motor,
+Auto Assembly as the library's own (see `docs/featurescripts/auto-assembly.md`): on the part it's mounted to, and on its block motor,
 which is its Auto Assembly body. In a simplified Part Studio, it leaves out the block motor where there's a part to cut.
 
 | File | What it is |

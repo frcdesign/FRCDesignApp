@@ -114,7 +114,7 @@ class Table:
     node: Node
 
     def __post_init__(self) -> None:
-        # Vendor is always the first choice, in a table as in a feature's dialog (docs/featurescript-style.md)
+        # Vendor is always the first choice, in a table as in a feature's dialog (docs/featurescripts/featurescript-style.md)
         for node in _nodes(self.node):
             if node is not self.node and node.name == VENDOR:
                 raise ValueError(f"{self.name}: its vendor is a level below its first; vendor goes first")

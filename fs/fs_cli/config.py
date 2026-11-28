@@ -1,7 +1,7 @@
 """Loads the [tool.fs] table from the repo's pyproject.toml.
 
 fs works with a few named Onshape documents (`[tool.fs.documents.<name>]`), each in one of three roles (see `Role`),
-on cad.onshape.com or in an Enterprise, reached with its own keys (see docs/fs-cli.md#documents).
+on cad.onshape.com or in an Enterprise, reached with its own keys (see docs/featurescripts/fs-cli.md#documents).
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ class Document:
 @dataclasses.dataclass
 class PartSet:
     """A set of FeatureScript-backed parts, like FRCDesign's fasteners: Part Studios built from a definition, whose
-    FeatureScript only they use (see docs/parts.md). Its FeatureScript is in the backend document like any other, but it's
+    FeatureScript only they use (see docs/featurescripts/parts.md). Its FeatureScript is in the backend document like any other, but it's
     built by `fs build`, and released with its Part Studios, into its own frontend document.
 
     Attributes:
@@ -108,7 +108,7 @@ class Config:
         parts: Part sets, each released with its Part Studios into its own frontend.
         github: The repo's GitHub url, which released FeatureScripts link to as their source.
         main_branch: The git branch releases to frontends run on, and only once it's what origin has (see
-            docs/fs-cli.md#branches); None to release from any branch, unchecked.
+            docs/featurescripts/fs-cli.md#branches); None to release from any branch, unchecked.
         default_icon: The `.svg` FRCDesignApp shows for a released feature with no icon of its own.
     """
 

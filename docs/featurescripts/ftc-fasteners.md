@@ -219,7 +219,7 @@ Class 10 nylock, which its table gives the Class 8's 7 by 5.
 
 They're FRC's Screw, Nut, and Washer features and tables, in Part Studios of their own: the `ftcFasteners` part set,
 which `featurescripts/fasteners/ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog, and which is
-released into ConfigLib's document (see docs/parts.md). Each set's studios offer its own sizes alone. What the
+released into ConfigLib's document (see docs/featurescripts/parts.md). Each set's studios offer its own sizes alone. What the
 catalog needed beside FRC's:
 
 - Metric sizes (`MetricSize`), from std's ISO hole and thread tables, and lengths in millimeters (`Millimeters`).

@@ -1,6 +1,4 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {
@@ -9,11 +7,8 @@
             "name": "Run FeatureScript extension",
             "type": "extensionHost",
             "request": "launch",
-            "args": [
-                "--extensionDevelopmentPath=${workspaceFolder}/vscode-extension",
-                "${workspaceFolder}"
-            ],
-            "outFiles": ["${workspaceFolder}/vscode-extension/out/**/*.js"],
+            "args": ["--extensionDevelopmentPath=${workspaceFolder}/fs/vscode-extension", "${workspaceFolder}"],
+            "outFiles": ["${workspaceFolder}/fs/vscode-extension/out/**/*.js"],
             "preLaunchTask": "Build FeatureScript extension"
         }
     ]

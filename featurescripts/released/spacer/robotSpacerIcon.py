@@ -1,5 +1,5 @@
 """Robot spacer's icon: a thin round spacer with a hex bore all the way through it, its corners drawn along its wall.
-`fs gen` writes it to robotSpacerIcon.svg (see docs/icons.md).
+`fs gen` writes it to robotSpacerIcon.svg (see docs/featurescripts/icons.md).
 """
 
 import math

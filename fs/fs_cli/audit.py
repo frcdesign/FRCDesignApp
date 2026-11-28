@@ -23,7 +23,7 @@ LIST_START = "<os-parameter-list-view>"
 LIST_END = "</os-parameter-list-view>"
 
 # Where `fs audit --open` asks VS Code's FeatureScript extension to show a feature's preview: the extension watches for
-# it (see vscode-extension/src/extension.ts)
+# it (see fs/vscode-extension/src/extension.ts)
 OPEN_REQUEST = ".fs-audit/open.json"
 
 # Makes a dialog's controls work (see its comment), here and in VS Code's feature panel

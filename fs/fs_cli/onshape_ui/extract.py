@@ -1,4 +1,4 @@
-"""Extracts Onshape's feature dialog styles and icons from a saved Onshape page, for `fs ui` (see fs_cli/ui.py).
+"""Extracts Onshape's feature dialog styles and icons from a saved Onshape page, for `fs ui` (see fs/fs_cli/ui.py).
 
     uv run --group onshape-ui python -m fs_cli.onshape_ui.extract featurescripts/uiTestBench/uiTestBench.html
 
@@ -34,7 +34,7 @@ label.os-param-checkbox .os-checkbox-indicator {border: 1px solid var(--os-param
 label.os-param-checkbox input.os-param-checkbox-input:checked ~ .os-checkbox-indicator {background-color: var(--os-parameter-checkbox-fill--checked); background-repeat: no-repeat; background-position: center; background-size: 100%}
 """
 
-# Variables fs ui's own styles use (see PAGE_STYLE in fs_cli/ui.py), for things Onshape's page didn't show, like the
+# Variables fs ui's own styles use (see PAGE_STYLE in fs/fs_cli/ui.py), for things Onshape's page didn't show, like the
 # tooltips of parameters
 OWN_VARIABLES = """
 var(--os-tooltip-fill) var(--os-tooltip-text) var(--os-tooltip-padding-top) var(--os-tooltip-padding-bottom)

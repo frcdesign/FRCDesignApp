@@ -2045,7 +2045,7 @@ class Project:
     def _horizontal_enum_problems(self, module: Module) -> list[Problem]:
         """Horizontal enums (the tabs across a dialog) after other parameters: they go at the top of a feature's
         dialog, before anything else shown (hidden parameters don't count), directly or through predicates (see
-        docs/featurescript-style.md)."""
+        docs/featurescripts/featurescript-style.md)."""
         problems = []
         for node in module.parsed.nodes:
             if node.type != "PreconditionBlock":
@@ -2148,7 +2148,7 @@ class Project:
 
     def _tolerant_parameter_problems(self, module: Module) -> list[Problem]:
         """Parameters which allow field tolerancing ("UIHint" CAN_BE_TOLERANT), which ours never do (see
-        docs/featurescript-style.md): in annotations, and declared by std predicates the file calls (like std's
+        docs/featurescripts/featurescript-style.md): in annotations, and declared by std predicates the file calls (like std's
         extrudeBoundParametersPredicate)."""
         problems = []
         index = module.index
@@ -2312,7 +2312,7 @@ class Project:
     def _parameter_order_problems(self, module: Module) -> list[Problem]:
         """Conditions in a feature's precondition which read a parameter it declares after them.
 
-        A precondition's if conditions can only read parameters declared before them (docs/fsdoc/uispec.md: "prior
+        A precondition's if conditions can only read parameters declared before them (docs/featurescripts/fsdoc/uispec.md: "prior
         boolean and enum parameters"). The precondition is followed in order through the predicates it calls, as
         statements (declaring parameters, with conditions of their own) and in conditions (reading parameters). A read
         is reported in its condition here: at the predicate a condition calls, or the call here which reaches another
@@ -3101,7 +3101,7 @@ _ASSIGNMENTS = frozenset(["=", "+=", "-=", "*=", "/=", "%=", "^=", "~=", "||=", 
 
 def _unused_variable_problems(module: Module) -> list[Problem]:
     """Local variables (and loop variables) which are set but never read, which Onshape warns about. One that isn't
-    needed, like the key of a map being looped over, should be named `_` (see docs/featurescript-style.md).
+    needed, like the key of a map being looped over, should be named `_` (see docs/featurescripts/featurescript-style.md).
 
     Reading it only to set it again (`x = append(x, y)`, `x += 1`, `x[i].f = g(x)`) isn't using it."""
     index = module.index

@@ -10,7 +10,7 @@ To use a new image, import it by its path in the code folder instead (`RobotIcon
 "core/robotIcon.svg", version : "")`); `fs push` uploads it to a new tab, and replaces the path with the tab's
 element id, as it does for studios.
 
-Images are tracked like studios (see fs_cli/workspace.py): by element id, in fs-studios.json's "images", with what
+Images are tracked like studios (see fs/fs_cli/workspace.py): by element id, in fs-studios.json's "images", with what
 each looked like when it was last synced in .fs-state.json, and with the same statuses. So the repo is the source of
 truth: `fs push` uploads images which changed locally (and updates the versions of their imports), and `fs pull`
 downloads images which changed in Onshape, placing new ones beside the files which import them.

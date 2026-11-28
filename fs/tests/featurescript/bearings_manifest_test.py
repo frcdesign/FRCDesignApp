@@ -9,7 +9,7 @@ import pytest
 
 from fs_cli.configured_studios import input_shows, shows
 
-FOLDER = pathlib.Path(__file__).parents[2] / "featurescripts" / "bearings"
+FOLDER = pathlib.Path(__file__).parents[3] / "featurescripts" / "bearings"
 DEFINITION = runpy.run_path(str(FOLDER / "bearingTables.py"))
 MANIFEST = json.loads((FOLDER / "bearings.gen.json").read_text())
 FTC_MANIFEST = json.loads((FOLDER / "ftcBearings.gen.json").read_text())

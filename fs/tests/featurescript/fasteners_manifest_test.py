@@ -11,7 +11,7 @@ import pytest
 
 from fs_cli.configured_studios import input_shows, shows
 
-FOLDER = pathlib.Path(__file__).parents[2] / "featurescripts" / "fasteners"
+FOLDER = pathlib.Path(__file__).parents[3] / "featurescripts" / "fasteners"
 DEFINITION = runpy.run_path(str(FOLDER / "fastenerTables.py"))
 MANIFEST = json.loads((FOLDER / "fasteners.gen.json").read_text())
 FTC_MANIFEST = json.loads((FOLDER / "ftcFasteners.gen.json").read_text())
@@ -251,7 +251,7 @@ def test_records_name_and_sell_each_part():
     assert "vendor" not in generic and "partNumber" not in generic
 
 
-# The configuration rules (see docs/fs-cli.md's "Configured Part Studios"), checked on each studio as generated
+# The configuration rules (see docs/featurescripts/fs-cli.md's "Configured Part Studios"), checked on each studio as generated
 
 KINDS = ["screw", "nut", "washer"]
 STUDIOS = [(part_set, kind) for part_set in CATALOGS for kind in KINDS]
@@ -426,7 +426,7 @@ def test_each_feature_makes_the_mate_connectors_its_studio_names(kind):
     assert "for (" not in body and "while (" not in body
 
 
-# FTC's metric catalog (docs/ftc-fasteners.md)
+# FTC's metric catalog (docs/featurescripts/ftc-fasteners.md)
 
 Millimeters = DEFINITION["Millimeters"]
 

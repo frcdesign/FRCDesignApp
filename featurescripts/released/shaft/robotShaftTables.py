@@ -1,7 +1,7 @@
 """Shaft and hole tables for robotShaft and robotSpacer. Run `uv run fs gen` after editing.
 
 The shaft tables list the shafts teams buy, picked by how often they're used in FRCDesign's FRC and FTC libraries
-(see docs/cots-research.md). Each is a vendor's shaft, described by its profile in robotShaftCommon.fs's terms
+(see docs/featurescripts/cots-research.md). Each is a vendor's shaft, described by its profile in robotShaftCommon.fs's terms
 (`shaftType`, and `hexType` and `hexSize` or `splineType`), with its `partName` (after its length, e.g. "3 in.
 Rounded Hex Shaft (WCP 1/2 in.)"), `material`, `appearance`, and `stock`: the lengths it's sold in, shortest first
 (see nutStripTables.py). Most shafts are cut from stock, but some are only sold in set lengths, with machined ends

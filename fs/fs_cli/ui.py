@@ -1102,14 +1102,14 @@ def format_bounds(kind: str, bounds: Any) -> str:
 # Rendering
 #
 # The dialog is written with Onshape's own markup (its elements and classes, from a saved Onshape page; see
-# fs_cli/onshape_ui/extract.py), and styled with Onshape's own styles, so it looks the same. Controls carry
+# fs/fs_cli/onshape_ui/extract.py), and styled with Onshape's own styles, so it looks the same. Controls carry
 # `data-set` (the parameter, or for an array's items `items.0.name`) and `data-value` attributes saying what clicking
-# them sets, for the VS Code extension's preview to change them (see vscode-extension/src/uiPreview.ts).
+# them sets, for the VS Code extension's preview to change them (see fs/vscode-extension/src/uiPreview.ts).
 
 
 ONSHAPE_UI = pathlib.Path(__file__).resolve().parent / "onshape_ui"
 
-# Icons from onshape_icons/, by name (see its index.html), for icons Onshape's page doesn't define
+# Icons from fs/onshape_icons/, by name (see its index.html), for icons Onshape's page doesn't define
 ICON_DIR = pathlib.Path(__file__).resolve().parents[1] / "onshape_icons"
 
 # Icons Onshape's page defines (see onshape_ui/icons.svg), by name
@@ -1157,7 +1157,7 @@ ICON_VALUES = {
 FILTER_TEXT = "__filter"
 
 # Styles of our own, on top of Onshape's: the page around the dialog, and open dropdowns (which Onshape's page didn't
-# have open), and the preview's tooltips. The preview places open dropdowns and tooltips (see fs_cli/dialog_page.js):
+# have open), and the preview's tooltips. The preview places open dropdowns and tooltips (see fs/fs_cli/dialog_page.js):
 # they're fixed, as Onshape's float above the dialog, since the dialog's parameter list would cut them off. Tooltips use
 # Onshape's tooltip colors and spacing (see extract.py's OWN_VARIABLES).
 PAGE_STYLE = """

@@ -3,7 +3,7 @@
 Which file each Feature Studio is synced with lives in fs-studios.json, which is checked in, so
 every clone (and `fs check`, which never calls Onshape) can resolve imports by element id. It also
 lists the studios which are released (see `load_released`), and which file each image tab (see
-fs_cli/images.py) is synced with.
+fs/fs_cli/images.py) is synced with.
 
 What each studio looked like the last time it was synced lives in .fs-state.json, which is not
 checked in. It lets the CLI tell apart "I changed this file locally" from "someone changed this

@@ -9,7 +9,7 @@ the chosen size and head. A whole input can be shown only for some, too; hidden,
 option is fixed: it's left out of the configuration, and its parameter set to that option when the feature's inserted.
 
 The definition is the source of both sides: the feature's enums and data (`fs gen`), and the configuration
-(`fs build` and `fs release`, see docs/parts.md), so they can't drift apart. Option ids are FeatureScript identifiers, since Onshape makes each
+(`fs build` and `fs release`, see docs/featurescripts/parts.md), so they can't drift apart. Option ids are FeatureScript identifiers, since Onshape makes each
 List input an enum (`<input id>_conf`) whose values are its option ids.
 """
 
@@ -144,7 +144,7 @@ class ConfiguredStudio:
 
     def __post_init__(self) -> None:
         ids = [input.id for input in self.inputs]
-        # Vendor is always the first choice (docs/featurescript-style.md)
+        # Vendor is always the first choice (docs/featurescripts/featurescript-style.md)
         if "vendor" in ids and ids[0] != "vendor":
             raise ValueError(f"{self.name}: its vendor input is after {ids[0]}; vendor goes first")
         defaults: dict[str, str] = {}
@@ -180,7 +180,7 @@ class ConfiguredStudio:
             earlier[input.id] = input
 
     def problems(self) -> list[str]:
-        """What breaks a rule of docs/fs-cli.md's "Configured Part Studios" in the configuration as it's written,
+        """What breaks a rule of docs/featurescripts/fs-cli.md's "Configured Part Studios" in the configuration as it's written,
         beyond what constructing the studio checks: each rule an AND of earlier inputs each one of some of their
         options, every option of an input with rules controlled by one, and no input shown with one option."""
         found: list[str] = []
