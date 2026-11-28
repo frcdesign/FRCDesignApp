@@ -1,0 +1,97 @@
+# Agent instructions
+
+See `docs/fs-cli.md` for how the `fs` CLI works, and `docs/featurescript-style.md` for how to write
+FeatureScript here (including selections, editing logic, and manipulator change functions).
+
+## Onshape API calls
+
+Ask before anything that calls Onshape, and run it only once the user says yes, every time: the Onshape FeatureScript
+MCP's tools, and every `fs` command that talks to Onshape (`push`, `pull`, `sync`, `status`, `release`, `build`,
+`publish`, `deprecate`, `releases --run`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
+spends the user's Onshape API allocation, and a write to a released or library document can't be undone. Offline work needs no
+asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and `pytest`, which run against fakes. Nor does regenerating the API reference (`uv run python -m onshape_api.reference.generate`): it downloads Onshape's
+OpenAPI definition unsigned, which spends no allocation. When the
+user runs a command themselves, say exactly what to run.
+
+`README.md` is for users: an overview of the repo, setup, and links. How the tools work, and anything else written for
+agents, goes in `docs/`, a skill, or here.
+
+The Python runs on Windows too: write files that are checked in or pushed with `newline=""` (or Windows writes
+`\r\n`), print paths with `as_posix()`, and don't use Unix-only modules (like `fcntl`). `tests/conftest.py` makes
+tests' `write_text` write `\n`.
+
+What the tooling writes to Onshape (file tabs like manifests, and generated Feature Studios) is formatted for people
+reading it there: JSON indented (`json.dumps(..., indent=4)`), code laid out as by hand. Only for what's written from
+now on: don't rewrite what Onshape already holds just to reformat it.
+
+Test FeatureScript which computes values (math, lookup tables, editing logic, manipulator change functions,
+sketches) with the evaluator: FeatureScript tests in `tests/featurescript`, or Python tests using `fs_eval` beside
+them; see `docs/testing.md`. `uv run pytest tests/featurescript` runs them, after changing only FeatureScript; after
+changing the tooling, `uv run pytest` runs every test.
+
+After changing a feature, check, test, and show it as `.claude/skills/feature-audit/SKILL.md` says: it ends with its
+`fs audit` page, shown to the user (in VS Code, in its feature preview; elsewhere, published as an Artifact they can
+comment on).
+
+`docs/using-onshape.md` is for driving Onshape from Chrome: opening tabs, reading FeatureScript notices, monitoring and
+profiling, the logging variable, and trying changes without `fs push`.
+
+`docs/std-functions.md` lists useful std functions, many of which std marks `@internal` (they work; use them).
+
+`docs/fsdoc/` is a copy of Onshape's FeatureScript guide (`uispec.md` for feature dialogs, manipulator change and
+editing logic functions; `syntax.md`, `type-tags.md`, and the rest for the language). Check it, then std's source,
+before stating how FeatureScript or Onshape behaves, or adding a rule here or to `fs check` about it.
+
+For FeatureScript names, `fs doc NAME` shows a std or project symbol's signature and documentation, `fs refs NAME`
+where it's used, and `fs rename NAME NEW` renames it everywhere; `fs check --fix` fixes problems with one right answer.
+
+fs works with the documents named in `[tool.fs.documents]`, each a backend (FeatureScripts' and part sets' source, to
+try them in), a library (for loading into a test FRCDesignApp), or a frontend (user facing: what releases go to); see
+`docs/fs-cli.md#documents`. Commands name them with `--to DOC`; don't write to documents not listed there.
+
+FeatureScript-backed parts (FRCDesign's fasteners) are part sets, built by `fs build SET` and released by
+`fs release SET`, each into its own frontend document; see `docs/parts.md`.
+
+To try a change in Onshape, push just the FeatureScripts being tested (they bring what they import) to another backend
+with `fs push NAME --to enterprise` (FRCDesign's Enterprise document, with its own keys), rather than everything to the
+backend with plain `fs push`, unless the test needs every FeatureScript in one document; see
+`docs/fs-cli.md#pushing-to-another-backend`. It needs the user's yes like any push. A backend reached with the usual
+keys must be public or link-shared (link sharing is enough), as fs refuses others: it lists tabs anonymously, which only
+works for documents anyone with the link can open. To try a release in a test FRCDesignApp, `fs release NAME --to
+library` releases it to the library, from any branch.
+
+Releases to a frontend are soft or hard (see `docs/fs-cli.md#soft-and-hard-releases`): a soft release, the default,
+updates the frontend's workspace but doesn't version it; a hard release (`--hard`, `hard = true` in a release file)
+versions it too, which is what people's documents update to; `fs publish` versions the frontend for soft releases
+later. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
+
+Every git branch pushes to the backend's main workspace. Releases are asked for in `releases/` files, which the Onshape
+workflow runs on main once they're merged: each pushes what it releases over Onshape's, as it is on GitHub, then
+versions it (see `docs/fs-cli.md#branches`).
+
+A "top level option" means a horizontal enum at the top of the feature (see `docs/featurescript-style.md`'s
+"Horizontal enums go at the top").
+
+Feature icons are drawn in Python and generated by `fs gen`; see `docs/icons.md` and `.claude/skills/feature-icon/SKILL.md`.
+
+Features with a writeup (a `.md` beside the `.fs`, like `frame/robotFrame.md`) need it updated when they change; see
+`docs/feature-writeups.md`.
+
+## Backwards compatibility
+
+Before adding anything for compatibility, see what a released document can hold: `fs changes NAME` (or
+`git diff NAME/vX.Y.Z`, its release's tag) shows what's changed since its last release. Don't consider older versions of
+features or documents made with them: renaming or removing parameters, changing
+defaults, or changing what's built is fine, with no migration or fallback for old values. Don't add code to handle
+values saved by an older version.
+
+Never rename a released feature's constant (the name `defineFeature` is exported as, like `frcBeltCalculator`):
+documents store it as the feature's type, and lose the feature if it changes. Rename its Feature Type Name and its file
+instead (see `docs/featurescript-style.md`'s "Released feature constants").
+
+FRCDesign's library fasteners' configured Part Studios are an exception too: FRCDesign inserts them with configurations of their
+option ids, and recognizes the fasteners already in assemblies by them, so never rename or remove a released option
+id (see `featurescripts/fasteners/fastenerTables.py`); add new ones.
+
+The other exception is attributes, which other features and documents read back. When an attribute's format changes, either
+handle old attributes or report them as an error; either is fine.

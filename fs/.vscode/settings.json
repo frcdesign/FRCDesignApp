@@ -1,0 +1,65 @@
+{
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "bash",
+      "args": ["-i"]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "editor.formatOnSave": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "files.associations": {
+    "*.json": "jsonc",
+    "*.fs": "featurescript"
+  },
+  "files.eol": "\n",
+  "cSpell.allowCompoundWords": true,
+  "cSpell.ignorePaths": ["build", ".git", ".vscode", ".devcontainer", "std"],
+  "cSpell.words": [
+    "apikey",
+    "creds",
+    "digestmod",
+    "dotenv",
+    "featurescripts",
+    "FEATURESTUDIO",
+    "Kempen",
+    "levelname",
+    "Onshape",
+    "pygls",
+    "regen"
+  ],
+  "cSpell.flagWords": ["coincentric", "expresion"],
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  // The Python isn't formatted with a formatter (like Black), which would rewrite whole files
+  "[python]": {
+    "editor.formatOnSave": false
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Search only featurescripts/: everything else at the top of the repo is excluded
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/*.pyc": true,
+    "**/assets": true,
+    "**/dist": true,
+    "**/*.code-search": true,
+    "docs": true,
+    "fs_cli": true,
+    "onshape_api": true,
+    "onshape_icons": true,
+    "temp": true,
+    "tests": true,
+    "vscode-extension": true,
+    "*.md": true,
+    "*.json": true,
+    "*.toml": true,
+    "*.lock": true,
+    "LICENSE": true
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false
+}
