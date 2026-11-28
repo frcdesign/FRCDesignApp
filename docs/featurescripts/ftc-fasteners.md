@@ -123,6 +123,9 @@ McMaster-Carr's outside diameter and thickness are its table's and its inside on
 proportions of its model of the 2 mm one, so it hasn't been measured. Its 9 mm one, 98543A117, is left out: it's 1.1 mm
 thick, and goBILDA's groove is 1 mm wide (robotShaftTables.py).
 
+They're the `ftcRetainers` part set, released into ConfigLib's shafts document beside the REX shafts
+(`featurescripts/fasteners/ftcRetainerTables.py`).
+
 ## Vendors and finishes
 
 Prices only order a vendor's finishes and pick which of McMaster-Carr's supplies a length's part number comes from;

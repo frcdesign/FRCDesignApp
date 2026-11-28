@@ -1,6 +1,7 @@
 """FRCDesign's library fasteners, generated for FRCDesignApp: screws, washers, nuts, and retainers for FRC, and FTC's metric ones
-(`FTC`, whose Part Studios ftcFastenerTables.py configures as a part set of their own). Run `uv run fs gen` after
-editing.
+(`FTC`, whose Part Studios ftcFastenerTables.py configures as a part set of their own). Retainers go on shafts, so they're
+released with the shafts: retainerTables.py and ftcRetainerTables.py configure their studios (`RETAINER_KINDS`) as part
+sets of their own. Run `uv run fs gen` after editing.
 
 This is the source of three things, which must agree:
 
@@ -1504,7 +1505,10 @@ FTC = Catalog(
 )
 
 SCREW_TABLE, NUT_TABLE, WASHER_TABLE = FRC.screw_table, FRC.nut_table, FRC.washer_table
-STUDIOS = FRC.studios
+# Which studios each kind of part set releases: fasteners into the fasteners documents, retainers into the shafts'
+FASTENER_KINDS = ("screw", "nut", "washer")
+RETAINER_KINDS = ("retainer",)
+STUDIOS = {kind: FRC.studios[kind] for kind in FASTENER_KINDS}
 RECORDS = FRC.records
 SCREW_RECORDS, NUT_RECORDS, WASHER_RECORDS = RECORDS["screw"], RECORDS["nut"], RECORDS["washer"]
 # Every part either set makes, which the feature's tables hold
@@ -1769,6 +1773,26 @@ def _stock_json(stock: Stock) -> dict:
     return {key: value for key, value in (("partNumber", stock.part_number), ("url", stock.url)) if value}
 
 
+def _studios(catalog: Catalog, kinds: tuple[str, ...]) -> dict[str, ConfiguredStudio]:
+    return {kind: catalog.studios[kind] for kind in kinds}
+
+
+def _studio_manifests(catalog: Catalog, kinds: tuple[str, ...], locations: dict) -> dict:
+    return {
+        kind: {
+            **studio.manifest(),
+            "location": locations.get(kind),
+            "records": [record.manifest() for record in catalog.records[kind].values()],
+        }
+        for kind, studio in _studios(catalog, kinds).items()
+    }
+
+
+def retainer_manifest(catalog: Catalog, locations: dict, source: str) -> dict:
+    """A retainer part set's manifest, for FRCDesign: its studio and records."""
+    return {"source": f"featurescripts/fasteners/{source}", "studios": _studio_manifests(catalog, RETAINER_KINDS, locations)}
+
+
 def manifest(catalog: Catalog = FRC, locations: dict = LOCATIONS, source: str = "fastenerTables.py") -> dict:
     """A part set's manifest, for FRCDesign: its studios and records, and its catalog for Auto Assembly."""
     vendors = {key[0] for parts in (catalog.screws, catalog.nuts, catalog.washers) for key in parts}
@@ -1780,14 +1804,7 @@ def manifest(catalog: Catalog = FRC, locations: dict = LOCATIONS, source: str = 
     ]
     return {
         "source": f"featurescripts/fasteners/{source}",
-        "studios": {
-            kind: {
-                **studio.manifest(),
-                "location": locations.get(kind),
-                "records": [record.manifest() for record in catalog.records[kind].values()],
-            }
-            for kind, studio in catalog.studios.items()
-        },
+        "studios": _studio_manifests(catalog, FASTENER_KINDS, locations),
         "vendors": [
             {"id": id, "name": FastenerVendor.names[id]}  # type: ignore[index]
             for id in FastenerVendor.values
