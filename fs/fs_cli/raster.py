@@ -38,29 +38,30 @@ def _camera(direction):
 
 
 def render(mesh: PartMesh, view: str | tuple = "iso", size: int = 640, supersample: int = 3, edges: bool = True,
-           background=BACKGROUND) -> np.ndarray:
-    """The part drawn from `view` (a name in VIEWS, or a direction to look from), as an RGB array `size` square."""
+           background=BACKGROUND, height: int | None = None) -> np.ndarray:
+    """The part drawn from `view` (a name in VIEWS, or a direction to look from), as an RGB array `size` wide and
+    `height` (default `size`) high, the part fitted and centered."""
     direction = VIEWS[view] if isinstance(view, str) else view
     right, up, toward = _camera(direction)
-    n = size * supersample
-    # Fit the part's corners, with a margin
+    height = size if height is None else height
+    nx, ny = size * supersample, height * supersample
+    # Fit the part's corners in both directions, with a margin
     lo, hi = np.array(mesh.bounds[0]), np.array(mesh.bounds[1])
     corners = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
     center = (lo + hi) / 2
-    projected = (corners - center) @ np.stack([right, up]).T
-    extent = max(np.abs(projected).max(), 1e-9) * 1.18
-    scale = (n / 2) / extent
+    projected = np.abs((corners - center) @ np.stack([right, up]).T).max(axis=0) * 1.18
+    scale = min((nx / 2) / max(projected[0], 1e-9), (ny / 2) / max(projected[1], 1e-9))
 
     def to_screen(points: np.ndarray) -> np.ndarray:
         relative = points - center
-        sx = relative @ right * scale + n / 2
-        sy = n / 2 - relative @ up * scale
+        sx = relative @ right * scale + nx / 2
+        sy = ny / 2 - relative @ up * scale
         depth = relative @ toward  # Nearer is larger
         return np.stack([sx, sy, depth], axis=-1)
 
-    image = np.empty((n, n, 3), dtype=np.float32)
+    image = np.empty((ny, nx, 3), dtype=np.float32)
     image[:] = background
-    zbuffer = np.full((n, n), -np.inf, dtype=np.float32)
+    zbuffer = np.full((ny, nx), -np.inf, dtype=np.float32)
     light_a = _unit(0.4 * right + 0.8 * up + 0.9 * toward)
     light_b = _unit(-0.7 * right - 0.2 * up + 0.5 * toward)
     view_dir = toward
@@ -75,7 +76,7 @@ def render(mesh: PartMesh, view: str | tuple = "iso", size: int = 640, supersamp
         metallic = mesh.metallic
         _draw_triangles(image, zbuffer, screen, normals, indices, color, light_a, light_b, view_dir, metallic)
     if edges and mesh.edges:
-        width = max(1.0, supersample * size / 640 * 1.1)
+        width = max(1.0, supersample * min(size, height) / 640 * 1.1)
         bias = (np.abs(zbuffer[np.isfinite(zbuffer)]).max() if np.isfinite(zbuffer).any() else 1.0) * 0.004 + 2.0 / scale
         edge_color = np.array(EDGE_COLOR[:3], dtype=np.float32)
         for line in mesh.edges:
@@ -83,7 +84,7 @@ def render(mesh: PartMesh, view: str | tuple = "iso", size: int = 640, supersamp
             _draw_polyline(image, zbuffer, points, width, bias, edge_color)
     # Back to display light, then down to size
     image = np.clip(image, 0, 1)
-    small = image.reshape(size, supersample, size, supersample, 3).mean(axis=(1, 3))
+    small = image.reshape(height, supersample, size, supersample, 3).mean(axis=(1, 3))
     return small
 
 
@@ -106,13 +107,13 @@ def _shade(normals, color, light_a, light_b, view_dir, metallic):
 
 
 def _draw_triangles(image, zbuffer, screen, normals, indices, color, light_a, light_b, view_dir, metallic):
-    n = image.shape[0]
+    ny, nx = image.shape[:2]
     for a, b, c in indices:
         pa, pb, pc = screen[a], screen[b], screen[c]
         xmin = max(int(math.floor(min(pa[0], pb[0], pc[0]))), 0)
-        xmax = min(int(math.ceil(max(pa[0], pb[0], pc[0]))), n - 1)
+        xmax = min(int(math.ceil(max(pa[0], pb[0], pc[0]))), nx - 1)
         ymin = max(int(math.floor(min(pa[1], pb[1], pc[1]))), 0)
-        ymax = min(int(math.ceil(max(pa[1], pb[1], pc[1]))), n - 1)
+        ymax = min(int(math.ceil(max(pa[1], pb[1], pc[1]))), ny - 1)
         if xmin > xmax or ymin > ymax:
             continue
         area = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0])
@@ -142,7 +143,7 @@ def _draw_triangles(image, zbuffer, screen, normals, indices, color, light_a, li
 
 
 def _draw_polyline(image, zbuffer, points, width, bias, color):
-    n = image.shape[0]
+    ny, nx = image.shape[:2]
     radius = width / 2
     offsets = [(dx, dy) for dx in range(-int(math.ceil(radius)), int(math.ceil(radius)) + 1)
                for dy in range(-int(math.ceil(radius)), int(math.ceil(radius)) + 1) if dx * dx + dy * dy <= radius * radius + 0.25]
@@ -156,7 +157,7 @@ def _draw_polyline(image, zbuffer, points, width, bias, color):
         for dx, dy in offsets:
             cx = np.floor(xs + dx).astype(np.int64)
             cy = np.floor(ys + dy).astype(np.int64)
-            ok = (cx >= 0) & (cx < n) & (cy >= 0) & (cy < n)
+            ok = (cx >= 0) & (cx < nx) & (cy >= 0) & (cy < ny)
             cx, cy, cz = cx[ok], cy[ok], zs[ok]
             visible = cz + bias >= zbuffer[cy, cx]
             image[cy[visible], cx[visible]] = color

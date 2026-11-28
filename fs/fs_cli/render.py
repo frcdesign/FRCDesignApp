@@ -170,6 +170,14 @@ def geometry_evaluator(config: Config):
 
 DEFAULT_LIMIT = 60
 
+# The thumbnails a catalog holds of each configuration, as FRCDesignApp stores Onshape's (its `ThumbnailSize`): wide
+# by high, named `WxH` as there
+APP_THUMBNAILS = ((300, 300), (70, 40))
+
+
+def thumbnail_name(width: int, height: int) -> str:
+    return f"{width}x{height}"
+
 
 def selected(config: Config, target: str) -> list[StudioRef]:
     """`SET` (each of its studios) or `SET/STUDIO`."""
@@ -308,7 +316,8 @@ def render_command(config: Config, args) -> int:
             failed += 1
             continue
         entry, files = write_configuration(built, ref, combination, output, stem, views=views, size=args.size,
-                                           quality=args.quality, glb=not args.no_glb, step=args.step)
+                                           quality=args.quality, glb=not args.no_glb, step=args.step,
+                                           thumbnails=APP_THUMBNAILS if args.all else None)
         part = entry["metadata"]["parts"][0] if entry["metadata"]["parts"] else {}
         if args.all:
             catalog.append({"partSet": ref.part_set, "studio": ref.studio.name, "configuration": combination,
@@ -354,9 +363,10 @@ def every_combination(ref: StudioRef, choices: dict[str, str]) -> list[dict[str,
 
 def write_configuration(built, ref: StudioRef, combination: dict[str, str], output: pathlib.Path, stem: str, *,
                         views: list[str], size: int = 640, quality: float = 1.0, glb: bool = True,
-                        step: bool = False) -> tuple[dict, dict[str, str]]:
+                        step: bool = False, thumbnails=None) -> tuple[dict, dict[str, str]]:
     """Writes a built configuration's files (`stem` and `.png`, `.glb`, `.step`, and `.json`, its metadata) into
-    `output`, returning its page entry (see `page_entry`) and its files by kind."""
+    `output`, returning its page entry (see `page_entry`) and its files by kind. With `thumbnails` (width and height
+    of each), the PNGs are those, of the first view, each `stem.WxH.png` (its kind `WxH`), in place of one `.png`."""
     from fs_cli import raster
     from fs_cli.part_mesh import mesh_part, write_glb
 
@@ -365,7 +375,12 @@ def write_configuration(built, ref: StudioRef, combination: dict[str, str], outp
     info = entry["metadata"]
     files = {}
     (output / stem).parent.mkdir(parents=True, exist_ok=True)
-    if views:
+    if thumbnails:
+        for width, height in thumbnails:
+            name = thumbnail_name(width, height)
+            raster.write_png(raster.render(mesh, views[0], size=width, height=height), output / f"{stem}.{name}.png")
+            files[name] = f"{stem}.{name}.png"
+    elif views:
         images = [raster.render(mesh, view, size=size) for view in views]
         image = images[0] if len(images) == 1 else raster.sheet(images, columns=min(len(images), 2))
         raster.write_png(image, output / f"{stem}.png")

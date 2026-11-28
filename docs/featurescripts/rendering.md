@@ -12,7 +12,7 @@ uv run fs render bearings --views iso,under,front,top    # each bearing studio's
 uv run fs render fasteners --check-all                   # build every configuration, report the ones that fail
 uv run fs render fasteners/nut --artifact -o <dir>       # the viewer page as an Artifact's, to publish
 uv run fs render fasteners/nut --set size=QUARTER_20 --step   # a STEP file of each, too
-uv run fs render --all --step --size 256 -o <dir>        # every configuration of every part set, as a catalog
+uv run fs render --all --step -o <dir>                   # every configuration of every part set, as a catalog
 ```
 
 Its OpenCascade (OCP) and numpy are the `render` dependency group, one of the project's default groups, so `uv run`
@@ -68,8 +68,12 @@ keeps its evaluator until a FeatureScript changes on disk. The viewer lists the 
 ## A catalog for apps
 
 `fs render --all` renders every configuration of the part sets named (every part set, when none is), past `--limit`,
-as a catalog: each configuration's files in `<set>/<studio>/<choices>` (`.png`, `.glb`, `.json`, and with `--step`,
-`.step`), and an `index.json` of them, with no viewer page:
+as a catalog: each configuration's files in `<set>/<studio>/<choices>`, and an `index.json` of them, with no viewer
+page. Its files are:
+
+- `.300x300.png` and `.70x40.png`: its thumbnails, at the two sizes FRCDesignApp stores Onshape's (its
+  `ThumbnailSize`), of the first of `--views`, the part fitted and centered in each (`--size` is ignored);
+- `.glb` and `.json`, as above, and with `--step`, `.step`.
 
 ```json
 {
@@ -81,7 +85,8 @@ as a catalog: each configuration's files in `<set>/<studio>/<choices>` (`.png`, 
             "configuration": {"vendor": "MCMASTER", "size": "NO_4_40", "finish": "BLACK"},
             "name": "#4 Washer (5/16 in OD x 0.03 in)",
             "partNumber": "96765A110",
-            "files": {"png": "fasteners/washer/MCMASTER-NO_4_40-BLACK.png", "glb": "...", "step": "...", "json": "..."}
+            "files": {"300x300": "fasteners/washer/MCMASTER-NO_4_40-BLACK.300x300.png", "70x40": "...",
+                      "glb": "...", "step": "...", "json": "..."}
         }
     ]
 }
@@ -91,14 +96,9 @@ A configuration is keyed by its input and option ids, as the Part Studio's confi
 inserts it with (see `featurescripts/fasteners/fastenerTables.py`), so an app finds a configuration's thumbnail, model,
 or STEP file without asking Onshape. Its inputs are those shown with its choices (a hidden input is left out).
 
-The Parts catalog workflow (`.github/workflows/parts.yml`) builds it on main whenever the FeatureScript or the tooling
-changes (or by hand, from the Actions tab), at 256 px, with STEP files, and publishes it with GitHub Pages:
-`https://<owner>.github.io/<repo>/parts/index.json`, with the files beside it. It needs Pages turned on with GitHub
-Actions as its source (the repo's Settings, Pages). Every part set's 2,098 configurations take about seven minutes and
-170 MB (12 MB of thumbnails, 70 of glTF, 77 of STEP, and 10 of metadata); a configuration
-that fails to build fails the workflow, so the catalog is never missing one quietly. The images are the evaluator's
-builds, not Onshape's: the tests hold them to the tables and vendors' STEP files, and the catalog is rebuilt from main
-as the FeatureScript changes.
+Every part set's 2,098 configurations take about seven minutes and 170 MB (thumbnails, 70 MB of glTF, 77 of STEP,
+and 10 of metadata); a configuration that fails to build fails the command, so a catalog is never missing one quietly.
+The images are the evaluator's builds, not Onshape's: the tests hold them to the tables and vendors' STEP files.
 
 ## How it works
 

@@ -357,14 +357,15 @@ def make_parser() -> argparse.ArgumentParser:
     render_parser.add_argument(
         "--all", action="store_true",
         help="render every configuration (with --set, every one with those choices), past --limit, as a catalog: "
-        "each in SET/STUDIO/ and an index.json of them, with no viewer page (for thumbnails, see docs/rendering.md)",
+        "each in SET/STUDIO/ with FRCDesignApp's two thumbnails (300x300 and 70x40, of the first view), and an "
+        "index.json of them, with no viewer page (see docs/rendering.md)",
     )
     render_parser.add_argument("--step", action="store_true", help="also write a STEP file of each, in millimeters")
     render_parser.add_argument("-o", "--output", help="the folder to write to (default: .fs-render/<targets>)")
     render_parser.add_argument("--views", default="iso",
                                help="the views to draw, comma separated, from iso, under, front, back, left, right, top, "
                                "bottom (default: iso); several make one image of them all")
-    render_parser.add_argument("--size", type=int, default=640, help="each view's size in pixels (default: 640)")
+    render_parser.add_argument("--size", type=int, default=640, help="each view's size in pixels (default: 640; --all draws the app's sizes)")
     render_parser.add_argument("--quality", type=float, default=1.0, help="mesh finer (> 1) or coarser (< 1)")
     render_parser.add_argument("--limit", type=int, default=60, help="the most configurations to render at once (default: 60)")
     render_parser.add_argument("--no-glb", action="store_true", help="don't write glTF models")

@@ -130,14 +130,20 @@ def test_step_files_are_named_colored_and_in_millimeters(in_repo, tmp_path):
 
 
 def test_all_writes_a_catalog_of_every_configuration(in_repo, tmp_path):
-    assert main(["render", "fasteners/washer", "--set", "vendor=MCMASTER", "--all", "-o", str(tmp_path), "--size", "64", "--no-glb"]) == 0
+    assert main(["render", "fasteners/washer", "--set", "vendor=MCMASTER", "--all", "-o", str(tmp_path), "--no-glb"]) == 0
     index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
     assert index["inputs"]["fasteners/washer"][:2] == ["vendor", "size"]
     entries = index["configurations"]
     assert len(entries) > 1 and all(e["configuration"]["vendor"] == "MCMASTER" for e in entries)
     first = entries[0]
     assert first["partSet"] == "fasteners" and first["studio"] == "washer" and first["name"]
-    assert first["files"]["png"].startswith("fasteners/washer/") and (tmp_path / first["files"]["png"]).is_file()
+    for name, size in [("300x300", (300, 300)), ("70x40", (70, 40))]:
+        path = first["files"][name]
+        assert path.startswith("fasteners/washer/") and path.endswith(f".{name}.png")
+        # A PNG's IHDR: width then height
+        width, height = struct.unpack(">II", (tmp_path / path).read_bytes()[16:24])
+        assert (width, height) == size
+    assert "png" not in first["files"]
     assert not (tmp_path / "index.html").exists()
 
 
