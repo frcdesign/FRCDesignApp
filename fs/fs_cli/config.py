@@ -109,6 +109,8 @@ class Config:
         github: The repo's GitHub url, which released FeatureScripts link to as their source.
         main_branch: The git branch releases to frontends run on, and only once it's what origin has (see
             docs/featurescripts/fs-cli.md#branches); None to release from any branch, unchecked.
+        publish_branch: The git branch soft releases are published on (`fs publish`), where releases on `main_branch`
+            are only soft; None to publish on `main_branch`, beside hard releases.
         default_icon: The `.svg` FRCDesignApp shows for a released feature with no icon of its own.
     """
 
@@ -121,6 +123,7 @@ class Config:
     parts: tuple[PartSet, ...] = ()
     github: str | None = None
     main_branch: str | None = None
+    publish_branch: str | None = None
     default_icon: pathlib.Path | None = None
 
     @property
@@ -200,6 +203,7 @@ def parse_config(root: pathlib.Path, data: dict) -> Config:
         backend_document=_backend(data, documents),
         github=data["github"].rstrip("/") if "github" in data else None,
         main_branch=data.get("main_branch"),
+        publish_branch=data.get("publish_branch"),
         default_icon=(
             root / data.get("path", "featurescripts") / data["default_icon"] if "default_icon" in data else None
         ),

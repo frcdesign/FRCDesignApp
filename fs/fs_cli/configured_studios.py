@@ -243,9 +243,10 @@ class ConfiguredStudio:
         return {input.id: input.default_option for input in self.configured_inputs()}
 
     def manifest(self) -> dict:
-        """The studio as FRCDesign reads it: its feature and the id the feature gives its mate connector. FRCDesign reads
-        its configuration from the tab itself."""
+        """The studio as FRCDesign reads it: the name it shows, its feature, and the id the feature gives its mate
+        connector. FRCDesign reads its configuration from the tab itself."""
         return {
+            "name": self.tab_name,
             "feature": self.feature,
             **({"mateConnector": self.mate_connector} if self.mate_connector else {}),
             **({"topMateConnector": self.top_mate_connector} if self.top_mate_connector else {}),
@@ -625,11 +626,14 @@ class Built:
         element_id: Its tab, which keeps its id from build to build.
         created: Whether `build` made the tab.
         status: Its feature's state in the default configuration, as Onshape reports it: OK, INFO, WARNING or ERROR.
+        tab_name: The tab's name in Onshape, which a build leaves as it finds it: where it isn't the studio's, the
+            manifest's name is what FRCDesign shows.
     """
 
     element_id: str
     created: bool
     status: str
+    tab_name: str = ""
 
 
 def _check_configuration(studio: ConfiguredStudio, written: dict) -> None:
@@ -647,8 +651,16 @@ def _check_configuration(studio: ConfiguredStudio, written: dict) -> None:
         raise ConfigureError(f"Onshape stored {studio.tab_name}'s configuration inputs as {kept}, not as sent: {sent}.")
 
 
-def build(api, workspace, studio: ConfiguredStudio, feature_studio_id: str, feature_studio_microversion: str) -> Built:
-    """Makes a Part Studio exactly `studio`: finds its tab by name in a workspace, or creates it; deletes the feature a
+def build(
+    api,
+    workspace,
+    studio: ConfiguredStudio,
+    feature_studio_id: str,
+    feature_studio_microversion: str,
+    element_id: str | None = None,
+    by_name: bool = True,
+) -> Built:
+    """Makes a Part Studio exactly `studio`: finds its tab in a workspace, or creates it; deletes the feature a
     build inserted before, whose configured parameters name the configuration's inputs and options, and which Onshape
     refuses a configuration to leave naming ones it no longer has ("the feature list becoming invalid"); writes its
     configuration; then inserts its feature, from the Feature Studio in the same workspace as it is now, and configures
@@ -662,6 +674,9 @@ def build(api, workspace, studio: ConfiguredStudio, feature_studio_id: str, feat
         api: An onshape_api Api.
         workspace: The document's InstancePath, a workspace.
         feature_studio_microversion: The Feature Studio's microversion, which the feature is inserted at.
+        element_id: The tab it was built in before, found first, whatever it's named now.
+        by_name: Whether a tab named `studio.tab_name` is it, where `element_id` names none: how test builds find
+            theirs, which nothing records.
     """
     from onshape_api.endpoints import documents, elements, part_studios
     from onshape_api.exceptions import ApiError
@@ -676,19 +691,19 @@ def build(api, workspace, studio: ConfiguredStudio, feature_studio_id: str, feat
         except ApiError as error:
             raise ConfigureError(f"Onshape refused to {doing} in {studio.tab_name}: {error}") from error
 
-    tabs = [
-        element
-        for element in documents.get_document_elements(api, workspace, ElementType.PART_STUDIO)
-        if element["name"] == studio.tab_name
-    ]
-    if len(tabs) > 1:
-        raise ConfigureError(f"The document has {len(tabs)} Part Studios named {studio.tab_name}; keep one.")
-    created = not tabs
-    if created:
+    part_studio_tabs = documents.get_document_elements(api, workspace, ElementType.PART_STUDIO)
+    named = [element for element in part_studio_tabs if element["name"] == studio.tab_name]
+    if len(named) > 1:
+        raise ConfigureError(f"The document has {len(named)} Part Studios named {studio.tab_name}; keep one.")
+    found = next((element for element in part_studio_tabs if element["id"] == element_id), None)
+    if found is None and by_name and named:
+        found = named[0]
+    if found is None:
         with step("create the tab"):
             element_id = part_studios.create_part_studio(api, workspace, studio.tab_name)["id"]
     else:
-        element_id = tabs[0]["id"]
+        element_id = found["id"]
+    created = found is None
     part_studio = ElementPath.from_path(workspace, element_id)
 
     feature_list = part_studios.get_features(api, part_studio)
@@ -737,7 +752,7 @@ def build(api, workspace, studio: ConfiguredStudio, feature_studio_id: str, feat
             feature_list["sourceMicroversion"],
         )
     status = response.get("featureState", {}).get("featureStatus", "OK")
-    return Built(element_id, created, status)
+    return Built(element_id, created, status, studio.tab_name if found is None else found["name"])
 
 
 # Read again while a feature just inserted isn't listed yet (unverified Onshape behavior, inferred from a 404 naming the

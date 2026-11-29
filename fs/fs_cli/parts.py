@@ -5,11 +5,12 @@ the same, but it's built and released with its Part Studios:
 - `fs build SET` builds each Part Studio in the backend workspace (or with `--to`, another backend), named
   `<tab> (TEST)`, from the FeatureScript as pushed, to try a change. Nothing else is written.
 - `fs release SET` versions the backend document, points the set's frontend document (one of FRCDesignLib's or
-  ConfigLib's) at that version, builds each Part Studio there and writes the set's manifest beside them
+  ConfigLib's) at that version, builds each Part Studio there (in the tab it was built in before, found by its key,
+  whatever that's named now) and writes the set's manifest beside them
   (`<set>.parts.json`), records where they are beside their definition (`<definition>.studios.json`), and writes the
-  definition's exports again. That's a soft release; a hard one (`--hard`) also versions the frontend and tags the
-  release in git, as `fs publish` does for a soft one later. With `--to`, it does the same to a library document, a
-  test release, and versions it, but numbers, records, and tags nothing.
+  definition's exports again. That's a soft release; a hard one (`--hard`) also versions the frontend, as `fs publish`
+  does for a soft one later. With `--to`, it does the same to a library document, a test release, and versions it,
+  but numbers and records nothing.
 
 See docs/featurescripts/parts.md.
 """
@@ -21,7 +22,7 @@ import json
 import pathlib
 import re
 import runpy
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 from fs_cli.config import Document, PartSet, Role
 from fs_cli.configured_studios import (
@@ -30,6 +31,7 @@ from fs_cli.configured_studios import (
     ConfigureError,
     Diagnosis,
     configured_studios,
+    read_locations,
     write_locations,
 )
 from fs_cli.release import check_release_document, find_frontend_studio, test_version_name, version_backend
@@ -112,16 +114,30 @@ def build_studios(
     studios: list[ConfiguredStudio],
     feature: RemoteStudio,
     log: Callable[[str], None] = print,
+    known: Mapping[str, str] | None = None,
+    by_name: bool = True,
 ) -> dict[str, Built]:
-    """Builds each studio in a workspace from a Feature Studio there. A feature that fails to regenerate in its default
-    configuration stops the build."""
+    """Builds each studio in a workspace from a Feature Studio there: in the tab `known` names for its key, if any (see
+    `known_tabs`). A feature that fails to regenerate in its default configuration stops the build."""
     built: dict[str, Built] = {}
     for studio in studios:
         log(f"Building {studio.tab_name}...")
         try:
-            result = remote.build_studio(instance, studio, feature.element_id, feature.microversion_id)
+            result = remote.build_studio(
+                instance,
+                studio,
+                feature.element_id,
+                feature.microversion_id,
+                (known or {}).get(studio.name),
+                by_name,
+            )
         except ConfigureError as error:
             raise UsageError(str(error)) from error
+        if result.tab_name != studio.tab_name:
+            log(
+                f"{studio.tab_name} is built in the tab named {result.tab_name}: FRCDesignApp shows "
+                f"{studio.tab_name}, from the manifest. Rename the tab in Onshape to match."
+            )
         if result.status == "ERROR":
             raise UsageError(
                 f"{studio.tab_name}'s {studio.feature} fails to regenerate in its default configuration; "
@@ -207,7 +223,7 @@ class PartReleasePlan:
     Attributes:
         document: Where it's released to.
         target: That document's workspace.
-        released: Its version number; None for a library's, which isn't numbered, recorded, or tagged.
+        released: Its version number; None for a library's, which isn't numbered or recorded.
     """
 
     part_set: PartSet
@@ -254,6 +270,31 @@ def plan_part_release(
     return PartReleasePlan(part_set, studio, definitions, previous, released, document, target, released.name)
 
 
+def known_tabs(
+    remote: Remote, target: InstancePath, definition: pathlib.Path, studios: list[ConfiguredStudio]
+) -> dict[str, str]:
+    """The tab each of a definition's studios was released in, in the document `target` is in, by the studio's key:
+    where it's recorded beside the definition, else the manifest released there. The key ties a studio to its tab, so
+    a released studio's never changes."""
+    known = {
+        name: location["elementId"]
+        for name, location in read_locations(definition).items()
+        if location["documentId"] == target.document_id
+    }
+    if all(studio.name in known for studio in studios):
+        return known
+    for name in runpy.run_path(str(definition)).get("EXPORTS", {}):
+        if not name.endswith(MANIFEST_SUFFIX):
+            continue
+        released = remote.read_file(target, name.removesuffix(MANIFEST_SUFFIX) + RELEASED_MANIFEST_SUFFIX)
+        if released is None:
+            continue
+        for key, studio in json.loads(released).get("studios", {}).items():
+            if "elementId" in studio:
+                known.setdefault(key, studio["elementId"])
+    return known
+
+
 def released_manifests(definition: pathlib.Path, built: dict[str, Built]) -> dict[str, bytes]:
     """A definition's manifests as released beside its Part Studios: each studio with its tab in that document
     (`elementId`), in place of where it was last released (`location`). By the name of the tab each is uploaded to."""
@@ -289,7 +330,18 @@ def run_part_release(
     # Its microversion as pushed, which the Part Studios insert its features at
     pushed = next(each for each in remote.list_studios(plan.target) if each.element_id == target_studio.element_id)
     built = {
-        definition: build_studios(remote, plan.target, studios, pushed, log) for definition, studios in plan.definitions
+        definition: build_studios(
+            remote,
+            plan.target,
+            studios,
+            pushed,
+            log,
+            known_tabs(remote, plan.target, definition, studios),
+            # TEMP: also take a tab by its name, for documents whose tabs neither a record nor a manifest names. Every
+            # release since manifests named their tabs (2026-11-08) has both, so remove this once none predates them.
+            by_name=True,
+        )
+        for definition, studios in plan.definitions
     }
     for definition, studios in built.items():
         for tab, manifest in released_manifests(definition, studios).items():

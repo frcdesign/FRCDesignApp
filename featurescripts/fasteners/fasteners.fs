@@ -6,7 +6,7 @@ import(path : "onshape/std/externalThread.fs", version : "2960.0");
 import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
 import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
 // Also exports the enums used as parameter types
-export import(path : "86033ffc9510cee8dd457b7f", version : "dc93869b7b02c4912063ab01");
+export import(path : "86033ffc9510cee8dd457b7f", version : "17e28341ddf675d8d6d9435f");
 
 /**
  * FRCDesign's library fasteners: its screws, washers, nuts, and retainers, generated for FRCDesignApp, FRC's imperial and FTC's
@@ -359,7 +359,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
 /**
  * A retainer, an e-clip or a retaining ring, from its bottom face at the origin up, opening along X.
  */
-annotation { "Feature Type Name" : "Retainer",
+annotation { "Feature Type Name" : "Retention ring",
         "Feature Type Description" : "An e-clip or retaining ring from FRCDesign's library, from the origin up." ~ CREDIT }
 export const fastenerRetainer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -377,7 +377,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         const choices = resolveChoices(RETAINERS, definition, ["vendor", "retainerType", "size"]);
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this retainer for this shaft, change the shaft size.", ["size"]);
+            throw regenError("Selected vendor does not make this retention ring for this shaft, change the shaft size.", ["size"]);
         }
         const retainer = choices.made;
         const isRing = choices.definition.retainerType == RetainerType.RETAINING_RING;

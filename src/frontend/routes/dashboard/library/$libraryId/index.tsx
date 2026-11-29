@@ -29,7 +29,8 @@ import { Section, SectionCard } from "../../../../components/section";
 import { LibraryReports } from "../../../../features/dashboard/report-summary";
 import {
     FastenMethodBreakdown,
-    InsertMethodBreakdown
+    InsertMethodBreakdown,
+    UseTargetBreakdown
 } from "../../../../features/dashboard/use-mix";
 import { m } from "../../../../paraglide/messages";
 
@@ -94,7 +95,8 @@ function LibraryBody({
             <UsesOverTimeCard series={metricSeries} libraryId={libraryId} />
 
             <Section title={m.dashboardLibraryHowUsed()}>
-                <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                <SimpleGrid cols={{ base: 1, sm: 3 }}>
+                    <UseTargetBreakdown totals={totals} />
                     <InsertMethodBreakdown totals={totals} />
                     <FastenMethodBreakdown totals={totals} />
                 </SimpleGrid>

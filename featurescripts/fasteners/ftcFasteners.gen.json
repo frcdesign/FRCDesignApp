@@ -2,6 +2,7 @@
   "source": "featurescripts/fasteners/ftcFastenerTables.py",
   "studios": {
     "screw": {
+      "name": "Screw",
       "feature": "fastenerScrew",
       "mateConnector": "mateConnector",
       "location": {
@@ -6651,6 +6652,7 @@
       ]
     },
     "nut": {
+      "name": "Nut",
       "feature": "fastenerNut",
       "mateConnector": "mateConnector",
       "location": {
@@ -6955,6 +6957,7 @@
       ]
     },
     "washer": {
+      "name": "Washer",
       "feature": "fastenerWasher",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",

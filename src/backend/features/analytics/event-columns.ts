@@ -14,6 +14,10 @@ import {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
+import type {
+    AssemblyCheckSummary,
+    AssemblyRunSummary
+} from "../auto-assembly/run-summary";
 import { EventType, UseSource } from "./usage";
 
 /**
@@ -73,7 +77,15 @@ export const eventColumns = sqliteTable("events", {
     reportSource: text("report_source").$type<FeedbackSource>(),
     reportTeamNumber: integer("report_team_number"),
     // The FeatureScript an add or a report names: its constant, which never changes once released.
-    featureType: text("feature_type")
+    featureType: text("feature_type"),
+    // An Auto Assembly run: how it was set up, what each hole got, and what went in; from schema version 5.
+    assemblyRun: text("assembly_run", {
+        mode: "json"
+    }).$type<AssemblyRunSummary | null>(),
+    // An Auto Assembly check that answered problems: each, on its pick; from schema version 5.
+    assemblyCheck: text("assembly_check", {
+        mode: "json"
+    }).$type<AssemblyCheckSummary | null>()
 });
 
 /** One row of the log: everything the rollups are derived from. */

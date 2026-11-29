@@ -183,7 +183,7 @@ interface FeatureScriptOut {
     thumbnailUrls?: ThumbnailUrls;
     /** e.g. "1.3.0", from the manifest; shown to the owner alone. */
     releaseVersion?: string;
-    /** The released file on GitHub, at its release's tag. */
+    /** The file on GitHub's main branch, the latest code people have. */
     sourceUrl?: string;
     /** Shown to the owner alone. */
     problems: FeatureScriptProblem[];
@@ -318,7 +318,7 @@ them, and they hold no foreign key into the rest; added to
 | `name`                    | From the manifest: the Feature Type Name, e.g. `Robot frame`, never the tab name           |
 | `description`             | From the manifest, its credit already cut by `fs release`                                  |
 | `release_version`         | From the manifest, e.g. `1.3.0`; shown to the owner alone                                  |
-| `source_url`              | From the manifest: the released file on GitHub at its release's tag                        |
+| `source_url`              | From the manifest: the file on GitHub's main branch                                        |
 | `example_element_id`      | The feature's example Part Studio in the workspace (`findExample`); null without one       |
 | `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                  |
 | `icon_element_id`         | The icon tab the manifest names; null when it names none                                   |
@@ -374,10 +374,10 @@ reads one file for every feature:
    example in the frontend workspace as the app does
    ([Finding the example](#finding-the-example)), and creates an empty Part
    Studio named `<Feature Type Name>` if there is none, saying so: "Created
-   Robot frame; model an example in it before publishing."
-3. `--publish` refuses while that example was created by this same release,
-   so an empty example is never published. `fs sync-versions` publishes it
-   once it's modeled.
+   Robot frame; model an example in it before its release is hard (`fs publish`)."
+3. A release on cert is soft. Once it reaches main, `fs publish` versions the
+   frontend, holding back a feature whose example has no features, so an
+   empty example is never in a frontend version.
 4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
    output, e.g. `robotFrameIcon.svg`), to an image tab named
    `<Feature Type Name> icon.svg`, creating it on the first release and
@@ -444,20 +444,16 @@ tab-bar order in any folder (`findManifestTab`).
 }
 ```
 
-| Field             | What it is                                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `schemaVersion`   | Bumped by `fs release` when a field's meaning changes; the app refuses one it doesn't know rather than guess             |
-| `studioElementId` | The frontend Feature Studio's tab; what an entry is keyed by                                                             |
-| `featureType`     | The constant `defineFeature` is exported as, read from the source                                                        |
-| `name`            | The Feature Type Name                                                                                                    |
-| `description`     | `"Feature Type Description"` with `CREDIT` cut off and each `<br>` a line break                                          |
-| `version`         | The release's version, without the `v`                                                                                   |
-| `iconElementId`   | The icon tab; null for a feature with no `"Icon"`                                                                        |
-| `sourceUrl`       | The file at its release's tag (`release_tag`, e.g. `robotFrame/v1.3.0`), whose path is the studio's in `fs-studios.json` |
-
-The tag is made when the release is final, after the manifest is written; the
-url names it ahead, as `release_tag` names it the same way, so it works from
-the moment the release is.
+| Field             | What it is                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `schemaVersion`   | Bumped by `fs release` when a field's meaning changes; the app refuses one it doesn't know rather than guess |
+| `studioElementId` | The frontend Feature Studio's tab; what an entry is keyed by                                                 |
+| `featureType`     | The constant `defineFeature` is exported as, read from the source                                            |
+| `name`            | The Feature Type Name                                                                                        |
+| `description`     | `"Feature Type Description"` with `CREDIT` cut off and each `<br>` a line break                              |
+| `version`         | The release's version, without the `v`                                                                       |
+| `iconElementId`   | The icon tab; null for a feature with no `"Icon"`                                                            |
+| `sourceUrl`       | The file on GitHub's main branch (`source_url`), at the studio's path in `fs-studios.json`                   |
 
 ### Loading — `LoadFeatureScriptsWorkflow`
 
@@ -650,7 +646,9 @@ library's uses, users or part counts. It is its own event,
   (`GET /api/analytics/overview/featurescripts`, drawn by
   `src/frontend/features/dashboard/featurescript-usage.tsx`): adds and distinct
   users over the range, and a row per feature in the document with its adds,
-  users and share of adds, unused ones at zero. A feature added in the range
+  users and share of adds, unused ones at zero. The table scrolls past about
+  ten rows and sorts by name, adds or users, most added first until a heading
+  is clicked. A feature added in the range
   but since removed is listed by its constant. Still to come: a comparison
   against the previous season, adds per day, and a **FeatureScripts** page that
   adds each feature's reports.

@@ -192,6 +192,18 @@ export function onPick(listId: string, handler: PickHandler): () => void {
     };
 }
 
+/** Told what someone picked in the window while no list takes picks; not state, since nothing renders from it. */
+const unfocusedHandlers = new Set<(added: OnshapeSelection[]) => void>();
+
+export function onUnfocusedPick(
+    handler: (added: OnshapeSelection[]) => void
+): () => void {
+    unfocusedHandlers.add(handler);
+    return () => {
+        unfocusedHandlers.delete(handler);
+    };
+}
+
 /** Each mounted query list's picks, which the window shows again once a row of any list stops lighting up. */
 const picksByList = new Map<string, OnshapeSelection[]>();
 
@@ -256,10 +268,18 @@ export const useOnshapeSelection = create<SelectionState>()((set, get) => ({
             }
             return;
         }
+        const added = without(selection, previous);
         if (!focused) {
+            // What the app highlighted isn't a pick
+            const own = new Set(isHighlighted ? highlightedKeys : []);
+            const picked = added.filter(
+                (entity) => !own.has(selectionKey(entity))
+            );
+            if (picked.length > 0) {
+                unfocusedHandlers.forEach((handler) => handler(picked));
+            }
             return;
         }
-        const added = without(selection, previous);
         const removed = without(previous, selection);
         if (!isHighlighted) {
             handlers.get(focused)?.({

@@ -279,10 +279,14 @@ Every git branch works in the backend's main workspace: `fs push` from any of th
 whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
 fine, as releases don't take what's there: each pushes what it releases first.
 
-- Releasing to a frontend document (`release`, `publish`, `deprecate`, and `releases --run`) runs only on the main
-  branch (`main_branch` in `[tool.fs]`, here `cert`, the branch pull requests merge into). `release` and `releases --run` also run only once it's
-  what GitHub has: they fetch origin, and refuse unless HEAD is origin's main branch and what's released has no changes but
-  what's committed. A release to a library (`release NAME --to DOC`), to try it out, runs from any branch.
+- Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
+  (`main_branch` in `[tool.fs]`, here `cert`, the branch pull requests merge into). `release` and `releases --run` also
+  run only once it's what GitHub has: they fetch origin, and refuse unless HEAD is origin's main branch and what's
+  released has no changes but what's committed. A release to a library (`release NAME --to DOC`), to try it out, runs
+  from any branch.
+- Releases on the main branch are soft, and `fs publish` runs only on the publish branch (`publish_branch`, here
+  `main`): a release becomes hard once it reaches `main`. So `--hard` and a release file's `hard` are refused. Without
+  a `publish_branch`, `fs publish`, `--hard` and `hard` all run on the main branch.
 - Every release pushes what it releases over Onshape's first: the FeatureScript (a part set's), and every studio and
   image it imports, directly or not, in import order (so each import names the version just pushed), overwriting
   changes made in Onshape (as `--force`), and deleting nothing. Studios it doesn't import are left as they are, and are
@@ -300,14 +304,13 @@ the branch is merged into the main branch:
 name = "robotFrame"         # a FeatureScript or a part set, as `fs release NAME` takes it
 bump = "minor"              # major, minor, or patch
 description = "Adds hubs"   # internal, as --description
-hard = false                # a hard release: version the frontend too, and tag it (not a FeatureScript's first)
 ```
 
-A release from a file is soft by default (see [Soft and hard releases](#soft-and-hard-releases)): it makes the backend
-version and updates the frontend, but doesn't version the frontend, which `fs publish` does once it's checked there
-(and a FeatureScript's examples are updated for it). `hard = true` makes it a hard release, for one which needs nothing
-checked in the frontend. A FeatureScript's first release is always soft, from a file or with `fs release --hard`: a
-new feature needs its examples made first. `fs releases` (a pull request's check) reports a file asking for that.
+A release from a file is soft (see [Soft and hard releases](#soft-and-hard-releases)): it makes the backend version
+and updates the frontend, but doesn't version the frontend. Check it there, and model a new feature's example; then
+the push that brings it to `main` publishes it. Without a `publish_branch`, `hard = true` makes it a hard release, but
+never a FeatureScript's first, whose examples need making. `fs releases` (a pull request's check) reports a file
+asking for what it can't do.
 
 They run in name order. Each runs as `fs release NAME` would, to its frontend document, then its file is deleted and
 what the release recorded (`fs-studios.json`, a part set's locations and exports) is committed. Every version a release
@@ -319,18 +322,27 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 ### The Onshape workflow
 
 `.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
-`.github/workflows/onshape.yml` runs on each push to cert that changes the FeatureScripts or their tooling, one run at a time: the same checks, then `fs releases --run`,
-and a push of what it committed to cert. It doesn't push anything else to Onshape. A run whose commit isn't origin's cert
-any more (another push came after it) fails its releases, and the next run makes them. It needs:
+`.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
-- The secrets `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
+- On `cert`: the same checks, then `fs releases --run`, and a push of what it committed to `cert`. It doesn't push
+  anything else to Onshape. A run whose commit isn't origin's `cert` any more (another push came after it) fails its
+  releases, and the next run makes them.
+- On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
+  still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
+  `main`).
+
+Its secrets are in the `onshape` environment (Settings, Environments), whose deployment branches are `cert` and `main`
+alone, so no other branch's workflow can read them. It needs:
+
+- `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
   and the frontend documents, whose allocation a run spends only on releases (a release's calls, plus one a studio it
   pushes). A frontend document with `keys` needs those too, set in the workflow's environment.
-- Its commits pushed to cert past cert's ruleset, which requires a pull request: the workflow's own token can't
+- Its commits pushed to `cert` past `cert`'s ruleset, which requires a pull request: the workflow's own token can't
   bypass a repository ruleset (GitHub Actions isn't offered in its bypass list), so it pushes with a deploy key. Make
   a key pair (`ssh-keygen -t ed25519 -f onshape-deploy -N "" -C "Onshape workflow"`), add `onshape-deploy.pub` under
-  the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the secret
-  `DEPLOY_KEY`, add Deploy keys to the ruleset's bypass list (Always allow), and delete both files. Without it, a run's
+  the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the environment's secret
+  `DEPLOY_KEY`, add Deploy keys to `cert`'s ruleset's bypass list (Always allow), and delete both files. Leave them off
+  `main`'s, whose ruleset restricts updates: nothing the workflows run pushes to `main`. Without it, a run's
   releases are made, and only its push fails (GH013), leaving their files on cert; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
@@ -547,14 +559,13 @@ takes an `order` to keep the order a profile was released with.
 ## Releasing
 
 `fs release NAME` releases a FeatureScript, or a part set with its Part Studios (see [docs/featurescripts/parts.md](parts.md)), to its
-frontend document, as a soft release unless it's `--hard` (see [Soft and hard releases](#soft-and-hard-releases)); with
+frontend document, as a soft release (see [Soft and hard releases](#soft-and-hard-releases)); with
 `--to DOC`, a test release, to a library instead. NAME is a part set's name in `[tool.fs.parts]`, or
 else a FeatureScript, by name or file (a part set's own FeatureScript is released with its part set, so naming it is
 refused).
 
 ```
 uv run fs release robotFrame --minor -d "Added a thing"   # 1.2.3 -> 1.3.0
-uv run fs release robotFrame --patch --hard               # a hard release: also version the frontend (not a first release)
 uv run fs release robotFrame --minor --dry-run            # show the plan without changing anything
 uv run fs release robotFrame --to library                 # release it to the library, for a test FRCDesignApp
 uv run fs release fasteners --minor                       # a part set, to its own frontend document
@@ -572,30 +583,29 @@ skips the prompt).
 
 A release to a frontend is soft or hard, the same for FeatureScripts and part sets:
 
-- A **soft release**, the default, stops short of versioning the frontend: it updates the frontend's workspace (its
-  studio, a part set's Part Studios and manifest, FRCDesignApp's entry), but people's documents update only to the
-  frontend's versions, so they don't get it yet. Check it in the frontend (and make a new feature's example), then
-  `fs publish` versions the frontend for it, leaving it as a hard release would.
-- A **hard release** (`--hard`) also creates the version in the frontend document (named as the backend's, `Robot
-  frame - v1.3.0`), which is what people's documents update to. A FeatureScript's first release can't be hard, and
-  nor can one whose feature has no example: a new feature needs its example made first.
+- A **soft release**, every release on `cert`, stops short of versioning the frontend: it updates the frontend's
+  workspace (its studio, a part set's Part Studios and manifest, FRCDesignApp's entry), but people's documents update
+  only to the frontend's versions, so they don't get it yet. Check it in the frontend (and model a new feature's
+  example).
+- A **hard release** also creates the version in the frontend document (named as the backend's, `Robot frame -
+  v1.3.0`), which is what people's documents update to. `fs publish` makes soft releases hard, on `main`, when the
+  workflow runs there. Without a `publish_branch`, `--hard` makes one hard at once, but never a FeatureScript's first
+  release, nor one whose feature has no example.
 
-A release is tagged in git once it's hard, by `--hard` or `fs publish`: a FeatureScript's by its file's name
-(`robotFrame/v1.3.0`), a part set's by the set's (`fasteners/v1.2.0`, since sets share a FeatureScript), on the newest
-commit whose file is as released (`fs push` commits what it pushes, so that's usually the last one), and the tag is
-pushed to origin (`--no-push-tags` keeps it local). So `git diff robotFrame/v1.3.0 -- featurescripts/Robot/` shows
-what's changed since, and `fs changes robotFrame` uses the tag (and `fs-studios.json` at it, for files which have moved)
-without any API calls, falling back to the backend version for releases without one. A release with no commit whose
-file is as released (older ones, mostly) goes untagged; tags only make finding releases in git easier.
+Releases aren't tagged in git: every release on `main` is hard, so `main` is what people's documents have.
+`git diff origin/main -- featurescripts/Robot/` shows what's changed since, and `fs changes robotFrame` does the same for
+a FeatureScript and every studio it imports, following files moved since through `fs-studios.json` on `main`, without
+API calls. Without a `publish_branch`, it diffs against the backend version of the last release instead.
 
 `fs publish` creates the release versions the backend has that their frontends don't: each FeatureScript's and part
 set's newest (a version made now holds the frontend as it is, so older ones are left out), and a FeatureScript's
-deprecation (see [Deprecating](#deprecating)).
+deprecation (see [Deprecating](#deprecating)). It holds back a FeatureScript whose example in the frontend has no
+features (one anonymous call each), publishes the rest, and fails, so an empty example is never in a frontend version.
 
 ```
-uv run fs publish                # version the frontends for every soft release, and tag them
+uv run fs publish                # on main: version the frontends for every soft release
 uv run fs publish robotFrame     # just one feature's (or a part set's: fs publish fasteners)
-uv run fs changes robotFrame     # what's changed since robotFrame's last release
+uv run fs changes robotFrame     # what's changed since main
 ```
 
 ### Test releases
@@ -604,8 +614,8 @@ A test release, to a library (`--to DOC`, a library document), does the same the
 numbered: the versions it makes, in the backend and the library, are named for the branch and commit (`Robot frame
 test - my-branch 1a2b3c4`), which aren't taken for releases, so the next release's number is untouched. The library is
 always versioned, so FRCDesignApp can load it (`--hard` changes nothing), and the entry it writes for the app (below)
-has the last release's version with the commit as its build (`1.3.0+test.1a2b3c4`). Nothing is marked released or
-tagged, and it takes no `--major`, `--minor`, or `--patch`.
+has the last release's version with the commit as its build (`1.3.0+test.1a2b3c4`). Nothing is marked released,
+and it takes no `--major`, `--minor`, or `--patch`.
 
 The frontend studio's header links its source: the backend document, and with `github` set in `[tool.fs]`, the
 repo on GitHub (the repo, not the file, so the link doesn't break when files move). It's written when the studio's
@@ -622,8 +632,8 @@ app's next load. A release keeps that side of the frontend document (`fs/fs_cli/
 - **The example**: a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
   sharing an example sit before it in one folder. Deprecated tabs and folders are skipped, and the app finds examples
-  the same way. A feature with none gets an empty one, named for it, at the top level; a hard release is refused until
-  it has one, so an empty example is never in a frontend version: release soft, model the example, then `fs publish`.
+  the same way. A feature with none gets an empty one, named for it, at the top level, and `fs publish` holds it back until
+  the example has features, so an empty example is never in a frontend version.
 - **The icon**: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as `core/robotFeature.fs`
   exports `RobotIcon`, the robot icon of features without their own), written to `<Feature Type Name> icon.svg`.
   A feature with none gets `[tool.fs] default_icon` (here `core/robotIcon.svg`, the robot icon); only with
@@ -632,8 +642,8 @@ app's next load. A release keeps that side of the frontend document (`fs/fs_cli/
   name, the description (the `"Feature Type Description"` literal, so `~ CREDIT` is cut, with each `<br>` a line break),
   the version, the icon tab, whether it declares parts for Auto Assembly and allows simplification (`autoAssembly`
   and `simplification`, from its `"Auto Assembly"` and `"Simplification"` annotation keys; see
-  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `cert` (the latest code, so
-  it doesn't depend on tags, which older releases lack). A studio exporting no `defineFeature` gets none.
+  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `main` (the latest code
+  people have). A studio exporting no `defineFeature` gets none.
 
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
 by hand. `fs deprecate` takes a feature back out: its entry goes, and its icon and its example (unless another
@@ -654,8 +664,8 @@ uv run fs mark-released                  # list released FeatureScripts
 uv run fs mark-released robotFrame       # mark one released (--remove unmarks it)
 ```
 
-`uv run fs changes robotShaft` diffs a released FeatureScript, and every Feature Studio it imports, against the version
-of its last release (`--stat` lists only the files which changed). See [docs/featurescripts/feature-writeups.md](feature-writeups.md)
+`uv run fs changes robotShaft` diffs a released FeatureScript, and every Feature Studio it imports, against `main`
+(`--stat` lists only the files which changed; see [Soft and hard releases](#soft-and-hard-releases)). See [docs/featurescripts/feature-writeups.md](feature-writeups.md)
 for how it's used.
 
 ### Deprecating
@@ -664,16 +674,16 @@ Deleting a released FeatureScript would break documents using it as soon as they
 the frontend document, so retire it instead:
 
 ```
-uv run fs deprecate robotTube -d "Use Robot frame" --hard
+uv run fs deprecate robotTube -d "Use Robot frame"
 ```
 
 This renames its feature "DEPRECATED Robot tube" and pushes it, creates a version named `DEPRECATED Robot tube` in
-the backend document, points the frontend studio at it and renames that tab `DEPRECATED robotTube.fs`, and (with
-`--hard`, as a hard release does) creates the version in the frontend document. The frontend studio keeps its element id, so documents
+the backend document, points the frontend studio at it and renames that tab `DEPRECATED robotTube.fs`. Publishing,
+on `main`, creates the version in the frontend document. The frontend studio keeps its element id, so documents
 using the feature keep working and keep updating. Then, since the frontend studio imports a version, the backend tab
 and the file are deleted (`--keep-backend` keeps them, renaming the tab too, e.g. if other studios still import
 it). The API can't rename folders, so rename any folders holding its tabs by hand. `--dry-run` shows the steps
-first. Without `--hard`, `fs publish` creates its frontend version later.
+first.
 
 ## Onshape's FeatureScript guide
 

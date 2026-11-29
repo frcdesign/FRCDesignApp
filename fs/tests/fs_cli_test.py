@@ -62,6 +62,8 @@ class FakeOnshape:
         self.files: dict[tuple[str, str], dict[str, tuple[str, bytes]]] = {}
         # Documents which anyone with the link can't open (see `shared_document`)
         self.private: set[str] = set()
+        # Part Studios with features in them, like a modeled example
+        self.modeled: set[str] = set()
 
     def _id(self, prefix: str) -> str:
         # Like Onshape's: 24 hex digits
@@ -232,13 +234,19 @@ class FakeOnshape:
         image.update(data=data, mv=self._id("m"))
         return RemoteImage(element_id, name, image["mv"])
 
-    def build_studio(self, instance, studio, feature_studio_id, microversion_id):
+    def build_studio(self, instance, studio, feature_studio_id, microversion_id, element_id=None, by_name=True):
+        """As `configured_studios.build` finds or creates its tab, leaving its name."""
         self.calls["build_studio"] += 1
         tabs = self.part_studios.setdefault((instance.document_id, instance.instance_id), {})
-        created = studio.tab_name not in tabs
-        element_id = tabs.setdefault(studio.tab_name, self._id("p"))
+        found = next((name for name, id in tabs.items() if id == element_id), None)
+        if found is None and by_name and studio.tab_name in tabs:
+            found = studio.tab_name
+        created = found is None
+        if created:
+            found = studio.tab_name
+            tabs[found] = self._id("p")
         self.builds.append((instance.document_id, studio.name, feature_studio_id, microversion_id))
-        return Built(element_id, created, self.build_status)
+        return Built(tabs[found], created, self.build_status, found)
 
     def diagnose_studio(self, instance, studio, built_tab):
         self.calls["diagnose_studio"] += 1
@@ -271,6 +279,14 @@ class FakeOnshape:
             *(FrontendTab(id, image["name"], "BLOB") for id, image in self.images(*key).items()),
             *(FrontendTab(id, name, "BLOB") for id, (name, _) in self.files.get(key, {}).items()),
         ]
+
+    def model(self, document="front", instance="fw") -> None:
+        """Models every Part Studio in the document, like an example made by hand."""
+        self.modeled.update(self.part_studios.get((document, instance), {}).values())
+
+    def has_features(self, instance, element_id):
+        self.calls["has_features"] += 1
+        return element_id in self.modeled
 
     def create_part_studio(self, instance, name):
         self.calls["create_part_studio"] += 1
@@ -1484,16 +1500,33 @@ def test_a_part_set_is_released_into_its_frontend_document(repo, onshape, capsys
     assert PART_FRONTEND not in onshape.versions_by_document
 
 
-def test_a_hard_part_set_release_versions_its_frontend_and_tags_it(repo, onshape, capsys):
+def test_a_part_set_release_flags_a_tab_named_otherwise(repo, onshape, capsys):
+    part_set(repo, onshape)
+    assert run(onshape, "release", "parts", "--minor", "-y") == 0
+    screw = onshape.part_studios[(PART_FRONTEND, "lw")]["Screw"]
+    write(repo, "Parts/partTables.py", PART_TABLES.replace('enum_name="Size")]', 'enum_name="Size")], tab="Bolt"'))
+
+    # Found where it's recorded, and left named as it is
+    assert run(onshape, "release", "parts", "--patch", "-y") == 0
+    assert onshape.part_studios[(PART_FRONTEND, "lw")] == {"Screw": screw}
+    assert "Bolt is built in the tab named Screw: FRCDesignApp shows Bolt" in capsys.readouterr().out
+
+    # Found through the manifest released there, where nothing is recorded
+    local(repo, "Parts/partTables.studios.json").unlink()
+    assert run(onshape, "release", "parts", "--patch", "-y") == 0
+    assert onshape.part_studios[(PART_FRONTEND, "lw")] == {"Screw": screw}
+    assert json.loads(local(repo, "Parts/partTables.studios.json").read_text())["elements"] == {"screw": screw}
+
+
+def test_a_hard_part_set_release_versions_its_frontend(repo, onshape, capsys):
     git_repo(repo)
     part_set(repo, onshape)
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "Parts")
 
-    assert run(onshape, "release", "parts", "--minor", "--hard", "-y", "--no-push-tags") == 0
+    assert run(onshape, "release", "parts", "--minor", "--hard", "-y") == 0
     assert [v.name for v in onshape.versions_by_document[PART_FRONTEND]] == ["Parts - v0.1.0"]
     assert "Hard release of the parts part set" in capsys.readouterr().out
-    assert tags(repo) == ["parts/v0.1.0"]
 
 
 def test_a_soft_part_set_release_is_published_later(repo, onshape, capsys):
@@ -1502,18 +1535,16 @@ def test_a_soft_part_set_release_is_published_later(repo, onshape, capsys):
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "Parts")
 
-    assert run(onshape, "release", "parts", "--minor", "-y", "--no-push-tags") == 0
+    assert run(onshape, "release", "parts", "--minor", "-y") == 0
     assert "It's a soft release" in capsys.readouterr().out
-    assert run(onshape, "release", "others", "--minor", "-y", "--no-push-tags") == 0
-    assert tags(repo) == [] and PART_FRONTEND not in onshape.versions_by_document
+    assert run(onshape, "release", "others", "--minor", "-y") == 0
+    assert PART_FRONTEND not in onshape.versions_by_document
     # Each in its own frontend, and just the ones named
-    assert run(onshape, "publish", "parts", "-y", "--no-push-tags") == 0
+    assert run(onshape, "publish", "parts", "-y") == 0
     assert [v.name for v in onshape.versions_by_document[PART_FRONTEND]] == ["Parts - v0.1.0"]
     assert OTHER_FRONTEND not in onshape.versions_by_document
-    assert tags(repo) == ["parts/v0.1.0"]
-    assert run(onshape, "publish", "-y", "--no-push-tags") == 0
+    assert run(onshape, "publish", "-y") == 0
     assert [v.name for v in onshape.versions_by_document[OTHER_FRONTEND]] == ["Others - v0.1.0"]
-    assert tags(repo) == ["others/v0.1.0", "parts/v0.1.0"]
 
 
 def test_a_part_set_is_released_to_a_library_to_try_it(repo, onshape, capsys):
@@ -1681,34 +1712,11 @@ def git_repo(repo: pathlib.Path) -> None:
     (repo / ".gitignore").write_text(".fs-state.json\n")
 
 
-def tags(repo: pathlib.Path) -> list[str]:
-    return git_output(repo, "tag").split()
-
-
-def frame_released_in_a_recreated_tab(repo, onshape) -> Version:
-    """A release of Robot frame made when its tab was another element, as if it's been recreated since."""
-    git_repo(repo)
-    element_id = released_frame(repo, onshape)
-    git(repo, "add", "-A")
-    git(repo, "commit", "-qm", "Frame")
-    version = onshape.create_version(InstancePath("back", "bw"), "Robot frame - v1.0.0", "")
-    released = onshape.instances[("back", version.id)]
-    released["old"] = released.pop(element_id)
-    return version
-
-
-def test_a_hard_release_tags_it(repo, onshape, capsys):
-    git_repo(repo)
+def test_a_soft_release_says_publishing_makes_it_hard(repo, onshape, capsys):
     released_frame(repo, onshape)
-    git(repo, "add", "-A")
-    git(repo, "commit", "-qm", "Frame")
-    # A soft release isn't tagged until its version is in the frontend
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 0
-    assert tags(repo) == []
-    assert "fs publish" in capsys.readouterr().out
-    assert run(onshape, "release", "robotFrame", "--patch", "-y", "--hard", "--no-push-tags") == 0
-    assert tags(repo) == ["robotFrame/v0.1.1"]
-    assert git_output(repo, "rev-list", "-n", "1", "robotFrame/v0.1.1") == git_output(repo, "rev-parse", "HEAD")
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 0
+    assert "`fs publish` on the publish branch versions the frontend for it" in capsys.readouterr().out
+    assert "front" not in onshape.versions_by_document
 
 
 def test_a_first_release_is_soft(repo, onshape, capsys):
@@ -1723,50 +1731,48 @@ def test_a_first_release_is_soft(repo, onshape, capsys):
     assert [version.name for version in onshape.versions_by_document["front"]] == ["Robot frame - v0.1.1"]
 
 
-def test_publish_tags_the_releases_it_makes_hard(repo, onshape):
+def test_publish_holds_back_a_release_whose_example_is_empty(repo, onshape, capsys):
+    app_frame(repo, onshape)
+    onshape.versions_by_document["back"] = [Version("1", "Robot bore - v0.1.0")]
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 0
+    assert run(onshape, "publish", "-y") == 1
+    assert "Held back, as their examples in the frontend are empty" in capsys.readouterr().out
+    # Robot bore isn't synced with a file, so its example goes unchecked
+    assert [v.name for v in onshape.versions_by_document["front"]] == ["Robot bore - v0.1.0"]
+    onshape.model()
+    assert run(onshape, "publish", "-y") == 0
+    assert [v.name for v in onshape.versions_by_document["front"]] == ["Robot bore - v0.1.0", "Robot frame - v0.1.0"]
+
+
+def test_publish_makes_only_each_features_newest_release(repo, onshape):
     git_repo(repo)
     released_frame(repo, onshape)
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "Frame")
-    released = git_output(repo, "rev-parse", "HEAD")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 0
-    # Edited since: the tag goes on the commit with the code as it was released
-    local(repo, "Robot/robotFrame.fs").write_text("frame 2")
-    git(repo, "commit", "-qam", "Later")
-    assert run(onshape, "publish", "-y", "--no-push-tags") == 0
-    assert tags(repo) == ["robotFrame/v0.1.0"]
-    assert git_output(repo, "rev-list", "-n", "1", "robotFrame/v0.1.0") == released
-
-
-def test_publish_makes_and_tags_only_each_features_newest_release(repo, onshape):
-    git_repo(repo)
-    released_frame(repo, onshape)
-    git(repo, "add", "-A")
-    git(repo, "commit", "-qm", "Frame")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 0
-    assert run(onshape, "release", "robotFrame", "--patch", "-y", "--no-push-tags") == 0
-    assert run(onshape, "publish", "-y", "--no-push-tags") == 0
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 0
+    assert run(onshape, "release", "robotFrame", "--patch", "-y") == 0
+    onshape.model()
+    assert run(onshape, "publish", "-y") == 0
     assert [v.name for v in onshape.versions_by_document["front"]] == ["Robot frame - v0.1.1"]
-    assert tags(repo) == ["robotFrame/v0.1.1"]
 
 
-def test_changes_reads_the_release_tag(repo, onshape, capsys):
+def test_changes_diffs_against_the_publish_branch(repo, onshape, capsys):
     git_repo(repo)
     released_frame(repo, onshape)
-    onshape.add_part_studio("Robot frame")
+    pyproject = repo / "pyproject.toml"
+    pyproject.write_text(pyproject.read_text() + 'publish_branch = "prod"\n')
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "Frame")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 0
-    assert run(onshape, "publish", "-y", "--no-push-tags") == 0
+    git(repo, "branch", "prod")
     local(repo, "Robot/robotFrame.fs").write_text("frame 2\n")
-    pulls = onshape.pulls
     capsys.readouterr()
+    before = (onshape.calls["pull"], onshape.calls["versions"])
     assert run(onshape, "changes", "robotFrame") == 0
     out = capsys.readouterr().out
-    assert "Changes since Robot frame - v0.1.0 (tag robotFrame/v0.1.0):" in out
-    assert "+frame 2" in out
+    assert "Changes since prod:" in out
+    assert "-frame" in out and "+frame 2" in out
     # From git, not Onshape
-    assert onshape.pulls == pulls
+    assert (onshape.calls["pull"], onshape.calls["versions"]) == before
 
 
 # Renaming with fs mv
@@ -1945,6 +1951,7 @@ FEATURE = 'annotation { "Feature Type Name" : "Robot frame" }\nexport const robo
 def deprecatable_frame(repo, onshape) -> str:
     element_id = onshape.add("robotFrame.fs", FEATURE, features=["Robot frame"])
     onshape.add_part_studio("Robot frame")
+    onshape.model()
     run(onshape, "pull")
     assert run(onshape, "release", "robotFrame", "--minor", "-y") == 0
     assert run(onshape, "publish", "-y") == 0
@@ -2307,6 +2314,23 @@ def test_releasing_to_a_frontend_runs_only_on_main(repo, onshape, capsys):
     assert [v.name for v in onshape.versions_by_document[LIBRARY]] == [f"Robot frame test - feature {commit}"]
 
 
+def test_with_a_publish_branch_releases_are_soft_and_only_it_publishes(repo, onshape, capsys):
+    app_frame(repo, onshape)
+    branched(repo, onshape, "main", frontend=True)
+    pyproject = repo / "pyproject.toml"
+    pyproject.write_text(pyproject.read_text() + 'publish_branch = "prod"\n')
+    for command in [("release", "robotFrame", "--minor", "--hard"), ("deprecate", "robotFrame", "--hard")]:
+        assert run(onshape, *command, "-y") == 2
+        assert "Releases on main are soft: prod makes them hard" in capsys.readouterr().err
+    (repo / "releases").mkdir()
+    (repo / "releases" / "frame.toml").write_text('name = "robotFrame"\nbump = "minor"\nhard = true\n')
+    assert run(onshape, "releases") == 2
+    assert "prod makes them hard: leave out hard" in capsys.readouterr().err
+    assert run(onshape, "publish", "-y") == 2
+    assert "runs only on prod" in capsys.readouterr().err
+    assert onshape.versions_by_document == {}
+
+
 def test_releases_are_cut_only_from_what_origin_has(repo, onshape, tmp_path_factory, capsys):
     onshape.add("robotFrame.fs", "frame", folders=("Robot",), features=["robotFrame"])
     branched(repo, onshape, "main", frontend=True)
@@ -2315,15 +2339,15 @@ def test_releases_are_cut_only_from_what_origin_has(repo, onshape, tmp_path_fact
     with_origin(repo, tmp_path_factory)
 
     local(repo, "Robot/robotFrame.fs").write_text("frame 2")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 2
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 2
     assert "Commit and push your changes first" in capsys.readouterr().err
     commit_all(repo, "Frame 2")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 2
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 2
     assert "isn't origin's" in capsys.readouterr().err
     assert "back" not in onshape.versions_by_document
 
     git(repo, "push", "-q", "origin", "main")
-    assert run(onshape, "release", "robotFrame", "--minor", "-y", "--no-push-tags") == 0
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 0
     assert onshape.code("robotFrame.fs") == "frame 2"
     assert onshape.versions_by_document["back"][-1].name == "Robot frame - v0.1.0"
 
@@ -2373,7 +2397,7 @@ def test_run_releases_are_soft_unless_hard(repo, onshape, tmp_path_factory):
     (repo / "releases" / "frame.toml").write_text('name = "robotFrame"\nbump = "minor"\n')
     commit_all(repo, "Ask for a release")
     with_origin(repo, tmp_path_factory)
-    assert run(onshape, "releases", "--run", "--no-push-tags") == 0
+    assert run(onshape, "releases", "--run") == 0
     assert onshape.versions_by_document["back"][-1].name == "Robot frame - v0.1.0"
     # A soft release: its frontend studio points at it, but the frontend isn't versioned until `fs publish`
     assert "Robot frame - v0.1.0" in onshape.code("robotFrame.fs", "front", "fw")
@@ -2392,7 +2416,7 @@ def test_run_releases_makes_each_release_once(repo, onshape, capsys, tmp_path_fa
     with_origin(repo, tmp_path_factory)
     asked = git_output(repo, "rev-parse", "HEAD").strip()[:12]
 
-    assert run(onshape, "releases", "--run", "--no-push-tags") == 0
+    assert run(onshape, "releases", "--run") == 0
     released = onshape.versions_by_document["back"][-1]
     assert (released.name, released.description) == ("Robot frame - v0.1.0", f"First [releases/frame.toml {asked}]")
     assert element_id in onshape.studios("back", released.id)
@@ -2403,7 +2427,7 @@ def test_run_releases_makes_each_release_once(repo, onshape, capsys, tmp_path_fa
     # Run again before its file was deleted, as after a run that stopped partway, it's found made rather than made twice
     git(repo, "reset", "-q", "--hard", "HEAD~1")
     capsys.readouterr()
-    assert run(onshape, "releases", "--run", "--no-push-tags") == 2
+    assert run(onshape, "releases", "--run") == 2
     assert "already made Robot frame - v0.1.0" in capsys.readouterr().err
 
     # A file of the same name asking for a later release makes it
@@ -2413,7 +2437,7 @@ def test_run_releases_makes_each_release_once(repo, onshape, capsys, tmp_path_fa
     (repo / "releases" / "frame.toml").write_text('name = "robotFrame"\nbump = "minor"\n')
     commit_all(repo, "Ask again")
     git(repo, "push", "-q", "--force", "origin", "main")
-    assert run(onshape, "releases", "--run", "--no-push-tags") == 0
+    assert run(onshape, "releases", "--run") == 0
     assert onshape.versions_by_document["back"][-1].name == "Robot frame - v0.2.0"
 
 

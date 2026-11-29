@@ -2,10 +2,14 @@
   "source": "featurescripts/fasteners/retainerTables.py",
   "studios": {
     "retainer": {
+      "name": "Retention ring",
       "feature": "fastenerRetainer",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "871d0cad06b1c23db69c5d1e",
+        "elementId": "9aed1b8e68a567d3982d565d"
+      },
       "records": [
         {
           "values": {

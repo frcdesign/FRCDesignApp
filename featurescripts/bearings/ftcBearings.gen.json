@@ -2,6 +2,7 @@
   "source": "featurescripts/bearings/ftcBearingTables.py",
   "studios": {
     "bearing": {
+      "name": "Bearing",
       "feature": "libraryBearing",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",

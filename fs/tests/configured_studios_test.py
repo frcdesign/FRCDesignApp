@@ -359,6 +359,8 @@ def test_a_lookup_table_needs_an_option_for_everything_made():
 def test_manifest_holds_the_feature_not_the_configuration():
     manifest = studio().manifest()
     assert manifest["feature"] == studio().feature
+    # What FRCDesign shows, whatever its tab is named
+    assert manifest["name"] == "Screw"
     assert "configuration" not in manifest
     assert "inputs" not in manifest
 
@@ -366,7 +368,12 @@ def test_manifest_holds_the_feature_not_the_configuration():
 def test_manifest_names_a_top_mate_connector_only_where_the_studio_has_one():
     assert "topMateConnector" not in studio().manifest()
     topped = dataclasses.replace(studio(), mate_connector="bottom", top_mate_connector="top")
-    assert topped.manifest() == {"feature": topped.feature, "mateConnector": "bottom", "topMateConnector": "top"}
+    assert topped.manifest() == {
+        "name": "Screw",
+        "feature": topped.feature,
+        "mateConnector": "bottom",
+        "topMateConnector": "top",
+    }
     ended = dataclasses.replace(topped, bottom_mate_connector="end")
     assert ended.manifest()["bottomMateConnector"] == "end"
 
@@ -560,6 +567,23 @@ def test_build_configures_a_feature_in_the_namespaces_onshape_stored():
     assert update["feature"]["namespace"] == stored
     size = update["feature"]["parameters"][0]["values"][0]["value"]
     assert (size["enumName"], size["namespace"]) == ("Size", stored)
+
+
+def test_build_finds_its_tab_by_id_and_leaves_its_name():
+    api = FakeApi({"Bolt": [], "Other": []})
+    built = build(api, WORKSPACE, studio(), "fs", "fsmv", element_id="e0", by_name=False)
+
+    assert (built.element_id, built.created, built.tab_name) == ("e0", False, "Bolt")
+    assert api.tabs["e0"][0] == "Bolt"
+    assert [method for method, path, _ in api.requests if path == "/partstudios/d/d/w/w"] == []
+    assert build(FakeApi({}), WORKSPACE, studio(), "fs", "fsmv").tab_name == "Screw"
+
+
+def test_build_takes_a_tab_by_name_only_when_told_to():
+    # A recorded tab that's gone falls back to the name
+    assert build(FakeApi({"Screw": []}), WORKSPACE, studio(), "fs", "fsmv", element_id="gone").element_id == "e0"
+    built = build(FakeApi({"Screw": []}), WORKSPACE, studio(), "fs", "fsmv", element_id="gone", by_name=False)
+    assert (built.element_id, built.created) == ("new", True)
 
 
 def test_build_reports_a_feature_that_fails_to_regenerate():

@@ -43,6 +43,7 @@ Each release writes the manifest into the library document as a file tab named
 `<set>.parts.json` (`fasteners.parts.json`). For each studio it names:
 
 - its tab (`elementId`);
+- its name (`name`), which the app shows in place of the tab's;
 - its feature;
 - the id the feature gives its mate connector (`mateConnector`), and a
   second on its top where it has one (`topMateConnector`, a washer's);
@@ -87,7 +88,9 @@ kept here: a load reads them from the version it loads, in Onshape.
    which tab is which set's studio (`generatedTabs`), since a step returns at
    most 1 MiB. An invalid manifest fails the group's load at once
    (`NonRetryableError`).
-3. Each such tab's `InsertableTarget` carries its `generated` set and key.
+3. Each such tab's `InsertableTarget` carries its `generated` set and key, and
+   is named as its manifest names it. A manifest without names leaves the
+   tab's.
 
 `probeInsertable`, after reading the tab's configuration (one Onshape call):
 
@@ -148,6 +151,7 @@ insert and fasten switch. The library list's rows don't mark it.
   connector: insert and fasten names it by that feature's id.
 - A set's stored catalog is the one released in the version its group last
   loaded.
+- A generated part's name is its manifest's, whatever its tab is named.
 
 ## Failure and recovery
 
@@ -163,6 +167,10 @@ insert and fasten switch. The library list's rows don't mark it.
 - **The manifest names each feature's mate connector.** A fasten mate names a
   mate connector a feature made `<featureId>.<id>`, and Onshape's API shows no
   such connector. So the manifest says the id each feature gives it.
+- **Named by the manifest, not the tab.** A release finds a studio's tab by its
+  key and leaves the tab's name as it is, so renaming a part needs nothing done
+  in Onshape. The tab's name can then lag behind, and the app shows the
+  manifest's.
 - **No check of the configuration against the records.** `fs release`
   writes both in one release, and a load reads both from one version, so they can't
   disagree.

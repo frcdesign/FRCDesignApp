@@ -27,7 +27,7 @@ own; a set without one yet (bearings, so far) can be built and released to a lib
 share a folder, its Feature Studio and its tables, each configuring its own Part Studios for its own frontend: FRC's
 fasteners and FTC's (`ftcFasteners`, released into ConfigLib's fasteners document) build the same features, each
 offering its own sizes. A set can also take some of a folder's studios: the retainers (`retainers` and
-`ftcRetainers`) are the fasteners' Retainer studio alone, released into the shafts documents. Each then names its
+`ftcRetainers`) are the fasteners' Retention ring studio alone, released into the shafts documents. Each then names its
 definition, since a set otherwise takes every definition in its folder:
 
 ```toml
@@ -43,8 +43,7 @@ uv run fs build fasteners                         # build its Part Studios in th
 uv run fs build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
 uv run fs build fasteners --diagnose              # find what Onshape refuses in a configuration
 uv run fs release fasteners --minor               # a soft release to its frontend document (on cert)
-uv run fs release fasteners --minor --hard        # a hard release: also version the frontend
-uv run fs publish fasteners                       # version the frontend for its soft release, once checked
+uv run fs publish fasteners                       # on main: version the frontend for its soft release
 uv run fs release fasteners --to library          # a test release, to a library (any branch)
 uv run fs configuration <url>                     # print a Part Studio's configuration as Onshape stores it
 uv run fs features <url>                          # print its features as Onshape stores them, namespaces and all
@@ -108,9 +107,8 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
 2. Creates a version named e.g. `Fasteners - v1.2.0` in the backend document.
 3. Points its frontend document's Feature Studio of the same name (`fasteners.fs`) at that version, creating it if
    needed: a small generated studio re-exporting the backend's, as the FeatureScripts' frontend's are.
-4. Builds each Part Studio in the frontend document, by its tab's name (`Screw`), from that studio as just pushed, and
-   writes the set's manifest beside them as a file tab, `fasteners.parts.json`: the definition's manifest export with
-   each studio's tab there (`elementId`) in place of where it was last released. A studio whose feature makes a mate
+4. Builds each Part Studio in the frontend document, from that studio as just pushed, and writes the set's manifest
+   beside them as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. A studio whose feature makes a mate
    connector names the id it gives it (`mateConnector`, from `ConfiguredStudio.mate_connector`), and others on its
    top and bottom where it has them (`topMateConnector` and `bottomMateConnector`, from `top_mate_connector` and
    `bottom_mate_connector`). A record naming one of these stands for its own configuration where it differs (a radial
@@ -118,13 +116,20 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    `<featureId>.<id>`, and Onshape's API shows no mate connector a feature makes, so this is how FRCDesignApp fastens
    to one, in that studio or any Part Studio using the feature. FRCDesignApp reads it when it loads
    the document's version, so the records it indexes are always those of the version it loads.
+
+   Each studio is built in the tab it was released in before, found by the studio's key (`"screw"`): where
+   `<definition>.studios.json` records it for that document, else the `elementId` in the manifest released there (one
+   more read). A tab whose name isn't the studio's `tab_name` keeps its name, and the release says so: the manifest
+   names each studio (`name`), which FRCDesignApp shows in place of the tab's, so renaming a studio needs nothing done
+   in Onshape. A studio found neither way gets a new tab. The key is what ties the code to the tab, so never
+   change a released studio's key, as with its option ids. For now a release also takes a tab by its name, for tabs
+   released before manifests named them (`TEMP:` in `fs/fs_cli/parts.py`). `fs build`'s `(TEST)` tabs are always found by
+   name, since nothing records them.
 5. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
    each tab), and writes the definition's `EXPORTS` again.
-6. A hard release (`--hard`) also creates the version in the frontend document (`Fasteners - v1.2.0`), and tags the
-   release in git, by the set's name (`fasteners/v1.2.0`, `ftcFasteners/v1.0.0`).
-
-A soft release, the default, stops at 5 (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check the
-Part Studios in the frontend, then `fs publish fasteners` versions it and tags the release, as a hard release would.
+A release on `cert` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
+the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
+(`Fasteners - v1.2.0`).
 FRCDesignApp loads the frontend's version (or holds it for approval). Releases are numbered by the backend document's
 versions.
 
@@ -143,7 +148,7 @@ itself, and Auto Assembly reads the catalog the library stored from it, so a rel
 branch: to load a set into a local FRCDesignApp, say, before releasing it. It does steps 1 to 4 there, then always
 versions it, so FRCDesignApp
 can load it; the versions are named for the branch and commit (`Fasteners test - my-branch 1a2b3c4`), not numbered, and
-nothing is recorded, marked released, or tagged: the frontend document and the next release's number are untouched.
+nothing is recorded or marked released: the frontend document and the next release's number are untouched.
 Versions can't be deleted, so each try leaves one in the backend document and one in the library.
 
 `fs release` refuses a part set's FeatureScript by name (`fs release fasteners.fs`): name the part set, which releases

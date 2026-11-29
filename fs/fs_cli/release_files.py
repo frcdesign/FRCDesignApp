@@ -6,12 +6,11 @@ A branch asks for a release by adding a file to `releases/` (see docs/featurescr
     name = "robotFrame"         # a FeatureScript or a part set, as `fs release NAME` takes it
     bump = "minor"              # major, minor, or patch
     description = "Adds hubs"   # internal, as `--description`
-    hard = false                # a hard release: version the frontend too, and tag it (not a FeatureScript's first)
 
-`fs releases --run`, on main once it's what origin has, runs each (to its frontend document), deletes its file, and
-commits what the releases recorded. Each is a soft release unless it's `hard`: its frontend isn't versioned until
-`fs publish`, so its frontend can be checked (and a FeatureScript's examples updated) first; a FeatureScript's first
-release is always soft.
+`fs releases --run`, on the main branch once it's what origin has, runs each (to its frontend document), deletes its
+file, and commits what the releases recorded. Each is a soft release: its frontend isn't versioned until `fs publish`,
+so its frontend can be checked (and a FeatureScript's examples made) first. Without a publish branch, `hard = true`
+makes one hard, but never a FeatureScript's first.
 """
 
 from __future__ import annotations
@@ -98,6 +97,10 @@ def load(config: Config, path: pathlib.Path) -> ReleaseFile:
     hard = data.get("hard", False)
     if not isinstance(hard, bool):
         raise ReleaseFileError(f"{where}: hard is true or false.")
+    if hard and config.publish_branch not in (None, config.main_branch):
+        raise ReleaseFileError(
+            f"{where}: releases on {config.main_branch} are soft, and {config.publish_branch} makes them hard: leave out hard."
+        )
     if part_set is not None:
         if part_set.frontend is None:
             raise ReleaseFileError(f"{where}: the {name} part set has no frontend document ([tool.fs.parts.{name}] frontend).")

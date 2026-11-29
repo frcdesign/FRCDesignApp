@@ -278,6 +278,27 @@ Type-check with `npm run tsc`, which is `tsc -b`. The root `tsconfig.json` only
 references the frontend, backend, test and tooling projects, so `tsc -p .`
 checks no files and passes whatever is wrong.
 
+# Pushing to main
+
+`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`main` deploys production and publishes every soft FeatureScript release on
+`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/cert`.
+
+If that holds non-trivial work from another branch than the one being shipped,
+stop and ask before pushing, naming those commits. That's a feature, a
+migration, or a soft FeatureScript release. Ask even when told to push: a
+hotfix headed for production may sweep a feature along with it.
+
+`main` holds nothing `cert` lacks, so `cert` reaches it by fast-forward:
+`git push origin origin/cert:main`. Never force-push `main`.
+
+An emergency fix that can't wait for the rest of `cert` goes onto `main` alone,
+committed or cherry-picked there. The Sync cert workflow
+(`.github/workflows/sync-cert.yml`) then merges `main` into `cert`. If that
+conflicts, it fails: merge `main` into `cert` by hand before anything else
+reaches `main`.
+
 # Tests
 
 `npm test` runs three Vitest projects. A backend test that needs bindings (D1,

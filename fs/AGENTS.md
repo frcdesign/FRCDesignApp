@@ -68,14 +68,15 @@ keys must be public or link-shared (link sharing is enough), as fs refuses other
 works for documents anyone with the link can open. To try a release in a test FRCDesignApp, `fs release NAME --to
 library` releases it to the library, from any branch.
 
-Releases to a frontend are soft or hard (see `docs/featurescripts/fs-cli.md#soft-and-hard-releases`): a soft release, the default,
-updates the frontend's workspace but doesn't version it; a hard release (`--hard`, `hard = true` in a release file)
-versions it too, which is what people's documents update to; `fs publish` versions the frontend for soft releases
-later. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
+Releases to a frontend are soft or hard (see `docs/featurescripts/fs-cli.md#soft-and-hard-releases`): a soft release
+updates the frontend's workspace but doesn't version it; a hard release versions it too, which is what people's
+documents update to. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
 
 Every git branch pushes to the backend's main workspace. Releases are asked for in `releases/` files, which the Onshape
-workflow runs on cert once they're merged: each pushes what it releases over Onshape's, as it is on GitHub, then
-versions it (see `docs/featurescripts/fs-cli.md#branches`).
+workflow runs on cert once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
+GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
+feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes
+every soft release on cert.
 
 A "top level option" means a horizontal enum at the top of the feature (see `docs/featurescripts/featurescript-style.md`'s
 "Horizontal enums go at the top").
@@ -88,7 +89,7 @@ Features with a writeup (a `.md` beside the `.fs`, like `frame/robotFrame.md`) n
 ## Backwards compatibility
 
 Before adding anything for compatibility, see what a released document can hold: `fs changes NAME` (or
-`git diff NAME/vX.Y.Z`, its release's tag) shows what's changed since its last release. Don't consider older versions of
+`git diff origin/main -- <its folder>`) shows what's changed since main, where every release is hard. Don't consider older versions of
 features or documents made with them: renaming or removing parameters, changing
 defaults, or changing what's built is fine, with no migration or fallback for old values. Don't add code to handle
 values saved by an older version.

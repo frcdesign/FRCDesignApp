@@ -178,6 +178,10 @@ class Remote(Protocol):
         """Every tab in tab-bar order, with its folders (see fs/fs_cli/frontend.py)."""
         ...
 
+    def has_features(self, instance: InstancePath, element_id: str) -> bool:
+        """Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open)."""
+        ...
+
     def create_part_studio(self, instance: InstancePath, name: str) -> str:
         """Creates an empty Part Studio at the top level; returns its element id."""
         ...
@@ -187,7 +191,13 @@ class Remote(Protocol):
         ...
 
     def build_studio(
-        self, instance: InstancePath, studio: ConfiguredStudio, feature_studio_id: str, microversion_id: str
+        self,
+        instance: InstancePath,
+        studio: ConfiguredStudio,
+        feature_studio_id: str,
+        microversion_id: str,
+        element_id: str | None = None,
+        by_name: bool = True,
     ) -> Built:
         """Makes a configured Part Studio in a workspace, from a Feature Studio there (see `configured_studios.build`;
         4 or 5 calls)."""
@@ -315,6 +325,9 @@ class OnshapeRemote:
             root = None
         return tabs_in_order(tabs, root)
 
+    def has_features(self, instance: InstancePath, element_id: str) -> bool:
+        return bool(part_studios.get_features(self.api, ElementPath.from_path(instance, element_id))["features"])
+
     def create_part_studio(self, instance: InstancePath, name: str) -> str:
         return part_studios.create_part_studio(self.api, instance, name)["id"]
 
@@ -331,9 +344,15 @@ class OnshapeRemote:
         return blob_elements.download_file(self.api, ElementPath.from_path(instance, tabs[0]))
 
     def build_studio(
-        self, instance: InstancePath, studio: ConfiguredStudio, feature_studio_id: str, microversion_id: str
+        self,
+        instance: InstancePath,
+        studio: ConfiguredStudio,
+        feature_studio_id: str,
+        microversion_id: str,
+        element_id: str | None = None,
+        by_name: bool = True,
     ) -> Built:
-        return build(self.api, instance, studio, feature_studio_id, microversion_id)
+        return build(self.api, instance, studio, feature_studio_id, microversion_id, element_id, by_name)
 
     def diagnose_studio(self, instance: InstancePath, studio: ConfiguredStudio, built_tab: str) -> Diagnosis:
         return diagnose(self.api, instance, studio, built_tab)

@@ -6,6 +6,15 @@ import type {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
+import type {
+    AssemblySizing,
+    FlipKind,
+    HoleResult,
+    PickMethod,
+    StackVendors
+} from "../auto-assembly/run-summary";
+import type { ProblemKind } from "../auto-assembly/contract";
+import type { FastenerKind } from "../auto-assembly/studios";
 
 /** Every target is listed, so an unused one reads as zero. They sum to the uses. */
 export type UseTargets = Record<UseTarget, number>;
@@ -141,6 +150,65 @@ export interface VersionManagerTotals {
     links: number;
 }
 
+/** Screws Auto Assembly inserted with the same parts from the same vendors. */
+export interface AssemblyStackUsage {
+    vendors: StackVendors;
+    count: number;
+}
+
+/** Runs set to one value of a setting. */
+export interface AssemblySettingUsage {
+    /** Inches. */
+    value: number;
+    runs: number;
+}
+
+/** Where a fastener studio's own part dashboard is, with its configurations' usage. */
+export interface AssemblyStudioLink {
+    kind: FastenerKind;
+    libraryId: LibraryId;
+    elementId: string;
+}
+
+/** Auto Assembly over the range. Each breakdown lists every key, so an unused one reads as zero. */
+export interface AutoAssemblyUsageOut {
+    /** Runs with something to fasten. */
+    runs: number;
+    /** Runs where every pick had an error, kept apart from `runs`. */
+    unreadyRuns: number;
+    /** Distinct people who inserted a part with it. */
+    users: number;
+    partialRuns: number;
+    failedRuns: number;
+    insertedParts: number;
+    fastenedParts: number;
+    replacedScrews: number;
+    warnedHoles: number;
+    /** Of `runs`. */
+    pickMethods: Record<PickMethod, number>;
+    /** Of `runs`. */
+    sizings: Record<AssemblySizing, number>;
+    /** Of `runs`. */
+    flips: Record<FlipKind, number>;
+    /** Automatic runs by their max thread depth, shallowest first. */
+    maxThreadDepths: AssemblySettingUsage[];
+    /** Runs under the Max length stop condition by their max length, shortest first. */
+    maxLengths: AssemblySettingUsage[];
+    /** Every hole a run planned, those it left out included. */
+    holes: Record<HoleResult, number>;
+    /** Most inserted first. */
+    stacks: AssemblyStackUsage[];
+    /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */
+    vendorNames: Record<string, string>;
+    /** Picks checked with each problem, once per person and day. */
+    checkProblems: Record<ProblemKind, number>;
+    /** Picks checked with an error, once per person and day. */
+    errorPicks: number;
+    /** People whose picks were checked with an error. */
+    errorUsers: number;
+    studios: AssemblyStudioLink[];
+}
+
 /** Reports of one kind about one topic, over the range. */
 export interface ReportCount {
     topic: FeedbackTopic;
@@ -233,19 +301,6 @@ export interface ConfigurationParameterUsage {
     /** Recorded values counted here, the base for percentages. */
     total: number;
     values: ConfigurationValueUsage[];
-}
-
-/** Only an enum declares its options, so only an enum can have an unused one. */
-export interface UnusedOptionOut {
-    path: ElementPath;
-    partName: string;
-    parameterId: string;
-    parameterName: string;
-    /** See {@link ConfigurationParameterUsage.path}. */
-    parameterPath: string[];
-    value: ConfigurationValueUsage;
-    /** Every recorded value for this parameter. */
-    parameterTotal: number;
 }
 
 export interface InsertableReportOut {

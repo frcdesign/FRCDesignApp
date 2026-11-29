@@ -5,7 +5,7 @@ import {
     insertsOf,
     type UseSourceUsage
 } from "@backend/features/analytics/contract";
-import { UseSource } from "@backend/features/analytics/usage";
+import { UseSource, UseTarget } from "@backend/features/analytics/usage";
 import { FontWeight } from "../../lib/style-constants";
 import { formatCount, formatFraction } from "./format";
 import { DashboardEmpty } from "./dashboard-state";
@@ -33,7 +33,7 @@ function sourceLabel(source: UseSource): string {
 }
 
 /** One bar of a breakdown: its share of the bars' sum. */
-interface Share {
+export interface Share {
     label: string;
     count: number;
 }
@@ -90,23 +90,14 @@ export function UseSourceBreakdown({
 
 interface ShareCardProps {
     title: string;
-    /** What the shares are of, where the title doesn't say. */
-    description?: string;
     shares: Share[];
 }
 
-function ShareCard({ title, description, shares }: ShareCardProps): ReactNode {
+export function ShareCard({ title, shares }: ShareCardProps): ReactNode {
     return (
         <Card>
             <Stack gap="xs">
-                <div>
-                    <Text fw={FontWeight.SEMI_BOLD}>{title}</Text>
-                    {description && (
-                        <Text size="sm" c="dimmed">
-                            {description}
-                        </Text>
-                    )}
-                </div>
+                <Text fw={FontWeight.SEMI_BOLD}>{title}</Text>
                 <ShareBars shares={shares} empty={m.dashboardSharesEmpty()} />
             </Stack>
         </Card>
@@ -115,6 +106,32 @@ function ShareCard({ title, description, shares }: ShareCardProps): ReactNode {
 
 interface TotalsBreakdownProps {
     totals: AnalyticsTotals;
+}
+
+function targetLabel(target: UseTarget): string {
+    switch (target) {
+        case UseTarget.PART_STUDIO:
+            return m.dashboardUseTargetPartStudio();
+        case UseTarget.ASSEMBLY:
+            return m.dashboardUseTargetAssembly();
+        case UseTarget.DOWNLOAD:
+            return m.dashboardUseTargetDownload();
+    }
+}
+
+/** Every use by where it went, each target listed even at zero. */
+export function UseTargetBreakdown({
+    totals
+}: TotalsBreakdownProps): ReactNode {
+    return (
+        <ShareCard
+            title={m.dashboardUseTargetTitle()}
+            shares={Object.values(UseTarget).map((target) => ({
+                label: targetLabel(target),
+                count: totals.targets[target]
+            }))}
+        />
+    );
 }
 
 /** Every insert, by the way it was made; downloads aren't inserts. */
@@ -150,7 +167,6 @@ export function FastenMethodBreakdown({
     return (
         <ShareCard
             title={m.dashboardFastenMethodTitle()}
-            description={m.dashboardFastenMethodDescription()}
             shares={[
                 {
                     label: m.dashboardFastenMethodNormal(),

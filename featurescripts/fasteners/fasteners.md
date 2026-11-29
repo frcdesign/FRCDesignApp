@@ -18,7 +18,7 @@ which `ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog
 offer what they did before FTC's.
 
 `fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
-Studio, Retainer, is two more part sets. `[tool.fs.parts.retainers]` is FRC's, configured by `retainerTables.py`,
+Studio, Retention ring, is two more part sets. `[tool.fs.parts.retainers]` is FRC's, configured by `retainerTables.py`,
 writing `retainers.gen.json`, and released into FRCDesignLib's shafts document. `[tool.fs.parts.ftcRetainers]` is FTC's,
 configured by `ftcRetainerTables.py`, writing `ftcRetainers.gen.json`, and released into ConfigLib's shafts document.
 `fastenerTables.py`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
@@ -36,6 +36,7 @@ releases them into its frontend, FRCDesignLib's Fasteners document, recording wh
 | `fastenerScrew` | Screw | A standard screw from FRCDesign's library, seated at the origin. |
 | `fastenerWasher` | Washer | A washer from FRCDesign's library, from the origin up. |
 | `fastenerNut` | Nut | A nut from FRCDesign's library, seated at the origin. |
+| `fastenerRetainer` | Retention ring | An e-clip or retaining ring from FRCDesign's library, from the origin up. |
 
 Each description ends with the credit.
 
@@ -47,6 +48,7 @@ Each description ends with the credit.
 | Selected vendor does not make this washer in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
 | Selected vendor does not make this nut, change the type. (error) | The vendor makes no nut of this size and type | Type | none |
 | Selected vendor does not make this nut in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
+| Selected vendor does not make this retention ring for this shaft, change the shaft size. (error) | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
 
 The configurations only offer what's made, so these show only in the features' own dialogs.
 
