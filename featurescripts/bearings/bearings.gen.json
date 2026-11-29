@@ -2,6 +2,7 @@
   "source": "featurescripts/bearings/bearingTables.py",
   "studios": {
     "bearing": {
+      "name": "Bearing",
       "feature": "libraryBearing",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
@@ -1608,6 +1609,7 @@
       ]
     },
     "specialtyBearing": {
+      "name": "Specialty Bearing",
       "feature": "libraryBearing",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",

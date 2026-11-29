@@ -2,6 +2,7 @@
   "source": "featurescripts/fasteners/ftcRetainerTables.py",
   "studios": {
     "retainer": {
+      "name": "Retention ring",
       "feature": "fastenerRetainer",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",

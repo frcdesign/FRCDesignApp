@@ -1343,6 +1343,7 @@ class Catalog:
                 "retainer",
                 "fastenerRetainer",
                 self._retainer_inputs(defaults.retainer),
+                tab="Retention ring",
                 mate_connector="mateConnector",
                 top_mate_connector="topMateConnector",
             ),

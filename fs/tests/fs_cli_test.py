@@ -234,13 +234,19 @@ class FakeOnshape:
         image.update(data=data, mv=self._id("m"))
         return RemoteImage(element_id, name, image["mv"])
 
-    def build_studio(self, instance, studio, feature_studio_id, microversion_id):
+    def build_studio(self, instance, studio, feature_studio_id, microversion_id, element_id=None, by_name=True):
+        """As `configured_studios.build` finds or creates its tab, leaving its name."""
         self.calls["build_studio"] += 1
         tabs = self.part_studios.setdefault((instance.document_id, instance.instance_id), {})
-        created = studio.tab_name not in tabs
-        element_id = tabs.setdefault(studio.tab_name, self._id("p"))
+        found = next((name for name, id in tabs.items() if id == element_id), None)
+        if found is None and by_name and studio.tab_name in tabs:
+            found = studio.tab_name
+        created = found is None
+        if created:
+            found = studio.tab_name
+            tabs[found] = self._id("p")
         self.builds.append((instance.document_id, studio.name, feature_studio_id, microversion_id))
-        return Built(element_id, created, self.build_status)
+        return Built(tabs[found], created, self.build_status, found)
 
     def diagnose_studio(self, instance, studio, built_tab):
         self.calls["diagnose_studio"] += 1
@@ -1492,6 +1498,24 @@ def test_a_part_set_is_released_into_its_frontend_document(repo, onshape, capsys
     assert run(onshape, "release", "parts", "--minor", "-y") == 0
     assert [version.name for version in onshape.versions_by_document["back"]] == ["Parts - v0.1.0", "Parts - v0.2.0"]
     assert PART_FRONTEND not in onshape.versions_by_document
+
+
+def test_a_part_set_release_flags_a_tab_named_otherwise(repo, onshape, capsys):
+    part_set(repo, onshape)
+    assert run(onshape, "release", "parts", "--minor", "-y") == 0
+    screw = onshape.part_studios[(PART_FRONTEND, "lw")]["Screw"]
+    write(repo, "Parts/partTables.py", PART_TABLES.replace('enum_name="Size")]', 'enum_name="Size")], tab="Bolt"'))
+
+    # Found where it's recorded, and left named as it is
+    assert run(onshape, "release", "parts", "--patch", "-y") == 0
+    assert onshape.part_studios[(PART_FRONTEND, "lw")] == {"Screw": screw}
+    assert "Bolt is built in the tab named Screw: FRCDesignApp shows Bolt" in capsys.readouterr().out
+
+    # Found through the manifest released there, where nothing is recorded
+    local(repo, "Parts/partTables.studios.json").unlink()
+    assert run(onshape, "release", "parts", "--patch", "-y") == 0
+    assert onshape.part_studios[(PART_FRONTEND, "lw")] == {"Screw": screw}
+    assert json.loads(local(repo, "Parts/partTables.studios.json").read_text())["elements"] == {"screw": screw}
 
 
 def test_a_hard_part_set_release_versions_its_frontend(repo, onshape, capsys):
