@@ -33,7 +33,7 @@ function sourceLabel(source: UseSource): string {
 }
 
 /** One bar of a breakdown: its share of the bars' sum. */
-interface Share {
+export interface Share {
     label: string;
     count: number;
 }
@@ -93,7 +93,7 @@ interface ShareCardProps {
     shares: Share[];
 }
 
-function ShareCard({ title, shares }: ShareCardProps): ReactNode {
+export function ShareCard({ title, shares }: ShareCardProps): ReactNode {
     return (
         <Card>
             <Stack gap="xs">

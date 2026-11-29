@@ -12,11 +12,14 @@ import {
 import { featuresOf } from "./feature-reach";
 import { ElementType } from "../../lib/onshape/element-type";
 import { VersionJobOutcome } from "../version-manager/contract";
+import { AssemblyJobOutcome } from "../auto-assembly/contract";
 import {
+    asAssemblyRun,
     asFeatureAdd,
     asUse,
     asReport,
     asVersionRun,
+    type LoggedAssemblyRun,
     type LoggedFeatureAdd,
     type LoggedUse,
     type LoggedReport,
@@ -34,6 +37,10 @@ import {
     dailyUserActivity,
     dailyReportMetrics,
     dailyVersionMetrics,
+    dailyAssemblyHoleMetrics,
+    dailyAssemblyPartMetrics,
+    dailyAssemblyRunMetrics,
+    dailyAssemblyStackMetrics,
     dailyFeatureScriptMetrics,
     dailyFeatureScriptUsers,
     dailyFeatureUsers,
@@ -77,6 +84,11 @@ function kindWrites(
     const run = asVersionRun(event);
     if (run) {
         return [countVersionRunDay(db, run)];
+    }
+    // Not a use: its inserts are recorded as uses of their own.
+    const assemblyRun = asAssemblyRun(event);
+    if (assemblyRun) {
+        return countAssemblyRun(db, assemblyRun);
     }
     // Not a use: a feature is no library's part.
     const add = asFeatureAdd(event);
@@ -200,6 +212,108 @@ function countVersionRunDay(db: Db, run: LoggedVersionRun) {
                 )
             }
         });
+}
+
+/** A day's Auto Assembly runs, then what each hole got and what went in. */
+function countAssemblyRun(
+    db: Db,
+    event: LoggedAssemblyRun
+): BatchItem<"sqlite">[] {
+    const run = event.assemblyRun;
+    const values = {
+        day: event.day,
+        pickMethod: run.pickMethod,
+        sizing: run.sizing,
+        runs: 1,
+        partialRuns: run.outcome === AssemblyJobOutcome.PARTIAL ? 1 : 0,
+        failedRuns: run.outcome === AssemblyJobOutcome.FAILED ? 1 : 0,
+        flippedRuns: run.flipped ? 1 : 0,
+        insertedParts: run.inserted,
+        fastenedParts: run.fastened,
+        replacedScrews: run.replaced,
+        warnedHoles: run.warnedHoles
+    };
+    const metrics = dailyAssemblyRunMetrics;
+    const runs = db
+        .insert(metrics)
+        .values(values)
+        .onConflictDoUpdate({
+            target: [metrics.day, metrics.pickMethod, metrics.sizing],
+            set: {
+                runs: increment(metrics.runs),
+                partialRuns: increment(metrics.partialRuns, values.partialRuns),
+                failedRuns: increment(metrics.failedRuns, values.failedRuns),
+                flippedRuns: increment(metrics.flippedRuns, values.flippedRuns),
+                insertedParts: increment(
+                    metrics.insertedParts,
+                    values.insertedParts
+                ),
+                fastenedParts: increment(
+                    metrics.fastenedParts,
+                    values.fastenedParts
+                ),
+                replacedScrews: increment(
+                    metrics.replacedScrews,
+                    values.replacedScrews
+                ),
+                warnedHoles: increment(metrics.warnedHoles, values.warnedHoles)
+            }
+        });
+
+    const holes = counted(run.holes).map(([result, count]) =>
+        db
+            .insert(dailyAssemblyHoleMetrics)
+            .values({ day: event.day, result, holes: count })
+            .onConflictDoUpdate({
+                target: [
+                    dailyAssemblyHoleMetrics.day,
+                    dailyAssemblyHoleMetrics.result
+                ],
+                set: {
+                    holes: increment(dailyAssemblyHoleMetrics.holes, count)
+                }
+            })
+    );
+    const stacks = counted(run.stacks).map(([stack, count]) =>
+        db
+            .insert(dailyAssemblyStackMetrics)
+            .values({ day: event.day, stack, screws: count })
+            .onConflictDoUpdate({
+                target: [
+                    dailyAssemblyStackMetrics.day,
+                    dailyAssemblyStackMetrics.stack
+                ],
+                set: {
+                    screws: increment(dailyAssemblyStackMetrics.screws, count)
+                }
+            })
+    );
+    const partMetrics = dailyAssemblyPartMetrics;
+    const parts = run.parts.map((part) =>
+        db
+            .insert(partMetrics)
+            .values({ day: event.day, ...part })
+            .onConflictDoUpdate({
+                target: [
+                    partMetrics.day,
+                    partMetrics.role,
+                    partMetrics.vendor,
+                    partMetrics.size,
+                    partMetrics.variant
+                ],
+                set: { count: increment(partMetrics.count, part.count) }
+            })
+    );
+    return [runs, ...holes, ...stacks, ...parts];
+}
+
+/** The keys counted above zero, with their counts. */
+function counted<Key extends string>(
+    counts: Partial<Record<Key, number>>
+): [Key, number][] {
+    return (Object.entries(counts) as [Key, number][]).filter(
+        ([, count]) => count > 0
+    );
 }
 
 /** A day's reports of one kind, about one part or none. */

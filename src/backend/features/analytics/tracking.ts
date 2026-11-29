@@ -11,6 +11,7 @@ import {
     NOT_A_FEATURE_ADD,
     NOT_A_REPORT,
     NOT_A_VERSION_RUN,
+    NOT_AN_ASSEMBLY_RUN,
     SIGNED_OUT_USER_ID,
     type ElementColumns,
     type EventCore
@@ -36,6 +37,7 @@ import {
 } from "../configurations/contract";
 import { canonicalValues } from "../configurations/selection";
 import { toDayKey } from "./day";
+import { type AssemblyRunSummary } from "../auto-assembly/run-summary";
 import type {
     FeedbackCategory,
     FeedbackSource,
@@ -145,6 +147,7 @@ function columnsOfUse(
         ...NOT_A_VERSION_RUN,
         ...NOT_A_REPORT,
         ...NOT_A_FEATURE_ADD,
+        ...NOT_AN_ASSEMBLY_RUN,
         ...event.path,
         insertableId: event.insertableId,
         selection: appliedSelection(event.selection, event.parameters),
@@ -164,7 +167,8 @@ export function trackAppOpen(c: AppContext): Promise<void> {
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
-                ...NOT_A_FEATURE_ADD
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
             },
             []
         )
@@ -222,6 +226,7 @@ export async function trackVersionRun(
             ...NOT_A_USE,
             ...NOT_A_REPORT,
             ...NOT_A_FEATURE_ADD,
+            ...NOT_AN_ASSEMBLY_RUN,
             versionKind: event.kind,
             versionScope: event.scope,
             versionUpdateOnly: status.updateOnly ?? false,
@@ -229,6 +234,27 @@ export async function trackVersionRun(
             failedSteps: failedTaskCount(status),
             createdVersions: status.result?.createdVersions ?? 0,
             updatedElements: status.result?.updatedElements ?? 0
+        },
+        []
+    );
+}
+
+/** Recorded by Auto Assembly's workflow once the run has ended, however it ended. */
+export async function trackAssemblyRun(
+    env: TrackingBindings,
+    userId: string,
+    summary: AssemblyRunSummary
+): Promise<void> {
+    await record(
+        env,
+        {
+            ...eventCore(EventType.ASSEMBLY_RUN, null, userId),
+            ...NO_ELEMENT,
+            ...NOT_A_USE,
+            ...NOT_A_VERSION_RUN,
+            ...NOT_A_REPORT,
+            ...NOT_A_FEATURE_ADD,
+            assemblyRun: summary
         },
         []
     );
@@ -271,6 +297,7 @@ export function trackReport(c: AppContext, event: ReportEvent): Promise<void> {
                 ...element,
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
+                ...NOT_AN_ASSEMBLY_RUN,
                 featureType: event.featureType ?? null,
                 reportTopic: event.topic,
                 reportCategory: event.category,
@@ -307,6 +334,7 @@ export function trackFeatureAdd(
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
+                ...NOT_AN_ASSEMBLY_RUN,
                 featureType: event.featureType
             },
             []
@@ -340,7 +368,8 @@ export function trackDefaultSelection(
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
-                ...NOT_A_FEATURE_ADD
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
             },
             []
         )
@@ -369,7 +398,8 @@ export function trackMassReport(
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
-                ...NOT_A_FEATURE_ADD
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
             },
             []
         )

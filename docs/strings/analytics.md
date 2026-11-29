@@ -111,6 +111,31 @@ On the overview.
 | "Runs" / "Tabs updated" / "Versions created" / "Links" | Tile labels   |             | Always |                             |
 | "Right now"                                            | Tile caption  | Under Links | Always |                             |
 
+## Auto Assembly
+
+Its own dashboard, over the navbar's range. Messages are keyed `dashboardAssembly…`; the page title is "Auto Assembly" (`dashboardAutoAssembly`).
+
+| String                                                                                                                                             | Kind                               | Where                          | When                          | Review    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------ | ----------------------------- | --------- |
+| "Runs" / "Users" / "Parts inserted" / "Screws updated" / "Holes with a warning" / "Runs with a flipped hole"                                       | Tile labels                        | Top of the page                | Always                        | **⚑** New |
+| "How runs ended"                                                                                                                                   | Card title                         | Under the tiles                | Always                        | **⚑** New |
+| "Finished" / "Partly done" / "Failed"                                                                                                              | Bar labels                         | That card                      | Always                        | **⚑** New |
+| "How holes are picked"                                                                                                                             | Card title                         | Beside it                      | Always                        | **⚑** New |
+| "Faces" / "Faces, with edges excluded" / "Circular edges" / "Existing screws"                                                                      | Bar labels                         | That card                      | Always                        | **⚑** New |
+| "How screws are sized"                                                                                                                             | Card title                         | Beside it                      | Always                        | **⚑** New |
+| "Automatic, all holes" / "Automatic, max length" / "Automatic, to a face" / "Manual"                                                               | Bar labels                         | That card                      | Always                        | **⚑** New |
+| "What each hole got"                                                                                                                               | Card title                         | Next row                       | Always                        | **⚑** New |
+| "Through hole" / "Tapped hole" / "Blind hole" / "Not inserted" / "Nothing fits" / "Already had a screw" / "Made for another size"                  | Bar labels                         | That card                      | Always; every planned hole    | **⚑** New |
+| "Stack-ups inserted"                                                                                                                               | Card title                         | Beside it                      | Always                        | **⚑** New |
+| "Screw" / "Screw and screw washer" / "Screw and nut" / "Screw, screw washer and nut" / "Screw, nut and nut washer" / "Screw, both washers and nut" | Bar labels                         | That card                      | Always; a screw each          | **⚑** New |
+| "Parts by kind"                                                                                                                                    | Card title                         | Beside it                      | Always                        | **⚑** New |
+| "Screws" / "Screw washers" / "Nuts" / "Nut washers"                                                                                                | Bar labels, and the table's switch | That card, and the parts table | Always                        | **⚑** New |
+| "Which parts"                                                                                                                                      | Card title                         | Under the cards                | Always                        | **⚑** New |
+| "Vendor" / "Size" / "Head" / "Inserted" / "Share"                                                                                                  | Column headers                     | The parts table                | Screws                        | **⚑** New |
+| "Type"                                                                                                                                             | Column header                      | In place of "Head"             | Washers and nuts              | **⚑** New |
+| "None inserted yet."                                                                                                                               | Empty notice                       | In place of the table          | None of the kind in the range | **⚑** New |
+| "Loading Auto Assembly..."                                                                                                                         | Loading                            | In place of the page           | The page's query is loading   | **⚑** New |
+
 ## A part's configuration values
 
 | String                                       | Kind         | Where                        | When                       | Review                                                       |

@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configurations } from "../../db/schema";
 import {
     dailyAppOpens,
+    dailyAssemblyHoleMetrics,
+    dailyAssemblyPartMetrics,
+    dailyAssemblyRunMetrics,
+    dailyAssemblyStackMetrics,
     dailyConfigurationMetrics,
     dailyVersionMetrics,
     dailyInsertableMetrics,
@@ -31,11 +35,20 @@ import {
     trackAppOpen,
     trackDownload,
     trackInsert,
+    trackAssemblyRun,
     trackVersionRun,
     type InsertEvent,
     type UseEvent
 } from "./tracking";
 import { toDayKey } from "./day";
+import { AssemblyJobOutcome, RunPartRole } from "../auto-assembly/contract";
+import {
+    AssemblySizing,
+    type AssemblyRunSummary,
+    FastenerStack,
+    HoleResult,
+    PickMethod
+} from "../auto-assembly/run-summary";
 import * as eventLog from "./event-log";
 import { toLogRecord } from "./event-log";
 import { EVENT_SCHEMA_VERSION, EventType, UseSource, UseTarget } from "./usage";
@@ -741,6 +754,118 @@ describe("tracking", () => {
                 type: EventType.VERSION_RUN,
                 libraryId: null,
                 failedSteps: 0
+            });
+            expect(await db.select().from(dailyUserActivity).all()).toEqual([]);
+        });
+    });
+
+    describe("trackAssemblyRun", () => {
+        const SCREW_COUNT = {
+            role: RunPartRole.SCREW,
+            vendor: "GENERIC",
+            size: "NO_10_32",
+            variant: "BUTTON",
+            count: 2
+        };
+        const summary = (
+            overrides: Partial<AssemblyRunSummary> = {}
+        ): AssemblyRunSummary => ({
+            pickMethod: PickMethod.FACES_EXCLUDING,
+            sizing: AssemblySizing.ALL_HOLES,
+            flipped: false,
+            outcome: AssemblyJobOutcome.SUCCESS,
+            holes: { [HoleResult.THROUGH]: 2 },
+            warnedHoles: 0,
+            stacks: { [FastenerStack.NUT]: 2 },
+            parts: [SCREW_COUNT],
+            inserted: 4,
+            fastened: 4,
+            replaced: 0,
+            ...overrides
+        });
+
+        it("adds each run to the day's runs, holes, stack-ups and parts", async () => {
+            await trackAssemblyRun(env, TEST_USER_ID, summary());
+            await trackAssemblyRun(
+                env,
+                TEST_USER_ID,
+                summary({
+                    flipped: true,
+                    outcome: AssemblyJobOutcome.PARTIAL,
+                    holes: {
+                        [HoleResult.THROUGH]: 1,
+                        [HoleResult.NO_FIT]: 1
+                    },
+                    warnedHoles: 1,
+                    stacks: { [FastenerStack.NUT]: 1 },
+                    parts: [{ ...SCREW_COUNT, count: 1 }],
+                    inserted: 2,
+                    fastened: 1
+                })
+            );
+            await trackAssemblyRun(
+                env,
+                TEST_USER_ID,
+                summary({
+                    sizing: AssemblySizing.MANUAL,
+                    outcome: AssemblyJobOutcome.FAILED,
+                    holes: {},
+                    stacks: {},
+                    parts: [],
+                    inserted: 0,
+                    fastened: 0
+                })
+            );
+
+            const runs = await db
+                .select()
+                .from(dailyAssemblyRunMetrics)
+                .orderBy(dailyAssemblyRunMetrics.sizing)
+                .all();
+            expect(runs).toMatchObject([
+                {
+                    pickMethod: PickMethod.FACES_EXCLUDING,
+                    sizing: AssemblySizing.ALL_HOLES,
+                    runs: 2,
+                    partialRuns: 1,
+                    failedRuns: 0,
+                    flippedRuns: 1,
+                    insertedParts: 6,
+                    fastenedParts: 5,
+                    warnedHoles: 1
+                },
+                {
+                    sizing: AssemblySizing.MANUAL,
+                    runs: 1,
+                    failedRuns: 1
+                }
+            ]);
+            const holes = await db
+                .select()
+                .from(dailyAssemblyHoleMetrics)
+                .all();
+            expect(
+                Object.fromEntries(holes.map((row) => [row.result, row.holes]))
+            ).toEqual({ [HoleResult.THROUGH]: 3, [HoleResult.NO_FIT]: 1 });
+            expect(
+                await db.select().from(dailyAssemblyStackMetrics).all()
+            ).toMatchObject([{ stack: FastenerStack.NUT, screws: 3 }]);
+            expect(
+                await db.select().from(dailyAssemblyPartMetrics).all()
+            ).toMatchObject([{ ...SCREW_COUNT, count: 3 }]);
+        });
+
+        it("records the run under no library, its summary in the log's data", async () => {
+            await trackAssemblyRun(env, TEST_USER_ID, summary());
+
+            const [event] = loggedEvents();
+            expect(event).toMatchObject({
+                type: EventType.ASSEMBLY_RUN,
+                libraryId: null,
+                schemaVersion: EVENT_SCHEMA_VERSION
+            });
+            expect(JSON.parse(toLogRecord(event).data)).toMatchObject({
+                assembly_run: summary()
             });
             expect(await db.select().from(dailyUserActivity).all()).toEqual([]);
         });

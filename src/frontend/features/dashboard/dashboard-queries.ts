@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { apiGet } from "../../lib/api-client";
 import type {
+    AutoAssemblyUsageOut,
     DailyUsePoint,
     FeatureReachOut,
     FeatureScriptUsageOut,
@@ -83,6 +84,17 @@ export function getVersionManagerQuery(range: DayRange) {
 
 export function getOverviewFeatureScriptsQuery(range: DayRange) {
     return overviewQuery<FeatureScriptUsageOut>("featurescripts", range);
+}
+
+export function getAutoAssemblyQuery(range: DayRange) {
+    return queryOptions<AutoAssemblyUsageOut>({
+        queryKey: ["analytics", "auto-assembly", range.from, range.to],
+        placeholderData: keepPreviousData,
+        queryFn: () =>
+            apiGet("/analytics/auto-assembly", {
+                query: { from: range.from, to: range.to }
+            })
+    });
 }
 
 export function getOverviewFeatureReachQuery(range: DayRange) {

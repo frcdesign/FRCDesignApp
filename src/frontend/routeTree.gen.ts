@@ -15,6 +15,7 @@ import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
@@ -64,6 +65,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
+  id: '/auto-assembly',
+  path: '/auto-assembly',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const AppVersionManagerRoute = AppVersionManagerRouteImport.update({
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard': typeof DashboardIndexRoute
   '/app/featurescripts': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard'
     | '/app/featurescripts'
     | '/dashboard/library/$libraryId/part'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
@@ -396,6 +408,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/auto-assembly': {
+      id: '/dashboard/auto-assembly'
+      path: '/auto-assembly'
+      fullPath: '/dashboard/auto-assembly'
+      preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/app/version-manager': {
@@ -609,11 +628,13 @@ const DashboardLibraryLibraryIdRouteRouteWithChildren =
   )
 
 interface DashboardRouteRouteChildren {
+  DashboardAutoAssemblyRoute: typeof DashboardAutoAssemblyRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardLibraryLibraryIdRouteRoute: typeof DashboardLibraryLibraryIdRouteRouteWithChildren
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardAutoAssemblyRoute: DashboardAutoAssemblyRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardLibraryLibraryIdRouteRoute:
     DashboardLibraryLibraryIdRouteRouteWithChildren,

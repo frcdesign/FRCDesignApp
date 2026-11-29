@@ -20,7 +20,7 @@ imports
 
 ```ts
 /** Bump when the columns' meaning changes. */
-const EVENT_SCHEMA_VERSION = 3;
+const EVENT_SCHEMA_VERSION = 5;
 
 /** Rows imported from the legacy app's log; see Imported history. */
 const LEGACY_SCHEMA_VERSION = 0;
@@ -39,7 +39,9 @@ enum EventType {
     /** A favorite's default configuration saved; see `features/favorites`. Not a use. */
     DEFAULT_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
-    MASS_REPORT = "mass_report"
+    MASS_REPORT = "mass_report",
+    /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
+    ASSEMBLY_RUN = "assembly_run"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -120,6 +122,12 @@ function trackMassReport(c: AppContext, assembly: ElementPath): Promise<void>;
 async function trackVersionRun(
     env: AppBindings,
     event: VersionRunEvent
+): Promise<void>;
+// Awaited inside Auto Assembly's `record-run` step, which swallows its failure.
+async function trackAssemblyRun(
+    env: TrackingBindings,
+    userId: string,
+    summary: AssemblyRunSummary
 ): Promise<void>;
 // Awaited by Auto Assembly's `record-inserts` step: one event per part.
 async function recordInserts(
@@ -262,6 +270,10 @@ type LoggedEvent = {
     reportCategory: FeedbackCategory | null;
     reportSource: FeedbackSource | null;
     reportTeamNumber: number | null;
+    /** The FeatureScript an add or a report names: its constant. */
+    featureType: string | null;
+    /** An Auto Assembly run: how it was set up, what each hole got, and what went in; from schema version 5. */
+    assemblyRun: AssemblyRunSummary | null;
 };
 ```
 
@@ -274,6 +286,7 @@ function asUse(event: LoggedEvent): LoggedUse | undefined;
 function asFeatureAdd(event: LoggedEvent): LoggedFeatureAdd | undefined;
 function asVersionRun(event: LoggedEvent): LoggedVersionRun | undefined;
 function asReport(event: LoggedEvent): LoggedReport | undefined;
+function asAssemblyRun(event: LoggedEvent): LoggedAssemblyRun | undefined;
 
 /** Who sent a report, when they weren't signed in. */
 const SIGNED_OUT_USER_ID = "signed-out";
@@ -303,6 +316,8 @@ type UseColumns = Omit<
     | keyof VersionRunColumns
     | keyof ReportColumns
     | keyof ElementColumns
+    | keyof FeatureAddColumns
+    | keyof AssemblyRunColumns
 >;
 
 /** What only a version run fills in. */
@@ -330,6 +345,7 @@ const NO_ELEMENT: ElementColumns;
 const NOT_A_VERSION_RUN: VersionRunColumns;
 const NOT_A_REPORT: ReportColumns;
 const NOT_A_FEATURE_ADD: FeatureAddColumns;
+const NOT_AN_ASSEMBLY_RUN: AssemblyRunColumns;
 
 /** A logged insert or download, whose own columns a reader can then count on. */
 type LoggedUse = LoggedEvent & {
@@ -392,11 +408,12 @@ GET /api/analytics/summary/library/:libraryId                       LibrarySumma
 GET /api/analytics/health/library/:libraryId?v=                     LibraryHealthCounts, cached by the library's version
 GET /api/analytics/parts/library/:libraryId                         PartUsageOut[]
 GET /api/analytics/insertable/library/:libraryId/element/:elementId InsertableReportOut
+GET /api/analytics/auto-assembly                                    AutoAssemblyUsageOut
 ```
 
 `src/backend/features/analytics/metric-queries.ts`, `growth.ts`,
-`part-queries.ts`, `report-queries.ts`, `featurescript-queries.ts` and
-`feature-reach.ts`, the reads behind them
+`part-queries.ts`, `report-queries.ts`, `featurescript-queries.ts`,
+`assembly-queries.ts` and `feature-reach.ts`, the reads behind them
 
 ```ts
 async function getTotals(
@@ -429,6 +446,12 @@ async function getFeatureScriptUsage(
     db: Db,
     range: DayRange
 ): Promise<FeatureScriptUsageOut>;
+// Every breakdown's keys, at zero if unused; each part named from the loaded
+// catalog, by its id where the catalog no longer has it.
+async function getAutoAssemblyUsage(
+    db: Db,
+    range: DayRange
+): Promise<AutoAssemblyUsageOut>;
 // Who was about each day: library activity unioned with app opens.
 function activeUserRows(db: Db, range: DayRange, libraryId?: LibraryId);
 // How many of them over the whole range: a union of ids, which dedupes them.
@@ -452,11 +475,7 @@ async function getGrowth(
     libraryId?: LibraryId
 ): Promise<GrowthOut>;
 // From `insertables`, so unused parts list at zero and removed ones don't list.
-function getPartRows(
-    db: Db,
-    libraryId: LibraryId,
-    options: { visibleOnly?: boolean } = {}
-): Promise<PartRow[]>;
+function getPartRows(db: Db, libraryId: LibraryId): Promise<PartRow[]>;
 async function getWindowedUseCounts(
     db: Db,
     libraryId: LibraryId,
@@ -723,6 +742,40 @@ interface FeatureScriptUsageOut {
     features: FeatureScriptUsage[];
 }
 
+/** One kind of part Auto Assembly inserted: its catalog ids, and their names where the catalog still has them. */
+interface AssemblyPartUsage {
+    role: RunPartRole;
+    vendor: string;
+    size: string;
+    /** A screw's head, or a washer's or nut's type. */
+    variant: string;
+    vendorName: string;
+    sizeName: string;
+    variantName: string;
+    count: number;
+}
+
+/** Auto Assembly's runs over the range. Each breakdown lists every key, so an unused one reads as zero. */
+interface AutoAssemblyUsageOut {
+    runs: number;
+    /** Distinct people who inserted a part with it. */
+    users: number;
+    partialRuns: number;
+    failedRuns: number;
+    flippedRuns: number;
+    insertedParts: number;
+    fastenedParts: number;
+    replacedScrews: number;
+    warnedHoles: number;
+    pickMethods: Record<PickMethod, number>;
+    sizings: Record<AssemblySizing, number>;
+    holes: Record<HoleResult, number>;
+    /** Screws inserted, by the parts that went in with each. */
+    stacks: Record<FastenerStack, number>;
+    /** Most inserted first. */
+    parts: AssemblyPartUsage[];
+}
+
 /** How recently a person must have been first seen to count as new: this week or the three before. */
 const NEW_USER_WEEKS = 4;
 
@@ -854,7 +907,7 @@ POST /api/app-open                                trackAppOpen, sent by /init's 
 
 `src/frontend/features/dashboard/dashboard-queries.ts`, one query per route,
 keyed by the range; and `src/frontend/routes/dashboard/`, the pages: overview,
-library, part
+library, part, Auto Assembly
 
 ```ts
 // One per overview area; each loads, and fails, on its own.
@@ -874,6 +927,7 @@ function getInsertableReportQuery(
 );
 function getHealthQuery(libraryId: LibraryId, cacheVersion: number);
 function getOverviewHealthQuery();
+function getAutoAssemblyQuery(range: DayRange);
 // The first failure among several queries, else the first still loading.
 function firstPending(
     queries: UseQueryResult<unknown>[]
@@ -1007,6 +1061,80 @@ function InsertMethodBreakdown(props: { totals: AnalyticsTotals }): ReactNode;
 function FastenMethodBreakdown(props: { totals: AnalyticsTotals }): ReactNode;
 ```
 
+`src/frontend/features/dashboard/assembly-usage.tsx`, the Auto Assembly
+dashboard's body
+
+```tsx
+// Tiles, a card per breakdown, and the parts of one kind at a time.
+function AssemblyUsage(props: { usage: AutoAssemblyUsageOut }): ReactNode;
+```
+
+`src/backend/features/auto-assembly/run-summary.ts`, a leaf module the
+dashboard also imports
+
+```ts
+// What a finished run records: from its request, and the status it ended with.
+function summarizeRun(
+    request: AutoAssemblyIn,
+    status: AssemblyJobStatus
+): AssemblyRunSummary;
+
+/** How the holes were picked. Faces split by whether any of their edges were excluded. */
+enum PickMethod {
+    FACES = "faces",
+    FACES_EXCLUDING = "faces-excluding",
+    CIRCULAR_EDGES = "circular-edges",
+    EXISTING_SCREWS = "existing-screws"
+}
+
+/** How screws were sized: automatic, by its stop condition, or one length by hand. */
+enum AssemblySizing {
+    ALL_HOLES = "all-holes",
+    MAX_LENGTH = "max-length",
+    FACE = "face",
+    MANUAL = "manual"
+}
+
+/** What became of a hole a run planned. */
+enum HoleResult {
+    THROUGH = "through",
+    TAPPED = "tapped",
+    BLIND = "blind",
+    /** It had a plan, but the run stopped before its screw went in. */
+    NOT_INSERTED = "not-inserted",
+    NO_FIT = "no-fit",
+    ALREADY_FASTENED = "already-fastened",
+    SKIPPED = "skipped"
+}
+
+/** The parts on one screw a run inserted, the screw included. */
+enum FastenerStack {
+    SCREW = "screw",
+    SCREW_WASHER = "screw-washer",
+    NUT = "nut",
+    SCREW_WASHER_NUT = "screw-washer-nut",
+    NUT_WASHER = "nut-washer",
+    BOTH_WASHERS = "both-washers"
+}
+
+/** A finished run, as the event log keeps it. */
+interface AssemblyRunSummary {
+    pickMethod: PickMethod;
+    sizing: AssemblySizing;
+    /** Whether any hole or screw was turned to go in from the far end. */
+    flipped: boolean;
+    outcome: AssemblyJobOutcome;
+    holes: Partial<Record<HoleResult, number>>;
+    /** Holes fastened with a warning: a screw that misses its hole, or no nut. */
+    warnedHoles: number;
+    stacks: Partial<Record<FastenerStack, number>>;
+    parts: AssemblyPartCount[];
+    inserted: number;
+    fastened: number;
+    replaced: number;
+}
+```
+
 `src/backend/features/auto-assembly/track-inserts.ts`
 
 ```ts
@@ -1027,6 +1155,8 @@ Named, not copied: `AppContext` and `AppBindings` (`src/backend/lib/context.ts`)
 and `ConfigurationParameter` ([configurations.md](./configurations.md)), the
 Version Manager's `VersionJobKind`, `VersionJobOutcome`, `VersionJobStatus`,
 `PushScopeKind` and `PullScopeKind` ([version-manager.md](./version-manager.md)),
+Auto Assembly's `AutoAssemblyIn`, `AssemblyJobStatus`, `AssemblyJobOutcome` and
+`RunPartRole` ([auto-assembly.md](./auto-assembly.md)),
 and feedback's `FeedbackTopic`, `FeedbackCategory` and `FeedbackSource`
 ([feedback.md](./feedback.md)).
 
@@ -1060,9 +1190,19 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   `feature_type`. A FeatureScript add has its feature's constant in
   `feature_type`, and its Feature Studio's path in the loaded version in the
   element columns. A default configuration saved on a favorite has its library
-  and its part's path and insertable. Keyed on
-  Onshape's element id with no foreign keys, so history survives a reload or a
-  re-added tab.
+  and its part's path and insertable. An Auto Assembly run has its summary
+  (`AssemblyRunSummary`) as JSON in `assembly_run`, from schema version 5:
+    - how its holes were picked and its screws sized;
+    - whether it flipped a hole, and how it ended;
+    - each planned hole by what became of it, and how many had a warning;
+    - each screw inserted by the parts that went in with it;
+    - each kind of part inserted, by its catalog ids;
+    - the parts inserted and fastened, and the screws updated.
+
+    Element events are keyed on
+    Onshape's element id with no foreign keys, so history survives a reload or a
+    re-added tab.
+
 - Rows imported from the legacy app (see Imported history) have
   `schema_version` 0 (`LEGACY_SCHEMA_VERSION`), an id of `legacy-` and the
   Cloud Logging entry's `insert_id`, and `source` `unknown`. Their `instance_id`
@@ -1072,6 +1212,7 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
 - `library_id` is null for an event that belongs to no library: an app open,
   which is the app being opened rather than the page it resumes into, a
   version run, which acts on the Onshape document the app was launched from,
+  an Auto Assembly run, which acts on the assembly it was launched in,
   a FeatureScript add, and a report about the app itself or the FeatureScripts. A report from somebody signed out has
   `user_id` `signed-out` (`SIGNED_OUT_USER_ID`).
 
@@ -1084,7 +1225,9 @@ no foreign key crosses between them):
   `daily_configuration_metrics`, `daily_user_activity`, `user_stats`,
   `daily_app_opens`, `daily_version_metrics`, `daily_report_metrics`,
   `daily_featurescript_metrics`, `daily_featurescript_users`,
-  `daily_feature_users`.
+  `daily_feature_users`, `daily_assembly_run_metrics`,
+  `daily_assembly_hole_metrics`, `daily_assembly_stack_metrics`,
+  `daily_assembly_part_metrics`.
 - A use writes every library rollup, an insert and a download alike.
   `daily_metrics` keeps a row per event type, so the uses are the sum of the
   `insert` and `download` rows and either can be read alone. Beside its
@@ -1100,6 +1243,21 @@ no foreign key crosses between them):
 - `daily_version_metrics` is keyed by day: runs, update-only runs, runs that
   partially failed and runs that failed outright, versions created and tabs
   updated.
+- An Auto Assembly run writes four tables, none keyed by library:
+    - `daily_assembly_run_metrics`, keyed by day, `PickMethod` and
+      `AssemblySizing`: runs, partial and failed runs, runs that flipped a
+      hole, parts inserted and fastened, screws updated, and holes with a
+      warning;
+    - `daily_assembly_hole_metrics`, keyed by day and `HoleResult`: holes;
+    - `daily_assembly_stack_metrics`, keyed by day and `FastenerStack`:
+      screws;
+    - `daily_assembly_part_metrics`, keyed by day, `RunPartRole`, vendor, size
+      and variant (a screw's head, or a washer's or nut's type), by the
+      catalog's ids: parts.
+
+    A row per key, so a new result or stack-up needs no column. Its inserts
+    are uses of their own, recorded apart (`recordRunInserts`).
+
 - `daily_featurescript_metrics` is keyed by day and feature type: the count of
   adds. `daily_featurescript_users` holds who added each feature on a day, so
   distinct users come from rollups. Keyed by the feature's constant, which
@@ -1126,7 +1284,8 @@ no foreign key crosses between them):
   `0015_feature_reach.sql` on. Its history was filled from D1's `events`,
   matching `featuresOf`, before that table was dropped.
 
-    `at_insert_location` and `default_selection` begin with schema version 4.
+    `at_insert_location` and `default_selection` begin with schema version 4,
+    and `assembly_run` with version 5.
 
 - `users`, in `db/schema.ts`, is each person's record. `record` creates it,
   dated `created_at`, in the same batch as their first event that names a
@@ -1161,7 +1320,9 @@ no foreign key crosses between them):
    handoff calls `POST /api/app-open`, which calls `trackAppOpen`; the
    Version Manager's workflow calls `trackVersionRun` in its `record-run` step
    once its run has finished, so a run that failed halfway still records what
-   it managed; `POST /api/update-references` records one in the background once
+   it managed; Auto Assembly's workflow calls `trackAssemblyRun` in its own
+   `record-run` step, after `finish-job`, however the run ended, with the
+   summary `summarizeRun` makes of its request and final status; `POST /api/update-references` records one in the background once
    it has updated a library document's references; `POST /api/feedback` calls `trackReport` once the report is
    posted to Discord (see [feedback.md](./feedback.md));
    `POST /api/featurescripts/:featureId/add` calls `trackFeatureAdd` once
@@ -1262,6 +1423,23 @@ panel. Its routes read only rollups and return only aggregates:
 - **Part** — one element's history, the share of its uses that went
   into an assembly, and usage of each configuration option, split per way
   the option is shown (`toParameterInstances`).
+- **Auto Assembly** — `GET /api/analytics/auto-assembly`, over the navbar's
+  range, with no library. Tiles for runs, users, parts inserted, screws
+  updated, holes with a warning and runs with a flipped hole. Users are those
+  who inserted a part with it (`daily_feature_users`), so a run that inserted
+  nothing names nobody. A card for each breakdown, every key listed even at
+  zero:
+    - how runs ended;
+    - how holes were picked (faces split by whether edges were excluded);
+    - how screws were sized (each stop condition, or manual);
+    - what each hole got: a through, tapped or blind hole for one whose screw
+      went in, and why for one that got none;
+    - the stack-ups inserted, a screw each;
+    - parts by kind.
+
+    Then a table of one kind of part at a time, by vendor, size and head or
+    type, most inserted first. The route names them from the catalog
+    FRCDesignLib last loaded; an id it no longer has shows as itself.
 
 The overview has no page-wide range. **Uses over time** and **Feature usage**
 each pick their own (All time, 1 year, 90 days or 30 days,
@@ -1275,9 +1453,9 @@ days (`OVERVIEW_TOTALS_PRESET`). Each says which beside its title;
 Changing a range or another switch keeps the page where it is
 (`resetScroll: false`). A section keeps its last answer on screen while the
 next loads (`keepPreviousData`), so it doesn't shrink to a loader and move the
-page; a library's sections only for the same library. The library and part
-dashboards keep the range picker in the navbar, which the overview
-hides.
+page; a library's sections only for the same library. The library, part and
+Auto Assembly dashboards keep the range picker in the navbar, which the
+overview hides; only the library and part dashboards add the library menu.
 
 **Feature usage** is one small chart per `AppFeature` but the default
 configuration, which is recorded and not charted. A chart has a point a day
@@ -1352,7 +1530,8 @@ is withheld while its baseline reaches back before tracking began.
 - Besides `daily_feature_users`, which every event that is a use of an
   `AppFeature` writes, an event without a library writes one rollup and no
   other: `daily_app_opens` for an open, `daily_version_metrics` for a version
-  run, and a FeatureScript add its two, `daily_featurescript_metrics` and
+  run, an Auto Assembly run its four `daily_assembly_*` tables, and a
+  FeatureScript add its two, `daily_featurescript_metrics` and
   `daily_featurescript_users`. A report writes `daily_report_metrics` alone,
   with a library or without, and a default configuration nothing else. Every
   other rollup is keyed by library.

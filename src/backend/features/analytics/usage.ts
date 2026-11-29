@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 4;
+export const EVENT_SCHEMA_VERSION = 5;
 
 /** Rows imported from the legacy app's log; see `scripts/migrate-analytics`. */
 export const LEGACY_SCHEMA_VERSION = 0;
@@ -23,7 +23,9 @@ export enum EventType {
     /** A favorite's default configuration saved; see `features/favorites`. Not a use. */
     DEFAULT_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
-    MASS_REPORT = "mass_report"
+    MASS_REPORT = "mass_report",
+    /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
+    ASSEMBLY_RUN = "assembly_run"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

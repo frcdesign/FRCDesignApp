@@ -14,14 +14,14 @@ export function useDashboardLibraryId(): LibraryId | undefined {
 }
 
 /** The dashboards reachable from the navbar. */
-export type DashboardKey = "app" | "library" | "part";
+export type DashboardKey = "app" | "library" | "part" | "auto-assembly";
 
 interface DashboardDefinition {
     key: DashboardKey;
     label: string;
     /** The route path; library-scoped ones take a `libraryId` param. */
     to: string;
-    /** False for the app dashboard, which spans every library. */
+    /** False for a dashboard that spans every library. */
     needsLibrary: boolean;
 }
 
@@ -43,6 +43,12 @@ export const DASHBOARDS: DashboardDefinition[] = [
         label: "Part dashboard",
         to: "/dashboard/library/$libraryId/part",
         needsLibrary: true
+    },
+    {
+        key: "auto-assembly",
+        label: "Auto Assembly dashboard",
+        to: "/dashboard/auto-assembly",
+        needsLibrary: false
     }
 ];
 
@@ -76,6 +82,7 @@ export const DEFAULT_LIBRARY = LibraryId.FRC_DESIGN_LIB;
 /** Which dashboard a path belongs to, for highlighting the current one. */
 export function toDashboardKey(pathname: string): DashboardKey {
     if (pathname.endsWith("/part")) return "part";
+    if (pathname.endsWith("/auto-assembly")) return "auto-assembly";
     if (pathname.includes("/library/")) return "library";
     return "app";
 }

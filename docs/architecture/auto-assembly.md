@@ -492,7 +492,8 @@ enum AssemblyJobOutcome {
 `src/backend/features/auto-assembly/workflow.ts`
 
 ```ts
-// A run, step by step: index, insert, fasten, record its inserts, finish.
+// A run, step by step: index, insert, fasten, record its inserts, finish,
+// record the run.
 class AutoAssemblyWorkflow extends WorkflowEntrypoint<
     AppBindings,
     AssemblyJobParams
@@ -506,6 +507,11 @@ interface AssemblyJobParams {
     request: AutoAssemblyIn;
 }
 ```
+
+`src/backend/features/auto-assembly/run-summary.ts`, a leaf module the
+dashboard also imports: what analytics records of a finished run
+(`summarizeRun`, `AssemblyRunSummary`). Its enums and the dashboard that reads
+them are in [analytics.md](./analytics.md).
 
 `src/backend/features/auto-assembly/index-holes.ts`,
 `src/backend/features/auto-assembly/assembly-read.ts`,
@@ -1490,6 +1496,19 @@ recorded with why, and the steps after it are skipped.
    failure to record is logged and nothing else.
 6. **Finish** (`finish-job`): stores `COMPLETE` or `FAILED`, with how many parts
    were inserted and fastened and screws updated, and when.
+7. **Record the run** (`record-run`), however it ended: `summarizeRun` reads
+   the request and the finished status, and `trackAssemblyRun` records it.
+   The summary holds:
+    - how the holes were picked, faces split by whether edges were excluded;
+    - how screws were sized, by stop condition or manual;
+    - whether a hole or the screws were flipped, and how the run ended;
+    - each planned hole by what became of it. A ready hole counts by its
+      end (through, tapped or blind) only once its screw went in;
+    - each screw inserted by the parts that went in with it;
+    - each part inserted by vendor, size and head or type.
+
+    A failure to record is logged and nothing else. See
+    [analytics.md](./analytics.md).
 
 ### Reporting
 

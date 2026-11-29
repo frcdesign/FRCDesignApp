@@ -6,6 +6,13 @@ import type {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
+import type {
+    AssemblySizing,
+    FastenerStack,
+    HoleResult,
+    PickMethod
+} from "../auto-assembly/run-summary";
+import type { RunPartRole } from "../auto-assembly/contract";
 
 /** Every target is listed, so an unused one reads as zero. They sum to the uses. */
 export type UseTargets = Record<UseTarget, number>;
@@ -139,6 +146,40 @@ export interface VersionManagerTotals {
     createdVersions: number;
     /** Current, not over the range: a link is state, not an event. */
     links: number;
+}
+
+/** One kind of part Auto Assembly inserted: its catalog ids, and their names where the catalog still has them. */
+export interface AssemblyPartUsage {
+    role: RunPartRole;
+    vendor: string;
+    size: string;
+    /** A screw's head, or a washer's or nut's type. */
+    variant: string;
+    vendorName: string;
+    sizeName: string;
+    variantName: string;
+    count: number;
+}
+
+/** Auto Assembly's runs over the range. Each breakdown lists every key, so an unused one reads as zero. */
+export interface AutoAssemblyUsageOut {
+    runs: number;
+    /** Distinct people who inserted a part with it. */
+    users: number;
+    partialRuns: number;
+    failedRuns: number;
+    flippedRuns: number;
+    insertedParts: number;
+    fastenedParts: number;
+    replacedScrews: number;
+    warnedHoles: number;
+    pickMethods: Record<PickMethod, number>;
+    sizings: Record<AssemblySizing, number>;
+    holes: Record<HoleResult, number>;
+    /** Screws inserted, by the parts that went in with each. */
+    stacks: Record<FastenerStack, number>;
+    /** Most inserted first. */
+    parts: AssemblyPartUsage[];
 }
 
 /** Reports of one kind about one topic, over the range. */

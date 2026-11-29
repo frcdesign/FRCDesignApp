@@ -55,6 +55,8 @@ import {
 } from "./insert";
 import { reportJob } from "./jobs";
 import { recordRunInserts } from "./track-inserts";
+import { summarizeRun } from "./run-summary";
+import { trackAssemblyRun } from "../analytics/tracking";
 import { orphanedMates, type Replacement } from "./replace";
 import { planHoles } from "./planner";
 import { pickProblems } from "./check";
@@ -146,6 +148,18 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
                 await reportJob(this.env, request.assembly, status);
                 return status;
             }
+        );
+        await step.do("record-run", () =>
+            trackAssemblyRun(
+                this.env,
+                userId,
+                summarizeRun(request, finished)
+            ).catch((trackError: unknown) =>
+                console.error(
+                    "Failed to record an Auto Assembly run",
+                    trackError
+                )
+            )
         );
         return finished;
     }

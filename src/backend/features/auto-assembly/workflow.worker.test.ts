@@ -39,7 +39,13 @@ import { getJobStatus } from "./jobs";
 import type { AssemblyJobParams } from "./workflow";
 import { getDb } from "../../db/client";
 import { dailyMetrics } from "../analytics/schema";
-import { UseSource } from "../analytics/usage";
+import { EventType, UseSource } from "../analytics/usage";
+import {
+    AssemblySizing,
+    FastenerStack,
+    HoleResult,
+    PickMethod
+} from "./run-summary";
 import { seedGroup, seedInsertable } from "../../../__test_utils__/seed";
 
 /** Runs the workflow to its end and answers what it stored. */
@@ -209,7 +215,9 @@ describe("AutoAssemblyWorkflow", () => {
             }
         });
 
-        const recorded = loggedEvents();
+        const recorded = loggedEvents().filter(
+            (event) => event.type === EventType.INSERT
+        );
         // Washer, screw, nut
         expect(
             recorded.map((event) => [
@@ -509,5 +517,65 @@ describe("AutoAssemblyWorkflow", () => {
         );
         expect(Assemblies.insertTransformedInstances).not.toHaveBeenCalled();
         expect(assemblyJobOutcome(status)).toBe(AssemblyJobOutcome.FAILED);
+        const [recorded] = loggedEvents();
+        expect(recorded.type).toBe(EventType.ASSEMBLY_RUN);
+        expect(recorded.assemblyRun).toMatchObject({
+            outcome: AssemblyJobOutcome.FAILED,
+            holes: {},
+            parts: [],
+            inserted: 0
+        });
+    });
+
+    it("records the run: how it was set up, what each hole got, and what went in", async () => {
+        await run("run-recorded", {
+            sessionId: "session",
+            userId: "user",
+            request: {
+                ...BODY,
+                options: { ...BODY.options, screwWasher: WASHER }
+            }
+        });
+
+        const runs = loggedEvents().filter(
+            (event) => event.type === EventType.ASSEMBLY_RUN
+        );
+        expect(runs).toHaveLength(1);
+        expect(runs[0]).toMatchObject({ userId: "user", libraryId: null });
+        expect(runs[0].assemblyRun).toMatchObject({
+            pickMethod: PickMethod.CIRCULAR_EDGES,
+            sizing: AssemblySizing.ALL_HOLES,
+            flipped: false,
+            outcome: AssemblyJobOutcome.SUCCESS,
+            holes: { [HoleResult.THROUGH]: 1 },
+            stacks: { [FastenerStack.SCREW_WASHER_NUT]: 1 },
+            inserted: 3,
+            fastened: 3
+        });
+        expect(runs[0].assemblyRun?.parts).toEqual(
+            expect.arrayContaining([
+                {
+                    role: RunPartRole.SCREW,
+                    vendor: "GENERIC",
+                    size: "NO_10_32",
+                    variant: "BUTTON",
+                    count: 1
+                },
+                {
+                    role: RunPartRole.SCREW_WASHER,
+                    vendor: WASHER.vendor,
+                    size: WASHER.size,
+                    variant: WASHER.type,
+                    count: 1
+                },
+                {
+                    role: RunPartRole.NUT,
+                    vendor: "MCMASTER",
+                    size: "NO_10_32",
+                    variant: "NYLOCK",
+                    count: 1
+                }
+            ])
+        );
     });
 });

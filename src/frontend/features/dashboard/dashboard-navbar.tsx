@@ -24,6 +24,9 @@ interface DashboardTabsProps {
 export function DashboardNavbar(): ReactNode {
     const pathname = useRouterState({ select: (s) => s.location.pathname });
     const current = toDashboardKey(pathname);
+    const needsLibrary = DASHBOARDS.find(
+        (entry) => entry.key === current
+    )?.needsLibrary;
 
     return (
         <Stack gap={0}>
@@ -34,7 +37,7 @@ export function DashboardNavbar(): ReactNode {
                     <SettingsControls />
                 </Group>
             </NavbarRow>
-            {/* The app dashboard picks no library, and its sections set their own ranges. */}
+            {/* The app dashboard's sections set their own ranges. */}
             {current !== "app" && (
                 <Group
                     gap="sm"
@@ -43,7 +46,7 @@ export function DashboardNavbar(): ReactNode {
                     align="center"
                     className={styles.dividerBottom}
                 >
-                    <LibraryMenu dashboard={current} />
+                    {needsLibrary && <LibraryMenu dashboard={current} />}
                     <Group gap="sm" ml="auto">
                         <RangeControl />
                     </Group>

@@ -6,6 +6,7 @@ import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
 import { getDb } from "../../db/client";
 import type {
+    AutoAssemblyUsageOut,
     DailyUsePoint,
     FeatureReachOut,
     FeatureScriptUsageOut,
@@ -46,6 +47,7 @@ import {
 } from "./metric-queries";
 import { getReportedParts, getReportSummary } from "./report-queries";
 import { getFeatureScriptUsage } from "./featurescript-queries";
+import { getAutoAssemblyUsage } from "./assembly-queries";
 import { getFeatureReach } from "./feature-reach";
 import { libraryTopic } from "../feedback/contract";
 import {
@@ -131,6 +133,17 @@ analyticsRoutes.get(
         const db = getDb(c.env.DB);
         const usage = await getFeatureScriptUsage(db, c.req.valid("query"));
         return c.json(usage satisfies FeatureScriptUsageOut);
+    }
+);
+
+/** GET /api/analytics/auto-assembly */
+analyticsRoutes.get(
+    "/analytics/auto-assembly",
+    validate("query", rangeQuery),
+    async (c) => {
+        const db = getDb(c.env.DB);
+        const usage = await getAutoAssemblyUsage(db, c.req.valid("query"));
+        return c.json(usage satisfies AutoAssemblyUsageOut);
     }
 );
 

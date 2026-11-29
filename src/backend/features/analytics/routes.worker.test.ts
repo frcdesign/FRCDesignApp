@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { insertables, users } from "../../db/schema";
 import {
     dailyAppOpens,
@@ -19,6 +19,7 @@ import {
 } from "./schema";
 import {
     TEST_LIBRARY_ID,
+    TEST_USER_ID,
     TEST_ASSEMBLY_PATH,
     TEST_PART_STUDIO_ID,
     TEST_PART_STUDIO_PATH,
@@ -47,8 +48,19 @@ import {
     type LibrarySummaryOut,
     type InsertableReportOut,
     type LibraryHealthCounts,
-    type PartUsageOut
+    type PartUsageOut,
+    type AutoAssemblyUsageOut
 } from "./contract";
+import { trackAssemblyRun } from "./tracking";
+import * as FastenerSets from "../auto-assembly/fastener-set";
+import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
+import { AssemblyJobOutcome, RunPartRole } from "../auto-assembly/contract";
+import {
+    AssemblySizing,
+    FastenerStack,
+    HoleResult,
+    PickMethod
+} from "../auto-assembly/run-summary";
 import { MONTH_DAYS } from "./measures";
 import { addDays, toDayKey, toReportingDay } from "./day";
 import { BuildIssueType } from "../build-checker/issues";
@@ -205,6 +217,7 @@ describe("analytics routes", () => {
                 `/api/analytics/summary/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/parts/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/health/library/${TEST_LIBRARY_ID}?v=0`,
+                `/api/analytics/auto-assembly?${ALL_TIME}`,
                 `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
             ];
 
@@ -1339,6 +1352,101 @@ describe("analytics routes", () => {
             const body: LibrarySummaryOut = await res.json();
 
             expect(body.totals.favorites).toBe(0);
+        });
+    });
+
+    describe("GET /analytics/auto-assembly", () => {
+        const get = async () => {
+            const res = await anonymousGet(
+                `/api/analytics/auto-assembly?${ALL_TIME}`
+            );
+            return res.json<AutoAssemblyUsageOut>();
+        };
+
+        it("lists every breakdown's keys at zero before any run", async () => {
+            const body = await get();
+
+            expect(body.runs).toBe(0);
+            expect(Object.values(body.pickMethods)).toHaveLength(
+                Object.values(PickMethod).length
+            );
+            expect(body.holes[HoleResult.TAPPED]).toBe(0);
+            expect(body.stacks[FastenerStack.BOTH_WASHERS]).toBe(0);
+            expect(body.sizings[AssemblySizing.MANUAL]).toBe(0);
+            expect(body.parts).toEqual([]);
+        });
+
+        it("sums the runs, and names each part from the catalog", async () => {
+            vi.spyOn(FastenerSets, "getFastenerSet").mockResolvedValue(
+                FASTENER_SET
+            );
+            const run = {
+                pickMethod: PickMethod.CIRCULAR_EDGES,
+                sizing: AssemblySizing.FACE,
+                flipped: false,
+                outcome: AssemblyJobOutcome.SUCCESS,
+                holes: { [HoleResult.TAPPED]: 1 },
+                warnedHoles: 0,
+                stacks: { [FastenerStack.SCREW]: 1 },
+                parts: [
+                    {
+                        role: RunPartRole.SCREW,
+                        vendor: "GENERIC",
+                        size: "NO_10_32",
+                        variant: "BUTTON",
+                        count: 1
+                    },
+                    {
+                        role: RunPartRole.NUT,
+                        vendor: "MCMASTER",
+                        size: "NO_10_32",
+                        variant: "GONE",
+                        count: 1
+                    }
+                ],
+                inserted: 2,
+                fastened: 2,
+                replaced: 0
+            };
+            await trackAssemblyRun(env, TEST_USER_ID, run);
+            await trackAssemblyRun(env, TEST_USER_ID, {
+                ...run,
+                pickMethod: PickMethod.EXISTING_SCREWS,
+                outcome: AssemblyJobOutcome.PARTIAL,
+                replaced: 1
+            });
+
+            const body = await get();
+            expect(body).toMatchObject({
+                runs: 2,
+                partialRuns: 1,
+                insertedParts: 4,
+                replacedScrews: 1,
+                pickMethods: {
+                    [PickMethod.CIRCULAR_EDGES]: 1,
+                    [PickMethod.EXISTING_SCREWS]: 1,
+                    [PickMethod.FACES]: 0
+                },
+                sizings: { [AssemblySizing.FACE]: 2 },
+                holes: { [HoleResult.TAPPED]: 2, [HoleResult.THROUGH]: 0 },
+                stacks: { [FastenerStack.SCREW]: 2 }
+            });
+            expect(body.parts).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        role: RunPartRole.SCREW,
+                        vendorName: "Generic",
+                        sizeName: "#10-32",
+                        variantName: "Button head",
+                        count: 2
+                    }),
+                    // A type the catalog no longer has stands for itself
+                    expect.objectContaining({
+                        vendorName: "McMaster-Carr",
+                        variantName: "GONE"
+                    })
+                ])
+            );
         });
     });
 
