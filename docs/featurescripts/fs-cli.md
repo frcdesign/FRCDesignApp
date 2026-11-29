@@ -327,7 +327,7 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 - On `cert`: the same checks, then `fs releases --run`, and a push of what it committed to `cert`. It doesn't push
   anything else to Onshape. A run whose commit isn't origin's `cert` any more (another push came after it) fails its
   releases, and the next run makes them.
-- On `main`: `fs publish --yes`, which makes every soft release hard and pushes their tags. A feature whose example is
+- On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
   `main`).
 
@@ -587,13 +587,10 @@ A release to a frontend is soft or hard, the same for FeatureScripts and part se
   workflow runs there. Without a `publish_branch`, `--hard` makes one hard at once, but never a FeatureScript's first
   release, nor one whose feature has no example.
 
-A release is tagged in git once it's hard: a FeatureScript's by its file's name
-(`robotFrame/v1.3.0`), a part set's by the set's (`fasteners/v1.2.0`, since sets share a FeatureScript), on the newest
-commit whose file is as released (`fs push` commits what it pushes, so that's usually the last one), and the tag is
-pushed to origin (`--no-push-tags` keeps it local). So `git diff robotFrame/v1.3.0 -- featurescripts/Robot/` shows
-what's changed since, and `fs changes robotFrame` uses the tag (and `fs-studios.json` at it, for files which have moved)
-without any API calls, falling back to the backend version for releases without one. A release with no commit whose
-file is as released (older ones, mostly) goes untagged; tags only make finding releases in git easier.
+Releases aren't tagged in git: every release on `main` is hard, so `main` is what people's documents have.
+`git diff origin/main -- featurescripts/Robot/` shows what's changed since, and `fs changes robotFrame` does the same for
+a FeatureScript and every studio it imports, following files moved since through `fs-studios.json` on `main`, without
+API calls. Without a `publish_branch`, it diffs against the backend version of the last release instead.
 
 `fs publish` creates the release versions the backend has that their frontends don't: each FeatureScript's and part
 set's newest (a version made now holds the frontend as it is, so older ones are left out), and a FeatureScript's
@@ -601,9 +598,9 @@ deprecation (see [Deprecating](#deprecating)). It holds back a FeatureScript who
 features (one anonymous call each), publishes the rest, and fails, so an empty example is never in a frontend version.
 
 ```
-uv run fs publish                # on main: version the frontends for every soft release, and tag them
+uv run fs publish                # on main: version the frontends for every soft release
 uv run fs publish robotFrame     # just one feature's (or a part set's: fs publish fasteners)
-uv run fs changes robotFrame     # what's changed since robotFrame's last release
+uv run fs changes robotFrame     # what's changed since main
 ```
 
 ### Test releases
@@ -612,8 +609,8 @@ A test release, to a library (`--to DOC`, a library document), does the same the
 numbered: the versions it makes, in the backend and the library, are named for the branch and commit (`Robot frame
 test - my-branch 1a2b3c4`), which aren't taken for releases, so the next release's number is untouched. The library is
 always versioned, so FRCDesignApp can load it (`--hard` changes nothing), and the entry it writes for the app (below)
-has the last release's version with the commit as its build (`1.3.0+test.1a2b3c4`). Nothing is marked released or
-tagged, and it takes no `--major`, `--minor`, or `--patch`.
+has the last release's version with the commit as its build (`1.3.0+test.1a2b3c4`). Nothing is marked released,
+and it takes no `--major`, `--minor`, or `--patch`.
 
 The frontend studio's header links its source: the backend document, and with `github` set in `[tool.fs]`, the
 repo on GitHub (the repo, not the file, so the link doesn't break when files move). It's written when the studio's
@@ -640,8 +637,8 @@ app's next load. A release keeps that side of the frontend document (`fs/fs_cli/
   name, the description (the `"Feature Type Description"` literal, so `~ CREDIT` is cut, with each `<br>` a line break),
   the version, the icon tab, whether it declares parts for Auto Assembly and allows simplification (`autoAssembly`
   and `simplification`, from its `"Auto Assembly"` and `"Simplification"` annotation keys; see
-  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `cert` (the latest code, so
-  it doesn't depend on tags, which older releases lack). A studio exporting no `defineFeature` gets none.
+  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `main` (the latest code
+  people have). A studio exporting no `defineFeature` gets none.
 
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
 by hand. `fs deprecate` takes a feature back out: its entry goes, and its icon and its example (unless another
@@ -662,8 +659,8 @@ uv run fs mark-released                  # list released FeatureScripts
 uv run fs mark-released robotFrame       # mark one released (--remove unmarks it)
 ```
 
-`uv run fs changes robotShaft` diffs a released FeatureScript, and every Feature Studio it imports, against the version
-of its last release (`--stat` lists only the files which changed). See [docs/featurescripts/feature-writeups.md](feature-writeups.md)
+`uv run fs changes robotShaft` diffs a released FeatureScript, and every Feature Studio it imports, against `main`
+(`--stat` lists only the files which changed; see [Soft and hard releases](#soft-and-hard-releases)). See [docs/featurescripts/feature-writeups.md](feature-writeups.md)
 for how it's used.
 
 ### Deprecating

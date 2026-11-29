@@ -1,6 +1,6 @@
 # Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On cert, makes the soft releases
 # releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
-# them hard and tagging them. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
+# them hard. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
 # ONSHAPE_SECRET_KEY secrets.
 name: Onshape
 
@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  # To commit what releases record, and push their tags
+  # To push what releases record
   contents: write
 
 jobs:
@@ -66,15 +66,8 @@ jobs:
       FS_BRANCH: main
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Tags go on the newest commit whose file is as released
-          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       # Fails, once the rest are published, if an example is still empty; run it again once it's modeled
       - name: Publish the soft releases
         run: uv run fs publish --yes

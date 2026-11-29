@@ -23,7 +23,7 @@ from fs_cli.branches import BranchError, check_hard, check_main_branch, check_pu
 from fs_cli.config import Config, ConfigError, Document, PartSet, Role, load_config
 from fs_cli.release_files import RELEASES_FOLDER, ReleaseFileError, pending
 from fs_cli.gen import GenerateError, generate
-from fs_cli.git import commit_all, commit_paths, file_at, has_tag, is_clean, is_repository
+from fs_cli.git import commit_all, commit_paths, fetch, file_at, has_ref, is_clean
 from fs_cli.images import Image, Images
 from fs_cli.release import (
     DEPRECATED,
@@ -33,11 +33,8 @@ from fs_cli.release import (
     frontend_document,
     plan_deprecate,
     plan_release,
-    release_tag,
     run_deprecate,
     run_release,
-    tag_release,
-    tag_versions,
     soft_releases,
     unmodeled_examples,
 )
@@ -112,13 +109,6 @@ def make_parser() -> argparse.ArgumentParser:
             "--dry-run",
             action="store_true",
             help="show what would happen without changing anything",
-        )
-
-    def no_push_tags(subparser: argparse.ArgumentParser) -> None:
-        subparser.add_argument(
-            "--no-push-tags",
-            action="store_true",
-            help="tag releases in git, but don't push the tags to origin",
         )
 
     def yes_to_deletes(subparser: argparse.ArgumentParser) -> None:
@@ -446,19 +436,17 @@ def make_parser() -> argparse.ArgumentParser:
         "--to",
         metavar="DOC",
         help="a test release, to a library document in [tool.fs.documents] instead, to load in a test FRCDesignApp: "
-        "from any branch, named for the branch and commit, always versioned there, and not numbered, marked released, "
-        "or tagged",
+        "from any branch, named for the branch and commit, always versioned there, and not numbered or marked released",
     )
     release.add_argument(
         "--hard",
         action="store_true",
-        help="a hard release: also create the version in the frontend document, which people's documents update to, "
-        "and tag it in git (not a FeatureScript's first release, whose examples need making)",
+        help="a hard release: also create the version in the frontend document, which people's documents update to "
+        "(not a FeatureScript's first release, whose examples need making)",
     )
     release.add_argument(
         "-y", "--yes", action="store_true", help="don't ask to confirm"
     )
-    no_push_tags(release)
     dry_run(release)
 
     deprecate_command = command(
@@ -484,7 +472,7 @@ def make_parser() -> argparse.ArgumentParser:
     publish_command = command(
         "publish",
         "publish soft releases, of FeatureScripts and part sets: create the release versions the backend document "
-        "has but their frontend documents don't, and tag them in git, as hard releases would have",
+        "has but their frontend documents don't, as hard releases would have",
         targets=False,
     )
     publish_command.add_argument(
@@ -497,7 +485,6 @@ def make_parser() -> argparse.ArgumentParser:
     publish_command.add_argument(
         "-y", "--yes", action="store_true", help="don't ask to confirm"
     )
-    no_push_tags(publish_command)
     dry_run(publish_command)
 
     build_command = command(
@@ -544,7 +531,6 @@ def make_parser() -> argparse.ArgumentParser:
         targets=False,
     )
     releases_command.add_argument("--run", action="store_true", help="make the pending releases")
-    no_push_tags(releases_command)
     dry_run(releases_command)
     return parser
 
@@ -669,7 +655,6 @@ def run_releases(workspace: Workspace, args: argparse.Namespace) -> int:
                 hard=file.hard,
                 yes=True,
                 dry_run=args.dry_run,
-                no_push_tags=args.no_push_tags,
                 checked=True,
             ),
         )
@@ -1022,37 +1007,40 @@ def strings(config: Config, args: argparse.Namespace) -> int:
 
 
 def changes(workspace: Workspace, args: argparse.Namespace) -> int:
-    """Diffs a FeatureScript, and each Feature Studio in the repo it imports (directly or not), against their code in
-    its last release: from its git tag (see `release_tag`), without API calls, where it has one; otherwise from the
-    backend document's version. Studios are as released, since `fs release` requires them to be pushed and in sync."""
+    """Diffs a FeatureScript, and each Feature Studio in the repo it imports (directly or not), against what's released:
+    the publish branch, where every release is hard, without API calls; or, with none, its last release's backend
+    version. Studios are as released, since `fs release` requires them to be pushed and in sync."""
     studio = find_studio(workspace, args.script)
     assert studio.remote is not None
-    versions = workspace.remote.versions(workspace.instance)
-    released = latest_release(feature_name_for(studio.remote.name), versions)
-    if released is None:
-        raise UsageError(f"{studio.path} hasn't been released.")
-    version = next(version for version in reversed(versions) if version.name == released.name)
-    at_release = InstancePath(workspace.instance.document_id, version.id, InstanceType.VERSION)
     config = workspace.config
-    tag = release_tag(studio.path, released.version)
-    # At the tag, each studio's file then, from fs-studios.json then (files may have moved since)
-    tagged_files = None
-    if has_tag(config.root, tag):
-        studios_file = file_at(config.root, tag, config.studios_path.relative_to(config.root).as_posix())
-        if studios_file is not None:
-            tagged_files = json.loads(studios_file).get("studios", {})
-    code_dir = config.code_dir.relative_to(config.root).as_posix()
+    published = _published(config)
+    if published is not None:
+        code_dir = config.code_dir.relative_to(config.root).as_posix()
+        studios_file = file_at(config.root, published, config.studios_path.relative_to(config.root).as_posix())
+        # Each studio's file there, from fs-studios.json there (files may have moved since)
+        files = json.loads(studios_file).get("studios", {}) if studios_file else {}
+        since = published
 
-    def released_code(element_id: str | None) -> str | None:
-        if element_id is None:
-            return None
-        if tagged_files is not None:
-            path = tagged_files.get(element_id)
-            return file_at(config.root, tag, f"{code_dir}/{path}") if path else None
-        try:
-            return workspace.remote.pull(at_release, element_id)
-        except ApiError:
-            return None
+        def released_code(element_id: str | None) -> str | None:
+            path = files.get(element_id) if element_id else None
+            return file_at(config.root, published, f"{code_dir}/{path}") if path else None
+
+    else:
+        versions = workspace.remote.versions(workspace.instance)
+        released = latest_release(feature_name_for(studio.remote.name), versions)
+        if released is None:
+            raise UsageError(f"{studio.path} hasn't been released.")
+        version = next(version for version in reversed(versions) if version.name == released.name)
+        at_release = InstancePath(workspace.instance.document_id, version.id, InstanceType.VERSION)
+        since = released.name
+
+        def released_code(element_id: str | None) -> str | None:
+            if element_id is None:
+                return None
+            try:
+                return workspace.remote.pull(at_release, element_id)
+            except ApiError:
+                return None
 
     project = _project(workspace.config)
     element_ids = {path: element_id for element_id, path in project.element_ids().items()}
@@ -1061,7 +1049,7 @@ def changes(workspace: Workspace, args: argparse.Namespace) -> int:
         raise UsageError(f"Couldn't read {studio.path}.")
     modules = imported_modules(project, module)
 
-    print(f"Changes since {released.name}" + (f" (tag {tag}):" if tagged_files is not None else ":"))
+    print(f"Changes since {since}:")
     unchanged = []
     for current in modules:
         element_id = element_ids.get(current.path)
@@ -1089,6 +1077,15 @@ def changes(workspace: Workspace, args: argparse.Namespace) -> int:
     if unchanged:
         print("Unchanged: " + ", ".join(unchanged))
     return 0
+
+
+def _published(config: Config) -> str | None:
+    """The publish branch, as origin has it once fetched, or as it is here; None without one."""
+    branch = config.publish_branch
+    if branch is None:
+        return None
+    fetch(config.root, branch)
+    return next((ref for ref in (f"origin/{branch}", branch) if has_ref(config.root, ref)), None)
 
 
 def update_std(workspace: Workspace, args: argparse.Namespace) -> int:
@@ -1366,9 +1363,6 @@ def release(workspace: Workspace, args: argparse.Namespace) -> int:
     assert plan.studio.local_code is not None
     if not args.hard:
         print(SOFT_RELEASED)
-    elif is_repository(config.root):
-        # In sync, so its code is what was released
-        tag_release(workspace, plan.studio.path, plan.released, plan.studio.local_code, not args.no_push_tags)
     return 0
 
 
@@ -1395,7 +1389,7 @@ def release_part_set(workspace: Workspace, part_set: PartSet, document: Document
             + ", and write their exports again"
         )
     if args.hard or plan.released is None:
-        steps.append(f"Create version {plan.version_name} in the {plan.label}" + (", and tag the release" if plan.released else ""))
+        steps.append(f"Create version {plan.version_name} in the {plan.label}")
     for number, step in enumerate(steps, 1):
         print(f"  {number}. {step}")
     if args.dry_run:
@@ -1409,22 +1403,12 @@ def release_part_set(workspace: Workspace, part_set: PartSet, document: Document
     print("Commit the recorded locations and exports.")
     if not args.hard:
         print(SOFT_RELEASED)
-    elif is_repository(workspace.config.root):
-        assert plan.studio.local_code is not None
-        tag_release(
-            workspace,
-            plan.studio.path,
-            plan.released,
-            plan.studio.local_code,
-            not args.no_push_tags,
-            tagged=part_set.name,
-        )
     return 0
 
 
 SOFT_RELEASED = (
     "It's a soft release: its frontend isn't versioned, so people's documents don't update to it yet. Once it's "
-    "checked there, `fs publish` on the publish branch versions the frontend for it, and tags it in git."
+    "checked there, `fs publish` on the publish branch versions the frontend for it."
 )
 
 
@@ -1496,8 +1480,6 @@ def publish(workspace: Workspace, args: argparse.Namespace) -> int:
         target = workspace.instance_of(release.document)
         workspace.remote_for(release.document).create_version(target, release.version.name, release.version.description)
     print(f"Created {_plural(len(releases), 'version')}.")
-    # They're hard releases now
-    tag_versions(workspace, releases, not args.no_push_tags)
     return 1 if unmodeled else 0
 
 

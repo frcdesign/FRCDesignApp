@@ -8,13 +8,12 @@ A release (after pushing what it releases, see `cli.push_for_release`):
        empty example Part Studio named for the feature if it has none, writes its icon, and its entry in
        featurescripts.json.
     4. A hard release (`--hard`) also creates the version in the frontend document, which is what people's documents
-       update to, and tags it in git (see `tag_release`). A soft release, the default, stops at 3: `fs publish`
-       versions the frontend for it later, once its examples are updated, leaving it as a hard release would.
-       A hard release is refused while the feature has no example, so an empty one is never versioned.
+       update to. A soft release stops at 3: `fs publish` versions the frontend for it later, once its examples are
+       made, leaving it as a hard release would. Neither versions an empty example.
 
 A test release, to a library document (`fs release NAME --to DOC`) for a test FRCDesignApp, does the same there, from
 any branch, but isn't numbered: its versions are named for the branch and commit (see `test_version_name`), the
-library is always versioned at once so FRCDesignApp can load it, and nothing is marked released or tagged.
+library is always versioned at once so FRCDesignApp can load it, and nothing is marked released.
 
 A part set's FeatureScript (`[tool.fs.parts]`) is released with its Part Studios instead, by `fs release SET` (see
 parts.py).
@@ -37,7 +36,7 @@ from fs_cli import frontend
 from fs_cli.branches import branch_name
 from fs_cli.config import Document, PartSet, Role
 from fs_cli.frontend import FrontendTab
-from fs_cli.git import commit_with_contents, create_tag, has_tag, head_commit, is_repository, push_tag
+from fs_cli.git import head_commit
 from fs_cli.remote import Remote, RemoteStudio, Version
 from fs_cli.versions import (
     ReleasedVersion,
@@ -49,7 +48,6 @@ from fs_cli.versions import (
     parse_version_name,
 )
 from fs_cli.workspace import Status, Studio, UsageError, Workspace
-from onshape_api.exceptions import ApiError
 from onshape_api.paths.instance_type import InstanceType
 from onshape_api.paths.paths import ElementPath, InstancePath, path_to_url
 
@@ -110,7 +108,7 @@ class ReleasePlan:
     Attributes:
         document: Where it's released to.
         target: That document's workspace.
-        released: Its version number; None for a library's, which isn't numbered, marked released, or tagged.
+        released: Its version number; None for a library's, which isn't numbered or marked released.
     """
 
     studio: Studio
@@ -206,13 +204,13 @@ def run_release(
 
 
 def source_url(workspace: Workspace, path: str) -> str | None:
-    """The file on GitHub as it is on the main branch: the latest code, not necessarily as released (its release's tag
-    has that, but older releases have none)."""
+    """The file on GitHub as it is on the publish branch (or the main branch, without one): the latest code people
+    have, not necessarily as released."""
     config = workspace.config
     if config.github is None:
         return None
     file = (config.code_dir / path).relative_to(config.root).as_posix()
-    return f"{config.github}/blob/{config.main_branch or 'main'}/{file}"
+    return f"{config.github}/blob/{config.publish_branch or config.main_branch or 'main'}/{file}"
 
 
 def write_for_app(
@@ -580,114 +578,3 @@ def find_studio(workspace: Workspace, script: str) -> Studio:
             f"{studio.path} doesn't exist in Onshape yet; run `fs push` first."
         )
     return studio
-
-
-# Tagging releases in git
-
-
-def release_tag(path: str, version: SemVersion) -> str:
-    """A release's git tag: its file's name and its version, e.g. robotShaft/v2.3.0."""
-    return f"{pathlib.PurePosixPath(path).stem}/v{version}"
-
-
-def tag_release(
-    workspace: Workspace,
-    path: str,
-    released: ReleasedVersion,
-    contents: str,
-    push: bool,
-    log: Callable[[str], None] = print,
-    tagged: str | None = None,
-) -> str | None:
-    """Tags the newest commit in which `path` (relative to the code folder) has `contents` (the released code) as the
-    release, and pushes the tag to origin if `push`. Returns the tag, or None if no commit has it. Releases are tagged
-    once they're hard: once their version is in the frontend document.
-
-    Args:
-        tagged: What the tag is named for, in place of `path`'s file: a part set, since sets share a FeatureScript.
-    """
-    root = workspace.config.root
-    name = release_tag(tagged or path, released.version)
-    if has_tag(root, name):
-        return name
-    commit = commit_with_contents(root, workspace.config.code_dir / path, contents)
-    if commit is None:
-        log(f"Couldn't tag {name}: no commit has {path} as it was released.")
-        return None
-    if not create_tag(root, name, commit, released.name):
-        log(f"Couldn't tag {name}.")
-        return None
-    log(f"Tagged {name} ({commit[:7]}).")
-    if push and not push_tag(root, name):
-        log(f"Couldn't push {name}; push it with `git push origin {name}`.")
-    return name
-
-
-def tag_versions(
-    workspace: Workspace, releases: list[SoftRelease], push: bool, log: Callable[[str], None] = print
-) -> int:
-    """Tags the newest of each feature's and part set's hard release versions (see `tag_release`; oldest first), if it
-    isn't tagged yet, from its studio's code in the backend version (an API call). Versions of studios which aren't
-    synced with a file (like a deprecated one's) are skipped. Returns how many were tagged."""
-    from fs_cli.parts import part_set_script
-
-    root = workspace.config.root
-    if not is_repository(root):
-        log("Not in a git repository, so releases aren't tagged.")
-        return 0
-    remote = workspace.remote
-    studios = {feature_name_for(studio.name): studio for studio in remote.list_studios(workspace.instance)}
-    files = {element_id: entry.file for element_id, entry in workspace.state.studios.items()}
-    ids = {file: element_id for element_id, file in files.items()}
-    newest: dict[str, SoftRelease] = {}
-    for release in releases:
-        released = parse_version_name(release.version.name)
-        # A deprecation has no file to tag
-        if released:
-            newest[released.feature_name] = release
-    tagged = 0
-    for release in newest.values():
-        version = release.version
-        released = parse_version_name(version.name)
-        assert released
-        if release.part_set is not None:
-            # A part set's FeatureScript, which it's tagged by the name of, since sets share one
-            path = pathlib.Path(part_set_script(workspace, release.part_set)).resolve()
-            path_name = path.relative_to(workspace.config.code_dir.resolve()).as_posix()
-            element_id = ids.get(path_name)
-            tag_name = release.part_set.name
-        else:
-            studio = studios.get(released.feature_name)
-            element_id = studio.element_id if studio is not None else None
-            path_name = files.get(element_id or "")
-            tag_name = None
-        if element_id is None or path_name is None:
-            log(f"Skipping {version.name}: it isn't synced with a file.")
-            continue
-        if has_tag(root, release_tag(tag_name or path_name, released.version)):
-            continue
-        at_version = InstancePath(workspace.instance.document_id, version.id, InstanceType.VERSION)
-        code = _released_code(workspace, at_version, element_id, released.feature_name)
-        if code is None:
-            log(f"Skipping {version.name}: couldn't read its code in that version.")
-            continue
-        if tag_release(workspace, path_name, released, code, push, log, tagged=tag_name) is not None:
-            tagged += 1
-    return tagged
-
-
-def _released_code(workspace: Workspace, at_version: InstancePath, element_id: str, feature_name: str) -> str | None:
-    """A feature's code in a backend version, by its studio's element id now; else (when its tab was recreated since,
-    so the version holds another) by its name in the version. None if neither can be read."""
-    remote = workspace.remote
-    try:
-        return remote.pull(at_version, element_id)
-    except ApiError:
-        pass
-    try:
-        studio = next(
-            (each for each in remote.list_studios(at_version) if feature_name_for(each.name) == feature_name), None
-        )
-        return remote.pull(at_version, studio.element_id) if studio is not None else None
-    except ApiError:
-        return None

@@ -7,9 +7,9 @@ the same, but it's built and released with its Part Studios:
 - `fs release SET` versions the backend document, points the set's frontend document (one of FRCDesignLib's or
   ConfigLib's) at that version, builds each Part Studio there and writes the set's manifest beside them
   (`<set>.parts.json`), records where they are beside their definition (`<definition>.studios.json`), and writes the
-  definition's exports again. That's a soft release; a hard one (`--hard`) also versions the frontend and tags the
-  release in git, as `fs publish` does for a soft one later. With `--to`, it does the same to a library document, a
-  test release, and versions it, but numbers, records, and tags nothing.
+  definition's exports again. That's a soft release; a hard one (`--hard`) also versions the frontend, as `fs publish`
+  does for a soft one later. With `--to`, it does the same to a library document, a test release, and versions it,
+  but numbers and records nothing.
 
 See docs/featurescripts/parts.md.
 """
@@ -207,7 +207,7 @@ class PartReleasePlan:
     Attributes:
         document: Where it's released to.
         target: That document's workspace.
-        released: Its version number; None for a library's, which isn't numbered, recorded, or tagged.
+        released: Its version number; None for a library's, which isn't numbered or recorded.
     """
 
     part_set: PartSet

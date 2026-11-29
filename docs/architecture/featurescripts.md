@@ -183,7 +183,7 @@ interface FeatureScriptOut {
     thumbnailUrls?: ThumbnailUrls;
     /** e.g. "1.3.0", from the manifest; shown to the owner alone. */
     releaseVersion?: string;
-    /** The released file on GitHub, at its release's tag. */
+    /** The file on GitHub's main branch, the latest code people have. */
     sourceUrl?: string;
     /** Shown to the owner alone. */
     problems: FeatureScriptProblem[];
@@ -318,7 +318,7 @@ them, and they hold no foreign key into the rest; added to
 | `name`                    | From the manifest: the Feature Type Name, e.g. `Robot frame`, never the tab name           |
 | `description`             | From the manifest, its credit already cut by `fs release`                                  |
 | `release_version`         | From the manifest, e.g. `1.3.0`; shown to the owner alone                                  |
-| `source_url`              | From the manifest: the released file on GitHub at its release's tag                        |
+| `source_url`              | From the manifest: the file on GitHub's main branch                                        |
 | `example_element_id`      | The feature's example Part Studio in the workspace (`findExample`); null without one       |
 | `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                  |
 | `icon_element_id`         | The icon tab the manifest names; null when it names none                                   |
@@ -444,20 +444,16 @@ tab-bar order in any folder (`findManifestTab`).
 }
 ```
 
-| Field             | What it is                                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `schemaVersion`   | Bumped by `fs release` when a field's meaning changes; the app refuses one it doesn't know rather than guess             |
-| `studioElementId` | The frontend Feature Studio's tab; what an entry is keyed by                                                             |
-| `featureType`     | The constant `defineFeature` is exported as, read from the source                                                        |
-| `name`            | The Feature Type Name                                                                                                    |
-| `description`     | `"Feature Type Description"` with `CREDIT` cut off and each `<br>` a line break                                          |
-| `version`         | The release's version, without the `v`                                                                                   |
-| `iconElementId`   | The icon tab; null for a feature with no `"Icon"`                                                                        |
-| `sourceUrl`       | The file at its release's tag (`release_tag`, e.g. `robotFrame/v1.3.0`), whose path is the studio's in `fs-studios.json` |
-
-The tag is made when the release is final, after the manifest is written; the
-url names it ahead, as `release_tag` names it the same way, so it works from
-the moment the release is.
+| Field             | What it is                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `schemaVersion`   | Bumped by `fs release` when a field's meaning changes; the app refuses one it doesn't know rather than guess |
+| `studioElementId` | The frontend Feature Studio's tab; what an entry is keyed by                                                 |
+| `featureType`     | The constant `defineFeature` is exported as, read from the source                                            |
+| `name`            | The Feature Type Name                                                                                        |
+| `description`     | `"Feature Type Description"` with `CREDIT` cut off and each `<br>` a line break                              |
+| `version`         | The release's version, without the `v`                                                                       |
+| `iconElementId`   | The icon tab; null for a feature with no `"Icon"`                                                            |
+| `sourceUrl`       | The file on GitHub's main branch (`source_url`), at the studio's path in `fs-studios.json`                   |
 
 ### Loading — `LoadFeatureScriptsWorkflow`
 

@@ -121,7 +121,7 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    each tab), and writes the definition's `EXPORTS` again.
 A release on `cert` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
 the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
-(`Fasteners - v1.2.0`), and tags the release in git by the set's name (`fasteners/v1.2.0`, `ftcFasteners/v1.0.0`).
+(`Fasteners - v1.2.0`).
 FRCDesignApp loads the frontend's version (or holds it for approval). Releases are numbered by the backend document's
 versions.
 
@@ -140,7 +140,7 @@ itself, and Auto Assembly reads the catalog the library stored from it, so a rel
 branch: to load a set into a local FRCDesignApp, say, before releasing it. It does steps 1 to 4 there, then always
 versions it, so FRCDesignApp
 can load it; the versions are named for the branch and commit (`Fasteners test - my-branch 1a2b3c4`), not numbered, and
-nothing is recorded, marked released, or tagged: the frontend document and the next release's number are untouched.
+nothing is recorded or marked released: the frontend document and the next release's number are untouched.
 Versions can't be deleted, so each try leaves one in the backend document and one in the library.
 
 `fs release` refuses a part set's FeatureScript by name (`fs release fasteners.fs`): name the part set, which releases

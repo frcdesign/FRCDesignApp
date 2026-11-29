@@ -6,12 +6,11 @@ A branch asks for a release by adding a file to `releases/` (see docs/featurescr
     name = "robotFrame"         # a FeatureScript or a part set, as `fs release NAME` takes it
     bump = "minor"              # major, minor, or patch
     description = "Adds hubs"   # internal, as `--description`
-    hard = false                # a hard release: version the frontend too, and tag it (not a FeatureScript's first)
 
-`fs releases --run`, on main once it's what origin has, runs each (to its frontend document), deletes its file, and
-commits what the releases recorded. Each is a soft release unless it's `hard`: its frontend isn't versioned until
-`fs publish`, so its frontend can be checked (and a FeatureScript's examples updated) first; a FeatureScript's first
-release is always soft.
+`fs releases --run`, on the main branch once it's what origin has, runs each (to its frontend document), deletes its
+file, and commits what the releases recorded. Each is a soft release: its frontend isn't versioned until `fs publish`,
+so its frontend can be checked (and a FeatureScript's examples made) first. Without a publish branch, `hard = true`
+makes one hard, but never a FeatureScript's first.
 """
 
 from __future__ import annotations
