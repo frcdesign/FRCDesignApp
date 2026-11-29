@@ -29,7 +29,7 @@ import {
     type AssemblyJobStatus,
     type AssemblyTask,
     PickList,
-    type PickProblem,
+    type AssemblyPickProblem,
     type PlannedHole,
     type RunPart,
     type RunPick,
@@ -492,7 +492,10 @@ function runScrews(
 }
 
 /** Each pick of a run, in the form's order, with its problem. */
-function runPicks(request: AutoAssemblyIn, problems: PickProblem[]): RunPick[] {
+function runPicks(
+    request: AutoAssemblyIn,
+    problems: AssemblyPickProblem[]
+): RunPick[] {
     const byKey = new Map(
         problems.map(({ key, ...problem }) => [key, problem])
     );

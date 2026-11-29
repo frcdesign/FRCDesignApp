@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "20de9963-efa2-4737-8d30-0a81b8314c61",
+    "id": "2e2a2c00-1db8-49a3-9757-1f48a0f65c8a",
     "prevId": "47417408-2fea-48eb-acec-a74582ed820e",
     "tables": {
         "configurations": {
@@ -805,6 +805,56 @@
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
+        "daily_assembly_check_problems": {
+            "name": "daily_assembly_check_problems",
+            "columns": {
+                "day": {
+                    "name": "day",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "user_id": {
+                    "name": "user_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "pick": {
+                    "name": "pick",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "kind": {
+                    "name": "kind",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "severity": {
+                    "name": "severity",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {},
+            "foreignKeys": {},
+            "compositePrimaryKeys": {
+                "daily_assembly_check_problems_day_user_id_pick_kind_pk": {
+                    "columns": ["day", "user_id", "pick", "kind"],
+                    "name": "daily_assembly_check_problems_day_user_id_pick_kind_pk"
+                }
+            },
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
         "daily_assembly_hole_metrics": {
             "name": "daily_assembly_hole_metrics",
             "columns": {
@@ -842,8 +892,8 @@
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
-        "daily_assembly_part_metrics": {
-            "name": "daily_assembly_part_metrics",
+        "daily_assembly_option_metrics": {
+            "name": "daily_assembly_option_metrics",
             "columns": {
                 "day": {
                     "name": "day",
@@ -852,36 +902,22 @@
                     "notNull": true,
                     "autoincrement": false
                 },
-                "role": {
-                    "name": "role",
+                "option": {
+                    "name": "option",
                     "type": "text",
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
                 },
-                "vendor": {
-                    "name": "vendor",
+                "value": {
+                    "name": "value",
                     "type": "text",
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
                 },
-                "size": {
-                    "name": "size",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "variant": {
-                    "name": "variant",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "count": {
-                    "name": "count",
+                "runs": {
+                    "name": "runs",
                     "type": "integer",
                     "primaryKey": false,
                     "notNull": true,
@@ -892,9 +928,9 @@
             "indexes": {},
             "foreignKeys": {},
             "compositePrimaryKeys": {
-                "daily_assembly_part_metrics_day_role_vendor_size_variant_pk": {
-                    "columns": ["day", "role", "vendor", "size", "variant"],
-                    "name": "daily_assembly_part_metrics_day_role_vendor_size_variant_pk"
+                "daily_assembly_option_metrics_day_option_value_pk": {
+                    "columns": ["day", "option", "value"],
+                    "name": "daily_assembly_option_metrics_day_option_value_pk"
                 }
             },
             "uniqueConstraints": {},
@@ -948,8 +984,8 @@
                     "autoincrement": false,
                     "default": 0
                 },
-                "flipped_runs": {
-                    "name": "flipped_runs",
+                "unready_runs": {
+                    "name": "unready_runs",
                     "type": "integer",
                     "primaryKey": false,
                     "notNull": true,
@@ -1010,12 +1046,36 @@
                     "notNull": true,
                     "autoincrement": false
                 },
-                "stack": {
-                    "name": "stack",
+                "screw_vendor": {
+                    "name": "screw_vendor",
                     "type": "text",
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
+                },
+                "screw_washer_vendor": {
+                    "name": "screw_washer_vendor",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": "''"
+                },
+                "nut_vendor": {
+                    "name": "nut_vendor",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": "''"
+                },
+                "nut_washer_vendor": {
+                    "name": "nut_washer_vendor",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": "''"
                 },
                 "screws": {
                     "name": "screws",
@@ -1029,9 +1089,15 @@
             "indexes": {},
             "foreignKeys": {},
             "compositePrimaryKeys": {
-                "daily_assembly_stack_metrics_day_stack_pk": {
-                    "columns": ["day", "stack"],
-                    "name": "daily_assembly_stack_metrics_day_stack_pk"
+                "daily_assembly_stack_metrics_day_screw_vendor_screw_washer_vendor_nut_vendor_nut_washer_vendor_pk": {
+                    "columns": [
+                        "day",
+                        "screw_vendor",
+                        "screw_washer_vendor",
+                        "nut_vendor",
+                        "nut_washer_vendor"
+                    ],
+                    "name": "daily_assembly_stack_metrics_day_screw_vendor_screw_washer_vendor_nut_vendor_nut_washer_vendor_pk"
                 }
             },
             "uniqueConstraints": {},

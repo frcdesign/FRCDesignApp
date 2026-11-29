@@ -1,19 +1,41 @@
-import { and, countDistinct, desc, eq, gte, lte, sum } from "drizzle-orm";
+import {
+    and,
+    count,
+    countDistinct,
+    desc,
+    eq,
+    gte,
+    lte,
+    sql,
+    sum
+} from "drizzle-orm";
+import { type SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { type Db } from "../../db/client";
-import { RunPartRole } from "../auto-assembly/contract";
-import { type Catalog } from "../auto-assembly/catalog";
+import {
+    ProblemKind,
+    ProblemSeverity,
+    RunPartRole
+} from "../auto-assembly/contract";
 import { getFastenerSet } from "../auto-assembly/fastener-set";
 import {
+    AssemblyOption,
     AssemblySizing,
-    FastenerStack,
+    FlipKind,
     HoleResult,
-    PickMethod
+    PickMethod,
+    type StackVendors
 } from "../auto-assembly/run-summary";
-import type { AssemblyPartUsage, AutoAssemblyUsageOut } from "./contract";
+import { FASTENER_LIBRARY, FastenerKind } from "../auto-assembly/studios";
+import type {
+    AssemblySettingUsage,
+    AssemblyStackUsage,
+    AutoAssemblyUsageOut
+} from "./contract";
 import { type DayRange } from "./day";
 import {
+    dailyAssemblyCheckProblems,
     dailyAssemblyHoleMetrics,
-    dailyAssemblyPartMetrics,
+    dailyAssemblyOptionMetrics,
     dailyAssemblyRunMetrics,
     dailyAssemblyStackMetrics,
     dailyFeatureUsers
@@ -25,107 +47,190 @@ export async function getAutoAssemblyUsage(
     range: DayRange
 ): Promise<AutoAssemblyUsageOut> {
     const runs = dailyAssemblyRunMetrics;
+    const options = dailyAssemblyOptionMetrics;
     const holes = dailyAssemblyHoleMetrics;
     const stacks = dailyAssemblyStackMetrics;
-    const parts = dailyAssemblyPartMetrics;
-    const [runRows, holeRows, stackRows, partRows, users, set] =
-        await Promise.all([
-            db
-                .select({
-                    pickMethod: runs.pickMethod,
-                    sizing: runs.sizing,
-                    runs: runs.runs,
-                    partialRuns: runs.partialRuns,
-                    failedRuns: runs.failedRuns,
-                    flippedRuns: runs.flippedRuns,
-                    insertedParts: runs.insertedParts,
-                    fastenedParts: runs.fastenedParts,
-                    replacedScrews: runs.replacedScrews,
-                    warnedHoles: runs.warnedHoles
-                })
-                .from(runs)
-                .where(and(gte(runs.day, range.from), lte(runs.day, range.to)))
-                .all(),
-            db
-                .select({
-                    key: holes.result,
-                    count: sum(holes.holes).mapWith(Number)
-                })
-                .from(holes)
-                .where(
-                    and(gte(holes.day, range.from), lte(holes.day, range.to))
+    const problems = dailyAssemblyCheckProblems;
+    const inRange = (day: SQLiteColumn) =>
+        and(gte(day, range.from), lte(day, range.to));
+    const isError = and(
+        inRange(problems.day),
+        eq(problems.severity, ProblemSeverity.ERROR)
+    );
+
+    const [
+        runRows,
+        optionRows,
+        holeRows,
+        stackRows,
+        problemRows,
+        errors,
+        users,
+        set
+    ] = await Promise.all([
+        db.select().from(runs).where(inRange(runs.day)).all(),
+        db
+            .select({
+                option: options.option,
+                value: options.value,
+                runs: sum(options.runs).mapWith(Number)
+            })
+            .from(options)
+            .where(inRange(options.day))
+            .groupBy(options.option, options.value)
+            .all(),
+        db
+            .select({
+                key: holes.result,
+                count: sum(holes.holes).mapWith(Number)
+            })
+            .from(holes)
+            .where(inRange(holes.day))
+            .groupBy(holes.result)
+            .all(),
+        db
+            .select({
+                screwVendor: stacks.screwVendor,
+                screwWasherVendor: stacks.screwWasherVendor,
+                nutVendor: stacks.nutVendor,
+                nutWasherVendor: stacks.nutWasherVendor,
+                count: sum(stacks.screws).mapWith(Number)
+            })
+            .from(stacks)
+            .where(inRange(stacks.day))
+            .groupBy(
+                stacks.screwVendor,
+                stacks.screwWasherVendor,
+                stacks.nutVendor,
+                stacks.nutWasherVendor
+            )
+            .orderBy(desc(sum(stacks.screws)))
+            .all(),
+        db
+            .select({
+                key: problems.kind,
+                // A row is already one person's pick on one day
+                count: count()
+            })
+            .from(problems)
+            .where(inRange(problems.day))
+            .groupBy(problems.kind)
+            .all(),
+        db
+            .select({
+                // A pick is a person's on a day, as the rows are
+                picks: countDistinct(
+                    sql`${problems.day} || '|' || ${problems.userId} || '|' || ${problems.pick}`
+                ).mapWith(Number),
+                users: countDistinct(problems.userId).mapWith(Number)
+            })
+            .from(problems)
+            .where(isError)
+            .get(),
+        db
+            .select({ users: countDistinct(dailyFeatureUsers.userId) })
+            .from(dailyFeatureUsers)
+            .where(
+                and(
+                    eq(dailyFeatureUsers.feature, AppFeature.AUTO_ASSEMBLY),
+                    inRange(dailyFeatureUsers.day)
                 )
-                .groupBy(holes.result)
-                .all(),
-            db
-                .select({
-                    key: stacks.stack,
-                    count: sum(stacks.screws).mapWith(Number)
-                })
-                .from(stacks)
-                .where(
-                    and(gte(stacks.day, range.from), lte(stacks.day, range.to))
-                )
-                .groupBy(stacks.stack)
-                .all(),
-            db
-                .select({
-                    role: parts.role,
-                    vendor: parts.vendor,
-                    size: parts.size,
-                    variant: parts.variant,
-                    count: sum(parts.count).mapWith(Number)
-                })
-                .from(parts)
-                .where(
-                    and(gte(parts.day, range.from), lte(parts.day, range.to))
-                )
-                .groupBy(parts.role, parts.vendor, parts.size, parts.variant)
-                .orderBy(desc(sum(parts.count)))
-                .all(),
-            db
-                .select({ users: countDistinct(dailyFeatureUsers.userId) })
-                .from(dailyFeatureUsers)
-                .where(
-                    and(
-                        eq(dailyFeatureUsers.feature, AppFeature.AUTO_ASSEMBLY),
-                        gte(dailyFeatureUsers.day, range.from),
-                        lte(dailyFeatureUsers.day, range.to)
-                    )
-                )
-                .get(),
-            getFastenerSet(db)
-        ]);
+            )
+            .get(),
+        getFastenerSet(db)
+    ]);
 
     const pickMethods = zeroed(PickMethod);
     const sizings = zeroed(AssemblySizing);
     const totals = {
         runs: 0,
+        unreadyRuns: 0,
         partialRuns: 0,
         failedRuns: 0,
-        flippedRuns: 0,
         insertedParts: 0,
         fastenedParts: 0,
         replacedScrews: 0,
         warnedHoles: 0
     };
-    for (const { pickMethod, sizing, ...row } of runRows) {
-        pickMethods[pickMethod] += row.runs;
-        sizings[sizing] += row.runs;
-        for (const key of Object.keys(totals) as (keyof typeof totals)[]) {
-            totals[key] += row[key];
+    for (const row of runRows) {
+        // Breakdowns are of runs with something to fasten
+        const fastening = row.runs - row.unreadyRuns;
+        pickMethods[row.pickMethod] += fastening;
+        sizings[row.sizing] += fastening;
+        totals.runs += fastening;
+        totals.unreadyRuns += row.unreadyRuns;
+        totals.partialRuns += row.partialRuns;
+        totals.failedRuns += row.failedRuns;
+        totals.insertedParts += row.insertedParts;
+        totals.fastenedParts += row.fastenedParts;
+        totals.replacedScrews += row.replacedScrews;
+        totals.warnedHoles += row.warnedHoles;
+    }
+    const flips = zeroed(FlipKind);
+    const settings = (option: AssemblyOption): AssemblySettingUsage[] =>
+        optionRows
+            .filter((row) => row.option === option)
+            .map((row) => ({ value: Number(row.value), runs: row.runs }))
+            .sort((a, b) => a.value - b.value);
+    for (const row of optionRows) {
+        if (row.option === AssemblyOption.FLIP) {
+            flips[row.value as FlipKind] += row.runs;
         }
     }
+
+    const stackUsage = stackRows.map(toStackUsage);
+    const vendorIds = new Set(
+        stackUsage.flatMap((stack) => Object.values(stack.vendors))
+    );
+    const vendorNames = Object.fromEntries(
+        [...vendorIds].map((id) => [
+            id,
+            set?.catalog.vendors.find((vendor) => vendor.id === id)?.name ?? id
+        ])
+    );
 
     return {
         ...totals,
         users: users?.users ?? 0,
         pickMethods,
         sizings,
+        flips,
+        maxThreadDepths: settings(AssemblyOption.MAX_THREAD_DEPTH),
+        maxLengths: settings(AssemblyOption.MAX_LENGTH),
         holes: { ...zeroed(HoleResult), ...countsOf(holeRows) },
-        stacks: { ...zeroed(FastenerStack), ...countsOf(stackRows) },
-        parts: partRows.map((row) => named(row, set?.catalog))
+        stacks: stackUsage,
+        vendorNames,
+        checkProblems: { ...zeroed(ProblemKind), ...countsOf(problemRows) },
+        errorPicks: errors?.picks ?? 0,
+        errorUsers: errors?.users ?? 0,
+        studios: set
+            ? Object.values(FastenerKind).map((kind) => ({
+                  kind,
+                  libraryId: FASTENER_LIBRARY,
+                  elementId: set.studios[kind].location.elementId
+              }))
+            : []
     };
+}
+
+function toStackUsage(row: {
+    screwVendor: string;
+    screwWasherVendor: string;
+    nutVendor: string;
+    nutWasherVendor: string;
+    count: number;
+}): AssemblyStackUsage {
+    const vendors: StackVendors = { [RunPartRole.SCREW]: row.screwVendor };
+    const others: [RunPartRole, string][] = [
+        [RunPartRole.SCREW_WASHER, row.screwWasherVendor],
+        [RunPartRole.NUT, row.nutVendor],
+        [RunPartRole.NUT_WASHER, row.nutWasherVendor]
+    ];
+    for (const [role, vendor] of others) {
+        // Empty for a part the screw hasn't
+        if (vendor !== "") vendors[role] = vendor;
+    }
+    return { vendors, count: row.count };
 }
 
 function zeroed<Key extends string>(
@@ -142,43 +247,4 @@ function countsOf<Key extends string>(
     return Object.fromEntries(
         rows.map((row) => [row.key, row.count])
     ) as Partial<Record<Key, number>>;
-}
-
-/** The catalog's names for a part's ids; an id the catalog no longer has stands for itself. */
-function named(
-    row: Omit<AssemblyPartUsage, "vendorName" | "sizeName" | "variantName">,
-    catalog: Catalog | undefined
-): AssemblyPartUsage {
-    return {
-        ...row,
-        vendorName: nameIn(catalog?.vendors, row.vendor),
-        sizeName: nameIn(catalog?.sizes, row.size),
-        variantName: nameIn(variantsOf(row.role, catalog), row.variant)
-    };
-}
-
-function nameIn(
-    list: { id: string; name: string }[] | undefined,
-    id: string
-): string {
-    return list?.find((each) => each.id === id)?.name ?? id;
-}
-
-function variantsOf(
-    role: RunPartRole,
-    catalog: Catalog | undefined
-): { id: string; name: string }[] | undefined {
-    switch (role) {
-        case RunPartRole.SCREW:
-            return catalog?.heads;
-        case RunPartRole.NUT:
-            return catalog?.nutTypes;
-        case RunPartRole.SCREW_WASHER:
-        case RunPartRole.NUT_WASHER:
-            // A washer's name is its type's, the same in every size
-            return catalog?.washers.map((washer) => ({
-                id: washer.type,
-                name: washer.name
-            }));
-    }
 }

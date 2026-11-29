@@ -1,24 +1,34 @@
 /** Why each pick won't do what it was picked for, from a run's own indexing and plans. Pure. */
 import {
+    type ExistingScrew,
+    type FastenerOptions,
     HoleStatus,
     type PickCheckIn,
     type PickCheckOut,
-    type PickProblem,
+    type AssemblyPickProblem,
     type PlannedHole,
+    ProblemKind,
     ProblemSeverity
 } from "./contract";
 import { type IndexedHoles } from "./index-holes";
 import { pickKey } from "./picked";
+import {
+    type FastenerSet,
+    headForHole,
+    settleScrew,
+    StudioInput
+} from "./studios";
 
 const ALREADY_FASTENED = "This hole already has a screw and will be ignored.";
 const SOME_FASTENED = "Some holes already have screws and will be ignored.";
 const NO_HOLE_OF_SIZE = "No holes in this face fit the screw.";
 
-type Problem = Omit<PickProblem, "key">;
+type Problem = Omit<AssemblyPickProblem, "key">;
 
-const error = (message: string): Problem => ({
+const error = (message: string, kind: ProblemKind): Problem => ({
     message,
-    severity: ProblemSeverity.ERROR
+    severity: ProblemSeverity.ERROR,
+    kind
 });
 
 /** What's wrong with a hole's plan, if anything: an error where it won't be fastened, a warning where it will be, poorly. A hole with a screw already is left out. */
@@ -31,14 +41,18 @@ function holeProblem(planned: PlannedHole | undefined): Problem | undefined {
             return planned.warning
                 ? {
                       message: planned.warning,
-                      severity: ProblemSeverity.WARNING
+                      severity: ProblemSeverity.WARNING,
+                      kind: ProblemKind.HOLE_WARNING
                   }
                 : undefined;
         case HoleStatus.FASTENED:
         case HoleStatus.SKIPPED:
             return undefined;
         case HoleStatus.NO_FIT:
-            return error(planned.reason ?? "This hole can't be fastened.");
+            return error(
+                planned.reason ?? "This hole can't be fastened.",
+                ProblemKind.NO_FIT
+            );
     }
 }
 
@@ -59,7 +73,7 @@ function plannedProblem(
         (edge) => plans.get(edge)?.status !== HoleStatus.SKIPPED
     );
     if (all.length > 0 && edges.length === 0) {
-        return error(NO_HOLE_OF_SIZE);
+        return error(NO_HOLE_OF_SIZE, ProblemKind.NO_HOLE_OF_SIZE);
     }
     const problems = edges.flatMap((edge) => {
         const problem = holeProblem(plans.get(edge));
@@ -77,7 +91,8 @@ function plannedProblem(
             ? {
                   message:
                       edges.length === 1 ? ALREADY_FASTENED : SOME_FASTENED,
-                  severity: ProblemSeverity.WARNING
+                  severity: ProblemSeverity.WARNING,
+                  kind: ProblemKind.ALREADY_FASTENED
               }
             : undefined;
     }
@@ -121,7 +136,7 @@ export function pickProblems(
     >,
     indexed: IndexedHoles,
     planned?: PlannedHole[]
-): PickProblem[] {
+): AssemblyPickProblem[] {
     const unfound = new Map(
         indexed.unfound.map((hole) => [hole.key, hole.reason])
     );
@@ -133,9 +148,9 @@ export function pickProblems(
     );
     const problem = (key: string, found: Problem | undefined) =>
         found ? [{ key, ...found }] : [];
-    const unfoundProblem = (key: string) => {
+    const unfoundProblem = (key: string, kind: ProblemKind) => {
         const reason = unfound.get(key);
-        return reason === undefined ? undefined : error(reason);
+        return reason === undefined ? undefined : error(reason, kind);
     };
 
     return [
@@ -143,7 +158,7 @@ export function pickProblems(
             const key = pickKey(pick);
             return problem(
                 key,
-                unfoundProblem(key) ??
+                unfoundProblem(key, ProblemKind.NOT_A_HOLE) ??
                     plannedProblem(indexed.pickEdges[key] ?? [], plans)
             );
         }),
@@ -154,7 +169,10 @@ export function pickProblems(
                 key,
                 edges.some((edge) => targetEdges.has(edge))
                     ? undefined
-                    : error("Not a hole in the faces picked.")
+                    : error(
+                          "Not a hole in the faces picked.",
+                          ProblemKind.NOT_IN_FACES
+                      )
             );
         }),
         ...(request.stopFace
@@ -162,7 +180,7 @@ export function pickProblems(
                   pickKey(request.stopFace),
                   indexed.stopFaceProblem === undefined
                       ? undefined
-                      : error(indexed.stopFaceProblem)
+                      : error(indexed.stopFaceProblem, ProblemKind.STOP_FACE)
               )
             : []),
         ...request.replaced.flatMap((pick) => {
@@ -170,13 +188,56 @@ export function pickProblems(
             const planned = plannedProblem(indexed.pickEdges[key] ?? [], plans);
             return problem(
                 key,
-                unfoundProblem(key) ??
+                unfoundProblem(key, ProblemKind.NOT_A_SCREW) ??
                     (planned?.severity === ProblemSeverity.ERROR
                         ? error(
-                              `Its hole can't be fastened again, so it stays: ${planned.message}`
+                              `Its hole can't be fastened again, so it stays: ${planned.message}`,
+                              ProblemKind.SCREW_NO_FIT
                           )
                         : planned)
             );
         })
     ];
+}
+
+/**
+ * Whether the form will follow what's picked to another screw before it runs:
+ * the hole's size and countersink, or the first screw to update, each for an
+ * input not set by hand. Settled as the form settles it.
+ */
+export function isFollowing(
+    set: FastenerSet,
+    options: FastenerOptions,
+    followed: StudioInput[],
+    follow: Pick<PickCheckOut, "holeSize" | "isHoleCountersunk"> & {
+        existingScrew?: ExistingScrew;
+    }
+): boolean {
+    const { screw } = options;
+    const head =
+        follow.isHoleCountersunk === undefined
+            ? undefined
+            : headForHole(set, screw.head, follow.isHoleCountersunk);
+    const changes: Record<string, string | undefined> = {
+        [StudioInput.SIZE]: follow.holeSize,
+        [StudioInput.HEAD]: head,
+        ...follow.existingScrew?.screw
+    };
+    const applied = Object.fromEntries(
+        Object.entries(changes).filter(
+            (entry): entry is [string, string] =>
+                entry[1] !== undefined &&
+                followed.includes(entry[0] as StudioInput)
+        )
+    );
+    if (Object.keys(applied).length === 0) {
+        return false;
+    }
+    const current: Record<string, string> = { ...screw };
+    const settled: Record<string, string> = {
+        ...settleScrew(set, { ...current, ...applied })
+    };
+    return Object.values(StudioInput).some(
+        (input) => settled[input] !== current[input]
+    );
 }

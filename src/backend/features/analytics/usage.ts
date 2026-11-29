@@ -25,7 +25,9 @@ export enum EventType {
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
-    ASSEMBLY_RUN = "assembly_run"
+    ASSEMBLY_RUN = "assembly_run",
+    /** An Auto Assembly check of picks that answered problems. Not a use. */
+    ASSEMBLY_CHECK = "assembly_check"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

@@ -41,7 +41,9 @@ enum EventType {
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
-    ASSEMBLY_RUN = "assembly_run"
+    ASSEMBLY_RUN = "assembly_run",
+    /** An Auto Assembly check of picks that answered problems. Not a use. */
+    ASSEMBLY_CHECK = "assembly_check"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -128,6 +130,11 @@ async function trackAssemblyRun(
     env: TrackingBindings,
     userId: string,
     summary: AssemblyRunSummary
+): Promise<void>;
+// In the background, once Auto Assembly's check route answered problems.
+function trackAssemblyCheck(
+    c: AppContext,
+    summary: AssemblyCheckSummary
 ): Promise<void>;
 // Awaited by Auto Assembly's `record-inserts` step: one event per part.
 async function recordInserts(
@@ -274,6 +281,8 @@ type LoggedEvent = {
     featureType: string | null;
     /** An Auto Assembly run: how it was set up, what each hole got, and what went in; from schema version 5. */
     assemblyRun: AssemblyRunSummary | null;
+    /** An Auto Assembly check that answered problems: each, on its pick; from schema version 5. */
+    assemblyCheck: AssemblyCheckSummary | null;
 };
 ```
 
@@ -287,6 +296,7 @@ function asFeatureAdd(event: LoggedEvent): LoggedFeatureAdd | undefined;
 function asVersionRun(event: LoggedEvent): LoggedVersionRun | undefined;
 function asReport(event: LoggedEvent): LoggedReport | undefined;
 function asAssemblyRun(event: LoggedEvent): LoggedAssemblyRun | undefined;
+function asAssemblyCheck(event: LoggedEvent): LoggedAssemblyCheck | undefined;
 
 /** Who sent a report, when they weren't signed in. */
 const SIGNED_OUT_USER_ID = "signed-out";
@@ -742,150 +752,61 @@ interface FeatureScriptUsageOut {
     features: FeatureScriptUsage[];
 }
 
-/** One kind of part Auto Assembly inserted: its catalog ids, and their names where the catalog still has them. */
-interface AssemblyPartUsage {
-    role: RunPartRole;
-    vendor: string;
-    size: string;
-    /** A screw's head, or a washer's or nut's type. */
-    variant: string;
-    vendorName: string;
-    sizeName: string;
-    variantName: string;
+/** Screws Auto Assembly inserted with the same parts from the same vendors. */
+interface AssemblyStackUsage {
+    vendors: StackVendors;
     count: number;
 }
 
-/** Auto Assembly's runs over the range. Each breakdown lists every key, so an unused one reads as zero. */
-interface AutoAssemblyUsageOut {
+/** Runs set to one value of a setting. */
+interface AssemblySettingUsage {
+    /** Inches. */
+    value: number;
     runs: number;
+}
+
+/** Where a fastener studio's own part dashboard is, with its configurations' usage. */
+interface AssemblyStudioLink {
+    kind: FastenerKind;
+    libraryId: LibraryId;
+    elementId: string;
+}
+
+/** Auto Assembly over the range. Each breakdown lists every key, so an unused one reads as zero. */
+interface AutoAssemblyUsageOut {
+    /** Runs with something to fasten. */
+    runs: number;
+    /** Runs where every pick had an error, kept apart from `runs`. */
+    unreadyRuns: number;
     /** Distinct people who inserted a part with it. */
     users: number;
     partialRuns: number;
     failedRuns: number;
-    flippedRuns: number;
     insertedParts: number;
     fastenedParts: number;
     replacedScrews: number;
     warnedHoles: number;
+    /** Of `runs`, as are `sizings` and `flips`. */
     pickMethods: Record<PickMethod, number>;
     sizings: Record<AssemblySizing, number>;
+    flips: Record<FlipKind, number>;
+    /** Automatic runs by their max thread depth, shallowest first. */
+    maxThreadDepths: AssemblySettingUsage[];
+    /** Runs under the Max length stop condition by their max length, shortest first. */
+    maxLengths: AssemblySettingUsage[];
+    /** Every hole a run planned, those it left out included. */
     holes: Record<HoleResult, number>;
-    /** Screws inserted, by the parts that went in with each. */
-    stacks: Record<FastenerStack, number>;
     /** Most inserted first. */
-    parts: AssemblyPartUsage[];
-}
-
-/** How recently a person must have been first seen to count as new: this week or the three before. */
-const NEW_USER_WEEKS = 4;
-
-/** How long each point of feature usage covers. */
-enum ReachInterval {
-    DAY = "day",
-    WEEK = "week"
-}
-
-/** The longest range feature usage shows a point a day for; a week a point past it. */
-const REACH_DAILY_DAYS = 90;
-
-/** One day or week of feature usage: who was about, and who used each feature. */
-interface FeatureReachBucket {
-    /** The day, or the Monday a week starts on, which may fall before the range does. */
-    start: string;
-    /** Everybody active then, every feature's users among them. */
-    activeUsers: number;
-    /** Distinct users of each feature then; a feature nobody used is absent. */
-    users: Partial<Record<AppFeature, number>>;
-    /** How many times each feature was used then, over its counted days; a report's counts signed-out reports. */
-    times: Partial<Record<AppFeature, number>>;
-    /** Of `activeUsers`, the new; absent while the window reaches back to when tracking began. */
-    newActiveUsers?: number;
-    /** Of `users`, the new; set whenever `newActiveUsers` is. */
-    newUsers?: Partial<Record<AppFeature, number>>;
-    /** Of `times`, the new users'; set whenever `newActiveUsers` is, never for a report. */
-    newTimes?: Partial<Record<AppFeature, number>>;
-}
-
-/** Each day or week of the range, oldest first, and where each feature's record starts. */
-interface FeatureReachOut {
-    interval: ReachInterval;
-    buckets: FeatureReachBucket[];
-    /** Each feature's first recorded use, all time; absent for one never used. A report's is the first report. */
-    firstUsed: Partial<Record<AppFeature, string>>;
-    /** The day after a feature's last uncounted row; absent where every row is counted. */
-    timesSince: Partial<Record<AppFeature, string>>;
-}
-
-// Reports have no new-user split: `daily_report_metrics` names nobody.
-function splitsNewUsers(feature: AppFeature): boolean;
-
-/** The overview's headline numbers, and the series its trends are drawn from. */
-interface OverviewUsageOut {
-    /** Over the requested range, for the headline cards. */
-    totals: AnalyticsTotals;
-    /** Also over the range, for the sparklines and the trend tiles. */
-    metricSeries: DailyMetricPoint[];
-    growth: GrowthOut;
-    from: string;
-    to: string;
-}
-
-/** A row of the parts table. Only parts still in the library are listed. */
-interface PartUsageOut {
-    libraryId: LibraryId;
-    /** The version-pinned tab, which is both the analytics key and the link. */
-    path: ElementPath;
-    name: string;
-    groupName: string;
-    /** Hidden parts stay listed: they are in the library, just not insertable. */
-    isVisible: boolean;
-    /** Uses inside the reported window; 0 for a part unused in it. */
-    useCount: number;
-    /** The window's uses scaled to a month; see {@link usesPerMonth}. */
-    usesPerMonth: number;
-    /** Users who have it favorited now, whatever the window. */
-    favorites: number;
-    /** Daily uses over the last {@link MONTH_DAYS}, oldest first. */
-    recent: number[];
-}
-
-/** One observed (or declared but unused) value of a configuration parameter. */
-interface ConfigurationValueUsage {
-    value: string;
-    /** The option's display name for enums; the raw value otherwise. */
-    label: string;
-    count: number;
-    isDefault: boolean;
-    /** The declared default isn't offered here; see `resolveSelectedOption`. */
-    isImplicitDefault?: boolean;
-}
-
-/** One parameter under one set of controlling choices; see `instances.ts`. */
-interface ConfigurationParameterUsage {
-    parameterId: string;
-    name: string;
-    type: string;
-    defaultValue?: string;
-    /** Outermost first, e.g. ["Generic"]; empty when unconditioned. */
-    path: string[];
-    /** Recorded values counted here, the base for percentages. */
-    total: number;
-    values: ConfigurationValueUsage[];
-}
-
-interface InsertableReportOut {
-    /** Only a part still in the library is reported on, so both are known. */
-    name: string;
-    path: ElementPath;
-    useCount: number;
-    /** Lifetime uses scaled to a month; see {@link usesPerMonth}. */
-    usesPerMonth: number;
-    uniqueUsers: number;
-    /** How many users currently have this part favorited. */
-    favorites: number;
-    /** Uses by where the part went: derived, inserted or downloaded. */
-    targets: UseTargets;
-    parameters: ConfigurationParameterUsage[];
+    stacks: AssemblyStackUsage[];
+    /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */
+    vendorNames: Record<string, string>;
+    /** Picks checked with each problem, once per person and day. */
+    checkProblems: Record<ProblemKind, number>;
+    /** Picks checked with an error, once per person and day. */
+    errorPicks: number;
+    /** People whose picks were checked with an error. */
+    errorUsers: number;
+    studios: AssemblyStudioLink[];
 }
 ```
 
@@ -1062,11 +983,21 @@ function FastenMethodBreakdown(props: { totals: AnalyticsTotals }): ReactNode;
 ```
 
 `src/frontend/features/dashboard/assembly-usage.tsx`, the Auto Assembly
-dashboard's body
+dashboard's body, and `assembly-stacks.ts`, what it derives from the stacks
 
 ```tsx
-// Tiles, a card per breakdown, and the parts of one kind at a time.
+// Runs, what went in, vendors, and validation errors, a section each.
 function AssemblyUsage(props: { usage: AutoAssemblyUsageOut }): ReactNode;
+// Screws by stack-up, parts by kind, and how each stack's vendors match its screw's.
+function stackCounts(
+    stacks: AssemblyStackUsage[]
+): Record<FastenerStack, number>;
+function roleCounts(stacks: AssemblyStackUsage[]): Record<RunPartRole, number>;
+function vendorMatches(
+    stacks: AssemblyStackUsage[]
+): Record<VendorMatch, number>;
+// For each screw vendor, most screws first, the vendors of what went with them.
+function screwVendorRows(stacks: AssemblyStackUsage[]): ScrewVendorRow[];
 ```
 
 `src/backend/features/auto-assembly/run-summary.ts`, a leaf module the
@@ -1078,6 +1009,8 @@ function summarizeRun(
     request: AutoAssemblyIn,
     status: AssemblyJobStatus
 ): AssemblyRunSummary;
+// The stack-up a screw's parts make.
+function stackOf(roles: RunPartRole[]): FastenerStack;
 
 /** How the holes were picked. Faces split by whether any of their edges were excluded. */
 enum PickMethod {
@@ -1095,7 +1028,31 @@ enum AssemblySizing {
     MANUAL = "manual"
 }
 
-/** What became of a hole a run planned. */
+/** What was turned to go in from the far end. */
+enum FlipKind {
+    NONE = "none",
+    HOLES = "holes",
+    SCREWS = "screws"
+}
+
+/** A run's setting that has a value of its own, counted per value. */
+enum AssemblyOption {
+    FLIP = "flip",
+    MAX_THREAD_DEPTH = "max-thread-depth",
+    MAX_LENGTH = "max-length"
+}
+
+/** How a run ended. One with nothing to fasten never reached Onshape's writes. */
+enum RunEnd {
+    FINISHED = "finished",
+    PARTIAL = "partial",
+    /** A step failed before anything went in. */
+    FAILED = "failed",
+    /** Every pick had an error, so no hole planned ready. */
+    NOTHING_TO_FASTEN = "nothing-to-fasten"
+}
+
+/** What became of a hole a run planned. The first four are holes a screw went into (`INSERTED_HOLE_RESULTS`). */
 enum HoleResult {
     THROUGH = "through",
     TAPPED = "tapped",
@@ -1117,21 +1074,34 @@ enum FastenerStack {
     BOTH_WASHERS = "both-washers"
 }
 
+/** Each part on a screw by its catalog vendor, the screw's always; absent for a part it hasn't. */
+type StackVendors = Partial<Record<RunPartRole, string>> & {
+    [RunPartRole.SCREW]: string;
+};
+
 /** A finished run, as the event log keeps it. */
 interface AssemblyRunSummary {
     pickMethod: PickMethod;
     sizing: AssemblySizing;
-    /** Whether any hole or screw was turned to go in from the far end. */
-    flipped: boolean;
-    outcome: AssemblyJobOutcome;
+    flip: FlipKind;
+    end: RunEnd;
+    /** Inches; an automatic screw's, so absent under manual sizing. */
+    maxThreadDepth?: number;
+    /** Inches; only under the Max length stop condition. */
+    maxLength?: number;
     holes: Partial<Record<HoleResult, number>>;
     /** Holes fastened with a warning: a screw that misses its hole, or no nut. */
     warnedHoles: number;
-    stacks: Partial<Record<FastenerStack, number>>;
-    parts: AssemblyPartCount[];
+    /** Every screw inserted, by the parts that went in with it and their vendors. */
+    stacks: { vendors: StackVendors; count: number }[];
     inserted: number;
     fastened: number;
     replaced: number;
+}
+
+/** A check that answered problems, each on a pick keyed by its assembly too. */
+interface AssemblyCheckSummary {
+    problems: { pick: string; kind: ProblemKind; severity: ProblemSeverity }[];
 }
 ```
 
@@ -1155,8 +1125,9 @@ Named, not copied: `AppContext` and `AppBindings` (`src/backend/lib/context.ts`)
 and `ConfigurationParameter` ([configurations.md](./configurations.md)), the
 Version Manager's `VersionJobKind`, `VersionJobOutcome`, `VersionJobStatus`,
 `PushScopeKind` and `PullScopeKind` ([version-manager.md](./version-manager.md)),
-Auto Assembly's `AutoAssemblyIn`, `AssemblyJobStatus`, `AssemblyJobOutcome` and
-`RunPartRole` ([auto-assembly.md](./auto-assembly.md)),
+Auto Assembly's `AutoAssemblyIn`, `AssemblyJobStatus`, `RunPartRole`,
+`ProblemKind`, `ProblemSeverity` and `FastenerKind`
+([auto-assembly.md](./auto-assembly.md)),
 and feedback's `FeedbackTopic`, `FeedbackCategory` and `FeedbackSource`
 ([feedback.md](./feedback.md)).
 
@@ -1193,11 +1164,15 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   and its part's path and insertable. An Auto Assembly run has its summary
   (`AssemblyRunSummary`) as JSON in `assembly_run`, from schema version 5:
     - how its holes were picked and its screws sized;
-    - whether it flipped a hole, and how it ended;
+    - what it flipped, how it ended, and its max thread depth and max length
+      in inches where they apply;
     - each planned hole by what became of it, and how many had a warning;
-    - each screw inserted by the parts that went in with it;
-    - each kind of part inserted, by its catalog ids;
+    - each screw inserted, by the vendor of every part that went in with it;
     - the parts inserted and fastened, and the screws updated.
+
+    An Auto Assembly check that answered problems has them as JSON in
+    `assembly_check`: each problem's kind and severity, on its pick keyed by
+    the assembly and the pick.
 
     Element events are keyed on
     Onshape's element id with no foreign keys, so history survives a reload or a
@@ -1226,8 +1201,8 @@ no foreign key crosses between them):
   `daily_app_opens`, `daily_version_metrics`, `daily_report_metrics`,
   `daily_featurescript_metrics`, `daily_featurescript_users`,
   `daily_feature_users`, `daily_assembly_run_metrics`,
-  `daily_assembly_hole_metrics`, `daily_assembly_stack_metrics`,
-  `daily_assembly_part_metrics`.
+  `daily_assembly_option_metrics`, `daily_assembly_hole_metrics`,
+  `daily_assembly_stack_metrics`, `daily_assembly_check_problems`.
 - A use writes every library rollup, an insert and a download alike.
   `daily_metrics` keeps a row per event type, so the uses are the sum of the
   `insert` and `download` rows and either can be read alone. Beside its
@@ -1245,18 +1220,25 @@ no foreign key crosses between them):
   updated.
 - An Auto Assembly run writes four tables, none keyed by library:
     - `daily_assembly_run_metrics`, keyed by day, `PickMethod` and
-      `AssemblySizing`: runs, partial and failed runs, runs that flipped a
-      hole, parts inserted and fastened, screws updated, and holes with a
-      warning;
+      `AssemblySizing`: every run, those that ended partly done, failed, or
+      with nothing to fasten (`unready_runs`), parts inserted and fastened,
+      screws updated, and holes with a warning;
+    - `daily_assembly_option_metrics`, keyed by day, `AssemblyOption` and
+      value: runs with something to fasten, by what they flipped, their max
+      thread depth and their max length (inches, as text);
     - `daily_assembly_hole_metrics`, keyed by day and `HoleResult`: holes;
-    - `daily_assembly_stack_metrics`, keyed by day and `FastenerStack`:
-      screws;
-    - `daily_assembly_part_metrics`, keyed by day, `RunPartRole`, vendor, size
-      and variant (a screw's head, or a washer's or nut's type), by the
-      catalog's ids: parts.
+    - `daily_assembly_stack_metrics`, keyed by day and each part's catalog
+      vendor (screw, screw washer, nut, nut washer; empty for a part the
+      screw hasn't): screws. The stack-up follows from which are set.
 
-    A row per key, so a new result or stack-up needs no column. Its inserts
+    A row per key, so a new result or setting needs no column. Its inserts
     are uses of their own, recorded apart (`recordRunInserts`).
+
+- A check of Auto Assembly's picks writes `daily_assembly_check_problems`,
+  keyed by day, user, pick and `ProblemKind`, with its severity, once:
+  checks run at every pause in picking, so the same problem would otherwise
+  count again with each. It names the person, so the check creates their
+  record (`namesPerson`).
 
 - `daily_featurescript_metrics` is keyed by day and feature type: the count of
   adds. `daily_featurescript_users` holds who added each feature on a day, so
@@ -1285,7 +1267,7 @@ no foreign key crosses between them):
   matching `featuresOf`, before that table was dropped.
 
     `at_insert_location` and `default_selection` begin with schema version 4,
-    and `assembly_run` with version 5.
+    and `assembly_run` and `assembly_check` with version 5.
 
 - `users`, in `db/schema.ts`, is each person's record. `record` creates it,
   dated `created_at`, in the same batch as their first event that names a
@@ -1322,7 +1304,11 @@ no foreign key crosses between them):
    once its run has finished, so a run that failed halfway still records what
    it managed; Auto Assembly's workflow calls `trackAssemblyRun` in its own
    `record-run` step, after `finish-job`, however the run ended, with the
-   summary `summarizeRun` makes of its request and final status; `POST /api/update-references` records one in the background once
+   summary `summarizeRun` makes of its request and final status;
+   `POST /api/auto-assembly/check` calls `trackAssemblyCheck` in the
+   background when it answers problems, and not while the form is about to
+   follow the picks to another screw (see
+   [auto-assembly.md](./auto-assembly.md)); `POST /api/update-references` records one in the background once
    it has updated a library document's references; `POST /api/feedback` calls `trackReport` once the report is
    posted to Discord (see [feedback.md](./feedback.md));
    `POST /api/featurescripts/:featureId/add` calls `trackFeatureAdd` once
@@ -1424,22 +1410,28 @@ panel. Its routes read only rollups and return only aggregates:
   into an assembly, and usage of each configuration option, split per way
   the option is shown (`toParameterInstances`).
 - **Auto Assembly** — `GET /api/analytics/auto-assembly`, over the navbar's
-  range, with no library. Tiles for runs, users, parts inserted, screws
-  updated, holes with a warning and runs with a flipped hole. Users are those
-  who inserted a part with it (`daily_feature_users`), so a run that inserted
-  nothing names nobody. A card for each breakdown, every key listed even at
-  zero:
-    - how runs ended;
-    - how holes were picked (faces split by whether edges were excluded);
-    - how screws were sized (each stop condition, or manual);
-    - what each hole got: a through, tapped or blind hole for one whose screw
-      went in, and why for one that got none;
-    - the stack-ups inserted, a screw each;
-    - parts by kind.
-
-    Then a table of one kind of part at a time, by vendor, size and head or
-    type, most inserted first. The route names them from the catalog
-    FRCDesignLib last loaded; an id it no longer has shows as itself.
+  range, with no library. Every breakdown lists each key, even at zero. Four
+  sections:
+    - **Runs**, those with something to fasten: tiles for runs, users,
+      parts inserted, screws updated and holes with a warning. Cards for how
+      runs ended, how holes were picked (faces split by whether edges were
+      excluded), how screws were sized, what was flipped, and each max
+      thread depth and max length set, the default marked. Users are those
+      who inserted a part with it (`daily_feature_users`).
+    - **What went in**: holes a screw went into by how it ended (through,
+      tapped, blind, or not inserted), the stack-ups inserted, a screw each,
+      and parts by kind.
+    - **Vendors**: screws by vendor, and how each stack's vendors match its
+      screw's: all the same, mixed, or a screw alone. A table gives, for each
+      screw vendor, each part's vendors with their shares. One other than
+      the screw's shows in orange. Links lead to each fastener studio's part
+      dashboard, whose configuration breakdown has every vendor, size and
+      type. The route names vendors from the catalog FRCDesignLib last
+      loaded; an id it no longer has shows as itself.
+    - **Validation errors**: runs with nothing to fasten, picks checked with
+      an error and the people they belong to, then problems while picking by
+      kind and the holes runs left out. Each pick counts once a day per
+      person.
 
 The overview has no page-wide range. **Uses over time** and **Feature usage**
 each pick their own (All time, 1 year, 90 days or 30 days,
@@ -1530,7 +1522,8 @@ is withheld while its baseline reaches back before tracking began.
 - Besides `daily_feature_users`, which every event that is a use of an
   `AppFeature` writes, an event without a library writes one rollup and no
   other: `daily_app_opens` for an open, `daily_version_metrics` for a version
-  run, an Auto Assembly run its four `daily_assembly_*` tables, and a
+  run, an Auto Assembly run its four `daily_assembly_*` tables, a check of
+  its picks `daily_assembly_check_problems`, and a
   FeatureScript add its two, `daily_featurescript_metrics` and
   `daily_featurescript_users`. A report writes `daily_report_metrics` alone,
   with a library or without, and a default configuration nothing else. Every

@@ -37,7 +37,10 @@ import {
 } from "../configurations/contract";
 import { canonicalValues } from "../configurations/selection";
 import { toDayKey } from "./day";
-import { type AssemblyRunSummary } from "../auto-assembly/run-summary";
+import type {
+    AssemblyCheckSummary,
+    AssemblyRunSummary
+} from "../auto-assembly/run-summary";
 import type {
     FeedbackCategory,
     FeedbackSource,
@@ -254,9 +257,37 @@ export async function trackAssemblyRun(
             ...NOT_A_VERSION_RUN,
             ...NOT_A_REPORT,
             ...NOT_A_FEATURE_ADD,
-            assemblyRun: summary
+            assemblyRun: summary,
+            assemblyCheck: null
         },
         []
+    );
+}
+
+/** As `trackInsert`, once a check of Auto Assembly's picks answered problems. Not a use. */
+export function trackAssemblyCheck(
+    c: AppContext,
+    summary: AssemblyCheckSummary
+): Promise<void> {
+    return runInBackground(c, "record an Auto Assembly check", async () =>
+        record(
+            c.env,
+            {
+                ...eventCore(
+                    EventType.ASSEMBLY_CHECK,
+                    null,
+                    await c.var.getUserId()
+                ),
+                ...NO_ELEMENT,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                assemblyRun: null,
+                assemblyCheck: summary
+            },
+            []
+        )
     );
 }
 

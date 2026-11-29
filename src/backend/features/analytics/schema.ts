@@ -17,12 +17,12 @@ import {
 } from "../feedback/contract";
 import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
 import {
+    AssemblyOption,
     AssemblySizing,
-    FastenerStack,
     HoleResult,
     PickMethod
 } from "../auto-assembly/run-summary";
-import { RunPartRole } from "../auto-assembly/contract";
+import { ProblemKind, ProblemSeverity } from "../auto-assembly/contract";
 
 // Not a D1 table: an event's columns are declared beside the event log.
 export type { LoggedEvent } from "./event-columns";
@@ -244,18 +244,32 @@ export const dailyAssemblyRunMetrics = sqliteTable(
         day: text("day").notNull(),
         pickMethod: text("pick_method").notNull().$type<PickMethod>(),
         sizing: text("sizing").notNull().$type<AssemblySizing>(),
+        /** Every run, those with nothing to fasten included. */
         runs: integer("runs").notNull().default(0),
         /** Runs that left some holes or parts undone, having inserted something. */
         partialRuns: integer("partial_runs").notNull().default(0),
+        /** Runs where a step failed before anything went in. */
         failedRuns: integer("failed_runs").notNull().default(0),
-        /** Runs that turned a hole or screw to go in from the far end. */
-        flippedRuns: integer("flipped_runs").notNull().default(0),
+        /** Runs where every pick had an error, so nothing was fastened. */
+        unreadyRuns: integer("unready_runs").notNull().default(0),
         insertedParts: integer("inserted_parts").notNull().default(0),
         fastenedParts: integer("fastened_parts").notNull().default(0),
         replacedScrews: integer("replaced_screws").notNull().default(0),
         warnedHoles: integer("warned_holes").notNull().default(0)
     },
     (t) => [primaryKey({ columns: [t.day, t.pickMethod, t.sizing] })]
+);
+
+/** Runs with something to fasten, by each value of a setting; a row per value, so a new one needs no column. */
+export const dailyAssemblyOptionMetrics = sqliteTable(
+    "daily_assembly_option_metrics",
+    {
+        day: text("day").notNull(),
+        option: text("option").notNull().$type<AssemblyOption>(),
+        value: text("value").notNull(),
+        runs: integer("runs").notNull().default(0)
+    },
+    (t) => [primaryKey({ columns: [t.day, t.option, t.value] })]
 );
 
 /** A row per result, so a new result needs no column. */
@@ -269,33 +283,46 @@ export const dailyAssemblyHoleMetrics = sqliteTable(
     (t) => [primaryKey({ columns: [t.day, t.result] })]
 );
 
-/** Screws Auto Assembly inserted, by the parts that went in with each. */
+/** Screws Auto Assembly inserted, by each part's catalog vendor; empty for a part the screw hasn't. */
 export const dailyAssemblyStackMetrics = sqliteTable(
     "daily_assembly_stack_metrics",
     {
         day: text("day").notNull(),
-        stack: text("stack").notNull().$type<FastenerStack>(),
+        screwVendor: text("screw_vendor").notNull(),
+        screwWasherVendor: text("screw_washer_vendor").notNull().default(""),
+        nutVendor: text("nut_vendor").notNull().default(""),
+        nutWasherVendor: text("nut_washer_vendor").notNull().default(""),
         screws: integer("screws").notNull().default(0)
-    },
-    (t) => [primaryKey({ columns: [t.day, t.stack] })]
-);
-
-/** Parts Auto Assembly inserted, by the catalog's ids; `variant` is a screw's head, or a washer's or nut's type. */
-export const dailyAssemblyPartMetrics = sqliteTable(
-    "daily_assembly_part_metrics",
-    {
-        day: text("day").notNull(),
-        role: text("role").notNull().$type<RunPartRole>(),
-        vendor: text("vendor").notNull(),
-        size: text("size").notNull(),
-        variant: text("variant").notNull(),
-        count: integer("count").notNull().default(0)
     },
     (t) => [
         primaryKey({
-            columns: [t.day, t.role, t.vendor, t.size, t.variant]
+            columns: [
+                t.day,
+                t.screwVendor,
+                t.screwWasherVendor,
+                t.nutVendor,
+                t.nutWasherVendor
+            ]
         })
     ]
+);
+
+/**
+ * Each problem a person's picks were checked with, once a day: a check runs at
+ * every pause in picking, so the same pick's problem would otherwise count
+ * again with each.
+ */
+export const dailyAssemblyCheckProblems = sqliteTable(
+    "daily_assembly_check_problems",
+    {
+        day: text("day").notNull(),
+        userId: text("user_id").notNull(),
+        /** The assembly's key, then the pick's. */
+        pick: text("pick").notNull(),
+        kind: text("kind").notNull().$type<ProblemKind>(),
+        severity: text("severity").notNull().$type<ProblemSeverity>()
+    },
+    (t) => [primaryKey({ columns: [t.day, t.userId, t.pick, t.kind] })]
 );
 
 /**

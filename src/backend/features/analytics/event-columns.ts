@@ -14,7 +14,10 @@ import {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
-import { type AssemblyRunSummary } from "../auto-assembly/run-summary";
+import type {
+    AssemblyCheckSummary,
+    AssemblyRunSummary
+} from "../auto-assembly/run-summary";
 import { EventType, UseSource } from "./usage";
 
 /**
@@ -78,7 +81,11 @@ export const eventColumns = sqliteTable("events", {
     // An Auto Assembly run: how it was set up, what each hole got, and what went in; from schema version 5.
     assemblyRun: text("assembly_run", {
         mode: "json"
-    }).$type<AssemblyRunSummary | null>()
+    }).$type<AssemblyRunSummary | null>(),
+    // An Auto Assembly check that answered problems: each, on its pick; from schema version 5.
+    assemblyCheck: text("assembly_check", {
+        mode: "json"
+    }).$type<AssemblyCheckSummary | null>()
 });
 
 /** One row of the log: everything the rollups are derived from. */

@@ -53,7 +53,7 @@ import {
     usePickProblems,
     usePrepareHoles
 } from "../queries";
-import { useAutoAssemblyStore } from "../store";
+import { specifiedKey, useAutoAssemblyStore } from "../store";
 import { FastenerOptionsForm, FormInputRow } from "./fastener-options-form";
 import { LastRunCallout } from "./last-run-callout";
 import { m } from "../../../paraglide/messages";
@@ -153,6 +153,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const excluded = useAutoAssemblyStore((state) => state.excluded);
     const replaced = useAutoAssemblyStore((state) => state.replaced);
     const stopFace = useAutoAssemblyStore((state) => state.stopFace);
+    const specified = useAutoAssemblyStore((state) => state.specified);
     const setTargets = useAutoAssemblyStore((state) => state.setTargets);
     const setExcluded = useAutoAssemblyStore((state) => state.setExcluded);
     const setReplaced = useAutoAssemblyStore((state) => state.setReplaced);
@@ -184,6 +185,14 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const pickCount =
         picks.targets.length + picks.excluded.length + picks.replaced.length;
     const isFtc = settled.form[FormInput.PROGRAM] === Program.FTC;
+    // What the picks still set, so the check holds back problems the follow is about to change
+    const followed = useMemo(
+        () =>
+            Object.values(StudioInput).filter(
+                (id) => !specified.includes(specifiedKey("screw", id))
+            ),
+        [specified]
+    );
     const checkBody = useMemo(
         (): PickCheckIn | undefined =>
             pickCount === 0
@@ -192,9 +201,10 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                       assembly,
                       selectionMode: mode,
                       ...picks,
-                      options: isFtc ? undefined : fastenerOptions(settled)
+                      options: isFtc ? undefined : fastenerOptions(settled),
+                      followed
                   },
-        [assembly, mode, isFtc, settled, picks, pickCount]
+        [assembly, mode, isFtc, settled, picks, pickCount, followed]
     );
     const {
         problems,

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { BODY } from "../../../__test_utils__/auto-assembly-fixtures";
+import { BODY, INCH } from "../../../__test_utils__/auto-assembly-fixtures";
 import {
-    AssemblyJobOutcome,
     AssemblyJobState,
+    AssemblyTaskAction,
+    AssemblyTaskState,
     type AssemblyJobStatus,
     type AutoAssemblyIn,
     FastenerMode,
@@ -18,8 +19,10 @@ import {
 import {
     AssemblySizing,
     FastenerStack,
+    FlipKind,
     HoleResult,
     PickMethod,
+    RunEnd,
     stackOf,
     summarizeRun
 } from "./run-summary";
@@ -105,13 +108,32 @@ describe("summarizeRun", () => {
         ).toBe(AssemblySizing.MANUAL);
     });
 
-    it("notes a flipped hole or flipped screws", () => {
-        const flipped = (request: AutoAssemblyIn) =>
-            summarizeRun(request, status({})).flipped;
+    it("tells flipped holes from flipped screws", () => {
+        const flip = (request: AutoAssemblyIn) =>
+            summarizeRun(request, status({})).flip;
 
-        expect(flipped(BODY)).toBe(false);
-        expect(flipped({ ...BODY, flipped: [EDGE] })).toBe(true);
-        expect(flipped({ ...BODY, flipScrews: true })).toBe(true);
+        expect(flip(BODY)).toBe(FlipKind.NONE);
+        expect(flip({ ...BODY, flipped: [EDGE] })).toBe(FlipKind.HOLES);
+        expect(flip({ ...BODY, flipScrews: true })).toBe(FlipKind.SCREWS);
+    });
+
+    it("keeps the max thread depth and max length in inches, only where they apply", () => {
+        const summary = (options: Partial<AutoAssemblyIn["options"]>) =>
+            summarizeRun(
+                { ...BODY, options: { ...BODY.options, ...options } },
+                status({})
+            );
+
+        expect(summary({ maxThreadDepth: 0.375 * INCH })).toMatchObject({
+            maxThreadDepth: 0.375
+        });
+        expect(summary({}).maxLength).toBeUndefined();
+        expect(
+            summary({ stop: StopCondition.MAX_LENGTH, maxLength: 2 * INCH })
+                .maxLength
+        ).toBe(2);
+        const manual = summary({ mode: FastenerMode.PRESET });
+        expect(manual.maxThreadDepth).toBeUndefined();
     });
 
     it("counts a hole by how its screw ended, and only once the screw went in", () => {
@@ -153,13 +175,20 @@ describe("summarizeRun", () => {
             [HoleResult.SKIPPED]: 1
         });
         expect(summary.warnedHoles).toBe(1);
-        expect(summary.stacks).toEqual({
-            [FastenerStack.NUT]: 1,
-            [FastenerStack.SCREW]: 2
-        });
+        expect(
+            summary.stacks.map((stack) => [
+                stackOf(Object.keys(stack.vendors) as RunPartRole[]),
+                stack.count
+            ])
+        ).toEqual(
+            expect.arrayContaining([
+                [FastenerStack.NUT, 1],
+                [FastenerStack.SCREW, 2]
+            ])
+        );
     });
 
-    it("counts each part that went in by its vendor, size and type", () => {
+    it("counts each screw by the vendor of every part that went in with it", () => {
         const roles = [
             RunPartRole.SCREW_WASHER,
             RunPartRole.SCREW,
@@ -170,55 +199,64 @@ describe("summarizeRun", () => {
             status({
                 holes: [
                     hole("a", { screwWasher: WASHER }),
-                    hole("b", { screwWasher: WASHER })
+                    hole("b", { screwWasher: WASHER }),
+                    hole("c", { screwWasher: WASHER })
                 ],
-                // The second hole's nut never went in
+                // The third hole's nut never went in
                 screws: [
                     screw("a", roles),
-                    screw("b", roles, [RunPartRole.NUT])
+                    screw("b", roles),
+                    screw("c", roles, [RunPartRole.NUT])
                 ]
             })
         );
 
-        expect(summary.parts).toEqual(
+        expect(summary.stacks).toEqual(
             expect.arrayContaining([
                 {
-                    role: RunPartRole.SCREW,
-                    vendor: SCREW.vendor,
-                    size: SCREW.size,
-                    variant: SCREW.head,
+                    vendors: {
+                        [RunPartRole.SCREW]: SCREW.vendor,
+                        [RunPartRole.SCREW_WASHER]: WASHER.vendor,
+                        [RunPartRole.NUT]: NUT.vendor
+                    },
                     count: 2
                 },
                 {
-                    role: RunPartRole.SCREW_WASHER,
-                    vendor: WASHER.vendor,
-                    size: WASHER.size,
-                    variant: WASHER.type,
-                    count: 2
-                },
-                {
-                    role: RunPartRole.NUT,
-                    vendor: NUT.vendor,
-                    size: NUT.size,
-                    variant: NUT.type,
+                    vendors: {
+                        [RunPartRole.SCREW]: SCREW.vendor,
+                        [RunPartRole.SCREW_WASHER]: WASHER.vendor
+                    },
                     count: 1
                 }
             ])
         );
-        expect(summary.parts).toHaveLength(3);
-        expect(summary.stacks).toEqual({
-            [FastenerStack.SCREW_WASHER_NUT]: 1,
-            [FastenerStack.SCREW_WASHER]: 1
-        });
+        expect(summary.stacks).toHaveLength(2);
     });
 
-    it("reads a run that stopped before inserting as failed", () => {
-        const summary = summarizeRun(
+    it("tells a run with nothing to fasten from one that failed", () => {
+        const failedIndex = summarizeRun(
             BODY,
-            status({ state: AssemblyJobState.FAILED })
+            status({
+                state: AssemblyJobState.COMPLETE,
+                tasks: [
+                    {
+                        action: AssemblyTaskAction.INDEX,
+                        state: AssemblyTaskState.FAILED
+                    }
+                ]
+            })
         );
-        expect(summary.outcome).toBe(AssemblyJobOutcome.FAILED);
-        expect(summary.parts).toEqual([]);
+        expect(failedIndex.end).toBe(RunEnd.FAILED);
+        expect(
+            summarizeRun(BODY, status({ state: AssemblyJobState.FAILED })).end
+        ).toBe(RunEnd.FAILED);
+
+        const nothingReady = summarizeRun(
+            BODY,
+            status({ holes: [hole("no-fit", { status: HoleStatus.NO_FIT })] })
+        );
+        expect(nothingReady.end).toBe(RunEnd.NOTHING_TO_FASTEN);
+        expect(nothingReady.stacks).toEqual([]);
     });
 });
 

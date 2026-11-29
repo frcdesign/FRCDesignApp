@@ -8,11 +8,13 @@ import type {
 } from "../feedback/contract";
 import type {
     AssemblySizing,
-    FastenerStack,
+    FlipKind,
     HoleResult,
-    PickMethod
+    PickMethod,
+    StackVendors
 } from "../auto-assembly/run-summary";
-import type { RunPartRole } from "../auto-assembly/contract";
+import type { ProblemKind } from "../auto-assembly/contract";
+import type { FastenerKind } from "../auto-assembly/studios";
 
 /** Every target is listed, so an unused one reads as zero. They sum to the uses. */
 export type UseTargets = Record<UseTarget, number>;
@@ -148,38 +150,63 @@ export interface VersionManagerTotals {
     links: number;
 }
 
-/** One kind of part Auto Assembly inserted: its catalog ids, and their names where the catalog still has them. */
-export interface AssemblyPartUsage {
-    role: RunPartRole;
-    vendor: string;
-    size: string;
-    /** A screw's head, or a washer's or nut's type. */
-    variant: string;
-    vendorName: string;
-    sizeName: string;
-    variantName: string;
+/** Screws Auto Assembly inserted with the same parts from the same vendors. */
+export interface AssemblyStackUsage {
+    vendors: StackVendors;
     count: number;
 }
 
-/** Auto Assembly's runs over the range. Each breakdown lists every key, so an unused one reads as zero. */
-export interface AutoAssemblyUsageOut {
+/** Runs set to one value of a setting. */
+export interface AssemblySettingUsage {
+    /** Inches. */
+    value: number;
     runs: number;
+}
+
+/** Where a fastener studio's own part dashboard is, with its configurations' usage. */
+export interface AssemblyStudioLink {
+    kind: FastenerKind;
+    libraryId: LibraryId;
+    elementId: string;
+}
+
+/** Auto Assembly over the range. Each breakdown lists every key, so an unused one reads as zero. */
+export interface AutoAssemblyUsageOut {
+    /** Runs with something to fasten. */
+    runs: number;
+    /** Runs where every pick had an error, kept apart from `runs`. */
+    unreadyRuns: number;
     /** Distinct people who inserted a part with it. */
     users: number;
     partialRuns: number;
     failedRuns: number;
-    flippedRuns: number;
     insertedParts: number;
     fastenedParts: number;
     replacedScrews: number;
     warnedHoles: number;
+    /** Of `runs`. */
     pickMethods: Record<PickMethod, number>;
+    /** Of `runs`. */
     sizings: Record<AssemblySizing, number>;
+    /** Of `runs`. */
+    flips: Record<FlipKind, number>;
+    /** Automatic runs by their max thread depth, shallowest first. */
+    maxThreadDepths: AssemblySettingUsage[];
+    /** Runs under the Max length stop condition by their max length, shortest first. */
+    maxLengths: AssemblySettingUsage[];
+    /** Every hole a run planned, those it left out included. */
     holes: Record<HoleResult, number>;
-    /** Screws inserted, by the parts that went in with each. */
-    stacks: Record<FastenerStack, number>;
     /** Most inserted first. */
-    parts: AssemblyPartUsage[];
+    stacks: AssemblyStackUsage[];
+    /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */
+    vendorNames: Record<string, string>;
+    /** Picks checked with each problem, once per person and day. */
+    checkProblems: Record<ProblemKind, number>;
+    /** Picks checked with an error, once per person and day. */
+    errorPicks: number;
+    /** People whose picks were checked with an error. */
+    errorUsers: number;
+    studios: AssemblyStudioLink[];
 }
 
 /** Reports of one kind about one topic, over the range. */

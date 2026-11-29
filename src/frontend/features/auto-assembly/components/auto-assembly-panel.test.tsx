@@ -38,7 +38,7 @@ import {
     settleChoices
 } from "../options";
 import { PICK_CHECK_DELAY_MS } from "../queries";
-import { useAutoAssemblyStore } from "../store";
+import { specifiedKey, useAutoAssemblyStore } from "../store";
 import * as Notifications from "../../../lib/notifications";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { AutoAssemblyPanel } from "./auto-assembly-panel";
@@ -48,7 +48,8 @@ import { UtilityTab } from "../../../lib/app-tab";
 import {
     FASTENER_LIBRARY,
     FastenerKind,
-    type FastenerSet
+    type FastenerSet,
+    StudioInput
 } from "@backend/features/auto-assembly/studios";
 
 vi.mock("../../../lib/api-client", () => ({
@@ -132,6 +133,14 @@ afterEach(() => vi.restoreAllMocks());
 
 /** Long enough for the picks to settle and the check to answer. */
 const SETTLED = { timeout: PICK_CHECK_DELAY_MS + 1000 };
+
+/** The screw's inputs the picks still set, as the panel sends them with a check. */
+function followedInputs(): StudioInput[] {
+    const { specified } = useAutoAssemblyStore.getState();
+    return Object.values(StudioInput).filter(
+        (id) => !specified.includes(specifiedKey("screw", id))
+    );
+}
 
 describe("AutoAssemblyPanel", () => {
     it("says so until the library has loaded the fasteners, and shows them at the version its load bumps to", async () => {
@@ -359,7 +368,8 @@ describe("AutoAssemblyPanel", () => {
                 ),
                 excluded: [],
                 replaced: [],
-                options: fastenerOptions(settled)
+                options: fastenerOptions(settled),
+                followed: followedInputs()
             }),
             { problems: [], holeSize: "QUARTER_20" }
         );
@@ -405,7 +415,10 @@ describe("AutoAssemblyPanel", () => {
                     targets: toSelectedEntities(state.targets),
                     excluded: [],
                     replaced: [],
-                    options: fastenerOptions(settleChoices(FASTENER_SET, state))
+                    options: fastenerOptions(
+                        settleChoices(FASTENER_SET, state)
+                    ),
+                    followed: followedInputs()
                 }),
                 { problems: [], holeSize: "NO_10_32", isHoleCountersunk }
             );
@@ -498,7 +511,8 @@ describe("AutoAssemblyPanel", () => {
                 replaced: toSelectedEntities(
                     useAutoAssemblyStore.getState().replaced
                 ),
-                options: fastenerOptions(settled)
+                options: fastenerOptions(settled),
+                followed: followedInputs()
             }),
             {
                 problems: [],
@@ -533,7 +547,8 @@ describe("AutoAssemblyPanel", () => {
                 targets: [],
                 excluded: [],
                 replaced: toSelectedEntities(state.replaced),
-                options: fastenerOptions(settleChoices(FASTENER_SET, state))
+                options: fastenerOptions(settleChoices(FASTENER_SET, state)),
+                followed: followedInputs()
             }),
             {
                 problems: [],

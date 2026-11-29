@@ -31,6 +31,7 @@ import {
     HoleStatus,
     RunPartRole,
     PickList,
+    ProblemKind,
     ProblemSeverity,
     SelectedEntityType,
     type AssemblyJobStatus
@@ -42,9 +43,10 @@ import { dailyMetrics } from "../analytics/schema";
 import { EventType, UseSource } from "../analytics/usage";
 import {
     AssemblySizing,
-    FastenerStack,
+    FlipKind,
     HoleResult,
-    PickMethod
+    PickMethod,
+    RunEnd
 } from "./run-summary";
 import { seedGroup, seedInsertable } from "../../../__test_utils__/seed";
 
@@ -288,7 +290,8 @@ describe("AutoAssemblyWorkflow", () => {
                 entity: expect.objectContaining({ occurrencePath: ["gone"] }),
                 problem: {
                     message: "Couldn't find this part in the assembly.",
-                    severity: ProblemSeverity.ERROR
+                    severity: ProblemSeverity.ERROR,
+                    kind: ProblemKind.NOT_A_HOLE
                 }
             },
             {
@@ -296,7 +299,8 @@ describe("AutoAssemblyWorkflow", () => {
                 entity: expect.objectContaining({ entityId: "TOP-face" }),
                 problem: {
                     message: "Not a circular edge.",
-                    severity: ProblemSeverity.ERROR
+                    severity: ProblemSeverity.ERROR,
+                    kind: ProblemKind.NOT_A_HOLE
                 }
             }
         ]);
@@ -520,9 +524,9 @@ describe("AutoAssemblyWorkflow", () => {
         const [recorded] = loggedEvents();
         expect(recorded.type).toBe(EventType.ASSEMBLY_RUN);
         expect(recorded.assemblyRun).toMatchObject({
-            outcome: AssemblyJobOutcome.FAILED,
+            end: RunEnd.FAILED,
             holes: {},
-            parts: [],
+            stacks: [],
             inserted: 0
         });
     });
@@ -542,40 +546,27 @@ describe("AutoAssemblyWorkflow", () => {
         );
         expect(runs).toHaveLength(1);
         expect(runs[0]).toMatchObject({ userId: "user", libraryId: null });
-        expect(runs[0].assemblyRun).toMatchObject({
+        expect(runs[0].assemblyRun).toEqual({
             pickMethod: PickMethod.CIRCULAR_EDGES,
             sizing: AssemblySizing.ALL_HOLES,
-            flipped: false,
-            outcome: AssemblyJobOutcome.SUCCESS,
+            flip: FlipKind.NONE,
+            end: RunEnd.FINISHED,
+            maxThreadDepth: 0.5,
             holes: { [HoleResult.THROUGH]: 1 },
-            stacks: { [FastenerStack.SCREW_WASHER_NUT]: 1 },
-            inserted: 3,
-            fastened: 3
-        });
-        expect(runs[0].assemblyRun?.parts).toEqual(
-            expect.arrayContaining([
+            warnedHoles: 0,
+            stacks: [
                 {
-                    role: RunPartRole.SCREW,
-                    vendor: "GENERIC",
-                    size: "NO_10_32",
-                    variant: "BUTTON",
-                    count: 1
-                },
-                {
-                    role: RunPartRole.SCREW_WASHER,
-                    vendor: WASHER.vendor,
-                    size: WASHER.size,
-                    variant: WASHER.type,
-                    count: 1
-                },
-                {
-                    role: RunPartRole.NUT,
-                    vendor: "MCMASTER",
-                    size: "NO_10_32",
-                    variant: "NYLOCK",
+                    vendors: {
+                        [RunPartRole.SCREW]: "GENERIC",
+                        [RunPartRole.SCREW_WASHER]: WASHER.vendor,
+                        [RunPartRole.NUT]: "MCMASTER"
+                    },
                     count: 1
                 }
-            ])
-        );
+            ],
+            inserted: 3,
+            fastened: 3,
+            replaced: 0
+        });
     });
 });

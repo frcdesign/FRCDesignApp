@@ -1,13 +1,17 @@
-/** What analytics records of a run. A leaf module: the dashboard imports it. */
+/** What analytics records of a run, and of a check that found problems. A leaf module: the dashboard imports it. */
 import {
     AssemblyJobOutcome,
+    AssemblyJobState,
     type AssemblyJobStatus,
+    AssemblyTaskState,
     type AutoAssemblyIn,
     assemblyJobOutcome,
     FastenerMode,
     HoleEnd,
     HoleStatus,
     type PlannedHole,
+    type ProblemKind,
+    type ProblemSeverity,
     RunPartRole,
     SelectionMode,
     StopCondition
@@ -30,6 +34,34 @@ export enum AssemblySizing {
     MANUAL = "manual"
 }
 
+/** What was turned to go in from the far end. */
+export enum FlipKind {
+    NONE = "none",
+    /** Circular edges picked. */
+    HOLES = "holes",
+    /** Every screw to update. */
+    SCREWS = "screws"
+}
+
+/** A run's setting that has a value of its own, counted per value. */
+export enum AssemblyOption {
+    FLIP = "flip",
+    /** In inches. */
+    MAX_THREAD_DEPTH = "max-thread-depth",
+    /** In inches. */
+    MAX_LENGTH = "max-length"
+}
+
+/** How a run ended. One with nothing to fasten never reached Onshape's writes. */
+export enum RunEnd {
+    FINISHED = "finished",
+    PARTIAL = "partial",
+    /** A step failed before anything went in. */
+    FAILED = "failed",
+    /** Every pick had an error, so no hole planned ready. */
+    NOTHING_TO_FASTEN = "nothing-to-fasten"
+}
+
 /** What became of a hole a run planned. */
 export enum HoleResult {
     /** A screw went in, out the far side. */
@@ -47,6 +79,14 @@ export enum HoleResult {
     SKIPPED = "skipped"
 }
 
+/** The holes a screw went into, as against those a run left out. */
+export const INSERTED_HOLE_RESULTS = [
+    HoleResult.THROUGH,
+    HoleResult.TAPPED,
+    HoleResult.BLIND,
+    HoleResult.NOT_INSERTED
+] as const;
+
 /** The parts on one screw a run inserted, the screw included. */
 export enum FastenerStack {
     SCREW = "screw",
@@ -57,12 +97,14 @@ export enum FastenerStack {
     BOTH_WASHERS = "both-washers"
 }
 
-/** One kind of part a run inserted, and how many. `variant` is a screw's head, or a washer's or nut's type. */
-export interface AssemblyPartCount {
-    role: RunPartRole;
-    vendor: string;
-    size: string;
-    variant: string;
+/** Each part on a screw by its catalog vendor, the screw's always; absent for a part it hasn't. */
+export type StackVendors = Partial<Record<RunPartRole, string>> & {
+    [RunPartRole.SCREW]: string;
+};
+
+/** Screws inserted with the same parts from the same vendors. */
+export interface AssemblyStackCount {
+    vendors: StackVendors;
     count: number;
 }
 
@@ -70,20 +112,36 @@ export interface AssemblyPartCount {
 export interface AssemblyRunSummary {
     pickMethod: PickMethod;
     sizing: AssemblySizing;
-    /** Whether any hole or screw was turned to go in from the far end. */
-    flipped: boolean;
-    outcome: AssemblyJobOutcome;
+    flip: FlipKind;
+    end: RunEnd;
+    /** Inches; an automatic screw's, so absent under manual sizing. */
+    maxThreadDepth?: number;
+    /** Inches; only under the Max length stop condition. */
+    maxLength?: number;
     /** Every planned hole, by what became of it. */
     holes: Partial<Record<HoleResult, number>>;
     /** Holes fastened with a warning: a screw that misses its hole, or no nut. */
     warnedHoles: number;
-    /** Every screw inserted, by the parts that went in with it. */
-    stacks: Partial<Record<FastenerStack, number>>;
-    parts: AssemblyPartCount[];
+    /** Every screw inserted, by the parts that went in with it and their vendors. */
+    stacks: AssemblyStackCount[];
     inserted: number;
     fastened: number;
     replaced: number;
 }
+
+/** A problem a check answered, on a pick keyed by its assembly too. */
+export interface CheckedProblem {
+    pick: string;
+    kind: ProblemKind;
+    severity: ProblemSeverity;
+}
+
+/** A check that answered problems, as the event log keeps it. */
+export interface AssemblyCheckSummary {
+    problems: CheckedProblem[];
+}
+
+const INCH = 0.0254;
 
 export function summarizeRun(
     request: AutoAssemblyIn,
@@ -92,8 +150,7 @@ export function summarizeRun(
     const holes = status.holes ?? [];
     const byKey = new Map(holes.map((hole) => [hole.key, hole]));
     const holeCounts: Partial<Record<HoleResult, number>> = {};
-    const stacks: Partial<Record<FastenerStack, number>> = {};
-    const parts = new Map<string, AssemblyPartCount>();
+    const stacks = new Map<string, AssemblyStackCount>();
     const insertedHoles = new Set<string>();
 
     for (const screw of status.screws ?? []) {
@@ -101,41 +158,66 @@ export function summarizeRun(
         const inserted = screw.parts
             .filter((part) => part.path !== undefined)
             .map((part) => part.role);
-        if (!hole || !inserted.includes(RunPartRole.SCREW)) continue;
+        const vendors = hole && stackVendors(inserted, hole);
+        if (!hole || !vendors) continue;
         insertedHoles.add(hole.key);
-        bump(stacks, stackOf(inserted));
-        for (const role of inserted) {
-            const count = partCount(role, hole);
-            if (!count) continue;
-            const key = [role, count.vendor, count.size, count.variant].join(
-                "|"
-            );
-            const existing = parts.get(key);
-            if (existing) existing.count += 1;
-            else parts.set(key, count);
-        }
+        const key = JSON.stringify(
+            Object.values(RunPartRole).map((role) => vendors[role] ?? "")
+        );
+        const existing = stacks.get(key);
+        if (existing) existing.count += 1;
+        else stacks.set(key, { vendors, count: 1 });
     }
     for (const hole of holes) {
         bump(holeCounts, holeResult(hole, insertedHoles.has(hole.key)));
     }
 
+    const { options } = request;
+    const isAutomatic = options.mode === FastenerMode.AUTOMATIC;
+    const sizing = sizingOf(request);
     return {
         pickMethod: pickMethodOf(request),
-        sizing: sizingOf(request),
-        flipped:
-            (request.flipped?.length ?? 0) > 0 || (request.flipScrews ?? false),
-        // Only a run still going has none, and a summary is made once it ends
-        outcome: assemblyJobOutcome(status) ?? AssemblyJobOutcome.FAILED,
+        sizing,
+        flip: flipOf(request),
+        end: runEnd(status),
+        ...(isAutomatic
+            ? { maxThreadDepth: inches(options.maxThreadDepth) }
+            : {}),
+        ...(sizing === AssemblySizing.MAX_LENGTH && options.maxLength
+            ? { maxLength: inches(options.maxLength) }
+            : {}),
         holes: holeCounts,
         warnedHoles: holes.filter(
             (hole) => hole.status === HoleStatus.READY && hole.warning
         ).length,
-        stacks,
-        parts: [...parts.values()],
+        stacks: [...stacks.values()],
         inserted: status.result?.inserted ?? 0,
         fastened: status.result?.fastened ?? 0,
         replaced: status.result?.replaced ?? 0
     };
+}
+
+/** To a thousandth, so one value typed two ways counts once. */
+function inches(metres: number): number {
+    return Math.round((metres / INCH) * 1000) / 1000;
+}
+
+function runEnd(status: AssemblyJobStatus): RunEnd {
+    // Only a run still going has none, and a summary is made once it ends
+    switch (assemblyJobOutcome(status) ?? AssemblyJobOutcome.FAILED) {
+        case AssemblyJobOutcome.SUCCESS:
+            return RunEnd.FINISHED;
+        case AssemblyJobOutcome.PARTIAL:
+            return RunEnd.PARTIAL;
+        case AssemblyJobOutcome.FAILED: {
+            const anyFailed = (status.tasks ?? []).some(
+                (task) => task.state === AssemblyTaskState.FAILED
+            );
+            return status.state === AssemblyJobState.COMPLETE && !anyFailed
+                ? RunEnd.NOTHING_TO_FASTEN
+                : RunEnd.FAILED;
+        }
+    }
 }
 
 function pickMethodOf(request: AutoAssemblyIn): PickMethod {
@@ -165,6 +247,11 @@ function sizingOf(request: AutoAssemblyIn): AssemblySizing {
     }
 }
 
+function flipOf(request: AutoAssemblyIn): FlipKind {
+    if ((request.flipped?.length ?? 0) > 0) return FlipKind.HOLES;
+    return request.flipScrews ? FlipKind.SCREWS : FlipKind.NONE;
+}
+
 function holeResult(hole: PlannedHole, inserted: boolean): HoleResult {
     switch (hole.status) {
         case HoleStatus.READY:
@@ -191,7 +278,7 @@ function endResult(end: HoleEnd | undefined): HoleResult {
     }
 }
 
-/** The stack the inserted parts make; called only with a screw among them. */
+/** The stack the parts make; called only with a screw among them. */
 export function stackOf(roles: RunPartRole[]): FastenerStack {
     const has = (role: RunPartRole) => roles.includes(role);
     const screwWasher = has(RunPartRole.SCREW_WASHER);
@@ -206,19 +293,21 @@ export function stackOf(roles: RunPartRole[]): FastenerStack {
     return screwWasher ? FastenerStack.SCREW_WASHER_NUT : FastenerStack.NUT;
 }
 
-function partCount(
-    role: RunPartRole,
+/** Each inserted part's vendor; undefined when the screw didn't go in. */
+function stackVendors(
+    inserted: RunPartRole[],
     hole: PlannedHole
-): AssemblyPartCount | undefined {
-    const choice = choiceOf(role, hole);
-    if (!choice) return undefined;
-    return {
-        role,
-        vendor: choice.vendor,
-        size: choice.size,
-        variant: "head" in choice ? choice.head : choice.type,
-        count: 1
-    };
+): StackVendors | undefined {
+    const screw = inserted.includes(RunPartRole.SCREW)
+        ? hole.screw?.vendor
+        : undefined;
+    if (screw === undefined) return undefined;
+    const vendors: StackVendors = { [RunPartRole.SCREW]: screw };
+    for (const role of inserted) {
+        const vendor = choiceOf(role, hole)?.vendor;
+        if (vendor !== undefined) vendors[role] = vendor;
+    }
+    return vendors;
 }
 
 function choiceOf(

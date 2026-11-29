@@ -51,15 +51,22 @@ import {
     type PartUsageOut,
     type AutoAssemblyUsageOut
 } from "./contract";
-import { trackAssemblyRun } from "./tracking";
+import { trackAssemblyCheck, trackAssemblyRun } from "./tracking";
 import * as FastenerSets from "../auto-assembly/fastener-set";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
-import { AssemblyJobOutcome, RunPartRole } from "../auto-assembly/contract";
+import {
+    ProblemKind,
+    ProblemSeverity,
+    RunPartRole
+} from "../auto-assembly/contract";
+import { type AppContext } from "../../lib/context";
 import {
     AssemblySizing,
-    FastenerStack,
+    type AssemblyRunSummary,
+    FlipKind,
     HoleResult,
-    PickMethod
+    PickMethod,
+    RunEnd
 } from "../auto-assembly/run-summary";
 import { MONTH_DAYS } from "./measures";
 import { addDays, toDayKey, toReportingDay } from "./day";
@@ -200,6 +207,14 @@ const OVERVIEW_AREAS = [
     "health",
     "reports"
 ];
+
+/** A context stub carrying only what tracking touches. */
+function authedContext(userId: string): AppContext {
+    return {
+        env,
+        var: { getUserId: () => Promise.resolve(userId) }
+    } as unknown as AppContext;
+}
 
 describe("analytics routes", () => {
     beforeEach(async () => {
@@ -1362,6 +1377,27 @@ describe("analytics routes", () => {
             );
             return res.json<AutoAssemblyUsageOut>();
         };
+        const run: AssemblyRunSummary = {
+            pickMethod: PickMethod.CIRCULAR_EDGES,
+            sizing: AssemblySizing.FACE,
+            flip: FlipKind.NONE,
+            end: RunEnd.FINISHED,
+            maxThreadDepth: 0.5,
+            holes: { [HoleResult.TAPPED]: 1 },
+            warnedHoles: 0,
+            stacks: [
+                {
+                    vendors: {
+                        [RunPartRole.SCREW]: "GENERIC",
+                        [RunPartRole.NUT]: "GONE"
+                    },
+                    count: 1
+                }
+            ],
+            inserted: 2,
+            fastened: 2,
+            replaced: 0
+        };
 
         it("lists every breakdown's keys at zero before any run", async () => {
             const body = await get();
@@ -1371,82 +1407,91 @@ describe("analytics routes", () => {
                 Object.values(PickMethod).length
             );
             expect(body.holes[HoleResult.TAPPED]).toBe(0);
-            expect(body.stacks[FastenerStack.BOTH_WASHERS]).toBe(0);
-            expect(body.sizings[AssemblySizing.MANUAL]).toBe(0);
-            expect(body.parts).toEqual([]);
+            expect(body.flips[FlipKind.SCREWS]).toBe(0);
+            expect(body.checkProblems[ProblemKind.NO_FIT]).toBe(0);
+            expect(body.stacks).toEqual([]);
+            expect(body.maxThreadDepths).toEqual([]);
         });
 
-        it("sums the runs, and names each part from the catalog", async () => {
+        it("keeps runs with nothing to fasten out of the runs and their breakdowns", async () => {
             vi.spyOn(FastenerSets, "getFastenerSet").mockResolvedValue(
                 FASTENER_SET
             );
-            const run = {
-                pickMethod: PickMethod.CIRCULAR_EDGES,
-                sizing: AssemblySizing.FACE,
-                flipped: false,
-                outcome: AssemblyJobOutcome.SUCCESS,
-                holes: { [HoleResult.TAPPED]: 1 },
-                warnedHoles: 0,
-                stacks: { [FastenerStack.SCREW]: 1 },
-                parts: [
-                    {
-                        role: RunPartRole.SCREW,
-                        vendor: "GENERIC",
-                        size: "NO_10_32",
-                        variant: "BUTTON",
-                        count: 1
-                    },
-                    {
-                        role: RunPartRole.NUT,
-                        vendor: "MCMASTER",
-                        size: "NO_10_32",
-                        variant: "GONE",
-                        count: 1
-                    }
-                ],
-                inserted: 2,
-                fastened: 2,
-                replaced: 0
-            };
             await trackAssemblyRun(env, TEST_USER_ID, run);
             await trackAssemblyRun(env, TEST_USER_ID, {
                 ...run,
                 pickMethod: PickMethod.EXISTING_SCREWS,
-                outcome: AssemblyJobOutcome.PARTIAL,
+                end: RunEnd.PARTIAL,
+                maxThreadDepth: 0.25,
                 replaced: 1
+            });
+            await trackAssemblyRun(env, TEST_USER_ID, {
+                ...run,
+                end: RunEnd.NOTHING_TO_FASTEN,
+                holes: { [HoleResult.NO_FIT]: 2 },
+                stacks: [],
+                inserted: 0,
+                fastened: 0
             });
 
             const body = await get();
             expect(body).toMatchObject({
                 runs: 2,
+                unreadyRuns: 1,
                 partialRuns: 1,
                 insertedParts: 4,
                 replacedScrews: 1,
                 pickMethods: {
                     [PickMethod.CIRCULAR_EDGES]: 1,
-                    [PickMethod.EXISTING_SCREWS]: 1,
-                    [PickMethod.FACES]: 0
+                    [PickMethod.EXISTING_SCREWS]: 1
                 },
                 sizings: { [AssemblySizing.FACE]: 2 },
-                holes: { [HoleResult.TAPPED]: 2, [HoleResult.THROUGH]: 0 },
-                stacks: { [FastenerStack.SCREW]: 2 }
+                flips: { [FlipKind.NONE]: 2 },
+                maxThreadDepths: [
+                    { value: 0.25, runs: 1 },
+                    { value: 0.5, runs: 1 }
+                ],
+                holes: { [HoleResult.TAPPED]: 2, [HoleResult.NO_FIT]: 2 },
+                stacks: [{ vendors: run.stacks[0].vendors, count: 2 }],
+                // A vendor the catalog no longer has stands for itself
+                vendorNames: { GENERIC: "Generic", GONE: "GONE" }
             });
-            expect(body.parts).toEqual(
-                expect.arrayContaining([
-                    expect.objectContaining({
-                        role: RunPartRole.SCREW,
-                        vendorName: "Generic",
-                        sizeName: "#10-32",
-                        variantName: "Button head",
-                        count: 2
-                    }),
-                    // A type the catalog no longer has stands for itself
-                    expect.objectContaining({
-                        vendorName: "McMaster-Carr",
-                        variantName: "GONE"
-                    })
-                ])
+            expect(body.studios.map((studio) => studio.elementId)).toEqual(
+                Object.values(FASTENER_SET.studios).map(
+                    (studio) => studio.location.elementId
+                )
             );
+        });
+
+        it("counts validation errors by kind, and the picks and people with one", async () => {
+            const pick = (n: number) => ({
+                pick: `assembly|pick-${n}`,
+                kind: ProblemKind.NO_FIT,
+                severity: ProblemSeverity.ERROR
+            });
+            await trackAssemblyCheck(authedContext(TEST_USER_ID), {
+                problems: [
+                    pick(1),
+                    pick(2),
+                    {
+                        pick: "assembly|pick-3",
+                        kind: ProblemKind.ALREADY_FASTENED,
+                        severity: ProblemSeverity.WARNING
+                    }
+                ]
+            });
+            await trackAssemblyCheck(authedContext("someone-else"), {
+                problems: [pick(1)]
+            });
+
+            const body = await get();
+            expect(body.checkProblems).toMatchObject({
+                [ProblemKind.NO_FIT]: 3,
+                [ProblemKind.ALREADY_FASTENED]: 1,
+                [ProblemKind.STOP_FACE]: 0
+            });
+            expect(body.errorPicks).toBe(3);
+            expect(body.errorUsers).toBe(2);
         });
     });
 

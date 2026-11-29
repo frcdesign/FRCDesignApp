@@ -4,8 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configurations } from "../../db/schema";
 import {
     dailyAppOpens,
+    dailyAssemblyCheckProblems,
     dailyAssemblyHoleMetrics,
-    dailyAssemblyPartMetrics,
+    dailyAssemblyOptionMetrics,
     dailyAssemblyRunMetrics,
     dailyAssemblyStackMetrics,
     dailyConfigurationMetrics,
@@ -35,19 +36,26 @@ import {
     trackAppOpen,
     trackDownload,
     trackInsert,
+    trackAssemblyCheck,
     trackAssemblyRun,
     trackVersionRun,
     type InsertEvent,
     type UseEvent
 } from "./tracking";
 import { toDayKey } from "./day";
-import { AssemblyJobOutcome, RunPartRole } from "../auto-assembly/contract";
 import {
+    ProblemKind,
+    ProblemSeverity,
+    RunPartRole
+} from "../auto-assembly/contract";
+import {
+    AssemblyOption,
     AssemblySizing,
     type AssemblyRunSummary,
-    FastenerStack,
+    FlipKind,
     HoleResult,
-    PickMethod
+    PickMethod,
+    RunEnd
 } from "../auto-assembly/run-summary";
 import * as eventLog from "./event-log";
 import { toLogRecord } from "./event-log";
@@ -760,11 +768,11 @@ describe("tracking", () => {
     });
 
     describe("trackAssemblyRun", () => {
-        const SCREW_COUNT = {
-            role: RunPartRole.SCREW,
-            vendor: "GENERIC",
-            size: "NO_10_32",
-            variant: "BUTTON",
+        const NUT_STACK = {
+            vendors: {
+                [RunPartRole.SCREW]: "GENERIC",
+                [RunPartRole.NUT]: "MCMASTER"
+            },
             count: 2
         };
         const summary = (
@@ -772,33 +780,33 @@ describe("tracking", () => {
         ): AssemblyRunSummary => ({
             pickMethod: PickMethod.FACES_EXCLUDING,
             sizing: AssemblySizing.ALL_HOLES,
-            flipped: false,
-            outcome: AssemblyJobOutcome.SUCCESS,
+            flip: FlipKind.NONE,
+            end: RunEnd.FINISHED,
+            maxThreadDepth: 0.5,
             holes: { [HoleResult.THROUGH]: 2 },
             warnedHoles: 0,
-            stacks: { [FastenerStack.NUT]: 2 },
-            parts: [SCREW_COUNT],
+            stacks: [NUT_STACK],
             inserted: 4,
             fastened: 4,
             replaced: 0,
             ...overrides
         });
 
-        it("adds each run to the day's runs, holes, stack-ups and parts", async () => {
+        it("adds each run to the day's runs, settings, holes and stacks", async () => {
             await trackAssemblyRun(env, TEST_USER_ID, summary());
             await trackAssemblyRun(
                 env,
                 TEST_USER_ID,
                 summary({
-                    flipped: true,
-                    outcome: AssemblyJobOutcome.PARTIAL,
+                    flip: FlipKind.HOLES,
+                    end: RunEnd.PARTIAL,
+                    maxThreadDepth: 0.25,
                     holes: {
                         [HoleResult.THROUGH]: 1,
                         [HoleResult.NO_FIT]: 1
                     },
                     warnedHoles: 1,
-                    stacks: { [FastenerStack.NUT]: 1 },
-                    parts: [{ ...SCREW_COUNT, count: 1 }],
+                    stacks: [{ ...NUT_STACK, count: 1 }],
                     inserted: 2,
                     fastened: 1
                 })
@@ -808,10 +816,10 @@ describe("tracking", () => {
                 TEST_USER_ID,
                 summary({
                     sizing: AssemblySizing.MANUAL,
-                    outcome: AssemblyJobOutcome.FAILED,
-                    holes: {},
-                    stacks: {},
-                    parts: [],
+                    end: RunEnd.NOTHING_TO_FASTEN,
+                    maxThreadDepth: undefined,
+                    holes: { [HoleResult.NO_FIT]: 3 },
+                    stacks: [],
                     inserted: 0,
                     fastened: 0
                 })
@@ -829,30 +837,47 @@ describe("tracking", () => {
                     runs: 2,
                     partialRuns: 1,
                     failedRuns: 0,
-                    flippedRuns: 1,
+                    unreadyRuns: 0,
                     insertedParts: 6,
                     fastenedParts: 5,
                     warnedHoles: 1
                 },
-                {
-                    sizing: AssemblySizing.MANUAL,
-                    runs: 1,
-                    failedRuns: 1
-                }
+                { sizing: AssemblySizing.MANUAL, runs: 1, unreadyRuns: 1 }
             ]);
+            // Only runs with something to fasten
+            const options = await db
+                .select()
+                .from(dailyAssemblyOptionMetrics)
+                .all();
+            expect(
+                options.map((row) => [row.option, row.value, row.runs])
+            ).toEqual(
+                expect.arrayContaining([
+                    [AssemblyOption.FLIP, FlipKind.NONE, 1],
+                    [AssemblyOption.FLIP, FlipKind.HOLES, 1],
+                    [AssemblyOption.MAX_THREAD_DEPTH, "0.5", 1],
+                    [AssemblyOption.MAX_THREAD_DEPTH, "0.25", 1]
+                ])
+            );
+            expect(options).toHaveLength(4);
             const holes = await db
                 .select()
                 .from(dailyAssemblyHoleMetrics)
                 .all();
             expect(
                 Object.fromEntries(holes.map((row) => [row.result, row.holes]))
-            ).toEqual({ [HoleResult.THROUGH]: 3, [HoleResult.NO_FIT]: 1 });
+            ).toEqual({ [HoleResult.THROUGH]: 3, [HoleResult.NO_FIT]: 4 });
             expect(
                 await db.select().from(dailyAssemblyStackMetrics).all()
-            ).toMatchObject([{ stack: FastenerStack.NUT, screws: 3 }]);
-            expect(
-                await db.select().from(dailyAssemblyPartMetrics).all()
-            ).toMatchObject([{ ...SCREW_COUNT, count: 3 }]);
+            ).toMatchObject([
+                {
+                    screwVendor: "GENERIC",
+                    screwWasherVendor: "",
+                    nutVendor: "MCMASTER",
+                    nutWasherVendor: "",
+                    screws: 3
+                }
+            ]);
         });
 
         it("records the run under no library, its summary in the log's data", async () => {
@@ -865,9 +890,48 @@ describe("tracking", () => {
                 schemaVersion: EVENT_SCHEMA_VERSION
             });
             expect(JSON.parse(toLogRecord(event).data)).toMatchObject({
-                assembly_run: summary()
+                assembly_run: summary(),
+                assembly_check: null
             });
             expect(await db.select().from(dailyUserActivity).all()).toEqual([]);
+        });
+    });
+
+    describe("trackAssemblyCheck", () => {
+        const problem = {
+            pick: "doc|w|el|top|edge",
+            kind: ProblemKind.NO_FIT,
+            severity: ProblemSeverity.ERROR
+        };
+
+        it("counts a pick's problem once per person and day, however many checks found it", async () => {
+            await trackAssemblyCheck(fakeContext(), { problems: [problem] });
+            await trackAssemblyCheck(fakeContext(), {
+                problems: [
+                    problem,
+                    {
+                        ...problem,
+                        kind: ProblemKind.HOLE_WARNING,
+                        severity: ProblemSeverity.WARNING
+                    }
+                ]
+            });
+            await trackAssemblyCheck(fakeContext("someone-else"), {
+                problems: [problem]
+            });
+
+            const rows = await db
+                .select()
+                .from(dailyAssemblyCheckProblems)
+                .all();
+            expect(rows.map((row) => [row.userId, row.kind]).sort()).toEqual(
+                [
+                    [TEST_USER_ID, ProblemKind.HOLE_WARNING],
+                    [TEST_USER_ID, ProblemKind.NO_FIT],
+                    ["someone-else", ProblemKind.NO_FIT]
+                ].sort()
+            );
+            expect(loggedEvents()).toHaveLength(3);
         });
     });
 
