@@ -327,6 +327,54 @@ def make_parser() -> argparse.ArgumentParser:
         "--artifact", action="store_true",
         help="write it as a claude.ai Artifact's page, to publish: without the document around it, in the viewer's theme",
     )
+    audit_command.add_argument(
+        "--each-option", action="store_true",
+        help="for a part set's Feature Studio, also build each option of each configuration input (the rest at their "
+        "defaults), so its Parts viewer shows more of what the configuration panels choose",
+    )
+
+    render_parser = command(
+        "render",
+        "build part sets' parts offline (no Onshape) and draw them: a PNG, glTF model, and metadata of each "
+        "configuration, and a page with a 3D viewer of them (see docs/featurescripts/rendering.md)",
+        targets=False,
+    )
+    render_parser.add_argument(
+        "targets", nargs="*", metavar="SET[/STUDIO]",
+        help="a part set (each of its studios), or one studio, like fasteners/screw; with --all or --check-all, every "
+        "part set when none is given"
+    )
+    render_parser.add_argument(
+        "--set", action="append", default=[], metavar="INPUT=OPTION",
+        help="choose a configuration input's option, like size=NO_10_32 (the rest take their defaults); can be repeated",
+    )
+    render_parser.add_argument(
+        "--each", action="append", default=[], metavar="INPUT",
+        help="render every option of an input offered with the other choices, like --each length; can be repeated",
+    )
+    render_parser.add_argument("--check-all", action="store_true",
+                               help="build every configuration and report those that fail, drawing nothing")
+    render_parser.add_argument(
+        "--all", action="store_true",
+        help="render every configuration (with --set, every one with those choices), past --limit, as a catalog: "
+        "each in SET/STUDIO/ with FRCDesignApp's two thumbnails (300x300 and 70x40, of the first view), and an "
+        "index.json of them, with no viewer page (see docs/featurescripts/rendering.md)",
+    )
+    render_parser.add_argument("--step", action="store_true", help="also write a STEP file of each, in millimeters")
+    render_parser.add_argument("-o", "--output", help="the folder to write to (default: .fs-render/<targets>)")
+    render_parser.add_argument("--views", default="iso",
+                               help="the views to draw, comma separated, from iso, under, front, back, left, right, top, "
+                               "bottom (default: iso); several make one image of them all")
+    render_parser.add_argument("--size", type=int, default=640, help="each view's size in pixels (default: 640; --all draws the app's sizes)")
+    render_parser.add_argument("--quality", type=float, default=1.0, help="mesh finer (> 1) or coarser (< 1)")
+    render_parser.add_argument("--limit", type=int, default=60, help="the most configurations to render at once (default: 60)")
+    render_parser.add_argument("--no-glb", action="store_true", help="don't write glTF models")
+    render_parser.add_argument("--no-page", action="store_true", help="don't write the viewer page")
+    render_parser.add_argument("--title", help="the viewer page's title")
+    render_parser.add_argument(
+        "--artifact", action="store_true",
+        help="write the viewer page as a claude.ai Artifact's, to publish, with its data in parts.json beside it",
+    )
 
     tabs_command = command(
         "tabs",
@@ -1761,6 +1809,15 @@ def evaluate(config: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def render(config: Config, args: argparse.Namespace) -> int:
+    from fs_cli.render import RenderError, render_command
+
+    try:
+        return render_command(config, args)
+    except RenderError as error:
+        raise UsageError(str(error)) from error
+
+
 def audit(config: Config, args: argparse.Namespace) -> int:
     from fs_cli.audit import OPEN_REQUEST, audit_page, check_problems, feature_tables, split_page
     from fs_cli.configurations import configuration_page, configuration_script, part_set_views
@@ -1783,12 +1840,19 @@ def audit(config: Config, args: argparse.Namespace) -> int:
     writeup = writeup_path.read_text() if writeup_path.is_file() else None
     source = pathlib.Path(os.path.relpath(path.resolve(), config.root)).as_posix()
     configurations = [
-        (view.label, split_page(configuration_page(view.tab, view.configuration, {}, args.theme))[0], configuration_script(view.configuration, args.theme))
+        (view.label, split_page(configuration_page(view.tab, view.configuration, {}, args.theme))[0],
+         configuration_script(view.configuration, args.theme), view.target)
         for view in part_set_views(config, path)
         if feature is None or view.feature == feature
     ]
+    parts = None
+    if configurations:
+        from fs_cli.render import feature_parts_page
+
+        parts = feature_parts_page(config, path, feature, each_option=args.each_option)
     page = audit_page(
-        name, source, shell, page_script(data, conditions), writeup, problems, args.theme, tables, args.artifact, configurations
+        name, source, shell, page_script(data, conditions), writeup, problems, args.theme, tables, args.artifact, configurations,
+        parts,
     )
     output = pathlib.Path(args.output) if args.output else config.root / ".fs-audit" / f"{args.feature or path.stem}.html"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -2084,6 +2148,7 @@ OFFLINE_COMMANDS = {
     "eval": evaluate,
     "table": table,
     "audit": audit,
+    "render": render,
     "deps": deps,
     "strings": strings,
     "unused": unused,
