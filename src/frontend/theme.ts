@@ -180,7 +180,15 @@ export function createAppTheme(primaryColor: string) {
             Modal: Modal.extend({ defaultProps: { centered: true } }),
             // Its list opens against the field, with no arrow between them
             Select: Select.extend({
-                defaultProps: { comboboxProps: { withArrow: false } }
+                defaultProps: {
+                    comboboxProps: { withArrow: false },
+                    // Firefox on Android puts its caret handle on a focused read-only input.
+                    onMouseDown: (event) => {
+                        if (event.currentTarget.readOnly) {
+                            event.preventDefault();
+                        }
+                    }
+                }
             }),
             Table: Table.extend({
                 defaultProps: { highlightOnHover: true },
