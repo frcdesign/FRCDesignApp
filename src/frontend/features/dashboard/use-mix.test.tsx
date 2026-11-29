@@ -6,7 +6,11 @@ import {
 } from "@backend/features/analytics/contract";
 import { UseTarget } from "@backend/features/analytics/usage";
 import { renderWithProviders } from "../../../__test_utils__/render";
-import { FastenMethodBreakdown, InsertMethodBreakdown } from "./use-mix";
+import {
+    FastenMethodBreakdown,
+    InsertMethodBreakdown,
+    UseTargetBreakdown
+} from "./use-mix";
 
 const TOTALS: AnalyticsTotals = {
     uses: 20,
@@ -27,6 +31,13 @@ describe("insert breakdowns", () => {
         expect(screen.getByText("12 (60.0%)")).toBeTruthy();
         expect(screen.getByText("5 (25.0%)")).toBeTruthy();
         expect(screen.getByText("3 (15.0%)")).toBeTruthy();
+    });
+
+    it("lists downloads beside inserts, even when there are none", () => {
+        renderWithProviders(<UseTargetBreakdown totals={TOTALS} />);
+        expect(screen.getByText("Download")).toBeTruthy();
+        expect(screen.getAllByText("0 (0.0%)")).toHaveLength(2);
+        expect(screen.getByText("20 (100.0%)")).toBeTruthy();
     });
 
     it("leaves downloads out of the inserts it splits", () => {

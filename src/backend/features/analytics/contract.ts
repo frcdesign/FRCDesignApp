@@ -235,19 +235,6 @@ export interface ConfigurationParameterUsage {
     values: ConfigurationValueUsage[];
 }
 
-/** Only an enum declares its options, so only an enum can have an unused one. */
-export interface UnusedOptionOut {
-    path: ElementPath;
-    partName: string;
-    parameterId: string;
-    parameterName: string;
-    /** See {@link ConfigurationParameterUsage.path}. */
-    parameterPath: string[];
-    value: ConfigurationValueUsage;
-    /** Every recorded value for this parameter. */
-    parameterTotal: number;
-}
-
 export interface InsertableReportOut {
     /** Only a part still in the library is reported on, so both are known. */
     name: string;

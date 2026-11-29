@@ -14,7 +14,7 @@ export function useDashboardLibraryId(): LibraryId | undefined {
 }
 
 /** The dashboards reachable from the navbar. */
-export type DashboardKey = "app" | "library" | "unused" | "part";
+export type DashboardKey = "app" | "library" | "part";
 
 interface DashboardDefinition {
     key: DashboardKey;
@@ -36,12 +36,6 @@ export const DASHBOARDS: DashboardDefinition[] = [
         key: "library",
         label: "Library dashboard",
         to: "/dashboard/library/$libraryId",
-        needsLibrary: true
-    },
-    {
-        key: "unused",
-        label: "Low usage dashboard",
-        to: "/dashboard/library/$libraryId/unused",
         needsLibrary: true
     },
     {
@@ -79,12 +73,8 @@ export function libraryDashboardUrl(libraryId: LibraryId): string {
 /** The library a scoped dashboard falls back to when none is selected yet. */
 export const DEFAULT_LIBRARY = LibraryId.FRC_DESIGN_LIB;
 
-/** The uses a part must be at or below before the low-usage dashboard lists it. */
-export const DEFAULT_THRESHOLD = 5;
-
 /** Which dashboard a path belongs to, for highlighting the current one. */
 export function toDashboardKey(pathname: string): DashboardKey {
-    if (pathname.endsWith("/unused")) return "unused";
     if (pathname.endsWith("/part")) return "part";
     if (pathname.includes("/library/")) return "library";
     return "app";

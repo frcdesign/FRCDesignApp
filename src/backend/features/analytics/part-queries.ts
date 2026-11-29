@@ -32,15 +32,7 @@ export interface PartRow {
 }
 
 /** From `insertables`, so unused parts list at zero and removed ones don't list. */
-export function getPartRows(
-    db: Db,
-    libraryId: LibraryId,
-    options: { visibleOnly?: boolean } = {}
-): Promise<PartRow[]> {
-    const filters = [eq(insertables.libraryId, libraryId)];
-    if (options.visibleOnly) {
-        filters.push(eq(insertables.isVisible, true));
-    }
+export function getPartRows(db: Db, libraryId: LibraryId): Promise<PartRow[]> {
     return (
         db
             .select({
@@ -64,7 +56,7 @@ export function getPartRows(
             )
             // `groupId` is a non-null FK that cascades, so a row always matches.
             .innerJoin(groups, eq(groups.id, insertables.groupId))
-            .where(and(...filters))
+            .where(eq(insertables.libraryId, libraryId))
             .all()
     );
 }

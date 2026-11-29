@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import { configurations, insertables, users } from "../../db/schema";
+import { insertables, users } from "../../db/schema";
 import {
     dailyAppOpens,
     dailyConfigurationMetrics,
@@ -37,10 +37,6 @@ import { createApp } from "../../app";
 import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
 import { LibraryId } from "../library/library-id";
 import {
-    ParameterType,
-    type ConfigurationParameter
-} from "../configurations/contract";
-import {
     type DailyUsePoint,
     type FeatureReachOut,
     ReachInterval,
@@ -49,7 +45,6 @@ import {
     type ReportSummary,
     type UseSourceUsage,
     type LibrarySummaryOut,
-    type UnusedOptionOut,
     type InsertableReportOut,
     type LibraryHealthCounts,
     type PartUsageOut
@@ -209,7 +204,6 @@ describe("analytics routes", () => {
                 ),
                 `/api/analytics/summary/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/parts/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/health/library/${TEST_LIBRARY_ID}?v=0`,
                 `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
             ];
@@ -1345,144 +1339,6 @@ describe("analytics routes", () => {
             const body: LibrarySummaryOut = await res.json();
 
             expect(body.totals.favorites).toBe(0);
-        });
-    });
-
-    describe("GET /analytics/unused-options/library/:libraryId", () => {
-        const ENUM_PARAMETER: ConfigurationParameter = {
-            type: ParameterType.ENUM,
-            id: "stages",
-            name: "Stages",
-            default: "one",
-            options: [
-                { id: "one", name: "1 Stage" },
-                { id: "two", name: "2 Stage" },
-                { id: "three", name: "3 Stage" }
-            ],
-            optionConditions: []
-        };
-
-        async function seedEnumPart() {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedConfiguration(db);
-            await db
-                .update(configurations)
-                .set({ parameters: [ENUM_PARAMETER] });
-        }
-
-        it("surfaces an option nobody has ever picked", async () => {
-            await seedEnumPart();
-            await seedInserts(4, { configuration: { stages: "two" } });
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            const body: UnusedOptionOut[] = await res.json();
-
-            expect(body.map((row) => row.value.value)).toEqual([
-                "one",
-                "three"
-            ]);
-            expect(body[0]).toMatchObject({
-                path: TEST_PART_STUDIO_PATH,
-                partName: "Test PARTSTUDIO",
-                parameterName: "Stages",
-                value: { count: 0 },
-                parameterTotal: 4
-            });
-        });
-
-        it("flags a default that nobody picks", async () => {
-            await seedEnumPart();
-            await seedInserts(3, { configuration: { stages: "two" } });
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            const body: UnusedOptionOut[] = await res.json();
-
-            const defaults = body.filter((row) => row.value.isDefault);
-            expect(defaults).toHaveLength(1);
-            expect(defaults[0].value.value).toBe("one");
-        });
-
-        it("leaves out an option used more than the threshold", async () => {
-            await seedEnumPart();
-            await seedInserts(6, { configuration: { stages: "one" } });
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=5&${ALL_TIME}`
-            );
-            const body: UnusedOptionOut[] = await res.json();
-
-            expect(body.map((row) => row.value.value)).toEqual([
-                "two",
-                "three"
-            ]);
-        });
-
-        it("ignores a parameter with no declared options", async () => {
-            // Only an enum has an option list to go unused.
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedConfiguration(db);
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await res.json()).toEqual([]);
-        });
-    });
-
-    describe("GET /analytics/unused/library/:libraryId", () => {
-        it("includes never-inserted parts and honors the threshold", async () => {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-
-            const never = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            const neverBody: PartUsageOut[] = await never.json();
-            expect(neverBody).toHaveLength(1);
-            expect(neverBody[0].useCount).toBe(0);
-
-            await seedInserts(4);
-
-            const under = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=5&${ALL_TIME}`
-            );
-            expect(await under.json<PartUsageOut[]>()).toHaveLength(1);
-
-            const over = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=3&${ALL_TIME}`
-            );
-            expect(await over.json<PartUsageOut[]>()).toHaveLength(0);
-        });
-
-        it("reads a part nobody has used lately as low usage", async () => {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedInserts(20, { day: "2026-03-01" });
-
-            const stale = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&from=2026-04-01&to=2026-04-30`
-            );
-            expect(await stale.json<PartUsageOut[]>()).toHaveLength(1);
-
-            const lifetime = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await lifetime.json<PartUsageOut[]>()).toHaveLength(0);
-        });
-
-        it("ignores hidden parts", async () => {
-            await seedPartStudio(db);
-
-            const res = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await res.json<PartUsageOut[]>()).toHaveLength(0);
         });
     });
 

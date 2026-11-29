@@ -1,5 +1,13 @@
-import { Card, Group, Progress, SimpleGrid, Table, Text } from "@mantine/core";
-import { type ReactNode } from "react";
+import {
+    Card,
+    Group,
+    Progress,
+    ScrollArea,
+    SimpleGrid,
+    Table,
+    Text
+} from "@mantine/core";
+import { useMemo, useState, type ReactNode } from "react";
 import type {
     FeatureScriptUsage,
     FeatureScriptUsageOut
@@ -9,9 +17,36 @@ import { StatTile } from "./stat-tiles";
 import { formatCount, formatFraction } from "./format";
 import { DashboardEmpty } from "./dashboard-state";
 import { m } from "../../paraglide/messages";
+import {
+    DEFAULT_FEATURESCRIPT_SORT,
+    featureScriptLabel,
+    type FeatureScriptSortColumn,
+    nextFeatureScriptSort,
+    type SortState,
+    sortFeatureScripts
+} from "./table-sort";
+import { type SortableColumn, SortableTh } from "./sortable-th";
 
 /** Wide enough for the share's bar to read, narrow enough to leave the name its room. */
 const SHARE_WIDTH = 160;
+
+/** About ten rows, so the section stays short beside the rest of the page. */
+const TABLE_MAX_HEIGHT = 440;
+
+/** The sortable headings, in the order they are shown. */
+const SORTABLE_COLUMNS: SortableColumn<FeatureScriptSortColumn>[] = [
+    { label: m.dashboardFeatureScriptsColumnFeature(), column: "name" },
+    {
+        label: m.dashboardFeatureScriptsColumnAdds(),
+        column: "adds",
+        align: "right"
+    },
+    {
+        label: m.dashboardFeatureScriptsColumnUsers(),
+        column: "users",
+        align: "right"
+    }
+];
 
 interface FeatureScriptUsageSectionProps {
     usage: FeatureScriptUsageOut;
@@ -24,6 +59,18 @@ export function FeatureScriptUsageSection({
     usage,
     caption
 }: FeatureScriptUsageSectionProps): ReactNode {
+    const [sort, setSort] = useState<SortState<FeatureScriptSortColumn>>(
+        DEFAULT_FEATURESCRIPT_SORT
+    );
+    const features = useMemo(
+        () => sortFeatureScripts(usage.features, sort),
+        [usage.features, sort]
+    );
+
+    const toggle = (column: FeatureScriptSortColumn): void => {
+        setSort((prev) => nextFeatureScriptSort(prev, column));
+    };
+
     return (
         <Section title={m.dashboardFeatureScripts()} caption={caption}>
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
@@ -37,36 +84,41 @@ export function FeatureScriptUsageSection({
                 />
             </SimpleGrid>
             <Card>
-                {usage.features.length === 0 ? (
+                {features.length === 0 ? (
                     <DashboardEmpty title={m.dashboardFeatureScriptsEmpty()} />
                 ) : (
-                    <Table>
-                        <Table.Thead>
-                            <Table.Tr>
-                                <Table.Th>
-                                    {m.dashboardFeatureScriptsColumnFeature()}
-                                </Table.Th>
-                                <Table.Th ta="right">
-                                    {m.dashboardFeatureScriptsColumnAdds()}
-                                </Table.Th>
-                                <Table.Th ta="right">
-                                    {m.dashboardFeatureScriptsColumnUsers()}
-                                </Table.Th>
-                                <Table.Th w={SHARE_WIDTH}>
-                                    {m.dashboardFeatureScriptsColumnShare()}
-                                </Table.Th>
-                            </Table.Tr>
-                        </Table.Thead>
-                        <Table.Tbody>
-                            {usage.features.map((feature) => (
-                                <FeatureScriptRow
-                                    key={feature.featureType}
-                                    feature={feature}
-                                    totalAdds={usage.adds}
-                                />
-                            ))}
-                        </Table.Tbody>
-                    </Table>
+                    <ScrollArea.Autosize
+                        mah={TABLE_MAX_HEIGHT}
+                        type="auto"
+                        offsetScrollbars
+                    >
+                        <Table stickyHeader>
+                            <Table.Thead>
+                                <Table.Tr>
+                                    {SORTABLE_COLUMNS.map((heading) => (
+                                        <SortableTh
+                                            key={heading.column}
+                                            {...heading}
+                                            sort={sort}
+                                            onToggle={toggle}
+                                        />
+                                    ))}
+                                    <Table.Th w={SHARE_WIDTH}>
+                                        {m.dashboardFeatureScriptsColumnShare()}
+                                    </Table.Th>
+                                </Table.Tr>
+                            </Table.Thead>
+                            <Table.Tbody>
+                                {features.map((feature) => (
+                                    <FeatureScriptRow
+                                        key={feature.featureType}
+                                        feature={feature}
+                                        totalAdds={usage.adds}
+                                    />
+                                ))}
+                            </Table.Tbody>
+                        </Table>
+                    </ScrollArea.Autosize>
                 )}
             </Card>
         </Section>
@@ -85,12 +137,7 @@ function FeatureScriptRow({
     const share = totalAdds === 0 ? 0 : (feature.adds / totalAdds) * 100;
     return (
         <Table.Tr>
-            <Table.Td>
-                {feature.name ??
-                    m.dashboardFeatureScriptsRemoved({
-                        featureType: feature.featureType
-                    })}
-            </Table.Td>
+            <Table.Td>{featureScriptLabel(feature)}</Table.Td>
             <Table.Td ta="right">{formatCount(feature.adds)}</Table.Td>
             <Table.Td ta="right">{formatCount(feature.users)}</Table.Td>
             <Table.Td>

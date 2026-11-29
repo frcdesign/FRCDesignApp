@@ -1,11 +1,7 @@
 import { partDashboardLocation } from "./dashboard-nav";
 import { AppLink } from "../../components/app-link";
 import { Badge, Group, Table } from "@mantine/core";
-import {
-    CaretDownIcon,
-    CaretUpIcon,
-    MagnifyingGlassIcon
-} from "@phosphor-icons/react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { AppSparkline } from "./sparkline";
@@ -14,15 +10,16 @@ import { MONTH_DAYS } from "@backend/features/analytics/measures";
 import { LibraryId } from "@backend/features/library/library-id";
 import { makeUrl } from "../../lib/url";
 import { useOnshapeOrigin } from "../../lib/onshape-params";
-import { IconSize, StatusColor } from "../../lib/style-constants";
+import { StatusColor } from "../../lib/style-constants";
 import { formatCount } from "./format";
 import {
-    DEFAULT_SORT,
-    filterAndSort,
-    nextSort,
-    type SortColumn,
+    DEFAULT_PART_SORT,
+    filterAndSortParts,
+    nextPartSort,
+    type PartSortColumn,
     type SortState
-} from "./parts-sort";
+} from "./table-sort";
+import { type SortableColumn, SortableTh } from "./sortable-th";
 import { usePagedRows } from "./paged-rows";
 import { TablePagination } from "./table-pagination";
 import { m } from "../../paraglide/messages";
@@ -41,16 +38,8 @@ const COLUMN_WIDTH = {
     onshape: 90
 } as const;
 
-interface SortableColumn {
-    label: string;
-    column: SortColumn;
-    align?: "right";
-    /** Left off the first column, which absorbs the leftover width. */
-    width?: number;
-}
-
 /** The sortable headings, in the order they are shown. */
-const SORTABLE_COLUMNS: SortableColumn[] = [
+const SORTABLE_COLUMNS: SortableColumn<PartSortColumn>[] = [
     { label: m.dashboardPartsColumnPart(), column: "name" },
     {
         label: m.dashboardPartsColumnGroup(),
@@ -87,15 +76,16 @@ export function PartsTable({
     emptyMessage,
     search = ""
 }: PartsTableProps): ReactNode {
-    const [sort, setSort] = useState<SortState>(DEFAULT_SORT);
+    const [sort, setSort] =
+        useState<SortState<PartSortColumn>>(DEFAULT_PART_SORT);
     const shown = useMemo(
-        () => filterAndSort(parts, search, sort),
+        () => filterAndSortParts(parts, search, sort),
         [parts, search, sort]
     );
     const paged = usePagedRows(shown);
 
-    const toggle = (column: SortColumn): void => {
-        setSort((prev) => nextSort(prev, column));
+    const toggle = (column: PartSortColumn): void => {
+        setSort((prev) => nextPartSort(prev, column));
     };
 
     if (shown.length === 0) {
@@ -149,42 +139,6 @@ export function PartsTable({
                 onChange={paged.setPage}
             />
         </>
-    );
-}
-
-interface SortableThProps extends SortableColumn {
-    sort: SortState;
-    onToggle: (column: SortColumn) => void;
-}
-
-function SortableTh({
-    label,
-    column,
-    sort,
-    onToggle,
-    align,
-    width
-}: SortableThProps): ReactNode {
-    const active = sort.column === column;
-    const Caret = sort.descending ? CaretDownIcon : CaretUpIcon;
-
-    return (
-        <Table.Th
-            w={width}
-            ta={align}
-            onClick={() => onToggle(column)}
-            style={{ cursor: "pointer", userSelect: "none" }}
-        >
-            <Group gap={4} justify={align === "right" ? "flex-end" : undefined}>
-                {label}
-                {/* Reserved even when inactive, so the header never reflows. */}
-                <Caret
-                    size={IconSize.TINY}
-                    opacity={active ? 1 : 0}
-                    weight="bold"
-                />
-            </Group>
-        </Table.Th>
     );
 }
 

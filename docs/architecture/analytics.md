@@ -391,8 +391,6 @@ GET /api/analytics/overview/reports                                 ReportSummar
 GET /api/analytics/summary/library/:libraryId                       LibrarySummaryOut
 GET /api/analytics/health/library/:libraryId?v=                     LibraryHealthCounts, cached by the library's version
 GET /api/analytics/parts/library/:libraryId                         PartUsageOut[]
-GET /api/analytics/unused/library/:libraryId?threshold=             PartUsageOut[], at or below the threshold
-GET /api/analytics/unused-options/library/:libraryId?threshold=     UnusedOptionOut[]
 GET /api/analytics/insertable/library/:libraryId/element/:elementId InsertableReportOut
 ```
 
@@ -822,19 +820,6 @@ interface ConfigurationParameterUsage {
     values: ConfigurationValueUsage[];
 }
 
-/** Only an enum declares its options, so only an enum can have an unused one. */
-interface UnusedOptionOut {
-    path: ElementPath;
-    partName: string;
-    parameterId: string;
-    parameterName: string;
-    /** See {@link ConfigurationParameterUsage.path}. */
-    parameterPath: string[];
-    value: ConfigurationValueUsage;
-    /** Every recorded value for this parameter. */
-    parameterTotal: number;
-}
-
 interface InsertableReportOut {
     /** Only a part still in the library is reported on, so both are known. */
     name: string;
@@ -869,7 +854,7 @@ POST /api/app-open                                trackAppOpen, sent by /init's 
 
 `src/frontend/features/dashboard/dashboard-queries.ts`, one query per route,
 keyed by the range; and `src/frontend/routes/dashboard/`, the pages: overview,
-library, part, unused
+library, part
 
 ```ts
 // One per overview area; each loads, and fails, on its own.
@@ -882,16 +867,6 @@ function getOverviewReportsQuery(range: DayRange);
 function getOverviewFeatureReachQuery(range: DayRange);
 function getLibrarySummaryQuery(libraryId: LibraryId, range: DayRange);
 function getPartsQuery(libraryId: LibraryId, range: DayRange);
-function getUnusedQuery(
-    libraryId: LibraryId,
-    threshold: number,
-    range: DayRange
-);
-function getUnusedOptionsQuery(
-    libraryId: LibraryId,
-    threshold: number,
-    range: DayRange
-);
 function getInsertableReportQuery(
     libraryId: LibraryId,
     elementId: string,
@@ -1267,11 +1242,14 @@ panel. Its routes read only rollups and return only aggregates:
   history), **health** (every library's parts by kind and build issues,
   standing now), the **Version Manager**'s totals, **featurescripts** (adds and
   distinct users, and each feature's adds and users, every feature in the
-  document listed), **feature usage** (`feature-reach`, below), and
-  **reports**' totals. Its usage breakdown reads each library's **Parts**
-  report.
+  document listed, in a table capped in height and sorted by name, adds or
+  users), **feature usage** (`feature-reach`, below), and **reports**'
+  totals. Its usage breakdown reads each library's **Parts** report.
 - Under **How people use the app**, beside the sources, the usage route's
-  totals draw two cards:
+  totals draw three cards. A library's page draws the same three under **How
+  people use it**:
+    - where every use went (`UseTargetBreakdown`): a Part Studio, an assembly
+      or a download, each listed even at zero;
     - how every insert was made (`InsertMethodBreakdown`): the insert menu,
       quick insert or Auto Assembly;
     - how a part offering insert and fasten was placed
@@ -1284,7 +1262,6 @@ panel. Its routes read only rollups and return only aggregates:
 - **Part** — one element's history, the share of its uses that went
   into an assembly, and usage of each configuration option, split per way
   the option is shown (`toParameterInstances`).
-- **Unused** — parts and options at or below a usage threshold.
 
 The overview has no page-wide range. **Uses over time** and **Feature usage**
 each pick their own (All time, 1 year, 90 days or 30 days,
@@ -1295,11 +1272,11 @@ changes over the last 30 days (`trendFrom`). **Version Manager**,
 days (`OVERVIEW_TOTALS_PRESET`). Each says which beside its title;
 **Libraries** is standing now.
 
-Changing a range, the threshold or another switch keeps the page where it is
+Changing a range or another switch keeps the page where it is
 (`resetScroll: false`). A section keeps its last answer on screen while the
 next loads (`keepPreviousData`), so it doesn't shrink to a loader and move the
-page; a library's sections only for the same library. The library, part and
-unused dashboards keep the range picker in the navbar, which the overview
+page; a library's sections only for the same library. The library and part
+dashboards keep the range picker in the navbar, which the overview
 hides.
 
 **Feature usage** is one small chart per `AppFeature` but the default
@@ -1343,7 +1320,7 @@ reporting day's. Everybody else active then is existing. The split is left
 out of a point whose window starts on or before the day tracking began, since
 somebody first seen then may have used the app long before.
 
-The ranges and threshold live in the url, so a view can be shared.
+The ranges live in the url, so a view can be shared.
 
 Every loading, empty and failed section is a notice (`app-notice.tsx`), as
 the rest of the app's are. A section whose query is still loading says what it

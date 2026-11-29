@@ -1,4 +1,3 @@
-import { and, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import { internalError } from "../../lib/api-error";
 import { CachePolicy, cacheMiddleware } from "../../lib/cache";
@@ -6,7 +5,6 @@ import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
 import { getDb } from "../../db/client";
-import { configurations, insertables } from "../../db/schema";
 import type {
     DailyUsePoint,
     FeatureReachOut,
@@ -17,11 +15,9 @@ import type {
     LibrarySummaryOut,
     PartUsageOut,
     ReportSummary,
-    UnusedOptionOut,
     UseSourceUsage,
     VersionManagerTotals
 } from "./contract";
-import { ParameterType } from "../configurations/contract";
 import { usesPerMonth } from "./measures";
 import { getGrowthFor } from "./growth";
 import { toElementPath } from "../../lib/onshape/path";
@@ -56,7 +52,6 @@ import {
     clampRange,
     getTrackingSince,
     rangeQuery,
-    thresholdQuery,
     trendRangeQuery
 } from "./range";
 
@@ -237,103 +232,6 @@ analyticsRoutes.get(
                     b.usesPerMonth - a.usesPerMonth ||
                     a.name.localeCompare(b.name)
             );
-        return c.json(out);
-    }
-);
-
-/** GET /api/analytics/unused/library/:libraryId */
-analyticsRoutes.get(
-    "/analytics/unused" + libraryRoute(),
-    validate("query", thresholdQuery),
-    async (c) => {
-        const libraryId = getLibraryParam(c);
-        const db = getDb(c.env.DB);
-        const { threshold, ...range } = c.req.valid("query");
-
-        const [rows, series, windowed] = await Promise.all([
-            getPartRows(db, libraryId, { visibleOnly: true }),
-            getPartSparklines(db, libraryId),
-            getWindowedUseCounts(db, libraryId, range)
-        ]);
-
-        const out: PartUsageOut[] = rows
-            .map((row) => toWindowedPart(row, windowed, series, range))
-            // Least used first: the point of the page is the bottom of the list.
-            .filter((part) => part.useCount <= threshold)
-            .sort(
-                (a, b) =>
-                    a.useCount - b.useCount || a.name.localeCompare(b.name)
-            );
-        return c.json(out);
-    }
-);
-
-/** GET /api/analytics/unused-options/library/:libraryId */
-analyticsRoutes.get(
-    "/analytics/unused-options" + libraryRoute(),
-    validate("query", thresholdQuery),
-    async (c) => {
-        const libraryId = getLibraryParam(c);
-        const db = getDb(c.env.DB);
-        const { threshold, ...range } = c.req.valid("query");
-
-        const [parts, valueRows] = await Promise.all([
-            db
-                .select({
-                    elementId: insertables.elementId,
-                    documentId: insertables.documentId,
-                    versionId: insertables.versionId,
-                    name: insertables.name,
-                    parameters: configurations.parameters
-                })
-                .from(insertables)
-                .innerJoin(
-                    configurations,
-                    eq(configurations.insertableId, insertables.id)
-                )
-                .where(
-                    and(
-                        eq(insertables.libraryId, libraryId),
-                        eq(insertables.isVisible, true)
-                    )
-                )
-                .all(),
-            getConfigurationCounts(db, libraryId, range)
-        ]);
-
-        const byElement = Map.groupBy(valueRows, (row) => row.elementId);
-
-        const out: UnusedOptionOut[] = [];
-        for (const part of parts) {
-            const usage = buildParameterUsage(
-                part.parameters,
-                byElement.get(part.elementId) ?? []
-            );
-            for (const parameter of usage) {
-                // Only an enum declares its options.
-                if (parameter.type !== ParameterType.ENUM) continue;
-                for (const value of parameter.values) {
-                    if (value.count > threshold) continue;
-                    out.push({
-                        path: toElementPath(part),
-                        partName: part.name,
-                        parameterId: parameter.parameterId,
-                        parameterName: parameter.name,
-                        parameterPath: parameter.path,
-                        value,
-                        parameterTotal: parameter.total
-                    });
-                }
-            }
-        }
-
-        // Never-picked first, then by how much of the parameter went elsewhere.
-        out.sort(
-            (a, b) =>
-                a.value.count - b.value.count ||
-                b.parameterTotal - a.parameterTotal ||
-                a.partName.localeCompare(b.partName)
-        );
         return c.json(out);
     }
 );
