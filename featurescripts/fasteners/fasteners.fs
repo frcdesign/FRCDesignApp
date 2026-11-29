@@ -359,7 +359,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
 /**
  * A retainer, an e-clip or a retaining ring, from its bottom face at the origin up, opening along X.
  */
-annotation { "Feature Type Name" : "Retainer",
+annotation { "Feature Type Name" : "Retention ring",
         "Feature Type Description" : "An e-clip or retaining ring from FRCDesign's library, from the origin up." ~ CREDIT }
 export const fastenerRetainer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -377,7 +377,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         const choices = resolveChoices(RETAINERS, definition, ["vendor", "retainerType", "size"]);
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this retainer for this shaft, change the shaft size.", ["size"]);
+            throw regenError("Selected vendor does not make this retention ring for this shaft, change the shaft size.", ["size"]);
         }
         const retainer = choices.made;
         const isRing = choices.definition.retainerType == RetainerType.RETAINING_RING;
