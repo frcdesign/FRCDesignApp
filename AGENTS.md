@@ -67,6 +67,16 @@ handling for their own sake; the app runs in Onshape's mouse-driven panel.
 
 ## Layout
 
+The app is `src/`. Beside it are the FeatureScripts and their tooling, which
+`fs/AGENTS.md` covers:
+
+- `featurescripts/` — the FeatureScripts, mirrored from Onshape's backend
+  document.
+- `fs/` — the `fs` command, the evaluator, the VS Code extension and their
+  tests, in Python. The root `pyproject.toml` configures them.
+- `docs/featurescripts/` — how the tooling works, and how to write
+  FeatureScripts.
+
 `src/` has two sides, `backend/` (the Worker) and `frontend/` (the SPA). There
 is no shared directory: the backend owns the contract, and the frontend imports
 it through the `@backend/*` alias. Imports within a side stay relative.
@@ -131,9 +141,9 @@ default" — goes through `canonicalValue`/`canonicalValues`, never through a ke
 Don't add a third form: if something needs a different view of a selection, it
 wants a function in `selection.ts`, not a new shape.
 
-A part's vendor is the first thing asked of it, as in robot-code's lookup
-tables, dialogs and generated Part Studios (its FeatureScript style guide,
-"Vendor goes first"). Where the app lays a part's choices out itself — a form
+A part's vendor is the first thing asked of it, as in the FeatureScripts'
+lookup tables, dialogs and generated Part Studios
+(`docs/featurescripts/featurescript-style.md`, "Vendor goes first"). Where the app lays a part's choices out itself — a form
 such as Auto Assembly's, a filter, a list of options — Vendor comes first; a
 configuration's own parameters keep the order Onshape gives them.
 
@@ -182,8 +192,8 @@ moved there in the same change. `docs/strings/` lists them for review.
 
 Ask before anything that calls Onshape, and run it only once the user says yes,
 every time: the Onshape FeatureScript MCP's tools, a load or anything else run
-against a real Onshape session, and robot-code's `fs` commands that talk to
-Onshape. Each call spends the user's Onshape API allocation, and a write to a
+against a real Onshape session, and the `fs` commands that talk to Onshape
+(`fs/AGENTS.md` lists them). Each call spends the user's Onshape API allocation, and a write to a
 library document can't be undone. Tests mock Onshape and need no asking. When
 the user runs a command themselves, say exactly what to run.
 
@@ -260,9 +270,34 @@ in the same change.
 check and the migrations check. A pull request and every deploy run that same
 script, so it passing locally means CI's checks pass. Run it before pushing.
 
+`npm run check` covers the app only. A change to the FeatureScripts or `fs`
+runs `uv run pytest`, `uv run fs check` and `uv run fs releases`, as the
+FeatureScripts workflow does.
+
 Type-check with `npm run tsc`, which is `tsc -b`. The root `tsconfig.json` only
 references the frontend, backend, test and tooling projects, so `tsc -p .`
 checks no files and passes whatever is wrong.
+
+# Pushing to main
+
+`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`main` deploys production and publishes every soft FeatureScript release on
+`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/cert`.
+
+If that holds non-trivial work from another branch than the one being shipped,
+stop and ask before pushing, naming those commits. That's a feature, a
+migration, or a soft FeatureScript release. Ask even when told to push: a
+hotfix headed for production may sweep a feature along with it.
+
+`main` holds nothing `cert` lacks, so `cert` reaches it by fast-forward:
+`git push origin origin/cert:main`. Never force-push `main`.
+
+An emergency fix that can't wait for the rest of `cert` goes onto `main` alone,
+committed or cherry-picked there. The Sync cert workflow
+(`.github/workflows/sync-cert.yml`) then merges `main` into `cert`. If that
+conflicts, it fails: merge `main` into `cert` by hand before anything else
+reaches `main`.
 
 # Tests
 

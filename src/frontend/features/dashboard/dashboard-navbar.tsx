@@ -1,20 +1,7 @@
-import {
-    Button,
-    Group,
-    Menu,
-    NumberInput,
-    Stack,
-    Text,
-    Tabs
-} from "@mantine/core";
+import { Button, Group, Menu, Stack, Tabs } from "@mantine/core";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
-import {
-    useNavigate,
-    useParams,
-    useRouterState,
-    useSearch
-} from "@tanstack/react-router";
+import { useNavigate, useParams, useRouterState } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { LibraryId } from "@backend/features/library/library-id";
 import { getLibraryName } from "../../lib/library";
@@ -25,7 +12,6 @@ import { RangeControl } from "./range-control";
 import {
     DASHBOARDS,
     DEFAULT_LIBRARY,
-    DEFAULT_THRESHOLD,
     toDashboardKey,
     type DashboardKey
 } from "./dashboard-nav";
@@ -38,6 +24,9 @@ interface DashboardTabsProps {
 export function DashboardNavbar(): ReactNode {
     const pathname = useRouterState({ select: (s) => s.location.pathname });
     const current = toDashboardKey(pathname);
+    const needsLibrary = DASHBOARDS.find(
+        (entry) => entry.key === current
+    )?.needsLibrary;
 
     return (
         <Stack gap={0}>
@@ -48,7 +37,7 @@ export function DashboardNavbar(): ReactNode {
                     <SettingsControls />
                 </Group>
             </NavbarRow>
-            {/* The app dashboard picks no library, and its sections set their own ranges. */}
+            {/* The app dashboard's sections set their own ranges. */}
             {current !== "app" && (
                 <Group
                     gap="sm"
@@ -57,9 +46,8 @@ export function DashboardNavbar(): ReactNode {
                     align="center"
                     className={styles.dividerBottom}
                 >
-                    <LibraryMenu dashboard={current} />
+                    {needsLibrary && <LibraryMenu dashboard={current} />}
                     <Group gap="sm" ml="auto">
-                        {current === "unused" && <ThresholdControl />}
                         <RangeControl />
                     </Group>
                 </Group>
@@ -68,7 +56,7 @@ export function DashboardNavbar(): ReactNode {
     );
 }
 
-/** Switches between the four dashboards, keeping library and range. */
+/** Switches between the dashboards, keeping library and range. */
 function DashboardTabs({ current }: DashboardTabsProps): ReactNode {
     const navigate = useNavigate();
     const params = useParams({ strict: false });
@@ -145,43 +133,6 @@ function LibraryMenu({ dashboard }: LibraryMenuProps): ReactNode {
         </Menu>
     );
 }
-
-/** The cutoff the low-usage dashboard lists at or below. */
-function ThresholdControl(): ReactNode {
-    const navigate = useNavigate();
-    const search = useSearch({ strict: false });
-    const threshold = search.threshold;
-
-    return (
-        <NumberInput
-            size="xs"
-            w={140}
-            min={0}
-            leftSection={
-                <Text size="xs" c="dimmed" ml="xs">
-                    Uses ≤
-                </Text>
-            }
-            leftSectionWidth={THRESHOLD_LABEL_WIDTH}
-            value={threshold ?? DEFAULT_THRESHOLD}
-            onChange={(value) =>
-                void navigate({
-                    to: ".",
-                    search: {
-                        threshold:
-                            typeof value === "number"
-                                ? value
-                                : DEFAULT_THRESHOLD
-                    },
-                    resetScroll: false
-                })
-            }
-        />
-    );
-}
-
-/** Wide enough for the "Uses ≤" prefix to sit clear of the number. */
-const THRESHOLD_LABEL_WIDTH = 52;
 
 /** Refetches whatever the current dashboard is showing. */
 function DashboardRefreshButton(): ReactNode {

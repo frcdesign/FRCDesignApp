@@ -1,5 +1,5 @@
 /**
- * The manifest robot-code releases beside a set's Part Studios, as a file tab
+ * The manifest `fs release` writes beside a set's Part Studios, as a file tab
  * (`fasteners.parts.json`): each studio's configuration and parts, by its tab
  * in that document. A load reads it from the version it loads, so a generated
  * tab's records are always its own release's.
@@ -97,7 +97,7 @@ export function parseManifest(
     }
     const parsed = manifestSchema.safeParse(json);
     if (!parsed.success) {
-        // The schema's complaint is for whoever fixes robot-code, so it's logged
+        // The schema's complaint is for whoever fixes `fs release`, so it's logged
         console.error(`Invalid manifest: ${tabName}`, parsed.error.message);
         throw new GeneratedManifestError(`Invalid manifest: ${tabName}`);
     }

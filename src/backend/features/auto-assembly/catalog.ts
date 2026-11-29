@@ -1,5 +1,5 @@
 /**
- * Auto Assembly's parts, as robot-code's `fastenerTables.py` defines them and
+ * Auto Assembly's parts, as `featurescripts/fasteners/fastenerTables.py` defines them and
  * a library loads them from the manifest released beside the studios: what the
  * planner sizes them by. The Part Studios they're inserted from are in
  * `studios.ts`. Lengths are metres.

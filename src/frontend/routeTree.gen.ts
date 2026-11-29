@@ -15,6 +15,7 @@ import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
@@ -33,7 +34,6 @@ import { Route as DashboardLibraryLibraryIdRouteRouteImport } from './routes/das
 import { Route as AppLibraryLibraryIdRouteRouteImport } from './routes/app/library/$libraryId/route'
 import { Route as DashboardLibraryLibraryIdIndexRouteImport } from './routes/dashboard/library/$libraryId/index'
 import { Route as AppLibraryLibraryIdIndexRouteImport } from './routes/app/library/$libraryId/index'
-import { Route as DashboardLibraryLibraryIdUnusedRouteImport } from './routes/dashboard/library/$libraryId/unused'
 import { Route as DashboardLibraryLibraryIdPartRouteImport } from './routes/dashboard/library/$libraryId/part'
 import { Route as AppLibraryLibraryIdGroupsGroupIdRouteImport } from './routes/app/library/$libraryId/groups/$groupId'
 
@@ -65,6 +65,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
+  id: '/auto-assembly',
+  path: '/auto-assembly',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const AppVersionManagerRoute = AppVersionManagerRouteImport.update({
@@ -161,12 +166,6 @@ const AppLibraryLibraryIdIndexRoute =
     path: '/',
     getParentRoute: () => AppLibraryLibraryIdRouteRoute,
   } as any)
-const DashboardLibraryLibraryIdUnusedRoute =
-  DashboardLibraryLibraryIdUnusedRouteImport.update({
-    id: '/unused',
-    path: '/unused',
-    getParentRoute: () => DashboardLibraryLibraryIdRouteRoute,
-  } as any)
 const DashboardLibraryLibraryIdPartRoute =
   DashboardLibraryLibraryIdPartRouteImport.update({
     id: '/part',
@@ -199,12 +198,12 @@ export interface FileRoutesByFullPath {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/app/featurescripts/': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
-  '/dashboard/library/$libraryId/unused': typeof DashboardLibraryLibraryIdUnusedRoute
   '/app/library/$libraryId/': typeof AppLibraryLibraryIdIndexRoute
   '/dashboard/library/$libraryId/': typeof DashboardLibraryLibraryIdIndexRoute
   '/app/library/$libraryId/groups/$groupId': typeof AppLibraryLibraryIdGroupsGroupIdRoute
@@ -226,10 +225,10 @@ export interface FileRoutesByTo {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard': typeof DashboardIndexRoute
   '/app/featurescripts': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
-  '/dashboard/library/$libraryId/unused': typeof DashboardLibraryLibraryIdUnusedRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdIndexRoute
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdIndexRoute
   '/app/library/$libraryId/groups/$groupId': typeof AppLibraryLibraryIdGroupsGroupIdRoute
@@ -254,12 +253,12 @@ export interface FileRoutesById {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
+  '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/app/featurescripts/': typeof AppFeaturescriptsIndexRoute
   '/dashboard/library/$libraryId/part': typeof DashboardLibraryLibraryIdPartRoute
-  '/dashboard/library/$libraryId/unused': typeof DashboardLibraryLibraryIdUnusedRoute
   '/app/library/$libraryId/': typeof AppLibraryLibraryIdIndexRoute
   '/dashboard/library/$libraryId/': typeof DashboardLibraryLibraryIdIndexRoute
   '/app/library/$libraryId/groups/$groupId': typeof AppLibraryLibraryIdGroupsGroupIdRoute
@@ -285,12 +284,12 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/app/featurescripts/'
     | '/dashboard/library/$libraryId/part'
-    | '/dashboard/library/$libraryId/unused'
     | '/app/library/$libraryId/'
     | '/dashboard/library/$libraryId/'
     | '/app/library/$libraryId/groups/$groupId'
@@ -312,10 +311,10 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard'
     | '/app/featurescripts'
     | '/dashboard/library/$libraryId/part'
-    | '/dashboard/library/$libraryId/unused'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/app/library/$libraryId/groups/$groupId'
@@ -339,12 +338,12 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/mass-analysis'
     | '/app/version-manager'
+    | '/dashboard/auto-assembly'
     | '/dashboard/'
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/app/featurescripts/'
     | '/dashboard/library/$libraryId/part'
-    | '/dashboard/library/$libraryId/unused'
     | '/app/library/$libraryId/'
     | '/dashboard/library/$libraryId/'
     | '/app/library/$libraryId/groups/$groupId'
@@ -409,6 +408,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/auto-assembly': {
+      id: '/dashboard/auto-assembly'
+      path: '/auto-assembly'
+      fullPath: '/dashboard/auto-assembly'
+      preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/app/version-manager': {
@@ -537,13 +543,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLibraryLibraryIdIndexRouteImport
       parentRoute: typeof AppLibraryLibraryIdRouteRoute
     }
-    '/dashboard/library/$libraryId/unused': {
-      id: '/dashboard/library/$libraryId/unused'
-      path: '/unused'
-      fullPath: '/dashboard/library/$libraryId/unused'
-      preLoaderRoute: typeof DashboardLibraryLibraryIdUnusedRouteImport
-      parentRoute: typeof DashboardLibraryLibraryIdRouteRoute
-    }
     '/dashboard/library/$libraryId/part': {
       id: '/dashboard/library/$libraryId/part'
       path: '/part'
@@ -614,14 +613,12 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 
 interface DashboardLibraryLibraryIdRouteRouteChildren {
   DashboardLibraryLibraryIdPartRoute: typeof DashboardLibraryLibraryIdPartRoute
-  DashboardLibraryLibraryIdUnusedRoute: typeof DashboardLibraryLibraryIdUnusedRoute
   DashboardLibraryLibraryIdIndexRoute: typeof DashboardLibraryLibraryIdIndexRoute
 }
 
 const DashboardLibraryLibraryIdRouteRouteChildren: DashboardLibraryLibraryIdRouteRouteChildren =
   {
     DashboardLibraryLibraryIdPartRoute: DashboardLibraryLibraryIdPartRoute,
-    DashboardLibraryLibraryIdUnusedRoute: DashboardLibraryLibraryIdUnusedRoute,
     DashboardLibraryLibraryIdIndexRoute: DashboardLibraryLibraryIdIndexRoute,
   }
 
@@ -631,11 +628,13 @@ const DashboardLibraryLibraryIdRouteRouteWithChildren =
   )
 
 interface DashboardRouteRouteChildren {
+  DashboardAutoAssemblyRoute: typeof DashboardAutoAssemblyRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardLibraryLibraryIdRouteRoute: typeof DashboardLibraryLibraryIdRouteRouteWithChildren
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardAutoAssemblyRoute: DashboardAutoAssemblyRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardLibraryLibraryIdRouteRoute:
     DashboardLibraryLibraryIdRouteRouteWithChildren,

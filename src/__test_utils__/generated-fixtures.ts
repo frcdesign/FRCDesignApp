@@ -1,6 +1,6 @@
 /**
  * The nut studio's part of a released fasteners manifest (`fasteners.parts.json`),
- * as robot-code writes it beside the Part Studios, from robot-code@20a5d8bf's
+ * as `fs release` writes it beside the Part Studios, from robot-code@20a5d8bf's
  * manifest. Its tab is `NUT_TAB` until a test names its own.
  */
 export const NUT_TAB = "NUT_TAB";

@@ -90,7 +90,7 @@ export const GENERIC = "GENERIC";
 /** The finish a screw's name leaves out. */
 export const STANDARD_FINISH = "BLACK";
 
-/** The studios' parameter ids, which robot-code names its inputs. */
+/** The studios' parameter ids, which `fastenerTables.py` names its inputs. */
 export enum StudioInput {
     VENDOR = "vendor",
     SIZE = "size",

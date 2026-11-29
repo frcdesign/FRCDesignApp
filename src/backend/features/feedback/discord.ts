@@ -27,7 +27,7 @@ export interface ReportedPart {
 
 export interface ReportedFeatureScript {
     name: string;
-    /** As robot-code tagged its release, e.g. "1.3.0". */
+    /** As `fs release` tagged it, e.g. "1.3.0". */
     releaseVersion?: string;
     /** Opens its Feature Studio in the loaded version. */
     url: string;

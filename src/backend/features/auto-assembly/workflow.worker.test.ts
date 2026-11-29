@@ -31,6 +31,7 @@ import {
     HoleStatus,
     RunPartRole,
     PickList,
+    ProblemKind,
     ProblemSeverity,
     SelectedEntityType,
     type AssemblyJobStatus
@@ -39,7 +40,14 @@ import { getJobStatus } from "./jobs";
 import type { AssemblyJobParams } from "./workflow";
 import { getDb } from "../../db/client";
 import { dailyMetrics } from "../analytics/schema";
-import { UseSource } from "../analytics/usage";
+import { EventType, UseSource } from "../analytics/usage";
+import {
+    AssemblySizing,
+    FlipKind,
+    HoleResult,
+    PickMethod,
+    RunEnd
+} from "./run-summary";
 import { seedGroup, seedInsertable } from "../../../__test_utils__/seed";
 
 /** Runs the workflow to its end and answers what it stored. */
@@ -209,7 +217,9 @@ describe("AutoAssemblyWorkflow", () => {
             }
         });
 
-        const recorded = loggedEvents();
+        const recorded = loggedEvents().filter(
+            (event) => event.type === EventType.INSERT
+        );
         // Washer, screw, nut
         expect(
             recorded.map((event) => [
@@ -280,7 +290,8 @@ describe("AutoAssemblyWorkflow", () => {
                 entity: expect.objectContaining({ occurrencePath: ["gone"] }),
                 problem: {
                     message: "Couldn't find this part in the assembly.",
-                    severity: ProblemSeverity.ERROR
+                    severity: ProblemSeverity.ERROR,
+                    kind: ProblemKind.NOT_A_HOLE
                 }
             },
             {
@@ -288,7 +299,8 @@ describe("AutoAssemblyWorkflow", () => {
                 entity: expect.objectContaining({ entityId: "TOP-face" }),
                 problem: {
                     message: "Not a circular edge.",
-                    severity: ProblemSeverity.ERROR
+                    severity: ProblemSeverity.ERROR,
+                    kind: ProblemKind.NOT_A_HOLE
                 }
             }
         ]);
@@ -509,5 +521,52 @@ describe("AutoAssemblyWorkflow", () => {
         );
         expect(Assemblies.insertTransformedInstances).not.toHaveBeenCalled();
         expect(assemblyJobOutcome(status)).toBe(AssemblyJobOutcome.FAILED);
+        const [recorded] = loggedEvents();
+        expect(recorded.type).toBe(EventType.ASSEMBLY_RUN);
+        expect(recorded.assemblyRun).toMatchObject({
+            end: RunEnd.FAILED,
+            holes: {},
+            stacks: [],
+            inserted: 0
+        });
+    });
+
+    it("records the run: how it was set up, what each hole got, and what went in", async () => {
+        await run("run-recorded", {
+            sessionId: "session",
+            userId: "user",
+            request: {
+                ...BODY,
+                options: { ...BODY.options, screwWasher: WASHER }
+            }
+        });
+
+        const runs = loggedEvents().filter(
+            (event) => event.type === EventType.ASSEMBLY_RUN
+        );
+        expect(runs).toHaveLength(1);
+        expect(runs[0]).toMatchObject({ userId: "user", libraryId: null });
+        expect(runs[0].assemblyRun).toEqual({
+            pickMethod: PickMethod.CIRCULAR_EDGES,
+            sizing: AssemblySizing.ALL_HOLES,
+            flip: FlipKind.NONE,
+            end: RunEnd.FINISHED,
+            maxThreadDepth: 0.5,
+            holes: { [HoleResult.THROUGH]: 1 },
+            warnedHoles: 0,
+            stacks: [
+                {
+                    vendors: {
+                        [RunPartRole.SCREW]: "GENERIC",
+                        [RunPartRole.SCREW_WASHER]: WASHER.vendor,
+                        [RunPartRole.NUT]: "MCMASTER"
+                    },
+                    count: 1
+                }
+            ],
+            inserted: 3,
+            fastened: 3,
+            replaced: 0
+        });
     });
 });

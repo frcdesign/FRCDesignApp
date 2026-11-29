@@ -135,7 +135,7 @@ wherever enumeration doesn't stop, and the card cannot disagree with the load
 about the band.
 
 A generated part skips all of this: every configuration is indexed from
-robot-code's records, whatever its count, and its indexing isn't configurable
+its manifest's records, whatever its count, and its indexing isn't configurable
 (see [generated-parts.md](./generated-parts.md)).
 
 ### Configuring and inserting

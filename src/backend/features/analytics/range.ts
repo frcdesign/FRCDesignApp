@@ -4,9 +4,6 @@ import { type Db } from "../../db/client";
 import { dailyAppOpens, dailyMetrics } from "./schema";
 import { addDays, toReportingDay, type DayRange } from "./day";
 
-/** The uses a part must be at or below for the low-usage reports to list it. */
-const DEFAULT_UNUSED_THRESHOLD = 5;
-
 /** Only a hand-edited url reaches this. */
 const MAX_SERIES_DAYS = 10 * 366;
 
@@ -16,15 +13,6 @@ export const rangeQuery = z.object({ from: day, to: day });
 
 /** A range, and where its trends start when they cover less of it than the totals. */
 export const trendRangeQuery = rangeQuery.extend({ trendFrom: day.optional() });
-
-/** A range, plus the cutoff the low-usage reports list at or below. */
-export const thresholdQuery = rangeQuery.extend({
-    threshold: z.coerce
-        .number()
-        .int()
-        .nonnegative()
-        .default(DEFAULT_UNUSED_THRESHOLD)
-});
 
 /** Clamp `from` first, or "all time" fills two decades. */
 export function eachDay(range: DayRange): string[] {

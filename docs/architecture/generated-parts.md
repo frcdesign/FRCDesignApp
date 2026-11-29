@@ -4,14 +4,14 @@
 
 Library parts that FeatureScript generates. Each is a Part Studio in a library
 document, holding one feature that builds the part and sets its properties.
-robot-code (`robot-education/robot-code`) writes the Part Studio's
+`fs release` writes the Part Studio's
 configuration and the feature's data from one definition. The library's
 fasteners (screws, washers and nuts) are the first.
 
 They're ordinary insertables in ordinary groups, so browsing, search,
 favorites, thumbnails and the insert menu treat them like any other part. Only
 the source of their records differs: a load reads them from the manifest
-robot-code releases beside the Part Studios, rather than asking Onshape about
+`fs release` writes beside the Part Studios, rather than asking Onshape about
 each configuration. So they have no indexing limit and no admin indexing
 controls.
 
@@ -31,7 +31,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/frontend/components/generated-badge.tsx`                    | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header                                |
 | `src/frontend/features/build-status/components/build-status.tsx` | Leaves out the configuration section for a generated part, which indexes every configuration                     |
 
-robot-code owns each set's definition. For the fasteners it's
+Each set's definition is a FeatureScript's Python. For the fasteners it's
 `featurescripts/fasteners/fastenerTables.py`, which writes three things from
 one list of records:
 
@@ -110,7 +110,7 @@ the toggle refuses to change it (`refuseGenerated`). Its mate connector is the
 one its feature makes, found by the feature's type (`generatedFeatures`, or
 the tab's own studio before any set is stored). A fasten mate names it
 `<featureId>.<mateConnector>`, since Onshape's API shows no mate connector a
-feature makes (`parseFastenInfoFromPartStudio`). robot-code checks that each
+feature makes (`parseFastenInfoFromPartStudio`). The FeatureScript tests check that each
 generated feature makes exactly one.
 
 A tab is loaded when its microversion changes, as any is. A release rebuilds
@@ -118,18 +118,18 @@ every studio, which changes each.
 
 ### Changing a generated part
 
-1. Change the definition in robot-code. Its tests check the records against
+1. Change the definition. The FeatureScript tests check the records against
    the configurations offered.
-2. Try it in robot-code's backend document: `fs parts fasteners --test` builds
+2. Try it in the FeatureScripts' backend document: `fs parts fasteners --test` builds
    each Part Studio as `<Part> (TEST)` in the branch's workspace.
 3. To load it in a local app, release it to a document of your own:
    `fs parts fasteners --release --target <name or url>`. Add that document as
    a group of a local library and load it.
-4. Release it from a release file on main (`fs parts fasteners --release`).
-   robot-code versions the backend document, points the library document's
+4. Release it from a release file on cert (`fs parts fasteners --release`).
+   `fs` versions the backend document, points the library document's
    Feature Studio at that version, builds each Part Studio there, and writes
-   the manifest beside them. The fasteners are a part set in robot-code
-   (`[tool.fs.parts.fasteners]`; see its part sets doc).
+   the manifest beside them. The fasteners are a part set
+   (`[tool.fs.parts.fasteners]`; see [parts.md](../featurescripts/parts.md)).
 5. Version the library document in Onshape, then load the group. Auto Assembly
    reads the new catalog from that load, with no deploy.
 
@@ -141,7 +141,7 @@ insert and fasten switch. The library list's rows don't mark it.
 
 ## Invariants
 
-- A generated tab's records are robot-code's, never probed: one per
+- A generated tab's records are the manifest's, never probed: one per
   configuration, read from the manifest in the version the load reads.
 - A generated tab's configuration and its records come from the same release,
   so a load takes the records without comparing them to the configuration.
@@ -166,13 +166,13 @@ insert and fasten switch. The library list's rows don't mark it.
 
 - **The manifest names each feature's mate connector.** A fasten mate names a
   mate connector a feature made `<featureId>.<id>`, and Onshape's API shows no
-  such connector. So robot-code says the id each feature gives it.
-- **Named by the manifest, not the tab.** robot-code finds a studio's tab by
-  its key and leaves the tab's name as it is, so renaming a part needs nothing
-  done in Onshape. The tab's name can then lag behind, and the app shows the
+  such connector. So the manifest says the id each feature gives it.
+- **Named by the manifest, not the tab.** A release finds a studio's tab by its
+  key and leaves the tab's name as it is, so renaming a part needs nothing done
+  in Onshape. The tab's name can then lag behind, and the app shows the
   manifest's.
-- **No check of the configuration against the records.** robot-code writes
-  both in one release, and a load reads both from one version, so they can't
+- **No check of the configuration against the records.** `fs release`
+  writes both in one release, and a load reads both from one version, so they can't
   disagree.
 - **In the library's documents, not a library of their own.** Generated parts
   are found, favorited and inserted like any part, so they share all of it.

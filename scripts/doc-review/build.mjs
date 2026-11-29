@@ -27,7 +27,15 @@ const GROUPS = [
         test: (path) =>
             path === "AGENTS.md" ||
             path === "CLAUDE.md" ||
+            path === "fs/AGENTS.md" ||
             path.startsWith(".claude/")
+    },
+    {
+        name: "FeatureScripts",
+        test: (path) =>
+            path.startsWith("docs/featurescripts/") ||
+            path.startsWith("featurescripts/") ||
+            path.startsWith("fs/")
     },
     { name: "Guides", test: () => true }
 ];
@@ -62,11 +70,15 @@ function resolveBase(base) {
     return { ref, label: `${DEFAULT_BASE_BRANCH} (${ref.slice(0, 8)})` };
 }
 
+/** Copies of Onshape's own docs, kept for reference rather than review. */
+const COPIES = ["docs/featurescripts/fsdoc/", "fs/std/"];
+
 function markdownFiles() {
-    const tracked = lines(git("ls-files", "--", "*.md"));
+    const ours = (path) => !COPIES.some((copy) => path.startsWith(copy));
+    const tracked = lines(git("ls-files", "--", "*.md")).filter(ours);
     const untracked = lines(
         git("ls-files", "--others", "--exclude-standard", "--", "*.md")
-    );
+    ).filter(ours);
     return { tracked: new Set(tracked), all: [...tracked, ...untracked] };
 }
 
