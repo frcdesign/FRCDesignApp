@@ -3,6 +3,7 @@ import { pickedHole, pickProblems } from "./check";
 import {
     HoleStatus,
     type PlannedHole,
+    ProblemKind,
     ProblemSeverity,
     type SelectedEntity,
     SelectedEntityType
@@ -52,7 +53,8 @@ describe("pickProblems", () => {
             {
                 key: "plate|A",
                 message: "Not a circular edge.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.NOT_A_HOLE
             }
         ]);
     });
@@ -85,18 +87,21 @@ describe("pickProblems", () => {
             {
                 key: "plate|E",
                 message: "This hole already has a screw and will be ignored.",
-                severity: ProblemSeverity.WARNING
+                severity: ProblemSeverity.WARNING,
+                kind: ProblemKind.ALREADY_FASTENED
             },
             {
                 key: "plate|F",
                 message:
                     "1 of 2 holes can't be fastened: The hole is too small for a #10-32 screw.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.NO_FIT
             },
             {
                 key: "plate|G",
                 message: "Some holes already have screws and will be ignored.",
-                severity: ProblemSeverity.WARNING
+                severity: ProblemSeverity.WARNING,
+                kind: ProblemKind.ALREADY_FASTENED
             }
         ]);
     });
@@ -127,7 +132,8 @@ describe("pickProblems", () => {
             {
                 key: "plate|G",
                 message: "No holes in this face fit the screw.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.NO_HOLE_OF_SIZE
             }
         ]);
     });
@@ -161,7 +167,8 @@ describe("pickProblems", () => {
             {
                 key: "plate|OUT",
                 message: "Not a hole in the faces picked.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.NOT_IN_FACES
             }
         ]);
     });
@@ -188,7 +195,8 @@ describe("pickProblems", () => {
                 key: "plate|S",
                 message:
                     "Its hole can't be fastened again, so it stays: No screw is long enough to reach through.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.SCREW_NO_FIT
             }
         ]);
     });
@@ -220,13 +228,15 @@ describe("pickProblems", () => {
                 key: "plate|E",
                 message:
                     "The closest screw, 1/4 in, is 0.1 in too long, so it bottoms out in the hole.",
-                severity: ProblemSeverity.WARNING
+                severity: ProblemSeverity.WARNING,
+                kind: ProblemKind.HOLE_WARNING
             },
             {
                 key: "plate|F",
                 message:
                     "2 of 3 holes have a warning: The closest screw, 1/4 in, is 0.1 in too long, so it bottoms out in the hole.",
-                severity: ProblemSeverity.WARNING
+                severity: ProblemSeverity.WARNING,
+                kind: ProblemKind.HOLE_WARNING
             }
         ]);
     });

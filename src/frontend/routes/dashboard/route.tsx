@@ -14,13 +14,6 @@ import { parseSearch } from "../../lib/search-params";
 const DashboardSearchType = z.object({
     /** Preset window for the range chart; kept in the URL so views are shareable. */
     range: z.enum(RangePreset).optional().catch(undefined),
-    /** The uses a part must be at or below to count as low usage. */
-    threshold: z.coerce
-        .number()
-        .int()
-        .nonnegative()
-        .optional()
-        .catch(undefined),
     /** The overview's two charts' own ranges; the rest of the overview is fixed. */
     usesRange: z.enum(RangePreset).optional().catch(undefined),
     featureRange: z.enum(RangePreset).optional().catch(undefined)
@@ -34,12 +27,7 @@ export const Route = createFileRoute("/dashboard")({
         parseSearch(DashboardSearchType, search),
     search: {
         middlewares: [
-            retainSearchParams([
-                "range",
-                "threshold",
-                "usesRange",
-                "featureRange"
-            ])
+            retainSearchParams(["range", "usesRange", "featureRange"])
         ]
     }
 });

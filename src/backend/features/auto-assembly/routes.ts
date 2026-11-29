@@ -13,6 +13,7 @@ import {
     AssemblyJobState,
     FastenerMode,
     type AssemblyJobStatus,
+    assemblyKey,
     pendingTasks,
     type PickCheckOut,
     SelectedEntityType,
@@ -23,7 +24,8 @@ import { getFastenerSet } from "./fastener-set";
 import { getJobStatus, reportJob } from "./jobs";
 import { IndexScope, indexHoles } from "./index-holes";
 import { planHoles } from "./planner";
-import { pickedHole, pickProblems } from "./check";
+import { isFollowing, pickedHole, pickProblems } from "./check";
+import { trackAssemblyCheck } from "../analytics/tracking";
 import {
     entitySchema,
     INCONSISTENT_PICK_MESSAGE,
@@ -36,7 +38,8 @@ import {
     type FastenerSet,
     isMade,
     type PartChoice,
-    type ScrewChoice
+    type ScrewChoice,
+    StudioInput
 } from "./studios";
 
 export const autoAssemblyRoutes = getApp();
@@ -175,7 +178,8 @@ const checkBody = z
         stopFace: entitySchema.optional(),
         flipped: z.array(entitySchema).max(MAX_SELECTIONS).default([]),
         flipScrews: z.boolean().default(false),
-        options: optionsSchema.optional()
+        options: optionsSchema.optional(),
+        followed: z.array(z.enum(StudioInput)).default([])
     })
     .refine(isConsistentPick, INCONSISTENT_PICK_MESSAGE)
     .refine(isFlipPicked, FLIP_MESSAGE)
@@ -255,11 +259,31 @@ autoAssemblyRoutes.post(
                   { stopPlane: indexed.stopPlane }
               ).map((plan) => plan.planned)
             : undefined;
-        return c.json({
-            problems: pickProblems(request, indexed, planned),
+        const follow = {
             ...(planned ? pickedHole(request, indexed, planned) : {}),
             ...(indexed.firstScrew ? { existingScrew: indexed.firstScrew } : {})
-        } satisfies PickCheckOut);
+        };
+        // The form takes another screw and checks again; what this one found is about to change
+        if (canPlan && isFollowing(set, options, request.followed, follow)) {
+            return c.json({
+                problems: [],
+                isFollowing: true,
+                ...follow
+            } satisfies PickCheckOut);
+        }
+        const problems = pickProblems(request, indexed, planned);
+        // Insert and fasten checks without options; only Auto Assembly's problems are counted
+        if (options && problems.length > 0) {
+            const assembly = assemblyKey(request.assembly);
+            await trackAssemblyCheck(c, {
+                problems: problems.map(({ key, kind, severity }) => ({
+                    pick: `${assembly}|${key}`,
+                    kind,
+                    severity
+                }))
+            });
+        }
+        return c.json({ problems, ...follow } satisfies PickCheckOut);
     }
 );
 

@@ -9,6 +9,10 @@ import type {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
+import type {
+    AssemblyCheckSummary,
+    AssemblyRunSummary
+} from "../auto-assembly/run-summary";
 import { EventType, UseTarget, type UseSource } from "./usage";
 import { type LoggedEvent } from "./schema";
 
@@ -54,6 +58,9 @@ export type ElementColumns = Pick<
 /** A FeatureScript's constant: an add's, beside its studio's element columns, or a report's that names one. */
 type FeatureAddColumns = Pick<LoggedEvent, "featureType">;
 
+/** What only an Auto Assembly run, or a check of its picks, fills in. */
+type AssemblyRunColumns = Pick<LoggedEvent, "assemblyRun" | "assemblyCheck">;
+
 /** What only a use, an insert or a download, fills in. */
 type UseColumns = Omit<
     LoggedEvent,
@@ -62,6 +69,7 @@ type UseColumns = Omit<
     | keyof ReportColumns
     | keyof ElementColumns
     | keyof FeatureAddColumns
+    | keyof AssemblyRunColumns
 >;
 
 /** Spelled out, so a new column fails to compile until someone decides its value here. */
@@ -98,6 +106,39 @@ export const NOT_A_VERSION_RUN: VersionRunColumns = {
 export const NOT_A_FEATURE_ADD: FeatureAddColumns = {
     featureType: null
 };
+
+export const NOT_AN_ASSEMBLY_RUN: AssemblyRunColumns = {
+    assemblyRun: null,
+    assemblyCheck: null
+};
+
+/** A logged Auto Assembly run, whose summary a reader can then count on. */
+export type LoggedAssemblyRun = LoggedEvent & {
+    assemblyRun: AssemblyRunSummary;
+};
+
+/** Undefined for another kind of event. */
+export function asAssemblyRun(
+    event: LoggedEvent
+): LoggedAssemblyRun | undefined {
+    const isRun =
+        event.type === EventType.ASSEMBLY_RUN && event.assemblyRun !== null;
+    return isRun ? (event as LoggedAssemblyRun) : undefined;
+}
+
+/** A logged check of Auto Assembly's picks, whose problems a reader can then count on. */
+export type LoggedAssemblyCheck = LoggedEvent & {
+    assemblyCheck: AssemblyCheckSummary;
+};
+
+/** Undefined for another kind of event. */
+export function asAssemblyCheck(
+    event: LoggedEvent
+): LoggedAssemblyCheck | undefined {
+    const isCheck =
+        event.type === EventType.ASSEMBLY_CHECK && event.assemblyCheck !== null;
+    return isCheck ? (event as LoggedAssemblyCheck) : undefined;
+}
 
 /** A logged FeatureScript add, whose feature a reader can then count on. */
 export type LoggedFeatureAdd = LoggedEvent & { featureType: string };
