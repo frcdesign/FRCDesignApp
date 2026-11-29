@@ -31,8 +31,8 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/frontend/components/generated-badge.tsx`                    | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header                                |
 | `src/frontend/features/build-status/components/build-status.tsx` | Leaves out the configuration section for a generated part, which indexes every configuration                     |
 
-Each set's definition is a FeatureScript's Python. For the fasteners it's
-`featurescripts/fasteners/fastenerTables.py`, which writes three things from
+Each set's definition is a TypeScript module beside its FeatureScript. For the fasteners it's
+`featurescripts/fasteners/fastenerTables.ts`, which writes three things from
 one list of records:
 
 - the FeatureScript's tables;
@@ -129,7 +129,7 @@ every studio, which changes each.
    `fs` versions the backend document, points the library document's
    Feature Studio at that version, builds each Part Studio there, and writes
    the manifest beside them. The fasteners are a part set
-   (`[tool.fs.parts.fasteners]`; see [parts.md](../featurescripts/parts.md)).
+   (`[parts.fasteners]`; see [parts.md](../featurescripts/parts.md)).
 5. Version the library document in Onshape, then load the group. Auto Assembly
    reads the new catalog from that load, with no deploy.
 

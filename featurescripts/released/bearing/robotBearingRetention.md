@@ -8,13 +8,13 @@ overlap it (two or three around the bore, or at locations picked). It declares a
 | File | What it is |
 | --- | --- |
 | `robotBearingRetention.fs` | The feature: its dialog, the hat or screws, and the screws it declares |
-| `robotBearingTables.py` | The bearing hats part set's hats with their bearing's outer diameter, centers, thickness and holes (from `../../bearingHats/hatTables.py`), and the fasteners part set's #10-32 screws and nuts (`screwTable`, `nutTable`, from `../../fasteners/fastenerTables.py`); generates `robotBearingTables.gen.fs` |
-| `bearingHatTables.py` | The mounting holes' tables; generates `bearingHatTables.gen.fs` |
+| `robotBearingTables.ts` | The bearing hats part set's hats with their bearing's outer diameter, centers, thickness and holes (from `../../bearingHats/hatTables.ts`), and the fasteners part set's #10-32 screws and nuts (`screwTable`, `nutTable`, from `../../fasteners/fastenerTables.ts`); generates `robotBearingTables.gen.fs` |
+| `bearingHatTables.ts` | The mounting holes' tables; generates `bearingHatTables.gen.fs` |
 | `../../core/autoAssembly.fs` | Declarations |
 
 ## Changelog
 
-Held back from release (`[tool.fs.held]` in `pyproject.toml`) until it's tried in Onshape. Since Robot bearing hat's
+Held back from release (`[held]` in `fs.toml`) until it's tried in Onshape. Since Robot bearing hat's
 last release:
 
 - Renamed Robot bearing retention. It still takes the bore's edge.
@@ -110,6 +110,6 @@ path changes.
 - None of the new geometry has run in Onshape: the screws' places, and the hat around the edge's diameter.
 - Every #10-32 nut the fasteners set has is McMaster-Carr's, so Nut asks only the type. FRCDesignApp's Auto Assembly
   still uses the screw's vendor's nut where that vendor makes it.
-- A COTS hat's thickness and holes are the hats set's estimates (see `featurescripts/bearingHats/hatTables.py`): WCP
+- A COTS hat's thickness and holes are the hats set's estimates (see `featurescripts/bearingHats/hatTables.ts`): WCP
   publishes none.
 - Only #10 holes: the hole tables are #10's, as the hat's were.

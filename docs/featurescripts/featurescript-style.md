@@ -97,7 +97,7 @@ pitch is picked as its location.
 A precondition's conditions can only use parameters, enum values, literals, and predicates, because Onshape works
 out which parameters to show without running the feature. Constants and functions don't work (`fs check` warns about
 them). When a UI state depends on data, like whether the chosen part has some property, generate the predicate from
-that data with `fs gen` rather than reading a constant. For example, `released/printAdapter/printAdapterProfiles.py`
+that data with `fs gen` rather than reading a constant. For example, `released/printAdapter/printAdapterProfiles.ts`
 generates `printAdapterHasBoss` and `printAdapterHasSplineXsBore` from its list of adapters:
 
 ```
@@ -142,7 +142,7 @@ export function robotFrameEditLogic(context is Context, id is Id, oldDefinition 
 - **The function takes just the definition**, `(definition is map)`, and returns the parameter's type. It doesn't need
   the part studio (that's for editing logic itself), so it can be worked out without Onshape.
 - **The tools follow it**: `fs ui`, `fs audit`'s page, and the VS Code preview don't run editing logic, but they run a
-  "Set By" function with the evaluator (`fs/fs_cli/set_by.py`), so the dialog shows what Onshape would: choosing a
+  "Set By" function with the evaluator (`fs/src/cli/set-by.ts`), so the dialog shows what Onshape would: choosing a
   custom tube with no rows of holes hides the hole parameters. The audit page has its value for every combination of the choices it reads.
   The preview reads the files as they're saved.
 - **`fs check` checks it**: the function exists, takes the definition, and returns the parameter's type; the parameter
@@ -502,7 +502,7 @@ feature shows what failed itself (see "Failing, and carrying on").
   large, decrease the value."); why belongs in the writeup. Show the culprit in red: the error's entities, and the
   operation's own display where it has one.
 - **Model errors on std's.** For each error, warning, and info, find the std error closest to it, and write ours in its
-  form and words, so features read like Onshape's own. `python -m fs_cli.std_errors WORD...` searches std's errors'
+  form and words, so features read like Onshape's own. `npx tsx fs/src/cli/std-errors.ts WORD...` searches std's errors'
   messages (from `fs/std/errorstringenum.gen.fs`, where each is the comment above its `ErrorStringEnum` value). Std's
   forms: "Select faces to remove.", "Failed to fillet selections.", "Could not offset selected faces as requested.",
   "Limit face must be parallel to face being moved.", "Selected offset is too large, decrease the value.",
@@ -745,7 +745,7 @@ Onshape warns about a variable which is set but never used. Name one you don't n
 ## Doc comments
 
 Write doc comments like the std library's, which the hovers and signature help lay out like FsDoc
-(see `fs/vscode-extension/server/fs_lsp/fsdoc.py`):
+(see `fs/src/lsp/fsdoc.ts`):
 
 ```
 /**

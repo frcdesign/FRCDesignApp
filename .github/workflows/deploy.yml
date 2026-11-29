@@ -9,8 +9,7 @@ on:
             - fs/**
             - docs/featurescripts/**
             - releases/**
-            - pyproject.toml
-            - uv.lock
+            - fs.toml
             - fs-studios.json
             - .github/workflows/featurescripts.yml
             - .github/workflows/onshape.yml

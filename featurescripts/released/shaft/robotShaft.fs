@@ -23,7 +23,7 @@ export import(path : "926d933eb33b11a3452660fd", version : "d69c937bc00dba371714
 RobotShaftIcon::import(path : "41c2fc2cc7659b215feb01c8", version : "1e53a2611b757f97410fd4ab");
 
 /**
- * Whether a shaft is one someone sells (see robotShaftTables.py), or custom.
+ * Whether a shaft is one someone sells (see robotShaftTables.ts), or custom.
  */
 export enum ShaftSource
 {
@@ -664,7 +664,7 @@ export const robotShaft = defineFeature(function(context is Context, id is Id, d
 
 
 /**
- * The selected COTS shaft's entry in its lookup table (see robotShaftTables.py), or `undefined` for a custom shaft.
+ * The selected COTS shaft's entry in its lookup table (see robotShaftTables.ts), or `undefined` for a custom shaft.
  */
 function getCotsShaft(definition is map)
 {
@@ -818,7 +818,7 @@ function mirrorShaftAcrossEnd(context is Context, id is Id, shaft is Query, mirr
  * Cuts non-standard hex shaft features like rounded edges and churro profiles.
  */
 /**
- * Cuts a shaft's features as it's sold (see robotShaftTables.py's `factory`), under `id`: its e-clip grooves, measured
+ * Cuts a shaft's features as it's sold (see robotShaftTables.ts's `factory`), under `id`: its e-clip grooves, measured
  * from its first end (where it starts), or its second, with Flip ends, then a tapped hole in each end (std's hole, as a
  * subfeature of `topLevelId`), or with a factory end (`hasFactoryEnd`), in that end alone. If one fails, the shaft is
  * shown in blue.
@@ -1536,7 +1536,7 @@ function sketchAnnulus(context is Context, id is Id, sketchPlane is Plane, inner
 
 /**
  * A groove's diameter and width, and `endWidth`, how far its far side is from the end: a retaining ring's on 1/2 in. and
- * 3/8 in. hex, or on metric hex, an e-clip's, as goBILDA cuts them in its REX shafts with an e-clip (robotShaftTables.py:
+ * 3/8 in. hex, or on metric hex, an e-clip's, as goBILDA cuts them in its REX shafts with an e-clip (robotShaftTables.ts:
  * 8mm REX's 6 mm across, 3.2 to 4 mm from the end; 12mm's, 9 mm across, 3 to 4 mm).
  */
 function getGrooveDefinition(sideMount is boolean, hexSize is HexSize, unitSystem is UnitSystem) returns map

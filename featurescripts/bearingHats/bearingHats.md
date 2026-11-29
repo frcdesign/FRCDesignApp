@@ -4,11 +4,11 @@
 
 FRCDesign's library bearing hats, generated for FRCDesignApp: `libraryBearingHat`, WCP's bearing retention plates, built
 in one Part Studio whose configuration sets every parameter, in place of FRCDesign's hand-made Bearing Retention Hat
-(WCP). Files: `bearingHats.fs` (the feature), `hatTables.py` (the catalog, read from FRCDesign's records in
-`vendor/frcdesign-hats.json` and refreshed by `uv run python featurescripts/bearingHats/hatTables.py fetch`: the enums
+(WCP). Files: `bearingHats.fs` (the feature), `hatTables.ts` (the catalog, read from FRCDesign's records in
+`vendor/frcdesign-hats.json` and refreshed by `npx tsx featurescripts/bearingHats/hatTables.ts fetch`: the enums
 and data in `hatTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bearingHats.gen.json`).
 
-Unreleased. It's a part set (`[tool.fs.parts.bearingHats]`, see docs/featurescripts/parts.md), released into the FRCDesignLib document
+Unreleased. It's a part set (`[parts.bearingHats]`, see docs/featurescripts/parts.md), released into the FRCDesignLib document
 the fasteners and bearings are, its Part Studio, Bearing Hat, built from its definition's `STUDIOS`, never by hand.
 Robot bearing retention's COTS hats choose from it and declare it for Auto Assembly, with their screws seated on it
 (`featurescripts/released/bearing/`).
@@ -54,5 +54,5 @@ Each plate lies on the XY plane, above it:
 ## Issues found
 
 - Every dimension is an estimate: WCP publishes none. The thickness is the one that gives WCP-0328's listed 0.012 lb
-  of 6061 with this outline. Confirm each against FRCDesignLib's model, and fix `SHAPE` in `hatTables.py`.
+  of 6061 with this outline. Confirm each against FRCDesignLib's model, and fix `SHAPE` in `hatTables.ts`.
 - None of the geometry has run in Onshape.

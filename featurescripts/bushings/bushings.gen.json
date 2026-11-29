@@ -1,5 +1,5 @@
 {
-  "source": "featurescripts/bushings/bushingTables.py",
+  "source": "featurescripts/bushings/bushingTables.ts",
   "studios": {
     "bushing": {
       "name": "Bushing",

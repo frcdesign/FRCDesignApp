@@ -12,8 +12,9 @@ on:
       - releases/**
       - featurescripts/**
       - fs/**
-      - pyproject.toml
-      - uv.lock
+      - fs.toml
+      - package.json
+      - package-lock.json
       - fs-studios.json
       - .github/workflows/onshape.yml
   workflow_dispatch:
@@ -46,16 +47,19 @@ jobs:
           # Pushes with the deploy key in DEPLOY_KEY, which cert's ruleset lets bypass its pull requests (the
           # workflow's own token can't be); without it, with the token
           ssh-key: ${{ secrets.DEPLOY_KEY }}
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - run: uv run pytest -q
-      - run: uv run fs check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:fs
+      - run: npm run fs -- check
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Make the releases asked for
-        run: uv run fs releases --run
+        run: npm run fs -- releases --run
       - name: Push what releasing committed
         run: git push origin HEAD:cert
 
@@ -69,8 +73,11 @@ jobs:
       FS_BRANCH: main
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       # Fails, once the rest are published, if an example is still empty; run it again once it's modeled
       - name: Publish the soft releases
-        run: uv run fs publish --yes
+        run: npm run fs -- publish --yes

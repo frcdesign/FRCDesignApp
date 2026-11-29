@@ -3,7 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91"); // core/sketchData.fs
 import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e"); // core/robotProperties.fs
 
-/* Generated from frameTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from frameTables.ts by `fs gen` -- DO NOT EDIT */
 
 export const REV_1IN_EXTRUSION = [
             { "operation" : SketchOperation.LINE, "start" : vector(0.27502534637, 0.319567505814) * inch, "end" : vector(0.294824112999, 0.339366272444) * inch },

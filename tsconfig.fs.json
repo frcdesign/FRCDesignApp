@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.fs.tsbuildinfo",
+        "target": "es2024",
+        "lib": ["ES2024", "DOM"],
+        "module": "esnext",
+        "types": ["node"],
+        "skipLibCheck": true,
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+        "composite": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": [
+        "fs/src/**/*.ts",
+        "fs/tests/**/*.ts",
+        "fs/onshape_icons/*.ts",
+        "featurescripts/**/*.ts"
+    ]
+}

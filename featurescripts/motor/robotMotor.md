@@ -11,10 +11,10 @@ which is its Auto Assembly body. In a simplified Part Studio, it leaves out the 
 | File | What it is |
 | --- | --- |
 | `robotMotor.fs` | The feature: its dialog, the cut, the block motor, and its manipulators and editing logic |
-| `motorTables.py` | The motors' and gearboxes' faces and envelopes, with their sources, and the library part each FRC one declares; generates `motorTables.gen.fs` |
-| `vendor/frcdesign-motors.json` | FRCDesignLib's motors and gearboxes the entries declare, from FRCDesign's public API (`motorTables.py fetch`) |
+| `motorTables.ts` | The motors' and gearboxes' faces and envelopes, with their sources, and the library part each FRC one declares; generates `motorTables.gen.fs` |
+| `vendor/frcdesign-motors.json` | FRCDesignLib's motors and gearboxes the entries declare, from FRCDesign's public API (`motorTables.ts fetch`) |
 | `../core/autoAssembly.fs`, `../core/simplify.fs` | The declaration and Auto Assembly body, and Allow simplification |
-| `vendor/` | REV's and The Thrifty Bot's drawings the data's from (CTRE's and goBILDA's models are linked from `motorTables.py`) |
+| `vendor/` | REV's and The Thrifty Bot's drawings the data's from (CTRE's and goBILDA's models are linked from `motorTables.ts`) |
 | FRCDesign's Block Motor | A configurable Part Studio in FRCDesign's FRC library (document `5e3874e07384706ec3840340`, version `5657eb187a0b8ed8fb95125a`), imported as `BlockMotor` |
 | `../core/location.fs`, `../core/mounting.fs` | The sketch point, and its orientation (flip, secondary axis, angle reference, angle) |
 | `../core/startOffset.fs` | Starting offset |
@@ -116,7 +116,7 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
 
 ### The data
 
-`motorTables.py` lists each face: its screws, bolt circle and holes' angles (or holes' positions), and pilot; and for
+`motorTables.ts` lists each face: its screws, bolt circle and holes' angles (or holes' positions), and pilot; and for
 motors with block models, FRCDesign's Block Motor's option and angle, or our own envelope's sizes. The Falcon 500 has
 a Version level (V1/2 or V3: the same face, but its own block model), and so does the NEO (V1.1, V2.0, or V1.0; the
 V2.0's face is its own). Motors with several hole patterns have a Hole pattern level: the Krakens' (X60: all 11, a Falcon 500's 6, or a CIM's 2), the Minion's

@@ -37,10 +37,6 @@ dist-ssr
 
 /db-export/
 
-# Python caches
-__pycache__/
-*.pyc
-
 # The shared dev tunnel's token
 .tunnel-token
 
@@ -53,11 +49,7 @@ project.inlang/*
 .own-assets/
 .release-assets/
 
-# The fs tooling's virtualenv, sync state and caches (see fs/README.md)
-.venv/
-.pytest_cache/
-.ruff_cache/
+# The fs tooling's sync state and pages (see fs/README.md)
 .fs-state*.json
 .fs.lock
-.fs-eval-cache/
 .fs-audit/

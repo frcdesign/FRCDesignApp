@@ -2,7 +2,7 @@
 
 What the Screw, Nut, and Washer features need in order to offer FTC's hardware: goBILDA's M4 hardware and REV's
 M3 hardware, with each part's dimensions measured from the vendor's own STEP model. The features generate
-imperial sizes only (`fastenerTables.py`'s `SIZES`), so this is the catalog the metric sizes are built from.
+imperial sizes only (`fastenerTables.ts`'s `SIZES`), so this is the catalog the metric sizes are built from.
 
 ## What teams insert
 
@@ -83,7 +83,7 @@ left out.
 
 ## AndyMark: M3 and M4
 
-From AndyMark's store (`andymark.com/products.json`, the list `fastenerTables.py fetch` already reads for its
+From AndyMark's store (`andymark.com/products.json`, the list `fastenerTables.ts fetch` already reads for its
 imperial screws). Zinc-plated steel unless a row says otherwise; lengths are under the head. AndyMark publishes no
 models for these, so they take the standard's nominal dimensions (ISO 4762, ISO 7380, ISO 10642).
 
@@ -121,10 +121,10 @@ McMaster-Carr's is the phosphate-coated DIN 6799 one for the same groove, for re
 
 McMaster-Carr's outside diameter and thickness are its table's and its inside one DIN 6799's (5.26); the rest takes the
 proportions of its model of the 2 mm one, so it hasn't been measured. Its 9 mm one, 98543A117, is left out: it's 1.1 mm
-thick, and goBILDA's groove is 1 mm wide (robotShaftTables.py).
+thick, and goBILDA's groove is 1 mm wide (robotShaftTables.ts).
 
 They're the `ftcRetainers` part set, released into ConfigLib's shafts document beside the REX shafts
-(`featurescripts/fasteners/ftcRetainerTables.py`).
+(`featurescripts/fasteners/ftcRetainerTables.ts`).
 
 ## Vendors and finishes
 
@@ -218,7 +218,7 @@ Class 10 nylock, which its table gives the Class 8's 7 by 5.
 ## How they're built
 
 They're FRC's Screw, Nut, and Washer features and tables, in Part Studios of their own: the `ftcFasteners` part set,
-which `featurescripts/fasteners/ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog, and which is
+which `featurescripts/fasteners/ftcFastenerTables.ts` configures from `fastenerTables.ts`'s `FTC` catalog, and which is
 released into ConfigLib's document (see docs/featurescripts/parts.md). Each set's studios offer its own sizes alone. What the
 catalog needed beside FRC's:
 

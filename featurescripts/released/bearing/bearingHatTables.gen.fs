@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-/* Generated from bearingHatTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from bearingHatTables.ts by `fs gen` -- DO NOT EDIT */
 
 export const bearingHatTable = {
         "name" : "bore",

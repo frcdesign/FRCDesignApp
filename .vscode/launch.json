@@ -3,7 +3,7 @@
     "configurations": [
         {
             // Opens a new VS Code window on this repo with the in-development extension loaded.
-            // The Python language server is restarted with the window, so edits to fs_lsp take effect too.
+            // The prelaunch build bundles the language server (fs/src/lsp), so edits to it take effect too.
             "name": "Run FeatureScript extension",
             "type": "extensionHost",
             "request": "launch",

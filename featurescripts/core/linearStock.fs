@@ -258,8 +258,8 @@ function edgeOffset(definition is map, end is string) returns ValueWithUnits
 // What stock is
 
 /**
- * A length of stock: its profile, the rows of holes along it, and how it's sold. Frames come from frameTables.py,
- * which documents the fields in more detail; nut strips are made from nutStripTables.py's entries.
+ * A length of stock: its profile, the rows of holes along it, and how it's sold. Frames come from frameTables.ts,
+ * which documents the fields in more detail; nut strips are made from nutStripTables.ts's entries.
  *
  * @type {{
  *      @field partName {string} : What it's called, after its length, e.g. `"2x1 Tube (WCP, 1/16 in. wall)"`.
@@ -576,7 +576,7 @@ export function isRegularLength(length is ValueWithUnits, tie is map) returns bo
 
 // Building
 
-/** The radius of the MAXSpline cutouts of MAXTube with MAX Pattern: its teeth's tips (see splineProfiles.py). */
+/** The radius of the MAXSpline cutouts of MAXTube with MAX Pattern: its teeth's tips (see splineProfiles.ts). */
 const MAX_SPLINE_RADIUS = 17.45 * millimeter;
 
 /**

@@ -1,0 +1,118 @@
+/** Tests for the offline analysis commands: fs check, fs format, fs deps, and fs refs. */
+
+import * as fs from "node:fs";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { main } from "../src/cli/main.ts";
+import { Captured, readFile, tempRepo, writeFile } from "./cli-helpers.ts";
+
+const UTILS_ID = "a".repeat(24);
+const start = process.cwd();
+let repo: string;
+let capsys: Captured;
+
+beforeEach(() => {
+    repo = tempRepo();
+    writeFile(
+        `${repo}/fs.toml`,
+        'documents.backend = { role = "backend", url = "https://cad.onshape.com/documents/d/w/w" }\n'
+    );
+    writeFile(`${repo}/featurescripts/core/utils.fs`, "FeatureScript 1;\nexport function double(x is number) { return x * 2; }\n");
+    writeFile(
+        `${repo}/featurescripts/feature.fs`,
+        `FeatureScript 1;\nimport(path : "${UTILS_ID}", version : "v");\nexport const a = double(1);\n`
+    );
+    writeFile(`${repo}/fs-studios.json`, JSON.stringify({ version: 1, studios: { [UTILS_ID]: "core/utils.fs" } }));
+    vi.stubEnv("API_ACCESS_KEY", "");
+    capsys = new Captured();
+});
+
+afterEach(() => {
+    process.chdir(start);
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+});
+
+it("check", async () => {
+    expect(await main(["check"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("No problems found.");
+
+    writeFile(
+        `${repo}/featurescripts/feature.fs`,
+        `FeatureScript 1;\nimport(path : "${UTILS_ID}", version : "v");\nexport const a = triple(1);\n`
+    );
+    expect(await main(["check", "feature"])).toBe(1);
+    const out = capsys.readouterr().out;
+    expect(out).toContain("featurescripts/feature.fs:3:18: error: triple isn't defined");
+    expect(out).toContain("featurescripts/feature.fs:2:1: warning: Nothing from core/utils.fs is used.");
+    expect(out).toContain("1 error and 1 warning in 1 file.");
+
+    // Targets can be folders
+    expect(await main(["check", "featurescripts/core"])).toBe(0);
+    expect(await main(["check", "nothing"])).toBe(2);
+});
+
+it("local files are only checked when named", async () => {
+    writeFile(`${repo}/featurescripts/core/example.local.fs`, "FeatureScript 1;\nexport const b = triple(1);\n");
+    expect(await main(["check"])).toBe(0);
+    expect(await main(["check", "featurescripts/core"])).toBe(0);
+    expect(await main(["format", "--check"])).toBe(0);
+    capsys.readouterr();
+    expect(await main(["check", "featurescripts/core/example.local.fs"])).toBe(1);
+    expect(capsys.readouterr().out).toContain("triple isn't defined");
+});
+
+it("format", async () => {
+    const utils = `${repo}/featurescripts/core/utils.fs`;
+    const formatted = readFile(utils);
+    const messy = formatted.replace("(x is number)", "( x is number )") + "\n\n\n";
+    writeFile(utils, messy);
+    const generated = `${repo}/featurescripts/tables.gen.fs`;
+    writeFile(generated, messy);
+
+    expect(await main(["format", "--check"])).toBe(1);
+    expect(capsys.readouterr().out).toBe("featurescripts/core/utils.fs\n1 file would be formatted.\n");
+    expect(readFile(utils)).toBe(messy);
+
+    expect(await main(["format"])).toBe(0);
+    expect(capsys.readouterr().out).toBe("featurescripts/core/utils.fs\nFormatted 1 file.\n");
+    expect(readFile(utils)).toBe(formatted);
+    // Generated files are formatted by what generates them
+    expect(readFile(generated)).toBe(messy);
+
+    expect(await main(["format", "--check"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("Everything is formatted.");
+});
+
+it("deps", async () => {
+    expect(await main(["deps", "utils"])).toBe(0);
+    expect(capsys.readouterr().out).toBe("core/utils.fs\n  imports:\n  imported by:\n    feature.fs\n");
+    expect(await main(["deps", "featurescripts/feature.fs"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("  imports:\n    core/utils.fs\n");
+});
+
+it("refs", async () => {
+    expect(await main(["refs", "double"])).toBe(0);
+    expect(capsys.readouterr().out).toBe(
+        "double (function) defined at featurescripts/core/utils.fs:2:17\n" +
+            "  featurescripts/feature.fs:3:18: export const a = double(1);\n"
+    );
+    expect(await main(["refs", "triple"])).toBe(1);
+});
+
+it("refs to std", async () => {
+    fs.mkdirSync(`${repo}/std`);
+    writeFile(
+        `${repo}/std/geomOperations.fs`,
+        "FeatureScript 1;\nexport const opExtrude = function(context is Context, id is Id, definition is map)\n{\n};\n"
+    );
+    writeFile(
+        `${repo}/featurescripts/core/utils.fs`,
+        'FeatureScript 1;\nimport(path : "onshape/std/common.fs", version : "1.0");\n' +
+            "export function f(context is Context, id is Id) { opExtrude(context, id, {}); }\n"
+    );
+    expect(await main(["refs", "opExtrude"])).toBe(0);
+    expect(capsys.readouterr().out).toBe(
+        "opExtrude (variable) defined at std/geomOperations.fs:2:14\n" +
+            "  featurescripts/core/utils.fs:3:51: export function f(context is Context, id is Id) { opExtrude(context, id, {}); }\n"
+    );
+});

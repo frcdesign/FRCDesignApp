@@ -12,6 +12,9 @@
         },
         {
             "path": "./tsconfig.test.json"
+        },
+        {
+            "path": "./tsconfig.fs.json"
         }
     ]
 }

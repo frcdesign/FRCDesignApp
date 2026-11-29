@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-/* Generated from motorTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from motorTables.ts by `fs gen` -- DO NOT EDIT */
 
 export const frcMotorTable = {
         "name" : "motor",

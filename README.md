@@ -86,7 +86,7 @@ You should now be able to see your Test App in the right panel of any Part Studi
 
 ## Onshape API Key Setup (optional)
 
-This step is only required if you want to use the Onshape API from local Python scripts using a KeyApi instance.
+This step is only required if you want to use the Onshape API from local scripts, such as the `fs` command, using a `KeyApi` instance.
 
 1. Get an API key from the [Onshape developer portal](https://cad.onshape.com/user/developer/apiKeys).
 1. Add your access key and secret key to `.env`.

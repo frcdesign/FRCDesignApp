@@ -1,5 +1,5 @@
 {
-  "source": "featurescripts/bearingHats/hatTables.py",
+  "source": "featurescripts/bearingHats/hatTables.ts",
   "studios": {
     "bearingHat": {
       "name": "Bearing Hat",

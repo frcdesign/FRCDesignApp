@@ -11,7 +11,7 @@ the hole's names, ids and icons.
 | `robotBearing.fs` | The feature: its dialog, the bearing chosen, and its counterbore |
 | `../core/bearing.fs` | The placement Robot bushing shares: the locations and direction, the bores, and the declarations |
 | `../core/stdHole.fs` | Std's hole's Merge scope and Start plane, and where a hole starts (`holeStartPlane`) |
-| `../released/bearing/robotBearingTables.py` | The bearings part set's FRC bearings (`robotBearingTable`), from `../bearings/bearingTables.py` |
+| `../released/bearing/robotBearingTables.ts` | The bearings part set's FRC bearings (`robotBearingTable`), from `../bearings/bearingTables.ts` |
 | `../bearings/bearings.fs`, `bearingTables.gen.fs` | FRCDesign's bearings part set: the bearings' sizes, flanges and bores (`BEARINGS`, `BEARING_BORES`, `boreRadius`) |
 | `../core/autoAssembly.fs` | Declarations |
 

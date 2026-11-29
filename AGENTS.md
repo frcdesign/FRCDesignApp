@@ -72,8 +72,9 @@ The app is `src/`. Beside it are the FeatureScripts and their tooling, which
 
 - `featurescripts/` — the FeatureScripts, mirrored from Onshape's backend
   document.
-- `fs/` — the `fs` command, the evaluator, the VS Code extension and their
-  tests, in Python. The root `pyproject.toml` configures them.
+- `fs/` — the `fs` command, the evaluator, the language server, the VS Code
+  extension and their tests, in TypeScript (`fs/src/`, `fs/tests/`). The root
+  `fs.toml` configures them.
 - `docs/featurescripts/` — how the tooling works, and how to write
   FeatureScripts.
 
@@ -270,12 +271,12 @@ in the same change.
 check and the migrations check. A pull request and every deploy run that same
 script, so it passing locally means CI's checks pass. Run it before pushing.
 
-`npm run check` covers the app only. A change to the FeatureScripts or `fs`
-runs `uv run pytest`, `uv run fs check` and `uv run fs releases`, as the
-FeatureScripts workflow does.
+Its tests include `fs`'s and the FeatureScript tests (`npm run test:fs` runs
+just those). A change to the FeatureScripts or `fs` also runs `npm run fs --
+check` and `npm run fs -- releases`, as the FeatureScripts workflow does.
 
 Type-check with `npm run tsc`, which is `tsc -b`. The root `tsconfig.json` only
-references the frontend, backend, test and tooling projects, so `tsc -p .`
+references the frontend, backend, test, tooling and `fs` projects, so `tsc -p .`
 checks no files and passes whatever is wrong.
 
 # Pushing to main
@@ -301,7 +302,8 @@ reaches `main`.
 
 # Tests
 
-`npm test` runs three Vitest projects. A backend test that needs bindings (D1,
+`npm test` runs four Vitest projects; `fs` holds the FeatureScript tooling's
+tests (`docs/featurescripts/testing.md`). A backend test that needs bindings (D1,
 R2, KV, Workflows) is named `*.worker.test.ts` and runs in the Workers runtime
 (the `backend` project). Its files share a runtime per Vitest worker, module
 state included, but every test starts with D1, KV and R2 empty

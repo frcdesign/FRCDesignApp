@@ -9,7 +9,7 @@ export import(path : "9211f87982e44e327e4bdfbc", version : "2199803f5a8d2ec941a6
 
 /**
  * FRCDesign's library bearings, generated for FRCDesignApp: flanged and radial ball bearings. They're made in a Part
- * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.py), so this dialog is
+ * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.ts), so this dialog is
  * rarely seen: a flat list of enums, with no conditions, which the configuration filters.
  *
  * Each bearing is built along the Z axis, with a mate connector at the origin pointing out of the hole it sits in: a
@@ -260,7 +260,7 @@ export function cutBore(context is Context, id is Id, body is Query, boreShape i
 }
 
 /**
- * Sets a part's properties from its table entry (see bearingTables.py's `Record`): its name, its vendor and part
+ * Sets a part's properties from its table entry (see bearingTables.ts's `Record`): its name, its vendor and part
  * number, a link to buy it where it has them, and its material and appearance.
  */
 export function setBearingProperties(context is Context, body is Query, entry is map)

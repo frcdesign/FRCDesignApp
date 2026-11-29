@@ -4,8 +4,8 @@
 dropped.
 
 robot-code's history came into this repo with its paths rewritten
-(`pathmap.py`) and its `#N` references spelled out (`messages.txt`). Then
-`reorg.py` made its files work here. A branch still in robot-code moves the
+(`pathmap.ts`) and its `#N` references spelled out (`messages.txt`). Then
+`reorg.ts` made its files work here. A branch still in robot-code moves the
 same way:
 
 ```
@@ -19,7 +19,7 @@ It makes `robot-code/<branch>` in four steps:
    with robot-code's `main` come out as the ones already here.
 2. It merges robot-code's `main` as it was at the move. If that conflicts,
    resolve and commit, then run `move-branch.sh --finish`.
-3. It commits the branch's files, run through `reorg.py`, over the move's. That
+3. It commits the branch's files, run through `reorg.ts`, over the move's. That
    commit differs from the move by the branch's own changes alone.
 4. It merges `origin/cert`. Resolve any conflicts with later work and commit.
 
