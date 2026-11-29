@@ -155,13 +155,25 @@ def screw_node() -> Node:
     enums = FASTENER_SET
     location = _studio("screw")
 
+    def configuration(key: tuple, length: bool) -> dict[str, str]:
+        # Every input, the hidden ones too: Auto Assembly takes a missing one as its default, not as the one made
+        vendor, head, finish, size_length = key
+        record = records[key]
+        return {
+            "vendor": vendor,
+            "size": SCREW_SIZE,
+            "head": head,
+            "finish": finish,
+            **({"length": size_length} if length else {}),
+            **({"fullyThreaded": record.values["fullyThreaded"]} if length and "fullyThreaded" in record.values else {}),
+        }
+
     def lengths(keys: list[tuple]) -> Node:
         keys = sorted(keys, key=lambda key: enums["ScrewLength"].values.index(key[3]))
         first = records[keys[0]]
-        automatic = {key: value for key, value in first.values.items() if key not in ("length", "fullyThreaded")}
-        values = [Value("Automatic", {"product": _product(location, automatic, re.sub(r" x \S+ in", "", first.name))})]
+        values = [Value("Automatic", {"product": _product(location, configuration(keys[0], False), re.sub(r" x \S+ in", "", first.name))})]
         values += [
-            Value(enums["ScrewLength"].names[key[3]], {"product": _product(location, records[key].values, records[key].name)})
+            Value(enums["ScrewLength"].names[key[3]], {"product": _product(location, configuration(key, True), records[key].name)})
             for key in keys
         ]
         return Node("length", values, display_name="Length", default="Automatic")
@@ -188,8 +200,10 @@ def nut_node() -> Node:
     location = _studio("nut")
 
     def leaf(keys: list[tuple]) -> dict[str, str]:
-        record = records[keys[0]]
-        return {"product": _product(location, record.values, record.name)}
+        vendor, type, finish = keys[0]
+        # Every input, as a screw's
+        configuration = {"vendor": vendor, "size": SCREW_SIZE, "type": type, "finish": finish}
+        return {"product": _product(location, configuration, records[keys[0]].name)}
 
     def level(keys: list[tuple], depth: int, levels: list) -> Node:
         column, display_name, enum = levels[depth]

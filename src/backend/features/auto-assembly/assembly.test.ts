@@ -226,7 +226,7 @@ describe("declared parts", () => {
     const plate = occurrences.find((each) => each.partId === "JHD");
     const connector: ScannedConnector = {
         partId: "JHD",
-        connectorId: "Fabc.place.mateConnector",
+        connectorId: "Fabc.place.bearing1.mateConnector",
         origin: [0, 0, 0],
         xAxis: [1, 0, 0],
         zAxis: [0, 0, 1],
@@ -272,7 +272,7 @@ describe("declared parts", () => {
     it("moves each connector into the assembly with its part", () => {
         expect(connectors).toEqual([
             expect.objectContaining({
-                key: "plate|Fabc.place.mateConnector",
+                key: "plate|Fabc.place.bearing1.mateConnector",
                 hostPath: ["plate"],
                 origin: [0, 0, 1],
                 zAxis: [0, 0, 1]
@@ -305,7 +305,7 @@ describe("declared parts", () => {
                 },
                 {
                     btType: "BTMPartStudioMateConnectorQuery-1324",
-                    featureId: "Fabc.place.mateConnector",
+                    featureId: "Fabc.place.bearing1.mateConnector",
                     path: ["plate"]
                 }
             ])

@@ -50,14 +50,14 @@ export function isScrewPlan(plan: DeclaredPlan): boolean {
     );
 }
 
-/** The nut its vendor makes in the screw's size, or else any vendor's, as a run would insert it. */
+/** The declared nut in the screw's size: from its own vendor where it makes it, else the screw's, else any vendor's. */
 function nutChoice(
     catalog: Catalog,
     screw: ScrewChoice,
     selection: Selection
 ): PartChoice | undefined {
     const { type } = selection;
-    const vendor = [screw.vendor, selection.vendor].find(
+    const vendor = [selection.vendor, screw.vendor].find(
         (each) => each && getNut(catalog, each, screw.size, type)
     );
     const any = catalog.nuts.find(

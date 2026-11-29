@@ -1731,9 +1731,9 @@ it skips:
           `seatHoleDiameter`: a COTS hat placed in the same run, which no
           scan has;
         - at its declared length, or with none, the length its holes need;
-        - with its declared nut's type where it comes out the far side, in its
-          size, from its own vendor where it makes that nut, else from one
-          that does;
+        - with its declared nut where it comes out the far side, in its size:
+          from the nut's vendor where it makes it, else the screw's, else
+          one that does;
         - into threads, with none.
 
         A screw whose holes don't fit is unplaceable, with the planner's

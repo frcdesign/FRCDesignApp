@@ -248,9 +248,9 @@ describe("POST /api/auto-assembly/declared/check", () => {
         vi.spyOn(IndexDeclared, "indexDeclared").mockResolvedValue([
             {
                 connector: {
-                    key: "top|Fa.place.mateConnector",
+                    key: "top|Fa.place.bearing1.mateConnector",
                     hostPath: ["top"],
-                    connectorId: "Fa.place.mateConnector",
+                    connectorId: "Fa.place.bearing1.mateConnector",
                     origin: [0, 0, 0],
                     xAxis: [1, 0, 0],
                     zAxis: [0, 0, 1],
@@ -275,7 +275,7 @@ describe("POST /api/auto-assembly/declared/check", () => {
         expect(await res.json()).toEqual({
             parts: [
                 {
-                    key: "top|Fa.place.mateConnector",
+                    key: "top|Fa.place.bearing1.mateConnector",
                     name: "Bearing",
                     status: DeclaredPartStatus.READY,
                     hostPath: ["top"],
@@ -294,16 +294,16 @@ describe("POST /api/auto-assembly/declared", () => {
 
         const res = await post("/auto-assembly/declared", {
             assembly: ASSEMBLY,
-            parts: ["top|Fa.place.mateConnector"],
-            flipped: ["top|Fa.place.mateConnector"]
+            parts: ["top|Fa.place.bearing1.mateConnector"],
+            flipped: ["top|Fa.place.bearing1.mateConnector"]
         });
         expect(res.status).toBe(200);
         expect(create.mock.calls[0][0]?.params).toMatchObject({
             kind: AssemblyRunKind.DECLARED_PARTS,
             request: {
                 assembly: ASSEMBLY,
-                parts: ["top|Fa.place.mateConnector"],
-                flipped: ["top|Fa.place.mateConnector"]
+                parts: ["top|Fa.place.bearing1.mateConnector"],
+                flipped: ["top|Fa.place.bearing1.mateConnector"]
             }
         });
         expect((await res.json<AssemblyJobStatus>()).kind).toBe(

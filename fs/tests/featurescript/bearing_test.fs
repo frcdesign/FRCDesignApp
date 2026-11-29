@@ -101,9 +101,10 @@ export function testEveryScrewIsANumber10WithItsLengthOrAutomatic()
         for (var entry in leaves(byVendor))
         {
             expectTrue(canBeProduct(entry.product), entry.product.name);
-            // Size is left out where the vendor makes one, as the studio hides it
-            const size = entry.product.configuration.size;
-            expectTrue(size == undefined || size == "NO_10_32", entry.product.name);
+            // Every input, for Auto Assembly to read
+            const configuration = entry.product.configuration;
+            expectEqual(configuration.size, "NO_10_32");
+            expectTrue(configuration.vendor != undefined && configuration.head != undefined && configuration.finish != undefined, entry.product.name);
         }
     }
     // Every head's lengths start with Automatic, which leaves the length to Auto Assembly
