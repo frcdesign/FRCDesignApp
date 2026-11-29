@@ -18,7 +18,7 @@ from fs_cli.configured_studios import read_locations
 _TABLES = runpy.run_path(str(pathlib.Path(__file__).with_name("fastenerTables.py")))
 FTC = _TABLES["FTC"]
 
-STUDIOS = FTC.studios
+STUDIOS = {kind: FTC.studios[kind] for kind in _TABLES["FASTENER_KINDS"]}
 RECORDS = FTC.records
 
 # Where each studio was last released: `fs release ftcFasteners` records it beside this file

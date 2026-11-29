@@ -76,6 +76,14 @@ url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 role = "frontend"
 url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
 
+[tool.fs.documents.frcdesignlib-shafts]   # FRCDesignLib's shafts
+role = "frontend"
+url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
+
+[tool.fs.documents.configlib-shafts]   # ConfigLib's (FTC's) shafts
+role = "frontend"
+url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
+
 # Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
 # they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
 # the document people insert them from (see docs/parts.md)
@@ -91,6 +99,20 @@ title = "FTC Fasteners"
 folder = "fasteners"
 definition = "ftcFastenerTables.py"
 frontend = "configlib-fasteners"
+
+# FRC's e-clips and retaining rings: the fasteners' Retainer feature and tables, released beside the shafts they go on
+[tool.fs.parts.retainers]
+title = "Retainers"
+folder = "fasteners"
+definition = "retainerTables.py"
+frontend = "frcdesignlib-shafts"
+
+# FTC's e-clips, for goBILDA's REX shafts
+[tool.fs.parts.ftcRetainers]
+title = "FTC Retainers"
+folder = "fasteners"
+definition = "ftcRetainerTables.py"
+frontend = "configlib-shafts"
 
 # FRCDesign's flanged and radial bearings. Not released yet: give it its FRCDesignLib document as its frontend.
 [tool.fs.parts.bearings]

@@ -1,5 +1,6 @@
 """Checks of fastenerTables.py: what it reads from FRCDesign's snapshot and FTC's vendors, the configurations it lays
-out for each part set, and the manifests it writes for FRCDesign (FRC's, and FTC's through ftcFastenerTables.py)."""
+out for each part set, and the manifests it writes for FRCDesign (FRC's, and FTC's through ftcFastenerTables.py, and the retainers' through
+retainerTables.py and ftcRetainerTables.py)."""
 
 import json
 import pathlib
@@ -15,6 +16,10 @@ DEFINITION = runpy.run_path(str(FOLDER / "fastenerTables.py"))
 MANIFEST = json.loads((FOLDER / "fasteners.gen.json").read_text())
 FTC_MANIFEST = json.loads((FOLDER / "ftcFasteners.gen.json").read_text())
 FTC_DEFINITION = runpy.run_path(str(FOLDER / "ftcFastenerTables.py"))
+RETAINER_DEFINITIONS = {
+    "retainers": runpy.run_path(str(FOLDER / "retainerTables.py")),
+    "ftcRetainers": runpy.run_path(str(FOLDER / "ftcRetainerTables.py")),
+}
 CATALOGS = {"frc": DEFINITION["FRC"], "ftc": DEFINITION["FTC"]}
 MANIFESTS = {"frc": MANIFEST, "ftc": FTC_MANIFEST}
 
@@ -268,7 +273,27 @@ def test_each_set_offers_its_own_sizes():
     assert {key[1] for key in DEFINITION["FRC"].screws} == DEFINITION["IMPERIAL"]
     assert {key[1] for key in DEFINITION["FTC"].screws} == DEFINITION["METRIC"]
     assert [size["id"] for size in FTC_MANIFEST["sizes"]] == ["M3", "M4"]
-    assert FTC_DEFINITION["STUDIOS"].keys() == {"screw", "nut", "washer"}
+    assert DEFINITION["STUDIOS"].keys() == FTC_DEFINITION["STUDIOS"].keys() == {"screw", "nut", "washer"}
+    retainers = {name: {key[1:] for key in DEFINITION[name.upper()].retainers} for name in CATALOGS}
+    assert retainers == {
+        "frc": {("E_CLIP", size) for size in ("MM_2", "IN_3_16", "IN_3_8", "IN_1_2")}
+        | {("RETAINING_RING", "IN_3_8"), ("RETAINING_RING", "IN_1_2")},
+        "ftc": {("E_CLIP", "MM_8"), ("E_CLIP", "MM_12")},
+    }
+
+
+@pytest.mark.parametrize(("part_set", "catalog"), [("retainers", "frc"), ("ftcRetainers", "ftc")])
+def test_retainers_are_part_sets_of_their_own(part_set, catalog):
+    """Released beside the shafts, so the fasteners' manifests hold no retainer."""
+    definition = RETAINER_DEFINITIONS[part_set]
+    assert definition["STUDIOS"] == {"retainer": CATALOGS[catalog].studios["retainer"]}
+    (name, text), = definition["EXPORTS"].items()
+    manifest = json.loads(text)
+    assert name == f"{part_set}.gen.json"
+    assert json.loads((FOLDER / name).read_text()) == manifest
+    assert manifest["studios"].keys() == {"retainer"}
+    assert len(manifest["studios"]["retainer"]["records"]) == len(CATALOGS[catalog].records["retainer"])
+    assert all("retainer" not in each["studios"] for each in MANIFESTS.values())
 
 
 def test_each_studio_keeps_to_the_configuration_rules():
