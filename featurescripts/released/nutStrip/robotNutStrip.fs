@@ -45,7 +45,7 @@ export const robotNutStrip = defineFeature(function(context is Context, id is Id
     });
 
 /**
- * The selected nut strip (see nutStripTables.py), as stock: a solid bar with its X and Y rows of tapped holes, and its
+ * The selected nut strip (see nutStripTables.ts), as stock: a solid bar with its X and Y rows of tapped holes, and its
  * center hole if it has one.
  */
 function getNutStrip(definition is map) returns Stock

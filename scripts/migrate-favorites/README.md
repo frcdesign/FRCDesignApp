@@ -5,17 +5,17 @@ into D1. Kept because the export is still the only record of what those rows
 were, and because the run left decisions in it worth being able to re-read.
 
 ```sh
-python3 scripts/migrate-favorites/extract.py db-export out/favorites.json
+npx tsx scripts/migrate-favorites/extract.ts db-export out/favorites.json
 npx tsx scripts/migrate-favorites/build-sql.ts \
     --favorites out/favorites.json --env production --out out/favorites.sql
 npx wrangler d1 execute DB --env production --remote --file=out/favorites.sql
 ```
 
-Two steps in two languages because only Python can read the export's LevelDB
-framing, and only TypeScript can canonicalize a selection the way the app does
-— `build-sql.ts` calls the real `toSelection`, so the migration cannot drift
-from the write path it is imitating. `datastore.py` is a hand-rolled reader for
-the export format; nothing else in the repo needs it.
+Two steps: `extract.ts` reads the export's LevelDB framing, and `build-sql.ts`
+canonicalizes a selection the way the app does — it calls the real
+`toSelection`, so the migration cannot drift from the write path it is
+imitating. `datastore.ts` is a hand-rolled reader for the export format; nothing
+else in the repo needs it.
 
 `build-sql.ts` reads the target database rather than taking a dump, because two
 of the three things a legacy favorite needs are only knowable there: the

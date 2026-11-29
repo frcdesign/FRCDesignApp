@@ -80,6 +80,18 @@ export default defineConfig({
                 }
             },
             {
+                // The FeatureScript tooling in fs/, and the FeatureScripts' own tests.
+                test: {
+                    name: "fs",
+                    environment: "node",
+                    include: [
+                        "fs/tests/**/*.test.ts",
+                        "featurescripts/**/*.test.ts"
+                    ],
+                    testTimeout: 60000
+                }
+            },
+            {
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [

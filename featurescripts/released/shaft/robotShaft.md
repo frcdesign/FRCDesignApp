@@ -8,10 +8,10 @@ captive shaft ends), and shafts can be mirrored across an end.
 | --- | --- |
 | `robotShaft.fs` | The feature: its dialog, the profile, the extrude, end modifications, properties, and editing logic |
 | `robotShaftCommon.fs` | Shaft types and sizes (`ShaftType`, `HexType`, `HexSize`), and their dimensions |
-| `robotShaftTables.py` | The COTS shaft tables and the tapped and clearance hole tables; `fs gen` writes `robotShaftTables.gen.fs` |
+| `robotShaftTables.ts` | The COTS shaft tables and the tapped and clearance hole tables; `fs gen` writes `robotShaftTables.gen.fs` |
 | `../splineProfile/splineProfileCommon.fs` | Spline types and profiles (shared with Robot spline profile) |
 | `../../core/stdExtrude.fs` | The extrude's dialog and editing logic, based on std's |
-| `robotShaftIcon.py` | Its icon (`fs gen` writes `robotShaftIcon.svg`): a long rounded hex shaft with a tapped end |
+| `robotShaftIcon.ts` | Its icon (`fs gen` writes `robotShaftIcon.svg`): a long rounded hex shaft with a tapped end |
 | `vendor/` | Vendors' drawings the tables were checked against |
 
 ## Changelog
@@ -112,7 +112,7 @@ Holes get std's hole attributes (they're made by std's `hole`).
       feature is new), sets its captive shaft Diameter and Length (`updateCaptiveShaftParameters`).
    4. Removes `withShaft`'s `unitSystem` and `predrilledHoleDiameter`, which the body uses but aren't parameters:
       Onshape rejects an editing logic result with keys the precondition doesn't declare ("Editing logic result:
-      Unknown parameter unitSystem"), and keeps none of it. `fs_eval_features_test.py` checks the result's keys.
+      Unknown parameter unitSystem"), and keeps none of it. `fs-eval-features.test.ts` checks the result's keys.
 3. **Body**:
    1. `withShaft` again, then the profile is sketched at the location (`createShaftProfile`: a hexagon, or a spline's
       outside profile, plus its inside profile for tube splines or a predrilled hole for a solid one).
@@ -179,7 +179,7 @@ in blue, then rethrow (std's errors) or throw their own. COTS length problems ar
 ## Issues found
 
 - The end predicates (`isTappedFirstEnd`, `isGrooveFirstEnd`, ...) each repeat `isMetricHexShaft`'s condition, as
-  predicates in a precondition's `if`s can't call others; `fs_eval_features_test.py` checks each agrees with
+  predicates in a precondition's `if`s can't call others; `fs-eval-features.test.ts` checks each agrees with
   `getEndOperation`.
 - Clearance holes have only inch sizes (#8 to 1/4).
 - goBILDA's 8mm REX standoffs (1516 series, aluminum, tapped M4) aren't in the table: they're sold as standoffs.

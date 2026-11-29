@@ -6,4 +6,4 @@ licensed; see `LICENSE.txt`.
 
 Source: https://github.com/javawizard/onshape-std-library-mirror/tree/b1c650aa7b621ca95778452a5b9d95a5481feafa
 
-Don't edit these files. Update them with `uv run fs pull-std`.
+Don't edit these files. Update them with `npm run fs -- pull-std`.

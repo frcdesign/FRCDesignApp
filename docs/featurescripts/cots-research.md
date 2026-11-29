@@ -1,7 +1,7 @@
 # Researching COTS parts
 
 Features like Robot frame, Robot nut strip, and Robot shaft offer the parts teams actually buy, in lookup tables
-generated from Python definitions beside them (e.g. `featurescripts/frame/frameTables.py`). This is how to decide
+generated from TypeScript definitions beside them (e.g. `featurescripts/released/frame/frameTables.ts`). This is how to decide
 what goes in them, and how to get each part's details right.
 
 ## 1. Find what teams use: `fs cots`
@@ -11,10 +11,10 @@ and it records how often each is inserted, and which configuration options are c
 FRCDesign's public API (no sign-in, and no Onshape API calls):
 
 ```
-uv run fs cots 'hex shaft'                 # FRC parts matching a regular expression, most used first
-uv run fs cots 'channel|beam' --library config   # ConfigLib, FTC's library (--library mkcad for MKCad's)
-uv run fs cots 'hex shaft' --details       # also each part's configuration usage, and part numbers with the options they're for
-uv run fs cots --days 90 --limit 100       # the top 100 parts over the last 90 days
+npm run fs -- cots 'hex shaft'                 # FRC parts matching a regular expression, most used first
+npm run fs -- cots 'channel|beam' --library config   # ConfigLib, FTC's library (--library mkcad for MKCad's)
+npm run fs -- cots 'hex shaft' --details       # also each part's configuration usage, and part numbers with the options they're for
+npm run fs -- cots --days 90 --limit 100       # the top 100 parts over the last 90 days
 ```
 
 Read the numbers relative to each other: a part used 400 times a year (like WCP box tube) is core, 40 is worth
@@ -22,7 +22,7 @@ adding if it's cheap to, and a handful usually isn't. Configuration usage says w
 the default), and which to leave out. The part numbers (with names and vendor links) FRCDesign's configurations
 carry are a good starting point, but check them against the vendor (below): some are out of date.
 
-FRCDesign's API (`https://app.frcdesign.org/api`; see `fs/fs_cli/cots.py`), in case `fs cots` doesn't show what you
+FRCDesign's API (`https://app.frcdesign.org/api`; see `fs/src/cli/cots.ts`), in case `fs cots` doesn't show what you
 need. These work without signing in; `{date}`s are like `2026-01-31`:
 
 | Endpoint | Returns |
@@ -42,7 +42,7 @@ need. These work without signing in; `{date}`s are like `2026-01-31`:
 Others (`/build-status/library/{library}`, `/job-status/library/{library}`, and `/favorites/library/{library}`) need
 signing in to Onshape. Libraries are `frc-design-lib`, `config-lib`, and `mkcad`. A part's page in the app, like
 `https://app.frcdesign.org/app/library/frc-design-lib?part={insertable id}`, shows the options its configuration
-endpoint returns. It rejects Python's `urllib` (by its user agent), so use `requests` or `curl`.
+endpoint returns. It rejects some clients by their user agent (Python's `urllib`, for one); `curl` works.
 
 FRCDesign's options are what teams expect to choose between, so tables follow them (in how they're named and
 grouped, too), but its models are a team's, not the vendor's: check its sizes and part numbers against the vendor.
@@ -63,9 +63,9 @@ Prefer the vendor's own drawings and CAD to anyone's model of them:
   read them.
 - **STEP files**: goBILDA (`https://www.gobilda.com/content/step_files/{SKU}.zip`) and REV
   (`https://www.revrobotics.com/content/cad/{part number}.STEP`) publish one per part. Measure them by listing their
-  planes and cylinders, or read a cross section with `fs_cli.step.StepFile(path).profile()` (with `holes=True` for
-  its inner loops); keep the files in a `vendor/` folder beside the definition, as `frame/vendor/` and
-  `printAdapter/vendor/` do. Long parts' files can be many megabytes: `uv run fs step {file} {output}` keeps only the
+  planes and cylinders, or read a cross section with `StepFile.read(nodeFiles, path).profile()` (`fs/src/cli/step.ts`, with `{ holes: true }`
+  for its inner loops); keep the files in a `vendor/` folder beside the definition, as `frame/vendor/` and
+  `printAdapter/vendor/` do. Long parts' files can be many megabytes: `npm run fs -- step {file} {output}` keeps only the
   cross section `profile()` reads.
 - **Google Drive**: some vendors (like Swyft) only share CAD in public Drive folders. List one with
   `https://drive.google.com/embeddedfolderview?id={folder id}` (each file links to `/file/d/{file id}/view`), and
@@ -86,9 +86,9 @@ again; vendors take old revisions down.
 - Give each part its `stock`: the lengths it's sold in, shortest first, each with its part number and the page
   for that part number, if it has one (`setStockProperties` picks the shortest one long enough). Parts sold in each
   length (like goBILDA's) list every length. Parts only sold in set lengths, with their ends machined (like goBILDA's
-  REX shafts, with e-clip grooves), are chosen by their length (`presets` in robotShaftTables.py) and built as sold.
+  REX shafts, with e-clip grooves), are chosen by their length (`presets` in robotShaftTables.ts) and built as sold.
   Past the longest length, features warn that it's only sold up to it.
 - Use placeholder appearances (`WHITE`, `BLACK`, `DARK_GRAY`) until colors are chosen, and the right material
   (`ALUMINUM`, `ALUMINUM_7075`, `STEEL`, `STAINLESS_STEEL` in `core/robotProperties.fs`).
-- Run `uv run fs gen`, then `uv run fs check` and `uv run fs ui` on the feature, and simulate anything with rules
-  (like which holes a length gets) in Python against the vendor's sold lengths.
+- Run `npm run fs -- gen`, then `npm run fs -- check` and `npm run fs -- ui` on the feature, and simulate anything with rules
+  (like which holes a length gets) in a script (`npx tsx`) against the vendor's sold lengths.

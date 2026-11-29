@@ -4,20 +4,20 @@
 
 FRCDesign's library bearings, generated for FRCDesignApp: `libraryBearing`, built in one Part Studio whose
 configuration sets every parameter, in place of FRCDesign's hand-made Flanged Radial Bearing and Radial Bearing, and of
-ConfigLib's goBILDA Radial Bearing for FTC. Files: `bearings.fs` (the feature), `bearingTables.py` (the catalog, read
-from FRCDesign's two bearings in `vendor/frcdesign-bearings.json` and refreshed by `uv run python
-featurescripts/bearings/bearingTables.py fetch`, and FTC's vendors' bearings: the enums and data in
+ConfigLib's goBILDA Radial Bearing for FTC. Files: `bearings.fs` (the feature), `bearingTables.ts` (the catalog, read
+from FRCDesign's two bearings in `vendor/frcdesign-bearings.json` and refreshed by `npx tsx
+featurescripts/bearings/bearingTables.ts fetch`, and FTC's vendors' bearings: the enums and data in
 `bearingTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bearings.gen.json`). `vendor/` holds
 the vendors' STEP files and drawings (AndyMark's, REV's, and goBILDA's) and AndyMark's listed specifications, which the
 flanges and bores are measured from.
 
 FTC's bearings are the same feature and tables, offered by a Part Studio of their own, a second part set
-(`[tool.fs.parts.ftcBearings]`), which `ftcBearingTables.py` configures from `bearingTables.py`'s `FTC` catalog, writing
+(`[parts.ftcBearings]`), which `ftcBearingTables.ts` configures from `bearingTables.ts`'s `FTC` catalog, writing
 its manifest, `ftcBearings.gen.json`, and released into ConfigLib's document. They're goBILDA's (the only bearings in
 ConfigLib), REV's from its FTC catalog, and AndyMark's its store tags for FTC. Each set's studio offers its own
 vendors' bearings alone.
 
-Unreleased. They're part sets (`[tool.fs.parts.bearings]` and `[tool.fs.parts.ftcBearings]`, see docs/featurescripts/parts.md), not
+Unreleased. They're part sets (`[parts.bearings]` and `[parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
 has two, Bearing and Specialty Bearing (below), FTC's one, Bearing.
 FRC's is released into the FRCDesignLib document the fasteners are, FTC's into ConfigLib's.

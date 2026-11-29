@@ -11,7 +11,7 @@ export import(path : "9fc889bb93a3c29feb4f9ae5", version : "dc743d84eb93818b1665
 
 /**
  * Whether a frame is one someone sells, or custom: a common size of tube or angle, with holes as the feature says
- * (see frameTables.py).
+ * (see frameTables.ts).
  */
 export enum FrameSource
 {
@@ -178,7 +178,7 @@ export const robotFrame = defineFeature(function(context is Context, id is Id, d
     });
 
 /**
- * The selected frame as stock: its entry in its lookup table (see frameTables.py), or a custom one, with holes as big
+ * The selected frame as stock: its entry in its lookup table (see frameTables.ts), or a custom one, with holes as big
  * as `holeDiameter` (an FTC frame's are as it's sold).
  */
 function getFrame(definition is map) returns Stock

@@ -40,15 +40,15 @@ it.
 ## Gathering what goes in them
 
 ```
-uv run fs changes robotShaft --stat   # which files changed since main
-uv run fs changes robotShaft          # how (a diff of the feature and everything it imports)
-uv run fs strings robotShaft          # every user-facing string in it and what it imports, by file and line
-uv run fs ui featurescripts/released/shaft/robotShaft.fs --set ...   # see a state of its dialog
+npm run fs -- changes robotShaft --stat   # which files changed since main
+npm run fs -- changes robotShaft          # how (a diff of the feature and everything it imports)
+npm run fs -- strings robotShaft          # every user-facing string in it and what it imports, by file and line
+npm run fs -- ui featurescripts/released/shaft/robotShaft.fs --set ...   # see a state of its dialog
 ```
 
 `fs changes` diffs against `main`, where every release is hard, for the feature and every Feature Studio in the repo it
 imports, so changes to shared modules show up too. Most of what it shows is internal; the changelog only needs what users would notice. Check generated
-geometry (like profiles moved into a `*.py` generator) by comparing coordinates rather than trusting that it was
+geometry (like profiles moved into a `*.ts` definition) by comparing coordinates rather than trusting that it was
 unchanged.
 
 `fs strings` lists everything in each imported module, including predicates the feature doesn't use, so check which

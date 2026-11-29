@@ -3,7 +3,7 @@
 **Status: Robot motor, Robot bearing, Robot bearing retention and Robot bushing declare their parts, and FRCDesignApp's
 **Assemble FeatureScript parts** places them; none of it is tried in Onshape yet.** Built: the annotations and their
 checks, `core/autoAssembly.fs`, `core/simplify.fs`, `core/bearing.fs`, the library snapshots
-(`fs/fs_cli/library.py`), the bushings and bearing hats part sets, and those features. Not yet: Robot gear, Robot
+(`fs/src/cli/library.ts`), the bushings and bearing hats part sets, and those features. Not yet: Robot gear, Robot
 lighten, Robot shaft's hardware, swapping an Auto Assembly body for its part, and the app's simplification. This is the
 contract between the FeatureScripts and the app for two things built together:
 
@@ -23,7 +23,7 @@ a simplified feature builds too.
   replacing is deleting and inserting.
 - **The fasteners, bearings, bushings and bearing hats part sets** (`featurescripts/fasteners/`,
   `featurescripts/bearings/`, `featurescripts/bushings/`, `featurescripts/bearingHats/`, [parts.md](parts.md)): Part
-  Studios generated from a Python catalog, each with a mate connector at a fixed spot, and a manifest the library loads. A connector a feature
+  Studios generated from a TypeScript catalog, each with a mate connector at a fixed spot, and a manifest the library loads. A connector a feature
   makes is named in a fasten mate as `<featureId>.<id>`, which is how the app fastens to one, since Onshape's API
   lists no connector a feature makes.
 - **FRCDesign's library** has the parts to place, as Part Studios modeled by hand, configured by one enum each:
@@ -181,13 +181,13 @@ generated part set never changes a released option id (`AGENTS.md`).
   configurations and the manifest, so a feature knows a part's sizes, as Robot bearing retention knows a hat's thickness. Until
   a set is released, its parts have no document, and the features declare nothing and say so. The hats' sizes are
   estimates until confirmed against FRCDesignLib's model.
-- **The library's own studios**, for Robot motor's motors, from a snapshot of FRCDesignLib (`fs/fs_cli/library.py`). A
+- **The library's own studios**, for Robot motor's motors, from a snapshot of FRCDesignLib (`fs/src/cli/library.ts`). A
   studio whose connector a configuration loses is caught by the library's load as it is today
   (`UNSTABLE_MATE_CONNECTOR`).
 
 The library's product lists are generated, as the fasteners' tables are (see
-[fs-cli.md](fs-cli.md#generating-lookup-tables)): a Python definition reads a snapshot of the library from FRCDesign's
-public API (`/api/library-data` and `/api/configuration/insertable/{id}`, as `fastenerTables.py fetch` does), and
+[fs-cli.md](fs-cli.md#generating-lookup-tables)): a TypeScript definition reads a snapshot of the library from FRCDesign's
+public API (`/api/library-data` and `/api/configuration/insertable/{id}`, as `fastenerTables.ts fetch` does), and
 writes each product's document, element, configuration and name into a `*.gen.fs` table, with no version.
 
 ## Simplification
@@ -293,7 +293,7 @@ its pockets and teeth.
 Unreleased, so it changes freely. It declares the motor or gearbox whose face it cuts, has an Auto Assembly body, and allows
 simplification.
 
-**What it declares.** Each FRC entry of `motorTables.py` names its product: the library's motor, by its document and
+**What it declares.** Each FRC entry of `motorTables.ts` names its product: the library's motor, by its document and
 tab, at its defaults (a NEO by its Version), from the snapshot in `motor/vendor/frcdesign-motors.json`. The generated
 table carries it as it carries the face. Where the library has the motor:
 
@@ -449,7 +449,7 @@ export const robotMotor = defineFeature(...);
 ```
 
 Both keys are ours: Onshape ignores annotation keys it doesn't know, as it ignores `"Set By"`. `fs release` reads them
-as it reads `"Feature Type Name"` (`fs/fs_cli/frontend.py`), and writes them into the feature's manifest entry, beside the
+as it reads `"Feature Type Name"` (`fs/src/cli/frontend.ts`), and writes them into the feature's manifest entry, beside the
 products its tables reference:
 
 ```

@@ -4,27 +4,27 @@
 
 FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them from the library and into assemblies: `fastenerScrew`,
 `fastenerWasher`, and `fastenerNut`, each built in a Part Studio of its own whose configuration sets every
-parameter. Files: `fasteners.fs` (the features), `fastenerTables.py` (the catalog, from FRCDesign's Fasteners
+parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API, with WCP's and AndyMark's screws from
-their stores in `vendor/stores.json`, both refreshed by `uv run python featurescripts/fasteners/fastenerTables.py
+their stores in `vendor/stores.json`, both refreshed by `npx tsx featurescripts/fasteners/fastenerTables.ts
 fetch`: the enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
 
 FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMark; see docs/featurescripts/ftc-fasteners.md) are the
-same features and tables, offered by Part Studios of their own: a second part set (`[tool.fs.parts.ftcFasteners]`),
-which `ftcFastenerTables.py` configures from `fastenerTables.py`'s `FTC` catalog, writing its manifest,
+same features and tables, offered by Part Studios of their own: a second part set (`[parts.ftcFasteners]`),
+which `ftcFastenerTables.ts` configures from `fastenerTables.ts`'s `FTC` catalog, writing its manifest,
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
 offer what they did before FTC's.
 
 `fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
-Studio, Retention ring, is two more part sets. `[tool.fs.parts.retainers]` is FRC's, configured by `retainerTables.py`,
-writing `retainers.gen.json`, and released into FRCDesignLib's shafts document. `[tool.fs.parts.ftcRetainers]` is FTC's,
-configured by `ftcRetainerTables.py`, writing `ftcRetainers.gen.json`, and released into ConfigLib's shafts document.
-`fastenerTables.py`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
+Studio, Retention ring, is two more part sets. `[parts.retainers]` is FRC's, configured by `retainerTables.ts`,
+writing `retainers.gen.json`, and released into FRCDesignLib's shafts document. `[parts.ftcRetainers]` is FTC's,
+configured by `ftcRetainerTables.ts`, writing `ftcRetainers.gen.json`, and released into ConfigLib's shafts document.
+`fastenerTables.ts`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
 
-Unreleased. It's a part set (`[tool.fs.parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
-its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.py`'s `STUDIOS`, never by hand. `fs build
+Unreleased. It's a part set (`[parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
+its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
 releases them into its frontend, FRCDesignLib's Fasteners document, recording where they are in
 `fastenerTables.studios.json`, which the manifest's locations come from.
@@ -66,7 +66,7 @@ FRCDesignLib's color standards give it (general black, medium grey for zinc plat
 doesn't publish, and steel grey for stainless); zinc-plated nuts are the standards' zinc-coated steel (#E1E7EC), and black and
 stainless ones take their finish's. AndyMark's washer am-1027 is named for its outer diameter in FRCDesign's record; its configuration gives its
 bore, 0.281 in, which it's read with. Each has its vendor as its Vendor,
-its part number, and its link as its description, where the vendor has them (Generic has none). `fastenerTables.py` names every configuration's part (its
+its part number, and its link as its description, where the vendor has them (Generic has none). `fastenerTables.ts` names every configuration's part (its
 `Record`s) and writes each into the tables, which the features set as they are, and into the manifest, which
 FRCDesignApp indexes in place of asking Onshape: one record per configuration the Part Studio offers, so the two
 can't disagree.
@@ -76,7 +76,7 @@ can't disagree.
 Every part is built along the Z axis, with a mate connector at the origin pointing out of the hole, where it seats
 (`id + "mateConnector"`). A washer has a second one on its top face, pointing out of it as a connector on a circular
 edge of that face does (`id + "topMateConnector"`), so a part fastened there sits as it would on a hole's edge.
-Each studio names its connectors in the manifest (`mate_connector`, `top_mate_connector`), since a fasten mate names a
+Each studio names its connectors in the manifest (`mateConnector`, `topMateConnector`), since a fasten mate names a
 feature's connector under the feature's id.
 
 FRCDesign fastens a washer to the hole's edge, and a screw or nut to the top connector of the washer under it, or to

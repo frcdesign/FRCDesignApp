@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-/* Generated from hatTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from hatTables.ts by `fs gen` -- DO NOT EDIT */
 
 export enum BearingHatVendor
 {
@@ -27,7 +27,7 @@ export enum BearingHatCenters
     IN_1_25
 }
 
-/** What each vendor makes, by vendor, size and centers: each plate's sizes and properties. The sizes are estimates (see hatTables.py). */
+/** What each vendor makes, by vendor, size and centers: each plate's sizes and properties. The sizes are estimates (see hatTables.ts). */
 export const BEARING_HATS = {
     BearingHatVendor.WCP : {
         BearingHatSize.OD_0_875 : {

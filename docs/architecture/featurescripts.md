@@ -6,7 +6,7 @@ still the design below.
 ## Purpose
 
 A tab of the app, beside the libraries, that lists the released FeatureScripts
-in the public frontend document (`frontend` in `pyproject.toml`'s `[tool.fs]`),
+in the public frontend document (`frontend` in `fs.toml`),
 grouped by category: the folder each is in there, such as Lightening, Basic
 operations or Parts. It shows each one by its icon and name, lets a
 signed-in person favorite it, opens it onto
@@ -368,7 +368,7 @@ and edited by hand; see [The manifest](#the-manifest).
 reads one file for every feature:
 
 1. `fs check` requires a released feature's Feature Type Name to be the name
-   `feature_name_for` makes of its tab (`robotFrame.fs` → `Robot frame`), so
+   `featureNameFor` makes of its tab (`robotFrame.fs` → `Robot frame`), so
    the version names and the example's name agree with the feature's.
 2. After pushing the frontend studio, the release looks for the feature's
    example in the frontend workspace as the app does
@@ -381,7 +381,7 @@ reads one file for every feature:
 4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
    output, e.g. `robotFrameIcon.svg`), to an image tab named
    `<Feature Type Name> icon.svg`, creating it on the first release and
-   replacing its contents when the icon changed (`upload_image`). A feature
+   replacing its contents when the icon changed (`uploadImage`). A feature
    with no `"Icon"` gets none.
 5. It reads `featurescripts.json` from the frontend workspace, puts the
    feature's entry in it — replacing the one with the same `studioElementId`,

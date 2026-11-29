@@ -4,13 +4,13 @@
 
 FRCDesign's library bushings, generated for FRCDesignApp: `libraryBushing`, built in one Part Studio whose configuration
 sets every parameter, in place of FRCDesign's hand-made Flanged Bushing. Files: `bushings.fs` (the feature),
-`bushingTables.py` (the catalog, read from FRCDesign's Flanged Bushing in `vendor/frcdesign-bushings.json` and refreshed
-by `uv run python featurescripts/bushings/bushingTables.py fetch`: the enums and data in `bushingTables.gen.fs`, the Part
+`bushingTables.ts` (the catalog, read from FRCDesign's Flanged Bushing in `vendor/frcdesign-bushings.json` and refreshed
+by `npx tsx featurescripts/bushings/bushingTables.ts fetch`: the enums and data in `bushingTables.gen.fs`, the Part
 Studio's configuration, and FRCDesign's manifest `bushings.gen.json`). `vendor/` holds The Thrifty Bot's STEP files, and WCP's
 bushings as FRCDesign models them (`wcp-bushings.json`), which the
 flanges are measured from.
 
-Unreleased. It's a part set (`[tool.fs.parts.bushings]`, see docs/featurescripts/parts.md), released into the FRCDesignLib document
+Unreleased. It's a part set (`[parts.bushings]`, see docs/featurescripts/parts.md), released into the FRCDesignLib document
 the fasteners and bearings are, its Part Studio, Bushing, built from its definition's `STUDIOS`, never by hand. Robot
 bushing chooses from it and declares its bushings for Auto Assembly (`featurescripts/bushing/`).
 

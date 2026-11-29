@@ -20,8 +20,6 @@
         "blueprintjs",
         "creds",
         "ctxt",
-        "digestmod",
-        "doseq",
         "dotenv",
         "ellipsize",
         "exportstl",
@@ -29,15 +27,11 @@
         "featureid",
         "featurescripts",
         "FEATURESTUDIO",
-        "gunicorn",
-        "jsonify",
         "Kempen",
         "kmid",
-        "levelname",
         "mkcad",
         "Onshape",
         "Orama",
-        "pygls",
         "regen",
         "SWYFT",
         "UNCONFIGURABLE",
@@ -70,13 +64,5 @@
         "docs/featurescripts/fsdoc/**": true
     },
     "testing.automaticallyOpenTestResults": "openOnTestFailure",
-    "eslint.format.enable": true,
-    "python.analysis.typeCheckingMode": "basic",
-    "python.analysis.autoImportCompletions": true,
-    // The Python isn't formatted with a formatter (like Black), which would rewrite whole files
-    "[python]": {
-        "editor.formatOnSave": false
-    },
-    "python.testing.pytestEnabled": true,
-    "python.testing.unittestEnabled": false
+    "eslint.format.enable": true
 }

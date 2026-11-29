@@ -9,7 +9,7 @@ When a feature misbehaves, read its errors and notices (below) before theorizing
 
 The fastest way to a tab is its URL: `navigate` straight to it rather than clicking through the tab bar, which is long
 and scrolls. A tab's URL is the document's workspace URL plus `/e/{element id}`. The backend document (`backend` in
-`pyproject.toml`) is
+`fs.toml`) is
 `https://cad.onshape.com/documents/00dd11dabe44da2db458f898/w/6c20cd994b174cc99668701f`.
 
 - Feature Studios: the element id is the key of the file in `fs-studios.json`.
@@ -100,7 +100,7 @@ header, set to the `XSRF-TOKEN` cookie, with requests which change anything.
 - A Part Studio's exact geometry at a point in its history: GET
   `/api/partstudios/d/{did}/w/{wid}/e/{eid}/bodydetails?rollbackBarIndex=N` gives each body's faces (with their loops of
   edges), edges (with their curves: lines, and circles' centers and radii), and vertices. It's a way to check a
-  feature's result against geometry computed independently (with shapely, say).
+  feature's result against geometry computed independently (in a script, say).
 - A feature's parameters: GET `/features`, change a parameter's `expression`, and POST the feature to
   `/features/featureid/{fid}` (with the listing's `serializationVersion` and `sourceMicroversion`); the response's
   `featureState` says whether it worked (`OK`, `INFO`, `WARNING`, `ERROR`), and the monitored tab's notices say why.

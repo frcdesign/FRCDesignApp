@@ -1,0 +1,617 @@
+/**
+ * Releasing FeatureScripts from the backend document to the frontend document (`frontend` in fs.toml), or to a
+ * library.
+ *
+ * A release (after pushing what it releases, see `cli.pushForRelease`):
+ *     1. Creates a version named e.g. "Robot frame - v1.3.0" in the backend document.
+ *     2. Points the frontend document's Feature Studio of the same name at that version, using a small generated
+ *        studio that re-exports the backend studio.
+ *     3. Keeps the frontend document's side of FRCDesignApp's FeatureScripts tab (see frontend.ts): creates an empty
+ *        example Part Studio named for the feature if it has none, writes its icon, and its entry in
+ *        featurescripts.json.
+ *     4. A hard release (`--hard`) also creates the version in the frontend document, which is what people's documents
+ *        update to. A soft release stops at 3: `fs publish` versions the frontend for it later.
+ *
+ * A test release, to a library document (`fs release NAME --to DOC`), does the same there, from any branch, but isn't
+ * numbered: its versions are named for the branch and commit (see `testVersionName`), the library is always versioned
+ * at once so FRCDesignApp can load it, and nothing is marked released.
+ *
+ * A part set's FeatureScript is released with its Part Studios instead, by `fs release SET` (see parts.ts).
+ *
+ * Deprecating a released FeatureScript retires it without breaking Part Studios using it: its frontend studio is kept
+ * (with the same element id), its feature is renamed "DEPRECATED <name>" and released one last time as
+ * "DEPRECATED <Feature name>", and its frontend tab is renamed to match; then its backend tab can be deleted.
+ */
+
+import * as fs from "node:fs";
+import { branchName } from "./branches.ts";
+import { type Document, type PartSet, Role } from "./config.ts";
+import * as frontend from "./frontend.ts";
+import type { FrontendTab } from "./frontend.ts";
+import { headCommit } from "./git.ts";
+import type { Remote, RemoteStudio, Version } from "./remote.ts";
+import {
+    featureNameFor,
+    formatVersion,
+    latestRelease,
+    nextVersion,
+    parseVersionName,
+    ReleasedVersion,
+    type VersionType
+} from "./versions.ts";
+import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
+import { ElementPath, InstancePath, InstanceType, pathToUrl } from "../onshape-api/paths.ts";
+import { nodeFiles } from "../util/node-files.ts";
+import { extname, join, relativeTo } from "../util/path.ts";
+import { strip } from "../util/text.ts";
+
+export type Log = (message: string) => void;
+const print: Log = (message) => console.log(message);
+
+/** Generates a frontend studio which re-exports a released (versioned) backend studio, linking its source. */
+export function releaseStudioCode(
+    versionName: string,
+    stdVersion: string,
+    studioPath: ElementPath,
+    microversionId: string,
+    githubUrl?: string | null
+): string {
+    const githubLine = githubUrl ? `\n * Source code (GitHub): ${githubUrl}` : "";
+    const importPath = [studioPath.documentId, studioPath.instanceId, studioPath.elementId].join("/");
+    return `FeatureScript ${stdVersion};
+
+/* Automatically generated file -- DO NOT EDIT */
+
+/**
+ * ${versionName}
+ * Source code (public): ${pathToUrl(studioPath)}${githubLine}
+ * FeatureScript by Alex Kempen.
+ */
+export import(path : "${importPath}", version : "${microversionId}");
+`;
+}
+
+/**
+ * The name of a release's versions in a library, which isn't numbered: named for the branch and commit it's released
+ * from (`Robot frame test - my-branch 1a2b3c4`), which `parseVersionName` doesn't take for a release.
+ */
+export function testVersionName(workspace: Workspace, title: string): string {
+    const commit = (headCommit(workspace.config.root) ?? "").slice(0, 7);
+    const branch = branchName(workspace.config) || "no branch";
+    return `${title} test - ${branch} ${commit}`.replace(/\s+$/, "");
+}
+
+/** Refuses what a test release, to a library, doesn't take: it's unnumbered (and always versioned). */
+export function checkReleaseDocument(document: Document, bump: VersionType | undefined): void {
+    if (document.role === Role.LIBRARY && bump !== undefined) {
+        throw new UsageError(
+            `A test release, to a library (${document.name}), isn't numbered, so it takes no --major, --minor, or --patch.`
+        );
+    }
+}
+
+/** A FeatureScript's release: to the frontend document, numbered (`released`), or to a library, to try it out. */
+export class ReleasePlan {
+    constructor(
+        public studio: Studio,
+        public featureName: string,
+        public previous: ReleasedVersion | undefined,
+        public versionName: string,
+        /** Where it's released to. */
+        public document: Document,
+        /** That document's workspace. */
+        public target: InstancePath,
+        /** Its version number; undefined for a library's, which isn't numbered or marked released. */
+        public released: ReleasedVersion | undefined,
+        /** The name the app shows: its Feature Type Name, which its example is named for. */
+        public displayName = "",
+        public example: FrontendTab | undefined = undefined
+    ) {}
+
+    get label(): string {
+        return `${this.document.role} document (${this.document.name})`;
+    }
+}
+
+function versionError(error: unknown): never {
+    if (error instanceof Error && !(error instanceof UsageError)) throw new UsageError(error.message);
+    throw error;
+}
+
+export async function planRelease(
+    workspace: Workspace,
+    script: string,
+    bump: VersionType | undefined,
+    document: Document,
+    hard = false
+): Promise<ReleasePlan> {
+    checkReleaseDocument(document, bump);
+    const studio = await findStudio(workspace, script);
+    checkInSync(studio, "releasing");
+    const remoteStudio = studio.remote!;
+    const partSet = workspace.config.partSetFor(studio.path);
+    if (partSet) {
+        const sets = workspace.config.parts
+            .filter((each) => each.holds(studio.path))
+            .map((each) => each.name)
+            .join(", ");
+        throw new UsageError(
+            `${studio.path} is a part set's FeatureScript; release the part set (${sets}) instead, e.g. \`fs release ${partSet.name}\`.`
+        );
+    }
+    await checkOneFeature(workspace, studio);
+    const remote = workspace.remoteFor(document);
+    const target = await workspace.instanceOf(document);
+
+    const featureName = featureNameFor(remoteStudio.name);
+    const previous = latestRelease(featureName, await workspace.remote.versions(workspace.instance)) ?? undefined;
+    let released: ReleasedVersion | undefined;
+    let name: string;
+    if (document.role === Role.LIBRARY) {
+        name = testVersionName(workspace, featureName);
+    } else {
+        try {
+            released = new ReleasedVersion(featureName, nextVersion(previous ?? null, bump ?? null));
+        } catch (error) {
+            versionError(error);
+        }
+        name = released!.name;
+    }
+    if (hard && released !== undefined && previous === undefined) {
+        // A new feature's frontend examples need making before its frontend version
+        throw new UsageError(
+            `${studio.path} has never been released, so its first release is soft: release it without --hard, and ` +
+                "`fs publish` versions the frontend for it once its examples are ready."
+        );
+    }
+    const displayName = frontend.featureTypeName(studio.localCode ?? "") || featureName;
+    const tabs = await remote.frontendTabs(target);
+    const studioId = tabs.find((tab) => tab.name === remoteStudio.name && tab.elementType === "FEATURESTUDIO")?.elementId;
+    const example = frontend.findExample(tabs, studioId, displayName);
+    if (example === undefined && hard && released !== undefined) {
+        throw new UsageError(
+            `${displayName} has no example in the frontend document, so its release can't be hard yet: ` +
+                `release it soft (without --hard), which creates an empty Part Studio named ${displayName}, model an ` +
+                "example in it, then `fs publish` versions the frontend for it."
+        );
+    }
+    return new ReleasePlan(studio, featureName, previous, name, document, target, released, displayName, example);
+}
+
+export async function runRelease(
+    workspace: Workspace,
+    plan: ReleasePlan,
+    description: string,
+    hard: boolean,
+    log: Log = print
+): Promise<void> {
+    const remote = workspace.remoteFor(plan.document);
+    const studioName = plan.studio.remote!.name;
+    const code = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
+    const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, studioName, plan.label, log);
+    log(`Updating ${studioName} in the ${plan.label}...`);
+    await remote.push(plan.target, targetStudio.elementId, code);
+    await writeForApp(workspace, plan, targetStudio.elementId, log);
+
+    // A library is always versioned, for FRCDesignApp to load
+    if (hard || plan.released === undefined) {
+        log(`Creating version ${plan.versionName} in the ${plan.label}...`);
+        await remote.createVersion(plan.target, plan.versionName, description);
+    }
+    if (plan.released !== undefined) {
+        // Its tab has to stay put from now on (see `loadReleased`)
+        workspace.state.released.add(plan.studio.remote!.elementId);
+    }
+}
+
+/**
+ * The file on GitHub as it is on the publish branch (or the main branch, without one): the latest code people have,
+ * not necessarily as released.
+ */
+export function sourceUrl(workspace: Workspace, path: string): string | undefined {
+    const config = workspace.config;
+    if (!config.github) return undefined;
+    const file = relativeTo(join(config.codeDir, path), config.root);
+    return `${config.github}/blob/${config.publishBranch || config.mainBranch || "main"}/${file}`;
+}
+
+function filesById(entries: Map<string, { file: string }> | Record<string, { file: string }>): Record<string, string> {
+    const pairs = entries instanceof Map ? [...entries] : Object.entries(entries);
+    return Object.fromEntries(pairs.map(([elementId, entry]) => [elementId, entry.file]));
+}
+
+/** The document's side of FRCDesignApp's FeatureScripts tab: the example, the icon, and the manifest. */
+export async function writeForApp(
+    workspace: Workspace,
+    plan: ReleasePlan,
+    studioElementId: string,
+    log: Log = print
+): Promise<void> {
+    const remote = workspace.remoteFor(plan.document);
+    const target = plan.target;
+    const name = plan.displayName;
+    const code = plan.studio.localCode ?? "";
+    if (plan.example === undefined) {
+        log(`Created ${name}; model an example in it before its release is hard (\`fs publish\`).`);
+        await remote.createPartStudio(target, name);
+    }
+    let iconId: string | undefined;
+    const images = filesById(workspace.state.images);
+    const studios = filesById(workspace.state.studios);
+    const icon = frontend.iconFile(nodeFiles, code, workspace.config.codeDir, images, studios) ?? defaultIcon(workspace);
+    if (icon !== undefined) {
+        log(`Writing ${frontend.iconTabName(name)} in the ${plan.label}...`);
+        iconId = await remote.putFile(target, frontend.iconTabName(name), new Uint8Array(fs.readFileSync(icon)), "image/svg+xml");
+    }
+    const entry = frontend.manifestEntry({
+        code,
+        studioElementId,
+        fallbackName: plan.featureName,
+        version: appVersion(workspace, plan),
+        iconElementId: iconId,
+        sourceUrl: sourceUrl(workspace, plan.studio.path)
+    });
+    if (entry === undefined) {
+        log(`${plan.studio.path} exports no defineFeature, so FRCDesignApp won't list it.`);
+        return;
+    }
+    log(`Writing its entry in ${frontend.MANIFEST_NAME}...`);
+    const manifest = frontend.withEntry(
+        frontend.parseManifest(await remote.readFile(target, frontend.MANIFEST_NAME)),
+        entry
+    );
+    await remote.putFile(target, frontend.MANIFEST_NAME, frontend.dumpManifest(manifest), "application/json");
+}
+
+/**
+ * The version FRCDesignApp shows: the release's; for a library's, the last release's with the commit as its build
+ * (`1.3.0+test.1a2b3c4`), a version which sorts as the last release does.
+ */
+function appVersion(workspace: Workspace, plan: ReleasePlan): string {
+    if (plan.released !== undefined) return formatVersion(plan.released.version);
+    const commit = (headCommit(workspace.config.root) ?? "").slice(0, 7);
+    const version = plan.previous?.version.version ?? "0.0.0";
+    return `${version}+${commit ? `test.${commit}` : "test"}`;
+}
+
+/** The icon a feature with none of its own gets (`default_icon`), if it's set and an `.svg`. */
+export function defaultIcon(workspace: Workspace): string | undefined {
+    const icon = workspace.config.defaultIcon;
+    return icon && extname(icon).toLowerCase() === ".svg" && nodeFiles.stat(icon)?.isFile ? icon : undefined;
+}
+
+/**
+ * Takes a deprecated feature out of the app: its manifest entry goes, and its icon and example (unless another
+ * feature's example is it too) are renamed DEPRECATED.
+ */
+export async function unwriteForApp(workspace: Workspace, plan: DeprecatePlan, name: string, log: Log = print): Promise<void> {
+    const remote = workspace.remoteFor(plan.document);
+    const target = plan.target;
+    const studioId = plan.frontendStudio.elementId;
+    const manifest = frontend.parseManifest(await remote.readFile(target, frontend.MANIFEST_NAME));
+    const others = manifest.features.filter((feature) => feature.studioElementId !== studioId);
+    if (others.length !== manifest.features.length) {
+        log(`Removing its entry from ${frontend.MANIFEST_NAME}...`);
+        await remote.putFile(
+            target,
+            frontend.MANIFEST_NAME,
+            frontend.dumpManifest(frontend.withoutStudio(manifest, studioId)),
+            "application/json"
+        );
+    }
+    const tabs = await remote.frontendTabs(target);
+    const example = frontend.findExample(tabs, studioId, name);
+    const shared =
+        example !== undefined &&
+        others.some((other) => example.equals(frontend.findExample(tabs, other.studioElementId, other.name)));
+    if (example !== undefined && strip(example.name).toLowerCase() === strip(name).toLowerCase() && !shared) {
+        log(`Renaming ${example.name} ${deprecatedName(example.name)}...`);
+        await remote.rename(target, example.elementId, deprecatedName(example.name));
+    }
+    const icon = tabs.find((tab) => tab.elementType === "BLOB" && tab.name === frontend.iconTabName(name));
+    if (icon !== undefined) {
+        log(`Renaming ${icon.name} ${deprecatedName(icon.name)}...`);
+        await remote.rename(target, icon.elementId, deprecatedName(icon.name));
+    }
+}
+
+// Deprecating
+
+/** The start of the names of a deprecated FeatureScript's feature, tabs, and last version. */
+export const DEPRECATED = "DEPRECATED ";
+
+/** e.g. robotFrame.fs -> DEPRECATED robotFrame.fs */
+export function deprecatedName(name: string): string {
+    return name.startsWith(DEPRECATED) ? name : DEPRECATED + name;
+}
+
+const FEATURE_TYPE_NAME = /("Feature Type Name"\s*:\s*")([^"]*)(")/;
+
+/** Marks the feature defined in code deprecated in its name, or returns undefined if it doesn't have one. */
+export function deprecatedCode(code: string): string | undefined {
+    const match = FEATURE_TYPE_NAME.exec(code);
+    if (match === null) return undefined;
+    const start = match.index + match[1]!.length;
+    const end = start + match[2]!.length;
+    return code.slice(0, start) + deprecatedName(match[2]!) + code.slice(end);
+}
+
+export class DeprecatePlan {
+    constructor(
+        public studio: Studio,
+        public versionName: string,
+        public document: Document,
+        public target: InstancePath,
+        public frontendStudio: RemoteStudio,
+        public code: string,
+        public keepBackend: boolean
+    ) {}
+
+    get frontendName(): string {
+        return deprecatedName(this.frontendStudio.name);
+    }
+}
+
+export async function planDeprecate(workspace: Workspace, script: string, keepBackend: boolean): Promise<DeprecatePlan> {
+    const studio = await findStudio(workspace, script);
+    if (!studio.released) {
+        throw new UsageError(
+            `${studio.path} isn't released, so it can just be deleted (delete the file, then \`fs push\`). If it is ` +
+                `released, run \`fs mark-released ${studio.path}\` first.`
+        );
+    }
+    checkInSync(studio, "deprecating");
+    const remoteStudio = studio.remote!;
+    const importers = await workspace.importers(remoteStudio.elementId);
+    if (importers.length && !keepBackend) {
+        throw new UsageError(
+            `${studio.path} is imported by ${importers.join(", ")}, so its tab can't be deleted; remove those ` +
+                "imports, or pass --keep-backend."
+        );
+    }
+    const code = deprecatedCode(studio.localCode!);
+    if (code === undefined) throw new UsageError(`${studio.path} has no "Feature Type Name" to mark deprecated.`);
+    await checkOneFeature(workspace, studio);
+    const document = frontendDocument(workspace);
+    const target = await workspace.instanceOf(document);
+    const frontendStudio = await findFrontendStudio(workspace.remoteFor(document), target, remoteStudio.name);
+    if (frontendStudio === undefined) {
+        throw new UsageError(
+            `The frontend document has no ${remoteStudio.name}, so there's nothing to deprecate; delete the ` +
+                `file and run \`fs mark-released --remove ${studio.path}\` instead.`
+        );
+    }
+    return new DeprecatePlan(
+        studio,
+        deprecatedName(featureNameFor(remoteStudio.name)),
+        document,
+        target,
+        frontendStudio,
+        code,
+        keepBackend
+    );
+}
+
+export async function runDeprecate(
+    workspace: Workspace,
+    plan: DeprecatePlan,
+    description: string,
+    hard: boolean,
+    log: Log = print
+): Promise<void> {
+    const remote = workspace.remoteFor(plan.document);
+    const studio = plan.studio;
+    const remoteStudio = studio.remote!;
+    // Before its feature is renamed DEPRECATED, so its example is found by the name it had
+    const name = frontend.featureTypeName(studio.localCode ?? "") || featureNameFor(remoteStudio.name);
+    if (plan.code !== studio.localCode) {
+        log(`Marking the feature in ${studio.path} deprecated and pushing it...`);
+        fs.writeFileSync(studio.file, plan.code);
+        studio.localCode = plan.code;
+        await workspace.pushStudios([studio]);
+    }
+    const code = await versionBackend(workspace, studio, plan.versionName, description, log);
+    log(`Updating ${plan.frontendStudio.name} in the frontend document...`);
+    await remote.push(plan.target, plan.frontendStudio.elementId, code);
+    await unwriteForApp(workspace, plan, name, log);
+    log(`Renaming it ${plan.frontendName}...`);
+    await remote.rename(plan.target, plan.frontendStudio.elementId, plan.frontendName);
+    if (hard) {
+        log(`Creating version ${plan.versionName} in the frontend document...`);
+        await remote.createVersion(plan.target, plan.versionName, description);
+    }
+
+    // The frontend studio imports a version, so the backend tab isn't needed anymore
+    workspace.state.released.delete(remoteStudio.elementId);
+    if (plan.keepBackend) {
+        log(`Renaming ${remoteStudio.name} in the backend document ${deprecatedName(remoteStudio.name)}...`);
+        await workspace.remote.rename(workspace.instance, remoteStudio.elementId, deprecatedName(remoteStudio.name));
+    } else {
+        log(`Deleting ${remoteStudio.name} in the backend document, and ${studio.path}...`);
+        await workspace.deleteStudios([studio]);
+        fs.unlinkSync(studio.file);
+    }
+}
+
+// Helpers
+
+function checkInSync(studio: Studio, doing: string): void {
+    if (studio.status !== Status.IN_SYNC) {
+        throw new UsageError(`${studio.path} is ${studio.status}; run \`fs push\` (or \`fs status\`) before ${doing} it.`);
+    }
+}
+
+/** Refuses a studio which doesn't define exactly one feature, which is what's released. */
+async function checkOneFeature(workspace: Workspace, studio: Studio): Promise<void> {
+    const featureNames = await workspace.remote.featureNames(workspace.instance, studio.remote!.elementId);
+    if (featureNames.length !== 1) {
+        const found = featureNames.join(", ") || "none";
+        throw new UsageError(`${studio.path} must define exactly one custom feature to be released (found ${found}).`);
+    }
+}
+
+/** The frontend document FeatureScripts are released to. */
+export function frontendDocument(workspace: Workspace): Document {
+    const document = workspace.config.frontend;
+    if (!document) throw new UsageError("Set frontend in fs.toml to the frontend document FeatureScripts are released to.");
+    return document;
+}
+
+/** The studio in a frontend (or library) document re-exporting the backend studio named `name`. */
+export async function findFrontendStudio(
+    remote: Remote,
+    target: InstancePath,
+    name: string
+): Promise<RemoteStudio | undefined> {
+    return (await remote.listStudios(target)).find((studio) => studio.name === name);
+}
+
+/** `findFrontendStudio`'s studio, created at the document's top level where there's none. */
+export async function findOrCreateFrontendStudio(
+    remote: Remote,
+    target: InstancePath,
+    name: string,
+    label: string,
+    log: Log
+): Promise<RemoteStudio> {
+    const found = await findFrontendStudio(remote, target, name);
+    if (found !== undefined) return found;
+    log(`Creating ${name} in the ${label}...`);
+    return remote.create(target, name);
+}
+
+/**
+ * Creates a version of the backend document. Returns the code of a studio re-exporting studio from it, for a frontend
+ * or library document.
+ */
+export async function versionBackend(
+    workspace: Workspace,
+    studio: Studio,
+    name: string,
+    description: string,
+    log: Log
+): Promise<string> {
+    const remote = workspace.remote;
+    const backend = workspace.instance;
+    const remoteStudio = studio.remote!;
+    log(`Creating version ${name} in the backend document...`);
+    const version = await remote.createVersion(backend, name, description);
+    const versionInstance = InstancePath.fromPath(backend, version.id, InstanceType.VERSION);
+    const released = (await remote.listStudios(versionInstance)).find(
+        (versioned) => versioned.elementId === remoteStudio.elementId
+    );
+    if (released === undefined) {
+        throw new Error(`${remoteStudio.name} is unexpectedly missing from the new backend version; nothing was released.`);
+    }
+    return releaseStudioCode(
+        name,
+        await remote.latestStdVersion(),
+        ElementPath.fromInstance(versionInstance, released.elementId),
+        released.microversionId,
+        workspace.config.github
+    );
+}
+
+/** A soft release: a backend release version its frontend document doesn't have yet. */
+export class SoftRelease {
+    constructor(
+        public version: Version,
+        /** The frontend it's released to. */
+        public document: Document,
+        /** The part set it's of; undefined for a FeatureScript's. */
+        public partSet: PartSet | undefined = undefined
+    ) {}
+}
+
+/**
+ * The soft releases, oldest first: the backend's release versions missing from their frontends. Each FeatureScript's
+ * newest, a release or its deprecation, unless the frontend has it; its older releases are left out. Each part set's
+ * newest the same way, in its own frontend. With `names` (feature names or part set titles), only theirs.
+ */
+export async function softReleases(workspace: Workspace, names?: ReadonlySet<string>): Promise<SoftRelease[]> {
+    const config = workspace.config;
+    const remote = workspace.remote;
+    // By part set title; FeatureScripts' under ""
+    const frontends = new Map<string, [Document, PartSet | undefined]>();
+    for (const partSet of config.parts) {
+        if (partSet.frontend) frontends.set("t:" + partSet.title, [partSet.frontend, partSet]);
+    }
+    const titles = new Set(config.parts.map((partSet) => partSet.title));
+    if (config.frontend) frontends.set("", [config.frontend, undefined]);
+    const versioned = new Map<string, Set<string>>();
+
+    const has = async (document: Document, name: string): Promise<boolean> => {
+        if (!versioned.has(document.name)) {
+            const target = await workspace.instanceOf(document);
+            const versions = await workspace.remoteFor(document).versions(target);
+            versioned.set(document.name, new Set(versions.map((each) => each.name)));
+        }
+        return versioned.get(document.name)!.has(name);
+    };
+
+    const missing: SoftRelease[] = [];
+    const seen = new Set<string>();
+    for (const version of [...(await remote.versions(workspace.instance))].reverse()) {
+        const feature = versionedFeature(version.name);
+        if (feature === undefined || seen.has(feature) || (names !== undefined && !names.has(feature))) continue;
+        // A part set's own releases, or FeatureScripts' (whose deprecations are theirs too)
+        const found = frontends.get(titles.has(feature) ? "t:" + feature : "");
+        if (found === undefined || (titles.has(feature) && version.name.startsWith(DEPRECATED))) continue;
+        seen.add(feature);
+        const [document, partSet] = found;
+        if (!(await has(document, version.name))) missing.push(new SoftRelease(version, document, partSet));
+    }
+    return missing.reverse();
+}
+
+/**
+ * The FeatureScripts' soft releases whose example in the frontend is missing or has no features, which publishing
+ * would version empty. One whose studio isn't synced with a file here goes unchecked.
+ */
+export async function unmodeledExamples(workspace: Workspace, releases: readonly SoftRelease[]): Promise<SoftRelease[]> {
+    const studios = new Map<string, RemoteStudio>();
+    for (const studio of await workspace.remote.listStudios(workspace.instance)) studios.set(featureNameFor(studio.name), studio);
+    const files = filesById(workspace.state.studios);
+    const tabs = new Map<string, FrontendTab[]>();
+    const unmodeled: SoftRelease[] = [];
+    for (const release of releases) {
+        const released = parseVersionName(release.version.name) ?? undefined;
+        if (release.partSet !== undefined || released === undefined) continue;
+        const studio = studios.get(released.featureName);
+        const file = studio !== undefined ? files[studio.elementId] : undefined;
+        const path = file !== undefined ? join(workspace.config.codeDir, file) : undefined;
+        if (studio === undefined || path === undefined || !nodeFiles.stat(path)?.isFile) continue;
+        const document = release.document;
+        const target = await workspace.instanceOf(document);
+        const remote = workspace.remoteFor(document);
+        if (!tabs.has(document.name)) tabs.set(document.name, await remote.frontendTabs(target));
+        const documentTabs = tabs.get(document.name)!;
+        const studioId = documentTabs.find((tab) => tab.name === studio.name && tab.elementType === "FEATURESTUDIO")?.elementId;
+        const name = frontend.featureTypeName(nodeFiles.readText(path)) || released.featureName;
+        const example = frontend.findExample(documentTabs, studioId, name);
+        if (example === undefined || !(await remote.hasFeatures(target, example.elementId))) unmodeled.push(release);
+    }
+    return unmodeled;
+}
+
+/**
+ * The feature a backend version releases (`Robot frame - v1.3.0`) or deprecates (`DEPRECATED Robot frame`), or
+ * undefined for other versions.
+ */
+export function versionedFeature(name: string): string | undefined {
+    const released = parseVersionName(name);
+    if (released) return released.featureName;
+    if (name.startsWith(DEPRECATED) && name.length > DEPRECATED.length) return name.slice(DEPRECATED.length);
+    return undefined;
+}
+
+export async function findStudio(workspace: Workspace, script: string): Promise<Studio> {
+    const studios = await workspace.scan(await workspace.resolveTargets([script]));
+    if (studios.length !== 1) {
+        const names = studios.map((studio) => studio.path).join(", ");
+        throw new UsageError(`"${script}" matches several FeatureScripts: ${names}.`);
+    }
+    const studio = studios[0]!;
+    if (!studio.remote) throw new UsageError(`${studio.path} doesn't exist in Onshape yet; run \`fs push\` first.`);
+    return studio;
+}

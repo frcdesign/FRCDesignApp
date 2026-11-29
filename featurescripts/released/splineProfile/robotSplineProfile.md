@@ -8,7 +8,7 @@ profile, so it can create, add, remove, or intersect.
 | --- | --- |
 | `robotSplineProfile.fs` | The feature: its dialog, sketching the profile, the extrude and its fit, and editing logic |
 | `splineProfileCommon.fs` | `SplineType`, `skSplineProfile`, which sketches a spline's outside or inside profile (shared with Robot shaft), and `splineDiameter`, the size fits are for |
-| `splineProfiles.py` | The profiles' source; `fs gen` writes `splineProfiles.gen.fs` |
+| `splineProfiles.ts` | The profiles' source; `fs gen` writes `splineProfiles.gen.fs` |
 | `../../core/stdExtrude.fs`, `../../core/profileSide.fs`, `../../core/fit.fs` | The extrude's dialog, Profile side, and Fit |
 
 ## Changelog
@@ -36,7 +36,7 @@ Since v1.1.0 (`fs changes robotSplineProfile`).
   take `isCreating`). Now std's extrude editing logic fills in a new feature's merge scope from what the profile
   touches, as std's extrude does.
 
-The MAXSpline and SplineXL profiles are generated now (`splineProfiles.py`), with the same geometry: only a stray line
+The MAXSpline and SplineXL profiles are generated now (`splineProfiles.ts`), with the same geometry: only a stray line
 from the center to a tooth of the outside profiles, which didn't change the sketch's region, is gone.
 
 ## Strings

@@ -8,7 +8,7 @@ writeup doesn't repeat.
 | File | What it is |
 | --- | --- |
 | `robotFrame.fs` | The feature: its dialog, the chosen frame as a `Stock`, checking its holes, and its editing logic |
-| `frameTables.py` | The frame tables' source (and extrusion and MAXTube cross sections); `fs gen` writes `frameTables.gen.fs` |
+| `frameTables.ts` | The frame tables' source (and extrusion and MAXTube cross sections); `fs gen` writes `frameTables.gen.fs` |
 | `../core/linearStock.fs` | Placing stock, and the Position and Tie holes to end groups |
 | `../core/cutStock.fs` | Building it: its profile extruded and its holes cut (`buildCutStock`) |
 | `vendor/` | Vendors' drawings and STEP files the tables and cross sections come from |

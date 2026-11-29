@@ -26,10 +26,10 @@ input of the same options, and the configuration's visibility conditions show
 only what's made.
 
 The FeatureScripts own everything the catalog says:
-`featurescripts/fasteners/fastenerTables.py` generates the features'
+`featurescripts/fasteners/fastenerTables.ts` generates the features'
 FeatureScript data, the Part Studios' configurations, and the manifest released
 beside them. The fasteners are a
-part set (`[tool.fs.parts.fasteners]`): `fs parts fasteners --release` releases
+part set (`[parts.fasteners]`): `fs release fasteners` releases
 them into FRCDesign's Fasteners library document, Part Studios and all, not to
 its public frontend document. They're generated parts (see
 [generated-parts.md](./generated-parts.md)): loading FRCDesignLib's Fasteners

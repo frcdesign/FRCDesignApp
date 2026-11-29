@@ -8,6 +8,8 @@ set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(git rev-parse --show-toplevel)
+# This repo's tsx, since reorg.ts also runs in a worktree of robot-code, which has no node_modules
+TSX="$REPO/node_modules/.bin/tsx"
 # robot-code's main as the move merged it, and the move's reorganization of it
 ROBOT_MAIN=e7266908e496c32241ca793361cf4c45c6ede781
 MOVE=f418ecd055665dfa271e1324092fcffa1f53cdb9
@@ -26,7 +28,7 @@ start() {
     git clone -q --bare https://github.com/robot-education/robot-code.git "$work/robot-code"
     git -C "$work/robot-code" fetch -q origin "+refs/heads/$branch:refs/heads/$branch"
     (cd "$work/robot-code" && git filter-repo --force --quiet --refs "refs/heads/$branch" \
-        --filename-callback "$(cat "$HERE/pathmap.py")" --replace-message "$HERE/messages.txt")
+        --filename-callback "$("$TSX" "$HERE/pathmap.ts")" --replace-message "$HERE/messages.txt")
     git fetch -q "$work/robot-code" "+refs/heads/$branch:refs/heads/robot-code/$branch"
     rm -rf "$work"
     git switch -q "robot-code/$branch"
@@ -43,10 +45,10 @@ finish() {
     git merge-base --is-ancestor "$ROBOT_MAIN" HEAD || { echo "Run it on a branch that merged robot-code's main." >&2; exit 1; }
     work=$(mktemp -d)
     git worktree add -q --detach "$work/main" "$ROBOT_MAIN"
-    (cd "$work/main" && python3 "$HERE/reorg.py" >/dev/null && git add -A)
+    (cd "$work/main" && "$TSX" "$HERE/reorg.ts" >/dev/null && git add -A)
     robot_main_tree=$(git -C "$work/main" write-tree)
     git worktree remove --force "$work/main"
-    python3 "$HERE/reorg.py"
+    "$TSX" "$HERE/reorg.ts"
     git add -A
     branch_tree=$(git write-tree)
     index="$work/index"

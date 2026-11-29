@@ -1,5 +1,5 @@
 {
-  "source": "featurescripts/fasteners/ftcFastenerTables.py",
+  "source": "featurescripts/fasteners/ftcFastenerTables.ts",
   "studios": {
     "screw": {
       "name": "Screw",

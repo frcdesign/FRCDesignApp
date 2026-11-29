@@ -6,7 +6,7 @@ printed pulley) into parts, at a point, and optionally a bore through them for t
 | File | What it is |
 | --- | --- |
 | `robotPrintAdapter.fs` | The feature: its dialog, the pocket, the bore, and its manipulators and editing logic |
-| `printAdapterProfiles.py` | The adapters (outlines, thicknesses, bosses, bores) and their dialog; `fs gen` writes `printAdapterProfiles.gen.fs` |
+| `printAdapterProfiles.ts` | The adapters (outlines, thicknesses, bosses, bores) and their dialog; `fs gen` writes `printAdapterProfiles.gen.fs` |
 | `../../core/fit.fs`, `../../core/simpleExtrude.fs`, `../../core/stdHole.fs`, `../../core/mounting.fs` | Fits, the bore's extrude, the merge scope, and editing logic shared with other mounting features |
 | `vendor/` | Vendors' drawings and models the outlines come from |
 
@@ -44,7 +44,7 @@ Since v1.0.0 (`fs changes robotPrintAdapter`).
   the pocket's included.
 
 
-The three v1.0.0 outlines are generated now (`printAdapterProfiles.py`), with the same geometry.
+The three v1.0.0 outlines are generated now (`printAdapterProfiles.ts`), with the same geometry.
 
 ## Strings
 

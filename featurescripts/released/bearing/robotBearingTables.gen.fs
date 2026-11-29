@@ -3,7 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "bearings/bearingTables.gen.fs", version : ""); // bearings/bearingTables.gen.fs
 import(path : "bushings/bushingTables.gen.fs", version : ""); // bushings/bushingTables.gen.fs
 
-/* Generated from robotBearingTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from robotBearingTables.ts by `fs gen` -- DO NOT EDIT */
 
 export const robotBearingTable = {
         "name" : "vendor",

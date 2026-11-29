@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { runTests } from "@vscode/test-electron";
 
 const extensionRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const repoRoot = resolve(extensionRoot, "..");
+const repoRoot = resolve(extensionRoot, "../..");
 
 try {
   await runTests({

@@ -7,7 +7,7 @@ Assembly (see `docs/featurescripts/auto-assembly.md`), with an Auto Assembly bod
 | --- | --- |
 | `robotBushing.fs` | The feature: its dialog |
 | `../core/bearing.fs` | The locations, start and direction, the bores, the declarations, and the Auto Assembly bodies, shared with Robot bearing |
-| `../released/bearing/robotBearingTables.py` | The bushings part set's bushings (`bushingTable`), from `../bushings/bushingTables.py` |
+| `../released/bearing/robotBearingTables.ts` | The bushings part set's bushings (`bushingTable`), from `../bushings/bushingTables.ts` |
 | `../bushings/bushings.fs`, `bushingTables.gen.fs` | FRCDesign's bushings part set: the bushings' sizes, flanges, steps and bores (`BUSHINGS`, `BUSHING_BORES`) |
 
 ## Changelog
