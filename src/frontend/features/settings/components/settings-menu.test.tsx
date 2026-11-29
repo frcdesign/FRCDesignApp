@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { renderHook, screen } from "@testing-library/react";
+import { ElementType } from "@backend/lib/onshape/element-type";
+import {
+    useOnshapeLaunch,
+    useTargetElement
+} from "../../../lib/onshape-params";
+import { setEmulatedElementType } from "../../../lib/onshape-emulation";
 import userEvent from "@testing-library/user-event";
 import { use } from "react";
 import {
@@ -189,6 +195,37 @@ describe("the admin settings", () => {
         expect(
             screen.getAllByRole("option").map((option) => option.textContent)
         ).toEqual(["ConfigLib"]);
+    });
+
+    it("emulate an Onshape assembly standalone", async () => {
+        const user = userEvent.setup();
+        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
+        const { result } = renderHook(() => useTargetElement());
+        expect(result.current).toBeUndefined();
+
+        await user.click(screen.getByLabelText("Emulate Onshape"));
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Emulate Onshape")).toBe("Assembly");
+        expect(result.current?.elementType).toBe(ElementType.ASSEMBLY);
+        // The panel's own "Open outside Onshape" row follows the emulation.
+        expect(screen.getByText("Open outside Onshape")).toBeTruthy();
+    });
+
+    it("leave a real Onshape launch alone", () => {
+        useOnshapeLaunch.setState({
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "w",
+            elementId: "e",
+            elementType: ElementType.PART_STUDIO
+        });
+        setEmulatedElementType(ElementType.ASSEMBLY);
+        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
+        const { result } = renderHook(() => useTargetElement());
+
+        expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
+        expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
     });
 
     it("keep the access level within reach when viewed as a user", () => {

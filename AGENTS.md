@@ -362,6 +362,12 @@ what `useIsConnectedToOnshape` tests, so standalone hides them. Append what
 Onshape would send to exercise that UI:
 `?elementType=PARTSTUDIO&documentId=…&instanceType=w&instanceId=…&elementId=…`
 
+Or pick a Part Studio or Assembly under **Emulate Onshape** in the admin
+settings (`lib/onshape-emulation.ts`). It stands in for a launch in that
+browser tab, with placeholder ids, so the guarded pages and controls show:
+the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
+is mocked, so whatever they ask Onshape for fails. A real launch always wins.
+
 Local D1 starts empty, so a library renders "No groups found". Import a cert
 dump rather than reloading from Onshape, which spends the account's API
 allocation:
