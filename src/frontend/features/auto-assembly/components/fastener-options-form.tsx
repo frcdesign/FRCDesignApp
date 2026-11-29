@@ -38,6 +38,9 @@ import {
 } from "../../../components/parameter-group";
 import { m } from "../../../paraglide/messages";
 
+/** The face-to-stop-at list, as the panel names it when a face is picked with no list taking it. */
+export const STOP_FACE_LIST_ID = "auto-assembly-stop-face";
+
 interface FormInputRowProps {
     id: FormInput;
     settled: SettledChoices;
@@ -274,7 +277,7 @@ function StopGroup(props: StopGroupProps): ReactNode {
             {isFace && (
                 <FullWidthRow>
                     <QueryList
-                        id="auto-assembly-stop-face"
+                        id={STOP_FACE_LIST_ID}
                         label={m.autoAssemblyStopFaceList()}
                         entities={stopFace}
                         onChange={setStopFace}

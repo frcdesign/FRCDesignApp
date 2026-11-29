@@ -1288,10 +1288,12 @@ Manual sizing sends **All holes**, whatever the hidden stop condition says.
 
 With no list focused, a pick in Onshape goes nowhere. So the panel listens
 for one (`onUnfocusedPick` in `lib/selection.ts`, told what was added, the
-app's own highlight left out). The first list showing that would take it, in
-the form's order (`pickLists`), is named in a toast: "To make selections,
-activate Circular edges." One toast stands at a time. A pick no list showing
-takes, such as a face under Circular edges, says nothing.
+app's own highlight left out). It names the first list that would take it, in
+the form's order (`pickLists`), in a toast: "To make selections, activate the
+circular edges selection parameter." Only a list on screen counts
+(`isListShown`): one Select by shows, in a group not folded. A pick no such
+list takes, such as a face under Circular edges, says nothing. One toast
+stands at a time.
 
 `insertBody` in `routes.ts` refuses a body whose picks don't match its mode
 (`isConsistentPick`: faces with edges to exclude, circular edges alone, or

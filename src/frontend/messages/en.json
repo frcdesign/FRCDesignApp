@@ -746,7 +746,7 @@
     "autoAssemblyStopMaxLength": "Max length",
     "autoAssemblyStopFace": "Face",
     "autoAssemblyStopFaceList": "Face to stop at",
-    "autoAssemblyActivateList": "To make selections, activate {list}.",
+    "autoAssemblyActivateList": "To make selections, activate the {list} selection parameter.",
     "autoAssemblyMaxLength": "Max length",
     "autoAssemblyMaxThreadDepth": "Max thread depth",
     "autoAssemblyTaskIndex": "Index holes",

@@ -389,20 +389,29 @@ describe("AutoAssemblyPanel", () => {
         );
     });
 
-    it("says which list to activate when something is picked with none taking picks", () => {
+    it("says which list on screen to activate when something is picked with none taking picks", async () => {
         const toast = vi.spyOn(Notifications, "showInfoToast");
         renderPanel();
         act(() => useOnshapeSelection.getState().finishSelecting());
+        const edge = { ...face("E"), entityType: "EDGE" };
 
         // Circular edges takes edges, and no list here takes a face
         select(face("F"));
         expect(toast).not.toHaveBeenCalled();
-        select(face("F"), { ...face("E"), entityType: "EDGE" });
+        select(face("F"), edge);
         expect(toast).toHaveBeenCalledWith(
-            "To make selections, activate Circular edges.",
+            "To make selections, activate the circular edges selection parameter.",
             { id: expect.any(String) }
         );
         expect(useAutoAssemblyStore.getState().targets).toEqual([]);
+
+        // Folded away, the list isn't on screen to activate
+        toast.mockClear();
+        await userEvent.click(screen.getByText("Selections"));
+        select();
+        select(edge);
+        expect(useOnshapeSelection.getState().focused).toBeUndefined();
+        expect(toast).not.toHaveBeenCalled();
     });
 
     it("sizes the screw by the first hole picked, until Size is chosen by hand", async () => {

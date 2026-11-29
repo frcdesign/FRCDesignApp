@@ -34,6 +34,7 @@ import {
     isBody,
     isEdge,
     isFace,
+    isListShown,
     onUnfocusedPick,
     type OnshapeSelection,
     selectionKey,
@@ -55,7 +56,11 @@ import {
     usePrepareHoles
 } from "../queries";
 import { specifiedKey, useAutoAssemblyStore } from "../store";
-import { FastenerOptionsForm, FormInputRow } from "./fastener-options-form";
+import {
+    FastenerOptionsForm,
+    FormInputRow,
+    STOP_FACE_LIST_ID
+} from "./fastener-options-form";
 import { LastRunCallout } from "./last-run-callout";
 import { m } from "../../../paraglide/messages";
 import {
@@ -101,31 +106,51 @@ const SCREW_FOLLOWED_TOAST_ID = "auto-assembly-screw-followed";
 const ACTIVATE_LIST_TOAST_ID = "auto-assembly-activate-list";
 
 interface PickListEntry {
+    /** As its `QueryList` is keyed. */
+    id: string;
     label: () => string;
     accepts: (selection: OnshapeSelection) => boolean;
 }
 
-/** The lists showing for a way of selecting, in the form's order: the first to accept a pick is the one to name. */
-function pickLists(mode: SelectionMode, isStopFace: boolean): PickListEntry[] {
-    const stopFace: PickListEntry[] = isStopFace
-        ? [{ label: m.autoAssemblyStopFaceList, accepts: isFace }]
-        : [];
+/** The lists a way of selecting has, in the form's order: the first on screen to accept a pick is the one to name. */
+function pickLists(mode: SelectionMode): PickListEntry[] {
+    const stopFace: PickListEntry = {
+        id: STOP_FACE_LIST_ID,
+        label: m.autoAssemblyStopFaceList,
+        accepts: isFace
+    };
     switch (mode) {
         case SelectionMode.FACES:
             return [
-                { label: m.autoAssemblyFaces, accepts: isFace },
-                { label: m.autoAssemblyEdgesToExclude, accepts: isEdge },
-                ...stopFace
+                {
+                    id: "auto-assembly-faces",
+                    label: m.autoAssemblyFaces,
+                    accepts: isFace
+                },
+                {
+                    id: "auto-assembly-excluded",
+                    label: m.autoAssemblyEdgesToExclude,
+                    accepts: isEdge
+                },
+                stopFace
             ];
         case SelectionMode.LOCATIONS:
             return [
-                { label: m.autoAssemblyCircularEdges, accepts: isEdge },
-                ...stopFace
+                {
+                    id: "auto-assembly-locations",
+                    label: m.autoAssemblyCircularEdges,
+                    accepts: isEdge
+                },
+                stopFace
             ];
         case SelectionMode.SCREWS:
             return [
-                { label: m.autoAssemblyScrewsToUpdate, accepts: isBody },
-                ...stopFace
+                {
+                    id: "auto-assembly-replaced",
+                    label: m.autoAssemblyScrewsToUpdate,
+                    accepts: isBody
+                },
+                stopFace
             ];
     }
 }
@@ -289,23 +314,23 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
         fastened.length > 0 &&
         fastened.every((entity) => problem(entity)?.status === Status.ERROR);
 
-    // A pick in Onshape with no list taking it goes nowhere, so say which list would take it
-    const lists = useMemo(
-        () => pickLists(mode, isStopFace),
-        [mode, isStopFace]
-    );
+    // A pick in Onshape with no list taking it goes nowhere, so say which list on screen would take it
     useEffect(
         () =>
             onUnfocusedPick((added) => {
-                const list = lists.find(({ accepts }) => added.some(accepts));
+                const list = pickLists(mode).find(
+                    ({ id, accepts }) => isListShown(id) && added.some(accepts)
+                );
                 if (list) {
                     showInfoToast(
-                        m.autoAssemblyActivateList({ list: list.label() }),
+                        m.autoAssemblyActivateList({
+                            list: list.label().toLocaleLowerCase()
+                        }),
                         { id: ACTIVATE_LIST_TOAST_ID }
                     );
                 }
             }),
-        [lists]
+        [mode]
     );
 
     const insert = () => {

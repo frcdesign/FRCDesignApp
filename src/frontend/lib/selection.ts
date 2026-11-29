@@ -204,6 +204,16 @@ export function onUnfocusedPick(
     };
 }
 
+/** Whether a query list is on screen: mounted, and not inside a folded group, which hides it by display alone. */
+export function isListShown(listId: string): boolean {
+    let node = document.querySelector(`[data-query-list="${listId}"]`);
+    if (!node) return false;
+    for (; node; node = node.parentElement) {
+        if (getComputedStyle(node).display === "none") return false;
+    }
+    return true;
+}
+
 /** Each mounted query list's picks, which the window shows again once a row of any list stops lighting up. */
 const picksByList = new Map<string, OnshapeSelection[]>();
 
