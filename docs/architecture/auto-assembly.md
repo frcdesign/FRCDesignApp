@@ -1286,14 +1286,13 @@ screws and Insert otherwise. Clicking it stops selecting. It's disabled:
 
 Manual sizing sends **All holes**, whatever the hidden stop condition says.
 
-With no list focused, a pick in Onshape goes nowhere. So the panel listens
-for one (`onUnfocusedPick` in `lib/selection.ts`, told what was added, the
-app's own highlight left out). It names the first list that would take it, in
-the form's order (`pickLists`), in a toast: "To make selections, activate the
-circular edges selection parameter." Only a list on screen counts
-(`isListShown`): one Select by shows, in a group not folded. A pick no such
-list takes, such as a face under Circular edges, says nothing. One toast
-stands at a time.
+With no list focused, a pick in Onshape goes nowhere, which reads as
+selection not working. So the panel listens for one (`onUnfocusedPick` in
+`lib/selection.ts`, told what was added, the app's own highlight left out).
+A pick the first list of the way of selecting takes (`firstList`: Circular
+edges, Faces or Screws to update) brings a toast naming it: "To make
+selections, activate the circular edges selection parameter." Its group need
+not be open. Any other pick says nothing. One toast stands at a time.
 
 `insertBody` in `routes.ts` refuses a body whose picks don't match its mode
 (`isConsistentPick`: faces with edges to exclude, circular edges alone, or

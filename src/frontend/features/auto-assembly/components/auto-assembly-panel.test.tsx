@@ -389,13 +389,13 @@ describe("AutoAssemblyPanel", () => {
         );
     });
 
-    it("says which list on screen to activate when something is picked with none taking picks", async () => {
+    it("says to activate the first list when something it takes is picked with no list taking picks", async () => {
         const toast = vi.spyOn(Notifications, "showInfoToast");
         renderPanel();
         act(() => useOnshapeSelection.getState().finishSelecting());
         const edge = { ...face("E"), entityType: "EDGE" };
 
-        // Circular edges takes edges, and no list here takes a face
+        // Circular edges takes edges, not faces
         select(face("F"));
         expect(toast).not.toHaveBeenCalled();
         select(face("F"), edge);
@@ -405,13 +405,26 @@ describe("AutoAssemblyPanel", () => {
         );
         expect(useAutoAssemblyStore.getState().targets).toEqual([]);
 
-        // Folded away, the list isn't on screen to activate
+        // Folded away, it's still the list to activate
         toast.mockClear();
         await userEvent.click(screen.getByText("Selections"));
         select();
         select(edge);
-        expect(useOnshapeSelection.getState().focused).toBeUndefined();
+        expect(toast).toHaveBeenCalledTimes(1);
+
+        // Under Faces, only a face: an edge to exclude is never the first pick
+        await userEvent.click(screen.getByText("Selections"));
+        await choose("Select by", "Faces");
+        act(() => useOnshapeSelection.getState().finishSelecting());
+        toast.mockClear();
+        select();
+        select(edge);
         expect(toast).not.toHaveBeenCalled();
+        select(edge, face("F"));
+        expect(toast).toHaveBeenCalledWith(
+            "To make selections, activate the faces selection parameter.",
+            { id: expect.any(String) }
+        );
     });
 
     it("sizes the screw by the first hole picked, until Size is chosen by hand", async () => {

@@ -34,7 +34,6 @@ import {
     isBody,
     isEdge,
     isFace,
-    isListShown,
     onUnfocusedPick,
     type OnshapeSelection,
     selectionKey,
@@ -56,11 +55,7 @@ import {
     usePrepareHoles
 } from "../queries";
 import { specifiedKey, useAutoAssemblyStore } from "../store";
-import {
-    FastenerOptionsForm,
-    FormInputRow,
-    STOP_FACE_LIST_ID
-} from "./fastener-options-form";
+import { FastenerOptionsForm, FormInputRow } from "./fastener-options-form";
 import { LastRunCallout } from "./last-run-callout";
 import { m } from "../../../paraglide/messages";
 import {
@@ -105,53 +100,20 @@ const SCREW_FOLLOWED_TOAST_ID = "auto-assembly-screw-followed";
 /** One toast however many picks land outside a list. */
 const ACTIVATE_LIST_TOAST_ID = "auto-assembly-activate-list";
 
-interface PickListEntry {
-    /** As its `QueryList` is keyed. */
-    id: string;
+interface FirstList {
     label: () => string;
     accepts: (selection: OnshapeSelection) => boolean;
 }
 
-/** The lists a way of selecting has, in the form's order: the first on screen to accept a pick is the one to name. */
-function pickLists(mode: SelectionMode): PickListEntry[] {
-    const stopFace: PickListEntry = {
-        id: STOP_FACE_LIST_ID,
-        label: m.autoAssemblyStopFaceList,
-        accepts: isFace
-    };
+/** The list each way of selecting starts with, the one people pick into. */
+function firstList(mode: SelectionMode): FirstList {
     switch (mode) {
         case SelectionMode.FACES:
-            return [
-                {
-                    id: "auto-assembly-faces",
-                    label: m.autoAssemblyFaces,
-                    accepts: isFace
-                },
-                {
-                    id: "auto-assembly-excluded",
-                    label: m.autoAssemblyEdgesToExclude,
-                    accepts: isEdge
-                },
-                stopFace
-            ];
+            return { label: m.autoAssemblyFaces, accepts: isFace };
         case SelectionMode.LOCATIONS:
-            return [
-                {
-                    id: "auto-assembly-locations",
-                    label: m.autoAssemblyCircularEdges,
-                    accepts: isEdge
-                },
-                stopFace
-            ];
+            return { label: m.autoAssemblyCircularEdges, accepts: isEdge };
         case SelectionMode.SCREWS:
-            return [
-                {
-                    id: "auto-assembly-replaced",
-                    label: m.autoAssemblyScrewsToUpdate,
-                    accepts: isBody
-                },
-                stopFace
-            ];
+            return { label: m.autoAssemblyScrewsToUpdate, accepts: isBody };
     }
 }
 
@@ -314,14 +276,12 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
         fastened.length > 0 &&
         fastened.every((entity) => problem(entity)?.status === Status.ERROR);
 
-    // A pick in Onshape with no list taking it goes nowhere, so say which list on screen would take it
+    // A pick in Onshape with no list taking it goes nowhere, which reads as selection not working
     useEffect(
         () =>
             onUnfocusedPick((added) => {
-                const list = pickLists(mode).find(
-                    ({ id, accepts }) => isListShown(id) && added.some(accepts)
-                );
-                if (list) {
+                const list = firstList(mode);
+                if (added.some(list.accepts)) {
                     showInfoToast(
                         m.autoAssemblyActivateList({
                             list: list.label().toLocaleLowerCase()

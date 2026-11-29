@@ -261,7 +261,7 @@ export function QueryList(props: QueryListProps): ReactNode {
     const isMissing = required && isEmpty;
 
     return (
-        <Stack gap={4} data-query-list={id}>
+        <Stack gap={4}>
             <Paper
                 withBorder
                 p={6}
