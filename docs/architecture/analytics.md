@@ -996,8 +996,8 @@ function roleCounts(stacks: AssemblyStackUsage[]): Record<RunPartRole, number>;
 function vendorMatches(
     stacks: AssemblyStackUsage[]
 ): Record<VendorMatch, number>;
-// For each screw vendor, most screws first, the vendors of what went with them.
-function screwVendorRows(stacks: AssemblyStackUsage[]): ScrewVendorRow[];
+// Screws by vendor, most first.
+function screwVendors(stacks: AssemblyStackUsage[]): VendorCount[];
 ```
 
 `src/backend/features/auto-assembly/run-summary.ts`, a leaf module the
@@ -1422,12 +1422,11 @@ panel. Its routes read only rollups and return only aggregates:
       tapped, blind, or not inserted), the stack-ups inserted, a screw each,
       and parts by kind.
     - **Vendors**: screws by vendor, and how each stack's vendors match its
-      screw's: all the same, mixed, or a screw alone. A table gives, for each
-      screw vendor, each part's vendors with their shares. One other than
-      the screw's shows in orange. Links lead to each fastener studio's part
-      dashboard, whose configuration breakdown has every vendor, size and
-      type. The route names vendors from the catalog FRCDesignLib last
-      loaded; an id it no longer has shows as itself.
+      screw's: all the same, mixed, or a screw alone. Links lead to each
+      fastener studio's part dashboard, whose configuration breakdown has
+      every vendor, size and type. The card is left out until FRCDesignLib
+      has loaded the fasteners. The route names vendors from the catalog it
+      last loaded; an id the catalog no longer has shows as itself.
     - **Validation errors**: runs with nothing to fasten, picks checked with
       an error and the people they belong to, then problems while picking by
       kind and the holes runs left out. Each pick counts once a day per

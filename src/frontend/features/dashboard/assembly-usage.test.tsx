@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import type { AutoAssemblyUsageOut } from "@backend/features/analytics/contract";
 import {
     ProblemKind,
@@ -89,22 +89,19 @@ describe("AssemblyUsage", () => {
         expect(screen.getByText("0.5 in (default)")).toBeTruthy();
     });
 
-    it("shows whose parts went on each screw vendor's screws", () => {
-        renderWithProviders(<AssemblyUsage usage={USAGE} />);
-
-        const table = screen.getByRole("table");
-        const generic = within(table).getByText("Generic").closest("tr");
-        expect(generic).toBeTruthy();
-        const row = within(generic as HTMLElement);
-        expect(row.getByText("McMaster-Carr 100.0%")).toBeTruthy();
-        expect(row.getAllByText("None")).toHaveLength(2);
-    });
-
-    it("links to each fastener studio's own dashboard", () => {
-        renderWithProviders(<AssemblyUsage usage={USAGE} />);
+    it("links to each fastener studio's own dashboard, and leaves the card out before they load", () => {
+        const { unmount } = renderWithProviders(
+            <AssemblyUsage usage={USAGE} />
+        );
 
         expect(
             screen.getByRole("link", { name: "Screws" }).getAttribute("href")
         ).toBe("/dashboard/library/frc-design-lib/part?element=screwStudio");
+        unmount();
+
+        renderWithProviders(
+            <AssemblyUsage usage={{ ...USAGE, studios: [] }} />
+        );
+        expect(screen.queryByText("Part configurations")).toBeNull();
     });
 });

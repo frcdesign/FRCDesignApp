@@ -29,14 +29,6 @@ export interface VendorCount {
     count: number;
 }
 
-/** What went with one screw vendor's screws. */
-export interface ScrewVendorRow {
-    vendor: string;
-    screws: number;
-    /** Each part's vendors, most first; the screws without the part aren't counted. */
-    parts: Record<PartRole, VendorCount[]>;
-}
-
 function rolesOf(stack: AssemblyStackUsage): RunPartRole[] {
     return Object.keys(stack.vendors) as RunPartRole[];
 }
@@ -90,31 +82,6 @@ export function screwVendors(stacks: AssemblyStackUsage[]): VendorCount[] {
     return tally(
         stacks.map((stack) => [stack.vendors[RunPartRole.SCREW], stack.count])
     );
-}
-
-/** For each screw vendor, most screws first, the vendors of what went with them. */
-export function screwVendorRows(
-    stacks: AssemblyStackUsage[]
-): ScrewVendorRow[] {
-    return screwVendors(stacks).map(({ vendor, count }) => {
-        const own = stacks.filter(
-            (stack) => stack.vendors[RunPartRole.SCREW] === vendor
-        );
-        const parts = Object.fromEntries(
-            PART_ROLES.map((role) => [
-                role,
-                tally(
-                    own.flatMap((stack) => {
-                        const partVendor = stack.vendors[role];
-                        return partVendor === undefined
-                            ? []
-                            : [[partVendor, stack.count] as const];
-                    })
-                )
-            ])
-        ) as Record<PartRole, VendorCount[]>;
-        return { vendor, screws: count, parts };
-    });
 }
 
 /** Summed by vendor, most first, ties by id so the order holds. */

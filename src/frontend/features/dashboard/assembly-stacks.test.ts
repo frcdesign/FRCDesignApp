@@ -4,7 +4,6 @@ import { RunPartRole } from "@backend/features/auto-assembly/contract";
 import { FastenerStack } from "@backend/features/auto-assembly/run-summary";
 import {
     roleCounts,
-    screwVendorRows,
     screwVendors,
     stackCounts,
     VendorMatch,
@@ -58,21 +57,10 @@ describe("assembly stacks", () => {
         });
     });
 
-    it("lists screw vendors most first, with whose parts went on their screws", () => {
+    it("lists screw vendors most first", () => {
         expect(screwVendors(STACKS)).toEqual([
             { vendor: "GENERIC", count: 6 },
             { vendor: "MCMASTER", count: 4 }
         ]);
-        const [generic, mcmaster] = screwVendorRows(STACKS);
-        expect(generic).toEqual({
-            vendor: "GENERIC",
-            screws: 6,
-            parts: {
-                [SCREW_WASHER]: [{ vendor: "GENERIC", count: 3 }],
-                [NUT]: [{ vendor: "MCMASTER", count: 1 }],
-                [NUT_WASHER]: [{ vendor: "GENERIC", count: 1 }]
-            }
-        });
-        expect(mcmaster.parts[SCREW_WASHER]).toEqual([]);
     });
 });

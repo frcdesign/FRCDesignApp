@@ -7,6 +7,7 @@ import {
     AssemblyTaskAction,
     AssemblyTaskState,
     PickList,
+    ProblemKind,
     ProblemSeverity,
     RunPartRole,
     SelectedEntityType,
@@ -27,6 +28,7 @@ import {
 import { FASTENER_SET } from "../../../../__test_utils__/fastener-set";
 import { type QueryClient } from "@tanstack/react-query";
 import {
+    selectionKey,
     toSelectedEntities,
     useOnshapeSelection,
     type OnshapeSelection
@@ -344,6 +346,63 @@ describe("AutoAssemblyPanel", () => {
 
         await choose("Length", "1/2 in");
         expect(screen.queryByLabelText("Fully threaded")).toBeNull();
+    });
+
+    it("won't insert while every hole picked has an error", async () => {
+        const queryClient = createTestQueryClient();
+        renderPanel(queryClient);
+        await userEvent.click(
+            screen.getByText("Circular edges", { selector: "p" })
+        );
+        const edge = { ...face("E"), entityType: "EDGE" };
+        select(edge);
+        expect(insertButton().disabled).toBe(false);
+        const settled = settleChoices(
+            FASTENER_SET,
+            useAutoAssemblyStore.getState()
+        );
+        queryClient.setQueryData(
+            pickCheckQueryKey({
+                assembly: ASSEMBLY,
+                selectionMode: SelectionMode.LOCATIONS,
+                targets: toSelectedEntities([edge]),
+                excluded: [],
+                replaced: [],
+                options: fastenerOptions(settled),
+                followed: followedInputs()
+            }),
+            {
+                problems: [
+                    {
+                        key: selectionKey(edge),
+                        message: "Nothing fits.",
+                        severity: ProblemSeverity.ERROR,
+                        kind: ProblemKind.NO_FIT
+                    }
+                ]
+            }
+        );
+
+        await waitFor(
+            () => expect(insertButton().disabled).toBe(true),
+            SETTLED
+        );
+    });
+
+    it("says which list to activate when something is picked with none taking picks", () => {
+        const toast = vi.spyOn(Notifications, "showInfoToast");
+        renderPanel();
+        act(() => useOnshapeSelection.getState().finishSelecting());
+
+        // Circular edges takes edges, and no list here takes a face
+        select(face("F"));
+        expect(toast).not.toHaveBeenCalled();
+        select(face("F"), { ...face("E"), entityType: "EDGE" });
+        expect(toast).toHaveBeenCalledWith(
+            "To make selections, activate Circular edges.",
+            { id: expect.any(String) }
+        );
+        expect(useAutoAssemblyStore.getState().targets).toEqual([]);
     });
 
     it("sizes the screw by the first hole picked, until Size is chosen by hand", async () => {

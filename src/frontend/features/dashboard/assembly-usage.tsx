@@ -1,16 +1,7 @@
-import {
-    Anchor,
-    Card,
-    Group,
-    SimpleGrid,
-    Stack,
-    Table,
-    Text
-} from "@mantine/core";
+import { Anchor, Card, Group, SimpleGrid, Stack, Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import type {
     AssemblySettingUsage,
-    AssemblyStackUsage,
     AutoAssemblyUsageOut
 } from "@backend/features/analytics/contract";
 import {
@@ -29,17 +20,15 @@ import {
 } from "@backend/features/auto-assembly/run-summary";
 import { FastenerKind } from "@backend/features/auto-assembly/studios";
 import { Section } from "../../components/section";
-import { FontWeight } from "../../lib/style-constants";
+import { FontWeight, IconSize } from "../../lib/style-constants";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { StatTile } from "./stat-tiles";
 import { ShareCard } from "./use-mix";
-import { formatFraction } from "./format";
-import { DashboardEmpty } from "./dashboard-state";
 import { partDashboardUrl } from "./dashboard-nav";
 import {
     PART_ROLES,
     type PartRole,
     roleCounts,
-    screwVendorRows,
     screwVendors,
     stackCounts,
     VendorMatch,
@@ -203,102 +192,7 @@ function VendorsSection({ usage }: AssemblyUsageProps): ReactNode {
                 />
                 <ConfigurationsCard studios={usage.studios} />
             </SimpleGrid>
-            <StackVendorsCard stacks={usage.stacks} name={name} />
         </Section>
-    );
-}
-
-interface StackVendorsCardProps {
-    stacks: AssemblyStackUsage[];
-    name: (vendor: string) => string;
-}
-
-/** For each screw vendor, whose washers and nuts went on its screws. */
-function StackVendorsCard({ stacks, name }: StackVendorsCardProps): ReactNode {
-    const rows = screwVendorRows(stacks);
-    return (
-        <Card>
-            <Stack gap="sm">
-                <Text fw={FontWeight.SEMI_BOLD}>
-                    {m.dashboardAssemblyStackVendorsTitle()}
-                </Text>
-                {rows.length === 0 ? (
-                    <DashboardEmpty title={m.dashboardAssemblyStacksEmpty()} />
-                ) : (
-                    <Table.ScrollContainer minWidth={640}>
-                        <Table>
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th>
-                                        {m.dashboardAssemblyColumnScrewVendor()}
-                                    </Table.Th>
-                                    <Table.Th ta="right">
-                                        {m.dashboardAssemblyColumnScrews()}
-                                    </Table.Th>
-                                    {PART_ROLES.map((role) => (
-                                        <Table.Th key={role}>
-                                            {roleLabel(role)}
-                                        </Table.Th>
-                                    ))}
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {rows.map((row) => (
-                                    <Table.Tr key={row.vendor}>
-                                        <Table.Td>{name(row.vendor)}</Table.Td>
-                                        <Table.Td ta="right">
-                                            {row.screws}
-                                        </Table.Td>
-                                        {PART_ROLES.map((role) => (
-                                            <Table.Td key={role}>
-                                                <PartVendors
-                                                    vendors={row.parts[role]}
-                                                    screwVendor={row.vendor}
-                                                    name={name}
-                                                />
-                                            </Table.Td>
-                                        ))}
-                                    </Table.Tr>
-                                ))}
-                            </Table.Tbody>
-                        </Table>
-                    </Table.ScrollContainer>
-                )}
-            </Stack>
-        </Card>
-    );
-}
-
-interface PartVendorsProps {
-    vendors: { vendor: string; count: number }[];
-    screwVendor: string;
-    name: (vendor: string) => string;
-}
-
-/** Each vendor's share of one part on a screw vendor's screws, a vendor other than the screw's in orange. */
-function PartVendors({
-    vendors,
-    screwVendor,
-    name
-}: PartVendorsProps): ReactNode {
-    if (vendors.length === 0) {
-        return <Text c="dimmed">{m.dashboardAssemblyNoPart()}</Text>;
-    }
-    const total = vendors.reduce((sum, each) => sum + each.count, 0);
-    return (
-        <Stack gap={0}>
-            {vendors.map((each) => (
-                <Text
-                    key={each.vendor}
-                    c={each.vendor === screwVendor ? undefined : "orange"}
-                >
-                    {m.dashboardAssemblyVendorShare({
-                        vendor: name(each.vendor),
-                        share: formatFraction(each.count, total)
-                    })}
-                </Text>
-            ))}
-        </Stack>
     );
 }
 
@@ -306,30 +200,34 @@ interface ConfigurationsCardProps {
     studios: AutoAssemblyUsageOut["studios"];
 }
 
-/** Each fastener studio's own dashboard, with its vendors, sizes and types. */
+/** Each fastener studio's own dashboard, with its vendors, sizes and types; nothing before the fasteners load. */
 function ConfigurationsCard({ studios }: ConfigurationsCardProps): ReactNode {
+    if (studios.length === 0) {
+        return null;
+    }
     return (
         <Card>
             <Stack gap="xs">
                 <Text fw={FontWeight.SEMI_BOLD}>
                     {m.dashboardAssemblyConfigurationsTitle()}
                 </Text>
-                {studios.length === 0 && (
-                    <Text c="dimmed">{m.dashboardAssemblyStudiosEmpty()}</Text>
-                )}
-                <Group gap="md">
-                    {studios.map((studio) => (
-                        <Anchor
-                            key={studio.kind}
-                            href={partDashboardUrl(
-                                studio.libraryId,
-                                studio.elementId
-                            )}
-                        >
+                <Text size="sm" c="dimmed">
+                    {m.dashboardAssemblyConfigurationsDescription()}
+                </Text>
+                {studios.map((studio) => (
+                    <Anchor
+                        key={studio.kind}
+                        href={partDashboardUrl(
+                            studio.libraryId,
+                            studio.elementId
+                        )}
+                    >
+                        <Group gap={4}>
                             {studioLabel(studio.kind)}
-                        </Anchor>
-                    ))}
-                </Group>
+                            <ArrowRightIcon size={IconSize.SMALL} />
+                        </Group>
+                    </Anchor>
+                ))}
             </Stack>
         </Card>
     );

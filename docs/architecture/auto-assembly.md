@@ -1276,9 +1276,22 @@ A run takes one kind: only the lists Select by shows are sent, and changing
 Select by clears every pick. The button sits in a footer stuck to the bottom of
 the panel (`PanelFooter`), so it's always in view, with the selecting bar
 above it while a list limits picks. The button reads Replace for existing
-screws and Insert otherwise. Clicking it stops selecting. It needs a pick, and, under the Face stop
-condition, a face to stop at; manual sizing sends **All holes**, whatever the
-hidden stop condition says.
+screws and Insert otherwise. Clicking it stops selecting. It's disabled:
+
+- with no hole or screw picked;
+- once the last check marks every hole or screw picked with an error, since a
+  run would fasten nothing (`isNothingToFasten`). While a check is waiting or
+  going, it stays enabled; the run checks again;
+- under the Face stop condition, without a face to stop at.
+
+Manual sizing sends **All holes**, whatever the hidden stop condition says.
+
+With no list focused, a pick in Onshape goes nowhere. So the panel listens
+for one (`onUnfocusedPick` in `lib/selection.ts`, told what was added, the
+app's own highlight left out). The first list showing that would take it, in
+the form's order (`pickLists`), is named in a toast: "To make selections,
+activate Circular edges." One toast stands at a time. A pick no list showing
+takes, such as a face under Circular edges, says nothing.
 
 `insertBody` in `routes.ts` refuses a body whose picks don't match its mode
 (`isConsistentPick`: faces with edges to exclude, circular edges alone, or

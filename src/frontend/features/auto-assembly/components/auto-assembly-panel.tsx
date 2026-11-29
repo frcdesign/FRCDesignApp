@@ -34,6 +34,7 @@ import {
     isBody,
     isEdge,
     isFace,
+    onUnfocusedPick,
     type OnshapeSelection,
     selectionKey,
     toSelectedEntities,
@@ -95,6 +96,39 @@ export function AutoAssemblyPanel(props: AutoAssemblyPanelProps): ReactNode {
 
 /** One toast at a time, the latest change's. */
 const SCREW_FOLLOWED_TOAST_ID = "auto-assembly-screw-followed";
+
+/** One toast however many picks land outside a list. */
+const ACTIVATE_LIST_TOAST_ID = "auto-assembly-activate-list";
+
+interface PickListEntry {
+    label: () => string;
+    accepts: (selection: OnshapeSelection) => boolean;
+}
+
+/** The lists showing for a way of selecting, in the form's order: the first to accept a pick is the one to name. */
+function pickLists(mode: SelectionMode, isStopFace: boolean): PickListEntry[] {
+    const stopFace: PickListEntry[] = isStopFace
+        ? [{ label: m.autoAssemblyStopFaceList, accepts: isFace }]
+        : [];
+    switch (mode) {
+        case SelectionMode.FACES:
+            return [
+                { label: m.autoAssemblyFaces, accepts: isFace },
+                { label: m.autoAssemblyEdgesToExclude, accepts: isEdge },
+                ...stopFace
+            ];
+        case SelectionMode.LOCATIONS:
+            return [
+                { label: m.autoAssemblyCircularEdges, accepts: isEdge },
+                ...stopFace
+            ];
+        case SelectionMode.SCREWS:
+            return [
+                { label: m.autoAssemblyScrewsToUpdate, accepts: isBody },
+                ...stopFace
+            ];
+    }
+}
 
 /** Follows what's picked, and says so where the screw's type or size changed. */
 function followAndAnnounce(
@@ -248,6 +282,31 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const isRunning = job?.state === AssemblyJobState.RUNNING;
     const problem = (entity: OnshapeSelection) =>
         problems.get(selectionKey(entity));
+    // Every hole or screw picked has an error, so a run would fasten nothing
+    const fastened = isScrews ? replaced : targets;
+    const isNothingToFasten =
+        !isChecking &&
+        fastened.length > 0 &&
+        fastened.every((entity) => problem(entity)?.status === Status.ERROR);
+
+    // A pick in Onshape with no list taking it goes nowhere, so say which list would take it
+    const lists = useMemo(
+        () => pickLists(mode, isStopFace),
+        [mode, isStopFace]
+    );
+    useEffect(
+        () =>
+            onUnfocusedPick((added) => {
+                const list = lists.find(({ accepts }) => added.some(accepts));
+                if (list) {
+                    showInfoToast(
+                        m.autoAssemblyActivateList({ list: list.label() }),
+                        { id: ACTIVATE_LIST_TOAST_ID }
+                    );
+                }
+            }),
+        [lists]
+    );
 
     const insert = () => {
         const body: AutoAssemblyIn = {
@@ -349,6 +408,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                     disabled={
                         isFtc ||
                         picks.targets.length + picks.replaced.length === 0 ||
+                        isNothingToFasten ||
                         (isStopFace && !picks.stopFace) ||
                         isRunning ||
                         hold !== undefined ||
