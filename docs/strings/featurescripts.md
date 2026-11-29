@@ -3,7 +3,7 @@
 What [featurescripts.md](../architecture/featurescripts.md) shows a person.
 Each is a message in `src/frontend/messages/en.json`, keyed `featureScripts…`;
 the section marked proposed isn't built yet. A feature's name and
-description come from the manifest robot-code writes and are parameters, not
+description come from the manifest `fs release` writes and are parameters, not
 messages.
 
 ## The tab and its cards

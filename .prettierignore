@@ -8,3 +8,12 @@ onshape-api-reference
 src/frontend/paraglide
 # A manifest on one line, which prettier would spread over tens of thousands.
 src/__test_utils__/fasteners-manifest.ts
+# The FeatureScripts and their tooling, laid out by hand (see fs/AGENTS.md).
+featurescripts/
+fs/
+docs/featurescripts/
+fs-studios.json
+releases/
+.claude/skills/feature-audit/
+.claude/skills/feature-icon/
+.claude/skills/part-render/

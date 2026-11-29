@@ -9,11 +9,12 @@
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 1000,
     "files.associations": {
-        "wrangler.json": "jsonc"
+        "wrangler.json": "jsonc",
+        "*.fs": "featurescript"
     },
     "files.eol": "\n",
     "cSpell.allowCompoundWords": true,
-    "cSpell.ignorePaths": ["build", ".git", ".vscode", ".devcontainer"],
+    "cSpell.ignorePaths": ["build", ".git", ".vscode", ".devcontainer", "fs/std"],
     "cSpell.words": [
         "apikey",
         "blueprintjs",
@@ -26,6 +27,7 @@
         "exportstl",
         "favorited",
         "featureid",
+        "featurescripts",
         "FEATURESTUDIO",
         "gunicorn",
         "jsonify",
@@ -35,6 +37,8 @@
         "mkcad",
         "Onshape",
         "Orama",
+        "pygls",
+        "regen",
         "SWYFT",
         "UNCONFIGURABLE",
         "Unopenable",
@@ -60,8 +64,19 @@
         "**/license.tsx": true,
         "drizzle/**": true,
         "public/**": true,
-        "onshape-api-reference/**": true
+        "onshape-api-reference/**": true,
+        "fs/std/**": true,
+        "fs/onshape_icons/**": true,
+        "docs/featurescripts/fsdoc/**": true
     },
     "testing.automaticallyOpenTestResults": "openOnTestFailure",
-    "eslint.format.enable": true
+    "eslint.format.enable": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    // The Python isn't formatted with a formatter (like Black), which would rewrite whole files
+    "[python]": {
+        "editor.formatOnSave": false
+    },
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false
 }

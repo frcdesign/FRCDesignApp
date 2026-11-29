@@ -3,6 +3,17 @@ name: Deploy
 on:
     push:
         branches: [cert, main]
+        # The FeatureScripts and their tooling aren't part of the app's build.
+        paths-ignore:
+            - featurescripts/**
+            - fs/**
+            - docs/featurescripts/**
+            - releases/**
+            - pyproject.toml
+            - uv.lock
+            - fs-studios.json
+            - .github/workflows/featurescripts.yml
+            - .github/workflows/onshape.yml
 
 concurrency:
     group: deploy-${{ github.ref }}

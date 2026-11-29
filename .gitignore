@@ -37,7 +37,7 @@ dist-ssr
 
 /db-export/
 
-# Python caches, from the scripts/ helpers
+# Python caches
 __pycache__/
 *.pyc
 
@@ -52,3 +52,12 @@ project.inlang/*
 # Carried between deploys by deploy.yml
 .own-assets/
 .release-assets/
+
+# The fs tooling's virtualenv, sync state and caches (see fs/README.md)
+.venv/
+.pytest_cache/
+.ruff_cache/
+.fs-state*.json
+.fs.lock
+.fs-eval-cache/
+.fs-audit/
