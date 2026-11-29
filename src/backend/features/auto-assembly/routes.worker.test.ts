@@ -2,7 +2,11 @@ import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as FastenerSets from "./fastener-set";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
-import { createTestApp, jsonRequest } from "../../../__test_utils__";
+import {
+    createTestApp,
+    jsonRequest,
+    loggedEvents
+} from "../../../__test_utils__";
 import {
     ASSEMBLY,
     BODY,
@@ -11,6 +15,7 @@ import {
 } from "../../../__test_utils__/auto-assembly-fixtures";
 import { Program } from "./catalog";
 import {
+    assemblyKey,
     AssemblyJobState,
     AssemblyRunKind,
     DeclaredPartStatus,
@@ -19,6 +24,7 @@ import {
     HoleStatus,
     type AssemblyJobStatus,
     type PickCheckOut,
+    ProblemKind,
     ProblemSeverity,
     SelectedEntityType,
     SelectionMode,
@@ -27,6 +33,10 @@ import {
 import { reportJob } from "./jobs";
 import * as IndexHoles from "./index-holes";
 import * as IndexDeclared from "./index-declared";
+import * as Planner from "./planner";
+import { type HolePlan } from "./planner";
+import { StudioInput } from "./studios";
+import { EventType } from "../analytics/usage";
 
 const app = createTestApp();
 
@@ -448,6 +458,80 @@ describe("POST /api/auto-assembly/check", () => {
                 {
                     key: "top|TOP-top",
                     message: "Not a circular edge.",
+                    severity: ProblemSeverity.ERROR,
+                    kind: ProblemKind.NOT_A_HOLE
+                }
+            ]
+        });
+    });
+});
+
+describe("POST /api/auto-assembly/check, as the screw follows the picks", () => {
+    const edge = "top|TOP-top";
+    /** The picked hole, made for 1/4-20 where the form still says #10-32. */
+    function planQuarterInchHole() {
+        publish();
+        vi.spyOn(IndexHoles, "indexHoles").mockResolvedValue({
+            circularEdges: [],
+            holes: [],
+            placed: [],
+            replacements: [],
+            pickEdges: { [edge]: [edge] },
+            unfound: []
+        });
+        vi.spyOn(Planner, "planHoles").mockReturnValue([
+            {
+                planned: {
+                    key: edge,
+                    status: HoleStatus.NO_FIT,
+                    madeFor: "QUARTER_20",
+                    isCountersunk: false,
+                    reason: "The hole is too big for a #10-32 screw."
+                },
+                circularEdge: {} as HolePlan["circularEdge"]
+            }
+        ]);
+    }
+    const check = (followed: StudioInput[]) =>
+        post("/auto-assembly/check", {
+            assembly: ASSEMBLY,
+            selectionMode: SelectionMode.LOCATIONS,
+            targets: BODY.targets,
+            options: BODY.options,
+            followed
+        });
+
+    it("holds back problems the form is about to follow away, and records none", async () => {
+        planQuarterInchHole();
+
+        const res = await check([StudioInput.SIZE, StudioInput.HEAD]);
+
+        expect(await res.json()).toEqual({
+            problems: [],
+            isFollowing: true,
+            holeSize: "QUARTER_20",
+            isHoleCountersunk: false
+        });
+        expect(loggedEvents()).toEqual([]);
+    });
+
+    it("answers and records them once the size is set by hand", async () => {
+        planQuarterInchHole();
+
+        const res = await check([StudioInput.HEAD]);
+
+        const body = await res.json<PickCheckOut>();
+        expect(body.isFollowing).toBeUndefined();
+        expect(body.problems).toMatchObject([
+            { key: edge, kind: ProblemKind.NO_FIT }
+        ]);
+        const [event] = loggedEvents();
+        expect(event.type).toBe(EventType.ASSEMBLY_CHECK);
+        expect(event.assemblyCheck).toEqual({
+            problems: [
+                {
+                    pick: `${assemblyKey(ASSEMBLY)}|${edge}`,
+                    kind: ProblemKind.NO_FIT,
                     severity: ProblemSeverity.ERROR
                 }
             ]
@@ -572,7 +656,8 @@ describe("POST /api/auto-assembly/check, without options", () => {
             {
                 key: "inserted|BOTTOM-top",
                 message: "Couldn't find this part in the assembly.",
-                severity: ProblemSeverity.ERROR
+                severity: ProblemSeverity.ERROR,
+                kind: ProblemKind.NOT_A_HOLE
             }
         ]);
     });

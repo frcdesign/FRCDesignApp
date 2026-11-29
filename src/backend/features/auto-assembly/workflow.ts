@@ -33,7 +33,7 @@ import {
     type DeclaredPartsIn,
     DeclaredPartStatus,
     PickList,
-    type PickProblem,
+    type AssemblyPickProblem,
     type PlannedHole,
     type RunPart,
     type RunPick,
@@ -66,6 +66,8 @@ import {
     declaredPart
 } from "./declared";
 import { indexDeclared } from "./index-declared";
+import { summarizeRun } from "./run-summary";
+import { trackAssemblyRun } from "../analytics/tracking";
 import { orphanedMates, type Replacement } from "./replace";
 import { planHoles } from "./planner";
 import { pickProblems } from "./check";
@@ -171,6 +173,22 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
                 return status;
             }
         );
+        // A declared parts run records each part as a use instead (recordDeclaredInserts)
+        if (payload.kind !== AssemblyRunKind.DECLARED_PARTS) {
+            const fastenerRequest = payload.request;
+            await step.do("record-run", () =>
+                trackAssemblyRun(
+                    this.env,
+                    userId,
+                    summarizeRun(fastenerRequest, finished)
+                ).catch((trackError: unknown) =>
+                    console.error(
+                        "Failed to record an Auto Assembly run",
+                        trackError
+                    )
+                )
+            );
+        }
         return finished;
     }
 }
@@ -630,7 +648,10 @@ function runScrews(
 }
 
 /** Each pick of a run, in the form's order, with its problem. */
-function runPicks(request: AutoAssemblyIn, problems: PickProblem[]): RunPick[] {
+function runPicks(
+    request: AutoAssemblyIn,
+    problems: AssemblyPickProblem[]
+): RunPick[] {
     const byKey = new Map(
         problems.map(({ key, ...problem }) => [key, problem])
     );

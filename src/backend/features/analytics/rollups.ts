@@ -12,11 +12,17 @@ import {
 import { featuresOf } from "./feature-reach";
 import { ElementType } from "../../lib/onshape/element-type";
 import { VersionJobOutcome } from "../version-manager/contract";
+import { RunPartRole } from "../auto-assembly/contract";
+import { AssemblyOption, RunEnd } from "../auto-assembly/run-summary";
 import {
+    asAssemblyCheck,
+    asAssemblyRun,
     asFeatureAdd,
     asUse,
     asReport,
     asVersionRun,
+    type LoggedAssemblyCheck,
+    type LoggedAssemblyRun,
     type LoggedFeatureAdd,
     type LoggedUse,
     type LoggedReport,
@@ -34,6 +40,11 @@ import {
     dailyUserActivity,
     dailyReportMetrics,
     dailyVersionMetrics,
+    dailyAssemblyCheckProblems,
+    dailyAssemblyHoleMetrics,
+    dailyAssemblyOptionMetrics,
+    dailyAssemblyRunMetrics,
+    dailyAssemblyStackMetrics,
     dailyFeatureScriptMetrics,
     dailyFeatureScriptUsers,
     dailyFeatureUsers,
@@ -64,6 +75,7 @@ export function namesPerson(event: LoggedEvent): boolean {
     return (
         featuresOf(event).length > 0 ||
         event.type === EventType.APP_OPEN ||
+        event.type === EventType.ASSEMBLY_CHECK ||
         (isUseEvent(event.type) && event.libraryId !== null)
     );
 }
@@ -77,6 +89,15 @@ function kindWrites(
     const run = asVersionRun(event);
     if (run) {
         return [countVersionRunDay(db, run)];
+    }
+    // Not a use: its inserts are recorded as uses of their own.
+    const assemblyRun = asAssemblyRun(event);
+    if (assemblyRun) {
+        return countAssemblyRun(db, assemblyRun);
+    }
+    const assemblyCheck = asAssemblyCheck(event);
+    if (assemblyCheck) {
+        return markCheckProblems(db, assemblyCheck);
     }
     // Not a use: a feature is no library's part.
     const add = asFeatureAdd(event);
@@ -200,6 +221,147 @@ function countVersionRunDay(db: Db, run: LoggedVersionRun) {
                 )
             }
         });
+}
+
+/** A day's Auto Assembly runs, then their settings, what each hole got, and what went in. */
+function countAssemblyRun(
+    db: Db,
+    event: LoggedAssemblyRun
+): BatchItem<"sqlite">[] {
+    const run = event.assemblyRun;
+    const isUnready = run.end === RunEnd.NOTHING_TO_FASTEN;
+    const values = {
+        day: event.day,
+        pickMethod: run.pickMethod,
+        sizing: run.sizing,
+        runs: 1,
+        partialRuns: run.end === RunEnd.PARTIAL ? 1 : 0,
+        failedRuns: run.end === RunEnd.FAILED ? 1 : 0,
+        unreadyRuns: isUnready ? 1 : 0,
+        insertedParts: run.inserted,
+        fastenedParts: run.fastened,
+        replacedScrews: run.replaced,
+        warnedHoles: run.warnedHoles
+    };
+    const metrics = dailyAssemblyRunMetrics;
+    const runs = db
+        .insert(metrics)
+        .values(values)
+        .onConflictDoUpdate({
+            target: [metrics.day, metrics.pickMethod, metrics.sizing],
+            set: {
+                runs: increment(metrics.runs),
+                partialRuns: increment(metrics.partialRuns, values.partialRuns),
+                failedRuns: increment(metrics.failedRuns, values.failedRuns),
+                unreadyRuns: increment(metrics.unreadyRuns, values.unreadyRuns),
+                insertedParts: increment(
+                    metrics.insertedParts,
+                    values.insertedParts
+                ),
+                fastenedParts: increment(
+                    metrics.fastenedParts,
+                    values.fastenedParts
+                ),
+                replacedScrews: increment(
+                    metrics.replacedScrews,
+                    values.replacedScrews
+                ),
+                warnedHoles: increment(metrics.warnedHoles, values.warnedHoles)
+            }
+        });
+
+    // A run with nothing to fasten is its picks' errors, not a way of running
+    const settings: [AssemblyOption, string | number | undefined][] = isUnready
+        ? []
+        : [
+              [AssemblyOption.FLIP, run.flip],
+              [AssemblyOption.MAX_THREAD_DEPTH, run.maxThreadDepth],
+              [AssemblyOption.MAX_LENGTH, run.maxLength]
+          ];
+    const options = settings.flatMap(([option, value]) =>
+        value === undefined
+            ? []
+            : [
+                  db
+                      .insert(dailyAssemblyOptionMetrics)
+                      .values({
+                          day: event.day,
+                          option,
+                          value: String(value),
+                          runs: 1
+                      })
+                      .onConflictDoUpdate({
+                          target: [
+                              dailyAssemblyOptionMetrics.day,
+                              dailyAssemblyOptionMetrics.option,
+                              dailyAssemblyOptionMetrics.value
+                          ],
+                          set: {
+                              runs: increment(dailyAssemblyOptionMetrics.runs)
+                          }
+                      })
+              ]
+    );
+    const holes = counted(run.holes).map(([result, count]) =>
+        db
+            .insert(dailyAssemblyHoleMetrics)
+            .values({ day: event.day, result, holes: count })
+            .onConflictDoUpdate({
+                target: [
+                    dailyAssemblyHoleMetrics.day,
+                    dailyAssemblyHoleMetrics.result
+                ],
+                set: {
+                    holes: increment(dailyAssemblyHoleMetrics.holes, count)
+                }
+            })
+    );
+    const stackMetrics = dailyAssemblyStackMetrics;
+    const stacks = run.stacks.map(({ vendors, count }) =>
+        db
+            .insert(stackMetrics)
+            .values({
+                day: event.day,
+                screwVendor: vendors[RunPartRole.SCREW],
+                screwWasherVendor: vendors[RunPartRole.SCREW_WASHER] ?? "",
+                nutVendor: vendors[RunPartRole.NUT] ?? "",
+                nutWasherVendor: vendors[RunPartRole.NUT_WASHER] ?? "",
+                screws: count
+            })
+            .onConflictDoUpdate({
+                target: [
+                    stackMetrics.day,
+                    stackMetrics.screwVendor,
+                    stackMetrics.screwWasherVendor,
+                    stackMetrics.nutVendor,
+                    stackMetrics.nutWasherVendor
+                ],
+                set: { screws: increment(stackMetrics.screws, count) }
+            })
+    );
+    return [runs, ...options, ...holes, ...stacks];
+}
+
+/** Each problem once per person, pick and day, however many checks found it. */
+function markCheckProblems(
+    db: Db,
+    event: LoggedAssemblyCheck
+): BatchItem<"sqlite">[] {
+    return event.assemblyCheck.problems.map((problem) =>
+        db
+            .insert(dailyAssemblyCheckProblems)
+            .values({ day: event.day, userId: event.userId, ...problem })
+            .onConflictDoNothing()
+    );
+}
+
+/** The keys counted above zero, with their counts. */
+function counted<Key extends string>(
+    counts: Partial<Record<Key, number>>
+): [Key, number][] {
+    return (Object.entries(counts) as [Key, number][]).filter(
+        ([, count]) => count > 0
+    );
 }
 
 /** A day's reports of one kind, about one part or none. */

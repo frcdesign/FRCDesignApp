@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     type ConfigurationResult,
@@ -152,6 +152,20 @@ describe("ConfigurationWrapper", () => {
 
         expect(await screen.findByLabelText("reinforced")).toBeTruthy();
         expect(lastReport().overrides).toEqual({ size: "large" });
+    });
+
+    // Firefox on Android shows its caret handle where a tap moves the selection.
+    it("keeps a tap on an enum from moving the selection into its field", async () => {
+        const user = userEvent.setup();
+        renderPanel({ parameters: [size], records: [] });
+
+        const field = await screen.findByLabelText("size");
+        expect(fireEvent.mouseDown(field)).toBe(false);
+
+        await user.click(field);
+        expect(
+            await screen.findByRole("option", { name: "large" })
+        ).toBeTruthy();
     });
 
     // The header names the part on screen, so it follows the selection.

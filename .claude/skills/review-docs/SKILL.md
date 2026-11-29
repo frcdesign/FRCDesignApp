@@ -7,8 +7,8 @@ description: Publish every Markdown file in the repository (architecture docs, s
 
 The user reads on their phone, so every Markdown file lives on one page and
 they never ask for a file. A sheet lists the files by folder (Architecture,
-Strings, Agent instructions, Guides), each marked Changed or New when this
-branch touched it, with a filter for just those. An open file is split into its
+Strings, Agent instructions, FeatureScripts, Guides), each marked Changed or
+New when this branch touched it, with a filter for just those. An open file is split into its
 top-level sections, picked from tabs, one on screen at a time; a tab with
 changes carries a dot. A changed file also has a **Diff** view. The user
 comments with claude.ai's own comment mode; the page draws no comment controls.

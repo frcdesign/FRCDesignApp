@@ -25,7 +25,7 @@ feature takes flat enums with no conditions, each wired to a configuration
 input of the same options, and the configuration's visibility conditions show
 only what's made.
 
-robot-code (`robot-education/robot-code`) owns everything the catalog says:
+The FeatureScripts own everything the catalog says:
 `featurescripts/fasteners/fastenerTables.py` generates the features'
 FeatureScript data, the Part Studios' configurations, and the manifest released
 beside them. The fasteners are a
@@ -328,7 +328,7 @@ interface AssemblyTask {
 interface RunPick {
     list: PickList;
     entity: SelectedEntity;
-    problem?: Omit<PickProblem, "key">;
+    problem?: Omit<AssemblyPickProblem, "key">;
 }
 
 /** Which of the form's lists a pick was made in. */
@@ -351,6 +351,31 @@ enum ProblemSeverity {
     ERROR = "error",
     /** It will be, but not as well as it should: a screw that doesn't fit, say. */
     WARNING = "warning"
+}
+
+/** Auto Assembly's, with what kind it is, as analytics counts them. */
+interface AssemblyPickProblem extends PickProblem {
+    kind: ProblemKind;
+}
+
+enum ProblemKind {
+    /** A target that gave no circular edge. */
+    NOT_A_HOLE = "not-a-hole",
+    /** A face none of whose holes is made for the screw's size. */
+    NO_HOLE_OF_SIZE = "no-hole-of-size",
+    /** A hole that won't plan ready. */
+    NO_FIT = "no-fit",
+    /** A hole that plans ready, with a warning. */
+    HOLE_WARNING = "hole-warning",
+    /** A hole with a library screw in it already. */
+    ALREADY_FASTENED = "already-fastened",
+    /** An edge to exclude that isn't a hole in the faces picked. */
+    NOT_IN_FACES = "not-in-faces",
+    STOP_FACE = "stop-face",
+    /** A screw to update that isn't one. */
+    NOT_A_SCREW = "not-a-screw",
+    /** A screw to update whose hole won't plan ready. */
+    SCREW_NO_FIT = "screw-no-fit"
 }
 
 enum AssemblyJobState {
@@ -499,7 +524,8 @@ enum AssemblyJobOutcome {
 `src/backend/features/auto-assembly/workflow.ts`
 
 ```ts
-// A run, step by step: index, insert, fasten, record its inserts, finish.
+// A run, step by step: index, insert, fasten, record its inserts, finish,
+// record the run.
 class AutoAssemblyWorkflow extends WorkflowEntrypoint<
     AppBindings,
     AssemblyJobParams
@@ -588,6 +614,12 @@ enum DeclaredPartStatus {
     UNPLACEABLE = "unplaceable"
 }
 ```
+
+`src/backend/features/auto-assembly/run-summary.ts`, a leaf module the
+dashboard also imports: what analytics records of a finished run
+(`summarizeRun`, `AssemblyRunSummary`) and of a check that answered problems
+(`AssemblyCheckSummary`). Its enums and the dashboard that reads
+them are in [analytics.md](./analytics.md).
 
 `src/backend/features/auto-assembly/index-holes.ts`,
 `src/backend/features/auto-assembly/assembly-read.ts`,
@@ -1336,9 +1368,23 @@ A run takes one kind: only the lists Select by shows are sent, and changing
 Select by clears every pick. The button sits in a footer stuck to the bottom of
 the panel (`PanelFooter`), so it's always in view, with the selecting bar
 above it while a list limits picks. The button reads Replace for existing
-screws and Insert otherwise. Clicking it stops selecting. It needs a pick, and, under the Face stop
-condition, a face to stop at; manual sizing sends **All holes**, whatever the
-hidden stop condition says.
+screws and Insert otherwise. Clicking it stops selecting. It's disabled:
+
+- with no hole or screw picked;
+- once the last check marks every hole or screw picked with an error, since a
+  run would fasten nothing (`isNothingToFasten`). While a check is waiting or
+  going, it stays enabled; the run checks again;
+- under the Face stop condition, without a face to stop at.
+
+Manual sizing sends **All holes**, whatever the hidden stop condition says.
+
+With no list focused, a pick in Onshape goes nowhere, which reads as
+selection not working. So the panel listens for one (`onUnfocusedPick` in
+`lib/selection.ts`, told what was added, the app's own highlight left out).
+A pick the first list of the way of selecting takes (`firstList`: Circular
+edges, Faces or Screws to update) brings a toast naming it: "To make
+selections, activate the circular edges selection parameter." Its group need
+not be open. Any other pick says nothing. One toast stands at a time.
 
 `insertBody` in `routes.ts` refuses a body whose picks don't match its mode
 (`isConsistentPick`: faces with edges to exclude, circular edges alone, or
@@ -1394,6 +1440,20 @@ It also answers what the screw follows in the form:
   (`firstScrew`). They're the parts a run would delete with it
   (`stackParts`). A washer facing the way the screw does is its screw washer;
   one facing back is its nut washer (`stackRoles`).
+
+Each problem has a `ProblemKind` beside its message, for analytics.
+
+The form follows those answers, so a check's problems can be for a screw
+about to change. The request carries `followed`: the screw's inputs not set
+by hand. Where following them would change the screw, as `settleScrew`
+settles it, the check answers no problems and `isFollowing` (`isFollowing` in
+`check.ts`). The form follows, and checks again with the screw it will run
+with. So a row never shows an error the next check would clear.
+
+A check with options that answers problems records them in the background
+(`trackAssemblyCheck`): each kind and severity, on its pick keyed by the
+assembly. A check that is following records nothing. See
+[analytics.md](./analytics.md).
 
 Nothing picked asks Onshape nothing. Otherwise a check lists the workspace's
 tabs, and asks nothing else while the assembly hasn't changed and every pick
@@ -1582,6 +1642,21 @@ recorded with why, and the steps after it are skipped.
    failure to record is logged and nothing else.
 6. **Finish** (`finish-job`): stores `COMPLETE` or `FAILED`, with how many parts
    were inserted and fastened and screws updated, and when.
+7. **Record the run** (`record-run`), however it ended: `summarizeRun` reads
+   the request and the finished status, and `trackAssemblyRun` records it.
+   The summary holds:
+    - how the holes were picked, faces split by whether edges were excluded;
+    - how screws were sized, by stop condition or manual, with the max
+      thread depth and max length in inches where they apply;
+    - what was flipped: circular edges, the screws to update, or nothing;
+    - how the run ended. One that completed with nothing inserted and no
+      step failed had nothing to fasten: every pick had an error;
+    - each planned hole by what became of it. A ready hole counts by its
+      end (through, tapped or blind) only once its screw went in;
+    - each screw inserted, by the vendor of every part that went in with it.
+
+    A failure to record is logged and nothing else. See
+    [analytics.md](./analytics.md).
 
 ### Choosing FeatureScript parts — `POST /api/auto-assembly/declared/check`
 
@@ -1730,7 +1805,7 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   the fastener studios, on a picked screw's axis within its length, and the
   mates naming them.
 - The catalog and studios are the ones FRCDesignLib last loaded from
-  robot-code's released manifest; nothing here edits them, and a run reads
+  the released manifest; nothing here edits them, and a run reads
   them once, at its start.
 - Only standard fasteners are inserted: a length, nut or washer the catalog says
   its vendor makes.
@@ -1742,6 +1817,8 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   included; a hole with an error gets none.
 - A pick's problem in a run is the one the check marks it with: both come from
   `pickProblems`.
+- A check answers no problem while the form is about to follow the picks to
+  another screw (`isFollowing`), and records none.
 - The form's studio parameters are the studios' own configurations, parsed as
   any configuration is, and a part is inserted with its selection's overrides
   (`studioConfiguration`, through `partStudioInsertOverrides`, never empty,
@@ -1780,20 +1857,20 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 
 ## Failure and recovery
 
-| Failure                              | Result                                                                | Recovery                                               |
-| ------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------ |
-| No fasteners are loaded              | The panel says so; insert answers 503                                 | Release them in robot-code, load the Fasteners group   |
-| The hole scan fails in a Part Studio | Index fails, naming Onshape's notice; the rest is skipped             | Fix the Part Studio, or skip what's in it              |
-| No hole, or nothing fits             | That hole's plan is **no fit**, with why                              | Change the options or the hole                         |
-| The insert fails                     | Nothing is inserted; fastening is skipped                             | Run it again                                           |
-| A mate fails partway                 | The parts so far stay, some unmated                                   | Mate the rest by hand, or undo and run again           |
-| Removing replaced parts fails        | Nothing is inserted; any parts and mates already deleted stay deleted | Undo in Onshape, or run again picking the holes' edges |
-| Onshape rate-limits briefly          | The step waits its `Retry-After`, retries, then fails as above        | Run it again                                           |
-| Onshape locks the user out           | The step fails at once, saying how long the wait is                   | Run it again after the wait                            |
-| A check or prepare answers 429       | The panel stops checking until the wait is over, and says how long    | Wait; the panel resumes on its own                     |
-| The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                           |
-| The part scan fails in a Part Studio | Find parts fails, naming Onshape's notice; the rest is skipped        | Fix the Part Studio                                    |
-| A declared part isn't in the library | That part is unplaceable, with why; the rest are placed               | Load its group, or release its part set                |
+| Failure                              | Result                                                                | Recovery                                                 |
+| ------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| No fasteners are loaded              | The panel says so; insert answers 503                                 | Release them with `fs release`, load the Fasteners group |
+| The hole scan fails in a Part Studio | Index fails, naming Onshape's notice; the rest is skipped             | Fix the Part Studio, or skip what's in it                |
+| The part scan fails in a Part Studio | Find parts fails, naming Onshape's notice; the rest is skipped        | Fix the Part Studio                                      |
+| A declared part isn't in the library | That part is unplaceable, with why; the rest are placed               | Load its group, or release its part set                  |
+| No hole, or nothing fits             | That hole's plan is **no fit**, with why                              | Change the options or the hole                           |
+| The insert fails                     | Nothing is inserted; fastening is skipped                             | Run it again                                             |
+| A mate fails partway                 | The parts so far stay, some unmated                                   | Mate the rest by hand, or undo and run again             |
+| Removing replaced parts fails        | Nothing is inserted; any parts and mates already deleted stay deleted | Undo in Onshape, or run again picking the holes' edges   |
+| Onshape rate-limits briefly          | The step waits its `Retry-After`, retries, then fails as above        | Run it again                                             |
+| Onshape locks the user out           | The step fails at once, saying how long the wait is                   | Run it again after the wait                              |
+| A check or prepare answers 429       | The panel stops checking until the wait is over, and says how long    | Wait; the panel resumes on its own                       |
+| The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                             |
 
 ## Decisions
 
@@ -1872,8 +1949,8 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   each becoming a tool of its own. What is fastener-specific keeps the
   fastener name (`FastenerSet`, `FastenerKind`, the catalog and planner); a
   run, its tasks and its status are `AssemblyJob*` and `AssemblyTask*`.
-- **The fasteners come from the loaded library.** robot-code holds the
-  FeatureScript and its tooling, and releases a manifest beside the Part
+- **The fasteners come from the loaded library.** `featurescripts/` holds
+  the FeatureScript, and `fs release` releases a manifest beside the Part
   Studios; the library's load stores its catalog with the studios, so what
   Auto Assembly offers is what FRCDesignLib has loaded, and a release reaches
   it without a deploy.
@@ -1964,6 +2041,12 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   its part is from, and its mate names the edge, not where it sits. A part
   reconfigured or replaced since can answer from its old Part Studio until a
   pick on it fails to resolve; at worst its mate fails in Onshape.
+- **A check holds back what the follow will change.** The first check after
+  a pick plans with the screw the form had, and the form only then follows
+  the hole's size and countersink. Its errors would show until the next
+  check, and count as validation errors no one could have avoided. The
+  client says which inputs follow, and the server settles the follow as the
+  form does, so the two agree on when to hold back.
 - **Checks go one at a time.** A check can take seconds, and overlapping ones
   each evaluate what the other is evaluating. One lockout began with four
   checks running at once.

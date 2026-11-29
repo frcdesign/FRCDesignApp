@@ -159,7 +159,7 @@ export const insertables = sqliteTable("insertables", {
     partMetadata: text("part_metadata", {
         mode: "json"
     }).$type<PartMetadata | null>(),
-    // A Part Studio robot-code generates, whose records come from its manifest
+    // A Part Studio `fs` generates, whose records come from its manifest
     isGenerated: integer("is_generated", { mode: "boolean" })
         .notNull()
         .default(false),

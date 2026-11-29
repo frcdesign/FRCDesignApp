@@ -364,7 +364,7 @@ describe("loadInsertable", () => {
 });
 
 describe("loadInsertable, for a generated studio", () => {
-    // Onshape answers with its configuration as robot-code sent it
+    // Onshape answers with its configuration as `fs release` sent it
     const nutConfiguration = () =>
         ({
             ...structuredClone(NUT_MANIFEST.studios.nut.configuration),

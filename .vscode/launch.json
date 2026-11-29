@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Opens a new VS Code window on this repo with the in-development extension loaded.
+            // The Python language server is restarted with the window, so edits to fs_lsp take effect too.
+            "name": "Run FeatureScript extension",
+            "type": "extensionHost",
+            "request": "launch",
+            "args": ["--extensionDevelopmentPath=${workspaceFolder}/fs/vscode-extension", "${workspaceFolder}"],
+            "outFiles": ["${workspaceFolder}/fs/vscode-extension/out/**/*.js"],
+            "preLaunchTask": "Build FeatureScript extension"
+        }
+    ]
+}

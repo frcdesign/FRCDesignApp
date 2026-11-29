@@ -22,7 +22,8 @@ import { ChartRangeControl } from "../../features/dashboard/range-control";
 import {
     FastenMethodBreakdown,
     InsertMethodBreakdown,
-    UseSourceBreakdown
+    UseSourceBreakdown,
+    UseTargetBreakdown
 } from "../../features/dashboard/use-mix";
 import {
     OVERVIEW_TOTALS_PRESET,
@@ -178,7 +179,8 @@ function DashboardOverview(): ReactNode {
                 )}
             </SectionCard>
             {usage.data && (
-                <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                <SimpleGrid cols={{ base: 1, sm: 3 }}>
+                    <UseTargetBreakdown totals={usage.data.totals} />
                     <InsertMethodBreakdown totals={usage.data.totals} />
                     <FastenMethodBreakdown totals={usage.data.totals} />
                 </SimpleGrid>

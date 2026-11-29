@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
-import { configurations, insertables, users } from "../../db/schema";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { insertables, users } from "../../db/schema";
 import {
     dailyAppOpens,
     dailyConfigurationMetrics,
@@ -19,6 +19,7 @@ import {
 } from "./schema";
 import {
     TEST_LIBRARY_ID,
+    TEST_USER_ID,
     TEST_ASSEMBLY_PATH,
     TEST_PART_STUDIO_ID,
     TEST_PART_STUDIO_PATH,
@@ -37,10 +38,6 @@ import { createApp } from "../../app";
 import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
 import { LibraryId } from "../library/library-id";
 import {
-    ParameterType,
-    type ConfigurationParameter
-} from "../configurations/contract";
-import {
     type DailyUsePoint,
     type FeatureReachOut,
     ReachInterval,
@@ -49,11 +46,28 @@ import {
     type ReportSummary,
     type UseSourceUsage,
     type LibrarySummaryOut,
-    type UnusedOptionOut,
     type InsertableReportOut,
     type LibraryHealthCounts,
-    type PartUsageOut
+    type PartUsageOut,
+    type AutoAssemblyUsageOut
 } from "./contract";
+import { trackAssemblyCheck, trackAssemblyRun } from "./tracking";
+import * as FastenerSets from "../auto-assembly/fastener-set";
+import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
+import {
+    ProblemKind,
+    ProblemSeverity,
+    RunPartRole
+} from "../auto-assembly/contract";
+import { type AppContext } from "../../lib/context";
+import {
+    AssemblySizing,
+    type AssemblyRunSummary,
+    FlipKind,
+    HoleResult,
+    PickMethod,
+    RunEnd
+} from "../auto-assembly/run-summary";
 import { MONTH_DAYS } from "./measures";
 import { addDays, toDayKey, toReportingDay } from "./day";
 import { BuildIssueType } from "../build-checker/issues";
@@ -194,6 +208,14 @@ const OVERVIEW_AREAS = [
     "reports"
 ];
 
+/** A context stub carrying only what tracking touches. */
+function authedContext(userId: string): AppContext {
+    return {
+        env,
+        var: { getUserId: () => Promise.resolve(userId) }
+    } as unknown as AppContext;
+}
+
 describe("analytics routes", () => {
     beforeEach(async () => {
         await resetDb(db);
@@ -209,8 +231,8 @@ describe("analytics routes", () => {
                 ),
                 `/api/analytics/summary/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/parts/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/health/library/${TEST_LIBRARY_ID}?v=0`,
+                `/api/analytics/auto-assembly?${ALL_TIME}`,
                 `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
             ];
 
@@ -1348,141 +1370,128 @@ describe("analytics routes", () => {
         });
     });
 
-    describe("GET /analytics/unused-options/library/:libraryId", () => {
-        const ENUM_PARAMETER: ConfigurationParameter = {
-            type: ParameterType.ENUM,
-            id: "stages",
-            name: "Stages",
-            default: "one",
-            options: [
-                { id: "one", name: "1 Stage" },
-                { id: "two", name: "2 Stage" },
-                { id: "three", name: "3 Stage" }
+    describe("GET /analytics/auto-assembly", () => {
+        const get = async () => {
+            const res = await anonymousGet(
+                `/api/analytics/auto-assembly?${ALL_TIME}`
+            );
+            return res.json<AutoAssemblyUsageOut>();
+        };
+        const run: AssemblyRunSummary = {
+            pickMethod: PickMethod.CIRCULAR_EDGES,
+            sizing: AssemblySizing.FACE,
+            flip: FlipKind.NONE,
+            end: RunEnd.FINISHED,
+            maxThreadDepth: 0.5,
+            holes: { [HoleResult.TAPPED]: 1 },
+            warnedHoles: 0,
+            stacks: [
+                {
+                    vendors: {
+                        [RunPartRole.SCREW]: "GENERIC",
+                        [RunPartRole.NUT]: "GONE"
+                    },
+                    count: 1
+                }
             ],
-            optionConditions: []
+            inserted: 2,
+            fastened: 2,
+            replaced: 0
         };
 
-        async function seedEnumPart() {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedConfiguration(db);
-            await db
-                .update(configurations)
-                .set({ parameters: [ENUM_PARAMETER] });
-        }
+        it("lists every breakdown's keys at zero before any run", async () => {
+            const body = await get();
 
-        it("surfaces an option nobody has ever picked", async () => {
-            await seedEnumPart();
-            await seedInserts(4, { configuration: { stages: "two" } });
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
+            expect(body.runs).toBe(0);
+            expect(Object.values(body.pickMethods)).toHaveLength(
+                Object.values(PickMethod).length
             );
-            const body: UnusedOptionOut[] = await res.json();
+            expect(body.holes[HoleResult.TAPPED]).toBe(0);
+            expect(body.flips[FlipKind.SCREWS]).toBe(0);
+            expect(body.checkProblems[ProblemKind.NO_FIT]).toBe(0);
+            expect(body.stacks).toEqual([]);
+            expect(body.maxThreadDepths).toEqual([]);
+        });
 
-            expect(body.map((row) => row.value.value)).toEqual([
-                "one",
-                "three"
-            ]);
-            expect(body[0]).toMatchObject({
-                path: TEST_PART_STUDIO_PATH,
-                partName: "Test PARTSTUDIO",
-                parameterName: "Stages",
-                value: { count: 0 },
-                parameterTotal: 4
+        it("keeps runs with nothing to fasten out of the runs and their breakdowns", async () => {
+            vi.spyOn(FastenerSets, "getFastenerSet").mockResolvedValue(
+                FASTENER_SET
+            );
+            await trackAssemblyRun(env, TEST_USER_ID, run);
+            await trackAssemblyRun(env, TEST_USER_ID, {
+                ...run,
+                pickMethod: PickMethod.EXISTING_SCREWS,
+                end: RunEnd.PARTIAL,
+                maxThreadDepth: 0.25,
+                replaced: 1
             });
+            await trackAssemblyRun(env, TEST_USER_ID, {
+                ...run,
+                end: RunEnd.NOTHING_TO_FASTEN,
+                holes: { [HoleResult.NO_FIT]: 2 },
+                stacks: [],
+                inserted: 0,
+                fastened: 0
+            });
+
+            const body = await get();
+            expect(body).toMatchObject({
+                runs: 2,
+                unreadyRuns: 1,
+                partialRuns: 1,
+                insertedParts: 4,
+                replacedScrews: 1,
+                pickMethods: {
+                    [PickMethod.CIRCULAR_EDGES]: 1,
+                    [PickMethod.EXISTING_SCREWS]: 1
+                },
+                sizings: { [AssemblySizing.FACE]: 2 },
+                flips: { [FlipKind.NONE]: 2 },
+                maxThreadDepths: [
+                    { value: 0.25, runs: 1 },
+                    { value: 0.5, runs: 1 }
+                ],
+                holes: { [HoleResult.TAPPED]: 2, [HoleResult.NO_FIT]: 2 },
+                stacks: [{ vendors: run.stacks[0].vendors, count: 2 }],
+                // A vendor the catalog no longer has stands for itself
+                vendorNames: { GENERIC: "Generic", GONE: "GONE" }
+            });
+            expect(body.studios.map((studio) => studio.elementId)).toEqual(
+                Object.values(FASTENER_SET.studios).map(
+                    (studio) => studio.location.elementId
+                )
+            );
         });
 
-        it("flags a default that nobody picks", async () => {
-            await seedEnumPart();
-            await seedInserts(3, { configuration: { stages: "two" } });
+        it("counts validation errors by kind, and the picks and people with one", async () => {
+            const pick = (n: number) => ({
+                pick: `assembly|pick-${n}`,
+                kind: ProblemKind.NO_FIT,
+                severity: ProblemSeverity.ERROR
+            });
+            await trackAssemblyCheck(authedContext(TEST_USER_ID), {
+                problems: [
+                    pick(1),
+                    pick(2),
+                    {
+                        pick: "assembly|pick-3",
+                        kind: ProblemKind.ALREADY_FASTENED,
+                        severity: ProblemSeverity.WARNING
+                    }
+                ]
+            });
+            await trackAssemblyCheck(authedContext("someone-else"), {
+                problems: [pick(1)]
+            });
 
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            const body: UnusedOptionOut[] = await res.json();
-
-            const defaults = body.filter((row) => row.value.isDefault);
-            expect(defaults).toHaveLength(1);
-            expect(defaults[0].value.value).toBe("one");
-        });
-
-        it("leaves out an option used more than the threshold", async () => {
-            await seedEnumPart();
-            await seedInserts(6, { configuration: { stages: "one" } });
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=5&${ALL_TIME}`
-            );
-            const body: UnusedOptionOut[] = await res.json();
-
-            expect(body.map((row) => row.value.value)).toEqual([
-                "two",
-                "three"
-            ]);
-        });
-
-        it("ignores a parameter with no declared options", async () => {
-            // Only an enum has an option list to go unused.
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedConfiguration(db);
-
-            const res = await anonymousGet(
-                `/api/analytics/unused-options/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await res.json()).toEqual([]);
-        });
-    });
-
-    describe("GET /analytics/unused/library/:libraryId", () => {
-        it("includes never-inserted parts and honors the threshold", async () => {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-
-            const never = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            const neverBody: PartUsageOut[] = await never.json();
-            expect(neverBody).toHaveLength(1);
-            expect(neverBody[0].useCount).toBe(0);
-
-            await seedInserts(4);
-
-            const under = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=5&${ALL_TIME}`
-            );
-            expect(await under.json<PartUsageOut[]>()).toHaveLength(1);
-
-            const over = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=3&${ALL_TIME}`
-            );
-            expect(await over.json<PartUsageOut[]>()).toHaveLength(0);
-        });
-
-        it("reads a part nobody has used lately as low usage", async () => {
-            await seedPartStudio(db);
-            await db.update(insertables).set({ isVisible: true });
-            await seedInserts(20, { day: "2026-03-01" });
-
-            const stale = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&from=2026-04-01&to=2026-04-30`
-            );
-            expect(await stale.json<PartUsageOut[]>()).toHaveLength(1);
-
-            const lifetime = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await lifetime.json<PartUsageOut[]>()).toHaveLength(0);
-        });
-
-        it("ignores hidden parts", async () => {
-            await seedPartStudio(db);
-
-            const res = await anonymousGet(
-                `/api/analytics/unused/library/${TEST_LIBRARY_ID}?threshold=0&${ALL_TIME}`
-            );
-            expect(await res.json<PartUsageOut[]>()).toHaveLength(0);
+            const body = await get();
+            expect(body.checkProblems).toMatchObject({
+                [ProblemKind.NO_FIT]: 3,
+                [ProblemKind.ALREADY_FASTENED]: 1,
+                [ProblemKind.STOP_FACE]: 0
+            });
+            expect(body.errorPicks).toBe(3);
+            expect(body.errorUsers).toBe(2);
         });
     });
 

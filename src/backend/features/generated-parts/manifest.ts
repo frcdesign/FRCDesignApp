@@ -1,5 +1,5 @@
 /**
- * The manifest robot-code releases beside a set's Part Studios, as a file tab
+ * The manifest `fs release` writes beside a set's Part Studios, as a file tab
  * (`fasteners.parts.json`): each studio's configuration and parts, by its tab
  * in that document. A load reads it from the version it loads, so a generated
  * tab's records are always its own release's.
@@ -27,6 +27,8 @@ const recordSchema = z.object({
 export type GeneratedRecord = z.infer<typeof recordSchema>;
 
 const studioSchema = z.object({
+    /** What the app calls the part, whatever its tab is named. */
+    name: z.string().optional(),
     feature: z.string(),
     mateConnector: z.string().optional(),
     topMateConnector: z.string().optional(),
@@ -38,11 +40,13 @@ const manifestSchema = z
     .object({ studios: z.record(z.string(), studioSchema) })
     .loose();
 
-/** A tab a manifest names: which set's studio it is, and which manifest says so. */
+/** A tab a manifest names: which set's studio it is, which manifest says so, and its name there. */
 export interface GeneratedTab {
     set: string;
     key: string;
     manifestElementId: string;
+    /** Shown in place of the tab's name, which a release leaves as it finds it. */
+    name?: string;
 }
 
 /**
@@ -93,7 +97,7 @@ export function parseManifest(
     }
     const parsed = manifestSchema.safeParse(json);
     if (!parsed.success) {
-        // The schema's complaint is for whoever fixes robot-code, so it's logged
+        // The schema's complaint is for whoever fixes `fs release`, so it's logged
         console.error(`Invalid manifest: ${tabName}`, parsed.error.message);
         throw new GeneratedManifestError(`Invalid manifest: ${tabName}`);
     }
@@ -109,7 +113,7 @@ export function generatedTabs(
     return Object.fromEntries(
         Object.entries(manifest.studios).map(([key, studio]) => [
             studio.elementId,
-            { set, key, manifestElementId }
+            { set, key, manifestElementId, name: studio.name }
         ])
     );
 }

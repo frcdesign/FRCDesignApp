@@ -55,7 +55,7 @@ const partsSchema = z.record(
 
 const scanSchema = z.object({
     parts: partsSchema,
-    // The scan's own key, from robot-code's FeatureScript.
+    // The scan's own key, from its FeatureScript in `featurescripts/`.
     circles: z.array(circularEdgeSchema),
     planes: z.array(planeSchema).default([])
 });

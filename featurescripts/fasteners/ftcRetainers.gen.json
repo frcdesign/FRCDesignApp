@@ -1,0 +1,61 @@
+{
+  "source": "featurescripts/fasteners/ftcRetainerTables.py",
+  "studios": {
+    "retainer": {
+      "name": "Retention ring",
+      "feature": "fastenerRetainer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "location": {
+        "documentId": "51595963ff8376d871dc5832",
+        "elementId": "d8b95f70a930f3fe27dfb891"
+      },
+      "records": [
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "MM_8"
+          },
+          "name": "8 mm E-Clip",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "MM_12"
+          },
+          "name": "12 mm E-Clip",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER"
+          },
+          "name": "8 mm E-Clip",
+          "vendor": "McMaster-Carr",
+          "partNumber": "98543A114",
+          "url": "https://www.mcmaster.com/98543A114/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "size": "MM_8"
+          },
+          "name": "8 mm E-Clip",
+          "vendor": "goBILDA",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GOBILDA",
+            "size": "MM_12"
+          },
+          "name": "12 mm E-Clip",
+          "vendor": "goBILDA",
+          "material": "Carbon Steel"
+        }
+      ]
+    }
+  }
+}

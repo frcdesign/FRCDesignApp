@@ -11,7 +11,7 @@ const released = releasedStudio(NUT_MANIFEST, {
     key: "nut",
     manifestElementId: "manifest"
 });
-// The tab's configuration, as robot-code writes it and Onshape answers it
+// The tab's configuration, as `fs release` writes it and Onshape answers it
 const parameters = parseOnshapeConfiguration({
     ...NUT_MANIFEST.studios.nut.configuration,
     btType: "BTConfigurationResponse-2019"

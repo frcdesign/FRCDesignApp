@@ -2,7 +2,7 @@
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
-import { type PartChoice, type ScrewChoice } from "./studios";
+import { type PartChoice, type ScrewChoice, type StudioInput } from "./studios";
 
 export enum FastenerMode {
     /** Long enough for each hole, from what it goes through. */
@@ -94,6 +94,12 @@ export interface PickCheckIn {
     flipped?: SelectedEntity[];
     flipScrews?: boolean;
     options?: FastenerOptions;
+    /**
+     * The screw's inputs that still follow the picks, none set by hand. Where
+     * the picks would change one, no problem is answered: the form follows,
+     * and checks again with the screw it will run with.
+     */
+    followed?: StudioInput[];
 }
 
 export enum ProblemSeverity {
@@ -101,6 +107,27 @@ export enum ProblemSeverity {
     ERROR = "error",
     /** It will be, but not as well as it should: a screw that doesn't fit, say. */
     WARNING = "warning"
+}
+
+/** What kind of problem a pick has, as analytics counts them. */
+export enum ProblemKind {
+    /** A target that gave no circular edge. */
+    NOT_A_HOLE = "not-a-hole",
+    /** A face none of whose holes is made for the screw's size. */
+    NO_HOLE_OF_SIZE = "no-hole-of-size",
+    /** A hole that won't plan ready. */
+    NO_FIT = "no-fit",
+    /** A hole that plans ready, with a warning. */
+    HOLE_WARNING = "hole-warning",
+    /** A hole with a library screw in it already. */
+    ALREADY_FASTENED = "already-fastened",
+    /** An edge to exclude that isn't a hole in the faces picked. */
+    NOT_IN_FACES = "not-in-faces",
+    STOP_FACE = "stop-face",
+    /** A screw to update that isn't one. */
+    NOT_A_SCREW = "not-a-screw",
+    /** A screw to update whose hole won't plan ready. */
+    SCREW_NO_FIT = "screw-no-fit"
 }
 
 /** Why a pick won't be fastened or replaced as asked, or what's off about how it will be, keyed as the client keys its rows. */
@@ -111,8 +138,16 @@ export interface PickProblem {
     severity: ProblemSeverity;
 }
 
+/** Auto Assembly's, with what kind it is. */
+export interface AssemblyPickProblem extends PickProblem {
+    kind: ProblemKind;
+}
+
 export interface PickCheckOut {
-    problems: PickProblem[];
+    /** None while `isFollowing`. */
+    problems: AssemblyPickProblem[];
+    /** The form is about to follow the picks to another screw, and check again. */
+    isFollowing?: boolean;
     /** The size the first picked hole is made for: what Size follows until it's chosen by hand. */
     holeSize?: string;
     /** Whether that hole is countersunk: what Head follows until it's chosen by hand. */
@@ -141,7 +176,7 @@ export enum PickList {
 export interface RunPick {
     list: PickList;
     entity: SelectedEntity;
-    problem?: Omit<PickProblem, "key">;
+    problem?: Omit<AssemblyPickProblem, "key">;
 }
 
 export enum HoleStatus {

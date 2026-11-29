@@ -45,9 +45,21 @@ describe("parseManifest", () => {
             [NUT_TAB]: {
                 set: "fasteners",
                 key: "nut",
-                manifestElementId: "manifest"
+                manifestElementId: "manifest",
+                name: undefined
             }
         });
+        const named = parseManifest(
+            JSON.stringify({
+                studios: {
+                    nut: { ...NUT_MANIFEST.studios.nut, name: "Hex nut" }
+                }
+            }),
+            "fasteners.parts.json"
+        );
+        expect(
+            generatedTabs(named, "fasteners", "manifest")[NUT_TAB].name
+        ).toBe("Hex nut");
         const nut = releasedStudio(manifest, {
             set: "fasteners",
             key: "nut",

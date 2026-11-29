@@ -9,6 +9,7 @@ import {
     AssemblyTaskAction,
     AssemblyTaskState,
     PickList,
+    ProblemKind,
     ProblemSeverity,
     RunPartRole,
     SelectedEntityType,
@@ -29,6 +30,7 @@ import {
 import { FASTENER_SET } from "../../../../__test_utils__/fastener-set";
 import { type QueryClient } from "@tanstack/react-query";
 import {
+    selectionKey,
     toSelectedEntities,
     useOnshapeSelection,
     type OnshapeSelection
@@ -40,7 +42,7 @@ import {
     settleChoices
 } from "../options";
 import { PICK_CHECK_DELAY_MS } from "../queries";
-import { useAutoAssemblyStore } from "../store";
+import { specifiedKey, useAutoAssemblyStore } from "../store";
 import * as Notifications from "../../../lib/notifications";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { AutoAssemblyPanel } from "./auto-assembly-panel";
@@ -51,7 +53,8 @@ import { UtilityTab } from "../../../lib/app-tab";
 import {
     FASTENER_LIBRARY,
     FastenerKind,
-    type FastenerSet
+    type FastenerSet,
+    StudioInput
 } from "@backend/features/auto-assembly/studios";
 
 vi.mock("../../../lib/api-client", () => ({
@@ -135,6 +138,14 @@ afterEach(() => vi.restoreAllMocks());
 
 /** Long enough for the picks to settle and the check to answer. */
 const SETTLED = { timeout: PICK_CHECK_DELAY_MS + 1000 };
+
+/** The screw's inputs the picks still set, as the panel sends them with a check. */
+function followedInputs(): StudioInput[] {
+    const { specified } = useAutoAssemblyStore.getState();
+    return Object.values(StudioInput).filter(
+        (id) => !specified.includes(specifiedKey("screw", id))
+    );
+}
 
 describe("AutoAssemblyPanel", () => {
     it("says so until the library has loaded the fasteners, and shows them at the version its load bumps to", async () => {
@@ -340,6 +351,85 @@ describe("AutoAssemblyPanel", () => {
         expect(screen.queryByLabelText("Fully threaded")).toBeNull();
     });
 
+    it("won't insert while every hole picked has an error", async () => {
+        const queryClient = createTestQueryClient();
+        renderPanel(queryClient);
+        await userEvent.click(
+            screen.getByText("Circular edges", { selector: "p" })
+        );
+        const edge = { ...face("E"), entityType: "EDGE" };
+        select(edge);
+        expect(insertButton().disabled).toBe(false);
+        const settled = settleChoices(
+            FASTENER_SET,
+            useAutoAssemblyStore.getState()
+        );
+        queryClient.setQueryData(
+            pickCheckQueryKey({
+                assembly: ASSEMBLY,
+                selectionMode: SelectionMode.LOCATIONS,
+                targets: toSelectedEntities([edge]),
+                excluded: [],
+                replaced: [],
+                options: fastenerOptions(settled),
+                followed: followedInputs()
+            }),
+            {
+                problems: [
+                    {
+                        key: selectionKey(edge),
+                        message: "Nothing fits.",
+                        severity: ProblemSeverity.ERROR,
+                        kind: ProblemKind.NO_FIT
+                    }
+                ]
+            }
+        );
+
+        await waitFor(
+            () => expect(insertButton().disabled).toBe(true),
+            SETTLED
+        );
+    });
+
+    it("says to activate the first list when something it takes is picked with no list taking picks", async () => {
+        const toast = vi.spyOn(Notifications, "showInfoToast");
+        renderPanel();
+        act(() => useOnshapeSelection.getState().finishSelecting());
+        const edge = { ...face("E"), entityType: "EDGE" };
+
+        // Circular edges takes edges, not faces
+        select(face("F"));
+        expect(toast).not.toHaveBeenCalled();
+        select(face("F"), edge);
+        expect(toast).toHaveBeenCalledWith(
+            "To make selections, activate the circular edges selection parameter.",
+            { id: expect.any(String) }
+        );
+        expect(useAutoAssemblyStore.getState().targets).toEqual([]);
+
+        // Folded away, it's still the list to activate
+        toast.mockClear();
+        await userEvent.click(screen.getByText("Selections"));
+        select();
+        select(edge);
+        expect(toast).toHaveBeenCalledTimes(1);
+
+        // Under Faces, only a face: an edge to exclude is never the first pick
+        await userEvent.click(screen.getByText("Selections"));
+        await choose("Select by", "Faces");
+        act(() => useOnshapeSelection.getState().finishSelecting());
+        toast.mockClear();
+        select();
+        select(edge);
+        expect(toast).not.toHaveBeenCalled();
+        select(edge, face("F"));
+        expect(toast).toHaveBeenCalledWith(
+            "To make selections, activate the faces selection parameter.",
+            { id: expect.any(String) }
+        );
+    });
+
     it("sizes the screw by the first hole picked, until Size is chosen by hand", async () => {
         const toast = vi.spyOn(Notifications, "showInfoToast");
         const queryClient = createTestQueryClient();
@@ -362,7 +452,8 @@ describe("AutoAssemblyPanel", () => {
                 ),
                 excluded: [],
                 replaced: [],
-                options: fastenerOptions(settled)
+                options: fastenerOptions(settled),
+                followed: followedInputs()
             }),
             { problems: [], holeSize: "QUARTER_20" }
         );
@@ -408,7 +499,10 @@ describe("AutoAssemblyPanel", () => {
                     targets: toSelectedEntities(state.targets),
                     excluded: [],
                     replaced: [],
-                    options: fastenerOptions(settleChoices(FASTENER_SET, state))
+                    options: fastenerOptions(
+                        settleChoices(FASTENER_SET, state)
+                    ),
+                    followed: followedInputs()
                 }),
                 { problems: [], holeSize: "NO_10_32", isHoleCountersunk }
             );
@@ -501,7 +595,8 @@ describe("AutoAssemblyPanel", () => {
                 replaced: toSelectedEntities(
                     useAutoAssemblyStore.getState().replaced
                 ),
-                options: fastenerOptions(settled)
+                options: fastenerOptions(settled),
+                followed: followedInputs()
             }),
             {
                 problems: [],
@@ -536,7 +631,8 @@ describe("AutoAssemblyPanel", () => {
                 targets: [],
                 excluded: [],
                 replaced: toSelectedEntities(state.replaced),
-                options: fastenerOptions(settleChoices(FASTENER_SET, state))
+                options: fastenerOptions(settleChoices(FASTENER_SET, state)),
+                followed: followedInputs()
             }),
             {
                 problems: [],

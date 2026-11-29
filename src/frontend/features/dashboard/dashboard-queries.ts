@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { apiGet } from "../../lib/api-client";
 import type {
+    AutoAssemblyUsageOut,
     DailyUsePoint,
     FeatureReachOut,
     FeatureScriptUsageOut,
@@ -14,7 +15,6 @@ import type {
     OverviewUsageOut,
     PartUsageOut,
     ReportSummary,
-    UnusedOptionOut,
     UseSourceUsage,
     VersionManagerTotals
 } from "@backend/features/analytics/contract";
@@ -86,6 +86,17 @@ export function getOverviewFeatureScriptsQuery(range: DayRange) {
     return overviewQuery<FeatureScriptUsageOut>("featurescripts", range);
 }
 
+export function getAutoAssemblyQuery(range: DayRange) {
+    return queryOptions<AutoAssemblyUsageOut>({
+        queryKey: ["analytics", "auto-assembly", range.from, range.to],
+        placeholderData: keepPreviousData,
+        queryFn: () =>
+            apiGet("/analytics/auto-assembly", {
+                query: { from: range.from, to: range.to }
+            })
+    });
+}
+
 export function getOverviewFeatureReachQuery(range: DayRange) {
     return overviewQuery<FeatureReachOut>("feature-reach", range);
 }
@@ -123,60 +134,6 @@ export function getPartsQuery(libraryId: LibraryId, range: DayRange) {
         queryFn: () =>
             apiGet("/analytics/parts" + toLibraryPath(libraryId), {
                 query: { from: range.from, to: range.to }
-            })
-    });
-}
-
-export function getUnusedQuery(
-    libraryId: LibraryId,
-    threshold: number,
-    range: DayRange
-) {
-    return queryOptions<PartUsageOut[]>({
-        queryKey: [
-            "analytics",
-            "unused",
-            libraryId,
-            threshold,
-            range.from,
-            range.to
-        ],
-        placeholderData: (previous, query) =>
-            keepSameLibrary(previous, query, libraryId),
-        queryFn: () =>
-            apiGet("/analytics/unused" + toLibraryPath(libraryId), {
-                query: {
-                    threshold: threshold.toString(),
-                    from: range.from,
-                    to: range.to
-                }
-            })
-    });
-}
-
-export function getUnusedOptionsQuery(
-    libraryId: LibraryId,
-    threshold: number,
-    range: DayRange
-) {
-    return queryOptions<UnusedOptionOut[]>({
-        queryKey: [
-            "analytics",
-            "unused-options",
-            libraryId,
-            threshold,
-            range.from,
-            range.to
-        ],
-        placeholderData: (previous, query) =>
-            keepSameLibrary(previous, query, libraryId),
-        queryFn: () =>
-            apiGet("/analytics/unused-options" + toLibraryPath(libraryId), {
-                query: {
-                    threshold: threshold.toString(),
-                    from: range.from,
-                    to: range.to
-                }
             })
     });
 }

@@ -34,6 +34,7 @@ import {
     isBody,
     isEdge,
     isFace,
+    onUnfocusedPick,
     type OnshapeSelection,
     selectionKey,
     toSelectedEntities,
@@ -53,7 +54,7 @@ import {
     usePickProblems,
     usePrepareHoles
 } from "../queries";
-import { useAutoAssemblyStore } from "../store";
+import { specifiedKey, useAutoAssemblyStore } from "../store";
 import { FastenerOptionsForm, FormInputRow } from "./fastener-options-form";
 import { LastRunCallout } from "./last-run-callout";
 import { m } from "../../../paraglide/messages";
@@ -95,6 +96,26 @@ export function AutoAssemblyPanel(props: AutoAssemblyPanelProps): ReactNode {
 
 /** One toast at a time, the latest change's. */
 const SCREW_FOLLOWED_TOAST_ID = "auto-assembly-screw-followed";
+
+/** One toast however many picks land outside a list. */
+const ACTIVATE_LIST_TOAST_ID = "auto-assembly-activate-list";
+
+interface FirstList {
+    label: () => string;
+    accepts: (selection: OnshapeSelection) => boolean;
+}
+
+/** The list each way of selecting starts with, the one people pick into. */
+function firstList(mode: SelectionMode): FirstList {
+    switch (mode) {
+        case SelectionMode.FACES:
+            return { label: m.autoAssemblyFaces, accepts: isFace };
+        case SelectionMode.LOCATIONS:
+            return { label: m.autoAssemblyCircularEdges, accepts: isEdge };
+        case SelectionMode.SCREWS:
+            return { label: m.autoAssemblyScrewsToUpdate, accepts: isBody };
+    }
+}
 
 /** Follows what's picked, and says so where the screw's type or size changed. */
 function followAndAnnounce(
@@ -153,6 +174,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const excluded = useAutoAssemblyStore((state) => state.excluded);
     const replaced = useAutoAssemblyStore((state) => state.replaced);
     const stopFace = useAutoAssemblyStore((state) => state.stopFace);
+    const specified = useAutoAssemblyStore((state) => state.specified);
     const setTargets = useAutoAssemblyStore((state) => state.setTargets);
     const setExcluded = useAutoAssemblyStore((state) => state.setExcluded);
     const setReplaced = useAutoAssemblyStore((state) => state.setReplaced);
@@ -184,6 +206,14 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const pickCount =
         picks.targets.length + picks.excluded.length + picks.replaced.length;
     const isFtc = settled.form[FormInput.PROGRAM] === Program.FTC;
+    // What the picks still set, so the check holds back problems the follow is about to change
+    const followed = useMemo(
+        () =>
+            Object.values(StudioInput).filter(
+                (id) => !specified.includes(specifiedKey("screw", id))
+            ),
+        [specified]
+    );
     const checkBody = useMemo(
         (): PickCheckIn | undefined =>
             pickCount === 0
@@ -192,9 +222,10 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                       assembly,
                       selectionMode: mode,
                       ...picks,
-                      options: isFtc ? undefined : fastenerOptions(settled)
+                      options: isFtc ? undefined : fastenerOptions(settled),
+                      followed
                   },
-        [assembly, mode, isFtc, settled, picks, pickCount]
+        [assembly, mode, isFtc, settled, picks, pickCount, followed]
     );
     const {
         problems,
@@ -238,6 +269,29 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const isRunning = job?.state === AssemblyJobState.RUNNING;
     const problem = (entity: OnshapeSelection) =>
         problems.get(selectionKey(entity));
+    // Every hole or screw picked has an error, so a run would fasten nothing
+    const fastened = isScrews ? replaced : targets;
+    const isNothingToFasten =
+        !isChecking &&
+        fastened.length > 0 &&
+        fastened.every((entity) => problem(entity)?.status === Status.ERROR);
+
+    // A pick in Onshape with no list taking it goes nowhere, which reads as selection not working
+    useEffect(
+        () =>
+            onUnfocusedPick((added) => {
+                const list = firstList(mode);
+                if (added.some(list.accepts)) {
+                    showInfoToast(
+                        m.autoAssemblyActivateList({
+                            list: list.label().toLocaleLowerCase()
+                        }),
+                        { id: ACTIVATE_LIST_TOAST_ID }
+                    );
+                }
+            }),
+        [mode]
+    );
 
     const insert = () => {
         const body: AutoAssemblyIn = {
@@ -339,6 +393,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                     disabled={
                         isFtc ||
                         picks.targets.length + picks.replaced.length === 0 ||
+                        isNothingToFasten ||
                         (isStopFace && !picks.stopFace) ||
                         isRunning ||
                         hold !== undefined ||

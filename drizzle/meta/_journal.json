@@ -127,6 +127,13 @@
             "when": 1795477213309,
             "tag": "0017_feature_times",
             "breakpoints": true
+        },
+        {
+            "idx": 18,
+            "version": "6",
+            "when": 1795934204074,
+            "tag": "0018_auto_assembly_analytics",
+            "breakpoints": true
         }
     ]
 }
