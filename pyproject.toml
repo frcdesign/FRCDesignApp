@@ -126,6 +126,19 @@ title = "FTC Bearings"
 folder = "bearings"
 definition = "ftcBearingTables.py"
 
+# FRCDesign's flanged bushings. Not released yet: give it its FRCDesignLib document as its frontend.
+[tool.fs.parts.bushings]
+title = "Bushings"
+folder = "bushings"
+definition = "bushingTables.py"
+
+# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[tool.fs.parts.bearingHats]
+title = "Bearing Hats"
+folder = "bearingHats"
+definition = "hatTables.py"
+
 [tool.pytest.ini_options]
 testpaths = ["fs/tests", "fs/vscode-extension/server/tests"]
 python_files = ["*test*.py"]

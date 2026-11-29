@@ -1,29 +1,29 @@
 # Auto Assembly from FeatureScripts, and simplification
 
-**Status: Robot motor declares its part and allows simplification, untried in Onshape.** On cert: the annotations and
-their checks, `core/autoAssembly.fs`, `core/simplify.fs`, the library snapshots (`fs/fs_cli/library.py`) and Robot motor.
-Robot bearing and Robot bushing, and FRCDesignApp's **Assemble FeatureScript parts**, are on their branches
-(`claude/featurescript-auto-assembly-rb4du7` in each repo). Not yet: Robot gear, Robot lighten, Robot shaft's hardware,
-and the app's simplification. This is the contract between the FeatureScripts and the app for two
-things built together:
+**Status: Robot motor, Robot bearing, Robot bearing retention and Robot bushing declare their parts, and FRCDesignApp's
+**Assemble FeatureScript parts** places them; none of it is tried in Onshape yet.** Built: the annotations and their
+checks, `core/autoAssembly.fs`, `core/simplify.fs`, `core/bearing.fs`, the library snapshots
+(`fs/fs_cli/library.py`), the bushings and bearing hats part sets, and those features. Not yet: Robot gear, Robot
+lighten, Robot shaft's hardware, swapping an Auto Assembly body for its part, and the app's simplification. This is the
+contract between the FeatureScripts and the app for two things built together:
 
 - **Declared parts**: a FeatureScript names the library part that goes where it cut something, and Auto Assembly puts
   that part in an assembly.
 - **Simplification**: one switch, set per Part Studio or assembly and carried down into what they contain, that makes
   the features which allow it build something lighter.
 
-They meet in the Auto Assembly body: the simple body a declaration draws for a big part (a gear, a motor) is what a simplified
-feature builds too.
+They meet in the Auto Assembly body: the simple body a declaration draws for a big part (a motor, later a gear) is what
+a simplified feature builds too.
 
 ## What's there already
 
 - **FRCDesignApp's Auto Assembly** (`docs/architecture/auto-assembly.md` there). It fastens library screws, washers and nuts into holes picked in an assembly: it scans Part Studios with
   FeatureScript it evaluates (`hole-scan.fs`), plans each hole, inserts the parts in one call, and fastens each to a
-  mate connector. Its decisions already say parts a FeatureScript declares should join it rather than becoming a tool
-  of their own. It also records that Onshape's API can't replace an instance or change its configuration, so
+  mate connector. Declared parts run the same way, with a scan of their own (`part-scan.fs`). It also records that Onshape's API can't replace an instance or change its configuration, so
   replacing is deleting and inserting.
-- **The fasteners part set** (`featurescripts/fasteners/`, [parts.md](parts.md)): Part Studios generated from a
-  Python catalog, each with a mate connector at a fixed spot, and a manifest the library loads. A connector a feature
+- **The fasteners, bearings, bushings and bearing hats part sets** (`featurescripts/fasteners/`,
+  `featurescripts/bearings/`, `featurescripts/bushings/`, `featurescripts/bearingHats/`, [parts.md](parts.md)): Part
+  Studios generated from a Python catalog, each with a mate connector at a fixed spot, and a manifest the library loads. A connector a feature
   makes is named in a fasten mate as `<featureId>.<id>`, which is how the app fastens to one, since Onshape's API
   lists no connector a feature makes.
 - **FRCDesign's library** has the parts to place, as Part Studios modeled by hand, configured by one enum each:
@@ -52,11 +52,10 @@ feature builds too.
 
 The first declarations:
 
-- **Robot shaft**: a shaft end screw in a tapped end, and a retaining ring or e-clip in a groove.
-- **Robot gear**: a COTS gear in place of its modeled one.
 - **Robot motor**: the motor or gearbox whose face it cut (see [Robot motor](#robot-motor)).
-- **Robot bearing** (Robot bearing hat, renamed) and **Robot bushing** (new): the bearing or bushing in the bore it
-  cuts, and the bearing's retention: its hat, or its screws (see [Robot bearing and Robot bushing](#robot-bearing-and-robot-bushing)).
+- **Robot bearing** and **Robot bushing** (both new): the bearing or bushing in each bore they cut. **Robot bearing
+  retention** (Robot bearing hat, renamed): a bearing's hat, or its screws (see
+  [Robot bearing and Robot bushing](#robot-bearing-and-robot-bushing)).
 
 ### The declaration
 
@@ -65,12 +64,13 @@ A declaration is an attribute, `frcAutoAssembly`, naming a library Part Studio a
 ```
 {
     "version" : 1,
-    "kind" : AutoAssemblyKind.SHAFT_END_SCREW,  // SHAFT_END_SCREW, RETAINING_RING, E_CLIP, GEAR
-    "documentId" : "...",                       // the library Part Studio, with no version
+    "kind" : AutoAssemblyKind.BEARING,      // MOTOR, GEARBOX, BEARING, BUSHING, BEARING_HAT, SCREW
+    "documentId" : "...",                   // the library Part Studio, with no version
     "elementId" : "...",
-    "configuration" : { "Configuration" : "_1_2__L___10_32__Heavy_Duty_" },   // parameter id to option id
-    "spec" : { "size" : "#10-32", "depth" : 0.5 * inch },   // what the feature cut for it, by kind
-    "name" : "Shaft End Screw (WCP) 1/2\" L (#10-32, Heavy Duty)"   // for messages, when the app can't place it
+    "configuration" : { "size" : "IN_1_2" },   // parameter id to option id
+    "spec" : { "outerDiameter" : 1.125 * inch, "width" : 0.313 * inch },   // what the feature cut for it, by kind
+    "name" : "1/2\" Hex Bearing",           // for messages, when the app can't place it
+    "connector" : "mateConnector"           // the library part's connector it takes, by name
 }
 ```
 
@@ -79,93 +79,85 @@ A declaration is an attribute, `frcAutoAssembly`, naming a library Part Studio a
   configuration is the app's selection (parameter id to option id), as the app stores and sends it: a declaration
   stays good while the studio keeps those ids, which [Keeping referenced parts stable](#keeping-referenced-parts-stable)
   guards. A FeatureScript is released only to offer a new product, or a new kind.
-- **`spec`** is what the feature built for the part, so the app can say a product doesn't fit (a 3/8" ring on a 1/2"
-  groove) rather than insert it.
+- **`spec`** is what the feature built for the part, so the app can say a product doesn't fit rather than insert it.
+  The app doesn't check it yet. A screw's says how far below its seat the Part Studio's holes start, through a part
+  that isn't in it, and that part's hole (`seatHeight`, `seatHoleDiameter`): a COTS hat's, which Auto Assembly places
+  in the same run.
+- **`nut`**, on a screw's alone, is the nut to put where it comes out the far side: the fasteners' Nut studio and its
+  type. Without one, a screw through its holes gets no nut; a tapped hole's declares none.
 - **`version`** is the attribute's format. A new optional field leaves it as it is; a field changing meaning bumps
-  it, and the app reads every version it has read before (the attribute exception in `AGENTS.md`).
+  it, and the app reads every version it has read before (the attribute exception in `AGENTS.md`). The app leaves out
+  a connector whose version it doesn't know.
 
 It's set in up to two places, each with its own job: on a host connector, and on an Auto Assembly body.
 
 ### The host connector: placing it with no mates
 
-Where the hardware attaches to a part the feature made or cut, the feature puts a mate connector on that part,
-carrying the declaration: the shaft's end, for its screw; the groove, for its ring; the plate, for a motor. It comes
-into the assembly with that part, so Auto Assembly can place and fasten every screw, ring and motor on it with nobody
-mating anything. It's named by the
-feature's id and a fixed name (`firstEnd`, `secondEnd`), so a mate to it survives the feature being edited.
-
-A gear has no host in its feature, so it has no host connector: its Auto Assembly body carries it (below).
+Where the part attaches to a part the feature cut, the feature puts a mate connector on that part, carrying the
+declaration: the plate, for a bearing or bushing in its bore. It comes into the assembly with that part, so Auto
+Assembly can place and fasten every bearing on it with nobody mating anything. It's named by the feature's id and a
+fixed name (`place`, then `bearing<n>` for its location, then `mateConnector`), so a mate to it survives the feature
+being edited. A fasten mate names a
+connector by its whole id, each part joined with `.`: Robot bearing's first is `<featureId>.place.bearing1.mateConnector`.
 
 ### Auto Assembly bodies
 
-Only parts big enough to plan around get one: gears, motors, bearings and bushings. Simple hardware (end screws,
-e-clips, retaining rings, screws and bolts) gets a host connector alone; Auto Assembly places it, and nothing in the
-Part Studio stands for it.
+Robot bushing and Robot motor have an **Auto assembly body** checkbox, on by default and remembered. An Auto
+Assembly body is a separate, simple solid part for the part's envelope, which carries the declaration too: a ring at
+the part's outside diameter, with its bore, and a flanged part's flange.
 
-A feature declaring such a part has an **Auto Assembly body** checkbox, on by default and remembered (Robot motor's
-builds its block motor). An Auto Assembly body is a separate, simple solid part for the part's envelope, which carries the declaration too:
-
-| Kind | Auto Assembly body |
-| --- | --- |
-| Gear | One extrude of one sketch: its pitch circle, with its bore as an inner loop, as thick as the gear. Two meshing gears' Auto Assembly bodies touch where their teeth would mesh |
-| Motor, gearbox | FRCDesign's Block Motor, Block MAXPlanetary or Block PlanetaryX, configured for it, or Robot motor's own envelope where those have none |
-
-The gear's Auto Assembly body has no involutes, fillets or cuts, so a gearbox of them regenerates fast; it's also what Robot
-gear builds when simplified (see [Simplification](#simplification)).
-
-Every Auto Assembly body is named as its product, so the Part Studio's parts list reads as the hardware does. It's excluded from
-the bill of materials (`PropertyType.EXCLUDE_FROM_BOM`), since the bill counts the real part once it's placed, and all
-Auto Assembly bodies share one translucent appearance, so none is mistaken for a part to make.
+Every Auto Assembly body is named as its product, so the Part Studio's parts list reads as the hardware does. It's
+excluded from the bill of materials (`PropertyType.EXCLUDE_FROM_BOM`), since the bill counts the real part once it's
+placed, and all Auto Assembly bodies share one translucent appearance (`AUTO_ASSEMBLY_BLUE`), so none is mistaken for a
+part to make.
 
 ### An Auto Assembly body's mate connectors map to the real part's
 
-An Auto Assembly body has its own mate connectors, each named and placed where the library part has one of the same name. So in
-an assembly an Auto Assembly body is mated like any part: a person inserts or copies it, fastens it where it goes, and Auto
-Assembly later swaps it for the real part on those same mates. A host connector is named and placed as the part's
-connector it takes, so it's fastened to the same way.
+An Auto Assembly body has its own mate connectors, each named and placed where the library part has one of the same
+name. So in an assembly an Auto Assembly body is mated like any part: a person inserts or copies it, fastens it where it
+goes, and Auto Assembly can later swap it for the real part on those same mates. A host connector is named and placed
+as the part's connector it takes, so it's fastened to the same way.
 
 | Kind | Connectors (on the Auto Assembly body, and on the library part) |
 | --- | --- |
-| Shaft end screw | `seat`: the center of the head's underside, Z from shank to head (the fasteners' convention) |
-| Retaining ring, e-clip | `face`: the center of one flat face, Z into the ring, as a washer's; X toward an e-clip's opening |
-| Gear | `bottom` and `top`: on its axis, on each face, Z out of the gear; X through a tooth |
 | Motor, gearbox | `face`: the center of its mounting face, Z into the motor, X to the right of its face as its drawing shows it (Robot motor's tables' convention) |
-| Bearing, bushing | `mateConnector`: where it seats, as FRCDesign's bearings part set's is (`featurescripts/bearings/`): on its axis, at a flange's underside or a radial bearing's top face, Z out of the hole |
+| Bearing, bushing | `mateConnector`: where it seats, as FRCDesign's bearings part set's is (`featurescripts/bearings/`): on its axis, at a flange's underside or a radial bearing's top face, Z out of the hole. `topMateConnector` on a flange's top, Z up (a radial bearing's top is its seat), and `bottomMateConnector` on its bottom face, Z down (`bearingConnectors`) |
+| Bearing hat | `mateConnector`: the center of its bore on the face it sits on, Z out of the face, X toward a mounting hole (the bearing hats part set's) |
+| Screw | `mateConnector`: the center of the head's underside, Z from shank to head (the fasteners' convention) |
 
-Robot gear's profile centers a tooth on its sketch's X axis, so a library gear whose connectors' X goes through a tooth
-meshes as modeled. The library's own studios name their connectors with Mate connector features of those names; a
-generated part set's studios make them, and its manifest names them, as the fasteners' do.
-
-A host connector is placed to match: the shaft's end face's center, Z out of the shaft, for an end screw's `seat`; the
-groove's wall nearer the shaft's end, Z into the groove, for a ring's `face`; the plate's face under the motor's, Z
-out of the plate, for a motor's `face`.
+The library's own studios name their connectors with Mate connector features of those names; a generated part set's
+studios make them, and its manifest names them, as the fasteners' do.
 
 ### Placing declared parts
 
-Auto Assembly gains declared parts beside holes, run the same way:
+FRCDesignApp's **Assemble FeatureScript parts**, a button on its Auto Assembly page, opens a dialog listing every
+declared part in the assembly. Each can be left out, and one whose hole has a far side can be **flipped**: seated on
+the host's other face, facing the other way, as a plate mirrored in the assembly needs. Its run:
 
-1. **Scan.** A second scan beside `hole-scan.fs`, `part-scan.fs`, returns each body with an `frcAutoAssembly`
-   attribute: its part id, whether it's an Auto Assembly body or a host connector, its declaration, and each of its connectors'
-   names, coordinate systems and ids as a fasten mate names them (`lastModifyingOperationId`, joined with `.`). It's
-   cached by the same immutable keys as the hole scan.
-2. **Pick.** Picking an Auto Assembly body, a part with host connectors, or a whole instance takes every declaration in it;
-   picking nothing takes every one in the assembly. A host connector already fastened to, or with an Auto Assembly body on it, is
-   left to that.
-3. **Resolve.** Each declaration's document and element are looked up among the loaded insertables, giving the
+1. **Scan.** `part-scan.fs` returns each mate connector carrying an `frcAutoAssembly` attribute on a part: the part's
+   id, the connector's declaration, its coordinate system, and its id as a fasten mate names it
+   (`lastModifyingOperationId`, joined with `.`). It also returns the connector's far side: the host's circular edge on
+   its axis farthest behind it. A connector on an Auto Assembly body is left out. It's cached by the same immutable
+   keys as the hole scan.
+2. **Resolve.** Each declaration's document and element are looked up among the loaded insertables, giving the
    version the library loaded last, and its configuration is parsed as any selection is (`toSelection`). A studio the
-   library doesn't have, a configuration it doesn't offer, a connector the library part lacks, or a part that doesn't
-   fit its `spec`, gets no part, with why.
-4. **Insert** each part where its Auto Assembly body is, or at its host connector, from that version, in the run's one
-   `transformedinstances` call.
-5. **Mate.**
-    - In place of an Auto Assembly body: each mate naming one of the Auto Assembly body's connectors is rewritten to name the real part's
-      connector of the same name, so the part lands where the Auto Assembly body was and keeps its mates. Then the Auto Assembly body,
-      which nothing references now, is deleted.
-    - At a host connector: a fasten mate from it to the part's connector.
-6. **Record** one use per part placed, with a `UseTarget` of its own, so the dashboard can show declared parts beside
-   fastened holes.
+   library doesn't have, a configuration it doesn't offer, or a part with no connector, gets no part, with why. A
+   connector with its part already on it is left alone.
+3. **Plan screws.** A screw is planned as Auto Assembly plans a picked hole, from its connector into the holes behind
+   it, through a hole as deep as its `seatHeight` first. Its length is the one declared, or with none, the one its
+   holes need. Where it comes out the far side, it gets its declared nut, in its size, from its vendor where it makes
+   that nut. Into threads, it gets none. A screw whose holes don't fit it gets no part, with the planner's reason.
+4. **Insert** each part chosen at its host connector, or a flipped one at its far side, and each screw's nut at the
+   far side of its holes, from that version, in the run's one `transformedinstances` call.
+5. **Mate** each part's connector to its host connector with a fasten mate; a flipped part's to the implicit connector
+   at the center of the hole's far rim, which points out of the far face; a nut's to the implicit connector at the
+   center of its holes' far edge. A flip needs nothing more from the feature.
+6. **Record** one use per part placed, as an insert from Auto Assembly's FeatureScript parts, so the dashboard shows
+   them apart from fastened holes.
 
-Swapping back, to an Auto Assembly body, is the same in reverse, which simplification uses for assemblies (below).
+Later, picking an Auto Assembly body, a part with host connectors, or a whole instance takes only the declarations in
+it; and an Auto Assembly body a person mated is swapped for its part, each of its mates rewritten to name the real
+part's connector of the same name.
 
 ### Keeping referenced parts stable
 
@@ -183,20 +175,20 @@ generated part set never changes a released option id (`AGENTS.md`).
 
 ### Where the products come from
 
-- **Generated part sets**, for simple parts: e-clips and retaining rings first, then end screws, and eventually
-  bearings. They join the fasteners part set (or one beside it), so each studio has its connectors where the
-  convention says, and one catalog writes the feature's table, the studios' configurations and the manifest.
-  FRCDesignLib has no e-clip for goBILDA's 8 mm and 12 mm REX shafts; generated, it would.
-- **The library's own studios and assemblies**, for parts whose model is the point: gears, with their vendors'
-  pockets and hubs, and motors. Each gets its connectors added in FRCDesignLib. A studio whose connector a configuration loses is caught by the
-  library's load as it is today (`UNSTABLE_MATE_CONNECTOR`). Until a studio has them, its gears are declared and drawn,
-  and Auto Assembly says the part can't be placed.
+- **Generated part sets**, for bearings, bushings and WCP's bearing hats (`featurescripts/bearings/`,
+  `featurescripts/bushings/`, `featurescripts/bearingHats/`), and screws and nuts (`featurescripts/fasteners/`). Each
+  studio has its connector where the convention says, and one catalog writes the feature's table, the studios'
+  configurations and the manifest, so a feature knows a part's sizes, as Robot bearing retention knows a hat's thickness. Until
+  a set is released, its parts have no document, and the features declare nothing and say so. The hats' sizes are
+  estimates until confirmed against FRCDesignLib's model.
+- **The library's own studios**, for Robot motor's motors, from a snapshot of FRCDesignLib (`fs/fs_cli/library.py`). A
+  studio whose connector a configuration loses is caught by the library's load as it is today
+  (`UNSTABLE_MATE_CONNECTOR`).
 
-The features' product lists are generated, as the fasteners' tables are (see
+The library's product lists are generated, as the fasteners' tables are (see
 [fs-cli.md](fs-cli.md#generating-lookup-tables)): a Python definition reads a snapshot of the library from FRCDesign's
 public API (`/api/library-data` and `/api/configuration/insertable/{id}`, as `fastenerTables.py fetch` does), and
-writes each product's document, element, configuration, name and Auto Assembly body dimensions into a `*.gen.fs` table, with no
-version. A gear's product also sets its teeth, pitch and bore.
+writes each product's document, element, configuration and name into a `*.gen.fs` table, with no version.
 
 ## Simplification
 
@@ -333,77 +325,99 @@ Simplified Model on when the assembly is simplified.
 
 ## Robot bearing and Robot bushing
 
-Robot bearing hat is renamed **Robot bearing**: its Feature Type Name and its file (`fs mv` to
-`bearing/robotBearing.fs`), never its constant, `robotBearingHat`, which documents store (`docs/featurescripts/featurescript-style.md`,
-"Released feature constants"). **Robot bushing** is new. They share their placement in `core/bearing.fs`; Robot bushing
-is Robot bearing without retention.
+**Robot bearing** and **Robot bushing** are new: each cuts bores, one at each sketch point picked, and declares its part
+in each. They share their placement in `core/bearing.fs`. **Robot bearing retention** is Robot bearing hat, renamed:
+its Feature Type Name and its file (`fs mv` to `released/bearing/robotBearingRetention.fs`), never its constant,
+`robotBearingHat`, which documents store (`docs/featurescripts/featurescript-style.md`, "Released feature constants"). It holds one
+bearing in, at its bore's edge.
 
-### What both do
+### What Robot bearing and Robot bushing do
 
-Both now cut the bore, as Robot motor cuts its face, rather than taking one already cut. The dialog, in Robot motor's
-shape and from the same `core/` predicates:
+Both cut the bores, as Robot motor cuts its face. Their dialogs follow std's hole's order, from `core/` predicates:
 
-| Group | Parameters |
-| --- | --- |
-| Bearing (Bushing) | **Bearing**: one of FRCDesign's bearings part set's FRC bearings (`featurescripts/bearings/`), by Vendor, Type, Bore, Size, Dimensions and Seal, skipping a level with one option (`robotBearingTable`); or **Bushing**: one of FRCDesign's bushings part set's (`featurescripts/bushings/`), by Vendor, Bore, Size, Material and Dimensions, the same way (`bushingTable`). Robot bearing's then has Bore fit and its clearance (`boreFitPredicate`, `core/fit.fs`); Robot bushing's has none, as a COTS bushing is pressed in |
-| Position | The location (`locationPredicate`: a sketch point, circle, or mate connector), Merge scope (`holeMergeScopePredicate`), Flip primary axis and Reorient secondary axis (`axisOrientationPredicate`), Angle reference and Angle (`angleReferencePredicate`, `angleOffsetPredicate`), Starting offset (`startOffsetPredicate`) |
-| Retention (Robot bearing) | Below |
-| Other options | Auto Assembly body |
+1. **Style** (Robot bearing, for a flanged bearing): Simple, or Counterbore, as the hole's.
+2. **Sketch points to place bearings** (bushings): any number of sketch points, circles, or mate connectors, and Merge
+   scope (`bearingLocationPredicate`).
+3. **Bearing**: one of FRCDesign's bearings part set's FRC bearings (`featurescripts/bearings/`), by Vendor, Type,
+   Bore, Size, Dimensions and Seal (`robotBearingTable`). Or **Bushing**: one of the bushings part set's
+   (`featurescripts/bushings/`), by Vendor, Bore, Size, Material and Dimensions (`bushingTable`).
+4. **Start plane** (from the sketch plane, or a selected plane) and **Opposite direction**, as the hole's
+   (`bearingDirectionPredicate`, `holeStartPredicate` in `core/stdHole.fs`).
+5. **Bore fit** and its clearance (Robot bearing; `boreFitPredicate`, `core/fit.fs`), where the hole's Diameter goes.
+   Robot bushing has none, as a COTS bushing is pressed in.
+6. **Counterbore diameter** and **Counterbore depth** (Robot bearing, with Counterbore), with the hole's names, ids
+   (`cBoreDiameter`, `cBoreDepth`) and icons: set by editing logic to the flange's diameter plus Bore fit's clearance,
+   and its thickness, so the flange sits flush.
+7. **Auto assembly body** (Robot bushing), in Other options.
 
 What they do:
 
-1. **Editing logic**: `mountingEditLogic`, as Robot motor's: std's hole heuristics set the merge scope to the parts at
-   the location, and Flip primary axis so the bore goes into them, unless they've been set.
-2. **The plane**: the location's, offset, turned to the angle reference and Angle, and flipped; its normal points out
-   of the face the bearing sits on.
-3. **The bore**: a circle at the product's outside diameter plus Bore fit's clearance (a bushing's, at its outside
-   diameter), extruded through the merge
-   scope behind the plane and subtracted from it, in one boolean, as Robot motor's pilot is. A flanged product's
-   flange sits on the face; the bore is its body's diameter, not its flange's. The part the plane is on, of the merge
-   scope's, is the host.
-4. **Declaration**: a host connector on the host at the bore's center, on the plane, Z out of the bore, X the plane's
-   (so the angle reference turns it): the bearing set's `mateConnector`. A bearing's product is its set's studio, with
-   its record's configuration; until the set is released, the studio has no document, and the feature declares
-   nothing and says so.
-5. **Auto Assembly body**: a ring at the part's outside diameter, its hole at its bore's corners (the set's
-   `boreRadius`; a bushing's at its nominal size), into the bore, and a flanged bearing's flange on the face, at the
-   set's flange sizes: one extrude each.
-6. **Retention** (Robot bearing): below.
+1. **Editing logic** (`bearingEditLogic`): std's hole heuristics, with a point at every location, set the merge scope
+   to the parts there, and Opposite direction so the bores go into them, unless they've been set.
+2. **The planes**: each location's, flipped by Opposite direction; each normal points out of the face its bearing sits
+   on, and its X axis is the location's.
+3. **The bores**: at each plane, from where Start plane starts it (`holeStartPlane`: the sketch plane, or where its axis
+   meets the selected plane), a circle at the product's outside diameter plus Bore fit's clearance (a bushing's, at
+   its outside diameter), extruded through the merge scope behind it, and a counterbore its depth. All are subtracted
+   in one boolean, as Robot motor's pilot is. The part each plane is on, of the merge scope's, is that bore's host.
+4. **Declarations**: at each bore, a host connector on its host at the bore's center, Z out of the bore, X the plane's: the bearing set's `mateConnector`. It's on the face, or on a counterbore's
+   floor, where the flange sits. Beside it go the part's other connectors, `topMateConnector` and
+   `bottomMateConnector`, where the part's are, for mating to the part's place; they declare nothing. Each bore's operations are under `place.bearing<n>`, `<n>` its location's place in
+   the selection. A part's product is its set's studio, with its record's configuration; until the set is released,
+   the studio has no document, and the feature declares nothing and says so.
+5. **Auto Assembly bodies** (Robot bushing): at each bore, a ring at the part's outside diameter, its hole at its
+   bore's corners (its nominal size), into the bore, and its flange on the face, at the set's flange sizes. Robot
+   bearing has none.
 
-`"Auto Assembly" : true` on both. Neither allows simplification: their Auto Assembly bodies are already as simple as they get.
+`"Auto Assembly" : true` on both.
 
-### Retention (Robot bearing)
+### Robot bearing retention
 
-**Retention** is a checkbox driving its own group (`"Driving Parameter" : "retention"`), off by default and remembered.
-Off, the bearing is cut and declared with nothing holding it. On, its group starts with a **Retention type**, Hat or
-Screws. Both use the Position group's angle reference and Angle, and cut their holes through the same merge scope.
+It takes **Bearing edge to place retention**: a bore's circular edge, as Robot bearing hat did. The bore's diameter is
+the edge's, and its plane is the edge's, its normal out of the hole. Flip primary axis, Reorient secondary axis, Angle
+reference and Angle turn it, but for a custom hat or custom screws, whose selections place them. Its holes are cut into the
+edge's part, which is the host of what it declares.
 
-**Hat** is the old feature's: COTS, Standard or Custom hat (a dropdown in the group), its mounting holes and their hole
-tables. A standard or COTS hat's size is **Hat centers** (1.25, 1.5 or 2 in.); every hat's bore is the bearing's. Its
-Auto Assembly options:
+A top level **Retention type** is Hat or Screws. Under it, a second: **Hat type** (COTS, Standard hat or Custom hat),
+or **Screws type** (Standard screws or Custom screws).
 
-- A COTS hat declares itself: WCP's Bearing Retention Hat for the bearing's outside diameter at Hat centers (0.875 in.
-  at 1.25 or 2 in., 1.125 in. at 1.5 or 2 in.), or an error. Its connector goes on the bearing's part at the bore's
+**Hat** is the old feature's hats, with their mounting holes and hole tables:
+
+- A standard hat's size is **Hat centers** (1.25, 1.5 or 2 in.). A standard or custom hat's bore is the edge's.
+- A COTS hat is **Hat**: one of FRCDesign's bearing hats part set's WCP hats, by the bearing's outside diameter and
+  centers (0.875 in. at 1.25 or 2 in., 1.125 in. at 1.5 or 2 in.; `hatTable`). A hat for another bearing than the
+  one nearest the edge's diameter is an error. It declares itself: its connector goes on the host at the bore's
   center, X toward a mounting hole.
-- **Declare screws**, for a standard or custom hat: a screw at each mounting hole, seated on the hat's top, from the
-  fasteners part set: Screw vendor, Screw head, Screw finish, and Screw length or **Automatic length** (no length in
-  the declaration, for Auto Assembly to size from what the hole goes through). #10-32 only, as the hat's holes are;
-  24 tpi tapped holes declare none, with an info saying why. Each is on a connector named as the fasteners' own
-  (`mateConnector`), Z out of the hole. A COTS hat's screws aren't declared, as the library doesn't give its
-  thickness, so where they seat; Auto Assembly's hole fastening can fasten them.
 
 **Screws** retains the bearing with screw heads over its outer race or flange:
 
-- **Holes**: Tapped or Clearance, with their hole tables, as Robot bearing hat's.
-- **Count**: 2 or 3, evenly around the bore (180 or 120 degrees apart), from the plane's X axis.
-- **Hole circle**: the bearing's outside diameter, plus the hole, plus a 0.03 in. wall each side, so each hole clears
+- **Standard screws**: 2 or 3 (**Screw count**), evenly around the bore (180 or 120 degrees apart), from the plane's X
+  axis. Their hole circle is the bore's diameter, plus the hole, plus a 0.03 in. wall each side, so each hole clears
   the bore and a head over it overlaps the bearing (`screwPositions`); **Override hole circle** sets it by hand.
-- **Declare screws**: as a printed hat's, seated on the bearing's part's face. No washer or nut is declared; Auto
-  Assembly's planner adds a nut to a hole it fastens through.
+- **Custom screws**: one at each of **Screw locations**, any number of vertices, circles or mate connectors, as a
+  custom hat's mounting locations are picked.
+
+**Mounting holes**: Tapped or Clearance, with their hole tables, as Robot bearing hat's.
+
+**Auto assembly**, a checkbox driving its own group, on by default and remembered, declares a screw at each mounting
+hole. Its screw and nut are lookup tables of the fasteners part set's #10-32s, as the set's records configure them
+(`screwTable`, `nutTable`):
+
+- **Screw**: Vendor, Head and Finish, skipping a level with one option, then Length. Length lists only the lengths
+  made in those, after **Automatic**: no length in the declaration, for Auto Assembly to size from what the hole goes
+  through.
+- **Nut**, where the holes aren't tapped: the nut declared on each screw.
+- 24 tpi tapped holes declare no screws, with an info saying why: the set has no #10-24s.
+- Each screw is on a connector named as the fasteners' own (`mateConnector`), Z out of the hole.
+- A standard or custom hat's screws seat on its top. A COTS hat's seat as high as it is thick, with `seatHeight` and
+  `seatHoleDiameter` in their spec, so Auto Assembly goes through the hat it places in the same run. A screw
+  retention's seat on the host's face.
+
+`"Auto Assembly" : true`.
 
 ### Robot bushing
 
-The same, with the bushings part set's bushings, and no Retention group: `featurescripts/bushing/`.
+Robot bearing's placement, with the bushings part set's bushings: `featurescripts/bushing/`.
 
 The bushings part set (`featurescripts/bushings/`, `libraryBushing`, in a Bushing Part Studio) is built as the bearings'
 is, from FRCDesignLib's Flanged Bushing records, with flanges from The Thrifty Bot's STEP files and FRCDesignLib's
@@ -413,9 +427,9 @@ WCP's and ThriftyBot's, and Generic's of the same: VEX no longer sells bushings,
 
 ### What changes for documents
 
-Robot bearing hat's released documents select a bore's edge, which Robot bearing no longer takes. Following
-`AGENTS.md`'s "Backwards compatibility", the parameters change with no migration: a document updating to it shows the
-feature's error until its location is picked again.
+Robot bearing hat's released documents keep their bearing edge, and update to Robot bearing retention. Following
+`AGENTS.md`'s "Backwards compatibility", the hat tables' parameters go with no migration: a standard hat takes the
+default Hat centers, and a custom hat's bore is its edge's.
 
 ## Icons in the FeatureScripts tab
 
@@ -456,30 +470,27 @@ Library parts whose admin marked a simplification parameter show the Simplified 
 
 ## What to try in Onshape
 
-Each of these is unverified, and the design leans on it:
+Each of these is unverified, and the run leans on it:
 
-1. A fasten mate made through the API to a connector a custom feature made with a nested id (`id + "firstEnd"` inside
-   a feature) names it as `<featureId>.firstEnd`, and keeps resolving after the feature is edited.
-2. `lastModifyingOperationId` of that connector, in an evaluated script, gives the same id.
-3. An attribute set on a solid and on a mate connector body can be read back by an evaluated script.
-4. A mate's queries can be rewritten through the API (updating the assembly feature), so it names another instance's
-   connector, and the instance moves onto it.
+1. A fasten mate to a connector a custom feature made keeps resolving after the feature is edited. (It's named by its
+   whole id joined with `.`, as `<featureId>.place.bearing1.mateConnector`, by the owner.)
+2. `lastModifyingOperationId` of that connector, in an evaluated script, gives that id (the owner expects so).
+3. An attribute set on a solid and on a mate connector body can be read back by an evaluated script, and
+   `qMateConnectorsOfParts` finds a connector a feature attached to a part with `owner`.
+4. An Auto Assembly body with Exclude from BOM is left out of an assembly's bill of materials.
 5. A FeatureScript reads a configuration variable with `getVariable`, and its value changes with the configuration.
 6. A Derived feature's configuration can be set to an expression of the Part Studio's own variable (`#Simplified`).
 7. The API can set an assembly's configured instances: an instance's configuration per the assembly's configuration.
 8. The API can add a configuration input to an assembly, and configure an instance's suppression by it.
-9. An Auto Assembly body with Exclude from BOM is left out of an assembly's bill of materials.
-10. A library gear studio's mate connectors stay put across its configurations.
-11. A Part Studio configuration variable named `Simplified` and an assembly checkbox input named `Simplified` can be
-    passed from one to the other when an assembly configures its instances.
+9. A Part Studio configuration variable named `Simplified` and an assembly checkbox input named `Simplified` can be
+   passed from one to the other when an assembly configures its instances.
 
-## Still to decide
+## Later
 
-- **Which part sets first.** Proposed: e-clips and retaining rings, then end screws, as part sets; gears from the
-  library's studios, with connectors added by hand.
-- **What's left, in order.** The Onshape checks; then Robot gear; Robot lighten; Robot shaft's hardware with the first
-  part set; then the app: the part scan and run, the manifest's icons and references, and the Simplify menu. The
-  manifest lists no referenced products yet (`autoAssembly` is a boolean): the admin card's guard needs `fs release`
-  to collect them from a feature's tables.
-- **Robot motor's envelopes.** Proposed: read from Block Motor's sketches through Onshape's features endpoint, a call
-  or two.
+Each its own branch, on this contract:
+
+- **Swapping Auto Assembly bodies**: a mate's queries rewritten through the API to name the real part's connector.
+- **The app's simplification**: the Simplify menu, and Follow simplified in Auto Assembly.
+- **Robot motor's envelopes**: read from Block Motor's sketches through Onshape's features endpoint, a call or two.
+- **Robot gear, Robot shaft's hardware and Robot lighten**: gears from the library's studios, end screws, retaining
+  rings and e-clips from part sets of their own.

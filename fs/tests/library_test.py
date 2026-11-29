@@ -2,7 +2,7 @@
 
 import pytest
 
-from fs_cli.library import LibraryError, product
+from fs_cli.library import LibraryError, product, records
 
 PARTS = {
     "NEO Brushless Motor": {
@@ -38,3 +38,32 @@ def test_a_product_the_snapshot_cant_give_fails():
         product(PARTS, "Kraken")
     with pytest.raises(LibraryError, match=r"Version has no option V3 \(it offers V1.0, V1.1\)"):
         product(PARTS, "NEO Brushless Motor", {"Version": "V3"})
+
+
+BUSHING = {
+    "name": "Flanged Bushing",
+    "documentId": "doc",
+    "elementId": "tab",
+    "elementType": "PARTSTUDIO",
+    "parameters": [
+        {
+            "id": "List_vendor",
+            "name": "Vendor",
+            "type": "enum",
+            "default": "Default",
+            "options": [{"id": "Default", "name": "Generic"}, {"id": "WCP", "name": "West Coast Products"}],
+        },
+        {"id": "Flag", "name": "Simplified Model", "type": "boolean", "default": True, "options": []},
+    ],
+    "records": [
+        {"values": {}, "name": "Generic bushing"},
+        {"values": {"List_vendor": "WCP"}, "name": "WCP bushing", "partNumber": "WCP-0999"},
+    ],
+}
+
+
+def test_records_name_every_enum_option_by_its_name():
+    assert records(BUSHING) == [
+        {"name": "Generic bushing", "partNumber": None, "options": {"Vendor": "Generic"}},
+        {"name": "WCP bushing", "partNumber": "WCP-0999", "options": {"Vendor": "West Coast Products"}},
+    ]

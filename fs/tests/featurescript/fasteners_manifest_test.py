@@ -28,6 +28,12 @@ STANDARD = DEFINITION["STANDARD"]
 Variant = DEFINITION["Variant"]
 
 
+def test_a_nylocks_dome_is_mcmaster_carrs():
+    # Measured from its model, in the catalog's exact fractions (the tables round them to 6 places)
+    nylock = DEFINITION["NUT_DIMENSIONS"]["NO_10_32"]["NYLOCK"]
+    assert nylock.height - nylock.hex_height == Fraction(5, 128)
+
+
 def test_store_screws_replace_the_snapshots():
     screws = DEFINITION["SCREWS"]
     wcp_button = screws[("WCP", "NO_10_32", "BUTTON")]
