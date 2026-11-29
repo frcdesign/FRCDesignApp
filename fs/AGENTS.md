@@ -71,7 +71,8 @@ Every git branch pushes to the backend's main workspace. Releases are asked for 
 workflow runs on cert once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
 GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
 feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes
-every soft release on cert.
+every soft release on cert. A feature whose changes aren't ready to release is held in `[tool.fs.held]`, which every
+release and `fs publish` refuse (see `docs/featurescripts/fs-cli.md#holding-a-release`).
 
 A "top level option" means a horizontal enum at the top of the feature (see `docs/featurescripts/featurescript-style.md`'s
 "Horizontal enums go at the top").

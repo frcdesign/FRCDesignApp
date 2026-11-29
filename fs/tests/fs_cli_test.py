@@ -2556,3 +2556,27 @@ def test_deprecate_takes_the_feature_out_of_the_app(repo, onshape):
     assert list(onshape.part_studios[("front", "fw")]) == ["DEPRECATED Robot frame"]
     assert "DEPRECATED Robot frame icon.svg" in [name for name, _ in files.values()]
 
+
+
+def test_held_features_are_refused_by_release_and_release_files_and_skipped_by_publish(repo, onshape, capsys):
+    app_frame(repo, onshape)
+    pyproject = repo / "pyproject.toml"
+    pyproject.write_text(pyproject.read_text() + '[tool.fs.held]\nrobotFrame = "Its hubs aren\'t tried yet."\n')
+    assert run(onshape, "release", "robotFrame", "--minor", "-y") == 2
+    assert "robotFrame is held back from release ([tool.fs.held]): Its hubs aren't tried yet." in capsys.readouterr().err
+    (repo / "releases").mkdir()
+    (repo / "releases" / "frame.toml").write_text('name = "robotFrame"\nbump = "minor"\n')
+    assert run(onshape, "releases") == 2
+    assert "held back from release" in capsys.readouterr().err
+    # A soft release made before it was held isn't published
+    onshape.versions_by_document["back"] = [Version("1", "Robot frame - v1.1.0"), Version("2", "Robot bore - v0.1.0")]
+    assert run(onshape, "publish", "-y") == 0
+    assert "Held back ([tool.fs.held]):\n  Robot frame - v1.1.0" in capsys.readouterr().out
+    assert [v.name for v in onshape.versions_by_document["front"]] == ["Robot bore - v0.1.0"]
+
+
+def test_held_must_say_why(repo, onshape, capsys):
+    pyproject = repo / "pyproject.toml"
+    pyproject.write_text(pyproject.read_text() + "[tool.fs.held]\nrobotFrame = true\n")
+    assert run(onshape, "releases") == 2
+    assert "[tool.fs.held] maps each name held back from release to why" in capsys.readouterr().err

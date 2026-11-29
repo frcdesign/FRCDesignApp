@@ -506,7 +506,7 @@ def soft_releases(workspace: Workspace, names: set[str] | None = None) -> list[S
     missing = []
     seen = set()
     for version in reversed(remote.versions(workspace.instance)):
-        feature = _versioned_feature(version.name)
+        feature = versioned_feature(version.name)
         if feature is None or feature in seen or (names is not None and feature not in names):
             continue
         # A part set's own releases, or FeatureScripts' (whose deprecations are theirs too)
@@ -556,7 +556,7 @@ def unmodeled_examples(workspace: Workspace, releases: list[SoftRelease]) -> lis
     return unmodeled
 
 
-def _versioned_feature(name: str) -> str | None:
+def versioned_feature(name: str) -> str | None:
     """The feature a backend version releases (`Robot frame - v1.3.0`) or deprecates (`DEPRECATED Robot frame`), or
     None for other versions."""
     released = parse_version_name(name)

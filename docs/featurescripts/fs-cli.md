@@ -605,6 +605,21 @@ uv run fs publish robotFrame     # just one feature's (or a part set's: fs publi
 uv run fs changes robotFrame     # what's changed since main
 ```
 
+### Holding a release
+
+`[tool.fs.held]` in `pyproject.toml` holds a FeatureScript or part set back from its frontend, while changes to it
+that aren't ready ride along on cert and main. Each key is the name `fs release` takes (a FeatureScript's file name,
+without `.fs`, or a part set's), and its value says why:
+
+```toml
+[tool.fs.held]
+robotBearingRetention = "Robot bearing hat's rework hasn't been tried in Onshape."
+```
+
+`fs release` refuses it, and a release file naming it fails `fs releases`, the pull request check. `fs publish` leaves
+out a soft release of it, made before it was held, so main doesn't make it hard. A test release to a library still
+runs, to try it. Delete its line to release it.
+
 ### Test releases
 
 A test release, to a library (`--to DOC`, a library document), does the same there, from any branch, but isn't

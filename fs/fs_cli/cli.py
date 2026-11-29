@@ -37,6 +37,7 @@ from fs_cli.release import (
     run_release,
     soft_releases,
     unmodeled_examples,
+    versioned_feature,
 )
 from fs_cli.remote import OnshapeRemote, Remote, file_name_for, is_local
 from fs_cli.renames import (
@@ -1328,6 +1329,10 @@ def release(workspace: Workspace, args: argparse.Namespace) -> int:
                     f"`fs release {sets[0]}`."
                 )
     if document.role is Role.FRONTEND:
+        stems = {module.path.name.removesuffix(".fs") for module in _select_modules(_project(config), [script])}
+        held = next((config.held[name] for name in [args.name, *sorted(stems)] if name in config.held), None)
+        if held is not None:
+            raise UsageError(f"{args.name} is held back from release ([tool.fs.held]): {held}")
         check_main_branch(config)
         if args.hard:
             check_hard(config)
@@ -1457,6 +1462,13 @@ def publish(workspace: Workspace, args: argparse.Namespace) -> int:
     config = workspace.config
     names = {each.title if (each := config.part_set(name)) else feature_name_for(name) for name in args.names}
     releases = soft_releases(workspace, names or None)
+    held_names = {each.title if (each := config.part_set(name)) else feature_name_for(name) for name in config.held}
+    held = [release for release in releases if versioned_feature(release.version.name) in held_names]
+    if held:
+        print("Held back ([tool.fs.held]):")
+        for release in held:
+            print(f"  {release.version.name}")
+        releases = [release for release in releases if release not in held]
     if not releases:
         print("There are no soft releases to publish: every frontend has its release versions.")
         return 0

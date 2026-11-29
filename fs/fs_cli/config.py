@@ -112,6 +112,8 @@ class Config:
         publish_branch: The git branch soft releases are published on (`fs publish`), where releases on `main_branch`
             are only soft; None to publish on `main_branch`, beside hard releases.
         default_icon: The `.svg` FRCDesignApp shows for a released feature with no icon of its own.
+        held: What mustn't be released to a frontend yet, by the name `fs release` takes (a FeatureScript's or a part
+            set's), with why (`[tool.fs.held]`): `fs release`, release files and `fs publish` hold it back.
     """
 
     root: pathlib.Path
@@ -125,6 +127,7 @@ class Config:
     main_branch: str | None = None
     publish_branch: str | None = None
     default_icon: pathlib.Path | None = None
+    held: dict[str, str] = dataclasses.field(default_factory=dict)
 
     @property
     def backend(self) -> InstancePath:
@@ -207,6 +210,7 @@ def parse_config(root: pathlib.Path, data: dict) -> Config:
         default_icon=(
             root / data.get("path", "featurescripts") / data["default_icon"] if "default_icon" in data else None
         ),
+        held=_held(data.get("held", {})),
     )
     if "frontend" in data:
         config.frontend = _named(config, "[tool.fs] frontend", data["frontend"], Role.FRONTEND)
@@ -215,6 +219,12 @@ def parse_config(root: pathlib.Path, data: dict) -> Config:
         raise ConfigError("[tool.fs.parts] must hold a table for each part set.")
     config.parts = tuple(_part_set(config, name, entry) for name, entry in parts.items())
     return config
+
+
+def _held(entries: object) -> dict[str, str]:
+    if not isinstance(entries, dict) or not all(isinstance(why, str) and why for why in entries.values()):
+        raise ConfigError("[tool.fs.held] maps each name held back from release to why, as a string.")
+    return dict(entries)
 
 
 _URL = re.compile(r"(https://[a-z0-9-]+\.onshape\.com)/documents/(\w+)(?:/w/(\w+))?/?$")

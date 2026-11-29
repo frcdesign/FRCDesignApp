@@ -14,7 +14,8 @@ overlap it (two or three around the bore, or at locations picked). It declares a
 
 ## Changelog
 
-Since Robot bearing hat's last release:
+Held back from release (`[tool.fs.held]` in `pyproject.toml`) until it's tried in Onshape. Since Robot bearing hat's
+last release:
 
 - Renamed Robot bearing retention. It still takes the bore's edge.
 - A top level Retention type: Hat (the old feature's hats) or Screws. A second top level option is Hat type, or

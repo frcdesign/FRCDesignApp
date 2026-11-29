@@ -83,6 +83,11 @@ url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
 role = "frontend"
 url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
 
+# Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
+# docs/featurescripts/fs-cli.md#holding-a-release). A test release to a library still runs.
+[tool.fs.held]
+robotBearingRetention = "Robot bearing hat's rework into Robot bearing retention (hats and screws around a bore's edge) hasn't been tried in Onshape."
+
 # Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
 # they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
 # the document people insert them from (see docs/featurescripts/parts.md)

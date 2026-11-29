@@ -93,6 +93,9 @@ def load(config: Config, path: pathlib.Path) -> ReleaseFile:
     bump = data.get("bump")
     if bump is not None and bump not in [version_type.value for version_type in VersionType]:
         raise ReleaseFileError(f"{where}: bump is major, minor, or patch, not {bump!r}.")
+    held = config.held.get(name) or config.held.get(pathlib.Path(name).stem)
+    if held is not None:
+        raise ReleaseFileError(f"{where}: {name} is held back from release ([tool.fs.held]): {held}")
     part_set = config.part_set(name)
     hard = data.get("hard", False)
     if not isinstance(hard, bool):
