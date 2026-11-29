@@ -17,6 +17,8 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # Holds DEPLOY_KEY, for cert and main alone
+    environment: onshape
     steps:
       - uses: actions/checkout@v4
         with:

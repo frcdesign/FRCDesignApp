@@ -331,16 +331,18 @@ release. `fs releases` lists and checks the pending files without calling Onshap
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
   `main`).
 
-It needs:
+Its secrets are in the `onshape` environment (Settings, Environments), whose deployment branches are `cert` and `main`
+alone, so no other branch's workflow can read them. It needs:
 
-- The secrets `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
+- `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
   and the frontend documents, whose allocation a run spends only on releases (a release's calls, plus one a studio it
   pushes). A frontend document with `keys` needs those too, set in the workflow's environment.
 - Its commits pushed to `cert` past `cert`'s ruleset, which requires a pull request: the workflow's own token can't
   bypass a repository ruleset (GitHub Actions isn't offered in its bypass list), so it pushes with a deploy key. Make
   a key pair (`ssh-keygen -t ed25519 -f onshape-deploy -N "" -C "Onshape workflow"`), add `onshape-deploy.pub` under
-  the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the secret
-  `DEPLOY_KEY`, add Deploy keys to the ruleset's bypass list (Always allow), and delete both files. Without it, a run's
+  the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the environment's secret
+  `DEPLOY_KEY`, add Deploy keys to `cert`'s ruleset's bypass list (Always allow), and delete both files. Leave them off
+  `main`'s, whose ruleset restricts updates: nothing the workflows run pushes to `main`. Without it, a run's
   releases are made, and only its push fails (GH013), leaving their files on cert; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
