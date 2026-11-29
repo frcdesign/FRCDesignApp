@@ -183,6 +183,28 @@ describe("selectInsertablesToLoad", () => {
             nut,
             undefined
         ]);
+        expect(targets.map((target) => target.name)).toEqual([
+            "Tab e-nut",
+            "Tab e-other"
+        ]);
+    });
+
+    it("names a generated tab as its manifest does", () => {
+        const [target] = selectInsertablesToLoad(
+            GROUP,
+            [tab("e-nut")],
+            [],
+            false,
+            {
+                "e-nut": {
+                    set: "fasteners",
+                    key: "nut",
+                    manifestElementId: "m",
+                    name: "Hex nut"
+                }
+            }
+        );
+        expect(target.name).toBe("Hex nut");
     });
 
     it("seeds sortOrder from the tab position", () => {

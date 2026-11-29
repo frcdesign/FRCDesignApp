@@ -471,7 +471,7 @@ export function selectInsertablesToLoad(
             },
             // OnshapeElementType and the app ElementType share these values.
             elementType: tab.elementType as unknown as ElementType,
-            name: tab.name,
+            name: generated[tab.id]?.name ?? tab.name,
             microversionId: tab.microversionId,
             sortOrder,
             generated: generated[tab.id]

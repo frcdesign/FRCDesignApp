@@ -27,6 +27,8 @@ const recordSchema = z.object({
 export type GeneratedRecord = z.infer<typeof recordSchema>;
 
 const studioSchema = z.object({
+    /** What the app calls the part, whatever its tab is named. */
+    name: z.string().optional(),
     feature: z.string(),
     mateConnector: z.string().optional(),
     topMateConnector: z.string().optional(),
@@ -38,11 +40,13 @@ const manifestSchema = z
     .object({ studios: z.record(z.string(), studioSchema) })
     .loose();
 
-/** A tab a manifest names: which set's studio it is, and which manifest says so. */
+/** A tab a manifest names: which set's studio it is, which manifest says so, and its name there. */
 export interface GeneratedTab {
     set: string;
     key: string;
     manifestElementId: string;
+    /** Shown in place of the tab's name, which a release leaves as it finds it. */
+    name?: string;
 }
 
 /**
@@ -109,7 +113,7 @@ export function generatedTabs(
     return Object.fromEntries(
         Object.entries(manifest.studios).map(([key, studio]) => [
             studio.elementId,
-            { set, key, manifestElementId }
+            { set, key, manifestElementId, name: studio.name }
         ])
     );
 }
