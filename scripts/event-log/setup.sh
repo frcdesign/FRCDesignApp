@@ -4,7 +4,7 @@
 # environment, signed in to the FRCDesign.org account. See README.md.
 set -euo pipefail
 
-ENV="${1:?usage: setup.sh <cert|prod>}"
+ENV="${1:?usage: setup.sh <staging|prod>}"
 : "${CATALOG_TOKEN:?set CATALOG_TOKEN to an API token with Workers R2 Storage Edit and Basin Catalog Edit}"
 
 BUCKET="frc-design-app-${ENV}-events"

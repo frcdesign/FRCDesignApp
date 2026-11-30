@@ -15,7 +15,7 @@ frontend = "frontend"
 # The repo on GitHub: released FeatureScripts link to it.
 github = "https://github.com/frcdesign/FRCDesignApp"
 # The git branch releases to frontend documents run on, once it's what GitHub has (see docs/featurescripts/fs-cli.md#branches).
-main_branch = "cert"
+main_branch = "staging"
 # The git branch soft releases are published on (`fs publish`): releases on main_branch are soft, and reaching it makes
 # them hard.
 publish_branch = "main"

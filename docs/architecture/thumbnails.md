@@ -76,7 +76,7 @@ A generated tab whose manifest names `partFiles` asks Onshape for no thumbnail:
 2. Steps of `PART_FILES_BATCH` (100) configurations each copy both sizes to
    `thumbnailKey`, keyed by `partFileKey`: `toKey` of the configuration's values, normalized
    as a download's selection is. The default's land on the default keys. Each
-   configuration costs up to six R2 calls, so a step stays inside cert's 1,000
+   configuration costs up to six R2 calls, so a step stays inside staging's 1,000
    subrequests.
 3. With the default's copied, the insertable's urls point at them. Without
    them, or when copying fails, the load asks Onshape for the default as for

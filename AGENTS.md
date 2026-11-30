@@ -106,7 +106,7 @@ than generating another. Delete the branch's `.sql`, its snapshot and its
 `_journal.json` entry, run `npx drizzle-kit generate --name <feature>`, and
 carry over anything written by hand, such as a backfill; `npm run
 check:migrations` checks it applies, with data and without. Never edit a
-migration another branch added, or one already applied to cert or production.
+migration another branch added, or one already applied to staging or production.
 
 KV is for what may expire or be lost: sessions, and caches that save Onshape
 calls. Every key belongs to a `kvStore` (`lib/kv-store.ts`) declared beside the
@@ -283,23 +283,23 @@ checks no files and passes whatever is wrong.
 
 # Pushing to main
 
-`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`staging` is where pull requests merge, and it deploys to staging. Pushing it to
 `main` deploys production and publishes every soft FeatureScript release on
-`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
-`git log origin/main..origin/cert`.
+`staging` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/staging`.
 
 If that holds non-trivial work from another branch than the one being shipped,
 stop and ask before pushing, naming those commits. That's a feature, a
 migration, or a soft FeatureScript release. Ask even when told to push: a
 hotfix headed for production may sweep a feature along with it.
 
-`main` holds nothing `cert` lacks, so `cert` reaches it by fast-forward:
-`git push origin origin/cert:main`. Never force-push `main`.
+`main` holds nothing `staging` lacks, so `staging` reaches it by fast-forward:
+`git push origin origin/staging:main`. Never force-push `main`.
 
-An emergency fix that can't wait for the rest of `cert` goes onto `main` alone,
-committed or cherry-picked there. The Sync cert workflow
-(`.github/workflows/sync-cert.yml`) then merges `main` into `cert`. If that
-conflicts, it fails: merge `main` into `cert` by hand before anything else
+An emergency fix that can't wait for the rest of `staging` goes onto `main` alone,
+committed or cherry-picked there. The Sync staging workflow
+(`.github/workflows/sync-staging.yml`) then merges `main` into `staging`. If that
+conflicts, it fails: merge `main` into `staging` by hand before anything else
 reaches `main`.
 
 # Tests
@@ -370,12 +370,12 @@ browser tab, with placeholder ids, so the guarded pages and controls show:
 the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
 is mocked, so whatever they ask Onshape for fails. A real launch always wins.
 
-Local D1 starts empty, so a library renders "No groups found". Import a cert
+Local D1 starts empty, so a library renders "No groups found". Import a staging
 dump rather than reloading from Onshape, which spends the account's API
 allocation:
 
 ```
-npx wrangler d1 execute DB --local --file=<cert-dump>.sql
+npx wrangler d1 execute DB --local --file=<staging-dump>.sql
 ```
 
 # Cloudflare Workers

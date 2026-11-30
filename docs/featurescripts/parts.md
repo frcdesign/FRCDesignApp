@@ -42,7 +42,7 @@ frontend = "configlib-fasteners"
 npm run fs -- build fasteners                         # build its Part Studios in the backend workspace
 npm run fs -- build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
 npm run fs -- build fasteners --diagnose              # find what Onshape refuses in a configuration
-npm run fs -- release fasteners --minor               # a soft release to its frontend document (on cert)
+npm run fs -- release fasteners --minor               # a soft release to its frontend document (on staging)
 npm run fs -- publish fasteners                       # on main: version the frontend for its soft release
 npm run fs -- release fasteners --to library          # a test release, to a library (any branch)
 npm run fs -- configuration <url>                     # print a Part Studio's configuration as Onshape stores it
@@ -127,7 +127,7 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    name, since nothing records them.
 5. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
    each tab), and writes the definition's `EXPORTS` again.
-A release on `cert` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
+A release on `staging` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
 the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
 (`Fasteners - v1.2.0`).
 FRCDesignApp loads the frontend's version (or holds it for approval). Releases are numbered by the backend document's

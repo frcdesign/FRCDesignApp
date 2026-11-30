@@ -9,7 +9,7 @@ interface __BaseEnv_Env {
 	ASSETS: Fetcher;
 	OWNER_USER_ID: "5eace32713a966103efd2a9c";
 	NODE_ENV: "production" | "development";
-	APP_URL: "https://frc-design-app-cert.frcdesign-org.workers.dev" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
+	APP_URL: "https://staging.frcdesign.org" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
 	FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 	API_ACCESS_KEY: string;
 	API_SECRET_KEY: string;
@@ -28,7 +28,7 @@ declare namespace Cloudflare {
 		mainModule: typeof import("./src/backend/index");
 		durableNamespaces: "ClientRelay";
 	}
-	interface CertEnv {
+	interface StagingEnv {
 		KV: KVNamespace;
 		BLOB: R2Bucket;
 		PARTS: R2Bucket;
@@ -36,7 +36,7 @@ declare namespace Cloudflare {
 		ASSETS: Fetcher;
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
 		NODE_ENV: "production";
-		APP_URL: "https://frc-design-app-cert.frcdesign-org.workers.dev";
+		APP_URL: "https://staging.frcdesign.org";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;

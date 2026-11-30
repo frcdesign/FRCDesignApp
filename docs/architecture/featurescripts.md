@@ -375,7 +375,7 @@ reads one file for every feature:
    ([Finding the example](#finding-the-example)), and creates an empty Part
    Studio named `<Feature Type Name>` if there is none, saying so: "Created
    Robot frame; model an example in it before its release is hard (`fs publish`)."
-3. A release on cert is soft. Once it reaches main, `fs publish` versions the
+3. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version.
 4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
@@ -438,7 +438,7 @@ tab-bar order in any folder (`findManifestTab`).
             "description": "Add tube, channel, angle, or extrusion along an edge, or extrude it from a point.",
             "version": "1.3.0",
             "iconElementId": "…",
-            "sourceUrl": "https://github.com/frcdesign/FRCDesignApp/blob/cert/featurescripts/released/frame/robotFrame.fs"
+            "sourceUrl": "https://github.com/frcdesign/FRCDesignApp/blob/main/featurescripts/released/frame/robotFrame.fs"
         }
     ]
 }
