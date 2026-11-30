@@ -1,0 +1,98 @@
+{
+ "source": "WCP's and The Thrifty Bot's stores (each product's Shopify JSON and page) and WCP's docs (Framing & Material: Bearing Mount & Retention Plates), read 2026-11-30. Null where neither publishes it.",
+ "hats": [
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0487",
+   "title": ".875 Bore, 1.25\" C-C Bearing Retention Plate (2-Pack)",
+   "style": "center",
+   "bearingOD": 0.875,
+   "centers": 1.25,
+   "holes": "clearance",
+   "weightGrams": 5,
+   "url": "https://wcproducts.com/products/wcp-0487"
+  },
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0327",
+   "title": ".875 Bore, 2\" C-C Bearing Retention Plate (2-Pack)",
+   "style": "center",
+   "bearingOD": 0.875,
+   "centers": 2,
+   "holes": "clearance",
+   "weightGrams": null,
+   "url": "https://wcproducts.com/products/wcp-0327"
+  },
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0488",
+   "title": "1.125 Bore, 1.5\" C-C Bearing Retention Plate (2-Pack)",
+   "style": "center",
+   "bearingOD": 1.125,
+   "centers": 1.5,
+   "holes": "clearance",
+   "weightGrams": null,
+   "url": "https://wcproducts.com/products/wcp-0488"
+  },
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0328",
+   "title": "1.125 Bore, 2\" C-C Bearing Retention Plate (2-Pack)",
+   "style": "center",
+   "bearingOD": 1.125,
+   "centers": 2,
+   "holes": "clearance",
+   "weightGrams": 11,
+   "url": "https://wcproducts.com/products/wcp-0328"
+  },
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0476",
+   "title": "1.125\" Bore Bearing Roller Center Plate (2-pack)",
+   "style": "center",
+   "bearingOD": 1.125,
+   "centers": null,
+   "holes": "unknown",
+   "weightGrams": 27,
+   "note": "WCP's docs: .875\" bore for a 1.125\" bearing. Thicker than the retention plates.",
+   "url": "https://wcproducts.com/products/wcp-0476"
+  },
+  {
+   "vendor": "WCP",
+   "partNumber": "WCP-0475",
+   "title": "1.125\" Bore Bearing Roller End Plate (2-Pack)",
+   "style": "end",
+   "bearingOD": 1.125,
+   "centers": null,
+   "holes": "tapped",
+   "weightGrams": 38,
+   "note": "WCP's docs: .875\" bore for a 1.125\" bearing. Two tapped holes in line with the bore.",
+   "url": "https://wcproducts.com/products/wcp-0475"
+  },
+  {
+   "vendor": "TTB",
+   "partNumber": "TTB-0059",
+   "title": "QTY 4 - Bearing Retention Hats",
+   "style": "center",
+   "bearingOD": 1.125,
+   "centers": 2,
+   "holes": "#10 or 3/16 in rivet clearance",
+   "weightGrams": null,
+   "note": "Listed weight 0.01 lb. 6061, anodized black.",
+   "url": "https://www.thethriftybot.com/products/qty-4-bearing-retention-hats",
+   "step": "https://drive.google.com/file/d/1gHd7ZPjQqJXmFe1Z6BNigqBX-l2Uh7eN/view"
+  },
+  {
+   "vendor": "TTB",
+   "partNumber": "TTB-0101",
+   "title": "QTY 4 - Inline Bearing Hats",
+   "style": "end",
+   "bearingOD": 1.125,
+   "centers": null,
+   "holes": "unknown",
+   "weightGrams": null,
+   "url": "https://www.thethriftybot.com/products/qty-4-inline-bearing-hats",
+   "step": "https://drive.google.com/file/d/1_eRW4xqiY78FUxN-K3InaQ2L8Z1Tdp4p/view"
+  }
+ ]
+}

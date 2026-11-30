@@ -1125,23 +1125,40 @@ export const bushingTable = {
     };
 
 export const hatTable = {
-        "name" : "bore",
-        "displayName" : "Bore",
+        "name" : "vendor",
+        "displayName" : "Vendor",
         "entries" : {
-            "0.875 in" : {
-                "name" : "centers",
-                "displayName" : "Centers",
+            "WCP" : {
+                "name" : "bore",
+                "displayName" : "Bore",
+                "default" : "1.125 in",
                 "entries" : {
-                    "1.25 in" : { "centers" : 1.25 * inch, "holeDiameter" : 0.201 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "size" : "OD_0_875", "centers" : "IN_1_25" }, "name" : "0.875\" OD Bearing Retention Plate (1.25\" C-C)" }, "thickness" : 0.09 * inch },
-                    "2 in" : { "centers" : 2 * inch, "holeDiameter" : 0.201 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "size" : "OD_0_875", "centers" : "IN_2" }, "name" : "0.875\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                    "0.875 in" : {
+                        "name" : "centers",
+                        "displayName" : "Center to center",
+                        "default" : "2 in",
+                        "entries" : {
+                            "1.25 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 0.625 * inch, "holeNear" : -0.625 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_0_875", "centers" : "IN_1_25" }, "name" : "0.875\" OD Bearing Retention Plate (1.25\" C-C)" }, "thickness" : 0.09 * inch },
+                            "2 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_0_875", "centers" : "IN_2" }, "name" : "0.875\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                        },
+                    },
+                    "1.125 in" : {
+                        "name" : "centers",
+                        "displayName" : "Center to center",
+                        "default" : "2 in",
+                        "entries" : {
+                            "1.5 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 0.75 * inch, "holeNear" : -0.75 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_1_125", "centers" : "IN_1_5" }, "name" : "1.125\" OD Bearing Retention Plate (1.5\" C-C)" }, "thickness" : 0.09 * inch },
+                            "2 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_1_125", "centers" : "IN_2" }, "name" : "1.125\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                        },
+                    },
                 },
             },
-            "1.125 in" : {
-                "name" : "centers",
-                "displayName" : "Centers",
+            "ThriftyBot" : {
+                "name" : "style",
+                "displayName" : "Style",
                 "entries" : {
-                    "1.5 in" : { "centers" : 1.5 * inch, "holeDiameter" : 0.201 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "size" : "OD_1_125", "centers" : "IN_1_5" }, "name" : "1.125\" OD Bearing Retention Plate (1.5\" C-C)" }, "thickness" : 0.09 * inch },
-                    "2 in" : { "centers" : 2 * inch, "holeDiameter" : 0.201 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "size" : "OD_1_125", "centers" : "IN_2" }, "name" : "1.125\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                    "Center" : { "holeDiameter" : 0.191 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "THRIFTYBOT", "style" : "CENTER" }, "name" : "1.125\" OD Bearing Retention Hat (2\" C-C)" }, "thickness" : 0.125 * inch },
+                    "End" : { "holeDiameter" : 0.1969 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "THRIFTYBOT", "style" : "END" }, "name" : "1.125\" OD Inline Bearing Hat" }, "thickness" : 0.125 * inch },
                 },
             },
         },

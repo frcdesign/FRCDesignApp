@@ -11,8 +11,8 @@ export import(path : "bearingHats/hatTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * FRCDesign's library bearing hats, generated for FRCDesignApp: WCP's bearing retention plates, in a Part Studio whose
- * configuration sets every parameter and offers only what's made (see hatTables.py), so this dialog is a flat list of
+ * FRCDesign's library bearing hats, generated for FRCDesignApp: WCP's and The Thrifty Bot's, in a Part Studio whose
+ * configuration sets every parameter and offers only what's made (see hatTables.ts), so this dialog is a flat list of
  * enums, with no conditions.
  *
  * Each plate lies on the XY plane, above it, its bore on the origin and its mounting holes along X. It has a mate
@@ -26,14 +26,21 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
         annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.vendor is BearingHatVendor;
 
-        annotation { "Name" : "Size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        annotation { "Name" : "Style", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.style is BearingHatStyle;
+
+        annotation { "Name" : "Bearing size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.size is BearingHatSize;
 
-        annotation { "Name" : "Centers", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        annotation { "Name" : "Center to center", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.centers is BearingHatCenters;
     }
     {
-        const choices = resolveChoices(BEARING_HATS, definition, ["vendor", "size", "centers"]);
+        const choices = resolveChoices(BEARING_HATS, definition, ["vendor", "style", "size", "centers"]);
+        if (choices.unmade == "style")
+        {
+            throw regenError("Selected vendor does not make this style of hat, change the style.", ["style"]);
+        }
         if (choices.unmade == "size")
         {
             throw regenError("Selected vendor does not make this hat in this size, change the size.", ["size"]);
@@ -44,15 +51,20 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
         }
         const hat = choices.made;
 
-        // 1. Its outline: about the bore, and round each mounting hole, joined by tangents
+        // 1. Its outline: about the bore, and round each lobed mounting hole, joined by tangents
         const holes = hatHoles(hat);
         const center = { "location" : vector(0, 0) * meter, "radius" : hat.outerDiameter / 2 + hat.rim, "flipped" : false } as BoundaryCircle;
         var circles = [];
-        for (var hole in holes)
+        var lobes = [];
+        for (var i, hole in holes)
         {
-            circles = concatenateArrays([circles, [{ "location" : hole, "radius" : hat.lobeRadius, "flipped" : false } as BoundaryCircle, center]]);
+            if (hat.holes[i].lobe)
+            {
+                lobes = append(lobes, hole);
+                circles = concatenateArrays([circles, [{ "location" : hole, "radius" : hat.lobeRadius, "flipped" : false } as BoundaryCircle, center]]);
+            }
         }
-        const counterClockwise = isCounterClockwise(holes);
+        const counterClockwise = isCounterClockwise(lobes);
         var connectingPoints = [];
         for (var i, circle in circles)
         {
@@ -69,9 +81,9 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
                 });
         const body = qCreatedBy(id + "extrude", EntityType.BODY);
 
-        // 2. Its bore, over the bearing's outer race, and its mounting holes, through
+        // 2. Its bore and its mounting holes, through, and any counterbore for the bearing's flange
         const cutSketch = newSketchOnPlane(context, id + "cuts", { "sketchPlane" : XY_PLANE });
-        skCircle(cutSketch, "bore", { "center" : vector(0, 0) * meter, "radius" : hat.innerDiameter / 2 });
+        skCircle(cutSketch, "bore", { "center" : vector(0, 0) * meter, "radius" : hat.boreDiameter / 2 });
         for (var i, hole in holes)
         {
             skCircle(cutSketch, "hole" ~ i, { "center" : hole, "radius" : hat.holeDiameter / 2 });
@@ -88,6 +100,19 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
                     "targets" : body,
                     "operationType" : BooleanOperationType.SUBTRACTION
                 });
+        if (hat.counterboreDiameter != undefined)
+        {
+            fCylinder(context, id + "counterboreTool", {
+                        "topCenter" : vector(0, 0, 1) * hat.counterboreDepth,
+                        "bottomCenter" : vector(0, 0, 0) * meter,
+                        "radius" : hat.counterboreDiameter / 2
+                    });
+            opBoolean(context, id + "counterbore", {
+                        "tools" : qCreatedBy(id + "counterboreTool", EntityType.BODY),
+                        "targets" : body,
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+        }
 
         // 3. Seat it, and mark its top, each pointing up
         opMateConnector(context, id + "mateConnector", {
@@ -104,11 +129,11 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
     });
 
 /**
- * A hat's mounting holes, on its plane: along X, its centers apart about the bore.
+ * A hat's mounting holes, on its plane: along X from the bore's center.
  */
 export function hatHoles(hat is map) returns array
 {
-    return [vector(-hat.centers / 2, 0 * meter), vector(hat.centers / 2, 0 * meter)];
+    return mapArray(hat.holes, hole => vector(hole.x, 0 * meter));
 }
 
 function setHatProperties(context is Context, body is Query, hat is map)
