@@ -59,7 +59,7 @@ url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
 role = "frontend"
 url = "https://cad.onshape.com/documents/836cd26e60025118646fa104"
 
-[documents.frcdesignlib-shafts]   # FRCDesignLib's shafts
+[documents.frcdesignlib-shafts]   # FRCDesignLib's shaft and bearing accessories
 role = "frontend"
 url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
 
@@ -123,9 +123,9 @@ folder = "bushings"
 definition = "bushingTables.ts"
 frontend = "frcdesignlib-bearings"
 
-# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare, released beside the shafts
 [parts.bearingHats]
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+frontend = "frcdesignlib-shafts"

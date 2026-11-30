@@ -23,7 +23,7 @@ frontend = "frcdesignlib-fasteners"
 ```
 
 Each set names its own frontend document, as each of FRCDesignLib's and ConfigLib's part families is a document of its
-own; a set without one yet (bearing hats, so far) can be built and released to a library, but not released. Two sets can
+own; a set without one can be built and released to a library, but not released. Two sets can
 share a folder, its Feature Studio and its tables, each configuring its own Part Studios for its own frontend: FRC's
 fasteners and FTC's (`ftcFasteners`, released into ConfigLib's fasteners document) build the same features, each
 offering its own sizes. A set can also take some of a folder's studios: the retainers (`retainers` and
@@ -62,7 +62,8 @@ The folder holds:
 
 `fs audit` on the set's Feature Studio, and VS Code's feature preview of it, show its Part Studios' configurations as
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
-calls, so it's the first place to look at a change.
+calls, so it's the first place to look at a change. Its page is titled a part audit (`Bearing hat part audit`), apart
+from the FeatureScripts' (`Robot bearing retention audit`).
 
 ## Trying a change
 

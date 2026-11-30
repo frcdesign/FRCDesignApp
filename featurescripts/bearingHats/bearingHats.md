@@ -8,8 +8,7 @@ in one Part Studio whose configuration sets every parameter, in place of FRCDesi
 `vendor/frcdesign-hats.json` and refreshed by `npx tsx featurescripts/bearingHats/hatTables.ts fetch`: the enums
 and data in `hatTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bearingHats.gen.json`).
 
-Unreleased. It's a part set (`[parts.bearingHats]`, see docs/featurescripts/parts.md), released into the FRCDesignLib document
-the fasteners and bearings are, its Part Studio, Bearing Hat, built from its definition's `STUDIOS`, never by hand.
+Unreleased. It's a part set (`[parts.bearingHats]`, see docs/featurescripts/parts.md), released into FRCDesignLib's shafts document, its Part Studio, Bearing Hat, built from its definition's `STUDIOS`, never by hand.
 Robot bearing retention's COTS hats choose from it and declare it for Auto Assembly, with their screws seated on it
 (`featurescripts/released/bearing/`).
 
