@@ -1,13 +1,11 @@
 /**
- * FRCDesign's library bearing hats, generated for FRCDesignApp: WCP's bearing retention plates, one for each of
- * FRCDesign's hand-made Bearing Retention Hat (WCP)'s records (in `vendor/frcdesign-hats.json`, which `npx tsx
- * featurescripts/bearingHats/hatTables.ts fetch` refreshes).
+ * FRCDesign's library bearing hats, generated for FRCDesignApp: every bearing hat WCP and The Thrifty Bot sell
+ * (`vendor/store-hats.json`). WCP's come from FRCDesign's Bearing Retention Hat (WCP)'s records
+ * (`vendor/frcdesign-hats.json`, which `npx tsx featurescripts/bearingHats/hatTables.ts fetch` refreshes); TTB's from
+ * their STEP files.
  *
- * The studio asks Vendor, then Size (the bearing's outer diameter it retains) and Centers (its mounting holes' centers),
- * each shown only where more than one is made with the choices before it (`LookupTable`).
- *
- * WCP publishes none of a plate's dimensions, so `SHAPE` is an estimate to confirm against FRCDesignLib's model: Robot
- * bearing's standard hat's outline, as thick as WCP-0328's listed 0.012 lb of 6061 makes it.
+ * The studio asks Vendor, Style, Bearing size and Center to center, each shown only where more than one is made with
+ * the choices before it (`LookupTable`).
  */
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -30,56 +28,79 @@ if (scriptArguments(import.meta.url)?.join(" ") === "fetch") {
 
 export const INCH = 0.0254;
 
-export const BearingHatVendor = new Enum("BearingHatVendor", ["WCP"], { WCP: "WCP" });
-const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products" };
+export const BearingHatVendor = new Enum("BearingHatVendor", ["WCP", "THRIFTYBOT"], { WCP: "WCP", THRIFTYBOT: "ThriftyBot" });
+const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", THRIFTYBOT: "The Thrifty Bot" };
+// Where the bearing sits: between its mounting holes, or past them
+export const BearingHatStyle = new Enum("BearingHatStyle", ["CENTER", "END"], { CENTER: "Center", END: "End" });
 // By the bearing's outer diameter it retains
 export const BearingHatSize = new Enum("BearingHatSize", ["OD_1_125", "OD_0_875"], { OD_1_125: "1.125 in", OD_0_875: "0.875 in" });
 export const SIZES: Record<string, number> = { OD_1_125: 1.125, OD_0_875: 0.875 };
-export const BearingHatCenters = new Enum("BearingHatCenters", ["IN_2", "IN_1_5", "IN_1_25"], {
+// Its mounting holes' spacing
+export const BearingHatCenters = new Enum("BearingHatCenters", ["IN_2", "IN_1_5", "IN_1_25", "IN_0_5"], {
     IN_2: "2 in",
     IN_1_5: "1.5 in",
-    IN_1_25: "1.25 in"
+    IN_1_25: "1.25 in",
+    IN_0_5: "0.5 in"
 });
-export const CENTERS: Record<string, number> = { IN_2: 2.0, IN_1_5: 1.5, IN_1_25: 1.25 };
+export const CENTERS: Record<string, number> = { IN_2: 2.0, IN_1_5: 1.5, IN_1_25: 1.25, IN_0_5: 0.5 };
 
-/** A plate's dimensions, in inches. Estimates: WCP publishes none (see the module's comment). */
+/** A plate's dimensions, in inches. */
 export interface Shape {
     thickness: number;
     // Past the bearing's outer diameter, all round: its outline's radius about the bore
     rim: number;
-    // Its mounting holes' lobes
+    // Round each mounting hole that has one
     lobeRadius: number;
-    // How far it reaches over the bearing's outer race, all round: its hole is the outer diameter less twice this
-    overlap: number;
-    // #10 free clearance
     holeDiameter: number;
+    // Through
+    boreDiameter: number;
+    // From the face it sits on, for the bearing's flange
+    counterbore?: { diameter: number; depth: number };
 }
 
-export const SHAPE: Shape = { thickness: 0.09, rim: 0.125, lobeRadius: 0.25, overlap: 0.0625, holeDiameter: 0.201 };
+// WCP publishes none of its plates' dimensions, so these are estimates to confirm against FRCDesignLib's model: Robot
+// bearing's standard hat's outline, as thick as WCP-0328's listed 0.012 lb of 6061 makes it.
+const wcpShape = (outerDiameter: number): Shape => ({
+    thickness: 0.09,
+    rim: 0.125,
+    lobeRadius: 0.25,
+    holeDiameter: 0.201,
+    boreDiameter: outerDiameter - 0.125
+});
 
-// FRCDesign's Configuration options: `1.125" Bore, 2" C-C`
-const OPTION = /^([\d.]+)" Bore, ([\d.]+)" C-C$/;
+// Measured from TTB's STEP files (vendor/TTB-0059.stp, vendor/TTB-0101.stp)
+const TTB_BORE = { thickness: 0.125, rim: 0.1255, boreDiameter: 1.126, counterbore: { diameter: 1.235, depth: 0.065 } };
 
 export class Hat {
     constructor(
+        readonly vendor: string,
+        readonly style: string,
         readonly size: string,
         readonly centers: string,
-        readonly partNumber: string | null
+        readonly name: string,
+        readonly partNumber: string | undefined,
+        readonly shape: Shape,
+        // Each mounting hole's distance along X from the bore's center, and whether it has a lobe
+        readonly holes: readonly { x: number; lobe: boolean }[]
     ) {}
 
     get outerDiameter(): number {
         return SIZES[this.size]!;
     }
-
-    get name(): string {
-        return `${pyFormatG(SIZES[this.size]!)}" OD Bearing Retention Plate (${pyFormatG(CENTERS[this.centers]!)}" C-C)`;
-    }
 }
+
+const centerHoles = (centers: number) => [
+    { x: -centers / 2, lobe: true },
+    { x: centers / 2, lobe: true }
+];
+
+const wcpName = (size: string, centers: string): string =>
+    `${pyFormatG(SIZES[size]!)}" OD Bearing Retention Plate (${pyFormatG(CENTERS[centers]!)}" C-C)`;
 
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-/** Every plate FRCDesign's records name, by (vendor, size, centers). */
+/** Every hat made, by (vendor, style, size, centers): WCP's from FRCDesign's records, TTB's from their STEP files. */
 function catalog(): KeyMap<Key, Hat> {
     const byValue = new Map<number, string>([
         ...Object.entries(SIZES).map(([size, value]): [number, string] => [value, size]),
@@ -91,10 +112,29 @@ function catalog(): KeyMap<Key, Hat> {
         if (match === null) throw new Error(`Can't read ${jsonDumps(record)}`);
         const size = byValue.get(Number(match[1]))!;
         const centers = byValue.get(Number(match[2]))!;
-        found.set(["WCP", size, centers], new Hat(size, centers, record.partNumber ?? null));
+        found.set(
+            ["WCP", "CENTER", size, centers],
+            new Hat("WCP", "CENTER", size, centers, wcpName(size, centers), record.partNumber ?? undefined, wcpShape(SIZES[size]!), centerHoles(CENTERS[centers]!))
+        );
     }
+    found.set(
+        ["THRIFTYBOT", "CENTER", "OD_1_125", "IN_2"],
+        new Hat("THRIFTYBOT", "CENTER", "OD_1_125", "IN_2", '1.125" OD Bearing Retention Hat (2" C-C)', "TTB-0059",
+            { ...TTB_BORE, lobeRadius: 0.2205, holeDiameter: 0.191 }, centerHoles(2))
+    );
+    found.set(
+        ["THRIFTYBOT", "END", "OD_1_125", "IN_0_5"],
+        new Hat("THRIFTYBOT", "END", "OD_1_125", "IN_0_5", '1.125" OD Inline Bearing Hat', "TTB-0101",
+            { ...TTB_BORE, lobeRadius: 0.181, holeDiameter: 0.1969 }, [
+                { x: 1, lobe: false },
+                { x: 1.5, lobe: true }
+            ])
+    );
     return found;
 }
+
+// FRCDesign's Configuration options: `1.125" Bore, 2" C-C`
+const OPTION = /^([\d.]+)" Bore, ([\d.]+)" C-C$/;
 
 export const HATS = catalog();
 
@@ -109,7 +149,7 @@ export class Record_ {
         return {
             values: this.values,
             name: this.hat.name,
-            vendor: VENDOR_NAMES.WCP,
+            vendor: VENDOR_NAMES[this.hat.vendor],
             ...(this.hat.partNumber ? { partNumber: this.hat.partNumber } : {}),
             material: "Aluminum - 6061"
         };
@@ -117,15 +157,16 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const COLUMNS = ["vendor", "size", "centers"];
+export const COLUMNS = ["vendor", "style", "size", "centers"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", BearingHatVendor],
-    size: ["Size", BearingHatSize],
-    centers: ["Centers", BearingHatCenters]
+    style: ["Style", BearingHatStyle],
+    size: ["Bearing size", BearingHatSize],
+    centers: ["Center to center", BearingHatCenters]
 };
 export const SEAT_MATE_CONNECTOR = "mateConnector";
-// The most used: the 1.125 in plate at 2 in centers
-export const DEFAULTS = ["WCP", "OD_1_125", "IN_2"];
+// The most used: WCP's 1.125 in plate at 2 in centers
+export const DEFAULTS = ["WCP", "CENTER", "OD_1_125", "IN_2"];
 
 export const TABLE = new LookupTable(COLUMNS, HATS.keys());
 
@@ -177,30 +218,37 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 }
 
 function hatFields(hat: Hat): string {
+    const shape = hat.shape;
+    const holes = hat.holes.map((hole) => `{ "x" : ${inch(hole.x)}, "lobe" : ${hole.lobe} }`).join(", ");
     return fields({
         outerDiameter: inch(hat.outerDiameter),
         centers: inch(CENTERS[hat.centers]!),
-        thickness: inch(SHAPE.thickness),
-        rim: inch(SHAPE.rim),
-        lobeRadius: inch(SHAPE.lobeRadius),
-        holeDiameter: inch(SHAPE.holeDiameter),
-        innerDiameter: inch(hat.outerDiameter - 2 * SHAPE.overlap),
+        holes: `[${holes}]`,
+        thickness: inch(shape.thickness),
+        rim: inch(shape.rim),
+        lobeRadius: inch(shape.lobeRadius),
+        holeDiameter: inch(shape.holeDiameter),
+        boreDiameter: inch(shape.boreDiameter),
+        ...(shape.counterbore
+            ? { counterboreDiameter: inch(shape.counterbore.diameter), counterboreDepth: inch(shape.counterbore.depth) }
+            : {}),
         name: string(hat.name),
-        vendor: string(VENDOR_NAMES.WCP!),
+        vendor: string(VENDOR_NAMES[hat.vendor]!),
         ...(hat.partNumber ? { partNumber: string(hat.partNumber) } : {})
     });
 }
 
 export const CONTENTS = [
     BearingHatVendor,
+    BearingHatStyle,
     BearingHatSize,
     BearingHatCenters,
     new Code(
-        "/** What each vendor makes, by vendor, size and centers: each plate's sizes and properties. The sizes are" +
-            " estimates (see hatTables.ts). */\nexport const BEARING_HATS = " +
+        "/** What each vendor makes, by vendor, style, size and centers: each plate's sizes and properties (see" +
+            " hatTables.ts for which are estimates). */\nexport const BEARING_HATS = " +
             nested(
                 HATS.items().map(([key, hat]): [Key, string] => [key, hatFields(hat)]),
-                [BearingHatVendor, BearingHatSize, BearingHatCenters]
+                [BearingHatVendor, BearingHatStyle, BearingHatSize, BearingHatCenters]
             ) +
             ";"
     )
@@ -223,13 +271,14 @@ export function manifest(): Record<string, unknown> {
             ])
         ),
         vendors: BearingHatVendor.values.map((id) => ({ id, name: BearingHatVendor.names![id] })),
-        hats: HATS.items().map(([[vendor, size, centers], hat]) => ({
+        hats: HATS.items().map(([[vendor, style, size, centers], hat]) => ({
             vendor,
+            style,
             size,
             centers,
             outerDiameter: pyRound(hat.outerDiameter * INCH, 9),
             centerDistance: pyRound(CENTERS[centers!]! * INCH, 9),
-            thickness: pyRound(SHAPE.thickness * INCH, 9),
+            thickness: pyRound(hat.shape.thickness * INCH, 9),
             ...(hat.partNumber ? { partNumber: hat.partNumber } : {})
         }))
     };

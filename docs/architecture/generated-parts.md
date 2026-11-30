@@ -114,7 +114,7 @@ kept here: a load reads them from the version it loads, in Onshape.
 3. Each such tab's `InsertableTarget` carries its `generated` set and key, and
    is named as its manifest names it. A manifest without names leaves the
    tab's.
-3. Each such tab's `InsertableTarget` carries its `generated` set and key, is
+4. Each such tab's `InsertableTarget` carries its `generated` set and key, is
    named as its manifest names it, and carries the manifest's `partFiles` when
    present. A manifest without names leaves the tab's name unchanged.
 

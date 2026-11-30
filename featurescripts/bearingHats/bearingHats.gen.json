@@ -10,6 +10,7 @@
       "records": [
         {
           "values": {
+            "vendor": "WCP",
             "size": "OD_0_875",
             "centers": "IN_1_25"
           },
@@ -20,6 +21,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "size": "OD_0_875",
             "centers": "IN_2"
           },
@@ -30,6 +32,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "size": "OD_1_125",
             "centers": "IN_1_5"
           },
@@ -40,12 +43,33 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "size": "OD_1_125",
             "centers": "IN_2"
           },
           "name": "1.125\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0328",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "style": "CENTER"
+          },
+          "name": "1.125\" OD Bearing Retention Hat (2\" C-C)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0059",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "style": "END"
+          },
+          "name": "1.125\" OD Inline Bearing Hat",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0101",
           "material": "Aluminum - 6061"
         }
       ]
@@ -55,11 +79,16 @@
     {
       "id": "WCP",
       "name": "WCP"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
     }
   ],
   "hats": [
     {
       "vendor": "WCP",
+      "style": "CENTER",
       "size": "OD_0_875",
       "centers": "IN_1_25",
       "outerDiameter": 0.022225,
@@ -69,6 +98,7 @@
     },
     {
       "vendor": "WCP",
+      "style": "CENTER",
       "size": "OD_0_875",
       "centers": "IN_2",
       "outerDiameter": 0.022225,
@@ -78,6 +108,7 @@
     },
     {
       "vendor": "WCP",
+      "style": "CENTER",
       "size": "OD_1_125",
       "centers": "IN_1_5",
       "outerDiameter": 0.028575,
@@ -87,12 +118,33 @@
     },
     {
       "vendor": "WCP",
+      "style": "CENTER",
       "size": "OD_1_125",
       "centers": "IN_2",
       "outerDiameter": 0.028575,
       "centerDistance": 0.0508,
       "thickness": 0.002286,
       "partNumber": "WCP-0328"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "style": "CENTER",
+      "size": "OD_1_125",
+      "centers": "IN_2",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0508,
+      "thickness": 0.003175,
+      "partNumber": "TTB-0059"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "style": "END",
+      "size": "OD_1_125",
+      "centers": "IN_0_5",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0127,
+      "thickness": 0.003175,
+      "partNumber": "TTB-0101"
     }
   ]
 }

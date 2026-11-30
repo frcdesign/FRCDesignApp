@@ -176,9 +176,11 @@ export function auditPage(
         dialogSection = "<h2>Dialog</h2>\n" + DIALOG_HELP + frame("Dialog", shell, script);
     }
     const sections = auditSections(writeup, problems, tables);
+    // A part set's audit says so, as its feature's name is often a FeatureScript's too (Bearing, Robot bearing)
+    const heading = htmlEscape(configurations.length ? `${title} part` : title);
     // The page's side gutter clears a phone's side system bar (see the style's body)
-    const head = pageHead(htmlEscape(title), artifact ? '<meta name="claude:viewport-fit-sides" content="cover">\n' : "");
-    const body = pageBody(htmlEscape(title), htmlEscape(source), dialogSection, sections);
+    const head = pageHead(heading, artifact ? '<meta name="claude:viewport-fit-sides" content="cover">\n' : "");
+    const body = pageBody(heading, htmlEscape(source), dialogSection, sections);
     if (artifact) return head + body;
     return documentStart(theme) + head + "</head>\n<body>\n" + body + "</body>\n</html>\n";
 }

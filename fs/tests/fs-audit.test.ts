@@ -93,6 +93,16 @@ describe("fs audit", () => {
         expect(page.endsWith("</html>\n")).toBe(true);
     });
 
+    it("a part set's audit is titled a part audit", async () => {
+        const path = `${ROOT}/featurescripts/bearingHats/bearingHats.fs`;
+        const views = await loadPartSetViews(config, nodeFiles, path);
+        const audited = auditFeature(config, config.project(nodeFiles), path, { artifact: true, views });
+        expect(audited.summary).toMatch(/^\d+ Part Studio configurations/);
+        expect(audited.page.startsWith("<title>Bearing hat part audit</title>")).toBe(true);
+        expect(audited.page).toContain("<h1>Bearing hat part</h1>");
+        expect(page).toContain("<title>UI test bench audit</title>");
+    });
+
     it("open asks VS Code for the preview", () => {
         const request = join(scratch, "open.json");
         expect(openInVsCode(ROOT, BENCH, null, { TERM_PROGRAM: "vscode" }, request)).toContain(

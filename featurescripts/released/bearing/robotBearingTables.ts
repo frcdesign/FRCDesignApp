@@ -6,8 +6,8 @@
  *   `featurescripts/bushings/`): every one their FRC studios offer, from their catalogs, by what the part is and then
  *   who makes it, by vendor first, each with its studio's configuration (its record's values) and the studio's location
  *   once the set is released. Before then, a part's product has no document, and the feature declares nothing.
- * - Bearing hats are FRCDesign's bearing hats part set's (`featurescripts/bearingHats/`): WCP's retention plates, by the
- *   bearing's outer diameter and their centers, each with its studio's configuration and its sizes.
+ * - Bearing hats are FRCDesign's bearing hats part set's (`featurescripts/bearingHats/`): WCP's and TTB's, by the
+ *   vendor, the bearing's outer diameter, style and centers, each with its studio's configuration and its sizes.
  * - Screws and nuts are the fasteners part set's #10-32s, by vendor first, each with its studio's configuration. A
  *   screw's Length can be Automatic, with no length in its configuration.
  */
@@ -142,31 +142,60 @@ export function bushingNode(): Node {
 }
 
 /**
- * The hats set's hats by the bearing's outer diameter and their centers ("1.125 in", "2 in"), for Robot bearing
- * retention: each its product, the bearing's outer diameter, its centers, and the sizes a screw through it needs.
+ * The hats set's hats by vendor, then the bearing's outer diameter ("1.125 in"), style and centers, for Robot bearing
+ * retention: each its product, the bearing's outer diameter, where its two mounting holes are along X from the bore,
+ * and the sizes a screw through it needs.
  */
 export function hatNode(): Node {
     const location = HAT_SET.LOCATIONS.bearingHat;
-    const shape = HAT_SET.SHAPE;
-    const hats = new Map<string, Value[]>();
-    for (const record of HAT_SET.RECORDS.bearingHat!.values()) {
+    type Tree = Map<string, Tree | Value>;
+    const tree: Tree = new Map();
+    for (const [[vendor, style, , centers], record] of HAT_SET.RECORDS.bearingHat!.items()) {
         const hat = record.hat;
-        const bore = `${pyFormatG(hat.outerDiameter)} in`;
-        if (!hats.has(bore)) hats.set(bore, []);
-        hats.get(bore)!.push(
-            new Value(`${pyFormatG(HAT_SET.CENTERS[hat.centers]!)} in`, {
+        const path = [
+            HAT_SET.BearingHatVendor.names![vendor!]!,
+            `${pyFormatG(hat.outerDiameter)} in`,
+            HAT_SET.BearingHatStyle.names![style!]!
+        ];
+        let level = tree;
+        for (const name of path) {
+            if (!level.has(name)) level.set(name, new Map());
+            level = level.get(name) as Tree;
+        }
+        const [near, far] = hat.holes;
+        level.set(
+            HAT_SET.BearingHatCenters.names![centers!]!,
+            new Value(HAT_SET.BearingHatCenters.names![centers!]!, {
                 product: product(location, record.values, hat.name),
                 outerDiameter: inch(hat.outerDiameter),
-                centers: inch(HAT_SET.CENTERS[hat.centers]!),
-                thickness: inch(shape.thickness),
-                holeDiameter: inch(shape.holeDiameter)
+                holeNear: inch(near!.x),
+                holeFar: inch(far!.x),
+                thickness: inch(hat.shape.thickness),
+                holeDiameter: inch(hat.shape.holeDiameter)
             })
         );
     }
-    return new Node(
-        "bore",
-        [...hats].map(([bore, centers]) => new Value(bore, {}, new Node("centers", centers)))
-    );
+    const levels: [string, string, string][] = [
+        ["vendor", "Vendor", "WCP"],
+        ["bore", "Bore", "1.125 in"],
+        ["style", "Style", "Center"],
+        ["centers", "Center to center", "2 in"]
+    ];
+    // A level with one option is left out: its option's choices go straight to the level above
+    const entry = (option: string, child: Tree | Value, depth: number): Value => {
+        if (child instanceof Value) return new Value(option, child.values);
+        if (child.size === 1) return entry(option, [...child.values()][0]!, depth + 1);
+        return new Value(option, {}, node(child, depth));
+    };
+    const node = (level: Tree, depth: number): Node => {
+        const [name, displayName, preferred] = levels[depth]!;
+        return new Node(
+            name,
+            [...level].map(([option, child]) => entry(option, child, depth + 1)),
+            { displayName, ...(level.has(preferred) ? { default: preferred } : {}) }
+        );
+    };
+    return node(tree, 0);
 }
 
 // Where FRCDesign's fasteners part set released its studios, for the screws and nuts Robot bearing retention declares

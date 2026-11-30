@@ -1,0 +1,3 @@
+name = "bearings"
+bump = "major"
+description = "First release, into FRCDesignLib's Bearings & Bushings"
