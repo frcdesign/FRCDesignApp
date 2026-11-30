@@ -1,6 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-export RobotIcon::import(path : "233760ca14ddd2085de9c219", version : "f7c25b250b6b31d37d4e95ff");
+export RobotIcon::import(path : "core/robotIcon.svg", version : "");
 
 /**
  * Appended to a feature name to indicate a beta version or release.

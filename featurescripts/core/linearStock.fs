@@ -16,15 +16,15 @@ FeatureScript 2960;
  */
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91");
-import(path : "aa47f3d3eb754118903deeec", version : "812299f393e144ff2d6711d6");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
+import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
 // Exported since features' preconditions use their predicates (and enums) through this module's
-export import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-export import(path : "58d66340f7b70cfc86606676", version : "da525a155390a101429f7f9a");
-export import(path : "554542fc345271814c4463b0", version : "5b47f8330c585dfb754b8a98");
-export import(path : "3651d7ff6d8577f322b85723", version : "e98af2e09fb061040ac8dc07");
-export import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
+export import(path : "core/location.fs", version : "");
+export import(path : "core/mounting.fs", version : "");
+export import(path : "core/pointManipulator.fs", version : "");
+export import(path : "core/program.fs", version : "");
+export import(path : "core/stdExtrude.fs", version : "");
 export import(path : "onshape/std/mateconnectoraxistype.gen.fs", version : "2960.0");
 
 /**

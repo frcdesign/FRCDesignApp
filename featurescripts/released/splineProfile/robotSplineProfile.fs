@@ -1,14 +1,14 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/coreUtils.fs", version : "");
 
-export import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
-export import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-export import(path : "b75434df23d86ba9542f761e", version : "410f29dc5fa8b0fe88f1e9c5");
-export import(path : "6e24956e9977116c79280620", version : "4bf61c29c6573723844585f5");
+export import(path : "core/stdExtrude.fs", version : "");
+export import(path : "core/location.fs", version : "");
+export import(path : "core/profileSide.fs", version : "");
+export import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
 // Exports Fit, a parameter type
-export import(path : "926d933eb33b11a3452660fd", version : "d69c937bc00dba371714fef9");
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
+export import(path : "core/fit.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
 
 annotation { "Feature Type Name" : "Robot spline profile",
         "Feature Type Description" : "Create MAXSpline, SplineXL, and SplineXS profiles." ~ CREDIT,

@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-WallThickness::import(path : "bd6028cdede1b8e094b97d84", version : "7709795652c9d954b3d0d2e4");
+WallThickness::import(path : "core/wallThickness.svg", version : "");
 
 export const HOLE_OUTER_DIAMETER_BOUNDS =
 {
