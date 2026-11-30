@@ -22,12 +22,12 @@ comments with claude.ai's own comment mode; the page draws no comment controls.
     ```
 
     - It takes every tracked or untracked, non-ignored `.md` file, and diffs each
-      against where the branch left `origin/cert`, uncommitted edits included.
+      against where the branch left `origin/staging`, uncommitted edits included.
     - `--base <ref>` diffs against another ref: the PR's target if it isn't
-      cert, or the commit before this turn when the user wants only this turn's
+      staging, or the commit before this turn when the user wants only this turn's
       changes.
     - `--title` names the branch's work in two to four words, such as
-      "Cert cleanup review". Keep it for the life of the branch: it is how the
+      "Staging cleanup review". Keep it for the life of the branch: it is how the
       page is found again.
 
 2. Publish it with the `Artifact` tool. It declares no capabilities.

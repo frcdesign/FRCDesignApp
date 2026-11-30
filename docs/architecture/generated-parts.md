@@ -114,7 +114,7 @@ kept here: a load reads them from the version it loads, in Onshape.
 3. Each such tab's `InsertableTarget` carries its `generated` set and key, and
    is named as its manifest names it. A manifest without names leaves the
    tab's.
-3. Each such tab's `InsertableTarget` carries its `generated` set and key, is
+4. Each such tab's `InsertableTarget` carries its `generated` set and key, is
    named as its manifest names it, and carries the manifest's `partFiles` when
    present. A manifest without names leaves the tab's name unchanged.
 
@@ -153,7 +153,7 @@ every studio, which changes each.
 3. To load it in a local app, release it to a document of your own:
    `fs parts fasteners --release --target <name or url>`. Add that document as
    a group of a local library and load it.
-4. Release it from a release file on cert (`fs parts fasteners --release`).
+4. Release it from a release file on staging (`fs parts fasteners --release`).
    `fs` versions the backend document, points the library document's
    Feature Studio at that version, builds each Part Studio there, and writes
    the manifest beside them. The fasteners are a part set

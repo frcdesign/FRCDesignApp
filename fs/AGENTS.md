@@ -71,10 +71,10 @@ updates the frontend's workspace but doesn't version it; a hard release versions
 documents update to. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
 
 Every git branch pushes to the backend's main workspace. Releases are asked for in `releases/` files, which the Onshape
-workflow runs on cert once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
+workflow runs on staging once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
 GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
 feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes
-every soft release on cert. A feature whose changes aren't ready to release is held in `[held]` in `fs.toml`, which every
+every soft release on staging. A feature whose changes aren't ready to release is held in `[held]` in `fs.toml`, which every
 release and `fs publish` refuse (see `docs/featurescripts/fs-cli.md#holding-a-release`).
 
 FeatureScript the app sends Onshape to evaluate is a script: one lambda per `.fs` file, as it's sent, in a folder `scripts`

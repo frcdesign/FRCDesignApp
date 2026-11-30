@@ -28,7 +28,7 @@ export const PART_FILES_INDEX = "index.json";
 /**
  * Configurations copied per Workflow step. Each costs up to six R2 calls (a get
  * and a put for each thumbnail size and its STEP file), 600 a batch, inside
- * cert's 1,000-subrequest limit (`wrangler.jsonc`).
+ * staging's 1,000-subrequest limit (`wrangler.jsonc`).
  */
 export const PART_FILES_BATCH = 100;
 

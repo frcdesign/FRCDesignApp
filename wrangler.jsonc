@@ -132,10 +132,11 @@
      * redeclares its full set. Deploy with `wrangler deploy --env <name>`.
      */
     "env": {
-        "cert": {
+        "staging": {
             "cache": {
                 "enabled": true
             },
+            // The D1 and R2 are named cert, and keep those names: they hold staging's data.
             "d1_databases": [
                 {
                     "binding": "DB",
@@ -170,29 +171,29 @@
             ],
             "workflows": [
                 {
-                    "name": "reload-library-workflow-cert",
+                    "name": "reload-library-workflow-staging",
                     "binding": "RELOAD_LIBRARY_WORKFLOW",
                     "class_name": "ReloadLibraryWorkflow",
                     // A forced reload of a large library runs every group's steps in one instance.
                     "limits": { "steps": 25000 }
                 },
                 {
-                    "name": "render-thumbnail-workflow-cert",
+                    "name": "render-thumbnail-workflow-staging",
                     "binding": "RENDER_THUMBNAIL_WORKFLOW",
                     "class_name": "RenderThumbnailWorkflow"
                 },
                 {
-                    "name": "version-manager-workflow-cert",
+                    "name": "version-manager-workflow-staging",
                     "binding": "VERSION_MANAGER_WORKFLOW",
                     "class_name": "VersionManagerWorkflow"
                 },
                 {
-                    "name": "auto-assembly-workflow-cert",
+                    "name": "auto-assembly-workflow-staging",
                     "binding": "AUTO_ASSEMBLY_WORKFLOW",
                     "class_name": "AutoAssemblyWorkflow"
                 },
                 {
-                    "name": "load-featurescripts-workflow-cert",
+                    "name": "load-featurescripts-workflow-staging",
                     "binding": "LOAD_FEATURESCRIPTS_WORKFLOW",
                     "class_name": "LoadFeatureScriptsWorkflow"
                 }
@@ -204,11 +205,11 @@
             },
             "vars": {
                 "OWNER_USER_ID": "5eace32713a966103efd2a9c",
-                // Production, not because cert is production, but because
+                // Production, not because staging is production, but because
                 // FORCE_SIGNED_IN and VITE_ACCESS_LEVEL_OVERRIDE are gated on
                 // this alone: anything but "production" leaves them armed.
                 "NODE_ENV": "production",
-                "APP_URL": "https://frc-design-app-cert.frcdesign-org.workers.dev",
+                "APP_URL": "https://staging.frcdesign.org",
                 "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af"
             },
             "limits": {

@@ -109,7 +109,7 @@ export const NUDGES: readonly Nudge[] = [
         change: NudgeChange.ADDED,
         day: "2026-11-26"
     },
-    // On cert: give each its day when it reaches main.
+    // On staging: give each its day when it reaches main.
     {
         feature: AppFeature.MASS_ANALYSIS,
         kind: NudgeKind.SPLASH_SCREEN,

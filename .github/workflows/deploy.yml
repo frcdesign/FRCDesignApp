@@ -2,7 +2,7 @@ name: Deploy
 
 on:
     push:
-        branches: [cert, main]
+        branches: [staging, main]
         # The FeatureScripts and their tooling aren't part of the app's build.
         paths-ignore:
             - featurescripts/**
@@ -36,15 +36,15 @@ jobs:
             - name: Check
               run: npm run check
 
-    # One job for both targets, so cert deploys exactly as production does.
+    # One job for both targets, so staging deploys exactly as production does.
     # `environment` can't read `env`, so it repeats the choice. Production's
     # GitHub Environment can require a reviewer.
     deploy:
         needs: ci
         runs-on: ubuntu-latest
-        environment: ${{ github.ref_name == 'main' && 'production' || 'cert' }}
+        environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         env:
-            TARGET: ${{ github.ref_name == 'main' && 'production' || 'cert' }}
+            TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         steps:
             - uses: actions/checkout@v4
 

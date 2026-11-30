@@ -1484,7 +1484,7 @@ new way to reach the feature it shipped ("Button", "Context menu",
 feature's releases came with it, so that marker names the release alone. A nudge is something pointing people at the feature: a blue dot, a
 tip, a suggestion on its page, or a card on the splash screen. A tip making one part of a feature faster
 isn't one. A marker reads its nudge's name where it has one ("Suggested
-links"), else its kind. A nudge still on cert has no day and no marker until
+links"), else its kind. A nudge still on staging has no day and no marker until
 it reaches `main`. A label faces the middle of the chart, and one that would
 touch an earlier label drops a row. The tooltip gives a share's users and active users beside it.
 

@@ -4,7 +4,7 @@
  * An empty database is the one case a bad migration survives: a table rebuild
  * that copies nothing cannot lose anything, so `wrangler d1 migrations apply
  * --local` against a fresh database passes exactly the migrations that go on to
- * break cert. This runs the chain twice — once from empty, once with rows seeded
+ * break staging. This runs the chain twice — once from empty, once with rows seeded
  * before each step — and fails on the three ways a migration goes wrong here:
  *
  *   - it errors part-way, leaving a `__new_*` or `__old_*` table behind
@@ -19,10 +19,10 @@
  * fail here, and that is the whole point.
  *
  * Seed from a real dump when you have one, which is the closest thing to what
- * cert will actually run:
+ * staging will actually run:
  *
- *     wrangler d1 export DB --remote --env cert --output cert.sql
- *     npm run check:migrations -- --dump cert.sql
+ *     wrangler d1 export DB --remote --env staging --output staging.sql
+ *     npm run check:migrations -- --dump staging.sql
  */
 import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -225,7 +225,7 @@ for (const [label, populated] of [
 for (const failure of failures) console.log(`  ${failure}`);
 if (failures.length) {
     console.log(
-        "\nA migration that only passes on an empty database will break cert."
+        "\nA migration that only passes on an empty database will break staging."
     );
     process.exit(1);
 }
