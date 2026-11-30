@@ -43,8 +43,7 @@ function(context is Context, queries)
     // The farthest circle of the part on the connector's axis, behind it
     const farSide = function(body is Query, coordSystem is CoordSystem)
         {
-            // fs check: ignore small-constant (a tighter tolerance changes which circle it finds, untried in Onshape)
-            const tolerance = 1e-5 * meter;
+            const tolerance = TOLERANCE.zeroLength * meter;
             var found = undefined;
             var farthest = -tolerance;
             for (var edge in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)->qGeometry(GeometryType.CIRCLE)))
