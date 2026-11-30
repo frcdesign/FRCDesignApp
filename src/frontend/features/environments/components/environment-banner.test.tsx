@@ -6,6 +6,7 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
+import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { EnvironmentBanner } from "./environment-banner";
 
 function renderBanner(info: EnvironmentInfo) {
@@ -15,7 +16,12 @@ function renderBanner(info: EnvironmentInfo) {
 }
 
 describe("the environment banner", () => {
-    it("names a Preview's pull request and links it", () => {
+    it("names a Preview's pull request, links it, and goes back to staging with the launch", () => {
+        useOnshapeLaunch.setState({
+            documentId: "doc",
+            instanceType: "w",
+            instanceId: "ws"
+        });
         renderBanner({
             kind: EnvironmentKind.PREVIEW,
             pr: {
@@ -27,11 +33,19 @@ describe("the environment banner", () => {
         expect(screen.getByText("Pull request").closest("a")?.href).toBe(
             "https://github.com/frcdesign/FRCDesignApp/pull/12"
         );
+        expect(screen.getByText("Push FeatureScripts")).toBeTruthy();
+        expect(screen.getByText("Back to staging").closest("a")?.href).toBe(
+            "https://staging.frcdesign.org/api/environments/back?documentId=doc&instanceId=ws&instanceType=w"
+        );
     });
 
-    it("says staging on staging", () => {
+    it("says staging on staging, and opens the picker", () => {
         renderBanner({ kind: EnvironmentKind.STAGING });
         expect(screen.getByText("Staging")).toBeTruthy();
+        expect(
+            screen.getByText("Switch").closest("a")?.getAttribute("href")
+        ).toMatch(/^\/environments\?/);
+        expect(screen.queryByText("Push FeatureScripts")).toBeNull();
     });
 
     it("shows nothing in production", () => {

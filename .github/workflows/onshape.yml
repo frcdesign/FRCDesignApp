@@ -58,6 +58,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # What a merged pull request changed: a tab Push FeatureScripts made is paired with its file by name and its
+      # element id committed, and a deleted file's tab goes. Staging's code is what the backend holds once merged.
+      - name: Push FeatureScripts to the backend
+        run: |
+          npm run fs -- push --force --yes
+          git add fs-studios.json
+          git diff --cached --quiet || git commit -m "Record the FeatureScripts' new tabs"
       - name: Make the releases asked for
         run: npm run fs -- releases --run
       - name: Push what releasing committed

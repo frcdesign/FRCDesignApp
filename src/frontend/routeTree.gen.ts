@@ -26,6 +26,7 @@ import { Route as PagesSeedRouteImport } from './routes/_pages/seed'
 import { Route as PagesSafariErrorRouteImport } from './routes/_pages/safari-error'
 import { Route as PagesLicenseRouteImport } from './routes/_pages/license'
 import { Route as PagesGrantDeniedRouteImport } from './routes/_pages/grant-denied'
+import { Route as PagesEnvironmentsRouteImport } from './routes/_pages/environments'
 import { Route as PagesDocumentAccessRouteImport } from './routes/_pages/document-access'
 import { Route as PagesCookieErrorRouteImport } from './routes/_pages/cookie-error'
 import { Route as PagesBetaCompleteRouteImport } from './routes/_pages/beta-complete'
@@ -123,6 +124,11 @@ const PagesGrantDeniedRoute = PagesGrantDeniedRouteImport.update({
   path: '/grant-denied',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesEnvironmentsRoute = PagesEnvironmentsRouteImport.update({
+  id: '/_pages/environments',
+  path: '/environments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesDocumentAccessRoute = PagesDocumentAccessRouteImport.update({
   id: '/_pages/document-access',
   path: '/document-access',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
+  '/environments': typeof PagesEnvironmentsRoute
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
+  '/environments': typeof PagesEnvironmentsRoute
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
@@ -252,6 +260,7 @@ export interface FileRoutesById {
   '/_pages/beta-complete': typeof PagesBetaCompleteRoute
   '/_pages/cookie-error': typeof PagesCookieErrorRoute
   '/_pages/document-access': typeof PagesDocumentAccessRoute
+  '/_pages/environments': typeof PagesEnvironmentsRoute
   '/_pages/grant-denied': typeof PagesGrantDeniedRoute
   '/_pages/license': typeof PagesLicenseRoute
   '/_pages/safari-error': typeof PagesSafariErrorRoute
@@ -284,6 +293,7 @@ export interface FileRouteTypes {
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
+    | '/environments'
     | '/grant-denied'
     | '/license'
     | '/safari-error'
@@ -312,6 +322,7 @@ export interface FileRouteTypes {
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
+    | '/environments'
     | '/grant-denied'
     | '/license'
     | '/safari-error'
@@ -340,6 +351,7 @@ export interface FileRouteTypes {
     | '/_pages/beta-complete'
     | '/_pages/cookie-error'
     | '/_pages/document-access'
+    | '/_pages/environments'
     | '/_pages/grant-denied'
     | '/_pages/license'
     | '/_pages/safari-error'
@@ -370,6 +382,7 @@ export interface RootRouteChildren {
   PagesBetaCompleteRoute: typeof PagesBetaCompleteRoute
   PagesCookieErrorRoute: typeof PagesCookieErrorRoute
   PagesDocumentAccessRoute: typeof PagesDocumentAccessRoute
+  PagesEnvironmentsRoute: typeof PagesEnvironmentsRoute
   PagesGrantDeniedRoute: typeof PagesGrantDeniedRoute
   PagesLicenseRoute: typeof PagesLicenseRoute
   PagesSafariErrorRoute: typeof PagesSafariErrorRoute
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       path: '/grant-denied'
       fullPath: '/grant-denied'
       preLoaderRoute: typeof PagesGrantDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/environments': {
+      id: '/_pages/environments'
+      path: '/environments'
+      fullPath: '/environments'
+      preLoaderRoute: typeof PagesEnvironmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_pages/document-access': {
@@ -673,6 +693,7 @@ const rootRouteChildren: RootRouteChildren = {
   PagesBetaCompleteRoute: PagesBetaCompleteRoute,
   PagesCookieErrorRoute: PagesCookieErrorRoute,
   PagesDocumentAccessRoute: PagesDocumentAccessRoute,
+  PagesEnvironmentsRoute: PagesEnvironmentsRoute,
   PagesGrantDeniedRoute: PagesGrantDeniedRoute,
   PagesLicenseRoute: PagesLicenseRoute,
   PagesSafariErrorRoute: PagesSafariErrorRoute,

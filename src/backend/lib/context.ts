@@ -46,6 +46,8 @@ export interface AppBindings {
     PREVIEW_NAME?: string;
     /** On staging, a document the proxy lets no Preview change; see `features/proxy/rules.ts`. */
     DEMO_DOCUMENT_ID?: string;
+    /** On staging, a read-only GitHub token the picker lists pull requests with; unset asks GitHub without one. */
+    GITHUB_TOKEN?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

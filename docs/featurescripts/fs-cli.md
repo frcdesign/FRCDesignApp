@@ -332,8 +332,10 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 `.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
 `.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
-- On `staging`: the same checks, then `fs releases --run`, and a push of what it committed to `staging`. It doesn't push
-  anything else to Onshape. A run whose commit isn't origin's `staging` any more (another push came after it) fails its
+- On `staging`: the same checks, then `fs push --force --yes` to the backend's main workspace, then
+  `fs releases --run`, and a push of what they committed to `staging`. The push pairs a tab Push FeatureScripts made in
+  a Preview with its file by name, commits its element id to `fs-studios.json`, and deletes the tabs of deleted files
+  (see [environments.md](../architecture/environments.md)). A run whose commit isn't origin's `staging` any more (another push came after it) fails its
   releases, and the next run makes them.
 - On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on

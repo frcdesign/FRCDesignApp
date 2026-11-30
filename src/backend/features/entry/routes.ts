@@ -5,7 +5,12 @@ import { requireSignInMiddleware } from "../auth/guards";
 import { trackAppOpen } from "../analytics/tracking";
 import { ACCESS_PROBLEM_PARAM } from "./access-problem";
 import { findAccessProblem } from "./document-access";
-import { getChosenPreview, isStaging } from "../environments/choice";
+import {
+    getChosenPreview,
+    isStaging,
+    setChosenPreview
+} from "../environments/choice";
+import { isChoiceLive } from "../environments/picker-routes";
 import { previewOrigin } from "../environments/names";
 
 /** Marks the `/init` a sign-in returns to; see {@link needsSignIn}. */
@@ -50,9 +55,13 @@ entryRoutes.get("/init", cacheMiddleware(), async (c) => {
     // The picker's choice opens on its own origin, which signs in through staging.
     const chosen = isStaging(c) ? getChosenPreview(c) : undefined;
     if (chosen !== undefined) {
-        return c.redirect(
-            `${previewOrigin(chosen)}/init${new URL(c.req.url).search}`
-        );
+        if (await isChoiceLive(c, chosen)) {
+            return c.redirect(
+                `${previewOrigin(chosen)}/init${new URL(c.req.url).search}`
+            );
+        }
+        // Its pull request closed: staging opens until another is chosen.
+        setChosenPreview(c, undefined);
     }
     // A version can't be changed, so there is nothing to insert into.
     const instanceType = c.req.query("instanceType");

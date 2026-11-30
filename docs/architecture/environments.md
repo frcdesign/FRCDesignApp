@@ -219,6 +219,132 @@ function previewMigrationsConfig(
 `scripts/environments/cloudflare.ts` makes and deletes a Preview's D1, KV and R2.
 `scripts/environments/preview-config.ts` writes its wrangler configs.
 
+`src/backend/features/environments/picker-routes.ts`
+
+```text
+GET  /api/environments              staging: the live Previews, this browser's choice, the settings
+POST /api/environments/choice       staging: which build this browser's panel opens
+PUT  /api/environments/settings     staging: the FeatureScript document
+GET  /api/environments/back         staging: Back to staging, then `/init`
+```
+
+`src/backend/features/environments/previews.ts`
+
+```ts
+function listLivePreviews(
+    kv: KVNamespace,
+    githubToken?: string,
+    fetcher?: typeof fetch
+): Promise<LivePreview[]>;
+```
+
+`src/backend/features/environments/settings.ts`
+
+```ts
+function getPreviewSettings(
+    db: D1Database,
+    userId: string
+): Promise<PreviewSettings>;
+function saveFeatureScriptDocument(
+    db: D1Database,
+    userId: string,
+    documentId: string | undefined
+): Promise<void>;
+```
+
+`src/backend/features/environments/picker-contract.ts`
+
+```ts
+/** A pull request whose Preview is up. */
+interface LivePreview {
+    name: PreviewName;
+    number: number;
+    title: string;
+    branch: string;
+    /** The Preview's origin. */
+    url: string;
+    pullRequestUrl: string;
+}
+
+interface PreviewSettings {
+    /** The document Push FeatureScripts writes to. */
+    featureScriptDocumentId: string;
+    /** It's fs.toml's backend document, chosen by nobody. */
+    isBackendDocument: boolean;
+}
+
+/** GET /api/environments */
+interface EnvironmentList {
+    previews: LivePreview[];
+    /** The Preview this browser opens; undefined for staging. */
+    chosen?: PreviewName;
+    /** The seed's Preview is offered to the owner alone. */
+    canOpenSeed: boolean;
+    settings: PreviewSettings;
+}
+```
+
+`src/backend/features/featurescript-push/routes.ts`
+
+```text
+GET  /api/featurescripts/push-target   a Preview: the FeatureScript document, and whether the user can edit it
+POST /api/featurescripts/push-branch   a Preview: Push FeatureScripts
+```
+
+`src/backend/features/featurescript-push/push.ts`
+
+```ts
+function pushFeatureScripts(
+    api: PushApi,
+    bundle: FeatureScriptBundle,
+    documentId: string,
+    overwrite: ReadonlySet<string>
+): Promise<PushResult>;
+
+/** A FeatureScript as the build bundled it. */
+interface BundledFile {
+    /** Relative to the code folder, using /. */
+    path: string;
+    code: string;
+    /** Fingerprints of its recent versions in the branch's git history. */
+    history: string[];
+}
+```
+
+`src/backend/features/featurescript-push/imports.ts`
+
+```ts
+function idImportsToPaths(
+    code: string,
+    pathOf: ReadonlyMap<string, string>
+): string;
+function pathImportsToIds(
+    code: string,
+    targets: ReadonlyMap<string, { elementId: string; version: string }>
+): string;
+function fingerprint(code: string): Promise<string>;
+```
+
+`src/backend/features/featurescript-push/contract.ts`
+
+```ts
+interface PushResult {
+    /** Nothing was written: these differ from every recent version on the branch. */
+    conflicts: string[];
+    created: string[];
+    updated: string[];
+    unchanged: number;
+}
+```
+
+`scripts/featurescripts-bundle.ts` serves `virtual:featurescripts-bundle` to the
+build: every FeatureScript, with fingerprints of its versions in the last 30
+commits touching the code folder.
+
+`src/frontend/routes/_pages/environments.tsx` is the picker;
+`src/frontend/features/environments/components/push-featurescripts-button.tsx`
+is the button.
+
 `src/frontend/features/environments/components/environment-banner.tsx`
 
 ```ts
@@ -237,16 +363,18 @@ The seed's tooling:
 
 ## Storage
 
-| Store                           | Where                                       | Holds                                                          | Lifetime                      |
-| ------------------------------- | ------------------------------------------- | -------------------------------------------------------------- | ----------------------------- |
-| `proxy-code` (`kvStore`)        | Staging's KV                                | A grant and the staging session it's for                       | 60 s, spent once              |
-| `proxy-handle` (`kvStore`)      | Staging's KV                                | The same, by handle                                            | 8 hours                       |
-| `session` (`kvStore`)           | A Preview's KV                              | The handle as `accessToken`, with `proxied: true`              | 30 days                       |
-| `seed-state` (`kvStore`)        | The seed Preview's KV                       | Whether the seed is finalized and archived                     | Until the next build          |
-| `step:*`, `events`, `meta`      | `PreviewWorkflowRunner` storage             | One Workflow instance's step results, queued events and status | The Preview's life            |
-| A Preview's D1, KV, R2          | The previews account                        | `previewResources(name)`, made by `cloudflare.ts`              | Until the pull request closes |
-| The seed archive                | The previews account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, and thumbnails under `blob/`                         | Until the next Rebuild seed   |
-| `__Host-frc-design-app-preview` | Staging's cookie                            | The Preview this browser's panel opens                         | 30 days                       |
+| Store                                                      | Where                                       | Holds                                                            | Lifetime                      |
+| ---------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `proxy-code` (`kvStore`)                                   | Staging's KV                                | A grant and the staging session it's for                         | 60 s, spent once              |
+| `proxy-handle` (`kvStore`)                                 | Staging's KV                                | The same, by handle                                              | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                              | The handle as `accessToken`, with `proxied: true`                | 30 days                       |
+| `seed-state` (`kvStore`)                                   | The seed Preview's KV                       | Whether the seed is finalized and archived                       | Until the next build          |
+| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage             | One Workflow instance's step results, queued events and status   | The Preview's life            |
+| A Preview's D1, KV, R2                                     | The previews account                        | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
+| The seed archive                                           | The previews account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, and thumbnails under `blob/`                           | Until the next Rebuild seed   |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                                | Each user's FeatureScript document; none is the backend document | Until changed                 |
+| `live-previews` (`kvStore`)                                | Staging's KV                                | The open pull requests with a live Preview                       | 60 s                          |
+| `__Host-frc-design-app-preview`                            | Staging's cookie                            | The Preview this browser's panel opens                           | 30 days                       |
 
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
@@ -322,6 +450,43 @@ A Preview's Workflow binding would run the base Worker's code, so
 5. Rebuild seed sees `archived`, exports the D1 and puts it in the archive as
    `d1.sql`.
 
+### The picker
+
+1. Staging's banner links **Switch** to `/environments`, keeping the launch.
+2. The picker lists staging, the live Previews, and **Seed** for the owner.
+   A Preview is live when its pull request is open on this repository and its
+   `/api/environment` answers as a Preview.
+3. Choosing one sets this browser's choice and reopens the panel through
+   `/init`.
+4. A Preview's banner has **Back to staging**, which clears the choice.
+5. When `/init` finds the chosen pull request closed, it drops the choice and
+   opens staging.
+
+The picker's **Settings** hold the **FeatureScript document**, by url or id.
+Staging keeps it in `preview_settings` and puts it in each grant, so the proxy
+lets Push FeatureScripts write there.
+
+### Push FeatureScripts
+
+1. In a pull request's Preview, the banner's **Push FeatureScripts** first asks
+   `push-target` whether the user can edit their FeatureScript document. If not,
+   it offers the picker's settings.
+2. `pushFeatureScripts` lists the main workspace's tabs. Each file is paired
+   with the tab of its file name.
+3. For each paired file, it fingerprints Onshape's copy, as paths, ignoring
+   import versions:
+    - equal to the file's: unchanged;
+    - one of the branch's recent versions: overwritten;
+    - anything else: a conflict.
+4. With any conflict, nothing is written. The button lists them and asks;
+   **Overwrite** pushes again with them allowed.
+5. It creates a tab for each file without one, then writes the files in
+   import order. Each wave imports the versions the waves before it made.
+
+It deletes nothing and commits nothing. After the merge, `onshape.yml` runs
+`fs push` on staging. That pairs each new tab with its file by name, commits
+its element id, and deletes the tabs of deleted files.
+
 ## User-facing strings
 
 [environments.md](../strings/environments.md).
@@ -351,19 +516,36 @@ A Preview's Workflow binding would run the base Worker's code, so
 - A `step.do` that finished never runs again in the same instance.
 - The seed's grant reads only `seed.toml`'s documents, and is the owner's alone.
 
+- Push FeatureScripts writes only to the main workspace of the user's
+  FeatureScript document, through the proxy.
+- It overwrites a studio only when Onshape's copy matches a recent version on
+  the branch, or the user says so.
+- It never deletes a tab and never commits.
+- The picker's choice is per person and per browser; a closed pull request's
+  choice is dropped at the next `/init`.
+
 ## Failure and recovery
 
-| What                                    | What happens                                                | Put right by                                 |
-| --------------------------------------- | ----------------------------------------------------------- | -------------------------------------------- |
-| A handle expires                        | The proxy answers 401; the Preview signs out                | Open the panel again                         |
-| The staging session can't refresh       | The proxy's call fails with a 401                           | Sign in on staging again                     |
-| A call breaks a rule                    | 403 with the reason, logged on staging                      | Change the call, or the rules                |
-| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be         | Fix the step; start another                  |
-| Rebuild seed waits forever              | The job times out after four hours                          | Build and finish the seed, then run it again |
-| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails | Empty and delete it by hand                  |
+| What                                    | What happens                                                | Put right by                                   |
+| --------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------- |
+| A handle expires                        | The proxy answers 401; the Preview signs out                | Open the panel again                           |
+| The staging session can't refresh       | The proxy's call fails with a 401                           | Sign in on staging again                       |
+| A call breaks a rule                    | 403 with the reason, logged on staging                      | Change the call, or the rules                  |
+| GitHub refuses the picker's listing     | The picker fails to load; `/init` keeps the choice          | Set `GITHUB_TOKEN` on staging                  |
+| A file imports a tab its document lacks | The push fails naming it                                    | Push it with `fs push NAME --to` that document |
+| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be         | Fix the step; start another                    |
+| Rebuild seed waits forever              | The job times out after four hours                          | Build and finish the seed, then run it again   |
+| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails | Empty and delete it by hand                    |
 
 ## Decisions
 
+- **No workspace per pull request.** As with git branches, two pull requests
+  shouldn't change one studio at once; the fingerprint check catches it.
+- **Push FeatureScripts records no analytics.** It's a contributor's tool in
+  Previews, which have no event log.
+- **Push FeatureScripts runs in a request, not a Workflow.** A pull request
+  changes a few studios; a first push to an empty document creates every tab
+  and may need several presses.
 - **Previews live in their own Cloudflare account,** so a leaked token
   reaches no staging or production resource.
 - **Workflows run in a Durable Object in Previews.** Cloudflare doesn't make

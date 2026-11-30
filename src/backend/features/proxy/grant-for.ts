@@ -2,6 +2,7 @@ import type { AppContext } from "../../lib/context";
 import { forbiddenError } from "../../lib/api-error";
 import { type PreviewName, SEED_PREVIEW } from "../environments/names";
 import { seedDocumentIds } from "../environments/seed-documents";
+import { getPreviewSettings } from "../environments/settings";
 import type { ProxyGrant } from "./rules";
 
 const ID = /^[0-9a-f]{24}$/;
@@ -29,9 +30,11 @@ export async function grantFor(
         }
         return { userId, preview, readDocumentIds: seedDocumentIds() };
     }
+    const settings = await getPreviewSettings(c.env.DB, userId);
     return {
         userId,
         preview,
-        documentId: launchDocumentId(redirectUrl)
+        documentId: launchDocumentId(redirectUrl),
+        featureScriptDocumentId: settings.featureScriptDocumentId
     };
 }

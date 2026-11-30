@@ -36,6 +36,8 @@ interface Session extends AuthTokens {
     userId?: string;
     /** A Preview's: `accessToken` is staging's proxy handle, not an Onshape token. */
     proxied?: boolean;
+    /** A Preview's: the FeatureScript document staging granted it. */
+    featureScriptDocumentId?: string;
 }
 
 const sessions = kvStore<Session>("session", { ttlSeconds: SESSION_TTL });

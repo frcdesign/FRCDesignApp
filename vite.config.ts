@@ -5,6 +5,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { fileURLToPath } from "url";
+import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 const srcPath = (dir: string) =>
     fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
@@ -40,6 +41,7 @@ export default defineConfig(({ mode }) => ({
             emitTsDeclarations: true
         }),
         react(),
+        featureScriptsBundle(),
         // A Preview's build reads the config CI writes; see `preview-config.ts`.
         cloudflare({ configPath: process.env.WRANGLER_CONFIG })
     ],

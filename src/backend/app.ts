@@ -7,6 +7,8 @@ import { favoriteRoutes } from "./features/favorites/routes";
 import { featureScriptRoutes } from "./features/featurescripts/routes";
 import { environmentRoutes } from "./features/environments/routes";
 import { previewRoutes } from "./features/environments/preview-routes";
+import { pickerRoutes } from "./features/environments/picker-routes";
+import { featureScriptPushRoutes } from "./features/featurescript-push/routes";
 import { proxyAuthRoutes, proxyRoutes } from "./features/proxy/routes";
 import { recentRoutes } from "./features/recents/routes";
 import { groupRoutes } from "./features/library/groups/routes";
@@ -61,7 +63,9 @@ const apiRoutes = [
     featureScriptRoutes,
     environmentRoutes,
     proxyRoutes,
-    previewRoutes
+    previewRoutes,
+    pickerRoutes,
+    featureScriptPushRoutes
 ];
 
 export function createApp(resolveAuth: AuthResolver) {

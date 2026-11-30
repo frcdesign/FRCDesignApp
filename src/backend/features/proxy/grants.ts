@@ -34,6 +34,8 @@ const handles = kvStore<StoredHandle>("proxy-handle", {
 export interface ProxyHandle {
     handle: string;
     userId: string;
+    /** Where Push FeatureScripts writes, as the grant names it. */
+    featureScriptDocumentId?: string;
     /** Epoch ms. */
     expiresAt: number;
 }
@@ -68,7 +70,12 @@ export async function exchangeCode(
     const handle = randomToken();
     const expiresAt = now + HANDLE_TTL_SECONDS * 1000;
     await handles.put(kv, handle, { ...stored, expiresAt });
-    return { handle, userId: stored.grant.userId, expiresAt };
+    return {
+        handle,
+        userId: stored.grant.userId,
+        featureScriptDocumentId: stored.grant.featureScriptDocumentId,
+        expiresAt
+    };
 }
 
 export async function resolveHandle(

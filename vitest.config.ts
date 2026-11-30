@@ -5,6 +5,7 @@ import {
 import { type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { alias } from "./vite.config";
+import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 // `.env` is for driving the app locally (see AGENTS.md); letting it reach the
 // test Worker would make FORCE_SIGNED_IN rewrite what the auth tests assert.
@@ -95,6 +96,8 @@ export default defineConfig({
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
+                    // Without history, which costs seconds of git a run.
+                    featureScriptsBundle({ historyDepth: 0 }),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {

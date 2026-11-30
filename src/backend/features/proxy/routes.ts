@@ -182,6 +182,7 @@ proxyAuthRoutes.get("/staging", async (c) => {
         refreshToken: "",
         expiresAt: handle.expiresAt,
         userId: handle.userId,
+        featureScriptDocumentId: handle.featureScriptDocumentId,
         proxied: true
     });
     return c.redirect(toLocalPath(c.req.query("redirectUrl")));

@@ -134,6 +134,13 @@
             "when": 1795934204074,
             "tag": "0018_auto_assembly_analytics",
             "breakpoints": true
+        },
+        {
+            "idx": 19,
+            "version": "6",
+            "when": 1796069193847,
+            "tag": "0019_environments",
+            "breakpoints": true
         }
     ]
 }
