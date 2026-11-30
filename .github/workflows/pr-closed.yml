@@ -1,0 +1,18 @@
+# Deletes a pull request's environment once it's closed or merged. See docs/architecture/environments.md.
+name: PR closed
+
+on:
+    pull_request:
+        types: [closed]
+
+jobs:
+    teardown:
+        # A fork's pull request never had an environment, and gets no secrets.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        permissions:
+            contents: read
+            pull-requests: write
+        uses: ./.github/workflows/pr-teardown.yml
+        with:
+            pr: ${{ github.event.pull_request.number }}
+        secrets: inherit

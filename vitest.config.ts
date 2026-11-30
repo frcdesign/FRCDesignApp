@@ -64,7 +64,7 @@ export default defineConfig({
                 test: {
                     name: "node",
                     environment: "node",
-                    include: ["src/**/*.test.ts"],
+                    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
                     exclude: [WORKER_TESTS]
                 }
             },
@@ -101,7 +101,10 @@ export default defineConfig({
                             wrangler: { configPath: "./wrangler.jsonc" },
                             miniflare: {
                                 // Test-only binding consumed by apply-migrations.ts.
-                                bindings: { TEST_MIGRATIONS: migrations }
+                                bindings: {
+                                    TEST_MIGRATIONS: migrations,
+                                    CI_SECRET: "test-ci-secret"
+                                }
                             }
                         };
                     })

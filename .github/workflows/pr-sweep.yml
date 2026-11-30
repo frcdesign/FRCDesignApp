@@ -1,0 +1,55 @@
+# Deletes the environments whose pull requests are closed, which a failed or skipped teardown left behind. See
+# docs/architecture/environments.md.
+name: PR sweep
+
+on:
+    schedule:
+        - cron: "17 6 * * *"
+    workflow_dispatch:
+
+jobs:
+    find:
+        runs-on: ubuntu-latest
+        environment: pr
+        outputs:
+            closed: ${{ steps.closed.outputs.closed }}
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+            GH_TOKEN: ${{ github.token }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - run: npm ci
+
+            - name: Find environments whose pull request is closed
+              id: closed
+              run: |
+                  prs=$(npx tsx scripts/environments/cloudflare.ts list | sed -n 's/^prs=//p')
+                  closed=()
+                  for pr in $prs; do
+                      state=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+                      if [ "$state" != OPEN ]; then closed+=("$pr"); fi
+                  done
+                  echo "Closed: ${closed[*]:-none}"
+                  echo "closed=$(printf '%s\n' "${closed[@]}" | jq -cRn '[inputs | select(length > 0) | tonumber]')" >> "$GITHUB_OUTPUT"
+
+    teardown:
+        needs: find
+        if: needs.find.outputs.closed != '[]'
+        strategy:
+            fail-fast: false
+            matrix:
+                pr: ${{ fromJSON(needs.find.outputs.closed) }}
+        permissions:
+            contents: read
+            pull-requests: write
+        uses: ./.github/workflows/pr-teardown.yml
+        with:
+            pr: ${{ matrix.pr }}
+        secrets: inherit

@@ -35,6 +35,10 @@ export interface AppBindings {
     CLIENT_RELAY: DurableObjectNamespace<ClientRelay>;
     /** Where the app is served, without a trailing slash; see `wrangler.jsonc`. */
     APP_URL: string;
+    /** Which deployment this is; see `features/environments/environment.ts`. Unset in dev. */
+    ENVIRONMENT?: string;
+    /** Shared with GitHub Actions, for `/api/ci/*`; unset where CI never calls. */
+    CI_SECRET?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

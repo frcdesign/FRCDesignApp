@@ -1,0 +1,221 @@
+# Environments
+
+## Purpose
+
+Where the app runs besides production, and how a pull request gets a working
+copy of it. Production is `app.frcdesign.org`. Staging, behind
+`staging.frcdesign.org`, is what `staging` holds, the branch pull requests
+merge into. Every same-repo pull request gets its own Worker, with its own
+data, so a reviewer can open the change itself.
+
+It is infrastructure, not a feature people use, so it records no analytics.
+
+## Code map
+
+`src/backend/features/environments/names.ts`, a leaf the scripts import:
+
+```ts
+function prEnvironmentName(prNumber: number): EnvironmentName;
+function environmentResources(name: EnvironmentName): EnvironmentResources;
+```
+
+```ts
+/** `pr-<number>` for a pull request's environment; `seed` for the one the seed is built in. */
+type EnvironmentName = `pr-${number}` | "seed";
+
+/** The names of an environment's Worker and the resources it owns alone. */
+interface EnvironmentResources {
+    worker: string;
+    d1: string;
+    kv: string;
+    blob: string;
+    /** A Workflow's name in this environment, from its name in `wrangler.jsonc`'s top level. */
+    workflow: (baseName: string) => string;
+    origin: string;
+}
+```
+
+`src/backend/features/environments/environment.ts`, a leaf:
+
+```ts
+function toEnvironmentKind(value: string | undefined): EnvironmentKind;
+```
+
+```ts
+enum EnvironmentKind {
+    PRODUCTION = "production",
+    /** The default build behind staging.frcdesign.org, and the selector and OAuth broker. */
+    STAGING = "staging",
+    /** One pull request's own Worker. */
+    PR = "pr",
+    /** Where the PR environments' seed is built. */
+    SEED = "seed",
+    /** `npm run dev`. */
+    DEVELOPMENT = "development"
+}
+```
+
+`src/backend/features/environments/ci-auth.ts`:
+
+```ts
+const requireCiMiddleware: MiddlewareHandler<AppContextEnv>;
+```
+
+`src/backend/features/environments/teardown.ts`:
+
+```ts
+function tearDown(env: AppBindings): Promise<TeardownResult>;
+function emptyBucketPage(bucket: R2Bucket): Promise<boolean>;
+```
+
+```ts
+interface TeardownResult {
+    /** Webhooks unregistered from Onshape. */
+    unregistered: number;
+    /** Webhooks left for Onshape to drop once their deliveries fail. */
+    abandoned: number;
+    /** False while the bucket still holds objects; CI calls again. */
+    emptied: boolean;
+}
+```
+
+`src/backend/features/environments/routes.ts`:
+
+```text
+POST /api/ci/teardown
+```
+
+`scripts/environments/wrangler-env.ts` (run by CI):
+
+```ts
+function addEnvironment(
+    config: WranglerConfig,
+    options: EnvironmentOptions
+): WranglerConfig;
+```
+
+`scripts/environments/cloudflare.ts` (run by CI):
+
+```ts
+function provision(
+    cloudflare: Cloudflare,
+    name: EnvironmentName
+): Promise<Provisioned>;
+function teardown(
+    cloudflare: Cloudflare,
+    name: EnvironmentName,
+    workflowNames?: string[]
+): Promise<string[]>;
+function prsWithWorkers(cloudflare: Cloudflare): Promise<number[]>;
+```
+
+The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
+`pr-closed.yml` and `pr-sweep.yml` call `pr-teardown.yml`.
+
+## Storage
+
+| Environment | Worker                      | D1                         | KV                      | R2 `BLOB`                    |
+| ----------- | --------------------------- | -------------------------- | ----------------------- | ---------------------------- |
+| Production  | `frc-design-app-production` | `frc-design-app-prod-db`   | its own                 | `frc-design-app-prod-blob`   |
+| Staging     | `frc-design-app-staging`    | `frc-design-app-cert-db`   | dev's id                | `frc-design-app-cert-blob`   |
+| PR `<n>`    | `frc-design-app-pr-<n>`     | `frc-design-app-pr-<n>-db` | `frc-design-app-pr-<n>` | `frc-design-app-pr-<n>-blob` |
+
+- Staging keeps the D1 and R2 it had as cert, by id and name.
+- A PR environment's Workflows are `<name>-pr-<n>`, from the top level's
+  names. Its `ClientRelay` Durable Object comes with its Worker.
+- PR environments have no `EVENT_LOG`, as dev hasn't.
+- A PR environment lives until its pull request closes. Nothing else expires
+  it, but the sweep.
+
+## Flows
+
+### Configuring a PR environment
+
+`wrangler.jsonc` declares production, staging and dev. A PR environment is
+never committed: `wrangler-env.ts` copies staging's env into the checkout's
+`wrangler.jsonc` as `pr-<n>`, and CI builds with `CLOUDFLARE_ENV=pr-<n>`.
+`addEnvironment`:
+
+1. Points `DB`, `KV` and `BLOB` at the environment's own, by the ids
+   `provision` returns.
+2. Renames each Workflow `<top-level name>-pr-<n>`.
+3. Drops staging's custom domain and its `EVENT_LOG`, and serves it on
+   workers.dev.
+4. Keeps staging's vars, `NODE_ENV: "production"` among them, and sets
+   `APP_URL` to the Worker's origin and `ENVIRONMENT` to `pr`, plus
+   `PR_NUMBER` and `PR_URL`.
+
+### A push to a pull request
+
+`ci.yml` runs `npm run check`. Once it passes, for a pull request from this
+repository, it calls `pr-environment.yml`, one run at a time per pull request
+(`concurrency: pr-environment-<n>`). Its `app` job, in the `pr` GitHub
+Environment:
+
+1. Decides whether to deploy, with `deploy.yml`'s `paths-ignore`:
+    - no app changes in the whole pull request: no environment;
+    - no environment yet, and `MAX_ENVIRONMENTS` (10) Workers already: none
+      for now;
+    - an environment, and no app changes in this push: it stays as it is.
+2. Makes the D1, KV and R2 if they're missing (`provision`).
+3. Adds the environment to `wrangler.jsonc`.
+4. Applies migrations, builds and deploys.
+5. Sets the Worker's secrets: prod's `OAUTH_CLIENT_ID` and
+   `OAUTH_CLIENT_SECRET`, and `CI_SECRET`.
+
+Then the `comment` job posts or updates one comment on the pull request,
+found by its `<!-- pr-environment -->` marker, linking the environment.
+
+### Closing a pull request
+
+`pr-closed.yml` calls `pr-teardown.yml`, which:
+
+1. Calls the Worker's `POST /api/ci/teardown` until it answers `emptied`.
+   `tearDown` unregisters the environment's webhooks under a background
+   session, if one works, and deletes a page of its bucket's objects.
+2. Deletes the Worker first, then its Workflows, D1, KV and bucket
+   (`teardown`). Each is skipped once gone.
+3. Updates the comment to say the environment is gone.
+
+`pr-sweep.yml` runs daily, lists the PR Workers (`prsWithWorkers`), and tears
+down each whose pull request isn't open.
+
+## Invariants
+
+- A fork's pull request never deploys and never sees a secret: every job that
+  does checks the head repository is this one.
+- Every deployed environment sets `NODE_ENV` to `production`, so
+  `FORCE_SIGNED_IN` and `VITE_ACCESS_LEVEL_OVERRIDE` stay off. PR urls are
+  public.
+- A PR environment binds no resource staging or production writes. It shares
+  only `PARTS`, which nothing writes.
+- `/api/ci/*` answers only a request carrying `CI_SECRET`, and doesn't exist
+  where it's unset.
+- Teardown deletes the Worker before its resources.
+
+## Failure and recovery
+
+| Failure                                      | Result                                               | Recovery                                      |
+| -------------------------------------------- | ---------------------------------------------------- | --------------------------------------------- |
+| A deploy fails partway                       | The comment says so; what was made stays             | Push again: every step finds what's there     |
+| `MAX_ENVIRONMENTS` reached                   | The check runs; no environment                       | Push again once another pull request closes   |
+| Teardown fails, or a closed event was missed | The Worker and its resources stay                    | `pr-sweep.yml` deletes them, daily or by hand |
+| No session works at teardown                 | Webhooks stay registered at the deleted Worker's url | Onshape drops them once deliveries fail       |
+
+## Decisions
+
+- **One Worker per pull request, not Worker Previews.** A Preview's Workflow
+  bindings use the existing Workflows, and it gets no copies of its own
+  (Cloudflare's `/workers/previews/resources/`, Limitations, read
+  2026-11-30). The app runs five Workflows, so a Preview would run staging's
+  code against staging's data.
+- **The environment is generated, not committed.** Each pull request's names
+  and ids are known only once its resources exist, and committing them would
+  leave a `wrangler.jsonc` entry per pull request ever opened.
+- **A cap of ten.** Each environment is a Worker, five Workflows, a D1, a KV
+  namespace and a bucket. Ten bounds them while leaving room for every pull
+  request open at once in practice.
+- **No app changes, no environment.** A pull request of FeatureScripts alone
+  deploys the same app staging runs.
+
+_Last reviewed: 2026-11-30_

@@ -1,0 +1,78 @@
+# Deletes a pull request's environment: its Worker, Workflows, D1, KV and R2. Called when the pull request closes
+# (pr-closed.yml) and by the sweep (pr-sweep.yml). See docs/architecture/environments.md.
+name: PR teardown
+
+on:
+    workflow_call:
+        inputs:
+            pr:
+                description: The pull request's number
+                required: true
+                type: number
+
+concurrency:
+    group: pr-environment-${{ inputs.pr }}
+    cancel-in-progress: false
+
+env:
+    PR: ${{ inputs.pr }}
+    NAME: pr-${{ inputs.pr }}
+    ORIGIN: https://frc-design-app-pr-${{ inputs.pr }}.frcdesign-org.workers.dev
+
+jobs:
+    app:
+        runs-on: ubuntu-latest
+        environment: pr
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+            CI_SECRET: ${{ secrets.CI_SECRET }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            # Its webhooks, while a session can unregister them, and its bucket, which R2 deletes only empty.
+            - name: Let the Worker clean up after itself
+              run: |
+                  for attempt in $(seq 1 100); do
+                      status=$(curl -s -o "$RUNNER_TEMP/teardown.json" -w '%{http_code}' -X POST \
+                          -H "Authorization: Bearer $CI_SECRET" "$ORIGIN/api/ci/teardown")
+                      if [ "$status" != 200 ]; then
+                          echo "The Worker answered $status; deleting what's left without it."
+                          exit 0
+                      fi
+                      cat "$RUNNER_TEMP/teardown.json"; echo
+                      if grep -q '"emptied":true' "$RUNNER_TEMP/teardown.json"; then exit 0; fi
+                  done
+                  echo "::error::The bucket still isn't empty."
+                  exit 1
+
+            - name: Delete the Worker and its resources
+              run: npx tsx scripts/environments/cloudflare.ts teardown "$NAME"
+
+    comment:
+        needs: [app]
+        runs-on: ubuntu-latest
+        permissions:
+            pull-requests: write
+        steps:
+            - name: Say the environment is gone
+              uses: actions/github-script@v7
+              env:
+                  PR: ${{ inputs.pr }}
+              with:
+                  script: |
+                      const marker = "<!-- pr-environment -->";
+                      const { owner, repo } = context.repo;
+                      const issue_number = Number(process.env.PR);
+                      const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+                      const mine = comments.find((comment) => comment.body?.startsWith(marker));
+                      const body = [marker, "### PR environment", "", "Deleted, as the pull request closed."].join("\n");
+                      if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });

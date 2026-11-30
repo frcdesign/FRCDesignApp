@@ -21,3 +21,16 @@ jobs:
             # Everything a change must pass, defined once in package.json.
             - name: Check
               run: npm run check
+
+    # The pull request's own environment, once the check passes; not for a fork's, which gets no secrets.
+    environment:
+        needs: build-and-test
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        concurrency:
+            group: pr-environment-${{ github.event.pull_request.number }}
+            cancel-in-progress: false
+        permissions:
+            contents: read
+            pull-requests: write
+        uses: ./.github/workflows/pr-environment.yml
+        secrets: inherit
