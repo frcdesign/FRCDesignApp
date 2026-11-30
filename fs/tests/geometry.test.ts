@@ -73,3 +73,20 @@ it("runs a FeatureScript sketch and extrusion with geometry enabled", () => {
     `);
     expect(evaluator.eval("buildsPart()", module)).toBe(true);
 });
+
+it("refuses a subtraction rather than leaving its targets uncut", () => {
+    const context = new Context(undefined);
+    const model = new GeometryModel();
+    context.model = model;
+    const target = model.addBody("SOLID", square, ["target"]);
+    const tool = model.addBody("SOLID", square, ["tool"]);
+    const definition = FSMap.of([
+        ["targets", FSMap.of([["queryType", "TRANSIENT"], ["transientId", target.tid]])],
+        ["tools", FSMap.of([["queryType", "TRANSIENT"], ["transientId", tool.tid]])],
+        ["operationType", "SUBTRACTION"]
+    ]);
+    const builtins = geometryBuiltins(new Map());
+    expect(() => builtins.get("opBoolean")!(undefined as never, [context, new FSArray(["cut"]), definition], ["test", 1])).toThrow(
+        /isn't supported/
+    );
+});

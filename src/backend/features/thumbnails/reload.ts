@@ -29,8 +29,11 @@ import { type ThumbnailUrls } from "./contract";
 import { type ThumbnailSubject } from "./keys";
 import { thumbnailUrls, uploadThumbnails } from "./store";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
-import { toKey, toSelection } from "../configurations/selection";
-import { copyPartFiles, readStudioFiles } from "../generated-parts/part-files";
+import {
+    copyPartFiles,
+    partFileKey,
+    readStudioFiles
+} from "../generated-parts/part-files";
 import {
     documentThumbnailElement,
     withoutDeprecated
@@ -95,7 +98,8 @@ function reloaded(urls: ThumbnailUrls, buildIssues: BuildIssue[]) {
 
 /**
  * A generated part's default thumbnails, copied again from the files its
- * release uploaded. False when its release uploaded none, or not the default's.
+ * release uploaded. False when its release uploaded none, or not the default's,
+ * or they can't be read, so the reload asks Onshape instead.
  */
 async function copyDefaultPartFiles(
     db: Db,
@@ -128,23 +132,27 @@ async function copyDefaultPartFiles(
                     .where(eq(configurations.insertableId, insertableId))
                     .get()
             )?.parameters ?? [];
-        const defaults = (
-            await readStudioFiles(parts, partFiles, studio)
-        ).filter(
-            (each) =>
-                toKey(
-                    toSelection(each.configuration, parameters),
-                    parameters
-                ) === DEFAULT_CONFIGURATION_KEY
-        );
-        return copyPartFiles(
-            parts,
-            bucket,
-            partFiles,
-            defaults,
-            subject,
-            parameters
-        );
+        try {
+            const defaults = (
+                await readStudioFiles(parts, partFiles, studio)
+            ).filter(
+                (each) =>
+                    partFileKey(each.configuration, parameters) ===
+                    DEFAULT_CONFIGURATION_KEY
+            );
+            return await copyPartFiles(
+                parts,
+                bucket,
+                partFiles,
+                defaults,
+                subject,
+                parameters
+            );
+        } catch (error) {
+            // Onshape can still render it, as a load falls back to
+            console.error(`Failed to copy part files: ${partFiles}`, error);
+            return false;
+        }
     }
     return false;
 }

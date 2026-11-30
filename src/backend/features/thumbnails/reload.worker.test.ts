@@ -145,6 +145,39 @@ describe("reloading a thumbnail", () => {
         expect((await readRow())?.buildIssues).toEqual([]);
     });
 
+    it("asks Onshape when a generated part's release files are missing", async () => {
+        const calls = mockThumbnails(rendered);
+        await saveInsertable(
+            db,
+            target,
+            parsedInsertable({ isGenerated: true })
+        );
+        await saveGeneratedSet(db, {
+            libraryId: TEST_LIBRARY_ID,
+            set: "fasteners",
+            groupId: TEST_GROUP_ID,
+            features: {
+                screw: { elementId: target.elementPath.elementId, type: "s" }
+            },
+            // Its index was never uploaded
+            catalog: { partFiles: "fasteners/v1.0.0" }
+        });
+
+        await reloadInsertableThumbnail(
+            db,
+            env.BLOB,
+            MOCK_ONSHAPE_API,
+            TEST_LIBRARY_ID,
+            target.insertableId,
+            env.PARTS
+        );
+
+        expect(calls).toHaveBeenCalled();
+        const row = await readRow();
+        expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
+        expect(row?.buildIssues).toEqual([]);
+    });
+
     it("reads from the version, and the document's workspace when that fails", async () => {
         const calls = vi
             .spyOn(ThumbnailEndpoints, "getElementThumbnail")

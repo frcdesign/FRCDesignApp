@@ -77,9 +77,10 @@ evaluates an expression from the command line, in std's scope or a file's (`-m`)
 
 For geometry-backed tests, pass `{ geometry: true }` as the evaluator's third argument. The TypeScript geometry layer
 in `fs/src/eval/geometry.ts` records bodies, face roles, mate connectors, feature snapshots and transient queries while
-using deterministic triangle meshes for offline operations. It supports the FeatureScript-backed operations used by
-the evaluator (`opExtrude`, `opRevolve`, booleans, construction geometry and deletion) without Onshape. The focused
-coverage is in `fs/tests/geometry.test.ts`.
+using deterministic triangle meshes for offline operations: `opExtrude`, `opRevolve`, union booleans, construction
+geometry and deletion, without Onshape. It's partial: sketch arcs are straight segments, regions don't subtract their
+inner loops, and subtraction and intersection are errors, so it can't build real part sets yet (the Python it replaced
+used OpenCascade). The focused coverage is in `fs/tests/geometry.test.ts`.
 
 The evaluator follows Onshape's semantics where std shows them (maps iterate in key order, enums by ordinal; assigning
 undefined to a key removes it; overloads are chosen by their parameters' types), but it's not Onshape: number

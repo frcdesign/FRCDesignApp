@@ -5,7 +5,12 @@
  * evaluator is TypeScript, so this module keeps the same public boundary while
  * representing solids as deterministic triangle meshes. It is deliberately
  * small: FeatureScript operations and queries can be tested without Onshape or
- * a native CAD binding, and a later renderer can consume the mesh directly.
+ * a native CAD binding.
+ *
+ * It is not yet the Python's equal, so it can't build real part sets: sketch
+ * arcs are straight segments, regions don't subtract their inner loops, and
+ * only union booleans run (subtraction and intersection are errors, not
+ * approximations). Nor does `fs render` write thumbnails or STEP files yet.
  */
 
 import type { At } from "./ast.ts";
@@ -119,11 +124,6 @@ function enumName(value: Value | undefined): string | undefined {
     if (value === undefined) return undefined;
     if (value instanceof EnumValue) return value.name;
     return typeof value === "string" ? value : undefined;
-}
-
-function bool(value: Value | undefined, fallback = false): boolean {
-    value = untag(value);
-    return value === undefined ? fallback : Boolean(value);
 }
 
 function definition(args: Value[], index: number): FSMap {
@@ -610,16 +610,10 @@ function opBoolean(_: Interpreter, args: Value[], at: At): Value {
             const merged = mergeShapes(group.map((body) => body.shape));
             for (const body of group) model.removeBody(body.tid);
             model.addBody("SOLID", merged, keep.createdBy, { tid: keep.tid });
-        } else if (kind === "SUBTRACTION") {
-            if (!targets.length) operationError(at, model, "Select solid bodies for the subtraction's targets");
-            if (!bool(d.getStr("keepTools"))) for (const body of tools) if (!targets.includes(body)) model.removeBody(body.tid);
-        } else if (kind === "INTERSECTION") {
-            if (tools.length < 2) operationError(at, model, "Select at least two bodies to intersect");
-            const keep = tools[0]!;
-            const merged = mergeShapes(tools.map((body) => body.shape));
-            for (const body of tools) model.removeBody(body.tid);
-            model.addBody("SOLID", merged, idParts(args[1]), { tid: keep.tid });
-        } else operationError(at, model, `Boolean ${kind ?? "undefined"} isn't supported`);
+        } else {
+            // Meshes can't be cut or intersected here; a wrong shape would pass for a right one
+            operationError(at, model, `Boolean ${kind ?? "undefined"} isn't supported by the mesh geometry evaluator`);
+        }
     });
 }
 

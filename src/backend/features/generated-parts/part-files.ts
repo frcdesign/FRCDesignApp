@@ -12,7 +12,11 @@ import {
     type ConfigurationParameter,
     DEFAULT_CONFIGURATION_KEY
 } from "../configurations/contract";
-import { toKey, toSelection } from "../configurations/selection";
+import {
+    normalizeSelection,
+    toKey,
+    toSelection
+} from "../configurations/selection";
 import { exportKey } from "../download/keys";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { thumbnailKey, type ThumbnailSubject } from "../thumbnails/keys";
@@ -22,8 +26,9 @@ import { GeneratedManifestError, MAX_STEP_RESULT_BYTES } from "./manifest";
 export const PART_FILES_INDEX = "index.json";
 
 /**
- * Configurations copied per Workflow step. Each costs six R2 calls, so a batch
- * stays well inside cert's 1,000-subrequest limit (`wrangler.jsonc`).
+ * Configurations copied per Workflow step. Each costs up to six R2 calls (a get
+ * and a put for each thumbnail size and its STEP file), 600 a batch, inside
+ * cert's 1,000-subrequest limit (`wrangler.jsonc`).
  */
 export const PART_FILES_BATCH = 100;
 
@@ -58,6 +63,21 @@ type FileKind = (typeof KINDS)[number];
 export interface ConfigurationFiles {
     configuration: Record<string, string>;
     files: Partial<Record<FileKind, string>>;
+}
+
+/**
+ * The key a configuration's files are stored under: normalized as a download's
+ * selection is (`download/routes.ts`), so a value a hidden parameter ignores
+ * doesn't put the file where nothing looks for it.
+ */
+export function partFileKey(
+    configuration: Record<string, string>,
+    parameters: ConfigurationParameter[]
+): ConfigurationKey {
+    return toKey(
+        normalizeSelection(toSelection(configuration, parameters), parameters),
+        parameters
+    );
 }
 
 /** A studio's configurations from its release's index, as small as a step can return. */
@@ -112,10 +132,7 @@ export async function copyPartFiles(
     const limit = createLimiter(COPIES_AT_ONCE);
     const copied = await Promise.all(
         configurations.map(async (each) => {
-            const key = toKey(
-                toSelection(each.configuration, parameters),
-                parameters
-            );
+            const key = partFileKey(each.configuration, parameters);
             const step = each.files[STEP];
             const [thumbnails] = await Promise.all([
                 Promise.all(
@@ -177,7 +194,8 @@ async function copyFile(
     if (!object) {
         throw new Error(`Missing part file: ${source}`);
     }
-    await blob.put(destination, await object.arrayBuffer(), {
+    // Streamed, as a STEP file can be large and six copy at once
+    await blob.put(destination, object.body, {
         httpMetadata: {
             contentType,
             cacheControl: immutableCacheControl(CachePolicy.PUBLIC_CACHE)
