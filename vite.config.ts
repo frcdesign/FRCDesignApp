@@ -40,7 +40,8 @@ export default defineConfig(({ mode }) => ({
             emitTsDeclarations: true
         }),
         react(),
-        cloudflare()
+        // A Preview's build reads the config CI writes; see `preview-config.ts`.
+        cloudflare({ configPath: process.env.WRANGLER_CONFIG })
     ],
     server: {
         port: 3000,

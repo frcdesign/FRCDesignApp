@@ -1,0 +1,82 @@
+name: Preview
+
+# Each pull request from a branch of this repository gets a Worker Preview in
+# the previews account, with its own D1, KV and R2, restored from the seed.
+# See docs/architecture/environments.md. The `pr` GitHub Environment holds only
+# that account's token, so the pull request's code it runs can't reach staging
+# or production.
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened]
+
+concurrency:
+    group: preview-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+env:
+    PREVIEW: pr-${{ github.event.pull_request.number }}
+    # `wrangler preview` needs 4.135 or later.
+    WRANGLER: npx --yes wrangler@4.169.1
+
+jobs:
+    preview:
+        # Forks get no secrets, and no Preview.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        environment: pr
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.PREVIEWS_CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PREVIEWS_CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Make the Preview's D1, KV and R2
+              id: resources
+              run: npx tsx scripts/environments/cloudflare.ts provision "$PREVIEW"
+
+            - name: Write the Preview's wrangler config
+              run: >
+                  npx tsx scripts/environments/preview-config.ts "$PREVIEW"
+                  "${{ steps.resources.outputs.d1_id }}" "${{ steps.resources.outputs.kv_id }}"
+
+            - name: Restore the seed into a new D1
+              if: steps.resources.outputs.fresh == 'true'
+              run: |
+                  $WRANGLER r2 object get "${{ env.SEED_ARCHIVE }}/d1.sql" --file seed.sql --remote \
+                      -c wrangler.preview-migrations.jsonc
+                  $WRANGLER d1 execute DB --remote --file seed.sql -y -c wrangler.preview-migrations.jsonc
+              env:
+                  SEED_ARCHIVE: frc-design-app-preview-seed
+
+            - name: Apply migrations
+              run: $WRANGLER d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
+
+            - name: Build
+              run: npm run build
+              env:
+                  WRANGLER_CONFIG: wrangler.preview.jsonc
+
+            - name: Deploy the Preview
+              id: deploy
+              run: |
+                  $WRANGLER preview --name "$PREVIEW" --json > preview.json
+                  echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
+
+            - name: Copy the seed's thumbnails in
+              if: steps.resources.outputs.fresh == 'true'
+              run: |
+                  cursor=""
+                  while :; do
+                      page=$(curl -fsS -X POST "${{ steps.deploy.outputs.url }}/api/preview/restore-seed?cursor=$cursor")
+                      cursor=$(echo "$page" | jq -r '.cursor // empty')
+                      [ -z "$cursor" ] && break
+                  done

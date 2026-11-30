@@ -9,6 +9,7 @@ import { type AccessLevel } from "../features/auth/access-level";
 import type { LibraryId } from "../features/library/library-id";
 import { type OAuthApi } from "./onshape/client";
 import type { EventLog } from "../features/analytics/event-log";
+import type { PreviewWorkflowRunner } from "./preview-workflows/runner";
 
 export interface AppBindings {
     DB: D1Database;
@@ -18,6 +19,10 @@ export interface AppBindings {
     BLOB: R2Bucket;
     /** robot-code's part sets' files, which loads copy into `BLOB`; only ever read. See `generated-parts/part-files.ts`. */
     PARTS: R2Bucket;
+    /** The seed archive, bound in Previews; see `environments/seed.ts`. */
+    SEED?: R2Bucket;
+    /** Where a Preview runs its Workflows' instances; see `lib/preview-workflows/`. */
+    PREVIEW_WORKFLOW_RUNNER?: DurableObjectNamespace<PreviewWorkflowRunner>;
     /** One instance per group being loaded at a time; see `load/jobs.ts`. */
     RELOAD_LIBRARY_WORKFLOW: Workflow<ReloadParams>;
     /** One instance per configuration being rendered; see `requestRender`. */

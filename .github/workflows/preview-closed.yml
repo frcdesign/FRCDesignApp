@@ -1,0 +1,49 @@
+name: Preview closed
+
+# Deletes a closed pull request's Preview and its D1, KV and R2. Staging drops
+# anyone's choice of it on their next open, since the pull request is closed.
+
+on:
+    pull_request:
+        types: [closed]
+
+env:
+    PREVIEW: pr-${{ github.event.pull_request.number }}
+    WRANGLER: npx --yes wrangler@4.169.1
+
+jobs:
+    teardown:
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        environment: pr
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.PREVIEWS_CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PREVIEWS_CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            # The base branch's scripts, not the closed pull request's.
+            - uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.pull_request.base.ref }}
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Empty the Preview's bucket
+              run: |
+                  origin=$(npx tsx scripts/environments/preview-config.ts origin "$PREVIEW")
+                  for _ in $(seq 1 200); do
+                      curl -fsS -X POST "$origin/api/preview/teardown" | jq -e '.emptied' > /dev/null && break
+                  done
+              continue-on-error: true
+
+            - name: Delete the Preview
+              run: $WRANGLER preview delete --name "$PREVIEW" --skip-confirmation --worker-name frc-design-app-preview
+              continue-on-error: true
+
+            - name: Delete its D1, KV and R2
+              run: npx tsx scripts/environments/cloudflare.ts teardown "$PREVIEW"

@@ -22,6 +22,7 @@ import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
 import { Route as PagesSetupRouteImport } from './routes/_pages/setup'
+import { Route as PagesSeedRouteImport } from './routes/_pages/seed'
 import { Route as PagesSafariErrorRouteImport } from './routes/_pages/safari-error'
 import { Route as PagesLicenseRouteImport } from './routes/_pages/license'
 import { Route as PagesGrantDeniedRouteImport } from './routes/_pages/grant-denied'
@@ -100,6 +101,11 @@ const PagesSignInErrorRoute = PagesSignInErrorRouteImport.update({
 const PagesSetupRoute = PagesSetupRouteImport.update({
   id: '/_pages/setup',
   path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesSeedRoute = PagesSeedRouteImport.update({
+  id: '/_pages/seed',
+  path: '/seed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesSafariErrorRoute = PagesSafariErrorRouteImport.update({
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
+  '/seed': typeof PagesSeedRoute
   '/setup': typeof PagesSetupRoute
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByTo {
   '/grant-denied': typeof PagesGrantDeniedRoute
   '/license': typeof PagesLicenseRoute
   '/safari-error': typeof PagesSafariErrorRoute
+  '/seed': typeof PagesSeedRoute
   '/setup': typeof PagesSetupRoute
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/_pages/grant-denied': typeof PagesGrantDeniedRoute
   '/_pages/license': typeof PagesLicenseRoute
   '/_pages/safari-error': typeof PagesSafariErrorRoute
+  '/_pages/seed': typeof PagesSeedRoute
   '/_pages/setup': typeof PagesSetupRoute
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/grant-denied'
     | '/license'
     | '/safari-error'
+    | '/seed'
     | '/setup'
     | '/sign-in-error'
     | '/version-error'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/grant-denied'
     | '/license'
     | '/safari-error'
+    | '/seed'
     | '/setup'
     | '/sign-in-error'
     | '/version-error'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/_pages/grant-denied'
     | '/_pages/license'
     | '/_pages/safari-error'
+    | '/_pages/seed'
     | '/_pages/setup'
     | '/_pages/sign-in-error'
     | '/_pages/version-error'
@@ -361,6 +373,7 @@ export interface RootRouteChildren {
   PagesGrantDeniedRoute: typeof PagesGrantDeniedRoute
   PagesLicenseRoute: typeof PagesLicenseRoute
   PagesSafariErrorRoute: typeof PagesSafariErrorRoute
+  PagesSeedRoute: typeof PagesSeedRoute
   PagesSetupRoute: typeof PagesSetupRoute
   PagesSignInErrorRoute: typeof PagesSignInErrorRoute
   PagesVersionErrorRoute: typeof PagesVersionErrorRoute
@@ -457,6 +470,13 @@ declare module '@tanstack/react-router' {
       path: '/setup'
       fullPath: '/setup'
       preLoaderRoute: typeof PagesSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/seed': {
+      id: '/_pages/seed'
+      path: '/seed'
+      fullPath: '/seed'
+      preLoaderRoute: typeof PagesSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_pages/safari-error': {
@@ -656,6 +676,7 @@ const rootRouteChildren: RootRouteChildren = {
   PagesGrantDeniedRoute: PagesGrantDeniedRoute,
   PagesLicenseRoute: PagesLicenseRoute,
   PagesSafariErrorRoute: PagesSafariErrorRoute,
+  PagesSeedRoute: PagesSeedRoute,
   PagesSetupRoute: PagesSetupRoute,
   PagesSignInErrorRoute: PagesSignInErrorRoute,
   PagesVersionErrorRoute: PagesVersionErrorRoute,

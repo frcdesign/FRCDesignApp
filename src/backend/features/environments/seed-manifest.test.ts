@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { readManifest } from "./seed-manifest.ts";
+import { readManifest } from "./seed-manifest";
 
 const FS_TOML = readFileSync("fs.toml", "utf8");
 

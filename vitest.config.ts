@@ -101,7 +101,9 @@ export default defineConfig({
                             wrangler: { configPath: "./wrangler.jsonc" },
                             miniflare: {
                                 // Test-only binding consumed by apply-migrations.ts.
-                                bindings: { TEST_MIGRATIONS: migrations }
+                                bindings: { TEST_MIGRATIONS: migrations },
+                                // Bound in Previews alone, which wrangler.jsonc doesn't declare.
+                                r2Buckets: ["SEED"]
                             }
                         };
                     })

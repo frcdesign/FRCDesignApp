@@ -16,9 +16,13 @@ export function EnvironmentBanner(): ReactNode {
                             ? m.environmentBannerPr({ number: info.pr.number })
                             : m.environmentBannerSeed()}
                     </Text>
-                    {info.pr && (
+                    {info.pr ? (
                         <BannerLink href={info.pr.url} external>
                             {m.environmentBannerPullRequest()}
+                        </BannerLink>
+                    ) : (
+                        <BannerLink href="/seed">
+                            {m.environmentBannerBuildSeed()}
                         </BannerLink>
                     )}
                 </BannerRow>

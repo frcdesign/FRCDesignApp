@@ -5,12 +5,15 @@ export { ClientRelay } from "./features/push/client-relay";
 export { VersionManagerWorkflow } from "./features/version-manager/workflow";
 export { AutoAssemblyWorkflow } from "./features/auto-assembly/workflow";
 export { LoadFeatureScriptsWorkflow } from "./features/featurescripts/workflow";
+export { PreviewWorkflowRunner } from "./lib/preview-workflows/runner";
 import { createApp } from "./app";
 import { productionAuth } from "./features/auth/request-auth";
 import type { AppBindings } from "./lib/context";
+import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
 
 const app = createApp(productionAuth);
 
 export default {
-    fetch: app.fetch
+    fetch: (request, env, ctx) =>
+        app.fetch(request, withPreviewWorkflows(env), ctx)
 } satisfies ExportedHandler<AppBindings>;

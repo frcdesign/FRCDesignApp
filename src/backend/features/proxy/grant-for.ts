@@ -1,5 +1,7 @@
 import type { AppContext } from "../../lib/context";
-import type { PreviewName } from "../environments/names";
+import { forbiddenError } from "../../lib/api-error";
+import { type PreviewName, SEED_PREVIEW } from "../environments/names";
+import { seedDocumentIds } from "../environments/seed-documents";
 import type { ProxyGrant } from "./rules";
 
 const ID = /^[0-9a-f]{24}$/;
@@ -19,8 +21,16 @@ export async function grantFor(
     preview: PreviewName,
     redirectUrl: string
 ): Promise<ProxyGrant> {
+    const userId = await c.var.getUserId();
+    if (preview === SEED_PREVIEW) {
+        // The seed loads as the owner, reading seed.toml's documents and nothing else.
+        if (!c.env.OWNER_USER_ID || userId !== c.env.OWNER_USER_ID) {
+            throw forbiddenError("Only the owner opens the seed's Preview.");
+        }
+        return { userId, preview, readDocumentIds: seedDocumentIds() };
+    }
     return {
-        userId: await c.var.getUserId(),
+        userId,
         preview,
         documentId: launchDocumentId(redirectUrl)
     };

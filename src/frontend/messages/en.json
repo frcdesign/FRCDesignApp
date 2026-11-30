@@ -1269,5 +1269,39 @@
     "environmentBannerPr": "PR #{number}",
     "environmentBannerStaging": "Staging",
     "environmentBannerSeed": "Seed",
-    "environmentBannerPullRequest": "Pull request"
+    "environmentBannerPullRequest": "Pull request",
+    "environmentBannerBuildSeed": "Build seed",
+    "seedTitle": "Seed",
+    "seedLoading": "Loading the seed...",
+    "seedFailed": "Failed to load the seed",
+    "seedArchived": "Archived. Rebuild seed exports it next.",
+    "seedLoadingGroups": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loading {count} group...",
+                "countPlural=other": "Loading {count} groups..."
+            }
+        }
+    ],
+    "seedGroups": [
+        {
+            "declarations": [
+                "input count",
+                "input failed",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{count} group, {failed} failed",
+                "countPlural=other": "{count} groups, {failed} failed"
+            }
+        }
+    ],
+    "seedBuild": "Build seed",
+    "seedFinish": "Finish and archive"
 }
