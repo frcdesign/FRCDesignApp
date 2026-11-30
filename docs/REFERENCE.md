@@ -81,6 +81,8 @@ The asset binding is configured with `single-page-application` mode, which means
 
 Onshape opens the app at `/init`, which sends a caller without a working session through Onshape sign-in and back, checks that the grant can edit the document (sending one that can't to `/document-access`), then hands off to the SPA at `/`. `/` resumes the last tab and group from `localStorage`. The sign-in flow, sessions and access are in [architecture/auth.md](./architecture/auth.md).
 
+Staging, the pull requests' Previews, and the proxy through which staging holds every non-production Onshape token are in [architecture/environments.md](./architecture/environments.md). The owner's one-time setup for them is [staging-runbook.md](./staging-runbook.md).
+
 The `/app` route reads Onshape's parameters off the url once per page load, into `ui-state` (`src/frontend/routes/app/route.tsx`). From then on the store is what the app reads, and in-app navigation keeps only the app's own parameters (`q`, `part`, `config`, `favorite`) in the url.
 
 ## Storage at a Glance

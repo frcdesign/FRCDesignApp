@@ -16,6 +16,8 @@ Onshape without giving its code anything worth stealing.
 
 It is not a way to try a fork's pull request: forks get no Preview.
 
+The owner's one-time setup is [staging-runbook.md](../staging-runbook.md).
+
 ## Code map
 
 `src/backend/features/environments/environment.ts`
