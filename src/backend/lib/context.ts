@@ -18,6 +18,8 @@ export interface AppBindings {
     BLOB: R2Bucket;
     /** robot-code's part sets' files, which loads copy into `BLOB`; only ever read. See `generated-parts/part-files.ts`. */
     PARTS: R2Bucket;
+    /** The PR environments' seed archive, bound in PR and seed environments; see `environments/seed.ts`. */
+    SEED?: R2Bucket;
     /** One instance per group being loaded at a time; see `load/jobs.ts`. */
     RELOAD_LIBRARY_WORKFLOW: Workflow<ReloadParams>;
     /** One instance per configuration being rendered; see `requestRender`. */

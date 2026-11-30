@@ -370,9 +370,16 @@ browser tab, with placeholder ids, so the guarded pages and controls show:
 the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
 is mocked, so whatever they ask Onshape for fails. A real launch always wins.
 
-Local D1 starts empty, so a library renders "No groups found". Import a staging
-dump rather than reloading from Onshape, which spends the account's API
-allocation:
+Local D1 starts empty, so a library renders "No groups found". Restore the
+PR environments' seed, the test documents in `seed.toml` with made-up usage,
+rather than reloading from Onshape, which spends the account's API
+allocation (it needs `npx wrangler login`):
+
+```
+scripts/environments/restore-seed-local.sh
+```
+
+Or import a staging dump:
 
 ```
 npx wrangler d1 execute DB --local --file=<staging-dump>.sql

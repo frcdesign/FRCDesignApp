@@ -91,7 +91,7 @@ jobs:
                   app_changes() {
                       git diff --name-only "$1" HEAD -- . \
                           ':!featurescripts/**' ':!fs/**' ':!docs/featurescripts/**' ':!releases/**' \
-                          ':!fs.toml' ':!fs-studios.json' \
+                          ':!fs.toml' ':!fs-studios.json' ':!seed.toml' \
                           ':!.github/workflows/featurescripts.yml' ':!.github/workflows/onshape.yml' | head -1
                   }
                   deployed=$(npx tsx scripts/environments/cloudflare.ts list | sed -n 's/^prs=//p')
@@ -126,6 +126,16 @@ jobs:
                       --var "PR_NUMBER=$PR" --var "PR_URL=$PR_URL" \
                       ${BACKEND_WORKSPACE_URL:+--var "BACKEND_WORKSPACE_URL=$BACKEND_WORKSPACE_URL"}
 
+            # A new environment starts from the seed's D1, whose migrations table brings it up to date below.
+            - name: Restore the seed's D1
+              if: steps.plan.outputs.skipped == '' && steps.provision.outputs.fresh == 'true'
+              run: |
+                  if npx wrangler r2 object get "frc-design-app-seed/d1.sql" --file "$RUNNER_TEMP/seed.sql" --remote; then
+                      npx wrangler d1 execute DB --remote --env "$NAME" --file "$RUNNER_TEMP/seed.sql" --yes
+                  else
+                      echo "::warning::There's no seed yet: the environment starts empty. Run the Rebuild seed workflow."
+                  fi
+
             - name: Apply migrations
               if: steps.plan.outputs.skipped == ''
               run: npx wrangler d1 migrations apply DB --remote --env "$NAME"
@@ -158,6 +168,20 @@ jobs:
                   }))' > "$RUNNER_TEMP/secrets.json"
                   npx wrangler secret bulk "$RUNNER_TEMP/secrets.json" --name "frc-design-app-$NAME"
                   rm "$RUNNER_TEMP/secrets.json"
+
+            - name: Restore the seed's thumbnails and search indexes
+              if: steps.plan.outputs.skipped == '' && steps.provision.outputs.fresh == 'true'
+              env:
+                  CI_SECRET: ${{ secrets.CI_SECRET }}
+                  ORIGIN: ${{ steps.deploy.outputs.url }}
+              run: |
+                  cursor=""
+                  while :; do
+                      response=$(curl -fsS -X POST -H "Authorization: Bearer $CI_SECRET" \
+                          "$ORIGIN/api/ci/seed/restore${cursor:+?cursor=$(node -p 'encodeURIComponent(process.argv[1])' "$cursor")}")
+                      cursor=$(echo "$response" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).cursor ?? ""')
+                      if [ -z "$cursor" ]; then break; fi
+                  done
 
             # Where staging's selector lists it.
             - name: Register the environment on staging

@@ -1,0 +1,165 @@
+# Rebuilds the PR environments' seed from seed.toml: loads its documents into the seed environment as the owner, strips
+# what a person left, adds made-up usage, then puts its D1 export and thumbnails in the seed archive
+# (frc-design-app-seed), which every new PR environment restores. The owner runs it, as it spends their Onshape calls.
+# See docs/architecture/environments.md, "The seed".
+name: Rebuild seed
+
+on:
+    workflow_dispatch:
+
+concurrency:
+    group: rebuild-seed
+    cancel-in-progress: false
+
+env:
+    NAME: seed
+    ORIGIN: https://frc-design-app-seed.frcdesign-org.workers.dev
+    STAGING_URL: https://staging.frcdesign.org
+
+jobs:
+    build:
+        # What's merged, so the seed matches staging's schema
+        if: github.ref_name == 'staging'
+        runs-on: ubuntu-latest
+        environment: pr
+        timeout-minutes: 150
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+            CI_SECRET: ${{ secrets.CI_SECRET }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Check the manifest
+              run: npx tsx scripts/environments/seed-manifest.ts check
+
+            # The last build's environment, webhooks and data; the archive stays until this one replaces it.
+            - name: Delete the last seed environment
+              run: |
+                  for attempt in $(seq 1 100); do
+                      status=$(curl -s -o "$RUNNER_TEMP/teardown.json" -w '%{http_code}' -X POST \
+                          -H "Authorization: Bearer $CI_SECRET" "$ORIGIN/api/ci/teardown")
+                      if [ "$status" != 200 ] || grep -q '"emptied":true' "$RUNNER_TEMP/teardown.json"; then break; fi
+                  done
+                  npx tsx scripts/environments/cloudflare.ts teardown "$NAME"
+
+            - name: Make the seed environment's D1, KV and R2
+              id: provision
+              run: npx tsx scripts/environments/cloudflare.ts provision "$NAME"
+
+            - name: Add the environment to wrangler.jsonc
+              run: |
+                  npx tsx scripts/environments/wrangler-env.ts --name "$NAME" \
+                      --d1-id "${{ steps.provision.outputs.d1_id }}" \
+                      --kv-id "${{ steps.provision.outputs.kv_id }}"
+
+            - name: Apply migrations
+              run: npx wrangler d1 migrations apply DB --remote --env "$NAME"
+
+            - name: Build
+              run: npm run build
+              env:
+                  CLOUDFLARE_ENV: ${{ env.NAME }}
+
+            - name: Deploy
+              run: npx wrangler deploy
+
+            - name: Set the secrets
+              env:
+                  OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+                  OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+              run: |
+                  node -e 'process.stdout.write(JSON.stringify({
+                      OAUTH_CLIENT_ID: process.env.OAUTH_CLIENT_ID,
+                      OAUTH_CLIENT_SECRET: process.env.OAUTH_CLIENT_SECRET,
+                      CI_SECRET: process.env.CI_SECRET
+                  }))' > "$RUNNER_TEMP/secrets.json"
+                  npx wrangler secret bulk "$RUNNER_TEMP/secrets.json" --name "frc-design-app-$NAME"
+                  rm "$RUNNER_TEMP/secrets.json"
+
+            - name: Get the owner's Onshape token from staging
+              run: scripts/environments/onshape-token.sh
+
+            - name: Load the manifest's documents
+              run: |
+                  npx tsx scripts/environments/seed-manifest.ts json > "$RUNNER_TEMP/manifest.json"
+                  node -e '
+                      const manifest = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+                      process.stdout.write(JSON.stringify({
+                          ...manifest,
+                          accessToken: process.env.ONSHAPE_ACCESS_TOKEN,
+                          expiresAt: Number(process.env.ONSHAPE_ACCESS_TOKEN_EXPIRES_AT)
+                      }));' "$RUNNER_TEMP/manifest.json" \
+                      | curl -fsS -X POST --data @- -H "Authorization: Bearer $CI_SECRET" \
+                          -H "Content-Type: application/json" "$ORIGIN/api/ci/seed/build"
+
+            - name: Wait for the loads
+              run: |
+                  sleep 60
+                  for attempt in $(seq 1 240); do
+                      curl -fsS -H "Authorization: Bearer $CI_SECRET" "$ORIGIN/api/ci/seed/status" > "$RUNNER_TEMP/status.json"
+                      if grep -q '"busy":false' "$RUNNER_TEMP/status.json"; then cat "$RUNNER_TEMP/status.json"; exit 0; fi
+                      sleep 30
+                  done
+                  echo "::error::The loads were still running after two hours."
+                  exit 1
+
+            - name: Strip what a person left, and add made-up usage
+              id: finalize
+              run: |
+                  node -e '
+                      const manifest = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+                      process.stdout.write(JSON.stringify({ pins: manifest.groups }));' "$RUNNER_TEMP/manifest.json" \
+                      | curl -fsS -X POST --data @- -H "Authorization: Bearer $CI_SECRET" \
+                          -H "Content-Type: application/json" "$ORIGIN/api/ci/seed/finalize" \
+                      > "$RUNNER_TEMP/finalized.json"
+                  cat "$RUNNER_TEMP/finalized.json"
+
+            # Fails on a failed load, or a pin that loaded another version, before anything reaches the archive.
+            - name: Summarize what loaded
+              run: |
+                  node -e '
+                      const status = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+                      const finalized = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
+                      const lines = ["### Seed", "", "| Library | Document | Version loaded | Failed |", "| --- | --- | --- | --- |"];
+                      for (const group of status.groups) {
+                          lines.push(`| ${group.libraryId} | ${group.documentId} | \`${group.versionId}\` | ${group.failed ? "yes" : ""} |`);
+                      }
+                      lines.push("", `${finalized.events} made-up events rolled up.`);
+                      for (const mismatch of finalized.mismatches) {
+                          lines.push(`- ${mismatch.documentId} loaded ${mismatch.loaded}, not its pin ${mismatch.pinned}.`);
+                      }
+                      require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+                      if (status.groups.some((group) => group.failed)) {
+                          console.log("::error::A group failed to load; see the summary.");
+                          process.exit(1);
+                      }
+                      if (finalized.mismatches.length) {
+                          console.log("::error::A document has a newer version than its pin; pin it in seed.toml, or set it back in Onshape.");
+                          process.exit(1);
+                      }' "$RUNNER_TEMP/status.json" "$RUNNER_TEMP/finalized.json"
+
+            - name: Put the D1 export in the archive
+              run: |
+                  npx wrangler d1 export DB --remote --env "$NAME" --output "$RUNNER_TEMP/seed.sql"
+                  npx wrangler r2 object put "frc-design-app-seed/d1.sql" --file "$RUNNER_TEMP/seed.sql" --remote
+
+            - name: Put the thumbnails and search indexes in the archive
+              run: |
+                  until curl -fsS -X POST -H "Authorization: Bearer $CI_SECRET" "$ORIGIN/api/ci/seed/archive/clear" \
+                      | grep -q '"cleared":true'; do :; done
+                  cursor=""
+                  while :; do
+                      response=$(curl -fsS -X POST -H "Authorization: Bearer $CI_SECRET" \
+                          "$ORIGIN/api/ci/seed/archive${cursor:+?cursor=$(node -p 'encodeURIComponent(process.argv[1])' "$cursor")}")
+                      cursor=$(echo "$response" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).cursor ?? ""')
+                      if [ -z "$cursor" ]; then break; fi
+                  done

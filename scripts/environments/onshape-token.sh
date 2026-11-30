@@ -17,6 +17,9 @@ if [ "$status" != 200 ]; then
     exit 1
 fi
 token=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).accessToken)' "$body")
+expires=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).expiresAt)' "$body")
 rm -f "$body"
 echo "::add-mask::$token"
-echo "ONSHAPE_ACCESS_TOKEN=$token" >> "${1:-${GITHUB_ENV:?pass a file, or run in a workflow}}"
+out="${1:-${GITHUB_ENV:?pass a file, or run in a workflow}}"
+echo "ONSHAPE_ACCESS_TOKEN=$token" >> "$out"
+echo "ONSHAPE_ACCESS_TOKEN_EXPIRES_AT=$expires" >> "$out"

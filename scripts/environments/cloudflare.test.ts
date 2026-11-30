@@ -88,7 +88,8 @@ describe("provisioning", () => {
         ).toEqual([
             { name: "frc-design-app-pr-7-db" },
             { title: "frc-design-app-pr-7" },
-            { name: "frc-design-app-pr-7-blob" }
+            { name: "frc-design-app-pr-7-blob" },
+            { name: "frc-design-app-seed" }
         ]);
     });
 
@@ -96,7 +97,7 @@ describe("provisioning", () => {
         const { cloudflare, calls } = fakeCloudflare({
             databases: [{ uuid: "d1", name: "frc-design-app-pr-7-db" }],
             namespaces: [{ id: "kv", title: "frc-design-app-pr-7" }],
-            buckets: ["frc-design-app-pr-7-blob"]
+            buckets: ["frc-design-app-pr-7-blob", "frc-design-app-seed"]
         });
         expect(await provision(cloudflare, "pr-7")).toEqual({
             d1Id: "d1",

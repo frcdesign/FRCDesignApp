@@ -104,7 +104,9 @@ export default defineConfig({
                                 bindings: {
                                     TEST_MIGRATIONS: migrations,
                                     CI_SECRET: "test-ci-secret"
-                                }
+                                },
+                                // Bound in PR and seed environments alone, which wrangler.jsonc doesn't declare.
+                                r2Buckets: ["SEED"]
                             }
                         };
                     })

@@ -11,6 +11,7 @@ on:
             - releases/**
             - fs.toml
             - fs-studios.json
+            - seed.toml
             - .github/workflows/featurescripts.yml
             - .github/workflows/onshape.yml
 

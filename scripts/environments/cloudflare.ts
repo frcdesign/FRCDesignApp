@@ -12,6 +12,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { parse } from "jsonc-parser";
 import {
     type EnvironmentName,
+    SEED_ARCHIVE_BUCKET,
     WORKER_NAME,
     environmentResources
 } from "../../src/backend/features/environments/names.ts";
@@ -107,12 +108,15 @@ export async function provision(
                 title: resources.kv
             }
         ));
-    try {
-        await cloudflare.call("GET", `/r2/buckets/${resources.blob}`);
-    } catch (error) {
-        if (!(error instanceof CloudflareError && error.status === 404))
-            throw error;
-        await cloudflare.call("POST", "/r2/buckets", { name: resources.blob });
+    // Its own bucket, and the seed archive every PR and seed environment binds as SEED.
+    for (const bucket of [resources.blob, SEED_ARCHIVE_BUCKET]) {
+        try {
+            await cloudflare.call("GET", `/r2/buckets/${bucket}`);
+        } catch (error) {
+            if (!(error instanceof CloudflareError && error.status === 404))
+                throw error;
+            await cloudflare.call("POST", "/r2/buckets", { name: bucket });
+        }
     }
     return { d1Id: database!.uuid, kvId: namespace.id, fresh };
 }

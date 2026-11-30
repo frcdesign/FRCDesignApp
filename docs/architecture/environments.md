@@ -177,7 +177,13 @@ POST   /api/environments/choice          staging; signed in
 PUT    /api/ci/environments/:number      staging; CI
 DELETE /api/ci/environments/:number      staging; CI
 POST   /api/ci/onshape-token             staging; CI
-POST   /api/ci/teardown                  a PR environment; CI
+POST   /api/ci/teardown                  a PR or seed environment; CI
+POST   /api/ci/seed/build                the seed environment; CI
+GET    /api/ci/seed/status               the seed environment; CI
+POST   /api/ci/seed/finalize             the seed environment; CI
+POST   /api/ci/seed/archive/clear        the seed environment; CI
+POST   /api/ci/seed/archive              the seed environment; CI
+POST   /api/ci/seed/restore              a PR environment; CI
 ```
 
 The frontend: `src/frontend/features/environments/queries.ts`,
@@ -231,8 +237,54 @@ function guardVersions(remote: Remote, config: Config): Remote;
 `scripts/environments/onshape-token.sh` writes the owner's token from staging
 as `ONSHAPE_ACCESS_TOKEN`, for `fs`.
 
+`src/backend/features/environments/seed.ts` and `synthetic-analytics.ts`, the
+seed:
+
+```ts
+function startSeedBuild(env: AppBindings, input: SeedBuildIn): Promise<void>;
+function getSeedStatus(env: AppBindings): Promise<SeedStatus>;
+function finalizeSeed(
+    env: AppBindings,
+    pins: SeedGroup[],
+    now?: number
+): Promise<SeedFinalized>;
+function syntheticEvents(
+    parts: SeedPart[],
+    now: number,
+    featureTypes?: string[]
+): LoggedEvent[];
+function copyObjectsPage(
+    from: R2Bucket,
+    to: R2Bucket,
+    fromPrefix: string,
+    toPrefix: string,
+    cursor?: string
+): Promise<{ copied: number; cursor?: string }>;
+```
+
+```ts
+type SeedGroup = {
+    libraryId: LibraryId;
+    documentId: string;
+    /** The version it's pinned to; absent takes the latest, which the build reports. */
+    versionId?: string;
+};
+
+interface SeedStatus {
+    /** A reload is still running or waiting. */
+    busy: boolean;
+    groups: SeedGroupStatus[];
+}
+```
+
+`seed.toml` is the manifest, read by `scripts/environments/seed-manifest.ts`
+(`readManifest`). `scripts/environments/restore-seed-local.sh` restores the
+seed into local D1, and `scripts/environments/match-staging-groups.ts` writes
+the SQL giving staging production's groups.
+
 The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
-`pr-closed.yml` and `pr-sweep.yml` call `pr-teardown.yml`.
+`pr-closed.yml` and `pr-sweep.yml` call `pr-teardown.yml`;
+`rebuild-seed.yml` rebuilds the seed.
 
 ## Storage
 
@@ -248,6 +300,18 @@ The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
 - PR environments have no `EVENT_LOG`, as dev hasn't.
 - A PR environment lives until its pull request closes. Nothing else expires
   it, but the sweep.
+
+The seed environment, `frc-design-app-seed`, has a D1, KV and bucket of its
+own, named as a PR environment's are, and is deleted and made again by each
+rebuild. The **seed archive**, the R2 bucket `frc-design-app-seed`, holds the
+last good seed: `d1.sql`, its D1 export, and its bucket's objects
+(thumbnails, search indexes) under `blob/`. PR and seed environments bind it
+as `SEED`; only the seed environment writes it. It is replaced whole by each
+rebuild, and kept otherwise.
+
+During a build, the seed's KV holds `session:seed-owner`, the owner's access
+token from staging, and the owner's `background-session:` pointing at it.
+Finalizing deletes both.
 
 Staging also keeps:
 
@@ -406,6 +470,83 @@ refresh token never leaves staging.
 A PR environment's banner names its pull request, and links to it and to its
 backend workspace.
 
+### Staging's library
+
+Staging keeps every library document production has, loaded and kept current
+by the normal flows: reloads, and its own documents' webhooks. It isn't
+seeded. `match-staging-groups.ts` writes the SQL giving staging each group
+production has and staging lacks, unloaded, with production's names, order,
+sorting and **Hold new versions**; it reads no user data. The owner's
+**Reload all** on staging then loads them (`docs/staging-runbook.md`).
+
+### The seed
+
+PR environments start from a snapshot of a few test documents, so a deploy
+makes no Onshape call for data. `seed.toml` lists them: each a library's
+group, named as `fs.toml`'s `[documents]` names it or by url, and pinned to a
+version. Its `featurescripts` names the FeatureScripts frontend document.
+Every library needs at least one group.
+
+The owner runs **Rebuild seed** (`rebuild-seed.yml`), on `staging`:
+
+1. Checks the manifest (`seed-manifest.ts check`), and stops on a problem,
+   such as a library with no group.
+2. Deletes the last seed environment, then makes and deploys it again, as a
+   PR environment is made.
+3. Gets the owner's token from staging, and posts the manifest's groups with
+   it (`POST /api/ci/seed/build`). `startSeedBuild` keeps the token as the
+   owner's session, adds each group and starts a forced reload of each
+   library under it, and loads the FeatureScripts document.
+4. Polls `GET /api/ci/seed/status` until no reload is busy.
+5. Finalizes it (`finalizeSeed`):
+    - compares each loaded version with its pin;
+    - unregisters the seed's webhooks, and deletes the session;
+    - deletes every webhook row, user, favorite, recent, workspace link and
+      rollup;
+    - makes the owner each library's only admin, under a placeholder team
+      (`SEED_ADMIN_TEAM_ID`);
+    - rolls up made-up usage (`syntheticEvents`) with the rollups' own
+      `rollupWrites`: 90 days of inserts, downloads, opens, version runs,
+      Auto Assembly runs and checks, reports, FeatureScript adds, default
+      selections and mass reports, by 24 made-up users, spread over the
+      seed's visible parts.
+6. Writes a summary of what loaded, and stops if a group failed or loaded
+   another version than its pin.
+7. Exports the D1 to the archive's `d1.sql`, then replaces the archive's
+   `blob/` with the seed's bucket, a page at a time.
+
+A new PR environment (`provision`'s `fresh`) restores it: before migrations,
+it executes `d1.sql` on its D1; after deploying, it copies the archive's
+`blob/` into its bucket (`POST /api/ci/seed/restore`). The export's
+migrations table brings it up to date with the pull request's migrations.
+
+Locally, `restore-seed-local.sh` replaces local D1 with `d1.sql` and applies
+migrations. Thumbnails stay in the archive.
+
+### Webhooks in PR environments
+
+Every webhook is registered lazily, by the work that needs it, under that
+work's session, at the environment's own `APP_URL`:
+
+- a group's load registers its document's version webhook (`ensureWebhook`);
+- setting an admin team registers the team's webhook, under the owner's
+  session;
+- the Version Manager registers a transient webhook on a linked workspace
+  when it's used.
+
+So a PR environment starts with none. The seed has no `onshape_webhooks`
+row, since those pointed at the seed environment. A load in a PR environment
+registers fresh ones, under whoever ran it, signed in through prod's app.
+
+Work a webhook starts borrows the owner's or an admin's background session
+([auth.md](./auth.md)). A PR environment has none until one of them signs in
+there, so a delivery before that does nothing. The seed's documents are
+pinned and get no new versions, so nothing is lost.
+
+At teardown, `tearDown` unregisters the environment's webhooks under a
+background session, if one works. Otherwise Onshape drops them once their
+deliveries fail ([ONSHAPE.md](../ONSHAPE.md#webhooks)).
+
 ## Invariants
 
 - A fork's pull request never deploys and never sees a secret: every job that
@@ -417,7 +558,14 @@ backend workspace.
   only `PARTS`, which nothing writes.
 - `/api/ci/*` answers only a request carrying `CI_SECRET`, and doesn't exist
   where it's unset.
-- Teardown deletes the Worker before its resources.- Staging's callback forwards a code only to staging itself or a PR Worker's
+- Teardown deletes the Worker before its resources.- The seed holds no real person's data: no session, webhook, user, favorite,
+  recent, workspace link or real usage. Its usage is made up, by users whose
+  ids are never Onshape's.
+- The archive holds only a seed that loaded every group at its pin.
+- A PR deploy makes no Onshape call for data: it restores the seed.
+- Nothing copies production's data to staging but its groups and library
+  settings.
+- Staging's callback forwards a code only to staging itself or a PR Worker's
   origin (`frc-design-app-pr-<n>.frcdesign-org.workers.dev`, https). Production
   and dev never broker.
 - A brokered sign-in is finished only by the origin that started it: its login
@@ -432,16 +580,20 @@ backend workspace.
 
 ## Failure and recovery
 
-| Failure                                      | Result                                                                                | Recovery                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------- |
-| A deploy fails partway                       | The comment says so; what was made stays                                              | Push again: every step finds what's there     |
-| `MAX_ENVIRONMENTS` reached                   | The check runs; no environment                                                        | Push again once another pull request closes   |
-| Teardown fails, or a closed event was missed | The Worker and its resources stay                                                     | `pr-sweep.yml` deletes them, daily or by hand |
-| The owner's staging session can't refresh    | CI's token request answers 409; the workflow fails saying to sign in on staging again | The owner signs in on staging                 |
-| The backend job fails                        | The comment says the workspace couldn't be made; the app still deploys                | Push again, or rerun the job                  |
-| Staging is down                              | PR environments can't sign in; CI can't get a token or register                       | Wait for staging; push again                  |
-| The chosen environment was torn down         | Staging's `/init` clears the choice and opens staging                                 | Automatic                                     |
-| No session works at teardown                 | Webhooks stay registered at the deleted Worker's url                                  | Onshape drops them once deliveries fail       |
+| Failure                                                     | Result                                                                                | Recovery                                               |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| A deploy fails partway                                      | The comment says so; what was made stays                                              | Push again: every step finds what's there              |
+| `MAX_ENVIRONMENTS` reached                                  | The check runs; no environment                                                        | Push again once another pull request closes            |
+| Teardown fails, or a closed event was missed                | The Worker and its resources stay                                                     | `pr-sweep.yml` deletes them, daily or by hand          |
+| The owner's staging session can't refresh                   | CI's token request answers 409; the workflow fails saying to sign in on staging again | The owner signs in on staging                          |
+| The backend job fails                                       | The comment says the workspace couldn't be made; the app still deploys                | Push again, or rerun the job                           |
+| A seed group fails to load, or a pin is behind its document | Rebuild seed stops before the archive; the summary says which                         | Fix the document, or pin the version the summary shows |
+| No seed in the archive yet                                  | A new PR environment starts empty, with a warning                                     | Run Rebuild seed                                       |
+| A first deploy fails after restoring D1                     | Later pushes find the environment and skip the restore: no thumbnails                 | Close and reopen the pull request                      |
+| The owner's token expires mid-build                         | Loads fail; Rebuild seed stops                                                        | Run it again                                           |
+| Staging is down                                             | PR environments can't sign in; CI can't get a token or register                       | Wait for staging; push again                           |
+| The chosen environment was torn down                        | Staging's `/init` clears the choice and opens staging                                 | Automatic                                              |
+| No session works at teardown                                | Webhooks stay registered at the deleted Worker's url                                  | Onshape drops them once deliveries fail                |
 
 ## Decisions
 
@@ -498,5 +650,22 @@ backend workspace.
 - **The PR environment only links its backend workspace.** Its FeatureScripts
   tab reads the frontend document's released FeatureScripts; reading a
   workspace that's never versioned would show code nobody can insert.
+
+- **Pins are checked, not loaded at.** A load always reads a document's
+  latest version. Rather than teach loads to read an older one, the build
+  compares what loaded with the pin, and stops when they differ: the seed is
+  rebuilt the same way, or not at all.
+- **Made-up usage goes through `rollupWrites`.** The same writes tracking
+  makes, so every dashboard panel reads it as it reads real usage, and a new
+  rollup fills itself. Nothing reaches an event log: PR environments have
+  none.
+- **The seed environment is rebuilt from nothing.** A build never inherits
+  the last one's sessions, webhooks or groups.
+- **Thumbnails go through the Workers, not CI.** Wrangler has no command to
+  copy objects between buckets, and the Workers already bind both.
+- **Local restores D1 only.** Thumbnails would take one wrangler call each;
+  cards without them still work.
+- **Staging matches production's groups by SQL, then loads them itself.**
+  Copying production's D1 would copy its users' data too.
 
 _Last reviewed: 2026-11-30_
