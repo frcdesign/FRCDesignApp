@@ -1,4 +1,5 @@
 /** A leaf the frontend imports. */
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 
 export enum StepExportState {
     ACTIVE = "active",
@@ -6,10 +7,24 @@ export enum StepExportState {
     FAILED = "failed"
 }
 
-export interface StepExportOut {
-    /** Onshape's translation id, which the status and file routes take. */
-    translationId: string;
+export enum StepExportKind {
+    /** Onshape is exporting it; poll the status route, then fetch the file route. */
+    TRANSLATION = "translation",
+    /** A generated part's file robot-code built, stored and ready. */
+    STORED = "stored"
 }
+
+export type StepExportOut =
+    | {
+          kind: StepExportKind.TRANSLATION;
+          /** Onshape's translation id, which the status and file routes take. */
+          translationId: string;
+      }
+    | {
+          kind: StepExportKind.STORED;
+          /** The route serving it, which the browser navigates to. */
+          url: string;
+      };
 
 export interface StepExportStatus {
     state: StepExportState;
@@ -18,4 +33,17 @@ export interface StepExportStatus {
 /** The file route, which the browser navigates to so it saves the response. */
 export function stepExportFilePath(translationId: string): string {
     return `/api/step-export/${translationId}/file`;
+}
+
+/** A stored STEP file's route; `v` names the microversion it was stored under. */
+export function storedStepFilePath(
+    insertableId: string,
+    microversionId: string,
+    configurationKey: string
+): string {
+    const query = new URLSearchParams({ v: microversionId });
+    if (configurationKey !== DEFAULT_CONFIGURATION_KEY) {
+        query.set("configurationKey", configurationKey);
+    }
+    return `/api/step-file/insertable/${insertableId}?${query.toString()}`;
 }

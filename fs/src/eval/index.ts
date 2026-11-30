@@ -1,7 +1,7 @@
 /**
  * A FeatureScript evaluator: runs FeatureScript locally, for unit tests of code which doesn't model geometry (math,
- * lookup tables, editing logic, manipulator change functions) and of sketches (which are recorded, not solved). See
- * `interpreter.ts`, and `docs/featurescripts/testing.md`.
+ * lookup tables, editing logic, manipulator change functions) and of recorded sketches; with `geometry`, of parts built
+ * on OpenCascade. See `interpreter.ts`, `geometry.ts`, and `docs/featurescripts/testing.md`.
  *
  * ```
  * const evaluator = new Evaluator(files, root);
@@ -16,6 +16,7 @@ import { isAbsolute, join } from "../util/path.ts";
 import { Compiler, FSError, Interpreter, Module, NativeFunction, Scope, STD_PREFIX, toDisplay } from "./interpreter.ts";
 import { parseExpression } from "./parser.ts";
 import { FSArray, FSMap, untag, type Value } from "./values.ts";
+import { geometryBuiltins, hasGeometryKernel } from "./geometry.ts";
 
 export { FSError, toDisplay };
 
@@ -26,10 +27,15 @@ export class Evaluator {
 
     constructor(
         public files: Files,
-        start: string
+        start: string,
+        options: { geometry?: boolean } = {}
     ) {
         this.config = loadConfig(files, start);
         this.interpreter = new Interpreter(files, this.config.stdDir, this.config.codeDir, this.config.studiosPath);
+        if (options.geometry) {
+            if (!hasGeometryKernel()) throw new Error("Modeling geometry needs OpenCascade: await loadGeometryKernel() first");
+            this.interpreter.builtins = geometryBuiltins(this.interpreter.builtins);
+        }
     }
 
     /** Loads a module (and everything it imports), by its path in the code folder, or any path. */

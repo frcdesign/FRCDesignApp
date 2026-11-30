@@ -1,0 +1,112 @@
+# Rendering parts offline
+
+`fs render` builds FeatureScript-backed parts without Onshape and draws them. These are the part sets' configurations:
+fasteners, bearings, and whatever else `fs.toml`'s `[parts]` declares (see [parts.md](parts.md)). It runs their
+FeatureScript in the evaluator, with the operations modeling real geometry on OpenCascade. So a part can be shown, and
+a change to one checked, without opening Onshape or spending API calls.
+
+```
+npm run fs -- render bearings                                   # each bearing studio's default
+npm run fs -- render fasteners/screw --set size=QUARTER_20 --step   # a 1/4-20 screw, with a STEP file
+npm run fs -- render fasteners --check-all                      # build every configuration, report the ones that fail
+npm run fs -- render bearings --all -o <dir>                    # every configuration, as a catalog for FRCDesignApp
+```
+
+OpenCascade is opencascade.js, a WebAssembly build, a devDependency. `loadGeometryKernel()`
+(`fs/src/eval/geometry-node.ts`) loads it in a few seconds, once per process.
+
+## What it writes
+
+To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<choices>`):
+
+- `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges. It's drawn
+  in software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
+- `.json`: what it is: name, vendor, part number, material, density, appearance, volume, mass, center of mass, size,
+  threads and mate connectors. Threads come from the hole attributes threading it, as std's External thread and Hole
+  set them.
+- `.step`, with `--step`: its solids as STEP, written with OpenCascade's XDE (`fs/src/cli/part-step.ts`), in
+  millimeters. Each solid is named as the part is and colored as its appearance; a face with its own, like a nylock's
+  insert, keeps it. Mate connectors and cosmetic threads aren't STEP geometry, so they're only in the `.json`.
+
+Choose configurations by their inputs' ids and option ids, as the part set's definition names them (`size=NO_10_32`,
+`head=BUTTON`). `--set` picks options; the rest take their defaults, or the first option offered with the choices.
+Choices are checked against what the configuration offers, so a mistyped or unoffered option says what is offered.
+Rendering several studios, each takes the `--set` inputs it has, and an input none of them has is an error. At most
+`--limit` (60) configurations render at once. `--check-all` builds them all and draws nothing.
+
+## A catalog for FRCDesignApp
+
+`fs render --all` renders every configuration of the part sets named (every part set, when none is), past `--limit`.
+Each configuration's files go in `<set>/<studio>/<choices>`:
+
+- `.300x300.png` and `.70x40.png`: its thumbnails at the two sizes FRCDesignApp stores Onshape's (`ThumbnailSize`),
+  the part fitted and centered in each;
+- `.step` and `.json`, as above.
+
+Its `index.json` is what a release's part files hold, and what a load reads
+(`src/backend/features/generated-parts/part-files.ts`):
+
+```json
+{
+    "inputs": { "bearings/bearing": ["vendor", "type", "bore", "size", "dimensions", "seal"] },
+    "configurations": [
+        {
+            "partSet": "bearings",
+            "studio": "bearing",
+            "configuration": { "vendor": "WCP", "type": "FLANGED", "bore": "ROUND", "size": "MM_35" },
+            "name": "35 mm Round Flanged Bearing (…)",
+            "partNumber": "WCP-1471",
+            "files": {
+                "300x300": "bearings/bearing/WCP-FLANGED-ROUND-MM_35.300x300.png",
+                "70x40": "bearings/bearing/WCP-FLANGED-ROUND-MM_35.70x40.png",
+                "step": "bearings/bearing/WCP-FLANGED-ROUND-MM_35.step",
+                "json": "bearings/bearing/WCP-FLANGED-ROUND-MM_35.json"
+            }
+        }
+    ]
+}
+```
+
+`studio` is the studio's key in the part set's manifest. `configuration` holds the inputs shown with its choices, by
+input and option id, as FRCDesignApp inserts it with. A load keys each file by that selection (`partFileKey`), so the
+app finds a configuration's thumbnail and STEP file without asking Onshape. A configuration that fails to build is
+reported and fails the command, so a catalog is never missing one quietly.
+
+## How it works
+
+`new Evaluator(files, root, { geometry: true })` adds `geometryBuiltins` (`fs/src/eval/geometry.ts`) to the
+evaluator's own: the built-ins std calls to model geometry (`@opExtrude`, `@evaluateQuery`, `@startFeature`, ...).
+Std's own FeatureScript runs on top of them unchanged. Without `geometry`, they're errors. `buildFeature`
+(`fs/src/eval/build-part.ts`) runs a feature in a context with Onshape's default geometry, and reports its error if it
+fails.
+
+- **The model** (`GeometryModel`): the context's bodies (solid, sheet, wire, point, mate connector), each an
+  OpenCascade shape. Every face, edge and vertex in them is named by a transient id, as `qTransient` names them, and
+  knows the operation that created it, which `qCreatedBy` finds them by. Bodies are replaced, never changed, so a
+  feature's rollback (`@abortFeature`) restores them as they were at its `@startFeature`.
+- **Sketches**: a solved sketch's entities become edges on its plane (a wire body): lines, arcs, circles and fit
+  splines. The regions they bound become faces (a sheet body), found by splitting a face larger than the sketch by its
+  edges, so a circle inside another makes a ring and a disk. `qSketchRegion`'s `filterInnerLoops` leaves out the
+  regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
+  which every part set's are.
+- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
+  deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
+  union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
+  from OpenCascade's history.
+- **Queries**: transient, nothing, everything, union, intersection, subtraction, created by, sketch region, cap
+  entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
+  type, and contains point.
+- **Evaluations, properties and attributes**: `evSurfaceDefinition` (planes, cylinders, cones, spheres and tori, made
+  with std's own constructors), `setProperty` and `getProperty` (on bodies and faces), and attributes.
+
+What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
+`Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in
+`geometry.ts`, with a test in `fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
+
+opencascade.js's typings give each enum member as `{}`, so `geometry.ts` passes them cast. Its build has no
+`TColgp_HArray1OfPnt`, so a fit spline is approximated through its points (within 1e-9 m) rather than interpolated.
+
+## Checking it
+
+`fs/tests/geometry.test.ts` tests the operations, queries, rollback and errors on FeatureScript of its own: regions with
+and without inner loops, a revolved cut, arcs, an intersection, and measured volumes.

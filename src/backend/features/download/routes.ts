@@ -19,21 +19,30 @@ import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
 import { trackDownload } from "../analytics/tracking";
 import { CLIENT_USE_SOURCES, UseSource } from "../analytics/usage";
-import { onshapeOverrides } from "../configurations/selection";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
+import {
+    normalizeSelection,
+    onshapeOverrides,
+    toKey
+} from "../configurations/selection";
+import { exportKey } from "./keys";
 import { encodeConfiguration } from "../configurations/utils";
 import {
     readSelection,
     selectionSchema
 } from "../library/insertables/read-selection";
 import {
+    StepExportKind,
     StepExportState,
     type StepExportOut,
-    type StepExportStatus
+    type StepExportStatus,
+    storedStepFilePath
 } from "./contract";
 
 export const downloadRoutes = getApp();
 
 downloadRoutes.use("/step-export/*", cacheMiddleware());
+downloadRoutes.use("/step-file/*", cacheMiddleware());
 
 const stepExportBody = z.object({
     selection: selectionSchema,
@@ -56,7 +65,9 @@ downloadRoutes.post(
                 elementId: insertables.elementId,
                 elementType: insertables.elementType,
                 name: insertables.name,
-                libraryId: insertables.libraryId
+                libraryId: insertables.libraryId,
+                microversionId: insertables.microversionId,
+                isGenerated: insertables.isGenerated
             })
             .from(insertables)
             .where(eq(insertables.id, insertableId))
@@ -71,6 +82,38 @@ downloadRoutes.post(
             insertableId,
             body.selection
         );
+        const track = () =>
+            trackDownload(c, {
+                libraryId: row.libraryId,
+                path: toElementPath(row),
+                insertableId,
+                selection,
+                parameters,
+                isFavorite: body.isFavorite,
+                source: body.source
+            });
+
+        // A generated part's file was built by robot-code and copied at load
+        if (row.isGenerated) {
+            const key = selection
+                ? toKey(normalizeSelection(selection, parameters), parameters)
+                : DEFAULT_CONFIGURATION_KEY;
+            const stored = await c.env.BLOB.head(
+                exportKey(row.elementId, row.microversionId, key)
+            );
+            if (stored) {
+                await track();
+                return c.json({
+                    kind: StepExportKind.STORED,
+                    url: storedStepFilePath(
+                        insertableId,
+                        row.microversionId,
+                        key
+                    )
+                } satisfies StepExportOut);
+            }
+        }
+
         const translation = await startStepExport(
             await c.var.getOnshapeApi(),
             toElementPath(row),
@@ -84,18 +127,49 @@ downloadRoutes.post(
                 destinationName: row.name
             }
         );
-        await trackDownload(c, {
-            libraryId: row.libraryId,
-            path: toElementPath(row),
-            insertableId,
-            selection,
-            parameters,
-            isFavorite: body.isFavorite,
-            source: body.source
-        });
+        await track();
         return c.json({
+            kind: StepExportKind.TRANSLATION,
             translationId: translation.id
         } satisfies StepExportOut);
+    }
+);
+
+const storedFileQuery = z.object({
+    v: z.string().min(1),
+    configurationKey: z.string().default(DEFAULT_CONFIGURATION_KEY)
+});
+
+/** GET /api/step-file/insertable/:insertableId?v={microversionId}&configurationKey= */
+downloadRoutes.get(
+    "/step-file" + insertableRoute(),
+    requireSignInMiddleware,
+    validate("query", storedFileQuery),
+    async (c) => {
+        const row = await getDb(c.env.DB)
+            .select({
+                elementId: insertables.elementId,
+                name: insertables.name
+            })
+            .from(insertables)
+            .where(eq(insertables.id, getInsertableParam(c)))
+            .get();
+        const { v, configurationKey } = c.req.valid("query");
+        const file =
+            row &&
+            (await c.env.BLOB.get(
+                exportKey(row.elementId, v, configurationKey)
+            ));
+        if (!row || !file) {
+            throw internalError("File not found", HttpStatus.NOT_FOUND);
+        }
+        return new Response(file.body, {
+            headers: {
+                "Content-Type": "model/step",
+                "Content-Disposition": contentDisposition(`${row.name}.step`),
+                "Cache-Control": "private, no-store"
+            }
+        });
     }
 );
 

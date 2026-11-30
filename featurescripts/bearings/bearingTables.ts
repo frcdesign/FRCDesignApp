@@ -142,6 +142,13 @@ export const BearingBore = new Enum("BearingBore", ["HEX", "ROUNDED_HEX", "ROUND
 });
 
 export const BearingSeal = new Enum("BearingSeal", ["SHIELDED", "SEALED", "OPEN"], { SHIELDED: "Shielded", SEALED: "Sealed", OPEN: "Open" });
+// Which studio's bearings the feature builds from: each Part Studio fixes it, so an input it hides resolves to the one
+// bearing that studio makes there, though another studio makes more
+export const BearingCatalog = new Enum("BearingCatalog", ["FRC", "FRC_SPECIALTY", "FTC"], {
+    FRC: "FRC",
+    FRC_SPECIALTY: "FRC specialty",
+    FTC: "FTC"
+});
 // Each bearing's material, as robotProperties.fs's constant and as Onshape names it: steel, but some of McMaster-Carr's
 // 440C stainless
 export const MATERIALS: Record<string, string> = { STEEL: "Steel", STAINLESS_STEEL: "Stainless Steel" };
@@ -731,6 +738,8 @@ export function isStandard(key: Key): boolean {
 export interface StudioSpec {
     name: string;
     tab: string;
+    /** Its `BearingCatalog`, which the feature looks its bearings up in */
+    catalog: string;
     offers: (key: Key) => boolean;
     defaults: [string, string, string, string, string, string];
 }
@@ -745,6 +754,8 @@ export class Catalog {
     readonly tables: Record<string, LookupTable> = {};
     readonly studios: Record<string, ConfiguredStudio> = {};
     readonly records: Record<string, KeyMap<Key, Record_>> = {};
+    /** Each studio's `BearingCatalog` */
+    readonly catalogs: Record<string, string> = {};
     readonly vendors: string[];
 
     constructor(
@@ -760,12 +771,23 @@ export class Catalog {
             this.studios[spec.name] = new ConfiguredStudio({
                 name: spec.name,
                 feature: "libraryBearing",
-                inputs: COLUMNS.map((id, index) => this.list(table, id, ...ENUMS[id]!, spec.defaults[index]!)),
+                inputs: [
+                    ...COLUMNS.map((id, index) => this.list(table, id, ...ENUMS[id]!, spec.defaults[index]!)),
+                    // Fixed, so never shown: the feature's set to it on insertion
+                    new Input({
+                        id: "catalog",
+                        name: "Catalog",
+                        parameter: "catalog",
+                        options: [new Option({ id: spec.catalog, name: BearingCatalog.names![spec.catalog]!, value: spec.catalog })],
+                        enumName: BearingCatalog.name
+                    })
+                ],
                 tab: spec.tab,
                 mateConnector: SEAT_MATE_CONNECTOR,
                 topMateConnector: "topMateConnector",
                 bottomMateConnector: "bottomMateConnector"
             });
+            this.catalogs[spec.name] = spec.catalog;
             this.records[spec.name] = new KeyMap(
                 keyOf,
                 offered.map(([key, [bearing, stock]]): [Key, Record_] => [
@@ -796,19 +818,21 @@ export const FRC = new Catalog(FRC_BEARINGS, [
     {
         name: "bearing",
         tab: "Bearing",
+        catalog: "FRC",
         offers: isStandard,
         defaults: ["GENERIC", "FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313", "SHIELDED"]
     },
     {
         name: "specialtyBearing",
         tab: "Specialty Bearing",
+        catalog: "FRC_SPECIALTY",
         offers: (key) => !isStandard(key),
         defaults: ["GENERIC", "FLANGED", "ROUND", "MM_8", "MM_22_X_7", "SHIELDED"]
     }
 ]);
 export const FTC = new Catalog(
     FTC_BEARINGS,
-    [{ name: "bearing", tab: "Bearing", offers: () => true, defaults: ["GOBILDA", "FLANGED", "ROUND", "MM_8", "MM_14_X_5", "SHIELDED"] }],
+    [{ name: "bearing", tab: "Bearing", catalog: "FTC", offers: () => true, defaults: ["GOBILDA", "FLANGED", "ROUND", "MM_8", "MM_14_X_5", "SHIELDED"] }],
     ["GOBILDA", "REV", "ANDYMARK", "MCMASTER"]
 );
 
@@ -819,6 +843,14 @@ export const ALL_RECORDS = new KeyMap<Key, Record_>(
     keyOf,
     [FRC, FTC].flatMap((catalog) => Object.values(catalog.records).flatMap((records) => records.items()))
 );
+
+// The catalogs (`BearingCatalog`) making each bearing, by its key, which the feature filters its table by
+export const CATALOGS = new KeyMap<Key, string[]>(keyOf, []);
+for (const catalog of [FRC, FTC]) {
+    for (const [name, records] of Object.entries(catalog.records)) {
+        for (const key of records.keys()) CATALOGS.set(key, [...(CATALOGS.get(key) ?? []), catalog.catalogs[name]!]);
+    }
+}
 
 // Where the studio was last released: `fs release bearings` records it beside this file, FTC's beside
 // ftcBearingTables.ts
@@ -862,7 +894,7 @@ function boreFields(bore: string, size: string): string {
     return fields(result);
 }
 
-function bearingFields([bearing, record]: [Bearing, Record_]): string {
+function bearingFields([bearing, record, catalogs]: [Bearing, Record_, string[]]): string {
     const dimensions = bearing.dimensions;
     const unit = dimensions.unit;
     const result: Record<string, string> = {
@@ -875,7 +907,7 @@ function bearingFields([bearing, record]: [Bearing, Record_]): string {
         result.flangeDiameter = length(diameter, unit);
         result.flangeThickness = length(thickness, unit);
     }
-    return fields({ ...result, ...record.fields() });
+    return fields({ ...result, ...record.fields(), catalogs: `[${catalogs.map((each) => BearingCatalog.get(each)).join(", ")}]` });
 }
 
 const BORE_SIZES = new KeyMap<Key, Key>(keyOf, BEARINGS.values().map(([bearing]): [Key, Key] => [[bearing.bore, bearing.size], [bearing.bore, bearing.size]]));
@@ -888,6 +920,7 @@ export const CONTENTS = [
     BearingSize,
     BearingDimensions,
     BearingSeal,
+    BearingCatalog,
     new Code(
         "/** Each bore's shape: a round bore's `diameter`, or a hex's `acrossFlats`, with its corners rounded to" +
             " `diameter` where they are. */\nexport const BEARING_BORES = " +
@@ -903,9 +936,12 @@ export const CONTENTS = [
     ),
     new Code(
         "/** What each vendor makes, by vendor, type, bore, size, dimensions, and seal: each bearing's dimensions, a" +
-            " flanged one's flange, and its properties. */\nexport const BEARINGS = " +
+            " flanged one's flange, its properties, and the catalogs (studios) making it. */\nexport const BEARINGS = " +
             nested(
-                BEARINGS.items().map(([key, [bearing]]): [Key, [Bearing, Record_]] => [key, [bearing, ALL_RECORDS.get(key)!]]),
+                BEARINGS.items().map(([key, [bearing]]): [Key, [Bearing, Record_, string[]]] => [
+                    key,
+                    [bearing, ALL_RECORDS.get(key)!, CATALOGS.get(key)!]
+                ]),
                 [BearingVendor, BearingType, BearingBore, BearingSize, BearingDimensions, BearingSeal],
                 bearingFields,
                 0

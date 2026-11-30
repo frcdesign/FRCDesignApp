@@ -3,8 +3,8 @@
  * closures, which run with FeatureScript's semantics (see `values.ts`).
  *
  * std's own FeatureScript runs as is: units, vectors, transforms, and so on are std's code, on top of the built-ins
- * (`@size`, `@sqrt`, ...) in `builtins.ts`. Built-ins which model geometry (operations, evaluations) aren't
- * available; sketches are recorded rather than solved (see `builtins.ts`).
+ * (`@size`, `@sqrt`, ...) in `builtins.ts`. Built-ins which model geometry (operations, evaluations) are available
+ * only with the evaluator's geometry, on OpenCascade (`geometry.ts`).
  */
 
 import type { Files } from "../util/files.ts";

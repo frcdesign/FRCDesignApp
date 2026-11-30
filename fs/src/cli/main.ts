@@ -299,6 +299,28 @@ export function makeParser(): ArgumentParser {
         help: "write it as a claude.ai Artifact's page, to publish: without the document around it, in the viewer's theme"
     });
 
+    const render = command(
+        "render",
+        "build part sets' configurations offline, on OpenCascade, and write a PNG, metadata and STEP of each (no API calls)",
+        false
+    );
+    render.addArgument("targets", {
+        nargs: "*",
+        metavar: "target",
+        help: "a part set or studio, like bearings/bearing (every part set, with --all or --check-all)"
+    });
+    render.addArgument("--set", { action: "append", default: [], metavar: "INPUT=OPTION", help: "choose a configuration option; may be repeated" });
+    render.addArgument("--all", {
+        action: "store_true",
+        help: "write every configuration as a catalog: FRCDesignApp's two thumbnail sizes, STEP, metadata and index.json"
+    });
+    render.addArgument("--check-all", { action: "store_true", help: "build every configuration and report those that fail, writing nothing" });
+    render.addArgument("--step", { action: "store_true", help: "also write a STEP file of each" });
+    render.addArgument("--view", { default: "iso", help: "the view to draw from: iso, front, back, right, left, top, bottom, or under" });
+    render.addArgument("--size", { type: "int", default: 640, help: "the PNG's width and height, in pixels" });
+    render.addArgument("--limit", { type: "int", default: 60, help: "maximum configurations for a render that isn't a catalog" });
+    render.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<target>)" });
+
     const tabs = command(
         "tabs",
         "list tabs in Onshape and files which aren't paired, or whose names differ, to match them up by hand (an " +
@@ -1784,6 +1806,21 @@ async function audit(config: Config, args: Args): Promise<number> {
     return 0;
 }
 
+async function render(config: Config, args: Args): Promise<number> {
+    const { renderCommand } = await import("./render.ts");
+    return renderCommand(config, {
+        targets: (args.targets as string[]) ?? [],
+        set: (args.set as string[]) ?? [],
+        all: Boolean(args.all),
+        checkAll: Boolean(args.check_all),
+        step: Boolean(args.step),
+        view: args.view as string,
+        size: args.size as number,
+        limit: args.limit as number,
+        output: args.output as string | undefined
+    });
+}
+
 async function tableCommand(config: Config, args: Args): Promise<number> {
     const { findTables, findUses, sourceEvaluator, toHtml, toMarkdown, toText } = await import("./lookup-tables.ts");
     const { Evaluator } = await import("../eval/index.ts");
@@ -2081,6 +2118,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     eval: evaluate,
     table: tableCommand,
     audit,
+    render,
     deps,
     strings: stringsCommand,
     unused,

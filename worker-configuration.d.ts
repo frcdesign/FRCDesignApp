@@ -4,6 +4,7 @@
 interface __BaseEnv_Env {
 	KV: KVNamespace;
 	BLOB: R2Bucket;
+	PARTS: R2Bucket;
 	DB: D1Database;
 	ASSETS: Fetcher;
 	OWNER_USER_ID: "5eace32713a966103efd2a9c";
@@ -30,6 +31,7 @@ declare namespace Cloudflare {
 	interface CertEnv {
 		KV: KVNamespace;
 		BLOB: R2Bucket;
+		PARTS: R2Bucket;
 		DB: D1Database;
 		ASSETS: Fetcher;
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
@@ -51,6 +53,7 @@ declare namespace Cloudflare {
 	interface ProductionEnv {
 		KV: KVNamespace;
 		BLOB: R2Bucket;
+		PARTS: R2Bucket;
 		DB: D1Database;
 		ASSETS: Fetcher;
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";

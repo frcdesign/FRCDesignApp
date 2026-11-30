@@ -9,7 +9,12 @@ await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
 
 beforeEach(async () => {
     captureEventLog();
-    await Promise.all([emptyD1(env.DB), emptyKv(env.KV), emptyR2(env.BLOB)]);
+    await Promise.all([
+        emptyD1(env.DB),
+        emptyKv(env.KV),
+        emptyR2(env.BLOB),
+        emptyR2(env.PARTS)
+    ]);
 });
 
 async function emptyD1(db: D1Database): Promise<void> {

@@ -80,12 +80,12 @@ export function testHiddenChoicesResolveToTheOneMade()
             "dimensions" : BearingDimensions.OD_1_125_X_0_313,
             "seal" : BearingSeal.SEALED
         };
-    const choices = resolveChoices(BEARINGS, definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]);
+    const choices = resolveChoices(catalogBearings(BEARINGS, BearingCatalog.FRC), definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]);
     expectEqual(choices.definition.dimensions, BearingDimensions.OD_0_875_X_0_281);
     expectEqual(choices.definition.seal, BearingSeal.SHIELDED);
     expectEqual(choices.made.partNumber, "WCP-0784");
     // Where several are made, one that isn't is an error
     definition.size = BearingSize.IN_1_2;
     definition.dimensions = BearingDimensions.OD_1_375_X_0_438;
-    expectEqual(resolveChoices(BEARINGS, definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]).unmade, "dimensions");
+    expectEqual(resolveChoices(catalogBearings(BEARINGS, BearingCatalog.FRC), definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]).unmade, "dimensions");
 }

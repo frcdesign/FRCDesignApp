@@ -1,6 +1,12 @@
 import { and, eq } from "drizzle-orm";
 import { type Db } from "../../db/client";
-import { groups, insertables, PLACEHOLDER_VERSION_ID } from "../../db/schema";
+import {
+    configurations,
+    generatedSets,
+    groups,
+    insertables,
+    PLACEHOLDER_VERSION_ID
+} from "../../db/schema";
 import {
     type BuildIssue,
     BuildIssueType,
@@ -20,7 +26,14 @@ import {
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { type ThumbnailUrls } from "./contract";
-import { uploadThumbnails } from "./store";
+import { type ThumbnailSubject } from "./keys";
+import { thumbnailUrls, uploadThumbnails } from "./store";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
+import {
+    copyPartFiles,
+    partFileKey,
+    readStudioFiles
+} from "../generated-parts/part-files";
 import {
     documentThumbnailElement,
     withoutDeprecated
@@ -83,13 +96,78 @@ function reloaded(urls: ThumbnailUrls, buildIssues: BuildIssue[]) {
     };
 }
 
-/** Re-fetches one insertable's thumbnails and records them on its row. */
+/**
+ * A generated part's default thumbnails, copied again from the files its
+ * release uploaded. False when its release uploaded none, or not the default's,
+ * or they can't be read, so the reload asks Onshape instead.
+ */
+async function copyDefaultPartFiles(
+    db: Db,
+    parts: R2Bucket,
+    bucket: R2Bucket,
+    libraryId: LibraryId,
+    insertableId: string,
+    subject: ThumbnailSubject
+): Promise<boolean> {
+    const sets = await db
+        .select({
+            features: generatedSets.features,
+            catalog: generatedSets.catalog
+        })
+        .from(generatedSets)
+        .where(eq(generatedSets.libraryId, libraryId));
+    for (const set of sets) {
+        const studio = Object.entries(set.features).find(
+            ([, feature]) => feature.elementId === subject.elementId
+        )?.[0];
+        const partFiles = (set.catalog as Record<string, unknown>).partFiles;
+        if (studio === undefined || typeof partFiles !== "string") {
+            continue;
+        }
+        const parameters =
+            (
+                await db
+                    .select({ parameters: configurations.parameters })
+                    .from(configurations)
+                    .where(eq(configurations.insertableId, insertableId))
+                    .get()
+            )?.parameters ?? [];
+        try {
+            const defaults = (
+                await readStudioFiles(parts, partFiles, studio)
+            ).filter(
+                (each) =>
+                    partFileKey(each.configuration, parameters) ===
+                    DEFAULT_CONFIGURATION_KEY
+            );
+            return await copyPartFiles(
+                parts,
+                bucket,
+                partFiles,
+                defaults,
+                subject,
+                parameters
+            );
+        } catch (error) {
+            // Onshape can still render it, as a load falls back to
+            console.error(`Failed to copy part files: ${partFiles}`, error);
+            return false;
+        }
+    }
+    return false;
+}
+
+/**
+ * Re-fetches one insertable's thumbnails and records them on its row: a
+ * generated part's from its release's files (`parts`), any other's from Onshape.
+ */
 export async function reloadInsertableThumbnail(
     db: Db,
     bucket: R2Bucket,
     onshapeApi: OnshapeApi,
     libraryId: LibraryId,
-    insertableId: string
+    insertableId: string,
+    parts?: R2Bucket
 ): Promise<void> {
     const row = await db
         .select({
@@ -97,6 +175,7 @@ export async function reloadInsertableThumbnail(
             versionId: insertables.versionId,
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
+            isGenerated: insertables.isGenerated,
             buildIssues: insertables.buildIssues
         })
         .from(insertables)
@@ -111,15 +190,35 @@ export async function reloadInsertableThumbnail(
         throw handledError("No such element.", HttpStatus.NOT_FOUND);
     }
 
-    const document = await getDocument(onshapeApi, {
-        documentId: row.documentId
-    });
-    const workspace = workspacePath(document);
-    const urls = await replaceThumbnails(bucket, onshapeApi, {
-        elementPath: toElementPath(row),
-        elementWorkspacePath: { ...workspace, elementId: row.elementId },
+    const subject = {
+        elementId: row.elementId,
         microversionId: row.microversionId
-    });
+    };
+    const copied =
+        row.isGenerated &&
+        parts !== undefined &&
+        (await copyDefaultPartFiles(
+            db,
+            parts,
+            bucket,
+            libraryId,
+            insertableId,
+            subject
+        ));
+    let urls: ThumbnailUrls;
+    if (copied) {
+        urls = thumbnailUrls(subject.elementId, subject.microversionId);
+    } else {
+        const document = await getDocument(onshapeApi, {
+            documentId: row.documentId
+        });
+        const workspace = workspacePath(document);
+        urls = await replaceThumbnails(bucket, onshapeApi, {
+            elementPath: toElementPath(row),
+            elementWorkspacePath: { ...workspace, elementId: row.elementId },
+            microversionId: row.microversionId
+        });
+    }
 
     await db
         .update(insertables)
