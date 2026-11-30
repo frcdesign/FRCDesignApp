@@ -55,7 +55,7 @@ choices before it:
 Each plate lies on the XY plane, above it:
 
 1. Its outline is a circle about the bore, a rim past the bearing's outer diameter, and a lobe round each lobed
-   mounting hole, joined by tangents (`core/boundary.fs`). A center hat lobes both holes. An end hat lobes only its far
+   mounting hole, joined by tangents (`core/boundary.fs`), drawn in one sketch whose region is extruded. A center hat lobes both holes. An end hat lobes only its far
    hole, so it tapers to it.
 2. It's extruded up by its thickness.
 3. Its bore and its mounting holes are cut through. A hat with a counterbore (TTB's) has it cut up from the face it sits
@@ -79,4 +79,5 @@ side.
   6061 with this outline. Confirm each against FRCDesignLib's model, and fix `wcpShape` in `hatTables.ts`.
 - WCP's Bearing Roller End Plate (WCP-0475) and Roller Center Plate (WCP-0476) aren't offered yet. WCP publishes
   neither's hole spacing, and FRCDesignLib has no model of either.
-- None of the geometry has run in Onshape.
+- `npm run fs -- render bearingHats --check-all` builds every configuration offline (docs/featurescripts/rendering.md),
+  but none has run in Onshape.

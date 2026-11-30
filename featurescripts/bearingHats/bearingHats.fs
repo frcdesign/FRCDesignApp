@@ -70,11 +70,16 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
         {
             connectingPoints = append(connectingPoints, circleToCircle(circles[(i + size(circles) - 1) % size(circles)], circle, counterClockwise));
         }
-        sketchConnectingLines(context, id + "lines", circles, XY_PLANE, connectingPoints);
-        sketchConnectingArcs(context, id + "arcs", circles, XY_PLANE, connectingPoints, counterClockwise);
-        const face = extractFaces(context, id + "outline", qCreatedBy(id, EntityType.EDGE), XY_PLANE);
+        // One sketch, so its region is the outline: fs render's evaluator models sketch regions, not extractFaces' split face
+        const outline = newSketchOnPlane(context, id + "outline", { "sketchPlane" : XY_PLANE });
+        for (var i, circle in circles)
+        {
+            skLineSegment(outline, "line" ~ i, { "start" : connectingPoints[i][0], "end" : connectingPoints[i][1] });
+            addArc(outline, "arc" ~ i, concatenateArrays([connectingPoints[i], connectingPoints[(i + 1) % size(circles)]]), circle, counterClockwise);
+        }
+        skSolve(outline);
         opExtrude(context, id + "extrude", {
-                    "entities" : face,
+                    "entities" : qSketchRegion(id + "outline"),
                     "direction" : Z_DIRECTION,
                     "endBound" : BoundingType.BLIND,
                     "endDepth" : hat.thickness
@@ -102,10 +107,14 @@ export const libraryBearingHat = defineFeature(function(context is Context, id i
                 });
         if (hat.counterboreDiameter != undefined)
         {
-            fCylinder(context, id + "counterboreTool", {
-                        "topCenter" : vector(0, 0, 1) * hat.counterboreDepth,
-                        "bottomCenter" : vector(0, 0, 0) * meter,
-                        "radius" : hat.counterboreDiameter / 2
+            const counterboreSketch = newSketchOnPlane(context, id + "counterboreSketch", { "sketchPlane" : XY_PLANE });
+            skCircle(counterboreSketch, "counterbore", { "center" : vector(0, 0) * meter, "radius" : hat.counterboreDiameter / 2 });
+            skSolve(counterboreSketch);
+            opExtrude(context, id + "counterboreTool", {
+                        "entities" : qSketchRegion(id + "counterboreSketch"),
+                        "direction" : Z_DIRECTION,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : hat.counterboreDepth
                     });
             opBoolean(context, id + "counterbore", {
                         "tools" : qCreatedBy(id + "counterboreTool", EntityType.BODY),
