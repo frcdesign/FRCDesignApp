@@ -5,6 +5,7 @@ import { configurationRoutes } from "./features/configurations/routes";
 import { appOpenRoutes, entryRoutes } from "./features/entry/routes";
 import { favoriteRoutes } from "./features/favorites/routes";
 import { featureScriptRoutes } from "./features/featurescripts/routes";
+import { environmentRoutes } from "./features/environments/routes";
 import { recentRoutes } from "./features/recents/routes";
 import { groupRoutes } from "./features/library/groups/routes";
 import { insertLocationRoutes } from "./features/insert-location/routes";
@@ -55,7 +56,8 @@ const apiRoutes = [
     massAnalysisRoutes,
     editPartsRoutes,
     downloadRoutes,
-    featureScriptRoutes
+    featureScriptRoutes,
+    environmentRoutes
 ];
 
 export function createApp(resolveAuth: AuthResolver) {

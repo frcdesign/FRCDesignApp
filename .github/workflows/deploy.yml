@@ -11,8 +11,11 @@ on:
             - releases/**
             - fs.toml
             - fs-studios.json
+            - seed.toml
             - .github/workflows/featurescripts.yml
             - .github/workflows/onshape.yml
+    # For the first deploy of a branch, or one again; only staging and main deploy.
+    workflow_dispatch:
 
 concurrency:
     group: deploy-${{ github.ref }}
@@ -21,6 +24,7 @@ concurrency:
 jobs:
     # The same check as ci.yml, before any deploy.
     ci:
+        if: github.ref_name == 'staging' || github.ref_name == 'main'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4

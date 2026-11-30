@@ -1265,5 +1265,9 @@
     "dashboardAssemblyProblemNotInFaces": "Not in the faces picked",
     "dashboardAssemblyProblemStopFace": "Face to stop at",
     "dashboardAssemblyProblemNotAScrew": "Not a screw",
-    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit"
+    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit",
+    "environmentBannerPr": "PR #{number}",
+    "environmentBannerStaging": "Staging",
+    "environmentBannerSeed": "Seed",
+    "environmentBannerPullRequest": "Pull request"
 }
