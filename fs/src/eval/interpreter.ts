@@ -4,7 +4,8 @@
  *
  * std's own FeatureScript runs as is: units, vectors, transforms, and so on are std's code, on top of the built-ins
  * (`@size`, `@sqrt`, ...) in `builtins.ts`. Built-ins which model geometry (operations, evaluations) aren't
- * available; sketches are recorded rather than solved (see `builtins.ts`).
+ * available in the opt-in geometry mode; sketches are recorded and solved into
+ * deterministic mesh bodies there (see `builtins.ts` and `geometry.ts`).
  */
 
 import type { Files } from "../util/files.ts";

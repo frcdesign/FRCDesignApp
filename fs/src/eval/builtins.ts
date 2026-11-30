@@ -2,8 +2,8 @@
  * The built-in functions std calls (`@size`, `@sqrt`, `@skArc`, ...): each takes the interpreter, its arguments
  * (FeatureScript values), and where it's called from.
  *
- * Only those which compute values are here: containers, math, strings, matrices. Built-ins which model geometry
- * (`@opExtrude`, `@evDistance`, ...) aren't, so calling them is an error. Sketches are recorded, not solved:
+ * Only those which compute values are here by default: containers, math, strings, matrices. Built-ins which model
+ * geometry are installed by the opt-in backend in `geometry.ts`. Sketches are recorded by default:
  * `@newSketch` makes a `Sketch` which the `@sk...` built-ins add their entities to, as they're given (a circle's center
  * and radius, an arc's start, middle, and end, ...), and `@skSolve` files it in its context's `sketches`, by its id.
  * Constraints are recorded too, but not solved, so only sketches whose entities are fully given come out right.

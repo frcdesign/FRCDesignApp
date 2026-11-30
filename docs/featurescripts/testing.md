@@ -75,6 +75,12 @@ is visible), or check recorded sketches: see `fs/tests/featurescript/fs-eval-fea
 `fs/tests/featurescript/fs-eval-sketch.test.ts`. `fs/tests/eval-helpers.ts` compares values approximately. `fs eval`
 evaluates an expression from the command line, in std's scope or a file's (`-m`).
 
+For geometry-backed tests, pass `{ geometry: true }` as the evaluator's third argument. The TypeScript geometry layer
+in `fs/src/eval/geometry.ts` records bodies, face roles, mate connectors, feature snapshots and transient queries while
+using deterministic triangle meshes for offline operations. It supports the FeatureScript-backed operations used by
+the evaluator (`opExtrude`, `opRevolve`, booleans, construction geometry and deletion) without Onshape. The focused
+coverage is in `fs/tests/geometry.test.ts`.
+
 The evaluator follows Onshape's semantics where std shows them (maps iterate in key order, enums by ordinal; assigning
 undefined to a key removes it; overloads are chosen by their parameters' types), but it's not Onshape: number
 formatting, error messages, and built-ins' edge cases may differ, so a passing test is good evidence, not proof.
