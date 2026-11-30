@@ -364,11 +364,21 @@ what `useIsConnectedToOnshape` tests, so standalone hides them. Append what
 Onshape would send to exercise that UI:
 `?elementType=PARTSTUDIO&documentId=…&instanceType=w&instanceId=…&elementId=…`
 
-Or pick a Part Studio or Assembly under **Emulate Onshape** in the admin
-settings (`lib/onshape-emulation.ts`). It stands in for a launch in that
-browser tab, with placeholder ids, so the guarded pages and controls show:
-the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
-is mocked, so whatever they ask Onshape for fails. A real launch always wins.
+Or use **demo document mode**: with `DEMO_DOCUMENT_ID` and its workspace,
+Part Studio and Assembly set in `wrangler.jsonc`'s vars (or `.env`), anyone
+signed in picks a Part Studio or Assembly under **Demo document** in the
+settings menu. The app then stands in for a launch in that real document, in
+that browser tab (`lib/onshape-emulation.ts`), so the guarded pages show and
+read it for real: the dashboard, Mass Analysis, Auto Assembly's checks. It
+is read-only: insert, derive, Auto Assembly's run and the Version Manager's
+actions are disabled, and the server refuses any call that would change it
+(`lib/onshape/read-only.ts`). `FORCE_SIGNED_IN` covers pages that make no
+Onshape calls; the rest need a real sign-in. With the seed restored (below),
+`npm run dev` has what it needs.
+
+Without a demo document, an admin gets **Emulate Onshape** in the admin
+settings instead, with placeholder ids: the same pages and controls show,
+and whatever they ask Onshape for fails. A real launch always wins.
 
 Local D1 starts empty, so a library renders "No groups found". Restore the
 PR environments' seed, the test documents in `seed.toml` with made-up usage,

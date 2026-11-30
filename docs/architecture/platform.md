@@ -57,6 +57,11 @@ Every call goes through `OnshapeApi._call` to
   (60 s when absent), and spells it into the message, since a Workflow rebuilds
   errors and only the message survives; `readRetryAfterSeconds` in
   `failures.ts` reads it back.
+- **Demo document.** Before sending, `refuseReadOnlyWrite`
+  (`src/backend/lib/onshape/read-only.ts`) refuses a call that would change
+  the demo document, with a handled "The demo document is read-only". Reads,
+  FeatureScript evaluation and translations go through
+  ([environments.md](./environments.md#demo-document-mode)).
 - **No retry in the client.** A request is tried once (plus the 401 refresh). Retrying
   belongs to the caller: a workflow step's policy, `retryInsert` around an
   insert, or the user.

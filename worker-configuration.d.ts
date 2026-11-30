@@ -11,6 +11,10 @@ interface __BaseEnv_Env {
 	NODE_ENV: "production" | "development";
 	APP_URL: "https://staging.frcdesign.org" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
 	ENVIRONMENT: "staging" | "production" | "development";
+	DEMO_DOCUMENT_ID?: "";
+	DEMO_WORKSPACE_ID?: "";
+	DEMO_PART_STUDIO_ID?: "";
+	DEMO_ASSEMBLY_ID?: "";
 	FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 	API_ACCESS_KEY: string;
 	API_SECRET_KEY: string;
@@ -39,6 +43,10 @@ declare namespace Cloudflare {
 		NODE_ENV: "production";
 		APP_URL: "https://staging.frcdesign.org";
 		ENVIRONMENT: "staging";
+		DEMO_DOCUMENT_ID: "";
+		DEMO_WORKSPACE_ID: "";
+		DEMO_PART_STUDIO_ID: "";
+		DEMO_ASSEMBLY_ID: "";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;

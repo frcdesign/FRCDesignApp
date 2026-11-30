@@ -1280,5 +1280,10 @@
     "environmentsFailed": "Failed to load environments",
     "environmentsSignInTitle": "Sign in to choose an environment",
     "environmentsSignInDescription": "Environments are for people signed in to Onshape.",
-    "environmentsSignIn": "Sign in"
+    "environmentsSignIn": "Sign in",
+    "demoReadOnly": "The demo document is read-only",
+    "demoDocument": "Demo document",
+    "demoDocumentOff": "Off",
+    "demoDocumentPartStudio": "Part Studio",
+    "demoDocumentAssembly": "Assembly"
 }

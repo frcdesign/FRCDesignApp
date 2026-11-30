@@ -282,6 +282,32 @@ interface SeedStatus {
 seed into local D1, and `scripts/environments/match-staging-groups.ts` writes
 the SQL giving staging production's groups.
 
+Demo document mode: `src/backend/features/environments/demo.ts`
+(`demoDocumentOf`), the guard in `src/backend/lib/onshape/read-only.ts`, and on
+the client `useDemoDocument` (`src/frontend/lib/onshape-emulation.ts`) and
+`useDemoReadOnly` (`src/frontend/lib/onshape-params.ts`):
+
+```ts
+function demoDocumentOf(env: DemoBindings): DemoDocument | undefined;
+function setReadOnlyDocument(resolve: () => string | undefined): void;
+function refuseReadOnlyWrite(method: string, path: string): void;
+function toEmulatedLaunch(
+    elementType: ElementType,
+    demo?: DemoDocument
+): OnshapeLaunch;
+function useDemoReadOnly(): string | undefined;
+```
+
+```ts
+/** Demo document mode's document: a real one, opened as if Onshape launched the app in it, and never written. */
+interface DemoDocument {
+    documentId: string;
+    workspaceId: string;
+    partStudioId: string;
+    assemblyId: string;
+}
+```
+
 The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
 `pr-closed.yml` and `pr-sweep.yml` call `pr-teardown.yml`;
 `rebuild-seed.yml` rebuilds the seed.
@@ -547,6 +573,38 @@ At teardown, `tearDown` unregisters the environment's webhooks under a
 background session, if one works. Otherwise Onshape drops them once their
 deliveries fail ([ONSHAPE.md](../ONSHAPE.md#webhooks)).
 
+### Demo document mode
+
+A plain browser, outside Onshape, opens the app as if Onshape had launched it
+in one real document, for the dashboard, Mass Analysis and the like. It reads
+the document from Onshape for real, and never writes to it.
+
+1. The demo document is four vars: `DEMO_DOCUMENT_ID`, `DEMO_WORKSPACE_ID`,
+   `DEMO_PART_STUDIO_ID` and `DEMO_ASSEMBLY_ID`, set in dev and staging, and
+   copied to PR environments. The owner keeps the document, with at least a
+   Part Studio and an Assembly; it may be one of the seed's.
+2. `demoDocumentOf` offers it once all four are set, in staging, PR
+   environments and dev, and never in production or the seed.
+   `GET /api/environment` carries it as `demo`.
+3. The settings menu shows **Demo document** to anyone signed in, outside
+   Onshape, where it's offered. Picking a Part Studio or Assembly sets the
+   tab's emulation, and `toEmulatedLaunch` stands in for a launch at that
+   tab's real ids. A real launch always wins. Without a demo document, an
+   admin's **Emulate Onshape** uses placeholder ids instead.
+4. In the client, `useDemoReadOnly` gives the reason, "The demo document is
+   read-only", while the app stands in for a launch in it. Insert, derive,
+   Auto Assembly's run and assemble, and the Version Manager's runs stay
+   visible, disabled, with it.
+5. On the server, every Onshape call passes `refuseReadOnlyWrite` in
+   `OnshapeApi._call` (and `send`). A call naming the demo document (`/d/<id>/`)
+   that isn't a GET, or a POST on the allowlist (FeatureScript evaluation,
+   translations), throws that same reason as a handled error. The Worker's
+   entry sets the document from its environment (`setReadOnlyDocument`), so
+   routes and Workflows alike are guarded.
+
+Sign-in goes through prod's app, as everywhere. The dashboard needs no
+Onshape at all: it reads the seed's made-up usage.
+
 ## Invariants
 
 - A fork's pull request never deploys and never sees a secret: every job that
@@ -565,6 +623,9 @@ deliveries fail ([ONSHAPE.md](../ONSHAPE.md#webhooks)).
 - A PR deploy makes no Onshape call for data: it restores the seed.
 - Nothing copies production's data to staging but its groups and library
   settings.
+- No Onshape call changes the demo document: the guard sits where every
+  call passes, and allows only reads.
+- Demo document mode is never offered in production.
 - Staging's callback forwards a code only to staging itself or a PR Worker's
   origin (`frc-design-app-pr-<n>.frcdesign-org.workers.dev`, https). Production
   and dev never broker.
@@ -667,5 +728,15 @@ deliveries fail ([ONSHAPE.md](../ONSHAPE.md#webhooks)).
   cards without them still work.
 - **Staging matches production's groups by SQL, then loads them itself.**
   Copying production's D1 would copy its users' data too.
+
+- **Demo mode builds on Emulate Onshape.** The pages already guard on a
+  launch, and emulation already stands in for one per tab; a real document's
+  ids make every read work.
+- **The guard is an allowlist of reads.** A call naming the demo document is
+  refused unless it's a GET or a known read-only POST, so a new write is
+  refused before anyone thinks to list it.
+- **Demo mode is for anyone signed in.** A reviewer opens a PR environment
+  from its link and reaches it from the settings menu; nothing it allows
+  changes anything.
 
 _Last reviewed: 2026-11-30_

@@ -1,4 +1,4 @@
-import { Button, Group, TextInput, Textarea } from "@mantine/core";
+import { Button, Group, TextInput, Textarea, Tooltip } from "@mantine/core";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
     MAX_VERSION_NAME_LENGTH,
@@ -6,6 +6,7 @@ import {
 } from "@backend/features/version-manager/contract";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
 import { useSelectAllOnFocus } from "../../../lib/select-all";
+import { useDemoReadOnly } from "../../../lib/onshape-params";
 import { useNextVersionNameQuery } from "../queries";
 
 export interface VersionFields {
@@ -43,6 +44,7 @@ export function VersionForm(props: VersionFormProps): ReactNode {
     const suggested = useNextVersionNameQuery(versioned);
     const selectAll = useSelectAllOnFocus();
     const nameRef = useRef<HTMLInputElement>(null);
+    const readOnly = useDemoReadOnly();
     const suggestion = suggested.data?.name;
     const name = edited ?? suggestion ?? "";
 
@@ -85,19 +87,26 @@ export function VersionForm(props: VersionFormProps): ReactNode {
             <AppModalFooter>
                 <Group gap="sm" ml="auto">
                     {options}
-                    <Button
-                        rightSection={submitIcon}
-                        loading={isPending}
-                        disabled={disabled || name.trim() === ""}
-                        onClick={() =>
-                            onSubmit({
-                                name: name === suggestion ? undefined : name,
-                                description: description.trim()
-                            })
-                        }
-                    >
-                        {submitLabel}
-                    </Button>
+                    <Tooltip label={readOnly} disabled={!readOnly}>
+                        <Button
+                            rightSection={submitIcon}
+                            loading={isPending}
+                            disabled={
+                                disabled ||
+                                readOnly !== undefined ||
+                                name.trim() === ""
+                            }
+                            onClick={() =>
+                                onSubmit({
+                                    name:
+                                        name === suggestion ? undefined : name,
+                                    description: description.trim()
+                                })
+                            }
+                        >
+                            {submitLabel}
+                        </Button>
+                    </Tooltip>
                 </Group>
             </AppModalFooter>
         </>

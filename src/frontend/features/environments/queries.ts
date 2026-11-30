@@ -1,22 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import {
-    type EnvironmentInfo,
-    type EnvironmentList
-} from "@backend/features/environments/contract";
+import { type EnvironmentList } from "@backend/features/environments/contract";
 import { EnvironmentKind } from "@backend/features/environments/environment";
 import { apiGet, apiPost } from "../../lib/api-client";
+import { useEnvironmentInfo } from "../../lib/environment";
 import { LAUNCH_KEYS } from "../../lib/onshape-launch";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 
-/** Which deployment this is; fixed for a deploy. */
-export function useEnvironmentInfo(): EnvironmentInfo | undefined {
-    const { data } = useQuery({
-        queryKey: ["environment"],
-        queryFn: () => apiGet<EnvironmentInfo>("/environment"),
-        staleTime: Infinity
-    });
-    return data;
-}
+export { useEnvironmentInfo };
 
 export function useIsEnvironment(kind: EnvironmentKind): boolean {
     return useEnvironmentInfo()?.kind === kind;

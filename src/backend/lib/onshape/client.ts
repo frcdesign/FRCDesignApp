@@ -1,4 +1,5 @@
 import { HttpStatus } from "http-status-ts";
+import { refuseReadOnlyWrite } from "./read-only";
 import {
     toQueryString,
     type QueryOptions,
@@ -158,6 +159,7 @@ export abstract class OnshapeApi {
         path: string,
         options?: SendOptions
     ): Promise<Response> {
+        refuseReadOnlyWrite(method, path);
         return this._request(method, onshapeUrl(path, options), {
             body:
                 options?.body !== undefined
@@ -173,6 +175,7 @@ export abstract class OnshapeApi {
         options?: QueryOptions,
         body?: unknown
     ): Promise<Response> {
+        refuseReadOnlyWrite(method, path);
         const url = `${this._baseUrl}${path}?${toQueryString(options?.query)}`;
         const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
         const headers = options?.accept

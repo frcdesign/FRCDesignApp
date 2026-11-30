@@ -36,6 +36,14 @@ export const EnvironmentChoice = z.object({
     number: z.number().int().positive().nullable()
 });
 
+/** Demo document mode's document: a real one, opened as if Onshape launched the app in it, and never written. */
+export interface DemoDocument {
+    documentId: string;
+    workspaceId: string;
+    partStudioId: string;
+    assemblyId: string;
+}
+
 /** GET /api/environment: which deployment this is, for the banner and demo mode. */
 export interface EnvironmentInfo {
     kind: EnvironmentKind;
@@ -47,4 +55,6 @@ export interface EnvironmentInfo {
     };
     /** Staging's selector, from any environment that has one. */
     selectorUrl?: string;
+    /** Offered for demo document mode; never in production. */
+    demo?: DemoDocument;
 }

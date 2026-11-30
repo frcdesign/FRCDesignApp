@@ -26,6 +26,7 @@ import {
     unregisterEnvironment
 } from "./registry";
 import { tearDown } from "./teardown";
+import { demoDocumentOf } from "./demo";
 import {
     SeedBuildIn,
     SeedGroup,
@@ -60,6 +61,7 @@ environmentRoutes.get("/environment", cacheMiddleware(), (c) => {
     if (kind === EnvironmentKind.PR || kind === EnvironmentKind.STAGING) {
         info.selectorUrl = `${STAGING_URL}/environments`;
     }
+    info.demo = demoDocumentOf(c.env);
     return c.json(info);
 });
 

@@ -32,6 +32,7 @@ import {
     featureScriptsLoadStatusQueryKey
 } from "../../../lib/query-keys";
 import { updateUiState } from "../../../lib/ui-state";
+import { useDeploymentDemo } from "../../../lib/environment";
 
 const mocks = vi.hoisted(() => ({
     shownLibraryId: undefined as string | undefined,
@@ -239,5 +240,30 @@ describe("the admin settings", () => {
         renderSettings({}, AccessLevel.USER);
 
         expect(screen.queryByText("Admin settings")).toBeNull();
+    });
+});
+
+describe("the demo document", () => {
+    it("is offered to anyone signed in where the deployment has one, outside the admin settings", async () => {
+        const user = userEvent.setup();
+        useDeploymentDemo.setState({
+            demo: {
+                documentId: "a".repeat(24),
+                workspaceId: "b".repeat(24),
+                partStudioId: "c".repeat(24),
+                assemblyId: "d".repeat(24)
+            }
+        });
+        renderSettings({}, AccessLevel.USER);
+
+        await user.click(screen.getByLabelText("Demo document"));
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Demo document")).toBe("Assembly");
+    });
+
+    it("isn't offered where the deployment has none", () => {
+        renderSettings({}, AccessLevel.USER);
+        expect(screen.queryByLabelText("Demo document")).toBeNull();
     });
 });

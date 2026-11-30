@@ -24,3 +24,11 @@ staging and PR environments. Messages are keyed `environment…` in
 | "No pull request has an environment."                                                                | Note                              | Under the list     | No PR environments                                 | **⚑** New |
 | "Loading environments..." / "Failed to load environments"                                            | Loading, error                    | In place of a page | Loading, failed                                    | **⚑** New |
 | "Sign in to choose an environment" / "Environments are for people signed in to Onshape." / "Sign in" | Notice title, description, button | In place of a page | Signed out                                         | **⚑** New |
+
+## Demo document mode
+
+| String                             | Kind                       | Where                                                                                                  | When                                                     | Review    |
+| ---------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | --------- |
+| "Demo document"                    | Select label               | The settings menu                                                                                      | Signed in, outside Onshape, where a demo document is set | **⚑** New |
+| "Off" / "Part Studio" / "Assembly" | Select options             | Its options                                                                                            | With it                                                  | **⚑** New |
+| "The demo document is read-only"   | Tooltip, row reason, error | Insert, derive, Auto Assembly's run and assemble, the Version Manager's run buttons; any refused write | Demo document mode                                       | **⚑** New |

@@ -46,6 +46,11 @@ export interface AppBindings {
     PR_URL?: string;
     /** A PR environment's backend workspace in Onshape. */
     BACKEND_WORKSPACE_URL?: string;
+    /** Demo document mode's document and its tabs; see `features/environments/demo.ts`. */
+    DEMO_DOCUMENT_ID?: string;
+    DEMO_WORKSPACE_ID?: string;
+    DEMO_PART_STUDIO_ID?: string;
+    DEMO_ASSEMBLY_ID?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

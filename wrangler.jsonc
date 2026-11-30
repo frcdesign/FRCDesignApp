@@ -122,6 +122,12 @@
         "APP_URL": "https://dev.frcdesign.org",
         // Which deployment this is (`EnvironmentKind`); generated environments set `pr` or `seed`.
         "ENVIRONMENT": "development",
+        // Demo document mode's document: its id, workspace, a Part Studio and an Assembly. Empty is off; never set in
+        // production. The owner chooses it (docs/staging-runbook.md).
+        "DEMO_DOCUMENT_ID": "",
+        "DEMO_WORKSPACE_ID": "",
+        "DEMO_PART_STUDIO_ID": "",
+        "DEMO_ASSEMBLY_ID": "",
         // pyproject.toml's [tool.fs] frontend, which the FeatureScripts tab loads.
         "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af"
     },
@@ -214,6 +220,11 @@
                 "NODE_ENV": "production",
                 "APP_URL": "https://staging.frcdesign.org",
                 "ENVIRONMENT": "staging",
+                // Demo document mode's, as dev's; PR environments copy these.
+                "DEMO_DOCUMENT_ID": "",
+                "DEMO_WORKSPACE_ID": "",
+                "DEMO_PART_STUDIO_ID": "",
+                "DEMO_ASSEMBLY_ID": "",
                 "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af"
             },
             "limits": {
