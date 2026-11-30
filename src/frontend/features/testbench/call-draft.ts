@@ -39,3 +39,14 @@ export function toCallBody(draft: CallDraft): OnshapeCallBody | undefined {
         return undefined;
     }
 }
+
+/** A built call as the Raw request tab shows it, to change before sending. */
+export function toDraft(call: OnshapeCallBody): CallDraft {
+    return {
+        method: call.method,
+        version: call.version,
+        path: call.path,
+        query: JSON.stringify(call.query ?? {}),
+        body: call.body === undefined ? "" : JSON.stringify(call.body, null, 4)
+    };
+}

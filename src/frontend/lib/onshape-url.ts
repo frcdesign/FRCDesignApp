@@ -1,5 +1,9 @@
 /** Reading a pasted Onshape url. A leaf, so the parsing can be tested alone. */
-import { INSTANCE_TYPES, type InstanceType } from "@backend/lib/onshape/path";
+import {
+    INSTANCE_TYPES,
+    type ElementPath,
+    type InstanceType
+} from "@backend/lib/onshape/path";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import { parseUrl } from "@backend/lib/parse-url";
 
@@ -48,6 +52,22 @@ export function parseOnshapeUrl(urlString: string): OnshapeUrlPath | undefined {
 
 function isInstanceType(value: string | undefined): value is InstanceType {
     return INSTANCE_TYPES.includes(value as InstanceType);
+}
+
+/** The tab a pasted url names, in whichever workspace, version or microversion. */
+export function parseOnshapeElement(
+    urlString: string
+): ElementPath | undefined {
+    const path = parseOnshapeUrl(urlString);
+    if (!path?.instanceType || !path.instanceId || !path.elementId) {
+        return undefined;
+    }
+    return {
+        documentId: path.documentId,
+        instanceType: path.instanceType,
+        instanceId: path.instanceId,
+        elementId: path.elementId
+    };
 }
 
 /** The document a pasted url names, which is enough to add one to a library. */

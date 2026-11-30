@@ -29,6 +29,20 @@ keyed `testbench…`. Labels that only name an input are left out.
 | "{total} tools, {own} of them yours"                                                                                                                                                   | Count       | Beside the list's heading | Once listed | **⚑** New       |
 | "Copy to create" / "Remove"                                                                                                                                                            | Buttons     | Each of the owner's tools | Once listed | **⚑** New       |
 
+## Copy tab
+
+| String                                                                  | Kind              | Where                 | When                              | Review    |
+| ----------------------------------------------------------------------- | ----------------- | --------------------- | --------------------------------- | --------- |
+| "Copies a tab into another document with each endpoint Onshape offers." | Description       | Top of the tab        | Always                            | **⚑** New |
+| "A workspace url; with a tab open, the copy goes after it."             | Field description | Document to copy into | Always                            | **⚑** New |
+| "That url doesn't name a workspace."                                    | Field error       | Same                  | The url names no workspace        | **⚑** New |
+| "Without isCopy, Move element moves the tab out of its document."       | Warning           | Under the checkboxes  | isCopy is unchecked               | **⚑** New |
+| "Move element" / "Copy element"                                         | Call headings     | Each call             | Always                            | **⚑** New |
+| "Needs both urls above"                                                 | Call note         | Each call             | A url is missing or invalid       | **⚑** New |
+| "Needs a tab in a workspace or version"                                 | Call note         | Move element          | The tab to copy is a microversion | **⚑** New |
+| "Needs a tab in a workspace"                                            | Call note         | Copy element          | The tab to copy isn't a workspace | **⚑** New |
+| "Edit in Raw request"                                                   | Button            | Each call             | Always                            | **⚑** New |
+
 ## Webhooks
 
 | String                                                                                                                                                              | Kind          | Where                           | When                        | Review    |

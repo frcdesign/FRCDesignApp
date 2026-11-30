@@ -75,6 +75,28 @@ them and the urls they become.
 
 [version-manager.md](./architecture/version-manager.md) is built on both.
 
+### Copying tabs between documents
+
+Onshape's OpenAPI spec has two endpoints that copy a tab into another document.
+Their fields are _documented_ there; what they do with them is _unverified_.
+The testbench's **Copy tab** tries both
+([testbench.md](./architecture/testbench.md)).
+
+- `POST /elements/copyelement/{did}/workspace/{wid}` copies into the workspace
+  in its path. Its body names the source as `documentIdSource`,
+  `workspaceIdSource` and `elementIdSource`, so it copies only from a
+  workspace. `anchorElementId` places the copy after that tab, and it goes
+  last without one — _documented_.
+- `POST /documents/d/{did}/w/{wid}/moveelement` takes `elements` and a source:
+  `sourceDocumentId` with `sourceWorkspaceId` or `sourceVersionId`. It takes a
+  target as `targetDocumentId` and `targetWorkspaceId`, or `isNewDocument` —
+  _documented_. It answers `elementOriginalToNewMap` and the new document's
+  ids. The spec describes neither the endpoint nor its `isCopy` and
+  `isDeepCopy` flags. Which document its path should name is _unverified_.
+- What either does with a reference to another tab in the source document,
+  such as a Feature Studio's feature or a derived Part Studio, is
+  _unverified_.
+
 ## Elements
 
 - The types the app handles are `PARTSTUDIO`, `ASSEMBLY`, `DRAWING`,

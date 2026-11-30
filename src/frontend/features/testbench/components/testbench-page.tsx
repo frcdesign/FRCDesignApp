@@ -11,7 +11,8 @@ import {
 } from "../../../components/app-navbar";
 import { m } from "../../../paraglide/messages";
 import { useAccessData } from "../../auth/access-level";
-import { DEFAULT_DRAFT } from "../call-draft";
+import { DEFAULT_DRAFT, toDraft } from "../call-draft";
+import { CopyTabPanel } from "./copy-tab-panel";
 import { OnshapeCallForm } from "./onshape-call-form";
 import { RateLimitPanel } from "./rate-limit-panel";
 import { ToolbarPanel } from "./toolbar-panel";
@@ -21,6 +22,7 @@ enum TestbenchTab {
     RATE_LIMITS = "rate-limits",
     TOOLBAR = "toolbar",
     WEBHOOKS = "webhooks",
+    COPY_TAB = "copy-tab",
     RAW = "raw"
 }
 
@@ -73,6 +75,9 @@ function TestbenchTabs(): ReactNode {
                 <Tabs.Tab value={TestbenchTab.WEBHOOKS}>
                     {m.testbenchTabWebhooks()}
                 </Tabs.Tab>
+                <Tabs.Tab value={TestbenchTab.COPY_TAB}>
+                    {m.testbenchTabCopy()}
+                </Tabs.Tab>
                 <Tabs.Tab value={TestbenchTab.RAW}>
                     {m.testbenchTabRaw()}
                 </Tabs.Tab>
@@ -85,6 +90,14 @@ function TestbenchTabs(): ReactNode {
             </Tabs.Panel>
             <Tabs.Panel value={TestbenchTab.WEBHOOKS}>
                 <WebhooksPanel />
+            </Tabs.Panel>
+            <Tabs.Panel value={TestbenchTab.COPY_TAB}>
+                <CopyTabPanel
+                    onEditInRaw={(call) => {
+                        setRawDraft(toDraft(call));
+                        setTab(TestbenchTab.RAW);
+                    }}
+                />
             </Tabs.Panel>
             <Tabs.Panel value={TestbenchTab.RAW}>
                 <OnshapeCallForm draft={rawDraft} onChange={setRawDraft} />

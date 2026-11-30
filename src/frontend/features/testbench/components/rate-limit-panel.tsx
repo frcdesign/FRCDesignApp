@@ -13,9 +13,8 @@ import type {
     OnshapeCallBody,
     OnshapeCallResult
 } from "@backend/features/testbench/contract";
-import type { ElementPath } from "@backend/lib/onshape/path";
 import { m } from "../../../paraglide/messages";
-import { parseOnshapeUrl } from "../../../lib/onshape-url";
+import { parseOnshapeElement } from "../../../lib/onshape-url";
 import { toCallBody, type CallDraft } from "../call-draft";
 import { DEFAULT_SCRIPT, PRESET_IDS, PresetId, presetCall } from "../presets";
 import { callOnshape } from "../queries";
@@ -48,19 +47,6 @@ function targetLabel(target: Target): string {
     }
 }
 
-function toElementPath(url: string): ElementPath | undefined {
-    const path = parseOnshapeUrl(url);
-    if (!path?.instanceType || !path.instanceId || !path.elementId) {
-        return undefined;
-    }
-    return {
-        documentId: path.documentId,
-        instanceType: path.instanceType,
-        instanceId: path.instanceId,
-        elementId: path.elementId
-    };
-}
-
 /** What one target's check came to; absent until it has run. */
 interface Check {
     call: OnshapeCallBody;
@@ -82,8 +68,8 @@ export function RateLimitPanel(props: RateLimitPanelProps): ReactNode {
     const [checking, setChecking] = useState<Target>();
 
     const elements = {
-        partStudio: toElementPath(partStudioUrl),
-        assembly: toElementPath(assemblyUrl)
+        partStudio: parseOnshapeElement(partStudioUrl),
+        assembly: parseOnshapeElement(assemblyUrl)
     };
     const callFor = (target: Target): OnshapeCallBody | undefined => {
         if (target !== RAW_TARGET) {
@@ -229,7 +215,7 @@ interface UrlInputProps {
     valid: boolean;
 }
 
-function UrlInput(props: UrlInputProps): ReactNode {
+export function UrlInput(props: UrlInputProps): ReactNode {
     const { label, value, onChange, valid } = props;
     return (
         <TextInput

@@ -4,8 +4,8 @@
 
 The owner's page for finding out how Onshape behaves before building on it:
 which webhook events fire, whether the custom toolbar can be changed through
-its internal endpoints, and what rate limits Onshape reports for the calls the
-app makes most. It is at `/testbench`, beside `/dashboard` outside the panel's
+its internal endpoints, what rate limits Onshape reports for the calls the
+app makes most, and how a tab copies into another document. It is at `/testbench`, beside `/dashboard` outside the panel's
 shell, opened from **Admin settings → Testbench**. It's a tool, not a feature
 anyone uses, so it records no analytics.
 
@@ -86,6 +86,36 @@ interface PresetElements {
 }
 ```
 
+`src/frontend/features/testbench/copy-tab.ts`
+
+```ts
+// Undefined for a microversion source.
+function moveElementCall(
+    source: ElementPath,
+    target: CopyTarget,
+    flags: MoveElementFlags
+): OnshapeCallBody | undefined;
+// Undefined unless the source is in a workspace.
+function copyElementCall(
+    source: ElementPath,
+    target: CopyTarget
+): OnshapeCallBody | undefined;
+
+/** Where the copy goes: a workspace, after `anchorElementId` when given. */
+interface CopyTarget {
+    workspace: WorkspacePath;
+    anchorElementId?: string;
+}
+
+interface MoveElementFlags {
+    isCopy: boolean;
+    isDeepCopy: boolean;
+}
+```
+
+`toDraft` in `src/frontend/features/testbench/call-draft.ts` turns a built
+call into the Raw request tab's form.
+
 `src/frontend/features/testbench/toolbar.ts` holds the toolbar endpoints'
 calls and the shapes observed of them; the tabs are in
 `src/frontend/features/testbench/components/`, under
@@ -131,6 +161,21 @@ calls and the shapes observed of them; the tabs are in
 3. Each answer is shown whole, so a refusal says what Onshape wanted. Onshape
    refuses all of them from the app's token (see
    [ONSHAPE.md](../ONSHAPE.md#custom-toolbar)).
+
+### Copying a tab
+
+1. The owner pastes the tab to copy, from a workspace or a version, and a
+   workspace to copy into. A target url with a tab open puts the copy after
+   that tab (`anchorElementId`).
+2. **Move element** posts `moveelement` on the target workspace, naming the
+   source's version or workspace, with `isCopy` and `isDeepCopy` as checked.
+   `isCopy` starts checked. Unchecked, the call may move the tab out of its
+   document, and the tab says so.
+3. **Copy element** posts `copyelement` into the target workspace. It needs a
+   source in a workspace, since its body names no version.
+4. Each is one call, shown whole when it answers. **Edit in Raw request**
+   opens the call in that tab to change before sending, such as calling
+   `moveelement` on the source document instead.
 
 ### The webhooks tab
 
