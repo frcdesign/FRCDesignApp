@@ -7,6 +7,7 @@ import * as path from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Role, loadConfig } from "../src/cli/config.ts";
+import { guardVersions } from "../src/cli/pr-workspace.ts";
 import { FrcDesign, find } from "../src/cli/cots.ts";
 import { main, onshapeRemote, terminal } from "../src/cli/main.ts";
 import { OnshapeRemote, RemoteImage, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
@@ -2021,13 +2022,91 @@ function commitAll(message: string): void {
 }
 
 describe("branches", () => {
-    it("every branch pushes to the main workspace", async () => {
+    it("the main branch pushes to the main workspace", async () => {
         onshape.add("frame.fs", "1");
-        branched();
+        branched("main");
         expect(await run(onshape, "pull")).toBe(0);
         writeText(local("frame.fs"), "2");
         expect(await run(onshape, "push")).toBe(0);
         expect(onshape.code("frame.fs")).toBe("2");
+    });
+
+    it("a branch with no pull request workspace has nowhere to push", async () => {
+        onshape.add("frame.fs", "1");
+        branched();
+        expect(await run(onshape, "pull")).toBe(0);
+        writeText(local("frame.fs"), "2");
+        expect(await run(onshape, "push")).toBe(2);
+        expect(capsys.readouterr().err).toContain("feature has no workspace in the backend document");
+        expect(onshape.code("frame.fs")).toBe("1");
+    });
+
+    /** main pulled and pushed to origin, then `feature` with pull request 12's workspace. */
+    async function prBranch(): Promise<string> {
+        branched("main");
+        expect(await run(onshape, "pull")).toBe(0);
+        commitAll("Pull");
+        withOrigin();
+        git(repo, "checkout", "-qb", "feature");
+        capsys.readouterr();
+        expect(await run(onshape, "workspace", "create", "12")).toBe(0);
+        const workspace = onshape.workspaces().find((each) => each.name === "pr-12 feature")!;
+        expect(capsys.readouterr().out.trim()).toBe(`https://cad.onshape.com/documents/back/w/${workspace.id}`);
+        return workspace.id;
+    }
+
+    it("a pull request's branch pushes what it changed to its own workspace, by name, committing nothing", async () => {
+        const utils = onshape.add("utils.fs", "u");
+        onshape.add("frame.fs", `import(path : "${utils}", version : "${"a".repeat(24)}");\nframe\n`);
+        onshape.add("other.fs", "o");
+        const workspace = await prBranch();
+        writeText(local("frame.fs"), read(local("frame.fs")).replace("frame", "frame 2"));
+        write("core/fresh.fs", "fresh");
+        const main = structuredClone(onshape.studios());
+        const head = gitOutput(repo, "rev-parse", "HEAD");
+
+        expect(await run(onshape, "push")).toBe(0);
+
+        expect(onshape.code("frame.fs", "back", workspace)).toContain("frame 2");
+        expect(onshape.code("fresh.fs", "back", workspace)).toBe("fresh");
+        expect(onshape.code("other.fs", "back", workspace)).toBe("o");
+        // What it imports went with it, at the version just pushed
+        expect(onshape.names("back", workspace)).toEqual(["frame.fs", "fresh.fs", "other.fs", "utils.fs"]);
+        expect(onshape.studios()).toEqual(main);
+        expect(gitOutput(repo, "rev-parse", "HEAD")).toBe(head);
+        expect(read(local("core/fresh.fs"))).toBe("fresh");
+    });
+
+    it("FS_BRANCH names the branch on a CI checkout", async () => {
+        onshape.add("frame.fs", "1");
+        const workspace = await prBranch();
+        git(repo, "checkout", "-q", "--detach");
+        vi.stubEnv("FS_BRANCH", "feature");
+        writeText(local("frame.fs"), "2");
+        expect(await run(onshape, "push")).toBe(0);
+        expect(onshape.code("frame.fs", "back", workspace)).toBe("2");
+    });
+
+    it("a pull request has one workspace, which delete removes", async () => {
+        onshape.add("frame.fs", "1");
+        await prBranch();
+        expect(await run(onshape, "workspace", "create", "12", "--branch", "feature")).toBe(0);
+        expect(onshape.calls.get("branch_workspace")).toBe(1);
+        expect(await run(onshape, "workspace", "delete", "12")).toBe(0);
+        expect(onshape.workspaces().map((each) => each.name)).toEqual(["Main"]);
+        expect(await run(onshape, "workspace", "url", "12")).toBe(1);
+    });
+
+    it("nothing versions a pull request's workspace", async () => {
+        onshape.add("frame.fs", "1");
+        const workspace = await prBranch();
+        const config = loadConfig(nodeFiles, repo);
+        const guarded = guardVersions(onshape, config);
+        await expect(guarded.createVersion(new InstancePath("back", workspace), "v", "")).rejects.toThrow(
+            /Nothing versions a workspace of the backend but its main one/
+        );
+        await guarded.createVersion(new InstancePath("back", "bw"), "v", "");
+        expect(versionNames("back")).toEqual(["v"]);
     });
 
     it("releasing to a frontend runs only on main", async () => {
@@ -2322,5 +2401,18 @@ describe("frcdesignapp's side of a release", () => {
         capsys.readouterr();
         expect(await run(onshape, "releases")).toBe(2);
         expect(capsys.readouterr().err).toContain("[held] maps each name held back from release to why");
+    });
+});
+
+describe("the sync state", () => {
+    it("is dropped when it was recorded against another backend workspace", async () => {
+        const frame = onshape.add("frame.fs", "1");
+        expect(await run(onshape, "pull")).toBe(0);
+        const recorded = JSON.parse(read(`${repo}/.fs-state.json`)) as { workspace: string; studios: Record<string, unknown> };
+        expect(recorded.workspace).toBe("bw");
+        expect(recorded.studios[frame]).toBeDefined();
+        fs.writeFileSync(`${repo}/.fs-state.json`, JSON.stringify({ ...recorded, workspace: "other" }));
+        const state = State.load(`${repo}/.fs-state.json`, `${repo}/fs-studios.json`, "bw");
+        expect(state.studios.get(frame)!.hash).toBe("");
     });
 });

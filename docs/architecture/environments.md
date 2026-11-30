@@ -208,6 +208,29 @@ function teardown(
 function prsWithWorkers(cloudflare: Cloudflare): Promise<number[]>;
 ```
 
+`fs/src/cli/pr-workspace.ts`, a pull request's backend workspace
+([fs-cli.md](../featurescripts/fs-cli.md#branches)):
+
+```ts
+function prWorkspaceName(prNumber: number, branch: string): string;
+function ensurePrWorkspace(
+    remote: Remote,
+    config: Config,
+    prNumber: number,
+    branch: string
+): Promise<{ workspace: RemoteWorkspace; created: boolean }>;
+function deletePrWorkspaces(
+    remote: Remote,
+    config: Config,
+    prNumber: number
+): Promise<string[]>;
+function checkVersionable(config: Config, instance: InstancePath): void;
+function guardVersions(remote: Remote, config: Config): Remote;
+```
+
+`scripts/environments/onshape-token.sh` writes the owner's token from staging
+as `ONSHAPE_ACCESS_TOKEN`, for `fs`.
+
 The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
 `pr-closed.yml` and `pr-sweep.yml` call `pr-teardown.yml`.
 
@@ -275,8 +298,21 @@ Environment:
 6. Registers the environment on staging (`PUT /api/ci/environments/:n`):
    its pull request's title, branch and commit, and its url.
 
+Before the `app` job, the `backend` job, in the same environment:
+
+1. Gets the owner's Onshape token from staging (`onshape-token.sh`).
+2. Makes the pull request's workspace in the backend document, if it has
+   none (`fs workspace create`), branched from the main workspace's current
+   microversion. Its url is the job's output.
+3. When the pull request changes FeatureScripts, pushes them there
+   (`fs push`, with `FS_BRANCH` naming the branch).
+
+The `app` job runs whether or not the backend job succeeded, and passes the
+workspace's url to the environment as `BACKEND_WORKSPACE_URL`, for its banner.
+
 Then the `comment` job posts or updates one comment on the pull request,
-found by its `<!-- pr-environment -->` marker, linking the environment.
+found by its `<!-- pr-environment -->` marker, linking the environment and
+the backend workspace.
 
 ### Closing a pull request
 
@@ -285,12 +321,32 @@ found by its `<!-- pr-environment -->` marker, linking the environment.
 1. Calls the Worker's `POST /api/ci/teardown` until it answers `emptied`.
    `tearDown` unregisters the environment's webhooks under a background
    session, if one works, and deletes a page of its bucket's objects.
-2. Deletes the Worker first, then its Workflows, D1, KV and bucket
+2. Takes the environment off staging's selector.
+3. Deletes the Worker first, then its Workflows, D1, KV and bucket
    (`teardown`). Each is skipped once gone.
-3. Updates the comment to say the environment is gone.
+
+Beside it, the `backend` job deletes the pull request's backend workspace
+(`fs workspace delete`), with the owner's token. Then the comment says the
+environment is gone.
 
 `pr-sweep.yml` runs daily, lists the PR Workers (`prsWithWorkers`), and tears
 down each whose pull request isn't open.
+
+### Backend branches
+
+[fs-cli.md](../featurescripts/fs-cli.md#branches) has the detail:
+
+- A pull request's workspace, `pr-<n> <branch>`, is made when its workflow
+  first runs and deleted at teardown.
+- CI pushes what the pull request changed there, matched by name.
+- On merge, the Onshape workflow pushes `staging` to the main workspace
+  before any release, so it holds what `staging` holds.
+- Nothing versions a pull request's workspace: `fs` refuses a version of any
+  backend workspace but the main one (`guardVersions`).
+
+A PR environment's app doesn't read FeatureScripts from its workspace. Its
+FeatureScripts tab loads the frontend document (`FEATURESCRIPTS_DOCUMENT_ID`),
+as everywhere; the banner and the comment link the workspace.
 
 ### Signing in outside production
 
@@ -329,7 +385,9 @@ CI acts on Onshape as the owner, through prod's OAuth app, with no user there:
    can't refresh, it answers 409, which fails the workflow saying to sign in
    on staging again, as the owner.
 
-The refresh token never leaves staging.
+`fs` sends it as a bearer token, read from `ONSHAPE_ACCESS_TOKEN`, in place
+of API keys ([fs-cli.md](../featurescripts/fs-cli.md#api-usage)). The
+refresh token never leaves staging.
 
 ### The selector
 
@@ -364,6 +422,9 @@ backend workspace.
   and dev never broker.
 - A brokered sign-in is finished only by the origin that started it: its login
   cookie holds the state, origin included.
+- Nothing versions a pull request's backend workspace.
+- A pull request's FeatureScripts reach only its own workspace; only the
+  Onshape workflow on `staging` and releases write the main one.
 - The owner's refresh token never leaves staging; CI gets only an access
   token.
 - Staging's `/init` sends the panel only to a registered environment's url,
@@ -377,6 +438,7 @@ backend workspace.
 | `MAX_ENVIRONMENTS` reached                   | The check runs; no environment                                                        | Push again once another pull request closes   |
 | Teardown fails, or a closed event was missed | The Worker and its resources stay                                                     | `pr-sweep.yml` deletes them, daily or by hand |
 | The owner's staging session can't refresh    | CI's token request answers 409; the workflow fails saying to sign in on staging again | The owner signs in on staging                 |
+| The backend job fails                        | The comment says the workspace couldn't be made; the app still deploys                | Push again, or rerun the job                  |
 | Staging is down                              | PR environments can't sign in; CI can't get a token or register                       | Wait for staging; push again                  |
 | The chosen environment was torn down         | Staging's `/init` clears the choice and opens staging                                 | Automatic                                     |
 | No session works at teardown                 | Webhooks stay registered at the deleted Worker's url                                  | Onshape drops them once deliveries fail       |
@@ -416,5 +478,25 @@ backend workspace.
   calls, a few times a month, well inside the allocation. On the token, every
   release would wait on staging being up and the owner's session refreshing,
   and a release half made is costly to finish by hand.
+
+- **A workspace for every pull request.** It costs one call, made once, and
+  gives a pull request somewhere to push the moment it touches a
+  FeatureScript.
+- **Push what changed since the branch left `staging`.** Every studio would be
+  91 calls a push, as the owner, against per-endpoint limits that lock a user
+  out for a day. What changed, with what it imports, is what differs from the
+  main workspace the pull request's was branched from.
+- **A branch with no workspace can't push.** The main workspace mirrors
+  `staging`; a push from any branch would leave it holding unmerged work that
+  the next merge overwrites. Opening a draft pull request gets a workspace.
+- **CI pushes the main workspace on merge.** Releases only push what they
+  release, so without it a merged change that no release imports never
+  reaches Onshape, and new files never get their tabs.
+- **A test release from a pull request's branch versions the main workspace.**
+  Nothing versions a pull request's workspace, and a release pushes what it
+  releases first, so the version holds the branch's code either way.
+- **The PR environment only links its backend workspace.** Its FeatureScripts
+  tab reads the frontend document's released FeatureScripts; reading a
+  workspace that's never versioned would show code nobody can insert.
 
 _Last reviewed: 2026-11-30_

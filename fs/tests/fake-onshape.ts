@@ -2,7 +2,7 @@
 
 import type { Built, ConfiguredStudio, Diagnosis } from "../src/cli/configured-studios.ts";
 import { FrontendTab } from "../src/cli/frontend.ts";
-import { type Remote, RemoteDocument, RemoteImage, RemoteStudio, Version } from "../src/cli/remote.ts";
+import { type Remote, RemoteDocument, RemoteImage, RemoteStudio, RemoteWorkspace, Version } from "../src/cli/remote.ts";
 import { ApiError } from "../src/onshape-api/api.ts";
 import { InstancePath } from "../src/onshape-api/paths.ts";
 
@@ -84,6 +84,8 @@ export class FakeOnshape implements Remote {
     privateDocuments = new Set<string>();
     /** Part Studios with features in them, like a modeled example */
     modeled = new Set<string>();
+    /** document id -> its workspaces; each starts with only its main one (`bw` for the backend) */
+    workspaceLists = new Map<string, RemoteWorkspace[]>();
 
     id(prefix: string): string {
         // Like Onshape's: 24 hex digits
@@ -228,6 +230,37 @@ export class FakeOnshape implements Remote {
     async latestStdVersion(): Promise<string> {
         this.calls.add("latest_std_version");
         return "2909";
+    }
+
+    workspaces(document = "back"): RemoteWorkspace[] {
+        if (!this.workspaceLists.has(document)) {
+            this.workspaceLists.set(document, [new RemoteWorkspace(document === "back" ? "bw" : "w", "Main", this.id("m"))]);
+        }
+        return this.workspaceLists.get(document)!;
+    }
+
+    async listWorkspaces(documentId: string): Promise<RemoteWorkspace[]> {
+        this.calls.add("list_workspaces");
+        return clone(this.workspaces(documentId));
+    }
+
+    /** As Onshape branches: the new workspace's tabs keep their element ids. */
+    async branchWorkspace(documentId: string, from: RemoteWorkspace, name: string): Promise<RemoteWorkspace> {
+        this.calls.add("branch_workspace");
+        const made = new RemoteWorkspace(this.id("w"), name, this.id("m"));
+        this.workspaces(documentId).push(made);
+        this.instances.set(key(documentId, made.id), clone(this.studios(documentId, from.id)));
+        this.imageTabs.set(key(documentId, made.id), clone(this.images(documentId, from.id)));
+        return made;
+    }
+
+    async deleteWorkspace(workspace: InstancePath): Promise<void> {
+        this.calls.add("delete_workspace");
+        const list = this.workspaces(workspace.documentId);
+        const at = list.findIndex((each) => each.id === workspace.instanceId);
+        if (at < 0) throw new ApiError("no such workspace", 404);
+        list.splice(at, 1);
+        this.instances.delete(key(workspace.documentId, workspace.instanceId));
     }
 
     async defaultWorkspace(documentId: string): Promise<InstancePath> {

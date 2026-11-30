@@ -146,3 +146,17 @@ export function hasRef(root: string, ref: string): boolean {
 export function fileAt(root: string, revision: string, path: string): string | null {
     return git(root, "show", `${revision}:${path}`);
 }
+
+/**
+ * Paths (relative to root) that differ from where HEAD branched off `ref`: committed since, uncommitted, or untracked.
+ * Null when there's no common commit.
+ */
+export function changedSince(root: string, ref: string): string[] | null {
+    const base = git(root, "merge-base", ref, "HEAD");
+    if (base === null) return null;
+    const changed = git(root, "diff", "--name-only", "--no-renames", base.trim());
+    const untracked = git(root, "ls-files", "--others", "--exclude-standard");
+    if (changed === null || untracked === null) return null;
+    const lines = (text: string) => text.split("\n").filter((line) => line.trim());
+    return [...new Set([...lines(changed), ...lines(untracked)])].sort();
+}

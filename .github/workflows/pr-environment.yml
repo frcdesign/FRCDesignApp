@@ -15,7 +15,51 @@ env:
     STAGING_URL: https://staging.frcdesign.org
 
 jobs:
+    # The pull request's workspace in the backend document, which its FeatureScripts are pushed to. Its Onshape calls
+    # are the owner's, through prod's OAuth app, with a token from staging.
+    backend:
+        runs-on: ubuntu-latest
+        environment: pr
+        outputs:
+            url: ${{ steps.workspace.outputs.url }}
+        env:
+            CI_SECRET: ${{ secrets.CI_SECRET }}
+            # A CI checkout is detached; fs finds the branch's workspace by this name.
+            FS_BRANCH: ${{ github.event.pull_request.head.ref }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Get the owner's Onshape token from staging
+              run: scripts/environments/onshape-token.sh
+
+            - name: Make the pull request's backend workspace
+              id: workspace
+              run: echo "url=$(npm run -s fs -- workspace create "$PR" --branch "$FS_BRANCH")" >> "$GITHUB_OUTPUT"
+
+            - name: Push the pull request's changed FeatureScripts to it
+              env:
+                  BASE: ${{ github.event.pull_request.base.sha }}
+              run: |
+                  if [ -z "$(git diff --name-only "$BASE" HEAD -- featurescripts fs-studios.json | head -1)" ]; then
+                      echo "No FeatureScript changes in this pull request."
+                      exit 0
+                  fi
+                  npm run fs -- push
+
     app:
+        needs: [backend]
+        # The app deploys whether or not its backend workspace could be made.
+        if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
         environment: pr
         outputs:
@@ -74,11 +118,13 @@ jobs:
               if: steps.plan.outputs.skipped == ''
               env:
                   PR_URL: ${{ github.event.pull_request.html_url }}
+                  BACKEND_WORKSPACE_URL: ${{ needs.backend.outputs.url }}
               run: |
                   npx tsx scripts/environments/wrangler-env.ts --name "$NAME" \
                       --d1-id "${{ steps.provision.outputs.d1_id }}" \
                       --kv-id "${{ steps.provision.outputs.kv_id }}" \
-                      --var "PR_NUMBER=$PR" --var "PR_URL=$PR_URL"
+                      --var "PR_NUMBER=$PR" --var "PR_URL=$PR_URL" \
+                      ${BACKEND_WORKSPACE_URL:+--var "BACKEND_WORKSPACE_URL=$BACKEND_WORKSPACE_URL"}
 
             - name: Apply migrations
               if: steps.plan.outputs.skipped == ''
@@ -122,18 +168,20 @@ jobs:
                   BRANCH: ${{ github.event.pull_request.head.ref }}
                   COMMIT: ${{ github.event.pull_request.head.sha }}
                   URL: ${{ steps.deploy.outputs.url }}
+                  BACKEND_WORKSPACE_URL: ${{ needs.backend.outputs.url }}
               run: |
                   node -e 'process.stdout.write(JSON.stringify({
                       title: process.env.TITLE,
                       branch: process.env.BRANCH,
                       commit: process.env.COMMIT,
-                      url: process.env.URL
+                      url: process.env.URL,
+                      backendWorkspaceUrl: process.env.BACKEND_WORKSPACE_URL || undefined
                   }))' | curl -fsS -X PUT --data @- \
                       -H "Authorization: Bearer $CI_SECRET" -H "Content-Type: application/json" \
                       "$STAGING_URL/api/ci/environments/$PR"
 
     comment:
-        needs: [app]
+        needs: [backend, app]
         if: always()
         runs-on: ubuntu-latest
         permissions:
@@ -145,21 +193,26 @@ jobs:
                   APP_URL: ${{ needs.app.outputs.url }}
                   SKIPPED: ${{ needs.app.outputs.skipped }}
                   APP_RESULT: ${{ needs.app.result }}
+                  BACKEND_URL: ${{ needs.backend.outputs.url }}
+                  BACKEND_RESULT: ${{ needs.backend.result }}
               with:
                   script: |
                       const marker = "<!-- pr-environment -->";
-                      const { APP_URL, SKIPPED, APP_RESULT } = process.env;
+                      const { APP_URL, SKIPPED, APP_RESULT, BACKEND_URL, BACKEND_RESULT } = process.env;
                       const app =
                           APP_RESULT !== "success" ? "**App**: the deploy failed; see the run." :
                           SKIPPED === "no-app" ? "**App**: no app changes, so no environment." :
                           SKIPPED === "full" ? "**App**: waiting, as the most PR environments exist; push again once one closes." :
-                          `**App**: ${APP_URL}`;
-                      const body = [marker, "### PR environment", "", `- ${app}`].join("\n");
+                          `**App**: ${APP_URL || `https://frc-design-app-pr-${context.payload.pull_request.number}.frcdesign-org.workers.dev`}`;
+                      const backend =
+                          BACKEND_URL ? `**Backend workspace**: ${BACKEND_URL}` :
+                          "**Backend workspace**: couldn't be made; see the run.";
+                      const body = [marker, "### PR environment", "", `- ${app}`, `- ${backend}`].join("\n");
                       const { owner, repo } = context.repo;
                       const issue_number = context.payload.pull_request.number;
                       const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
                       const mine = comments.find((comment) => comment.body?.startsWith(marker));
-                      // An unchanged environment keeps the comment it has.
-                      if (mine && SKIPPED === "unchanged") return;
+                      // An unchanged environment keeps the comment it has, while its backend is as it was.
+                      if (mine && SKIPPED === "unchanged" && BACKEND_RESULT === "success") return;
                       if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
                       else await github.rest.issues.createComment({ owner, repo, issue_number, body });

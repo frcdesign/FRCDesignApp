@@ -6,8 +6,10 @@ import { ANONYMOUS_REFUSALS, Api, ApiError } from "../onshape-api/api.ts";
 import {
     createFeatureStudio,
     createPartStudio,
+    branchWorkspace,
     createVersion,
     deleteElement,
+    deleteWorkspace,
     downloadFile,
     getContents,
     getDefaultWorkspace,
@@ -18,6 +20,7 @@ import {
     getFeatures,
     getLatestStdVersion,
     getVersions,
+    getWorkspaces,
     renameElement,
     updateContents,
     uploadFileCreateElement,
@@ -105,6 +108,16 @@ export class RemoteDocument {
     ) {}
 }
 
+/** A workspace (a branch) of a document. */
+export class RemoteWorkspace {
+    constructor(
+        public id: string,
+        public name: string,
+        /** The document's microversion it is at */
+        public microversionId: string
+    ) {}
+}
+
 export interface Remote {
     /** Lists the Feature Studios in a document, with their microversions (but not folders). */
     listStudios(instance: InstancePath): Promise<RemoteStudio[]>;
@@ -125,6 +138,12 @@ export interface Remote {
     createVersion(instance: InstancePath, name: string, description: string): Promise<Version>;
     latestStdVersion(): Promise<string>;
     defaultWorkspace(documentId: string): Promise<InstancePath>;
+    /** A document's workspaces, main included: anonymous first, so free for one anyone with the link can open. */
+    listWorkspaces(documentId: string): Promise<RemoteWorkspace[]>;
+    /** Branches a workspace from another's current microversion, making no version. */
+    branchWorkspace(documentId: string, from: RemoteWorkspace, name: string): Promise<RemoteWorkspace>;
+    /** Deletes a workspace and its history. */
+    deleteWorkspace(workspace: InstancePath): Promise<void>;
     /** The document, if anyone with its link can open it; null if not (anonymous, so free). */
     sharedDocument(documentId: string): Promise<RemoteDocument | null>;
     /** Lists the images (blob elements holding SVGs or PNGs) in a document, with their microversions. */
@@ -215,6 +234,20 @@ export class OnshapeRemote implements Remote {
 
     defaultWorkspace(documentId: string): Promise<InstancePath> {
         return getDefaultWorkspace(this.api, new DocumentPath(documentId));
+    }
+
+    async listWorkspaces(documentId: string): Promise<RemoteWorkspace[]> {
+        const workspaces = await getWorkspaces(this.api, new DocumentPath(documentId), { anonymous: true });
+        return workspaces.map((workspace) => new RemoteWorkspace(workspace.id, workspace.name, workspace.microversion));
+    }
+
+    async branchWorkspace(documentId: string, from: RemoteWorkspace, name: string): Promise<RemoteWorkspace> {
+        const made = await branchWorkspace(this.api, new DocumentPath(documentId), from.id, from.microversionId, name);
+        return new RemoteWorkspace(made.id, made.name, made.microversion);
+    }
+
+    deleteWorkspace(workspace: InstancePath): Promise<void> {
+        return deleteWorkspace(this.api, workspace);
     }
 
     async sharedDocument(documentId: string): Promise<RemoteDocument | null> {

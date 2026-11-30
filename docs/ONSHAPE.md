@@ -63,6 +63,18 @@ them and the urls they become.
   `GET /documents/{did}` and `GET /documents/{did}/permissionset` —
   _documented_.
 
+### Workspaces
+
+- **Branching a workspace needs no version** — the owner. `POST
+/documents/d/{did}/workspaces` takes `workspaceId` and `microversionId`
+  among its fields (`BTVersionOrWorkspaceParams`) — _documented_. That naming
+  a workspace and its current microversion branches from there is
+  _unverified_; `docs/staging-runbook.md` checks it.
+- **Listing a public document's workspaces answers without credentials** —
+  _unverified_. `fs` tries it anonymously and falls back to signing.
+- **Deleting a workspace** (`DELETE /documents/d/{did}/workspaces/{wid}`)
+  takes the OAuth app's delete scope, which prod's app has — the owner.
+
 ### References between documents
 
 - `GET /documents/d/{did}/w/{wid}/externalreferences` lists every version of

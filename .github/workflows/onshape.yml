@@ -1,5 +1,6 @@
-# Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On staging, makes the soft releases
-# releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
+# Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On staging, pushes what was merged to
+# the backend's main workspace, makes the soft releases releases/ asks for, and pushes what they commit with the deploy
+# key in DEPLOY_KEY. On main, publishes them, making
 # them hard. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
 # ONSHAPE_SECRET_KEY secrets.
 name: Onshape
@@ -58,6 +59,36 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # The main workspace mirrors staging: what a merge brought is pushed over Onshape's, before any release. As the
+      # owner, through prod's OAuth app (see docs/featurescripts/fs-cli.md#branches); the releases keep the keys.
+      - name: Restore the last run's sync state
+        uses: actions/cache/restore@v4
+        with:
+          path: .fs-state.json
+          key: fs-state-${{ github.run_id }}
+          restore-keys: fs-state-
+      # Neither holds up a release, which pushes what it releases itself
+      - name: Get the owner's Onshape token from staging
+        id: token
+        continue-on-error: true
+        env:
+          CI_SECRET: ${{ secrets.CI_SECRET }}
+        run: scripts/environments/onshape-token.sh "$RUNNER_TEMP/onshape-token.env"
+      - name: Push staging's FeatureScripts to the main workspace
+        if: steps.token.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -a; . "$RUNNER_TEMP/onshape-token.env"; set +a
+          npm run fs -- push --force --yes
+      # Releases run only on what origin has, so this goes first
+      - name: Push what pushing committed
+        run: git push origin HEAD:staging
+      - name: Keep the sync state for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .fs-state.json
+          key: fs-state-${{ github.run_id }}
       - name: Make the releases asked for
         run: npm run fs -- releases --run
       - name: Push what releasing committed

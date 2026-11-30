@@ -11,8 +11,9 @@ FeatureScript here (including selections, editing logic, and manipulator change 
 
 Ask before anything that calls Onshape, and run it only once the user says yes, every time: the Onshape FeatureScript
 MCP's tools, and every `fs` command that talks to Onshape (`push`, `pull`, `sync`, `status`, `release`, `build`,
-`publish`, `deprecate`, `releases --run`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
-spends the user's Onshape API allocation, and a write to a released or library document can't be undone. Offline work needs no
+`publish`, `deprecate`, `releases --run`, `workspace`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
+spends the user's Onshape API allocation (or, with `ONSHAPE_ACCESS_TOKEN`, the owner's per-endpoint limits: CI's pull
+request workflows use the owner's token from staging, not keys), and a write to a released or library document can't be undone. Offline work needs no
 asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and the tests, which run against fakes. Nor does regenerating the API reference (`npx tsx fs/src/onshape-api/reference/generate.ts`): it downloads Onshape's
 OpenAPI definition unsigned, which spends no allocation. When the
 user runs a command themselves, say exactly what to run.
@@ -70,7 +71,11 @@ Releases to a frontend are soft or hard (see `docs/featurescripts/fs-cli.md#soft
 updates the frontend's workspace but doesn't version it; a hard release versions it too, which is what people's
 documents update to. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
 
-Every git branch pushes to the backend's main workspace. Releases are asked for in `releases/` files, which the Onshape
+Each pull request has its own workspace in the backend document (`pr-<number> <branch>`), which its workflow makes and
+deletes, and `fs push` on its branch pushes there, matching tabs by name and committing nothing; a branch with none is
+refused, and only `staging` pushes the main workspace, which CI keeps in step with it on merge (see
+`docs/featurescripts/fs-cli.md#branches`). Nothing ever versions a pull request's workspace. Releases are asked for in
+`releases/` files, which the Onshape
 workflow runs on staging once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
 GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
 feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes

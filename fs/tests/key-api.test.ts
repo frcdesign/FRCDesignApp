@@ -1,7 +1,7 @@
 /** Tests for KeyApi's anonymous requests, without calling Onshape. */
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ApiError, KeyApi } from "../src/onshape-api/api.ts";
+import { ApiError, KeyApi, TokenApi, makeKeyApi } from "../src/onshape-api/api.ts";
 import { downloadFile } from "../src/onshape-api/endpoints.ts";
 import { ElementPath } from "../src/onshape-api/paths.ts";
 
@@ -97,4 +97,26 @@ it("anonymous-only requests raise refusals without credentials", async () => {
         [DOCUMENT, false],
         [DOCUMENT, true]
     ]);
+});
+
+it("an access token goes before the usual keys, as a bearer token, and anonymous requests carry none", async () => {
+    const headersSent: Record<string, string>[] = [];
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+        headersSent.push(init.headers as Record<string, string>);
+        return respond(200);
+    });
+    const api = makeKeyApi({ ONSHAPE_ACCESS_TOKEN: "token", API_ACCESS_KEY: "access", API_SECRET_KEY: "secret" });
+    expect(api).toBeInstanceOf(TokenApi);
+    await api.get(DOCUMENT, { anonymous: true });
+    await api.get(DOCUMENT);
+    expect(headersSent[0]!.Authorization).toBeUndefined();
+    expect(headersSent[1]!.Authorization).toBe("Bearer token");
+});
+
+it("a document's own keys go before the access token", () => {
+    const api = makeKeyApi(
+        { ONSHAPE_ACCESS_TOKEN: "token", FRCDESIGN_API_ACCESS_KEY: "access", FRCDESIGN_API_SECRET_KEY: "secret" },
+        { prefix: "FRCDESIGN" }
+    );
+    expect(api).not.toBeInstanceOf(TokenApi);
 });

@@ -11,13 +11,22 @@ import * as fs from "node:fs";
 import * as readline from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import { config as loadDotenv } from "dotenv";
-import { BranchError, checkHard, checkMainBranch, checkPublishBranch, checkSyncedWithOrigin } from "./branches.ts";
+import {
+    BRANCH_VARIABLE,
+    BranchError,
+    branchName,
+    checkHard,
+    checkMainBranch,
+    checkPublishBranch,
+    checkSyncedWithOrigin
+} from "./branches.ts";
+import { guardVersions } from "./pr-workspace.ts";
 import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
-import { commitAll, commitPaths, fetch, fileAt, hasRef, isClean } from "./git.ts";
+import { changedSince, commitAll, commitPaths, fetch, fileAt, hasRef, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
-import { OnshapeRemote, type Remote, fileNameFor, isLocal } from "./remote.ts";
+import { OnshapeRemote, type Remote, fileNameFor, imageType, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
-import { State, StudioState, loadImageFiles, stateLock } from "./state.ts";
+import { State, StudioState, importVersions, loadImageFiles, pathImports, stateLock } from "./state.ts";
 import { StdMetadata, pullFromMirror, pullFromOnshape } from "./std.ts";
 import { VERSION_TYPES, featureNameFor, latestRelease } from "./versions.ts";
 import {
@@ -133,6 +142,15 @@ export function makeParser(): ArgumentParser {
     });
     dryRun(push);
     yesToDeletes(push);
+
+    const workspace = command(
+        "workspace",
+        "make, find or delete a pull request's workspace in the backend document, which CI pushes its FeatureScripts to",
+        false
+    );
+    workspace.addArgument("action", { choices: ["create", "url", "delete"], help: "create (if missing), url, or delete" });
+    workspace.addArgument("pr", { type: "int", help: "the pull request's number" });
+    workspace.addArgument("--branch", { help: "its git branch (for create; default: the current branch)" });
 
     const pull = command("pull", "pull changes made in Onshape into the repo");
     pull.addArgument("-f", "--force", { action: "store_true", help: "overwrite local changes" });
@@ -582,14 +600,23 @@ export async function main(argv: string[] = process.argv.slice(2), remote: Remot
                 return await pushTo(config, args, remote ?? onshapeRemote(args.log, document), document);
             }
         }
+        if (command === "workspace") {
+            return await workspaceCommand(config, args, guardVersions(remote ?? onshapeRemote(args.log, config.backendDocument), config));
+        }
+        if (command === "push" && (args.to === null || args.to === undefined) && usesPrWorkspace(config)) {
+            // Like `--to`: the pull request's workspace, matched by name, with nothing local changed or committed
+            const reach = guardVersions(remote ?? onshapeRemote(args.log, config.backendDocument), config);
+            return await pushToBranchWorkspace(config, args, reach);
+        }
         // Commands which change the state hold its lock, so two at once don't lose each other's changes
         return await stateLock(config.studiosPath, async () => {
             if (command in OFFLINE_COMMANDS && !online(args)) return await OFFLINE_COMMANDS[command]!(config, args);
             if (MAIN_COMMANDS.has(command)) checkMainBranch(config);
             if (command === "publish") checkPublishBranch(config);
-            const connect = remote !== null ? null : (document: Document) => onshapeRemote(args.log, document);
-            const reach = remote ?? onshapeRemote(args.log, config.backendDocument);
-            const state = State.load(config.statePath, config.studiosPath);
+            const connect =
+                remote !== null ? null : (document: Document) => guardVersions(onshapeRemote(args.log, document), config);
+            const reach = guardVersions(remote ?? onshapeRemote(args.log, config.backendDocument), config);
+            const state = State.load(config.statePath, config.studiosPath, config.backendDocument.workspaceId);
             try {
                 return await COMMANDS[command]!(new Workspace(config, state, reach, true, connect), args);
             } finally {
@@ -797,12 +824,22 @@ async function push(workspace: Workspace, args: Args): Promise<number> {
  * own keys if it has them (`remote` stands in for either, in tests).
  */
 async function pushTo(config: Config, args: Args, remote: Remote, document: Document): Promise<number> {
-    const { planPushTo, runPushTo } = await import("./push-to.ts");
     if (!args.targets.length) {
         throw new UsageError(`Name the FeatureScripts to push, e.g. \`fs push robotFrame --to ${document.name}\`.`);
     }
-    const instance = document.instance ?? (await remote.defaultWorkspace(document.documentId));
     const scripts = selectModules(projectOf(config), args.targets).map((module) => module.path);
+    return pushScriptsTo(config, args, remote, document, scripts);
+}
+
+async function pushScriptsTo(
+    config: Config,
+    args: Args,
+    remote: Remote,
+    document: Document,
+    scripts: string[]
+): Promise<number> {
+    const { planPushTo, runPushTo } = await import("./push-to.ts");
+    const instance = document.instance ?? (await remote.defaultWorkspace(document.documentId));
     const plan = await planPushTo(config, remote, document, instance, scripts);
     print(`${args.dry_run ? "Would push" : "Pushing"} to ${document.name} (${plan.url}):`);
     const unchanged = plan.unchangedImages.map((image) => image.path);
@@ -815,6 +852,101 @@ async function pushTo(config: Config, args: Args, remote: Remote, document: Docu
     const pushed = plan.studios.length + plan.images.length - unchanged.length;
     print(`Pushed ${plural(pushed, "tab")} to ${document.name}.`);
     return 0;
+}
+
+/**
+ * Whether `fs push` goes to the branch's pull request workspace: with a main branch set, on any branch but it and the
+ * publish branch. CI names the branch in FS_BRANCH.
+ */
+function usesPrWorkspace(config: Config): boolean {
+    if (config.mainBranch === null) return false;
+    const branch = branchName(config);
+    return branch !== null && branch !== config.mainBranch && branch !== config.publishBranch;
+}
+
+/**
+ * `fs push` on a pull request's branch: to its workspace, the FeatureScripts named, or those changed since the branch
+ * left origin's main branch, with studios importing a changed image. Tabs are matched by name, as with `--to`.
+ */
+async function pushToBranchWorkspace(config: Config, args: Args, remote: Remote): Promise<number> {
+    const { branchWorkspace, atWorkspace } = await import("./pr-workspace.ts");
+    const branch = branchName(config)!;
+    const workspace = branchWorkspace(await remote.listWorkspaces(config.backendDocument.documentId), branch);
+    if (workspace === null) {
+        throw new UsageError(
+            `${branch} has no workspace in the backend document, so there's nowhere to push: open a pull request, whose ` +
+                `workflow makes one, or push to another backend with --to. Only ${config.mainBranch} pushes to the main workspace.`
+        );
+    }
+    const document = atWorkspace(config.backendDocument, workspace);
+    const scripts = args.targets.length
+        ? selectModules(projectOf(config), args.targets).map((module) => module.path)
+        : changedScripts(config);
+    if (!scripts.length) {
+        print(`Nothing to push: no FeatureScript changed since ${branch} left ${config.mainBranch}.`);
+        return 0;
+    }
+    return pushScriptsTo(config, args, remote, document, scripts);
+}
+
+/** The studios changed since the branch left origin's main branch, and those importing a changed image. */
+function changedScripts(config: Config): string[] {
+    const main = config.mainBranch!;
+    fetch(config.root, main);
+    const changed = changedSince(config.root, `origin/${main}`) ?? changedSince(config.root, main);
+    if (changed === null) throw new UsageError(`Can't tell what changed since ${main}: this branch shares no commit with it.`);
+    const changedFiles = new Set(changed.map((path) => resolve(join(config.root, path))));
+    const images = loadImageFiles(config.studiosPath);
+    const changedImages = new Set(
+        [...images].filter(([, file]) => changedFiles.has(resolve(join(config.codeDir, file)))).map(([elementId]) => elementId)
+    );
+    const changedImagePaths = new Set([...images.values()].filter((file) => changedFiles.has(resolve(join(config.codeDir, file)))));
+    for (const path of changed) {
+        const relative = relativeTo(resolve(join(config.root, path)), resolve(config.codeDir));
+        if (imageType(relative) && !relative.startsWith("..")) changedImagePaths.add(relative);
+    }
+    return selectModules(projectOf(config), [])
+        .map((module) => module.path)
+        .filter((file) => {
+            if (isLocal(file) || !isFile(file)) return false;
+            if (changedFiles.has(resolve(file))) return true;
+            const code = readText(file);
+            return (
+                [...importVersions(code).keys()].some((elementId) => changedImages.has(elementId)) ||
+                pathImports(code).some((imported) => changedImagePaths.has(imported))
+            );
+        });
+}
+
+/** `fs workspace create|url|delete PR`: a pull request's backend workspace, for its workflow. */
+async function workspaceCommand(config: Config, args: Args, remote: Remote): Promise<number> {
+    const { deletePrWorkspaces, ensurePrWorkspace, prWorkspaces, workspaceUrl } = await import("./pr-workspace.ts");
+    const backend = config.backendDocument;
+    const prNumber = args.pr as number;
+    switch (args.action as "create" | "url" | "delete") {
+        case "create": {
+            const branch = (args.branch as string | undefined) ?? branchName(config);
+            if (!branch) throw new UsageError(`Name the pull request's branch with --branch, or set ${BRANCH_VARIABLE}.`);
+            const { workspace, created } = await ensurePrWorkspace(remote, config, prNumber, branch);
+            if (created) printError(`Created ${workspace.name}, from the main workspace.`);
+            print(workspaceUrl(backend, workspace.id));
+            return 0;
+        }
+        case "url": {
+            const found = prWorkspaces(await remote.listWorkspaces(backend.documentId), prNumber)[0];
+            if (!found) {
+                printError(`Pull request ${prNumber} has no workspace in the backend document.`);
+                return 1;
+            }
+            print(workspaceUrl(backend, found.id));
+            return 0;
+        }
+        case "delete": {
+            const deleted = await deletePrWorkspaces(remote, config, prNumber);
+            print(deleted.length ? `Deleted ${deleted.join(", ")}.` : `Pull request ${prNumber} has no workspace to delete.`);
+            return 0;
+        }
+    }
 }
 
 /**
@@ -1259,7 +1391,7 @@ async function link(workspace: Workspace, args: Args): Promise<number> {
 }
 
 async function unlinkCommand(config: Config, args: Args): Promise<number> {
-    const state = State.load(config.statePath, config.studiosPath);
+    const state = State.load(config.statePath, config.studiosPath, config.backendDocument.workspaceId);
     for (const [elementId, path] of syncedStudios(config, state, args.files)) {
         state.studios.delete(elementId);
         const released = state.released.has(elementId) ? " It's still released (see `fs mark-released`)." : "";
@@ -1270,7 +1402,7 @@ async function unlinkCommand(config: Config, args: Args): Promise<number> {
 }
 
 async function markReleased(config: Config, args: Args): Promise<number> {
-    const state = State.load(config.statePath, config.studiosPath);
+    const state = State.load(config.statePath, config.studiosPath, config.backendDocument.workspaceId);
     if (!args.files.length) {
         const files = new Map([...state.studios].map(([elementId, entry]) => [elementId, entry.file]));
         const ordered = [...state.released].sort((a, b) => {
@@ -1541,7 +1673,7 @@ async function gen(config: Config, args: Args): Promise<number> {
     await (await import("./icons-geos.ts")).useGeos();
     // Imports need a version, which is only known for studios synced on this machine
     const synced: Record<string, [string, string]> = {};
-    for (const [elementId, entry] of State.load(config.statePath, config.studiosPath).studios) {
+    for (const [elementId, entry] of State.load(config.statePath, config.studiosPath, config.backendDocument.workspaceId).studios) {
         if (entry.microversionId) synced[entry.file] = [elementId, entry.microversionId];
     }
     return runGen({

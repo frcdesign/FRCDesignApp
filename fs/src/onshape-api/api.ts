@@ -1,6 +1,6 @@
 /**
- * Access to the Onshape REST API, signed with API keys. Runs anywhere `fetch` and WebCrypto do: Node,
- * a Worker, or a browser.
+ * Access to the Onshape REST API, signed with API keys or carrying an OAuth access token. Runs anywhere `fetch` and
+ * WebCrypto do: Node, a Worker, or a browser.
  */
 
 /** The Onshape API version used. fs/onshape-api/reference/openapi.json describes the current version. */
@@ -253,6 +253,10 @@ export class KeyApi extends Api {
         return this.send(method, path, body, options, true);
     }
 
+    protected credentialHeaders(method: HttpMethod, headers: Record<string, string>, url: string): Promise<Record<string, string>> {
+        return makeHeaders(method, headers, url, this.accessKey, this.secretKey);
+    }
+
     private async send(
         method: HttpMethod,
         path: string,
@@ -264,7 +268,7 @@ export class KeyApi extends Api {
         const payload =
             typeof body === "string" || body instanceof Uint8Array ? body : JSON.stringify(body);
         const headers = signed
-            ? await makeHeaders(method, options.headers ?? {}, url, this.accessKey, this.secretKey)
+            ? await this.credentialHeaders(method, options.headers ?? {}, url)
             : makeAnonymousHeaders(options.headers ?? {});
         if (this.logging) {
             console.info((signed ? "request url: " : "anonymous request url: ") + url);
@@ -293,8 +297,32 @@ export class KeyApi extends Api {
 }
 
 /**
+ * The Onshape API with an OAuth access token rather than keys, as CI gets one: the owner's, through the app's OAuth
+ * client, whose calls don't count toward the annual API limits. Requests are tried anonymously first, as with keys.
+ */
+export class TokenApi extends KeyApi {
+    constructor(
+        private accessToken: string,
+        args: ApiArgs = {}
+    ) {
+        super("", "", true, args);
+    }
+
+    protected override credentialHeaders(
+        _method: HttpMethod,
+        headers: Record<string, string>
+    ): Promise<Record<string, string>> {
+        return Promise.resolve({ ...makeAnonymousHeaders(headers), Authorization: `Bearer ${this.accessToken}` });
+    }
+}
+
+/** Where CI puts the access token it got from staging (see TokenApi). */
+export const ACCESS_TOKEN_VARIABLE = "ONSHAPE_ACCESS_TOKEN";
+
+/**
  * A KeyApi with the credentials in an environment (and `.env`, which the CLI loads): `API_ACCESS_KEY`
- * and `API_SECRET_KEY`, or `<prefix>_API_ACCESS_KEY` and `<prefix>_API_SECRET_KEY`.
+ * and `API_SECRET_KEY`, or `<prefix>_API_ACCESS_KEY` and `<prefix>_API_SECRET_KEY`. Without a prefix,
+ * `ONSHAPE_ACCESS_TOKEN` goes before the keys, as a TokenApi.
  *
  * @param baseUrl The Onshape the keys are for (an Enterprise's own domain), over API_BASE_URL.
  * @param anonymous false to sign every request, never trying one without credentials.
@@ -305,6 +333,9 @@ export function makeKeyApi(
 ): KeyApi {
     const args = apiBaseArgs(env);
     if (baseUrl) args.baseUrl = baseUrl;
+    // The usual credentials only: a document with keys of its own is reached with them
+    const token = env[ACCESS_TOKEN_VARIABLE];
+    if (!prefix && token) return new TokenApi(token, args);
     const names = ["API_ACCESS_KEY", "API_SECRET_KEY"].map((name) => (prefix ? `${prefix}_${name}` : name));
     const accessKey = env[names[0]!];
     const secretKey = env[names[1]!];

@@ -1,6 +1,6 @@
 /** One function per Onshape REST endpoint we call. */
 
-import { Api } from "./api.ts";
+import { Api, type RequestOptions } from "./api.ts";
 import {
     DocumentPath,
     ElementPath,
@@ -270,8 +270,26 @@ function extractVersionNumber(versionName: string): string | null {
 // Workspaces
 
 /** A document's workspaces (its branches), main included. */
-export function getWorkspaces(api: Api, documentPath: DocumentPath): Promise<WorkspaceInfo[]> {
-    return api.get(apiPath("documents", documentPath, "document", "workspaces"));
+export function getWorkspaces(
+    api: Api,
+    documentPath: DocumentPath,
+    options: RequestOptions = {}
+): Promise<WorkspaceInfo[]> {
+    return api.get(apiPath("documents", documentPath, "document", "workspaces"), options);
+}
+
+/**
+ * Branches a new workspace from a microversion of another, making no version. The body names the source workspace and
+ * microversion, which `BTVersionOrWorkspaceParams` documents; that Onshape branches from them is unverified.
+ */
+export function branchWorkspace(
+    api: Api,
+    documentPath: DocumentPath,
+    workspaceId: string,
+    microversionId: string,
+    name: string
+): Promise<WorkspaceInfo> {
+    return api.post(apiPath("documents", documentPath, "document", "workspaces"), { name, workspaceId, microversionId });
 }
 
 /** Branches a new workspace from a version, as Onshape's UI branches only from versions. */

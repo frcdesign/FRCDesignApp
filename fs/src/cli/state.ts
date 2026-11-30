@@ -87,6 +87,9 @@ export class StudioState {
 type Json = Record<string, any>;
 
 export class State {
+    /** The backend workspace the sync state was recorded against; another's is dropped (see `load`). */
+    workspaceId: string | null = null;
+
     constructor(
         public path: string,
         public studiosPath: string,
@@ -98,10 +101,15 @@ export class State {
         public images: Map<string, StudioState> = new Map()
     ) {}
 
-    static load(path: string, studiosPath: string): State {
+    /**
+     * @param workspaceId The backend workspace this state is for. State recorded against another (when fs.toml's
+     *   backend moved) is dropped, as microversions are per workspace; one with none recorded is taken as this one's.
+     */
+    static load(path: string, studiosPath: string, workspaceId: string | null = null): State {
         const files = loadStudioFiles(studiosPath);
         let synced = readJson(path);
         if (synced.version !== STATE_VERSION) synced = {};
+        if (workspaceId !== null && typeof synced.workspace === "string" && synced.workspace !== workspaceId) synced = {};
         const states = (files: Map<string, string>, key: string): Map<string, StudioState> => {
             const result = new Map<string, StudioState>();
             const section = isObject(synced[key]) ? synced[key] : {};
@@ -111,13 +119,15 @@ export class State {
             }
             return result;
         };
-        return new State(
+        const state = new State(
             path,
             studiosPath,
             states(files, "studios"),
             loadReleased(studiosPath),
             states(loadImageFiles(studiosPath), "images")
         );
+        state.workspaceId = workspaceId;
+        return state;
     }
 
     save(): void {
@@ -136,6 +146,7 @@ export class State {
                     .map(([elementId, entry]) => [elementId, { hash: entry.hash, microversion_id: entry.microversionId }])
             );
         const data: Json = { version: STATE_VERSION, studios: synced(studios) };
+        if (this.workspaceId !== null) data.workspace = this.workspaceId;
         if (images.length) data.images = synced(images);
         writeJson(this.path, data);
     }

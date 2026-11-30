@@ -240,7 +240,11 @@ deleted or recreated (see [Releasing](#releasing)).
 ### API usage
 
 Onshape limits API calls per year (2,500 per user on Standard/Free plans; see
-[API limits](https://onshape-public.github.io/docs/auth/limits/)), so `fs` keeps them to a minimum. Requests
+[API limits](https://onshape-public.github.io/docs/auth/limits/)), so `fs` keeps them to a minimum. CI uses no API
+keys for pull requests: it sets `ONSHAPE_ACCESS_TOKEN` to the owner's OAuth access token, from staging
+([environments.md](../architecture/environments.md#cis-onshape-token)), and `fs` sends it as a bearer token in place of
+the usual keys (a document with `keys` of its own still uses those). Calls through the App Store app's OAuth client
+don't count toward the annual limits, though each endpoint's own limit still applies. Requests
 Onshape answers without credentials for documents anyone with the link can open, public or link-shared (listing tabs,
 downloading images, and reading a tab's metadata), are made anonymously, so they don't count (for any other document,
 they fall back to signed calls, which do). The backend and frontend documents are public; see
@@ -263,6 +267,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   new microversions afterwards.
 - `fs push --to`: as pushing, but without the downloads (see [Pushing to another backend](#pushing-to-another-backend));
   with a document's own keys, its calls count against their account instead.
+- `fs workspace`: an anonymous listing of the backend's workspaces, and 1 call to make or delete one.
+- `fs push` on a pull request's branch: that listing, then as `fs push --to`.
 - `fs tabs` and `fs link`: just the anonymous listing. `fs tabs --rename`: 1 more per tab renamed (plus an anonymous
   one to read its metadata).
 - `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
@@ -274,9 +280,27 @@ Failed calls (like a 400) don't count. Commands that only read the repo (`fs che
 
 ## Branches
 
-Every git branch works in the backend's main workspace: `fs push` from any of them writes it, so what's there is
-whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
-fine, as releases don't take what's there: each pushes what it releases first.
+Each pull request has a workspace of its own in the backend document, and the main workspace mirrors the main branch
+(`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into):
+
+- **A pull request's workspace** is named `pr-<number> <branch>`. Its workflow branches it from the main workspace's
+  current microversion when the pull request opens, making no version (`fs workspace create PR --branch BRANCH`), and
+  deletes it when the pull request closes (`fs workspace delete PR`).
+- **`fs push` on a branch** with such a workspace pushes there, as `fs push --to` does: the FeatureScripts named, or by
+  default every studio changed since the branch left origin's main branch, with the studios importing a changed image.
+  Tabs are matched by name, each studio goes with what it imports, and nothing local changes, is committed or deleted.
+  Edits made in that workspace in Onshape are overwritten by the next push; it is the pull request's workflow's.
+- **A branch with no workspace** has nowhere to push: `fs push` refuses, saying to open a pull request or push to
+  another backend (`--to`). Only the main and publish branches push to the main workspace. Without a `main_branch`,
+  every branch does.
+- **On merge**, the Onshape workflow pushes the main branch to the main workspace (`fs push --force --yes`), so it holds
+  what the main branch holds, before making any release.
+- **Nothing versions a pull request's workspace.** Releases, test releases, `fs publish` and `fs deprecate` version
+  only the main workspace: a version of any other workspace of the backend is refused. A test release from a pull
+  request's branch (`release NAME --to DOC`) goes on from the main workspace, as every release does, pushing what it
+  releases there first.
+- `fs status`, `fs diff` and `fs pull` compare with the main workspace on every branch. Its sync state
+  (`.fs-state.json`) records the workspace it was taken against, and one taken against another is dropped.
 
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
   (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also
@@ -291,7 +315,7 @@ fine, as releases don't take what's there: each pushes what it releases first.
   changes made in Onshape (as `--force`), and deleting nothing. Studios it doesn't import are left as they are, and are
   in the version as they are. Their import versions are committed, as `fs push` commits them.
 
-A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
+A CI checkout may leave no branch checked out; `FS_BRANCH` names it, and which pull request workspace `fs push` finds.
 
 ### Release files
 
@@ -320,12 +344,17 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 
 ### The Onshape workflow
 
-`.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
+`.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request. A same-repo
+pull request's workflow (`.github/workflows/pr-environment.yml`) also makes its workspace and pushes its changed
+FeatureScripts there, as the owner, through a token from staging; the pull request's comment links the workspace.
 `.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
-- On `staging`: the same checks, then `fs releases --run`, and a push of what it committed to `staging`. It doesn't push
-  anything else to Onshape. A run whose commit isn't origin's `staging` any more (another push came after it) fails its
-  releases, and the next run makes them.
+- On `staging`: the same checks, then `fs push --force --yes` to the main workspace as the owner (with a token from
+  staging, and the last run's `.fs-state.json` from the Actions cache, so only studios changed since are downloaded),
+  a push of what that committed, then `fs releases --run`, and a push of what it committed to `staging`. A failed
+  token or push to the main workspace is a warning: it doesn't hold up the releases, which push what they release. A
+  run whose commit isn't origin's `staging` any more (another push came after it) fails its releases, and the next run
+  makes them.
 - On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
   `main`).
@@ -336,6 +365,7 @@ alone, so no other branch's workflow can read them. It needs:
 - `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
   and the frontend documents, whose allocation a run spends only on releases (a release's calls, plus one a studio it
   pushes). A frontend document with `keys` needs those too, set in the workflow's environment.
+- `CI_SECRET`, the same as the `pr` environment's, for the owner's token from staging.
 - Its commits pushed to `staging` past `staging`'s ruleset, which requires a pull request: the workflow's own token can't
   bypass a repository ruleset (GitHub Actions isn't offered in its bypass list), so it pushes with a deploy key. Make
   a key pair (`ssh-keygen -t ed25519 -f onshape-deploy -N "" -C "Onshape workflow"`), add `onshape-deploy.pub` under
