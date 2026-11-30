@@ -73,7 +73,7 @@ npm run fs -- push robotFrame --to enterprise   # push one FeatureScript (and wh
 
 A file stays synced with its Feature Studio through `fs-studios.json`, which maps the studio's element id to the
 file. A rename that `fs` doesn't follow looks like a deleted file and a new one, and pushing that would delete the
-tab and create another, breaking every document that imports it (imports are by element id). So:
+tab and create another, breaking every document that imports it (Onshape imports by element id). So:
 
 - Renaming or moving files and folders in VS Code updates `fs-studios.json` right away, and updates imports of them
   by path (`import(path : "core/utils.fs", version : "")`), through the language server.
@@ -99,14 +99,34 @@ npm run fs -- tabs --rename      # rename tabs to match their files' names (asks
 `fs link` doesn't change either side: run `fs status` afterwards to see how they differ. Released tabs (see
 [Releasing](#releasing)) are never renamed.
 
+### Imports by path
+
+Git holds imports of other tabs in the document by their path in `featurescripts/`, with no version:
+
+```
+import(path : "core/myNewUtils.fs", version : "");
+```
+
+Onshape holds them by element id and version. `fs push` resolves each path to its tab's element id and the tab's
+current version, only in what it sends; the local file keeps the path. `fs pull` turns the element ids of tabs in
+`fs-studios.json` back into paths. Imports from other documents and std's stay as they are.
+
+Whether a studio changed is decided on paths, ignoring import versions. A change to `b.fs` doesn't make `a.fs`, which
+imports it, need a push: Onshape updates `a`'s import itself.
+
+`fs-studios.json` maps each file to its tab and lists the released ones. A push writes to it only the element id of a
+tab it creates.
+
+`npm run fs -- paths` rewrites imports by element id in `featurescripts/` as imports by path, from
+`fs-studios.json` (no API calls). Run it after pasting code copied from Onshape.
+
 ### What a push does
 
 A file is pushed after the files it imports that are pushed with it, naming the versions they were just given:
 Onshape rewrites the import in a tab pushed before the tab it imports, which would leave the local file behind.
 
-After pushing, `fs push` commits what it pushed (and the tabs it deleted) to git, as it now is in Onshape: imports by
-path resolved to element ids, import versions from Onshape, and `fs-studios.json` with any new tabs' ids. Nothing else
-is committed, even what's already staged, so the repo always has what each push sent.
+After pushing, `fs push` commits what it pushed (and the tabs it deleted) to git, with `fs-studios.json` and any new
+tabs' ids. Nothing else is committed, even what's already staged.
 
 Commands which sync or change `fs-studios.json` hold a lock (`.fs.lock`) while they run, so two at once (from two
 terminals, or two agents) don't lose each other's changes, like the element ids of tabs a push creates; the second
@@ -120,12 +140,8 @@ New files become new Feature Studios at the top level of the document (the API c
 tabs in Onshape if you like, `fs` won't care. The API doesn't report compile errors, so run `fs check` first (see
 below) and check new code in Onshape.
 
-Studios import each other by element id, which a new file doesn't have until it's pushed. Import it by its path in
-`featurescripts/` instead, and `fs push` resolves it (in the local file too) once the studio exists:
-
-```
-import(path : "core/myNewUtils.fs", version : "");
-```
+A new file is imported by its path like any other (see [Imports by path](#imports-by-path)); `fs push` creates its
+tab before resolving the imports of it.
 
 FeatureScripts named `*.local.fs`, like another lighten feature kept for reference, stay in the repo too: they
 aren't synced with tabs, and `fs check` and `fs format` skip them unless they're named (`fs check
@@ -153,7 +169,7 @@ run as often as you like from any branch. `fs build SET --to DOC` builds a part 
   overwritten, without checking whether it changed in Onshape, and a missing one is created at the top level. Nothing
   in the target is deleted, and its other tabs are left alone.
 - Imports are pointed at the target's tabs, at the versions just pushed, as each is pushed after what it imports; the
-  local files keep importing the backend's tabs (or by path).
+  local files keep their imports by path.
 - A document with `keys` is reached with them alone: `fs push --to` doesn't touch the backend. One reached with the
   usual keys must be **public or link-shared** (link sharing is enough): fs lists a document's tabs and their
   microversions with anonymous requests (see [API usage](#api-usage)), which only work for those, so it checks first,
@@ -170,21 +186,16 @@ checking the document can be opened by anyone with its link.
 Images (SVGs and PNGs) in `featurescripts/` are synced with image tabs in the backend document the same way, so
 icons live in the repo too: `fs push` uploads new and changed ones, and `fs pull` downloads ones changed in Onshape
 (placing new ones beside the files which import them). Images named `*.local.png` (or `*.local.svg`), like screenshots
-for reference, stay in the repo and aren't synced. Studios import them like other tabs, by element id, and use
-their `BLOB_DATA`:
-
-```
-RobotIcon::import(path : "233760ca14ddd2085de9c219", version : "f7c25b250b6b31d37d4e95ff");
-
-annotation { "Feature Type Name" : "Robot grid", "Icon" : RobotIcon::BLOB_DATA }
-```
-
-A new image doesn't have an element id until it's pushed, so import it by its path, and `fs push` uploads it and
-resolves the import:
+for reference, stay in the repo and aren't synced. Studios import them like other tabs, by path, and use their
+`BLOB_DATA`:
 
 ```
 GridIcon::import(path : "grid/gridIcon.svg", version : "");
+
+annotation { "Feature Type Name" : "Robot grid", "Icon" : GridIcon::BLOB_DATA }
 ```
+
+`fs push` uploads a new image before resolving the imports of it.
 
 When an image changes, `fs push` also points the imports of it at its new version, and pushes the studios importing
 it. `fs-studios.json` maps image tabs to files under `images`; `fs mv` and `fs status` treat images like studios.
@@ -219,10 +230,8 @@ Which file each Feature Studio is synced with is kept in `fs-studios.json`, whic
   default; `fs pull --force` keeps Onshape's instead). Without a terminal to ask in, it's skipped, and
   `fs push --force` overwrites it without asking. `fs pull` and `fs sync` skip it; `fs diff` shows both sides.
 
-Changes to the `version` of imports of other tabs in the document (`import(path : "<element id>", version :
-"...")`) are never treated as edits, since Onshape manages them itself and may update them when the imported tab
-changes. When Onshape's are newer, `fs pull` and `fs sync` copy them into the local file (as `fs push` does for the
-files it pushes), and `fs push` never sends older ones.
+Imports are compared as paths, and their versions are never treated as edits (see
+[Imports by path](#imports-by-path)): Onshape manages them itself, and updates them when the imported tab changes.
 
 Files are matched to Feature Studios by element id once synced, so renaming or moving either the file or the tab
 doesn't break the link. (On a fresh clone, studios are matched to the local file with the same name.)
@@ -439,6 +448,9 @@ indents blocks (Allman style, 4 spaces), keeps continuation lines where they are
 line (std indents those several ways), and fixes spacing (`f(a, b)`, `if (x)`, `a == b`, `{ "key" : value }`). Only
 whitespace changes; generated `.gen.fs` files are left to `fs gen`. Formatting std's own files changes about 2% of
 their lines, mostly where std's indentation is inconsistent. `--check` exits with 1 if anything would change.
+
+`fs check` also refuses two FeatureScripts with the same file name, in any folders: a new tab is paired with its
+file by name.
 
 `fs check` exits with 1 if it finds anything. A comment on a problem's line, or alone on the line before it, ignores it:
 `// fs check: ignore keyword-key (std's hole attributes name it "type")`, with the problem's code (in brackets after

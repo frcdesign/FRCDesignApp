@@ -24,15 +24,18 @@ function relativeFile(root: string, file: string): string {
     return relativeTo(resolve(file), resolve(root));
 }
 
-/** The content hashes of the most recent committed versions of file; empty outside a repository. */
-export function committedHashes(root: string, file: string): Set<string> {
+/**
+ * The content hashes (see `contentHash`, given paths) of the most recent committed versions of file; empty outside a
+ * repository.
+ */
+export function committedHashes(root: string, file: string, paths: ReadonlyMap<string, string> = new Map()): Set<string> {
     const relative = relativeFile(root, file);
     const log = git(root, "log", `--max-count=${MAX_HISTORY}`, "--format=%H", "--", relative);
     const hashes = new Set<string>();
     if (!log) return hashes;
     for (const commit of log.split(/\s+/).filter(Boolean)) {
         const contents = git(root, "show", `${commit}:${relative}`);
-        if (contents !== null) hashes.add(contentHash(contents));
+        if (contents !== null) hashes.add(contentHash(contents, paths));
     }
     return hashes;
 }

@@ -1,9 +1,9 @@
 /**
  * Bookkeeping about the Feature Studios in the backend document.
  *
- * Which file each Feature Studio is synced with lives in fs-studios.json, which is checked in, so every clone (and
- * `fs check`, which never calls Onshape) can resolve imports by element id. It also lists the studios which are
- * released (see `loadReleased`), and which file each image tab (see images.ts) is synced with.
+ * Which file each Feature Studio is synced with lives in fs-studios.json, which is checked in, so every clone can turn
+ * Onshape's imports by element id into the imports by path git holds. It also lists the studios which are released
+ * (see `loadReleased`), and which file each image tab (see images.ts) is synced with.
  *
  * What each studio looked like the last time it was synced lives in .fs-state.json, which is not checked in. It lets
  * the CLI tell apart "I changed this file locally" from "someone changed this Feature Studio in Onshape"; when it is
@@ -17,7 +17,7 @@ import { dirname, join } from "../util/path.ts";
 import { isFile, readText, resolve, writeText } from "../util/node-io.ts";
 import { jsonDumps } from "../util/text.ts";
 
-export const STATE_VERSION = 4;
+export const STATE_VERSION = 5;
 export const STUDIOS_VERSION = 1;
 
 // An import of another tab in the same document: import(path : "<element id>", version : "<id>")
@@ -38,7 +38,7 @@ export function applyImportVersions(code: string, versions: Map<string, string>)
 }
 
 // An import of another studio or an image by its path in the code folder, e.g.
-// `import(path : "core/utils.fs", version : "");`, which `fs push` resolves to an element id
+// `import(path : "core/utils.fs", version : "");`, as git holds them. `fs push` resolves them to element ids
 const PATH_IMPORT = /(\bimport\s*\(\s*path\s*:\s*")((?!onshape\/)[^"]+\.(?:fs|svg|png))("\s*,\s*version\s*:\s*")([^"]*)(")/g;
 
 /** The code folder paths imported by path, which `fs push` resolves to element ids. */
@@ -55,6 +55,22 @@ export function resolvePathImports(code: string, targets: Map<string, [string, s
     });
 }
 
+/**
+ * Rewrites same-document imports of the tabs in paths (element id -> file in the code folder) as imports by path,
+ * with no version. Imports of other tabs stay as they are.
+ */
+export function toPathImports(code: string, paths: ReadonlyMap<string, string>): string {
+    return code.replace(SAME_DOCUMENT_IMPORT, (whole: string, _start: string, id: string) => {
+        const file = paths.get(id);
+        return file === undefined ? whole : `import(path : "${file}", version : ""`;
+    });
+}
+
+/** The number of same-document imports by element id in code. */
+export function countIdImports(code: string): number {
+    return [...code.matchAll(SAME_DOCUMENT_IMPORT)].length;
+}
+
 /** Replaces same-document imports of element ids in targets with imports of their (element id, version). */
 export function retargetImports(code: string, targets: Map<string, [string, string]>): string {
     return code.replace(SAME_DOCUMENT_IMPORT, (whole: string, start: string, id: string, _: string, end: string) => {
@@ -64,11 +80,14 @@ export function retargetImports(code: string, targets: Map<string, [string, stri
 }
 
 /**
- * Hashes Feature Studio contents for comparison. Line endings and the versions of same-document imports are ignored:
- * Onshape manages those versions itself, so a difference in them alone isn't an edit to either side.
+ * Hashes Feature Studio contents for comparison. Imports of the tabs in paths (element id -> file) count as imports
+ * of their files, so Onshape's copy and git's compare equal. Line endings and import versions are ignored: Onshape
+ * manages those versions itself, so a difference in them alone isn't an edit to either side.
  */
-export function contentHash(code: string): string {
-    const normalized = code.replaceAll("\r\n", "\n").replace(SAME_DOCUMENT_IMPORT, "$1$4");
+export function contentHash(code: string, paths: ReadonlyMap<string, string> = new Map()): string {
+    const normalized = toPathImports(code.replaceAll("\r\n", "\n"), paths)
+        .replace(SAME_DOCUMENT_IMPORT, "$1$4")
+        .replace(PATH_IMPORT, "$1$2$3$5");
     return createHash("sha256").update(normalized, "utf-8").digest("hex");
 }
 

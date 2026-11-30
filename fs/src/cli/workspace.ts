@@ -12,6 +12,10 @@
  * Studios are tracked by element id, so the local folder structure is the source of truth: files can be renamed and
  * moved freely, and Onshape's folders are ignored, except when a studio is first pulled into the repo, where it's
  * placed in the matching folder.
+ *
+ * Git holds imports of other tabs by path, with no version. Onshape holds them by element id and version. Pushing
+ * resolves each path to its tab and that tab's current version, only in what it sends; pulling turns element ids back
+ * into paths. Comparisons see both as paths and ignore versions (see `contentHash`).
  */
 
 import * as git from "./git.ts";
@@ -28,7 +32,8 @@ import {
     pathImports,
     resolvePathImports,
     retargetImports,
-    studioFiles
+    studioFiles,
+    toPathImports
 } from "./state.ts";
 import { ApiError } from "../onshape-api/api.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
@@ -128,8 +133,6 @@ export class Workspace {
     listedMicroversions = new Map<string, string>();
     /** Every tab, as of the last listing */
     listedStudios: RemoteStudio[] = [];
-    /** The element ids of tabs whose imports were just pointed at new versions locally (see `pushStudios`) */
-    updatedImports = new Set<string>();
 
     /**
      * @param remote Reaches the backend document, and every other document reached the same way.
@@ -211,7 +214,7 @@ export class Workspace {
                 saved &&
                 saved.microversionId !== studio.remote.microversionId &&
                 studio.localCode !== null &&
-                contentHash(studio.localCode) === saved.hash
+                contentHash(studio.localCode, this.importPaths()) === saved.hash
             ) {
                 studio.status = Status.IN_SYNC;
                 studio.checked = false;
@@ -224,6 +227,11 @@ export class Workspace {
             }
         }
         return studios;
+    }
+
+    /** The file each synced tab (studio or image) is synced with, by element id, to read imports by path. */
+    importPaths(): Map<string, string> {
+        return new Map([...this.state.images, ...this.state.studios].map(([elementId, entry]) => [elementId, entry.file]));
     }
 
     /** Pairs every tab with its file (or just those in targets), without classifying them: usually 1 call. */
@@ -352,7 +360,8 @@ export class Workspace {
             if (entry && !(candidates.length === 1 && wanted.get(name) === 1)) {
                 // Renamed locally: an untracked file still holds the last synced contents
                 const unclaimed = [...local.keys()].filter((path) => !claimed.has(path) && !mapped.has(path));
-                candidates = unclaimed.filter((path) => contentHash(readFile(local.get(path)) ?? "") === entry.hash);
+                const paths = this.importPaths();
+                candidates = unclaimed.filter((path) => contentHash(readFile(local.get(path)) ?? "", paths) === entry.hash);
                 if (candidates.length !== 1 && unclaimed.length) {
                     // Renamed and edited: the new file most like what it was
                     let previous = this.committed(entry.file);
@@ -399,20 +408,21 @@ export class Workspace {
 
     private async computeStatus(studio: Studio): Promise<Status> {
         const { remote, saved, localCode: local } = studio;
+        const paths = this.importPaths();
         if (remote === null) return studio.deletedInOnshape ? Status.DELETED_IN_ONSHAPE : Status.LOCAL_ONLY;
         if (local === null) {
             if (!saved) return Status.REMOTE_ONLY;
-            if (saved.microversionId !== remote.microversionId && contentHash(await this.fetch(studio)) !== saved.hash) {
+            if (saved.microversionId !== remote.microversionId && contentHash(await this.fetch(studio), paths) !== saved.hash) {
                 return Status.DELETE_CONFLICT;
             }
             return Status.DELETED_LOCALLY;
         }
-        const localHash = contentHash(local);
+        const localHash = contentHash(local, paths);
         let remoteHash: string;
         if (saved && saved.microversionId === remote.microversionId) {
             // Untouched in Onshape since we last synced; no need to download it
             remoteHash = saved.hash;
-        } else remoteHash = contentHash(await this.fetch(studio));
+        } else remoteHash = contentHash(await this.fetch(studio), paths);
 
         if (studio.remoteCode !== null) {
             const localVersions = importVersions(local);
@@ -436,7 +446,7 @@ export class Workspace {
 
     private history(studio: Studio): Set<string> {
         if (!this.useGit) return new Set();
-        return git.committedHashes(this.config.root, studio.file);
+        return git.committedHashes(this.config.root, studio.file, this.importPaths());
     }
 
     /** Returns (and caches) the studio's contents in Onshape. */
@@ -446,7 +456,8 @@ export class Workspace {
     }
 
     private record(studio: Studio, code: string, microversionId: string): void {
-        this.state.studios.set(studio.remote!.elementId, new StudioState(studio.path, contentHash(code), microversionId));
+        const hash = contentHash(code, this.importPaths());
+        this.state.studios.set(studio.remote!.elementId, new StudioState(studio.path, hash, microversionId));
     }
 
     // Actions
@@ -487,9 +498,9 @@ export class Workspace {
     }
 
     /**
-     * The tabs fs-studios.json records for files about to get new ones: each old element id, and its file. Files
-     * import tabs by id, so a file importing one of these must be pushed with the new tab. Any command saves the file
-     * without a tab deleted in Onshape, so its last commit is read too. Makes no API calls.
+     * The tabs fs-studios.json records for files about to get new ones: each old element id, and its file. Onshape's
+     * copies import tabs by id, so a file importing one of these must be pushed with the new tab. Any command saves the
+     * file without a tab deleted in Onshape, so its last commit is read too. Makes no API calls.
      */
     previousTabs(studios: Studio[]): Map<string, string> {
         const creating = new Set(studios.filter((studio) => studio.remote === null).map((studio) => studio.path));
@@ -507,7 +518,7 @@ export class Workspace {
         const pushing = new Set(studios.map((studio) => studio.path));
         const problems: string[] = [];
         for (const [elementId, path] of this.previousTabs(studios)) {
-            for (const importer of this.importers(elementId)) {
+            for (const importer of this.importers(elementId, path)) {
                 if (!pushing.has(importer)) {
                     problems.push(
                         `${importer} imports ${path} by its old tab (${elementId}), which this push makes again under a new id; ` +
@@ -522,9 +533,9 @@ export class Workspace {
     /**
      * Pushes studios to Onshape, creating any which don't exist yet.
      *
-     * New studios are created at the top level of the document, since the API can't place them in folders. Imports by
-     * path (see pathImportProblems) are then replaced with imports by element id, in the local files too, as are
-     * imports of a studio's old tab when it's made again (see staleImportProblems).
+     * New studios are created at the top level of the document, since the API can't place them in folders. What's sent
+     * imports each path (see pathImportProblems) by its tab's element id and current version, as are imports of a
+     * studio's old tab when it's made again (see staleImportProblems). Local files keep their imports by path.
      */
     async pushStudios(studios: Studio[]): Promise<void> {
         const previous = this.previousTabs(studios);
@@ -537,7 +548,7 @@ export class Workspace {
         );
         const targets = new Map<string, [string, string]>();
         for (const [elementId, entry] of [...this.state.images, ...this.state.studios]) {
-            targets.set(entry.file, [elementId, entry.microversionId]);
+            targets.set(entry.file, [elementId, this.listedMicroversions.get(elementId) ?? entry.microversionId]);
         }
         for (const studio of studios) targets.set(studio.path, [studio.remote!.elementId, studio.remote!.microversionId]);
         const recreated = new Map<string, [string, string]>();
@@ -546,27 +557,13 @@ export class Workspace {
             if (target[0] !== elementId) recreated.set(elementId, target);
         }
 
-        const prepare = (studio: Studio): string => {
-            let code = retargetImports(resolvePathImports(studio.localCode!, targets), recreated);
-            if (studio.remoteCode !== null) {
-                // Never push import versions older than the ones Onshape has, except of tabs just pushed
-                const versions = importVersions(studio.remoteCode);
-                code = applyImportVersions(
-                    code,
-                    new Map([...versions].filter(([id]) => !this.updatedImports.has(id)))
-                );
-            }
-            return code;
-        };
-        const codes = new Map(studios.map((studio) => [studio.path, prepare(studio)]));
+        const codes = new Map(
+            studios.map((studio) => [studio.path, retargetImports(resolvePathImports(studio.localCode!, targets), recreated)])
+        );
         const pushedVersions = new Map<string, string>();
 
         const push = async (studio: Studio): Promise<void> => {
             const code = applyImportVersions(codes.get(studio.path)!, pushedVersions);
-            if (code !== studio.localCode) {
-                writeText(studio.file, code);
-                studio.localCode = code;
-            }
             await this.remote.push(this.instance, studio.remote!.elementId, code);
         };
 
@@ -613,14 +610,12 @@ export class Workspace {
     }
 
     /**
-     * The local files (relative to the code folder) which import a tab (a studio, or an image into a namespace).
-     * Makes no API calls.
+     * The local files (relative to the code folder) which import a tab (a studio, or an image into a namespace), by
+     * its element id or by its file's path. Makes no API calls.
      */
-    importers(elementId: string): string[] {
-        const pattern = new RegExp(
-            `^\\s*(export\\s+)?(\\w+::)?import\\s*\\(\\s*path\\s*:\\s*"${escapeRegExp(elementId)}"`,
-            "m"
-        );
+    importers(elementId: string, file = this.importPaths().get(elementId)): string[] {
+        const targets = [elementId, ...(file === undefined ? [] : [file])].map(escapeRegExp).join("|");
+        const pattern = new RegExp(`^\\s*(export\\s+)?(\\w+::)?import\\s*\\(\\s*path\\s*:\\s*"(${targets})"`, "m");
         const codeDir = this.config.codeDir;
         return rglob(codeDir, (name) => name.endsWith(".fs") && !isLocal(name))
             .filter((path) => pattern.test(readFile(path) ?? ""))
@@ -628,16 +623,40 @@ export class Workspace {
             .sort();
     }
 
-    /** Writes the Onshape contents of studios to their local files. */
+    /**
+     * Rewrites local imports of tabs just pulled (element ids) as imports by path. A file which was in sync stays
+     * recorded as in sync. Makes no API calls.
+     */
+    importByPath(elementIds: string[]): void {
+        const paths = this.importPaths();
+        const before = new Map([...paths].filter(([elementId]) => !elementIds.includes(elementId)));
+        const files = new Set(elementIds.flatMap((elementId) => this.importers(elementId)));
+        for (const file of files) {
+            const path = join(this.config.codeDir, file);
+            const code = readText(path);
+            const updated = toPathImports(code, paths);
+            if (updated === code) continue;
+            writeText(path, updated);
+            for (const entry of this.state.studios.values()) {
+                if (entry.file === file && entry.hash === contentHash(code, before)) entry.hash = contentHash(updated, paths);
+            }
+        }
+    }
+
+    /** Writes the Onshape contents of studios to their local files, importing the tabs fs-studios.json has by path. */
     async pullStudios(studios: Studio[]): Promise<void> {
         await this.locate(studios.filter((studio) => !studio.located));
         await mapLimit(studios, MAX_WORKERS, (studio) => this.fetch(studio));
+        // Recorded first, so they import each other by path
+        for (const studio of studios) this.record(studio, studio.remoteCode!, studio.remote!.microversionId);
+        const paths = this.importPaths();
         for (const studio of studios) {
+            const code = toPathImports(studio.remoteCode!, paths);
             mkdirs(dirname(studio.file));
-            writeText(studio.file, studio.remoteCode!);
-            studio.localCode = studio.remoteCode;
+            writeText(studio.file, code);
+            studio.localCode = code;
             studio.importUpdates = new Map();
-            this.record(studio, studio.remoteCode!, studio.remote!.microversionId);
+            this.record(studio, code, studio.remote!.microversionId);
         }
     }
 
@@ -684,6 +703,16 @@ export async function listUntilFound<T extends { elementId: string }>(
         tabs = await listTabs();
     }
     return tabs;
+}
+
+/**
+ * The FeatureScripts (paths in the code folder) sharing a file name, grouped by it. A new tab is paired with its file
+ * by name, so each name must be one file's.
+ */
+export function duplicateFileNames(paths: Iterable<string>): string[][] {
+    const byName = new Map<string, string[]>();
+    for (const path of paths) byName.set(basename(path), [...(byName.get(basename(path)) ?? []), path]);
+    return [...byName.values()].filter((group) => group.length > 1).map((group) => group.sort());
 }
 
 export function select<T extends { status: Status }>(studios: T[], ...statuses: Status[]): T[] {

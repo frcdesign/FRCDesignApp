@@ -1,14 +1,12 @@
 /**
  * Syncs the images in the code folder (SVGs and PNGs, for icons) with image tabs in the backend document.
  *
- * A Feature Studio imports an image tab like it imports another studio, then uses its `BLOB_DATA`:
+ * A Feature Studio imports an image by its path, like another studio, then uses its `BLOB_DATA`:
  *
- *     RobotIcon::import(path : "233760ca14ddd2085de9c219", version : "f7c25b250b6b31d37d4e95ff");
+ *     RobotIcon::import(path : "core/robotIcon.svg", version : "");
  *     annotation { "Feature Type Name" : "Robot grid", "Icon" : RobotIcon::BLOB_DATA }
  *
- * To use a new image, import it by its path in the code folder instead (`RobotIcon::import(path :
- * "core/robotIcon.svg", version : "")`); `fs push` uploads it to a new tab, and replaces the path with the tab's
- * element id, as it does for studios.
+ * `fs push` uploads a new image to a new tab, and resolves the path to the tab's element id in what it sends.
  *
  * Images are tracked like studios (see workspace.ts): by element id, in fs-studios.json's "images", with what each
  * looked like when it was last synced in .fs-state.json, and with the same statuses.
@@ -285,6 +283,7 @@ export class Images {
             image.localData = image.remoteData;
             this.record(image, image.remoteData!, image.remote!.microversionId);
         }
+        this.workspace.importByPath(images.map((image) => image.remote!.elementId));
     }
 
     /** Deletes the tabs of images whose files were deleted locally. */

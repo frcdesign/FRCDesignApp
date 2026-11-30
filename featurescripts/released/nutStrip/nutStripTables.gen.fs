@@ -1,6 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e"); // core/robotProperties.fs
+import(path : "core/robotProperties.fs", version : "");
 
 /* Generated from nutStripTables.ts by `fs gen` -- DO NOT EDIT */
 

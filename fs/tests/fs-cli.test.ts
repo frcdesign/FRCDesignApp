@@ -10,7 +10,7 @@ import { Role, loadConfig } from "../src/cli/config.ts";
 import { FrcDesign, find } from "../src/cli/cots.ts";
 import { main, onshapeRemote, terminal } from "../src/cli/main.ts";
 import { OnshapeRemote, RemoteImage, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
-import { State } from "../src/cli/state.ts";
+import { State, contentHash, toPathImports } from "../src/cli/state.ts";
 import { StdMetadata } from "../src/cli/std.ts";
 import { ReleasedVersion, formatVersion, nextVersion, parseSemVersion } from "../src/cli/versions.ts";
 import { RELIST_DELAYS, Status, Workspace, updateStdVersion } from "../src/cli/workspace.ts";
@@ -196,12 +196,11 @@ describe("syncing", () => {
         expect(onshape.calls.has("pull")).toBe(false);
         expect(onshape.code("utils.fs")).toBe("utils2");
 
-        // Still checked by status and pull, which applies the new import version
+        // Imports are compared by path, ignoring versions
+        expect(read(local("frame.fs"))).toBe('import(path : "utils.fs", version : "");\nframe\n');
         capsys.readouterr();
         await run(onshape, "status");
-        expect(capsys.readouterr().out).toContain("import versions updated in Onshape  (fs pull applies them)");
-        await run(onshape, "pull");
-        expect(onshape.code("frame.fs")).toBe(read(local("frame.fs")));
+        expect(capsys.readouterr().out).toContain("everything in sync");
     });
 
     it("conflicts require force", async () => {
@@ -356,7 +355,7 @@ describe("syncing", () => {
         const newUtils = [...onshape.studios()].find(([, studio]) => studio.name === "utils.fs")![0];
         // Its version is whichever microversion utils.fs had when frame.fs was pushed, which they race for
         expect(onshape.code("frame.fs")).toContain(`import(path : "${newUtils}", version : "`);
-        expect(read(local("frame.fs"))).toContain(`import(path : "${newUtils}", version : "`);
+        expect(read(local("frame.fs"))).toContain('import(path : "utils.fs", version : "");');
     });
 
     it("push deletes tabs of deleted files", async () => {
@@ -463,8 +462,9 @@ describe("syncing", () => {
         expect(gitOutput(repo, "log", "-1", "--format=%s")).toBe("Push frame.fs to Onshape\n");
         const committed = gitOutput(repo, "show", "--name-only", "--format=", "HEAD").split(/\s+/).filter(Boolean);
         expect(committed).toEqual(["featurescripts/frame.fs", "fs-studios.json"]);
-        // As pushed: its import by path resolved to an id
-        expect(gitOutput(repo, "show", "HEAD:featurescripts/frame.fs")).toContain(utilsId);
+        // Its import stays by path; only what's sent names the tab
+        expect(gitOutput(repo, "show", "HEAD:featurescripts/frame.fs")).toBe('import(path : "utils.fs", version : "");\n');
+        expect(onshape.code("frame.fs")).toContain(utilsId);
         expect(gitOutput(repo, "status", "--porcelain")).toBe("A  notes.txt\n");
         // Nothing pushed, nothing committed
         expect(await run(onshape, "push")).toBe(0);
@@ -482,8 +482,10 @@ describe("syncing", () => {
         const code = onshape.code("frame.fs");
         expect(code).toContain(`import(path : "${utilsId}", version : "${utilsMv}");`);
         expect(code).toContain(`import(path : "${shapesId}", version : "`);
-        // The local file is resolved too, so it's in sync
-        expect(read(local("frame.fs"))).toBe(code);
+        // Only what's sent is resolved, and the local file is still in sync
+        expect(read(local("frame.fs"))).toBe(
+            'import(path : "utils.fs", version : "");\nimport(path : "core/shapes.fs", version : "");\n'
+        );
         capsys.readouterr();
         await run(onshape, "status");
         expect(capsys.readouterr().out).toContain("everything in sync");
@@ -639,6 +641,16 @@ function importing(version: string, body = ""): string {
 }
 
 describe("same-document imports", () => {
+    it("imports by element id and by path hash alike", () => {
+        const paths = new Map([[A_ID, "core/a.fs"]]);
+        const byPath = 'Icon::import(path : "core/a.fs", version : "");\nbody\n';
+        expect(toPathImports(`Icon::import(path : "${A_ID}", version : "${OLD}");\nbody\n`, paths)).toBe(byPath);
+        expect(contentHash(`Icon::import(path : "${A_ID}", version : "${NEW}");\nbody\n`, paths)).toBe(contentHash(byPath));
+        // Without the tab's file, an import by element id is a different import
+        expect(contentHash(`Icon::import(path : "${A_ID}", version : "${NEW}");\nbody\n`)).not.toBe(contentHash(byPath));
+        expect(contentHash(byPath.replace('version : ""', `version : "${OLD}"`))).toBe(contentHash(byPath));
+    });
+
     it("import version changes are not conflicts", async () => {
         // Onshape may bump the import versions in tabs which import a changed tab
         const elementId = onshape.add("b.fs", importing(OLD));
@@ -661,20 +673,23 @@ describe("same-document imports", () => {
         expect(onshape.calls.toObject()).toEqual({ list_studios: 1, list_images: 1 });
     });
 
-    it("pushing a tab with its importer keeps the version onshape gives the import", async () => {
+    it("pushing a tab with its importer sends the version onshape gives the import", async () => {
         const utils = onshape.add("utils.fs", "utils");
         onshape.add("frame.fs", `import(path : "${utils}", version : "${OLD}");\nframe\n`);
         await run(onshape, "pull");
+        expect(read(local("frame.fs"))).toBe('import(path : "utils.fs", version : "");\nframe\n');
         writeText(local("utils.fs"), "utils2");
-        writeText(local("frame.fs"), `import(path : "${utils}", version : "${OLD}");\nframe2\n`);
+        writeText(local("frame.fs"), 'import(path : "utils.fs", version : "");\nframe2\n');
 
         expect(await run(onshape, "push")).toBe(0);
-        expect(read(local("frame.fs"))).toBe(onshape.code("frame.fs"));
-        expect(onshape.code("frame.fs")).not.toContain(OLD);
+        expect(read(local("frame.fs"))).toBe('import(path : "utils.fs", version : "");\nframe2\n');
+        expect(onshape.code("frame.fs")).toBe(
+            `import(path : "${utils}", version : "${onshape.studios().get(utils)!.mv}");\nframe2\n`
+        );
 
         capsys.readouterr();
         await run(onshape, "status");
-        expect(capsys.readouterr().out).not.toContain("import versions updated in Onshape");
+        expect(capsys.readouterr().out).toContain("everything in sync");
     });
 
     it("a push with nothing to push commits the import versions it took", async () => {
@@ -1179,7 +1194,7 @@ describe("part sets", () => {
         expect(onshape.builds).toEqual([]);
     });
 
-    it("a part set takes the import versions onshape gave its featurescript", async () => {
+    it("a part set builds after onshape changes its featurescript's import versions", async () => {
         const elementId = await partSet();
         const utils = onshape.add("utils.fs", "utils", { folders: ["Parts"] });
         onshape.edit(elementId, `import(path : "${utils}", version : "${OLD}");\n` + PART_MAKER);
@@ -1187,8 +1202,7 @@ describe("part sets", () => {
         onshape.edit(elementId, `import(path : "${utils}", version : "${NEW}");\n` + PART_MAKER);
 
         expect(await run(onshape, "build", "parts", "-y")).toBe(0);
-        expect(capsys.readouterr().out).toContain("Updated import versions in Parts/partMaker.fs to match Onshape");
-        expect(read(local("Parts/partMaker.fs"))).toBe(onshape.code("partMaker.fs"));
+        expect(read(local("Parts/partMaker.fs"))).toBe('import(path : "Parts/utils.fs", version : "");\n' + PART_MAKER);
         onshape.calls.clear();
         await run(onshape, "status");
         expect(onshape.calls.has("pull")).toBe(false);
@@ -1825,7 +1839,7 @@ describe("images", () => {
         const [icon, image] = images[0]!;
         expect([image.name, text(image.data)]).toEqual(["gridIcon.svg", "<svg>grid</svg>"]);
         expect(onshape.code("grid.fs")).toBe(imageImport(icon, image.mv));
-        expect(read(local("grid/grid.fs"))).toBe(imageImport(icon, image.mv));
+        expect(read(local("grid/grid.fs"))).toBe('Icon::import(path : "grid/gridIcon.svg", version : "");\n');
         capsys.readouterr();
         await run(onshape, "status");
         expect(capsys.readouterr().out).toContain("everything in sync");
@@ -1871,7 +1885,7 @@ describe("images", () => {
         expect(text(onshape.images().get(icon)!.data)).toBe("<svg>new</svg>");
         // The importer was in sync, but now imports the new version
         expect(onshape.code("robotFeature.fs")).toBe(imageImport(icon, fresh));
-        expect(read(local("robotFeature.fs"))).toBe(imageImport(icon, fresh));
+        expect(read(local("robotFeature.fs"))).toBe('Icon::import(path : "robotIcon.svg", version : "");\n');
         capsys.readouterr();
         await run(onshape, "status");
         expect(capsys.readouterr().out).toContain("everything in sync");
@@ -1925,7 +1939,7 @@ describe("images", () => {
         expect(image.data).toEqual(ICON);
         // Its importer imports the new tab
         expect(onshape.code("robotFeature.fs")).toBe(imageImport(newIcon, image.mv));
-        expect(read(local("robotFeature.fs"))).toBe(imageImport(newIcon, image.mv));
+        expect(read(local("robotFeature.fs"))).toBe('Icon::import(path : "robotIcon.svg", version : "");\n');
     });
 
     it("moved images are followed", async () => {

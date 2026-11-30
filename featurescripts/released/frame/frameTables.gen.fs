@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91"); // core/sketchData.fs
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e"); // core/robotProperties.fs
+import(path : "core/sketchData.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 
 /* Generated from frameTables.ts by `fs gen` -- DO NOT EDIT */
 

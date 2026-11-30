@@ -8,8 +8,6 @@ import { GenerateError, generate } from "./gen.ts";
 export interface GenOptions {
     files: Files;
     config: Config;
-    /** The (element id, microversion) of each studio synced on this machine, by path in the code folder. */
-    synced?: Record<string, [string, string]>;
     dryRun?: boolean;
     /** Writes a generated file (exactly its text: `\n` line endings on every platform). */
     write: (path: string, text: string) => void;
@@ -36,7 +34,7 @@ export async function runGen(options: GenOptions): Promise<number> {
     const show = (path: string): string => relative(options.cwd ?? config.root, path);
     let generated;
     try {
-        generated = await generate(files, config.codeDir, stdNumber(files, config.stdDir), options.synced ?? {});
+        generated = await generate(files, config.codeDir, stdNumber(files, config.stdDir));
     } catch (caught) {
         if (caught instanceof GenerateError) {
             error(`error: ${caught.message}`);

@@ -19,16 +19,13 @@ import { basename, comparePaths, dirname, join, stem } from "../util/path.ts";
 import { rstrip } from "../util/text.ts";
 import { type Definition, loadDefinition, setDefinitionFiles } from "./definitions.ts";
 import { GeometryUnavailable } from "./icons.ts";
-import { applyImportVersions, importVersions } from "./state.ts";
 
 export const GENERATED_SUFFIX = ".gen.fs";
 
-// Generated imports note the file they import, so they can be regenerated without the sync state
-const ANNOTATED_IMPORT = /import\(path : "([0-9a-f]{24})", version : "([0-9a-f]{24})"\); \/\/ (\S+)/g;
-
 export class GenerateError extends Error {}
 
-export type Resolver = (path: string) => [string, string];
+/** Checks that an imported path exists, answering the path to import. */
+export type Resolver = (path: string) => string;
 
 export interface Item {
     /** The item's FeatureScript code. */
@@ -36,10 +33,8 @@ export interface Item {
 }
 
 /**
- * An import of another Feature Studio in the code folder, e.g. `new Import("core/sketchData.fs")`.
- *
- * Studios are imported by element id. One which isn't synced on this machine (or in Onshape yet) is imported by its
- * path instead, which `fs push` resolves.
+ * An import of another Feature Studio in the code folder, e.g. `new Import("core/sketchData.fs")`. It's written as an
+ * import by path, as every import is in git; `fs push` resolves it.
  */
 export class Import {
     constructor(
@@ -48,9 +43,8 @@ export class Import {
     ) {}
 
     renderWith(resolve: Resolver): string {
-        const [elementId, version] = resolve(this.path);
         const prefix = this.exported ? "export " : "";
-        return `${prefix}import(path : "${elementId}", version : "${version}"); // ${this.path}\n`;
+        return `${prefix}import(path : "${resolve(this.path)}", version : "");\n`;
     }
 }
 
@@ -112,15 +106,8 @@ export function isDefinition(path: string): boolean {
  *
  * @param defaultVersion The FeatureScript version of new outputs. Existing outputs keep theirs (`fs update-std`
  *     changes it).
- * @param synced The (element id, microversion) of each studio in Onshape, by path in the code folder, used to resolve
- *     Imports.
  */
-export async function generate(
-    files: Files,
-    codeDir: string,
-    defaultVersion: string | null,
-    synced: Record<string, [string, string]> | null = null
-): Promise<Generated[]> {
+export async function generate(files: Files, codeDir: string, defaultVersion: string | null): Promise<Generated[]> {
     setDefinitionFiles(files);
     const results: Generated[] = [];
     const sources = files.walk(codeDir, ".ts").filter(isDefinition).sort(comparePaths);
@@ -145,7 +132,7 @@ export async function generate(
         if (contents === undefined && !("STUDIOS" in definition)) {
             throw new GenerateError(`${source} doesn't define CONTENTS, STUDIOS, or ICON.`);
         }
-        if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion, synced ?? {}));
+        if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion));
         for (const [name, text] of exportsOf(definition)) {
             const exported = join(dirname(source), name);
             if (exported.endsWith(".fs")) {
@@ -172,8 +159,7 @@ function featureStudio(
     files: Files,
     source: string,
     contents: (Item | Import)[],
-    defaultVersion: string | null,
-    synced: Record<string, [string, string]>
+    defaultVersion: string | null
 ): Generated {
     const output = join(dirname(source), stem(source) + GENERATED_SUFFIX);
     const old = readIfFile(files, output);
@@ -183,24 +169,16 @@ function featureStudio(
             `Can't tell which FeatureScript version ${basename(output)} should use; run \`fs pull-std\` first.`
         );
     }
-    let code = render(contents, version, basename(source), resolver(files, source, old, synced));
-    // Onshape manages the versions of imports, so keep its
-    if (old) code = applyImportVersions(code, importVersions(old));
+    const code = render(contents, version, basename(source), resolver(files, source));
     return { source, output, code, changed: code !== old };
 }
 
-function resolver(files: Files, source: string, old: string | null, synced: Record<string, [string, string]>): Resolver {
-    const previous = new Map<string, [string, string]>();
-    for (const match of (old ?? "").matchAll(ANNOTATED_IMPORT)) previous.set(match[3]!, [match[1]!, match[2]!]);
+function resolver(files: Files, source: string): Resolver {
     return (path) => {
-        if (Object.hasOwn(synced, path)) return synced[path]!;
-        const found = previous.get(path);
-        if (found) return found;
         if (!files.stat(join(dirname(source), path))?.isFile && !codeDirHas(files, source, path)) {
             throw new GenerateError(`${basename(source)} imports ${path}, which doesn't exist.`);
         }
-        // By path, which `fs push` resolves
-        return [path, ""];
+        return path;
     };
 }
 

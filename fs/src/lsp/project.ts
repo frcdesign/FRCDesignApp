@@ -1,9 +1,9 @@
 /**
  * Cross-file analysis of the FeatureScripts in a repo.
  *
- * Feature Studios import each other by element id (`import(path : "<element id>", ...)`). The fs
- * CLI records which file each element id is synced with in fs-studios.json (checked in), which lets
- * imports be resolved to files: for Go to Definition and Find References across files, and for
+ * Feature Studios import each other by path in the code folder (`import(path : "core/utils.fs", ...)`).
+ * Code copied from Onshape imports by element id, which fs-studios.json (checked in) maps to files.
+ * Either resolves to a file: for Go to Definition and Find References across files, and for
  * diagnostics about names which aren't defined anywhere and imports which aren't used.
  *
  * Files are re-read when they change, and open editors can overlay their unsaved contents.
