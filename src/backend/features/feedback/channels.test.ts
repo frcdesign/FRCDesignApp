@@ -53,6 +53,21 @@ describe("reportTagIds", () => {
             )
         ).toEqual(["tag-bug"]);
     });
+
+    it("files an app or utility report by its type alone", () => {
+        const { tags } = DISCORD_FORUMS[DiscordForum.APP];
+
+        for (const topic of [
+            FeedbackTopic.APP,
+            FeedbackTopic.VERSION_MANAGER,
+            FeedbackTopic.AUTO_ASSEMBLY,
+            FeedbackTopic.MASS_ANALYSIS
+        ]) {
+            expect(
+                reportTagIds(topic, FeedbackCategory.BUG, FeedbackSource.ERROR)
+            ).toEqual([tags.bug, tags["error-report"]]);
+        }
+    });
 });
 
 describe("DISCORD_FORUMS", () => {

@@ -70,6 +70,8 @@ the frontend reads too. Only the webhooks, which can post as us, are secrets.
 | --------------- | ---------------------- | ------------------------------------ | ------- |
 | FRCDesignApp    | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | Version Manager | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
+| Auto Assembly   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
+| Mass Analysis   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | FRCDesignLib    | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | MKCad           | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | ConfigLib       | `CONFIG_LIB`           | `DISCORD_CONFIG_LIB_WEBHOOK_URL`     | its own |
@@ -85,13 +87,19 @@ when absent) and its `tags`.
 
 Each thread is filed under up to three of its forum's tags (`reportTagIds`):
 its topic's, its type's, and **Error report** when it started from an error.
-The keys are the topic values (`app`, `version-manager`, `frc-design-lib`,
-`mkcad`, `config-lib`), the category values (`bug`, `feature-request`,
-`part-request`, `organization`, `metadata`, `incorrect-geometry`,
-`broken-configuration`, `kudos`, `other`) and
-`error-report`. A forum holding one topic, ConfigLib's or FeatureScripts',
-has no topic tag; FeatureScripts' takes no errors, so has no **Error
-report** tag either. A key with no id is left untagged. A tag id the forum doesn't
+The keys are the topic values (`frc-design-lib`, `mkcad`), the category values
+(`bug`, `feature-request`, `part-request`, `organization`, `metadata`,
+`incorrect-geometry`, `broken-configuration`, `kudos`, `other`) and
+`error-report`.
+
+Only the library forum has topic tags, for its two libraries:
+
+- ConfigLib's and FeatureScripts' forums each hold one topic.
+- The app's forum holds the app and every utility tab. The details block's
+  **Topic** line names which, so a new utility needs no tag.
+
+FeatureScripts' forum takes no errors, so has no **Error report** tag either.
+A key with no id is left untagged. A tag id the forum doesn't
 have makes Discord refuse the post, which then goes again untagged.
 
 ### Where a report starts
@@ -101,7 +109,7 @@ The source decides what the form offers and what the report carries
 
 - **General** — **Leave feedback** in settings, which is also the app's way
   into the Discord, and the `/feedback` page. The reporter picks the area
-  first (`FeedbackArea`: Part Library, FRCDesignApp, Version Manager or
+  first (`FeedbackArea`: Part Library, FRCDesignApp, each utility tab, or
   FeatureScripts; Part Library to start), then under Part Library which
   library (FRCDesignLib to start), and under FeatureScripts, optionally, which FeatureScript; that one
   is sent as `featureScript` and the report names it as one from its menu
@@ -252,6 +260,12 @@ parts still in the library, each opening the part's page.
 - **The area first.** Reporters took FRCDesignApp for its libraries when both
   were one list of topics, so the form asks the broad area, then narrows to a
   library or a FeatureScript.
+- **Every utility tab is a topic.** Each is its own area of the form, so a
+  report says which tab it is about. The Version Manager's and Auto
+  Assembly's run errors report under their topic.
+- **Utilities aren't tagged.** A tag per utility is one more to make in
+  Discord for each new tab. The topic is in the post instead, and the app's
+  forum is tagged by type.
 - **FeatureScripts in a forum of their own.** They are a different audience
   and backlog from the app's, and one topic, so the forum needs no topic tag.
 - **`/feedback` in the app, behind a redirect.** feedback.frcdesign.org is a

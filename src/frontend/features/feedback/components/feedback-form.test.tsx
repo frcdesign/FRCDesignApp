@@ -147,10 +147,13 @@ describe("FeedbackForm", () => {
         const user = userEvent.setup();
         renderWithProviders(
             <FeedbackForm
-                initialTopic={FeedbackTopic.VERSION_MANAGER}
+                initialTopic={FeedbackTopic.APP}
                 source={FeedbackSource.GENERAL}
             />
         );
+        // Each utility tab is an area of its own.
+        await user.click(screen.getByRole("combobox", { name: "About" }));
+        await user.click(screen.getByRole("option", { name: "Auto Assembly" }));
         const send = screen.getByRole("button", { name: "Send" });
         const title = screen.getByRole<HTMLInputElement>("textbox", {
             name: /Title/
@@ -160,11 +163,11 @@ describe("FeedbackForm", () => {
 
         await user.type(
             screen.getByRole("textbox", { name: /Description/ }),
-            "  Pull is slow.  "
+            "  Insert is slow.  "
         );
         // A title is required, and general feedback has none until written.
         expect(send).toHaveProperty("disabled", true);
-        await user.type(title, "Slow pulls");
+        await user.type(title, "Slow inserts");
         await user.type(
             screen.getByRole("textbox", { name: /Team number/ }),
             "254"
@@ -172,11 +175,11 @@ describe("FeedbackForm", () => {
         await user.click(send);
 
         expect(sent()).toMatchObject({
-            topic: FeedbackTopic.VERSION_MANAGER,
+            topic: FeedbackTopic.AUTO_ASSEMBLY,
             category: FeedbackCategory.BUG,
             source: FeedbackSource.GENERAL,
-            title: "Slow pulls",
-            message: "Pull is slow.",
+            title: "Slow inserts",
+            message: "Insert is slow.",
             teamNumber: 254
         });
         expect(sent().part).toBeUndefined();

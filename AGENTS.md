@@ -148,6 +148,15 @@ lookup tables, dialogs and generated Part Studios
 such as Auto Assembly's, a filter, a list of options — Vendor comes first; a
 configuration's own parameters keep the order Onshape gives them.
 
+# Feedback
+
+Every utility tab (`UtilityTab` in `src/frontend/lib/app-tab.ts`) is a topic in
+the feedback form: a new tab adds a `FeedbackTopic` and `FeedbackArea` in
+`src/backend/features/feedback/contract.ts`, and passes its topic to its
+errors' **Send a report**. A utility posts to the app's forum, and gets no
+Discord tag of its own: the post's **Topic** line names it.
+`docs/architecture/feedback.md` covers the area.
+
 # User-facing strings
 
 Text the app shows is a message in `src/frontend/messages/en.json`, compiled by

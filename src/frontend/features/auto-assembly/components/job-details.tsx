@@ -16,6 +16,7 @@ import {
     type RunScrew,
     SelectedEntityType
 } from "@backend/features/auto-assembly/contract";
+import { FeedbackTopic } from "@backend/features/feedback/contract";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { AppIcon } from "../../../components/app-icon";
 import { SectionNotice } from "../../../components/app-notice";
@@ -118,7 +119,12 @@ export function JobDetails(props: JobDetailsProps): ReactNode {
                     }
                     title={stopped}
                     description={m.autoAssemblyTryAgain()}
-                    action={<ReportButton report={toReportedError(stopped)} />}
+                    action={
+                        <ReportButton
+                            report={toReportedError(stopped)}
+                            topic={FeedbackTopic.AUTO_ASSEMBLY}
+                        />
+                    }
                 />
             )}
             <Stack gap="sm" onMouseLeave={leave}>
