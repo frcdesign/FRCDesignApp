@@ -53,3 +53,4 @@ project.inlang/*
 .fs-state*.json
 .fs.lock
 .fs-audit/
+.fs-render/

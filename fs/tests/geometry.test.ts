@@ -1,92 +1,252 @@
-import { expect, it } from "vitest";
-import { geometryBuiltins, GeometryModel, type MeshShape } from "../src/eval/geometry.ts";
-import { Evaluator } from "../src/eval/index.ts";
+/**
+ * The evaluator's geometry (`fs/src/eval/geometry.ts`, on OpenCascade): operations, queries, evaluations and feature
+ * rollback, on FeatureScript written here, so they don't depend on what's in the features.
+ */
+
+import { fileURLToPath } from "node:url";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { buildFeature, BuildError } from "../src/eval/build-part.ts";
+import { meshPart } from "../src/cli/part-mesh.ts";
+import { stepFile } from "../src/cli/part-step.ts";
+import { png, render } from "../src/cli/raster.ts";
+import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
+import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
+import { Evaluator, FSError } from "../src/eval/index.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
-import { Context, FSArray, FSMap } from "../src/eval/values.ts";
+import { tempRepo, writeFile } from "./cli-helpers.ts";
 
-const square: MeshShape = {
-    vertices: [],
-    triangles: [],
-    faces: [{ vertices: [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], geometry: "PLANE" }]
-};
+const STD = fileURLToPath(new URL("../std", import.meta.url)).replace(/\\/g, "/");
+const start = process.cwd();
+let repo: string;
+let evaluator: Evaluator;
 
-it("extrudes a face and exposes it through transient queries", () => {
-    const context = new Context(undefined);
-    const model = new GeometryModel();
-    context.model = model;
-    const sketch = model.addBody("SHEET", square, ["sketch"]);
-    const face = sketch.faces[0]!;
-    const definition = FSMap.of([
-        ["entities", FSMap.of([["queryType", "TRANSIENT"], ["transientId", face]])],
-        ["direction", new FSArray([0, 0, 1])],
-        ["endBound", "BLIND"],
-        ["endDepth", 0.1]
-    ]);
-    const builtins = geometryBuiltins(new Map());
-    builtins.get("opExtrude")!(undefined as never, [context, new FSArray(["extrude"]), definition], ["test", 1]);
+const FEATURES = `FeatureScript 2960;
+import(path : "onshape/std/common.fs", version : "2960.0");
 
-    const solids = [...model.bodies.values()].filter((body) => body.bodyType === "SOLID");
-    expect(solids).toHaveLength(1);
-    expect(solids[0]!.shape?.faces.some((item) => item.role === "start")).toBe(true);
-    expect(solids[0]!.shape?.faces.some((item) => item.role === "end")).toBe(true);
+annotation { "Feature Type Name" : "Ring" }
+export const ring = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Outer" }
+        isLength(definition.outer, LENGTH_BOUNDS);
+        annotation { "Name" : "Inner" }
+        isLength(definition.inner, LENGTH_BOUNDS);
+        annotation { "Name" : "Inner loops" }
+        definition.filter is boolean;
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skCircle(sketch, "outer", { "center" : vector(0, 0) * meter, "radius" : definition.outer });
+        skCircle(sketch, "inner", { "center" : vector(0, 0) * meter, "radius" : definition.inner });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch", definition.filter),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 1 * millimeter
+                });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+        setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Ring" });
+    });
 
-    const allBodies = FSMap.of([["queryType", "EVERYTHING"], ["entityType", "BODY"]]);
-    const queryDefinition = FSMap.of([["query", allBodies]]);
-    const result = builtins.get("evaluateQuery")!(undefined as never, [context, queryDefinition], ["test", 2]) as FSArray;
-    expect(result.items).toHaveLength(2);
-});
+annotation { "Feature Type Name" : "Drilled block" }
+export const drilledBlock = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "block", { "firstCorner" : vector(-10, -10) * millimeter, "secondCorner" : vector(10, 10) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "block", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 5 * millimeter
+                });
+        // A pin revolved through it, from a profile in the XZ plane, then cut out
+        const profile = newSketchOnPlane(context, id + "profile", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
+        skPolyline(profile, "pin", { "points" : [vector(0, -1) * millimeter, vector(3, -1) * millimeter, vector(3, 6) * millimeter,
+                    vector(0, 6) * millimeter, vector(0, -1) * millimeter] });
+        skSolve(profile);
+        opRevolve(context, id + "pin", {
+                    "entities" : qSketchRegion(id + "profile"),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+        opBoolean(context, id + "drill", {
+                    "tools" : qCreatedBy(id + "pin", EntityType.BODY),
+                    "targets" : qCreatedBy(id + "block", EntityType.BODY),
+                    "operationType" : BooleanOperationType.SUBTRACTION
+                });
+        const block = qCreatedBy(id + "block", EntityType.BODY);
+        const hole = qOwnedByBody(block, EntityType.FACE)->qGeometry(GeometryType.CYLINDER)->qContainsPoint(vector(3, 0, 2.5) * millimeter);
+        if (size(evaluateQuery(context, hole)) != 1)
+            throw regenError("Expected the hole's face");
+        const cylinder = evSurfaceDefinition(context, { "face" : hole });
+        if (abs(cylinder.radius - 3 * millimeter) > 1e-9 * meter)
+            throw regenError("Expected a 3 mm radius");
+        setAttribute(context, { "entities" : hole, "name" : "hole", "attribute" : { "diameter" : 6 * millimeter } });
+        opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : block });
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+    });
 
-it("rolls geometry back to a feature snapshot", () => {
-    const model = new GeometryModel();
-    model.snapshot(["feature"]);
-    model.addBody("POINT", null, ["feature"]);
-    expect(model.bodies).toHaveLength(1);
-    model.abort(["feature"]);
-    expect(model.bodies).toHaveLength(0);
-});
-
-it("runs a FeatureScript sketch and extrusion with geometry enabled", () => {
-    const evaluator = new Evaluator(nodeFiles, process.cwd(), { geometry: true });
-    const module = evaluator.source(`
-        FeatureScript 2960;
-        import(path : "onshape/std/common.fs", version : "2960.0");
-        export function buildsPart()
+annotation { "Feature Type Name" : "Slot" }
+export const slot = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        // A stadium: two half circles joined by lines, then intersected with a 4 mm square centered on it
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skLineSegment(sketch, "bottom", { "start" : vector(-5, -2) * millimeter, "end" : vector(5, -2) * millimeter });
+        skArc(sketch, "right", { "start" : vector(5, -2) * millimeter, "mid" : vector(7, 0) * millimeter, "end" : vector(5, 2) * millimeter });
+        skLineSegment(sketch, "top", { "start" : vector(5, 2) * millimeter, "end" : vector(-5, 2) * millimeter });
+        skArc(sketch, "left", { "start" : vector(-5, 2) * millimeter, "mid" : vector(-7, 0) * millimeter, "end" : vector(-5, -2) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "slot", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 1 * millimeter
+                });
+        if (definition.intersect)
         {
-            var context = newContext();
-            var id = newId();
-            var sketch = newSketchOnPlane(context, id, {
-                "sketchPlane" : plane(vector(0 * meter, 0 * meter, 0 * meter), vector(0, 0, 1), vector(1, 0, 0))
-            });
-            skLineSegment(sketch, "a", { "start" : vector(0 * meter, 0 * meter), "end" : vector(1 * meter, 0 * meter) });
-            skLineSegment(sketch, "b", { "start" : vector(1 * meter, 0 * meter), "end" : vector(1 * meter, 1 * meter) });
-            skLineSegment(sketch, "c", { "start" : vector(1 * meter, 1 * meter), "end" : vector(0 * meter, 1 * meter) });
-            skLineSegment(sketch, "d", { "start" : vector(0 * meter, 1 * meter), "end" : vector(0 * meter, 0 * meter) });
-            skSolve(sketch);
-            opExtrude(context, id + "extrude", {
-                "entities" : qSketchRegion(id),
-                "direction" : vector(0, 0, 1),
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : 1 * meter
-            });
-            return !isQueryEmpty(context, qEverything(EntityType.BODY));
+            const square = newSketchOnPlane(context, id + "square", { "sketchPlane" : XY_PLANE });
+            skRectangle(square, "square", { "firstCorner" : vector(-2, -3) * millimeter, "secondCorner" : vector(2, 3) * millimeter });
+            skSolve(square);
+            opExtrude(context, id + "box", {
+                        "entities" : qSketchRegion(id + "square"),
+                        "direction" : Z_DIRECTION,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : 2 * millimeter
+                    });
+            opBoolean(context, id + "common", {
+                        "tools" : qUnion([qCreatedBy(id + "slot", EntityType.BODY), qCreatedBy(id + "box", EntityType.BODY)]),
+                        "operationType" : BooleanOperationType.INTERSECTION
+                    });
         }
-    `);
-    expect(evaluator.eval("buildsPart()", module)).toBe(true);
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+    });
+
+annotation { "Feature Type Name" : "Broken" }
+export const broken = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skCircle(sketch, "c", { "center" : vector(0, 0) * meter, "radius" : 1 * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 1 * millimeter
+                });
+        throw regenError("On purpose");
+    });
+`;
+
+beforeAll(async () => {
+    repo = tempRepo();
+    writeFile(`${repo}/fs.toml`, `documents.backend = { role = "backend", url = "https://cad.onshape.com/documents/d/w/w" }\nstd = "${STD}"\n`);
+    writeFile(`${repo}/featurescripts/parts.fs`, FEATURES);
+    await loadGeometryKernel();
+    evaluator = new Evaluator(nodeFiles, repo, { geometry: true });
+}, 60_000);
+
+afterAll(() => {
+    process.chdir(start);
 });
 
-it("refuses a subtraction rather than leaving its targets uncut", () => {
-    const context = new Context(undefined);
-    const model = new GeometryModel();
-    context.model = model;
-    const target = model.addBody("SOLID", square, ["target"]);
-    const tool = model.addBody("SOLID", square, ["tool"]);
-    const definition = FSMap.of([
-        ["targets", FSMap.of([["queryType", "TRANSIENT"], ["transientId", target.tid]])],
-        ["tools", FSMap.of([["queryType", "TRANSIENT"], ["transientId", tool.tid]])],
-        ["operationType", "SUBTRACTION"]
-    ]);
-    const builtins = geometryBuiltins(new Map());
-    expect(() => builtins.get("opBoolean")!(undefined as never, [context, new FSArray(["cut"]), definition], ["test", 1])).toThrow(
-        /isn't supported/
-    );
+function onlyPart(model: GeometryModel) {
+    const parts = model.parts();
+    expect(parts).toHaveLength(1);
+    return parts[0]!;
+}
+
+it.each([
+    [true, 10 ** 2 - 4 ** 2],
+    [false, 10 ** 2]
+])("extrudes a sketch's regions, leaving out those inside its holes when it filters inner loops (%s)", (filter, expected) => {
+    const model = buildFeature(evaluator, "parts.fs", "ring", { outer: "10 * millimeter", inner: "4 * millimeter", filter: String(filter) });
+    const part = onlyPart(model);
+    expect(volumeProperties(part.shape!).volume).toBeCloseTo(Math.PI * expected * 1e-9, 15);
+    expect([...model.bodies.values()].filter((body) => body.sketch !== undefined)).toEqual([]);
+    expect(part.properties.get("NAME")).toBe("Ring");
+});
+
+it("cuts with a revolved tool, keeping the target's identity, and finds and measures the hole", () => {
+    const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});
+    const part = onlyPart(model);
+    expect(volumeProperties(part.shape!).volume).toBeCloseTo((20 * 20 * 5 - Math.PI * 9 * 5) * 1e-9, 15);
+    expect(part.createdBy).toEqual(["drilledBlock", "block"]);
+    const [mate] = model.mateConnectors();
+    expect(mate?.owner).toBe(part.tid);
+    const hole = model.attributes.filter((each) => each.name === "hole");
+    expect(hole).toHaveLength(1);
+    expect(geometryType(model, hole[0]!.entity)).toBe("CYLINDER");
+});
+
+it("builds arcs as arcs, and intersects bodies", () => {
+    const slot = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "false" }));
+    // A 10 x 4 mm rectangle and a 2 mm radius circle's halves, 1 mm deep
+    expect(volumeProperties(slot.shape!).volume).toBeCloseTo((10 * 4 + Math.PI * 4) * 1e-9, 15);
+    const [lo, hi] = shapeBounds([slot.shape!]);
+    expect(hi[0] - lo[0]).toBeCloseTo(14e-3, 9);
+
+    const common = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "true" }));
+    expect(volumeProperties(common.shape!).volume).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
+    expect(common.createdBy).toEqual(["slot", "common"]);
+});
+
+it("writes a part as STEP, in millimeters, named as it is", () => {
+    const model = buildFeature(evaluator, "parts.fs", "ring", { outer: "10 * millimeter", inner: "4 * millimeter", filter: "true" });
+    const bytes = stepFile(model);
+    expect(new TextDecoder().decode(bytes)).toContain("PRODUCT('Ring'");
+    const oc = occ();
+    oc.FS.writeFile("/ring.step", bytes);
+    const reader = new oc.STEPControl_Reader_1();
+    reader.ReadFile("/ring.step");
+    reader.TransferRoots(new oc.Message_ProgressRange_1());
+    const shape = reader.OneShape();
+    oc.FS.unlink("/ring.step");
+    // Read back in millimeters, as written
+    expect(volumeProperties(shape).volume).toBeCloseTo(Math.PI * (10 ** 2 - 4 ** 2), 6);
+});
+
+it("draws a part's thumbnails at the size asked, the part fitted in them", () => {
+    const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});
+    const mesh = meshPart(model);
+    expect(mesh.edges.length).toBeGreaterThan(0);
+    expect(mesh.mateConnectors).toHaveLength(1);
+    for (const [width, height] of [[300, 300], [70, 40]] as const) {
+        const image = render(mesh, "iso", width, height);
+        const bytes = png(image);
+        const view = new DataView(bytes.buffer, bytes.byteOffset);
+        expect([view.getUint32(16), view.getUint32(20)]).toEqual([width, height]);
+        // The middle is the part, the corners background
+        const at = (x: number, y: number) => image.pixels[(y * width + x) * 3]!;
+        expect(Math.abs(at(width >> 1, height >> 1) - at(0, 0))).toBeGreaterThan(0.1);
+        expect(at(width - 1, height - 1)).toBeCloseTo(at(0, 0), 5);
+    }
+});
+
+it("reports a failing feature's error", () => {
+    expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
+    expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);
+});
+
+it("rolls a failing feature's geometry back", () => {
+    const context = evaluator.eval("newContextWithDefaults()");
+    const before = evaluator.eval("evaluateQueryCount(context, qEverything(EntityType.BODY))", "onshape/std/common.fs", { context });
+    evaluator.eval('broken(context, makeId("broken"), {})', "parts.fs", { context });
+    expect(evaluator.eval("evaluateQueryCount(context, qEverything(EntityType.BODY))", "onshape/std/common.fs", { context })).toBe(before);
+});
+
+it("leaves operations an error without geometry", () => {
+    const plain = new Evaluator(nodeFiles, repo);
+    expect(() => plain.eval('opExtrude(newContext(), newId() + "x", {})')).toThrow(FSError);
+    expect(() => plain.eval('opExtrude(newContext(), newId() + "x", {})')).toThrow(/isn't available in the evaluator/);
 });

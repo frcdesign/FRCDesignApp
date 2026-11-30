@@ -37,9 +37,9 @@ in `fs/src/lsp/project.ts`), so a test which makes its own `Project` costs littl
 The evaluator (`fs/src/eval/`) runs FeatureScript locally: a parser and an interpreter for the language, which runs
 std's own FeatureScript (units, vectors, transforms, lookup tables, and so on) on top of the built-ins (`@size`,
 `@sqrt`, ...) it implements in TypeScript. So code which computes values can be tested without Onshape: math, lookup
-tables, editing logic and manipulator change functions which don't query the Part Studio, and sketches. Nothing which
-models geometry runs: operations (`opExtrude`), evaluations (`evDistance`), and queries' results aren't available, and
-calling them is an error saying so.
+tables, editing logic and manipulator change functions which don't query the Part Studio, and sketches. By default
+nothing which models geometry runs: operations (`opExtrude`), evaluations (`evDistance`), and queries' results aren't
+available, and calling them is an error saying so. An evaluator with geometry (below) models what part sets use.
 
 Sketches are recorded rather than solved: each `skArc`, `skLineSegment`, and so on is kept as it's given, and
 `fs/src/eval/sketch.ts` reads a solved sketch back as geometry, so a test can check properties of a profile (that its
@@ -75,12 +75,15 @@ is visible), or check recorded sketches: see `fs/tests/featurescript/fs-eval-fea
 `fs/tests/featurescript/fs-eval-sketch.test.ts`. `fs/tests/eval-helpers.ts` compares values approximately. `fs eval`
 evaluates an expression from the command line, in std's scope or a file's (`-m`).
 
-For geometry-backed tests, pass `{ geometry: true }` as the evaluator's third argument. The TypeScript geometry layer
-in `fs/src/eval/geometry.ts` records bodies, face roles, mate connectors, feature snapshots and transient queries while
-using deterministic triangle meshes for offline operations: `opExtrude`, `opRevolve`, union booleans, construction
-geometry and deletion, without Onshape. It's partial: sketch arcs are straight segments, regions don't subtract their
-inner loops, and subtraction and intersection are errors, so it can't build real part sets yet (the Python it replaced
-used OpenCascade). The focused coverage is in `fs/tests/geometry.test.ts`.
+Tests of geometry pass `{ geometry: true }` as the evaluator's third argument, after `await loadGeometryKernel()`
+(`fs/src/eval/geometry-node.ts`), which loads OpenCascade (opencascade.js's WebAssembly) in a few seconds. Then
+operations, queries and evaluations model real geometry, as `fs render` builds parts with them (see
+[rendering.md](rendering.md)): sketches with their regions and inner loops, extrude, revolve, union, subtraction and
+intersection, mate connectors, properties and attributes. `buildFeature` (`fs/src/eval/build-part.ts`) builds a
+feature in a new Part Studio and returns its model, whose parts' shapes a test can measure (`volumeProperties`,
+`shapeBounds`). `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
+thumbnails `fs render` writes. `fs/tests/featurescript/part-sets-geometry.test.ts` builds the part sets' bearings and
+checks them against vendors' STEP files, and checks a catalog's `index.json` and files.
 
 The evaluator follows Onshape's semantics where std shows them (maps iterate in key order, enums by ordinal; assigning
 undefined to a key removes it; overloads are chosen by their parameters' types), but it's not Onshape: number
