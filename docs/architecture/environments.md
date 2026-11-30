@@ -79,11 +79,110 @@ interface TeardownResult {
 }
 ```
 
+`src/backend/features/auth/broker.ts`, the OAuth broker:
+
+```ts
+function usesBroker(environment: string | undefined): boolean;
+function oauthRedirectUri(
+    environment: string | undefined,
+    appUrl: string
+): string;
+function makeState(random: string, origin?: string): string;
+function stateOrigin(state: string | undefined): string | undefined;
+function decideCallback(query: URLSearchParams, appUrl: string): BrokerDecision;
+function isBrokeredOrigin(origin: string, brokerOrigin: string): boolean; // names.ts
+```
+
+```ts
+type BrokerDecision =
+    /** This environment started the sign-in: finish it here. */
+    | { action: "finish" }
+    /** Another of ours did: send the callback's query on to it. */
+    | { action: "forward"; url: string }
+    /** The state names an origin that isn't ours. */
+    | { action: "refuse"; origin: string };
+```
+
+`src/backend/features/environments/owner-token.ts`:
+
+```ts
+function getOwnerToken(env: AppBindings): Promise<OwnerToken | undefined>;
+```
+
+```ts
+interface OwnerToken {
+    accessToken: string;
+    /** Epoch ms. */
+    expiresAt: number;
+}
+```
+
+`src/backend/features/environments/registry.ts` and `choice.ts`, staging's
+selector:
+
+```ts
+function registerEnvironment(
+    kv: KVNamespace,
+    environment: PrEnvironment
+): Promise<void>;
+function unregisterEnvironment(
+    kv: KVNamespace,
+    prNumber: number
+): Promise<void>;
+function listEnvironments(kv: KVNamespace): Promise<PrEnvironment[]>;
+function setChosenEnvironment(c: AppContext, prNumber: number | null): void;
+function chosenInitUrl(c: AppContext): Promise<string | undefined>;
+```
+
+`src/backend/features/environments/contract.ts`, a leaf:
+
+```ts
+/** One pull request's environment, as CI registers it on staging. */
+type PrEnvironment = {
+    number: number;
+    title: string;
+    branch: string;
+    /** The commit deployed. */
+    commit: string;
+    /** The PR Worker's origin. */
+    url: string;
+    /** Its backend workspace in Onshape, once it has one. */
+    backendWorkspaceUrl?: string;
+    /** Epoch ms, when CI last registered it. */
+    updatedAt: number;
+};
+
+interface EnvironmentList {
+    environments: PrEnvironment[];
+    /** The pull request this browser opens; undefined for staging itself. */
+    chosen?: number;
+}
+
+/** GET /api/environment: which deployment this is, for the banner and demo mode. */
+interface EnvironmentInfo {
+    kind: EnvironmentKind;
+    /** A PR environment's pull request. */
+    pr?: { number: number; url: string; backendWorkspaceUrl?: string };
+    /** Staging's selector, from any environment that has one. */
+    selectorUrl?: string;
+}
+```
+
 `src/backend/features/environments/routes.ts`:
 
 ```text
-POST /api/ci/teardown
+GET    /api/environment
+GET    /api/environments                 staging; signed in
+POST   /api/environments/choice          staging; signed in
+PUT    /api/ci/environments/:number      staging; CI
+DELETE /api/ci/environments/:number      staging; CI
+POST   /api/ci/onshape-token             staging; CI
+POST   /api/ci/teardown                  a PR environment; CI
 ```
+
+The frontend: `src/frontend/features/environments/queries.ts`,
+`components/environment-banner.tsx` (`EnvironmentBanner`, above the navbar),
+and the selector page, `src/frontend/routes/_pages/environments.tsx`.
 
 `scripts/environments/wrangler-env.ts` (run by CI):
 
@@ -127,6 +226,16 @@ The workflows: `.github/workflows/ci.yml` calls `pr-environment.yml`;
 - A PR environment lives until its pull request closes. Nothing else expires
   it, but the sweep.
 
+Staging also keeps:
+
+- **KV** `pr-environment:` — by pull request number, the `PrEnvironment` CI
+  registered on its last deploy. No expiry: teardown deletes it, and a lost
+  one comes back with the next push.
+- **Cookie** `__Host-frc-design-app-environment` — the pull request this
+  browser's panel opens, for 30 days; partitioned, as the auth cookies are.
+- The owner's `background-session:` and `session:` entries
+  ([auth.md](./auth.md)), which CI's token is read from.
+
 ## Flows
 
 ### Configuring a PR environment
@@ -163,6 +272,9 @@ Environment:
 5. Sets the Worker's secrets: prod's `OAUTH_CLIENT_ID` and
    `OAUTH_CLIENT_SECRET`, and `CI_SECRET`.
 
+6. Registers the environment on staging (`PUT /api/ci/environments/:n`):
+   its pull request's title, branch and commit, and its url.
+
 Then the `comment` job posts or updates one comment on the pull request,
 found by its `<!-- pr-environment -->` marker, linking the environment.
 
@@ -180,6 +292,62 @@ found by its `<!-- pr-environment -->` marker, linking the environment.
 `pr-sweep.yml` runs daily, lists the PR Workers (`prsWithWorkers`), and tears
 down each whose pull request isn't open.
 
+### Signing in outside production
+
+Onshape takes only redirect uris registered on the OAuth app beforehand, and a
+PR environment's origin is new with each pull request. So staging, PR and seed
+environments sign in through prod's OAuth app, with staging's callback
+registered on it (`usesBroker`):
+
+1. `/auth/sign-in` names `https://staging.frcdesign.org/auth/callback` as its
+   redirect uri (`oauthRedirectUri`), and puts its own origin in the state
+   after the random part (`makeState`). The login cookie holds the whole
+   state, as always.
+2. Onshape returns to staging's callback. `decideCallback` reads the origin
+   from the state:
+    - none, or staging's own: staging finishes the sign-in itself;
+    - staging or a PR Worker's origin (`isBrokeredOrigin`): a 302 sends the
+      callback's whole query, code, state and any `error`, on to
+      `<origin>/auth/callback`;
+    - any other: `/sign-in-error` with `unknown_origin`. Nothing is forwarded.
+3. The PR environment's callback checks its login cookie's state as usual,
+   and exchanges the code naming the same redirect uri.
+
+Production and dev name their own `APP_URL`, as before, and put no origin in
+the state. A session is per origin, so a person signs in once on each PR
+environment.
+
+### CI's Onshape token
+
+CI acts on Onshape as the owner, through prod's OAuth app, with no user there:
+
+1. A workflow calls staging's `POST /api/ci/onshape-token` with `CI_SECRET`.
+2. `getOwnerToken` reads the owner's latest session
+   (`background-session:<OWNER_USER_ID>`), refreshing it first if it would
+   expire within 20 minutes, as a request's session refreshes.
+3. It answers the access token and its expiry. With no session, or one that
+   can't refresh, it answers 409, which fails the workflow saying to sign in
+   on staging again, as the owner.
+
+The refresh token never leaves staging.
+
+### The selector
+
+1. Staging's banner, and every PR environment's, links to
+   `https://staging.frcdesign.org/environments`, carrying the panel's launch
+   query (`useLaunchQuery`).
+2. The page, for a signed-in caller, lists staging and the registered PR
+   environments, newest first.
+3. Choosing one sets the choice cookie (`POST /api/environments/choice`), then
+   goes to `/init` with the launch query, or, opened outside Onshape, to the
+   chosen environment itself.
+4. Staging's `/init` sends the panel to the chosen environment's own `/init`,
+   with the same query (`chosenInitUrl`), before anything else. A choice
+   whose environment is no longer registered is cleared, and staging opens.
+
+A PR environment's banner names its pull request, and links to it and to its
+backend workspace.
+
 ## Invariants
 
 - A fork's pull request never deploys and never sees a secret: every job that
@@ -191,16 +359,27 @@ down each whose pull request isn't open.
   only `PARTS`, which nothing writes.
 - `/api/ci/*` answers only a request carrying `CI_SECRET`, and doesn't exist
   where it's unset.
-- Teardown deletes the Worker before its resources.
+- Teardown deletes the Worker before its resources.- Staging's callback forwards a code only to staging itself or a PR Worker's
+  origin (`frc-design-app-pr-<n>.frcdesign-org.workers.dev`, https). Production
+  and dev never broker.
+- A brokered sign-in is finished only by the origin that started it: its login
+  cookie holds the state, origin included.
+- The owner's refresh token never leaves staging; CI gets only an access
+  token.
+- Staging's `/init` sends the panel only to a registered environment's url,
+  which only CI writes.
 
 ## Failure and recovery
 
-| Failure                                      | Result                                               | Recovery                                      |
-| -------------------------------------------- | ---------------------------------------------------- | --------------------------------------------- |
-| A deploy fails partway                       | The comment says so; what was made stays             | Push again: every step finds what's there     |
-| `MAX_ENVIRONMENTS` reached                   | The check runs; no environment                       | Push again once another pull request closes   |
-| Teardown fails, or a closed event was missed | The Worker and its resources stay                    | `pr-sweep.yml` deletes them, daily or by hand |
-| No session works at teardown                 | Webhooks stay registered at the deleted Worker's url | Onshape drops them once deliveries fail       |
+| Failure                                      | Result                                                                                | Recovery                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------- |
+| A deploy fails partway                       | The comment says so; what was made stays                                              | Push again: every step finds what's there     |
+| `MAX_ENVIRONMENTS` reached                   | The check runs; no environment                                                        | Push again once another pull request closes   |
+| Teardown fails, or a closed event was missed | The Worker and its resources stay                                                     | `pr-sweep.yml` deletes them, daily or by hand |
+| The owner's staging session can't refresh    | CI's token request answers 409; the workflow fails saying to sign in on staging again | The owner signs in on staging                 |
+| Staging is down                              | PR environments can't sign in; CI can't get a token or register                       | Wait for staging; push again                  |
+| The chosen environment was torn down         | Staging's `/init` clears the choice and opens staging                                 | Automatic                                     |
+| No session works at teardown                 | Webhooks stay registered at the deleted Worker's url                                  | Onshape drops them once deliveries fail       |
 
 ## Decisions
 
@@ -217,5 +396,25 @@ down each whose pull request isn't open.
   request open at once in practice.
 - **No app changes, no environment.** A pull request of FeatureScripts alone
   deploys the same app staging runs.
+
+- **Redirect, not proxy.** Staging's `/init` sends the panel to the PR
+  Worker's own origin. Its cookies, webhooks (`APP_URL`) and `ClientRelay`
+  WebSocket then work as they do anywhere, with no proxy layer to keep
+  correct. Signing in once per environment is the cost.
+- **The origin rides in the state.** The state is the one value Onshape
+  hands back untouched, and the login cookie already binds it to the browser
+  that started the sign-in. Staging needs no storage of its own for a sign-in
+  in flight.
+- **The selector is for anyone signed in.** Editors and up would leave out
+  testers and reviewers on no library's team, and PR environments are public
+  anyway. The choice only changes the chooser's own panel.
+- **Staging shows a banner too.** It is the selector's way in from the panel.
+- **CI's token comes from the owner's staging session, not API keys.** Calls
+  through the public App Store app don't count toward the annual limits; API
+  keys get 2,500 a year on Standard and Free plans.
+- **`onshape.yml`'s releases keep their API keys.** A release spends tens of
+  calls, a few times a month, well inside the allocation. On the token, every
+  release would wait on staging being up and the owner's session refreshing,
+  and a release half made is costly to finish by hand.
 
 _Last reviewed: 2026-11-30_

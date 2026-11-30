@@ -6,7 +6,9 @@ export const SIGN_IN_ERROR_PATH = "/sign-in-error";
 /** Ours, for a callback Onshape sent without an `error` of its own. */
 export enum CallbackProblem {
     MISSING_CODE = "missing_code",
-    STATE_MISMATCH = "state_mismatch"
+    STATE_MISMATCH = "state_mismatch",
+    /** Staging's broker was handed a state naming an origin that isn't ours. */
+    UNKNOWN_ORIGIN = "unknown_origin"
 }
 
 /** Long enough for Onshape's `error_description`, short enough for a url. */

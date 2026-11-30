@@ -12,6 +12,7 @@ team, plus one owner set by configuration.
 | Path                                                        | Role                                                                               |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `src/backend/features/auth/onshape-oauth.ts`                | The OAuth handshake: authorize url, code exchange, token shape                     |
+| `src/backend/features/auth/broker.ts`                       | Outside production and dev: staging's callback, the state carrying the origin      |
 | `src/backend/features/auth/login.ts`                        | A sign-in in flight, held in its own short cookie                                  |
 | `src/backend/features/auth/session.ts`                      | The session cookie and its KV record                                               |
 | `src/backend/features/auth/request-auth.ts`                 | `productionAuth`: resolves the caller, their Onshape client and level              |
@@ -95,9 +96,14 @@ team, plus one owner set by configuration.
    an enterprise's id alone: a classroom's is refused as "Invalid company ID".
    The app's own **Sign in** passes the launch's `sessionCompanyId` the same
    way. The redirect url must be a local path.
-4. The authorize request names `APP_URL/auth/callback` as its redirect uri,
-   which must be registered on the OAuth app. Onshape returns there; the callback checks
-   the state, exchanges the code, starts a session (a new id), and redirects back.
+4. The authorize request names a redirect uri registered on the OAuth app
+   (`oauthRedirectUri`): `APP_URL/auth/callback` in production and dev, and
+   staging's callback in staging, PR and seed environments, which put their
+   own origin in the state. Staging's callback sends a sign-in another of our
+   origins started on to that origin's callback
+   ([environments.md](./environments.md#signing-in-outside-production)).
+   The callback that started it checks the state, exchanges the code naming
+   the same redirect uri, starts a session (a new id), and redirects back.
    When it can't, it never answers with a bare error, which would leave the
    panel's frame blank: `access_denied` goes to `/grant-denied`, a missing
    login cookie to `/cookie-error`, and any other `error` from Onshape, a
@@ -207,22 +213,22 @@ each of them and each guard reads that library's access. The section and the
 
 ## Environment variables
 
-| Name                                     | Where it is set                                      | Read by                                        | Effect                                                                                                  |
-| ---------------------------------------- | ---------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | Secrets per environment; `.env` locally              | `onshape-oauth.ts`                             | The Onshape OAuth app                                                                                   |
-| `OWNER_USER_ID`                          | `wrangler.jsonc` vars                                | `request-auth.ts`, `background-sessions.ts`    | The owner; unset grants nobody                                                                          |
-| `NODE_ENV`                               | `wrangler.jsonc` vars                                | `request-auth.ts`                              | Anything but `production` arms the two dev overrides below                                              |
-| `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                               | Server and client                              | Server grants it (dev only); client views the app at it by default                                      |
-| `FORCE_SIGNED_IN`                        | `.env`                                               | `request-auth.ts`                              | Dev only: signed in as a fake user with no Onshape session                                              |
-| `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev     | `onshape-oauth.ts`, webhooks, `vite.config.ts` | Where the app is served: the OAuth redirect uri, every webhook url, and the host the dev server accepts |
-| `FEATURESCRIPTS_DOCUMENT_ID`             | `wrangler.jsonc` vars                                | `featurescripts/workflow.ts`                   | The frontend document the FeatureScripts tab loads; unset loads nothing                                 |
-| `ENVIRONMENT`                            | `wrangler.jsonc` vars; generated for PR environments | `features/environments/`                       | Which deployment this is (`EnvironmentKind`); unset is dev                                              |
-| `CI_SECRET`                              | Secret in staging, PR and seed environments          | `environments/ci-auth.ts`                      | The bearer token `/api/ci/*` takes from GitHub Actions; unset, those routes don't exist                 |
-| `PR_NUMBER`, `PR_URL`                    | Generated for PR environments                        | `features/environments/`                       | The pull request a PR environment is for                                                                |
-| `DISCORD_APP_WEBHOOK_URL`                | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | Discord webhook for reports about the app and the Version Manager; unset refuses them                   |
-| `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for FRCDesignLib and MKCad                                                                    |
-| `DISCORD_CONFIG_LIB_WEBHOOK_URL`         | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for ConfigLib                                                                                 |
-| `DISCORD_FEATURESCRIPTS_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for FeatureScripts                                                                            |
+| Name                                     | Where it is set                                      | Read by                                        | Effect                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | Secrets per environment; `.env` locally              | `onshape-oauth.ts`                             | The Onshape OAuth app: prod's in production, staging, PR and seed environments                                                |
+| `OWNER_USER_ID`                          | `wrangler.jsonc` vars                                | `request-auth.ts`, `background-sessions.ts`    | The owner; unset grants nobody                                                                                                |
+| `NODE_ENV`                               | `wrangler.jsonc` vars                                | `request-auth.ts`                              | Anything but `production` arms the two dev overrides below                                                                    |
+| `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                               | Server and client                              | Server grants it (dev only); client views the app at it by default                                                            |
+| `FORCE_SIGNED_IN`                        | `.env`                                               | `request-auth.ts`                              | Dev only: signed in as a fake user with no Onshape session                                                                    |
+| `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev     | `onshape-oauth.ts`, webhooks, `vite.config.ts` | Where the app is served: the OAuth redirect uri in production and dev, every webhook url, and the host the dev server accepts |
+| `FEATURESCRIPTS_DOCUMENT_ID`             | `wrangler.jsonc` vars                                | `featurescripts/workflow.ts`                   | The frontend document the FeatureScripts tab loads; unset loads nothing                                                       |
+| `ENVIRONMENT`                            | `wrangler.jsonc` vars; generated for PR environments | `features/environments/`                       | Which deployment this is (`EnvironmentKind`); unset is dev                                                                    |
+| `CI_SECRET`                              | Secret in staging, PR and seed environments          | `environments/ci-auth.ts`                      | The bearer token `/api/ci/*` takes from GitHub Actions; unset, those routes don't exist                                       |
+| `PR_NUMBER`, `PR_URL`                    | Generated for PR environments                        | `features/environments/`                       | The pull request a PR environment is for                                                                                      |
+| `DISCORD_APP_WEBHOOK_URL`                | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | Discord webhook for reports about the app and the Version Manager; unset refuses them                                         |
+| `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for FRCDesignLib and MKCad                                                                                          |
+| `DISCORD_CONFIG_LIB_WEBHOOK_URL`         | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for ConfigLib                                                                                                       |
+| `DISCORD_FEATURESCRIPTS_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                         | The same, for FeatureScripts                                                                                                  |
 
 `README.md` also lists `API_ACCESS_KEY` and `API_SECRET_KEY`, which no code
 reads.
@@ -315,6 +321,10 @@ missing.
   fails in Firefox, which partitions a frame's cookies regardless, so the
   expiry lands on the new cookie. New names leave the old cookies unread until
   they expire; `__Host-` also keeps a subdomain from setting them.
+- **One OAuth app outside dev.** Staging and every PR environment sign in
+  through prod's App Store app, whose calls don't count toward the annual API
+  limits. Its redirect uris are registered ahead of time, so staging brokers
+  the callback for the rest ([environments.md](./environments.md)).
 - **Login state in a cookie, not KV.** A caller who abandons sign-in keeps the
   session they had, and nothing needs cleaning up.
 

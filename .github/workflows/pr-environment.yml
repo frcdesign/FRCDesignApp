@@ -12,6 +12,7 @@ env:
     MAX_ENVIRONMENTS: 10
     PR: ${{ github.event.pull_request.number }}
     NAME: pr-${{ github.event.pull_request.number }}
+    STAGING_URL: https://staging.frcdesign.org
 
 jobs:
     app:
@@ -111,6 +112,25 @@ jobs:
                   }))' > "$RUNNER_TEMP/secrets.json"
                   npx wrangler secret bulk "$RUNNER_TEMP/secrets.json" --name "frc-design-app-$NAME"
                   rm "$RUNNER_TEMP/secrets.json"
+
+            # Where staging's selector lists it.
+            - name: Register the environment on staging
+              if: steps.plan.outputs.skipped == ''
+              env:
+                  CI_SECRET: ${{ secrets.CI_SECRET }}
+                  TITLE: ${{ github.event.pull_request.title }}
+                  BRANCH: ${{ github.event.pull_request.head.ref }}
+                  COMMIT: ${{ github.event.pull_request.head.sha }}
+                  URL: ${{ steps.deploy.outputs.url }}
+              run: |
+                  node -e 'process.stdout.write(JSON.stringify({
+                      title: process.env.TITLE,
+                      branch: process.env.BRANCH,
+                      commit: process.env.COMMIT,
+                      url: process.env.URL
+                  }))' | curl -fsS -X PUT --data @- \
+                      -H "Authorization: Bearer $CI_SECRET" -H "Content-Type: application/json" \
+                      "$STAGING_URL/api/ci/environments/$PR"
 
     comment:
         needs: [app]

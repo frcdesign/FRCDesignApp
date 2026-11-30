@@ -31,7 +31,7 @@ export interface AuthTokens {
 }
 
 /** A signed-in session: what it takes to call Onshape, and who is calling. */
-interface Session extends AuthTokens {
+export interface Session extends AuthTokens {
     /** Resolved on first use, since signing in never needs to ask. */
     userId?: string;
 }

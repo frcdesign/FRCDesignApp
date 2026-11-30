@@ -54,6 +54,12 @@ jobs:
                   echo "::error::The bucket still isn't empty."
                   exit 1
 
+            # Before the Worker goes, so a failure leaves it for the sweep to try again.
+            - name: Take it off staging's selector
+              run: |
+                  curl -fsS -X DELETE -H "Authorization: Bearer $CI_SECRET" \
+                      "https://staging.frcdesign.org/api/ci/environments/$PR"
+
             - name: Delete the Worker and its resources
               run: npx tsx scripts/environments/cloudflare.ts teardown "$NAME"
 

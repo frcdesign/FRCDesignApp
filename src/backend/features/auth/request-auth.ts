@@ -15,7 +15,13 @@ import {
     makeAuthTokens,
     TOKEN_ENDPOINT
 } from "./onshape-oauth";
-import { getSession, getSessionId, saveSession } from "./session";
+import {
+    type AuthTokens,
+    type Session,
+    getSession,
+    getSessionId,
+    saveSession
+} from "./session";
 import { cookieNames } from "./cookie-options";
 import { getSessionCompanyId } from "./company";
 import { PERSONAL_COMPANY_ID } from "./personal-company";
@@ -23,23 +29,30 @@ import { PERSONAL_COMPANY_ID } from "./personal-company";
 /** Stable fake user id used for FORCE_SIGNED_IN testing sessions. */
 const FORCE_SIGNED_IN_USER_ID = "force-signed-in-user";
 
+/** Trades the session's refresh token for new tokens, and saves them. */
+export async function refreshSessionTokens(
+    kv: KVNamespace,
+    sessionId: string,
+    session: Session
+): Promise<AuthTokens> {
+    const oauthClient = getOauthClient();
+    const newTokens = await oauthClient
+        .refreshAccessToken(TOKEN_ENDPOINT, session.refreshToken, [])
+        .then((refreshed) => makeAuthTokens(refreshed));
+
+    // Awaited: a cancelled write leaves the old token, so every request refreshes.
+    await saveSession(kv, sessionId, { ...session, ...newTokens });
+    return newTokens;
+}
+
 export async function getOnshapeApiFromSessionId(
     kv: KVNamespace,
     sessionId: string
 ): Promise<OAuthApi> {
     const session = await getSession(kv, sessionId);
 
-    const refreshCallback = async () => {
-        const oauthClient = getOauthClient();
-        const newTokens = await oauthClient
-            .refreshAccessToken(TOKEN_ENDPOINT, session.refreshToken, [])
-            .then((refreshed) => makeAuthTokens(refreshed));
-
-        // Awaited: a cancelled write leaves the old token, so every request refreshes.
-        await saveSession(kv, sessionId, { ...session, ...newTokens });
-
-        return newTokens.accessToken;
-    };
+    const refreshCallback = async () =>
+        (await refreshSessionTokens(kv, sessionId, session)).accessToken;
 
     let accessToken = session.accessToken;
     // If the token expired in the past, refresh immediately

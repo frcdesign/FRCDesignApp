@@ -232,6 +232,30 @@ the app makes of them.
   such company, so it can't be watched — _documented_ (`companyId` on a
   webhook) and _observed_. Members are paged, 20 at a time — _observed_.
 
+## OAuth apps
+
+- **An OAuth app takes several redirect urls**, each registered on it ahead of
+  time in the developer portal; an authorize request naming any other is
+  refused — the owner. Staging's callback is registered on prod's app beside
+  prod's own ([environments.md](./architecture/environments.md)).
+- **Changing a public App Store app's scopes may make every user grant it
+  again** — the owner. So prod's app keeps the scopes it has, delete
+  included.
+- **Whether a new grant revokes the user's other refresh tokens** for the
+  same app is _unverified_. If it does:
+    - the owner signing in on staging, through prod's app, signs them out of
+      production, and production's background sessions
+      (`background-sessions.ts`) lose the owner's until they open production
+      again;
+    - CI's token, read from the owner's staging session, and the owner's own
+      sign-ins on production fight: each sign-in on one revokes the other's.
+
+    `docs/staging-runbook.md` checks it before anyone relies on staging.
+
+- **Who sees a private OAuth app's extensions**, and how to share them with
+  testers, is _unverified_. Staging's app is private;
+  `docs/staging-runbook.md` checks it.
+
 ## Permissions
 
 - `GET /documents/{did}/permissionset` answers the caller's permissions on a

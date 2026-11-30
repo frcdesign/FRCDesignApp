@@ -5,6 +5,7 @@ import { requireSignInMiddleware } from "../auth/guards";
 import { trackAppOpen } from "../analytics/tracking";
 import { ACCESS_PROBLEM_PARAM } from "./access-problem";
 import { findAccessProblem } from "./document-access";
+import { chosenInitUrl } from "../environments/choice";
 
 /** Marks the `/init` a sign-in returns to; see {@link needsSignIn}. */
 const SIGN_IN_ATTEMPTED = "signInAttempted";
@@ -45,6 +46,11 @@ export const entryRoutes = getApp();
  * first: a session for the right company can still be one Onshape refuses.
  */
 entryRoutes.get("/init", cacheMiddleware(), async (c) => {
+    // Staging's selector: the chosen PR environment signs in and opens on its own origin.
+    const chosen = await chosenInitUrl(c);
+    if (chosen) {
+        return c.redirect(chosen);
+    }
     // A version can't be changed, so there is nothing to insert into.
     const instanceType = c.req.query("instanceType");
     if (instanceType === "v" || instanceType === "m") {

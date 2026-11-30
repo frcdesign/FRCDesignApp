@@ -40,6 +40,14 @@ export function rememberOverriddenSession(
     return rememberBackgroundSession(kv, OVERRIDDEN_USER, sessionId);
 }
 
+/** The user's latest session id, if they're one whose sessions are kept. */
+export function findBackgroundSessionId(
+    kv: KVNamespace,
+    userId: string
+): Promise<string | undefined> {
+    return backgroundSessions.get(kv, userId);
+}
+
 async function getLiveApi(
     kv: KVNamespace,
     userId: string

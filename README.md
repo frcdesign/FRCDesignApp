@@ -84,6 +84,10 @@ Next, add the necessary Extensions to your OAuth application so you can see it i
 
 You should now be able to see your Test App in the right panel of any Part Studios or Assemblies you open.
 
+### Staging and pull request environments
+
+These don't use a test app of their own. Staging and every pull request's environment sign in through production's OAuth app, which has `https://staging.frcdesign.org/auth/callback` registered beside its own redirect URL. Staging's callback sends each sign-in on to the environment that started it. Staging's own extensions are on a separate, private OAuth app, whose action URLs open `https://staging.frcdesign.org/init`. See [docs/architecture/environments.md](docs/architecture/environments.md) and, for setting them up, [docs/staging-runbook.md](docs/staging-runbook.md).
+
 ## Onshape API Key Setup (optional)
 
 This step is only required if you want to use the Onshape API from local scripts, such as the `fs` command, using a `KeyApi` instance.

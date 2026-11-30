@@ -5,17 +5,30 @@ import { type AppContext } from "../../lib/context";
 import { type AuthTokens, beginSession } from "./session";
 import { startLogin, takeLogin } from "./login";
 import { cookieNames } from "./cookie-options";
+import {
+    EnvironmentKind,
+    toEnvironmentKind
+} from "../environments/environment";
 import { CallbackProblem, signInErrorUrl } from "./sign-in-error";
+import {
+    decideCallback,
+    makeState,
+    oauthRedirectUri,
+    usesBroker
+} from "./broker";
 
 const AUTH_ENDPOINT = "https://oauth.onshape.com/oauth/authorize";
 export const TOKEN_ENDPOINT = "https://oauth.onshape.com/oauth/token";
 
-/** The redirect uri must match one registered on the Onshape OAuth app. */
+/**
+ * The redirect uri must match one registered on the Onshape OAuth app: the
+ * app's own in production and dev, staging's everywhere else (`broker.ts`).
+ */
 export function getOauthClient(): OAuth2Client {
     return new OAuth2Client(
         env.OAUTH_CLIENT_ID,
         env.OAUTH_CLIENT_SECRET,
-        `${env.APP_URL}/auth/callback`
+        oauthRedirectUri(env.ENVIRONMENT, env.APP_URL)
     );
 }
 
@@ -35,7 +48,11 @@ export function doSignIn(
 ): string {
     const oauthClient = getOauthClient();
 
-    const state = generateState();
+    // Brokered, the state names this origin, for staging's callback to send it back to.
+    const state = makeState(
+        generateState(),
+        usesBroker(c.env.ENVIRONMENT) ? c.env.APP_URL : undefined
+    );
 
     startLogin(c, { state, redirectUrl });
 
@@ -52,6 +69,26 @@ export function doSignIn(
 }
 
 export async function doCallback(c: AppContext): Promise<Response> {
+    if (toEnvironmentKind(c.env.ENVIRONMENT) === EnvironmentKind.STAGING) {
+        const decision = decideCallback(
+            new URL(c.req.url).searchParams,
+            c.env.APP_URL
+        );
+        switch (decision.action) {
+            case "forward":
+                return c.redirect(decision.url);
+            case "refuse":
+                console.warn("Refused to forward a sign-in", {
+                    origin: decision.origin
+                });
+                return c.redirect(
+                    signInErrorUrl({ error: CallbackProblem.UNKNOWN_ORIGIN })
+                );
+            case "finish":
+                break;
+        }
+    }
+
     const search = c.req.query() as Record<string, string | undefined>;
 
     // The user clicked "Deny access" on the sign in page

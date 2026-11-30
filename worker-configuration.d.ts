@@ -10,6 +10,7 @@ interface __BaseEnv_Env {
 	OWNER_USER_ID: "5eace32713a966103efd2a9c";
 	NODE_ENV: "production" | "development";
 	APP_URL: "https://staging.frcdesign.org" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
+	ENVIRONMENT: "staging" | "production" | "development";
 	FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 	API_ACCESS_KEY: string;
 	API_SECRET_KEY: string;
@@ -37,6 +38,7 @@ declare namespace Cloudflare {
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
 		NODE_ENV: "production";
 		APP_URL: "https://staging.frcdesign.org";
+		ENVIRONMENT: "staging";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;
@@ -59,6 +61,7 @@ declare namespace Cloudflare {
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
 		NODE_ENV: "production";
 		APP_URL: "https://app.frcdesign.org";
+		ENVIRONMENT: "production";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;
@@ -79,7 +82,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "OWNER_USER_ID" | "NODE_ENV" | "APP_URL" | "FEATURESCRIPTS_DOCUMENT_ID" | "API_ACCESS_KEY" | "API_SECRET_KEY" | "OAUTH_CLIENT_ID" | "OAUTH_CLIENT_SECRET" | "VITE_ACCESS_LEVEL_OVERRIDE">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "OWNER_USER_ID" | "NODE_ENV" | "APP_URL" | "ENVIRONMENT" | "FEATURESCRIPTS_DOCUMENT_ID" | "API_ACCESS_KEY" | "API_SECRET_KEY" | "OAUTH_CLIENT_ID" | "OAUTH_CLIENT_SECRET" | "VITE_ACCESS_LEVEL_OVERRIDE">> {}
 }
 
 // Begin runtime types

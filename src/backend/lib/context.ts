@@ -39,6 +39,11 @@ export interface AppBindings {
     ENVIRONMENT?: string;
     /** Shared with GitHub Actions, for `/api/ci/*`; unset where CI never calls. */
     CI_SECRET?: string;
+    /** A PR environment's pull request; see `features/environments/`. */
+    PR_NUMBER?: string;
+    PR_URL?: string;
+    /** A PR environment's backend workspace in Onshape. */
+    BACKEND_WORKSPACE_URL?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */
