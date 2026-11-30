@@ -3,6 +3,9 @@
 
 # Folder the backend document's Feature Studios are mirrored to (Onshape folders become subfolders).
 path = "featurescripts"
+# Folders holding scripts the app sends Onshape to evaluate (its evaluate FeatureScript endpoint): each `.fs` file in them
+# is one lambda, exactly as it's sent, which sees std's common.fs. `fs check` and `fs format` cover them; nothing pushes them.
+scripts = ["src/backend"]
 # The copy of Onshape's std library, for checking and evaluating FeatureScript against.
 std = "fs/std"
 # The backend document synced with `path` (`fs push`/`fs pull`), which every release's version is made in.

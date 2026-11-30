@@ -232,6 +232,29 @@ describe("projects", () => {
         }
     });
 
+    it("scripts Onshape evaluates", async () => {
+        // A lambda in a scripts folder sees std's common.fs, with no header or imports
+        const root = repo();
+        writeText(`${root}/fs.toml`, 'scripts = ["src"]\n' + BACKEND_CONFIG);
+        const source =
+            "function(context is Context, queries is map)\n{\n" +
+            "    return size(evaluateQuery(context, qEverything(EntityType.BODY))) + missing;\n}\n";
+        writeText(`${root}/src/scan.fs`, source);
+        const uri = pathToUri(`${root}/src/scan.fs`);
+        const [client] = await initialized(root);
+        try {
+            open(client, uri, source);
+            const message = await client.waitFor((m) => m.method === "textDocument/publishDiagnostics");
+            expect(message.params.diagnostics.map((d: Message) => d.message)).toEqual([
+                "missing isn't defined in this file or anything it imports."
+            ]);
+            const at = { textDocument: { uri }, position: { line: 2, character: 20 } };
+            expect((await client.request("textDocument/hover", at)).contents.value).toContain("evaluateQuery");
+        } finally {
+            await client.close();
+        }
+    });
+
     it("std navigation", async () => {
         // Go to Definition into the copy of std, and in std's files, which get no diagnostics
         const root = repo();

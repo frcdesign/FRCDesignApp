@@ -196,7 +196,9 @@ export class Project {
         public codeDir: string,
         public studiosPath: string,
         /** A copy of the std library's source (see `fs pull-std`), if there is one */
-        public stdDir: string | null = null
+        public stdDir: string | null = null,
+        /** The folders holding scripts Onshape evaluates (see `Module.script`) */
+        public scriptDirs: string[] = []
     ) {}
 
     /** Whether path is in the project's copy of std. */
@@ -241,7 +243,29 @@ export class Project {
         return resolved === codeDir || isInside(codeDir, resolved);
     }
 
+    /** Whether path is a script Onshape evaluates: a `.fs` file in a scripts folder. */
+    isScript(path: string): boolean {
+        if (!path.endsWith(".fs")) return false;
+        const resolved = this.resolvePath(path);
+        return this.scriptDirs.some((folder) => isInside(this.resolvePath(folder), resolved));
+    }
+
     // Files
+
+    /** The scripts Onshape evaluates, which nothing imports and `fs` never pushes. */
+    scriptFiles(): string[] {
+        const paths = new Set<string>();
+        for (const folder of this.scriptDirs) {
+            if (!this.files.stat(folder)?.isDirectory) continue;
+            for (const path of this.files.walk(folder, ".fs")) paths.add(this.files.resolve(path));
+        }
+        for (const path of this.overlays.keys()) if (this.isScript(path)) paths.add(path);
+        return [...paths].sort(comparePaths);
+    }
+
+    scriptModules(): Module[] {
+        return this.scriptFiles().flatMap((path) => this.module(path) ?? []);
+    }
 
     listFiles(): string[] {
         if (this.snapshotFiles !== null) return this.snapshotFiles;
@@ -284,10 +308,11 @@ export class Project {
         }
         const cached = this.moduleCache.get(path);
         if (cached && cached[0] === cacheKey) return cached[1];
+        const script = this.isScript(path);
         const relative = this.inStd(path)
             ? // As std's files import each other
               STD_PREFIX + relativeTo(path, this.resolvePath(this.stdDir!))
-            : relativeTo(path, this.resolvePath(this.codeDir));
+            : relativeTo(path, this.resolvePath(script ? this.root : this.codeDir));
         let shared = fileModules.get(this.files);
         if (!shared) {
             shared = new Map();
@@ -295,11 +320,16 @@ export class Project {
         }
         const sharedEntry = source === null ? shared.get(path) : undefined;
         let module: Module;
-        if (sharedEntry && sharedEntry[0] === cacheKey && sharedEntry[1].relative === relative) {
+        if (
+            sharedEntry &&
+            sharedEntry[0] === cacheKey &&
+            sharedEntry[1].relative === relative &&
+            sharedEntry[1].script === script
+        ) {
             module = sharedEntry[1];
         } else {
             if (source === null) source = this.files.readText(path);
-            module = new Module(path, relative, source);
+            module = new Module(path, relative, source, script);
             if (overlay === undefined) shared.set(path, [cacheKey, module]);
         }
         this.moduleCache.set(path, [cacheKey, module]);
@@ -380,7 +410,7 @@ export class Project {
      */
     visibleStdModules(module: Module): Set<string> {
         const library = stdlib();
-        const modules = new Set<string>();
+        const modules = new Set<string>(module.script ? library.visibleModules(removePrefix(COMMON_STD, STD_PREFIX)) : []);
         for (const imported of module.imports) {
             if (imported.namespace) continue;
             if (imported.isStd) {
@@ -430,7 +460,7 @@ export class Project {
 
     private computeProviders(module: Module): [Providers, boolean] {
         const names: Providers = new Map();
-        let seesStd = false;
+        let seesStd = module.script;
         for (const imported of module.imports) {
             if (imported.namespace) continue;
             if (imported.isStd) {
@@ -873,6 +903,7 @@ export class Project {
             );
         }
 
+        problems.push(...scriptProblems(module));
         problems.push(...this.bareKeyProblems(module, providers));
         problems.push(...duplicateSymbolProblems(module, providers));
         problems.push(...duplicateOverloadProblems(module, providers));
@@ -3845,6 +3876,42 @@ export function parameterNames(module: Module, node: AstNode): string[] {
         .sort((a, b) => a.token.offset - b.token.offset)
         .filter((declaration) => declaration.kind === "parameter" && declaration.scopeStart === node.start)
         .map((declaration) => declaration.name);
+}
+
+const SCRIPT_SHAPE = "`function(context is Context, queries) { ... }`";
+
+/** Where a script Onshape evaluates isn't one lambda taking a context and queries, which the endpoint requires. */
+function scriptProblems(module: Module): Problem[] {
+    if (!module.script) return [];
+    const tokens = module.index.tokens;
+    const problem = (start: number, end: number, message: string) =>
+        new Problem(start, end, "error", message, "script");
+    const first = tokens[0];
+    if (first === undefined || first.value !== "function" || tokens[1]?.value !== "(") {
+        const end = first === undefined ? 0 : (module.index.nextToken(first) ?? first).end;
+        return [
+            problem(first?.offset ?? 0, end, `Onshape evaluates only a lambda, with no header or imports: ${SCRIPT_SHAPE}.`)
+        ];
+    }
+    const close = matchingIndex(tokens, 1);
+    if (close === null) return [];
+    const problems: Problem[] = [];
+    const parameters = callArguments(tokens, 1);
+    const context = parameters[0] ?? [];
+    if (parameters.length !== 2 || context.length !== 3 || context[1]!.value !== "is" || context[2]!.value !== "Context") {
+        problems.push(problem(tokens[1]!.offset, tokens[close]!.end, `A script takes a context and queries: ${SCRIPT_SHAPE}.`));
+    }
+    const open = tokens[close + 1];
+    if (open?.value !== "{") {
+        if (open !== undefined) problems.push(problem(open.offset, open.end, `A script's body follows its parameters: ${SCRIPT_SHAPE}.`));
+        return problems;
+    }
+    const end = matchingIndex(tokens, close + 1);
+    const after = end === null ? undefined : tokens[end + 1];
+    if (after !== undefined) {
+        problems.push(problem(after.offset, tokens.at(-1)!.end, "Nothing goes after a script's lambda."));
+    }
+    return problems;
 }
 
 /** The tokens of each argument of a call whose ( is at openIndex. */

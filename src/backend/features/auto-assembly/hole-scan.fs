@@ -1,11 +1,7 @@
-FeatureScript 2960;
-import(path : "onshape/std/common.fs", version : "2960.0");
-
 /**
  * What FRCDesignApp needs to know about a Part Studio to fasten parts from it: each part's holes, and
- * the circles and faces selected in an assembly. The app evaluates it with Onshape's FeatureScript evaluation, which
- * takes a lambda: `holeScanLambda` in `scan.ts` sends this function's body, so it uses nothing but std's common.fs,
- * and keeps its helpers inside it. `scan.ts` parses what it returns.
+ * the circles and faces selected in an assembly. It's the lambda Onshape's FeatureScript evaluation takes, which
+ * `scanScript` in `scan.ts` calls with the picked entities as `queries`, and whose result `scan.ts` parses.
  *
  * Lengths are unitless meters, and points and directions are in the Part Studio's coordinates.
  *
@@ -27,7 +23,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
  *              `normal`.
  * }}
  */
-export function fastenerHoleScan(context is Context, queries is map) returns map
+function(context is Context, queries is map)
 {
     const toMeters = function(point is Vector) returns array
         {

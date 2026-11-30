@@ -1,12 +1,8 @@
-FeatureScript 2960;
-import(path : "onshape/std/common.fs", version : "2960.0");
-
 /**
  * The parts a Part Studio's FeatureScripts declared for Auto Assembly: each mate connector carrying robot-code's
  * `frcAutoAssembly` attribute (its `core/autoAssembly.fs`) on a part it attaches to. A connector on an Auto Assembly
- * body, which carries the attribute itself, is left out. The app evaluates it with Onshape's FeatureScript evaluation,
- * which takes a lambda: `declaredScanLambda` in `part-scan.ts` sends this function's body, so it uses nothing but std's
- * common.fs, and keeps its helpers inside it. `part-scan.ts` parses what it returns.
+ * body, which carries the attribute itself, is left out. It's the lambda Onshape's FeatureScript evaluation takes, which
+ * `part-scan.ts` sends as it is and whose result it parses.
  *
  * Lengths are unitless meters, and points and directions are in the Part Studio's coordinates.
  *
@@ -19,7 +15,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
  *              its center as `origin`), where a part flipped to the other side seats.
  * }}
  */
-export function declaredPartScan(context is Context, queries is map) returns map
+function(context is Context, queries)
 {
     const ATTRIBUTE = "frcAutoAssembly";
     const toMeters = function(point is Vector) returns array
@@ -47,6 +43,7 @@ export function declaredPartScan(context is Context, queries is map) returns map
     // The farthest circle of the part on the connector's axis, behind it
     const farSide = function(body is Query, coordSystem is CoordSystem)
         {
+            // fs check: ignore small-constant (a tighter tolerance changes which circle it finds, untried in Onshape)
             const tolerance = 1e-5 * meter;
             var found = undefined;
             var farthest = -tolerance;

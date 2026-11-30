@@ -3,7 +3,6 @@ import { DECLARED_SCAN, parseDeclaredScan } from "./part-scan";
 import {
     decodeFeatureScriptValue,
     DETERMINISTIC_ID,
-    holeScanLambda,
     parseStudioScan,
     scanScript
 } from "./scan";
@@ -138,31 +137,26 @@ describe("scanScript", () => {
     });
 });
 
-describe("holeScanLambda", () => {
-    it("is hole-scan.fs's function body, as a lambda", () => {
+describe("the hole scan", () => {
+    it("calls hole-scan.fs's lambda", () => {
         const script = scanScript({ edges: [], faces: [], planes: [] });
         expect(script).toContain(
-            "const scan = function(context is Context, queries is map)\n{\n"
+            "*/\nfunction(context is Context, queries is map)\n{\n"
         );
-        expect(script).toContain(
-            'return { "parts" : parts, "circles" : circles, "planes" : planes };'
-        );
-    });
-
-    it("needs the function's signature", () => {
-        expect(() => holeScanLambda("export function other() {}\n")).toThrow(
-            "fastenerHoleScan"
+        expect(script).toMatch(
+            /return \{ "parts" : parts, "circles" : circles, "planes" : planes \};\n\};\n {4}return scan\(context, \{ {2}\}\);\n\}$/
         );
     });
 });
 
 describe("the declared-part scan", () => {
-    it("is part-scan.fs's function body, as a lambda", () => {
+    it("is part-scan.fs's lambda, as it is", () => {
+        expect(DECLARED_SCAN).toMatch(/^\/\*\*\n/);
         expect(DECLARED_SCAN).toContain(
-            "const scan = function(context is Context, queries is map)\n{\n"
+            "*/\nfunction(context is Context, queries)\n{\n"
         );
-        expect(DECLARED_SCAN).toContain(
-            'return { "connectors" : connectors };'
+        expect(DECLARED_SCAN).toMatch(
+            /return \{ "connectors" : connectors \};\n\}$/
         );
     });
 

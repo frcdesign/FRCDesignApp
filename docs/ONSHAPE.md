@@ -354,6 +354,14 @@ errors.
   Inserts into one assembly seem to wait on each other, so
   several in a row each take as long as those before it — _unverified_.
 
+- **Evaluating FeatureScript** (`POST /partstudios/d/{did}/{wvm}/{wvmid}/e/{eid}/featurescript`)
+  takes only a lambda as its `script` — _documented_: "Only lambda expressions
+  can be evaluated with this endpoint"
+  (<https://onshape-public.github.io/docs/api-adv/fs/>). The guide's examples
+  take `context is Context` and a second parameter, and call std with no
+  imports. A script calling std's common.fs works so — _observed_, Auto
+  Assembly's scans. Whether a script sees more than common.fs, such as the
+  Part Studio's own imports, is _unverified_.
 - **Internal endpoints** — the ones Onshape's own web client calls, such as the
   custom toolbar's — are served at `/api/v14` — _observed_. Whether the same
   paths answer at the app's own version is _unverified_.

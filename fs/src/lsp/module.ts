@@ -62,10 +62,20 @@ export class Module {
     topLevel = new Map<string, Declaration[]>();
     exports = new Map<string, Declaration[]>();
 
-    constructor(path: string, relative: string, source: string) {
+    constructor(
+        path: string,
+        relative: string,
+        source: string,
+        /**
+         * Whether it's a script Onshape evaluates (its evaluate FeatureScript endpoint): one lambda, with no header or
+         * imports, which sees std's common.fs.
+         */
+        public script = false
+    ) {
         this.path = path;
         this.relative = relative;
         this.parsed = parse(source);
+        if (script) this.parsed.importsStdlib = true;
         this.index = new SymbolIndex(this.parsed);
         this.lines = source.split("\n");
         this.imports = [...this.findImports()];

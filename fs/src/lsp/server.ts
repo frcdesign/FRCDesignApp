@@ -175,18 +175,20 @@ export class FeatureScriptServer {
         const cached = this.analyses.get(document.uri);
         if (cached && cached.version === document.version && cached.parsed.source === document.source) return cached;
         const analysis = new Analysis(document.version, parse(document.source));
+        // A script Onshape evaluates sees std with no imports
+        if (this.projectModule(document.uri)?.[1].script) analysis.parsed.importsStdlib = true;
         this.analyses.set(document.uri, analysis);
         return analysis;
     }
 
     /**
-     * The project containing a document (with its unsaved contents), if any: in its code folder, or its copy of std
-     * (so std's files can be navigated like the project's).
+     * The project containing a document (with its unsaved contents), if any: in its code folder, a scripts folder, or
+     * its copy of std (so std's files can be navigated like the project's).
      */
     projectModule(uri: string): [Project, Module] | null {
         const path = uriToPath(uri);
         if (path === null) return null;
-        let project = this.projects.find((p) => p.contains(path) || p.inStd(path));
+        let project = this.projects.find((p) => p.contains(path) || p.isScript(path) || p.inStd(path));
         if (project === undefined) {
             project = findProject(nodeFiles, path) ?? findStdProject(nodeFiles, path) ?? undefined;
             if (project === undefined) return null;

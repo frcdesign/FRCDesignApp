@@ -77,6 +77,9 @@ feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branche
 every soft release on cert. A feature whose changes aren't ready to release is held in `[held]` in `fs.toml`, which every
 release and `fs publish` refuse (see `docs/featurescripts/fs-cli.md#holding-a-release`).
 
+FeatureScript the app sends Onshape to evaluate is a script: one lambda per `.fs` file, as it's sent, in a folder `scripts`
+in `fs.toml` lists. `fs check` and `fs format` cover scripts; see `docs/featurescripts/fs-cli.md#scripts-onshape-evaluates`.
+
 A "top level option" means a horizontal enum at the top of the feature (see `docs/featurescripts/featurescript-style.md`'s
 "Horizontal enums go at the top").
 

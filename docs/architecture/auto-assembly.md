@@ -675,8 +675,8 @@ function toStudioSource(
     assembly: ElementPath,
     microversions: ElementMicroversions
 ): StudioSource | undefined;
-// hole-scan.fs's fastenerHoleScan body, as the lambda Onshape evaluates.
-function holeScanLambda(source: string): string;
+// hole-scan.fs's lambda, called with the picked entities as its queries.
+function scanScript(selection: StudioSelection): string;
 // The studio's holes and what each pick gave, evaluating only what isn't cached.
 async function scanStudio(
     client: OnshapeApi,
@@ -1958,6 +1958,10 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   answer, so the FeatureScript sits beside its parser (`hole-scan.fs`, imported
   as text), and a change to either is one commit, reviewed and deployed
   together.
+- **A scan's file is the lambda Onshape evaluates.** Each `.fs` file holds the
+  `function(context is Context, queries)` the endpoint takes, as it is sent,
+  with no header or imports. `fs check` and `fs format` cover it, with std's
+  common.fs in scope (`scripts` in `fs.toml`).
 - **Immutable keys, no webhooks.** A version, a document microversion and a
   tab's microversion each name geometry that can't change, so a scan keyed by
   one is cached for good, and the assembly's own reading says which key is

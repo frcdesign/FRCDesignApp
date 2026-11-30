@@ -104,6 +104,8 @@ export class Config {
      * with why (`[held]`): `fs release`, release files and `fs publish` hold it back.
      */
     held: Record<string, string> = {};
+    /** The folders holding scripts the app sends Onshape to evaluate, each `.fs` file one lambda (`scripts`). */
+    scriptDirs: string[] = [];
 
     constructor(
         /** The repo root (the folder containing fs.toml). */
@@ -173,7 +175,7 @@ export class Config {
     }
 
     project(files: Files): Project {
-        return new Project(files, this.root, this.codeDir, this.studiosPath, this.stdDir);
+        return new Project(files, this.root, this.codeDir, this.studiosPath, this.stdDir, this.scriptDirs);
     }
 }
 
@@ -194,7 +196,7 @@ export function loadConfig(files: Files, start: string): Config {
     return parseConfig(root, read(files, join(root, CONFIG_FILE)));
 }
 
-/** The project containing path, if it's inside a code folder. */
+/** The project containing path, if it's inside a code folder or a scripts folder. */
 export function findProject(files: Files, path: string): Project | null {
     let config: Config;
     try {
@@ -204,7 +206,7 @@ export function findProject(files: Files, path: string): Project | null {
         throw error;
     }
     const project = config.project(files);
-    return project.contains(path) ? project : null;
+    return project.contains(path) || project.isScript(path) ? project : null;
 }
 
 /** The project whose copy of std (`stdDir`) path is in, if any. */
@@ -253,11 +255,19 @@ export function parseConfig(root: string, data: Table): Config {
         typeof data.default_icon === "string" ? join(root, path, data.default_icon) : null
     );
     config.held = parseHeld(data.held ?? {});
+    config.scriptDirs = parseScripts(data.scripts ?? []).map((folder) => join(root, folder));
     if ("frontend" in data) config.frontend = named(config, "frontend", data.frontend, Role.FRONTEND);
     const parts = data.parts ?? {};
     if (!isTable(parts)) throw new ConfigError("[parts] must hold a table for each part set.");
     config.parts = Object.entries(parts).map(([name, entry]) => parsePartSet(config, name, entry));
     return config;
+}
+
+function parseScripts(folders: unknown): string[] {
+    if (!Array.isArray(folders) || !folders.every((folder) => typeof folder === "string" && folder)) {
+        throw new ConfigError("scripts must list folders, like [\"src/backend\"].");
+    }
+    return folders as string[];
 }
 
 function parseHeld(entries: unknown): Record<string, string> {

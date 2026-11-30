@@ -116,3 +116,44 @@ it("refs to std", async () => {
             "  featurescripts/core/utils.fs:3:51: export function f(context is Context, id is Id) { opExtrude(context, id, {}); }\n"
     );
 });
+
+it("checks and formats the scripts Onshape evaluates", async () => {
+    writeFile(
+        `${repo}/fs.toml`,
+        'scripts = ["src"]\ndocuments.backend = { role = "backend", url = "https://cad.onshape.com/documents/d/w/w" }\n'
+    );
+    const script = `${repo}/src/scan.fs`;
+    const lambda =
+        "/** Counts the bodies. */\nfunction(context is Context, queries is map)\n{\n" +
+        "    return size(evaluateQuery(context, qEverything(EntityType.BODY)));\n}\n";
+    writeFile(script, lambda);
+    // std's common.fs is in scope with no imports
+    expect(await main(["check"])).toBe(0);
+    expect(await main(["check", "src"])).toBe(0);
+    capsys.readouterr();
+
+    writeFile(script, lambda.replace("qEverything", "qEvrything"));
+    expect(await main(["check", "src/scan.fs"])).toBe(1);
+    expect(capsys.readouterr().out).toContain("src/scan.fs:4:40: error: qEvrything isn't defined");
+
+    writeFile(script, 'FeatureScript 1;\nimport(path : "onshape/std/common.fs", version : "1.0");\n' + lambda);
+    expect(await main(["check", "scan.fs"])).toBe(1);
+    expect(capsys.readouterr().out).toContain(
+        "src/scan.fs:1:1: error: Onshape evaluates only a lambda, with no header or imports"
+    );
+
+    writeFile(script, lambda.replace("context is Context, queries is map", "context") + "const x = 1;\n");
+    expect(await main(["check", "scan.fs"])).toBe(1);
+    const out = capsys.readouterr().out;
+    expect(out).toContain("src/scan.fs:2:9: error: A script takes a context and queries");
+    expect(out).toContain("src/scan.fs:6:1: error: Nothing goes after a script's lambda. [script]");
+
+    writeFile(script, lambda.replace("return size(", "return size (").replace("    return", "  return"));
+    expect(await main(["format", "--check"])).toBe(1);
+    expect(capsys.readouterr().out).toBe("src/scan.fs\n1 file would be formatted.\n");
+    expect(await main(["format", "src"])).toBe(0);
+    expect(readFile(script)).toBe(lambda);
+
+    // It's no Feature Studio, so nothing else takes it
+    expect(await main(["deps", "src/scan.fs"])).toBe(2);
+});

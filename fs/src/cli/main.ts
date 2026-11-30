@@ -1541,7 +1541,7 @@ async function check(config: Config, args: Args): Promise<number> {
     const counts = new Map<string, number>();
     let files = 0;
     let fixed = 0;
-    for (let module of selectModules(project, args.targets)) {
+    for (let module of selectModules(project, args.targets, true)) {
         // A snapshot keeps the project's files as they are for the checks, which look at other files many times
         let problems = project.snapshot(() => project.check(module));
         if (args.fix && problems.length && !isGenerated(basename(module.path))) {
@@ -1580,7 +1580,7 @@ async function formatFiles(config: Config, args: Args): Promise<number> {
     const { formatSource, isGenerated } = await import("../lsp/formatter.ts");
     const project = projectOf(config);
     const changed: Module[] = [];
-    for (const module of selectModules(project, args.targets)) {
+    for (const module of selectModules(project, args.targets, true)) {
         if (isGenerated(basename(module.path))) continue;
         const source = readText(module.path).replace(/\r\n?/g, "\n");
         const formatted = formatSource(source);
@@ -1959,17 +1959,18 @@ function projectOf(config: Config): Project {
 
 /**
  * The modules matching targets (.fs files, folders, or file names), or every module. Local files (like
- * `example.local.fs`, kept for reference) are only included when they're named.
+ * `example.local.fs`, kept for reference) are only included when they're named. With `scripts`, the scripts Onshape
+ * evaluates are modules too, for the commands which only read and format files.
  */
-export function selectModules(project: Project, targets: string[]): Module[] {
-    const modules = project.modules();
+export function selectModules(project: Project, targets: string[], scripts = false): Module[] {
+    const modules = scripts ? [...project.modules(), ...project.scriptModules()] : project.modules();
     if (!targets.length) return modules.filter((module) => !isLocal(basename(module.path)));
-    const codeDir = resolve(project.codeDir);
+    const folders = [project.codeDir, ...(scripts ? project.scriptDirs : [])].map((folder) => resolve(folder));
     const selected: Module[] = [];
     for (const target of targets) {
         const path = resolve(target);
         let matched: Module[];
-        if (path === codeDir || isInside(codeDir, path)) {
+        if (folders.some((folder) => path === folder || isInside(folder, path))) {
             matched = modules.filter(
                 (module) => module.path === path || (isInside(path, module.path) && !isLocal(basename(module.path)))
             );

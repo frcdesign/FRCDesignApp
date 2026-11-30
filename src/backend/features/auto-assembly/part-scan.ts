@@ -1,6 +1,6 @@
 /**
- * The declared-part scan: `part-scan.fs`'s `declaredPartScan`, evaluated in a
- * Part Studio, decoded, and cached by what pins the studio, as the hole scan is.
+ * The declared-part scan: the lambda in `part-scan.fs`, evaluated in a Part
+ * Studio, decoded, and cached by what pins the studio, as the hole scan is.
  */
 import { HttpStatus } from "http-status-ts";
 import { z } from "zod";
@@ -8,11 +8,7 @@ import { internalError } from "../../lib/api-error";
 import { kvStore, putQuietly } from "../../lib/kv-store";
 import { type OnshapeApi } from "../../lib/onshape/client";
 import { evaluateFeatureScript } from "../../lib/onshape/endpoints/part-studios";
-import {
-    decodeFeatureScriptValue,
-    scanLambda,
-    type StudioSource
-} from "./scan";
+import { decodeFeatureScriptValue, type StudioSource } from "./scan";
 import PART_SCAN_SOURCE from "./part-scan.fs?raw";
 
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
@@ -91,11 +87,7 @@ const declaredScans = kvStore<ScannedConnector[]>("auto-assembly-declared", {
     ttlSeconds: DECLARED_SCAN_TTL_SECONDS
 });
 
-export const DECLARED_SCAN = `function(context is Context, queries is map)
-{
-    const scan = ${scanLambda(PART_SCAN_SOURCE, "declaredPartScan")};
-    return scan(context, {});
-}`;
+export const DECLARED_SCAN = PART_SCAN_SOURCE.trim();
 
 /** A studio's declaring connectors, from the cache where this edit of it was scanned before. */
 export async function scanDeclaredParts(

@@ -459,6 +459,25 @@ parameters whose functions, or editing logic, don't fit them (see the style guid
 map keys written as bare names which are also constants or variables (`{ KEY : 1 }` is the string "KEY"; `{ (KEY) : 1 }` uses KEY's value). The work in
 progress in `featurescripts/frame/` doesn't pass yet.
 
+### Scripts Onshape evaluates
+
+The app sends some FeatureScript to Onshape's evaluate FeatureScript endpoint
+(`POST /partstudios/.../featurescript`), like Auto Assembly's scans in `src/backend/features/auto-assembly/`. The
+endpoint takes one lambda, so each of these files is that lambda, exactly as it's sent:
+
+```
+/** Counts the bodies. */
+function(context is Context, queries is map)
+{
+    return size(evaluateQuery(context, qEverything(EntityType.BODY)));
+}
+```
+
+`scripts` in `fs.toml` lists the folders holding them. Every `.fs` file in them is a script: it has no header or
+imports, and sees std's common.fs. `fs check`, `fs format` and the language server cover scripts as they do Feature
+Studios. `fs check` also reports a script which isn't one lambda taking a context and queries, with nothing after it
+(`script`). Nothing imports a script, and no other command takes one: they're never pushed.
+
 ## Generated files
 
 Lookup tables and sketch profiles (the `*.gen.fs` files) are generated from TypeScript definitions beside them, e.g.
