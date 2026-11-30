@@ -1325,11 +1325,18 @@
     "pushFeatureScripts": "Push FeatureScripts",
     "pushFeatureScriptsDone": "Created {created: number}, updated {updated: number}",
     "pushFeatureScriptsFailed": "Failed to push FeatureScripts",
-    "pushFeatureScriptsConflictTitle": "Changed in Onshape",
-    "pushFeatureScriptsConflictDescription": "These match no recent version on this branch.",
+    "pushFeatureScriptsConflictTitle": "Conflicts",
+    "pushFeatureScriptsConflictDescription": "Onshape's copies of these aren't this branch's.",
+    "pushFeatureScriptsEditedInOnshape": "{path}: edited in Onshape",
+    "pushFeatureScriptsPushedFromBranch": "{path}: last pushed from {branch}",
     "pushFeatureScriptsOverwrite": "Overwrite",
     "pushFeatureScriptsCancel": "Cancel",
     "pushFeatureScriptsNoAccessTitle": "Can't edit your FeatureScript document",
     "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit in staging's settings.",
-    "pushFeatureScriptsOpenSettings": "Open settings"
+    "pushFeatureScriptsOpenSettings": "Open settings",
+    "demoReadOnly": "The demo document is read-only",
+    "demoDocument": "Demo document",
+    "demoDocumentOff": "Off",
+    "demoDocumentPartStudio": "Part Studio",
+    "demoDocumentAssembly": "Assembly"
 }

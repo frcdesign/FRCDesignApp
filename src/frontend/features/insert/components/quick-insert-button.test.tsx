@@ -7,6 +7,10 @@ import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { updateUiState } from "../../../lib/ui-state";
+import {
+    setEmulatedElementType,
+    useDeploymentDemo
+} from "../../../lib/onshape-emulation";
 
 const mutate = vi.hoisted(() => vi.fn());
 vi.mock("../queries", () => ({
@@ -110,6 +114,28 @@ describe("QuickInsertButton", () => {
             await screen.findByText(
                 "Assemblies can't be derived into a Part Studio."
             )
+        ).toBeTruthy();
+    });
+
+    it("holds an insert back from the demo document, saying why", async () => {
+        const id = "a".repeat(24);
+        useDeploymentDemo.setState({
+            demo: {
+                documentId: id,
+                workspaceId: id,
+                partStudioId: id,
+                assemblyId: id
+            }
+        });
+        setEmulatedElementType(ElementType.ASSEMBLY);
+        renderButton();
+
+        const insert = screen.getByRole("button", { name: "Insert" });
+        await userEvent.click(insert);
+        expect(mutate).not.toHaveBeenCalled();
+        await userEvent.hover(insert);
+        expect(
+            await screen.findByText("The demo document is read-only")
         ).toBeTruthy();
     });
 });

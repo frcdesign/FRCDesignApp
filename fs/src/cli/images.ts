@@ -9,13 +9,12 @@
  * `fs push` uploads a new image to a new tab, and resolves the path to the tab's element id in what it sends.
  *
  * Images are tracked like studios (see workspace.ts): by element id, in fs-studios.json's "images", with what each
- * looked like when it was last synced in .fs-state.json, and with the same statuses.
+ * was decided the same way (see `compare`), without a push record: an image can't carry one.
  */
 
-import * as git from "./git.ts";
 import { type RemoteImage, imageType, safeFileName } from "./remote.ts";
 import { StudioState, imageHash, retargetImports } from "./state.ts";
-import { Status, type Targets, UsageError, type Workspace, listUntilFound } from "./workspace.ts";
+import { type Comparison, Status, type Targets, UsageError, type Workspace, compare, listUntilFound, overwritable } from "./workspace.ts";
 import { isDir, mapLimit, mkdirs, readBytes, readText, rglob, writeBytes, writeText } from "../util/node-io.ts";
 import { basename, dirname, join, relativeTo } from "../util/path.ts";
 import { compareStrings, escapeRegExp } from "../util/text.ts";
@@ -28,6 +27,8 @@ export class Image {
     /** The element id of its tab before the tab was deleted in Onshape, whose imports move to the tab `fs push` recreates. */
     oldElementId: string | null = null;
     remoteData: Uint8Array | null = null;
+    /** Why it's a conflict (see `Comparison`). */
+    reason: string | null = null;
     /** The path it was synced with, if its file has been renamed or moved since */
     renamedFrom: string | null = null;
     /** Images are never released; this lets code shared with studios ask */
@@ -190,34 +191,30 @@ export class Images {
     }
 
     private async classify(image: Image): Promise<void> {
-        image.status = await this.computeStatus(image);
+        ({ status: image.status, reason: image.reason } = await this.computeStatus(image));
     }
 
-    private async computeStatus(image: Image): Promise<Status> {
+    private async computeStatus(image: Image): Promise<Comparison> {
         const { remote, saved, localData: local } = image;
-        if (remote === null) return image.deletedInOnshape ? Status.DELETED_IN_ONSHAPE : Status.LOCAL_ONLY;
-        if (local === null) {
-            if (!saved) return Status.REMOTE_ONLY;
-            if (saved.microversionId !== remote.microversionId && imageHash(await this.fetch(image)) !== saved.hash) {
-                return Status.DELETE_CONFLICT;
-            }
-            return Status.DELETED_LOCALLY;
-        }
-        const localHash = imageHash(local);
+        const only = (status: Status): Comparison => ({ status, reason: null });
+        if (remote === null) return only(image.deletedInOnshape ? Status.DELETED_IN_ONSHAPE : Status.LOCAL_ONLY);
+        if (local === null && !saved) return only(Status.REMOTE_ONLY);
         let remoteHash: string;
-        if (saved && saved.hash && saved.microversionId === remote.microversionId) {
-            // Untouched in Onshape since it was last synced; no need to download it
-            remoteHash = saved.hash;
-        } else remoteHash = imageHash(await this.fetch(image));
-        if (localHash === remoteHash) return Status.IN_SYNC;
-        if ((saved && saved.hash === remoteHash) || this.history(image).has(remoteHash)) return Status.LOCAL_CHANGES;
-        if (saved && saved.hash === localHash) return Status.REMOTE_CHANGES;
-        return Status.CONFLICT;
-    }
-
-    private history(image: Image): Set<string> {
-        if (!this.workspace.useGit) return new Set();
-        return git.committedImageHashes(this.config.root, image.file);
+        if (saved && saved.hash && saved.microversionId === remote.microversionId) remoteHash = saved.hash;
+        else {
+            remoteHash = imageHash(await this.fetch(image));
+            if (saved) {
+                saved.hash = remoteHash;
+                saved.microversionId = remote.microversionId;
+            }
+        }
+        const { branch } = this.workspace.baseline;
+        const baseData = this.workspace.baseline.bytes(image.renamedFrom ?? image.path);
+        const baseHash = baseData === null ? null : imageHash(baseData);
+        if (local === null) {
+            return overwritable(remoteHash, baseHash, null, branch, Status.DELETED_LOCALLY, Status.DELETE_CONFLICT);
+        }
+        return compare(imageHash(local), remoteHash, baseHash, null, branch);
     }
 
     /** Returns (and caches) the image's file in Onshape. */

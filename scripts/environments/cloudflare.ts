@@ -1,9 +1,9 @@
 /**
- * Makes and deletes a Preview's D1, KV and R2 in the previews account, through
- * Cloudflare's API. Reads CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, the
- * `pr` GitHub Environment's, which reach that account alone. Each command
- * writes `key=value` lines to $GITHUB_OUTPUT when it's set, and to stdout. See
- * docs/architecture/environments.md.
+ * Makes and deletes a Preview's D1, KV and R2, through Cloudflare's API. Reads
+ * CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, the `pr` GitHub
+ * Environment's, which only workflows on the default branch can read. Each
+ * command writes `key=value` lines to $GITHUB_OUTPUT when it's set, and to
+ * stdout. See docs/architecture/environments.md.
  *
  *     npx tsx scripts/environments/cloudflare.ts provision pr-12   # d1_id, kv_id, fresh
  *     npx tsx scripts/environments/cloudflare.ts teardown pr-12
@@ -157,7 +157,7 @@ export async function teardown(
     return deleted;
 }
 
-function output(values: Record<string, string>): void {
+export function output(values: Record<string, string>): void {
     const lines = Object.entries(values).map(
         ([key, value]) => `${key}=${value}`
     );

@@ -13,7 +13,7 @@ import type { Files } from "../util/files.ts";
 import { dirname, join } from "../util/path.ts";
 
 export const CONFIG_FILE = "fs.toml";
-export const STATE_FILE = ".fs-state.json";
+export const STATE_FILE = ".fs-cache.json";
 export const STUDIOS_FILE = "fs-studios.json";
 
 export class ConfigError extends Error {}

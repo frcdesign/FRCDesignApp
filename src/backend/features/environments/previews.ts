@@ -24,12 +24,17 @@ interface PullRequest {
     head: { ref: string; repo: { full_name: string } | null };
 }
 
-/** This repository's open pull requests whose Preview answers as one; newest first. */
+/**
+ * This repository's open pull requests whose Preview answers as one; newest
+ * first. None without the account's workers.dev subdomain.
+ */
 export async function listLivePreviews(
     kv: KVNamespace,
+    subdomain: string | undefined,
     githubToken?: string,
     fetcher: typeof fetch = fetch
 ): Promise<LivePreview[]> {
+    if (subdomain === undefined) return [];
     const cached = await livePreviews.get(kv, CACHE_ID);
     if (cached) return cached;
     const headers: Record<string, string> = {
@@ -49,7 +54,7 @@ export async function listLivePreviews(
     const live = await Promise.all(
         pulls.map(async (pull): Promise<LivePreview | undefined> => {
             const name = prPreviewName(pull.number);
-            const url = previewOrigin(name);
+            const url = previewOrigin(name, subdomain);
             try {
                 const answer = await fetcher(`${url}/api/environment`);
                 const info = answer.ok

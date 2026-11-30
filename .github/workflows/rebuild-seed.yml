@@ -25,8 +25,8 @@ jobs:
         timeout-minutes: 240
         environment: pr
         env:
-            CLOUDFLARE_API_TOKEN: ${{ secrets.PREVIEWS_CLOUDFLARE_API_TOKEN }}
-            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PREVIEWS_CLOUDFLARE_ACCOUNT_ID }}
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         steps:
             - uses: actions/checkout@v4
 
@@ -51,23 +51,27 @@ jobs:
                   npx tsx scripts/environments/cloudflare.ts teardown "$PREVIEW"
                   npx tsx scripts/environments/cloudflare.ts provision "$PREVIEW"
 
+            - name: Build
+              run: |
+                  npm run build
+                  mkdir -p "$RUNNER_TEMP/preview-build"
+                  cp -r "$(dirname dist/*/wrangler.json)" "$RUNNER_TEMP/preview-build/worker"
+                  cp -r dist/client "$RUNNER_TEMP/preview-build/client"
+                  cp -r drizzle "$RUNNER_TEMP/preview-build/drizzle"
+
             - name: Write the seed Preview's wrangler config
-              run: >
-                  npx tsx scripts/environments/preview-config.ts "$PREVIEW"
-                  "${{ steps.resources.outputs.d1_id }}" "${{ steps.resources.outputs.kv_id }}"
+              run: npx tsx scripts/environments/preview-config.ts "$PREVIEW" "$D1_ID" "$KV_ID" "$RUNNER_TEMP/preview-build"
+              env:
+                  D1_ID: ${{ steps.resources.outputs.d1_id }}
+                  KV_ID: ${{ steps.resources.outputs.kv_id }}
 
             - name: Apply migrations
               run: $WRANGLER d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
 
-            - name: Build
-              run: npm run build
-              env:
-                  WRANGLER_CONFIG: wrangler.preview.jsonc
-
             - name: Deploy the seed's Preview
               id: deploy
               run: |
-                  $WRANGLER preview --name "$PREVIEW" --json > preview.json
+                  $WRANGLER preview --name "$PREVIEW" --json -c wrangler.preview.jsonc > preview.json
                   echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
 
             - name: Wait for the owner to build it

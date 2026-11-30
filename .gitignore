@@ -50,7 +50,7 @@ project.inlang/*
 .release-assets/
 
 # The fs tooling's sync state and pages (see fs/README.md)
-.fs-state*.json
+.fs-cache*.json
 .fs.lock
 .fs-audit/
 .fs-render/

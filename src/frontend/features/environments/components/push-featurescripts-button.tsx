@@ -2,13 +2,25 @@ import { Button, List, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { type ReactNode, useState } from "react";
-import { type PushResult } from "@backend/features/featurescript-push/contract";
+import {
+    type PushConflict,
+    type PushResult
+} from "@backend/features/featurescript-push/contract";
 import { m } from "../../../paraglide/messages";
 import {
     getPushTarget,
     pushFeatureScripts,
     useLaunchQuery
 } from "../picker-queries";
+
+function describeConflict({ path, lastPushedFrom }: PushConflict): string {
+    return lastPushedFrom === undefined
+        ? m.pushFeatureScriptsEditedInOnshape({ path })
+        : m.pushFeatureScriptsPushedFromBranch({
+              path,
+              branch: lastPushedFrom
+          });
+}
 
 /**
  * A pull request's Preview: writes its FeatureScripts to the user's
@@ -43,8 +55,10 @@ export function PushFeatureScriptsButton(): ReactNode {
                             {m.pushFeatureScriptsConflictDescription()}
                         </Text>
                         <List size="sm" mt="xs">
-                            {result.conflicts.map((path) => (
-                                <List.Item key={path}>{path}</List.Item>
+                            {result.conflicts.map((conflict) => (
+                                <List.Item key={conflict.path}>
+                                    {describeConflict(conflict)}
+                                </List.Item>
                             ))}
                         </List>
                     </>
@@ -53,7 +67,8 @@ export function PushFeatureScriptsButton(): ReactNode {
                     confirm: m.pushFeatureScriptsOverwrite(),
                     cancel: m.pushFeatureScriptsCancel()
                 },
-                onConfirm: () => void push(result.conflicts)
+                onConfirm: () =>
+                    void push(result.conflicts.map((conflict) => conflict.path))
             });
         } catch (error) {
             notifications.show({

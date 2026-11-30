@@ -1,30 +1,35 @@
 /**
- * Push FeatureScripts: a pull request's FeatureScripts, as built into its
- * Preview, written to the main workspace of the user's FeatureScript document.
- * A studio is overwritten only when Onshape's copy matches a recent version on
- * the branch; anything else is listed and written only once asked. It creates
+ * Push FeatureScripts: what a pull request changed in its FeatureScripts, as
+ * built into its Preview, written to the main workspace of the user's
+ * FeatureScript document. Conflicts are decided as `fs push` decides them
+ * (`compare` in `fs/src/cli/workspace.ts`): anything else is listed and
+ * written only once asked. Each write ends with the push record. It creates
  * tabs, and deletes and commits nothing.
  */
 import type { PostOptions, QueryOptions } from "../../lib/query-params";
-import type { PushResult } from "./contract";
+import type { PushConflict, PushResult } from "./contract";
 import {
+    contentHash,
     fileNameOfTab,
-    fingerprint,
-    idImportsToPaths,
     pathImports,
-    pathImportsToIds
+    pathImportsToIds,
+    splitRecord,
+    withRecord
 } from "./imports";
 
-/** A FeatureScript as the build bundled it. */
+/** A FeatureScript the branch changed, as the build bundled it. */
 export interface BundledFile {
     /** Relative to the code folder, using /. */
     path: string;
     code: string;
-    /** Fingerprints of its recent versions in the branch's git history. */
-    history: string[];
+    /** `contentHash` of the file at the merge-base; undefined if it wasn't there. */
+    base?: string;
 }
 
 export interface FeatureScriptBundle {
+    /** The branch named in push records. */
+    branch: string;
+    /** What the branch changed since its merge-base with staging, or every file on staging and main. */
     files: BundledFile[];
     /** Images FeatureScripts import, by path; pushed by `fs`, never here. */
     images: string[];
@@ -111,7 +116,7 @@ export async function pushFeatureScripts(
 
     const toCreate: BundledFile[] = [];
     const toUpdate: BundledFile[] = [];
-    const conflicts: string[] = [];
+    const conflicts: PushConflict[] = [];
     let unchanged = 0;
     for (const file of bundle.files) {
         const tab = tabs.get(basename(file.path));
@@ -122,13 +127,22 @@ export async function pushFeatureScripts(
         const remote = await api.get<{ contents: string }>(
             `/featurestudios${workspace}/e/${tab.id}`
         );
-        const theirs = await fingerprint(
-            idImportsToPaths(remote.contents, pathOf)
-        );
-        if (theirs === (await fingerprint(file.code))) unchanged++;
-        else if (file.history.includes(theirs) || overwrite.has(file.path)) {
+        const { code, record } = splitRecord(remote.contents);
+        const theirs = await contentHash(code, pathOf);
+        const recorded = record !== undefined && record.hash === theirs;
+        if (theirs === (await contentHash(file.code))) unchanged++;
+        else if (
+            (recorded && record.branch === bundle.branch) ||
+            theirs === file.base ||
+            overwrite.has(file.path)
+        ) {
             toUpdate.push(file);
-        } else conflicts.push(file.path);
+        } else {
+            conflicts.push({
+                path: file.path,
+                lastPushedFrom: recorded ? record.branch : undefined
+            });
+        }
     }
     if (conflicts.length) {
         return { conflicts, created: [], updated: [], unchanged };
@@ -158,8 +172,17 @@ export async function pushFeatureScripts(
         for (const file of wave) {
             const tab = tabs.get(basename(file.path));
             if (tab === undefined) throw new Error(`No tab for ${file.path}`);
+            const record = {
+                branch: bundle.branch,
+                hash: await contentHash(file.code)
+            };
             await api.post(`/featurestudios${workspace}/e/${tab.id}`, {
-                body: { contents: pathImportsToIds(file.code, targets) }
+                body: {
+                    contents: withRecord(
+                        pathImportsToIds(file.code, targets),
+                        record
+                    )
+                }
             });
         }
     }

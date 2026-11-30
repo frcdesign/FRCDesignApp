@@ -23,7 +23,8 @@ staging and the Previews. Messages are keyed `environment…` in
 | "Push FeatureScripts"                                                                                                | Button                     | The banner          | A pull request's Preview                       | **⚑** New |
 | "Created {created}, updated {updated}"                                                                               | Toast                      | Bottom of the panel | A push finished                                | **⚑** New |
 | "Failed to push FeatureScripts"                                                                                      | Toast                      | Bottom of the panel | A push failed                                  | **⚑** New |
-| "Changed in Onshape" / "These match no recent version on this branch."                                               | Dialog title, text         | Over the panel      | A push found conflicts; the studios are listed | **⚑** New |
+| "Conflicts" / "Onshape's copies of these aren't this branch's."                                                      | Dialog title, text         | Over the panel      | A push found conflicts; the studios are listed | **⚑** New |
+| "{path}: edited in Onshape" / "{path}: last pushed from {branch}"                                                    | List items                 | The dialog          | One per conflict, by its reason                | **⚑** New |
 | "Overwrite" / "Cancel"                                                                                               | Buttons                    | The dialog          | With it                                        | **⚑** New |
 | "Can't edit your FeatureScript document" / "Choose a document you can edit in staging's settings." / "Open settings" | Dialog title, text, button | Over the panel      | The user can't edit the document               | **⚑** New |
 
@@ -51,3 +52,13 @@ staging and the Previews. Messages are keyed `environment…` in
 | "Archived. Rebuild seed exports it next."         | Status         | Under the title      | The archive is complete | **⚑** New |
 | "Build seed" / "Finish and archive"               | Buttons        | Under the status     | The owner               | **⚑** New |
 | "Loading the seed..." / "Failed to load the seed" | Loading, error | In place of the page | Loading, failed         | **⚑** New |
+
+## Demo mode
+
+Messages are keyed `demo…`.
+
+| String                             | Kind         | Where                   | When                                                           | Review    |
+| ---------------------------------- | ------------ | ----------------------- | -------------------------------------------------------------- | --------- |
+| "Demo document"                    | Select label | Settings                | A pull request's Preview with a demo document, outside Onshape | **⚑** New |
+| "Off" / "Part Studio" / "Assembly" | Options      | The select              | With it                                                        | **⚑** New |
+| "The demo document is read-only"   | Tooltip      | A disabled write action | The panel is in the demo document                              | **⚑** New |

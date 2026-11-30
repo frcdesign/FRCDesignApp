@@ -1,11 +1,8 @@
-/** Git helpers used to recognize Onshape contents which already exist in source control. */
+/** Git helpers: what a branch changed, and committing what fs did. */
 
 import { spawnSync } from "node:child_process";
-import { contentHash, imageHash } from "./state.ts";
 import { exists, resolve } from "../util/node-io.ts";
 import { join, relativeTo } from "../util/path.ts";
-
-export const MAX_HISTORY = 50;
 
 function run(root: string, args: string[]): { status: number | null; stdout: Buffer } | null {
     const result = spawnSync("git", args, { cwd: root, maxBuffer: 1 << 30 });
@@ -24,39 +21,9 @@ function relativeFile(root: string, file: string): string {
     return relativeTo(resolve(file), resolve(root));
 }
 
-/**
- * The content hashes (see `contentHash`, given paths) of the most recent committed versions of file; empty outside a
- * repository.
- */
-export function committedHashes(root: string, file: string, paths: ReadonlyMap<string, string> = new Map()): Set<string> {
-    const relative = relativeFile(root, file);
-    const log = git(root, "log", `--max-count=${MAX_HISTORY}`, "--format=%H", "--", relative);
-    const hashes = new Set<string>();
-    if (!log) return hashes;
-    for (const commit of log.split(/\s+/).filter(Boolean)) {
-        const contents = git(root, "show", `${commit}:${relative}`);
-        if (contents !== null) hashes.add(contentHash(contents, paths));
-    }
-    return hashes;
-}
-
 /** The contents of file in the last commit, or null if it isn't in it. */
 export function committedContents(root: string, file: string): string | null {
     return git(root, "show", `HEAD:${relativeFile(root, file)}`);
-}
-
-/** The hashes (see `imageHash`) of the most recent committed versions of an image. */
-export function committedImageHashes(root: string, file: string): Set<string> {
-    const relative = relativeFile(root, file);
-    const log = git(root, "log", `--max-count=${MAX_HISTORY}`, "--format=%H", "--", relative);
-    const hashes = new Set<string>();
-    if (!log) return hashes;
-    for (const commit of log.split(/\s+/).filter(Boolean)) {
-        const result = run(root, ["show", `${commit}:${relative}`]);
-        if (result === null || result.status !== 0) continue;
-        hashes.add(imageHash(new Uint8Array(result.stdout)));
-    }
-    return hashes;
 }
 
 /**
@@ -148,4 +115,27 @@ export function hasRef(root: string, ref: string): boolean {
 /** A file's contents (its path relative to root) at a revision, or null if it isn't there. */
 export function fileAt(root: string, revision: string, path: string): string | null {
     return git(root, "show", `${revision}:${path}`);
+}
+
+/** The commit HEAD and a branch (origin's, else the local one) last had in common, or null if there's none. */
+export function mergeBase(root: string, branch: string): string | null {
+    for (const ref of [`refs/remotes/origin/${branch}`, `refs/heads/${branch}`]) {
+        if (!hasRef(root, ref)) continue;
+        const commit = git(root, "merge-base", "HEAD", ref);
+        if (commit) return commit.trim();
+    }
+    return null;
+}
+
+/** Files under folder (relative to root) that differ from revision: committed since, uncommitted, or untracked. */
+export function changedSince(root: string, revision: string, folder: string): string[] {
+    const changed = git(root, "diff", "--name-only", "--no-renames", revision, "--", folder) ?? "";
+    const untracked = git(root, "ls-files", "--others", "--exclude-standard", "--", folder) ?? "";
+    return [...new Set([...changed.split("\n"), ...untracked.split("\n")].filter(Boolean))].sort();
+}
+
+/** A file's bytes (its path relative to root) at a revision, or null if it isn't there. */
+export function bytesAt(root: string, revision: string, path: string): Uint8Array | null {
+    const result = run(root, ["show", `${revision}:${path}`]);
+    return result === null || result.status !== 0 ? null : new Uint8Array(result.stdout);
 }

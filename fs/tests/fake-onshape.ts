@@ -2,6 +2,7 @@
 
 import type { Built, ConfiguredStudio, Diagnosis } from "../src/cli/configured-studios.ts";
 import { FrontendTab } from "../src/cli/frontend.ts";
+import { stripRecord } from "../src/cli/push-record.ts";
 import { type Remote, RemoteDocument, RemoteImage, RemoteStudio, Version } from "../src/cli/remote.ts";
 import { ApiError } from "../src/onshape-api/api.ts";
 import { InstancePath } from "../src/onshape-api/paths.ts";
@@ -125,7 +126,12 @@ export class FakeOnshape implements Remote {
         studio.mv = this.id("m");
     }
 
+    /** A studio's contents, without the push record (see `raw`). */
     code(name: string, document = "back", instance = "bw"): string {
+        return stripRecord(this.raw(name, document, instance));
+    }
+
+    raw(name: string, document = "back", instance = "bw"): string {
         return [...this.studios(document, instance).values()].find((studio) => studio.name === name)!.code;
     }
 

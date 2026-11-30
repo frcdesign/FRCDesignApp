@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
-    fingerprint,
+    contentHash,
     idImportsToPaths,
-    normalize,
-    pathImportsToIds
+    pathImportsToIds,
+    splitRecord,
+    withRecord
 } from "./imports";
 import {
     type BundledFile,
+    type FeatureScriptBundle,
     importWaves,
     type PushApi,
     pushFeatureScripts
@@ -15,6 +17,7 @@ import {
 const DOC = "d".repeat(24);
 const WS = "w".repeat(24);
 const id = (n: number) => String(n).padStart(24, "0");
+const BRANCH = "feature";
 
 const UTILS = `FeatureScript 2960;\nexport const x = 1;\n`;
 const MAIN = `FeatureScript 2960;\nimport(path : "core/utils.fs", version : "");\nexport const y = x;\n`;
@@ -74,9 +77,21 @@ function fakeOnshape(tabs: Tab[]) {
 async function file(
     path: string,
     code: string,
-    history: string[] = []
+    base?: string
 ): Promise<BundledFile> {
-    return { path, code, history: await Promise.all(history.map(fingerprint)) };
+    return {
+        path,
+        code,
+        base: base === undefined ? undefined : await contentHash(base)
+    };
+}
+
+function bundle(files: BundledFile[]): FeatureScriptBundle {
+    return { branch: BRANCH, files, images: [] };
+}
+
+async function recorded(code: string, branch: string): Promise<string> {
+    return withRecord(code, { branch, hash: await contentHash(code) });
 }
 
 describe("FeatureScript imports", () => {
@@ -93,30 +108,44 @@ describe("FeatureScript imports", () => {
         );
     });
 
-    it("leave std's imports alone, and ignore versions and line endings in a fingerprint", async () => {
+    it("leave std's imports alone, and ignore versions and line endings in a hash", async () => {
         const std = `import(path : "onshape/std/common.fs", version : "2960.0");\n`;
         expect(pathImportsToIds(std, new Map())).toBe(std);
         const versioned = MAIN.replace(
             'version : ""',
             'version : "abc"'
         ).replace(/\n/g, "\r\n");
-        expect(normalize(versioned)).toBe(normalize(MAIN));
-        expect(await fingerprint(versioned)).toBe(await fingerprint(MAIN));
+        expect(await contentHash(versioned)).toBe(await contentHash(MAIN));
+    });
+
+    it("hash Onshape's spelling as git's", async () => {
+        const ids = pathImportsToIds(
+            MAIN,
+            new Map([["core/utils.fs", { elementId: id(1), version: id(2) }]])
+        );
+        expect(
+            await contentHash(ids, new Map([[id(1), "core/utils.fs"]]))
+        ).toBe(await contentHash(MAIN));
+    });
+
+    it("split off the push record, giving back what was pushed", async () => {
+        expect(splitRecord(await recorded(UTILS, BRANCH))).toEqual({
+            code: UTILS,
+            record: { branch: BRANCH, hash: await contentHash(UTILS) }
+        });
+        expect(splitRecord(UTILS)).toEqual({ code: UTILS, record: undefined });
     });
 });
 
 describe("Push FeatureScripts", () => {
-    it("creates missing tabs, and writes importers after what they import, by id", async () => {
+    it("creates missing tabs, and writes importers after what they import, by id, with a record", async () => {
         const onshape = fakeOnshape([]);
         const result = await pushFeatureScripts(
             onshape.api,
-            {
-                files: [
-                    await file("app/main.fs", MAIN),
-                    await file("core/utils.fs", UTILS)
-                ],
-                images: []
-            },
+            bundle([
+                await file("app/main.fs", MAIN),
+                await file("core/utils.fs", UTILS)
+            ]),
             DOC,
             new Set()
         );
@@ -129,9 +158,13 @@ describe("Push FeatureScripts", () => {
                 (write.body as { contents?: string }).contents !== undefined
         );
         expect(order[0].path).toContain(utils.id);
+        expect(splitRecord(utils.contents)).toEqual({
+            code: UTILS,
+            record: { branch: BRANCH, hash: await contentHash(UTILS) }
+        });
     });
 
-    it("overwrites a studio whose Onshape copy is a version on the branch, and skips an unchanged one", async () => {
+    it("overwrites a studio whose Onshape copy is what the branch started from, and skips an unchanged one", async () => {
         const older = UTILS.replace("1", "0");
         const onshape = fakeOnshape([
             {
@@ -152,13 +185,10 @@ describe("Push FeatureScripts", () => {
         ]);
         const result = await pushFeatureScripts(
             onshape.api,
-            {
-                files: [
-                    await file("core/utils.fs", UTILS, [older]),
-                    await file("app/main.fs", MAIN)
-                ],
-                images: []
-            },
+            bundle([
+                await file("core/utils.fs", UTILS, older),
+                await file("app/main.fs", MAIN)
+            ]),
             DOC,
             new Set()
         );
@@ -170,6 +200,60 @@ describe("Push FeatureScripts", () => {
         });
     });
 
+    it("overwrites this branch's own last push, and lists another branch's", async () => {
+        const older = UTILS.replace("1", "0");
+        const onshape = fakeOnshape([
+            {
+                id: id(1),
+                name: "utils.fs",
+                contents: await recorded(older, BRANCH),
+                microversionId: id(2)
+            },
+            {
+                id: id(3),
+                name: "other.fs",
+                contents: await recorded(older, "someone-else"),
+                microversionId: id(4)
+            }
+        ]);
+        const result = await pushFeatureScripts(
+            onshape.api,
+            bundle([
+                await file("core/utils.fs", UTILS),
+                await file("core/other.fs", UTILS)
+            ]),
+            DOC,
+            new Set()
+        );
+        expect(result.conflicts).toEqual([
+            { path: "core/other.fs", lastPushedFrom: "someone-else" }
+        ]);
+        expect(onshape.writes).toEqual([]);
+    });
+
+    it("counts a record that no longer matches Onshape's copy as edited in Onshape", async () => {
+        const onshape = fakeOnshape([
+            {
+                id: id(1),
+                name: "utils.fs",
+                contents: withRecord("edited", {
+                    branch: BRANCH,
+                    hash: await contentHash("pushed")
+                }),
+                microversionId: id(2)
+            }
+        ]);
+        const result = await pushFeatureScripts(
+            onshape.api,
+            bundle([await file("core/utils.fs", UTILS)]),
+            DOC,
+            new Set()
+        );
+        expect(result.conflicts).toEqual([
+            { path: "core/utils.fs", lastPushedFrom: undefined }
+        ]);
+    });
+
     it("lists a studio changed elsewhere, writes nothing, then overwrites it once asked", async () => {
         const onshape = fakeOnshape([
             {
@@ -179,21 +263,20 @@ describe("Push FeatureScripts", () => {
                 microversionId: id(2)
             }
         ]);
-        const bundle = {
-            files: [await file("core/utils.fs", UTILS)],
-            images: []
-        };
+        const branchBundle = bundle([await file("core/utils.fs", UTILS)]);
         const first = await pushFeatureScripts(
             onshape.api,
-            bundle,
+            branchBundle,
             DOC,
             new Set()
         );
-        expect(first.conflicts).toEqual(["core/utils.fs"]);
+        expect(first.conflicts.map((conflict) => conflict.path)).toEqual([
+            "core/utils.fs"
+        ]);
         expect(onshape.writes).toEqual([]);
         const second = await pushFeatureScripts(
             onshape.api,
-            bundle,
+            branchBundle,
             DOC,
             new Set(["core/utils.fs"])
         );

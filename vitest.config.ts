@@ -97,7 +97,7 @@ export default defineConfig({
                 resolve: { alias },
                 plugins: [
                     // Without history, which costs seconds of git a run.
-                    featureScriptsBundle({ historyDepth: 0 }),
+                    featureScriptsBundle(),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {

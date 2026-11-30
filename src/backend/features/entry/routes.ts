@@ -8,10 +8,10 @@ import { findAccessProblem } from "./document-access";
 import {
     getChosenPreview,
     isStaging,
+    previewOriginFor,
     setChosenPreview
 } from "../environments/choice";
 import { isChoiceLive } from "../environments/picker-routes";
-import { previewOrigin } from "../environments/names";
 
 /** Marks the `/init` a sign-in returns to; see {@link needsSignIn}. */
 const SIGN_IN_ATTEMPTED = "signInAttempted";
@@ -55,10 +55,9 @@ entryRoutes.get("/init", cacheMiddleware(), async (c) => {
     // The picker's choice opens on its own origin, which signs in through staging.
     const chosen = isStaging(c) ? getChosenPreview(c) : undefined;
     if (chosen !== undefined) {
-        if (await isChoiceLive(c, chosen)) {
-            return c.redirect(
-                `${previewOrigin(chosen)}/init${new URL(c.req.url).search}`
-            );
+        const origin = previewOriginFor(c, chosen);
+        if (origin !== undefined && (await isChoiceLive(c, chosen))) {
+            return c.redirect(`${origin}/init${new URL(c.req.url).search}`);
         }
         // Its pull request closed: staging opens until another is chosen.
         setChosenPreview(c, undefined);

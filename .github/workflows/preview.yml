@@ -1,35 +1,42 @@
 name: Preview
 
-# Each pull request from a branch of this repository gets a Worker Preview in
-# the previews account, with its own D1, KV and R2, restored from the seed.
-# See docs/architecture/environments.md. The `pr` GitHub Environment holds only
-# that account's token, so the pull request's code it runs can't reach staging
-# or production.
+# Deploys a pull request's Preview, with its own D1, KV and R2 restored from
+# the seed, once Preview build has built it. A workflow_run runs from the
+# default branch, so its scripts and wrangler config are ours, and only it can
+# read the `pr` environment's token. Nothing from the build's artifact runs
+# here: it is a bundle to upload, assets, and SQL for the Preview's own D1.
+# See docs/architecture/environments.md.
 
 on:
-    pull_request:
-        types: [opened, synchronize, reopened]
+    workflow_run:
+        workflows: [Preview build]
+        types: [completed]
 
-concurrency:
-    group: preview-${{ github.event.pull_request.number }}
-    cancel-in-progress: true
+permissions: {}
 
 env:
-    PREVIEW: pr-${{ github.event.pull_request.number }}
     # `wrangler preview` needs 4.135 or later.
     WRANGLER: npx --yes wrangler@4.169.1
 
 jobs:
-    preview:
-        # Forks get no secrets, and no Preview.
-        if: github.event.pull_request.head.repo.full_name == github.repository
+    pull-request:
+        # Forks get no Preview.
+        if: >
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'pull_request' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
         runs-on: ubuntu-latest
-        environment: pr
-        env:
-            CLOUDFLARE_API_TOKEN: ${{ secrets.PREVIEWS_CLOUDFLARE_API_TOKEN }}
-            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PREVIEWS_CLOUDFLARE_ACCOUNT_ID }}
+        permissions:
+            actions: read
+            contents: read
+            pull-requests: read
+        outputs:
+            number: ${{ steps.check.outputs.number }}
+            state: ${{ steps.check.outputs.state }}
         steps:
             - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
 
             - uses: actions/setup-node@v4
               with:
@@ -39,19 +46,72 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pull-request
+                  path: ${{ runner.temp }}/pull-request
+                  run-id: ${{ github.event.workflow_run.id }}
+                  github-token: ${{ github.token }}
+
+            - name: Check the pull request
+              id: check
+              run: npx tsx scripts/environments/pull-request.ts "$RUNNER_TEMP/pull-request/number"
+              env:
+                  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+                  GITHUB_TOKEN: ${{ github.token }}
+
+    deploy:
+        needs: pull-request
+        if: needs.pull-request.outputs.state == 'open'
+        runs-on: ubuntu-latest
+        environment: pr
+        permissions:
+            actions: read
+            contents: read
+            pull-requests: write
+        # Shared with preview-closed.yml, so a teardown waits for a deploy.
+        concurrency:
+            group: preview-${{ needs.pull-request.outputs.number }}
+        env:
+            PREVIEW: pr-${{ needs.pull-request.outputs.number }}
+            PR_NUMBER: ${{ needs.pull-request.outputs.number }}
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            # Outside the checkout, so nothing in it can stand in for our files.
+            - uses: actions/download-artifact@v4
+              with:
+                  name: preview
+                  path: ${{ runner.temp }}/preview-build
+                  run-id: ${{ github.event.workflow_run.id }}
+                  github-token: ${{ github.token }}
+
             - name: Make the Preview's D1, KV and R2
               id: resources
               run: npx tsx scripts/environments/cloudflare.ts provision "$PREVIEW"
 
             - name: Write the Preview's wrangler config
-              run: >
-                  npx tsx scripts/environments/preview-config.ts "$PREVIEW"
-                  "${{ steps.resources.outputs.d1_id }}" "${{ steps.resources.outputs.kv_id }}"
+              run: npx tsx scripts/environments/preview-config.ts "$PREVIEW" "$D1_ID" "$KV_ID" "$RUNNER_TEMP/preview-build"
+              env:
+                  D1_ID: ${{ steps.resources.outputs.d1_id }}
+                  KV_ID: ${{ steps.resources.outputs.kv_id }}
 
             - name: Restore the seed into a new D1
               if: steps.resources.outputs.fresh == 'true'
               run: |
-                  $WRANGLER r2 object get "${{ env.SEED_ARCHIVE }}/d1.sql" --file seed.sql --remote \
+                  $WRANGLER r2 object get "$SEED_ARCHIVE/d1.sql" --file seed.sql --remote \
                       -c wrangler.preview-migrations.jsonc
                   $WRANGLER d1 execute DB --remote --file seed.sql -y -c wrangler.preview-migrations.jsonc
               env:
@@ -60,15 +120,10 @@ jobs:
             - name: Apply migrations
               run: $WRANGLER d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
 
-            - name: Build
-              run: npm run build
-              env:
-                  WRANGLER_CONFIG: wrangler.preview.jsonc
-
             - name: Deploy the Preview
               id: deploy
               run: |
-                  $WRANGLER preview --name "$PREVIEW" --json > preview.json
+                  $WRANGLER preview --name "$PREVIEW" --json -c wrangler.preview.jsonc > preview.json
                   echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
 
             - name: Copy the seed's thumbnails in
@@ -76,7 +131,18 @@ jobs:
               run: |
                   cursor=""
                   while :; do
-                      page=$(curl -fsS -X POST "${{ steps.deploy.outputs.url }}/api/preview/restore-seed?cursor=$cursor")
+                      page=$(curl -fsS -X POST "$URL/api/preview/restore-seed?cursor=$cursor")
                       cursor=$(echo "$page" | jq -r '.cursor // empty')
                       [ -z "$cursor" ] && break
                   done
+              env:
+                  URL: ${{ steps.deploy.outputs.url }}
+
+            - name: Post the url
+              run: |
+                  echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
+                  gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+                      --edit-last --create-if-none --body "Preview: $URL"
+              env:
+                  URL: ${{ steps.deploy.outputs.url }}
+                  GH_TOKEN: ${{ github.token }}

@@ -1,14 +1,13 @@
 # Staging runbook
 
-The one-time setup only the owner can do, for staging, the previews account
-and its Previews. Work straight down it. Each step says where to click or what
+The one-time setup only the owner can do, for staging and its Previews. Work straight down it. Each step says where to click or what
 to run, and how to tell it worked.
 [architecture/environments.md](./architecture/environments.md) explains what
 each piece is for.
 
-Commands run from the repo root. Steps on the FRCDesign.org Cloudflare account
-need `npx wrangler login` to it; steps on the previews account say so. Nothing
-here is needed again, except where a step says so.
+Commands run from the repo root, with `npx wrangler login` to the FRCDesign.org
+Cloudflare account. Everything lives in that one account. Nothing here is
+needed again, except where a step says so.
 
 ## 1. Check whether a new grant signs you out elsewhere
 
@@ -67,25 +66,26 @@ Who sees a private app's extensions is unverified. Signed in as a tester's
 account, look for the icon; if it's missing, try sharing the app to them.
 Record what made it show in `docs/ONSHAPE.md` as _observed_.
 
-## 5. Create the previews account
+## 5. Note the account's workers.dev subdomain
 
-A separate Cloudflare account holds every Preview and its D1, KV and R2, so a
-token that leaks from a pull request's job reaches nothing else.
+Previews are served from `pr-<number>-frc-design-app-preview.<subdomain>.workers.dev`.
+Staging and the deploy job both read the subdomain from staging's vars.
 
-1. In the Cloudflare dashboard, create an account: "FRCDesignApp Previews".
-   Add only the people who should manage Previews.
-2. Open **Workers & Pages** once, so it gets a workers.dev subdomain. Note it.
-3. If it isn't `frcdesign-previews`, set `PREVIEWS_SUBDOMAIN` in
-   `src/backend/features/environments/names.ts` to it, in a pull request.
+1. In the dashboard, **Workers & Pages**: the subdomain is on the right, under
+   **Subdomain**.
+2. Set `WORKERS_SUBDOMAIN` in `wrangler.jsonc`'s `staging` vars to it, in a
+   pull request.
 
 **It worked** if `https://<anything>.<subdomain>.workers.dev` answers a
 Cloudflare 404.
 
-## 6. Make the previews account's API token
+## 6. Make the Previews' API token
 
-1. In that account, **Manage Account**, **Account API Tokens**, **Create
-   Token**, **Create Custom Token**: "FRCDesignApp Previews CI".
-2. Permissions, for that account alone:
+One token, in this account, used only by the trusted deploy jobs.
+
+1. **Manage Account**, **Account API Tokens**, **Create Token**, **Create
+   Custom Token**: "FRCDesignApp Previews CI".
+2. Permissions, for this account alone:
     - Account: Workers Scripts, Edit
     - Account: Workers KV Storage, Edit
     - Account: D1, Edit
@@ -94,24 +94,25 @@ Cloudflare 404.
 3. Create it, and keep it for step 8. Note the account id too.
 
 **It worked** if `npx wrangler whoami` with `CLOUDFLARE_API_TOKEN` set to it
-lists the previews account and no other.
+lists the account and those permissions.
 
 ## 7. Deploy the base Worker
 
 Every Preview is a Preview of `frc-design-app-preview`, which has to exist
-first.
+first. Build it as CI's build job does, then deploy it as the deploy job does:
 
 ```sh
-export CLOUDFLARE_API_TOKEN=<step 6's token> CLOUDFLARE_ACCOUNT_ID=<previews account id>
+npm run build
+mkdir -p preview-build && cp -r "$(dirname dist/*/wrangler.json)" preview-build/worker
+cp -r dist/client preview-build/client && cp -r drizzle preview-build/drizzle
 npx tsx scripts/environments/cloudflare.ts provision seed
-npx tsx scripts/environments/preview-config.ts seed <d1_id> <kv_id>
+npx tsx scripts/environments/preview-config.ts seed <d1_id> <kv_id> preview-build
 npx wrangler d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
-WRANGLER_CONFIG=wrangler.preview.jsonc npm run build
-npx --yes wrangler@4.169.1 deploy
+npx --yes wrangler@4.169.1 deploy -c wrangler.preview.jsonc
 ```
 
-**It worked** if the dashboard lists `frc-design-app-preview` in the previews
-account, and its **Previews** tab is there.
+**It worked** if the dashboard lists `frc-design-app-preview`, and its
+**Previews** tab is there.
 
 ## 8. Set up the GitHub environments
 
@@ -120,16 +121,20 @@ In the repo's **Settings**, **Environments**:
 1. **`staging`**: create it, with the `cert` environment's secrets. Deployment
    branches: `staging`.
 2. **`pr`**: create it, with two secrets and nothing else:
-    - `PREVIEWS_CLOUDFLARE_API_TOKEN`: step 6's token;
-    - `PREVIEWS_CLOUDFLARE_ACCOUNT_ID`: the previews account's id.
+    - `CLOUDFLARE_API_TOKEN`: step 6's token;
+    - `CLOUDFLARE_ACCOUNT_ID`: the account's id.
 
-    Deployment branches: no restriction, since every pull request's branch
-    deploys. Forks get no secrets, and the workflows skip them.
+    Deployment branches: **Selected branches**, the default branch alone
+    (`staging` after step 10; `cert` until then). Only `preview.yml` and
+    `preview-closed.yml` use it, and they run from the default branch on
+    `workflow_run`. A pull request's own run uses its merge ref, so a workflow
+    edited in a pull request can't read the token.
 
 3. **`onshape`**: change its deployment branches from `cert` to `staging`.
 4. Delete the `cert` environment once staging deploys (step 10).
 
-**It worked** if `pr` lists exactly those two secrets.
+**It worked** if `pr` lists exactly those two secrets, and its deployment
+branches name only the default branch.
 
 ## 9. Set staging's Worker secrets
 
@@ -156,6 +161,7 @@ secret: nothing calls it with one.
 4. **Actions**, **Deploy**, **Run workflow** on `staging`.
 5. Point local clones at it: `git fetch -p && git branch -m cert staging &&
 git branch -u origin/staging staging`.
+6. Change the `pr` environment's deployment branch to `staging`.
 
 **It worked** if `curl -sI https://staging.frcdesign.org/init` answers a 302.
 
@@ -166,12 +172,16 @@ account's dashboard. Staging kept its D1, KV and R2 by id.
 
 ## 12. Check the FeatureScripts' first push on staging
 
-The branch rewrote `featurescripts/`'s imports as paths. On its first push to
-`staging`, `onshape.yml` runs `fs push --force --yes`. Path and id imports
-fingerprint alike, so it should push nothing.
+The branch rewrote `featurescripts/`'s imports as paths, and every push now
+ends a studio with a push record. On its first push to `staging`, `onshape.yml`
+runs `fs push --force --yes`. Path and id imports hash alike, so it should
+change no code. Until a studio has a record, a branch's second push of it is a
+conflict; this push writes one only for studios it pushes. To give every studio
+one, run the Onshape workflow once with every FeatureScript as a target, or
+push one change that touches them all.
 
-**It worked** if the run's push step says every FeatureScript is in sync, and
-commits nothing.
+**It worked** if the run's push step pushes no code changes and commits
+nothing.
 
 ## 13. Give staging production's groups
 
@@ -211,7 +221,8 @@ thumbnails.
    banner saying so.
 4. **Push FeatureScripts**. It asks for settings if you can't edit the
    backend document; choose your own there.
-5. Change a pushed studio in Onshape, push again, and check it's listed.
+5. Change a pushed studio in Onshape, push again, and check it's listed as
+   "edited in Onshape".
 6. **Back to staging**, then close the pull request. **Preview closed**
    deletes the Preview and its resources, and staging drops the choice.
 
@@ -225,4 +236,6 @@ Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 - that the build keeps the `previews` block for `wrangler preview`, and that
   the version pinned in the workflows (`wrangler@4.169.1`) deploys it;
 - whether Workers Builds would build Previews for forks. The workflows here
-  use GitHub Actions, which skip forks.
+  use GitHub Actions, which skip forks;
+- that `workflow_run` runs `preview.yml` from the default branch and its
+  deploy job can read `pr`'s secrets, while the pull request's build can't.

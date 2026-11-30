@@ -6,12 +6,13 @@ import { ONSHAPE_API_BASE_PATH } from "../../lib/onshape/client";
 import { validate } from "../../lib/validate";
 import { getOnshapeApiFromSessionId, isSignedIn } from "../auth/request-auth";
 import { beginSession, getSessionId } from "../auth/session";
-import { getChosenPreview, isPreview, isStaging } from "../environments/choice";
 import {
-    previewOrigin,
-    STAGING_URL,
-    toPreviewName
-} from "../environments/names";
+    getChosenPreview,
+    isPreview,
+    isStaging,
+    previewOriginFor
+} from "../environments/choice";
+import { STAGING_URL, toPreviewName } from "../environments/names";
 import { grantFor } from "./grant-for";
 import {
     exchangeCode,
@@ -134,7 +135,12 @@ proxyAuthRoutes.get("/connect", async (c) => {
     if (!isStaging(c)) throw notFound();
     const preview = toPreviewName(c.req.query("preview"));
     const redirectUrl = toLocalPath(c.req.query("redirectUrl"));
-    if (preview === undefined || preview !== getChosenPreview(c)) {
+    const origin = preview && previewOriginFor(c, preview);
+    if (
+        preview === undefined ||
+        preview !== getChosenPreview(c) ||
+        origin === undefined
+    ) {
         return c.redirect(`/init${launchQuery(redirectUrl)}`);
     }
     if (!(await isSignedIn(c))) {
@@ -148,9 +154,7 @@ proxyAuthRoutes.get("/connect", async (c) => {
         sessionId: getSessionId(c)
     });
     const query = new URLSearchParams({ code, redirectUrl });
-    return c.redirect(
-        `${previewOrigin(preview)}/auth/staging?${query.toString()}`
-    );
+    return c.redirect(`${origin}/auth/staging?${query.toString()}`);
 });
 
 /** The launch's query, from a path the app returns to. */

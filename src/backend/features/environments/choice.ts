@@ -7,7 +7,12 @@ import { getCookie } from "hono/cookie";
 import type { AppContext } from "../../lib/context";
 import { clearAuthCookie, setAuthCookie } from "../auth/cookie-options";
 import { EnvironmentKind, toEnvironmentKind } from "./environment";
-import { type PreviewName, toPreviewName } from "./names";
+import {
+    type PreviewName,
+    previewOrigin,
+    toPreviewName,
+    toWorkersSubdomain
+} from "./names";
 
 const CHOICE_COOKIE = "__Host-frc-design-app-preview";
 const CHOICE_TTL = 30 * 24 * 3600; // 30 days
@@ -18,6 +23,20 @@ export function isStaging(c: AppContext): boolean {
 
 export function isPreview(c: AppContext): boolean {
     return toEnvironmentKind(c.env.ENVIRONMENT) === EnvironmentKind.PREVIEW;
+}
+
+/** The account's workers.dev subdomain, from staging's vars; undefined until the runbook sets it. */
+export function previewsSubdomain(c: AppContext): string | undefined {
+    return toWorkersSubdomain(c.env.WORKERS_SUBDOMAIN);
+}
+
+/** Where a Preview is served; undefined while staging names no subdomain. */
+export function previewOriginFor(
+    c: AppContext,
+    name: PreviewName
+): string | undefined {
+    const subdomain = previewsSubdomain(c);
+    return subdomain === undefined ? undefined : previewOrigin(name, subdomain);
 }
 
 /** The Preview chosen; undefined for staging itself. */

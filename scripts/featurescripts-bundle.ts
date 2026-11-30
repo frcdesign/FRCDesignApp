@@ -1,17 +1,15 @@
 /**
- * Builds `virtual:featurescripts-bundle`: the branch's FeatureScripts, for
- * Push FeatureScripts in a Preview, each with fingerprints of its recent
- * versions in git history (see `src/backend/features/featurescript-push/push.ts`).
+ * Builds `virtual:featurescripts-bundle`: the FeatureScripts the branch
+ * changed since its merge-base with `main_branch`, for Push FeatureScripts in
+ * a Preview (see `src/backend/features/featurescript-push/push.ts`). It decides
+ * as `fs push` does (`baseline` in `fs/src/cli/branches.ts`).
  */
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "smol-toml";
 import type { Plugin } from "vite";
-import {
-    fingerprint,
-    idImportsToPaths
-} from "../src/backend/features/featurescript-push/imports.ts";
+import { contentHash } from "../src/backend/features/featurescript-push/imports.ts";
 import type {
     BundledFile,
     FeatureScriptBundle
@@ -20,18 +18,13 @@ import type {
 const MODULE_ID = "virtual:featurescripts-bundle";
 const RESOLVED_ID = "\0" + MODULE_ID;
 
-export interface BundleOptions {
-    /** How many commits touching the code folder to take versions from; 0 for none, as in tests. */
-    historyDepth?: number;
-}
-
-function git(args: string[], input?: string): string {
+function git(root: string, args: string[]): string | undefined {
     const result = spawnSync("git", args, {
-        input,
+        cwd: root,
         maxBuffer: 1 << 30,
         encoding: "utf-8"
     });
-    return result.status === 0 ? result.stdout : "";
+    return result.status === 0 ? result.stdout : undefined;
 }
 
 function walk(dir: string, keep: (name: string) => boolean): string[] {
@@ -46,99 +39,111 @@ function walk(dir: string, keep: (name: string) => boolean): string[] {
 
 const posix = (path: string) => path.split("\\").join("/");
 
-/** Every committed version of each file in the last `depth` commits touching `codeDir`. */
-function history(codeDir: string, depth: number): Map<string, string[]> {
-    const versions = new Map<string, string[]>();
-    if (depth <= 0) return versions;
-    const commits = git([
-        "log",
-        `--max-count=${depth}`,
-        "--format=%H",
-        "--",
-        codeDir
-    ])
-        .split(/\s+/)
-        .filter(Boolean);
-    const wanted: string[] = [];
-    for (const commit of commits) {
-        const changed = git([
-            "show",
-            "--name-only",
-            "--format=",
-            commit,
-            "--",
-            codeDir
-        ])
-            .split("\n")
-            .filter((path) => path.endsWith(".fs"));
-        for (const path of changed) wanted.push(`${commit}:${path}`);
-    }
-    if (!wanted.length) return versions;
-    // One `cat-file` for every blob: `<sha> blob <size>\n<contents>\n` each.
-    const out = Buffer.from(
-        git(["cat-file", "--batch"], wanted.join("\n") + "\n"),
-        "utf-8"
+/** CI names the pull request's branch in FS_BRANCH; its checkout is detached. */
+function branchName(root: string): string {
+    return (
+        process.env.FS_BRANCH ||
+        git(root, ["symbolic-ref", "--quiet", "--short", "HEAD"])?.trim() ||
+        "HEAD"
     );
-    let at = 0;
-    for (const spec of wanted) {
-        const end = out.indexOf(10, at);
-        const header = out.subarray(at, end).toString("utf-8");
-        at = end + 1;
-        const size = Number(header.split(" ")[2]);
-        if (!Number.isFinite(size)) continue;
-        const contents = out.subarray(at, at + size).toString("utf-8");
-        at += size + 1;
-        const path = spec.slice(spec.indexOf(":") + 1);
-        versions.set(path, [...(versions.get(path) ?? []), contents]);
-    }
-    return versions;
 }
 
-export async function buildBundle(
-    root: string,
-    options: BundleOptions = {}
-): Promise<FeatureScriptBundle> {
+function mergeBase(root: string, branch: string): string | undefined {
+    for (const ref of [
+        `refs/remotes/origin/${branch}`,
+        `refs/heads/${branch}`
+    ]) {
+        const base = git(root, ["merge-base", "HEAD", ref])?.trim();
+        if (base) return base;
+    }
+    return undefined;
+}
+
+export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
     const fsToml = parse(readFileSync(join(root, "fs.toml"), "utf-8")) as {
         path: string;
+        main_branch?: string;
+        publish_branch?: string;
     };
+    const folder = posix(fsToml.path);
     const codeDir = join(root, fsToml.path);
     const studios = JSON.parse(
         readFileSync(join(root, "fs-studios.json"), "utf-8")
     ) as { studios?: Record<string, string>; images?: Record<string, string> };
-    // Older commits import by element id; read them as paths, as git keeps them now.
+    // A file at the merge-base may import by element id; read it as paths, as git keeps them now.
     const pathOf = new Map(
         Object.entries({ ...studios.studios, ...studios.images })
     );
-    const past = history(posix(fsToml.path), options.historyDepth ?? 30);
+    const branch = branchName(root);
+    const main = fsToml.main_branch;
+    const base = main === undefined ? "HEAD" : mergeBase(root, main);
+    const everything =
+        base === undefined ||
+        main === undefined ||
+        branch === main ||
+        branch === fsToml.publish_branch;
+    const changed = new Set(
+        base === undefined
+            ? []
+            : [
+                  ...(
+                      git(root, [
+                          "diff",
+                          "--name-only",
+                          "--no-renames",
+                          base,
+                          "--",
+                          folder
+                      ]) ?? ""
+                  ).split("\n"),
+                  ...(
+                      git(root, [
+                          "ls-files",
+                          "--others",
+                          "--exclude-standard",
+                          "--",
+                          folder
+                      ]) ?? ""
+                  ).split("\n")
+              ].filter(Boolean)
+    );
+
     const files: BundledFile[] = [];
     for (const path of walk(
         codeDir,
         (name) => name.endsWith(".fs") && !name.endsWith(".local.fs")
     )) {
-        const inCode = posix(relative(codeDir, path));
-        const versions = past.get(posix(relative(root, path))) ?? [];
+        const inRepo = posix(relative(root, path));
+        if (!everything && !changed.has(inRepo)) continue;
+        const atBase =
+            base === undefined
+                ? undefined
+                : git(root, ["show", `${base}:${inRepo}`]);
         files.push({
-            path: inCode,
+            path: posix(relative(codeDir, path)),
             code: readFileSync(path, "utf-8").replace(/\r\n?/g, "\n"),
-            history: await Promise.all(
-                versions.map((code) =>
-                    fingerprint(idImportsToPaths(code, pathOf))
-                )
-            )
+            base:
+                atBase === undefined
+                    ? undefined
+                    : await contentHash(atBase, pathOf)
         });
     }
     files.sort((a, b) => (a.path < b.path ? -1 : 1));
-    return { files, images: Object.values(studios.images ?? {}).sort() };
+    return {
+        branch,
+        files,
+        images: Object.values(studios.images ?? {}).sort()
+    };
 }
 
 /** The Vite plugin serving the bundle; the build and the backend tests use it. */
-export function featureScriptsBundle(options: BundleOptions = {}): Plugin {
+export function featureScriptsBundle(): Plugin {
     return {
         name: "featurescripts-bundle",
         resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
         async load(id) {
             if (id !== RESOLVED_ID) return undefined;
-            const bundle = await buildBundle(process.cwd(), options);
+            const bundle = await buildBundle(process.cwd());
             return `export default ${JSON.stringify(bundle)};`;
         }
     };

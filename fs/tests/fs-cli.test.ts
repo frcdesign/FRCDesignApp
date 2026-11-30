@@ -113,6 +113,14 @@ function gitOutput(directory: string, ...args: string[]): string {
     return result.stdout;
 }
 
+/** Pulls everything and commits it, so B (HEAD, as there's no main branch) is what Onshape holds. */
+async function synced(remote: Remote = onshape): Promise<void> {
+    expect(await run(remote, "pull")).toBe(0);
+    if (!fs.existsSync(`${repo}/.git`)) git(repo, "init", "-q");
+    git(repo, "add", "-A");
+    git(repo, "commit", "-qm", "Synced", "--allow-empty");
+}
+
 function studioFiles(): Record<string, string> {
     return JSON.parse(read(`${repo}/fs-studios.json`)).studios;
 }
@@ -130,7 +138,7 @@ function versionNames(document: string): string[] {
 describe("syncing", () => {
     it("pull then push round trip", async () => {
         onshape.add("frame.fs", "FeatureScript 1;\n");
-        expect(await run(onshape, "pull")).toBe(0);
+        await synced();
         expect(read(local("frame.fs"))).toBe("FeatureScript 1;\n");
 
         writeText(local("frame.fs"), "FeatureScript 2;\n");
@@ -157,12 +165,13 @@ describe("syncing", () => {
         expect(onshape.code("new.fs")).toBe("new");
     });
 
-    it("push leaves onshape changes alone", async () => {
+    it("a branch's push leaves onshape changes alone", async () => {
         const elementId = onshape.add("frame.fs", "a");
-        await run(onshape, "pull");
+        expect(await run(onshape, "pull")).toBe(0);
+        branched();
         onshape.edit(elementId, "edited in onshape");
 
-        // Unchanged locally, so it isn't downloaded to see what changed
+        // Unchanged on the branch, so it isn't downloaded to see what changed
         const pulls = onshape.pulls;
         expect(await run(onshape, "push")).toBe(0);
         expect(onshape.pulls).toBe(pulls);
@@ -183,10 +192,11 @@ describe("syncing", () => {
         expect(onshape.code("frame.fs")).toBe("a");
     });
 
-    it("push doesn't download studios whose imports onshape updated", async () => {
+    it("a branch's push doesn't download studios whose imports onshape updated", async () => {
         const utils = onshape.add("utils.fs", "utils");
         const frame = onshape.add("frame.fs", `import(path : "${utils}", version : "${OLD}");\nframe\n`);
-        await run(onshape, "pull");
+        expect(await run(onshape, "pull")).toBe(0);
+        branched();
         // Onshape updates the versions of imports between pushes, changing the microversions of the studios importing them
         onshape.edit(frame, `import(path : "${utils}", version : "${NEW}");\nframe\n`);
         writeText(local("utils.fs"), "utils2");
@@ -253,7 +263,7 @@ describe("syncing", () => {
     it("sync pushes and pulls", async () => {
         const remoteId = onshape.add("remote.fs", "r");
         onshape.add("local.fs", "l");
-        await run(onshape, "pull");
+        await synced();
         onshape.edit(remoteId, "r2");
         writeText(local("local.fs"), "l2");
 
@@ -292,7 +302,7 @@ describe("syncing", () => {
             studios: { [elementId]: "frame.fs" },
             released: []
         });
-        const state = JSON.parse(read(`${repo}/.fs-state.json`));
+        const state = JSON.parse(read(`${repo}/.fs-cache.json`));
         expect("file" in state.studios[elementId]).toBe(false);
 
         // Moving the file locally updates it
@@ -302,7 +312,7 @@ describe("syncing", () => {
         expect(studioFiles()).toEqual({ [elementId]: "core/frame.fs" });
 
         // A fresh clone keeps the studio paired with its file, though another file has the same name
-        fs.unlinkSync(`${repo}/.fs-state.json`);
+        fs.unlinkSync(`${repo}/.fs-cache.json`);
         write("other/frame.fs", "b");
         capsys.readouterr();
         await run(onshape, "status", "--all");
@@ -333,7 +343,7 @@ describe("syncing", () => {
         const utils = onshape.add("utils.fs", "u");
         onshape.add("frame.fs", `import(path : "${utils}", version : "${"a".repeat(24)}");\n`);
         git(repo, "init", "-q");
-        writeText(`${repo}/.gitignore`, ".fs-state.json\n");
+        writeText(`${repo}/.gitignore`, ".fs-cache.json\n");
         git(repo, "config", "user.name", "t");
         git(repo, "config", "user.email", "t@t");
         await run(onshape, "pull");
@@ -361,7 +371,7 @@ describe("syncing", () => {
     it("push deletes tabs of deleted files", async () => {
         onshape.add("frame.fs", "a");
         onshape.add("plate.fs", "b");
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("frame.fs"));
         capsys.readouterr();
         await run(onshape, "status");
@@ -380,7 +390,7 @@ describe("syncing", () => {
 
     it("deleting tabs requires confirmation", async () => {
         onshape.add("frame.fs", "a");
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("frame.fs"));
         write("plate.fs", "b");
         vi.spyOn(terminal, "isatty").mockReturnValue(false);
@@ -398,7 +408,7 @@ describe("syncing", () => {
     it("tabs still imported are not deleted", async () => {
         const utils = onshape.add("utils.fs", "a");
         onshape.add("frame.fs", `import(path : "${utils}", version : "v");\n`);
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("utils.fs"));
         capsys.readouterr();
         expect(await run(onshape, "push", "--yes")).toBe(1);
@@ -427,7 +437,7 @@ describe("syncing", () => {
 
     it("pull force restores deleted files", async () => {
         onshape.add("frame.fs", "a");
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("frame.fs"));
         expect(await run(onshape, "pull")).toBe(0);
         expect(fs.existsSync(local("frame.fs"))).toBe(false);
@@ -437,7 +447,7 @@ describe("syncing", () => {
 
     it("sync deletes tabs of deleted files", async () => {
         onshape.add("frame.fs", "a");
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("frame.fs"));
         expect(await run(onshape, "sync", "--yes")).toBe(0);
         expect(onshape.names()).toEqual([]);
@@ -446,7 +456,7 @@ describe("syncing", () => {
     it("push commits what it pushed", async () => {
         const utilsId = onshape.add("utils.fs", "u");
         git(repo, "init", "-q");
-        writeText(`${repo}/.gitignore`, ".fs-state.json\n");
+        writeText(`${repo}/.gitignore`, ".fs-cache.json\n");
         await run(onshape, "pull");
         git(repo, "add", "-A");
         git(repo, "commit", "-qm", "Start");
@@ -505,7 +515,7 @@ describe("syncing", () => {
     it("import version updates after a push are not downloaded", async () => {
         const utils = onshape.add("utils.fs", "u");
         const frame = onshape.add("frame.fs", `import(path : "${utils}", version : "aaa");\n`);
-        await run(onshape, "pull");
+        await synced();
         writeText(local("utils.fs"), "u2");
         expect(await run(onshape, "push")).toBe(0);
         // Onshape updated frame.fs's import of utils.fs, changing its microversion
@@ -531,7 +541,7 @@ describe("folders", () => {
     it("first pull mirrors folders", async () => {
         onshape.add("frame.fs", "f", { folders: ["Robot", "Structure"] });
         onshape.add("util.fs", "u");
-        expect(await run(onshape, "pull")).toBe(0);
+        await synced();
         expect(read(local("Robot/Structure/frame.fs"))).toBe("f");
         expect(read(local("util.fs"))).toBe("u");
 
@@ -543,7 +553,7 @@ describe("folders", () => {
     it("api calls are minimal", async () => {
         onshape.add("a.fs", "a", { folders: ["Robot"] });
         onshape.add("b.fs", "b");
-        await run(onshape, "pull");
+        await synced();
         // Folders are only looked up because these studios are new to the repo
         expect(onshape.calls.toObject()).toEqual({ list_studios: 1, studio_folders: 1, pull: 2, list_images: 1 });
 
@@ -562,7 +572,7 @@ describe("folders", () => {
 
     it("local moves and renames are followed", async () => {
         onshape.add("frame.fs", "f", { folders: ["Robot"] });
-        await run(onshape, "pull");
+        await synced();
 
         fs.renameSync(local("Robot/frame.fs"), local("frame.fs"));
         writeText(local("frame.fs"), "moved");
@@ -606,6 +616,8 @@ describe("folders", () => {
         onshape.add("frame.fs", "f", { folders: ["Robot"] });
         write("Elsewhere/frame.fs", "f");
         git(repo, "init", "-q");
+        git(repo, "add", "-A");
+        git(repo, "commit", "-qm", "Start");
         expect(await run(onshape, "status")).toBe(0);
         write("Elsewhere/frame.fs", "f2");
         expect(await run(onshape, "push")).toBe(0);
@@ -654,7 +666,7 @@ describe("same-document imports", () => {
     it("import version changes are not conflicts", async () => {
         // Onshape may bump the import versions in tabs which import a changed tab
         const elementId = onshape.add("b.fs", importing(OLD));
-        await run(onshape, "pull");
+        await synced();
         onshape.edit(elementId, importing(NEW));
 
         capsys.readouterr();
@@ -676,7 +688,7 @@ describe("same-document imports", () => {
     it("pushing a tab with its importer sends the version onshape gives the import", async () => {
         const utils = onshape.add("utils.fs", "utils");
         onshape.add("frame.fs", `import(path : "${utils}", version : "${OLD}");\nframe\n`);
-        await run(onshape, "pull");
+        await synced();
         expect(read(local("frame.fs"))).toBe('import(path : "utils.fs", version : "");\nframe\n');
         writeText(local("utils.fs"), "utils2");
         writeText(local("frame.fs"), 'import(path : "utils.fs", version : "");\nframe2\n');
@@ -708,7 +720,7 @@ describe("same-document imports", () => {
 
     it("pushing keeps onshape's import versions", async () => {
         const elementId = onshape.add("b.fs", importing(OLD));
-        await run(onshape, "pull");
+        await synced();
         onshape.edit(elementId, importing(NEW));
         writeText(local("b.fs"), importing(OLD, "// local edit\n"));
 
@@ -1196,9 +1208,11 @@ describe("part sets", () => {
 
     it("a part set builds after onshape changes its featurescript's import versions", async () => {
         const elementId = await partSet();
+        git(repo, "init", "-q");
+        commitAll("Start");
         const utils = onshape.add("utils.fs", "utils", { folders: ["Parts"] });
         onshape.edit(elementId, `import(path : "${utils}", version : "${OLD}");\n` + PART_MAKER);
-        await run(onshape, "pull");
+        await synced();
         onshape.edit(elementId, `import(path : "${utils}", version : "${NEW}");\n` + PART_MAKER);
 
         expect(await run(onshape, "build", "parts", "-y")).toBe(0);
@@ -1453,7 +1467,7 @@ function gitRepo(): void {
     git(repo, "init", "-q");
     git(repo, "config", "user.name", "t");
     git(repo, "config", "user.email", "t@t");
-    writeText(`${repo}/.gitignore`, ".fs-state.json\n");
+    writeText(`${repo}/.gitignore`, ".fs-cache.json\n");
 }
 
 describe("soft and hard releases", () => {
@@ -1564,6 +1578,9 @@ describe("released featurescripts", () => {
     it("push keeps released tabs of deleted files", async () => {
         const elementId = await releasedFrame();
         expect(await main(["mark-released", "robotFrame"])).toBe(0);
+        git(repo, "init", "-q");
+        git(repo, "add", "-A");
+        git(repo, "commit", "-qm", "Start");
         fs.unlinkSync(local("Robot/robotFrame.fs"));
         capsys.readouterr();
         expect(await run(onshape, "push", "--yes")).toBe(1);
@@ -1873,7 +1890,7 @@ describe("images", () => {
         const icon = onshape.addImage("robotIcon.svg", ICON);
         const old = onshape.images().get(icon)!.mv;
         onshape.add("robotFeature.fs", imageImport(icon, old));
-        await run(onshape, "pull");
+        await synced();
         writeText(local("robotIcon.svg"), "<svg>new</svg>");
         capsys.readouterr();
         await run(onshape, "status");
@@ -1893,7 +1910,7 @@ describe("images", () => {
 
     it("images changed in onshape are pulled", async () => {
         const icon = onshape.addImage("robotIcon.svg", ICON);
-        await run(onshape, "pull");
+        await synced();
         const image = onshape.images().get(icon)!;
         image.data = bytes("<svg>edited</svg>");
         image.mv = "f".repeat(24);
@@ -1907,7 +1924,7 @@ describe("images", () => {
     it("deleted images are deleted once not imported", async () => {
         const icon = onshape.addImage("robotIcon.svg", ICON);
         onshape.add("robotFeature.fs", imageImport(icon, onshape.images().get(icon)!.mv));
-        await run(onshape, "pull");
+        await synced();
         fs.unlinkSync(local("robotIcon.svg"));
         capsys.readouterr();
         await run(onshape, "push", "-y");
@@ -2012,7 +2029,7 @@ describe("images", () => {
 /** A repo releasing from main, on `branch`. */
 function branched(branch = "feature", frontend = false): void {
     fs.writeFileSync(`${repo}/fs.toml`, config(frontend, 'main_branch = "main"\n'));
-    writeText(`${repo}/.gitignore`, ".fs-state*.json\n");
+    writeText(`${repo}/.gitignore`, ".fs-cache.json\n");
     git(repo, "init", "-q", "-b", "main");
     git(repo, "config", "user.name", "t");
     git(repo, "config", "user.email", "t@t");
@@ -2035,13 +2052,46 @@ function commitAll(message: string): void {
 }
 
 describe("branches", () => {
-    it("every branch pushes to the main workspace", async () => {
+    it("every branch pushes to the main workspace, recording the branch", async () => {
         onshape.add("frame.fs", "1");
-        branched();
         expect(await run(onshape, "pull")).toBe(0);
+        branched();
         writeText(local("frame.fs"), "2");
         expect(await run(onshape, "push")).toBe(0);
         expect(onshape.code("frame.fs")).toBe("2");
+        expect(onshape.raw("frame.fs")).toMatch(/\n\/\/ Pushed by fs from feature: [0-9a-f]{64}$/);
+
+        // Its own last push is overwritten without asking
+        writeText(local("frame.fs"), "3");
+        expect(await run(onshape, "push")).toBe(0);
+        expect(onshape.code("frame.fs")).toBe("3");
+
+        // Another branch finds it last pushed from this one
+        git(repo, "checkout", "-q", "main");
+        git(repo, "checkout", "-qb", "other");
+        writeText(local("frame.fs"), "4");
+        capsys.readouterr();
+        expect(await run(onshape, "push")).toBe(1);
+        expect(capsys.readouterr().out).toContain("frame.fs (last pushed from branch feature)");
+        expect(onshape.code("frame.fs")).toBe("3");
+    });
+
+    it("a branch pushes only what it changed", async () => {
+        onshape.add("frame.fs", "f");
+        const plate = onshape.add("plate.fs", "p");
+        expect(await run(onshape, "pull")).toBe(0);
+        branched();
+        onshape.edit(plate, "edited in onshape");
+        writeText(local("frame.fs"), "f2");
+        onshape.calls.clear();
+        capsys.readouterr();
+        expect(await run(onshape, "push")).toBe(0);
+        // plate.fs isn't the branch's, so it isn't downloaded or overwritten
+        expect(onshape.calls.get("pull")).toBe(0);
+        expect(onshape.code("plate.fs")).toBe("edited in onshape");
+        expect(onshape.code("frame.fs")).toBe("f2");
+        await run(onshape, "status");
+        expect(capsys.readouterr().out).toMatch(/plate\.fs\s+changed in Onshape/);
     });
 
     it("releasing to a frontend runs only on main", async () => {

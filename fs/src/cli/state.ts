@@ -5,9 +5,9 @@
  * Onshape's imports by element id into the imports by path git holds. It also lists the studios which are released
  * (see `loadReleased`), and which file each image tab (see images.ts) is synced with.
  *
- * What each studio looked like the last time it was synced lives in .fs-state.json, which is not checked in. It lets
- * the CLI tell apart "I changed this file locally" from "someone changed this Feature Studio in Onshape"; when it is
- * missing (e.g. on a fresh clone) the CLI falls back to comparing against git history.
+ * .fs-cache.json, which is not checked in, caches each tab's content hash and push record (see push-record.ts) at a
+ * microversion, so a tab is downloaded only when its microversion changed. It decides nothing: losing it costs only
+ * calls.
  */
 
 import { createHash } from "node:crypto";
@@ -16,8 +16,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "../util/path.ts";
 import { isFile, readText, resolve, writeText } from "../util/node-io.ts";
 import { jsonDumps } from "../util/text.ts";
+import type { PushRecord } from "./push-record.ts";
 
-export const STATE_VERSION = 5;
+export const STATE_VERSION = 6;
 export const STUDIOS_VERSION = 1;
 
 // An import of another tab in the same document: import(path : "<element id>", version : "<id>")
@@ -96,10 +97,12 @@ export class StudioState {
     constructor(
         /** The path of the local file, relative to the code folder (using /). */
         public file: string,
-        /** The content hash when it was last synced, or "" if it hasn't been synced on this machine. */
+        /** The content hash of Onshape's copy at microversionId, without its push record; "" if not cached. */
         public hash = "",
-        /** The element microversion in Onshape when it was last synced, or "". */
-        public microversionId = ""
+        /** The element microversion hash and record are of, or "". */
+        public microversionId = "",
+        /** Onshape's copy's push record at microversionId; always null for images. */
+        public record: PushRecord | null = null
     ) {}
 }
 
@@ -126,7 +129,8 @@ export class State {
             const section = isObject(synced[key]) ? synced[key] : {};
             for (const [elementId, file] of files) {
                 const entry = isObject(section[elementId]) ? section[elementId] : {};
-                result.set(elementId, new StudioState(file, entry.hash ?? "", entry.microversion_id ?? ""));
+                const record = isObject(entry.record) ? (entry.record as PushRecord) : null;
+                result.set(elementId, new StudioState(file, entry.hash ?? "", entry.microversion_id ?? "", record));
             }
             return result;
         };
@@ -152,7 +156,14 @@ export class State {
             Object.fromEntries(
                 entries
                     .filter(([, entry]) => entry.hash || entry.microversionId)
-                    .map(([elementId, entry]) => [elementId, { hash: entry.hash, microversion_id: entry.microversionId }])
+                    .map(([elementId, entry]) => [
+                        elementId,
+                        {
+                            hash: entry.hash,
+                            microversion_id: entry.microversionId,
+                            ...(entry.record ? { record: entry.record } : {})
+                        }
+                    ])
             );
         const data: Json = { version: STATE_VERSION, studios: synced(studios) };
         if (images.length) data.images = synced(images);
@@ -259,7 +270,7 @@ process.on("exit", () => {
 });
 
 /**
- * Holds the lock on fs-studios.json and .fs-state.json (a `.fs.lock` file beside fs-studios.json) while `work` reads
+ * Holds the lock on fs-studios.json and .fs-cache.json (a `.fs.lock` file beside fs-studios.json) while `work` reads
  * and changes them.
  *
  * Commands load the state when they start and save it when they finish, so two at once (from two terminals, or two

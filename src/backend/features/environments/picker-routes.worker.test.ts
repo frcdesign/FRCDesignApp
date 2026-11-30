@@ -6,7 +6,12 @@ import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
 import { BACKEND_DOCUMENT_ID } from "./settings";
 
-const STAGING = { ...env, ENVIRONMENT: "staging" };
+const SUBDOMAIN = "frcdesign";
+const STAGING = {
+    ...env,
+    ENVIRONMENT: "staging",
+    WORKERS_SUBDOMAIN: SUBDOMAIN
+};
 const CHOICE = "__Host-frc-design-app-preview";
 const DOCUMENT = "a".repeat(24);
 
@@ -61,7 +66,7 @@ describe("staging's picker", () => {
             "pr-7",
             "pr-5"
         ]);
-        expect(list.previews[0].url).toBe(previewOrigin("pr-7"));
+        expect(list.previews[0].url).toBe(previewOrigin("pr-7", SUBDOMAIN));
         expect(list.canOpenSeed).toBe(false);
         expect(list.settings).toEqual({
             featureScriptDocumentId: BACKEND_DOCUMENT_ID,
@@ -119,7 +124,7 @@ describe("staging's picker", () => {
             headers: { Cookie: `${CHOICE}=pr-5` }
         });
         expect(open.headers.get("Location")).toBe(
-            `${previewOrigin("pr-5")}/init?documentId=d`
+            `${previewOrigin("pr-5", SUBDOMAIN)}/init?documentId=d`
         );
 
         await env.KV.delete("live-previews:open");
@@ -130,5 +135,15 @@ describe("staging's picker", () => {
         });
         expect(closed.headers.get("Location")).not.toContain("pr-5");
         expect(closed.headers.get("Set-Cookie")).toContain(`${CHOICE}=;`);
+    });
+
+    it("lists no Preview until staging names the workers.dev subdomain", async () => {
+        fakeGitHub([5], [5]);
+        const res = await createTestApp({ userId: "user" }).request(
+            "/api/environments",
+            {},
+            { ...STAGING, WORKERS_SUBDOMAIN: undefined }
+        );
+        expect((await res.json<EnvironmentList>()).previews).toEqual([]);
     });
 });

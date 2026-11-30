@@ -4,7 +4,12 @@ import { cacheMiddleware } from "../../lib/cache";
 import { getApp, type AppContext } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
-import { getChosenPreview, isStaging, setChosenPreview } from "./choice";
+import {
+    getChosenPreview,
+    isStaging,
+    previewsSubdomain,
+    setChosenPreview
+} from "./choice";
 import { SEED_PREVIEW, toPreviewName } from "./names";
 import {
     EnvironmentChoice,
@@ -36,7 +41,11 @@ pickerRoutes.get(
     async (c) => {
         requireStaging(c);
         const list: EnvironmentList = {
-            previews: await listLivePreviews(c.env.KV, c.env.GITHUB_TOKEN),
+            previews: await listLivePreviews(
+                c.env.KV,
+                previewsSubdomain(c),
+                c.env.GITHUB_TOKEN
+            ),
             chosen: getChosenPreview(c),
             canOpenSeed: await isOwner(c),
             settings: await getPreviewSettings(
@@ -61,7 +70,11 @@ pickerRoutes.post(
             return c.json({});
         }
         const name = toPreviewName(preview);
-        const live = await listLivePreviews(c.env.KV, c.env.GITHUB_TOKEN);
+        const live = await listLivePreviews(
+            c.env.KV,
+            previewsSubdomain(c),
+            c.env.GITHUB_TOKEN
+        );
         const allowed =
             name === SEED_PREVIEW
                 ? await isOwner(c)
@@ -117,7 +130,11 @@ export async function isChoiceLive(
 ): Promise<boolean> {
     if (preview === SEED_PREVIEW) return true;
     try {
-        const live = await listLivePreviews(c.env.KV, c.env.GITHUB_TOKEN);
+        const live = await listLivePreviews(
+            c.env.KV,
+            previewsSubdomain(c),
+            c.env.GITHUB_TOKEN
+        );
         return live.some((each) => each.name === preview);
     } catch {
         // GitHub unreachable says nothing about the pull request.

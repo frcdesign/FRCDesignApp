@@ -7,11 +7,8 @@ export const STAGING_URL = "https://staging.frcdesign.org";
 
 export const GITHUB_REPOSITORY = "frcdesign/FRCDesignApp";
 
-/** The base Worker every Preview is a Preview of, in the previews account. */
+/** The base Worker every Preview is a Preview of. */
 export const PREVIEW_WORKER_NAME = "frc-design-app-preview";
-
-/** The previews account's workers.dev subdomain; the runbook has the owner check it. */
-export const PREVIEWS_SUBDOMAIN = "frcdesign-previews";
 
 /** The Preview Rebuild seed builds the seed in. */
 export const SEED_PREVIEW = "seed";
@@ -42,17 +39,31 @@ export function prNumberOf(name: PreviewName): number | undefined {
     return match?.[1] === undefined ? undefined : Number(match[1]);
 }
 
-export function previewOrigin(name: PreviewName): string {
-    return `https://${name}-${PREVIEW_WORKER_NAME}.${PREVIEWS_SUBDOMAIN}.workers.dev`;
+const WORKERS_SUBDOMAIN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+/** The account's workers.dev subdomain, if `value` is one: a single DNS label. */
+export function toWorkersSubdomain(
+    value: string | undefined
+): string | undefined {
+    return value !== undefined && WORKERS_SUBDOMAIN.test(value)
+        ? value
+        : undefined;
 }
 
-const PREVIEW_ORIGIN = new RegExp(
-    `^https://(pr-[1-9][0-9]*|seed)-${PREVIEW_WORKER_NAME}\\.${PREVIEWS_SUBDOMAIN}\\.workers\\.dev$`
-);
+export function previewOrigin(name: PreviewName, subdomain: string): string {
+    return `https://${name}-${PREVIEW_WORKER_NAME}.${subdomain}.workers.dev`;
+}
 
 /** The Preview an origin is; undefined for any other origin. */
-export function previewOfOrigin(origin: string): PreviewName | undefined {
-    return PREVIEW_ORIGIN.exec(origin)?.[1] as PreviewName | undefined;
+export function previewOfOrigin(
+    origin: string,
+    subdomain: string
+): PreviewName | undefined {
+    if (toWorkersSubdomain(subdomain) === undefined) return undefined;
+    const pattern = new RegExp(
+        `^https://(pr-[1-9][0-9]*|seed)-${PREVIEW_WORKER_NAME}\\.${subdomain}\\.workers\\.dev$`
+    );
+    return pattern.exec(origin)?.[1] as PreviewName | undefined;
 }
 
 export function pullRequestUrl(prNumber: number): string {

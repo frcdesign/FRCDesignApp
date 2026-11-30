@@ -29,7 +29,7 @@ enum EnvironmentKind {
     PRODUCTION = "production",
     /** staging.frcdesign.org: the picker, and the backend holding every non-production token. */
     STAGING = "staging",
-    /** One Worker Preview in the previews account: a pull request's, or the seed's. */
+    /** One Worker Preview: a pull request's, or the seed's. */
     PREVIEW = "preview",
     /** `npm run dev`. */
     DEVELOPMENT = "development"
@@ -57,7 +57,7 @@ GET /api/environment
 `src/backend/features/environments/contract.ts`
 
 ```ts
-/** GET /api/environment: which deployment this is, for the banner. */
+/** GET /api/environment: which deployment this is, for the banner and demo mode. */
 interface EnvironmentInfo {
     kind: EnvironmentKind;
     /** A Preview's pull request; undefined for the seed's Preview. */
@@ -65,7 +65,28 @@ interface EnvironmentInfo {
         number: number;
         url: string;
     };
+    /** In a pull request's Preview, once every `DEMO_*` id is set. */
+    demo?: DemoDocument;
 }
+
+/** A real document the panel can open in outside Onshape; staging's proxy refuses every write to it. */
+interface DemoDocument {
+    documentId: string;
+    workspaceId: string;
+    partStudioId: string;
+    assemblyId: string;
+}
+```
+
+`src/frontend/lib/onshape-emulation.ts` holds `useDeploymentDemo`, which
+`useEnvironmentInfo` keeps current. `toEmulatedLaunch` opens the demo
+document's tabs when there is one.
+
+`src/frontend/lib/onshape-params.ts`
+
+```ts
+/** Why an action that writes is off: the panel is in the demo document. */
+function useDemoReadOnly(): string | undefined;
 ```
 
 `src/backend/features/proxy/routes.ts`
@@ -303,13 +324,13 @@ function pushFeatureScripts(
     overwrite: ReadonlySet<string>
 ): Promise<PushResult>;
 
-/** A FeatureScript as the build bundled it. */
+/** A FeatureScript the branch changed, as the build bundled it. */
 interface BundledFile {
     /** Relative to the code folder, using /. */
     path: string;
     code: string;
-    /** Fingerprints of its recent versions in the branch's git history. */
-    history: string[];
+    /** `contentHash` of the file at the merge-base; undefined if it wasn't there. */
+    base?: string;
 }
 ```
 
@@ -324,15 +345,29 @@ function pathImportsToIds(
     code: string,
     targets: ReadonlyMap<string, { elementId: string; version: string }>
 ): string;
-function fingerprint(code: string): Promise<string>;
+function contentHash(
+    code: string,
+    pathOf?: ReadonlyMap<string, string>
+): Promise<string>;
+function withRecord(code: string, record: PushRecord): string;
+function splitRecord(code: string): {
+    code: string;
+    record: PushRecord | undefined;
+};
 ```
 
 `src/backend/features/featurescript-push/contract.ts`
 
 ```ts
+interface PushConflict {
+    path: string;
+    /** The other branch whose push Onshape holds; undefined when it was edited in Onshape. */
+    lastPushedFrom?: string;
+}
+
 interface PushResult {
-    /** Nothing was written: these differ from every recent version on the branch. */
-    conflicts: string[];
+    /** Nothing was written while there are any. */
+    conflicts: PushConflict[];
     created: string[];
     updated: string[];
     unchanged: number;
@@ -340,8 +375,9 @@ interface PushResult {
 ```
 
 `scripts/featurescripts-bundle.ts` serves `virtual:featurescripts-bundle` to the
-build: every FeatureScript, with fingerprints of its versions in the last 30
-commits touching the code folder.
+build: the branch's name, from `FS_BRANCH` in CI, and the FeatureScripts it
+changed since its merge-base with staging. Each carries its `contentHash` at the
+merge-base. On staging and main it carries every FeatureScript.
 
 `src/frontend/routes/_pages/environments.tsx` is the picker;
 `src/frontend/features/environments/components/push-featurescripts-button.tsx`
@@ -365,18 +401,18 @@ The seed's tooling:
 
 ## Storage
 
-| Store                                                      | Where                                       | Holds                                                            | Lifetime                      |
-| ---------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
-| `proxy-code` (`kvStore`)                                   | Staging's KV                                | A grant and the staging session it's for                         | 60 s, spent once              |
-| `proxy-handle` (`kvStore`)                                 | Staging's KV                                | The same, by handle                                              | 8 hours                       |
-| `session` (`kvStore`)                                      | A Preview's KV                              | The handle as `accessToken`, with `proxied: true`                | 30 days                       |
-| `seed-state` (`kvStore`)                                   | The seed Preview's KV                       | Whether the seed is finalized and archived                       | Until the next build          |
-| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage             | One Workflow instance's step results, queued events and status   | The Preview's life            |
-| A Preview's D1, KV, R2                                     | The previews account                        | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
-| The seed archive                                           | The previews account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, and thumbnails under `blob/`                           | Until the next Rebuild seed   |
-| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                                | Each user's FeatureScript document; none is the backend document | Until changed                 |
-| `live-previews` (`kvStore`)                                | Staging's KV                                | The open pull requests with a live Preview                       | 60 s                          |
-| `__Host-frc-design-app-preview`                            | Staging's cookie                            | The Preview this browser's panel opens                           | 30 days                       |
+| Store                                                      | Where                              | Holds                                                            | Lifetime                      |
+| ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `proxy-code` (`kvStore`)                                   | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
+| `proxy-handle` (`kvStore`)                                 | Staging's KV                       | The same, by handle                                              | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                     | The handle as `accessToken`, with `proxied: true`                | 30 days                       |
+| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
+| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
+| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
+| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, and thumbnails under `blob/`                           | Until the next Rebuild seed   |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document; none is the backend document | Until changed                 |
+| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                       | 60 s                          |
+| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                           | 30 days                       |
 
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
@@ -411,20 +447,33 @@ panel's next open mints another through staging.
 
 ### A pull request's Preview
 
-`preview.yml` runs on each push to a pull request from this repository. It
-runs in the `pr` GitHub Environment, which holds only the previews account's
-token.
+CI is split in two, so the pull request's code never runs where the
+Cloudflare token can be read.
 
-1. `cloudflare.ts provision` makes the Preview's D1, KV and R2 if they're new.
-2. `preview-config.ts` writes `wrangler.preview.jsonc`. It is the base Worker
-   with no Workflows, and a `previews` block pointing at those resources.
-3. A new D1 gets the seed's `d1.sql`, then migrations.
-4. The build reads that config (`WRANGLER_CONFIG`), and `wrangler preview`
-   deploys it as `pr-<number>`.
-5. A new Preview copies the seed's thumbnails in, a page per call.
+1. `preview-build.yml` runs on the pull request, with no environment and no
+   secrets. It runs `npm ci` and `npm run build`, with `FS_BRANCH` naming the
+   branch for the FeatureScripts bundle.
+2. It uploads the built Worker, its assets and `drizzle/` as the `preview`
+   artifact, and the pull request's number as `pull-request`.
+3. When it finishes, `preview.yml` runs on `workflow_run`, from the default
+   branch. `pull-request.ts` checks the number with GitHub: this repository's
+   pull request, still open, at the commit that was built.
+4. Its deploy job runs in the `pr` environment. It checks out the default
+   branch for its scripts and `wrangler`, and runs nothing from the artifact.
+5. `cloudflare.ts provision` makes the Preview's D1, KV and R2 if they're new.
+6. `preview-config.ts` writes the whole `wrangler.preview.jsonc` itself: the
+   artifact's bundle as `main` with `no_bundle`, its assets, no Workflows, and
+   a `previews` block pointing at this Preview's resources. The artifact's own
+   wrangler config is never read.
+7. A new D1 gets the seed's `d1.sql`. Then the artifact's migrations are
+   applied; they reach only this Preview's D1.
+8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
+   its url on the pull request.
+9. A new Preview copies the seed's thumbnails in, a page per call.
 
-`preview-closed.yml` runs the base branch's scripts when the pull request
-closes. It empties the bucket, deletes the Preview, then its D1, KV and R2.
+`preview-closed.yml` is trusted the same way: on `workflow_run` of the build's
+close event, from the default branch. It empties the bucket, deletes the
+Preview, then its D1, KV and R2.
 
 ### A Preview's Workflows
 
@@ -473,21 +522,36 @@ lets Push FeatureScripts write there.
 1. In a pull request's Preview, the banner's **Push FeatureScripts** first asks
    `push-target` whether the user can edit their FeatureScript document. If not,
    it offers the picker's settings.
-2. `pushFeatureScripts` lists the main workspace's tabs. Each file is paired
-   with the tab of its file name.
-3. For each paired file, it fingerprints Onshape's copy, as paths, ignoring
-   import versions:
-    - equal to the file's: unchanged;
-    - one of the branch's recent versions: overwritten;
-    - anything else: a conflict.
-4. With any conflict, nothing is written. The button lists them and asks;
-   **Overwrite** pushes again with them allowed.
+2. `pushFeatureScripts` lists the main workspace's tabs. Each file the branch
+   changed is paired with the tab of its file name.
+3. For each paired file, it compares Onshape's copy (O), without its push
+   record, with the file (L) and the file at the merge-base (B), as
+   [`fs push` does](../featurescripts/fs-cli.md#how-conflicts-are-detected):
+    - O equals L: unchanged;
+    - O's record names this branch and matches O: overwritten;
+    - O equals B: overwritten;
+    - anything else: a conflict, "edited in Onshape" or "last pushed from"
+      another branch.
+4. With any conflict, nothing is written. The button lists them with their
+   reasons and asks; **Overwrite** pushes again with them allowed.
 5. It creates a tab for each file without one, then writes the files in
    import order. Each wave imports the versions the waves before it made.
+   Each write ends with the push record: this branch and the file's hash.
 
 It deletes nothing and commits nothing. After the merge, `onshape.yml` runs
 `fs push` on staging. That pairs each new tab with its file by name, commits
 its element id, and deletes the tabs of deleted files.
+
+### Demo mode
+
+1. A pull request's Preview sends `demo` from its `DEMO_*` vars.
+2. Settings' **Demo document** offers it to anyone signed in outside Onshape.
+3. Choosing **Part Studio** or **Assembly** opens the panel as if Onshape had
+   launched it in that tab. Reads reach Onshape for real.
+4. While the panel is in the demo document, each write action is disabled,
+   with "The demo document is read-only" as its reason.
+5. A write that gets past the client is refused by the proxy, with the same
+   reason.
 
 ## User-facing strings
 
@@ -507,12 +571,18 @@ its element id, and deletes the tabs of deleted files.
     - never deleting a document, tab or workspace;
     - never sharing, permissions, teams, webhooks or the account;
     - never a write to `DEMO_DOCUMENT_ID`.
+- Demo mode is offered only in a pull request's Preview, where the proxy
+  guards it. The client only explains the guard.
 - Staging mints a code only for the Preview this browser's picker chose.
 - A code is spent once, by the Preview it names.
 
 - A Preview's D1, KV and R2 are its own. No two Previews bind the same one,
   but for the read-only seed archive.
-- The `pr` GitHub Environment holds only the previews account's token.
+- Only jobs running from the default branch can read the Cloudflare token: the
+  `pr` environment's deployment branches are the default branch alone.
+- No job that holds the token runs code from a pull request. It uploads the
+  pull request's bundle and applies its migrations to that Preview's D1.
+- A Preview's bindings come from `preview-config.ts`, never from the build.
 - Forks get no Preview: every Preview job checks the head repository.
 - In a Preview, every Workflow binding runs in `PreviewWorkflowRunner`.
 - A `step.do` that finished never runs again in the same instance.
@@ -520,8 +590,9 @@ its element id, and deletes the tabs of deleted files.
 
 - Push FeatureScripts writes only to the main workspace of the user's
   FeatureScript document, through the proxy.
-- It overwrites a studio only when Onshape's copy matches a recent version on
-  the branch, or the user says so.
+- It overwrites a studio only when Onshape's copy is this branch's last push or
+  what the branch started from, or the user says so.
+- Every studio it writes ends with a push record in the same call.
 - It never deletes a tab and never commits.
 - The picker's choice is per person and per browser; a closed pull request's
   choice is dropped at the next `/init`.
@@ -542,14 +613,23 @@ its element id, and deletes the tabs of deleted files.
 ## Decisions
 
 - **No workspace per pull request.** As with git branches, two pull requests
-  shouldn't change one studio at once; the fingerprint check catches it.
+  shouldn't change one studio at once; the push record catches it.
+- **Conflicts are decided from a record in Onshape, not git history.** Every
+  push ends a studio with its branch and hash, in the same call, so it costs
+  nothing and can't race. Push FeatureScripts and `fs push` read the same
+  record, so they agree. Studios with no record conflict until a push writes
+  one.
 - **Push FeatureScripts records no analytics.** It's a contributor's tool in
   Previews, which have no event log.
 - **Push FeatureScripts runs in a request, not a Workflow.** A pull request
   changes a few studios; a first push to an empty document creates every tab
   and may need several presses.
-- **Previews live in their own Cloudflare account,** so a leaked token
-  reaches no staging or production resource.
+- **One Cloudflare account, with CI split in two.** The pull request's code
+  is built where no secret is readable. Only a `workflow_run` job from the
+  default branch holds the token, and it runs nothing from the build. A second
+  account would add setup without protecting more.
+- **The workers.dev subdomain is a staging var,** `WORKERS_SUBDOMAIN`. Staging
+  and the deploy job both need it, and the dashboard is its only source.
 - **Workflows run in a Durable Object in Previews.** Cloudflare doesn't make
   Workflows per Preview yet; its docs say it's planned. The runner goes then.
 - **The Preview upkeep routes need no secret.** A Preview holds disposable
@@ -561,6 +641,9 @@ its element id, and deletes the tabs of deleted files.
   the whole account, so no token can be narrowed to one document.
 - **The demo document's guard is in the proxy,** where a pull request's code
   can't remove it.
+- **A Preview names its demo document in its own vars.** The client needs the
+  workspace and tab ids too, and a Preview's `/api/environment` asks nothing
+  of staging.
 - **A launch's `documentId` is trusted for the grant.** Staging can't tell a
   launch from Onshape from a crafted link, but only the picker's choice gets a
   grant at all.

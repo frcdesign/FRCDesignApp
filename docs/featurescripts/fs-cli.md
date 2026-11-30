@@ -215,20 +215,40 @@ Every command takes the same kinds of targets as `fs push`, and `--help` lists e
 
 ### How conflicts are detected
 
-`fs` never silently overwrites work. For each Feature Studio it compares the local file, the Feature Studio in
-Onshape, and what the studio looked like the last time it was pushed or pulled. That last-synced state is kept
-per machine in `.fs-state.json` (gitignored). On a fresh clone, Onshape's contents are instead compared
-against the file's recent git history: if Onshape matches a committed version, local edits are safe to push.
+`fs` never silently overwrites work. Every push ends each studio's Onshape copy with one comment line, its
+**push record**:
 
-Which file each Feature Studio is synced with is kept in `fs-studios.json`, which is checked in. Commit it when
-`fs` changes it (when studios are added, deleted, or moved).
+```
+// Pushed by fs from my-branch: 3f2a…
+```
 
-- Only the local file changed: `fs push` updates Onshape.
-- Only Onshape changed: `fs push` leaves it alone (without downloading it to check), and `fs status` and `fs pull`
-  report it.
-- Both changed: `fs push` lists it and asks whether to overwrite Onshape's changes with the local file (yes by
-  default; `fs pull --force` keeps Onshape's instead). Without a terminal to ask in, it's skipped, and
-  `fs push --force` overwrites it without asking. `fs pull` and `fs sync` skip it; `fs diff` shows both sides.
+It names the branch and the content hash of what was pushed, without the line. It's written in the same call as the
+code, so it costs nothing and can't race another push. Pull, `fs diff` and every comparison strip it, so it never
+reaches git; `fs check` reports one that did, and `fs check --fix` removes it. Push FeatureScripts in a Preview
+writes the same line (see [environments.md](../architecture/environments.md#push-featurescripts)).
+
+A push sends only what its branch changed: files that differ from the merge-base with `main_branch` (B), uncommitted
+changes, and new files. On `main_branch` or `publish_branch`, without a `main_branch`, or with no merge-base, it
+sends everything. Each studio it would send is decided from Onshape's copy (O) and the local file (L):
+
+- O equals L: skipped.
+- O's record matches O and names this branch: overwritten. It's this branch's own last push.
+- O equals B: overwritten. Onshape holds what the branch started from.
+- Anything else is a conflict, listed with its reason, "edited in Onshape" or "last pushed from branch X". `fs push`
+  asks whether to overwrite them (yes by default). Without a terminal it skips them, and `fs push --force`
+  overwrites them without asking.
+
+`fs status` and `fs pull` count a studio as changed in Onshape only when L equals B and O differs. A studio both sides
+changed is a conflict: `fs diff` shows both, and `fs pull --force` keeps Onshape's.
+
+A studio with no record conflicts until a push writes one. So until staging's next push records every studio, a
+branch's second push of a studio Onshape changed is a conflict.
+
+`.fs-cache.json` (gitignored) caches each tab's hash and record by microversion, so a tab is downloaded only when it
+changed. It decides nothing: losing it costs only calls. Which file each Feature Studio is synced with is kept in
+`fs-studios.json`, which is checked in. Commit it when `fs` changes it (when studios are added, deleted, or moved).
+
+Images are decided the same way, without a record: an image can't carry one.
 
 Imports are compared as paths, and their versions are never treated as edits (see
 [Imports by path](#imports-by-path)): Onshape manages them itself, and updates them when the imported tab changes.
@@ -237,7 +257,7 @@ Files are matched to Feature Studios by element id once synced, so renaming or m
 doesn't break the link. (On a fresh clone, studios are matched to the local file with the same name.)
 
 Deleting a file and running `fs push` (or `fs sync`) deletes its tab in Onshape, after asking for confirmation
-(`--yes` skips it). If the tab changed in Onshape since it was last synced, `fs push` asks first, as for files changed on both sides
+(`--yes` skips it). If the tab is neither this branch's last push nor B, `fs push` asks first, as for conflicts
 (`fs push --force` deletes it anyway), or if another file still imports it. `fs pull --force` restores a deleted file instead. Only deletions
 `fs` has seen are tracked: on a fresh clone, a tab with no file is just pulled. A tab deleted in Onshape is
 recreated by `fs push` unless you delete the file. A recreated tab has a new id, so files importing its old one
@@ -257,11 +277,11 @@ they fall back to signed calls, which do). The backend and frontend documents ar
 
 - Listing the backend document's tabs: 1 anonymous call. Every command that talks to Onshape does this first, to
   get each tab's microversion.
-- A studio is only downloaded when its microversion changed since the last sync, so on a new machine the first
+- A studio is only downloaded when its microversion changed since it was cached, so on a new machine the first
   run downloads each studio once. A changed microversion doesn't always mean changed code (e.g. it may change
   when a tab it imports changes, which happens to most studios between pushes); then the download just confirms
-  nothing needs doing. `fs push` doesn't download studios unchanged locally (except with `--force`), since it
-  wouldn't push them either way, so it only downloads the ones it's pushing.
+  nothing needs doing. On a branch, `fs push` doesn't download studios the branch didn't change, since it
+  wouldn't push them either way.
 - Pushing: 1 call per studio pushed or deleted, plus an anonymous one to list the document's new microversions
   afterwards. Pushing a studio makes Onshape update the versions of its imports in the studios importing it, changing their
   microversions too; `fs` records those from the same listing rather than downloading them later (assuming nobody
@@ -286,6 +306,11 @@ Failed calls (like a 400) don't count. Commands that only read the repo (`fs che
 Every git branch works in the backend's main workspace: `fs push` from any of them writes it, so what's there is
 whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
 fine, as releases don't take what's there: each pushes what it releases first.
+
+A branch's push sends only the files it changed since its merge-base with the main branch, and each push record names
+the branch (see [How conflicts are detected](#how-conflicts-are-detected)). So a branch overwrites its own pushes freely,
+and another branch's only once asked. On the main and publish branches a push sends everything, as the Onshape
+workflow's `fs push --force` does.
 
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
   (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also

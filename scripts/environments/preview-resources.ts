@@ -1,12 +1,14 @@
 /**
- * What a Preview's resources in the previews account are called, and the
- * wrangler config `wrangler preview` deploys it with. Pure: CI writes the
- * config with `preview-config.ts`.
+ * What a Preview's resources are called, and the wrangler config `wrangler
+ * preview` deploys its prebuilt Worker with. Pure: CI writes the config with
+ * `preview-config.ts`.
  */
+import { join } from "node:path";
 import {
     type PreviewName,
     PREVIEW_WORKER_NAME,
-    previewOrigin
+    previewOrigin,
+    toWorkersSubdomain
 } from "../../src/backend/features/environments/names.ts";
 
 /** The seed archive every Preview binds as SEED: `d1.sql`, and thumbnails under `blob/`. */
@@ -24,6 +26,32 @@ export function previewResources(name: PreviewName): PreviewResources {
 }
 
 type Json = Record<string, unknown>;
+
+/** The account's workers.dev subdomain, from wrangler.jsonc's staging vars. */
+export function workersSubdomainOf(base: Json): string {
+    const env = (base.env ?? {}) as Record<string, Json | undefined>;
+    const vars = (env.staging?.vars ?? {}) as Json;
+    const raw = vars.WORKERS_SUBDOMAIN;
+    const subdomain = toWorkersSubdomain(
+        typeof raw === "string" ? raw : undefined
+    );
+    if (subdomain === undefined) {
+        throw new Error(
+            "Set WORKERS_SUBDOMAIN in wrangler.jsonc's staging vars"
+        );
+    }
+    return subdomain;
+}
+
+/**
+ * A built Worker, laid out by the build: `worker/` holds the Vite plugin's
+ * Worker output with `index.js`, `client/` its assets, `drizzle/` the
+ * migrations. Only these paths are read from it; its own wrangler.json is not.
+ */
+export interface PreviewBuild {
+    /** An absolute path. */
+    dir: string;
+}
 
 interface D1Binding {
     binding: string;
@@ -46,6 +74,8 @@ export interface MigrationsConfig {
 /** What `previewConfig` writes, beside the keys it copies from wrangler.jsonc. */
 export interface PreviewConfig extends Json {
     name: string;
+    main: string;
+    no_bundle: true;
     durable_objects: DurableObjectBindings;
     previews: {
         vars: Record<string, unknown>;
@@ -64,43 +94,49 @@ export interface PreviewIds {
 /** Copied from wrangler.jsonc's top level; everything else is the Preview's own. */
 const SHARED_KEYS = [
     "$schema",
-    "main",
     "compatibility_date",
     "compatibility_flags",
-    "assets",
     "observability",
     "upload_source_maps"
 ];
+
+function d1Binding(
+    name: PreviewName,
+    ids: PreviewIds,
+    build: PreviewBuild
+): D1Binding {
+    return {
+        binding: "DB",
+        database_name: previewResources(name).d1,
+        database_id: ids.d1Id,
+        migrations_dir: join(build.dir, "drizzle")
+    };
+}
 
 /** A config whose top-level DB is the Preview's, which `wrangler d1` commands act on. */
 export function previewMigrationsConfig(
     base: Json,
     name: PreviewName,
-    ids: PreviewIds
+    ids: PreviewIds,
+    build: PreviewBuild
 ): MigrationsConfig {
     return {
         name: PREVIEW_WORKER_NAME,
         compatibility_date: base.compatibility_date,
-        d1_databases: [
-            {
-                binding: "DB",
-                database_name: previewResources(name).d1,
-                database_id: ids.d1Id,
-                migrations_dir: "drizzle"
-            }
-        ]
+        d1_databases: [d1Binding(name, ids, build)]
     };
 }
 
 /**
- * The previews account's config for one Preview: the base Worker, with no
- * Workflows, and a `previews` block pointing at this Preview's D1, KV and R2.
- * Its Workflows run in `PREVIEW_WORKFLOW_RUNNER`.
+ * One Preview's config: the base Worker, with no Workflows, deploying the
+ * build as it is, and a `previews` block pointing at this Preview's D1, KV
+ * and R2. Its Workflows run in `PREVIEW_WORKFLOW_RUNNER`.
  */
 export function previewConfig(
     base: Json,
     name: PreviewName,
-    ids: PreviewIds
+    ids: PreviewIds,
+    build: PreviewBuild
 ): PreviewConfig {
     const resources = previewResources(name);
     const vars = (base.vars ?? {}) as Json;
@@ -120,6 +156,14 @@ export function previewConfig(
     return {
         ...config,
         name: PREVIEW_WORKER_NAME,
+        // The Vite plugin's output settings: the build is already bundled.
+        main: join(build.dir, "worker", "index.js"),
+        no_bundle: true,
+        rules: [{ type: "ESModule", globs: ["**/*.js", "**/*.mjs"] }],
+        assets: {
+            ...((base.assets ?? {}) as Json),
+            directory: join(build.dir, "client")
+        },
         durable_objects: durableObjects,
         migrations: [
             {
@@ -133,18 +177,11 @@ export function previewConfig(
                 ENVIRONMENT: "preview",
                 PREVIEW_NAME: name,
                 NODE_ENV: "production",
-                APP_URL: previewOrigin(name),
+                APP_URL: previewOrigin(name, workersSubdomainOf(base)),
                 OWNER_USER_ID: vars.OWNER_USER_ID,
                 FEATURESCRIPTS_DOCUMENT_ID: vars.FEATURESCRIPTS_DOCUMENT_ID
             },
-            d1_databases: [
-                {
-                    binding: "DB",
-                    database_name: resources.d1,
-                    database_id: ids.d1Id,
-                    migrations_dir: "drizzle"
-                }
-            ],
+            d1_databases: [d1Binding(name, ids, build)],
             kv_namespaces: [{ binding: "KV", id: ids.kvId }],
             r2_buckets: [
                 { binding: "BLOB", bucket_name: resources.blob },

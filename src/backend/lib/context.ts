@@ -44,8 +44,14 @@ export interface AppBindings {
     ENVIRONMENT?: string;
     /** A Preview's name, `pr-<number>` or `seed`, which CI sets; see `features/environments/names.ts`. */
     PREVIEW_NAME?: string;
-    /** On staging, a document the proxy lets no Preview change; see `features/proxy/rules.ts`. */
+    /** On staging, the account's workers.dev subdomain the Previews are served under; unset lists none. */
+    WORKERS_SUBDOMAIN?: string;
+    /** On staging, a document the proxy lets no Preview change; see `features/proxy/rules.ts`. In a Preview, demo mode's document. */
     DEMO_DOCUMENT_ID?: string;
+    /** In a Preview, the demo document's workspace and tabs; see `features/environments/routes.ts`. */
+    DEMO_WORKSPACE_ID?: string;
+    DEMO_PART_STUDIO_ID?: string;
+    DEMO_ASSEMBLY_ID?: string;
     /** On staging, a read-only GitHub token the picker lists pull requests with; unset asks GitHub without one. */
     GITHUB_TOKEN?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
