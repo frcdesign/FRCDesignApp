@@ -69,6 +69,16 @@ describe("parseManifest", () => {
         expect(nut.records.length).toBeGreaterThan(0);
     });
 
+    it("gives each tab the folder of its release's files", () => {
+        const manifest = parseManifest(
+            JSON.stringify({ ...NUT_MANIFEST, partFiles: "fasteners/v1.0.0" }),
+            "fasteners.parts.json"
+        );
+        expect(
+            generatedTabs(manifest, "fasteners", "manifest")[NUT_TAB]?.partFiles
+        ).toBe("fasteners/v1.0.0");
+    });
+
     it("refuses what isn't JSON, or isn't a manifest", () => {
         expect(() => parseManifest("{", "fasteners.parts.json")).toThrow(
             GeneratedManifestError

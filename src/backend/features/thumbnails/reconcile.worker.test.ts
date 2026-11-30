@@ -11,6 +11,8 @@ import { ThumbnailSize } from "./contract";
 import { thumbnailKey, thumbnailUrl } from "./keys";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { deleteStaleThumbnails } from "./reconcile";
+import { exportKey } from "../download/keys";
+import { PART_FILES_SOURCE } from "../generated-parts/part-files";
 import { LibraryId } from "../library/library-id";
 
 const ELEMENT = "element-1";
@@ -162,5 +164,44 @@ describe("deleteStaleThumbnails", () => {
         expect(await storedKeys()).toEqual(
             defaultKeys(ELEMENT, LIVE_MICROVERSION).sort()
         );
+    });
+
+    it("deletes a generated part's STEP files with its old microversion", async () => {
+        await seedPartStudio(db, {
+            elementId: ELEMENT,
+            microversionId: LIVE_MICROVERSION
+        });
+        const live = exportKey(ELEMENT, LIVE_MICROVERSION, "size=l");
+        await store(live, exportKey(ELEMENT, OLD_MICROVERSION));
+
+        expect(await clean([ELEMENT])).toBe(1);
+        const listed = await env.BLOB.list({ prefix: "exports/" });
+        expect(listed.objects.map((object) => object.key)).toEqual([live]);
+    });
+
+    it("keeps a generated part's copied thumbnails when dropping renders", async () => {
+        await seedPartStudio(db, {
+            elementId: ELEMENT,
+            microversionId: LIVE_MICROVERSION
+        });
+        const copied = thumbnailKey(
+            ELEMENT,
+            LIVE_MICROVERSION,
+            ThumbnailSize.LARGE,
+            "size=l"
+        );
+        await env.BLOB.put(copied, "x", {
+            customMetadata: { source: PART_FILES_SOURCE }
+        });
+
+        await deleteStaleThumbnails(
+            env.BLOB,
+            db,
+            { documentId: DOCUMENT, elementIds: [ELEMENT], dropRenders: true },
+            undefined,
+            Date.now()
+        );
+
+        expect(await storedKeys()).toEqual([copied]);
     });
 });

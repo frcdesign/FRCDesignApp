@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import {
+    StepExportKind,
     StepExportState,
     stepExportFilePath,
     type StepExportOut,
@@ -73,12 +74,19 @@ export function useStepExportMutation(
         mutationKey: ["step-export", insertable.id],
         mutationFn: async () => {
             showLoadingToast(m.downloadStepExporting({ name }), toastId);
-            const { translationId } = await apiPost<StepExportOut>(
+            const answer = await apiPost<StepExportOut>(
                 "/step-export" + toInsertablePath(insertable.id),
                 { body: { selection, ...downloadArgs } }
             );
-            await waitForExport(translationId, name);
-            saveFile(stepExportFilePath(translationId));
+            switch (answer.kind) {
+                case StepExportKind.STORED:
+                    saveFile(answer.url);
+                    break;
+                case StepExportKind.TRANSLATION:
+                    await waitForExport(answer.translationId, name);
+                    saveFile(stepExportFilePath(answer.translationId));
+                    break;
+            }
         },
         onError: getAppErrorHandler(m.downloadStepFailed({ name }), toastId),
         onSuccess: () =>

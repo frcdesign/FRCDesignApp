@@ -214,6 +214,8 @@ export class Context extends Builtin {
     sketches = new Map<string, unknown>();
     variables = new Map<string, Value>();
     attributes: unknown[] = [];
+    /** Installed by the geometry-enabled evaluator; kept unknown here to avoid a runtime import cycle. */
+    model: unknown;
 
     constructor(public version: Value) {
         super();

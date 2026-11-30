@@ -1,0 +1,96 @@
+/**
+ * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors' STEP
+ * files do, and a catalog's files are what FRCDesignApp's loads read.
+ */
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { beforeAll, expect, it } from "vitest";
+import { loadConfig, type Config } from "../../src/cli/config.ts";
+import { build, configuration, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
+import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
+import { Evaluator } from "../../src/eval/index.ts";
+import { nodeFiles } from "../../src/util/node-files.ts";
+import { join } from "../../src/util/path.ts";
+
+let config: Config;
+let evaluator: Evaluator;
+let studios: Map<string, StudioRef>;
+
+beforeAll(async () => {
+    config = loadConfig(nodeFiles, process.cwd());
+    await loadGeometryKernel();
+    evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+}, 60_000);
+
+/** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
+function stepBounds(bytes: Uint8Array): [Vec3, Vec3] {
+    const oc = occ();
+    oc.FS.writeFile("/read.step", bytes);
+    const reader = new oc.STEPControl_Reader_1();
+    reader.ReadFile("/read.step");
+    reader.TransferRoots(new oc.Message_ProgressRange_1());
+    const bounds = shapeBounds([reader.OneShape()]);
+    reader.delete();
+    oc.FS.unlink("/read.step");
+    return bounds;
+}
+
+/** Its diameter (the largest size, twice) and its width, smallest. */
+function diameterAndWidth([lo, hi]: [Vec3, Vec3]): [number, number] {
+    const sizes = [0, 1, 2].map((i) => hi[i]! - lo[i]!).sort((a, b) => a - b);
+    return [sizes[2]!, sizes[0]!];
+}
+
+it.each([
+    ["bearings/bearing", { vendor: "REV", type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2" }, "REV-21-1916.STEP"],
+    ["bearings/bearing", { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" }, "WCP-1471.STEP"],
+    ["bearings/specialtyBearing", { type: "FLANGED", size: "MM_30" }, "WCP-0299.STEP"]
+])("%s %j measures its vendor's model", (label, choices, step) => {
+    const ref = studios.get(label)!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+    // Vendors' STEP files here are in millimeters
+    const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(join(config.codeDir, "bearings", "vendor", step))));
+    expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
+    expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
+}, 60_000);
+
+it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
+    const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
+    const code = await renderCommand(config, {
+        targets: ["bearings/specialtyBearing"],
+        set: ["vendor=WCP", "type=FLANGED", "size=MM_30"],
+        all: true,
+        checkAll: false,
+        step: false,
+        view: "iso",
+        size: 640,
+        limit: 60,
+        output
+    });
+    expect(code).toBe(0);
+    const index = JSON.parse(fs.readFileSync(`${output}/index.json`, "utf8")) as {
+        configurations: { studio: string; configuration: Record<string, string>; files: Record<string, string> }[];
+    };
+    expect(index.configurations.length).toBeGreaterThan(0);
+    for (const entry of index.configurations) {
+        expect(entry.studio).toBe("specialtyBearing");
+        expect(entry.configuration).toMatchObject({ vendor: "WCP", type: "FLANGED", size: "MM_30" });
+        expect(Object.keys(entry.files).sort()).toEqual(["300x300", "70x40", "json", "step"]);
+        for (const [kind, size] of [["300x300", [300, 300]], ["70x40", [70, 40]]] as const) {
+            const png = fs.readFileSync(`${output}/${entry.files[kind]}`);
+            expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual(size);
+        }
+        const metadata = JSON.parse(fs.readFileSync(`${output}/${entry.files.json}`, "utf8")) as { bounds: { size: Vec3 } };
+        const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(`${output}/${entry.files.step}`)));
+        const sizes = [...metadata.bounds.size].sort((a, b) => a - b);
+        // Written in millimeters, from a model in meters
+        expect(Math.abs(diameter / 1000 - sizes[2]!)).toBeLessThan(1e-6);
+        expect(Math.abs(width / 1000 - sizes[0]!)).toBeLessThan(1e-6);
+    }
+    fs.rmSync(output, { recursive: true, force: true });
+}, 120_000);

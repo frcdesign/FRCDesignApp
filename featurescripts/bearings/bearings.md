@@ -20,6 +20,12 @@ vendors' bearings alone.
 Unreleased. They're part sets (`[parts.bearings]` and `[parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
 has two, Bearing and Specialty Bearing (below), FTC's one, Bearing.
+
+Each Part Studio fixes the feature's Catalog (FRC, FRC specialty, or FTC) to its own. The feature looks its bearing
+up in that catalog's alone (`catalogBearings`, by each bearing's `catalogs` in `BEARINGS`). A configuration hides an
+input where its studio makes one option, and the feature resolves it to that one, which it couldn't from every
+studio's bearings, where another studio can make more there.
+
 FRC's is released into FRCDesignLib's bearings and bushings document, FTC's into ConfigLib's shafts document.
 
 ## Strings

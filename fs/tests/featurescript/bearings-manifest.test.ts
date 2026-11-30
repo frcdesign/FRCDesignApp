@@ -28,7 +28,11 @@ function sortedJson(value: Record<string, string>): string {
 
 describe("bearings manifest", () => {
     it("the configuration asks vendor, then type, bore, size, dimensions and seal", () => {
-        expect(STUDIO.inputs.map((input) => input.id)).toEqual(["vendor", "type", "bore", "size", "dimensions", "seal"]);
+        expect(STUDIO.configuredInputs().map((input) => input.id)).toEqual(["vendor", "type", "bore", "size", "dimensions", "seal"]);
+        // The catalog's fixed, so the feature looks its bearings up in this studio's alone
+        const catalog = STUDIO.inputs.find((input) => input.id === "catalog")!;
+        expect(catalog.fixed).toBe(true);
+        expect(catalog.options[0]!.id).toBe("FRC");
         // 1/2 in and 3/8 in come first, wherever they're made
         const genericRound = { vendor: "GENERIC", type: "FLANGED", bore: "ROUND" };
         expect(shown("size", genericRound).slice(0, 2)).toEqual(["IN_1_2", "IN_3_8"]);
