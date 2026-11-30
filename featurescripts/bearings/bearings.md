@@ -13,14 +13,14 @@ flanges and bores are measured from.
 
 FTC's bearings are the same feature and tables, offered by a Part Studio of their own, a second part set
 (`[parts.ftcBearings]`), which `ftcBearingTables.ts` configures from `bearingTables.ts`'s `FTC` catalog, writing
-its manifest, `ftcBearings.gen.json`, and released into ConfigLib's document. They're goBILDA's (the only bearings in
+its manifest, `ftcBearings.gen.json`, and released into ConfigLib's shafts document. They're goBILDA's (the only bearings in
 ConfigLib), REV's from its FTC catalog, and AndyMark's its store tags for FTC. Each set's studio offers its own
 vendors' bearings alone.
 
 Unreleased. They're part sets (`[parts.bearings]` and `[parts.ftcBearings]`, see docs/featurescripts/parts.md), not
 released to the frontend document: each Part Studio is built from its definition's `STUDIOS`, never by hand. FRC's set
 has two, Bearing and Specialty Bearing (below), FTC's one, Bearing.
-FRC's is released into the FRCDesignLib document the fasteners are, FTC's into ConfigLib's.
+FRC's is released into FRCDesignLib's bearings and bushings document, FTC's into ConfigLib's shafts document.
 
 ## Strings
 
