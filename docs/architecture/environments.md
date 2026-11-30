@@ -66,6 +66,79 @@ interface EnvironmentInfo {
 }
 ```
 
+`src/backend/features/proxy/routes.ts`
+
+```text
+GET  /auth/connect?preview=&redirectUrl=   staging: signs the chosen Preview in as this user
+GET  /auth/staging?code=&redirectUrl=      a Preview: trades staging's code for a handle
+POST /api/proxy/exchange                   staging: a code for a handle, server to server
+ANY  /api/proxy/onshape/api/...            staging: a Preview's Onshape call, as its user
+```
+
+`src/backend/features/proxy/rules.ts`
+
+```ts
+function checkProxyCall(
+    call: ProxyCall,
+    grant: ProxyGrant,
+    readOnlyDocumentId?: string
+): ProxyVerdict;
+
+/** What a handle was granted for: one user, one Preview. */
+interface ProxyGrant {
+    userId: string;
+    preview: PreviewName;
+    /** The document the panel was opened in, which it may write to. */
+    documentId?: string;
+    /** The user's FeatureScript document, which Push FeatureScripts writes to. */
+    featureScriptDocumentId?: string;
+    /** When set, the only documents it may read: the seed's grant. */
+    readDocumentIds?: string[];
+}
+
+interface ProxyCall {
+    method: string;
+    /** Onshape's API path, with or without its `/api/v<n>` prefix. */
+    path: string;
+    /** The body asks Onshape to store a result in the document, as a translation can. */
+    storesInDocument?: boolean;
+}
+
+type ProxyVerdict = { allowed: true } | { allowed: false; reason: string };
+```
+
+`src/backend/features/proxy/grants.ts`
+
+```ts
+function mintCode(kv: KVNamespace, stored: StoredGrant): Promise<string>;
+function exchangeCode(
+    kv: KVNamespace,
+    code: string,
+    preview: string
+): Promise<ProxyHandle | undefined>;
+function resolveHandle(
+    kv: KVNamespace,
+    handle: string
+): Promise<StoredGrant | undefined>;
+```
+
+`src/backend/features/proxy/proxy-api.ts`
+
+```ts
+/** A Preview's Onshape client: every call goes to staging's proxy with the handle. */
+class ProxyApi extends OAuthApi {}
+```
+
+`src/backend/features/environments/choice.ts`
+
+```ts
+function getChosenPreview(c: AppContext): PreviewName | undefined;
+function setChosenPreview(
+    c: AppContext,
+    preview: PreviewName | undefined
+): void;
+```
+
 `src/frontend/features/environments/components/environment-banner.tsx`
 
 ```ts
@@ -84,8 +157,43 @@ The seed's tooling:
 
 ## Storage
 
+| Store                           | Where            | Holds                                             | Lifetime         |
+| ------------------------------- | ---------------- | ------------------------------------------------- | ---------------- |
+| `proxy-code` (`kvStore`)        | Staging's KV     | A grant and the staging session it's for          | 60 s, spent once |
+| `proxy-handle` (`kvStore`)      | Staging's KV     | The same, by handle                               | 8 hours          |
+| `session` (`kvStore`)           | A Preview's KV   | The handle as `accessToken`, with `proxied: true` | 30 days          |
+| `__Host-frc-design-app-preview` | Staging's cookie | The Preview this browser's panel opens            | 30 days          |
+
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
+
+## Flows
+
+### Opening a Preview
+
+1. Onshape opens staging's `/init`. With a Preview chosen in this browser,
+   staging redirects to that Preview's `/init` with the same query.
+2. The Preview has no session, so its `/auth/sign-in` redirects to staging's
+   `/auth/connect`, naming itself and the path to return to.
+3. Staging signs the user in itself if needed, through its own OAuth callback.
+   It refuses any Preview but the chosen one.
+4. Staging mints a one-time code for a `ProxyGrant`: the user, the Preview,
+   and the document the launch named. It redirects to the Preview's
+   `/auth/staging` with the code.
+5. The Preview posts the code to staging's `/api/proxy/exchange` and gets a
+   handle, which it keeps as its session's `accessToken`.
+
+### A Preview's Onshape call
+
+1. `ProxyApi` sends the call to staging's `/api/proxy/onshape/...`, with the
+   handle as its bearer token.
+2. Staging resolves the handle, and checks the call with `checkProxyCall`.
+3. A refused call answers 403 with the reason, and never reaches Onshape.
+4. An allowed one is sent with the staging session's token, refreshed there.
+   Onshape's status, body and rate-limit headers go back as they came.
+
+An expired handle answers 401. The Preview's session then ends, and the
+panel's next open mints another through staging.
 
 ## User-facing strings
 
@@ -97,7 +205,34 @@ Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 - A Preview's name is `pr-<number>` or `seed`, and its origin is
   `previewOrigin(name)`. Nothing else is taken as a Preview's origin.
 
+- No Onshape token, refresh token or OAuth secret is ever sent to a Preview.
+  Every non-production sign-in finishes on staging.
+- A Preview's call reaches Onshape only through `checkProxyCall`:
+    - reads are allowed;
+    - writes only to the grant's `documentId` and `featureScriptDocumentId`;
+    - never deleting a document, tab or workspace;
+    - never sharing, permissions, teams, webhooks or the account;
+    - never a write to `DEMO_DOCUMENT_ID`.
+- Staging mints a code only for the Preview this browser's picker chose.
+- A code is spent once, by the Preview it names.
+
+## Failure and recovery
+
+| What                              | What happens                                 | Put right by                  |
+| --------------------------------- | -------------------------------------------- | ----------------------------- |
+| A handle expires                  | The proxy answers 401; the Preview signs out | Open the panel again          |
+| The staging session can't refresh | The proxy's call fails with a 401            | Sign in on staging again      |
+| A call breaks a rule              | 403 with the reason, logged on staging       | Change the call, or the rules |
+
 ## Decisions
+
+- **Staging enforces the limits, not Onshape.** Onshape's OAuth scopes cover
+  the whole account, so no token can be narrowed to one document.
+- **The demo document's guard is in the proxy,** where a pull request's code
+  can't remove it.
+- **A launch's `documentId` is trusted for the grant.** Staging can't tell a
+  launch from Onshape from a crafted link, but only the picker's choice gets a
+  grant at all.
 
 - **Previews are named by pull request number,** not branch. A number needs
   no escaping into a hostname, and survives a branch rename.

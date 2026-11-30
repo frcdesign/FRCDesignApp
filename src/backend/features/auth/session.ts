@@ -34,6 +34,8 @@ export interface AuthTokens {
 interface Session extends AuthTokens {
     /** Resolved on first use, since signing in never needs to ask. */
     userId?: string;
+    /** A Preview's: `accessToken` is staging's proxy handle, not an Onshape token. */
+    proxied?: boolean;
 }
 
 const sessions = kvStore<Session>("session", { ttlSeconds: SESSION_TTL });
@@ -49,7 +51,7 @@ export async function endSession(c: AppContext): Promise<void> {
 /** Minted here, so a session is only replaced by a sign-in that finished. */
 export async function beginSession(
     c: AppContext,
-    tokens: AuthTokens
+    tokens: Session
 ): Promise<void> {
     const previousSessionId = getCookie(c, SESSION_COOKIE);
     const sessionId = crypto.randomUUID();

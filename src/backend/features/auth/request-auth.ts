@@ -1,6 +1,7 @@
 /** `createApp` binds `productionAuth` onto every request; routes ask through `c.var`. */
 import { env as processEnv } from "process";
 import { OAuthApi } from "../../lib/onshape/client";
+import { ProxyApi } from "../proxy/proxy-api";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
 import { type AppContext, type AuthResolver } from "../../lib/context";
 import type { LibraryId } from "../library/library-id";
@@ -28,6 +29,7 @@ export async function getOnshapeApiFromSessionId(
     sessionId: string
 ): Promise<OAuthApi> {
     const session = await getSession(kv, sessionId);
+    if (session.proxied) return new ProxyApi(session.accessToken);
 
     const refreshCallback = async () => {
         const oauthClient = getOauthClient();

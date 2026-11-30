@@ -6,6 +6,7 @@ import { appOpenRoutes, entryRoutes } from "./features/entry/routes";
 import { favoriteRoutes } from "./features/favorites/routes";
 import { featureScriptRoutes } from "./features/featurescripts/routes";
 import { environmentRoutes } from "./features/environments/routes";
+import { proxyAuthRoutes, proxyRoutes } from "./features/proxy/routes";
 import { recentRoutes } from "./features/recents/routes";
 import { groupRoutes } from "./features/library/groups/routes";
 import { insertLocationRoutes } from "./features/insert-location/routes";
@@ -57,7 +58,8 @@ const apiRoutes = [
     editPartsRoutes,
     downloadRoutes,
     featureScriptRoutes,
-    environmentRoutes
+    environmentRoutes,
+    proxyRoutes
 ];
 
 export function createApp(resolveAuth: AuthResolver) {
@@ -75,6 +77,7 @@ export function createApp(resolveAuth: AuthResolver) {
     // Per-request redirects carrying OAuth state; never reusable.
     app.use("/auth/*", cacheMiddleware());
     app.route("/auth", authRoutes);
+    app.route("/auth", proxyAuthRoutes);
 
     app.route("/", entryRoutes);
 

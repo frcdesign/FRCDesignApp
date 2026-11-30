@@ -167,6 +167,14 @@ export abstract class OnshapeApi {
         });
     }
 
+    /** Onshape's response to a call made exactly as given: staging's proxy forwards with it. */
+    relay(method: string, url: string, init: RequestInit): Promise<Response> {
+        return this._request(method, url, {
+            ...init,
+            signal: init.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+        });
+    }
+
     private async _call(
         method: string,
         path: string,

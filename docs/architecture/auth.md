@@ -215,6 +215,8 @@ each of them and each guard reads that library's access. The section and the
 | `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                           | Server and client                              | Server grants it (dev only); client views the app at it by default                                      |
 | `FORCE_SIGNED_IN`                        | `.env`                                           | `request-auth.ts`                              | Dev only: signed in as a fake user with no Onshape session                                              |
 | `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev | `onshape-oauth.ts`, webhooks, `vite.config.ts` | Where the app is served: the OAuth redirect uri, every webhook url, and the host the dev server accepts |
+| `ENVIRONMENT`, `PREVIEW_NAME`            | `wrangler.jsonc` vars; a Preview's from CI       | `environments/choice.ts`, `proxy/routes.ts`    | Which deployment this is; a Preview signs in through staging ([environments.md](./environments.md))     |
+| `DEMO_DOCUMENT_ID`                       | Staging's `wrangler.jsonc` vars                  | `proxy/routes.ts`                              | A document the proxy lets no Preview change; unset is none                                              |
 | `FEATURESCRIPTS_DOCUMENT_ID`             | `wrangler.jsonc` vars                            | `featurescripts/workflow.ts`                   | The frontend document the FeatureScripts tab loads; unset loads nothing                                 |
 | `DISCORD_APP_WEBHOOK_URL`                | Secret per environment; `.env` locally           | `feedback/channels.ts`                         | Discord webhook for reports about the app and the Version Manager; unset refuses them                   |
 | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`     | Secret per environment; `.env` locally           | `feedback/channels.ts`                         | The same, for FRCDesignLib and MKCad                                                                    |
@@ -238,6 +240,9 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
   sends an older one first and `getCookie` reads the first, so one would hide
   the session: the caller signs in and still reads as signed out.
 - A session is only created by a completed sign-in, with a fresh id.
+- A Preview never holds an Onshape token or the OAuth client secret. Its
+  session's `accessToken` is a staging proxy handle, marked `proxied`, and
+  `getOnshapeApiFromSessionId` gives it a `ProxyApi`.
 - `libraries.adminTeam` is written only by `saveAdminTeam`, which writes the KV
   copy with it.
 - Access is decided on the server per library; the client's viewed level only

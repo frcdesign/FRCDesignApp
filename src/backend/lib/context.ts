@@ -39,6 +39,8 @@ export interface AppBindings {
     ENVIRONMENT?: string;
     /** A Preview's name, `pr-<number>` or `seed`, which CI sets; see `features/environments/names.ts`. */
     PREVIEW_NAME?: string;
+    /** On staging, a document the proxy lets no Preview change; see `features/proxy/rules.ts`. */
+    DEMO_DOCUMENT_ID?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */
