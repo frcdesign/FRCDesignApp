@@ -87,24 +87,11 @@
           "values": {
             "bore": "HEX_1_2",
             "teeth": "T16",
-            "material": "ALUMINUM",
-            "design": "HUB"
+            "material": "ALUMINUM"
           },
           "name": "16t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0558",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "bore": "HEX_1_2",
-            "teeth": "T16",
-            "material": "ALUMINUM",
-            "design": "CHAIN_IN_TUBE"
-          },
-          "name": "16t Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
-          "partNumber": "WCP-0087",
           "material": "Aluminum - 7075"
         },
         {
@@ -121,8 +108,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T17",
-            "design": "HUB"
+            "teeth": "T17"
           },
           "name": "17t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -132,36 +118,12 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T17",
-            "design": "CHAIN_IN_TUBE"
-          },
-          "name": "17t Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
-          "partNumber": "WCP-0088",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "bore": "HEX_1_2",
             "teeth": "T18",
-            "chain": "ANSI_25",
-            "design": "HUB"
+            "chain": "ANSI_25"
           },
           "name": "18t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0559",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "bore": "HEX_1_2",
-            "teeth": "T18",
-            "chain": "ANSI_25",
-            "design": "CHAIN_IN_TUBE"
-          },
-          "name": "18t Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
-          "partNumber": "WCP-0089",
           "material": "Aluminum - 7075"
         },
         {
@@ -712,7 +674,6 @@
       "teeth": "T10",
       "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 10,
       "outsideDiameter": 0.02335329,
       "partNumber": "WCP-1019"
@@ -722,7 +683,6 @@
       "teeth": "T12",
       "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 12,
       "outsideDiameter": 0.027508523,
       "partNumber": "WCP-1020"
@@ -732,7 +692,6 @@
       "teeth": "T12",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 12,
       "outsideDiameter": 0.041262784,
       "partNumber": "WCP-0973"
@@ -742,7 +701,6 @@
       "teeth": "T12",
       "chain": "ANSI_35",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 12,
       "outsideDiameter": 0.041262784,
       "partNumber": "WCP-0977"
@@ -752,7 +710,6 @@
       "teeth": "T14",
       "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 14,
       "outsideDiameter": 0.031631168,
       "partNumber": "WCP-0577"
@@ -762,7 +719,6 @@
       "teeth": "T15",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 15,
       "outsideDiameter": 0.050526602,
       "partNumber": "WCP-0974"
@@ -772,7 +728,6 @@
       "teeth": "T15",
       "chain": "ANSI_35",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 15,
       "outsideDiameter": 0.050526602,
       "partNumber": "WCP-0978"
@@ -782,7 +737,6 @@
       "teeth": "T16",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 16,
       "outsideDiameter": 0.035733606,
       "partNumber": "WCP-0558"
@@ -791,18 +745,7 @@
       "bore": "HEX_1_2",
       "teeth": "T16",
       "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "design": "CHAIN_IN_TUBE",
-      "toothCount": 16,
-      "outsideDiameter": 0.035733606,
-      "partNumber": "WCP-0087"
-    },
-    {
-      "bore": "HEX_1_2",
-      "teeth": "T16",
-      "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 16,
       "outsideDiameter": 0.035733606,
       "partNumber": "WCP-0578"
@@ -812,27 +755,15 @@
       "teeth": "T17",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 17,
       "outsideDiameter": 0.0377795,
       "partNumber": "WCP-0579"
     },
     {
       "bore": "HEX_1_2",
-      "teeth": "T17",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "design": "CHAIN_IN_TUBE",
-      "toothCount": 17,
-      "outsideDiameter": 0.0377795,
-      "partNumber": "WCP-0088"
-    },
-    {
-      "bore": "HEX_1_2",
       "teeth": "T18",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.03982264,
       "partNumber": "WCP-0559"
@@ -840,19 +771,8 @@
     {
       "bore": "HEX_1_2",
       "teeth": "T18",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "design": "CHAIN_IN_TUBE",
-      "toothCount": 18,
-      "outsideDiameter": 0.03982264,
-      "partNumber": "WCP-0089"
-    },
-    {
-      "bore": "HEX_1_2",
-      "teeth": "T18",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.059733959,
       "partNumber": "WCP-0975"
@@ -862,7 +782,6 @@
       "teeth": "T18",
       "chain": "ANSI_35",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.059733959,
       "partNumber": "WCP-0979"
@@ -872,7 +791,6 @@
       "teeth": "T20",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 20,
       "outsideDiameter": 0.043902322,
       "partNumber": "WCP-0580"
@@ -882,7 +800,6 @@
       "teeth": "T22",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 22,
       "outsideDiameter": 0.04797522,
       "partNumber": "WCP-0560"
@@ -892,7 +809,6 @@
       "teeth": "T24",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 24,
       "outsideDiameter": 0.052043039,
       "partNumber": "WCP-0581"
@@ -902,7 +818,6 @@
       "teeth": "T26",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 26,
       "outsideDiameter": 0.056106955,
       "partNumber": "WCP-2101"
@@ -912,7 +827,6 @@
       "teeth": "T28",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 28,
       "outsideDiameter": 0.060167809,
       "partNumber": "WCP-2102"
@@ -922,7 +836,6 @@
       "teeth": "T30",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 30,
       "outsideDiameter": 0.064226214,
       "partNumber": "WCP-2103"
@@ -932,7 +845,6 @@
       "teeth": "T32",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 32,
       "outsideDiameter": 0.068282632,
       "partNumber": "WCP-2104"
@@ -942,7 +854,6 @@
       "teeth": "T34",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 34,
       "outsideDiameter": 0.072337413,
       "partNumber": "WCP-2105"
@@ -952,7 +863,6 @@
       "teeth": "T36",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 36,
       "outsideDiameter": 0.076390832,
       "partNumber": "WCP-2106"
@@ -962,7 +872,6 @@
       "teeth": "T18",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.059733959,
       "partNumber": "WCP-2000"
@@ -972,7 +881,6 @@
       "teeth": "T24",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 24,
       "outsideDiameter": 0.052043039,
       "partNumber": "WCP-1990"
@@ -982,7 +890,6 @@
       "teeth": "T24",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 24,
       "outsideDiameter": 0.078064558,
       "partNumber": "WCP-2001"
@@ -992,7 +899,6 @@
       "teeth": "T30",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 30,
       "outsideDiameter": 0.064226214,
       "partNumber": "WCP-1991"
@@ -1002,7 +908,6 @@
       "teeth": "T30",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 30,
       "outsideDiameter": 0.096339321,
       "partNumber": "WCP-2002"
@@ -1012,7 +917,6 @@
       "teeth": "T36",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 36,
       "outsideDiameter": 0.076390832,
       "partNumber": "WCP-1992"
@@ -1022,7 +926,6 @@
       "teeth": "T36",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 36,
       "outsideDiameter": 0.114586248,
       "partNumber": "WCP-2003"
@@ -1032,7 +935,6 @@
       "teeth": "T42",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 42,
       "outsideDiameter": 0.088544861,
       "partNumber": "WCP-1993"
@@ -1042,7 +944,6 @@
       "teeth": "T42",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 42,
       "outsideDiameter": 0.132817292,
       "partNumber": "WCP-2004"
@@ -1052,7 +953,6 @@
       "teeth": "T48",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 48,
       "outsideDiameter": 0.100692278,
       "partNumber": "WCP-1994"
@@ -1062,7 +962,6 @@
       "teeth": "T48",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 48,
       "outsideDiameter": 0.151038417,
       "partNumber": "WCP-2005"
@@ -1072,7 +971,6 @@
       "teeth": "T54",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 54,
       "outsideDiameter": 0.11283529,
       "partNumber": "WCP-1995"
@@ -1082,7 +980,6 @@
       "teeth": "T54",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 54,
       "outsideDiameter": 0.169252934,
       "partNumber": "WCP-2006"
@@ -1092,7 +989,6 @@
       "teeth": "T60",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 60,
       "outsideDiameter": 0.124975218,
       "partNumber": "WCP-1996"
@@ -1102,7 +998,6 @@
       "teeth": "T60",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 60,
       "outsideDiameter": 0.187462827,
       "partNumber": "WCP-2007"
@@ -1112,7 +1007,6 @@
       "teeth": "T66",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 66,
       "outsideDiameter": 0.137112905,
       "partNumber": "WCP-1997"
@@ -1122,7 +1016,6 @@
       "teeth": "T66",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 66,
       "outsideDiameter": 0.205669357,
       "partNumber": "WCP-2008"
@@ -1132,7 +1025,6 @@
       "teeth": "T72",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 72,
       "outsideDiameter": 0.149248911,
       "partNumber": "WCP-1998"
@@ -1142,7 +1034,6 @@
       "teeth": "T72",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 72,
       "outsideDiameter": 0.223873367,
       "partNumber": "WCP-2009"
@@ -1152,7 +1043,6 @@
       "teeth": "T84",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 84,
       "outsideDiameter": 0.173517323,
       "partNumber": "WCP-1999"
@@ -1162,7 +1052,6 @@
       "teeth": "T84",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 84,
       "outsideDiameter": 0.260275984,
       "partNumber": "WCP-2010"
@@ -1172,7 +1061,6 @@
       "teeth": "T9",
       "chain": "ANSI_35",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 9,
       "outsideDiameter": 0.031884722,
       "partNumber": "WCP-0976"
@@ -1182,7 +1070,6 @@
       "teeth": "T12",
       "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 12,
       "outsideDiameter": 0.027508523,
       "partNumber": "WCP-0576"
@@ -1192,7 +1079,6 @@
       "teeth": "T16",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 16,
       "outsideDiameter": 0.035733606,
       "partNumber": "217-5833"
@@ -1202,7 +1088,6 @@
       "teeth": "T18",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.03982264,
       "partNumber": "217-5834"
@@ -1212,7 +1097,6 @@
       "teeth": "T22",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 22,
       "outsideDiameter": 0.04797522,
       "partNumber": "217-5835"
@@ -1222,7 +1106,6 @@
       "teeth": "T10",
       "chain": "ANSI_25",
       "material": "STEEL",
-      "design": "HUB",
       "toothCount": 10,
       "outsideDiameter": 0.02335329,
       "partNumber": "WCP-1419"
@@ -1232,7 +1115,6 @@
       "teeth": "T18",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 18,
       "outsideDiameter": 0.059733959,
       "partNumber": "WCP-0980"
@@ -1242,7 +1124,6 @@
       "teeth": "T24",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 24,
       "outsideDiameter": 0.052043039,
       "partNumber": "WCP-0964"
@@ -1252,7 +1133,6 @@
       "teeth": "T30",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 30,
       "outsideDiameter": 0.064226214,
       "partNumber": "WCP-0965"
@@ -1262,7 +1142,6 @@
       "teeth": "T42",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 42,
       "outsideDiameter": 0.132817292,
       "partNumber": "WCP-0984"
@@ -1272,7 +1151,6 @@
       "teeth": "T48",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 48,
       "outsideDiameter": 0.151038417,
       "partNumber": "WCP-0985"
@@ -1282,7 +1160,6 @@
       "teeth": "T54",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 54,
       "outsideDiameter": 0.11283529,
       "partNumber": "WCP-0969"
@@ -1292,7 +1169,6 @@
       "teeth": "T54",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 54,
       "outsideDiameter": 0.169252934,
       "partNumber": "WCP-0986"
@@ -1302,7 +1178,6 @@
       "teeth": "T60",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 60,
       "outsideDiameter": 0.187462827,
       "partNumber": "WCP-0987"
@@ -1312,7 +1187,6 @@
       "teeth": "T66",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 66,
       "outsideDiameter": 0.137112905,
       "partNumber": "WCP-0971"
@@ -1322,7 +1196,6 @@
       "teeth": "T66",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 66,
       "outsideDiameter": 0.205669357,
       "partNumber": "WCP-0988"
@@ -1332,7 +1205,6 @@
       "teeth": "T72",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 72,
       "outsideDiameter": 0.149248911,
       "partNumber": "WCP-0972"
@@ -1342,7 +1214,6 @@
       "teeth": "T72",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 72,
       "outsideDiameter": 0.223873367,
       "partNumber": "WCP-0989"
@@ -1352,7 +1223,6 @@
       "teeth": "T84",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
-      "design": "HUB",
       "toothCount": 84,
       "outsideDiameter": 0.260275984,
       "partNumber": "WCP-1377"

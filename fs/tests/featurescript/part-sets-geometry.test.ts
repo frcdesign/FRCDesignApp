@@ -63,9 +63,8 @@ it.each([
 }, 60_000);
 
 it.each([
-    // A hub sprocket, a chain in tube sprocket, and pocketed plate sprockets of each chain
-    [{ bore: "HEX_1_2", teeth: "T24", chain: "ANSI_25", material: "ALUMINUM", design: "HUB" }, "WCP-0581"],
-    [{ bore: "HEX_1_2", teeth: "T16", chain: "ANSI_25", material: "ALUMINUM", design: "CHAIN_IN_TUBE" }, "WCP-0087"],
+    // A hub sprocket, and pocketed plate sprockets of each chain
+    [{ bore: "HEX_1_2", teeth: "T24", chain: "ANSI_25", material: "ALUMINUM" }, "WCP-0581"],
     [{ bore: "HXL", teeth: "T60", chain: "ANSI_25" }, "WCP-1996"],
     [{ bore: "SPLINE_XL", teeth: "T42", chain: "ANSI_35" }, "WCP-0984"]
 ])("sprockets %j measure WCP's model of %s", async (choices, sku) => {

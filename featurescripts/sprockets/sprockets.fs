@@ -15,8 +15,7 @@ import(path : "bearings/bearings.fs", version : "");
  * WCP's sprockets, generated for FRCDesignApp, in a Part Studio whose configuration sets every parameter and offers only
  * what WCP sells (see sprocketTables.ts), so this dialog is a flat list of enums, with no conditions.
  *
- * Each sprocket is built along the Z axis, centered on its plate (or between a chain in tube sprocket's two), with ANSI
- * teeth and WCP's hubs, bores, pockets and engraving. It has a mate connector at the origin pointing up, one on its top
+ * Each sprocket is built along the Z axis, centered on its plate, with ANSI teeth and WCP's hubs, bores, pockets and engraving. It has a mate connector at the origin pointing up, one on its top
  * pointing up, and one on its bottom pointing down.
  */
 
@@ -43,12 +42,9 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
 
         annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.material is SprocketMaterial;
-
-        annotation { "Name" : "Type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.design is SprocketDesign;
     }
     {
-        const choices = resolveChoices(SPROCKETS, definition, ["bore", "teeth", "chain", "material", "design"]);
+        const choices = resolveChoices(SPROCKETS, definition, ["bore", "teeth", "chain", "material"]);
         if (choices.unmade == "teeth")
         {
             throw regenError("WCP does not make this sprocket with this many teeth, change the teeth.", ["teeth"]);
@@ -57,38 +53,26 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         {
             throw regenError("WCP does not make this sprocket for this chain, change the chain.", ["chain"]);
         }
-        if (choices.unmade == "material")
+        if (choices.unmade != undefined)
         {
             throw regenError("WCP does not make this sprocket in this material, change the material.", ["material"]);
         }
-        if (choices.unmade != undefined)
-        {
-            throw regenError("WCP does not make this sprocket in this type, change the type.", ["design"]);
-        }
         const sprocket = choices.made;
 
-        // 1. Its plates, toothed, and its hub through them
-        var bodies = [];
-        for (var i, plate in sprocket.plates)
-        {
-            const plateId = id + ("plate" ~ i);
-            const bottom = plane(vector(0 * meter, 0 * meter, plate.center - plate.thickness / 2), Z_DIRECTION, X_DIRECTION);
-            const profile = sketchAnsiSprocketProfile(context, plateId + "profile", bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking);
-            opExtrude(context, plateId + "extrude", {
-                        "entities" : profile,
-                        "direction" : Z_DIRECTION,
-                        "endBound" : BoundingType.BLIND,
-                        "endDepth" : plate.thickness
-                    });
-            bodies = append(bodies, qCreatedBy(plateId + "extrude", EntityType.BODY));
-        }
+        // 1. Its plate, toothed, and its hub through it
+        const bottom = plane(vector(0 * meter, 0 * meter, -sprocket.thickness / 2), Z_DIRECTION, X_DIRECTION);
+        opExtrude(context, id + "plate", {
+                    "entities" : sketchAnsiSprocketProfile(context, id + "profile", bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : sprocket.thickness
+                });
         if (sprocket.hub != undefined)
         {
-            bodies = append(bodies, revolveSections(context, id + "hub", [sprocket.hub]));
-        }
-        if (size(bodies) > 1)
-        {
-            opBoolean(context, id + "union", { "tools" : qUnion(bodies), "operationType" : BooleanOperationType.UNION });
+            opBoolean(context, id + "union", {
+                        "tools" : qUnion([qCreatedBy(id + "plate", EntityType.BODY), revolveSections(context, id + "hub", [sprocket.hub])]),
+                        "operationType" : BooleanOperationType.UNION
+                    });
         }
         // The sprocket alone: each cut's tool is made under an id of its own
         var toolIds = [];
@@ -102,7 +86,7 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         if (sprocket.chamfer != undefined)
         {
             const tipRadius = ansiOutsideDiameter(sprocket.chainType, sprocket.teeth) / 2;
-            subtract(context, id + "chamfer", sprocketBody, revolveSections(context, id + "chamferTool", chamferSections(sprocket.plates, sprocket.chamfer, tipRadius)));
+            subtract(context, id + "chamfer", sprocketBody, revolveSections(context, id + "chamferTool", chamferSections(sprocket.thickness, sprocket.chamfer, tipRadius)));
         }
 
         // 3. Its bore, and its keyway where it has one
@@ -391,31 +375,29 @@ export function letterSketchData(letter is string, angle is ValueWithUnits, inne
 }
 
 /**
- * The teeth's chamfers' tool sections, revolved about the axis: a wedge past each face of each plate, cutting
- * `chamfer.radial` in from the tips at the face, back to the tips `chamfer.axial` in from it.
+ * The teeth's chamfers' tool sections, revolved about the axis: a wedge past each face of a plate `thickness` thick,
+ * centered on the origin, cutting `chamfer.radial` in from the tips at the face, back to the tips `chamfer.axial` in
+ * from it.
  */
-export function chamferSections(plates is array, chamfer is map, tipRadius is ValueWithUnits) returns array
+export function chamferSections(thickness is ValueWithUnits, chamfer is map, tipRadius is ValueWithUnits) returns array
 {
     const past = 0.05 * inch;
     var sections = [];
-    for (var plate in plates)
+    for (var side in [1, -1])
     {
-        for (var side in [1, -1])
+        const face = side * thickness / 2;
+        const points = [
+                vector(tipRadius - chamfer.radial, face),
+                vector(tipRadius - chamfer.radial, face + side * past),
+                vector(tipRadius + past, face + side * past),
+                vector(tipRadius + past, face - side * chamfer.axial * (chamfer.radial + past) / chamfer.radial)
+            ];
+        var section = [];
+        for (var i, point in points)
         {
-            const face = plate.center + side * plate.thickness / 2;
-            const points = [
-                    vector(tipRadius - chamfer.radial, face),
-                    vector(tipRadius - chamfer.radial, face + side * past),
-                    vector(tipRadius + past, face + side * past),
-                    vector(tipRadius + past, face - side * chamfer.axial * (chamfer.radial + past) / chamfer.radial)
-                ];
-            var section = [];
-            for (var i, point in points)
-            {
-                section = append(section, { "operation" : SketchOperation.LINE, "start" : point, "end" : points[(i + 1) % size(points)] });
-            }
-            sections = append(sections, section as SketchDataArray);
+            section = append(section, { "operation" : SketchOperation.LINE, "start" : point, "end" : points[(i + 1) % size(points)] });
         }
+        sections = append(sections, section as SketchDataArray);
     }
     return sections;
 }

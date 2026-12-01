@@ -2,9 +2,8 @@
  * WCP's sprockets, generated for FRCDesignApp: every #25 and #35 sprocket on WCP's #25, #35 and HXL plate sprocket
  * pages (`CATALOG`), each built from its family's dimensions (`STYLES`) and what `measure` reads from its STEP file.
  *
- * The studio asks Bore, Teeth and Chain, then Material and Type, each shown only where more than one is made with the
- * choices before it (`LookupTable`): WCP sells a few in steel and aluminum, and its #25 chain in tube sprockets beside
- * hub sprockets of the same size.
+ * The studio asks Bore, Teeth, Chain and Material, each shown only where more than one is made with the choices before it
+ * (`LookupTable`): WCP sells a few in steel and aluminum. WCP's #25 chain in tube sprockets aren't offered.
  *
  * WCP's STEP files (`stepUrl`) are 1 to 4 MB each, so they aren't kept: `vendor/wcp-sprockets.json` holds what's read
  * from them (each one's clocking, its engraving, and its plate's pockets). Download them into a folder, then refresh it
@@ -41,21 +40,20 @@ export const SprocketBore = new Enum("SprocketBore", ["SPLINE_XS", "HEX_1_2", "H
 });
 export const SprocketChain = new Enum("SprocketChain", ["ANSI_25", "ANSI_35"], { ANSI_25: "#25", ANSI_35: "#35" });
 export const SprocketMaterial = new Enum("SprocketMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
-export const SprocketDesign = new Enum("SprocketDesign", ["HUB", "CHAIN_IN_TUBE"], { HUB: "Hub", CHAIN_IN_TUBE: "Chain in tube" });
 
 const CHAIN_NUMBERS: Record<string, string> = { ANSI_25: "25", ANSI_35: "35" };
 
 /**
- * A family of sprockets' dimensions, in inches, centered on the plate (or between a chain in tube sprocket's two), its
- * hub along -Z where it has one hub. From WCP's STEP files: each family's are the same in every one.
+ * A family of sprockets' dimensions, in inches, centered on its plate, its hub along -Z where it's on one
+ * side. From WCP's STEP files: each family's are the same in every one.
  */
 export interface Style {
-    /** Each plate's center and thickness. */
-    plates: [number, number][];
-    /** The teeth's chamfer on each face of each plate: how far in from the face and down from the tip it reaches. */
+    /** Its plate's thickness. */
+    thickness: number;
+    /** The teeth's chamfer on each face of the plate: how far in from the face and down from the tip it reaches. */
     chamfer?: [number, number];
-    /** Its hub: from `bottom` to `top`, its ends chamfered `endChamfer`, filleted `fillet` into the plates. */
-    hub?: { bottom: number; top: number; endChamfer: number; fillet: number; fillets: "OUTSIDE" | "INSIDE" };
+    /** Its hub: from `bottom` to `top`, its ends chamfered `endChamfer`, filleted `fillet` into the plate. */
+    hub?: { bottom: number; top: number; endChamfer: number; fillet: number };
     /** A slot across the hub's top end, along +Y, marking it: its width and depth. */
     groove?: [number, number];
 }
@@ -63,17 +61,15 @@ export interface Style {
 export const STYLES: Record<string, Style> = {
     // WCP-0558's STEP file: a 0.110 in plate, a hub each side out to 0.375 in wide, a 0.02 in chamfer on its ends and a
     // 1 mm fillet into the plate, and a 1/16 in by 1/32 in slot across its top; WCP-1019's, its teeth's chamfer
-    HUB_25: { plates: [[0, 0.11]], chamfer: [0.03, 0.125], hub: { bottom: -0.1875, top: 0.1875, endChamfer: 0.02, fillet: 0.03937, fillets: "OUTSIDE" }, groove: [0.0625, 0.03125] },
+    HUB_25: { thickness: 0.11, chamfer: [0.03, 0.125], hub: { bottom: -0.1875, top: 0.1875, endChamfer: 0.02, fillet: 0.03937 }, groove: [0.0625, 0.03125] },
     // WCP-0973's: a 0.169 in plate, 0.531 in wide
-    HUB_35: { plates: [[0, 0.169]], chamfer: [0.0469, 0.1876], hub: { bottom: -0.2656, top: 0.2656, endChamfer: 0.02, fillet: 0.03937, fillets: "OUTSIDE" }, groove: [0.0625, 0.03125] },
+    HUB_35: { thickness: 0.169, chamfer: [0.0469, 0.1876], hub: { bottom: -0.2656, top: 0.2656, endChamfer: 0.02, fillet: 0.03937 }, groove: [0.0625, 0.03125] },
     // 217-5833's: a 0.110 in plate, a 1 in hub 0.2512 in long on one side, with 0.5 mm chamfers and fillets
-    VEX_HUB_25: { plates: [[0, 0.11]], chamfer: [0.0312, 0.125], hub: { bottom: -0.3062, top: 0, endChamfer: 0.01969, fillet: 0.01969, fillets: "OUTSIDE" } },
-    // WCP-0087's: two 0.095 in plates 0.25 in apart, on a 20 mm hub 0.49 in long, filleted between them
-    CHAIN_IN_TUBE_25: { plates: [[-0.1725, 0.095], [0.1725, 0.095]], chamfer: [0.0225, 0.125], hub: { bottom: -0.245, top: 0.245, endChamfer: 0, fillet: 0.03937, fillets: "INSIDE" } },
+    VEX_HUB_25: { thickness: 0.11, chamfer: [0.0312, 0.125], hub: { bottom: -0.3062, top: 0, endChamfer: 0.01969, fillet: 0.01969 } },
     // WCP-1990's: a 0.118 in (3 mm) plate, its teeth chamfered nearly to their roots
-    PLATE_25: { plates: [[0, 0.11811]], chamfer: [0.0279, 0.2646] },
+    PLATE_25: { thickness: 0.11811, chamfer: [0.0279, 0.2646] },
     // WCP-2001's: a 0.157 in (4 mm) plate
-    PLATE_35: { plates: [[0, 0.15748]], chamfer: [0.0411, 0.1644] }
+    PLATE_35: { thickness: 0.15748, chamfer: [0.0411, 0.1644] }
 };
 export const PLATE_STYLES = ["PLATE_25", "PLATE_35"];
 
@@ -89,14 +85,12 @@ export interface BoreSpec {
     key?: [number, number];
 }
 
-// Each bore as WCP's STEP files have it, by bore and style: their hexes' flats and corners, and where they point
+// Each bore as WCP's STEP files have it: their hexes' flats and corners, and where they point
 const BORES: Record<string, BoreSpec> = {
     // SplineXS at its close fit, which of std's fits is nearest WCP-1019's and WCP-1020's volumes
     SPLINE_XS: { shape: "SPLINE", spline: "SPLINE_XS", across: 0.31496 },
     // WCP-0558's: 0.502 in across its flats, a flat facing X
     HEX_1_2: { shape: "HEX", across: 0.5, clearance: 0.002, angle: 30 },
-    // WCP-0087's: 0.504 in, a corner on X
-    HEX_1_2_CHAIN_IN_TUBE: { shape: "HEX", across: 0.5, clearance: 0.004 },
     // WCP-0576's: 0.502 in, its corners rounded to 0.543 in
     ROUNDED_HEX_1_2: { shape: "HEX", across: 0.5, clearance: 0.002, roundedDiameter: 0.543, angle: 30 },
     // 217-5833's: 0.376 in, a flat facing X
@@ -116,7 +110,6 @@ export interface CatalogPart {
     chain: string;
     bore: string;
     material: string;
-    design: string;
     style: string;
     /** Its hub's diameter, in inches, where it has one. */
     hubDiameter?: number;
@@ -135,7 +128,7 @@ const part = (
     style: string,
     name: string,
     weight: number,
-    hub: { diameter?: number; fillet?: boolean; type?: string } = {}
+    hub: { diameter?: number; fillet?: boolean } = {}
 ): CatalogPart => ({
     sku,
     name,
@@ -143,7 +136,6 @@ const part = (
     chain,
     bore,
     material,
-    design: hub.type ?? "HUB",
     style,
     ...(hub.diameter === undefined ? {} : { hubDiameter: hub.diameter, hubFillet: hub.fillet ?? true }),
     weight
@@ -156,7 +148,10 @@ const hub35 = (sku: string, teeth: number, bore: string, material: string, boreN
 const plate = (sku: string, teeth: number, chain: string, bore: string, weight: number) =>
     part(sku, teeth, chain, bore, "ALUMINUM", chain === "ANSI_25" ? "PLATE_25" : "PLATE_35", `${teeth}t Aluminum Plate Sprocket (#${CHAIN_NUMBERS[chain]} Chain, ${bore === "HXL" ? "HXL" : "SplineXL"} Bore)`, weight);
 
-/** Every sprocket on WCP's #25, #35 and HXL plate sprocket pages, with its name and weight as WCP lists them. */
+/**
+ * Every sprocket on WCP's #25, #35 and HXL plate sprocket pages but its chain in tube ones, with its name and weight as
+ * WCP lists them.
+ */
 export const CATALOG: CatalogPart[] = [
     // #25 Sprockets: motor pinions; the drawing "Web-SplineXS Sprockets.pdf", and "Web-#25 Double Hub Sprockets.pdf"
     hub25("WCP-1019", 10, "SPLINE_XS", "STEEL", '8mm SplineXS', 0.025, { diameter: 0.5625, fillet: false }),
@@ -177,13 +172,6 @@ export const CATALOG: CatalogPart[] = [
     hub25("WCP-2104", 32, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.058),
     hub25("WCP-2105", 34, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.066),
     hub25("WCP-2106", 36, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.073),
-    // "Web-Chain in Tube Sprocket.PDF"
-    ...([[16, "WCP-0087", 0.026], [17, "WCP-0088", 0.029], [18, "WCP-0089", 0.034]] as const).map(([teeth, sku, weight]) =>
-        part(sku, teeth, "ANSI_25", "HEX_1_2", "ALUMINUM", "CHAIN_IN_TUBE_25", `${teeth}t Aluminum Hub Double Sprocket (#25 Chain, 1/2" Hex Bore)`, weight, {
-            diameter: 0.7874,
-            type: "CHAIN_IN_TUBE"
-        })
-    ),
     // VEX's part numbers, sold by WCP: "Web-#25 Hub Sprockets.pdf"
     ...([[16, "217-5833", 0.028], [18, "217-5834", 0.031], [22, "217-5835", 0.041]] as const).map(([teeth, sku, weight]) =>
         part(sku, teeth, "ANSI_25", "HEX_3_8", "ALUMINUM", "VEX_HUB_25", `${teeth}t Aluminum Hub Sprocket (#25 Chain, 3/8" Hex Bore)`, weight, { diameter: 1 })
@@ -470,15 +458,14 @@ export const SprocketTeeth = new Enum(
 
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
-const sprocketKey = (sprocket: CatalogPart): Key => [sprocket.bore, `T${sprocket.teeth}`, sprocket.chain, sprocket.material, sprocket.design];
+const sprocketKey = (sprocket: CatalogPart): Key => [sprocket.bore, `T${sprocket.teeth}`, sprocket.chain, sprocket.material];
 
 function sortKey(sprocket: CatalogPart): number[] {
     return [
         SprocketBore.values.indexOf(sprocket.bore),
         sprocket.teeth,
         SprocketChain.values.indexOf(sprocket.chain),
-        SprocketMaterial.values.indexOf(sprocket.material),
-        SprocketDesign.values.indexOf(sprocket.design)
+        SprocketMaterial.values.indexOf(sprocket.material)
     ];
 }
 
@@ -494,17 +481,16 @@ export const SPROCKETS = new KeyMap<Key, CatalogPart>(
 );
 if (SPROCKETS.size !== CATALOG.length) throw new Error("Two sprockets have the same configuration");
 
-export const COLUMNS = ["bore", "teeth", "chain", "material", "design"];
+export const COLUMNS = ["bore", "teeth", "chain", "material"];
 export const ENUMS: Record<string, [string, Enum]> = {
     bore: ["Bore", SprocketBore],
     teeth: ["Teeth", SprocketTeeth],
     chain: ["Chain", SprocketChain],
-    material: ["Material", SprocketMaterial],
-    design: ["Type", SprocketDesign]
+    material: ["Material", SprocketMaterial]
 };
 export const SEAT_MATE_CONNECTOR = "mateConnector";
 // WCP's 16 tooth aluminum #25 hub sprocket, on 1/2 in hex
-export const DEFAULTS = ["HEX_1_2", "T16", "ANSI_25", "ALUMINUM", "HUB"];
+export const DEFAULTS = ["HEX_1_2", "T16", "ANSI_25", "ALUMINUM"];
 
 export const TABLE = new LookupTable(COLUMNS, SPROCKETS.keys());
 
@@ -593,34 +579,7 @@ export function hubSection(sprocket: CatalogPart): Entity[] | undefined {
     const r = sprocket.hubDiameter / 2;
     const c = hub.endChamfer;
     const f = sprocket.hubFillet ? hub.fillet : 0;
-    if (hub.fillets === "INSIDE") {
-        // Through two plates, filleted into their faces between them
-        const [lower, upper] = [style.plates[0]!, style.plates[1]!];
-        const inside = [lower[0] + lower[1] / 2, upper[0] - upper[1] / 2] as const;
-        const within = [lower[0], upper[0]] as const;
-        return outline(
-            [
-                new Point(0, hub.bottom),
-                new Point(r, hub.bottom),
-                new Point(r, within[0]),
-                new Point(r + f, within[0]),
-                new Point(r + f, inside[0]),
-                new Point(r, inside[0] + f),
-                new Point(r, inside[1] - f),
-                new Point(r + f, inside[1]),
-                new Point(r + f, within[1]),
-                new Point(r, within[1]),
-                new Point(r, hub.top),
-                new Point(0, hub.top)
-            ],
-            new Map([
-                [4, fillet(r, f, inside[0], -1)],
-                [6, fillet(r, f, inside[1], 1)]
-            ])
-        );
-    }
-    const [center, thickness] = style.plates[0]!;
-    const [bottomFace, topFace] = [center - thickness / 2, center + thickness / 2];
+    const [bottomFace, topFace] = [-style.thickness / 2, style.thickness / 2];
     const points = [new Point(0, hub.bottom), new Point(r - c, hub.bottom), new Point(r, hub.bottom + c)];
     const arcs = new Map<number, Entity>();
     if (f > 0) {
@@ -673,7 +632,7 @@ const degrees = (value: number): string => `${number(value)} * degree`;
 const sketchData = (entities: Entity[], indent: number): string => new Profile(entities).render(indent);
 
 function boreFields(sprocket: CatalogPart): string {
-    const spec = BORES[sprocket.style === "CHAIN_IN_TUBE_25" ? "HEX_1_2_CHAIN_IN_TUBE" : sprocket.bore]!;
+    const spec = BORES[sprocket.bore]!;
     const bore =
         spec.shape === "HXL"
             ? "hxlBore(undefined)"
@@ -697,7 +656,7 @@ function sprocketFields(sprocket: CatalogPart): string {
     const style = STYLES[sprocket.style]!;
     const measured = MEASURED.parts[sprocket.sku];
     if (measured === undefined) throw new Error(`${sprocket.sku} isn't measured: run measure (see sprocketTables.ts)`);
-    const faces = style.plates.flatMap(([center, thickness]) => [center - thickness / 2, center + thickness / 2]);
+    const faces = [-style.thickness / 2, style.thickness / 2];
     const top = Math.max(...faces, style.hub?.top ?? -Infinity);
     const bottom = Math.min(...faces, style.hub?.bottom ?? Infinity);
     const text = measured.text;
@@ -710,7 +669,7 @@ function sprocketFields(sprocket: CatalogPart): string {
         chainType: `ChainType.${sprocket.chain}`,
         teeth: String(sprocket.teeth),
         clocking: degrees(measured.clocking),
-        plates: "[" + style.plates.map(([center, thickness]) => fields({ center: inch(center), thickness: inch(thickness) })).join(", ") + "]",
+        thickness: inch(style.thickness),
         ...(style.chamfer ? { chamfer: fields({ axial: inch(style.chamfer[0]), radial: inch(style.chamfer[1]) }) } : {}),
         ...(sprocket.hubDiameter !== undefined ? { hub: `SPROCKET_HUBS[${string(hubName(sprocket))}]` } : {}),
         ...(style.groove && sprocket.hubDiameter !== undefined && style.hub !== undefined
@@ -763,7 +722,6 @@ export const CONTENTS = [
     SprocketTeeth,
     SprocketChain,
     SprocketMaterial,
-    SprocketDesign,
     outlineMap(
         "SPROCKET_GLYPHS",
         "The letters WCP engraves, each 1 inch tall, its bottom on y = 0 and centered on x = 0 (from its STEP files).",
@@ -771,16 +729,16 @@ export const CONTENTS = [
     ),
     outlineMap(
         "SPROCKET_HUBS",
-        "Hubs' half sections, revolved about the axis: X along the radius and Y along the axis, through the plates.",
+        "Hubs' half sections, revolved about the axis: X along the radius and Y along the axis, through the plate.",
         Object.fromEntries(CATALOG.filter((sprocket) => sprocket.hubDiameter !== undefined).map((sprocket) => [hubName(sprocket), hubSection(sprocket)!.map((entity) => toJson(entity))]))
     ),
     outlineMap("SPROCKET_POCKETS", "WCP's plate sprockets' pockets, each with its centroid on +X (from its STEP files).", MEASURED.pockets),
     new Code(
-        "/** What WCP makes, by bore, teeth, chain, material and type: each sprocket's geometry and properties (see" +
+        "/** What WCP makes, by bore, teeth, chain and material: each sprocket's geometry and properties (see" +
             " sprocketTables.ts). */\nexport const SPROCKETS = " +
             nested(
                 SPROCKETS.items().map(([key, sprocket]): [Key, string] => [key, sprocketFields(sprocket)]),
-                [SprocketBore, SprocketTeeth, SprocketChain, SprocketMaterial, SprocketDesign]
+                [SprocketBore, SprocketTeeth, SprocketChain, SprocketMaterial]
             ) +
             ";"
     )
@@ -802,12 +760,11 @@ export function manifest(): Record<string, unknown> {
                 }
             ])
         ),
-        sprockets: SPROCKETS.items().map(([[bore, teeth, chain, material, design], sprocket]) => ({
+        sprockets: SPROCKETS.items().map(([[bore, teeth, chain, material], sprocket]) => ({
             bore,
             teeth,
             chain,
             material,
-            design,
             toothCount: sprocket.teeth,
             outsideDiameter: pyRound(outsideDiameter(sprocket.chain, sprocket.teeth) * INCH, 9),
             partNumber: sprocket.sku
