@@ -93,8 +93,11 @@ leave them to `fs render`.
 - WCP-1634 (18T, 9 mm, SplineXS) also has a notch on its -Z end; only the +Z one is cut.
 - Letter widths, and so the engraving's spacing, are Onshape's Open Sans, not WCP's font.
 - A molded pulley's sections are flat layers, so its molds' drafts are steps.
-- The molded pulleys' data is most of `pulleyTables.gen.fs` (about 1.7 MB): whether Onshape takes a Feature Studio that
+- The molded pulleys' data is most of `pulleyTables.gen.fs` (about 2 MB): whether Onshape takes a Feature Studio that
   big, and how fast it regenerates 20-odd layers, is untried.
+- Offline, a 9 mm molded pulley takes 2½ to 8 minutes to build (the 72T longest) and up to 750 MB of OpenCascade's
+  memory, which it doesn't give back: `fs render` building several in one process (`--check-all`, `--all`, or a page of
+  them all) crashes, and so do several such processes at once. Build them a few to a process, a process at a time.
 - A molded pulley's bore is WCP's, from its sections, not `core/bore.fs`'s `hxlBore` (from WCP's HXL sprockets).
 - Their material, Nylon 6/6, is a guess: WCP calls them plastic. Check it against a weight WCP publishes.
 - WCP's models of its molded pulleys include thread-forming screws, three (six on the 60T and 72T), which hold
