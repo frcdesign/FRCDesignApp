@@ -1,5 +1,8 @@
 import { useCompanionTip } from "../companion/companion-tip";
-import { type PreviewPart } from "@backend/features/previews/contract";
+import {
+    type FlipHandle,
+    type PreviewPart
+} from "@backend/features/previews/contract";
 import {
     hashKey,
     keepPreviousData,
@@ -189,6 +192,8 @@ export interface PickProblems {
     hold?: string;
     /** Every part a run would insert, from the last check; none once nothing is picked. */
     previews?: PreviewPart[];
+    /** A flip arrow on each hole the last check planned; none once nothing is picked. */
+    flips?: FlipHandle[];
 }
 
 /**
@@ -244,7 +249,8 @@ export function usePickProblems(body: PickCheckIn | undefined): PickProblems {
             body !== undefined &&
             (settled !== body || isFetching || othersChecking > 0),
         ...(hold ? { hold } : {}),
-        previews: body ? data?.previews : undefined
+        previews: body ? data?.previews : undefined,
+        flips: body ? data?.flips : undefined
     };
 }
 

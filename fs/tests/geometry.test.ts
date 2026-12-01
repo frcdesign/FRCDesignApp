@@ -8,6 +8,8 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildFeature, BuildError } from "../src/eval/build-part.ts";
 import { meshPart } from "../src/cli/part-mesh.ts";
 import { stepFile } from "../src/cli/part-step.ts";
+import { previewMeshFile } from "../src/cli/part-preview.ts";
+import { decodePreviewMesh } from "../../src/backend/features/previews/contract.ts";
 import { png, render } from "../src/cli/raster.ts";
 import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
@@ -231,6 +233,23 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
         expect(Math.abs(at(width >> 1, height >> 1) - at(0, 0))).toBeGreaterThan(0.1);
         expect(at(width - 1, height - 1)).toBeCloseTo(at(0, 0), 5);
     }
+});
+
+it("writes a part's preview mesh as the app reads it, in metres, in its colors", () => {
+    const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});
+    const mesh = meshPart(model);
+    const bytes = previewMeshFile(mesh);
+    const decoded = decodePreviewMesh(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
+    expect(decoded).toBeDefined();
+    const triangles = mesh.primitives.reduce((sum, primitive) => sum + primitive.indices.length, 0);
+    expect(decoded!.indices).toHaveLength(triangles);
+    expect(decoded!.groups.map((group) => group.count)).toEqual(mesh.primitives.map((primitive) => primitive.indices.length));
+    // Segments: each polyline of n points is n - 1 of them, two points of three numbers each
+    const segments = mesh.edges.reduce((sum, polyline) => sum + polyline.length - 1, 0);
+    expect(decoded!.edges).toHaveLength(segments * 6);
+    const largest = Math.max(...Array.from(decoded!.positions, Math.abs));
+    expect(largest).toBeLessThan(0.05);
+    expect(largest).toBeGreaterThan(0.005);
 });
 
 it("reports a failing feature's error", () => {

@@ -22,6 +22,7 @@
         "fs/src/**/*.ts",
         "fs/tests/**/*.ts",
         "fs/onshape_icons/*.ts",
-        "featurescripts/**/*.ts"
+        "featurescripts/**/*.ts",
+        "src/backend/features/previews/contract.ts"
     ]
 }

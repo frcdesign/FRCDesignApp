@@ -1,7 +1,7 @@
 /**
  * The files robot-code uploads to the parts bucket (`PARTS`) for a release, in
- * the folder its manifest names (`partFiles`): each configuration's thumbnails
- * and STEP file, and an index of them. A load copies them into `BLOB` under the
+ * the folder its manifest names (`partFiles`): each configuration's thumbnails,
+ * STEP file and preview mesh, and an index of them. A load copies them into `BLOB` under the
  * keys the app serves from, so serving and cleanup don't know where they came
  * from.
  */
@@ -18,6 +18,8 @@ import {
     toSelection
 } from "../configurations/selection";
 import { exportKey } from "../download/keys";
+import { PREVIEW_MESH_CONTENT_TYPE } from "../previews/contract";
+import { previewKey } from "../previews/store";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { thumbnailKey, type ThumbnailSubject } from "../thumbnails/keys";
 import { CachePolicy, immutableCacheControl } from "../../lib/cache";
@@ -26,9 +28,9 @@ import { GeneratedManifestError, MAX_STEP_RESULT_BYTES } from "./manifest";
 export const PART_FILES_INDEX = "index.json";
 
 /**
- * Configurations copied per Workflow step. Each costs up to six R2 calls (a get
- * and a put for each thumbnail size and its STEP file), 600 a batch, inside
- * cert's 1,000-subrequest limit (`wrangler.jsonc`).
+ * Configurations copied per Workflow step. Each costs up to eight R2 calls (a
+ * get and a put for each thumbnail size, its STEP file and its preview mesh),
+ * 800 a batch, inside cert's 1,000-subrequest limit (`wrangler.jsonc`).
  */
 export const PART_FILES_BATCH = 100;
 
@@ -40,6 +42,8 @@ export const PART_FILES_SOURCE = "part-files";
 
 /** A configuration's STEP file, in the index's `files`. */
 const STEP = "step";
+/** Its preview mesh, as `encodePreviewMesh` writes one. */
+const MESH = "mesh";
 
 const indexSchema = z
     .object({
@@ -56,7 +60,7 @@ const indexSchema = z
     .loose();
 
 const SIZES = [ThumbnailSize.SMALL, ThumbnailSize.LARGE];
-const KINDS = [...SIZES, STEP] as const;
+const KINDS = [...SIZES, STEP, MESH] as const;
 type FileKind = (typeof KINDS)[number];
 
 /** One configuration's files, by kind, each a path within the release's folder. */
@@ -134,6 +138,7 @@ export async function copyPartFiles(
         configurations.map(async (each) => {
             const key = partFileKey(each.configuration, parameters);
             const step = each.files[STEP];
+            const mesh = each.files[MESH];
             const [thumbnails] = await Promise.all([
                 Promise.all(
                     SIZES.map(async (size) => {
@@ -172,6 +177,22 @@ export async function copyPartFiles(
                             subject,
                             key,
                             "model/step"
+                        )
+                    ),
+                mesh &&
+                    limit(() =>
+                        copyFile(
+                            parts,
+                            blob,
+                            `${partFiles}/${mesh}`,
+                            previewKey(
+                                subject.elementId,
+                                subject.microversionId,
+                                key
+                            ),
+                            subject,
+                            key,
+                            PREVIEW_MESH_CONTENT_TYPE
                         )
                     )
             ]);

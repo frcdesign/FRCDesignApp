@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { decodePreviewMesh, encodePreviewMesh } from "./contract";
+import {
+    decodePreviewMesh,
+    DEFAULT_PREVIEW_COLOR,
+    encodePreviewMesh
+} from "./contract";
 import { toPreviewMesh } from "./tessellate";
 
 /** Two triangles sharing an edge, a unit square in z = 0, facing +Z. */
@@ -100,6 +104,31 @@ describe("toPreviewMesh", () => {
         expect(Array.from(mesh.normals.slice(0, 3))).toEqual(UP);
     });
 
+    it("groups triangles by their face's color, else their body's", () => {
+        const mesh = toPreviewMesh(
+            [
+                {
+                    color: "#ff0000",
+                    faces: [
+                        { facets: facets(SQUARE) },
+                        {
+                            appearance: { color: [0, 0, 255], opacity: 128 },
+                            facets: facets(SQUARE).slice(0, 1)
+                        }
+                    ]
+                },
+                { faces: [{ facets: facets(SQUARE).slice(0, 1) }] }
+            ],
+            []
+        );
+
+        expect(mesh.groups).toEqual([
+            { start: 0, count: 6, color: [1, 0, 0, 1] },
+            { start: 6, count: 3, color: [0, 0, 1, 128 / 255] },
+            { start: 9, count: 3, color: DEFAULT_PREVIEW_COLOR }
+        ]);
+    });
+
     it("answers an empty mesh for an answer it can't read", () => {
         const mesh = toPreviewMesh({ message: "Not found" }, undefined);
 
@@ -111,7 +140,7 @@ describe("toPreviewMesh", () => {
 describe("the preview mesh format", () => {
     it("round-trips a mesh", () => {
         const mesh = toPreviewMesh(
-            [{ faces: [{ facets: facets(SQUARE) }] }],
+            [{ color: [255, 0, 51], faces: [{ facets: facets(SQUARE) }] }],
             EDGES
         );
 
@@ -122,14 +151,25 @@ describe("the preview mesh format", () => {
 
     it.each([
         ["too short", new ArrayBuffer(8)],
-        ["the wrong magic", new Uint32Array([1, 1, 0, 0, 0]).buffer],
+        ["the wrong magic", new Uint32Array([1, 1, 0, 0, 0, 0]).buffer],
         [
             "an index past its vertices",
             encodePreviewMesh({
                 positions: new Float32Array(3),
                 normals: new Float32Array(3),
                 indices: Uint32Array.from([0, 0, 1]),
-                edges: new Float32Array(0)
+                edges: new Float32Array(0),
+                groups: []
+            })
+        ],
+        [
+            "a group past its indices",
+            encodePreviewMesh({
+                positions: new Float32Array(9),
+                normals: new Float32Array(9),
+                indices: Uint32Array.from([0, 1, 2]),
+                edges: new Float32Array(0),
+                groups: [{ start: 0, count: 6, color: DEFAULT_PREVIEW_COLOR }]
             })
         ]
     ])("refuses %s", (_name, buffer) => {

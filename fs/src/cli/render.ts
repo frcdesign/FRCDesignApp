@@ -3,7 +3,7 @@
  * with the evaluator's geometry (`fs/src/eval/geometry.ts`, OpenCascade), and writes what they look like and what they
  * are: a PNG of each, its metadata (`.json`: name, vendor, part number, material, mass, size, mate connectors, threads)
  * and, with `--step` or `--all`, a STEP file. `--all` writes every configuration as a catalog, with FRCDesignApp's two
- * thumbnail sizes and an `index.json` its loads read (`src/backend/features/generated-parts/part-files.ts`).
+ * thumbnail sizes, its preview mesh, and an `index.json` its loads read (`src/backend/features/generated-parts/part-files.ts`).
  *
  * No Onshape involved: see docs/featurescripts/rendering.md.
  */
@@ -20,6 +20,7 @@ import { configuredStudios, inputShows, shows, type Combination, type Configured
 import { loadDefinition } from "./definitions.ts";
 import { meshPart, metadata } from "./part-mesh.ts";
 import { stepFile } from "./part-step.ts";
+import { previewMeshFile } from "./part-preview.ts";
 import { png, render, VIEWS } from "./raster.ts";
 
 export class RenderError extends Error {}
@@ -197,14 +198,14 @@ export async function geometryEvaluator(config: Config): Promise<Evaluator> {
 
 /**
  * Writes a built configuration's files into `output` as `stem` and `.json` (its metadata), the PNGs (with
- * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`), and with `step`, `.step`. Returns its
- * files by kind (`WxH`, `png`, `step`, `json`) and its metadata.
+ * `thumbnails`, each `stem.WxH.png`, of the first view; else one `stem.png`), with `step`, `.step`, and with
+ * `preview`, `.mesh`. Returns its files by kind (`WxH`, `png`, `step`, `mesh`, `json`) and its metadata.
  */
 export function writeConfiguration(
     model: GeometryModel,
     output: string,
     stem: string,
-    options: { view: string; size: number; step: boolean; thumbnails?: readonly [number, number][] }
+    options: { view: string; size: number; step: boolean; preview?: boolean; thumbnails?: readonly [number, number][] }
 ): { files: Record<string, string>; info: Record<string, unknown> } {
     const mesh = meshPart(model);
     const info = metadata(model);
@@ -219,6 +220,10 @@ export function writeConfiguration(
     if (options.step) {
         writeBytes(join(output, `${stem}.step`), stepFile(model));
         files.step = `${stem}.step`;
+    }
+    if (options.preview) {
+        writeBytes(join(output, `${stem}.mesh`), previewMeshFile(mesh));
+        files.mesh = `${stem}.mesh`;
     }
     writeText(join(output, `${stem}.json`), JSON.stringify(info, null, 4) + "\n");
     files.json = `${stem}.json`;
@@ -285,7 +290,7 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
             view: args.view,
             size: args.size,
             step: args.step || args.all,
-            ...(args.all ? { thumbnails: APP_THUMBNAILS } : {})
+            ...(args.all ? { thumbnails: APP_THUMBNAILS, preview: true } : {})
         });
         const part = ((info.parts as Record<string, unknown>[])[0] ?? {}) as { name?: string; partNumber?: string; mass?: number };
         if (args.all) {

@@ -64,6 +64,8 @@ uploads the files to an R2 bucket of its own, bound here as `PARTS`
 <set>/v<version>/index.json
 <set>/v<version>/<set>/<studio>/<choices>.300x300.png
 <set>/v<version>/<set>/<studio>/<choices>.70x40.png
+<set>/v<version>/<set>/<studio>/<choices>.step
+<set>/v<version>/<set>/<studio>/<choices>.mesh       preview mesh
 test/<set>/<branch>-<commit>/...      test releases
 ```
 
@@ -73,6 +75,17 @@ as `toSelection` reads it) and its `files`. robot-code checks the index lists
 every configuration the records list. The app derives each key itself, so
 robot-code never computes one. A manifest without `partFiles` loads as
 before: Onshape renders its thumbnails.
+
+A load copies each configuration's files into `BLOB` under the keys the app
+serves them from (`copyPartFiles`):
+
+- its thumbnails, as [thumbnails.md](./thumbnails.md) keys them;
+- its STEP file, under `exports/`;
+- its preview mesh, under `previews/`, so a preview of a generated part
+  never asks Onshape (see [previews.md](./previews.md)).
+
+An index without `mesh` files loads as before, and its parts' previews come
+from Onshape's tessellation.
 
 ## Storage
 
@@ -114,7 +127,7 @@ kept here: a load reads them from the version it loads, in Onshape.
 3. Each such tab's `InsertableTarget` carries its `generated` set and key, and
    is named as its manifest names it. A manifest without names leaves the
    tab's.
-3. Each such tab's `InsertableTarget` carries its `generated` set and key, is
+4. Each such tab's `InsertableTarget` carries its `generated` set and key, is
    named as its manifest names it, and carries the manifest's `partFiles` when
    present. A manifest without names leaves the tab's name unchanged.
 

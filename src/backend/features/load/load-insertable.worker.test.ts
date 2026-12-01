@@ -473,6 +473,7 @@ describe("loadInsertable, for a generated studio", () => {
                 "300x300": `fasteners/nut/${index}.300x300.png`,
                 "70x40": `fasteners/nut/${index}.70x40.png`,
                 step: `fasteners/nut/${index}.step`,
+                mesh: `fasteners/nut/${index}.mesh`,
                 json: `fasteners/nut/${index}.json`
             }
         }));
@@ -485,7 +486,8 @@ describe("loadInsertable, for a generated studio", () => {
                 [
                     each.files["300x300"],
                     each.files["70x40"],
-                    each.files.step
+                    each.files.step,
+                    each.files.mesh
                 ].map((path) => env.PARTS.put(`${PART_FILES}/${path}`, path))
             )
         );
@@ -531,6 +533,9 @@ describe("loadInsertable, for a generated studio", () => {
         // And every configuration's STEP file, the default's included
         const steps = await env.BLOB.list({ prefix: "exports/" });
         expect(steps.objects).toHaveLength(nutRecords.length);
+        // And its preview mesh, where the preview route serves it from
+        const meshes = await env.BLOB.list({ prefix: "previews/" });
+        expect(meshes.objects).toHaveLength(nutRecords.length);
     });
 
     it("asks Onshape for the default's thumbnails when its release's files lack them", async () => {

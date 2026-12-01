@@ -1,4 +1,5 @@
-/** The Companion's manifest for each browser it's built for; `vite.extension.config.ts` writes it. */
+/** FRCDesignShaper's manifest for each browser it's built for; `vite.extension.config.ts` writes it. */
+import { COMPANION_NAME } from "../backend/features/companion/contract";
 
 export enum CompanionBrowser {
     CHROME = "chrome",
@@ -14,9 +15,9 @@ const MIN_FIREFOX = "128.0";
 export function companionManifest(browser: CompanionBrowser): object {
     const common = {
         manifest_version: 3,
-        name: "FRCDesignApp Companion",
+        name: COMPANION_NAME,
         description:
-            "Gives FRCDesignApp additional functionality inside Onshape, such as previews of parts before they're inserted.",
+            "FRCDesignApp inside Onshape: previews of parts before they're inserted, and flip arrows on them.",
         version: VERSION,
         content_scripts: [
             {

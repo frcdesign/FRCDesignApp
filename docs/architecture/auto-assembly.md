@@ -1362,9 +1362,18 @@ _Select by_ decides what the picks are:
   assembly, as whole solid parts (`SOLID_BODIES`), each row named "Screw {n}";
   the run decides which picks are screws.
 
-The form offers no flipping for now. The insert route and the planner still
-take flipped holes (`flipped`, `flipScrews`), fastened from the far end of
-their holes, but the panel sends none.
+Each row of Faces and Circular edges has a flip toggle, Onshape's opposite
+direction button, lit while flipped. A flipped pick is fastened from the far
+end of its holes (`flipped`): a face flips every hole in it. Each row of
+Screws to update has one too, and it flips every screw at once
+(`flipScrews`). With FRCDesignShaper, the flip arrows on the holes in
+Onshape's view do the same (see
+[Flipping from Onshape's view](#flipping-from-onshapes-view)).
+
+The store keeps the flipped picks by `selectionKey` (`flipped`) and
+`flipScrews`. Taking a pick out drops its flip. A new Select by, or a run
+starting, clears both. The panel sends `flipped` and `flipScrews` only when
+something is flipped, to the check and the run alike.
 
 A run takes one kind: only the lists Select by shows are sent, and changing
 Select by clears every pick. The button sits in a footer stuck to the bottom of
@@ -1443,6 +1452,15 @@ It also answers what the screw follows in the form:
   (`stackParts`). A washer facing the way the screw does is its screw washer;
   one facing back is its nut washer (`stackRoles`).
 
+Planned, it answers what the panel previews too:
+
+- `previews`: where each part of each ready hole would go, and the mesh to
+  draw it with (`previewParts`). See [previews.md](./previews.md).
+- `flips`: a flip arrow on each ready hole, and on each flipped one that
+  doesn't fit, so it can be flipped back (`flipHandles`). It sits on the
+  hole's circular edge and points the way the screw goes in. Its key is the
+  target the hole came from, or `FLIP_SCREWS_KEY` for screws to update.
+
 Each problem has a `ProblemKind` beside its message, for analytics.
 
 The form follows those answers, so a check's problems can be for a screw
@@ -1467,6 +1485,19 @@ edges. It indexes with `IndexScope.PICKS` (step 5 of the caching below). The
 last check's marks stay while the next goes, and the same picks and options
 are checked once. Insert and fasten's lists use
 the same route without options (see [fasten.md](./fasten.md)).
+
+### Flipping from Onshape's view
+
+With FRCDesignShaper connected, the panel passes the last check's `flips` to
+`usePartPreview` beside its previews:
+
+1. The extension draws each as a flip arrow over the hole, in Onshape's
+   manipulator look.
+2. A click on one posts its key back to the panel (`onCompanionFlip`).
+3. The panel toggles that pick's flip (`toggleFlip`), as its row's toggle
+   does. A key that's no longer picked is ignored.
+4. The next check plans it flipped, and answers its previews and arrows on
+   the far side.
 
 ### Caching Onshape's answers
 

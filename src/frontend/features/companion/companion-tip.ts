@@ -1,3 +1,4 @@
+import { COMPANION_NAME } from "@backend/features/companion/contract";
 import { Hint } from "@backend/features/hints/contract";
 import { useCallback } from "react";
 import { renderNotification, showTipToast } from "../../lib/notifications";
@@ -16,7 +17,7 @@ const MAX_COMPANION_TIPS = 3;
 /** Once a page load at most, so it never follows a string of inserts around. */
 let shownThisLoad = false;
 
-/** After an insert, until the Companion has connected on any computer. */
+/** After an insert, until the extension has connected on any computer. */
 export function useCompanionTip(): () => void {
     const canUse = useCanUseCompanion();
     const hasConnected = useHasSeenHint(Hint.CONNECTED_COMPANION);
@@ -34,7 +35,7 @@ export function useCompanionTip(): () => void {
         shownThisLoad = true;
         updateUiState({ companionTipCount: shown + 1 });
         showTipToast(
-            renderNotification(m.companionTip(), {
+            renderNotification(m.companionTip({ name: COMPANION_NAME }), {
                 text: m.companionTipAction(),
                 onClick: () => openCompanionStore()
             }),
