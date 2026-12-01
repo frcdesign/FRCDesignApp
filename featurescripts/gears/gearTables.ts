@@ -1,7 +1,7 @@
 /**
  * FRCDesign's library gears, generated for FRCDesignApp: WCP's 20 DP spur gears, as each of its STEP files has it.
  *
- * `CATALOG` is every gear on WCP's SplineXS, 3/8 in. hex, 1/2 in. hex and HXL gear pages, as each lists it. Each gear's
+ * `CATALOG` is every gear on WCP's SplineXS, 3/8 in. hex, 1/2 in. hex (plain and pocketed) and HXL gear pages, as each lists it. Each gear's
  * shape is measured from its STEP file (`https://wcproducts.info/files/frc/cad/<part number>.step`) into
  * `vendor/wcp-gears.json`: `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP files>` measures them
  * again. WCP's drawings, for the numbers they give, are in `vendor/`.
@@ -89,6 +89,16 @@ export const CATALOG: [string, string][] = [
             "WCP-0724", "WCP-0725", "WCP-0726", "WCP-0727", "WCP-0728", "WCP-0729", "WCP-0730"][i]!,
         `${teeth}t Aluminum Spur Gear (20 DP, 1/2" Hex Bore)`
     ]),
+    // https://wcproducts.com/products/aluminum-hex-bore-pocketed-gears: the part numbers are Web-Pocketed Gears.PDF's, and
+    // the titles follow WCP's steel pocketed gears'
+    ...(
+        [
+            [40, "WCP-0116"], [42, "WCP-0117"], [44, "WCP-0118"], [46, "WCP-0136"], [48, "WCP-0137"], [50, "WCP-0119"],
+            [52, "WCP-0138"], [54, "WCP-0120"], [56, "WCP-0139"], [58, "WCP-0140"], [60, "WCP-0121"], [62, "WCP-0141"],
+            [64, "WCP-0122"], [66, "WCP-0142"], [68, "WCP-0143"], [70, "WCP-0144"], [72, "WCP-0123"], [74, "WCP-0145"],
+            [76, "WCP-0146"], [78, "WCP-0147"], [80, "WCP-0148"], [82, "WCP-0149"], [84, "WCP-0124"]
+        ] as const
+    ).map(([teeth, part]): [string, string] => [part, `${teeth}t Pocketed Aluminum Spur Gear (20 DP, 1/2" Hex Bore)`]),
     // https://wcproducts.com/products/steel-3-8-hex-bore-gears
     ["WCP-0731", '14t Steel Spur Gear (20 DP, 3/8" Hex Bore)'],
     ["WCP-1717", '14t Steel Spur Gear (20 DP, 16t Center Distance, 3/8" Hex Bore)'],

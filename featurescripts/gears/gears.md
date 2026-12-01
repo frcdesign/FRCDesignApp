@@ -11,7 +11,9 @@ listings, each gear's shape measured from its STEP file into `vendor/wcp-gears.j
 Unreleased. It's a part set (`[parts.gears]`, see docs/featurescripts/parts.md) with no frontend document yet: build it,
 or release it to a library, to try it. Its Part Studio, Gear, is built from its definition's `STUDIOS`, never by hand.
 
-The gears are every one on WCP's seven gear pages: SplineXS, and aluminum and steel 3/8 in. hex, 1/2 in. hex and HXL.
+The gears are every one on WCP's eight gear pages: SplineXS, aluminum and steel 3/8 in. hex, 1/2 in. hex and HXL, and
+aluminum pocketed 1/2 in. hex. The pocketed aluminum gears' part numbers are from `Web-Pocketed Gears.PDF`; their names
+follow WCP's steel pocketed gears', as `40t Pocketed Aluminum Spur Gear (20 DP, 1/2" Hex Bore)`.
 WCP's 10 DP and 32 DP SplineXS pinions (WCP-1005, WCP-1464) are left out: every gear here is 20 DP.
 
 ## Strings

@@ -2297,6 +2297,535 @@
   },
   "text": []
  },
+ "WCP-0116": {
+  "teeth": 40,
+  "tipRadius": 1.05,
+  "rootRadius": 0.9379,
+  "flankOffset": -0.0015,
+  "toothAngle": 4.5,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 1.725,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0117": {
+  "teeth": 42,
+  "tipRadius": 1.1,
+  "rootRadius": 0.9879,
+  "flankOffset": -0.0015,
+  "toothAngle": 4.29,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 1.825,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0118": {
+  "teeth": 44,
+  "tipRadius": 1.15,
+  "rootRadius": 1.0379,
+  "flankOffset": -0.0015,
+  "toothAngle": 4.09,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 1.925,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0136": {
+  "teeth": 46,
+  "tipRadius": 1.2,
+  "rootRadius": 1.0879,
+  "flankOffset": -0.0014,
+  "toothAngle": 3.91,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.025,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0137": {
+  "teeth": 48,
+  "tipRadius": 1.25,
+  "rootRadius": 1.1379,
+  "flankOffset": -0.0014,
+  "toothAngle": 3.75,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.504,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.125,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0119": {
+  "teeth": 50,
+  "tipRadius": 1.3,
+  "rootRadius": 1.1879,
+  "flankOffset": -0.0015,
+  "toothAngle": 3.6,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.225,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0138": {
+  "teeth": 52,
+  "tipRadius": 1.35,
+  "rootRadius": 1.2379,
+  "flankOffset": -0.0015,
+  "toothAngle": 3.46,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.502,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.325,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0120": {
+  "teeth": 54,
+  "tipRadius": 1.4,
+  "rootRadius": 1.2879,
+  "flankOffset": -0.0015,
+  "toothAngle": 3.33,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.497,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.425,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0139": {
+  "teeth": 56,
+  "tipRadius": 1.45,
+  "rootRadius": 1.3379,
+  "flankOffset": -0.0015,
+  "toothAngle": 3.21,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.525,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0140": {
+  "teeth": 58,
+  "tipRadius": 1.5,
+  "rootRadius": 1.3879,
+  "flankOffset": -0.0014,
+  "toothAngle": 3.1,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.625,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0121": {
+  "teeth": 60,
+  "tipRadius": 1.55,
+  "rootRadius": 1.4379,
+  "flankOffset": -0.0015,
+  "toothAngle": 3,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.725,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0141": {
+  "teeth": 62,
+  "tipRadius": 1.6,
+  "rootRadius": 1.4879,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.9,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.825,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0122": {
+  "teeth": 64,
+  "tipRadius": 1.65,
+  "rootRadius": 1.5379,
+  "flankOffset": -0.0015,
+  "toothAngle": 2.81,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 2.925,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0142": {
+  "teeth": 66,
+  "tipRadius": 1.7,
+  "rootRadius": 1.5879,
+  "flankOffset": -0.0015,
+  "toothAngle": 2.73,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.025,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0143": {
+  "teeth": 68,
+  "tipRadius": 1.75,
+  "rootRadius": 1.6379,
+  "flankOffset": -0.0015,
+  "toothAngle": 2.65,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.125,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0144": {
+  "teeth": 70,
+  "tipRadius": 1.8,
+  "rootRadius": 1.6879,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.57,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.225,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0123": {
+  "teeth": 72,
+  "tipRadius": 1.85,
+  "rootRadius": 1.7379,
+  "flankOffset": -0.0015,
+  "toothAngle": 2.5,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.325,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0145": {
+  "teeth": 74,
+  "tipRadius": 1.9,
+  "rootRadius": 1.7879,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.43,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.425,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0146": {
+  "teeth": 76,
+  "tipRadius": 1.95,
+  "rootRadius": 1.8379,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.37,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.525,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0147": {
+  "teeth": 78,
+  "tipRadius": 2,
+  "rootRadius": 1.8879,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.31,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.625,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0148": {
+  "teeth": 80,
+  "tipRadius": 2.05,
+  "rootRadius": 1.9379,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.25,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.725,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0149": {
+  "teeth": 82,
+  "tipRadius": 2.1,
+  "rootRadius": 1.9879,
+  "flankOffset": -0.0014,
+  "toothAngle": 2.2,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.4961,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.825,
+   "fillet": 0.125
+  },
+  "text": []
+ },
+ "WCP-0124": {
+  "teeth": 84,
+  "tipRadius": 2.15,
+  "rootRadius": 2.0379,
+  "flankOffset": -0.0015,
+  "toothAngle": 2.14,
+  "faceWidth": 0.375,
+  "hubDiameter": 0.7,
+  "hubLength": 0.498,
+  "bore": {
+   "shape": "hex",
+   "across": 0.503,
+   "angle": 30
+  },
+  "pocket": {
+   "sides": 2,
+   "web": 0.09,
+   "innerDiameter": 0.7,
+   "outerDiameter": 3.925,
+   "fillet": 0.125
+  },
+  "text": []
+ },
  "WCP-0731": {
   "teeth": 14,
   "tipRadius": 0.4,

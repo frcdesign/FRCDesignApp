@@ -831,6 +831,236 @@
         },
         {
           "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T40_ALUMINUM_POCKETED"
+          },
+          "name": "40t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0116",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T42_ALUMINUM_POCKETED"
+          },
+          "name": "42t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0117",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T44_ALUMINUM_POCKETED"
+          },
+          "name": "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0118",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T46_ALUMINUM_POCKETED"
+          },
+          "name": "46t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0136",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T48_ALUMINUM_POCKETED"
+          },
+          "name": "48t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0137",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T50_ALUMINUM_POCKETED"
+          },
+          "name": "50t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0119",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T52_ALUMINUM_POCKETED"
+          },
+          "name": "52t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0138",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T54_ALUMINUM_POCKETED"
+          },
+          "name": "54t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0120",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T56_ALUMINUM_POCKETED"
+          },
+          "name": "56t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0139",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T58_ALUMINUM_POCKETED"
+          },
+          "name": "58t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0140",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T60_ALUMINUM_POCKETED"
+          },
+          "name": "60t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0121",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T62_ALUMINUM_POCKETED"
+          },
+          "name": "62t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0141",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T64_ALUMINUM_POCKETED"
+          },
+          "name": "64t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0122",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T66_ALUMINUM_POCKETED"
+          },
+          "name": "66t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0142",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T68_ALUMINUM_POCKETED"
+          },
+          "name": "68t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0143",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T70_ALUMINUM_POCKETED"
+          },
+          "name": "70t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0144",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T72_ALUMINUM_POCKETED"
+          },
+          "name": "72t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0123",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T74_ALUMINUM_POCKETED"
+          },
+          "name": "74t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0145",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T76_ALUMINUM_POCKETED"
+          },
+          "name": "76t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0146",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T78_ALUMINUM_POCKETED"
+          },
+          "name": "78t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0147",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T80_ALUMINUM_POCKETED"
+          },
+          "name": "80t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0148",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T82_ALUMINUM_POCKETED"
+          },
+          "name": "82t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0149",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T84_ALUMINUM_POCKETED"
+          },
+          "name": "84t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0124",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
             "bore": "HEX_3_8",
             "teeth": "T14_STEEL"
           },
@@ -2878,6 +3108,259 @@
       "pitchDiameter": 0.10668,
       "width": 0.0126492,
       "partNumber": "WCP-0730"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T40_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 40,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0508,
+      "width": 0.0126492,
+      "partNumber": "WCP-0116"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T42_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05334,
+      "width": 0.0126492,
+      "partNumber": "WCP-0117"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T44_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 44,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05588,
+      "width": 0.0126492,
+      "partNumber": "WCP-0118"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T46_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 46,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05842,
+      "width": 0.01260094,
+      "partNumber": "WCP-0136"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T48_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06096,
+      "width": 0.0126492,
+      "partNumber": "WCP-0137"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T50_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 50,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0635,
+      "width": 0.0126492,
+      "partNumber": "WCP-0119"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T52_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 52,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06604,
+      "width": 0.0126492,
+      "partNumber": "WCP-0138"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T54_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06858,
+      "width": 0.0126238,
+      "partNumber": "WCP-0120"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T56_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07112,
+      "width": 0.01260094,
+      "partNumber": "WCP-0139"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T58_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 58,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07366,
+      "width": 0.01260094,
+      "partNumber": "WCP-0140"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T60_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0762,
+      "width": 0.0126492,
+      "partNumber": "WCP-0121"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T62_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 62,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07874,
+      "width": 0.01260094,
+      "partNumber": "WCP-0141"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T64_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08128,
+      "width": 0.0126492,
+      "partNumber": "WCP-0122"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T66_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08382,
+      "width": 0.0126492,
+      "partNumber": "WCP-0142"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T68_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 68,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08636,
+      "width": 0.01260094,
+      "partNumber": "WCP-0143"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T70_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 70,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0889,
+      "width": 0.0126492,
+      "partNumber": "WCP-0144"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T72_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09144,
+      "width": 0.0126492,
+      "partNumber": "WCP-0123"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T74_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 74,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09398,
+      "width": 0.01260094,
+      "partNumber": "WCP-0145"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T76_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 76,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09652,
+      "width": 0.01260094,
+      "partNumber": "WCP-0146"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T78_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 78,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09906,
+      "width": 0.01260094,
+      "partNumber": "WCP-0147"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T80_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 80,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.1016,
+      "width": 0.01260094,
+      "partNumber": "WCP-0148"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T82_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 82,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10414,
+      "width": 0.01260094,
+      "partNumber": "WCP-0149"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T84_ALUMINUM_POCKETED",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10668,
+      "width": 0.0126492,
+      "partNumber": "WCP-0124"
     },
     {
       "vendor": "WCP",

@@ -150,42 +150,56 @@ export enum GearTeeth
     T38_STEEL_POCKETED,
     annotation { "Name" : "40T Aluminum" }
     T40_ALUMINUM,
+    annotation { "Name" : "40T Aluminum (Pocketed)" }
+    T40_ALUMINUM_POCKETED,
     annotation { "Name" : "40T Steel" }
     T40_STEEL,
     annotation { "Name" : "40T Steel (Pocketed)" }
     T40_STEEL_POCKETED,
     annotation { "Name" : "42T Aluminum" }
     T42_ALUMINUM,
+    annotation { "Name" : "42T Aluminum (Pocketed)" }
+    T42_ALUMINUM_POCKETED,
     annotation { "Name" : "42T Steel" }
     T42_STEEL,
     annotation { "Name" : "42T Steel (Pocketed)" }
     T42_STEEL_POCKETED,
     annotation { "Name" : "44T Aluminum" }
     T44_ALUMINUM,
+    annotation { "Name" : "44T Aluminum (Pocketed)" }
+    T44_ALUMINUM_POCKETED,
     annotation { "Name" : "44T Steel" }
     T44_STEEL,
     annotation { "Name" : "44T Steel (Pocketed)" }
     T44_STEEL_POCKETED,
     annotation { "Name" : "46T Aluminum" }
     T46_ALUMINUM,
+    annotation { "Name" : "46T Aluminum (Pocketed)" }
+    T46_ALUMINUM_POCKETED,
     annotation { "Name" : "46T Steel" }
     T46_STEEL,
     annotation { "Name" : "46T Steel (Pocketed)" }
     T46_STEEL_POCKETED,
     annotation { "Name" : "48T Aluminum" }
     T48_ALUMINUM,
+    annotation { "Name" : "48T Aluminum (Pocketed)" }
+    T48_ALUMINUM_POCKETED,
     annotation { "Name" : "48T Steel" }
     T48_STEEL,
     annotation { "Name" : "48T Steel (Pocketed)" }
     T48_STEEL_POCKETED,
     annotation { "Name" : "50T Aluminum" }
     T50_ALUMINUM,
+    annotation { "Name" : "50T Aluminum (Pocketed)" }
+    T50_ALUMINUM_POCKETED,
     annotation { "Name" : "50T Steel" }
     T50_STEEL,
     annotation { "Name" : "50T Steel (Pocketed)" }
     T50_STEEL_POCKETED,
     annotation { "Name" : "52T Aluminum" }
     T52_ALUMINUM,
+    annotation { "Name" : "52T Aluminum (Pocketed)" }
+    T52_ALUMINUM_POCKETED,
     annotation { "Name" : "52T Steel" }
     T52_STEEL,
     annotation { "Name" : "52T Steel (Pocketed)" }
@@ -194,18 +208,24 @@ export enum GearTeeth
     T52_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "54T Aluminum" }
     T54_ALUMINUM,
+    annotation { "Name" : "54T Aluminum (Pocketed)" }
+    T54_ALUMINUM_POCKETED,
     annotation { "Name" : "54T Steel" }
     T54_STEEL,
     annotation { "Name" : "54T Steel (Pocketed, MotionX)" }
     T54_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "56T Aluminum" }
     T56_ALUMINUM,
+    annotation { "Name" : "56T Aluminum (Pocketed)" }
+    T56_ALUMINUM_POCKETED,
     annotation { "Name" : "56T Steel" }
     T56_STEEL,
     annotation { "Name" : "56T Steel (Pocketed, MotionX)" }
     T56_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "58T Aluminum" }
     T58_ALUMINUM,
+    annotation { "Name" : "58T Aluminum (Pocketed)" }
+    T58_ALUMINUM_POCKETED,
     annotation { "Name" : "58T Steel" }
     T58_STEEL,
     annotation { "Name" : "58T Steel (Pocketed)" }
@@ -214,78 +234,104 @@ export enum GearTeeth
     T58_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "60T Aluminum" }
     T60_ALUMINUM,
+    annotation { "Name" : "60T Aluminum (Pocketed)" }
+    T60_ALUMINUM_POCKETED,
     annotation { "Name" : "60T Steel" }
     T60_STEEL,
     annotation { "Name" : "60T Steel (Pocketed, MotionX)" }
     T60_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "62T Aluminum" }
     T62_ALUMINUM,
+    annotation { "Name" : "62T Aluminum (Pocketed)" }
+    T62_ALUMINUM_POCKETED,
     annotation { "Name" : "62T Steel" }
     T62_STEEL,
     annotation { "Name" : "62T Steel (Pocketed, MotionX)" }
     T62_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "64T Aluminum" }
     T64_ALUMINUM,
+    annotation { "Name" : "64T Aluminum (Pocketed)" }
+    T64_ALUMINUM_POCKETED,
     annotation { "Name" : "64T Steel" }
     T64_STEEL,
     annotation { "Name" : "64T Steel (Pocketed, MotionX)" }
     T64_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "66T Aluminum" }
     T66_ALUMINUM,
+    annotation { "Name" : "66T Aluminum (Pocketed)" }
+    T66_ALUMINUM_POCKETED,
     annotation { "Name" : "66T Steel" }
     T66_STEEL,
     annotation { "Name" : "66T Steel (Pocketed, MotionX)" }
     T66_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "68T Aluminum" }
     T68_ALUMINUM,
+    annotation { "Name" : "68T Aluminum (Pocketed)" }
+    T68_ALUMINUM_POCKETED,
     annotation { "Name" : "68T Steel" }
     T68_STEEL,
     annotation { "Name" : "68T Steel (Pocketed, MotionX)" }
     T68_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "70T Aluminum" }
     T70_ALUMINUM,
+    annotation { "Name" : "70T Aluminum (Pocketed)" }
+    T70_ALUMINUM_POCKETED,
     annotation { "Name" : "70T Steel" }
     T70_STEEL,
     annotation { "Name" : "70T Steel (Pocketed, MotionX)" }
     T70_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "72T Aluminum" }
     T72_ALUMINUM,
+    annotation { "Name" : "72T Aluminum (Pocketed)" }
+    T72_ALUMINUM_POCKETED,
     annotation { "Name" : "72T Steel" }
     T72_STEEL,
     annotation { "Name" : "72T Steel (Pocketed, MotionX)" }
     T72_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "74T Aluminum" }
     T74_ALUMINUM,
+    annotation { "Name" : "74T Aluminum (Pocketed)" }
+    T74_ALUMINUM_POCKETED,
     annotation { "Name" : "74T Steel" }
     T74_STEEL,
     annotation { "Name" : "74T Steel (Pocketed, MotionX)" }
     T74_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "76T Aluminum" }
     T76_ALUMINUM,
+    annotation { "Name" : "76T Aluminum (Pocketed)" }
+    T76_ALUMINUM_POCKETED,
     annotation { "Name" : "76T Steel" }
     T76_STEEL,
     annotation { "Name" : "76T Steel (Pocketed, MotionX)" }
     T76_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "78T Aluminum" }
     T78_ALUMINUM,
+    annotation { "Name" : "78T Aluminum (Pocketed)" }
+    T78_ALUMINUM_POCKETED,
     annotation { "Name" : "78T Steel" }
     T78_STEEL,
     annotation { "Name" : "78T Steel (Pocketed, MotionX)" }
     T78_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "80T Aluminum" }
     T80_ALUMINUM,
+    annotation { "Name" : "80T Aluminum (Pocketed)" }
+    T80_ALUMINUM_POCKETED,
     annotation { "Name" : "80T Steel" }
     T80_STEEL,
     annotation { "Name" : "80T Steel (Pocketed, MotionX)" }
     T80_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "82T Aluminum" }
     T82_ALUMINUM,
+    annotation { "Name" : "82T Aluminum (Pocketed)" }
+    T82_ALUMINUM_POCKETED,
     annotation { "Name" : "82T Steel" }
     T82_STEEL,
     annotation { "Name" : "82T Steel (Pocketed, MotionX)" }
     T82_STEEL_POCKETED_MOTION_X,
     annotation { "Name" : "84T Aluminum" }
     T84_ALUMINUM,
+    annotation { "Name" : "84T Aluminum (Pocketed)" }
+    T84_ALUMINUM_POCKETED,
     annotation { "Name" : "84T Steel" }
     T84_STEEL,
     annotation { "Name" : "84T Steel (Pocketed, MotionX)" }
@@ -1566,6 +1612,29 @@ export const GEARS = {
             GearTeeth.T80_ALUMINUM : { "name" : "80t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0728", "material" : GearMaterial.ALUMINUM, "teeth" : 80, "tipRadius" : 2.05 * inch, "rootRadius" : 1.9379 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.25 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.75 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.502 * inch }, "notch" : { "angle" : 90 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.375 * inch }, "text" : [] },
             GearTeeth.T82_ALUMINUM : { "name" : "82t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0729", "material" : GearMaterial.ALUMINUM, "teeth" : 82, "tipRadius" : 2.1 * inch, "rootRadius" : 1.9879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.2 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.75 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 0 * degree, "across" : 0.502 * inch }, "notch" : { "angle" : 0 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.375 * inch }, "text" : [] },
             GearTeeth.T84_ALUMINUM : { "name" : "84t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0730", "material" : GearMaterial.ALUMINUM, "teeth" : 84, "tipRadius" : 2.15 * inch, "rootRadius" : 2.0379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.14 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.75 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.502 * inch }, "notch" : { "angle" : 90 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.375 * inch }, "text" : [] },
+            GearTeeth.T40_ALUMINUM_POCKETED : { "name" : "40t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0116", "material" : GearMaterial.ALUMINUM, "teeth" : 40, "tipRadius" : 1.05 * inch, "rootRadius" : 0.9379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 4.5 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 1.725 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T42_ALUMINUM_POCKETED : { "name" : "42t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0117", "material" : GearMaterial.ALUMINUM, "teeth" : 42, "tipRadius" : 1.1 * inch, "rootRadius" : 0.9879 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 4.29 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 1.825 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T44_ALUMINUM_POCKETED : { "name" : "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0118", "material" : GearMaterial.ALUMINUM, "teeth" : 44, "tipRadius" : 1.15 * inch, "rootRadius" : 1.0379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 4.09 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 1.925 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T46_ALUMINUM_POCKETED : { "name" : "46t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0136", "material" : GearMaterial.ALUMINUM, "teeth" : 46, "tipRadius" : 1.2 * inch, "rootRadius" : 1.0879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 3.91 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.025 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T48_ALUMINUM_POCKETED : { "name" : "48t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0137", "material" : GearMaterial.ALUMINUM, "teeth" : 48, "tipRadius" : 1.25 * inch, "rootRadius" : 1.1379 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 3.75 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.504 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.125 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T50_ALUMINUM_POCKETED : { "name" : "50t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0119", "material" : GearMaterial.ALUMINUM, "teeth" : 50, "tipRadius" : 1.3 * inch, "rootRadius" : 1.1879 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 3.6 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.225 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T52_ALUMINUM_POCKETED : { "name" : "52t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0138", "material" : GearMaterial.ALUMINUM, "teeth" : 52, "tipRadius" : 1.35 * inch, "rootRadius" : 1.2379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 3.46 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.502 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.325 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T54_ALUMINUM_POCKETED : { "name" : "54t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0120", "material" : GearMaterial.ALUMINUM, "teeth" : 54, "tipRadius" : 1.4 * inch, "rootRadius" : 1.2879 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 3.33 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.497 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.425 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T56_ALUMINUM_POCKETED : { "name" : "56t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0139", "material" : GearMaterial.ALUMINUM, "teeth" : 56, "tipRadius" : 1.45 * inch, "rootRadius" : 1.3379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 3.21 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.525 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T58_ALUMINUM_POCKETED : { "name" : "58t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0140", "material" : GearMaterial.ALUMINUM, "teeth" : 58, "tipRadius" : 1.5 * inch, "rootRadius" : 1.3879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 3.1 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.625 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T60_ALUMINUM_POCKETED : { "name" : "60t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0121", "material" : GearMaterial.ALUMINUM, "teeth" : 60, "tipRadius" : 1.55 * inch, "rootRadius" : 1.4379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 3 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.725 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T62_ALUMINUM_POCKETED : { "name" : "62t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0141", "material" : GearMaterial.ALUMINUM, "teeth" : 62, "tipRadius" : 1.6 * inch, "rootRadius" : 1.4879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.9 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.825 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T64_ALUMINUM_POCKETED : { "name" : "64t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0122", "material" : GearMaterial.ALUMINUM, "teeth" : 64, "tipRadius" : 1.65 * inch, "rootRadius" : 1.5379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.81 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 2.925 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T66_ALUMINUM_POCKETED : { "name" : "66t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0142", "material" : GearMaterial.ALUMINUM, "teeth" : 66, "tipRadius" : 1.7 * inch, "rootRadius" : 1.5879 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.73 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.025 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T68_ALUMINUM_POCKETED : { "name" : "68t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0143", "material" : GearMaterial.ALUMINUM, "teeth" : 68, "tipRadius" : 1.75 * inch, "rootRadius" : 1.6379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.65 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.125 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T70_ALUMINUM_POCKETED : { "name" : "70t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0144", "material" : GearMaterial.ALUMINUM, "teeth" : 70, "tipRadius" : 1.8 * inch, "rootRadius" : 1.6879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.57 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.225 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T72_ALUMINUM_POCKETED : { "name" : "72t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0123", "material" : GearMaterial.ALUMINUM, "teeth" : 72, "tipRadius" : 1.85 * inch, "rootRadius" : 1.7379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.5 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.325 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T74_ALUMINUM_POCKETED : { "name" : "74t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0145", "material" : GearMaterial.ALUMINUM, "teeth" : 74, "tipRadius" : 1.9 * inch, "rootRadius" : 1.7879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.43 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.425 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T76_ALUMINUM_POCKETED : { "name" : "76t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0146", "material" : GearMaterial.ALUMINUM, "teeth" : 76, "tipRadius" : 1.95 * inch, "rootRadius" : 1.8379 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.37 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.525 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T78_ALUMINUM_POCKETED : { "name" : "78t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0147", "material" : GearMaterial.ALUMINUM, "teeth" : 78, "tipRadius" : 2 * inch, "rootRadius" : 1.8879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.31 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.625 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T80_ALUMINUM_POCKETED : { "name" : "80t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0148", "material" : GearMaterial.ALUMINUM, "teeth" : 80, "tipRadius" : 2.05 * inch, "rootRadius" : 1.9379 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.25 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.725 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T82_ALUMINUM_POCKETED : { "name" : "82t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0149", "material" : GearMaterial.ALUMINUM, "teeth" : 82, "tipRadius" : 2.1 * inch, "rootRadius" : 1.9879 * inch, "flankOffset" : -0.0014 * inch, "toothAngle" : 2.2 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.4961 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.825 * inch, "fillet" : 0.125 * inch }, "text" : [] },
+            GearTeeth.T84_ALUMINUM_POCKETED : { "name" : "84t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0124", "material" : GearMaterial.ALUMINUM, "teeth" : 84, "tipRadius" : 2.15 * inch, "rootRadius" : 2.0379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 2.14 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.7 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.503 * inch }, "pocket" : { "sides" : 2, "innerDiameter" : 0.7 * inch, "web" : 0.09 * inch, "outerDiameter" : 3.925 * inch, "fillet" : 0.125 * inch }, "text" : [] },
             GearTeeth.T14_STEEL_CD16_ROUNDED : { "name" : "14t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-2705", "material" : GearMaterial.STEEL, "teeth" : 14, "tipRadius" : 0.4508 * inch, "rootRadius" : 0.3415 * inch, "flankOffset" : 0.0138 * inch, "toothAngle" : 12.86 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.65 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 0 * degree, "across" : 0.502 * inch, "roundedDiameter" : 0.543 * inch }, "notch" : { "angle" : 0 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.325 * inch }, "text" : [{ "text" : "14T-20DP", "angle" : 60.72 * degree, "radius" : 0.2976 * inch, "height" : 0.04 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "WCP", "angle" : 178.69 * degree, "radius" : 0.2972 * inch, "height" : 0.0402 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "16T-CD", "angle" : 300.4 * degree, "radius" : 0.2979 * inch, "height" : 0.0404 * inch, "z" : 0.248 * inch, "top" : true }] },
             GearTeeth.T15_STEEL_CD16_ROUNDED : { "name" : "15t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-2706", "material" : GearMaterial.STEEL, "teeth" : 15, "tipRadius" : 0.4509 * inch, "rootRadius" : 0.3388 * inch, "flankOffset" : 0.0065 * inch, "toothAngle" : 12 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.65 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 0 * degree, "across" : 0.502 * inch, "roundedDiameter" : 0.543 * inch }, "notch" : { "angle" : 0 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.325 * inch }, "text" : [{ "text" : "15T-20DP", "angle" : 60.81 * degree, "radius" : 0.2976 * inch, "height" : 0.04 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "WCP", "angle" : 178.69 * degree, "radius" : 0.2972 * inch, "height" : 0.0402 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "16T-CD", "angle" : 300.4 * degree, "radius" : 0.2979 * inch, "height" : 0.0404 * inch, "z" : 0.248 * inch, "top" : true }] },
             GearTeeth.T16_STEEL_ROUNDED : { "name" : "16t Steel Spur Gear (20 DP, 1/2\" Rounded Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-0290", "material" : GearMaterial.STEEL, "teeth" : 16, "tipRadius" : 0.45 * inch, "rootRadius" : 0.3379 * inch, "flankOffset" : -0.0015 * inch, "toothAngle" : 11.25 * degree, "faceWidth" : 0.375 * inch, "hubDiameter" : 0.65 * inch, "hubLength" : 0.498 * inch, "bore" : { "angle" : 30 * degree, "across" : 0.502 * inch, "roundedDiameter" : 0.543 * inch }, "notch" : { "angle" : 90 * degree, "top" : true, "depth" : 0.0615 * inch, "outerRadius" : 0.325 * inch }, "text" : [{ "text" : "20DP", "angle" : 60.57 * degree, "radius" : 0.2875 * inch, "height" : 0.0404 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "16T", "angle" : 120.26 * degree, "radius" : 0.2874 * inch, "height" : 0.0399 * inch, "z" : 0.248 * inch, "top" : true }, { "text" : "WCP", "angle" : 268.7 * degree, "radius" : 0.2972 * inch, "height" : 0.0402 * inch, "z" : 0.248 * inch, "top" : true }] },
