@@ -132,7 +132,14 @@ describe("toPreviewMesh", () => {
     it.each([
         ["bytes, dark ones too", [1, 1, 1], [1 / 255, 1 / 255, 1 / 255, 1]],
         ["signed bytes", [-1, 0, -128], [1, 0, 128 / 255, 1]],
-        ["base64 bytes", btoa("ÿ\u0000\u0080"), [1, 0, 128 / 255, 1]]
+        ["base64 bytes", btoa("ÿ\u0000\u0080"), [1, 0, 128 / 255, 1]],
+        ["hex without its #", "c0c0c0", [192 / 255, 192 / 255, 192 / 255, 1]],
+        // Base64 of more than four bytes is no color
+        [
+            "the default",
+            btoa("\u0001\u0002\u0003\u0004\u0005"),
+            DEFAULT_PREVIEW_COLOR
+        ]
     ])("reads an appearance's color as %s", (_name, color, expected) => {
         const mesh = toPreviewMesh(
             [{ appearance: { color }, faces: [{ facets: facets(SQUARE) }] }],

@@ -221,12 +221,12 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
             // Flipping every screw was asked for these screws, not the next ones
             setReplaced: (replaced) =>
                 set((state) => {
+                    // As sets: one selection message can name a part twice
                     const keys = new Set(replaced.map(selectionKey));
+                    const before = new Set(state.replaced.map(selectionKey));
                     const isSame =
-                        keys.size === state.replaced.length &&
-                        state.replaced.every((screw) =>
-                            keys.has(selectionKey(screw))
-                        );
+                        keys.size === before.size &&
+                        [...before].every((key) => keys.has(key));
                     return isSame
                         ? { replaced }
                         : { replaced, flipScrews: false };

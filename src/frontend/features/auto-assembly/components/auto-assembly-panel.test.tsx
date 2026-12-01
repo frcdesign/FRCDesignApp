@@ -1128,6 +1128,10 @@ describe("flipping", () => {
         store().toggleFlip(FLIP_SCREWS_KEY);
         store().setReplaced([face("S")]);
         expect(store().flipScrews).toBe(true);
+        // Named twice by one message, it's still the same screw
+        store().setReplaced([face("S"), face("S")]);
+        store().setReplaced([face("S")]);
+        expect(store().flipScrews).toBe(true);
         store().setReplaced([face("T")]);
         expect(store().flipScrews).toBe(false);
     });
