@@ -85,7 +85,9 @@ serves them from (`copyPartFiles`):
   never asks Onshape (see [previews.md](./previews.md)).
 
 An index without `mesh` files loads as before, and its parts' previews come
-from Onshape's tessellation.
+from Onshape's tessellation. A mesh the index names but the release lacks is
+skipped, never failing the load: previews are only for FRCDesignShaper, which
+the app never needs.
 
 ## Storage
 
