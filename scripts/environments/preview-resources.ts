@@ -34,11 +34,22 @@ export function previewResources(name: PreviewName): PreviewResources {
 
 type Json = Record<string, unknown>;
 
+function stagingVars(base: Json): Json {
+    const env = (base.env ?? {}) as Record<string, Json | undefined>;
+    return (env.staging?.vars ?? {}) as Json;
+}
+
+/** Demo mode's ids, which a Preview takes from staging's vars. */
+const DEMO_VARS = [
+    "DEMO_DOCUMENT_ID",
+    "DEMO_WORKSPACE_ID",
+    "DEMO_PART_STUDIO_ID",
+    "DEMO_ASSEMBLY_ID"
+];
+
 /** The account's workers.dev subdomain, from wrangler.jsonc's staging vars. */
 export function workersSubdomainOf(base: Json): string {
-    const env = (base.env ?? {}) as Record<string, Json | undefined>;
-    const vars = (env.staging?.vars ?? {}) as Json;
-    const raw = vars.WORKERS_SUBDOMAIN;
+    const raw = stagingVars(base).WORKERS_SUBDOMAIN;
     const subdomain = toWorkersSubdomain(
         typeof raw === "string" ? raw : undefined
     );
@@ -186,7 +197,12 @@ export function previewConfig(
                 NODE_ENV: "production",
                 APP_URL: previewOrigin(name, workersSubdomainOf(base)),
                 OWNER_USER_ID: vars.OWNER_USER_ID,
-                FEATURESCRIPTS_DOCUMENT_ID: vars.FEATURESCRIPTS_DOCUMENT_ID
+                FEATURESCRIPTS_DOCUMENT_ID: vars.FEATURESCRIPTS_DOCUMENT_ID,
+                ...Object.fromEntries(
+                    DEMO_VARS.filter((key) => key in stagingVars(base)).map(
+                        (key) => [key, stagingVars(base)[key]]
+                    )
+                )
             },
             d1_databases: [d1Binding(name, ids, build)],
             kv_namespaces: [{ binding: "KV", id: ids.kvId }],

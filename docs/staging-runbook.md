@@ -215,12 +215,16 @@ Then **Reload all** on staging, as the owner.
 
 ## 14. Choose the demo document
 
-1. Pick an Onshape document you keep, for demos.
-2. Set `DEMO_DOCUMENT_ID` in `wrangler.jsonc`'s `staging` vars to its id, in a
-   pull request.
+1. Pick an Onshape document you keep, for demos, with a Part Studio and an
+   Assembly.
+2. In a pull request, set these in `wrangler.jsonc`'s `staging` vars: Previews
+   take them from there.
+    - `DEMO_DOCUMENT_ID`: the document;
+    - `DEMO_WORKSPACE_ID`: its main workspace;
+    - `DEMO_PART_STUDIO_ID` and `DEMO_ASSEMBLY_ID`: the two tabs.
 
-**It worked** if, in a Preview opened in that document, an insert is refused
-with "The demo document is read-only".
+**It worked** if staging's settings offer **Demo document**, and in it an
+insert is disabled with "The demo document is read-only".
 
 ## 15. Build the first seed
 
@@ -263,8 +267,6 @@ thumbnails.
 Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 
 - step 1's answer: whether a new grant revokes a user's other refresh tokens;
-- how much the proxy adds to the panel's Onshape calls: time a Preview's
-  library load against staging's;
 - that the build keeps the `previews` block for `wrangler preview`, and that
   the version pinned in the workflows (`wrangler@4.169.1`) deploys it;
 - whether Workers Builds would build Previews for forks. The workflows here

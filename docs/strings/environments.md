@@ -57,8 +57,8 @@ staging and the Previews. Messages are keyed `environment…` in
 
 Messages are keyed `demo…`.
 
-| String                             | Kind         | Where                   | When                                                           | Review    |
-| ---------------------------------- | ------------ | ----------------------- | -------------------------------------------------------------- | --------- |
-| "Demo document"                    | Select label | Settings                | A pull request's Preview with a demo document, outside Onshape | **⚑** New |
-| "Off" / "Part Studio" / "Assembly" | Options      | The select              | With it                                                        | **⚑** New |
-| "The demo document is read-only"   | Tooltip      | A disabled write action | The panel is in the demo document                              | **⚑** New |
+| String                             | Kind         | Where                   | When                                                                      | Review    |
+| ---------------------------------- | ------------ | ----------------------- | ------------------------------------------------------------------------- | --------- |
+| "Demo document"                    | Select label | Settings                | Staging or a pull request's Preview with a demo document, outside Onshape | **⚑** New |
+| "Off" / "Part Studio" / "Assembly" | Options      | The select              | With it                                                                   | **⚑** New |
+| "The demo document is read-only"   | Tooltip      | A disabled write action | The panel is in the demo document                                         | **⚑** New |

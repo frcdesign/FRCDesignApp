@@ -5,13 +5,14 @@
 ## Purpose
 
 Where the app runs besides production, and how a pull request is tried in
-Onshape without giving its code anything worth stealing.
+Onshape.
 
 - **Production** (`app.frcdesign.org`) deploys from `main`.
-- **Staging** (`staging.frcdesign.org`) deploys from `staging`, holds every
-  non-production Onshape token, and is what the panel opens by default.
-- **Previews** are Worker Previews of one base Worker in a separate Cloudflare
-  account: one per pull request from this repository, and one for the seed.
+- **Staging** (`staging.frcdesign.org`) deploys from `staging`, signs every
+  non-production session in, keeps their refresh tokens, and is what the panel
+  opens by default.
+- **Previews** are Worker Previews of one base Worker: one per pull request
+  from this repository, and one for the seed.
 - **Development** is `npm run dev`.
 
 It is not a way to try a fork's pull request: forks get no Preview.
@@ -65,11 +66,11 @@ interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** In a pull request's Preview, once every `DEMO_*` id is set. */
+    /** On staging and in a pull request's Preview, once every `DEMO_*` id is set. */
     demo?: DemoDocument;
 }
 
-/** A real document the panel can open in outside Onshape; staging's proxy refuses every write to it. */
+/** A real document the panel can open in outside Onshape; the Worker refuses every write to it (`lib/onshape/read-only.ts`). */
 interface DemoDocument {
     documentId: string;
     workspaceId: string;
@@ -89,48 +90,30 @@ document's tabs when there is one.
 function useDemoReadOnly(): string | undefined;
 ```
 
-`src/backend/features/proxy/routes.ts`
+`src/backend/features/environments/demo.ts`
+
+```ts
+/** On staging and a pull request's Preview, once every id is set; never in production or the seed. */
+function demoDocumentOf(env: AppBindings): DemoDocument | undefined;
+```
+
+`src/backend/lib/onshape/read-only.ts`
+
+```ts
+/** Throws a handled error for a call that would change the read-only document. */
+function refuseReadOnlyWrite(method: string, path: string): void;
+```
+
+`src/backend/features/preview-auth/routes.ts`
 
 ```text
 GET  /auth/connect?preview=&redirectUrl=   staging: signs the chosen Preview in as this user
-GET  /auth/staging?code=&redirectUrl=      a Preview: trades staging's code for a handle
-POST /api/proxy/exchange                   staging: a code for a handle, server to server
-ANY  /api/proxy/onshape/api/...            staging: a Preview's Onshape call, as its user
+GET  /auth/staging?code=&redirectUrl=      a Preview: trades staging's code for a handle and a token
+POST /api/preview-auth/exchange            staging: a code for a handle and an access token, server to server
+POST /api/preview-auth/token               staging: a fresh access token for a handle
 ```
 
-`src/backend/features/proxy/rules.ts`
-
-```ts
-function checkProxyCall(
-    call: ProxyCall,
-    grant: ProxyGrant,
-    readOnlyDocumentId?: string
-): ProxyVerdict;
-
-/** What a handle was granted for: one user, one Preview. */
-interface ProxyGrant {
-    userId: string;
-    preview: PreviewName;
-    /** The document the panel was opened in, which it may write to. */
-    documentId?: string;
-    /** The user's FeatureScript document, which Push FeatureScripts writes to. */
-    featureScriptDocumentId?: string;
-    /** When set, the only documents it may read: the seed's grant. */
-    readDocumentIds?: string[];
-}
-
-interface ProxyCall {
-    method: string;
-    /** Onshape's API path, with or without its `/api/v<n>` prefix. */
-    path: string;
-    /** The body asks Onshape to store a result in the document, as a translation can. */
-    storesInDocument?: boolean;
-}
-
-type ProxyVerdict = { allowed: true } | { allowed: false; reason: string };
-```
-
-`src/backend/features/proxy/grants.ts`
+`src/backend/features/preview-auth/grants.ts`
 
 ```ts
 function mintCode(kv: KVNamespace, stored: StoredGrant): Promise<string>;
@@ -138,18 +121,26 @@ function exchangeCode(
     kv: KVNamespace,
     code: string,
     preview: string
-): Promise<ProxyHandle | undefined>;
+): Promise<{ handle: PreviewHandle; sessionId: string } | undefined>;
 function resolveHandle(
     kv: KVNamespace,
     handle: string
 ): Promise<StoredGrant | undefined>;
+
+/** Who a code or handle signs in, and where. */
+interface PreviewGrant {
+    userId: string;
+    preview: PreviewName;
+    /** The user's FeatureScript document, which Push FeatureScripts writes to. */
+    featureScriptDocumentId?: string;
+}
 ```
 
-`src/backend/features/proxy/proxy-api.ts`
+`src/backend/features/preview-auth/staging-token.ts`
 
 ```ts
-/** A Preview's Onshape client: every call goes to staging's proxy with the handle. */
-class ProxyApi extends OAuthApi {}
+/** A fresh access token for the handle's user; a 401 once staging's grant has lapsed, so the app signs in again. */
+function tokenFromStaging(handle: string): Promise<StagingToken>;
 ```
 
 `src/backend/features/environments/choice.ts`
@@ -403,9 +394,9 @@ The seed's tooling:
 
 | Store                                                      | Where                              | Holds                                                            | Lifetime                      |
 | ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
-| `proxy-code` (`kvStore`)                                   | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
-| `proxy-handle` (`kvStore`)                                 | Staging's KV                       | The same, by handle                                              | 8 hours                       |
-| `session` (`kvStore`)                                      | A Preview's KV                     | The handle as `accessToken`, with `proxied: true`                | 30 days                       |
+| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
+| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                              | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`              | 30 days                       |
 | `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
 | `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
 | A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
@@ -427,23 +418,25 @@ Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
    `/auth/connect`, naming itself and the path to return to.
 3. Staging signs the user in itself if needed, through its own OAuth callback.
    It refuses any Preview but the chosen one.
-4. Staging mints a one-time code for a `ProxyGrant`: the user, the Preview,
-   and the document the launch named. It redirects to the Preview's
+4. Staging mints a one-time code for a `PreviewGrant`: the user, the Preview,
+   and the user's FeatureScript document. It redirects to the Preview's
    `/auth/staging` with the code.
-5. The Preview posts the code to staging's `/api/proxy/exchange` and gets a
-   handle, which it keeps as its session's `accessToken`.
+5. The Preview posts the code to staging's `/api/preview-auth/exchange`. It
+   gets a handle and the staging session's access token, and keeps both in
+   its session, the handle as `stagingHandle`.
 
 ### A Preview's Onshape call
 
-1. `ProxyApi` sends the call to staging's `/api/proxy/onshape/...`, with the
-   handle as its bearer token.
-2. Staging resolves the handle, and checks the call with `checkProxyCall`.
-3. A refused call answers 403 with the reason, and never reaches Onshape.
-4. An allowed one is sent with the staging session's token, refreshed there.
-   Onshape's status, body and rate-limit headers go back as they came.
+1. The Preview calls Onshape directly with its access token, as production
+   does.
+2. When the token has expired, or Onshape answers 401, `tokenFromStaging`
+   posts the handle to staging's `/api/preview-auth/token`.
+3. Staging resolves the handle, refreshes its session's token if it has less
+   than 5 minutes left, and answers the access token and its expiry.
 
-An expired handle answers 401. The Preview's session then ends, and the
-panel's next open mints another through staging.
+An expired handle answers 401. The Preview's request then fails as signed out,
+and its sign-in goes through staging's `/auth/connect` again, which mints
+another.
 
 ### A pull request's Preview
 
@@ -495,8 +488,8 @@ A Preview's Workflow binding would run the base Worker's code, so
 
 1. The owner runs **Rebuild seed** on `staging`. It makes the seed Preview's
    resources afresh and deploys it.
-2. The owner picks **Seed** in staging's picker. Staging grants the seed
-   Preview the owner's session, reading `seedDocumentIds()` alone.
+2. The owner picks **Seed** in staging's picker. Staging signs the seed
+   Preview in as the owner, and as no one else.
 3. On the seed Preview's `/seed` page, **Build seed** loads `seed.toml`'s
    groups, forced, as the owner.
 4. **Finish and archive** finalizes the seed and copies its thumbnails to the
@@ -517,18 +510,20 @@ A Preview's Workflow binding would run the base Worker's code, so
    opens staging.
 
 The picker's **Settings** hold the **FeatureScript document**, by url or id.
-Staging keeps it in `preview_settings` and puts it in each grant, so the proxy
-lets Push FeatureScripts write there.
+Staging keeps it in `preview_settings` and puts it in each grant, so the
+Preview knows where Push FeatureScripts writes.
 
 ### Push FeatureScripts
 
 1. In a pull request's Preview, the banner's **Push FeatureScripts** first asks
    `push-target` whether the user can edit their FeatureScript document. If not,
    it offers the picker's settings.
-2. `pushFeatureScripts` lists the main workspace's tabs. Each file the branch
-   changed is paired with the tab of its file name.
-3. For each paired file, it compares Onshape's copy (O), without its push
-   record, with the file (L) and the file at the merge-base (B), as
+2. `pushFeatureScripts` lists the main workspace's tabs, and pairs every
+   FeatureScript and image in the code folder with one (`pairTabs`). In the
+   backend document a path takes the tab `fs-studios.json` names; otherwise,
+   or when that tab is gone, the tab of its file name.
+3. For each file the branch changed, it compares Onshape's copy (O), without
+   its push record, with the file (L) and the file at the merge-base (B), as
    [`fs push` does](../featurescripts/fs-cli.md#how-conflicts-are-detected):
     - O equals L: unchanged;
     - O's record names this branch and matches O: overwritten;
@@ -537,9 +532,12 @@ lets Push FeatureScripts write there.
       another branch.
 4. With any conflict, nothing is written. The button lists them with their
    reasons and asks; **Overwrite** pushes again with them allowed.
+   O's imports read as paths through every paired tab, so a file importing
+   one the branch didn't change compares as git's.
 5. It creates a tab for each file without one, then writes the files in
-   import order. Each wave imports the versions the waves before it made.
-   Each write ends with the push record: this branch and the file's hash.
+   import order. Each import names its tab's current version, the waves
+   before included. Each write ends with the push record: this branch and the
+   file's hash.
 
 It deletes nothing and commits nothing. After the merge, `onshape.yml` runs
 `fs push` on staging. That pairs each new tab with its file by name, commits
@@ -547,14 +545,15 @@ its element id, and deletes the tabs of deleted files.
 
 ### Demo mode
 
-1. A pull request's Preview sends `demo` from its `DEMO_*` vars.
+1. Staging and a pull request's Preview send `demo` from their `DEMO_*` vars.
+   A Preview takes them from staging's (`preview-config.ts`).
 2. Settings' **Demo document** offers it to anyone signed in outside Onshape.
 3. Choosing **Part Studio** or **Assembly** opens the panel as if Onshape had
    launched it in that tab. Reads reach Onshape for real.
 4. While the panel is in the demo document, each write action is disabled,
    with "The demo document is read-only" as its reason.
-5. A write that gets past the client is refused by the proxy, with the same
-   reason.
+5. A write that gets past the client is refused by `refuseReadOnlyWrite`,
+   before it's sent, with the same reason.
 
 ## User-facing strings
 
@@ -566,21 +565,17 @@ its element id, and deletes the tabs of deleted files.
 - A Preview's name is `pr-<number>` or `seed`, and its origin is
   `previewOrigin(name)`. Nothing else is taken as a Preview's origin.
 
-- No Onshape token, refresh token or OAuth secret is ever sent to a Preview.
+- No refresh token or OAuth client secret is ever sent to a Preview. It gets
+  access tokens alone, from staging, and only while its handle lasts.
   Every non-production sign-in finishes on staging.
-- A Preview's call reaches Onshape only through `checkProxyCall`:
-    - reads are allowed;
-    - writes only to the grant's `documentId` and `featureScriptDocumentId`;
-    - never deleting a document, tab or workspace;
-    - never sharing, permissions, teams, webhooks or the account;
-    - never a write to `DEMO_DOCUMENT_ID`.
-- Demo mode is offered only in a pull request's Preview, where the proxy
-  guards it. The client only explains the guard.
+- Demo mode is offered on staging and in a pull request's Preview, never in
+  production or the seed. `refuseReadOnlyWrite` refuses every write to the
+  demo document before it's sent; the client only explains it.
 - Staging mints a code only for the Preview this browser's picker chose.
 - A code is spent once, by the Preview it names.
 
 - A Preview's D1, KV and R2 are its own. No two Previews bind the same one,
-  but for the read-only seed archive.
+  but for the seed archive.
 - Only jobs running from the default branch can read the Cloudflare token: the
   `pr` environment's deployment branches are the default branch alone.
 - No job that holds the token runs code from a pull request. It uploads the
@@ -589,10 +584,12 @@ its element id, and deletes the tabs of deleted files.
 - Forks get no Preview: every Preview job checks the head repository.
 - In a Preview, every Workflow binding runs in `PreviewWorkflowRunner`.
 - A `step.do` that finished never runs again in the same instance.
-- The seed's grant reads only `seed.toml`'s documents, and is the owner's alone.
+- Only the owner signs the seed's Preview in.
 
 - Push FeatureScripts writes only to the main workspace of the user's
-  FeatureScript document, through the proxy.
+  FeatureScript document.
+- It resolves every import, of studios the branch changed or not, to the tab
+  `pairTabs` pairs it with.
 - It overwrites a studio only when Onshape's copy is this branch's last push or
   what the branch started from, or the user says so.
 - Every studio it writes ends with a push record in the same call.
@@ -602,16 +599,16 @@ its element id, and deletes the tabs of deleted files.
 
 ## Failure and recovery
 
-| What                                    | What happens                                                | Put right by                                   |
-| --------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------- |
-| A handle expires                        | The proxy answers 401; the Preview signs out                | Open the panel again                           |
-| The staging session can't refresh       | The proxy's call fails with a 401                           | Sign in on staging again                       |
-| A call breaks a rule                    | 403 with the reason, logged on staging                      | Change the call, or the rules                  |
-| GitHub refuses the picker's listing     | The picker fails to load; `/init` keeps the choice          | Set `GITHUB_TOKEN` on staging                  |
-| A file imports a tab its document lacks | The push fails naming it                                    | Push it with `fs push NAME --to` that document |
-| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be         | Fix the step; start another                    |
-| Rebuild seed waits forever              | The job times out after four hours                          | Build and finish the seed, then run it again   |
-| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails | Empty and delete it by hand                    |
+| What                                    | What happens                                                                  | Put right by                                   |
+| --------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------- |
+| A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging | Open the panel again                           |
+| The staging session can't refresh       | Staging's token route fails with a 401                                        | Sign in on staging again                       |
+| Staging is down                         | A Preview can't sign in, or refresh once its token expires                    | Wait for staging                               |
+| GitHub refuses the picker's listing     | The picker fails to load; `/init` keeps the choice                            | Set `GITHUB_TOKEN` on staging                  |
+| A file imports a tab its document lacks | The push fails naming it                                                      | Push it with `fs push NAME --to` that document |
+| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                           | Fix the step; start another                    |
+| Rebuild seed waits forever              | The job times out after four hours                                            | Build and finish the seed, then run it again   |
+| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails                   | Empty and delete it by hand                    |
 
 ## Decisions
 
@@ -640,19 +637,21 @@ its element id, and deletes the tabs of deleted files.
   Workflows per Preview yet; its docs say it's planned. The runner goes then.
 - **The Preview upkeep routes need no secret.** A Preview holds disposable
   test data, and its routes only copy in the seed or empty its own bucket.
-- **The seed loads through staging's proxy,** as the owner, read-only. No
-  token is handed to CI.
+- **The seed signs in through staging,** as the owner. No token is handed to
+  CI.
 
-- **Staging enforces the limits, not Onshape.** Onshape's OAuth scopes cover
-  the whole account, so no token can be narrowed to one document.
-- **The demo document's guard is in the proxy,** where a pull request's code
-  can't remove it.
-- **A Preview names its demo document in its own vars.** The client needs the
-  workspace and tab ids too, and a Preview's `/api/environment` asks nothing
-  of staging.
-- **A launch's `documentId` is trusted for the grant.** Staging can't tell a
-  launch from Onshape from a crafted link, but only the picker's choice gets a
-  grant at all.
+- **Staging hands Previews access tokens; it doesn't proxy their calls.** The
+  pull requests are this repository's own, from people with write access, and
+  the app holds no financial or personal data worth stealing. So a Preview
+  acts as its signed-in user while they use it, as production does. Keeping
+  the refresh token and client secret on staging stops it keeping access after.
+  Limits on what a Preview may ask of Onshape can be added on staging later.
+- **The demo document's guard is in the Worker** (`refuseReadOnlyWrite`), for
+  every call the app makes. It keeps honest code off the demo document; it
+  isn't a security boundary.
+- **A Preview takes its demo document from staging's vars.** The client needs
+  the workspace and tab ids too, and a Preview's `/api/environment` asks
+  nothing of staging.
 
 - **Previews are named by pull request number,** not branch. A number needs
   no escaping into a hostname, and survives a branch rename.

@@ -1,8 +1,8 @@
 /**
  * A stand-in for an Onshape launch, so standalone shows the pages and controls
- * that need one. In a pull request's Preview it's the demo document, read for
- * real; staging's proxy refuses every write to it. Elsewhere an admin's
- * stand-in uses placeholder ids that fail at Onshape.
+ * that need one. On staging and in a pull request's Preview it's the demo
+ * document, read for real; the Worker refuses every write to it. Elsewhere an
+ * admin's stand-in uses placeholder ids that fail at Onshape.
  */
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

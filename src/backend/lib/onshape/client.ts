@@ -1,4 +1,5 @@
 import { HttpStatus } from "http-status-ts";
+import { refuseReadOnlyWrite } from "./read-only";
 import {
     toQueryString,
     type QueryOptions,
@@ -158,6 +159,7 @@ export abstract class OnshapeApi {
         path: string,
         options?: SendOptions
     ): Promise<Response> {
+        refuseReadOnlyWrite(method, path);
         return this._request(method, onshapeUrl(path, options), {
             body:
                 options?.body !== undefined
@@ -167,20 +169,13 @@ export abstract class OnshapeApi {
         });
     }
 
-    /** Onshape's response to a call made exactly as given: staging's proxy forwards with it. */
-    relay(method: string, url: string, init: RequestInit): Promise<Response> {
-        return this._request(method, url, {
-            ...init,
-            signal: init.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-        });
-    }
-
     private async _call(
         method: string,
         path: string,
         options?: QueryOptions,
         body?: unknown
     ): Promise<Response> {
+        refuseReadOnlyWrite(method, path);
         const url = `${this._baseUrl}${path}?${toQueryString(options?.query)}`;
         const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
         const headers = options?.accept

@@ -49,9 +49,9 @@ export interface AppBindings {
     PREVIEW_NAME?: string;
     /** On staging, the account's workers.dev subdomain the Previews are served under; unset lists none. */
     WORKERS_SUBDOMAIN?: string;
-    /** On staging, a document the proxy lets no Preview change; see `features/proxy/rules.ts`. In a Preview, demo mode's document. */
+    /** Demo mode's document, which nothing changes; see `features/environments/demo.ts` and `lib/onshape/read-only.ts`. */
     DEMO_DOCUMENT_ID?: string;
-    /** In a Preview, the demo document's workspace and tabs; see `features/environments/routes.ts`. */
+    /** The demo document's workspace and tabs. */
     DEMO_WORKSPACE_ID?: string;
     DEMO_PART_STUDIO_ID?: string;
     DEMO_ASSEMBLY_ID?: string;

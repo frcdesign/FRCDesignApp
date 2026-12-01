@@ -1,7 +1,7 @@
 name: Rebuild seed
 
 # Rebuilds the seed every Preview restores from: seed.toml's test documents,
-# loaded in the seed's Preview as the owner, through staging's proxy. No token
+# loaded in the seed's Preview as the owner, signed in through staging. No token
 # reaches this job: the owner opens Seed from staging's picker and presses
 # Build seed there, and this job waits, then archives what the Preview built.
 # See docs/architecture/environments.md, "The seed".

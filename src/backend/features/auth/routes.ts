@@ -8,7 +8,7 @@ import { doCallback, doSignIn } from "./onshape-oauth";
 import { endSession } from "./session";
 import { getSignInCompanyId } from "./company";
 import { isPreview } from "../environments/choice";
-import { previewSignInUrl, toLocalPath } from "../proxy/routes";
+import { previewSignInUrl, toLocalPath } from "../preview-auth/routes";
 
 /** The OAuth redirects, mounted at /auth. */
 export const authRoutes = getApp();

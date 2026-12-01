@@ -31,12 +31,12 @@ export interface AuthTokens {
 }
 
 /** A signed-in session: what it takes to call Onshape, and who is calling. */
-interface Session extends AuthTokens {
+export interface Session extends AuthTokens {
     /** Resolved on first use, since signing in never needs to ask. */
     userId?: string;
-    /** A Preview's: `accessToken` is staging's proxy handle, not an Onshape token. */
-    proxied?: boolean;
-    /** A Preview's: the FeatureScript document staging granted it. */
+    /** A Preview's: what staging gives it fresh access tokens for. Its `refreshToken` is empty. */
+    stagingHandle?: string;
+    /** A Preview's: the user's FeatureScript document, from staging. */
     featureScriptDocumentId?: string;
 }
 

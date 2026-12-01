@@ -9,7 +9,10 @@ import { environmentRoutes } from "./features/environments/routes";
 import { previewRoutes } from "./features/environments/preview-routes";
 import { pickerRoutes } from "./features/environments/picker-routes";
 import { featureScriptPushRoutes } from "./features/featurescript-push/routes";
-import { proxyAuthRoutes, proxyRoutes } from "./features/proxy/routes";
+import {
+    previewAuthRoutes,
+    previewSignInRoutes
+} from "./features/preview-auth/routes";
 import { recentRoutes } from "./features/recents/routes";
 import { groupRoutes } from "./features/library/groups/routes";
 import { insertLocationRoutes } from "./features/insert-location/routes";
@@ -64,7 +67,7 @@ const apiRoutes = [
     renderRoutes,
     featureScriptRoutes,
     environmentRoutes,
-    proxyRoutes,
+    previewAuthRoutes,
     previewRoutes,
     pickerRoutes,
     featureScriptPushRoutes
@@ -85,7 +88,7 @@ export function createApp(resolveAuth: AuthResolver) {
     // Per-request redirects carrying OAuth state; never reusable.
     app.use("/auth/*", cacheMiddleware());
     app.route("/auth", authRoutes);
-    app.route("/auth", proxyAuthRoutes);
+    app.route("/auth", previewSignInRoutes);
 
     app.route("/", entryRoutes);
 

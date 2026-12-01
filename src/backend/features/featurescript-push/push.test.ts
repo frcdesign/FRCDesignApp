@@ -86,8 +86,16 @@ async function file(
     };
 }
 
-function bundle(files: BundledFile[]): FeatureScriptBundle {
-    return { branch: BRANCH, files, images: [] };
+function bundle(
+    files: BundledFile[],
+    unchanged: string[] = []
+): FeatureScriptBundle {
+    return {
+        branch: BRANCH,
+        files,
+        paths: [...files.map((each) => each.path), ...unchanged],
+        backendElementIds: {}
+    };
 }
 
 async function recorded(code: string, branch: string): Promise<string> {
@@ -281,6 +289,65 @@ describe("Push FeatureScripts", () => {
             new Set(["core/utils.fs"])
         );
         expect(second.updated).toEqual(["core/utils.fs"]);
+    });
+
+    it("resolves imports of studios the branch didn't change, and compares through them", async () => {
+        const older = MAIN.replace("y = x", "y = x + 0");
+        const asOnshape = (code: string) =>
+            code.replace(
+                '"core/utils.fs", version : ""',
+                `"${id(1)}", version : "${id(2)}"`
+            );
+        const onshape = fakeOnshape([
+            {
+                id: id(1),
+                name: "utils.fs",
+                contents: UTILS,
+                microversionId: id(2)
+            },
+            {
+                id: id(3),
+                name: "main.fs",
+                contents: asOnshape(older),
+                microversionId: id(4)
+            }
+        ]);
+        const result = await pushFeatureScripts(
+            onshape.api,
+            bundle([await file("app/main.fs", MAIN, older)], ["core/utils.fs"]),
+            DOC,
+            new Set()
+        );
+        expect(result).toEqual({
+            conflicts: [],
+            created: [],
+            updated: ["app/main.fs"],
+            unchanged: 0
+        });
+        const main = onshape.tabs.find((tab) => tab.id === id(3))!;
+        expect(main.contents).toContain(`import(path : "${id(1)}"`);
+    });
+
+    it("pairs a renamed tab by the element id fs-studios.json gives it", async () => {
+        const onshape = fakeOnshape([
+            {
+                id: id(1),
+                name: "Utilities",
+                contents: UTILS.replace("1", "0"),
+                microversionId: id(2)
+            }
+        ]);
+        const result = await pushFeatureScripts(
+            onshape.api,
+            bundle([
+                await file("core/utils.fs", UTILS, UTILS.replace("1", "0"))
+            ]),
+            DOC,
+            new Set(),
+            { "core/utils.fs": id(1) }
+        );
+        expect(result.updated).toEqual(["core/utils.fs"]);
+        expect(onshape.tabs).toHaveLength(1);
     });
 
     it("refuses studios that import each other", async () => {

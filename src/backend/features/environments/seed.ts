@@ -1,6 +1,6 @@
 /**
  * The Previews' seed: seed.toml's test documents, loaded in the seed's Preview
- * as the owner through staging's proxy, stripped of everything a real person
+ * as the owner, signed in through staging, stripped of everything a real person
  * left, then given made-up usage. The Preview copies its thumbnails to the seed
  * archive (`SEED`), and Rebuild seed exports its D1 there; every Preview
  * restores from it. See docs/architecture/environments.md, "The seed".

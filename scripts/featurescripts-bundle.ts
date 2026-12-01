@@ -109,11 +109,13 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
     );
 
     const files: BundledFile[] = [];
+    const studioPaths: string[] = [];
     for (const path of walk(
         codeDir,
         (name) => name.endsWith(".fs") && !name.endsWith(".local.fs")
     )) {
         const inRepo = posix(relative(root, path));
+        studioPaths.push(posix(relative(codeDir, path)));
         if (!everything && !changed.has(inRepo)) continue;
         const atBase =
             base === undefined
@@ -132,7 +134,10 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
     return {
         branch,
         files,
-        images: Object.values(studios.images ?? {}).sort()
+        paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort(),
+        backendElementIds: Object.fromEntries(
+            [...pathOf].map(([elementId, path]) => [path, elementId])
+        )
     };
 }
 

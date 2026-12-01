@@ -1,20 +1,29 @@
 /**
- * Handles staging gives a Preview in place of a token. A sign-in on staging
- * mints a one-time code, the Preview trades it server to server for a handle,
- * and the handle names a staging session and what `rules.ts` lets it do.
+ * How staging signs a Preview in. A sign-in on staging mints a one-time code;
+ * the Preview trades it server to server for a handle and an access token.
+ * The handle buys fresh access tokens from staging, which keeps the refresh
+ * token and the OAuth client secret.
  */
 import { kvStore } from "../../lib/kv-store";
-import type { ProxyGrant } from "./rules";
+import type { PreviewName } from "../environments/names";
 
 /** A handle outlives a working session; the panel's next open mints another. */
 export const HANDLE_TTL_SECONDS = 8 * 3600;
 /** KV's shortest; a code is spent seconds after it's minted. */
 const CODE_TTL_SECONDS = 60;
 
-/** What a handle or code stands for on staging. */
+/** Who a code or handle signs in, and where. */
+export interface PreviewGrant {
+    userId: string;
+    preview: PreviewName;
+    /** The user's FeatureScript document, which Push FeatureScripts writes to. */
+    featureScriptDocumentId?: string;
+}
+
+/** What a code or handle stands for on staging. */
 export interface StoredGrant {
-    grant: ProxyGrant;
-    /** The staging session whose tokens calls are made with. */
+    grant: PreviewGrant;
+    /** The staging session whose tokens the Preview is given. */
     sessionId: string;
 }
 
@@ -23,21 +32,20 @@ interface StoredHandle extends StoredGrant {
     expiresAt: number;
 }
 
-const codes = kvStore<StoredGrant>("proxy-code", {
+const codes = kvStore<StoredGrant>("preview-code", {
     ttlSeconds: CODE_TTL_SECONDS
 });
-const handles = kvStore<StoredHandle>("proxy-handle", {
+const handles = kvStore<StoredHandle>("preview-handle", {
     ttlSeconds: HANDLE_TTL_SECONDS
 });
 
-/** What the Preview gets for its code. */
-export interface ProxyHandle {
+/** What the Preview gets for its code, beside an access token. */
+export interface PreviewHandle {
     handle: string;
     userId: string;
-    /** Where Push FeatureScripts writes, as the grant names it. */
     featureScriptDocumentId?: string;
-    /** Epoch ms. */
-    expiresAt: number;
+    /** When the handle stops buying tokens, in epoch ms. */
+    handleExpiresAt: number;
 }
 
 function randomToken(): string {
@@ -62,19 +70,22 @@ export async function exchangeCode(
     code: string,
     preview: string,
     now = Date.now()
-): Promise<ProxyHandle | undefined> {
+): Promise<{ handle: PreviewHandle; sessionId: string } | undefined> {
     const stored = await codes.get(kv, code);
     if (stored === undefined) return undefined;
     await codes.delete(kv, code);
     if (stored.grant.preview !== preview) return undefined;
     const handle = randomToken();
-    const expiresAt = now + HANDLE_TTL_SECONDS * 1000;
-    await handles.put(kv, handle, { ...stored, expiresAt });
+    const handleExpiresAt = now + HANDLE_TTL_SECONDS * 1000;
+    await handles.put(kv, handle, { ...stored, expiresAt: handleExpiresAt });
     return {
-        handle,
-        userId: stored.grant.userId,
-        featureScriptDocumentId: stored.grant.featureScriptDocumentId,
-        expiresAt
+        handle: {
+            handle,
+            userId: stored.grant.userId,
+            featureScriptDocumentId: stored.grant.featureScriptDocumentId,
+            handleExpiresAt
+        },
+        sessionId: stored.sessionId
     };
 }
 

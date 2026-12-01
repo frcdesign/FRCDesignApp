@@ -31,8 +31,10 @@ export interface FeatureScriptBundle {
     branch: string;
     /** What the branch changed since its merge-base with staging, or every file on staging and main. */
     files: BundledFile[];
-    /** Images FeatureScripts import, by path; pushed by `fs`, never here. */
-    images: string[];
+    /** Every FeatureScript and image in the code folder, which imports name; images are pushed by `fs`, never here. */
+    paths: string[];
+    /** The backend document's tab of each path, from fs-studios.json. */
+    backendElementIds: Record<string, string>;
 }
 
 /** What the push asks of Onshape; `OnshapeApi` has it. */
@@ -54,15 +56,31 @@ function basename(path: string): string {
     return path.slice(path.lastIndexOf("/") + 1);
 }
 
-/** Tabs by the file name they pair with: a new tab is paired with its file by name. */
-function tabsByFileName(elements: ElementInfo[]): Map<string, ElementInfo> {
-    const tabs = new Map<string, ElementInfo>();
+/**
+ * Each path's tab: by element id where fs-studios.json names one that's there,
+ * else by file name, as a new tab is paired with its file.
+ */
+export function pairTabs(
+    elements: ElementInfo[],
+    paths: string[],
+    elementIds: Readonly<Record<string, string>>
+): Map<string, ElementInfo> {
+    const byId = new Map(elements.map((element) => [element.id, element]));
+    const byName = new Map<string, ElementInfo>();
     for (const element of elements) {
         const name = fileNameOfTab(
             element.name,
             element.elementType === STUDIO
         );
-        if (!tabs.has(name)) tabs.set(name, element);
+        if (!byName.has(name)) byName.set(name, element);
+    }
+    const tabs = new Map<string, ElementInfo>();
+    for (const path of paths) {
+        const id = elementIds[path];
+        const tab =
+            (id === undefined ? undefined : byId.get(id)) ??
+            byName.get(basename(path));
+        if (tab !== undefined) tabs.set(path, tab);
     }
     return tabs;
 }
@@ -89,37 +107,39 @@ export function importWaves(files: BundledFile[]): BundledFile[][] {
     return waves;
 }
 
+/** @param elementIds Each path's tab, when the document is the backend's. */
 export async function pushFeatureScripts(
     api: PushApi,
     bundle: FeatureScriptBundle,
     documentId: string,
-    overwrite: ReadonlySet<string>
+    overwrite: ReadonlySet<string>,
+    elementIds: Readonly<Record<string, string>> = {}
 ): Promise<PushResult> {
     const document = await api.get<{ defaultWorkspace: { id: string } }>(
         `/documents/${documentId}`
     );
     const workspace = `/d/${documentId}/w/${document.defaultWorkspace.id}`;
-    const listElements = () =>
-        api.get<ElementInfo[]>(`/documents${workspace}/elements`);
+    const paths = [
+        ...new Set([...bundle.paths, ...bundle.files.map((file) => file.path)])
+    ];
+    const listTabs = async () =>
+        pairTabs(
+            await api.get<ElementInfo[]>(`/documents${workspace}/elements`),
+            paths,
+            elementIds
+        );
 
-    let tabs = tabsByFileName(await listElements());
-    const byFileName = new Map(
-        [...bundle.files.map((file) => file.path), ...bundle.images].map(
-            (path) => [basename(path), path]
-        )
+    let tabs = await listTabs();
+    const pathOf = new Map(
+        [...tabs].map(([path, tab]) => [tab.id, path] as const)
     );
-    const pathOf = new Map<string, string>();
-    for (const [name, tab] of tabs) {
-        const path = byFileName.get(name);
-        if (path !== undefined) pathOf.set(tab.id, path);
-    }
 
     const toCreate: BundledFile[] = [];
     const toUpdate: BundledFile[] = [];
     const conflicts: PushConflict[] = [];
     let unchanged = 0;
     for (const file of bundle.files) {
-        const tab = tabs.get(basename(file.path));
+        const tab = tabs.get(file.path);
         if (tab === undefined) {
             toCreate.push(file);
             continue;
@@ -155,22 +175,18 @@ export async function pushFeatureScripts(
     }
     for (const wave of importWaves([...toCreate, ...toUpdate])) {
         // Each wave imports the versions the waves before it just made.
-        tabs = tabsByFileName(await listElements());
-        const targets = new Map<
-            string,
-            { elementId: string; version: string }
-        >();
-        for (const [name, tab] of tabs) {
-            const path = byFileName.get(name);
-            if (path !== undefined) {
-                targets.set(path, {
-                    elementId: tab.id,
-                    version: tab.microversionId
-                });
-            }
-        }
+        tabs = await listTabs();
+        const targets = new Map(
+            [...tabs].map(
+                ([path, tab]) =>
+                    [
+                        path,
+                        { elementId: tab.id, version: tab.microversionId }
+                    ] as const
+            )
+        );
         for (const file of wave) {
-            const tab = tabs.get(basename(file.path));
+            const tab = tabs.get(file.path);
             if (tab === undefined) throw new Error(`No tab for ${file.path}`);
             const record = {
                 branch: bundle.branch,

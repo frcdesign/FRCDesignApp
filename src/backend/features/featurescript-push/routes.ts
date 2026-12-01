@@ -9,6 +9,7 @@ import { requireSignInMiddleware } from "../auth/guards";
 import { getSession, getSessionId } from "../auth/session";
 import { isPreview } from "../environments/choice";
 import { STAGING_URL } from "../environments/names";
+import { BACKEND_DOCUMENT_ID } from "../environments/settings";
 import type { PushTarget } from "./contract";
 import { pushFeatureScripts } from "./push";
 
@@ -71,7 +72,10 @@ featureScriptPushRoutes.post(
                 await c.var.getOnshapeApi(),
                 bundle,
                 documentId,
-                new Set(overwrite)
+                new Set(overwrite),
+                documentId === BACKEND_DOCUMENT_ID
+                    ? bundle.backendElementIds
+                    : {}
             )
         );
     }
