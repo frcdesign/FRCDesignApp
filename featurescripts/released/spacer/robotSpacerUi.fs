@@ -1,17 +1,17 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-export import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
-export import(path : "01402b7c9eebd8bf0b5d3e52", version : "bb7c494edc43a307e631af8d");
+export import(path : "core/stdExtrude.fs", version : "");
+export import(path : "core/stdHole.fs", version : "");
 
-export import(path : "a6eeed056b8f09ac4e8ae12e", version : "06d365078b9d1d830beb700d");
-export import(path : "6e24956e9977116c79280620", version : "4bf61c29c6573723844585f5");
-export import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-export import(path : "948c83c1b1ac83de4ccf921b", version : "5bd77bd9ef3230343bfbc217");
+export import(path : "core/wallType.fs", version : "");
+export import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
+export import(path : "core/location.fs", version : "");
+export import(path : "core/unitSystem.fs", version : "");
 
 
-import(path : "8fc3df84a88e74d27ad43d26", version : "efcfb18198f57419a7a7ad43");
+import(path : "released/shaft/robotShaftTables.gen.fs", version : "");
 // Exports Fit, a parameter type
-export import(path : "926d933eb33b11a3452660fd", version : "d69c937bc00dba371714fef9");
+export import(path : "core/fit.fs", version : "");
 
 
 export enum SpacerType

@@ -28,6 +28,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [recents.md](./recents.md)                 | Per-user recently inserted parts, and the configuration each was inserted with                 |
 | [fasten.md](./fasten.md)                   | Insert and fasten: fasten mates to picked circular edges or faces                              |
 | [auth.md](./auth.md)                       | Onshape OAuth, sessions, access levels, and the environment variables                          |
+| [environments.md](./environments.md)       | Staging, the Previews, how staging signs them in, the seed, and the picker                     |
 | [search.md](./search.md)                   | Building, serving and querying each library's search index                                     |
 | [analytics.md](./analytics.md)             | Usage tracking, rollups, and the public dashboard                                              |
 | [build-issues.md](./build-issues.md)       | Build issues, the checks that raise them, and the admin card editors fix them from             |

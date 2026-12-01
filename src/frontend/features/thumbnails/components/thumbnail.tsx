@@ -29,6 +29,7 @@ import { useTargetElementType } from "../../insert/insert-hooks";
 import { useIsFetchingConfiguration } from "../../insert/queries";
 import { useAccessData } from "../../auth/access-level";
 import { useIsConnectedToOnshape } from "../../../lib/onshape-params";
+import { m } from "../../../paraglide/messages";
 
 const FIT_INSIDE_BOX = {
     objectFit: "contain",
@@ -206,6 +207,8 @@ interface PreviewImageProps {
     microversionId: string;
     /** What the render resolves the element from. */
     insertableId: string;
+    /** Rendered in the browser, never by Onshape. */
+    isGenerated: boolean;
     /** Stored thumbnail, shown instead of the live preview when not signed in. */
     largeThumbnailUrl?: string;
 }
@@ -217,8 +220,14 @@ const PREVIEW_SPINNER_SIZE = 36;
 
 /** The first ask starts the render; later asks start nothing more. */
 function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
-    const { path, insertableId, microversionId, configurationKey, selection } =
-        props;
+    const {
+        path,
+        insertableId,
+        microversionId,
+        configurationKey,
+        selection,
+        isGenerated
+    } = props;
     const url = thumbnailUrl({
         elementId: path.elementId,
         microversionId,
@@ -231,7 +240,7 @@ function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
         queryFn: ({ signal }) =>
             loadRenderedImage(
                 url,
-                () => startRender({ insertableId, selection }),
+                () => startRender({ insertableId, selection, isGenerated }),
                 signal
             ),
         // Keeps the previous render up while this one is waited on.
@@ -298,24 +307,22 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
             return (
                 <PreviewBox heightAndWidth={heightAndWidth}>
                     <SectionNotice
-                        title="Part failed to regenerate."
-                        description="Your configuration may be invalid."
+                        title={m.insertPreviewNoPart()}
+                        description={m.insertPreviewNoPartDescription()}
                     />
                 </PreviewBox>
             );
         }
 
-        const action =
-            targetElementType === ElementType.ASSEMBLY ? "insert" : "derive";
+        const canStill =
+            targetElementType === ElementType.ASSEMBLY
+                ? m.insertPreviewCanInsert()
+                : m.insertPreviewCanDerive();
         return (
             <PreviewBox heightAndWidth={heightAndWidth}>
                 <SectionNotice
-                    title="The thumbnail could not be loaded."
-                    description={
-                        isConnected
-                            ? `You can still ${action} the part.`
-                            : undefined
-                    }
+                    title={m.insertPreviewFailed()}
+                    description={isConnected ? canStill : undefined}
                 />
             </PreviewBox>
         );

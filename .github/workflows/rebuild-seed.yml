@@ -1,0 +1,87 @@
+name: Rebuild seed
+
+# Rebuilds the seed every Preview restores from: seed.toml's test documents,
+# loaded in the seed's Preview as the owner, signed in through staging. No token
+# reaches this job: the owner opens Seed from staging's picker and presses
+# Build seed there, and this job waits, then archives what the Preview built.
+# See docs/architecture/environments.md, "The seed".
+
+on:
+    workflow_dispatch:
+
+concurrency:
+    group: rebuild-seed
+
+env:
+    PREVIEW: seed
+    SEED_ARCHIVE: frc-design-app-preview-seed
+    WRANGLER: npx --yes wrangler@4.169.1
+
+jobs:
+    rebuild:
+        # The seed is built from staging's code alone.
+        if: github.ref_name == 'staging'
+        runs-on: ubuntu-latest
+        timeout-minutes: 240
+        environment: pr
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Check the manifest
+              run: npx tsx scripts/environments/seed-manifest.ts check
+
+            - name: Start from empty D1, KV and R2
+              id: resources
+              run: |
+                  origin=$(npx tsx scripts/environments/preview-config.ts origin "$PREVIEW")
+                  for _ in $(seq 1 200); do
+                      curl -fsS -X POST "$origin/api/preview/teardown" | jq -e '.emptied' > /dev/null && break
+                  done
+                  npx tsx scripts/environments/cloudflare.ts teardown "$PREVIEW"
+                  npx tsx scripts/environments/cloudflare.ts provision "$PREVIEW"
+
+            - name: Build
+              run: |
+                  npm run build
+                  mkdir -p "$RUNNER_TEMP/preview-build"
+                  cp -r "$(dirname dist/*/wrangler.json)" "$RUNNER_TEMP/preview-build/worker"
+                  cp -r dist/client "$RUNNER_TEMP/preview-build/client"
+                  cp -r drizzle "$RUNNER_TEMP/preview-build/drizzle"
+
+            - name: Write the seed Preview's wrangler config
+              run: npx tsx scripts/environments/preview-config.ts "$PREVIEW" "$D1_ID" "$KV_ID" "$RUNNER_TEMP/preview-build"
+              env:
+                  D1_ID: ${{ steps.resources.outputs.d1_id }}
+                  KV_ID: ${{ steps.resources.outputs.kv_id }}
+
+            - name: Apply migrations
+              run: $WRANGLER d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
+
+            - name: Deploy the seed's Preview
+              id: deploy
+              run: |
+                  $WRANGLER preview --name "$PREVIEW" --json -c wrangler.preview.jsonc > preview.json
+                  echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
+
+            - name: Wait for the owner to build it
+              run: |
+                  echo "::notice::In Onshape, open the app, choose Seed in staging's picker, and press Build seed."
+                  until curl -fsS "${{ steps.deploy.outputs.url }}/api/seed/status" | jq -e '.archived' > /dev/null; do
+                      sleep 30
+                  done
+
+            - name: Archive its D1
+              run: |
+                  $WRANGLER d1 export DB --remote --output seed.sql -c wrangler.preview-migrations.jsonc
+                  $WRANGLER r2 object put "$SEED_ARCHIVE/d1.sql" --file seed.sql --remote

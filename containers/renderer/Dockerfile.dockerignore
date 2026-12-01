@@ -1,0 +1,7 @@
+# The build context is the repo root; only what the Dockerfile copies goes in.
+*
+!containers/renderer/package.json
+!containers/renderer/package-lock.json
+!containers/renderer/server.ts
+!fs/src
+!src/backend/features/previews/contract.ts

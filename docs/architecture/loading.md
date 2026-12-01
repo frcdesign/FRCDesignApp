@@ -48,7 +48,7 @@ stopped. One reload holds a library at a time.
 - `libraries.cache_version` — bumped by every load that wrote; every library
   response is cached under it, for a year. A bump moves it to the time in
   milliseconds, or one past it if that's later (`bumpLibraryVersion`), so it
-  never repeats after a database is reset, restored or replaced by a cert dump,
+  never repeats after a database is reset, restored or replaced by a staging dump,
   where a counter starting over would serve a browser another database's
   cached library.
 - `groups.held_at` — when a webhook last reported a version not yet loaded;

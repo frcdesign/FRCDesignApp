@@ -4,8 +4,15 @@ import { loggedEvents } from "../../../__test_utils__/event-log";
 import {
     createTestApp,
     MockOnshapeApi,
-    seedGroup
+    seedGroup,
+    seedPartStudio,
+    TEST_GROUP_ID,
+    TEST_LIBRARY_ID
 } from "../../../__test_utils__";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
+import { putPartFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
+import { saveGeneratedSet } from "../generated-parts/store";
 import { getDb } from "../../db/client";
 import { EventType } from "../analytics/usage";
 import type { OnshapeBom } from "../../lib/onshape/types";
@@ -106,5 +113,58 @@ describe("GET /api/mass-analysis", () => {
         expect(report.children[1]).toMatchObject({ name: "Plate" });
         expect(report.children[1]).not.toHaveProperty("mass");
         expect(loggedTypes()).toEqual([EventType.MASS_REPORT]);
+    });
+
+    it("gives a generated part the mass its render measured", async () => {
+        await seedPartStudio(db, {
+            isGenerated: true,
+            elementId: "nut-studio",
+            versionId: "v1"
+        });
+        await saveGeneratedSet(db, {
+            libraryId: TEST_LIBRARY_ID,
+            set: "fasteners",
+            groupId: TEST_GROUP_ID,
+            features: { nut: { elementId: "nut-studio", type: "fastenerNut" } },
+            catalog: { partFiles: "fasteners/v1.0.0" }
+        });
+        const metadata = { parts: [{ name: "Nut", mass: 0.002 }] };
+        await putPartFile(
+            env.PARTS,
+            {
+                release: "fasteners/v1.0.0",
+                studio: "nut",
+                key: DEFAULT_CONFIGURATION_KEY
+            },
+            PartFileKind.JSON,
+            new TextEncoder().encode(JSON.stringify(metadata)),
+            "test"
+        );
+        vi.spyOn(onshapeApi, "get").mockResolvedValue({
+            headers: BOM.headers,
+            rows: [
+                {
+                    rowId: "nut",
+                    indentLevel: 0,
+                    itemSource: {
+                        documentId: LIBRARY_DOCUMENT,
+                        wvmType: "v",
+                        wvmId: "v1",
+                        elementId: "nut-studio",
+                        partId: "JHD"
+                    },
+                    headerIdToValue: { name: "Nut", mass: "1 lb" }
+                }
+            ]
+        } satisfies OnshapeBom);
+
+        const res = await app.request(
+            "/api/mass-analysis?documentId=robot&instanceType=w&instanceId=main&elementId=top",
+            {},
+            env
+        );
+
+        const report = await res.json<MassReportOut>();
+        expect(report.children[0]).toMatchObject({ name: "Nut", mass: 0.002 });
     });
 });

@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "bearings/bearingTables.gen.fs", version : ""); // bearings/bearingTables.gen.fs
-import(path : "bushings/bushingTables.gen.fs", version : ""); // bushings/bushingTables.gen.fs
+import(path : "bearings/bearingTables.gen.fs", version : "");
+import(path : "bushings/bushingTables.gen.fs", version : "");
 
 /* Generated from robotBearingTables.ts by `fs gen` -- DO NOT EDIT */
 

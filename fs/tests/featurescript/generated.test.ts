@@ -15,7 +15,6 @@ const CODE = modulePath(new URL("../../../featurescripts", import.meta.url).href
 
 describe("generated files", () => {
     it("checked in files are up to date", async () => {
-        // Also checks generated imports resolve without the sync state, from their annotations
         const results = await generate(nodeFiles, CODE, null);
         expect(results.length).toBeGreaterThan(10);
         for (const result of results) {

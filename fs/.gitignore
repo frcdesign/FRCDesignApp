@@ -2,7 +2,7 @@
 creds.json
 
 # fs CLI sync state (per machine)
-.fs-state*.json
+.fs-cache*.json
 .fs.lock
 
 # VS Code extension build output

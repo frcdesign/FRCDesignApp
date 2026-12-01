@@ -15,9 +15,10 @@ import { BranchError, checkHard, checkMainBranch, checkPublishBranch, checkSynce
 import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
+import { splitRecord, stripRecord } from "./push-record.ts";
 import { OnshapeRemote, type Remote, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
-import { State, StudioState, loadImageFiles, stateLock } from "./state.ts";
+import { State, StudioState, countIdImports, loadImageFiles, loadStudioFiles, stateLock, toPathImports } from "./state.ts";
 import { StdMetadata, pullFromMirror, pullFromOnshape } from "./std.ts";
 import { VERSION_TYPES, featureNameFor, latestRelease } from "./versions.ts";
 import {
@@ -29,6 +30,7 @@ import {
     UsageError,
     Workspace,
     applyToFiles,
+    duplicateFileNames,
     select,
     updateStdVersion
 } from "./workspace.ts";
@@ -123,7 +125,7 @@ export function makeParser(): ArgumentParser {
     push.addArgument("-f", "--force", { action: "store_true", help: "overwrite changes made in Onshape" });
     push.addArgument("--no-commit", {
         action: "store_true",
-        help: "don't commit what was pushed (with its imports by id, from Onshape) to git"
+        help: "don't commit what was pushed, with fs-studios.json, to git"
     });
     push.addArgument("--to", {
         metavar: "DOC",
@@ -255,6 +257,14 @@ export function makeParser(): ArgumentParser {
     );
     mv.addArgument("source", { help: "the file or folder to move (or that was moved, if it's already gone)" });
     mv.addArgument("destination", { help: "where to move it, or an existing folder to move it into" });
+
+    dryRun(
+        command(
+            "paths",
+            "rewrite imports of tabs by element id as imports by path, from fs-studios.json (no API calls)",
+            false
+        )
+    );
 
     const ui = command(
         "ui",
@@ -739,24 +749,32 @@ async function push(workspace: Workspace, args: Args): Promise<number> {
     // Only `pushForRelease`: a release's push deletes nothing, and puts only what's released in place
     const releasing = Boolean(args.releasing);
     const targets = workspace.resolveTargets(args.targets);
-    // Studios unchanged locally aren't pushed (except with --force, over changes in Onshape), so they aren't
-    // downloaded to see if they changed in Onshape
-    const studios = await workspace.scan(targets, args.force);
+    // A push sends only what its branch changed, unless it's the main branch's or a release's, so studios the branch
+    // didn't change aren't downloaded
+    const sendsEverything = workspace.baseline.everything || releasing;
+    const studios = await workspace.scan(targets, sendsEverything);
     const images = new Images(workspace);
     const imageList = await images.scan(targets, false);
     const everything: Item[] = [...studios, ...imageList];
-    const mismatched: Status[] = [Status.REMOTE_CHANGES, Status.CONFLICT, Status.DELETE_CONFLICT];
+    const mismatched: Status[] = [
+        ...(sendsEverything ? [Status.REMOTE_CHANGES] : []),
+        Status.CONFLICT,
+        Status.DELETE_CONFLICT
+    ];
     const overwritable =
         args.force || (await askToOverwrite(select(everything, ...mismatched), args.dry_run)) ? mismatched : [];
     const skipped = reportSkipped(
         everything,
         {
-            [Status.REMOTE_CHANGES]: "changed in Onshape since it was last synced; run `fs pull`, or `fs push --force` to overwrite",
+            ...(sendsEverything
+                ? { [Status.REMOTE_CHANGES]: "changed in Onshape; run `fs pull`, or `fs push --force` to overwrite" }
+                : {}),
             [Status.CONFLICT]: CONFLICT,
             [Status.DELETE_CONFLICT]: DELETE_CONFLICT
         },
         overwritable
     );
+    if (!sendsEverything) note(everything, Status.REMOTE_CHANGES, "changed in Onshape, and this branch didn't change it; run `fs pull`");
     note(everything, Status.REMOTE_ONLY, "only exists in Onshape; run `fs pull` to add it to the repo");
     let toPush = select(studios, ...PUSHABLE, ...overwritable);
     let imagesToPush = select(imageList, ...PUSHABLE, ...overwritable);
@@ -818,13 +836,13 @@ async function pushTo(config: Config, args: Args, remote: Remote, document: Docu
 }
 
 /**
- * Asks whether to overwrite what changed in Onshape (since the last sync) with the local files, as `fs push --force`
- * does. Without a terminal to ask in (or with --dry-run), they're skipped.
+ * Asks whether to overwrite conflicts in Onshape with the local files, as `fs push --force` does. Without a terminal
+ * to ask in (or with --dry-run), they're skipped.
  */
 async function askToOverwrite(mismatched: Item[], dryRun: boolean): Promise<boolean> {
     if (!mismatched.length || dryRun) return false;
-    print("Changed in Onshape since the last sync:");
-    for (const item of mismatched) print(`  ${item.path}  ${item.status}`);
+    print("Conflicts with Onshape:");
+    for (const item of mismatched) print(`  ${item.path}  ${item.status}${item.reason ? ` (${item.reason})` : ""}`);
     const one = mismatched.length === 1;
     const answer = await ask(
         `Overwrite ${one ? "it" : "them"} in Onshape with the local ${one ? "file" : "files"}? ` +
@@ -835,8 +853,8 @@ async function askToOverwrite(mismatched: Item[], dryRun: boolean): Promise<bool
 }
 
 /**
- * Commits what `fs push` pushed and deleted, as it is in Onshape now, and the import versions it took from Onshape for
- * files it didn't push, with fs-studios.json, so the repo matches Onshape. Nothing else is committed.
+ * Commits what `fs push` pushed and deleted, and the import versions it took from Onshape for files it didn't push,
+ * with fs-studios.json, which holds the element ids of new tabs. Nothing else is committed.
  */
 function commitPushed(workspace: Workspace, pushed: Item[], deleted: Item[], updated: Studio[]): void {
     if (!pushed.length && !deleted.length && !updated.length) return;
@@ -967,7 +985,7 @@ async function diff(workspace: Workspace, args: Args): Promise<number> {
     for (const image of differingImages) print(`Image ${image.path} differs (${image.status})`);
     const differing = studios.filter((studio) => studio.status !== Status.IN_SYNC);
     for (const studio of differing) {
-        const remoteCode = studio.remote ? await workspace.fetch(studio) : "";
+        const remoteCode = studio.remote ? toPathImports(await workspace.fetch(studio), workspace.importPaths()) : "";
         process.stdout.write(
             unifiedDiff(
                 splitlinesKeepends(remoteCode),
@@ -1070,7 +1088,7 @@ async function changes(workspace: Workspace, args: Args): Promise<number> {
         releasedCode = async (elementId) => {
             if (elementId === undefined) return null;
             try {
-                return await workspace.remote.pull(atRelease, elementId);
+                return stripRecord(await workspace.remote.pull(atRelease, elementId));
             } catch (error) {
                 if (error instanceof ApiError) return null;
                 throw error;
@@ -1539,15 +1557,9 @@ async function iconsCommand(_config: Config, args: Args): Promise<number> {
 async function gen(config: Config, args: Args): Promise<number> {
     const { runGen } = await import("./gen-main.ts");
     await (await import("./icons-geos.ts")).useGeos();
-    // Imports need a version, which is only known for studios synced on this machine
-    const synced: Record<string, [string, string]> = {};
-    for (const [elementId, entry] of State.load(config.statePath, config.studiosPath).studios) {
-        if (entry.microversionId) synced[entry.file] = [elementId, entry.microversionId];
-    }
     return runGen({
         files: nodeFiles,
         config,
-        synced,
         dryRun: args.dry_run,
         write: writeText,
         print,
@@ -1564,6 +1576,19 @@ async function check(config: Config, args: Args): Promise<number> {
     let files = 0;
     let fixed = 0;
     for (let module of selectModules(project, args.targets, true)) {
+        const { code: unrecorded, record } = splitRecord(readText(module.path));
+        if (record !== null) {
+            if (args.fix) {
+                writeText(module.path, unrecorded);
+                fixed++;
+                print(`Removed the push record from ${displayPath(module.path)}`);
+                module = project.module(module.path)!;
+            } else {
+                print(`${displayPath(module.path)}: error: ends with a push record from Onshape; \`fs check --fix\` removes it.`);
+                counts.set("error", (counts.get("error") ?? 0) + 1);
+                files++;
+            }
+        }
         // A snapshot keeps the project's files as they are for the checks, which look at other files many times
         let problems = project.snapshot(() => project.check(module));
         if (args.fix && problems.length && !isGenerated(basename(module.path))) {
@@ -1585,6 +1610,14 @@ async function check(config: Config, args: Args): Promise<number> {
             );
             counts.set(problem.severity, (counts.get(problem.severity) ?? 0) + 1);
         }
+    }
+    const featureScripts = isDir(config.codeDir)
+        ? rglob(config.codeDir, (name) => name.endsWith(".fs") && !isLocal(name))
+        : [];
+    for (const group of duplicateFileNames(featureScripts.map((path) => relativeTo(path, config.codeDir)))) {
+        print(`error: ${group.join(", ")} share a file name; a new tab is paired with its file by name, so rename all but one.`);
+        counts.set("error", (counts.get("error") ?? 0) + 1);
+        files += group.length;
     }
     if (!counts.size) {
         print(fixed ? "No problems left." : "No problems found.");
@@ -1684,6 +1717,26 @@ async function mvCommand(config: Config, args: Args): Promise<number> {
             print(`Updated imports of it in ${displayPath(file)}`);
         }
     }
+    return 0;
+}
+
+/** `fs paths`: rewrites the code folder's imports of synced tabs by element id as imports by path. */
+async function pathsCommand(config: Config, args: Args): Promise<number> {
+    const paths = new Map([...loadImageFiles(config.studiosPath), ...loadStudioFiles(config.studiosPath)]);
+    let imports = 0;
+    let files = 0;
+    for (const file of rglob(config.codeDir, (name) => name.endsWith(".fs")).sort()) {
+        const code = readText(file);
+        const updated = toPathImports(code, paths);
+        if (updated === code) continue;
+        const count = countIdImports(code) - countIdImports(updated);
+        imports += count;
+        files += 1;
+        print(`${args.dry_run ? "Would rewrite" : "Rewrote"} ${plural(count, "import")} in ${displayPath(file)}`);
+        if (!args.dry_run) writeText(file, updated);
+    }
+    if (!files) print("Every import of a synced tab is by path.");
+    else print(`${plural(imports, "import")} in ${plural(files, "file")} now import by path.`);
     return 0;
 }
 
@@ -2104,8 +2157,8 @@ function tabUrl(document: Document, instance: InstancePath, elementId: string): 
 
 type Command<T> = (target: T, args: Args) => Promise<number>;
 
-// Offline commands which change fs-studios.json or .fs-state.json, so hold their lock (see `stateLock`)
-const STATE_COMMANDS = new Set(["mv", "unlink", "mark-released"]);
+// Offline commands which change fs-studios.json or .fs-cache.json, so hold their lock (see `stateLock`)
+const STATE_COMMANDS = new Set(["mv", "paths", "unlink", "mark-released"]);
 
 // Commands which don't need Onshape
 const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
@@ -2114,6 +2167,7 @@ const OFFLINE_COMMANDS: Record<string, Command<Config>> = {
     releases: releasesCommand,
     format: formatFiles,
     mv: mvCommand,
+    paths: pathsCommand,
     ui: uiCommand,
     eval: evaluate,
     table: tableCommand,
@@ -2171,8 +2225,8 @@ async function doPush(workspace: Workspace, studios: Studio[], dryRun: boolean, 
 }
 
 /**
- * Pushes images, then points their imports at the versions just pushed (and at the new tabs of images whose tabs were
- * deleted in Onshape). Returns the studios this changed which weren't being pushed, to push too.
+ * Pushes images. Returns the studios importing them which weren't being pushed, to push too, so Onshape's copies
+ * import the versions just pushed (and the new tabs of images whose tabs were deleted in Onshape).
  */
 async function doPushImages(
     images: Images,
@@ -2187,14 +2241,16 @@ async function doPushImages(
     if (dryRun) return [];
     const imports = await images.push(toPush);
     print(`Pushed ${plural(toPush.length, "image")}.`);
-    // Onshape may keep the old versions until they're pushed (see `Workspace.pushStudios`)
-    for (const [elementId] of imports.values()) images.workspace.updatedImports.add(elementId);
     const scanned = new Map(studios.map((studio) => [studio.path, studio]));
     const extra: Studio[] = [];
-    for (const path of images.retarget(imports)) {
+    const importers = new Set(images.retarget(imports));
+    for (const image of toPush) {
+        for (const path of images.workspace.importers(image.remote!.elementId, image.path)) importers.add(path);
+    }
+    for (const path of [...importers].sort()) {
         const studio = scanned.get(path);
         if (studio === undefined || studio.localCode === null) {
-            print(`Note: updated the imports of images in ${path}; run \`fs push\` on it to push them.`);
+            print(`Note: ${path} imports an image just pushed; run \`fs push\` on it to import its new version.`);
             continue;
         }
         // Compared with Onshape as it was before the retarget, so pushing it can't overwrite changes made there
@@ -2321,7 +2377,9 @@ function applyImportUpdates(workspace: Workspace, studios: Studio[], dryRun: boo
 /** Reports studios which were skipped. Returns 1 if anything was skipped. */
 function reportSkipped(studios: Item[], reasons: Partial<Record<Status, string>>, skip: Status[] = []): number {
     const skipped = studios.filter((studio) => studio.status in reasons && !skip.includes(studio.status));
-    for (const studio of skipped) print(`Skipping ${studio.path}: ${reasons[studio.status]}.`);
+    for (const studio of skipped) {
+        print(`Skipping ${studio.path}${studio.reason ? ` (${studio.reason})` : ""}: ${reasons[studio.status]}.`);
+    }
     return skipped.length ? 1 : 0;
 }
 

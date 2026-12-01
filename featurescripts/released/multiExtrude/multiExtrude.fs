@@ -2,11 +2,11 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 export import(path : "onshape/std/extrude.fs", version : "2960.0");
 export import(path : "onshape/std/extrudeCommon.fs", version : "2960.0");
-import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
+import(path : "core/stdExtrude.fs", version : "");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
+import(path : "core/robotFeature.fs", version : "");
 
-ExtrudeIcon::import(path : "0d9de9de05469ac12e79dfa9", version : "c3a60d437e0b6b2e5452f17a");
+ExtrudeIcon::import(path : "released/multiExtrude/extrude.svg", version : "");
 
 annotation {
         "Feature Type Name" : "Multi extrude",

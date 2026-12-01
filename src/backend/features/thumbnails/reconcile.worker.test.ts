@@ -12,7 +12,7 @@ import { thumbnailKey, thumbnailUrl } from "./keys";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { deleteStaleThumbnails } from "./reconcile";
 import { exportKey } from "../download/keys";
-import { PART_FILES_SOURCE } from "../generated-parts/part-files";
+import { PART_FILES_SOURCE } from "../generated-parts/parts-cache";
 import { previewKey } from "../previews/store";
 import { LibraryId } from "../library/library-id";
 

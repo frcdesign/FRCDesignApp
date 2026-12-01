@@ -9,6 +9,8 @@ import { type AccessLevel } from "../features/auth/access-level";
 import type { LibraryId } from "../features/library/library-id";
 import { type OAuthApi } from "./onshape/client";
 import type { EventLog } from "../features/analytics/event-log";
+import type { PreviewWorkflowRunner } from "./preview-workflows/runner";
+import type { PartRenderer } from "../features/generated-parts/renderer-container";
 
 export interface AppBindings {
     DB: D1Database;
@@ -16,8 +18,12 @@ export interface AppBindings {
     ASSETS: Fetcher;
     /** Thumbnails and search indexes; prefixes keep them apart. */
     BLOB: R2Bucket;
-    /** robot-code's part sets' files, which loads copy into `BLOB`; only ever read. See `generated-parts/part-files.ts`. */
+    /** This environment's parts cache: generated parts' renders, which loads copy into `BLOB`. See `generated-parts/parts-cache.ts`. */
     PARTS: R2Bucket;
+    /** The seed archive, bound in Previews; see `environments/seed.ts`. */
+    SEED?: R2Bucket;
+    /** Where a Preview runs its Workflows' instances; see `lib/preview-workflows/`. */
+    PREVIEW_WORKFLOW_RUNNER?: DurableObjectNamespace<PreviewWorkflowRunner>;
     /** One instance per group being loaded at a time; see `load/jobs.ts`. */
     RELOAD_LIBRARY_WORKFLOW: Workflow<ReloadParams>;
     /** One instance per configuration being rendered; see `requestRender`. */
@@ -33,8 +39,22 @@ export interface AppBindings {
     FEATURESCRIPTS_DOCUMENT_ID?: string;
     /** Relays pushes to open clients; see `features/push`. */
     CLIENT_RELAY: DurableObjectNamespace<ClientRelay>;
+    /** Renders the parts cache's gaps in a Container; unbound in Previews. See `generated-parts/renderer-container.ts`. */
+    PART_RENDERER?: DurableObjectNamespace<PartRenderer>;
     /** Where the app is served, without a trailing slash; see `wrangler.jsonc`. */
     APP_URL: string;
+    /** Which deployment this is; see `features/environments/environment.ts`. Unset in dev. */
+    ENVIRONMENT?: string;
+    /** A Preview's name, `pr-<number>` or `seed`, which CI sets; see `features/environments/names.ts`. */
+    PREVIEW_NAME?: string;
+    /** On staging, the account's workers.dev subdomain the Previews are served under; unset lists none. */
+    WORKERS_SUBDOMAIN?: string;
+    /** Demo mode's document, a public Onshape document's url, which nothing changes; see `features/environments/demo.ts` and `lib/onshape/read-only.ts`. */
+    DEMO_DOCUMENT_URL?: string;
+    /** On staging, a read-only GitHub token the picker lists pull requests with; unset asks GitHub without one. */
+    GITHUB_TOKEN?: string;
+    /** Signs render tickets (`generated-parts/render-ticket.ts`); unset, the browser can't upload renders. */
+    RENDER_TICKET_SECRET?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

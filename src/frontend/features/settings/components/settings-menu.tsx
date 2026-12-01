@@ -38,6 +38,7 @@ import {
 } from "../../../lib/onshape-params";
 import {
     setEmulatedElementType,
+    useDemoDocument,
     useOnshapeEmulation
 } from "../../../lib/onshape-emulation";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -190,8 +191,47 @@ function UserSettings(): ReactNode {
                     </InputRow>
                 </RequireSignIn>
             )}
+            <DemoDocumentSelect />
         </Stack>
     );
+}
+
+/** For anyone signed in to a pull request's Preview outside Onshape. */
+function DemoDocumentSelect(): ReactNode {
+    const demo = useDemoDocument();
+    const isLaunched = useIsLaunchedFromOnshape();
+    const elementType = useOnshapeEmulation((state) => state.elementType);
+    if (!demo || isLaunched) return null;
+    return (
+        <RequireSignIn>
+            <SettingSelect<EmulationOption>
+                label={m.demoDocument()}
+                value={elementType ?? EMULATION_OFF}
+                options={[
+                    EMULATION_OFF,
+                    ElementType.PART_STUDIO,
+                    ElementType.ASSEMBLY
+                ]}
+                optionLabel={demoLabel}
+                onSelect={(option) =>
+                    setEmulatedElementType(
+                        option === EMULATION_OFF ? undefined : option
+                    )
+                }
+            />
+        </RequireSignIn>
+    );
+}
+
+function demoLabel(option: EmulationOption): string {
+    switch (option) {
+        case EMULATION_OFF:
+            return m.demoDocumentOff();
+        case ElementType.PART_STUDIO:
+            return m.demoDocumentPartStudio();
+        case ElementType.ASSEMBLY:
+            return m.demoDocumentAssembly();
+    }
 }
 
 /** Without Onshape's launch params, which keep the app embedded. */
@@ -293,6 +333,7 @@ function AdminSettings(): ReactNode {
     const scopes = useAdminScopes();
     const shownLibraryId = useShownLibraryId();
     const isLaunched = useIsLaunchedFromOnshape();
+    const demo = useDemoDocument();
     // Opens on the library shown, and on the app's own from any other tab.
     const [chosen, setChosen] = useState<AdminScope>(
         shownLibraryId ?? APP_SCOPE
@@ -303,7 +344,7 @@ function AdminSettings(): ReactNode {
         <Stack gap="sm">
             {/* Always show the access level select so admins can change access level if needed */}
             <AccessLevelSelect />
-            {!isLaunched && <OnshapeEmulationSelect />}
+            {!isLaunched && !demo && <OnshapeEmulationSelect />}
             {scope !== undefined && (
                 <>
                     <Divider />

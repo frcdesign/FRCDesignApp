@@ -29,6 +29,7 @@
         "src/**/*.test.ts",
         "src/**/*.test.tsx",
         "src/__test_utils__",
+        "src/backend/raw-imports.d.ts",
         "src/frontend/routeTree.gen.ts",
         "src/frontend/router.ts"
     ]

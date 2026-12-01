@@ -58,6 +58,7 @@ const INSERTABLE: InsertableOut = {
     supportsFasten: false,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 

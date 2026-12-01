@@ -28,6 +28,9 @@ import { ThumbnailSize } from "./contract";
 import { thumbnailKey } from "./keys";
 import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
 import { saveGeneratedSet } from "../generated-parts/store";
+import { putPartFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 
 const db = getDb(env.DB);
 const MAIN_WORKSPACE = "w-main";
@@ -93,7 +96,7 @@ describe("reloading a thumbnail", () => {
         expect(row?.buildIssues).toEqual([]);
     });
 
-    it("copies a generated part's from its release's files, asking Onshape nothing", async () => {
+    it("copies a generated part's from the parts cache, asking Onshape nothing", async () => {
         const calls = mockThumbnails(rendered);
         await saveInsertable(
             db,
@@ -109,20 +112,25 @@ describe("reloading a thumbnail", () => {
             },
             catalog: { partFiles: "fasteners/v1.0.0" }
         });
-        await env.PARTS.put(
-            "fasteners/v1.0.0/index.json",
-            JSON.stringify({
-                configurations: [
-                    {
-                        studio: "screw",
-                        configuration: {},
-                        files: { "300x300": "large.png", "70x40": "small.png" }
-                    }
-                ]
-            })
+        const part = {
+            release: "fasteners/v1.0.0",
+            studio: "screw",
+            key: DEFAULT_CONFIGURATION_KEY
+        };
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.LARGE,
+            new TextEncoder().encode("large"),
+            "test"
         );
-        await env.PARTS.put("fasteners/v1.0.0/large.png", "large");
-        await env.PARTS.put("fasteners/v1.0.0/small.png", "small");
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.SMALL,
+            new TextEncoder().encode("small"),
+            "test"
+        );
 
         await reloadInsertableThumbnail(
             db,
@@ -145,7 +153,7 @@ describe("reloading a thumbnail", () => {
         expect((await readRow())?.buildIssues).toEqual([]);
     });
 
-    it("asks Onshape when a generated part's release files are missing", async () => {
+    it("never asks Onshape for a generated part's, though the parts cache lacks them", async () => {
         const calls = mockThumbnails(rendered);
         await saveInsertable(
             db,
@@ -159,7 +167,7 @@ describe("reloading a thumbnail", () => {
             features: {
                 screw: { elementId: target.elementPath.elementId, type: "s" }
             },
-            // Its index was never uploaded
+            // Nothing of it rendered yet
             catalog: { partFiles: "fasteners/v1.0.0" }
         });
 
@@ -172,7 +180,7 @@ describe("reloading a thumbnail", () => {
             env.PARTS
         );
 
-        expect(calls).toHaveBeenCalled();
+        expect(calls).not.toHaveBeenCalled();
         const row = await readRow();
         expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
         expect(row?.buildIssues).toEqual([]);

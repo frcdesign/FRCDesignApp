@@ -3,8 +3,8 @@
  *
  * A Feature Studio is synced with the file fs-studios.json maps its element id to. When that file is renamed, the
  * map has to follow it, or the next push would delete the tab and create a new one, which breaks every document
- * importing it (imports are by element id). Imports by path (`import(path : "core/utils.fs", ...)`) have to follow
- * it too.
+ * importing it (Onshape imports by element id). Imports by path (`import(path : "core/utils.fs", ...)`) have to
+ * follow it too.
  *
  * Renames are recorded as they happen by the language server (from the editor's file operations) and `fs mv`; for
  * anything else, `fs` pairs a missing file with the new file most like it (see `mostSimilar`).

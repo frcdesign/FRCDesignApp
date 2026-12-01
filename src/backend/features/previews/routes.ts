@@ -18,7 +18,7 @@ import { encodePreviewMesh, PREVIEW_MESH_CONTENT_TYPE } from "./contract";
 import { getStoredPreview, previewKey, putStoredPreview } from "./store";
 import { tessellate } from "./tessellate";
 
-export const previewRoutes = getApp();
+export const previewMeshRoutes = getApp();
 
 const previewQuery = z.object({
     /** The version the caller expects, so a url is never answered with another version's mesh. */
@@ -29,9 +29,10 @@ const previewQuery = z.object({
 /**
  * GET /api/preview-mesh/insertable/:insertableId?microversionId=&configuration=&v=
  * One configuration's mesh, made from Onshape's tessellation the first time
- * anyone asks for it, under the caller's session.
+ * anyone asks for it, under the caller's session. A generated part's comes
+ * only from its render (`generated-parts/parts-cache.ts`).
  */
-previewRoutes.get(
+previewMeshRoutes.get(
     "/preview-mesh" + insertableRoute(),
     requireSignInMiddleware,
     cacheMiddleware(CachePolicy.PRIVATE_CACHE),
@@ -56,6 +57,12 @@ previewRoutes.get(
             toKey(selection, parameters)
         );
         let mesh = await getStoredPreview(c.env.BLOB, key);
+        if (!mesh && target.isGenerated) {
+            throw handledError(
+                "This configuration hasn't been rendered yet.",
+                HttpStatus.NOT_FOUND
+            );
+        }
         if (!mesh) {
             const tessellated = await tessellate(
                 await c.var.getOnshapeApi(),

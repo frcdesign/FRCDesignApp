@@ -13,7 +13,12 @@ import {
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { toOnshapeOrigin } from "./url";
-import { toEmulatedLaunch, useOnshapeEmulation } from "./onshape-emulation";
+import {
+    toEmulatedLaunch,
+    useDemoDocument,
+    useOnshapeEmulation
+} from "./onshape-emulation";
+import { m } from "../paraglide/messages";
 
 /** Per tab, since each browser tab is a different Onshape document. */
 export const useOnshapeLaunch = create<OnshapeLaunch>()(
@@ -69,13 +74,23 @@ function useLaunchPath(): OnshapeLaunch {
         }))
     );
     const emulatedType = useOnshapeEmulation((state) => state.elementType);
+    const demo = useDemoDocument();
     return useMemo(
         () =>
             launch.documentId === undefined && emulatedType !== undefined
-                ? toEmulatedLaunch(emulatedType)
+                ? toEmulatedLaunch(emulatedType, demo)
                 : launch,
-        [launch, emulatedType]
+        [launch, emulatedType, demo]
     );
+}
+
+/** Why an action that writes is off: the panel is in the demo document. */
+export function useDemoReadOnly(): string | undefined {
+    const demo = useDemoDocument();
+    const launch = useLaunchPath();
+    return demo !== undefined && launch.documentId === demo.documentId
+        ? m.demoReadOnly()
+        : undefined;
 }
 
 /** A signed-in caller opening the app directly isn't. */

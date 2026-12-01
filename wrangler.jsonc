@@ -52,9 +52,9 @@
             "bucket_name": "frc-design-app-dev-blob"
         },
         {
-            // robot-code's part sets' files, which loads copy into BLOB; read only.
+            // The parts cache: this environment's renders of generated parts; see generated-parts.md.
             "binding": "PARTS",
-            "bucket_name": "frcdesign-parts"
+            "bucket_name": "frc-design-app-parts-dev"
         }
     ],
     "workflows": [
@@ -88,8 +88,13 @@
     ],
     // Inherited by every environment. v2 swaps the thumbnail render queue,
     // replaced by RenderThumbnailWorkflow, for the push hub.
+    // PART_RENDERER has no Container here: `wrangler dev` would need Docker.
+    // Without one, its jobs are dropped and the browser renders instead.
     "durable_objects": {
-        "bindings": [{ "name": "CLIENT_RELAY", "class_name": "ClientRelay" }]
+        "bindings": [
+            { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+            { "name": "PART_RENDERER", "class_name": "PartRenderer" }
+        ]
     },
     "migrations": [
         {
@@ -104,6 +109,10 @@
         {
             "tag": "v3",
             "renamed_classes": [{ "from": "PushHub", "to": "ClientRelay" }]
+        },
+        {
+            "tag": "v4",
+            "new_sqlite_classes": ["PartRenderer"]
         }
     ],
     /**
@@ -132,10 +141,11 @@
      * redeclares its full set. Deploy with `wrangler deploy --env <name>`.
      */
     "env": {
-        "cert": {
+        "staging": {
             "cache": {
                 "enabled": true
             },
+            // The D1 and R2 are named cert, and keep those names: they hold staging's data.
             "d1_databases": [
                 {
                     "binding": "DB",
@@ -156,9 +166,9 @@
                     "bucket_name": "frc-design-app-cert-blob"
                 },
                 {
-                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    // The parts cache: this environment's renders of generated parts; see generated-parts.md.
                     "binding": "PARTS",
-                    "bucket_name": "frcdesign-parts"
+                    "bucket_name": "frc-design-app-parts-staging"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
@@ -170,46 +180,61 @@
             ],
             "workflows": [
                 {
-                    "name": "reload-library-workflow-cert",
+                    "name": "reload-library-workflow-staging",
                     "binding": "RELOAD_LIBRARY_WORKFLOW",
                     "class_name": "ReloadLibraryWorkflow",
                     // A forced reload of a large library runs every group's steps in one instance.
                     "limits": { "steps": 25000 }
                 },
                 {
-                    "name": "render-thumbnail-workflow-cert",
+                    "name": "render-thumbnail-workflow-staging",
                     "binding": "RENDER_THUMBNAIL_WORKFLOW",
                     "class_name": "RenderThumbnailWorkflow"
                 },
                 {
-                    "name": "version-manager-workflow-cert",
+                    "name": "version-manager-workflow-staging",
                     "binding": "VERSION_MANAGER_WORKFLOW",
                     "class_name": "VersionManagerWorkflow"
                 },
                 {
-                    "name": "auto-assembly-workflow-cert",
+                    "name": "auto-assembly-workflow-staging",
                     "binding": "AUTO_ASSEMBLY_WORKFLOW",
                     "class_name": "AutoAssemblyWorkflow"
                 },
                 {
-                    "name": "load-featurescripts-workflow-cert",
+                    "name": "load-featurescripts-workflow-staging",
                     "binding": "LOAD_FEATURESCRIPTS_WORKFLOW",
                     "class_name": "LoadFeatureScriptsWorkflow"
                 }
             ],
             "durable_objects": {
                 "bindings": [
-                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" }
+                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+                    { "name": "PART_RENDERER", "class_name": "PartRenderer" }
                 ]
             },
+            // Renders the parts cache's gaps; see renderer-container.ts. Built
+            // from the repo root, which the Dockerfile copies fs/src from.
+            "containers": [
+                {
+                    "class_name": "PartRenderer",
+                    "image": "./containers/renderer/Dockerfile",
+                    "image_build_context": ".",
+                    "max_instances": 3,
+                    "instance_type": "standard-1"
+                }
+            ],
             "vars": {
                 "OWNER_USER_ID": "5eace32713a966103efd2a9c",
-                // Production, not because cert is production, but because
+                // Production, not because staging is production, but because
                 // FORCE_SIGNED_IN and VITE_ACCESS_LEVEL_OVERRIDE are gated on
                 // this alone: anything but "production" leaves them armed.
                 "NODE_ENV": "production",
-                "APP_URL": "https://frc-design-app-cert.frcdesign-org.workers.dev",
-                "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af"
+                "APP_URL": "https://staging.frcdesign.org",
+                "ENVIRONMENT": "staging",
+                "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af",
+                // The account's workers.dev subdomain, where Previews live; set in setup (docs/staging-runbook.md).
+                "WORKERS_SUBDOMAIN": "frcdesign-org"
             },
             "limits": {
                 "subrequests": 1000
@@ -239,9 +264,9 @@
                     "bucket_name": "frc-design-app-prod-blob"
                 },
                 {
-                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    // The parts cache: this environment's renders of generated parts; see generated-parts.md.
                     "binding": "PARTS",
-                    "bucket_name": "frcdesign-parts"
+                    "bucket_name": "frc-design-app-parts"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
@@ -282,13 +307,26 @@
             ],
             "durable_objects": {
                 "bindings": [
-                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" }
+                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+                    { "name": "PART_RENDERER", "class_name": "PartRenderer" }
                 ]
             },
+            // Renders the parts cache's gaps; see renderer-container.ts. Built
+            // from the repo root, which the Dockerfile copies fs/src from.
+            "containers": [
+                {
+                    "class_name": "PartRenderer",
+                    "image": "./containers/renderer/Dockerfile",
+                    "image_build_context": ".",
+                    "max_instances": 3,
+                    "instance_type": "standard-1"
+                }
+            ],
             "vars": {
                 "OWNER_USER_ID": "5eace32713a966103efd2a9c",
                 "NODE_ENV": "production",
                 "APP_URL": "https://app.frcdesign.org",
+                "ENVIRONMENT": "production",
                 "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af"
             },
             "limits": {

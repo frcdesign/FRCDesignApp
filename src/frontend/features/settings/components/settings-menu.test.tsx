@@ -5,7 +5,10 @@ import {
     useOnshapeLaunch,
     useTargetElement
 } from "../../../lib/onshape-params";
-import { setEmulatedElementType } from "../../../lib/onshape-emulation";
+import {
+    setEmulatedElementType,
+    useDeploymentDemo
+} from "../../../lib/onshape-emulation";
 import userEvent from "@testing-library/user-event";
 import { use } from "react";
 import {
@@ -239,5 +242,30 @@ describe("the admin settings", () => {
         renderSettings({}, AccessLevel.USER);
 
         expect(screen.queryByText("Admin settings")).toBeNull();
+    });
+});
+
+describe("the demo document", () => {
+    it("is offered to anyone signed in where the deployment has one, outside the admin settings", async () => {
+        const user = userEvent.setup();
+        useDeploymentDemo.setState({
+            demo: {
+                documentId: "a".repeat(24),
+                workspaceId: "b".repeat(24),
+                partStudioId: "c".repeat(24),
+                assemblyId: "d".repeat(24)
+            }
+        });
+        renderSettings({}, AccessLevel.USER);
+
+        await user.click(screen.getByLabelText("Demo document"));
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Demo document")).toBe("Assembly");
+    });
+
+    it("isn't offered where the deployment has none", () => {
+        renderSettings({}, AccessLevel.USER);
+        expect(screen.queryByLabelText("Demo document")).toBeNull();
     });
 });

@@ -149,6 +149,8 @@ export interface RenderTarget {
     microversionId: string;
     /** Empty for an insertable with nothing to configure. */
     parameters: ConfigurationParameter[];
+    /** A generated part's files come from the parts cache, never Onshape. */
+    isGenerated: boolean;
 }
 
 /** The insertable's current version, which is what the library shows. */
@@ -163,6 +165,7 @@ export async function renderTargetOf(
             versionId: insertables.versionId,
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
+            isGenerated: insertables.isGenerated,
             parameters: configurations.parameters
         })
         .from(insertables)
@@ -179,6 +182,7 @@ export async function renderTargetOf(
         libraryId: row.libraryId,
         path: toElementPath(row),
         microversionId: row.microversionId,
-        parameters: row.parameters ?? []
+        parameters: row.parameters ?? [],
+        isGenerated: row.isGenerated
     };
 }

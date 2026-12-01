@@ -9,26 +9,27 @@ account's API allocation. There are three kinds:
 - **Insertable thumbnails** — an insertable in its default configuration,
   stored by the load.
 - **Generated parts' thumbnails** — every configuration of a generated part,
-  copied by the load from the files its release uploaded.
+  rendered by the app's own renderer, never Onshape: copied by the load from
+  the parts cache, or rendered by the browser on a miss.
 - **Group thumbnails** — the document's thumbnail tab, stored by the load.
 - **Configuration thumbnails** — one configuration of an insertable, rendered on
   demand the first time someone picks it.
 
 ## Code map
 
-| Path                                                        | Role                                                                           |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `src/backend/features/thumbnails/keys.ts`                   | R2 keys and app urls; shared with the client so both build the same url        |
-| `src/backend/features/thumbnails/store.ts`                  | `putThumbnail`, `uploadThumbnails` (both sizes of an insertable's default)     |
-| `src/backend/features/thumbnails/routes.ts`                 | Serving stored thumbnails, starting a render, **Reload thumbnail**             |
-| `src/backend/features/thumbnails/render.ts`                 | `requestRender`: starts one configuration's render, at most once               |
-| `src/backend/features/thumbnails/render-workflow.ts`        | `RenderThumbnailWorkflow`: waits out Onshape's render and stores both sizes    |
-| `src/backend/features/thumbnails/reload.ts`                 | The **Reload thumbnail** action for one insertable or group                    |
-| `src/backend/features/thumbnails/reconcile.ts`              | `deleteStaleThumbnails`: removes objects nothing points at                     |
-| `src/backend/features/generated-parts/part-files.ts`        | `readStudioFiles`, `copyPartFiles`: a generated part's thumbnails from `PARTS` |
-| `src/backend/lib/onshape/endpoints/thumbnails.ts`           | Onshape calls: element thumbnail, thumbnail id, thumbnail by id                |
-| `src/frontend/features/thumbnails/components/thumbnail.tsx` | `CardThumbnail` (rows) and `PreviewImageCard` (insert menu)                    |
-| `src/frontend/features/thumbnails/render-wait.ts`           | `loadRenderedImage`: starts a render on a miss, waits for its push             |
+| Path                                                        | Role                                                                        |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `src/backend/features/thumbnails/keys.ts`                   | R2 keys and app urls; shared with the client so both build the same url     |
+| `src/backend/features/thumbnails/store.ts`                  | `putThumbnail`, `uploadThumbnails` (both sizes of an insertable's default)  |
+| `src/backend/features/thumbnails/routes.ts`                 | Serving stored thumbnails, starting a render, **Reload thumbnail**          |
+| `src/backend/features/thumbnails/render.ts`                 | `requestRender`: starts one configuration's render, at most once            |
+| `src/backend/features/thumbnails/render-workflow.ts`        | `RenderThumbnailWorkflow`: waits out Onshape's render and stores both sizes |
+| `src/backend/features/thumbnails/reload.ts`                 | The **Reload thumbnail** action for one insertable or group                 |
+| `src/backend/features/thumbnails/reconcile.ts`              | `deleteStaleThumbnails`: removes objects nothing points at                  |
+| `src/backend/features/generated-parts/parts-cache.ts`       | `serveCachedFile`: a generated part's thumbnails from the parts cache       |
+| `src/backend/lib/onshape/endpoints/thumbnails.ts`           | Onshape calls: element thumbnail, thumbnail id, thumbnail by id             |
+| `src/frontend/features/thumbnails/components/thumbnail.tsx` | `CardThumbnail` (rows) and `PreviewImageCard` (insert menu)                 |
+| `src/frontend/features/thumbnails/render-wait.ts`           | `loadRenderedImage`: starts a render on a miss, waits for its push          |
 
 ## Storage
 
@@ -43,8 +44,8 @@ Each object carries `microversionId` and `configurationKey` as custom metadata,
 and is stored with an immutable one-year cache header. Nothing expires on a
 timer; see cleanup below.
 
-Generated parts' thumbnails are PNGs copied from **R2 (`PARTS`)**, robot-code's
-bucket (see [generated-parts.md](./generated-parts.md)); the app only reads it.
+Generated parts' thumbnails are PNGs copied from **R2 (`PARTS`)**, the
+environment's parts cache (see [generated-parts.md](./generated-parts.md)).
 Once copied, they are stored, served and cleaned up as any other.
 
 **D1**: `insertables.small_thumbnail_url` / `large_thumbnail_url` and the same on
@@ -69,21 +70,20 @@ Once copied, they are stored, served and cleaned up as any other.
 
 ### Generated parts' thumbnails, during a load
 
-A generated tab whose manifest names `partFiles` asks Onshape for no thumbnail:
+A generated tab asks Onshape for no thumbnail:
 
-1. One step reads the release's `index.json` from `PARTS` and keeps the tab's
-   studio's configurations (`readStudioFiles`).
+1. One step lists the parts cache for the tab's studio, at the current
+   renderer version (`cachedConfigurations`).
 2. Steps of `PART_FILES_BATCH` (100) configurations each copy both sizes to
-   `thumbnailKey`, keyed by `partFileKey`: `toKey` of the configuration's values, normalized
-   as a download's selection is. The default's land on the default keys. Each
-   configuration costs up to six R2 calls, so a step stays inside cert's 1,000
-   subrequests.
-3. With the default's copied, the insertable's urls point at them. Without
-   them, or when copying fails, the load asks Onshape for the default as for
-   any tab.
+   `thumbnailKey`, and the STEP file to `exportKey`, by the cached key
+   (`serveCachedFile`). Each configuration costs up to six R2 calls, so a step
+   stays inside staging's 1,000 subrequests.
+3. The insertable's urls point at the default's keys, whether it's cached or
+   not.
 
-A configuration missing from the index is rendered through Onshape on demand,
-as for a hand-modeled part.
+A configuration the cache lacks misses; the browser renders it, uploads it, and
+it's served from then on (see
+[generated-parts.md](./generated-parts.md#rendering-in-the-browser)).
 
 ### Serving
 
@@ -129,14 +129,16 @@ start one, so a cold search cannot start a render per row.
 On the client, `loadRenderedImage` fetches; on the first miss it starts the
 render and fetches again at once, then waits for the push (or its 60-second
 deadline) before fetching once more. The row shows the insertable's default
-meanwhile.
+meanwhile. For a generated part, starting the render is the browser's own
+render and upload (`renderMissing`), never this workflow; the fetch after it
+finds the uploaded file.
 
 ### Reload thumbnail
 
 Editors can refetch one insertable's or group's thumbnail from its menu
 (`POST /api/reload-thumbnail/library/:libraryId`, naming the group or insertable
-in the body). A generated part whose set's stored catalog names `partFiles`
-copies its default's again from `PARTS`, asking Onshape nothing. It fetches again as a load does (the version, then the
+in the body). A generated part copies its default's again from the parts
+cache, asking Onshape nothing, and keeps its urls when the cache lacks them. It fetches again as a load does (the version, then the
 document's workspace), overwriting each stored size only once its new image is
 in hand, clears `THUMBNAIL_FAILED` and bumps the library version. Onshape still
 rendering answers 503 and leaves what was stored. A group's tab is picked as a
@@ -227,8 +229,8 @@ it is disconnected is still picked up by the insert menu when its minute is up.
   cached.
 - Serving never starts a render; only `POST /api/render-thumbnail/...` does, for
   a signed-in caller, and at most one instance runs per key.
-- A generated part's copied thumbnails come from the release its manifest
-  names, in the version the load reads.
+- A generated part's thumbnails come from the parts cache, at the release its
+  manifest names in the version the load reads. None comes from Onshape.
 - Configuration renders are resolved and fetched on the version. Element and
   group thumbnails are read from the version, and from the document's own
   workspace only when the version won't give one up.
@@ -263,12 +265,12 @@ it is disconnected is still picked up by the insert menu when its minute is up.
   never asks for both sizes at once. Two configurations rendering for one user
   at the same moment can still disturb each other; the insert menu renders one
   at a time.
-- **Generated parts' thumbnails are copied at load.** robot-code renders
-  every configuration offline, so a picked configuration shows at once,
+- **Generated parts' thumbnails are copied at load.** The parts cache holds
+  each configuration once rendered, so a picked configuration shows at once,
   without a render workflow. Copying into `BLOB` keeps serving, search,
   favorites, recents and cleanup unchanged. They don't match Onshape's
   renders pixel for pixel.
 - **No R2 lifecycle rule.** Renders are meant to last; cleanup deletes what is
   orphaned instead of expiring what might still be shown.
 
-_Last reviewed: 2026-10-04_
+_Last reviewed: 2026-11-30_

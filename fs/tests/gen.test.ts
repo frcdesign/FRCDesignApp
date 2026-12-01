@@ -186,35 +186,24 @@ it("gen tables command", async () => {
 
 // Imports
 
-const [ID_A, ID_B, VERSION_1, VERSION_2] = ["a".repeat(24), "b".repeat(24), "1".repeat(24), "2".repeat(24)];
-
-it("resolves imports", async () => {
+it("imports by path", async () => {
     write(
         `${tmp}/profiles.ts`,
         `import { Import } from "${GEN}";\nexport const CONTENTS = [new Import("core/sketchData.fs"), new Import("core/a.fs", true)];\n`
     );
-    const synced: Record<string, [string, string]> = { "core/sketchData.fs": [ID_A, VERSION_1], "core/a.fs": [ID_B, VERSION_1] };
-    let [result] = await generate(nodeFiles, tmp, "2960", synced);
-    expect(result!.code.split("\n").slice(2, 4)).toEqual([
-        `import(path : "${ID_A}", version : "${VERSION_1}"); // core/sketchData.fs`,
-        `export import(path : "${ID_B}", version : "${VERSION_1}"); // core/a.fs`
-    ]);
-    // Onshape manages import versions, so a newer one in the file is kept...
-    fs.writeFileSync(result!.output, result!.code.replaceAll(VERSION_1, VERSION_2));
-    [result] = await generate(nodeFiles, tmp, "2960", synced);
-    expect(result!.changed).toBe(false);
-    // ...and the annotations resolve imports without the sync state
-    [result] = await generate(nodeFiles, tmp, "2960", {});
-    expect(result!.changed).toBe(false);
-
-    // Studios which aren't synced are imported by path, which `fs push` resolves
-    fs.unlinkSync(result!.output);
     write(`${tmp}/core/sketchData.fs`, "");
     write(`${tmp}/core/a.fs`, "");
-    [result] = await generate(nodeFiles, tmp, "2960", {});
-    expect(result!.code.split("\n")[2]).toBe('import(path : "core/sketchData.fs", version : ""); // core/sketchData.fs');
+    let [result] = await generate(nodeFiles, tmp, "2960");
+    expect(result!.code.split("\n").slice(2, 4)).toEqual([
+        'import(path : "core/sketchData.fs", version : "");',
+        'export import(path : "core/a.fs", version : "");'
+    ]);
+    fs.writeFileSync(result!.output, result!.code);
+    [result] = await generate(nodeFiles, tmp, "2960");
+    expect(result!.changed).toBe(false);
+
     fs.unlinkSync(`${tmp}/core/a.fs`);
-    await expect(generate(nodeFiles, tmp, "2960", {})).rejects.toThrow(/imports core\/a\.fs, which doesn't exist/);
+    await expect(generate(nodeFiles, tmp, "2960")).rejects.toThrow(/imports core\/a\.fs, which doesn't exist/);
 });
 
 it("needs a resolver for imports", () => {

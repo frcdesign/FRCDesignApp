@@ -1,4 +1,4 @@
-# Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On cert, makes the soft releases
+# Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On staging, makes the soft releases
 # releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
 # them hard. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
 # ONSHAPE_SECRET_KEY secrets.
@@ -6,7 +6,7 @@ name: Onshape
 
 on:
   push:
-    branches: [cert, main]
+    branches: [staging, main]
     # What a release reads; a push of the app alone has nothing to release
     paths:
       - releases/**
@@ -31,20 +31,20 @@ permissions:
 jobs:
   release:
     # Not for what a run of it pushed (which a deploy key's push starts again): it releases nothing new
-    if: github.ref_name == 'cert' && github.event.head_commit.author.name != 'github-actions[bot]'
+    if: github.ref_name == 'staging' && github.event.head_commit.author.name != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    # Holds the secrets, for cert and main alone
+    # Holds the secrets, for staging and main alone
     environment: onshape
     env:
       API_ACCESS_KEY: ${{ secrets.ONSHAPE_ACCESS_KEY }}
       API_SECRET_KEY: ${{ secrets.ONSHAPE_SECRET_KEY }}
-      FS_BRANCH: cert
+      FS_BRANCH: staging
     steps:
       - uses: actions/checkout@v4
         with:
           # fs recognizes Onshape's code in git history
           fetch-depth: 0
-          # Pushes with the deploy key in DEPLOY_KEY, which cert's ruleset lets bypass its pull requests (the
+          # Pushes with the deploy key in DEPLOY_KEY, which staging's ruleset lets bypass its pull requests (the
           # workflow's own token can't be); without it, with the token
           ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: actions/setup-node@v4
@@ -58,10 +58,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # What a merged pull request changed: a tab Push FeatureScripts made is paired with its file by name and its
+      # element id committed, and a deleted file's tab goes. Staging's code is what the backend holds once merged.
+      - name: Push FeatureScripts to the backend
+        run: |
+          npm run fs -- push --force --yes
+          git add fs-studios.json
+          git diff --cached --quiet || git commit -m "Record the FeatureScripts' new tabs"
       - name: Make the releases asked for
         run: npm run fs -- releases --run
       - name: Push what releasing committed
-        run: git push origin HEAD:cert
+        run: git push origin HEAD:staging
 
   publish:
     if: github.ref_name == 'main'

@@ -10,7 +10,7 @@ arrow on each hole.
 There are three pieces:
 
 - **The app** serves each part's mesh. A generated part's comes from its
-  release, made by the FeatureScript renderer. Any other's is made once from
+  render, made by the FeatureScript renderer. Any other's is made once from
   Onshape's tessellation, and stored.
 - **The panel** fetches the meshes and posts them, with the flip arrows, to the
   Onshape page.
@@ -222,13 +222,14 @@ from `companionManifest` in `src/extension/manifest.ts`:
   in `encodePreviewMesh`'s format. The configuration is the selection's
   `ConfigurationKey`, url-encoded, or `default`. A key names an element's
   version, so a stored mesh is never stale. A generated part's are copied from
-  its release's files at load, with custom metadata `source: part-files`
-  (see [generated-parts.md](./generated-parts.md)). The rest are made on
-  demand. Deleted with their element's thumbnails once a load orphans them.
-  A forced reload deletes those made on demand, keeping those copied from
-  part files (`deleteStaleThumbnails`, see [thumbnails.md](./thumbnails.md)).
-- **R2** (`PARTS`) `<set>/v<version>/<set>/<studio>/<choices>.mesh` — a
-  release's preview meshes, which `fs render --all` writes.
+  the parts cache, by a load or once rendered, with custom metadata
+  `source: part-files` (see [generated-parts.md](./generated-parts.md)). The
+  rest are made on demand. Deleted with their element's thumbnails once a load
+  orphans them. A forced reload deletes those made on demand, keeping those
+  copied from the parts cache (`deleteStaleThumbnails`, see
+  [thumbnails.md](./thumbnails.md)).
+- **R2** (`PARTS`) `<release>/r<RENDERER_VERSION>/<studio>/<key>.mesh` — a
+  generated part's rendered preview mesh, in the parts cache.
 - **KV** `seen-hints:` — `Hint.CONNECTED_COMPANION`, once the extension has
   answered; see [auth.md](./auth.md).
 - **localStorage** (`ui-state`): `companionTipCount`.
@@ -266,17 +267,18 @@ Both offers show only inside Onshape, in a browser that can install it
   (`useCompanionTip`). It shows at most once a page load and three times in
   all, and never once the extension has connected on any computer.
 
-### Making a release's meshes — `fs render --all`
+### Rendering a generated part's mesh
 
-1. The renderer builds every configuration of a part set in the evaluator, on
-   OpenCascade (see
+1. The renderer builds a configuration in the evaluator, on OpenCascade, in
+   the browser or the renderer Container (see
+   [generated-parts.md](./generated-parts.md) and
    [rendering.md](../featurescripts/rendering.md)).
-2. It meshes each, as for its thumbnails (`meshPart`): triangles grouped by
+2. It meshes it, as for its thumbnails (`meshPart`): triangles grouped by
    the body's appearance, or a face's own, and the edges a drawing shows.
-3. It writes that as `.mesh` beside its thumbnails and STEP file
-   (`previewMeshFile`), and names it in the index's `files`.
-4. A load copies each into `previews/`, keyed as the preview route keys it
-   (`copyPartFiles`).
+3. It writes that as its `mesh` file beside its thumbnails and STEP file
+   (`partFiles`, `previewMeshFile`), into the parts cache.
+4. It's copied into `previews/`, keyed as the preview route keys it
+   (`serveCachedFile`). Until then, the route answers 404 for it.
 
 ### Previewing Auto Assembly
 

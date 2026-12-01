@@ -2,7 +2,7 @@
  * Turns the extracted legacy favorites into D1 statements for one environment.
  *
  *     node scripts/migrate-favorites/build-sql.ts \
- *         --favorites out/favorites.json --env cert --out out/favorites.sql
+ *         --favorites out/favorites.json --env staging --out out/favorites.sql
  *
  * Reads the target's own `insertables` and `configurations` over wrangler,
  * because two of the three things a legacy favorite needs are only knowable

@@ -1,0 +1,98 @@
+name: Preview closed
+
+# Deletes a closed pull request's Preview and its D1, KV and R2, once Preview
+# build has recorded the close. Runs from the default branch, as preview.yml
+# does. Staging drops anyone's choice of it on their next open.
+
+on:
+    workflow_run:
+        workflows: [Preview build]
+        types: [completed]
+
+permissions: {}
+
+env:
+    WRANGLER: npx --yes wrangler@4.169.1
+
+jobs:
+    pull-request:
+        if: >
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'pull_request' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
+        runs-on: ubuntu-latest
+        permissions:
+            actions: read
+            contents: read
+            pull-requests: read
+        outputs:
+            number: ${{ steps.check.outputs.number }}
+            state: ${{ steps.check.outputs.state }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - uses: actions/download-artifact@v4
+              with:
+                  name: pull-request
+                  path: ${{ runner.temp }}/pull-request
+                  run-id: ${{ github.event.workflow_run.id }}
+                  github-token: ${{ github.token }}
+
+            - name: Check the pull request
+              id: check
+              run: npx tsx scripts/environments/pull-request.ts "$RUNNER_TEMP/pull-request/number"
+              env:
+                  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+                  GITHUB_TOKEN: ${{ github.token }}
+
+    teardown:
+        needs: pull-request
+        if: needs.pull-request.outputs.state == 'closed'
+        runs-on: ubuntu-latest
+        environment: pr
+        permissions:
+            contents: read
+        # Shared with preview.yml, so a teardown waits for a deploy.
+        concurrency:
+            group: preview-${{ needs.pull-request.outputs.number }}
+        env:
+            PREVIEW: pr-${{ needs.pull-request.outputs.number }}
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Empty the Preview's bucket
+              run: |
+                  origin=$(npx tsx scripts/environments/preview-config.ts origin "$PREVIEW")
+                  for _ in $(seq 1 200); do
+                      curl -fsS -X POST "$origin/api/preview/teardown" | jq -e '.emptied' > /dev/null && break
+                  done
+              continue-on-error: true
+
+            - name: Delete the Preview
+              run: $WRANGLER preview delete --name "$PREVIEW" --skip-confirmation --worker-name frc-design-app-preview
+              continue-on-error: true
+
+            - name: Delete its D1, KV and R2
+              run: npx tsx scripts/environments/cloudflare.ts teardown "$PREVIEW"

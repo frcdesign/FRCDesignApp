@@ -21,7 +21,7 @@ It makes `robot-code/<branch>` in four steps:
    resolve and commit, then run `move-branch.sh --finish`.
 3. It commits the branch's files, run through `reorg.ts`, over the move's. That
    commit differs from the move by the branch's own changes alone.
-4. It merges `origin/cert`. Resolve any conflicts with later work and commit.
+4. It merges `origin/staging`. Resolve any conflicts with later work and commit.
 
 Then run `uv run pytest` and `uv run fs check`, push the branch, and open its
 pull request.

@@ -10,8 +10,10 @@ export enum StepExportState {
 export enum StepExportKind {
     /** Onshape is exporting it; poll the status route, then fetch the file route. */
     TRANSLATION = "translation",
-    /** A generated part's file robot-code built, stored and ready. */
-    STORED = "stored"
+    /** A generated part's file from the parts cache, stored and ready. */
+    STORED = "stored",
+    /** A generated part's file the parts cache lacks: the browser renders it (`render-contract.ts`), then asks again. */
+    RENDER = "render"
 }
 
 export type StepExportOut =
@@ -24,7 +26,8 @@ export type StepExportOut =
           kind: StepExportKind.STORED;
           /** The route serving it, which the browser navigates to. */
           url: string;
-      };
+      }
+    | { kind: StepExportKind.RENDER };
 
 export interface StepExportStatus {
     state: StepExportState;

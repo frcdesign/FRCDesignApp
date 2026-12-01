@@ -73,7 +73,7 @@ npm run fs -- push robotFrame --to enterprise   # push one FeatureScript (and wh
 
 A file stays synced with its Feature Studio through `fs-studios.json`, which maps the studio's element id to the
 file. A rename that `fs` doesn't follow looks like a deleted file and a new one, and pushing that would delete the
-tab and create another, breaking every document that imports it (imports are by element id). So:
+tab and create another, breaking every document that imports it (Onshape imports by element id). So:
 
 - Renaming or moving files and folders in VS Code updates `fs-studios.json` right away, and updates imports of them
   by path (`import(path : "core/utils.fs", version : "")`), through the language server.
@@ -99,14 +99,34 @@ npm run fs -- tabs --rename      # rename tabs to match their files' names (asks
 `fs link` doesn't change either side: run `fs status` afterwards to see how they differ. Released tabs (see
 [Releasing](#releasing)) are never renamed.
 
+### Imports by path
+
+Git holds imports of other tabs in the document by their path in `featurescripts/`, with no version:
+
+```
+import(path : "core/myNewUtils.fs", version : "");
+```
+
+Onshape holds them by element id and version. `fs push` resolves each path to its tab's element id and the tab's
+current version, only in what it sends; the local file keeps the path. `fs pull` turns the element ids of tabs in
+`fs-studios.json` back into paths. Imports from other documents and std's stay as they are.
+
+Whether a studio changed is decided on paths, ignoring import versions. A change to `b.fs` doesn't make `a.fs`, which
+imports it, need a push: Onshape updates `a`'s import itself.
+
+`fs-studios.json` maps each file to its tab and lists the released ones. A push writes to it only the element id of a
+tab it creates.
+
+`npm run fs -- paths` rewrites imports by element id in `featurescripts/` as imports by path, from
+`fs-studios.json` (no API calls). Run it after pasting code copied from Onshape.
+
 ### What a push does
 
 A file is pushed after the files it imports that are pushed with it, naming the versions they were just given:
 Onshape rewrites the import in a tab pushed before the tab it imports, which would leave the local file behind.
 
-After pushing, `fs push` commits what it pushed (and the tabs it deleted) to git, as it now is in Onshape: imports by
-path resolved to element ids, import versions from Onshape, and `fs-studios.json` with any new tabs' ids. Nothing else
-is committed, even what's already staged, so the repo always has what each push sent.
+After pushing, `fs push` commits what it pushed (and the tabs it deleted) to git, with `fs-studios.json` and any new
+tabs' ids. Nothing else is committed, even what's already staged.
 
 Commands which sync or change `fs-studios.json` hold a lock (`.fs.lock`) while they run, so two at once (from two
 terminals, or two agents) don't lose each other's changes, like the element ids of tabs a push creates; the second
@@ -120,12 +140,8 @@ New files become new Feature Studios at the top level of the document (the API c
 tabs in Onshape if you like, `fs` won't care. The API doesn't report compile errors, so run `fs check` first (see
 below) and check new code in Onshape.
 
-Studios import each other by element id, which a new file doesn't have until it's pushed. Import it by its path in
-`featurescripts/` instead, and `fs push` resolves it (in the local file too) once the studio exists:
-
-```
-import(path : "core/myNewUtils.fs", version : "");
-```
+A new file is imported by its path like any other (see [Imports by path](#imports-by-path)); `fs push` creates its
+tab before resolving the imports of it.
 
 FeatureScripts named `*.local.fs`, like another lighten feature kept for reference, stay in the repo too: they
 aren't synced with tabs, and `fs check` and `fs format` skip them unless they're named (`fs check
@@ -153,7 +169,7 @@ run as often as you like from any branch. `fs build SET --to DOC` builds a part 
   overwritten, without checking whether it changed in Onshape, and a missing one is created at the top level. Nothing
   in the target is deleted, and its other tabs are left alone.
 - Imports are pointed at the target's tabs, at the versions just pushed, as each is pushed after what it imports; the
-  local files keep importing the backend's tabs (or by path).
+  local files keep their imports by path.
 - A document with `keys` is reached with them alone: `fs push --to` doesn't touch the backend. One reached with the
   usual keys must be **public or link-shared** (link sharing is enough): fs lists a document's tabs and their
   microversions with anonymous requests (see [API usage](#api-usage)), which only work for those, so it checks first,
@@ -170,21 +186,16 @@ checking the document can be opened by anyone with its link.
 Images (SVGs and PNGs) in `featurescripts/` are synced with image tabs in the backend document the same way, so
 icons live in the repo too: `fs push` uploads new and changed ones, and `fs pull` downloads ones changed in Onshape
 (placing new ones beside the files which import them). Images named `*.local.png` (or `*.local.svg`), like screenshots
-for reference, stay in the repo and aren't synced. Studios import them like other tabs, by element id, and use
-their `BLOB_DATA`:
-
-```
-RobotIcon::import(path : "233760ca14ddd2085de9c219", version : "f7c25b250b6b31d37d4e95ff");
-
-annotation { "Feature Type Name" : "Robot grid", "Icon" : RobotIcon::BLOB_DATA }
-```
-
-A new image doesn't have an element id until it's pushed, so import it by its path, and `fs push` uploads it and
-resolves the import:
+for reference, stay in the repo and aren't synced. Studios import them like other tabs, by path, and use their
+`BLOB_DATA`:
 
 ```
 GridIcon::import(path : "grid/gridIcon.svg", version : "");
+
+annotation { "Feature Type Name" : "Robot grid", "Icon" : GridIcon::BLOB_DATA }
 ```
+
+`fs push` uploads a new image before resolving the imports of it.
 
 When an image changes, `fs push` also points the imports of it at its new version, and pushes the studios importing
 it. `fs-studios.json` maps image tabs to files under `images`; `fs mv` and `fs status` treat images like studios.
@@ -204,31 +215,49 @@ Every command takes the same kinds of targets as `fs push`, and `--help` lists e
 
 ### How conflicts are detected
 
-`fs` never silently overwrites work. For each Feature Studio it compares the local file, the Feature Studio in
-Onshape, and what the studio looked like the last time it was pushed or pulled. That last-synced state is kept
-per machine in `.fs-state.json` (gitignored). On a fresh clone, Onshape's contents are instead compared
-against the file's recent git history: if Onshape matches a committed version, local edits are safe to push.
+`fs` never silently overwrites work. Every push ends each studio's Onshape copy with one comment line, its
+**push record**:
 
-Which file each Feature Studio is synced with is kept in `fs-studios.json`, which is checked in. Commit it when
-`fs` changes it (when studios are added, deleted, or moved).
+```
+// Pushed by fs from my-branch: 3f2a…
+```
 
-- Only the local file changed: `fs push` updates Onshape.
-- Only Onshape changed: `fs push` leaves it alone (without downloading it to check), and `fs status` and `fs pull`
-  report it.
-- Both changed: `fs push` lists it and asks whether to overwrite Onshape's changes with the local file (yes by
-  default; `fs pull --force` keeps Onshape's instead). Without a terminal to ask in, it's skipped, and
-  `fs push --force` overwrites it without asking. `fs pull` and `fs sync` skip it; `fs diff` shows both sides.
+It names the branch and the content hash of what was pushed, without the line. It's written in the same call as the
+code, so it costs nothing and can't race another push. Pull, `fs diff` and every comparison strip it, so it never
+reaches git; `fs check` reports one that did, and `fs check --fix` removes it. Push FeatureScripts in a Preview
+writes the same line (see [environments.md](../architecture/environments.md#push-featurescripts)).
 
-Changes to the `version` of imports of other tabs in the document (`import(path : "<element id>", version :
-"...")`) are never treated as edits, since Onshape manages them itself and may update them when the imported tab
-changes. When Onshape's are newer, `fs pull` and `fs sync` copy them into the local file (as `fs push` does for the
-files it pushes), and `fs push` never sends older ones.
+A push sends only what its branch changed: files that differ from the merge-base with `main_branch` (B), uncommitted
+changes, and new files. On `main_branch` or `publish_branch`, without a `main_branch`, or with no merge-base, it
+sends everything. Each studio it would send is decided from Onshape's copy (O) and the local file (L):
+
+- O equals L: skipped.
+- O's record matches O and names this branch: overwritten. It's this branch's own last push.
+- O equals B: overwritten. Onshape holds what the branch started from.
+- Anything else is a conflict, listed with its reason, "edited in Onshape" or "last pushed from branch X". `fs push`
+  asks whether to overwrite them (yes by default). Without a terminal it skips them, and `fs push --force`
+  overwrites them without asking.
+
+`fs status` and `fs pull` count a studio as changed in Onshape only when L equals B and O differs. A studio both sides
+changed is a conflict: `fs diff` shows both, and `fs pull --force` keeps Onshape's.
+
+A studio with no record conflicts until a push writes one. So until staging's next push records every studio, a
+branch's second push of a studio Onshape changed is a conflict.
+
+`.fs-cache.json` (gitignored) caches each tab's hash and record by microversion, so a tab is downloaded only when it
+changed. It decides nothing: losing it costs only calls. Which file each Feature Studio is synced with is kept in
+`fs-studios.json`, which is checked in. Commit it when `fs` changes it (when studios are added, deleted, or moved).
+
+Images are decided the same way, without a record: an image can't carry one.
+
+Imports are compared as paths, and their versions are never treated as edits (see
+[Imports by path](#imports-by-path)): Onshape manages them itself, and updates them when the imported tab changes.
 
 Files are matched to Feature Studios by element id once synced, so renaming or moving either the file or the tab
 doesn't break the link. (On a fresh clone, studios are matched to the local file with the same name.)
 
 Deleting a file and running `fs push` (or `fs sync`) deletes its tab in Onshape, after asking for confirmation
-(`--yes` skips it). If the tab changed in Onshape since it was last synced, `fs push` asks first, as for files changed on both sides
+(`--yes` skips it). If the tab is neither this branch's last push nor B, `fs push` asks first, as for conflicts
 (`fs push --force` deletes it anyway), or if another file still imports it. `fs pull --force` restores a deleted file instead. Only deletions
 `fs` has seen are tracked: on a fresh clone, a tab with no file is just pulled. A tab deleted in Onshape is
 recreated by `fs push` unless you delete the file. A recreated tab has a new id, so files importing its old one
@@ -248,11 +277,11 @@ they fall back to signed calls, which do). The backend and frontend documents ar
 
 - Listing the backend document's tabs: 1 anonymous call. Every command that talks to Onshape does this first, to
   get each tab's microversion.
-- A studio is only downloaded when its microversion changed since the last sync, so on a new machine the first
+- A studio is only downloaded when its microversion changed since it was cached, so on a new machine the first
   run downloads each studio once. A changed microversion doesn't always mean changed code (e.g. it may change
   when a tab it imports changes, which happens to most studios between pushes); then the download just confirms
-  nothing needs doing. `fs push` doesn't download studios unchanged locally (except with `--force`), since it
-  wouldn't push them either way, so it only downloads the ones it's pushing.
+  nothing needs doing. On a branch, `fs push` doesn't download studios the branch didn't change, since it
+  wouldn't push them either way.
 - Pushing: 1 call per studio pushed or deleted, plus an anonymous one to list the document's new microversions
   afterwards. Pushing a studio makes Onshape update the versions of its imports in the studios importing it, changing their
   microversions too; `fs` records those from the same listing rather than downloading them later (assuming nobody
@@ -267,7 +296,7 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   one to read its metadata).
 - `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
   tabs, an example, its icon, and `featurescripts.json`); 1 more to look up a document's workspace when its url names
-  none. A part set's: 4 to 5 per Part Studio built. `fs deprecate`: about 12.
+  none. A part set's: 4 to 5 per Part Studio built, and 1 to write its render source. `fs deprecate`: about 12.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -278,8 +307,13 @@ Every git branch works in the backend's main workspace: `fs push` from any of th
 whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
 fine, as releases don't take what's there: each pushes what it releases first.
 
+A branch's push sends only the files it changed since its merge-base with the main branch, and each push record names
+the branch (see [How conflicts are detected](#how-conflicts-are-detected)). So a branch overwrites its own pushes freely,
+and another branch's only once asked. On the main and publish branches a push sends everything, as the Onshape
+workflow's `fs push --force` does.
+
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
-  (`main_branch` in `fs.toml`, here `cert`, the branch pull requests merge into). `release` and `releases --run` also
+  (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also
   run only once it's what GitHub has: they fetch origin, and refuse unless HEAD is origin's main branch and what's
   released has no changes but what's committed. A release to a library (`release NAME --to DOC`), to try it out, runs
   from any branch.
@@ -323,26 +357,28 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 `.github/workflows/featurescripts.yml` runs the tests, `fs check`, and `fs releases` on every pull request.
 `.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
-- On `cert`: the same checks, then `fs releases --run`, and a push of what it committed to `cert`. It doesn't push
-  anything else to Onshape. A run whose commit isn't origin's `cert` any more (another push came after it) fails its
+- On `staging`: the same checks, then `fs push --force --yes` to the backend's main workspace, then
+  `fs releases --run`, and a push of what they committed to `staging`. The push pairs a tab Push FeatureScripts made in
+  a Preview with its file by name, commits its element id to `fs-studios.json`, and deletes the tabs of deleted files
+  (see [environments.md](../architecture/environments.md)). A run whose commit isn't origin's `staging` any more (another push came after it) fails its
   releases, and the next run makes them.
 - On `main`: `fs publish --yes`, which makes every soft release hard. A feature whose example is
   still empty is held back and fails the run; model the example, then run the workflow again (Run workflow, on
   `main`).
 
-Its secrets are in the `onshape` environment (Settings, Environments), whose deployment branches are `cert` and `main`
+Its secrets are in the `onshape` environment (Settings, Environments), whose deployment branches are `staging` and `main`
 alone, so no other branch's workflow can read them. It needs:
 
 - `ONSHAPE_ACCESS_KEY` and `ONSHAPE_SECRET_KEY`: API keys of an account with edit access to the backend
   and the frontend documents, whose allocation a run spends only on releases (a release's calls, plus one a studio it
   pushes). A frontend document with `keys` needs those too, set in the workflow's environment.
-- Its commits pushed to `cert` past `cert`'s ruleset, which requires a pull request: the workflow's own token can't
+- Its commits pushed to `staging` past `staging`'s ruleset, which requires a pull request: the workflow's own token can't
   bypass a repository ruleset (GitHub Actions isn't offered in its bypass list), so it pushes with a deploy key. Make
   a key pair (`ssh-keygen -t ed25519 -f onshape-deploy -N "" -C "Onshape workflow"`), add `onshape-deploy.pub` under
   the repo's Settings, Deploy keys, with Allow write access, put `onshape-deploy` (the private key) in the environment's secret
-  `DEPLOY_KEY`, add Deploy keys to `cert`'s ruleset's bypass list (Always allow), and delete both files. Leave them off
+  `DEPLOY_KEY`, add Deploy keys to `staging`'s ruleset's bypass list (Always allow), and delete both files. Leave them off
   `main`'s, whose ruleset restricts updates: nothing the workflows run pushes to `main`. Without it, a run's
-  releases are made, and only its push fails (GH013), leaving their files on cert; delete them in a pull request, and
+  releases are made, and only its push fails (GH013), leaving their files on staging; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
 
@@ -439,6 +475,9 @@ indents blocks (Allman style, 4 spaces), keeps continuation lines where they are
 line (std indents those several ways), and fixes spacing (`f(a, b)`, `if (x)`, `a == b`, `{ "key" : value }`). Only
 whitespace changes; generated `.gen.fs` files are left to `fs gen`. Formatting std's own files changes about 2% of
 their lines, mostly where std's indentation is inconsistent. `--check` exits with 1 if anything would change.
+
+`fs check` also refuses two FeatureScripts with the same file name, in any folders: a new tab is paired with its
+file by name.
 
 `fs check` exits with 1 if it finds anything. A comment on a problem's line, or alone on the line before it, ignores it:
 `// fs check: ignore keyword-key (std's hole attributes name it "type")`, with the problem's code (in brackets after
@@ -600,7 +639,7 @@ skips the prompt).
 
 A release to a frontend is soft or hard, the same for FeatureScripts and part sets:
 
-- A **soft release**, every release on `cert`, stops short of versioning the frontend: it updates the frontend's
+- A **soft release**, every release on `staging`, stops short of versioning the frontend: it updates the frontend's
   workspace (its studio, a part set's Part Studios and manifest, FRCDesignApp's entry), but people's documents update
   only to the frontend's versions, so they don't get it yet. Check it in the frontend (and model a new feature's
   example).
@@ -628,7 +667,7 @@ npm run fs -- changes robotFrame     # what's changed since main
 ### Holding a release
 
 `[held]` in `fs.toml` holds a FeatureScript or part set back from its frontend, while changes to it
-that aren't ready ride along on cert and main. Each key is the name `fs release` takes (a FeatureScript's file name,
+that aren't ready ride along on staging and main. Each key is the name `fs release` takes (a FeatureScript's file name,
 without `.fs`, or a part set's), and its value says why:
 
 ```toml

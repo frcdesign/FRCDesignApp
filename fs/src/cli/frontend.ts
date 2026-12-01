@@ -160,17 +160,17 @@ export function featureDescription(code: string): string {
     return strip(unescape(match[1]!).replace(/\s*<br\s*\/?>\s*/g, "\n"));
 }
 
-// A Feature Studio's import of another studio in the same document, by its element id
-const STUDIO_IMPORT = /\bimport\(\s*path\s*:\s*"([0-9a-f]{24})"/g;
+// A Feature Studio's import of another studio in the same document, by its element id or its path in the code folder
+const STUDIO_IMPORT = /\bimport\(\s*path\s*:\s*"([0-9a-f]{24}|(?!onshape\/)[^"]+\.fs)"/g;
 
 /**
  * What the feature's `"Icon"` namespace imports: an image tab's element id, or a path in the code folder. Found in
  * `code`, or in the studios it imports, and theirs, which can export it (as robotFeature.fs exports `RobotIcon`):
- * `studioCode` gives a studio's code by its element id, or undefined.
+ * `studioCode` gives a studio's code by its element id or path, or undefined.
  */
 export function iconImport(
     code: string,
-    studioCode: (elementId: string) => string | undefined = () => undefined
+    studioCode: (imported: string) => string | undefined = () => undefined
 ): string | undefined {
     const icon = ICON.exec(code);
     if (!icon) return undefined;
@@ -182,24 +182,24 @@ export function iconImport(
         const imported = namespaceImport.exec(each);
         if (imported) return imported[1];
         for (const match of each.matchAll(STUDIO_IMPORT)) {
-            const elementId = match[1]!;
-            if (seen.has(elementId)) continue;
-            seen.add(elementId);
-            const found = studioCode(elementId);
+            const imported = match[1]!;
+            if (seen.has(imported)) continue;
+            seen.add(imported);
+            const found = studioCode(imported);
             if (found !== undefined) pending.push(found);
         }
     }
     return undefined;
 }
 
-/** `iconImport`'s `studioCode` from the synced studios' files, given their files by element id. */
+/** `iconImport`'s `studioCode` from the code folder, given the synced studios' files by element id. */
 export function localStudioCode(
     files: Files,
     codeDir: string,
     studioFiles: Readonly<Record<string, string>>
-): (elementId: string) => string | undefined {
-    return (elementId) => {
-        const file = studioFiles[elementId];
+): (imported: string) => string | undefined {
+    return (imported) => {
+        const file = studioFiles[imported] ?? (imported.endsWith(".fs") ? imported : undefined);
         const path = file ? join(codeDir, file) : undefined;
         return path !== undefined && files.stat(path)?.isFile ? files.readText(path) : undefined;
     };

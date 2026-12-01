@@ -19,6 +19,7 @@ import {
 import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
 import { FavoriteButton } from "../../favorites/components/favorite-button";
 import { MenuButton } from "../../../components/app-menu";
+import { useDemoReadOnly } from "../../../lib/onshape-params";
 import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
@@ -151,6 +152,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         largeThumbnailUrl={insertable.largeThumbnailUrl}
                         configurationKey={configurationKey}
                         selection={report?.selection ?? selection ?? {}}
+                        isGenerated={insertable.isGenerated}
                     />
                 </Stack>
             </AppModalTop>
@@ -306,7 +308,9 @@ function InsertButtons(props: InsertButtonsProps): ReactNode {
     );
 
     const canFasten = useCanFasten(insertable);
-    const hold = useRateLimitHold(HoldScope.INSERT);
+    const rateLimited = useRateLimitHold(HoldScope.INSERT);
+    const readOnly = useDemoReadOnly();
+    const hold = readOnly ?? rateLimited;
 
     const handleClick = useCallback(() => {
         insertMutation.mutate(canFasten && fasten);

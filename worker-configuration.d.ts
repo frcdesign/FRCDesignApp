@@ -9,7 +9,8 @@ interface __BaseEnv_Env {
 	ASSETS: Fetcher;
 	OWNER_USER_ID: "5eace32713a966103efd2a9c";
 	NODE_ENV: "production" | "development";
-	APP_URL: "https://frc-design-app-cert.frcdesign-org.workers.dev" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
+	APP_URL: "https://staging.frcdesign.org" | "https://app.frcdesign.org" | "https://dev.frcdesign.org";
+	ENVIRONMENT?: "staging" | "production";
 	FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 	API_ACCESS_KEY: string;
 	API_SECRET_KEY: string;
@@ -17,6 +18,7 @@ interface __BaseEnv_Env {
 	OAUTH_CLIENT_SECRET: string;
 	VITE_ACCESS_LEVEL_OVERRIDE: string;
 	CLIENT_RELAY: DurableObjectNamespace<import("./src/backend/index").ClientRelay>;
+	PART_RENDERER: DurableObjectNamespace<import("./src/backend/index").PartRenderer>;
 	RELOAD_LIBRARY_WORKFLOW: Workflow<Parameters<import("./src/backend/index").ReloadLibraryWorkflow['run']>[0]['payload']>;
 	RENDER_THUMBNAIL_WORKFLOW: Workflow<Parameters<import("./src/backend/index").RenderThumbnailWorkflow['run']>[0]['payload']>;
 	VERSION_MANAGER_WORKFLOW: Workflow<Parameters<import("./src/backend/index").VersionManagerWorkflow['run']>[0]['payload']>;
@@ -26,9 +28,9 @@ interface __BaseEnv_Env {
 declare namespace Cloudflare {
 	interface GlobalProps {
 		mainModule: typeof import("./src/backend/index");
-		durableNamespaces: "ClientRelay";
+		durableNamespaces: "ClientRelay" | "PartRenderer";
 	}
-	interface CertEnv {
+	interface StagingEnv {
 		KV: KVNamespace;
 		BLOB: R2Bucket;
 		PARTS: R2Bucket;
@@ -36,7 +38,8 @@ declare namespace Cloudflare {
 		ASSETS: Fetcher;
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
 		NODE_ENV: "production";
-		APP_URL: "https://frc-design-app-cert.frcdesign-org.workers.dev";
+		APP_URL: "https://staging.frcdesign.org";
+		ENVIRONMENT: "staging";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;
@@ -44,6 +47,7 @@ declare namespace Cloudflare {
 		OAUTH_CLIENT_SECRET: string;
 		VITE_ACCESS_LEVEL_OVERRIDE: string;
 		CLIENT_RELAY: DurableObjectNamespace<import("./src/backend/index").ClientRelay>;
+		PART_RENDERER: DurableObjectNamespace<import("./src/backend/index").PartRenderer>;
 		RELOAD_LIBRARY_WORKFLOW: Workflow<Parameters<import("./src/backend/index").ReloadLibraryWorkflow['run']>[0]['payload']>;
 		RENDER_THUMBNAIL_WORKFLOW: Workflow<Parameters<import("./src/backend/index").RenderThumbnailWorkflow['run']>[0]['payload']>;
 		VERSION_MANAGER_WORKFLOW: Workflow<Parameters<import("./src/backend/index").VersionManagerWorkflow['run']>[0]['payload']>;
@@ -59,6 +63,7 @@ declare namespace Cloudflare {
 		OWNER_USER_ID: "5eace32713a966103efd2a9c";
 		NODE_ENV: "production";
 		APP_URL: "https://app.frcdesign.org";
+		ENVIRONMENT: "production";
 		FEATURESCRIPTS_DOCUMENT_ID: "9cffa92db8b62219498f89af";
 		API_ACCESS_KEY: string;
 		API_SECRET_KEY: string;
@@ -66,6 +71,7 @@ declare namespace Cloudflare {
 		OAUTH_CLIENT_SECRET: string;
 		VITE_ACCESS_LEVEL_OVERRIDE: string;
 		CLIENT_RELAY: DurableObjectNamespace<import("./src/backend/index").ClientRelay>;
+		PART_RENDERER: DurableObjectNamespace<import("./src/backend/index").PartRenderer>;
 		RELOAD_LIBRARY_WORKFLOW: Workflow<Parameters<import("./src/backend/index").ReloadLibraryWorkflow['run']>[0]['payload']>;
 		RENDER_THUMBNAIL_WORKFLOW: Workflow<Parameters<import("./src/backend/index").RenderThumbnailWorkflow['run']>[0]['payload']>;
 		VERSION_MANAGER_WORKFLOW: Workflow<Parameters<import("./src/backend/index").VersionManagerWorkflow['run']>[0]['payload']>;

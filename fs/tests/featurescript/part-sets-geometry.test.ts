@@ -9,6 +9,8 @@ import path from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
+import { renderSource } from "../../src/cli/render-source.ts";
 import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -97,4 +99,17 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP f
         expect(Math.abs(width / 1000 - sizes[0]!)).toBeLessThan(1e-6);
     }
     fs.rmSync(output, { recursive: true, force: true });
+}, 120_000);
+
+it("a release's render source renders alone what the repo renders", async () => {
+    const partSet = config.parts.find((each) => each.name === "bearings")!;
+    const source = await renderSource(config, partSet, "bearings/v1.0.0");
+    const choices = { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" };
+    // Only the source's files, as the browser and the renderer Container have
+    const alone = renderPart(sourceEvaluator(JSON.parse(JSON.stringify(source))), source, "bearing", choices);
+    const ref = studios.get("bearings/bearing")!;
+    const direct = partFiles(build(evaluator, ref, configuration(ref.studio, choices)));
+    for (const kind of PART_FILE_KINDS) expect(alone.files[kind]).toEqual(direct.files[kind]);
+    expect(Object.keys(source.files).some((file) => file.startsWith("fs/std/"))).toBe(true);
+    expect(new TextEncoder().encode(JSON.stringify(source)).length).toBeLessThan(8 * 1024 * 1024);
 }, 120_000);

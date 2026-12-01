@@ -35,6 +35,7 @@ import {
 import { makeUrl, openUrlInNewTab } from "../../../lib/url";
 import styles from "../../../lib/styles.module.css";
 import {
+    useDemoReadOnly,
     useOnshapeOrigin,
     useTargetWorkspace
 } from "../../../lib/onshape-params";
@@ -177,6 +178,7 @@ function RunMenuSection(props: RunMenuSectionProps): ReactNode {
     } = props;
     const isChild = direction === LinkDirection.CHILD;
     const copy = DIRECTION_COPY[direction];
+    const readOnly = useDemoReadOnly() !== undefined;
 
     return (
         <MenuSection
@@ -189,7 +191,7 @@ function RunMenuSection(props: RunMenuSectionProps): ReactNode {
             {onQuick && (
                 <Menu.Item
                     leftSection={<DirectionIcon direction={direction} />}
-                    disabled={disabled}
+                    disabled={disabled || readOnly}
                     onClick={onQuick}
                 >
                     {copy.quickAction}
@@ -197,7 +199,7 @@ function RunMenuSection(props: RunMenuSectionProps): ReactNode {
             )}
             <Menu.Item
                 leftSection={<TreeStructureIcon size={IconSize.MEDIUM} />}
-                disabled={disabled}
+                disabled={disabled || readOnly}
                 onClick={onQuickRecursive}
             >
                 {isChild
@@ -206,7 +208,7 @@ function RunMenuSection(props: RunMenuSectionProps): ReactNode {
             </Menu.Item>
             <Menu.Item
                 leftSection={<ArrowsClockwiseIcon size={IconSize.MEDIUM} />}
-                disabled={updateDisabled}
+                disabled={updateDisabled || readOnly}
                 onClick={onUpdate}
             >
                 {linked
@@ -292,6 +294,7 @@ interface LinkedWorkspaceRowProps {
 function LinkedWorkspaceRow(props: LinkedWorkspaceRowProps): ReactNode {
     const { linked, direction, actions, onRemove, onMove } = props;
     const origin = useOnshapeOrigin();
+    const readOnly = useDemoReadOnly();
     const url = makeUrl(origin, linked.workspace);
     const { running } = actions;
 
@@ -381,9 +384,10 @@ function LinkedWorkspaceRow(props: LinkedWorkspaceRowProps): ReactNode {
                             }
                             icon={<DirectionIcon direction={direction} />}
                             disabledReason={
-                                running
+                                readOnly ??
+                                (running
                                     ? m.versionManagerRowRunning()
-                                    : undefined
+                                    : undefined)
                             }
                             onClick={() => actions.quickOne(linked, false)}
                         />

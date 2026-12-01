@@ -1,9 +1,9 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-export import(path : "b75434df23d86ba9542f761e", version : "410f29dc5fa8b0fe88f1e9c5");
+export import(path : "core/profileSide.fs", version : "");
 
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91");
-import(path : "aa47f3d3eb754118903deeec", version : "812299f393e144ff2d6711d6");
+import(path : "core/sketchData.fs", version : "");
+import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
 
 export enum SplineType
 {

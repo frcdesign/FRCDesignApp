@@ -23,6 +23,8 @@ export interface InsertableOut {
     /** Whether it has configuration parameters; they are fetched by `id`. */
     isConfigurable: boolean;
     vendors: Vendor[];
+    /** Built by a part set's FeatureScript: its files come from the parts cache, or the browser renders them. */
+    isGenerated: boolean;
 }
 
 export interface GroupOut {

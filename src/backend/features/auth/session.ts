@@ -31,9 +31,13 @@ export interface AuthTokens {
 }
 
 /** A signed-in session: what it takes to call Onshape, and who is calling. */
-interface Session extends AuthTokens {
+export interface Session extends AuthTokens {
     /** Resolved on first use, since signing in never needs to ask. */
     userId?: string;
+    /** A Preview's: what staging gives it fresh access tokens for. Its `refreshToken` is empty. */
+    stagingHandle?: string;
+    /** A Preview's: the user's FeatureScript document, from staging. */
+    featureScriptDocumentId?: string;
 }
 
 const sessions = kvStore<Session>("session", { ttlSeconds: SESSION_TTL });
@@ -49,7 +53,7 @@ export async function endSession(c: AppContext): Promise<void> {
 /** Minted here, so a session is only replaced by a sign-in that finished. */
 export async function beginSession(
     c: AppContext,
-    tokens: AuthTokens
+    tokens: Session
 ): Promise<void> {
     const previousSessionId = getCookie(c, SESSION_COOKIE);
     const sessionId = crypto.randomUUID();

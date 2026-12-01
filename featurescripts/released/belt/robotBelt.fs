@@ -1,19 +1,19 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/location.fs", version : "");
 
-import(path : "5bee4cc7b6b0575cdb535750", version : "5a2eb2e4cd6ae00ea4c51aa9");
-import(path : "ea127c07807644fb48d3a1ae", version : "71504a904ad4d8a579c5b4da");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "70d403fe3ae377ef6f571c77", version : "37b69791ddfa580f964f8216");
+import(path : "released/belt/robotBeltModel.fs", version : "");
+import(path : "core/unitSystemDisplay.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/loop.fs", version : "");
 
-export import(path : "4d2d3f0157d54e1b6a06420a", version : "7547beea4ab48e0d804abe84");
+export import(path : "released/belt/robotBeltUi.fs", version : "");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
+import(path : "core/robotFeature.fs", version : "");
 
 // Custom icon by Eliza Barnett of Team 1745
-Icon::import(path : "f7208b20c64f74041af4afa2", version : "3326cee850e70c8a170b912d");
+Icon::import(path : "released/belt/beltIcon.svg", version : "");
 
 annotation {
         "Feature Type Name" : "Robot belt",

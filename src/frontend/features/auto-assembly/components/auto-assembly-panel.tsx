@@ -1,6 +1,7 @@
-import { usePartPreview } from "../../preview/queries";
 import { ActionIcon, Button, Stack, Tooltip } from "@mantine/core";
 import { ArrowsDownUpIcon } from "@phosphor-icons/react";
+import { useDemoReadOnly } from "../../../lib/onshape-params";
+import { usePartPreview } from "../../preview/queries";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { Program } from "@backend/features/auto-assembly/catalog";
@@ -190,6 +191,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const finishRun = useAutoAssemblyStore((state) => state.finishRun);
     const { data: job } = useAssemblyJobQuery(assembly);
     const insertMutation = useInsertMutation(assembly);
+    const readOnly = useDemoReadOnly();
     const settled = useMemo(() => settleChoices(set, choices), [set, choices]);
     const mode = selectionMode(settled);
     const isFaces = mode === SelectionMode.FACES;
@@ -454,24 +456,28 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                 </ParameterGrid>
             </Stack>
             <PanelFooter>
-                <Button
-                    fullWidth
-                    disabled={
-                        isFtc ||
-                        picks.targets.length + picks.replaced.length === 0 ||
-                        isNothingToFasten ||
-                        (isStopFace && !picks.stopFace) ||
-                        isRunning ||
-                        hold !== undefined ||
-                        insertMutation.isPending
-                    }
-                    loading={insertMutation.isPending}
-                    onClick={insert}
-                >
-                    {isScrews
-                        ? m.autoAssemblyReplace()
-                        : m.autoAssemblyInsert()}
-                </Button>
+                <Tooltip label={readOnly} disabled={!readOnly}>
+                    <Button
+                        fullWidth
+                        disabled={
+                            readOnly !== undefined ||
+                            isFtc ||
+                            picks.targets.length + picks.replaced.length ===
+                                0 ||
+                            isNothingToFasten ||
+                            (isStopFace && !picks.stopFace) ||
+                            isRunning ||
+                            hold !== undefined ||
+                            insertMutation.isPending
+                        }
+                        loading={insertMutation.isPending}
+                        onClick={insert}
+                    >
+                        {isScrews
+                            ? m.autoAssemblyReplace()
+                            : m.autoAssemblyInsert()}
+                    </Button>
+                </Tooltip>
             </PanelFooter>
         </>
     );

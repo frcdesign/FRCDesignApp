@@ -93,7 +93,7 @@ downloadRoutes.post(
                 source: body.source
             });
 
-        // A generated part's file was built by robot-code and copied at load
+        // A generated part's file comes from the parts cache, never Onshape; one it lacks, the browser renders
         if (row.isGenerated) {
             const key = selection
                 ? toKey(normalizeSelection(selection, parameters), parameters)
@@ -112,6 +112,9 @@ downloadRoutes.post(
                     )
                 } satisfies StepExportOut);
             }
+            return c.json({
+                kind: StepExportKind.RENDER
+            } satisfies StepExportOut);
         }
 
         const translation = await startStepExport(

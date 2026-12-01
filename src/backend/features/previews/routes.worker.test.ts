@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
     TEST_PART_STUDIO_ID,
+    TEST_PART_STUDIO_PATH,
     createTestApp,
     resetDb,
     seedPartStudio
@@ -10,7 +11,7 @@ import { enumParam } from "../../../__test_utils__/configuration-fixtures";
 import { getDb } from "../../db/client";
 import { configurations } from "../../db/schema";
 import * as PartStudioEndpoints from "../../lib/onshape/endpoints/part-studios";
-import { decodePreviewMesh } from "./contract";
+import { decodePreviewMesh, encodePreviewMesh } from "./contract";
 import { parsePreviewKey, previewKey } from "./store";
 
 const db = getDb(env.DB);
@@ -114,6 +115,32 @@ describe("GET /api/preview-mesh/insertable/:insertableId", () => {
         const res = await get("size=l", "mv-old");
 
         expect(res.status).toBe(404);
+        expect(tessellation.faces).not.toHaveBeenCalled();
+    });
+
+    it("never asks Onshape for a generated part's mesh", async () => {
+        await resetDb(db);
+        await seedPartStudio(db, {
+            microversionId: MICROVERSION,
+            isGenerated: true
+        });
+        const tessellation = mockTessellation();
+
+        const missing = await get("");
+        await env.BLOB.put(
+            previewKey(TEST_PART_STUDIO_PATH.elementId, MICROVERSION, ""),
+            encodePreviewMesh({
+                positions: Float32Array.of(0, 0, 0, 1, 0, 0, 0, 1, 0),
+                normals: Float32Array.of(0, 0, 1, 0, 0, 1, 0, 0, 1),
+                indices: Uint32Array.of(0, 1, 2),
+                edges: new Float32Array(),
+                groups: []
+            })
+        );
+        const rendered = await get("");
+
+        expect(missing.status).toBe(404);
+        expect(rendered.status).toBe(200);
         expect(tessellation.faces).not.toHaveBeenCalled();
     });
 
