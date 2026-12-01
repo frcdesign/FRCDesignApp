@@ -308,8 +308,9 @@ export function definitionMateBore(definition is map)
 export function cutBores(context is Context, id is Id, bore is Bore, planes is array, identities is array, targets is array, reconstructOp is function)
 {
     const tools = boreTools(context, id, bore, planes, identities);
-    // The bore's edges inside the parts, to tell its entrance edges from
-    const insideEdges = startTracking(context, qNonCapEntity(id, EntityType.EDGE));
+    // The bore's edges inside the parts, to tell its entrance edges from: only for a chamfer, as the evaluator (which
+    // `fs render` builds part sets with) can't track
+    const insideEdges = bore.chamfer == undefined ? undefined : startTracking(context, qNonCapEntity(id, EntityType.EDGE));
     try
     {
         opBoolean(context, id + "cut", {

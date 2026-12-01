@@ -124,9 +124,15 @@ title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
 
-# WCP's #25 and #35 sprockets: hub, plate (SplineXL and HXL) and chain in tube. Not released yet: give it its FRCDesignLib
+# WCP's #25 and #35 sprockets: hub and plate (SplineXL and HXL). Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.sprockets]
 title = "Sprockets"
 folder = "sprockets"
 definition = "sprocketTables.ts"
+
+# WCP's 20 DP spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"

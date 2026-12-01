@@ -10,6 +10,7 @@
 
 import { pyMod } from "../util/py-number.ts";
 import { Sketch } from "./builtins.ts";
+import { layOutText } from "./text.ts";
 import { Context, FSArray, FSMap, keyOf, untag, type Value } from "./values.ts";
 
 export type Point = [number, number];
@@ -193,6 +194,26 @@ export class RecordedSketch {
                 this.curves.push(
                     new Curve("spline", entity.id, points[0]!, points[points.length - 1]!, undefined, undefined, true, construction, points)
                 );
+            } else if (kind === "text") {
+                const layout = layOutText({
+                    text: untag(value.getStr("text")) as string,
+                    fontName: untag(value.getStr("fontName")) as string,
+                    firstCorner: value.getStr("firstCorner") === undefined ? [0, 0] : point(value.getStr("firstCorner")),
+                    secondCorner: value.getStr("secondCorner") === undefined ? [0.0254, 0.0254] : point(value.getStr("secondCorner")),
+                    mirrorHorizontal: value.getStr("mirrorHorizontal") === true,
+                    mirrorVertical: value.getStr("mirrorVertical") === true
+                });
+                // Its box first, as Onshape makes it: its top is the second construction edge
+                layout.box.forEach(([start, end], i) => this.curves.push(new Curve("line", `${entity.id}.box${i}`, start, end, undefined, undefined, true, true)));
+                layout.outlines.forEach((outline, i) => {
+                    const id = `${entity.id}.${i}`;
+                    const [start, end] = [outline.points[0]!, outline.points[outline.points.length - 1]!];
+                    this.curves.push(
+                        outline.kind === "line"
+                            ? new Curve("line", id, start, end, undefined, undefined, true, construction)
+                            : new Curve("spline", id, start, end, undefined, undefined, true, construction, outline.points)
+                    );
+                });
             } else if (kind === "point") {
                 this.points.push(point(value.getStr("position")));
             }
