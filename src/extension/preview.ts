@@ -209,7 +209,7 @@ export class PreviewController {
     private fail(reason: unknown) {
         this.failures++;
         console.warn(
-            "[FRCDesignApp Companion] Drawing in Onshape's view failed.",
+            "[FRCDesignShaper] Drawing in Onshape's view failed.",
             reason
         );
         this.detachScene();

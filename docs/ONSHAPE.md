@@ -215,6 +215,11 @@ the app makes of them.
   `bodies`. Onshape's own examples write points as `[x, y, z]` and the bodies
   as a bare array. `toPreviewMesh` reads every one of these, and a mesh it
   reads nothing from is never stored.
+- **Colors** are _unverified_. With `outputFaceAppearances`, the spec gives a
+  body and each face an `appearance` with a `color` and an `opacity`.
+  `toPreviewMesh` reads that, or a `color` of the entity's own, as
+  `[r, g, b]` from 0 to 1 or 0 to 255, or `#rrggbb`. A face with none takes its
+  body's, and a body with none Onshape's default gray.
 
 ## Accounts, companies and teams
 
@@ -444,7 +449,7 @@ What the panel's window messages say about what's picked, in `SELECTION` and
 
 ## The web client's viewer
 
-What the FRCDesignApp Companion (`src/extension/`) reaches inside Onshape's own page
+What FRCDesignShaper (`src/extension/`) reaches inside Onshape's own page
 to draw in the graphics window. None of it is an API. All of it is
 _unverified_: read from the web client's code (1.223) and from another
 extension that relies on it, and seen working only against a stand-in for the
@@ -465,6 +470,11 @@ looks each thing up and does without when it isn't there.
 - `viewer.forceRequestDraw()` draws a frame; Onshape draws none on its own
   while nothing changes.
 - `viewer.printingInProgress` is true while it renders for print.
+- `viewer.gl.canvas` is the graphics window's canvas. An element laid over it
+  in its parent takes the mouse before Onshape does, so a click on it that
+  stops propagating never reaches Onshape's picking or rotating.
+- Onshape draws its own manipulators white, outlined `#606a72` (its
+  `--manipulator-line-color` and `--manipulator-outline-color` tokens).
 - The client messages `startWorkingSpinner` and `stopWorkingSpinner`, each
   with the tab's ids, turn a spinner for that tab. The web client handles them
   beside the documented messages, with no capability in front; what the spinner

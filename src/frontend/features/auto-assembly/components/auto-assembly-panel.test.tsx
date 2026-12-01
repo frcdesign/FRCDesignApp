@@ -6,6 +6,7 @@ import {
     AssemblyRunKind,
     DeclaredPartStatus,
     FastenerMode,
+    FLIP_SCREWS_KEY,
     AssemblyTaskAction,
     AssemblyTaskState,
     PickList,
@@ -1102,5 +1103,24 @@ describe("JobDetails", () => {
             }),
             "*"
         );
+    });
+});
+
+describe("flipping", () => {
+    it("flips only what's picked, forgets a pick taken out, and flips every screw as one", () => {
+        const store = useAutoAssemblyStore.getState;
+        useAutoAssemblyStore.setState({ targets: [face("A"), face("B")] });
+
+        store().toggleFlip("plate|A");
+        store().toggleFlip("plate|gone");
+        expect(store().flipped).toEqual(["plate|A"]);
+
+        store().setTargets([face("B")]);
+        expect(store().flipped).toEqual([]);
+
+        store().toggleFlip(FLIP_SCREWS_KEY);
+        expect(store().flipScrews).toBe(true);
+        store().finishRun();
+        expect(store().flipScrews).toBe(false);
     });
 });

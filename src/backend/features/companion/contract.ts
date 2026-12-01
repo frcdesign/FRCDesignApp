@@ -1,14 +1,17 @@
 /**
- * What the app's panel and the FRCDesignApp Companion, the browser extension in
- * the Onshape page around it, post each other. A leaf, so the frontend and the
- * Companion can import it.
+ * What the app's panel and FRCDesignShaper, the browser extension in the
+ * Onshape page around it, post each other. A leaf, so the frontend and the
+ * extension can import it.
  */
-import { type PreviewInstance } from "../previews/contract";
+import { type FlipHandle, type PreviewInstance } from "../previews/contract";
+
+/** The extension's name, wherever the app or the extension shows it. */
+export const COMPANION_NAME = "FRCDesignShaper";
 
 export const COMPANION_SOURCE = "frcdesign-companion";
-export const COMPANION_PROTOCOL_VERSION = 1;
+export const COMPANION_PROTOCOL_VERSION = 2;
 
-/** Origins the app is served from; the Companion ignores a message from anywhere else. */
+/** Origins the app is served from; the extension ignores a message from anywhere else. */
 export const APP_ORIGINS = [
     "https://app.frcdesign.org",
     "https://dev.frcdesign.org",
@@ -24,19 +27,25 @@ export type CompanionRequest =
           /** Each mesh the parts name, as the app serves it, by id. */
           meshes: Record<string, ArrayBuffer>;
           parts: PreviewInstance[];
+          /** Flip arrows to draw beside the parts. */
+          handles: FlipHandle[];
       }
     | { source: typeof COMPANION_SOURCE; type: "clear-preview" };
 
-/** The Companion's answer to `hello`. */
-export interface CompanionReady {
-    source: typeof COMPANION_SOURCE;
-    type: "ready";
-    version: number;
-}
+/** What the extension posts back to the panel. */
+export type CompanionMessage =
+    | { source: typeof COMPANION_SOURCE; type: "ready"; version: number }
+    /** A flip arrow was clicked. */
+    | { source: typeof COMPANION_SOURCE; type: "flip"; key: string };
 
 const isTransform = (value: unknown): value is number[] =>
     Array.isArray(value) &&
     value.length === 16 &&
+    value.every((entry) => Number.isFinite(entry));
+
+const isVector = (value: unknown): value is [number, number, number] =>
+    Array.isArray(value) &&
+    value.length === 3 &&
     value.every((entry) => Number.isFinite(entry));
 
 function isInstance(
@@ -54,6 +63,14 @@ function isInstance(
     );
 }
 
+function isHandle(value: unknown): value is FlipHandle {
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
+    const { key, origin, axis } = value as Record<string, unknown>;
+    return typeof key === "string" && isVector(origin) && isVector(axis);
+}
+
 function isMeshes(value: unknown): value is Record<string, ArrayBuffer> {
     return (
         typeof value === "object" &&
@@ -62,44 +79,57 @@ function isMeshes(value: unknown): value is Record<string, ArrayBuffer> {
     );
 }
 
-export function parseCompanionRequest(
-    data: unknown
-): CompanionRequest | undefined {
+function fromCompanion(data: unknown): Record<string, unknown> | undefined {
     if (typeof data !== "object" || data === null) {
         return undefined;
     }
     const message = data as Record<string, unknown>;
-    if (message.source !== COMPANION_SOURCE) {
+    return message.source === COMPANION_SOURCE ? message : undefined;
+}
+
+export function parseCompanionRequest(
+    data: unknown
+): CompanionRequest | undefined {
+    const message = fromCompanion(data);
+    if (!message) {
         return undefined;
     }
     if (message.type === "hello" || message.type === "clear-preview") {
         return { source: COMPANION_SOURCE, type: message.type };
     }
-    const { meshes, parts } = message;
+    const { meshes, parts, handles } = message;
     if (
         message.type === "show-preview" &&
         isMeshes(meshes) &&
         Array.isArray(parts) &&
-        parts.every((part) => isInstance(part, meshes))
+        parts.every((part) => isInstance(part, meshes)) &&
+        Array.isArray(handles) &&
+        handles.every(isHandle)
     ) {
         return {
             source: COMPANION_SOURCE,
             type: "show-preview",
             meshes,
-            parts
+            parts,
+            handles
         };
     }
     return undefined;
 }
 
-export function parseCompanionReady(data: unknown): CompanionReady | undefined {
-    if (typeof data !== "object" || data === null) {
-        return undefined;
+export function parseCompanionMessage(
+    data: unknown
+): CompanionMessage | undefined {
+    const message = fromCompanion(data);
+    if (message?.type === "ready" && typeof message.version === "number") {
+        return {
+            source: COMPANION_SOURCE,
+            type: "ready",
+            version: message.version
+        };
     }
-    const message = data as Record<string, unknown>;
-    return message.source === COMPANION_SOURCE &&
-        message.type === "ready" &&
-        typeof message.version === "number"
-        ? { source: COMPANION_SOURCE, type: "ready", version: message.version }
-        : undefined;
+    if (message?.type === "flip" && typeof message.key === "string") {
+        return { source: COMPANION_SOURCE, type: "flip", key: message.key };
+    }
+    return undefined;
 }

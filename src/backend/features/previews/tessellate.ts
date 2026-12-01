@@ -10,7 +10,11 @@ import {
     getTessellatedFaces
 } from "../../lib/onshape/endpoints/part-studios";
 import { type ElementPath } from "../../lib/onshape/path";
-import { type PreviewMesh } from "./contract";
+import {
+    DEFAULT_PREVIEW_COLOR,
+    type PreviewColor,
+    type PreviewMesh
+} from "./contract";
 
 type Point = [number, number, number];
 
@@ -60,11 +64,66 @@ function bodiesOf(response: unknown): unknown[] {
 /** Coincident vertices with one normal are one, which shrinks a mesh several times over. */
 const VERTEX_PRECISION = 1e7;
 
+/** `[r, g, b]` or `[r, g, b, a]`, 0 to 1 or 0 to 255, or `#rrggbb`. */
+function toColor(value: unknown): PreviewColor | undefined {
+    if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
+        const channel = (at: number) =>
+            parseInt(value.slice(at, at + 2), 16) / 255;
+        return [channel(1), channel(3), channel(5), 1];
+    }
+    if (
+        !Array.isArray(value) ||
+        value.length < 3 ||
+        !value.every((n) => typeof n === "number")
+    ) {
+        return undefined;
+    }
+    const channels = value;
+    const scale = channels.slice(0, 3).some((n) => n > 1) ? 255 : 1;
+    return [
+        channels[0] / scale,
+        channels[1] / scale,
+        channels[2] / scale,
+        channels[3] === undefined
+            ? 1
+            : channels[3] / (channels[3] > 1 ? 255 : 1)
+    ];
+}
+
+/** An entity's own color: `color`, or its `appearance`'s, with its `opacity`. */
+function colorOf(entity: unknown): PreviewColor | undefined {
+    const appearance = field(entity, "appearance");
+    const color =
+        toColor(field(entity, "color")) ?? toColor(field(appearance, "color"));
+    const opacity = field(appearance, "opacity");
+    if (!color) {
+        return undefined;
+    }
+    return typeof opacity === "number"
+        ? [color[0], color[1], color[2], opacity > 1 ? opacity / 255 : opacity]
+        : color;
+}
+
 class MeshBuilder {
     private readonly positions: number[] = [];
     private readonly normals: number[] = [];
-    private readonly indices: number[] = [];
+    /** Each color's triangles, as indices, until `build` lays them out in groups. */
+    private readonly byColor = new Map<
+        string,
+        { color: PreviewColor; indices: number[] }
+    >();
     private readonly lookup = new Map<string, number>();
+    private current: number[] = [];
+
+    selectColor(color: PreviewColor) {
+        const key = color.join(",");
+        let group = this.byColor.get(key);
+        if (!group) {
+            group = { color, indices: [] };
+            this.byColor.set(key, group);
+        }
+        this.current = group.indices;
+    }
 
     add(position: Point, normal: Point) {
         const key = [...position, ...normal]
@@ -77,15 +136,28 @@ class MeshBuilder {
             this.positions.push(...position);
             this.normals.push(...normal);
         }
-        this.indices.push(index);
+        this.current.push(index);
     }
 
     build(edges: number[]): PreviewMesh {
+        const indices: number[] = [];
+        const groups = [...this.byColor.values()]
+            .filter((group) => group.indices.length > 0)
+            .map((group) => {
+                const start = indices.length;
+                indices.push(...group.indices);
+                return {
+                    start,
+                    count: group.indices.length,
+                    color: group.color
+                };
+            });
         return {
             positions: Float32Array.from(this.positions),
             normals: Float32Array.from(this.normals),
-            indices: Uint32Array.from(this.indices),
-            edges: Float32Array.from(edges)
+            indices: Uint32Array.from(indices),
+            edges: Float32Array.from(edges),
+            groups
         };
     }
 }
@@ -134,7 +206,9 @@ export function toPreviewMesh(faces: unknown, edges: unknown): PreviewMesh {
     const builder = new MeshBuilder();
     for (const body of bodiesOf(faces)) {
         const facetPoints = toPoints(field(body, "facetPoints"));
+        const bodyColor = colorOf(body) ?? DEFAULT_PREVIEW_COLOR;
         for (const face of asArray(field(body, "faces"))) {
+            builder.selectColor(colorOf(face) ?? bodyColor);
             for (const facet of asArray(field(face, "facets"))) {
                 const corners = facetCorners(facet, facetPoints);
                 corners?.forEach(([position, normal]) => {

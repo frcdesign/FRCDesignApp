@@ -1,9 +1,9 @@
-/** The FRCDesignApp Companion, in the Onshape page the panel is in, when it's installed. */
+/** FRCDesignShaper, the extension in the Onshape page the panel is in, when it's installed. */
 import {
     COMPANION_PROTOCOL_VERSION,
     COMPANION_SOURCE,
     type CompanionRequest,
-    parseCompanionReady
+    parseCompanionMessage
 } from "@backend/features/companion/contract";
 import { Hint } from "@backend/features/hints/contract";
 import { useEffect } from "react";
@@ -27,6 +27,34 @@ interface CompanionState {
 export const useCompanion = create<CompanionState>(() => ({
     isConnected: false
 }));
+
+const flipHandlers = new Set<(key: string) => void>();
+
+/** Calls `handler` with each flip arrow's key as it's clicked, until the returned function is called. */
+export function onCompanionFlip(handler: (key: string) => void): () => void {
+    flipHandlers.add(handler);
+    return () => {
+        flipHandlers.delete(handler);
+    };
+}
+
+/** A message from the Onshape page: the extension's answer, or a flip arrow clicked once it has answered. */
+export function receiveCompanionMessage(data: unknown) {
+    const message = parseCompanionMessage(data);
+    if (
+        message?.type === "ready" &&
+        message.version === COMPANION_PROTOCOL_VERSION
+    ) {
+        useCompanion.setState({ isConnected: true });
+    } else if (
+        message?.type === "flip" &&
+        useCompanion.getState().isConnected
+    ) {
+        flipHandlers.forEach((handler) => {
+            handler(message.key);
+        });
+    }
+}
 
 /** Posted to the Onshape page; meshes are copied, so the query cache keeps its own. */
 export function postToCompanion(server: string, request: CompanionRequest) {
@@ -58,7 +86,7 @@ export function useCanUseCompanion(): boolean {
     return useIsConnectedToOnshape() && companionStoreUrl() !== undefined;
 }
 
-/** Asks the Onshape page for the Companion once a launch names it; from the app shell. */
+/** Asks the Onshape page for the extension once a launch names it, and hears its flips; from the app shell. */
 export function useCompanionHandshake() {
     const server = useOnshapeServer();
     const isConnected = useCompanion((state) => state.isConnected);
@@ -72,10 +100,7 @@ export function useCompanionHandshake() {
             if (event.origin !== server || event.source !== window.parent) {
                 return;
             }
-            const ready = parseCompanionReady(event.data);
-            if (ready?.version === COMPANION_PROTOCOL_VERSION) {
-                useCompanion.setState({ isConnected: true });
-            }
+            receiveCompanionMessage(event.data);
         };
         window.addEventListener("message", handleMessage);
         postToCompanion(server, { source: COMPANION_SOURCE, type: "hello" });

@@ -41,6 +41,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: loading the frontend document, examples, adding a feature (proposed) |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                           |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching           |
+| [previews.md](./previews.md)               | Parts shown in Onshape's view before they're inserted, flip arrows, and FRCDesignShaper      |
 
 [REFERENCE.md](../REFERENCE.md) is the tour of the whole system and links here
 for depth; [GUIDE.md](../GUIDE.md) holds recipes, and [UTILITIES.md](../UTILITIES.md) the one for adding a utility tab; [ONSHAPE.md](../ONSHAPE.md)

@@ -20,6 +20,7 @@ user.
 | [auto-assembly.md](./auto-assembly.md)     | Auto Assembly's page, its runs, and pick problems        |
 | [fasten.md](./fasten.md)                   | Insert and fasten's card, toasts and tip                 |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis's page, its chart and parts without a mass |
+| [previews.md](./previews.md)               | FRCDesignShaper's navbar button, tip, flips and listing  |
 
 ## Shape of a file
 

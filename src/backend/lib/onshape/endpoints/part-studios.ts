@@ -78,7 +78,8 @@ export function getTessellatedFaces(
             query: {
                 ...configurationQuery(configuration),
                 outputVertexNormals: "true",
-                outputFacetNormals: "true"
+                outputFacetNormals: "true",
+                outputFaceAppearances: "true"
             }
         }
     );

@@ -1270,8 +1270,8 @@
     "dashboardAssemblyProblemStopFace": "Face to stop at",
     "dashboardAssemblyProblemNotAScrew": "Not a screw",
     "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit",
-    "companionGet": "Get the extension",
-    "companionConnected": "Extension connected",
-    "companionTip": "Tip: Get the FRCDesignApp Companion extension to preview Auto Assembly's parts in Onshape.",
+    "companionGet": "Get {name}",
+    "companionConnected": "{name} connected",
+    "companionTip": "Tip: Get the {name} extension to preview Auto Assembly's parts in Onshape, and flip them there.",
     "companionTipAction": "Get it"
 }

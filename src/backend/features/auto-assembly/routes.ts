@@ -29,7 +29,7 @@ import { declaredPart, MAX_DECLARED_PARTS } from "./declared";
 import { indexDeclared } from "./index-declared";
 import { IndexScope, indexHoles } from "./index-holes";
 import { planHoles } from "./planner";
-import { isFollowing, pickedHole, pickProblems } from "./check";
+import { flipHandles, isFollowing, pickedHole, pickProblems } from "./check";
 import { trackAssemblyCheck } from "../analytics/tracking";
 import { placements, previewParts } from "./insert";
 import {
@@ -294,7 +294,10 @@ autoAssemblyRoutes.post(
             problems,
             ...follow,
             ...(set && plans
-                ? { previews: previewParts(set, placements(set, plans)) }
+                ? {
+                      previews: previewParts(set, placements(set, plans)),
+                      flips: flipHandles(request, indexed, plans)
+                  }
                 : {})
         } satisfies PickCheckOut);
     }

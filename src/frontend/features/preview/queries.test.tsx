@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { previewMeshQueryKey } from "../../lib/query-keys";
-import { useCompanion } from "../companion/connection";
-import { usePartPreview } from "./queries";
+import { receiveCompanionMessage, useCompanion } from "../companion/connection";
+import { type PreviewFlips, usePartPreview } from "./queries";
 
 const SERVER = "https://cad.onshape.com";
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
@@ -23,10 +23,11 @@ const MOVED = [1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 interface PreviewerProps {
     parts?: PreviewPart[];
     isUpdating?: boolean;
+    flips?: PreviewFlips;
 }
 
-function Previewer({ parts, isUpdating }: PreviewerProps) {
-    usePartPreview(parts, isUpdating);
+function Previewer({ parts, isUpdating, flips }: PreviewerProps) {
+    usePartPreview(parts, isUpdating, flips);
     return null;
 }
 
@@ -144,6 +145,31 @@ describe("usePartPreview", () => {
                 "stopWorkingSpinner"
             ]);
         });
+    });
+
+    it("sends flip arrows with the parts, and hands a click on one back", async () => {
+        useCompanion.setState({ isConnected: true });
+        const onFlip = vi.fn();
+        const flips: PreviewFlips = {
+            handles: [{ key: "plate|E", origin: [0, 0, 0], axis: [0, 0, -1] }],
+            onFlip
+        };
+
+        renderWithProviders(<Previewer parts={[]} flips={flips} />);
+
+        await vi.waitFor(() => {
+            expect(messages().at(-1)).toMatchObject({
+                type: "show-preview",
+                parts: [],
+                handles: flips.handles
+            });
+        });
+        receiveCompanionMessage({
+            source: COMPANION_SOURCE,
+            type: "flip",
+            key: "plate|E"
+        });
+        expect(onFlip).toHaveBeenCalledWith("plate|E");
     });
 
     it("sends nothing without the extension", () => {

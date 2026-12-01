@@ -463,7 +463,8 @@ describe("POST /api/auto-assembly/check", () => {
                     kind: ProblemKind.NOT_A_HOLE
                 }
             ],
-            previews: []
+            previews: [],
+            flips: []
         });
     });
 });

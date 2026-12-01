@@ -1,5 +1,10 @@
-/** Draws preview meshes translucent, into Onshape's own WebGL context. */
-import { type PreviewMesh } from "@backend/features/previews/contract";
+/** Draws preview meshes translucent, in their own colors, into Onshape's own WebGL context. */
+import {
+    DEFAULT_PREVIEW_COLOR,
+    type PreviewColor,
+    type PreviewGroup,
+    type PreviewMesh
+} from "@backend/features/previews/contract";
 import { type Camera } from "./onshape-viewer";
 
 /**
@@ -27,7 +32,7 @@ void main() {
     gl_Position = clip;
 }`;
 
-/** A headlight, a fill from above and a little specular, as a CAD viewer lights a part. */
+/** One light from the upper left, a rim and a highlight: FRCShaper's look. */
 const FRAGMENT_SHADER = `#version 300 es
 precision highp float;
 in vec3 vNormal;
@@ -48,17 +53,43 @@ void main() {
     vec3 normal = normalize(vNormal);
     vec3 toEye = uIsPerspective > 0.5 ? normalize(-vViewPosition) : vec3(0.0, 0.0, 1.0);
     if (dot(normal, toEye) < 0.0) normal = -normal;
-    float key = max(dot(normal, toEye), 0.0);
-    float fill = max(dot(normal, normalize(vec3(-0.3, 0.8, 0.5))), 0.0);
-    float specular = pow(max(dot(reflect(-toEye, normal), toEye), 0.0), 24.0);
-    vec3 lit = uColor.rgb * (0.35 + 0.5 * key + 0.2 * fill) + 0.25 * specular;
+    float diffuse = max(dot(normal, normalize(vec3(-0.4, 0.55, 0.75))), 0.0);
+    float rim = pow(1.0 - min(1.0, abs(dot(normal, toEye))), 2.0) * 0.18;
+    vec3 lit = uColor.rgb * (0.5 + 0.5 * diffuse + rim) + 0.22 * diffuse * diffuse;
     vec3 color = mix(uColor.rgb, min(lit, vec3(1.0)), uIsLit);
     outColor = vec4(color * uColor.a, uColor.a);
 }`;
 
-/** Green, apart from the blue Onshape selects in and the grays parts default to. */
-const FACE_COLOR = [0.16, 0.8, 0.36] as const;
-const EDGE_COLOR = [0.02, 0.33, 0.12] as const;
+/** Edges darker than a light part, lighter than a dark one, so they show on either. */
+function edgeColorOf([red, green, blue]: PreviewColor): [
+    number,
+    number,
+    number
+] {
+    const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    return luminance > 0.55
+        ? [red * 0.38, green * 0.38, blue * 0.38]
+        : [
+              Math.min(1, red + 0.43),
+              Math.min(1, green + 0.43),
+              Math.min(1, blue + 0.43)
+          ];
+}
+
+/** The color most of a mesh is, which its edges are drawn against. */
+function mainColor(groups: PreviewGroup[]): PreviewColor {
+    const largest = groups.reduce<PreviewGroup | undefined>(
+        (best, group) => (!best || group.count > best.count ? group : best),
+        undefined
+    );
+    return largest?.color ?? DEFAULT_PREVIEW_COLOR;
+}
+
+/** How opaque each pass is; hidden is behind the model. */
+const VISIBLE_FACES = 0.8;
+const VISIBLE_EDGES = 0.95;
+const HIDDEN_FACES = 0.15;
+const HIDDEN_EDGES = 0.4;
 
 interface Uniforms {
     model: WebGLUniformLocation | null;
@@ -73,7 +104,8 @@ interface Uniforms {
 
 interface MeshBuffers {
     faces: WebGLVertexArrayObject;
-    indexCount: number;
+    groups: PreviewGroup[];
+    edgeColor: [number, number, number];
     edges: WebGLVertexArrayObject;
     edgePointCount: number;
     owned: WebGLBuffer[];
@@ -262,8 +294,8 @@ export class GhostRenderer {
 
             gl.depthMask(false);
             gl.depthFunc(isReversed ? gl.LESS : gl.GREATER);
-            this.faces(0.2);
-            this.edges(0.55);
+            this.faces(HIDDEN_FACES);
+            this.edges(HIDDEN_EDGES);
 
             gl.depthFunc(isReversed ? gl.GEQUAL : gl.LEQUAL);
             this.visible();
@@ -314,7 +346,8 @@ export class GhostRenderer {
         gl.bindVertexArray(null);
         return {
             faces,
-            indexCount: mesh.indices.length,
+            groups: mesh.groups,
+            edgeColor: edgeColorOf(mainColor(mesh.groups)),
             edges,
             edgePointCount: mesh.edges.length / 3,
             owned
@@ -357,13 +390,12 @@ export class GhostRenderer {
         this.faces(1);
         gl.colorMask(true, true, true, true);
         gl.depthMask(false);
-        this.faces(0.85);
-        this.edges(1);
+        this.faces(VISIBLE_FACES);
+        this.edges(VISIBLE_EDGES);
     }
 
     private faces(alpha: number) {
         const { gl, uniforms } = this;
-        gl.uniform4f(uniforms.color, ...FACE_COLOR, alpha);
         // Behind their own edges, which would otherwise flicker against them.
         gl.uniform1f(uniforms.depthBias, this.awayFromViewer);
         gl.uniform1f(uniforms.isLit, 1);
@@ -374,18 +406,26 @@ export class GhostRenderer {
             }
             gl.uniformMatrix4fv(uniforms.model, false, instance.model);
             gl.bindVertexArray(buffers.faces);
-            gl.drawElements(
-                gl.TRIANGLES,
-                buffers.indexCount,
-                gl.UNSIGNED_INT,
-                0
-            );
+            for (const { start, count, color } of buffers.groups) {
+                gl.uniform4f(
+                    uniforms.color,
+                    color[0],
+                    color[1],
+                    color[2],
+                    alpha * color[3]
+                );
+                gl.drawElements(
+                    gl.TRIANGLES,
+                    count,
+                    gl.UNSIGNED_INT,
+                    start * 4
+                );
+            }
         }
     }
 
     private edges(alpha: number) {
         const { gl, uniforms } = this;
-        gl.uniform4f(uniforms.color, ...EDGE_COLOR, alpha);
         gl.uniform1f(uniforms.depthBias, 0);
         gl.uniform1f(uniforms.isLit, 0);
         for (const instance of this.instances) {
@@ -394,6 +434,7 @@ export class GhostRenderer {
                 continue;
             }
             gl.uniformMatrix4fv(uniforms.model, false, instance.model);
+            gl.uniform4f(uniforms.color, ...buffers.edgeColor, alpha);
             gl.bindVertexArray(buffers.edges);
             gl.drawArrays(gl.LINES, 0, buffers.edgePointCount);
         }

@@ -1,6 +1,7 @@
-/** Shows parts in Onshape's graphics window, through the FRCDesignApp Companion. */
+/** Shows parts in Onshape's graphics window, and flip arrows on them, through FRCDesignShaper. */
 import { COMPANION_SOURCE } from "@backend/features/companion/contract";
 import {
+    type FlipHandle,
     previewMeshId,
     type PreviewPart
 } from "@backend/features/previews/contract";
@@ -10,7 +11,11 @@ import { apiGetBytes } from "../../lib/api-client";
 import { sendWorkingSpinnerMessage } from "../../lib/messages";
 import { useOnshapeServer, useTargetElement } from "../../lib/onshape-params";
 import { previewMeshQueryKey } from "../../lib/query-keys";
-import { postToCompanion, useCompanion } from "../companion/connection";
+import {
+    onCompanionFlip,
+    postToCompanion,
+    useCompanion
+} from "../companion/connection";
 
 interface PreviewMeshes {
     /** Each mesh fetched, by id; a mesh that failed is left out, and its parts with it. */
@@ -23,15 +28,22 @@ function uniqueMeshes(parts: PreviewPart[]): PreviewPart[] {
     return [...byId.values()];
 }
 
+/** Flip arrows to draw with a preview, and what a click on one does. */
+export interface PreviewFlips {
+    handles: FlipHandle[];
+    onFlip: (key: string) => void;
+}
+
 /**
- * Previews `parts` while they're set, and clears the preview when they aren't
- * or the caller unmounts. Onshape's working spinner turns while `isUpdating`
- * or meshes are coming. Nothing is fetched without the Companion. Memoize
- * `parts`.
+ * Previews `parts` while they're set, with `flips`' arrows, and clears the
+ * preview when there are neither or the caller unmounts. Onshape's working
+ * spinner turns while `isUpdating` or meshes are coming. Nothing is fetched
+ * without the extension. Memoize `parts` and `flips.handles`.
  */
 export function usePartPreview(
     parts: PreviewPart[] | undefined,
-    isUpdating = false
+    isUpdating = false,
+    flips?: PreviewFlips
 ) {
     const isConnected = useCompanion((state) => state.isConnected);
     const server = useOnshapeServer();
@@ -73,6 +85,21 @@ export function usePartPreview(
     });
     const isShowing = useRef(false);
     const isWorking = isConnected && (isUpdating || isPending);
+    const handles = flips?.handles;
+    const flip = flips?.onFlip;
+    const onFlip = useRef(flip);
+
+    useEffect(() => {
+        onFlip.current = flip;
+    }, [flip]);
+
+    useEffect(
+        () =>
+            onCompanionFlip((key) => {
+                onFlip.current?.(key);
+            }),
+        []
+    );
 
     useEffect(() => {
         if (!isConnected || !server || isPending) {
@@ -81,7 +108,7 @@ export function usePartPreview(
         const shown = (parts ?? []).filter((part) =>
             Object.hasOwn(meshes, previewMeshId(part))
         );
-        if (shown.length === 0) {
+        if (shown.length === 0 && !handles?.length) {
             if (isShowing.current) {
                 postToCompanion(server, {
                     source: COMPANION_SOURCE,
@@ -98,10 +125,11 @@ export function usePartPreview(
             parts: shown.map((part) => ({
                 mesh: previewMeshId(part),
                 transform: part.transform
-            }))
+            })),
+            handles: handles ?? []
         });
         isShowing.current = true;
-    }, [isConnected, server, isPending, meshes, parts]);
+    }, [isConnected, server, isPending, meshes, parts, handles]);
 
     useEffect(() => {
         if (!target || !isWorking) {

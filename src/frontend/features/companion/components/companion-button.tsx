@@ -1,6 +1,7 @@
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { PuzzlePieceIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
+import { COMPANION_NAME } from "@backend/features/companion/contract";
 import { BadgedIcon } from "../../../components/badged-icon";
 import { Status } from "../../../lib/status";
 import { m } from "../../../paraglide/messages";
@@ -10,7 +11,7 @@ import {
     useCompanion
 } from "../connection";
 
-/** Beside the theme toggle: gets the Companion, or says it's connected. Inside Onshape, in a browser that can install it. */
+/** Beside the theme toggle: gets FRCDesignShaper, or says it's connected. Inside Onshape, in a browser that can install it. */
 export function CompanionButton(): ReactNode {
     const canUse = useCanUseCompanion();
     const isConnected = useCompanion((state) => state.isConnected);
@@ -20,7 +21,11 @@ export function CompanionButton(): ReactNode {
     }
     return (
         <Tooltip
-            label={isConnected ? m.companionConnected() : m.companionGet()}
+            label={
+                isConnected
+                    ? m.companionConnected({ name: COMPANION_NAME })
+                    : m.companionGet({ name: COMPANION_NAME })
+            }
             position="bottom"
         >
             <ActionIcon
