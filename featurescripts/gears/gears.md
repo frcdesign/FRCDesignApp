@@ -66,10 +66,7 @@ The feature looks its gear up in `GEARS` (`resolveChoices`, from bearings.fs), t
 4. `cutNotch` cuts the 1/16 in. notch out from the bore: down the hub's end to the teeth's face, or 1/32 in. into an
    HXL gear's face.
 5. `engrave` lays each run of text round the circle (core/text.fs's `arcTextFacing`) on its floor (0.001 in. into its
-   face, as WCP's are), its letters' tops facing out, read from outside its face, and cuts from there out of the face.
-   The evaluator draws no text, so a gear `fs render` builds has none: `engrave` cuts nothing where the text has no
-   regions.
-6. `cutBores` cuts the bore (`gearBore`): a hex as WCP sizes it (0.377 in. or 0.502 in. across, rounded to 0.543 in. for
+   face, as WCP's are), its letters' tops facing out, read from outside its face, and cuts from there out of the face.6. `cutBores` cuts the bore (`gearBore`): a hex as WCP sizes it (0.377 in. or 0.502 in. across, rounded to 0.543 in. for
    ThunderHex), core/bore.fs's HXL bore (`hxlBore`: 1.1245 in. across, its corners filleted 0.08 in.), turned as
    WCP's is, or a SplineXS spline at a close fit.
 7. Mate connectors at the origin, pointing up, and on each end, pointing out; then its properties.

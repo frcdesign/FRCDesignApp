@@ -292,21 +292,17 @@ function engrave(context is Context, id is Id, body is Query, engraving is map)
 {
     const normal = engravingNormal(engraving);
     const regions = arcTextFacing(context, id + "text", engraving.text, engraving.radius, engraving.height, engraving.z, engraving.angle, normal);
-    // The evaluator draws no text, so `fs render`'s gears have none
-    if (!isQueryEmpty(context, regions))
-    {
-        opExtrude(context, id + "tool", {
-                    "entities" : regions,
-                    "direction" : normal,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : 0.01 * inch
-                });
-        opBoolean(context, id + "cut", {
-                    "tools" : qCreatedBy(id + "tool", EntityType.BODY),
-                    "targets" : body,
-                    "operationType" : BooleanOperationType.SUBTRACTION
-                });
-    }
+    opExtrude(context, id + "tool", {
+                "entities" : regions,
+                "direction" : normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : 0.01 * inch
+            });
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id + "tool", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
     cleanup(context, id + "deleteText", qCreatedBy(id + "text", EntityType.BODY));
 }
 
