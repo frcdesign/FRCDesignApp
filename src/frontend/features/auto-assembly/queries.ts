@@ -1,3 +1,5 @@
+import { useCompanionTip } from "../companion/companion-tip";
+import { type PreviewPart } from "@backend/features/previews/contract";
 import {
     hashKey,
     keepPreviousData,
@@ -119,14 +121,17 @@ export function usePrepareHoles(assembly: ElementPath): void {
 
 /** Starts a run; it carries on whether or not anybody stays on the page. */
 export function useInsertMutation(assembly: ElementPath) {
+    const showCompanionTip = useCompanionTip();
     return useMutation({
         mutationKey: ["auto-assembly-insert", assembly],
         mutationFn: (body: AutoAssemblyIn) =>
             unlessHeld(HoldScope.AUTO_ASSEMBLY, () =>
                 apiPost<AssemblyJobStatus>("/auto-assembly/insert", { body })
             ),
-        onSuccess: (status) =>
-            queryClient.setQueryData(assemblyJobQueryKey(assembly), status),
+        onSuccess: (status) => {
+            queryClient.setQueryData(assemblyJobQueryKey(assembly), status);
+            showCompanionTip();
+        },
         onError: getAppErrorHandler(m.autoAssemblyStartFailed())
     });
 }
@@ -182,6 +187,8 @@ export interface PickProblems {
     isChecking: boolean;
     /** Why no check is sent: Onshape is limiting Auto Assembly, for how long. */
     hold?: string;
+    /** Every part a run would insert, from the last check; none once nothing is picked. */
+    previews?: PreviewPart[];
 }
 
 /**
@@ -236,7 +243,8 @@ export function usePickProblems(body: PickCheckIn | undefined): PickProblems {
             !hold &&
             body !== undefined &&
             (settled !== body || isFetching || othersChecking > 0),
-        ...(hold ? { hold } : {})
+        ...(hold ? { hold } : {}),
+        previews: body ? data?.previews : undefined
     };
 }
 

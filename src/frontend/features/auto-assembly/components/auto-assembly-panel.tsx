@@ -1,3 +1,4 @@
+import { usePartPreview } from "../../preview/queries";
 import { Button, Stack } from "@mantine/core";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -233,8 +234,11 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
         isHoleCountersunk,
         existingScrew,
         isChecking,
-        hold
+        hold,
+        previews
     } = usePickProblems(checkBody);
+    // Only a planned check has previews to wait for
+    usePartPreview(previews, isChecking && checkBody?.options !== undefined);
 
     // Opened afresh, as an Onshape feature dialog: nothing set by hand yet
     useEffect(open, [open]);

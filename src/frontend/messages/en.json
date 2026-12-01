@@ -1269,5 +1269,9 @@
     "dashboardAssemblyProblemNotInFaces": "Not in the faces picked",
     "dashboardAssemblyProblemStopFace": "Face to stop at",
     "dashboardAssemblyProblemNotAScrew": "Not a screw",
-    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit"
+    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit",
+    "companionGet": "Get the extension",
+    "companionConnected": "Extension connected",
+    "companionTip": "Tip: Get the FRCDesignApp Companion extension to preview Auto Assembly's parts in Onshape.",
+    "companionTipAction": "Get it"
 }
