@@ -229,9 +229,13 @@ function text(value: unknown): string {
 
 // Rendering, in Onshape's dialog styles
 
+// Where a List shows some of its options, its dropdown lists them all: those shown green, the rest dimmed, unclickable
+const OFFERED = " style='background-color: rgba(46, 160, 67, 0.3)'";
+const UNOFFERED = " style='opacity: 0.4; cursor: default'";
+
 /**
- * The panel's inputs, a row each, as the dialog's parameter list: a List's dropdown of its shown options, or a
- * checkbox, each setting its input (`data-set`) when clicked.
+ * The panel's inputs, a row each, as the dialog's parameter list: a List's dropdown of its options (see `OFFERED`), or
+ * a checkbox, each setting its input (`data-set`) when clicked.
  */
 export function inputsHtml(shown: readonly ShownInput[], theme = "dark"): string {
     const renderer = new Renderer(theme);
@@ -242,11 +246,13 @@ export function inputsHtml(shown: readonly ShownInput[], theme = "dark"): string
         if (input.kind === "boolean") {
             control = checkbox(input.id, item.value === "true");
         } else {
-            const names = new Map(item.options);
+            const names = new Map(input.options);
+            const offered = new Set(item.options.map(([id]) => id));
+            const marked = offered.size < input.options.length;
             control = renderer.select(
                 input.name,
                 names.get(item.value) ?? item.value,
-                item.options.map(([id, name]) => [name, setting(input.id, id)])
+                input.options.map(([id, name]) => [name, offered.has(id) ? setting(input.id, id) + (marked ? OFFERED : "") : UNOFFERED])
             );
         }
         rows.push(row(htmlEscape(input.name), control));
@@ -296,7 +302,9 @@ export function configurationScript(configuration: Configuration, theme = "dark"
         table: table("%ROWS%"),
         row: row("%NAME%", "%CONTROL%"),
         select: renderer.select("%NAME%", "%CHOICE%", [["%OPTION%", setting("%ID%", "%VALUE%")]]),
-        checkbox: { true: checkbox("%ID%", true), false: checkbox("%ID%", false) }
+        checkbox: { true: checkbox("%ID%", true), false: checkbox("%ID%", false) },
+        offered: OFFERED,
+        unoffered: UNOFFERED
     };
     const dialog = {
         parameters: new Map(configuration.inputs.map((input) => [input.id, { default: input.default }]))
