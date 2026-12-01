@@ -169,5 +169,9 @@ describe("configurations", () => {
         expect(page).toContain("<h2>Configurations</h2>");
         expect(page).toContain("<h3>FTC Parts: Part</h3>");
         expect(page).not.toContain("<h2>Dialog</h2>");
-    });
+        expect(page).not.toContain('class="parts-frame"');
+        // With its parts, each panel names its studio, which the Parts section knows its parts by
+        const withParts = auditPage("Feature", "feature.fs", "", "", null, [], "dark", [], false, [["Parts: Part", shell, script, "parts/part"]], "<p>parts</p>");
+        expect(withParts).toContain('data-target="parts/part"');
+        expect(withParts).toContain('<iframe class="parts-frame" title="Parts" srcdoc="&lt;p&gt;parts&lt;/p&gt;">');    });
 });

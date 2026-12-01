@@ -28,6 +28,7 @@ const page = dialogPage(dialog, {
     }
     note.hidden = true;
     draw();
+    chosen();
   },
   note(text) {
     note.textContent = text;
@@ -40,6 +41,13 @@ const page = dialogPage(dialog, {
 function draw() {
   list.innerHTML = renderList({ ...settings }).html;
   page.drawn();
+}
+
+// A configuration panel tells the page every input's value, for the Parts section to show
+function chosen() {
+  if (typeof inputValues === "function") {
+    parent.postMessage({ fsConfiguration: inputValues({ ...settings }) }, "*");
+  }
 }
 
 draw();
