@@ -234,7 +234,7 @@
                 "ENVIRONMENT": "staging",
                 "FEATURESCRIPTS_DOCUMENT_ID": "9cffa92db8b62219498f89af",
                 // The account's workers.dev subdomain, where Previews live; set in setup (docs/staging-runbook.md).
-                "WORKERS_SUBDOMAIN": ""
+                "WORKERS_SUBDOMAIN": "frcdesign-org"
             },
             "limits": {
                 "subrequests": 1000

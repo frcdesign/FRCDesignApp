@@ -71,10 +71,10 @@ Record what made it show in `docs/ONSHAPE.md` as _observed_.
 Previews are served from `pr-<number>-frc-design-app-preview.<subdomain>.workers.dev`.
 Staging and the deploy job both read the subdomain from staging's vars.
 
-1. In the dashboard, **Workers & Pages**: the subdomain is on the right, under
-   **Subdomain**.
-2. Set `WORKERS_SUBDOMAIN` in `wrangler.jsonc`'s `staging` vars to it, in a
-   pull request.
+`WORKERS_SUBDOMAIN` in `wrangler.jsonc`'s `staging` vars is set to
+`frcdesign-org`, the subdomain the old cert Worker was served under. If the
+dashboard's **Workers & Pages** shows another under **Subdomain**, change it in
+a pull request.
 
 **It worked** if `https://<anything>.<subdomain>.workers.dev` answers a
 Cloudflare 404.
@@ -184,9 +184,12 @@ Once production serves its parts from its own cache, delete the old
 3. **Settings**, **Rules**, **Rulesets**: in `cert`'s ruleset, change the
    branch to `staging`, keeping the deploy key's bypass.
 4. **Actions**, **Deploy**, **Run workflow** on `staging`.
-5. Point local clones at it: `git fetch -p && git branch -m cert staging &&
+5. In the dashboard, **Workers & Pages**, `frc-design-app-staging`,
+   **Settings**, **Domains & Routes**: add the custom domain
+   `staging.frcdesign.org`, as production has `app.frcdesign.org`.
+6. Point local clones at it: `git fetch -p && git branch -m cert staging &&
 git branch -u origin/staging staging`.
-6. Change the `pr` environment's deployment branch to `staging`.
+7. Change the `pr` environment's deployment branch to `staging`.
 
 **It worked** if `curl -sI https://staging.frcdesign.org/init` answers a 302.
 
