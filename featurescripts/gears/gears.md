@@ -26,7 +26,6 @@ The description ends with the credit.
 | --- | --- | --- | --- |
 | Selected vendor does not make this bore, change the bore. (error) | The vendor makes no gear with this bore | Bore | none |
 | Selected vendor does not make this gear with this bore, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
-| Selected vendor does not make this gear in this material, change the material. (error) | It isn't made in this material | Material | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -41,13 +40,13 @@ Engraved on them, as WCP's STEP files have it: `14T`, `16T-CD`, `20DP`, `24T - 2
 
 ## How it works
 
-The configuration asks Vendor (WCP alone, so it's fixed), Bore (SplineXS, 3/8 in. hex, 1/2 in. hex or HXL), Teeth and
-Material, each laid out by `LookupTable` as the bearings' are: an input shows only where more than one of its options is
-made with the choices before it. A Teeth option names a gear's variant: `40T (Pocketed)`, `52T (Pocketed, MotionX)`,
-`14T (16T CD)` (thickened to mesh at a 16T gear's center distance), `16T (Rounded Hex)` (a ThunderHex bore) and `8T (10T
-CD, 1/2 in Wide)` (a SplineXS gear with a hub, 1/2 in. wide in all). A variant is named only where WCP's listing names it: its
-steel HXL gears are pocketed from 46T and have MotionX holes from 52T, but are listed as plain gears, so they're
-`46T` to `84T` beside the aluminum ones.
+The configuration asks Vendor (WCP alone, so it's fixed), Bore (SplineXS, 3/8 in. hex, 1/2 in. hex or HXL) and Teeth,
+each laid out by `LookupTable` as the bearings' are: an input shows only where more than one of its options is made
+with the choices before it. A Teeth option names a gear's material and variant: `40T Steel (Pocketed)`, `52T Steel
+(Pocketed, MotionX)`, `14T Aluminum (16T CD)` (thickened to mesh at a 16T gear's center distance), `16T Steel (Rounded
+Hex)` (a ThunderHex bore) and `8T Steel (10T CD, 1/2 in Wide)` (a SplineXS gear with a hub, 1/2 in. wide in all). A
+variant is named only where WCP's listing names it: its steel HXL gears are pocketed from 46T and have MotionX holes from
+52T, but are listed as plain gears, so they're `46T Steel` to `84T Steel`.
 
 `gearTables.ts measure` reads each STEP file (`measure`): the teeth's tips, roots and flank offset from an end face's
 outline, where a tooth is, the face width, the hub, the hex's size and turn, the notch, the pocket (from its fillets), the MotionX holes (the web's inner loops) and each run of engraved letters (where it is, how tall, how many

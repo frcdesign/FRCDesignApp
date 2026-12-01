@@ -6,8 +6,8 @@
  * `vendor/wcp-gears.json`: `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP files>` measures them
  * again. WCP's drawings, for the numbers they give, are in `vendor/`.
  *
- * The studio asks Vendor, Bore, Teeth and Material, each shown only where more than one is made with the choices before
- * it (`LookupTable`). Teeth names a gear's variant too: `40T (Pocketed)`, `14T (16T CD)`.
+ * The studio asks Vendor, Bore and Teeth, each shown only where more than one is made with the choices before it
+ * (`LookupTable`). Teeth names a gear's material and variant too: `40T Steel (Pocketed)`, `14T Aluminum (16T CD)`.
  */
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -198,7 +198,7 @@ export function readListing(partNumber: string, title: string): Listing {
 
 export const LISTINGS = CATALOG.map(([partNumber, title]) => readListing(partNumber, title));
 
-/** A listing's Teeth option: its teeth and variant, as `T14_CD16_ROUNDED` and `14T (16T CD, Rounded Hex)`. */
+/** A listing's Teeth option: its teeth, material and variant, as `T14_STEEL_CD16_ROUNDED` and `14T Steel (16T CD, Rounded Hex)`. */
 export function teethOption(listing: Listing): [string, string] {
     const variants: [string, string][] = [];
     if (listing.centerDistance !== undefined) variants.push([`CD${listing.centerDistance}`, `${listing.centerDistance}T CD`]);
@@ -206,17 +206,19 @@ export function teethOption(listing: Listing): [string, string] {
     if (listing.motionX) variants.push(["MOTION_X", "MotionX"]);
     if (listing.rounded) variants.push(["ROUNDED", "Rounded Hex"]);
     if (listing.wide) variants.push(["WIDE", "1/2 in Wide"]);
-    const id = [`T${listing.teeth}`, ...variants.map(([id]) => id)].join("_");
-    const name = `${listing.teeth}T` + (variants.length ? ` (${variants.map(([, name]) => name).join(", ")})` : "");
+    const id = [`T${listing.teeth}`, listing.material, ...variants.map(([id]) => id)].join("_");
+    const name = `${listing.teeth}T ${GearMaterial.names![listing.material]}` + (variants.length ? ` (${variants.map(([, name]) => name).join(", ")})` : "");
     return [id, name];
 }
 
-const teethOptions = new Map<string, [string, string, number]>();
+const teethOptions = new Map<string, [string, string, number, string]>();
 for (const listing of LISTINGS) {
     const [id, name] = teethOption(listing);
-    teethOptions.set(id, [id, name, listing.teeth]);
+    teethOptions.set(id, [id, name, listing.teeth, listing.material]);
 }
-const sortedTeeth = [...teethOptions.values()].sort((a, b) => a[2] - b[2] || a[0].length - b[0].length || a[0].localeCompare(b[0]));
+const sortedTeeth = [...teethOptions.values()].sort(
+    (a, b) => a[2] - b[2] || a[3].localeCompare(b[3]) || a[0].length - b[0].length || a[0].localeCompare(b[0])
+);
 export const GearTeeth = new Enum(
     "GearTeeth",
     sortedTeeth.map(([id]) => id),
@@ -620,7 +622,7 @@ export class Gear {
     ) {}
 
     get key(): Key {
-        return ["WCP", this.listing.bore, teethOption(this.listing)[0], this.listing.material];
+        return ["WCP", this.listing.bore, teethOption(this.listing)[0]];
     }
 
     get name(): string {
@@ -688,15 +690,14 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const COLUMNS = ["vendor", "bore", "teeth", "material"];
+export const COLUMNS = ["vendor", "bore", "teeth"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", GearVendor],
     bore: ["Bore", GearBore],
-    teeth: ["Teeth", GearTeeth],
-    material: ["Material", GearMaterial]
+    teeth: ["Teeth", GearTeeth]
 };
 // The most used: WCP's 20T steel gear on 1/2 in. hex (WCP-0734)
-export const DEFAULTS = ["WCP", "HEX_1_2", "T20", "STEEL"];
+export const DEFAULTS = ["WCP", "HEX_1_2", "T20_STEEL"];
 
 export const TABLE = new LookupTable(COLUMNS, GEARS.keys());
 
@@ -771,6 +772,7 @@ export function gearFields(gear: Gear): string {
         name: string(gear.name),
         vendor: string(VENDOR_NAME),
         partNumber: string(gear.listing.partNumber),
+        material: GearMaterial.get(gear.listing.material),
         teeth: number(m.teeth),
         tipRadius: inch(m.tipRadius),
         rootRadius: inch(m.rootRadius),
@@ -817,11 +819,11 @@ export const CONTENTS = [
         [...MOTION_X.values()].map(({ name, holes }): [string, Profile] => [string(name), new Profile(holeEntities(holes))])
     ),
     new Code(
-        "/** What WCP makes, by vendor, bore, teeth and material: each gear's sizes and properties, from its STEP file (see" +
+        "/** What WCP makes, by vendor, bore and teeth: each gear's sizes and properties, from its STEP file (see" +
             " gearTables.ts). */\nexport const GEARS = " +
             nested(
                 GEARS.items().map(([key, gear]): [Key, string] => [key, gearFields(gear)]),
-                [GearVendor, GearBore, GearTeeth, GearMaterial]
+                [GearVendor, GearBore, GearTeeth]
             ) +
             ";"
     )

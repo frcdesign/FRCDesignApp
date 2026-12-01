@@ -12,7 +12,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T8_CD10"
+            "teeth": "T8_STEEL_CD10"
           },
           "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -22,7 +22,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T9_CD10"
+            "teeth": "T9_STEEL_CD10"
           },
           "name": "9t Steel Spur Gear (20 DP, 10t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -32,7 +32,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T10_CD12"
+            "teeth": "T10_STEEL_CD12"
           },
           "name": "10t Steel Spur Gear (20 DP, 12t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -42,7 +42,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T11_CD12"
+            "teeth": "T11_STEEL_CD12"
           },
           "name": "11t Steel Spur Gear (20 DP, 12t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -52,7 +52,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T12"
+            "teeth": "T12_STEEL"
           },
           "name": "12t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -62,7 +62,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T12_CD14"
+            "teeth": "T12_STEEL_CD14"
           },
           "name": "12t Steel Spur Gear (20 DP, 14t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -72,7 +72,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T13_CD14"
+            "teeth": "T13_STEEL_CD14"
           },
           "name": "13t Steel Spur Gear (20 DP, 14t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -82,7 +82,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T14"
+            "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -92,7 +92,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T14_CD16"
+            "teeth": "T14_STEEL_CD16"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -102,7 +102,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T15_CD16"
+            "teeth": "T15_STEEL_CD16"
           },
           "name": "15t Steel Spur Gear (20 DP, 16t Center Distance, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -112,7 +112,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T16"
+            "teeth": "T16_STEEL"
           },
           "name": "16t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -122,7 +122,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T8_CD10_WIDE"
+            "teeth": "T8_STEEL_CD10_WIDE"
           },
           "name": "8t x 1/2\" Wide Steel Spur Gear (20 DP, 10t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -132,7 +132,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T9_CD10_WIDE"
+            "teeth": "T9_STEEL_CD10_WIDE"
           },
           "name": "9t x 1/2\" Wide Steel Spur Gear (20 DP, 10t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -142,7 +142,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T10_CD12_WIDE"
+            "teeth": "T10_STEEL_CD12_WIDE"
           },
           "name": "10t x 1/2\" Wide Steel Spur Gear (20 DP, 12t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -152,7 +152,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T11_CD12_WIDE"
+            "teeth": "T11_STEEL_CD12_WIDE"
           },
           "name": "11t x 1/2\" Wide Steel Spur Gear (20 DP, 12t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -162,7 +162,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T12_CD14_WIDE"
+            "teeth": "T12_STEEL_CD14_WIDE"
           },
           "name": "12t x 1/2\" Wide Steel Spur Gear (20 DP, 14t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -172,7 +172,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T12_WIDE"
+            "teeth": "T12_STEEL_WIDE"
           },
           "name": "12t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -182,7 +182,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T13_CD14_WIDE"
+            "teeth": "T13_STEEL_CD14_WIDE"
           },
           "name": "13t x 1/2\" Wide Steel Spur Gear (20 DP, 14t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -192,7 +192,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T14_CD16_WIDE"
+            "teeth": "T14_STEEL_CD16_WIDE"
           },
           "name": "14t x 1/2\" Wide Steel Spur Gear (20 DP, 16t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -202,7 +202,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T14_WIDE"
+            "teeth": "T14_STEEL_WIDE"
           },
           "name": "14t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -212,7 +212,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T15_CD16_WIDE"
+            "teeth": "T15_STEEL_CD16_WIDE"
           },
           "name": "15t x 1/2\" Wide Steel Spur Gear (20 DP, 16t CD, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -222,7 +222,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T16_WIDE"
+            "teeth": "T16_STEEL_WIDE"
           },
           "name": "16t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -232,7 +232,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T18_WIDE"
+            "teeth": "T18_STEEL_WIDE"
           },
           "name": "18t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -242,7 +242,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T20_WIDE"
+            "teeth": "T20_STEEL_WIDE"
           },
           "name": "20t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -252,7 +252,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T22_WIDE"
+            "teeth": "T22_STEEL_WIDE"
           },
           "name": "22t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -262,7 +262,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T24_WIDE"
+            "teeth": "T24_STEEL_WIDE"
           },
           "name": "24t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -272,8 +272,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T14",
-            "material": "ALUMINUM"
+            "teeth": "T14_ALUMINUM"
           },
           "name": "14t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -283,8 +282,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T14_CD16",
-            "material": "ALUMINUM"
+            "teeth": "T14_ALUMINUM_CD16"
           },
           "name": "14t Aluminum Spur Gear (20 DP, 16t Center Distance, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -294,8 +292,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T16",
-            "material": "ALUMINUM"
+            "teeth": "T16_ALUMINUM"
           },
           "name": "16t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -305,8 +302,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T16_CD18",
-            "material": "ALUMINUM"
+            "teeth": "T16_ALUMINUM_CD18"
           },
           "name": "16t Aluminum Spur Gear (20 DP, 18t Center Distance, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -316,8 +312,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T18",
-            "material": "ALUMINUM"
+            "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -327,8 +322,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T20",
-            "material": "ALUMINUM"
+            "teeth": "T20_ALUMINUM"
           },
           "name": "20t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -338,8 +332,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T22",
-            "material": "ALUMINUM"
+            "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -349,8 +342,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T24",
-            "material": "ALUMINUM"
+            "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -360,7 +352,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T26"
+            "teeth": "T26_ALUMINUM"
           },
           "name": "26t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -370,7 +362,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T28"
+            "teeth": "T28_ALUMINUM"
           },
           "name": "28t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -380,7 +372,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T30"
+            "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -390,7 +382,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T32"
+            "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -400,7 +392,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T34"
+            "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -410,7 +402,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T36"
+            "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -420,7 +412,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T38"
+            "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -430,7 +422,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T40"
+            "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -440,7 +432,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T42"
+            "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -450,7 +442,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T44"
+            "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -460,7 +452,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T46"
+            "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -470,7 +462,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T48"
+            "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -480,7 +472,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T50"
+            "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -490,7 +482,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T52"
+            "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -500,8 +492,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T18",
-            "material": "ALUMINUM"
+            "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -511,8 +502,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T20",
-            "material": "ALUMINUM"
+            "teeth": "T20_ALUMINUM"
           },
           "name": "20t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -522,8 +512,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T22",
-            "material": "ALUMINUM"
+            "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -533,8 +522,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T24",
-            "material": "ALUMINUM"
+            "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -544,8 +532,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T26",
-            "material": "ALUMINUM"
+            "teeth": "T26_ALUMINUM"
           },
           "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -555,8 +542,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T28",
-            "material": "ALUMINUM"
+            "teeth": "T28_ALUMINUM"
           },
           "name": "28t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -566,7 +552,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T30"
+            "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -576,7 +562,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T32"
+            "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -586,7 +572,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T34"
+            "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -596,8 +582,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T36",
-            "material": "ALUMINUM"
+            "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -607,8 +592,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T38",
-            "material": "ALUMINUM"
+            "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -618,7 +602,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T40"
+            "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -628,7 +612,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T42"
+            "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -638,7 +622,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T44"
+            "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -648,7 +632,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T46"
+            "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -658,7 +642,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T48"
+            "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -668,7 +652,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T50"
+            "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -678,7 +662,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T52"
+            "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -688,7 +672,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T54"
+            "teeth": "T54_ALUMINUM"
           },
           "name": "54t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -698,7 +682,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T56"
+            "teeth": "T56_ALUMINUM"
           },
           "name": "56t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -708,7 +692,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T58"
+            "teeth": "T58_ALUMINUM"
           },
           "name": "58t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -718,7 +702,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T60"
+            "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -728,7 +712,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T62"
+            "teeth": "T62_ALUMINUM"
           },
           "name": "62t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -738,7 +722,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T64"
+            "teeth": "T64_ALUMINUM"
           },
           "name": "64t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -748,7 +732,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T66"
+            "teeth": "T66_ALUMINUM"
           },
           "name": "66t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -758,7 +742,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T68"
+            "teeth": "T68_ALUMINUM"
           },
           "name": "68t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -768,7 +752,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T70"
+            "teeth": "T70_ALUMINUM"
           },
           "name": "70t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -778,7 +762,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T72"
+            "teeth": "T72_ALUMINUM"
           },
           "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -788,7 +772,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T74"
+            "teeth": "T74_ALUMINUM"
           },
           "name": "74t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -798,7 +782,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T76"
+            "teeth": "T76_ALUMINUM"
           },
           "name": "76t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -808,7 +792,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T78"
+            "teeth": "T78_ALUMINUM"
           },
           "name": "78t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -818,7 +802,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T80"
+            "teeth": "T80_ALUMINUM"
           },
           "name": "80t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -828,7 +812,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T82"
+            "teeth": "T82_ALUMINUM"
           },
           "name": "82t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -838,7 +822,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T84"
+            "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -848,8 +832,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T14",
-            "material": "STEEL"
+            "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -859,8 +842,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T14_CD16",
-            "material": "STEEL"
+            "teeth": "T14_STEEL_CD16"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -870,8 +852,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T16",
-            "material": "STEEL"
+            "teeth": "T16_STEEL"
           },
           "name": "16t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -881,8 +862,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T16_CD18",
-            "material": "STEEL"
+            "teeth": "T16_STEEL_CD18"
           },
           "name": "16t Steel Spur Gear (20 DP, 18t Center Distance, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -892,8 +872,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T18",
-            "material": "STEEL"
+            "teeth": "T18_STEEL"
           },
           "name": "18t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -903,8 +882,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T20",
-            "material": "STEEL"
+            "teeth": "T20_STEEL"
           },
           "name": "20t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -914,8 +892,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T22",
-            "material": "STEEL"
+            "teeth": "T22_STEEL"
           },
           "name": "22t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -925,8 +902,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T24",
-            "material": "STEEL"
+            "teeth": "T24_STEEL"
           },
           "name": "24t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -936,7 +912,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T26_POCKETED"
+            "teeth": "T26_STEEL_POCKETED"
           },
           "name": "26t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -946,7 +922,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T28_POCKETED"
+            "teeth": "T28_STEEL_POCKETED"
           },
           "name": "28t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -956,7 +932,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T30_POCKETED"
+            "teeth": "T30_STEEL_POCKETED"
           },
           "name": "30t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -966,7 +942,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T32_POCKETED"
+            "teeth": "T32_STEEL_POCKETED"
           },
           "name": "32t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -976,7 +952,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T34_POCKETED"
+            "teeth": "T34_STEEL_POCKETED"
           },
           "name": "34t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -986,7 +962,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T36_POCKETED"
+            "teeth": "T36_STEEL_POCKETED"
           },
           "name": "36t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -996,7 +972,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T38_POCKETED"
+            "teeth": "T38_STEEL_POCKETED"
           },
           "name": "38t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1006,7 +982,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T40_POCKETED"
+            "teeth": "T40_STEEL_POCKETED"
           },
           "name": "40t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1016,7 +992,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T42_POCKETED"
+            "teeth": "T42_STEEL_POCKETED"
           },
           "name": "42t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1026,7 +1002,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T14_CD16_ROUNDED"
+            "teeth": "T14_STEEL_CD16_ROUNDED"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)",
           "vendor": "West Coast Products",
@@ -1036,7 +1012,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T15_CD16_ROUNDED"
+            "teeth": "T15_STEEL_CD16_ROUNDED"
           },
           "name": "15t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)",
           "vendor": "West Coast Products",
@@ -1046,7 +1022,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T16_ROUNDED"
+            "teeth": "T16_STEEL_ROUNDED"
           },
           "name": "16t Steel Spur Gear (20 DP, 1/2\" Rounded Hex Bore)",
           "vendor": "West Coast Products",
@@ -1056,8 +1032,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T18",
-            "material": "STEEL"
+            "teeth": "T18_STEEL"
           },
           "name": "18t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1067,8 +1042,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T20",
-            "material": "STEEL"
+            "teeth": "T20_STEEL"
           },
           "name": "20t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1078,8 +1052,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T22",
-            "material": "STEEL"
+            "teeth": "T22_STEEL"
           },
           "name": "22t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1089,8 +1062,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T24",
-            "material": "STEEL"
+            "teeth": "T24_STEEL"
           },
           "name": "24t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1100,8 +1072,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T26",
-            "material": "STEEL"
+            "teeth": "T26_STEEL"
           },
           "name": "26t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1111,8 +1082,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T28",
-            "material": "STEEL"
+            "teeth": "T28_STEEL"
           },
           "name": "28t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1122,8 +1092,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T36",
-            "material": "STEEL"
+            "teeth": "T36_STEEL"
           },
           "name": "36t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1133,8 +1102,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T38",
-            "material": "STEEL"
+            "teeth": "T38_STEEL"
           },
           "name": "38t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1144,7 +1112,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T30_POCKETED"
+            "teeth": "T30_STEEL_POCKETED"
           },
           "name": "30t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1154,7 +1122,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T32_POCKETED"
+            "teeth": "T32_STEEL_POCKETED"
           },
           "name": "32t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1164,7 +1132,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T34_POCKETED"
+            "teeth": "T34_STEEL_POCKETED"
           },
           "name": "34t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1174,7 +1142,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T36_POCKETED"
+            "teeth": "T36_STEEL_POCKETED"
           },
           "name": "36t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1184,7 +1152,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T38_POCKETED"
+            "teeth": "T38_STEEL_POCKETED"
           },
           "name": "38t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1194,7 +1162,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T40_POCKETED"
+            "teeth": "T40_STEEL_POCKETED"
           },
           "name": "40t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1204,7 +1172,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T42_POCKETED"
+            "teeth": "T42_STEEL_POCKETED"
           },
           "name": "42t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1214,7 +1182,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T44_POCKETED"
+            "teeth": "T44_STEEL_POCKETED"
           },
           "name": "44t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1224,7 +1192,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T46_POCKETED"
+            "teeth": "T46_STEEL_POCKETED"
           },
           "name": "46t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1234,7 +1202,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T48_POCKETED"
+            "teeth": "T48_STEEL_POCKETED"
           },
           "name": "48t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1244,7 +1212,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T50_POCKETED"
+            "teeth": "T50_STEEL_POCKETED"
           },
           "name": "50t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1254,7 +1222,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T52_POCKETED"
+            "teeth": "T52_STEEL_POCKETED"
           },
           "name": "52t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1264,7 +1232,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T58_POCKETED"
+            "teeth": "T58_STEEL_POCKETED"
           },
           "name": "58t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1274,7 +1242,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T52_POCKETED_MOTION_X"
+            "teeth": "T52_STEEL_POCKETED_MOTION_X"
           },
           "name": "52t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1284,7 +1252,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T54_POCKETED_MOTION_X"
+            "teeth": "T54_STEEL_POCKETED_MOTION_X"
           },
           "name": "54t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1294,7 +1262,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T56_POCKETED_MOTION_X"
+            "teeth": "T56_STEEL_POCKETED_MOTION_X"
           },
           "name": "56t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1304,7 +1272,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T58_POCKETED_MOTION_X"
+            "teeth": "T58_STEEL_POCKETED_MOTION_X"
           },
           "name": "58t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1314,7 +1282,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T60_POCKETED_MOTION_X"
+            "teeth": "T60_STEEL_POCKETED_MOTION_X"
           },
           "name": "60t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1324,7 +1292,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T62_POCKETED_MOTION_X"
+            "teeth": "T62_STEEL_POCKETED_MOTION_X"
           },
           "name": "62t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1334,7 +1302,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T64_POCKETED_MOTION_X"
+            "teeth": "T64_STEEL_POCKETED_MOTION_X"
           },
           "name": "64t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1344,7 +1312,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T66_POCKETED_MOTION_X"
+            "teeth": "T66_STEEL_POCKETED_MOTION_X"
           },
           "name": "66t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1354,7 +1322,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T68_POCKETED_MOTION_X"
+            "teeth": "T68_STEEL_POCKETED_MOTION_X"
           },
           "name": "68t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1364,7 +1332,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T70_POCKETED_MOTION_X"
+            "teeth": "T70_STEEL_POCKETED_MOTION_X"
           },
           "name": "70t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1374,7 +1342,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T72_POCKETED_MOTION_X"
+            "teeth": "T72_STEEL_POCKETED_MOTION_X"
           },
           "name": "72t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1384,7 +1352,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T74_POCKETED_MOTION_X"
+            "teeth": "T74_STEEL_POCKETED_MOTION_X"
           },
           "name": "74t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1394,7 +1362,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T76_POCKETED_MOTION_X"
+            "teeth": "T76_STEEL_POCKETED_MOTION_X"
           },
           "name": "76t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1404,7 +1372,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T78_POCKETED_MOTION_X"
+            "teeth": "T78_STEEL_POCKETED_MOTION_X"
           },
           "name": "78t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1414,7 +1382,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T80_POCKETED_MOTION_X"
+            "teeth": "T80_STEEL_POCKETED_MOTION_X"
           },
           "name": "80t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1424,7 +1392,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T82_POCKETED_MOTION_X"
+            "teeth": "T82_STEEL_POCKETED_MOTION_X"
           },
           "name": "82t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1434,7 +1402,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T84_POCKETED_MOTION_X"
+            "teeth": "T84_STEEL_POCKETED_MOTION_X"
           },
           "name": "84t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -1444,8 +1412,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T32",
-            "material": "ALUMINUM"
+            "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1455,8 +1422,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T34",
-            "material": "ALUMINUM"
+            "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1466,8 +1432,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T36",
-            "material": "ALUMINUM"
+            "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1477,8 +1442,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T38",
-            "material": "ALUMINUM"
+            "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1488,8 +1452,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T40",
-            "material": "ALUMINUM"
+            "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1499,8 +1462,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T42",
-            "material": "ALUMINUM"
+            "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1510,8 +1472,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T44",
-            "material": "ALUMINUM"
+            "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1521,8 +1482,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T46",
-            "material": "ALUMINUM"
+            "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1532,8 +1492,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T48",
-            "material": "ALUMINUM"
+            "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1543,8 +1502,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T50",
-            "material": "ALUMINUM"
+            "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1554,8 +1512,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T52",
-            "material": "ALUMINUM"
+            "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1565,8 +1522,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T54",
-            "material": "ALUMINUM"
+            "teeth": "T54_ALUMINUM"
           },
           "name": "54t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1576,8 +1532,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T56",
-            "material": "ALUMINUM"
+            "teeth": "T56_ALUMINUM"
           },
           "name": "56t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1587,8 +1542,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T58",
-            "material": "ALUMINUM"
+            "teeth": "T58_ALUMINUM"
           },
           "name": "58t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1598,8 +1552,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T60",
-            "material": "ALUMINUM"
+            "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1609,8 +1562,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T62",
-            "material": "ALUMINUM"
+            "teeth": "T62_ALUMINUM"
           },
           "name": "62t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1620,8 +1572,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T64",
-            "material": "ALUMINUM"
+            "teeth": "T64_ALUMINUM"
           },
           "name": "64t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1631,8 +1582,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T66",
-            "material": "ALUMINUM"
+            "teeth": "T66_ALUMINUM"
           },
           "name": "66t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1642,8 +1592,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T68",
-            "material": "ALUMINUM"
+            "teeth": "T68_ALUMINUM"
           },
           "name": "68t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1653,8 +1602,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T70",
-            "material": "ALUMINUM"
+            "teeth": "T70_ALUMINUM"
           },
           "name": "70t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1664,8 +1612,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T72",
-            "material": "ALUMINUM"
+            "teeth": "T72_ALUMINUM"
           },
           "name": "72t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1675,8 +1622,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T74",
-            "material": "ALUMINUM"
+            "teeth": "T74_ALUMINUM"
           },
           "name": "74t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1686,8 +1632,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T76",
-            "material": "ALUMINUM"
+            "teeth": "T76_ALUMINUM"
           },
           "name": "76t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1697,8 +1642,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T78",
-            "material": "ALUMINUM"
+            "teeth": "T78_ALUMINUM"
           },
           "name": "78t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1708,8 +1652,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T80",
-            "material": "ALUMINUM"
+            "teeth": "T80_ALUMINUM"
           },
           "name": "80t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1719,8 +1662,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T82",
-            "material": "ALUMINUM"
+            "teeth": "T82_ALUMINUM"
           },
           "name": "82t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1730,8 +1672,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T84",
-            "material": "ALUMINUM"
+            "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1741,8 +1682,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T32",
-            "material": "STEEL"
+            "teeth": "T32_STEEL"
           },
           "name": "32t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1752,8 +1692,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T34",
-            "material": "STEEL"
+            "teeth": "T34_STEEL"
           },
           "name": "34t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1763,8 +1702,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T36",
-            "material": "STEEL"
+            "teeth": "T36_STEEL"
           },
           "name": "36t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1774,8 +1712,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T38",
-            "material": "STEEL"
+            "teeth": "T38_STEEL"
           },
           "name": "38t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1785,8 +1722,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T40",
-            "material": "STEEL"
+            "teeth": "T40_STEEL"
           },
           "name": "40t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1796,8 +1732,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T42",
-            "material": "STEEL"
+            "teeth": "T42_STEEL"
           },
           "name": "42t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1807,8 +1742,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T44",
-            "material": "STEEL"
+            "teeth": "T44_STEEL"
           },
           "name": "44t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1818,8 +1752,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T46",
-            "material": "STEEL"
+            "teeth": "T46_STEEL"
           },
           "name": "46t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1829,8 +1762,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T48",
-            "material": "STEEL"
+            "teeth": "T48_STEEL"
           },
           "name": "48t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1840,8 +1772,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T50",
-            "material": "STEEL"
+            "teeth": "T50_STEEL"
           },
           "name": "50t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1851,8 +1782,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T52",
-            "material": "STEEL"
+            "teeth": "T52_STEEL"
           },
           "name": "52t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1862,8 +1792,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T54",
-            "material": "STEEL"
+            "teeth": "T54_STEEL"
           },
           "name": "54t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1873,8 +1802,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T56",
-            "material": "STEEL"
+            "teeth": "T56_STEEL"
           },
           "name": "56t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1884,8 +1812,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T58",
-            "material": "STEEL"
+            "teeth": "T58_STEEL"
           },
           "name": "58t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1895,8 +1822,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T60",
-            "material": "STEEL"
+            "teeth": "T60_STEEL"
           },
           "name": "60t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1906,8 +1832,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T62",
-            "material": "STEEL"
+            "teeth": "T62_STEEL"
           },
           "name": "62t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1917,8 +1842,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T64",
-            "material": "STEEL"
+            "teeth": "T64_STEEL"
           },
           "name": "64t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1928,8 +1852,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T66",
-            "material": "STEEL"
+            "teeth": "T66_STEEL"
           },
           "name": "66t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1939,8 +1862,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T68",
-            "material": "STEEL"
+            "teeth": "T68_STEEL"
           },
           "name": "68t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1950,8 +1872,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T70",
-            "material": "STEEL"
+            "teeth": "T70_STEEL"
           },
           "name": "70t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1961,8 +1882,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T72",
-            "material": "STEEL"
+            "teeth": "T72_STEEL"
           },
           "name": "72t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1972,8 +1892,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T74",
-            "material": "STEEL"
+            "teeth": "T74_STEEL"
           },
           "name": "74t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1983,8 +1902,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T76",
-            "material": "STEEL"
+            "teeth": "T76_STEEL"
           },
           "name": "76t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -1994,8 +1912,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T78",
-            "material": "STEEL"
+            "teeth": "T78_STEEL"
           },
           "name": "78t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -2005,8 +1922,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T80",
-            "material": "STEEL"
+            "teeth": "T80_STEEL"
           },
           "name": "80t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -2016,8 +1932,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T82",
-            "material": "STEEL"
+            "teeth": "T82_STEEL"
           },
           "name": "82t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -2027,8 +1942,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T84",
-            "material": "STEEL"
+            "teeth": "T84_STEEL"
           },
           "name": "84t Steel Spur Gear (20 DP, HXL Bore)",
           "vendor": "West Coast Products",
@@ -2048,7 +1962,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T8_CD10",
+      "teeth": "T8_STEEL_CD10",
       "material": "STEEL",
       "toothCount": 8,
       "diametralPitch": 20,
@@ -2060,7 +1974,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T9_CD10",
+      "teeth": "T9_STEEL_CD10",
       "material": "STEEL",
       "toothCount": 9,
       "diametralPitch": 20,
@@ -2072,7 +1986,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T10_CD12",
+      "teeth": "T10_STEEL_CD12",
       "material": "STEEL",
       "toothCount": 10,
       "diametralPitch": 20,
@@ -2084,7 +1998,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T11_CD12",
+      "teeth": "T11_STEEL_CD12",
       "material": "STEEL",
       "toothCount": 11,
       "diametralPitch": 20,
@@ -2096,7 +2010,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T12",
+      "teeth": "T12_STEEL",
       "material": "STEEL",
       "toothCount": 12,
       "diametralPitch": 20,
@@ -2107,7 +2021,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T12_CD14",
+      "teeth": "T12_STEEL_CD14",
       "material": "STEEL",
       "toothCount": 12,
       "diametralPitch": 20,
@@ -2119,7 +2033,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T13_CD14",
+      "teeth": "T13_STEEL_CD14",
       "material": "STEEL",
       "toothCount": 13,
       "diametralPitch": 20,
@@ -2131,7 +2045,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T14",
+      "teeth": "T14_STEEL",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2142,7 +2056,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T14_CD16",
+      "teeth": "T14_STEEL_CD16",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2154,7 +2068,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T15_CD16",
+      "teeth": "T15_STEEL_CD16",
       "material": "STEEL",
       "toothCount": 15,
       "diametralPitch": 20,
@@ -2166,7 +2080,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T16",
+      "teeth": "T16_STEEL",
       "material": "STEEL",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -2177,7 +2091,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T8_CD10_WIDE",
+      "teeth": "T8_STEEL_CD10_WIDE",
       "material": "STEEL",
       "toothCount": 8,
       "diametralPitch": 20,
@@ -2189,7 +2103,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T9_CD10_WIDE",
+      "teeth": "T9_STEEL_CD10_WIDE",
       "material": "STEEL",
       "toothCount": 9,
       "diametralPitch": 20,
@@ -2201,7 +2115,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T10_CD12_WIDE",
+      "teeth": "T10_STEEL_CD12_WIDE",
       "material": "STEEL",
       "toothCount": 10,
       "diametralPitch": 20,
@@ -2213,7 +2127,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T11_CD12_WIDE",
+      "teeth": "T11_STEEL_CD12_WIDE",
       "material": "STEEL",
       "toothCount": 11,
       "diametralPitch": 20,
@@ -2225,7 +2139,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T12_CD14_WIDE",
+      "teeth": "T12_STEEL_CD14_WIDE",
       "material": "STEEL",
       "toothCount": 12,
       "diametralPitch": 20,
@@ -2237,7 +2151,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T12_WIDE",
+      "teeth": "T12_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 12,
       "diametralPitch": 20,
@@ -2248,7 +2162,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T13_CD14_WIDE",
+      "teeth": "T13_STEEL_CD14_WIDE",
       "material": "STEEL",
       "toothCount": 13,
       "diametralPitch": 20,
@@ -2260,7 +2174,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T14_CD16_WIDE",
+      "teeth": "T14_STEEL_CD16_WIDE",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2272,7 +2186,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T14_WIDE",
+      "teeth": "T14_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2283,7 +2197,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T15_CD16_WIDE",
+      "teeth": "T15_STEEL_CD16_WIDE",
       "material": "STEEL",
       "toothCount": 15,
       "diametralPitch": 20,
@@ -2295,7 +2209,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T16_WIDE",
+      "teeth": "T16_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -2306,7 +2220,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T18_WIDE",
+      "teeth": "T18_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 18,
       "diametralPitch": 20,
@@ -2317,7 +2231,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T20_WIDE",
+      "teeth": "T20_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 20,
       "diametralPitch": 20,
@@ -2328,7 +2242,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T22_WIDE",
+      "teeth": "T22_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 22,
       "diametralPitch": 20,
@@ -2339,7 +2253,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T24_WIDE",
+      "teeth": "T24_STEEL_WIDE",
       "material": "STEEL",
       "toothCount": 24,
       "diametralPitch": 20,
@@ -2350,7 +2264,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T14",
+      "teeth": "T14_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2361,7 +2275,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T14_CD16",
+      "teeth": "T14_ALUMINUM_CD16",
       "material": "ALUMINUM",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2373,7 +2287,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T16",
+      "teeth": "T16_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -2384,7 +2298,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T16_CD18",
+      "teeth": "T16_ALUMINUM_CD18",
       "material": "ALUMINUM",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -2396,7 +2310,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 18,
       "diametralPitch": 20,
@@ -2407,7 +2321,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T20",
+      "teeth": "T20_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 20,
       "diametralPitch": 20,
@@ -2418,7 +2332,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T22",
+      "teeth": "T22_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 22,
       "diametralPitch": 20,
@@ -2429,7 +2343,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 24,
       "diametralPitch": 20,
@@ -2440,7 +2354,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T26",
+      "teeth": "T26_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 26,
       "diametralPitch": 20,
@@ -2451,7 +2365,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T28",
+      "teeth": "T28_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 28,
       "diametralPitch": 20,
@@ -2462,7 +2376,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 30,
       "diametralPitch": 20,
@@ -2473,7 +2387,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T32",
+      "teeth": "T32_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -2484,7 +2398,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T34",
+      "teeth": "T34_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -2495,7 +2409,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -2506,7 +2420,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T38",
+      "teeth": "T38_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -2517,7 +2431,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T40",
+      "teeth": "T40_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -2528,7 +2442,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -2539,7 +2453,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T44",
+      "teeth": "T44_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 44,
       "diametralPitch": 20,
@@ -2550,7 +2464,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T46",
+      "teeth": "T46_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 46,
       "diametralPitch": 20,
@@ -2561,7 +2475,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 48,
       "diametralPitch": 20,
@@ -2572,7 +2486,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T50",
+      "teeth": "T50_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 50,
       "diametralPitch": 20,
@@ -2583,7 +2497,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T52",
+      "teeth": "T52_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -2594,7 +2508,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 18,
       "diametralPitch": 20,
@@ -2605,7 +2519,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T20",
+      "teeth": "T20_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 20,
       "diametralPitch": 20,
@@ -2616,7 +2530,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T22",
+      "teeth": "T22_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 22,
       "diametralPitch": 20,
@@ -2627,7 +2541,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 24,
       "diametralPitch": 20,
@@ -2638,7 +2552,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T26",
+      "teeth": "T26_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 26,
       "diametralPitch": 20,
@@ -2649,7 +2563,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T28",
+      "teeth": "T28_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 28,
       "diametralPitch": 20,
@@ -2660,7 +2574,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 30,
       "diametralPitch": 20,
@@ -2671,7 +2585,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T32",
+      "teeth": "T32_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -2682,7 +2596,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T34",
+      "teeth": "T34_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -2693,7 +2607,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -2704,7 +2618,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T38",
+      "teeth": "T38_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -2715,7 +2629,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T40",
+      "teeth": "T40_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -2726,7 +2640,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -2737,7 +2651,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T44",
+      "teeth": "T44_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 44,
       "diametralPitch": 20,
@@ -2748,7 +2662,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T46",
+      "teeth": "T46_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 46,
       "diametralPitch": 20,
@@ -2759,7 +2673,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 48,
       "diametralPitch": 20,
@@ -2770,7 +2684,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T50",
+      "teeth": "T50_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 50,
       "diametralPitch": 20,
@@ -2781,7 +2695,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T52",
+      "teeth": "T52_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -2792,7 +2706,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 54,
       "diametralPitch": 20,
@@ -2803,7 +2717,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T56",
+      "teeth": "T56_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 56,
       "diametralPitch": 20,
@@ -2814,7 +2728,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T58",
+      "teeth": "T58_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 58,
       "diametralPitch": 20,
@@ -2825,7 +2739,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T60",
+      "teeth": "T60_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 60,
       "diametralPitch": 20,
@@ -2836,7 +2750,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T62",
+      "teeth": "T62_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 62,
       "diametralPitch": 20,
@@ -2847,7 +2761,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T64",
+      "teeth": "T64_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 64,
       "diametralPitch": 20,
@@ -2858,7 +2772,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 66,
       "diametralPitch": 20,
@@ -2869,7 +2783,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T68",
+      "teeth": "T68_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 68,
       "diametralPitch": 20,
@@ -2880,7 +2794,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T70",
+      "teeth": "T70_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 70,
       "diametralPitch": 20,
@@ -2891,7 +2805,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 72,
       "diametralPitch": 20,
@@ -2902,7 +2816,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T74",
+      "teeth": "T74_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 74,
       "diametralPitch": 20,
@@ -2913,7 +2827,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T76",
+      "teeth": "T76_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 76,
       "diametralPitch": 20,
@@ -2924,7 +2838,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T78",
+      "teeth": "T78_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 78,
       "diametralPitch": 20,
@@ -2935,7 +2849,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T80",
+      "teeth": "T80_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 80,
       "diametralPitch": 20,
@@ -2946,7 +2860,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T82",
+      "teeth": "T82_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 82,
       "diametralPitch": 20,
@@ -2957,7 +2871,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T84",
+      "teeth": "T84_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 84,
       "diametralPitch": 20,
@@ -2968,7 +2882,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T14",
+      "teeth": "T14_STEEL",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2979,7 +2893,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T14_CD16",
+      "teeth": "T14_STEEL_CD16",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -2991,7 +2905,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T16",
+      "teeth": "T16_STEEL",
       "material": "STEEL",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -3002,7 +2916,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T16_CD18",
+      "teeth": "T16_STEEL_CD18",
       "material": "STEEL",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -3014,7 +2928,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T18",
+      "teeth": "T18_STEEL",
       "material": "STEEL",
       "toothCount": 18,
       "diametralPitch": 20,
@@ -3025,7 +2939,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T20",
+      "teeth": "T20_STEEL",
       "material": "STEEL",
       "toothCount": 20,
       "diametralPitch": 20,
@@ -3036,7 +2950,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T22",
+      "teeth": "T22_STEEL",
       "material": "STEEL",
       "toothCount": 22,
       "diametralPitch": 20,
@@ -3047,7 +2961,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T24",
+      "teeth": "T24_STEEL",
       "material": "STEEL",
       "toothCount": 24,
       "diametralPitch": 20,
@@ -3058,7 +2972,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T26_POCKETED",
+      "teeth": "T26_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 26,
       "diametralPitch": 20,
@@ -3069,7 +2983,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T28_POCKETED",
+      "teeth": "T28_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 28,
       "diametralPitch": 20,
@@ -3080,7 +2994,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T30_POCKETED",
+      "teeth": "T30_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 30,
       "diametralPitch": 20,
@@ -3091,7 +3005,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T32_POCKETED",
+      "teeth": "T32_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -3102,7 +3016,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T34_POCKETED",
+      "teeth": "T34_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -3113,7 +3027,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T36_POCKETED",
+      "teeth": "T36_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -3124,7 +3038,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T38_POCKETED",
+      "teeth": "T38_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -3135,7 +3049,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T40_POCKETED",
+      "teeth": "T40_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -3146,7 +3060,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T42_POCKETED",
+      "teeth": "T42_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -3157,7 +3071,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T14_CD16_ROUNDED",
+      "teeth": "T14_STEEL_CD16_ROUNDED",
       "material": "STEEL",
       "toothCount": 14,
       "diametralPitch": 20,
@@ -3169,7 +3083,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T15_CD16_ROUNDED",
+      "teeth": "T15_STEEL_CD16_ROUNDED",
       "material": "STEEL",
       "toothCount": 15,
       "diametralPitch": 20,
@@ -3181,7 +3095,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T16_ROUNDED",
+      "teeth": "T16_STEEL_ROUNDED",
       "material": "STEEL",
       "toothCount": 16,
       "diametralPitch": 20,
@@ -3192,7 +3106,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T18",
+      "teeth": "T18_STEEL",
       "material": "STEEL",
       "toothCount": 18,
       "diametralPitch": 20,
@@ -3203,7 +3117,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T20",
+      "teeth": "T20_STEEL",
       "material": "STEEL",
       "toothCount": 20,
       "diametralPitch": 20,
@@ -3214,7 +3128,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T22",
+      "teeth": "T22_STEEL",
       "material": "STEEL",
       "toothCount": 22,
       "diametralPitch": 20,
@@ -3225,7 +3139,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T24",
+      "teeth": "T24_STEEL",
       "material": "STEEL",
       "toothCount": 24,
       "diametralPitch": 20,
@@ -3236,7 +3150,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T26",
+      "teeth": "T26_STEEL",
       "material": "STEEL",
       "toothCount": 26,
       "diametralPitch": 20,
@@ -3247,7 +3161,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T28",
+      "teeth": "T28_STEEL",
       "material": "STEEL",
       "toothCount": 28,
       "diametralPitch": 20,
@@ -3258,7 +3172,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T36",
+      "teeth": "T36_STEEL",
       "material": "STEEL",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -3269,7 +3183,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T38",
+      "teeth": "T38_STEEL",
       "material": "STEEL",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -3280,7 +3194,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T30_POCKETED",
+      "teeth": "T30_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 30,
       "diametralPitch": 20,
@@ -3291,7 +3205,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T32_POCKETED",
+      "teeth": "T32_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -3302,7 +3216,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T34_POCKETED",
+      "teeth": "T34_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -3313,7 +3227,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T36_POCKETED",
+      "teeth": "T36_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -3324,7 +3238,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T38_POCKETED",
+      "teeth": "T38_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -3335,7 +3249,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T40_POCKETED",
+      "teeth": "T40_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -3346,7 +3260,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T42_POCKETED",
+      "teeth": "T42_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -3357,7 +3271,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T44_POCKETED",
+      "teeth": "T44_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 44,
       "diametralPitch": 20,
@@ -3368,7 +3282,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T46_POCKETED",
+      "teeth": "T46_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 46,
       "diametralPitch": 20,
@@ -3379,7 +3293,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T48_POCKETED",
+      "teeth": "T48_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 48,
       "diametralPitch": 20,
@@ -3390,7 +3304,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T50_POCKETED",
+      "teeth": "T50_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 50,
       "diametralPitch": 20,
@@ -3401,7 +3315,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T52_POCKETED",
+      "teeth": "T52_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -3412,7 +3326,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T58_POCKETED",
+      "teeth": "T58_STEEL_POCKETED",
       "material": "STEEL",
       "toothCount": 58,
       "diametralPitch": 20,
@@ -3423,7 +3337,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T52_POCKETED_MOTION_X",
+      "teeth": "T52_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -3434,7 +3348,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T54_POCKETED_MOTION_X",
+      "teeth": "T54_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 54,
       "diametralPitch": 20,
@@ -3445,7 +3359,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T56_POCKETED_MOTION_X",
+      "teeth": "T56_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 56,
       "diametralPitch": 20,
@@ -3456,7 +3370,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T58_POCKETED_MOTION_X",
+      "teeth": "T58_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 58,
       "diametralPitch": 20,
@@ -3467,7 +3381,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T60_POCKETED_MOTION_X",
+      "teeth": "T60_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 60,
       "diametralPitch": 20,
@@ -3478,7 +3392,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T62_POCKETED_MOTION_X",
+      "teeth": "T62_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 62,
       "diametralPitch": 20,
@@ -3489,7 +3403,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T64_POCKETED_MOTION_X",
+      "teeth": "T64_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 64,
       "diametralPitch": 20,
@@ -3500,7 +3414,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T66_POCKETED_MOTION_X",
+      "teeth": "T66_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 66,
       "diametralPitch": 20,
@@ -3511,7 +3425,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T68_POCKETED_MOTION_X",
+      "teeth": "T68_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 68,
       "diametralPitch": 20,
@@ -3522,7 +3436,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T70_POCKETED_MOTION_X",
+      "teeth": "T70_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 70,
       "diametralPitch": 20,
@@ -3533,7 +3447,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T72_POCKETED_MOTION_X",
+      "teeth": "T72_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 72,
       "diametralPitch": 20,
@@ -3544,7 +3458,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T74_POCKETED_MOTION_X",
+      "teeth": "T74_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 74,
       "diametralPitch": 20,
@@ -3555,7 +3469,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T76_POCKETED_MOTION_X",
+      "teeth": "T76_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 76,
       "diametralPitch": 20,
@@ -3566,7 +3480,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T78_POCKETED_MOTION_X",
+      "teeth": "T78_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 78,
       "diametralPitch": 20,
@@ -3577,7 +3491,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T80_POCKETED_MOTION_X",
+      "teeth": "T80_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 80,
       "diametralPitch": 20,
@@ -3588,7 +3502,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T82_POCKETED_MOTION_X",
+      "teeth": "T82_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 82,
       "diametralPitch": 20,
@@ -3599,7 +3513,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T84_POCKETED_MOTION_X",
+      "teeth": "T84_STEEL_POCKETED_MOTION_X",
       "material": "STEEL",
       "toothCount": 84,
       "diametralPitch": 20,
@@ -3610,7 +3524,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T32",
+      "teeth": "T32_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -3621,7 +3535,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T34",
+      "teeth": "T34_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -3632,7 +3546,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -3643,7 +3557,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T38",
+      "teeth": "T38_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -3654,7 +3568,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T40",
+      "teeth": "T40_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -3665,7 +3579,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -3676,7 +3590,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T44",
+      "teeth": "T44_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 44,
       "diametralPitch": 20,
@@ -3687,7 +3601,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T46",
+      "teeth": "T46_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 46,
       "diametralPitch": 20,
@@ -3698,7 +3612,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 48,
       "diametralPitch": 20,
@@ -3709,7 +3623,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T50",
+      "teeth": "T50_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 50,
       "diametralPitch": 20,
@@ -3720,7 +3634,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T52",
+      "teeth": "T52_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -3731,7 +3645,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 54,
       "diametralPitch": 20,
@@ -3742,7 +3656,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T56",
+      "teeth": "T56_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 56,
       "diametralPitch": 20,
@@ -3753,7 +3667,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T58",
+      "teeth": "T58_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 58,
       "diametralPitch": 20,
@@ -3764,7 +3678,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T60",
+      "teeth": "T60_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 60,
       "diametralPitch": 20,
@@ -3775,7 +3689,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T62",
+      "teeth": "T62_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 62,
       "diametralPitch": 20,
@@ -3786,7 +3700,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T64",
+      "teeth": "T64_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 64,
       "diametralPitch": 20,
@@ -3797,7 +3711,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 66,
       "diametralPitch": 20,
@@ -3808,7 +3722,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T68",
+      "teeth": "T68_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 68,
       "diametralPitch": 20,
@@ -3819,7 +3733,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T70",
+      "teeth": "T70_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 70,
       "diametralPitch": 20,
@@ -3830,7 +3744,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 72,
       "diametralPitch": 20,
@@ -3841,7 +3755,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T74",
+      "teeth": "T74_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 74,
       "diametralPitch": 20,
@@ -3852,7 +3766,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T76",
+      "teeth": "T76_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 76,
       "diametralPitch": 20,
@@ -3863,7 +3777,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T78",
+      "teeth": "T78_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 78,
       "diametralPitch": 20,
@@ -3874,7 +3788,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T80",
+      "teeth": "T80_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 80,
       "diametralPitch": 20,
@@ -3885,7 +3799,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T82",
+      "teeth": "T82_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 82,
       "diametralPitch": 20,
@@ -3896,7 +3810,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T84",
+      "teeth": "T84_ALUMINUM",
       "material": "ALUMINUM",
       "toothCount": 84,
       "diametralPitch": 20,
@@ -3907,7 +3821,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T32",
+      "teeth": "T32_STEEL",
       "material": "STEEL",
       "toothCount": 32,
       "diametralPitch": 20,
@@ -3918,7 +3832,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T34",
+      "teeth": "T34_STEEL",
       "material": "STEEL",
       "toothCount": 34,
       "diametralPitch": 20,
@@ -3929,7 +3843,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T36",
+      "teeth": "T36_STEEL",
       "material": "STEEL",
       "toothCount": 36,
       "diametralPitch": 20,
@@ -3940,7 +3854,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T38",
+      "teeth": "T38_STEEL",
       "material": "STEEL",
       "toothCount": 38,
       "diametralPitch": 20,
@@ -3951,7 +3865,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T40",
+      "teeth": "T40_STEEL",
       "material": "STEEL",
       "toothCount": 40,
       "diametralPitch": 20,
@@ -3962,7 +3876,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T42",
+      "teeth": "T42_STEEL",
       "material": "STEEL",
       "toothCount": 42,
       "diametralPitch": 20,
@@ -3973,7 +3887,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T44",
+      "teeth": "T44_STEEL",
       "material": "STEEL",
       "toothCount": 44,
       "diametralPitch": 20,
@@ -3984,7 +3898,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T46",
+      "teeth": "T46_STEEL",
       "material": "STEEL",
       "toothCount": 46,
       "diametralPitch": 20,
@@ -3995,7 +3909,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T48",
+      "teeth": "T48_STEEL",
       "material": "STEEL",
       "toothCount": 48,
       "diametralPitch": 20,
@@ -4006,7 +3920,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T50",
+      "teeth": "T50_STEEL",
       "material": "STEEL",
       "toothCount": 50,
       "diametralPitch": 20,
@@ -4017,7 +3931,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T52",
+      "teeth": "T52_STEEL",
       "material": "STEEL",
       "toothCount": 52,
       "diametralPitch": 20,
@@ -4028,7 +3942,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T54",
+      "teeth": "T54_STEEL",
       "material": "STEEL",
       "toothCount": 54,
       "diametralPitch": 20,
@@ -4039,7 +3953,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T56",
+      "teeth": "T56_STEEL",
       "material": "STEEL",
       "toothCount": 56,
       "diametralPitch": 20,
@@ -4050,7 +3964,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T58",
+      "teeth": "T58_STEEL",
       "material": "STEEL",
       "toothCount": 58,
       "diametralPitch": 20,
@@ -4061,7 +3975,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T60",
+      "teeth": "T60_STEEL",
       "material": "STEEL",
       "toothCount": 60,
       "diametralPitch": 20,
@@ -4072,7 +3986,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T62",
+      "teeth": "T62_STEEL",
       "material": "STEEL",
       "toothCount": 62,
       "diametralPitch": 20,
@@ -4083,7 +3997,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T64",
+      "teeth": "T64_STEEL",
       "material": "STEEL",
       "toothCount": 64,
       "diametralPitch": 20,
@@ -4094,7 +4008,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T66",
+      "teeth": "T66_STEEL",
       "material": "STEEL",
       "toothCount": 66,
       "diametralPitch": 20,
@@ -4105,7 +4019,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T68",
+      "teeth": "T68_STEEL",
       "material": "STEEL",
       "toothCount": 68,
       "diametralPitch": 20,
@@ -4116,7 +4030,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T70",
+      "teeth": "T70_STEEL",
       "material": "STEEL",
       "toothCount": 70,
       "diametralPitch": 20,
@@ -4127,7 +4041,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T72",
+      "teeth": "T72_STEEL",
       "material": "STEEL",
       "toothCount": 72,
       "diametralPitch": 20,
@@ -4138,7 +4052,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T74",
+      "teeth": "T74_STEEL",
       "material": "STEEL",
       "toothCount": 74,
       "diametralPitch": 20,
@@ -4149,7 +4063,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T76",
+      "teeth": "T76_STEEL",
       "material": "STEEL",
       "toothCount": 76,
       "diametralPitch": 20,
@@ -4160,7 +4074,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T78",
+      "teeth": "T78_STEEL",
       "material": "STEEL",
       "toothCount": 78,
       "diametralPitch": 20,
@@ -4171,7 +4085,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T80",
+      "teeth": "T80_STEEL",
       "material": "STEEL",
       "toothCount": 80,
       "diametralPitch": 20,
@@ -4182,7 +4096,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T82",
+      "teeth": "T82_STEEL",
       "material": "STEEL",
       "toothCount": 82,
       "diametralPitch": 20,
@@ -4193,7 +4107,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T84",
+      "teeth": "T84_STEEL",
       "material": "STEEL",
       "toothCount": 84,
       "diametralPitch": 20,

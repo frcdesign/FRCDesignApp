@@ -12,21 +12,18 @@ function eachGear() returns array
     {
         for (var bore, teeth in bores)
         {
-            for (var option, materials in teeth)
+            for (var option, gear in teeth)
             {
-                for (var material, gear in materials)
-                {
-                    gears = append(gears, gear);
-                }
+                gears = append(gears, gear);
             }
         }
     }
     return gears;
 }
 
-function gear(bore is GearBore, teeth is GearTeeth, material is GearMaterial) returns map
+function gear(bore is GearBore, teeth is GearTeeth) returns map
 {
-    return GEARS[GearVendor.WCP][bore][teeth][material];
+    return GEARS[GearVendor.WCP][bore][teeth];
 }
 
 export function testStandardGearsOutsideDiametersAreTheirDrawings()
@@ -45,10 +42,10 @@ export function testStandardGearsOutsideDiametersAreTheirDrawings()
 export function testCenterDistanceGearsOutsideDiametersAreTheirDrawings()
 {
     // Web-Steel SplineXS Pinions.pdf and Web-20DP Pitch Shifted Gears.pdf
-    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.SPLINE_XS, GearTeeth.T8_CD10, GearMaterial.STEEL).tipRadius / inch, 3), 0.578);
-    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.SPLINE_XS, GearTeeth.T10_CD12, GearMaterial.STEEL).tipRadius / inch, 3), 0.687);
-    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.HEX_3_8, GearTeeth.T14_CD16, GearMaterial.STEEL).tipRadius / inch, 3), 0.902);
-    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.HEX_3_8, GearTeeth.T16_CD18, GearMaterial.ALUMINUM).tipRadius / inch, 3), 1.0);
+    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.SPLINE_XS, GearTeeth.T8_STEEL_CD10).tipRadius / inch, 3), 0.578);
+    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.SPLINE_XS, GearTeeth.T10_STEEL_CD12).tipRadius / inch, 3), 0.687);
+    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.HEX_3_8, GearTeeth.T14_STEEL_CD16).tipRadius / inch, 3), 0.902);
+    expectTolerantEquals(roundToPrecision(2 * gear(GearBore.HEX_3_8, GearTeeth.T16_ALUMINUM_CD18).tipRadius / inch, 3), 1.0);
 }
 
 export function testEveryGearsTeethFitBetweenTheirRootsAndTips()
@@ -117,7 +114,7 @@ export function testPocketsAreWCPsRimAndWeb()
 
 export function testOneSidedPocketsOpenUp()
 {
-    const pocketed = gear(GearBore.HEX_1_2, GearTeeth.T30_POCKETED, GearMaterial.STEEL);
+    const pocketed = gear(GearBore.HEX_1_2, GearTeeth.T30_STEEL_POCKETED);
     const sections = pocketSections(pocketed);
     expectEqual(size(sections), 1);
     expectTrue(sections[0].open > 0 * inch, "Opens up");
@@ -151,9 +148,12 @@ export function testMotionXHolesAreBetweenTheBoreAndTheTeeth()
 export function testSteelHXLGearsArePocketedAndHoledAsTheirDrawing()
 {
     // Web-Steel HXL Bore Gears.pdf: pocketed from 46T, MotionX from 52T
-    for (var option, materials in GEARS[GearVendor.WCP][GearBore.HXL])
+    for (var option, steel in GEARS[GearVendor.WCP][GearBore.HXL])
     {
-        const steel = materials[GearMaterial.STEEL];
+        if (steel.material != GearMaterial.STEEL)
+        {
+            continue;
+        }
         expectEqual(steel.pocket != undefined, steel.teeth >= 46);
         expectEqual(steel.motionX != undefined, steel.teeth >= 52);
     }
@@ -192,7 +192,7 @@ export function testEngravingsAreOnTheirFaces()
 export function testEngravingsSayWhatWCPsDo()
 {
     // WCP-1717, a 14T gear meshing at a 16T's center distance
-    const texts = mapArray(gear(GearBore.HEX_3_8, GearTeeth.T14_CD16, GearMaterial.STEEL).text, function(engraving)
+    const texts = mapArray(gear(GearBore.HEX_3_8, GearTeeth.T14_STEEL_CD16).text, function(engraving)
         {
             return engraving.text;
         });
@@ -204,10 +204,10 @@ export function testEngravingsSayWhatWCPsDo()
 
 export function testSplineXSBoreIsCoresCloseFit()
 {
-    const bore = gearBore(GearBore.SPLINE_XS, gear(GearBore.SPLINE_XS, GearTeeth.T12, GearMaterial.STEEL));
+    const bore = gearBore(GearBore.SPLINE_XS, gear(GearBore.SPLINE_XS, GearTeeth.T12_STEEL));
     expectEqual(bore.shape, BoreShape.SPLINE);
     expectEqual(bore.fit, Fit.CLOSE);
-    const rounded = gearBore(GearBore.HEX_1_2, gear(GearBore.HEX_1_2, GearTeeth.T16_ROUNDED, GearMaterial.STEEL));
+    const rounded = gearBore(GearBore.HEX_1_2, gear(GearBore.HEX_1_2, GearTeeth.T16_STEEL_ROUNDED));
     expectTolerantEquals(rounded.across, 0.502 * inch);
     expectTolerantEquals(rounded.roundedDiameter, 0.543 * inch);
 }

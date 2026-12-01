@@ -81,13 +81,13 @@ it.each([
 
 it.each([
     // Each drawing's outside diameter, and its overall width: its hub's, or its teeth's
-    [{ bore: "HEX_1_2", teeth: "T40", material: "ALUMINUM" }, 2.1, 0.498],
-    [{ bore: "HEX_1_2", teeth: "T60_POCKETED_MOTION_X", material: "STEEL" }, 3.1, 0.498],
-    [{ bore: "HEX_1_2", teeth: "T14_CD16_ROUNDED", material: "STEEL" }, 0.902, 0.498],
-    [{ bore: "HEX_3_8", teeth: "T26_POCKETED", material: "STEEL" }, 1.4, 0.498],
-    [{ bore: "SPLINE_XS", teeth: "T10_CD12", material: "STEEL" }, 0.687, 0.75],
-    [{ bore: "SPLINE_XS", teeth: "T8_CD10_WIDE", material: "STEEL" }, 0.578, 0.498],
-    [{ bore: "HXL", teeth: "T60", material: "STEEL" }, 3.1, 0.375]
+    [{ bore: "HEX_1_2", teeth: "T40_ALUMINUM" }, 2.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T60_STEEL_POCKETED_MOTION_X" }, 3.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T14_STEEL_CD16_ROUNDED" }, 0.902, 0.498],
+    [{ bore: "HEX_3_8", teeth: "T26_STEEL_POCKETED" }, 1.4, 0.498],
+    [{ bore: "SPLINE_XS", teeth: "T10_STEEL_CD12" }, 0.687, 0.75],
+    [{ bore: "SPLINE_XS", teeth: "T8_STEEL_CD10_WIDE" }, 0.578, 0.498],
+    [{ bore: "HXL", teeth: "T60_STEEL" }, 3.1, 0.375]
 ])("gears/gear %j is its drawing's size", (choices, diameter, width) => {
     const ref = studios.get("gears/gear")!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));

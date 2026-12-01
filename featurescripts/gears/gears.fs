@@ -36,23 +36,16 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
 
         annotation { "Name" : "Teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.teeth is GearTeeth;
-
-        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.material is GearMaterial;
     }
     {
-        const choices = resolveChoices(GEARS, definition, ["vendor", "bore", "teeth", "material"]);
+        const choices = resolveChoices(GEARS, definition, ["vendor", "bore", "teeth"]);
         if (choices.unmade == "bore")
         {
             throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
         }
-        if (choices.unmade == "teeth")
-        {
-            throw regenError("Selected vendor does not make this gear with this bore, change the teeth.", ["teeth"]);
-        }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this gear in this material, change the material.", ["material"]);
+            throw regenError("Selected vendor does not make this gear with this bore, change the teeth.", ["teeth"]);
         }
         const gear = choices.made;
         const top = max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2;
@@ -100,7 +93,7 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setGearProperties(context, body, gear, choices.definition.material);
+        setGearProperties(context, body, gear);
     });
 
 // A fillet's radius, as a fraction of the full round's: WCP's are as full as fits below the involute
@@ -356,13 +349,13 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
             } as Bore;
 }
 
-function setGearProperties(context is Context, body is Query, gear is map, material is GearMaterial)
+function setGearProperties(context is Context, body is Query, gear is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : gear.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : gear.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : gear.partNumber });
     // WCP's aluminum gears are 7075-T6, bare; its steel ones 4140, black
-    const aluminum = material == GearMaterial.ALUMINUM;
+    const aluminum = gear.material == GearMaterial.ALUMINUM;
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : aluminum ? ALUMINUM_7075 : STEEL });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : aluminum ? MEDIUM_GRAY : BLACK });
 }
