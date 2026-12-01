@@ -123,3 +123,10 @@ definition = "bushingTables.ts"
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# WCP's #25 and #35 sprockets: hub, plate (SplineXL and HXL) and chain in tube. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"

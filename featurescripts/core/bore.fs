@@ -375,9 +375,9 @@ function boreTools(context is Context, id is Id, bore is Bore, planes is array, 
 }
 
 /**
- * A bore's tool body, through everything both ways from `plane`.
+ * A bore's tool body, through everything both ways from `plane`: what `cutBores` cuts, for a part that cuts it itself.
  */
-function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
+export function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
     var region = qCreatedBy(id + "sketch", EntityType.FACE);
