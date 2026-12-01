@@ -90,3 +90,92 @@ export const opText = function(context is Context, id is Id, definition is map) 
 
         return faces;
     };
+
+/**
+ * Sketches `text` round a circle of `radius` about Z, at height `z`, centered at `angle` (from +X, counterclockwise),
+ * reading clockwise with the tops of its letters outward, each letter `height` tall about the circle. Returns its
+ * regions, or nothing where no text can be drawn.
+ */
+export function arcText(context is Context, id is Id, text is string, radius is ValueWithUnits, height is ValueWithUnits, z is ValueWithUnits,
+    angle is ValueWithUnits) returns Query
+{
+    return arcTextFacing(context, id, text, radius, height, z, angle, Z_DIRECTION);
+}
+
+/**
+ * `arcText`, read from the side `normal` (along Z or against it) points to: against Z, it reads clockwise seen from
+ * below.
+ */
+export function arcTextFacing(context is Context, id is Id, text is string, radius is ValueWithUnits, height is ValueWithUnits,
+    z is ValueWithUnits, angle is ValueWithUnits, normal is Vector) returns Query
+{
+    const whole = textWidth(context, id + "whole", text, height);
+    if (whole == undefined)
+    {
+        return qNothing();
+    }
+    // Seen from below, clockwise runs the other way round Z
+    const side = dot(normal, Z_DIRECTION) > 0 ? 1 : -1;
+    // A space's width: kerning aside, what it adds between two letters
+    const space = textWidth(context, id + "spaced", "T T", height) - textWidth(context, id + "unspaced", "TT", height);
+
+    var regions = [];
+    var along = 0 * meter;
+    for (var i, character in splitIntoCharacters(text))
+    {
+        if (character == " ")
+        {
+            along += space;
+            continue;
+        }
+        const sketchId = id + ("letter" ~ i);
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : XY_PLANE });
+        skText(sketch, "text", {
+                    "text" : character,
+                    "fontName" : "OpenSans-Regular.ttf",
+                    "firstCorner" : vector(0 * meter, height / 2),
+                    "secondCorner" : vector(1 * meter, -height / 2)
+                });
+        skSolve(sketch);
+        const width = evLength(context, { "entities" : textBox(sketchId) });
+        const at = angle + side * (whole / 2 - along - width / 2) / radius * radian;
+        const outward = vector(cos(at), sin(at), 0);
+        cleanup(context, sketchId + "deleteBox", qCreatedBy(sketchId, EntityType.BODY)->qConstructionFilter(ConstructionObject.YES));
+        // Its inner faces are lost to the transform without tracking them
+        regions = append(regions, startTracking(context, qSketchRegion(sketchId, true)));
+        opTransform(context, sketchId + "place", {
+                    "bodies" : qCreatedBy(sketchId, EntityType.BODY),
+                    "transform" : toWorld(coordSystem(vector(0 * meter, 0 * meter, z) + outward * radius, cross(outward, normal), normal)) *
+                        transform(vector(-width / 2, 0 * meter, 0 * meter))
+                });
+        along += width;
+    }
+    return qUnion(regions);
+}
+
+/**
+ * How wide `text` is, `height` tall, as Onshape lays it out; or `undefined` where no text can be drawn.
+ */
+function textWidth(context is Context, id is Id, text is string, height is ValueWithUnits)
+{
+    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : XY_PLANE });
+    skText(sketch, "text", {
+                "text" : text,
+                "fontName" : "OpenSans-Regular.ttf",
+                "firstCorner" : vector(0 * meter, height / 2),
+                "secondCorner" : vector(1 * meter, -height / 2)
+            });
+    skSolve(sketch);
+    const top = textBox(id);
+    const width = isQueryEmpty(context, top) ? undefined : evLength(context, { "entities" : top });
+    cleanup(context, id + "delete", qCreatedBy(id, EntityType.BODY));
+    return width;
+}
+
+/**
+ * The top of the box Onshape lays a sketch's text out in: as wide as the text.
+ */
+function textBox(sketchId is Id) returns Query
+{
+    return qCreatedBy(sketchId, EntityType.EDGE)->qConstructionFilter(ConstructionObject.YES)->qNthElement(1);
+}
