@@ -311,7 +311,7 @@ export function makeParser(): ArgumentParser {
 
     const render = command(
         "render",
-        "build part sets' configurations offline, on OpenCascade, and write a PNG, metadata and STEP of each (no API calls)",
+        "build part sets' configurations offline, on OpenCascade, and write a PNG, metadata and STEP of each, and a page showing them in 3D (no API calls)",
         false
     );
     render.addArgument("targets", {
@@ -320,6 +320,12 @@ export function makeParser(): ArgumentParser {
         help: "a part set or studio, like bearings/bearing (every part set, with --all or --check-all)"
     });
     render.addArgument("--set", { action: "append", default: [], metavar: "INPUT=OPTION", help: "choose a configuration option; may be repeated" });
+    render.addArgument("--each", {
+        action: "append",
+        default: [],
+        metavar: "INPUT",
+        help: "render every option of an input offered with the other choices, like --each length; may be repeated"
+    });
     render.addArgument("--all", {
         action: "store_true",
         help: "write every configuration as a catalog: FRCDesignApp's two thumbnail sizes, STEP, metadata and index.json"
@@ -330,6 +336,9 @@ export function makeParser(): ArgumentParser {
     render.addArgument("--size", { type: "int", default: 640, help: "the PNG's width and height, in pixels" });
     render.addArgument("--limit", { type: "int", default: 60, help: "maximum configurations for a render that isn't a catalog" });
     render.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<target>)" });
+    render.addArgument("--artifact", { action: "store_true", help: "write the page as a claude.ai Artifact's, its data in parts.json beside it" });
+    render.addArgument("--no-page", { action: "store_true", help: "don't write the 3D page" });
+    render.addArgument("--title", { help: "the page's title" });
 
     const tabs = command(
         "tabs",
@@ -1839,6 +1848,7 @@ async function evaluate(config: Config, args: Args): Promise<number> {
 async function audit(config: Config, args: Args): Promise<number> {
     const { auditFeature } = await import("./audit.ts");
     const { loadPartSetViews } = await import("./configurations-node.ts");
+    const { featurePartsPage } = await import("./render.ts");
     const path = args.file as string;
     if (!isFile(path)) throw new UsageError(`${args.file} isn't a file.`);
     const feature: string | null = args.feature ?? null;
@@ -1846,7 +1856,8 @@ async function audit(config: Config, args: Args): Promise<number> {
         feature,
         theme: args.theme,
         artifact: args.artifact,
-        views: await loadPartSetViews(config, nodeFiles, path)
+        views: await loadPartSetViews(config, nodeFiles, path),
+        parts: await featurePartsPage(config, path, feature)
     });
     const output = args.output ? (args.output as string) : join(config.root, ".fs-audit", `${args.feature || stem(path)}.html`);
     mkdirs(dirname(resolve(output)));
@@ -1864,13 +1875,17 @@ async function render(config: Config, args: Args): Promise<number> {
     return renderCommand(config, {
         targets: (args.targets as string[]) ?? [],
         set: (args.set as string[]) ?? [],
+        each: (args.each as string[]) ?? [],
         all: Boolean(args.all),
         checkAll: Boolean(args.check_all),
         step: Boolean(args.step),
         view: args.view as string,
         size: args.size as number,
         limit: args.limit as number,
-        output: args.output as string | undefined
+        output: args.output as string | undefined,
+        artifact: Boolean(args.artifact),
+        noPage: Boolean(args.no_page),
+        title: args.title as string | undefined
     });
 }
 

@@ -323,7 +323,9 @@ export class StudioView {
         public readonly label: string,
         public readonly tab: string,
         public readonly feature: string,
-        public readonly configuration: Configuration
+        public readonly configuration: Configuration,
+        /** The studio as `fs render` takes it: `SET/STUDIO` */
+        public readonly target: string
     ) {}
 }
 
@@ -360,7 +362,7 @@ export function partSetViews(
         for (const studio of configuredStudios(definitions(definition))) {
             if (defines(code, studio.feature)) {
                 const configuration = parseConfiguration(studio.configurationBody());
-                views.push(new StudioView(`${partSet.title}: ${studio.tabName}`, studio.tabName, studio.feature, configuration));
+                views.push(new StudioView(`${partSet.title}: ${studio.tabName}`, studio.tabName, studio.feature, configuration, `${partSet.name}/${studio.name}`));
             }
         }
     }

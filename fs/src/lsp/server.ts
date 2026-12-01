@@ -69,6 +69,8 @@ export const RENDER_UI = "featurescript/renderUi";
 export const PREVIEW_PAGE = "featurescript/previewPage";
 // The rest of `fs audit`'s page, for the preview: the lookup tables, writeup, and problems
 export const AUDIT = "featurescript/audit";
+// A part set's part, built offline in the configuration its preview chose (render.ts's `PartBuilder`)
+export const BUILD_PART = "featurescript/buildPart";
 
 /** Parsed state of one version of a document, computed lazily. */
 class Analysis {
@@ -679,6 +681,7 @@ export class FeatureScriptServer {
         const path = typeof uri === "string" ? uriToPath(uri) : null;
         const found = path !== null ? this.projectModule(uri as string) : null;
         if (method === AUDIT) return preview.audit(path, found);
+        if (method === BUILD_PART) return preview.buildPart(path, found, params);
         return preview.renderUi(path, found, params);
     }
 }
@@ -804,7 +807,7 @@ export function startServer(connection: Connection): FeatureScriptServer {
     );
     connection.onWorkspaceSymbol((params) => server.snapshotted(() => server.workspaceSymbols(params.query)));
 
-    for (const method of [PREVIEW_PAGE, AUDIT, RENDER_UI]) {
+    for (const method of [PREVIEW_PAGE, AUDIT, RENDER_UI, BUILD_PART]) {
         connection.onRequest(method, (params: unknown) => server.previewRequest(method, params));
     }
 
