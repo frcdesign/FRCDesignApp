@@ -86,7 +86,9 @@ describe("CompanionButton", () => {
             renderWithAccess(<CompanionButton />);
 
             await user.hover(screen.getByRole("button"));
-            expect(await screen.findByText("Get FRCDesignShaper")).toBeTruthy();
+            expect(
+                await screen.findByText("Get FRCDesignApp Companion")
+            ).toBeTruthy();
             await user.click(screen.getByRole("button"));
             expect(window.open).toHaveBeenCalledWith(url, "_blank");
         }
@@ -100,7 +102,7 @@ describe("CompanionButton", () => {
 
         await user.hover(screen.getByRole("button"));
         expect(
-            await screen.findByText("FRCDesignShaper connected")
+            await screen.findByText("FRCDesignApp Companion connected")
         ).toBeTruthy();
     });
 

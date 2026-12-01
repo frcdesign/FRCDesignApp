@@ -179,7 +179,7 @@ export async function copyPartFiles(
                             "model/step"
                         )
                     ),
-                // Only FRCDesignShaper draws it, and the preview route makes one from Onshape without it
+                // Only FRCDesignApp Companion draws it, and the preview route makes one from Onshape without it
                 mesh &&
                     limit(() =>
                         copyFile(

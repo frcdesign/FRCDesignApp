@@ -192,7 +192,7 @@ export interface PickProblems {
     hold?: string;
     /** Every part a run would insert, from the last check; none once nothing is picked. */
     previews?: PreviewPart[];
-    /** A flip arrow on each hole the last check planned; none once nothing is picked. */
+    /** A flip arrow on each hole the check of these picks planned; none while it's going, or once nothing is picked. */
     flips?: FlipHandle[];
 }
 
@@ -250,7 +250,11 @@ export function usePickProblems(body: PickCheckIn | undefined): PickProblems {
             (settled !== body || isFetching || othersChecking > 0),
         ...(hold ? { hold } : {}),
         previews: body ? data?.previews : undefined,
-        flips: body ? data?.flips : undefined
+        // Gone until the check of these picks answers, so a second click can't undo a flip it hasn't drawn yet
+        flips:
+            body && settled === body && !isPlaceholderData
+                ? data?.flips
+                : undefined
     };
 }
 

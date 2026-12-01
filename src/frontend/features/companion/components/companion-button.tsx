@@ -11,7 +11,7 @@ import {
     useCompanion
 } from "../connection";
 
-/** Beside the theme toggle: gets FRCDesignShaper, or says it's connected. Inside Onshape, in a browser that can install it. */
+/** Beside the theme toggle: gets FRCDesignApp Companion, or says it's connected. Inside Onshape, in a browser that can install it. */
 export function CompanionButton(): ReactNode {
     const canUse = useCanUseCompanion();
     const isConnected = useCompanion((state) => state.isConnected);

@@ -129,6 +129,36 @@ describe("toPreviewMesh", () => {
         ]);
     });
 
+    it.each([
+        ["bytes, dark ones too", [1, 1, 1], [1 / 255, 1 / 255, 1 / 255, 1]],
+        ["signed bytes", [-1, 0, -128], [1, 0, 128 / 255, 1]],
+        ["base64 bytes", btoa("ÿ\u0000\u0080"), [1, 0, 128 / 255, 1]]
+    ])("reads an appearance's color as %s", (_name, color, expected) => {
+        const mesh = toPreviewMesh(
+            [{ appearance: { color }, faces: [{ facets: facets(SQUARE) }] }],
+            []
+        );
+
+        expect(mesh.groups[0]?.color).toEqual(expected);
+    });
+
+    it("takes an appearance's rgbaColor, alpha and all", () => {
+        const mesh = toPreviewMesh(
+            [
+                {
+                    appearance: {
+                        rgbaColor: [0, 255, 0, 51],
+                        color: [9, 9, 9]
+                    },
+                    faces: [{ facets: facets(SQUARE) }]
+                }
+            ],
+            []
+        );
+
+        expect(mesh.groups[0]?.color).toEqual([0, 1, 0, 51 / 255]);
+    });
+
     it("answers an empty mesh for an answer it can't read", () => {
         const mesh = toPreviewMesh({ message: "Not found" }, undefined);
 

@@ -64,43 +64,63 @@ function bodiesOf(response: unknown): unknown[] {
 /** Coincident vertices with one normal are one, which shrinks a mesh several times over. */
 const VERTEX_PRECISION = 1e7;
 
-/** `[r, g, b]` or `[r, g, b, a]`, 0 to 1 or 0 to 255, or `#rrggbb`. */
+/** A byte, 0 to 255, as a channel; a Java byte may come signed, so it's masked. */
+const fromByte = (n: number) => (n & 0xff) / 255;
+
+/**
+ * Bytes, as the spec's `BTGraphicsAppearance` writes `color` and `rgbaColor`:
+ * `[r, g, b]` or `[r, g, b, a]`, or the same base64-encoded; or `#rrggbb`.
+ * Always 0 to 255, never guessed from the values.
+ */
 function toColor(value: unknown): PreviewColor | undefined {
     if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
         const channel = (at: number) =>
             parseInt(value.slice(at, at + 2), 16) / 255;
         return [channel(1), channel(3), channel(5), 1];
     }
+    const bytes = typeof value === "string" ? fromBase64(value) : value;
     if (
-        !Array.isArray(value) ||
-        value.length < 3 ||
-        !value.every((n) => typeof n === "number")
+        !Array.isArray(bytes) ||
+        bytes.length < 3 ||
+        !bytes.every((n) => Number.isInteger(n))
     ) {
         return undefined;
     }
-    const channels = value;
-    const scale = channels.slice(0, 3).some((n) => n > 1) ? 255 : 1;
+    const [red, green, blue, alpha] = bytes as number[];
     return [
-        channels[0] / scale,
-        channels[1] / scale,
-        channels[2] / scale,
-        channels[3] === undefined
-            ? 1
-            : channels[3] / (channels[3] > 1 ? 255 : 1)
+        fromByte(red),
+        fromByte(green),
+        fromByte(blue),
+        alpha === undefined ? 1 : fromByte(alpha)
     ];
 }
 
-/** An entity's own color: `color`, or its `appearance`'s, with its `opacity`. */
+function fromBase64(value: string): number[] | undefined {
+    try {
+        return Array.from(atob(value), (char) => char.charCodeAt(0));
+    } catch {
+        return undefined;
+    }
+}
+
+/** An entity's own color: `color`, else its `appearance`'s `rgbaColor` or `color` with its `opacity` (0 to 255). */
 function colorOf(entity: unknown): PreviewColor | undefined {
     const appearance = field(entity, "appearance");
-    const color =
-        toColor(field(entity, "color")) ?? toColor(field(appearance, "color"));
+    const own = toColor(field(entity, "color"));
+    if (own) {
+        return own;
+    }
+    const rgba = toColor(field(appearance, "rgbaColor"));
+    if (rgba) {
+        return rgba;
+    }
+    const color = toColor(field(appearance, "color"));
     const opacity = field(appearance, "opacity");
     if (!color) {
         return undefined;
     }
     return typeof opacity === "number"
-        ? [color[0], color[1], color[2], opacity > 1 ? opacity / 255 : opacity]
+        ? [color[0], color[1], color[2], fromByte(opacity)]
         : color;
 }
 

@@ -218,7 +218,19 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                     };
                 }),
             setExcluded: (excluded) => set({ excluded }),
-            setReplaced: (replaced) => set({ replaced }),
+            // Flipping every screw was asked for these screws, not the next ones
+            setReplaced: (replaced) =>
+                set((state) => {
+                    const keys = new Set(replaced.map(selectionKey));
+                    const isSame =
+                        keys.size === state.replaced.length &&
+                        state.replaced.every((screw) =>
+                            keys.has(selectionKey(screw))
+                        );
+                    return isSame
+                        ? { replaced }
+                        : { replaced, flipScrews: false };
+                }),
             // A new pick takes the old one's place
             setStopFace: (stopFace) => set({ stopFace: stopFace.slice(-1) }),
             toggleFlip: (key) =>

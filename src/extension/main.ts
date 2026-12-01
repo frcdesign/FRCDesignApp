@@ -1,4 +1,4 @@
-/** FRCDesignShaper's one script, run in Onshape's own page so it can reach the viewer. */
+/** FRCDesignApp Companion's one script, run in Onshape's own page so it can reach the viewer. */
 import {
     APP_ORIGINS,
     COMPANION_NAME,
