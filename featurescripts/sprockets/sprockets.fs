@@ -42,12 +42,9 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
 
         annotation { "Name" : "Chain", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.chain is SprocketChain;
-
-        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.material is SprocketMaterial;
     }
     {
-        const choices = resolveChoices(SPROCKETS, definition, ["vendor", "bore", "teeth", "chain", "material"]);
+        const choices = resolveChoices(SPROCKETS, definition, ["vendor", "bore", "teeth", "chain"]);
         if (choices.unmade == "bore")
         {
             throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
@@ -56,13 +53,9 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         {
             throw regenError("Selected vendor does not make this sprocket with this many teeth, change the teeth.", ["teeth"]);
         }
-        if (choices.unmade == "chain")
-        {
-            throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
-        }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this sprocket in this material, change the material.", ["material"]);
+            throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
         }
         const sprocket = choices.made;
 

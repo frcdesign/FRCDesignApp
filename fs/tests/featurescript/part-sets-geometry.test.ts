@@ -65,9 +65,9 @@ it.each([
 
 it.each([
     // A hub sprocket, and pocketed plate sprockets of each chain
-    [{ bore: "HEX_1_2", teeth: "T24", chain: "ANSI_25", material: "ALUMINUM" }, "WCP-0581"],
-    [{ bore: "HXL", teeth: "T60", chain: "ANSI_25" }, "WCP-1996"],
-    [{ bore: "SPLINE_XL", teeth: "T42", chain: "ANSI_35" }, "WCP-0984"]
+    [{ bore: "HEX_1_2", teeth: "T24_ALUMINUM", chain: "ANSI_25" }, "WCP-0581"],
+    [{ bore: "HXL", teeth: "T60_ALUMINUM", chain: "ANSI_25" }, "WCP-1996"],
+    [{ bore: "SPLINE_XL", teeth: "T42_ALUMINUM", chain: "ANSI_35" }, "WCP-0984"]
 ])("sprockets %j measure WCP's model of %s", (choices, sku) => {
     const ref = studios.get("sprockets/sprocket")!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));

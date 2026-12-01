@@ -12,7 +12,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T10"
+            "teeth": "T10_STEEL"
           },
           "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -22,7 +22,7 @@
         {
           "values": {
             "bore": "SPLINE_XS",
-            "teeth": "T12"
+            "teeth": "T12_STEEL"
           },
           "name": "12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
           "vendor": "West Coast Products",
@@ -32,8 +32,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T12",
-            "material": "ALUMINUM"
+            "teeth": "T12_ALUMINUM"
           },
           "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -43,8 +42,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T12",
-            "material": "STEEL"
+            "teeth": "T12_STEEL"
           },
           "name": "12t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -54,7 +52,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T14"
+            "teeth": "T14_STEEL"
           },
           "name": "14t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -64,8 +62,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T15",
-            "material": "ALUMINUM"
+            "teeth": "T15_ALUMINUM"
           },
           "name": "15t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -75,8 +72,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T15",
-            "material": "STEEL"
+            "teeth": "T15_STEEL"
           },
           "name": "15t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -86,8 +82,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T16",
-            "material": "ALUMINUM"
+            "teeth": "T16_ALUMINUM"
           },
           "name": "16t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -97,8 +92,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T16",
-            "material": "STEEL"
+            "teeth": "T16_STEEL"
           },
           "name": "16t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -108,7 +102,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T17"
+            "teeth": "T17_ALUMINUM"
           },
           "name": "17t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -118,7 +112,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T18",
+            "teeth": "T18_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "18t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
@@ -129,9 +123,8 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T18",
-            "chain": "ANSI_35",
-            "material": "ALUMINUM"
+            "teeth": "T18_ALUMINUM",
+            "chain": "ANSI_35"
           },
           "name": "18t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -141,9 +134,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T18",
-            "chain": "ANSI_35",
-            "material": "STEEL"
+            "teeth": "T18_STEEL"
           },
           "name": "18t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -153,7 +144,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T20"
+            "teeth": "T20_ALUMINUM"
           },
           "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -163,7 +154,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T22"
+            "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -173,7 +164,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T24"
+            "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -183,7 +174,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T26"
+            "teeth": "T26_ALUMINUM"
           },
           "name": "26t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -193,7 +184,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T28"
+            "teeth": "T28_ALUMINUM"
           },
           "name": "28t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -203,7 +194,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T30"
+            "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -213,7 +204,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T32"
+            "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -223,7 +214,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T34"
+            "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -233,7 +224,7 @@
         {
           "values": {
             "bore": "HEX_1_2",
-            "teeth": "T36"
+            "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -243,7 +234,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T18"
+            "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "West Coast Products",
@@ -253,7 +244,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T24",
+            "teeth": "T24_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "24t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -264,7 +255,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T24",
+            "teeth": "T24_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "24t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -275,7 +266,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T30",
+            "teeth": "T30_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "30t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -286,7 +277,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T30",
+            "teeth": "T30_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "30t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -297,7 +288,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T36",
+            "teeth": "T36_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "36t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -308,7 +299,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T36",
+            "teeth": "T36_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "36t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -319,7 +310,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T42",
+            "teeth": "T42_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "42t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -330,7 +321,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T42",
+            "teeth": "T42_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "42t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -341,7 +332,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T48",
+            "teeth": "T48_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "48t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -352,7 +343,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T48",
+            "teeth": "T48_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "48t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -363,7 +354,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T54",
+            "teeth": "T54_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "54t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -374,7 +365,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T54",
+            "teeth": "T54_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "54t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -385,7 +376,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T60",
+            "teeth": "T60_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "60t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -396,7 +387,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T60",
+            "teeth": "T60_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "60t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -407,7 +398,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T66",
+            "teeth": "T66_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "66t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -418,7 +409,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T66",
+            "teeth": "T66_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "66t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -429,7 +420,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T72",
+            "teeth": "T72_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "72t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -440,7 +431,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T72",
+            "teeth": "T72_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "72t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -451,7 +442,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T84",
+            "teeth": "T84_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "84t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
@@ -462,7 +453,7 @@
         {
           "values": {
             "bore": "HXL",
-            "teeth": "T84",
+            "teeth": "T84_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "84t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
@@ -473,7 +464,7 @@
         {
           "values": {
             "bore": "ROUNDED_HEX_1_2",
-            "teeth": "T9"
+            "teeth": "T9_STEEL"
           },
           "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
           "vendor": "West Coast Products",
@@ -483,7 +474,7 @@
         {
           "values": {
             "bore": "ROUNDED_HEX_1_2",
-            "teeth": "T12"
+            "teeth": "T12_STEEL"
           },
           "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
           "vendor": "West Coast Products",
@@ -493,7 +484,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T16"
+            "teeth": "T16_ALUMINUM"
           },
           "name": "16t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -503,7 +494,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T18"
+            "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -513,7 +504,7 @@
         {
           "values": {
             "bore": "HEX_3_8",
-            "teeth": "T22"
+            "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "West Coast Products",
@@ -532,7 +523,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T18"
+            "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -542,7 +533,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T24"
+            "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -552,7 +543,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T30"
+            "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -562,7 +553,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T42"
+            "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -572,7 +563,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T48"
+            "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -582,7 +573,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T54",
+            "teeth": "T54_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
@@ -593,7 +584,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T54",
+            "teeth": "T54_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "54t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
@@ -604,7 +595,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T60"
+            "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -614,7 +605,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T66",
+            "teeth": "T66_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "66t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
@@ -625,7 +616,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T66",
+            "teeth": "T66_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "66t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
@@ -636,7 +627,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T72",
+            "teeth": "T72_ALUMINUM",
             "chain": "ANSI_25"
           },
           "name": "72t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
@@ -647,7 +638,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T72",
+            "teeth": "T72_ALUMINUM",
             "chain": "ANSI_35"
           },
           "name": "72t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
@@ -658,7 +649,7 @@
         {
           "values": {
             "bore": "SPLINE_XL",
-            "teeth": "T84"
+            "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "West Coast Products",
@@ -678,7 +669,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T10",
+      "teeth": "T10_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 10,
@@ -688,7 +679,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XS",
-      "teeth": "T12",
+      "teeth": "T12_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 12,
@@ -698,7 +689,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T12",
+      "teeth": "T12_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 12,
@@ -708,7 +699,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T12",
+      "teeth": "T12_STEEL",
       "chain": "ANSI_35",
       "material": "STEEL",
       "toothCount": 12,
@@ -718,7 +709,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T14",
+      "teeth": "T14_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 14,
@@ -728,7 +719,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T15",
+      "teeth": "T15_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 15,
@@ -738,7 +729,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T15",
+      "teeth": "T15_STEEL",
       "chain": "ANSI_35",
       "material": "STEEL",
       "toothCount": 15,
@@ -748,7 +739,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T16",
+      "teeth": "T16_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 16,
@@ -758,7 +749,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T16",
+      "teeth": "T16_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 16,
@@ -768,7 +759,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T17",
+      "teeth": "T17_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 17,
@@ -778,7 +769,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 18,
@@ -788,7 +779,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 18,
@@ -798,7 +789,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T18",
+      "teeth": "T18_STEEL",
       "chain": "ANSI_35",
       "material": "STEEL",
       "toothCount": 18,
@@ -808,7 +799,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T20",
+      "teeth": "T20_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 20,
@@ -818,7 +809,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T22",
+      "teeth": "T22_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 22,
@@ -828,7 +819,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 24,
@@ -838,7 +829,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T26",
+      "teeth": "T26_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 26,
@@ -848,7 +839,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T28",
+      "teeth": "T28_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 28,
@@ -858,7 +849,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 30,
@@ -868,7 +859,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T32",
+      "teeth": "T32_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 32,
@@ -878,7 +869,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T34",
+      "teeth": "T34_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 34,
@@ -888,7 +879,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_1_2",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 36,
@@ -898,7 +889,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 18,
@@ -908,7 +899,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 24,
@@ -918,7 +909,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 24,
@@ -928,7 +919,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 30,
@@ -938,7 +929,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 30,
@@ -948,7 +939,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 36,
@@ -958,7 +949,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T36",
+      "teeth": "T36_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 36,
@@ -968,7 +959,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 42,
@@ -978,7 +969,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 42,
@@ -988,7 +979,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 48,
@@ -998,7 +989,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 48,
@@ -1008,7 +999,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 54,
@@ -1018,7 +1009,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 54,
@@ -1028,7 +1019,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T60",
+      "teeth": "T60_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 60,
@@ -1038,7 +1029,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T60",
+      "teeth": "T60_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 60,
@@ -1048,7 +1039,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 66,
@@ -1058,7 +1049,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 66,
@@ -1068,7 +1059,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 72,
@@ -1078,7 +1069,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 72,
@@ -1088,7 +1079,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T84",
+      "teeth": "T84_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 84,
@@ -1098,7 +1089,7 @@
     {
       "vendor": "WCP",
       "bore": "HXL",
-      "teeth": "T84",
+      "teeth": "T84_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 84,
@@ -1108,7 +1099,7 @@
     {
       "vendor": "WCP",
       "bore": "ROUNDED_HEX_1_2",
-      "teeth": "T9",
+      "teeth": "T9_STEEL",
       "chain": "ANSI_35",
       "material": "STEEL",
       "toothCount": 9,
@@ -1118,7 +1109,7 @@
     {
       "vendor": "WCP",
       "bore": "ROUNDED_HEX_1_2",
-      "teeth": "T12",
+      "teeth": "T12_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 12,
@@ -1128,7 +1119,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T16",
+      "teeth": "T16_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 16,
@@ -1138,7 +1129,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 18,
@@ -1148,7 +1139,7 @@
     {
       "vendor": "WCP",
       "bore": "HEX_3_8",
-      "teeth": "T22",
+      "teeth": "T22_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 22,
@@ -1158,7 +1149,7 @@
     {
       "vendor": "WCP",
       "bore": "KEY_8MM",
-      "teeth": "T10",
+      "teeth": "T10_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 10,
@@ -1168,7 +1159,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T18",
+      "teeth": "T18_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 18,
@@ -1178,7 +1169,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T24",
+      "teeth": "T24_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 24,
@@ -1188,7 +1179,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T30",
+      "teeth": "T30_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 30,
@@ -1198,7 +1189,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T42",
+      "teeth": "T42_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 42,
@@ -1208,7 +1199,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T48",
+      "teeth": "T48_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 48,
@@ -1218,7 +1209,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 54,
@@ -1228,7 +1219,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T54",
+      "teeth": "T54_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 54,
@@ -1238,7 +1229,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T60",
+      "teeth": "T60_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 60,
@@ -1248,7 +1239,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 66,
@@ -1258,7 +1249,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T66",
+      "teeth": "T66_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 66,
@@ -1268,7 +1259,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 72,
@@ -1278,7 +1269,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T72",
+      "teeth": "T72_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 72,
@@ -1288,7 +1279,7 @@
     {
       "vendor": "WCP",
       "bore": "SPLINE_XL",
-      "teeth": "T84",
+      "teeth": "T84_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 84,

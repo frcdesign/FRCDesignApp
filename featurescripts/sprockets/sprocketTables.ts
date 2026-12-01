@@ -2,8 +2,8 @@
  * WCP's sprockets, generated for FRCDesignApp: every #25 and #35 sprocket on WCP's #25, #35 and HXL plate sprocket
  * pages (`CATALOG`), each built from its family's dimensions (`STYLES`) and what `measure` reads from its STEP file.
  *
- * The studio asks Vendor, Bore, Teeth, Chain and Material, each shown only where more than one is made with the choices before it
- * (`LookupTable`): WCP sells a few in steel and aluminum. WCP's #25 chain in tube sprockets aren't offered.
+ * The studio asks Vendor, Bore, Teeth and Chain, each shown only where more than one is made with the choices before it
+ * (`LookupTable`). Teeth names the material too, as `16T Steel`: WCP sells a few in steel and aluminum. WCP's #25 chain in tube sprockets aren't offered.
  *
  * WCP's STEP files (`stepUrl`) are 1 to 4 MB each, so they aren't kept: `vendor/wcp-sprockets.json` holds what's read
  * from them (each one's clocking, its engraving, and its plate's pockets). Download them into a folder, then refresh it
@@ -451,15 +451,21 @@ if (script?.[0] === "measure") {
 
 const MEASURED = JSON.parse(definitionFiles().readText(MEASUREMENTS)) as Measurements;
 
+/** A sprocket's Teeth option: its teeth and material, as `T16_STEEL` and `16T Steel`. */
+const teethOption = (sprocket: CatalogPart): string => `T${sprocket.teeth}_${sprocket.material}`;
+
+const teethSorted = [...CATALOG].sort(
+    (a, b) => a.teeth - b.teeth || SprocketMaterial.values.indexOf(a.material) - SprocketMaterial.values.indexOf(b.material)
+);
 export const SprocketTeeth = new Enum(
     "SprocketTeeth",
-    [...new Set(CATALOG.map((sprocket) => sprocket.teeth))].sort((a, b) => a - b).map((teeth) => `T${teeth}`),
-    Object.fromEntries(CATALOG.map((sprocket) => [`T${sprocket.teeth}`, String(sprocket.teeth)]))
+    [...new Set(teethSorted.map(teethOption))],
+    Object.fromEntries(CATALOG.map((sprocket) => [teethOption(sprocket), `${sprocket.teeth}T ${SprocketMaterial.names![sprocket.material]}`]))
 );
 
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
-const sprocketKey = (sprocket: CatalogPart): Key => ["WCP", sprocket.bore, `T${sprocket.teeth}`, sprocket.chain, sprocket.material];
+const sprocketKey = (sprocket: CatalogPart): Key => ["WCP", sprocket.bore, teethOption(sprocket), sprocket.chain];
 
 function sortKey(sprocket: CatalogPart): number[] {
     return [
@@ -470,7 +476,7 @@ function sortKey(sprocket: CatalogPart): number[] {
     ];
 }
 
-/** Every sprocket, by (vendor, bore, teeth, chain, material). */
+/** Every sprocket, by (vendor, bore, teeth and material, chain). */
 export const SPROCKETS = new KeyMap<Key, CatalogPart>(
     keyOf,
     [...CATALOG]
@@ -482,17 +488,16 @@ export const SPROCKETS = new KeyMap<Key, CatalogPart>(
 );
 if (SPROCKETS.size !== CATALOG.length) throw new Error("Two sprockets have the same configuration");
 
-export const COLUMNS = ["vendor", "bore", "teeth", "chain", "material"];
+export const COLUMNS = ["vendor", "bore", "teeth", "chain"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", SprocketVendor],
     bore: ["Bore", SprocketBore],
     teeth: ["Teeth", SprocketTeeth],
-    chain: ["Chain", SprocketChain],
-    material: ["Material", SprocketMaterial]
+    chain: ["Chain", SprocketChain]
 };
 export const SEAT_MATE_CONNECTOR = "mateConnector";
 // WCP's 16 tooth aluminum #25 hub sprocket, on 1/2 in hex
-export const DEFAULTS = ["WCP", "HEX_1_2", "T16", "ANSI_25", "ALUMINUM"];
+export const DEFAULTS = ["WCP", "HEX_1_2", "T16_ALUMINUM", "ANSI_25"];
 
 export const TABLE = new LookupTable(COLUMNS, SPROCKETS.keys());
 
@@ -724,7 +729,6 @@ export const CONTENTS = [
     SprocketBore,
     SprocketTeeth,
     SprocketChain,
-    SprocketMaterial,
     outlineMap(
         "SPROCKET_GLYPHS",
         "The letters WCP engraves, each 1 inch tall, its bottom on y = 0 and centered on x = 0 (from its STEP files).",
@@ -737,11 +741,11 @@ export const CONTENTS = [
     ),
     outlineMap("SPROCKET_POCKETS", "WCP's plate sprockets' pockets, each with its centroid on +X (from its STEP files).", MEASURED.pockets),
     new Code(
-        "/** What WCP makes, by vendor, bore, teeth, chain and material: each sprocket's geometry and properties (see" +
+        "/** What WCP makes, by vendor, bore, teeth and chain: each sprocket's geometry and properties (see" +
             " sprocketTables.ts). */\nexport const SPROCKETS = " +
             nested(
                 SPROCKETS.items().map(([key, sprocket]): [Key, string] => [key, sprocketFields(sprocket)]),
-                [SprocketVendor, SprocketBore, SprocketTeeth, SprocketChain, SprocketMaterial]
+                [SprocketVendor, SprocketBore, SprocketTeeth, SprocketChain]
             ) +
             ";"
     )
@@ -764,12 +768,12 @@ export function manifest(): Record<string, unknown> {
             ])
         ),
         vendors: SprocketVendor.values.map((id) => ({ id, name: SprocketVendor.names![id] })),
-        sprockets: SPROCKETS.items().map(([[vendor, bore, teeth, chain, material], sprocket]) => ({
+        sprockets: SPROCKETS.items().map(([[vendor, bore, teeth, chain], sprocket]) => ({
             vendor,
             bore,
             teeth,
             chain,
-            material,
+            material: sprocket.material,
             toothCount: sprocket.teeth,
             outsideDiameter: pyRound(outsideDiameter(sprocket.chain, sprocket.teeth) * INCH, 9),
             partNumber: sprocket.sku

@@ -26,7 +26,6 @@ The description ends with the credit.
 | Selected vendor does not make this bore, change the bore. (error) | The vendor makes no sprocket with this bore | Bore | none |
 | Selected vendor does not make this sprocket with this many teeth, change the teeth. (error) | It makes none on this bore with these teeth | Teeth | none |
 | Selected vendor does not make this sprocket for this chain, change the chain. (error) | It makes none on this bore with these teeth for this chain | Chain | none |
-| Selected vendor does not make this sprocket in this material, change the material. (error) | It makes none of these in this material | Material | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -40,11 +39,12 @@ anodized or black oxide, so general black (`BLACK`).
 
 ## How it works
 
-The configuration asks Vendor, Bore, Teeth, Chain and Material, in that order, each laid out by `LookupTable` (see
+The configuration asks Vendor, Bore, Teeth and Chain, in that order, each laid out by `LookupTable` (see
 docs/featurescripts/fs-cli.md's "Configured Part Studios"): an input shows only where more than one of its options is
 made with the choices before it. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded hex, 3/8 in hex, 8 mm keyed or
-SplineXL; HXL and SplineXL bores are plate sprockets. Chain shows where WCP makes a tooth count for both. Material
-shows for the #25 16 tooth and #35 12, 15 and 18 tooth hex hub sprockets, which WCP sells in steel and aluminum. The
+SplineXL; HXL and SplineXL bores are plate sprockets. A Teeth option names the material too, as `16T Aluminum`
+and `16T Steel`: WCP sells its #25 16 tooth and #35 12, 15 and 18 tooth hex hub sprockets in both. Chain shows where WCP
+makes a tooth count for both. The
 dialog is a flat list of the same enums, with no conditions.
 
 What's made is `CATALOG`: every sprocket on WCP's pages but its #25 chain in tube sprockets (WCP-0087 to
