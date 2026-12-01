@@ -1,4 +1,5 @@
 /** What Auto Assembly's routes take and answer. A leaf module: the client imports it. */
+import { type PreviewPart } from "../previews/contract";
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
@@ -152,6 +153,8 @@ export interface PickCheckOut {
     holeSize?: string;
     /** Whether that hole is countersunk: what Head follows until it's chosen by hand. */
     isHoleCountersunk?: boolean;
+    /** Every part a run would insert, where it would go; only when planned. */
+    previews?: PreviewPart[];
     /** The first screw to update and what's on it: what the form follows until it's chosen by hand. */
     existingScrew?: ExistingScrew;
 }
