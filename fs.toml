@@ -1,0 +1,125 @@
+# fs's configuration: the folders it works with, the Onshape documents it reads and writes, and the part sets it
+# builds (see docs/featurescripts/fs-cli.md).
+
+# Folder the backend document's Feature Studios are mirrored to (Onshape folders become subfolders).
+path = "featurescripts"
+# Folders holding scripts the app sends Onshape to evaluate (its evaluate FeatureScript endpoint): each `.fs` file in them
+# is one lambda, exactly as it's sent, which sees std's common.fs. `fs check` and `fs format` cover them; nothing pushes them.
+scripts = ["src/backend"]
+# The copy of Onshape's std library, for checking and evaluating FeatureScript against.
+std = "fs/std"
+# The backend document synced with `path` (`fs push`/`fs pull`), which every release's version is made in.
+backend = "backend"
+# The frontend document FeatureScripts are released to (`fs release`). Not mirrored locally.
+frontend = "frontend"
+# The repo on GitHub: released FeatureScripts link to it.
+github = "https://github.com/frcdesign/FRCDesignApp"
+# The git branch releases to frontend documents run on, once it's what GitHub has (see docs/featurescripts/fs-cli.md#branches).
+main_branch = "staging"
+# The git branch soft releases are published on (`fs publish`): releases on main_branch are soft, and reaching it makes
+# them hard.
+publish_branch = "main"
+# The icon (in `path`) FRCDesignApp shows for a released feature with no icon of its own: the robot icon.
+default_icon = "core/robotIcon.svg"
+
+# The documents fs works with (see docs/featurescripts/fs-cli.md#documents). Each has a role:
+# - backend: FeatureScripts' and part sets' source, to try them out in. `backend` above is synced with `path`; `fs push
+#   NAME --to DOC` pushes copies of FeatureScripts to another, and `fs build SET --to DOC` builds a part set there.
+# - library: for loading into a test FRCDesignApp. `fs release NAME --to DOC` releases there, unnumbered, from any branch.
+# - frontend: user facing. Releases go there, numbered, from main: FeatureScripts' to `frontend` above, and each part
+#   set's to its own.
+# `keys` names the variables holding a document's own API keys (`<keys>_API_ACCESS_KEY` and `<keys>_API_SECRET_KEY`, in
+# .env), like an Enterprise's, which reach it on its url's domain; without, it's reached with the usual keys.
+[documents.backend]
+role = "backend"
+url = "https://cad.onshape.com/documents/00dd11dabe44da2db458f898/w/6c20cd994b174cc99668701f"
+
+[documents.enterprise]   # FRCDesign's Enterprise, to try FeatureScripts out there
+role = "backend"
+url = "https://frcdesign.onshape.com/documents/d52352ee99ffad3a0b87c80c/w/7f19e94456b15d1e8ca5715c"
+keys = "FRCDESIGN"
+
+[documents.library]   # FRCDesignLib Test Document, for a local FRCDesignApp
+role = "library"
+url = "https://cad.onshape.com/documents/b82fec8aded5d7a705a3d658"
+
+[documents.frontend]   # The public document people import FeatureScripts from
+role = "frontend"
+url = "https://cad.onshape.com/documents/9cffa92db8b62219498f89af/w/06b332ccabc9d2e0aa0abf88"
+
+[documents.frcdesignlib-fasteners]   # FRCDesignLib's fasteners
+role = "frontend"
+url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
+
+[documents.configlib-fasteners]   # ConfigLib's (FTC's) fasteners
+role = "frontend"
+url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
+
+[documents.frcdesignlib-shafts]   # FRCDesignLib's shafts
+role = "frontend"
+url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
+
+[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts
+role = "frontend"
+url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
+
+# Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
+# docs/featurescripts/fs-cli.md#holding-a-release). A test release to a library still runs.
+[held]
+robotBearingRetention = "Robot bearing hat's rework into Robot bearing retention (hats and screws around a bore's edge) hasn't been tried in Onshape."
+
+# Part sets: Part Studios built from a definition in `folder`, whose FeatureScript is in the backend document but only
+# they use. `fs build SET` builds them there as `<Part> (TEST)`; `fs release SET` releases them into their `frontend`,
+# the document people insert them from (see docs/featurescripts/parts.md)
+[parts.fasteners]
+title = "Fasteners"
+folder = "fasteners"
+definition = "fastenerTables.ts"
+frontend = "frcdesignlib-fasteners"
+
+# FTC's metric fasteners: the same Feature Studio and tables, configured by their own definition, released into ConfigLib
+[parts.ftcFasteners]
+title = "FTC Fasteners"
+folder = "fasteners"
+definition = "ftcFastenerTables.ts"
+frontend = "configlib-fasteners"
+
+# FRC's e-clips and retaining rings: the fasteners' Retainer feature and tables, released beside the shafts they go on
+[parts.retainers]
+title = "Retainers"
+folder = "fasteners"
+definition = "retainerTables.ts"
+frontend = "frcdesignlib-shafts"
+
+# FTC's e-clips, for goBILDA's REX shafts
+[parts.ftcRetainers]
+title = "FTC Retainers"
+folder = "fasteners"
+definition = "ftcRetainerTables.ts"
+frontend = "configlib-shafts"
+
+# FRCDesign's flanged and radial bearings. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.bearings]
+title = "Bearings"
+folder = "bearings"
+definition = "bearingTables.ts"
+
+# FTC's goBILDA bearings: the same Feature Studio and tables, configured by their own definition. Not released yet: give
+# it its ConfigLib document as its frontend.
+[parts.ftcBearings]
+title = "FTC Bearings"
+folder = "bearings"
+definition = "ftcBearingTables.ts"
+
+# FRCDesign's flanged bushings. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.bushings]
+title = "Bushings"
+folder = "bushings"
+definition = "bushingTables.ts"
+
+# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.bearingHats]
+title = "Bearing Hats"
+folder = "bearingHats"
+definition = "hatTables.ts"

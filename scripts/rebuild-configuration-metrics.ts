@@ -3,8 +3,8 @@
  * by the branch it was chosen in. One-off: rows written before migration 0004
  * carry no key, and only the log still says which branch they belong to.
  *
- *     npx tsx scripts/rebuild-configuration-metrics.ts --env cert --out out/config-metrics.sql
- *     npx wrangler d1 execute DB --env cert --remote --file=out/config-metrics.sql
+ *     npx tsx scripts/rebuild-configuration-metrics.ts --env staging --out out/config-metrics.sql
+ *     npx wrangler d1 execute DB --env staging --remote --file=out/config-metrics.sql
  *
  * `--local` in place of `--env <name>` reads the local dev database instead;
  * apply the file with `--local` too.

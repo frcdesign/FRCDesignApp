@@ -75,6 +75,28 @@ them and the urls they become.
 
 [version-manager.md](./architecture/version-manager.md) is built on both.
 
+### Copying tabs between documents
+
+Onshape's OpenAPI spec has two endpoints that copy a tab into another document.
+Their fields are _documented_ there; what they do with them is _unverified_.
+The testbench's **Copy tab** tries both
+([testbench.md](./architecture/testbench.md)).
+
+- `POST /elements/copyelement/{did}/workspace/{wid}` copies into the workspace
+  in its path. Its body names the source as `documentIdSource`,
+  `workspaceIdSource` and `elementIdSource`, so it copies only from a
+  workspace. `anchorElementId` places the copy after that tab, and it goes
+  last without one — _documented_.
+- `POST /documents/d/{did}/w/{wid}/moveelement` takes `elements` and a source:
+  `sourceDocumentId` with `sourceWorkspaceId` or `sourceVersionId`. It takes a
+  target as `targetDocumentId` and `targetWorkspaceId`, or `isNewDocument` —
+  _documented_. It answers `elementOriginalToNewMap` and the new document's
+  ids. The spec describes neither the endpoint nor its `isCopy` and
+  `isDeepCopy` flags. Which document its path should name is _unverified_.
+- What either does with a reference to another tab in the source document,
+  such as a Feature Studio's feature or a derived Part Studio, is
+  _unverified_.
+
 ## Elements
 
 - The types the app handles are `PARTSTUDIO`, `ASSEMBLY`, `DRAWING`,
@@ -179,6 +201,29 @@ the app makes of them.
 - **A workspace's own thumbnail** is served only to an OAuth caller, never to a
   browser fetching it directly — _observed_.
 
+## Tessellation
+
+[previews.md](./architecture/previews.md) makes its meshes from these.
+
+- `GET /partstudios/d/{did}/{wvm}/{wvmid}/e/{eid}/tessellatedfaces` answers
+  every part's faces as triangles, in metres, for a `configuration`; `.../tessellatededges`
+  answers every edge as a polyline — _documented_.
+- **The answer's shape** is _unverified_. The spec gives each body `faces`, each
+  face `facets`, and each facet three `vertices` with a `normal`, or `normals`
+  per vertex with `outputVertexNormals`; or `indices` into the body's
+  `facetPoints`. It writes a point as `{ x, y, z }`, and the bodies under
+  `bodies`. Onshape's own examples write points as `[x, y, z]` and the bodies
+  as a bare array. `toPreviewMesh` reads every one of these, and a mesh it
+  reads nothing from is never stored.
+- **Colors** are _unverified_. With `outputFaceAppearances`, the spec
+  (`BTGraphicsAppearance`) gives a body and each face an `appearance` with a
+  `color` and an `rgbaColor`, each an array of bytes, and an integer
+  `opacity` — _documented_. `toPreviewMesh` reads `rgbaColor`, else `color`
+  with `opacity`, each from 0 to 255; a byte array that comes base64-encoded,
+  or with Java's signed bytes, reads the same. A `color` of the entity's own,
+  `rrggbb`, with or without `#`, is read too. A face with none takes its body's, and a body with
+  none Onshape's default gray.
+
 ## Accounts, companies and teams
 
 - **An owner** (`BTOwnerInfo`) is a user (`type: 0`) or a company (`type: 1`).
@@ -203,7 +248,11 @@ the app makes of them.
   every Onshape user — _documented_. An enterprise's document is never public
   — _observed_. Whether any user may also export one is _unverified_. Some reads
   of a public document answer without credentials, but a translation doesn't
-  ("Unauthenticated API request", 401) — _observed_.
+  ("Unauthenticated API request", 401) — _observed_. Listing a public or
+  link-shared document's tabs is one of them: `fs` and demo mode
+  (`environments/demo.ts`) list them so — _observed_.
+- **A private OAuth app can be shared with a team,** whose members then see its
+  extensions; nobody else does — _observed_ by the owner, 2026-12-01.
 - **Teams** are owned by a company, or by a person (an old kind Onshape no
   longer creates). A team's events reach only a webhook registered on the
   company that owns it, by an admin of that company; a person's team has no
@@ -354,6 +403,14 @@ errors.
   Inserts into one assembly seem to wait on each other, so
   several in a row each take as long as those before it — _unverified_.
 
+- **Evaluating FeatureScript** (`POST /partstudios/d/{did}/{wvm}/{wvmid}/e/{eid}/featurescript`)
+  takes only a lambda as its `script` — _documented_: "Only lambda expressions
+  can be evaluated with this endpoint"
+  (<https://onshape-public.github.io/docs/api-adv/fs/>). The guide's examples
+  take `context is Context` and a second parameter, and call std with no
+  imports. A script calling std's common.fs works so — _observed_, Auto
+  Assembly's scans. Whether a script sees more than common.fs, such as the
+  Part Studio's own imports, is _unverified_.
 - **Internal endpoints** — the ones Onshape's own web client calls, such as the
   custom toolbar's — are served at `/api/v14` — _observed_. Whether the same
   paths answer at the app's own version is _unverified_.
@@ -368,6 +425,16 @@ errors.
   [edit-parts.md](./architecture/edit-parts.md) inserts and deletes instead.
 - **A fasten mate** between two instances, neither of them fixed, tends to
   move the first onto the second — _observed_.
+- **A mate connector a custom feature made** is named in a fasten mate's
+  `BTMPartStudioMateConnectorQuery` by its whole id, each part joined with
+  `.`: one made at `id + "hi" + "bye"` is `<featureId>.hi.bye` — the owner.
+  The fasteners' generated studios, whose connector is at
+  `id + "mateConnector"`, are named `<featureId>.mateConnector` — _observed_.
+  The evaluated `lastModifyingOperationId` of the connector giving that same
+  id is the owner's expectation, _unverified_. So is `qMateConnectorsOfParts`
+  answering connectors a feature attached to a part with `owner`. Auto
+  Assembly's FeatureScript parts rely on all of these
+  ([auto-assembly.md](./architecture/auto-assembly.md)).
 
 ## Selection messages
 
@@ -386,6 +453,44 @@ What the panel's window messages say about what's picked, in `SELECTION` and
   resumes a selection request it cancelled. _Observed._
 - A highlight of a whole instance, as an `OCCURRENCE` selection with its
   `occurrencePath` alone, lights that instance up. _Unverified._
+
+## The web client's viewer
+
+What FRCDesignApp Companion (`src/extension/`) reaches inside Onshape's own page
+to draw in the graphics window. None of it is an API. All of it is
+_unverified_: read from the web client's code (1.223) and from another
+extension that relies on it, and seen working only against a stand-in for the
+viewer, not in Onshape. Any release can rename any of it, so the extension
+looks each thing up and does without when it isn't there.
+
+- The page's AngularJS injector (`angular.element(document).injector()`) hands
+  out `CompatibilityChecksService`, whose `viewer` is the open tab's viewer.
+- `viewer.gl` is its WebGL2 context, on the main thread.
+- `viewer.getCamera()` carries `viewMatrix` and `projectionMatrix`, 16 numbers
+  each, column-major. Model coordinates are metres.
+- `viewer.mainDrawPass.childPasses` are the passes of a frame, in order. A
+  pass's `draw` calls its own `preDraw` first. One pass's `preDraw` clears the
+  depth buffer and nothing else, before what Onshape draws on top of the model;
+  until it runs, the depth buffer holds the model.
+- Onshape tracks WebGL state itself, so anything drawn in its context has to
+  leave every setting as it found it.
+- `viewer.forceRequestDraw()` draws a frame; Onshape draws none on its own
+  while nothing changes.
+- `viewer.printingInProgress` is true while it renders for print.
+- `viewer.gl.canvas` is the graphics window's canvas. An element laid over it
+  in its parent takes the mouse before Onshape does, so a click on it that
+  stops propagating never reaches Onshape's picking or rotating.
+- Onshape draws its own manipulators white, outlined `#606a72` (its
+  `--manipulator-line-color` and `--manipulator-outline-color` tokens).
+- The client messages `startWorkingSpinner` and `stopWorkingSpinner`, each
+  with the tab's ids, turn a spinner for that tab. The web client handles them
+  beside the documented messages, with no capability in front; what the spinner
+  looks like, and where, is _unverified_.
+- The client messages `startAssemblyAnimation`, `updateAssemblyAnimation` and
+  `stopAssemblyAnimation` move instances on screen without changing the
+  document, but only for an account with the `WEB.ASSEMBLY_MESSAGE_ANIMATION`
+  capability, which `GET /api/capabilities/check/web/assembly_message_animation`
+  answers. It is off for the owner's account — _observed_ (2026-11-12).
 
 ## Custom toolbar
 

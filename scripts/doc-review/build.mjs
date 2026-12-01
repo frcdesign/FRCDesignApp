@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEFAULT_BASE_BRANCH = "origin/cert";
+const DEFAULT_BASE_BRANCH = "origin/staging";
 
 /** In the picker's order; a file goes in the first group whose test it passes. */
 const GROUPS = [

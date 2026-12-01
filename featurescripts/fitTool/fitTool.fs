@@ -1,8 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-export import(path : "948c83c1b1ac83de4ccf921b", version : "5bd77bd9ef3230343bfbc217");
+import(path : "core/coreUtils.fs", version : "");
+export import(path : "core/unitSystem.fs", version : "");
 
 export enum FitToolType
 {
@@ -410,7 +410,8 @@ function addFitToolManipulators(context is Context, id is Id, definition is map,
                 "direction" : direction,
                 "offset" : definition.maxFit / 2,
                 "sources" : definition.profile,
-                "minValue" : 1e-5 * meter
+                // Max fit's least (std's shell offset's)
+                "minValue" : SHELL_OFFSET_BOUNDS[meter][0] * meter / 2
             });
 
     var previewManipulator = undefined;

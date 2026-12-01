@@ -8,6 +8,7 @@ import {
     ASSEMBLY,
     BODY,
     DEFINITION,
+    fs,
     plateScan,
     workspaceElements
 } from "../../../__test_utils__/auto-assembly-fixtures";
@@ -19,12 +20,15 @@ import { OnshapeApiError, type OAuthApi } from "../../lib/onshape/client";
 import * as Planner from "./planner";
 import * as IndexHoles from "./index-holes";
 import { FastenerKind } from "./studios";
+import { MateLocation } from "../library/insertables/fasten";
 
 const WASHER = { vendor: "GENERIC", size: "NO_10_32", type: "OD_1_2_X_0_049" };
 import {
     AssemblyJobOutcome,
     assemblyJobOutcome,
     AssemblyJobState,
+    AssemblyRunKind,
+    DeclaredPartStatus,
     AssemblyTaskAction,
     AssemblyTaskState,
     HoleEnd,
@@ -40,6 +44,7 @@ import { getJobStatus } from "./jobs";
 import type { AssemblyJobParams } from "./workflow";
 import { getDb } from "../../db/client";
 import { dailyMetrics } from "../analytics/schema";
+import { configurations } from "../../db/schema";
 import { EventType, UseSource } from "../analytics/usage";
 import {
     AssemblySizing,
@@ -245,6 +250,202 @@ describe("AutoAssemblyWorkflow", () => {
             autoAssemblyCount: 3,
             preselectedCount: 0
         });
+    });
+
+    it("places each declared part on its connector, and records it as a FeatureScript part", async () => {
+        const db = getDb(env.DB);
+        await seedGroup(db);
+        await seedInsertable(db, {
+            id: "bearing-row",
+            documentId: "lib",
+            versionId: "libv",
+            elementId: "bearings",
+            fastenInfo: {
+                mateConnectorId: "Fset.mateConnector",
+                mateLocation: MateLocation.Feature,
+                path: []
+            }
+        });
+        const declaring = (name: string, documentId: string) =>
+            fs.map({
+                partId: fs.string("TOP"),
+                connectorId: fs.string(`F${name}.place.mateConnector`),
+                origin: fs.vector([0, 0, 0]),
+                xAxis: fs.vector([1, 0, 0]),
+                zAxis: fs.vector([0, 0, 1]),
+                declaration: fs.map({
+                    version: fs.number(1),
+                    kind: fs.string("BEARING"),
+                    documentId: fs.string(documentId),
+                    elementId: fs.string("bearings"),
+                    configuration: fs.map({}),
+                    name: fs.string(name),
+                    connector: fs.string("mateConnector"),
+                    spec: fs.map({})
+                })
+            });
+        vi.mocked(PartStudios.evaluateFeatureScript).mockImplementation(
+            (_client, path) =>
+                Promise.resolve({
+                    result: fs.map({
+                        connectors: fs.array(
+                            path.elementId === "topStudio"
+                                ? [
+                                      declaring("Bearing", "lib"),
+                                      declaring("Elsewhere", "other")
+                                  ]
+                                : []
+                        )
+                    })
+                })
+        );
+
+        const status = await run("declared", {
+            sessionId: "session",
+            userId: "user",
+            kind: AssemblyRunKind.DECLARED_PARTS,
+            request: { assembly: ASSEMBLY }
+        });
+
+        expect(status.kind).toBe(AssemblyRunKind.DECLARED_PARTS);
+        expect(status.tasks?.map((task) => task.state)).toEqual([
+            AssemblyTaskState.DONE,
+            AssemblyTaskState.SKIPPED,
+            AssemblyTaskState.DONE,
+            AssemblyTaskState.DONE
+        ]);
+        expect(status.tasks?.[0].warning).toBe("1 part can't be placed.");
+        expect(status.declared).toEqual([
+            {
+                key: "top|FBearing.place.mateConnector",
+                name: "Bearing",
+                status: DeclaredPartStatus.READY,
+                hostPath: ["top"],
+                canFlip: false,
+                path: ["part0"],
+                isFastened: true
+            },
+            {
+                key: "top|FElsewhere.place.mateConnector",
+                name: "Elsewhere",
+                status: DeclaredPartStatus.UNPLACEABLE,
+                reason: "FRCDesign's library doesn't have this part.",
+                hostPath: ["top"],
+                canFlip: false
+            }
+        ]);
+        expect(status.result).toEqual({
+            inserted: 1,
+            fastened: 1,
+            replaced: 0
+        });
+        expect(assemblyJobOutcome(status)).toBe(AssemblyJobOutcome.PARTIAL);
+        expect(mates).toHaveLength(1);
+        expect(mates[0]).toContain(
+            '"featureId":"Fset.mateConnector","path":["part0"]'
+        );
+        expect(mates[0]).toContain(
+            '"featureId":"FBearing.place.mateConnector","path":["top"]'
+        );
+        expect(
+            loggedEvents().map((event) => [
+                event.elementId,
+                event.source,
+                event.fasten
+            ])
+        ).toEqual([["bearings", UseSource.FEATURESCRIPT_PARTS, true]]);
+    });
+
+    it("sizes a declared screw through what's under it, with its declared nut, and fastens both", async () => {
+        const db = getDb(env.DB);
+        await seedGroup(db);
+        for (const kind of [FastenerKind.SCREW, FastenerKind.NUT]) {
+            await seedInsertable(db, {
+                id: `${kind}-row`,
+                documentId: "lib",
+                versionId: "libv",
+                elementId: `${kind}Studio`,
+                fastenInfo: {
+                    mateConnectorId: `${kind}MC`,
+                    mateLocation: MateLocation.Feature,
+                    path: []
+                }
+            });
+            await db
+                .insert(configurations)
+                .values({
+                    insertableId: `${kind}-row`,
+                    parameters: FASTENER_SET.studios[kind].parameters
+                })
+                .onConflictDoNothing();
+        }
+        const screw = fs.map({
+            partId: fs.string("TOP"),
+            connectorId: fs.string("Fhat.screws.screw1"),
+            origin: fs.vector([0, 0, 0]),
+            xAxis: fs.vector([1, 0, 0]),
+            zAxis: fs.vector([0, 0, 1]),
+            declaration: fs.map({
+                version: fs.number(1),
+                kind: fs.string("SCREW"),
+                documentId: fs.string("lib"),
+                elementId: fs.string("screwStudio"),
+                configuration: fs.map({
+                    vendor: fs.string("GENERIC"),
+                    size: fs.string("NO_10_32"),
+                    head: fs.string("BUTTON"),
+                    finish: fs.string("BLACK")
+                }),
+                name: fs.string("#10-32 Screw"),
+                connector: fs.string("mateConnector"),
+                spec: fs.map({}),
+                nut: fs.map({
+                    documentId: fs.string("lib"),
+                    elementId: fs.string("nutStudio"),
+                    configuration: fs.map({ type: fs.string("NYLOCK") }),
+                    name: fs.string("#10-32 Nut")
+                })
+            })
+        });
+        vi.mocked(PartStudios.evaluateFeatureScript).mockImplementation(
+            (_client, path, script) =>
+                Promise.resolve({
+                    result: script.includes('"connectors" : connectors')
+                        ? fs.map({
+                              connectors: fs.array(
+                                  path.elementId === "topStudio" ? [screw] : []
+                              )
+                          })
+                        : path.elementId === "topStudio"
+                          ? plateScan("TOP")
+                          : plateScan("BOTTOM")
+                })
+        );
+
+        const status = await run("declared-screw", {
+            sessionId: "session",
+            userId: "user",
+            kind: AssemblyRunKind.DECLARED_PARTS,
+            request: { assembly: ASSEMBLY }
+        });
+
+        expect(status.declared).toEqual([
+            expect.objectContaining({
+                status: DeclaredPartStatus.READY,
+                path: ["part0"],
+                isFastened: true,
+                nut: expect.objectContaining({
+                    path: ["part1"],
+                    isFastened: true
+                })
+            })
+        ]);
+        expect(status.result).toMatchObject({ inserted: 2, fastened: 2 });
+        // The screw on its connector, the nut under both plates
+        expect(mates[0]).toContain(
+            '"featureId":"Fhat.screws.screw1","path":["top"]'
+        );
+        expect(mates[1]).toContain('"deterministicIds":["BOTTOM-bottom"]');
     });
 
     it("says why a pick gave no circular edge", async () => {

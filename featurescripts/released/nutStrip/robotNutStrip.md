@@ -7,7 +7,7 @@ which this writeup doesn't repeat.
 | File | What it is |
 | --- | --- |
 | `robotNutStrip.fs` | The feature: its dialog, the chosen nut strip as a `Stock`, and its editing logic |
-| `nutStripTables.py` | The nut strip tables' source; `fs gen` writes `nutStripTables.gen.fs` |
+| `nutStripTables.ts` | The nut strip tables' source; `fs gen` writes `nutStripTables.gen.fs` |
 | `../core/linearStock.fs` | Placing stock, and the Position and Tie holes to end groups |
 | `../core/cutStock.fs` | Building it: its profile extruded and its holes cut (`buildCutStock`) |
 | `vendor/` | Vendors' drawings and models the tables were checked against |
@@ -38,6 +38,8 @@ Since v1.0.0 (`fs changes robotNutStrip`).
 - Trim nut strip ends has Parts to trim to, as std's Frame does: each part cuts off the end it's nearer, and Trim nut
   strip ends is offered on faces and between holes too.
 - Its description mentions faces and holes.
+- Nut strip asks no question with one answer: a level with one option is gone (REV's and WCP's #10-32 thread, Last
+  Anvil's 1/2 in. size, and FTC's REV size and thread). Existing documents' nut strips still resolve.
 
 ## Strings
 

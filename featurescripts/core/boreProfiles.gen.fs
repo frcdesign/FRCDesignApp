@@ -1,9 +1,9 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91"); // core/sketchData.fs
-import(path : "926d933eb33b11a3452660fd", version : "4283a0cea8f16367032c5114"); // core/fit.fs
+import(path : "core/sketchData.fs", version : "");
+import(path : "core/fit.fs", version : "");
 
-/* Generated from boreProfiles.py by `fs gen` -- DO NOT EDIT */
+/* Generated from boreProfiles.ts by `fs gen` -- DO NOT EDIT */
 
 export const SPLINE_XS_BORES = {
         Fit.FREE : [

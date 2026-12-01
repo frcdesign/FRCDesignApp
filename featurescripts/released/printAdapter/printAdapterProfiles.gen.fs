@@ -1,8 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91"); // core/sketchData.fs
+import(path : "core/sketchData.fs", version : "");
 
-/* Generated from printAdapterProfiles.py by `fs gen` -- DO NOT EDIT */
+/* Generated from printAdapterProfiles.ts by `fs gen` -- DO NOT EDIT */
 
 export enum PrintAdapterVendor
 {
@@ -850,7 +850,7 @@ export const PRINT_ADAPTERS = {
     };
 
 /**
- * A 3D print adapter (see printAdapterProfiles.py).
+ * A 3D print adapter (see printAdapterProfiles.ts).
  *
  * @type {{
  *      @field profile {SketchDataArray} : Its outline.

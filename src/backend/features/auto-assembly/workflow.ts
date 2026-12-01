@@ -22,12 +22,16 @@ import { isRateLimited, isTransient } from "../../lib/onshape/failures";
 import { isLongRateLimit } from "../../lib/workflow-steps";
 import {
     AssemblyJobState,
+    AssemblyRunKind,
     AssemblyTaskAction,
     AssemblyTaskState,
     HoleStatus,
     type AssemblyJobResult,
     type AssemblyJobStatus,
     type AssemblyTask,
+    type DeclaredPart,
+    type DeclaredPartsIn,
+    DeclaredPartStatus,
     PickList,
     type AssemblyPickProblem,
     type PlannedHole,
@@ -54,7 +58,14 @@ import {
     placements
 } from "./insert";
 import { reportJob } from "./jobs";
-import { recordRunInserts } from "./track-inserts";
+import { recordDeclaredInserts, recordRunInserts } from "./track-inserts";
+import {
+    declaredInsertGroups,
+    declaredInserts,
+    declaredMate,
+    declaredPart
+} from "./declared";
+import { indexDeclared } from "./index-declared";
 import { summarizeRun } from "./run-summary";
 import { trackAssemblyRun } from "../analytics/tracking";
 import { orphanedMates, type Replacement } from "./replace";
@@ -62,13 +73,15 @@ import { planHoles } from "./planner";
 import { pickProblems } from "./check";
 import { pickKey } from "./picked";
 
-export interface AssemblyJobParams {
+export type AssemblyJobParams = {
     /** Whose Onshape session the run borrows; see the load workflow. */
     sessionId: string;
     /** Who started it, whom its inserts are recorded for. */
     userId: string;
-    request: AutoAssemblyIn;
-}
+} & (
+    | { kind?: AssemblyRunKind.FASTENERS; request: AutoAssemblyIn }
+    | { kind: AssemblyRunKind.DECLARED_PARTS; request: DeclaredPartsIn }
+);
 
 /** One run, shared by the steps that report on it. */
 interface RunContext {
@@ -77,10 +90,12 @@ interface RunContext {
     sessionId: string;
     userId: string;
     assembly: ElementPath;
+    kind: AssemblyRunKind;
     tasks: AssemblyTask[];
     holes?: PlannedHole[];
     picks?: RunPick[];
     screws?: RunScrew[];
+    declared?: DeclaredPart[];
     result: AssemblyJobResult;
     status: (state: AssemblyJobState) => AssemblyJobStatus;
 }
@@ -105,7 +120,9 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
         event: WorkflowEvent<AssemblyJobParams>,
         step: WorkflowStep
     ): Promise<AssemblyJobStatus> {
-        const { sessionId, userId, request } = event.payload;
+        const { payload } = event;
+        const { sessionId, userId, request } = payload;
+        const kind = payload.kind ?? AssemblyRunKind.FASTENERS;
         const tasks: AssemblyTask[] = pendingTasks();
         const ctx: RunContext = {
             env: this.env,
@@ -113,22 +130,29 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
             sessionId,
             userId,
             assembly: request.assembly,
+            kind,
             tasks,
             result: { inserted: 0, fastened: 0, replaced: 0 },
             status: (state) => ({
                 state,
+                ...(kind === AssemblyRunKind.DECLARED_PARTS ? { kind } : {}),
                 jobId: event.instanceId,
                 tasks,
                 ...(ctx.holes ? { holes: ctx.holes } : {}),
                 ...(ctx.picks ? { picks: ctx.picks } : {}),
                 ...(ctx.screws ? { screws: ctx.screws } : {}),
+                ...(ctx.declared ? { declared: ctx.declared } : {}),
                 result: ctx.result
             })
         };
 
         let error: unknown;
         try {
-            await runSteps(ctx, request);
+            if (payload.kind === AssemblyRunKind.DECLARED_PARTS) {
+                await runDeclaredSteps(ctx, payload.request);
+            } else {
+                await runSteps(ctx, payload.request);
+            }
         } catch (thrown) {
             error = thrown;
         }
@@ -149,18 +173,22 @@ export class AutoAssemblyWorkflow extends WorkflowEntrypoint<
                 return status;
             }
         );
-        await step.do("record-run", () =>
-            trackAssemblyRun(
-                this.env,
-                userId,
-                summarizeRun(request, finished)
-            ).catch((trackError: unknown) =>
-                console.error(
-                    "Failed to record an Auto Assembly run",
-                    trackError
+        // A declared parts run records each part as a use instead (recordDeclaredInserts)
+        if (payload.kind !== AssemblyRunKind.DECLARED_PARTS) {
+            const fastenerRequest = payload.request;
+            await step.do("record-run", () =>
+                trackAssemblyRun(
+                    this.env,
+                    userId,
+                    summarizeRun(fastenerRequest, finished)
+                ).catch((trackError: unknown) =>
+                    console.error(
+                        "Failed to record an Auto Assembly run",
+                        trackError
+                    )
                 )
-            )
-        );
+            );
+        }
         return finished;
     }
 }
@@ -286,6 +314,132 @@ async function runSteps(ctx: RunContext, request: AutoAssemblyIn) {
         recordRunInserts(ctx.env, ctx.userId, set, parts, paths, mated).catch(
             (error: unknown) =>
                 console.error("Failed to record Auto Assembly's inserts", error)
+        )
+    );
+}
+
+/**
+ * Places the parts FeatureScripts declared: finds every declaring connector,
+ * inserts each part it names in one call, then fastens each on its connector.
+ */
+async function runDeclaredSteps(
+    ctx: RunContext,
+    request: DeclaredPartsIn
+): Promise<void> {
+    skipTask(ctx, AssemblyTaskAction.REMOVE);
+    const plans = await runTask(ctx, AssemblyTaskAction.INDEX, (run) =>
+        run("index", isTransient, (client) =>
+            indexDeclared(client, ctx.env.KV, getDb(ctx.env.DB), ctx.assembly, {
+                parts: request.parts,
+                flipped: request.flipped
+            })
+        )
+    );
+    if (!plans) {
+        skipRest(ctx);
+        return;
+    }
+    const declared = plans.map(declaredPart);
+    ctx.declared = declared;
+    const unplaceable = plans.filter(
+        (plan) => plan.status === DeclaredPartStatus.UNPLACEABLE
+    ).length;
+    if (unplaceable > 0) {
+        warnTask(
+            ctx,
+            AssemblyTaskAction.INDEX,
+            unplaceable === 1
+                ? "1 part can't be placed."
+                : `${unplaceable} parts can't be placed.`
+        );
+    }
+    // Each part to insert, a screw's nut after it, with its entry in `declared` to mark as it goes
+    const byKey = new Map(declared.map((part) => [part.key, part]));
+    const inserts = declaredInserts(plans).map((insert) => ({
+        insert,
+        part: byKey.get(insert.plan.connector.key)
+    }));
+    if (inserts.length === 0) {
+        skipRest(ctx);
+        return;
+    }
+    const mark = (
+        index: number,
+        update: { path?: string[]; isFastened?: boolean }
+    ) => {
+        const { insert, part } = inserts[index];
+        if (!part) {
+            return;
+        }
+        if (insert.isNut && part.nut) {
+            Object.assign(part.nut, update);
+        } else if (!insert.isNut) {
+            Object.assign(part, update);
+        }
+    };
+
+    const paths = await runTask(ctx, AssemblyTaskAction.INSERT, (run) =>
+        run("insert", isRateLimited, async (client) => {
+            const response = await insertTransformedInstances(
+                client,
+                ctx.assembly,
+                declaredInsertGroups(inserts.map(({ insert }) => insert))
+            );
+            return inserts.map(
+                (_, index) =>
+                    response.insertInstanceResponses?.[index]?.occurrences?.[0]
+                        ?.path ?? null
+            );
+        })
+    );
+    if (!paths) {
+        skipRest(ctx);
+        return;
+    }
+    ctx.result.inserted += paths.filter((path) => path !== null).length;
+    for (const [index, path] of paths.entries()) {
+        if (path) {
+            mark(index, { path });
+        }
+    }
+
+    const mated = new Set<number>();
+    await runTask(ctx, AssemblyTaskAction.FASTEN, async (run) => {
+        for (const [index, { insert }] of inserts.entries()) {
+            const path = paths[index];
+            if (!path) {
+                continue;
+            }
+            await run(`mate-${index}`, isRateLimited, async (client) => {
+                await addAssemblyFeature(
+                    client,
+                    ctx.assembly,
+                    declaredMate(insert, path)
+                );
+                return true;
+            });
+            mated.add(index);
+            mark(index, { isFastened: true });
+            ctx.result.fastened++;
+        }
+    });
+    const unmated = ctx.result.inserted - ctx.result.fastened;
+    if (unmated > 0) {
+        warnTask(
+            ctx,
+            AssemblyTaskAction.FASTEN,
+            `${unmated} of ${ctx.result.inserted} parts weren't fastened, so they sit unmated.`
+        );
+    }
+    await ctx.step.do("record-inserts", () =>
+        recordDeclaredInserts(
+            ctx.env,
+            ctx.userId,
+            inserts.map(({ insert }) => insert),
+            paths,
+            mated
+        ).catch((error: unknown) =>
+            console.error("Failed to record Auto Assembly's inserts", error)
         )
     );
 }
@@ -456,7 +610,9 @@ async function runTask<T>(
                 }
                 // The job reports it in our words, so this is the only record of Onshape's
                 console.error(`Auto Assembly step ${name} failed`, error);
-                throw new NonRetryableError(describeStepFailure(error, action));
+                throw new NonRetryableError(
+                    describeStepFailure(error, action, ctx.kind)
+                );
             }
         });
 

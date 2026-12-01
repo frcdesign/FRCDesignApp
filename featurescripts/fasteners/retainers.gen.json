@@ -1,5 +1,5 @@
 {
-  "source": "featurescripts/fasteners/retainerTables.py",
+  "source": "featurescripts/fasteners/retainerTables.ts",
   "studios": {
     "retainer": {
       "name": "Retention ring",

@@ -8,6 +8,7 @@ import { toElementPath } from "../../lib/onshape/path";
 import { type InsertEvent, recordInserts } from "../analytics/tracking";
 import { UseSource } from "../analytics/usage";
 import { toSelection } from "../configurations/selection";
+import { type DeclaredInsert } from "./declared";
 import { type PartPlacement } from "./insert";
 import { type FastenerSet } from "./studios";
 
@@ -65,4 +66,40 @@ export async function recordRunInserts(
         ];
     });
     await recordInserts(env, userId, inserts);
+}
+
+/** Each declared part or nut inserted is a use of its product, fastened once its mate is in. */
+export async function recordDeclaredInserts(
+    env: Pick<AppBindings, "DB" | "EVENT_LOG">,
+    userId: string,
+    inserts: DeclaredInsert[],
+    paths: (string[] | null)[],
+    mated: Set<number>
+): Promise<void> {
+    const events = inserts.flatMap(
+        ({ product, configuration }, index): InsertEvent[] =>
+            paths[index]
+                ? [
+                      {
+                          libraryId: product.libraryId,
+                          path: toElementPath(product),
+                          insertableId: product.insertableId,
+                          targetElementType: ElementType.ASSEMBLY,
+                          selection: toSelection(
+                              configuration,
+                              product.parameters
+                          ),
+                          parameters: product.parameters,
+                          isFavorite: false,
+                          isQuickInsert: false,
+                          source: UseSource.FEATURESCRIPT_PARTS,
+                          fasten: mated.has(index),
+                          fastenable: true,
+                          preselected: false,
+                          atInsertLocation: false
+                      }
+                  ]
+                : []
+    );
+    await recordInserts(env, userId, events);
 }

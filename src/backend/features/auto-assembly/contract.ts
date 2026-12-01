@@ -1,4 +1,5 @@
 /** What Auto Assembly's routes take and answer. A leaf module: the client imports it. */
+import { type FlipHandle, type PreviewPart } from "../previews/contract";
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
@@ -152,6 +153,10 @@ export interface PickCheckOut {
     holeSize?: string;
     /** Whether that hole is countersunk: what Head follows until it's chosen by hand. */
     isHoleCountersunk?: boolean;
+    /** Every part a run would insert, where it would go; only when planned. */
+    previews?: PreviewPart[];
+    /** A flip arrow on each hole a run would fasten, keyed by what clicking it flips (`flipKeyOf`); only when planned. */
+    flips?: FlipHandle[];
     /** The first screw to update and what's on it: what the form follows until it's chosen by hand. */
     existingScrew?: ExistingScrew;
 }
@@ -163,6 +168,9 @@ export interface ExistingScrew {
     nut?: Selection;
     nutWasher?: Selection;
 }
+
+/** A flip handle's key for every screw to update at once, as `flipScrews` flips them. */
+export const FLIP_SCREWS_KEY = "screws";
 
 /** Which of the form's lists a pick was made in. */
 export enum PickList {
@@ -218,6 +226,63 @@ export interface PlannedHole {
     screwWasher?: PartChoice;
     nut?: PartChoice;
     nutWasher?: PartChoice;
+}
+
+/** Places the parts FeatureScripts in the assembly declared. */
+export interface DeclaredPartsIn {
+    assembly: ElementPath;
+    /** The parts to place, by key; every one when absent. */
+    parts?: string[];
+    /** Parts seated on the far side of their hole, facing the other way. */
+    flipped?: string[];
+}
+
+/** Which parts the assembly's FeatureScripts declared, as a run would find them. */
+export interface DeclaredCheckIn {
+    assembly: ElementPath;
+}
+
+export interface DeclaredCheckOut {
+    parts: DeclaredPart[];
+}
+
+/** What a run does: fasten picked holes, or place declared parts. Absent on a status means fasteners. */
+export enum AssemblyRunKind {
+    FASTENERS = "fasteners",
+    DECLARED_PARTS = "declared-parts"
+}
+
+export enum DeclaredPartStatus {
+    READY = "ready",
+    /** The part is already on its connector. */
+    PLACED = "placed",
+    /** The library has no such part, or it can't be fastened; `reason` says which. */
+    UNPLACEABLE = "unplaceable"
+}
+
+/** A part a FeatureScript declared, and what a run did with it. */
+export interface DeclaredPart {
+    /** Its host's occurrence path and its connector's id, joined. */
+    key: string;
+    /** As its declaration names it. */
+    name: string;
+    status: DeclaredPartStatus;
+    /** Why it can't be placed, in words. */
+    reason?: string;
+    /** What's off about how it's placed, in words: a screw that doesn't fit its holes as it should. */
+    warning?: string;
+    /** A screw's nut, where it comes out the far side of its holes. */
+    nut?: { name: string; path?: string[]; isFastened?: boolean };
+    /** The part it attaches to. */
+    hostPath: string[];
+    /** Whether it can be flipped: its hole has a far side. */
+    canFlip: boolean;
+    /** Seated on the far side of its hole. */
+    isFlipped?: boolean;
+    /** Its occurrence path in the assembly, once inserted. */
+    path?: string[];
+    /** Whether it's mated on its connector. */
+    isFastened?: boolean;
 }
 
 /** The assembly a run fastens in, as its status is keyed. */
@@ -306,6 +371,8 @@ export interface RunScrew {
 
 export interface AssemblyJobStatus {
     state: AssemblyJobState;
+    /** Absent on a fastener run. */
+    kind?: AssemblyRunKind;
     jobId?: string;
     tasks?: AssemblyTask[];
     /** Each screw the run puts in, once its parts are known. */
@@ -314,6 +381,8 @@ export interface AssemblyJobStatus {
     holes?: PlannedHole[];
     /** Each pick, with its problem, once indexed. */
     picks?: RunPick[];
+    /** Each declared part a declared-parts run found, once indexed. */
+    declared?: DeclaredPart[];
     result?: AssemblyJobResult;
     /** Why the whole run stopped, when it did. Written for the user. */
     error?: string;
@@ -342,9 +411,13 @@ export function assemblyJobOutcome(
     const anyFailed = (status.tasks ?? []).some(
         (task) => task.state === AssemblyTaskState.FAILED
     );
-    const allReady = (status.holes ?? []).every(
-        (hole) => hole.status !== HoleStatus.NO_FIT && !hole.warning
-    );
+    const allReady =
+        (status.holes ?? []).every(
+            (hole) => hole.status !== HoleStatus.NO_FIT && !hole.warning
+        ) &&
+        (status.declared ?? []).every(
+            (part) => part.status !== DeclaredPartStatus.UNPLACEABLE
+        );
     const allFastened = (status.result?.fastened ?? 0) === inserted;
     if (
         status.state === AssemblyJobState.COMPLETE &&

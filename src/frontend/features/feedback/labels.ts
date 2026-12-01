@@ -12,6 +12,10 @@ export function topicLabel(topic: FeedbackTopic): string {
             return m.feedbackTopicApp();
         case FeedbackTopic.VERSION_MANAGER:
             return m.feedbackTopicVersionManager();
+        case FeedbackTopic.AUTO_ASSEMBLY:
+            return m.feedbackTopicAutoAssembly();
+        case FeedbackTopic.MASS_ANALYSIS:
+            return m.feedbackTopicMassAnalysis();
         case FeedbackTopic.FRC_DESIGN_LIB:
             return m.feedbackTopicFrcDesignLib();
         case FeedbackTopic.MKCAD:
@@ -31,6 +35,10 @@ export function areaLabel(area: FeedbackArea): string {
             return m.feedbackAreaApp();
         case FeedbackArea.VERSION_MANAGER:
             return m.feedbackAreaVersionManager();
+        case FeedbackArea.AUTO_ASSEMBLY:
+            return m.feedbackAreaAutoAssembly();
+        case FeedbackArea.MASS_ANALYSIS:
+            return m.feedbackAreaMassAnalysis();
         case FeedbackArea.FEATURESCRIPTS:
             return m.feedbackAreaFeatureScripts();
     }

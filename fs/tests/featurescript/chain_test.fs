@@ -5,11 +5,11 @@ import(path : "testing.fs", version : "");
 
 export function testSprocketPitchDiameters()
 {
-    // Published #25 pitch diameters
-    expectNear(2 * getSprocketRadius(0.25 * inch, 16), 1.2815 * inch, 0.0001 * inch);
-    expectNear(2 * getSprocketRadius(0.25 * inch, 22), 1.7567 * inch, 0.0001 * inch);
-    // and #35's
-    expectNear(2 * getSprocketRadius(0.375 * inch, 15), 1.8036 * inch, 0.0001 * inch);
+    // Published #25 pitch diameters, to 4 places
+    expectTolerantEquals(roundToPrecision(2 * getSprocketRadius(0.25 * inch, 16) / inch, 4), 1.2815);
+    expectTolerantEquals(roundToPrecision(2 * getSprocketRadius(0.25 * inch, 22) / inch, 4), 1.7567);
+    // and #35's, published as 1.8036: 1.80365 rounded down
+    expectTolerantEquals(roundToPrecision(2 * getSprocketRadius(0.375 * inch, 15) / inch, 4), 1.8037);
 }
 
 export function testChainInfo()
@@ -33,6 +33,6 @@ export function testFlipManipulatorSwapsSide()
 
 export function testPitchCircleTeeth()
 {
-    expectNear(pitchCircleTeeth(0.25 * inch, getSprocketRadius(0.25 * inch, 22)), 22, 1e-9);
+    expectTolerantEquals(pitchCircleTeeth(0.25 * inch, getSprocketRadius(0.25 * inch, 22)), 22);
     expectEqual(pitchCircleTeeth(0.25 * inch, 0.1 * inch), undefined);
 }

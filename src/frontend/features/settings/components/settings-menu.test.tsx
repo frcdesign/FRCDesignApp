@@ -1,5 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { renderHook, screen } from "@testing-library/react";
+import { ElementType } from "@backend/lib/onshape/element-type";
+import {
+    useOnshapeLaunch,
+    useTargetElement
+} from "../../../lib/onshape-params";
+import {
+    setEmulatedElementType,
+    useDeploymentDemo
+} from "../../../lib/onshape-emulation";
 import userEvent from "@testing-library/user-event";
 import { use } from "react";
 import {
@@ -191,6 +200,37 @@ describe("the admin settings", () => {
         ).toEqual(["ConfigLib"]);
     });
 
+    it("emulate an Onshape assembly standalone", async () => {
+        const user = userEvent.setup();
+        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
+        const { result } = renderHook(() => useTargetElement());
+        expect(result.current).toBeUndefined();
+
+        await user.click(screen.getByLabelText("Emulate Onshape"));
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Emulate Onshape")).toBe("Assembly");
+        expect(result.current?.elementType).toBe(ElementType.ASSEMBLY);
+        // The panel's own "Open outside Onshape" row follows the emulation.
+        expect(screen.getByText("Open outside Onshape")).toBeTruthy();
+    });
+
+    it("leave a real Onshape launch alone", () => {
+        useOnshapeLaunch.setState({
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "w",
+            elementId: "e",
+            elementType: ElementType.PART_STUDIO
+        });
+        setEmulatedElementType(ElementType.ASSEMBLY);
+        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
+        const { result } = renderHook(() => useTargetElement());
+
+        expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
+        expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
+    });
+
     it("keep the access level within reach when viewed as a user", () => {
         renderSettings(OWNER_EVERYWHERE, AccessLevel.USER);
 
@@ -202,5 +242,30 @@ describe("the admin settings", () => {
         renderSettings({}, AccessLevel.USER);
 
         expect(screen.queryByText("Admin settings")).toBeNull();
+    });
+});
+
+describe("the demo document", () => {
+    it("is offered to anyone signed in where the deployment has one, outside the admin settings", async () => {
+        const user = userEvent.setup();
+        useDeploymentDemo.setState({
+            demo: {
+                documentId: "a".repeat(24),
+                workspaceId: "b".repeat(24),
+                partStudioId: "c".repeat(24),
+                assemblyId: "d".repeat(24)
+            }
+        });
+        renderSettings({}, AccessLevel.USER);
+
+        await user.click(screen.getByLabelText("Demo document"));
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Demo document")).toBe("Assembly");
+    });
+
+    it("isn't offered where the deployment has none", () => {
+        renderSettings({}, AccessLevel.USER);
+        expect(screen.queryByLabelText("Demo document")).toBeNull();
     });
 });

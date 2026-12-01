@@ -1,3 +1,4 @@
+import { NonRetryableError } from "cloudflare:workflows";
 import { and, eq, inArray } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db, getDb } from "../../db/client";
@@ -33,6 +34,8 @@ import {
     setOf
 } from "../generated-parts/manifest";
 import { getBlobText } from "../../lib/onshape/endpoints/blob-elements";
+import type { OnshapeApi } from "../../lib/onshape/client";
+import { renderSourceKey } from "../generated-parts/render-contract";
 import { saveGeneratedSet } from "../generated-parts/store";
 import {
     type GroupTarget,
@@ -424,6 +427,13 @@ async function readGeneratedTabsStep(
                     tabs,
                     generatedTabs(manifest, setOf(tab), tab.id)
                 );
+                await cacheRenderSource(
+                    ctx.env.PARTS,
+                    api,
+                    target,
+                    contents,
+                    manifest
+                );
                 await saveGeneratedSet(getDb(ctx.env.DB), {
                     libraryId: target.libraryId,
                     set: setOf(tab),
@@ -434,6 +444,36 @@ async function readGeneratedTabsStep(
             return tabs;
         }
     );
+}
+
+/**
+ * Copies a release's render source from its file tab into the parts cache,
+ * once: the browser and the renderer Container render from it.
+ */
+async function cacheRenderSource(
+    parts: R2Bucket,
+    api: OnshapeApi,
+    target: GroupTarget,
+    contents: OnshapeDocumentContents,
+    manifest: { partFiles?: string; renderSource?: string }
+): Promise<void> {
+    const { partFiles, renderSource } = manifest;
+    if (partFiles === undefined || renderSource === undefined) return;
+    const key = renderSourceKey(partFiles);
+    if (await parts.head(key)) return;
+    const tab = contents.elements.find(
+        (element) => element.name === renderSource
+    );
+    if (tab === undefined) {
+        throw new NonRetryableError(`Missing render source: ${renderSource}`);
+    }
+    const text = await getBlobText(api, {
+        ...target.versionPath,
+        elementId: tab.id
+    });
+    await parts.put(key, text, {
+        httpMetadata: { contentType: "application/json" }
+    });
 }
 
 export function selectInsertablesToLoad(

@@ -6,6 +6,7 @@ import {
     type AccessData
 } from "@backend/features/auth/access-level";
 import {
+    StepExportKind,
     StepExportState,
     stepExportFilePath
 } from "@backend/features/download/contract";
@@ -18,12 +19,18 @@ import { apiGet, apiPost } from "../../../lib/api-client";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { queryClient } from "../../../lib/query-client";
 import { accessDataQueryKey } from "../../../lib/query-keys";
+import { renderMissing } from "../../generated-parts/renderer";
 import { DownloadStepButton } from "./download-step-button";
 import { DownloadStepMenuSection } from "./download-step-menu-section";
 import { Menu } from "@mantine/core";
 
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
+}));
+
+vi.mock("../../generated-parts/renderer", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    renderMissing: vi.fn(() => Promise.resolve())
 }));
 
 vi.mock("../../../lib/api-client", () => ({
@@ -51,6 +58,7 @@ const INSERTABLE: InsertableOut = {
     supportsFasten: false,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 
@@ -159,7 +167,10 @@ describe("DownloadStepButton", () => {
         const user = userEvent.setup({
             advanceTimers: vi.advanceTimersByTime
         });
-        vi.mocked(apiPost).mockResolvedValue({ translationId: "tr-1" });
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.TRANSLATION,
+            translationId: "tr-1"
+        });
         mockExportStates(StepExportState.ACTIVE, StepExportState.DONE);
         seedAccess(true);
         renderButton();
@@ -180,12 +191,62 @@ describe("DownloadStepButton", () => {
         expect(statusPolls()).toBe(2);
     });
 
+    it("saves a stored file at once, asking for no export's status", async () => {
+        const user = userEvent.setup();
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.STORED,
+            url: "/api/step-file/insertable/ins?v=mv"
+        });
+        mockExportStates(StepExportState.DONE);
+        seedAccess(true);
+        renderButton();
+
+        await user.click(screen.getByText("Download STEP"));
+
+        await waitFor(() =>
+            expect(savedFiles).toEqual(["/api/step-file/insertable/ins?v=mv"])
+        );
+        expect(statusPolls()).toBe(0);
+    });
+
+    it("renders a generated part's missing file here, then saves the stored one", async () => {
+        const user = userEvent.setup();
+        vi.mocked(apiPost)
+            .mockResolvedValueOnce({ kind: StepExportKind.RENDER })
+            .mockResolvedValueOnce({
+                kind: StepExportKind.STORED,
+                url: "/api/step-file/insertable/ins?v=mv"
+            });
+        seedAccess(true);
+        renderWithProviders(
+            <DownloadStepButton
+                insertable={{ ...INSERTABLE, isGenerated: true }}
+                selection={{ size: "2" }}
+                isFavorite
+                source={UseSource.SEARCH}
+            />,
+            queryClient
+        );
+
+        await user.click(screen.getByText("Download STEP"));
+
+        await waitFor(() =>
+            expect(savedFiles).toEqual(["/api/step-file/insertable/ins?v=mv"])
+        );
+        expect(renderMissing).toHaveBeenCalledWith("ins", { size: "2" });
+        expect(apiPost).toHaveBeenCalledTimes(2);
+        expect(statusPolls()).toBe(0);
+    });
+
     it("is a menu item inside Onshape instead", async () => {
         vi.useFakeTimers({ shouldAdvanceTime: true });
         const user = userEvent.setup({
             advanceTimers: vi.advanceTimersByTime
         });
-        vi.mocked(apiPost).mockResolvedValue({ translationId: "tr-1" });
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.TRANSLATION,
+            translationId: "tr-1"
+        });
         mockExportStates(StepExportState.DONE);
         launchInOnshape();
         seedAccess(true);
@@ -218,7 +279,10 @@ describe("DownloadStepButton", () => {
         const user = userEvent.setup({
             advanceTimers: vi.advanceTimersByTime
         });
-        vi.mocked(apiPost).mockResolvedValue({ translationId: "tr-1" });
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.TRANSLATION,
+            translationId: "tr-1"
+        });
         mockExportStates(StepExportState.FAILED);
         seedAccess(true);
         renderButton();

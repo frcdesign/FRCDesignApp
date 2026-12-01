@@ -5,6 +5,7 @@ import {
 import { type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { alias } from "./vite.config";
+import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 // `.env` is for driving the app locally (see AGENTS.md); letting it reach the
 // test Worker would make FORCE_SIGNED_IN rewrite what the auth tests assert.
@@ -64,7 +65,7 @@ export default defineConfig({
                 test: {
                     name: "node",
                     environment: "node",
-                    include: ["src/**/*.test.ts"],
+                    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
                     exclude: [WORKER_TESTS]
                 }
             },
@@ -80,16 +81,35 @@ export default defineConfig({
                 }
             },
             {
+                // The FeatureScript tooling in fs/, and the FeatureScripts' own tests.
+                test: {
+                    name: "fs",
+                    environment: "node",
+                    include: [
+                        "fs/tests/**/*.test.ts",
+                        "featurescripts/**/*.test.ts"
+                    ],
+                    testTimeout: 60000
+                }
+            },
+            {
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
+                    featureScriptsBundle(),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {
                             wrangler: { configPath: "./wrangler.jsonc" },
                             miniflare: {
                                 // Test-only binding consumed by apply-migrations.ts.
-                                bindings: { TEST_MIGRATIONS: migrations }
+                                bindings: {
+                                    TEST_MIGRATIONS: migrations,
+                                    RENDER_TICKET_SECRET:
+                                        "test-render-ticket-secret"
+                                },
+                                // Bound in Previews alone, which wrangler.jsonc doesn't declare.
+                                r2Buckets: ["SEED"]
                             }
                         };
                     })

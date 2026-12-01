@@ -4,15 +4,18 @@ name: FeatureScripts
 on:
   pull_request:
   push:
-    branches: [cert]
+    branches: [staging]
 
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - run: uv run pytest -q
-      - run: uv run fs check
-      - run: uv run fs releases
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:fs
+      - run: npm run fs -- check
+      - run: npm run fs -- releases

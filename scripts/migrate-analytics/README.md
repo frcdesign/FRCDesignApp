@@ -13,7 +13,7 @@ for m in 2025-11 2025-12 2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07
     npx wrangler r2 object get --remote --file=out/gcp-log-bucket/$m.jsonl.gz \
         frc-design-app-archive/gcp-frc-design-lib-2026-11-14/gcp-log-bucket/$m.jsonl.gz
 done
-python3 scripts/migrate-analytics/export.py --archive out/gcp-log-bucket out/legacy-events.jsonl
+npx tsx scripts/migrate-analytics/export.ts --archive out/gcp-log-bucket out/legacy-events.jsonl
 npx tsx scripts/migrate-analytics/build-sql.ts \
     --events out/legacy-events.jsonl --env production --out out/analytics
 scripts/migrate-analytics/apply.sh production out/analytics
@@ -28,7 +28,7 @@ under `gcp-frc-design-lib-2026-11-14/`, the raw data alone: every entry of the
 log bucket by month, whole, and the legacy Firestore database without its
 sessions. Its `README.md` lists the files, their row counts and checksums.
 
-`export.py --archive` reads the monthly files in place of BigQuery and writes
+`export.ts --archive` reads the monthly files in place of BigQuery and writes
 the same rows the query does: on this archive, the same 2,222,481 rows field
 for field. Without `--archive` it queries BigQuery, which needs a
 `GCP_ACCESS_TOKEN` and the project.
@@ -47,7 +47,7 @@ could route them to their own log bucket:
 
 BigQuery links that bucket as the dataset
 `frc-design-lib.frc_design_app_data`, whose `_AllLogs` view is what
-`export.py` reads. The bucket starts on 2025-11-14; nothing earlier survives.
+`export.ts` reads. The bucket starts on 2025-11-14; nothing earlier survives.
 The `analytics` dataset beside it holds summary tables built from the same
 view. Cloud Monitoring was not read: the log has every event, and a metric
 there could hold only counts.

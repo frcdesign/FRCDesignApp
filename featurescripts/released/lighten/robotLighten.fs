@@ -1,10 +1,10 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
+import(path : "core/robotFeature.fs", version : "");
 // With a variable #logging of true, it logs each step
-import(path : "f4b16cafee30b43d5a717afd", version : "6df25fd6f38ff159a61d61db");
-RobotLightenIcon::import(path : "bfffc466263212064267fd69", version : "218975d3bf949876b8d9948a");
+import(path : "core/logging.fs", version : "");
+RobotLightenIcon::import(path : "released/lighten/robotLightenIcon.svg", version : "");
 
 const WALL_BOUNDS = { (meter) : [1e-5, 0.003175, 500], (inch) : 0.125, (millimeter) : 3 } as LengthBoundSpec;
 const RIB_BOUNDS = { (meter) : [1e-5, 0.003175, 500], (inch) : 0.125, (millimeter) : 3 } as LengthBoundSpec;
@@ -18,8 +18,8 @@ const FILLET_RADIUS_BOUNDS = { (meter) : [1e-5, 0.0015875, 500], (inch) : 0.0625
 // are grown back by as much, rounding their corners this much more than Fillet radius; without, the walls and ribs are
 // left this much thicker. Walls which would exactly meet, or a pocket exactly the bit, at the sizes given (as round
 // ones are) meet a little past them, rather than leaving pockets touching along an edge, or slivers, which the cuts
-// and growing back fail on. More than std's boolean tolerance, so it's never taken as touching.
-const TIE_OFFSET = 1e-4 * meter;
+// and growing back fail on. Ten times std's boolean tolerance, so it's never taken as touching.
+const TIE_OFFSET = 10 * TOLERANCE.booleanDefaultTolerance * meter;
 
 // Errors which exact sizes can cause end with this
 const TRY_EXACT_POCKETS = " Try toggling the exact pockets option.";

@@ -1,7 +1,8 @@
 # FeatureScript instructions
 
 These cover the FeatureScripts (`featurescripts/`), the tooling (`fs/`), and their docs (`docs/featurescripts/`).
-Run `uv run fs` and `uv run pytest` from the repo root, where `pyproject.toml` configures them.
+The tooling is TypeScript, in `fs/src/`. Run `npm run fs -- <command>` and `npm run test:fs` from the repo root, where
+`fs.toml` configures them.
 
 See `docs/featurescripts/fs-cli.md` for how the `fs` CLI works, and `docs/featurescripts/featurescript-style.md` for how to write
 FeatureScript here (including selections, editing logic, and manipulator change functions).
@@ -12,30 +13,27 @@ Ask before anything that calls Onshape, and run it only once the user says yes, 
 MCP's tools, and every `fs` command that talks to Onshape (`push`, `pull`, `sync`, `status`, `release`, `build`,
 `publish`, `deprecate`, `releases --run`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
 spends the user's Onshape API allocation, and a write to a released or library document can't be undone. Offline work needs no
-asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, `render`, and `pytest`, which run against fakes. Nor does regenerating the API reference (`uv run python -m onshape_api.reference.generate`): it downloads Onshape's
+asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and the tests, which run against fakes. Nor does regenerating the API reference (`npx tsx fs/src/onshape-api/reference/generate.ts`): it downloads Onshape's
 OpenAPI definition unsigned, which spends no allocation. When the
 user runs a command themselves, say exactly what to run.
 
 `fs/README.md` is for users: an overview of the repo, setup, and links. How the tools work, and anything else written for
 agents, goes in `docs/featurescripts/`, a skill, or here.
 
-The Python runs on Windows too: write files that are checked in or pushed with `newline=""` (or Windows writes
-`\r\n`), print paths with `as_posix()`, and don't use Unix-only modules (like `fcntl`). `fs/tests/conftest.py` makes
-tests' `write_text` write `\n`.
+The tooling runs on Windows too: write files with `\n` line endings, and keep paths as posix-style strings
+(`fs/src/util/path.ts`). The renderer (`ui.ts`, `live-dialog.ts`, `configurations.ts` and `audit.ts` in `fs/src/cli/`),
+the evaluator and the language server's core also run in a Worker and the browser. They import no `node:*` module, and
+read files through the `Files` interface (`fs/src/util/files.ts`). Node-only code goes in its own module, like
+`ui-node.ts`.
 
 What the tooling writes to Onshape (file tabs like manifests, and generated Feature Studios) is formatted for people
-reading it there: JSON indented (`json.dumps(..., indent=4)`), code laid out as by hand. Only for what's written from
+reading it there: JSON indented by 4 (`dumpJson(value, 4)`), code laid out as by hand. Only for what's written from
 now on: don't rewrite what Onshape already holds just to reformat it.
 
-FeatureScript-backed parts can be built and drawn offline, without Onshape (or asking): `fs render` writes PNGs,
-glTF models, STEP files, their metadata, and a 3D viewer page to publish as an Artifact; see `docs/featurescripts/rendering.md` and
-`.claude/skills/part-render/SKILL.md`. Its OpenCascade is in the `render` dependency group, which `uv run` installs
-itself.
-
 Test FeatureScript which computes values (math, lookup tables, editing logic, manipulator change functions,
-sketches) with the evaluator: FeatureScript tests in `fs/tests/featurescript`, or Python tests using `fs_eval` beside
-them; see `docs/featurescripts/testing.md`. `uv run pytest fs/tests/featurescript` runs them, after changing only FeatureScript; after
-changing the tooling, `uv run pytest` runs every test.
+sketches) with the evaluator: FeatureScript tests in `fs/tests/featurescript`, or Vitest tests using the evaluator
+(`fs/src/eval/`) beside them; see `docs/featurescripts/testing.md`. `npx vitest run --project fs fs/tests/featurescript` runs
+them, after changing only FeatureScript; after changing the tooling, `npm run test:fs` runs every test.
 
 After changing a feature, check, test, and show it as `.claude/skills/feature-audit/SKILL.md` says: it ends with its
 `fs audit` page, shown to the user (in VS Code, in its feature preview; elsewhere, published as an Artifact they can
@@ -53,7 +51,7 @@ before stating how FeatureScript or Onshape behaves, or adding a rule here or to
 For FeatureScript names, `fs doc NAME` shows a std or project symbol's signature and documentation, `fs refs NAME`
 where it's used, and `fs rename NAME NEW` renames it everywhere; `fs check --fix` fixes problems with one right answer.
 
-fs works with the documents named in `[tool.fs.documents]`, each a backend (FeatureScripts' and part sets' source, to
+fs works with the documents named in `fs.toml`'s `[documents.<name>]` tables, each a backend (FeatureScripts' and part sets' source, to
 try them in), a library (for loading into a test FRCDesignApp), or a frontend (user facing: what releases go to); see
 `docs/featurescripts/fs-cli.md#documents`. Commands name them with `--to DOC`; don't write to documents not listed there.
 
@@ -73,15 +71,19 @@ updates the frontend's workspace but doesn't version it; a hard release versions
 documents update to. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
 
 Every git branch pushes to the backend's main workspace. Releases are asked for in `releases/` files, which the Onshape
-workflow runs on cert once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
+workflow runs on staging once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on
 GitHub, then versions the backend. When they reach main, the workflow's `fs publish` makes them hard, holding back a
 feature whose example is still empty (see `docs/featurescripts/fs-cli.md#branches`). So pushing to main publishes
-every soft release on cert.
+every soft release on staging. A feature whose changes aren't ready to release is held in `[held]` in `fs.toml`, which every
+release and `fs publish` refuse (see `docs/featurescripts/fs-cli.md#holding-a-release`).
+
+FeatureScript the app sends Onshape to evaluate is a script: one lambda per `.fs` file, as it's sent, in a folder `scripts`
+in `fs.toml` lists. `fs check` and `fs format` cover scripts; see `docs/featurescripts/fs-cli.md#scripts-onshape-evaluates`.
 
 A "top level option" means a horizontal enum at the top of the feature (see `docs/featurescripts/featurescript-style.md`'s
 "Horizontal enums go at the top").
 
-Feature icons are drawn in Python and generated by `fs gen`; see `docs/featurescripts/icons.md` and `.claude/skills/feature-icon/SKILL.md`.
+Feature icons are drawn in TypeScript and generated by `fs gen`; see `docs/featurescripts/icons.md` and `.claude/skills/feature-icon/SKILL.md`.
 
 Features with a writeup (a `.md` beside the `.fs`, like `frame/robotFrame.md`) need it updated when they change; see
 `docs/featurescripts/feature-writeups.md`.
@@ -100,7 +102,7 @@ instead (see `docs/featurescripts/featurescript-style.md`'s "Released feature co
 
 FRCDesign's library fasteners' configured Part Studios are an exception too: FRCDesign inserts them with configurations of their
 option ids, and recognizes the fasteners already in assemblies by them, so never rename or remove a released option
-id (see `featurescripts/fasteners/fastenerTables.py`); add new ones.
+id (see `featurescripts/fasteners/fastenerTables.ts`); add new ones.
 
 The other exception is attributes, which other features and documents read back. When an attribute's format changes, either
 handle old attributes or report them as an error; either is fine.

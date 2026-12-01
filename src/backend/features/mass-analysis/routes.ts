@@ -8,6 +8,7 @@ import { INSTANCE_TYPES } from "../../lib/onshape/path";
 import { getAssemblyBom } from "../../lib/onshape/endpoints/assemblies";
 import { requireSignInMiddleware } from "../auth/guards";
 import { trackMassReport } from "../analytics/tracking";
+import { withGeneratedMasses } from "./generated-mass";
 import { toMassReport } from "./bom";
 import { type MassReportOut } from "./contract";
 
@@ -44,7 +45,11 @@ massAnalysisRoutes.get(
             getAssemblyBom(await c.var.getOnshapeApi(), assembly),
             getLibraryDocumentIds(getDb(c.env.DB))
         ]);
-        const report = toMassReport(bom, libraryDocumentIds);
+        const report = await withGeneratedMasses(
+            getDb(c.env.DB),
+            c.env.PARTS,
+            toMassReport(bom, libraryDocumentIds)
+        );
         await trackMassReport(c, assembly);
         return c.json(report satisfies MassReportOut);
     }

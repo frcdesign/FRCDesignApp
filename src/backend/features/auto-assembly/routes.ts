@@ -3,7 +3,8 @@ import { z } from "zod";
 import { handledError } from "../../lib/api-error";
 import { finishEvenIfDisconnected } from "../../lib/background";
 import { CachePolicy, cacheMiddleware } from "../../lib/cache";
-import { getApp } from "../../lib/context";
+import { type AppBindings, getApp } from "../../lib/context";
+import { type ElementPath } from "../../lib/onshape/path";
 import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
 import { getSessionId } from "../auth/session";
@@ -11,9 +12,11 @@ import { type Db, getDb } from "../../db/client";
 import { Program } from "./catalog";
 import {
     AssemblyJobState,
+    AssemblyRunKind,
     FastenerMode,
     type AssemblyJobStatus,
     assemblyKey,
+    type DeclaredCheckOut,
     pendingTasks,
     type PickCheckOut,
     SelectedEntityType,
@@ -22,10 +25,13 @@ import {
 } from "./contract";
 import { getFastenerSet } from "./fastener-set";
 import { getJobStatus, reportJob } from "./jobs";
+import { declaredPart, MAX_DECLARED_PARTS } from "./declared";
+import { indexDeclared } from "./index-declared";
 import { IndexScope, indexHoles } from "./index-holes";
 import { planHoles } from "./planner";
-import { isFollowing, pickedHole, pickProblems } from "./check";
+import { flipHandles, isFollowing, pickedHole, pickProblems } from "./check";
 import { trackAssemblyCheck } from "../analytics/tracking";
+import { placements, previewParts } from "./insert";
 import {
     entitySchema,
     INCONSISTENT_PICK_MESSAGE,
@@ -249,7 +255,7 @@ autoAssemblyRoutes.post(
             options &&
             options.program === Program.FRC &&
             isEveryPartMade(set, options);
-        const planned = canPlan
+        const plans = canPlan
             ? planHoles(
                   indexed.circularEdges,
                   indexed.holes,
@@ -257,8 +263,9 @@ autoAssemblyRoutes.post(
                   options,
                   set.catalog,
                   { stopPlane: indexed.stopPlane }
-              ).map((plan) => plan.planned)
+              )
             : undefined;
+        const planned = plans?.map((plan) => plan.planned);
         const follow = {
             ...(planned ? pickedHole(request, indexed, planned) : {}),
             ...(indexed.firstScrew ? { existingScrew: indexed.firstScrew } : {})
@@ -283,7 +290,16 @@ autoAssemblyRoutes.post(
                 }))
             });
         }
-        return c.json({ problems, ...follow } satisfies PickCheckOut);
+        return c.json({
+            problems,
+            ...follow,
+            ...(set && plans
+                ? {
+                      previews: previewParts(set, placements(set, plans)),
+                      flips: flipHandles(request, indexed, plans)
+                  }
+                : {})
+        } satisfies PickCheckOut);
     }
 );
 
@@ -314,13 +330,7 @@ autoAssemblyRoutes.post(
                 HttpStatus.BAD_REQUEST
             );
         }
-        const current = await getJobStatus(c.env, request.assembly);
-        if (current.state === AssemblyJobState.RUNNING) {
-            throw handledError(
-                "Fasteners are already being inserted in this assembly.",
-                HttpStatus.CONFLICT
-            );
-        }
+        await refuseWhileRunning(c.env, request.assembly);
 
         const run = await c.env.AUTO_ASSEMBLY_WORKFLOW.create({
             params: {
@@ -339,6 +349,85 @@ autoAssemblyRoutes.post(
         return c.json(status);
     }
 );
+
+const declaredKeys = z
+    .array(z.string().min(1).max(512))
+    .max(MAX_DECLARED_PARTS);
+
+/**
+ * POST /api/auto-assembly/declared/check — the parts the assembly's
+ * FeatureScripts declared, as a run would find them, for the person to choose
+ * from before starting one.
+ */
+autoAssemblyRoutes.post(
+    "/auto-assembly/declared/check",
+    requireSignInMiddleware,
+    validate("json", z.object({ assembly: assemblySchema })),
+    async (c) => {
+        const { assembly } = c.req.valid("json");
+        const plans = await indexDeclared(
+            await c.var.getOnshapeApi(),
+            c.env.KV,
+            getDb(c.env.DB),
+            assembly
+        );
+        return c.json({
+            parts: plans.map(declaredPart)
+        } satisfies DeclaredCheckOut);
+    }
+);
+
+/**
+ * POST /api/auto-assembly/declared — starts a run placing the parts chosen of
+ * those the assembly's FeatureScripts declared, every one by default.
+ */
+autoAssemblyRoutes.post(
+    "/auto-assembly/declared",
+    requireSignInMiddleware,
+    validate(
+        "json",
+        z.object({
+            assembly: assemblySchema,
+            parts: declaredKeys.optional(),
+            flipped: declaredKeys.default([])
+        })
+    ),
+    async (c) => {
+        const request = c.req.valid("json");
+        await refuseWhileRunning(c.env, request.assembly);
+        const run = await c.env.AUTO_ASSEMBLY_WORKFLOW.create({
+            params: {
+                sessionId: getSessionId(c),
+                userId: await c.var.getUserId(),
+                kind: AssemblyRunKind.DECLARED_PARTS,
+                request
+            }
+        });
+        const status: AssemblyJobStatus = {
+            state: AssemblyJobState.RUNNING,
+            kind: AssemblyRunKind.DECLARED_PARTS,
+            jobId: run.id,
+            tasks: pendingTasks(),
+            result: { inserted: 0, fastened: 0, replaced: 0 }
+        };
+        await reportJob(c.env, request.assembly, status);
+        return c.json(status);
+    }
+);
+
+/** One run at a time in an assembly. */
+async function refuseWhileRunning(
+    env: AppBindings,
+    assembly: ElementPath
+): Promise<void> {
+    const current = await getJobStatus(env, assembly);
+    if (current.state === AssemblyJobState.RUNNING) {
+        throw handledError(
+            "Auto Assembly is already running in this assembly.",
+            HttpStatus.CONFLICT
+        );
+    }
+}
 
 async function requireFastenerSet(db: Db): Promise<FastenerSet> {
     const set = await getFastenerSet(db);

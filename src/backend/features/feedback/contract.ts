@@ -6,6 +6,8 @@ import { LibraryId } from "../library/library-id";
 export enum FeedbackTopic {
     APP = "app",
     VERSION_MANAGER = "version-manager",
+    AUTO_ASSEMBLY = "auto-assembly",
+    MASS_ANALYSIS = "mass-analysis",
     FRC_DESIGN_LIB = "frc-design-lib",
     MKCAD = "mkcad",
     CONFIG_LIB = "config-lib",
@@ -45,6 +47,8 @@ export enum LaunchContext {
 export const FEEDBACK_TOPIC_LABELS: Record<FeedbackTopic, string> = {
     [FeedbackTopic.APP]: "FRCDesignApp",
     [FeedbackTopic.VERSION_MANAGER]: "Version Manager",
+    [FeedbackTopic.AUTO_ASSEMBLY]: "Auto Assembly",
+    [FeedbackTopic.MASS_ANALYSIS]: "Mass Analysis",
     [FeedbackTopic.FRC_DESIGN_LIB]: "FRCDesignLib",
     [FeedbackTopic.MKCAD]: "MKCad",
     [FeedbackTopic.CONFIG_LIB]: "ConfigLib",
@@ -114,6 +118,8 @@ export function topicLibrary(topic: FeedbackTopic): LibraryId | undefined {
             return LibraryId.CONFIG_LIB;
         case FeedbackTopic.APP:
         case FeedbackTopic.VERSION_MANAGER:
+        case FeedbackTopic.AUTO_ASSEMBLY:
+        case FeedbackTopic.MASS_ANALYSIS:
         case FeedbackTopic.FEATURESCRIPTS:
             return undefined;
     }
@@ -132,13 +138,15 @@ export function libraryTopic(libraryId: LibraryId): FeedbackTopic {
 
 /**
  * The broad things a report can be about, which the form asks first: a part
- * library, the app, the Version Manager, or a FeatureScript. People mistook
- * the app for its libraries when the two were one list.
+ * library, the app, one of its utility tabs, or a FeatureScript. People
+ * mistook the app for its libraries when the two were one list.
  */
 export enum FeedbackArea {
     PART_LIBRARY = "part-library",
     APP = "app",
     VERSION_MANAGER = "version-manager",
+    AUTO_ASSEMBLY = "auto-assembly",
+    MASS_ANALYSIS = "mass-analysis",
     FEATURESCRIPTS = "featurescripts"
 }
 
@@ -160,6 +168,10 @@ export function topicArea(topic: FeedbackTopic): FeedbackArea {
             return FeedbackArea.APP;
         case FeedbackTopic.VERSION_MANAGER:
             return FeedbackArea.VERSION_MANAGER;
+        case FeedbackTopic.AUTO_ASSEMBLY:
+            return FeedbackArea.AUTO_ASSEMBLY;
+        case FeedbackTopic.MASS_ANALYSIS:
+            return FeedbackArea.MASS_ANALYSIS;
         case FeedbackTopic.FEATURESCRIPTS:
             return FeedbackArea.FEATURESCRIPTS;
         case FeedbackTopic.FRC_DESIGN_LIB:

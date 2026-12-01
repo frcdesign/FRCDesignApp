@@ -72,14 +72,22 @@ The app is `src/`. Beside it are the FeatureScripts and their tooling, which
 
 - `featurescripts/` — the FeatureScripts, mirrored from Onshape's backend
   document.
-- `fs/` — the `fs` command, the evaluator, the VS Code extension and their
-  tests, in Python. The root `pyproject.toml` configures them.
+- `fs/` — the `fs` command, the evaluator, the language server, the VS Code
+  extension and their tests, in TypeScript (`fs/src/`, `fs/tests/`). The root
+  `fs.toml` configures them.
 - `docs/featurescripts/` — how the tooling works, and how to write
   FeatureScripts.
 
 `src/` has two sides, `backend/` (the Worker) and `frontend/` (the SPA). There
 is no shared directory: the backend owns the contract, and the frontend imports
 it through the `@backend/*` alias. Imports within a side stay relative.
+
+`src/extension/` is FRCDesignApp Companion, the browser extension that draws
+previews and flip arrows in Onshape's graphics window. It is built on its own (`npm run
+build:extension`, into `dist-extension/chrome/` and `dist-extension/firefox/`).
+Like the frontend, it imports only
+leaf modules from the backend, through `@backend/*`;
+`features/companion/contract.ts` is its contract with the app's panel.
 
 Both sides are organized the same way:
 
@@ -94,8 +102,9 @@ pure types and functions, no Worker-only imports — or it lands in the client
 bundle.
 
 D1 tables live in `db/schema.ts`, except a feature's own: tracking's are in
-`features/analytics/schema.ts` and workspace links in
-`features/version-manager/schema.ts`, since nothing outside those features reads
+`features/analytics/schema.ts`, workspace links in
+`features/version-manager/schema.ts`, and the picker's settings in
+`features/environments/schema.ts`, since nothing outside those features reads
 them and they hold no foreign key into the rest. `drizzle.config.ts` lists every schema
 file, so a new one has to be added there or its tables generate no migration.
 
@@ -105,7 +114,7 @@ than generating another. Delete the branch's `.sql`, its snapshot and its
 `_journal.json` entry, run `npx drizzle-kit generate --name <feature>`, and
 carry over anything written by hand, such as a backfill; `npm run
 check:migrations` checks it applies, with data and without. Never edit a
-migration another branch added, or one already applied to cert or production.
+migration another branch added, or one already applied to staging or production.
 
 KV is for what may expire or be lost: sessions, and caches that save Onshape
 calls. Every key belongs to a `kvStore` (`lib/kv-store.ts`) declared beside the
@@ -128,11 +137,13 @@ is the only place either is built:
   carries, and what Onshape is sent (`onshapeOverrides`), so a derived feature
   shows the collapsed value.
 - A **`ConfigurationKey`** is derived from a selection for one purpose: naming
-  its thumbnail. It holds what the selection overrides, canonically spelled
+  what is stored of a configuration, its thumbnail and, for a generated part,
+  its STEP file. It holds what the selection overrides, canonically spelled
   (base units, hidden parameters left out), so selections rendering the same
-  part share a render. `DEFAULT_CONFIGURATION_KEY` (the empty string) overrides
-  nothing. Never store a key in place of the selection it came from, and never
-  send one to Onshape as a configuration, not even for a thumbnail.
+  part share a render and a file. `DEFAULT_CONFIGURATION_KEY` (the empty
+  string) overrides nothing. Never store a key in place of the selection it
+  came from, and never send one to Onshape as a configuration, not even for a
+  thumbnail.
 
 `docs/architecture/configurations.md` covers the rest of the area.
 
@@ -146,6 +157,15 @@ lookup tables, dialogs and generated Part Studios
 (`docs/featurescripts/featurescript-style.md`, "Vendor goes first"). Where the app lays a part's choices out itself — a form
 such as Auto Assembly's, a filter, a list of options — Vendor comes first; a
 configuration's own parameters keep the order Onshape gives them.
+
+# Feedback
+
+Every utility tab (`UtilityTab` in `src/frontend/lib/app-tab.ts`) is a topic in
+the feedback form: a new tab adds a `FeedbackTopic` and `FeedbackArea` in
+`src/backend/features/feedback/contract.ts`, and passes its topic to its
+errors' **Send a report**. A utility posts to the app's forum, and gets no
+Discord tag of its own: the post's **Topic** line names it.
+`docs/architecture/feedback.md` covers the area.
 
 # User-facing strings
 
@@ -219,7 +239,7 @@ and in code; "inserts" means only the ones that went into Onshape.
 `README.md`: thumbnails, configurations, loading, favorites, recents, insert and
 fasten, auth (with access levels and environment variables), search,
 analytics, build issues and the admin card, the Version Manager, Auto Assembly,
-Mass Analysis, editing parts, and generated parts. Each states the area's
+Mass Analysis, editing parts, generated parts, and previews. Each states the area's
 flows, storage, **invariants**, failure modes and decisions. Read the area's
 document before changing it, and check the change against its invariants.
 
@@ -270,38 +290,39 @@ in the same change.
 check and the migrations check. A pull request and every deploy run that same
 script, so it passing locally means CI's checks pass. Run it before pushing.
 
-`npm run check` covers the app only. A change to the FeatureScripts or `fs`
-runs `uv run pytest`, `uv run fs check` and `uv run fs releases`, as the
-FeatureScripts workflow does.
+Its tests include `fs`'s and the FeatureScript tests (`npm run test:fs` runs
+just those). A change to the FeatureScripts or `fs` also runs `npm run fs --
+check` and `npm run fs -- releases`, as the FeatureScripts workflow does.
 
 Type-check with `npm run tsc`, which is `tsc -b`. The root `tsconfig.json` only
-references the frontend, backend, test and tooling projects, so `tsc -p .`
+references the frontend, backend, test, tooling and `fs` projects, so `tsc -p .`
 checks no files and passes whatever is wrong.
 
 # Pushing to main
 
-`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`staging` is where pull requests merge, and it deploys to staging. Pushing it to
 `main` deploys production and publishes every soft FeatureScript release on
-`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
-`git log origin/main..origin/cert`.
+`staging` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/staging`.
 
 If that holds non-trivial work from another branch than the one being shipped,
 stop and ask before pushing, naming those commits. That's a feature, a
 migration, or a soft FeatureScript release. Ask even when told to push: a
 hotfix headed for production may sweep a feature along with it.
 
-`main` holds nothing `cert` lacks, so `cert` reaches it by fast-forward:
-`git push origin origin/cert:main`. Never force-push `main`.
+`main` holds nothing `staging` lacks, so `staging` reaches it by fast-forward:
+`git push origin origin/staging:main`. Never force-push `main`.
 
-An emergency fix that can't wait for the rest of `cert` goes onto `main` alone,
-committed or cherry-picked there. The Sync cert workflow
-(`.github/workflows/sync-cert.yml`) then merges `main` into `cert`. If that
-conflicts, it fails: merge `main` into `cert` by hand before anything else
+An emergency fix that can't wait for the rest of `staging` goes onto `main` alone,
+committed or cherry-picked there. The Sync staging workflow
+(`.github/workflows/sync-staging.yml`) then merges `main` into `staging`. If that
+conflicts, it fails: merge `main` into `staging` by hand before anything else
 reaches `main`.
 
 # Tests
 
-`npm test` runs three Vitest projects. A backend test that needs bindings (D1,
+`npm test` runs four Vitest projects; `fs` holds the FeatureScript tooling's
+tests (`docs/featurescripts/testing.md`). A backend test that needs bindings (D1,
 R2, KV, Workflows) is named `*.worker.test.ts` and runs in the Workers runtime
 (the `backend` project). Its files share a runtime per Vitest worker, module
 state included, but every test starts with D1, KV and R2 empty
@@ -360,12 +381,18 @@ what `useIsConnectedToOnshape` tests, so standalone hides them. Append what
 Onshape would send to exercise that UI:
 `?elementType=PARTSTUDIO&documentId=…&instanceType=w&instanceId=…&elementId=…`
 
-Local D1 starts empty, so a library renders "No groups found". Import a cert
+Or pick a Part Studio or Assembly under **Emulate Onshape** in the admin
+settings (`lib/onshape-emulation.ts`). It stands in for a launch in that
+browser tab, with placeholder ids, so the guarded pages and controls show:
+the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
+is mocked, so whatever they ask Onshape for fails. A real launch always wins.
+
+Local D1 starts empty, so a library renders "No groups found". Import a staging
 dump rather than reloading from Onshape, which spends the account's API
 allocation:
 
 ```
-npx wrangler d1 execute DB --local --file=<cert-dump>.sql
+npx wrangler d1 execute DB --local --file=<staging-dump>.sql
 ```
 
 # Cloudflare Workers

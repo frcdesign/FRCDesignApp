@@ -2,28 +2,28 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 // ISO_HoleTableEx, for a preset shaft's tapped ends
 import(path : "onshape/std/holetables.gen.fs", version : "2960.0");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/coreUtils.fs", version : "");
 
-export import(path : "603be214b7d30fd438966545", version : "81c3f377a07c755804b5c678");
-import(path : "8fc3df84a88e74d27ad43d26", version : "efcfb18198f57419a7a7ad43");
+export import(path : "released/shaft/robotShaftCommon.fs", version : "");
+import(path : "released/shaft/robotShaftTables.gen.fs", version : "");
 
 
-export import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
-export import(path : "01402b7c9eebd8bf0b5d3e52", version : "bb7c494edc43a307e631af8d");
-export import(path : "948c83c1b1ac83de4ccf921b", version : "5bd77bd9ef3230343bfbc217");
-import(path : "b75434df23d86ba9542f761e", version : "410f29dc5fa8b0fe88f1e9c5");
-import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
+export import(path : "core/stdExtrude.fs", version : "");
+export import(path : "core/stdHole.fs", version : "");
+export import(path : "core/unitSystem.fs", version : "");
+import(path : "core/profileSide.fs", version : "");
+import(path : "core/location.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 // Also exports the enum used as a parameter type
-export import(path : "3651d7ff6d8577f322b85723", version : "e98af2e09fb061040ac8dc07");
+export import(path : "core/program.fs", version : "");
 // Exports Fit: released shafts have a fit parameter, and Onshape looks up its enum in the feature's file to load them
 // fs check: ignore unused-import
-export import(path : "926d933eb33b11a3452660fd", version : "d69c937bc00dba371714fef9");
-RobotShaftIcon::import(path : "41c2fc2cc7659b215feb01c8", version : "1e53a2611b757f97410fd4ab");
+export import(path : "core/fit.fs", version : "");
+RobotShaftIcon::import(path : "released/shaft/robotShaftIcon.svg", version : "");
 
 /**
- * Whether a shaft is one someone sells (see robotShaftTables.py), or custom.
+ * Whether a shaft is one someone sells (see robotShaftTables.ts), or custom.
  */
 export enum ShaftSource
 {
@@ -664,7 +664,7 @@ export const robotShaft = defineFeature(function(context is Context, id is Id, d
 
 
 /**
- * The selected COTS shaft's entry in its lookup table (see robotShaftTables.py), or `undefined` for a custom shaft.
+ * The selected COTS shaft's entry in its lookup table (see robotShaftTables.ts), or `undefined` for a custom shaft.
  */
 function getCotsShaft(definition is map)
 {
@@ -818,7 +818,7 @@ function mirrorShaftAcrossEnd(context is Context, id is Id, shaft is Query, mirr
  * Cuts non-standard hex shaft features like rounded edges and churro profiles.
  */
 /**
- * Cuts a shaft's features as it's sold (see robotShaftTables.py's `factory`), under `id`: its e-clip grooves, measured
+ * Cuts a shaft's features as it's sold (see robotShaftTables.ts's `factory`), under `id`: its e-clip grooves, measured
  * from its first end (where it starts), or its second, with Flip ends, then a tapped hole in each end (std's hole, as a
  * subfeature of `topLevelId`), or with a factory end (`hasFactoryEnd`), in that end alone. If one fails, the shaft is
  * shown in blue.
@@ -1039,9 +1039,6 @@ function shaftLengthString(definition is map, length is ValueWithUnits) returns 
         roundToPrecision(length / inch, 3) ~ " in." :
         roundToPrecision(length / millimeter, 1) ~ " mm";
 }
-
-// How close a shaft has to be to a length it's sold in to be that length: lengths are shown to 3 decimal places
-const SOLD_LENGTH_TOLERANCE = 0.001 * inch;
 
 /**
  * Names a COTS shaft (its length, then its `partName`), gives it the part number of the stock it's cut from (or, for a
@@ -1539,7 +1536,7 @@ function sketchAnnulus(context is Context, id is Id, sketchPlane is Plane, inner
 
 /**
  * A groove's diameter and width, and `endWidth`, how far its far side is from the end: a retaining ring's on 1/2 in. and
- * 3/8 in. hex, or on metric hex, an e-clip's, as goBILDA cuts them in its REX shafts with an e-clip (robotShaftTables.py:
+ * 3/8 in. hex, or on metric hex, an e-clip's, as goBILDA cuts them in its REX shafts with an e-clip (robotShaftTables.ts:
  * 8mm REX's 6 mm across, 3.2 to 4 mm from the end; 12mm's, 9 mm across, 3 to 4 mm).
  */
 function getGrooveDefinition(sideMount is boolean, hexSize is HexSize, unitSystem is UnitSystem) returns map

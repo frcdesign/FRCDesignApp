@@ -28,10 +28,14 @@ import { useAutoAssemblyStore } from "../../auto-assembly/store";
 import { setEditParts, useEditPicks } from "../edit-picks";
 import { ContextBar } from "../../../components/context-bar";
 import { openEditMenu } from "../open-edit-menu";
+import { openAssembleDialog } from "../../auto-assembly/open-assemble-dialog";
 import { EditMenuContent } from "./edit-menu";
 
 vi.mock("../../auth/access-level", () => ({ useIsSignedIn: () => true }));
 vi.mock("../open-edit-menu", () => ({ openEditMenu: vi.fn() }));
+vi.mock("../../auto-assembly/open-assemble-dialog", () => ({
+    openAssembleDialog: vi.fn()
+}));
 const { navigateToTab } = vi.hoisted(() => ({ navigateToTab: vi.fn() }));
 vi.mock("../../../lib/tabs", () => ({ useNavigateToTab: () => navigateToTab }));
 vi.mock("../../../lib/api-client", () => ({
@@ -65,6 +69,7 @@ const SCREW: InsertableOut = {
     supportsFasten: true,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 
@@ -170,6 +175,25 @@ describe("edit parts", () => {
         await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
         expect(useEditPicks.getState().parts).toEqual([]);
         expect(screen.queryByText("Part to edit")).toBeNull();
+    });
+
+    it("has Auto Assembly's page open the FeatureScript parts dialog in place of the library's actions", async () => {
+        renderWithProviders(
+            <ContextBar isLibrary={false} isAutoAssembly />,
+            queryClient
+        );
+        expect(screen.queryByRole("button", { name: "Edit parts" })).toBeNull();
+
+        await userEvent.click(
+            screen.getByRole("button", { name: "Assemble FeatureScript parts" })
+        );
+        expect(openAssembleDialog).toHaveBeenCalledWith(
+            expect.objectContaining({
+                documentId: "doc",
+                instanceId: "ws",
+                elementId: "asm"
+            })
+        );
     });
 
     it("updates a library screw in Auto Assembly", async () => {

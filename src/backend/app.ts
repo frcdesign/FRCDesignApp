@@ -5,12 +5,21 @@ import { configurationRoutes } from "./features/configurations/routes";
 import { appOpenRoutes, entryRoutes } from "./features/entry/routes";
 import { favoriteRoutes } from "./features/favorites/routes";
 import { featureScriptRoutes } from "./features/featurescripts/routes";
+import { environmentRoutes } from "./features/environments/routes";
+import { previewRoutes } from "./features/environments/preview-routes";
+import { pickerRoutes } from "./features/environments/picker-routes";
+import { featureScriptPushRoutes } from "./features/featurescript-push/routes";
+import {
+    previewAuthRoutes,
+    previewSignInRoutes
+} from "./features/preview-auth/routes";
 import { recentRoutes } from "./features/recents/routes";
 import { groupRoutes } from "./features/library/groups/routes";
 import { insertLocationRoutes } from "./features/insert-location/routes";
 import { insertableRoutes } from "./features/library/insertables/routes";
 import { libraryRoutes } from "./features/library/routes";
 import { thumbnailRoutes } from "./features/thumbnails/routes";
+import { previewMeshRoutes } from "./features/previews/routes";
 import { versionManagerRoutes } from "./features/version-manager/routes";
 import { autoAssemblyRoutes } from "./features/auto-assembly/routes";
 import { massAnalysisRoutes } from "./features/mass-analysis/routes";
@@ -24,6 +33,7 @@ import { loadRoutes } from "./features/load/routes";
 import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
+import { renderRoutes } from "./features/generated-parts/render-routes";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -38,6 +48,7 @@ const apiRoutes = [
     insertLocationRoutes,
     configurationRoutes,
     thumbnailRoutes,
+    previewMeshRoutes,
     favoriteRoutes,
     recentRoutes,
     buildStatusRoutes,
@@ -55,7 +66,13 @@ const apiRoutes = [
     massAnalysisRoutes,
     editPartsRoutes,
     downloadRoutes,
-    featureScriptRoutes
+    renderRoutes,
+    featureScriptRoutes,
+    environmentRoutes,
+    previewAuthRoutes,
+    previewRoutes,
+    pickerRoutes,
+    featureScriptPushRoutes
 ];
 
 export function createApp(resolveAuth: AuthResolver) {
@@ -73,6 +90,7 @@ export function createApp(resolveAuth: AuthResolver) {
     // Per-request redirects carrying OAuth state; never reusable.
     app.use("/auth/*", cacheMiddleware());
     app.route("/auth", authRoutes);
+    app.route("/auth", previewSignInRoutes);
 
     app.route("/", entryRoutes);
 

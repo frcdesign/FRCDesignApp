@@ -65,19 +65,19 @@
     {
       "label": "fs push",
       "type": "shell",
-      "command": "uv run fs push",
+      "command": "npm run fs -- push",
       "problemMatcher": []
     },
     {
       "label": "fs pull",
       "type": "shell",
-      "command": "uv run fs pull",
+      "command": "npm run fs -- pull",
       "problemMatcher": []
     },
     {
       "label": "fs status",
       "type": "shell",
-      "command": "uv run fs status",
+      "command": "npm run fs -- status",
       "problemMatcher": []
     },
     {

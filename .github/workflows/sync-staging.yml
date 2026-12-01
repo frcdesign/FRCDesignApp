@@ -1,0 +1,43 @@
+# Keeps everything main has on staging, so staging reaches main by fast-forward. A fix pushed to main alone is merged into
+# staging here, with the deploy key in DEPLOY_KEY (see AGENTS.md's "Pushing to main"); one that conflicts fails the run.
+name: Sync staging
+
+on:
+  push:
+    branches: [main]
+
+# Beside the Onshape workflow's, so one push to staging at a time
+concurrency:
+  group: onshape
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # Holds DEPLOY_KEY, for staging and main alone
+    environment: onshape
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - name: Merge main into staging
+        run: |
+          git fetch --quiet origin main staging
+          git reset --quiet --hard origin/staging
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "staging has everything main has."
+            exit 0
+          fi
+          # Not the Onshape workflow's name, which its release job skips, so a release this brings runs
+          git config user.name "Sync staging"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-edit -m "Merge main into staging" origin/main; then
+            echo "::error::main conflicts with staging. Merge main into staging by hand, before anything else reaches main."
+            exit 1
+          fi
+          git push origin HEAD:staging

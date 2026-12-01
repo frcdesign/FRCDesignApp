@@ -4,10 +4,16 @@ import { generatedFeatures } from "../generated-parts/store";
 import { type Db, getDb } from "../../db/client";
 import {
     type Configuration,
+    DEFAULT_CONFIGURATION_KEY,
     type PartMetadata,
     type ConfigurationParameter,
     type PartialSelection
 } from "../configurations/contract";
+import {
+    normalizeSelection,
+    toKey,
+    toSelection
+} from "../configurations/selection";
 import {
     addBuildIssue,
     type BuildIssue,
@@ -20,7 +26,16 @@ import type { FastenInfo } from "../library/insertables/fasten";
 import type { ThumbnailUrls } from "../thumbnails/contract";
 import type { Vendor } from "../library/vendors";
 import { configurations, insertables } from "../../db/schema";
-import { uploadThumbnails } from "../thumbnails/store";
+import { thumbnailUrls, uploadThumbnails } from "../thumbnails/store";
+import {
+    batches,
+    cachedConfigurations,
+    COPIES_AT_ONCE,
+    serveCachedFile
+} from "../generated-parts/parts-cache";
+import { createLimiter } from "../../lib/limiter";
+import { PART_FILE_KINDS } from "../generated-parts/render-contract";
+import { queueRenders } from "../generated-parts/renderer-container";
 import { getConfiguration } from "../../lib/onshape/endpoints/configurations";
 import { getParts } from "../../lib/onshape/endpoints/parts";
 import { checkInsertable } from "../build-checker/checks";
@@ -100,20 +115,23 @@ export async function loadInsertable(
     const probed = await ctx.limit(() => probeInsertable(ctx, target));
 
     // Nothing is asked for an empty studio, which renders to nothing at all.
-    const thumbnailUrls = probed.hasParts
-        ? await uploadThumbnailsStep(
-              ctx,
-              `thumbnail-${insertableId}`,
-              async () =>
-                  uploadThumbnails(
-                      ctx.env.BLOB,
-                      await getOnshapeApiFromContext(ctx),
-                      target.elementPath,
-                      target.elementWorkspacePath,
-                      target.microversionId
-                  )
-          )
-        : null;
+    // A generated part's come from the parts cache alone, never Onshape
+    const thumbnailUrls = target.generated
+        ? await cachePartFilesSteps(ctx, target, probed.configuration)
+        : probed.hasParts
+          ? await uploadThumbnailsStep(
+                ctx,
+                `thumbnail-${insertableId}`,
+                async () =>
+                    uploadThumbnails(
+                        ctx.env.BLOB,
+                        await getOnshapeApiFromContext(ctx),
+                        target.elementPath,
+                        target.elementWorkspacePath,
+                        target.microversionId
+                    )
+            )
+          : null;
 
     const parsed: ParsedInsertable = {
         vendors: probed.vendors,
@@ -172,7 +190,10 @@ async function probeInsertable(
               )) ?? undefined)
     );
 
-    const parts = await readPartsStep(ctx, target);
+    // A generated studio makes exactly one part, never a composite: `fs render` checks it
+    const parts: PartsSummary = released
+        ? { isOpenComposite: false, buildIssues: [] }
+        : await readPartsStep(ctx, target);
     const { isOpenComposite } = parts;
     const hasParts = !hasBuildIssue(parts.buildIssues, BuildIssueType.NO_PARTS);
 
@@ -212,6 +233,74 @@ async function probeInsertable(
             ...fasten.buildIssues
         )
     };
+}
+
+/**
+ * A generated studio's files, every configuration the parts cache holds,
+ * copied to where the app serves them. Its urls are the default's whether or
+ * not that's cached yet: a miss is rendered by the browser, or the renderer
+ * Container, and served from then on.
+ */
+async function cachePartFilesSteps(
+    ctx: LoadContext,
+    { insertableId, generated, elementPath, microversionId }: InsertableTarget,
+    { parameters, records }: Configuration
+): Promise<ThumbnailUrls> {
+    const subject = { elementId: elementPath.elementId, microversionId };
+    const release = generated?.partFiles;
+    if (!generated || release === undefined) {
+        return thumbnailUrls(subject.elementId, subject.microversionId);
+    }
+    const studio = generated.key;
+    const cached = await ctx.step.do(`part-files-${insertableId}`, async () =>
+        [...(await cachedConfigurations(ctx.env.PARTS, release, studio))].map(
+            ([key, kinds]) => ({ key, kinds: [...kinds] })
+        )
+    );
+    for (const [index, batch] of batches(cached).entries()) {
+        await ctx.step.do(`part-files-${insertableId}-${index}`, async () => {
+            const limit = createLimiter(COPIES_AT_ONCE);
+            await Promise.all(
+                batch.flatMap(({ key, kinds }) =>
+                    kinds.map((kind) =>
+                        limit(() =>
+                            serveCachedFile(
+                                ctx.env.PARTS,
+                                ctx.env.BLOB,
+                                { release, studio, key },
+                                kind,
+                                subject
+                            )
+                        )
+                    )
+                )
+            );
+        });
+    }
+    // Every configuration the cache lacks a file of, for the renderer Container
+    await ctx.step.do(`part-renders-${insertableId}`, async () => {
+        const complete = new Set(
+            cached
+                .filter(({ kinds }) => kinds.length === PART_FILE_KINDS.length)
+                .map(({ key }) => key)
+        );
+        const jobs = (records.length ? records : [{ values: {} }]).flatMap(
+            ({ values }) => {
+                const choices = normalizeSelection(
+                    toSelection(values, parameters),
+                    parameters
+                );
+                const key = parameters.length
+                    ? toKey(choices, parameters)
+                    : DEFAULT_CONFIGURATION_KEY;
+                return complete.has(key)
+                    ? []
+                    : [{ release, studio, key, choices, subject }];
+            }
+        );
+        await queueRenders(ctx.env, jobs);
+    });
+    return thumbnailUrls(subject.elementId, subject.microversionId);
 }
 
 /** Its studio's part of the manifest released beside it, as a step returns at most 1 MiB. */

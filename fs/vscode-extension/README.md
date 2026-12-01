@@ -5,9 +5,9 @@ highlighting, navigation, hovers, completions, diagnostics, formatting, and comm
 repo's README says how to install it.
 
 - `src/extension.ts`: the extension itself, a thin client which starts the language server and runs the `fs` CLI.
-- `server/fs_lsp/`: the Python language server, where all the language smarts live. It's installed into the
-  repo's virtualenv by `uv sync`.
-- `server/tests/`: the language server's tests (run with `uv run pytest` from the repo root).
+- `fs/src/lsp/`: the TypeScript language server, where all the language smarts live (`server.ts`, started by
+  `main.ts`). `npm run build` bundles it into `out/server.js`.
+- `fs/tests/lsp/`: the language server's tests (run with `npm run test:fs` from the repo root).
 - `syntaxes/`, `snippets/`, `language-configuration.json`: static language support.
 
 ## Features
@@ -31,13 +31,11 @@ The extension provides:
   problems (click one to go to it), which follow saved files. The dialog works like Onshape's: clicking a tab,
   checkbox, button, or dropdown option, or entering a value, changes that parameter (showing and hiding the parameters
   which depend on it), and setting one back to its default unsets it; groups and array items open and close; and array
-  items can be added and removed. Clicking a number selects it all. A part set's Feature Studio shows its Part
-  Studios' configuration panels instead, and under them, the part the configuration chosen builds, in 3D, built
-  offline by the language server from the saved files (see `docs/featurescripts/rendering.md`). Hovering over a parameter shows a tooltip like
+  items can be added and removed. Clicking a number selects it all. Hovering over a parameter shows a tooltip like
   Onshape's (its name, a number's value, and its description), with its default and UI hints under it. The language
   server renders it, keeping the parsed std library between renders, so it updates in tens of milliseconds; the
-  script making its controls work is `fs/fs_cli/dialog_page.js` (shared with `fs audit`'s page), which the server gives
-  it, so changing that needs only **Restart Language Server**. `fs audit --open`, run from VS Code, opens it
+  script making its controls work is `fs/src/cli/dialog-page.js` (shared with `fs audit`'s page), which the server gives
+  it, so changing that needs only `npx tsx fs/src/cli/gen-assets.ts`, `npm run build`, and **Restart Language Server**. `fs audit --open`, run from VS Code, opens it
 - Hovers with doc comments laid out like Onshape's [FsDoc](https://cad.onshape.com/FsDoc/library.html) (for std
   symbols too), signatures, enum variants, feature definition fields, a feature's parameter on `definition.x` (how it's
   declared, its name, and whether it's hidden), and the file an import refers to
@@ -59,21 +57,23 @@ The extension provides:
 - Commands: **FeatureScript: Push File to Onshape** (also a button in the editor title bar), **Push All**,
   **Pull**, **Sync**, and **Show Onshape Status**, which save and then run `fs` in a terminal
 
-It starts the language server with `.venv/bin/fs-lsp` (`.venv\Scripts\fs-lsp.exe` on Windows), falling back to
-`uv run fs-lsp`; override this with the `featurescript.server.command` setting.
+It activates in a folder with an `fs.toml`, and runs the language server bundled with it (`out/server.js`) with Node.
+The `featurescript.server.command` setting overrides this, such as `["npx", "tsx", "fs/src/lsp/main.ts", "--stdio"]`
+to run it from source. It runs the `fs` CLI with `npx tsx fs/src/cli/main.ts`, or the `featurescript.fs.command`
+setting.
 
 ## Developing the extension and language server
 
-- All the language smarts are Python, in `server/fs_lsp/`; `server.py` wires them up with
-  [pygls](https://github.com/openlawlibrary/pygls). After changing them, run
-  **FeatureScript: Restart Language Server**.
+- All the language smarts are TypeScript, in `fs/src/lsp/`; `server.ts` wires them up with
+  [vscode-languageserver](https://github.com/microsoft/vscode-languageserver-node). After changing them, run
+  `npm run build` and **FeatureScript: Restart Language Server**.
 - `src/extension.ts` only launches the server and registers the `fs` commands. After changing
   it (or the grammar, snippets, or `package.json`), run `npm run install-extension` again, or press F5 (the
   **Run FeatureScript extension** launch configuration) to try it in a new window.
 - The grammar is edited in `syntaxes/featurescript.tmLanguage.yaml`; `npm run build`
   regenerates the JSON.
-- The server's knowledge of the Onshape standard library lives in `server/fs_lsp/data/`, generated
-  from `fs/std/`. See "The std library" in `docs/featurescripts/fs-cli.md` to update it.
+- The server's knowledge of the Onshape standard library lives in `fs/src/lsp/data/`, generated
+  from `fs/std/` by `npx tsx fs/src/lsp/tools/update-stdlib.ts`. See "The std library" in `docs/featurescripts/fs-cli.md` to update it.
 
 Much of this folder is based on
 [gatrall/featurescript-language-support](https://github.com/gatrall/featurescript-language-support) (MIT, see

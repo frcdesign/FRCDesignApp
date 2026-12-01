@@ -2,7 +2,7 @@ name: CI
 
 on:
     pull_request:
-    # Pushes to cert and main run the same check as the gate in deploy.yml.
+    # Pushes to staging and main run the same check as the gate in deploy.yml.
 
 jobs:
     build-and-test:

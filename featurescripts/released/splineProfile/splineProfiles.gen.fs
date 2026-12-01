@@ -1,9 +1,9 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91"); // core/sketchData.fs
-import(path : "b75434df23d86ba9542f761e", version : "410f29dc5fa8b0fe88f1e9c5"); // core/profileSide.fs
+import(path : "core/sketchData.fs", version : "");
+import(path : "core/profileSide.fs", version : "");
 
-/* Generated from splineProfiles.py by `fs gen` -- DO NOT EDIT */
+/* Generated from splineProfiles.ts by `fs gen` -- DO NOT EDIT */
 
 export const SPLINE_XL = {
         ProfileSide.OUTSIDE : [

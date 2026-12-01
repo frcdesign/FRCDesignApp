@@ -75,6 +75,7 @@ import {
 } from "../lib/tabs";
 import { useRefreshVersionManagerMutation } from "../features/version-manager/queries";
 import { RefreshButton } from "./refresh-button";
+import { CompanionButton } from "../features/companion/components/companion-button";
 
 /** Stretched so a full-height child's underline lands on the row's border. */
 export function NavbarRow(props: PropsWithChildren): ReactNode {
@@ -139,7 +140,7 @@ export function AppNavbar(): ReactNode {
                     <FeatureScriptSearchBar />
                 </Group>
             )}
-            <ContextBar isLibrary={isLibrary} />
+            <ContextBar isLibrary={isLibrary} isAutoAssembly={isAutoAssembly} />
         </Stack>
     );
 }
@@ -323,6 +324,7 @@ function PagePicker(): ReactNode {
 export function SettingsControls(): ReactNode {
     return (
         <Group gap={0}>
+            <CompanionButton />
             <ThemeToggle />
             <SettingsButton />
         </Group>

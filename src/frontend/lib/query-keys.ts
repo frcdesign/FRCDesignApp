@@ -161,6 +161,11 @@ export function fastenerSetQueryKey(cacheVersion: number | undefined) {
     return [...libraryQueryKey(FASTENER_LIBRARY), FASTENER_SET, cacheVersion];
 }
 
+/** A preview mesh, by `previewMeshId`. */
+export function previewMeshQueryKey(meshId: string) {
+    return ["preview-mesh", meshId];
+}
+
 /** The whole body, so a pick or an option changed is a new check. */
 export function pickCheckQueryKey(body: PickCheckIn | undefined) {
     return [...pickChecksQueryKey(), body];
@@ -177,6 +182,10 @@ export function editCheckQueryKey(body: EditCheckIn | undefined) {
 
 export function assemblyJobQueryKey(assembly: ElementPath | undefined) {
     return ["assembly-job", assembly && assemblyKey(assembly)];
+}
+
+export function declaredPartsQueryKey(assembly: ElementPath) {
+    return ["declared-parts", assemblyKey(assembly)];
 }
 
 /** Not library-scoped: FeatureScripts are their own area. */

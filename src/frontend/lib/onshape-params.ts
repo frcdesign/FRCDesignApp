@@ -13,6 +13,12 @@ import {
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { toOnshapeOrigin } from "./url";
+import {
+    toEmulatedLaunch,
+    useDemoDocument,
+    useOnshapeEmulation
+} from "./onshape-emulation";
+import { m } from "../paraglide/messages";
 
 /** Per tab, since each browser tab is a different Onshape document. */
 export const useOnshapeLaunch = create<OnshapeLaunch>()(
@@ -35,15 +41,7 @@ export function adoptOnshapeLaunch(search: OnshapeLaunch): void {
 
 /** The element the panel can insert into; nothing when there is none. */
 export function useTargetElement(): TargetElement | undefined {
-    const launch = useOnshapeLaunch(
-        useShallow((state) => ({
-            documentId: state.documentId,
-            instanceId: state.instanceId,
-            instanceType: state.instanceType,
-            elementId: state.elementId,
-            elementType: state.elementType
-        }))
-    );
+    const launch = useLaunchPath();
     return useMemo(() => toTargetElement(launch), [launch]);
 }
 
@@ -55,14 +53,44 @@ export function useTargetAssembly(): TargetElement | undefined {
 
 /** The workspace the panel was opened in; nothing when it was opened outside one. */
 export function useTargetWorkspace(): WorkspacePath | undefined {
+    const launch = useLaunchPath();
+    return useMemo(() => toTargetWorkspace(launch), [launch]);
+}
+
+/** Whether Onshape itself launched this tab into a document; emulation aside. */
+export function useIsLaunchedFromOnshape(): boolean {
+    return useOnshapeLaunch((state) => state.documentId !== undefined);
+}
+
+/** The launch's path, or the emulated one when Onshape launched none. */
+function useLaunchPath(): OnshapeLaunch {
     const launch = useOnshapeLaunch(
         useShallow((state) => ({
             documentId: state.documentId,
             instanceId: state.instanceId,
-            instanceType: state.instanceType
+            instanceType: state.instanceType,
+            elementId: state.elementId,
+            elementType: state.elementType
         }))
     );
-    return useMemo(() => toTargetWorkspace(launch), [launch]);
+    const emulatedType = useOnshapeEmulation((state) => state.elementType);
+    const demo = useDemoDocument();
+    return useMemo(
+        () =>
+            launch.documentId === undefined && emulatedType !== undefined
+                ? toEmulatedLaunch(emulatedType, demo)
+                : launch,
+        [launch, emulatedType, demo]
+    );
+}
+
+/** Why an action that writes is off: the panel is in the demo document. */
+export function useDemoReadOnly(): string | undefined {
+    const demo = useDemoDocument();
+    const launch = useLaunchPath();
+    return demo !== undefined && launch.documentId === demo.documentId
+        ? m.demoReadOnly()
+        : undefined;
 }
 
 /** A signed-in caller opening the app directly isn't. */

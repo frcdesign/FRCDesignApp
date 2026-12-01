@@ -1,6 +1,7 @@
 /** `createApp` binds `productionAuth` onto every request; routes ask through `c.var`. */
 import { env as processEnv } from "process";
 import { OAuthApi } from "../../lib/onshape/client";
+import { tokenFromStaging } from "../preview-auth/staging-token";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
 import { type AppContext, type AuthResolver } from "../../lib/context";
 import type { LibraryId } from "../library/library-id";
@@ -15,7 +16,13 @@ import {
     makeAuthTokens,
     TOKEN_ENDPOINT
 } from "./onshape-oauth";
-import { getSession, getSessionId, saveSession } from "./session";
+import {
+    type AuthTokens,
+    getSession,
+    getSessionId,
+    type Session,
+    saveSession
+} from "./session";
 import { cookieNames } from "./cookie-options";
 import { getSessionCompanyId } from "./company";
 import { PERSONAL_COMPANY_ID } from "./personal-company";
@@ -23,23 +30,36 @@ import { PERSONAL_COMPANY_ID } from "./personal-company";
 /** Stable fake user id used for FORCE_SIGNED_IN testing sessions. */
 const FORCE_SIGNED_IN_USER_ID = "force-signed-in-user";
 
+/** New tokens for a session, saved to it: from Onshape, or for a Preview's, from staging. */
+async function refreshSession(
+    kv: KVNamespace,
+    sessionId: string,
+    session: Session
+): Promise<AuthTokens> {
+    const newTokens = session.stagingHandle
+        ? {
+              ...(await tokenFromStaging(session.stagingHandle)),
+              refreshToken: ""
+          }
+        : makeAuthTokens(
+              await getOauthClient().refreshAccessToken(
+                  TOKEN_ENDPOINT,
+                  session.refreshToken,
+                  []
+              )
+          );
+    // Awaited: a cancelled write leaves the old token, so every request refreshes.
+    await saveSession(kv, sessionId, { ...session, ...newTokens });
+    return newTokens;
+}
+
 export async function getOnshapeApiFromSessionId(
     kv: KVNamespace,
     sessionId: string
 ): Promise<OAuthApi> {
     const session = await getSession(kv, sessionId);
-
-    const refreshCallback = async () => {
-        const oauthClient = getOauthClient();
-        const newTokens = await oauthClient
-            .refreshAccessToken(TOKEN_ENDPOINT, session.refreshToken, [])
-            .then((refreshed) => makeAuthTokens(refreshed));
-
-        // Awaited: a cancelled write leaves the old token, so every request refreshes.
-        await saveSession(kv, sessionId, { ...session, ...newTokens });
-
-        return newTokens.accessToken;
-    };
+    const refreshCallback = async () =>
+        (await refreshSession(kv, sessionId, session)).accessToken;
 
     let accessToken = session.accessToken;
     // If the token expired in the past, refresh immediately
@@ -48,6 +68,27 @@ export async function getOnshapeApiFromSessionId(
     }
 
     return new OAuthApi(accessToken, refreshCallback);
+}
+
+/** A session's access token, refreshed first when it would expire within `minLifetimeMs`. */
+export async function freshAccessToken(
+    kv: KVNamespace,
+    sessionId: string,
+    minLifetimeMs: number
+): Promise<{ accessToken: string; expiresAt: number }> {
+    const session = await getSession(kv, sessionId);
+    if (session.expiresAt - Date.now() > minLifetimeMs) {
+        return {
+            accessToken: session.accessToken,
+            expiresAt: session.expiresAt
+        };
+    }
+    const { accessToken, expiresAt } = await refreshSession(
+        kv,
+        sessionId,
+        session
+    );
+    return { accessToken, expiresAt };
 }
 
 /** Cached on the context; call it through `c.var`. */

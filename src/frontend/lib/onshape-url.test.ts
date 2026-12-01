@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     parseOnshapeDocumentId,
+    parseOnshapeElement,
     parseOnshapeUrl,
     parseOnshapeWorkspace
 } from "./onshape-url";
@@ -62,6 +63,28 @@ describe("parseOnshapeDocumentId", () => {
     it("takes the document from any of its urls", () => {
         expect(parseOnshapeDocumentId(DOCUMENT)).toBe("abc123");
         expect(parseOnshapeDocumentId(TAB)).toBe("abc123");
+    });
+});
+
+describe("parseOnshapeElement", () => {
+    it("takes a tab in a workspace or a version", () => {
+        expect(parseOnshapeElement(TAB)).toEqual({
+            documentId: "abc123",
+            instanceType: "w",
+            instanceId: "ws456",
+            elementId: "el789"
+        });
+        expect(parseOnshapeElement(`${DOCUMENT}/v/v1/e/el789`)).toEqual({
+            documentId: "abc123",
+            instanceType: "v",
+            instanceId: "v1",
+            elementId: "el789"
+        });
+    });
+
+    it("refuses a url that names no tab", () => {
+        expect(parseOnshapeElement(WORKSPACE)).toBeUndefined();
+        expect(parseOnshapeElement(DOCUMENT)).toBeUndefined();
     });
 });
 

@@ -8,7 +8,7 @@ pockets' corners are rounded as a router bit leaves them.
 | File | What it is |
 | --- | --- |
 | `robotLighten.fs` | The feature |
-| `robotLightenIcon.py` | Its icon (`fs gen` writes `robotLightenIcon.svg`): the plate icon, pocketed |
+| `robotLightenIcon.ts` | Its icon (`fs gen` writes `robotLightenIcon.svg`): the plate icon, pocketed |
 | `vent.local.fs` | Vent, for reference (see Method comparison): not synced |
 | `partLighten.local.fs` | Part Lighten (by Evan Fish, FRC 2471), for reference: not synced |
 

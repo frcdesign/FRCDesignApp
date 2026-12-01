@@ -20,7 +20,11 @@ import {
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { type ThumbnailUrls } from "./contract";
-import { uploadThumbnails } from "./store";
+import { thumbnailUrls, uploadThumbnails } from "./store";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
+import { generatedPartOf } from "../generated-parts/generated-part";
+import { serveCachedFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
 import {
     documentThumbnailElement,
     withoutDeprecated
@@ -83,13 +87,41 @@ function reloaded(urls: ThumbnailUrls, buildIssues: BuildIssue[]) {
     };
 }
 
-/** Re-fetches one insertable's thumbnails and records them on its row. */
+/**
+ * A generated part's default thumbnails, copied again from the parts cache.
+ * One the cache lacks is left to the browser to render.
+ */
+async function copyDefaultPartFiles(
+    db: Db,
+    parts: R2Bucket,
+    bucket: R2Bucket,
+    insertableId: string
+): Promise<void> {
+    const part = await generatedPartOf(db, insertableId);
+    if (part === undefined) return;
+    const cached = {
+        release: part.release,
+        studio: part.studio,
+        key: DEFAULT_CONFIGURATION_KEY
+    };
+    await Promise.all(
+        [PartFileKind.LARGE, PartFileKind.SMALL].map((kind) =>
+            serveCachedFile(parts, bucket, cached, kind, part.subject)
+        )
+    );
+}
+
+/**
+ * Re-fetches one insertable's thumbnails and records them on its row: a
+ * generated part's from the parts cache (`parts`), any other's from Onshape.
+ */
 export async function reloadInsertableThumbnail(
     db: Db,
     bucket: R2Bucket,
     onshapeApi: OnshapeApi,
     libraryId: LibraryId,
-    insertableId: string
+    insertableId: string,
+    parts?: R2Bucket
 ): Promise<void> {
     const row = await db
         .select({
@@ -97,6 +129,7 @@ export async function reloadInsertableThumbnail(
             versionId: insertables.versionId,
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
+            isGenerated: insertables.isGenerated,
             buildIssues: insertables.buildIssues
         })
         .from(insertables)
@@ -111,15 +144,28 @@ export async function reloadInsertableThumbnail(
         throw handledError("No such element.", HttpStatus.NOT_FOUND);
     }
 
-    const document = await getDocument(onshapeApi, {
-        documentId: row.documentId
-    });
-    const workspace = workspacePath(document);
-    const urls = await replaceThumbnails(bucket, onshapeApi, {
-        elementPath: toElementPath(row),
-        elementWorkspacePath: { ...workspace, elementId: row.elementId },
+    const subject = {
+        elementId: row.elementId,
         microversionId: row.microversionId
-    });
+    };
+    let urls: ThumbnailUrls;
+    // A generated part's thumbnails never come from Onshape
+    if (row.isGenerated) {
+        if (parts !== undefined) {
+            await copyDefaultPartFiles(db, parts, bucket, insertableId);
+        }
+        urls = thumbnailUrls(subject.elementId, subject.microversionId);
+    } else {
+        const document = await getDocument(onshapeApi, {
+            documentId: row.documentId
+        });
+        const workspace = workspacePath(document);
+        urls = await replaceThumbnails(bucket, onshapeApi, {
+            elementPath: toElementPath(row),
+            elementWorkspacePath: { ...workspace, elementId: row.elementId },
+            microversionId: row.microversionId
+        });
+    }
 
     await db
         .update(insertables)

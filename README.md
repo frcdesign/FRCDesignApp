@@ -86,7 +86,7 @@ You should now be able to see your Test App in the right panel of any Part Studi
 
 ## Onshape API Key Setup (optional)
 
-This step is only required if you want to use the Onshape API from local Python scripts using a KeyApi instance.
+This step is only required if you want to use the Onshape API from local scripts, such as the `fs` command, using a `KeyApi` instance.
 
 1. Get an API key from the [Onshape developer portal](https://cad.onshape.com/user/developer/apiKeys).
 1. Add your access key and secret key to `.env`.
@@ -115,7 +115,7 @@ Only one person can use the tunnel at a time: Cloudflare spreads requests across
 ### The testbench
 
 `/testbench` (owner only; **Admin settings → Testbench**) is for finding out how
-Onshape behaves before building on it. Sign in, open it on cert or through the
+Onshape behaves before building on it. Sign in, open it on staging or through the
 tunnel, and:
 
 - **Rate limits** makes each of the calls the app makes most — evaluating
@@ -162,10 +162,10 @@ You should now be able to run the `Launch servers` VSCode task to launch Vite an
 You should then be able to launch the FRC Design App from the right panel of any Onshape Part Studio or Assembly and see the FRC Design App UI appear.
 
 To see documents, add one or more documents and push a new app version to rebuild the search database.
-Alternatively, import a dump of the loaded cert database into local D1, and (optionally) its thumbnails into local R2:
+Alternatively, import a dump of the loaded staging database into local D1, and (optionally) its thumbnails into local R2:
 
 ```
-npx wrangler d1 execute DB --local --file=<cert-dump>.sql
+npx wrangler d1 execute DB --local --file=<staging-dump>.sql
 npx wrangler r2 object put frc-design-app-dev-thumbnails/thumbnails/<size>/<elementId> --file=<thumb>.gif
 ```
 

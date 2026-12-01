@@ -16,15 +16,15 @@ FeatureScript 2960;
  */
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91");
-import(path : "aa47f3d3eb754118903deeec", version : "812299f393e144ff2d6711d6");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
+import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
 // Exported since features' preconditions use their predicates (and enums) through this module's
-export import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-export import(path : "58d66340f7b70cfc86606676", version : "da525a155390a101429f7f9a");
-export import(path : "554542fc345271814c4463b0", version : "5b47f8330c585dfb754b8a98");
-export import(path : "3651d7ff6d8577f322b85723", version : "e98af2e09fb061040ac8dc07");
-export import(path : "21762d39019c8b2289e2fbb8", version : "f6af82a6032c39fbab6ef618");
+export import(path : "core/location.fs", version : "");
+export import(path : "core/mounting.fs", version : "");
+export import(path : "core/pointManipulator.fs", version : "");
+export import(path : "core/program.fs", version : "");
+export import(path : "core/stdExtrude.fs", version : "");
 export import(path : "onshape/std/mateconnectoraxistype.gen.fs", version : "2960.0");
 
 /**
@@ -258,8 +258,8 @@ function edgeOffset(definition is map, end is string) returns ValueWithUnits
 // What stock is
 
 /**
- * A length of stock: its profile, the rows of holes along it, and how it's sold. Frames come from frameTables.py,
- * which documents the fields in more detail; nut strips are made from nutStripTables.py's entries.
+ * A length of stock: its profile, the rows of holes along it, and how it's sold. Frames come from frameTables.ts,
+ * which documents the fields in more detail; nut strips are made from nutStripTables.ts's entries.
  *
  * @type {{
  *      @field partName {string} : What it's called, after its length, e.g. `"2x1 Tube (WCP, 1/16 in. wall)"`.
@@ -576,7 +576,7 @@ export function isRegularLength(length is ValueWithUnits, tie is map) returns bo
 
 // Building
 
-/** The radius of the MAXSpline cutouts of MAXTube with MAX Pattern: its teeth's tips (see splineProfiles.py). */
+/** The radius of the MAXSpline cutouts of MAXTube with MAX Pattern: its teeth's tips (see splineProfiles.ts). */
 const MAX_SPLINE_RADIUS = 17.45 * millimeter;
 
 /**
@@ -1705,8 +1705,7 @@ export function stockFor(part is Stock, length is ValueWithUnits)
 {
     for (var stock in part.stock)
     {
-        // Lengths are only shown to 3 decimal places, so a part which looks like stock length is
-        if (tolerantLessThanOrEqual(length, stock.length + 0.001 * inch))
+        if (tolerantLessThanOrEqual(length, stock.length + SOLD_LENGTH_TOLERANCE))
         {
             return stock;
         }

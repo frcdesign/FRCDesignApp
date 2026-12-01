@@ -3,7 +3,10 @@ import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     AssemblyJobState,
+    AssemblyRunKind,
+    DeclaredPartStatus,
     FastenerMode,
+    FLIP_SCREWS_KEY,
     AssemblyTaskAction,
     AssemblyTaskState,
     PickList,
@@ -45,6 +48,7 @@ import * as Notifications from "../../../lib/notifications";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { AutoAssemblyPanel } from "./auto-assembly-panel";
 import { JobDetails, JobDetailsTitle } from "./job-details";
+import { AssembleDialog } from "./assemble-dialog";
 import { AutoAssemblyCallout } from "./auto-assembly-callout";
 import { UtilityTab } from "../../../lib/app-tab";
 import {
@@ -65,7 +69,10 @@ const { navigateToTab } = vi.hoisted(() => ({ navigateToTab: vi.fn() }));
 vi.mock("../../../lib/tabs", () => ({ useNavigateToTab: () => navigateToTab }));
 
 // Signed out, so the job query only reads what a test seeds
-vi.mock("../../auth/access-level", () => ({ useIsSignedIn: () => false }));
+vi.mock("../../auth/access-level", () => ({
+    useIsSignedIn: () => false,
+    useAccessData: () => ({ signedIn: false, seenHints: [], isPending: false })
+}));
 
 const ASSEMBLY = {
     documentId: "doc",
@@ -804,6 +811,73 @@ describe("AutoAssemblyCallout", () => {
     });
 });
 
+describe("AssembleDialog", () => {
+    const part = (key: string, status: DeclaredPartStatus, more = {}) => ({
+        key,
+        name: `Part ${key}`,
+        status,
+        hostPath: ["plate"],
+        canFlip: false,
+        ...more
+    });
+    const answer = (parts: object[]) =>
+        vi
+            .mocked(apiPost)
+            .mockImplementation((path) =>
+                Promise.resolve(
+                    path === "/auto-assembly/declared/check"
+                        ? { parts }
+                        : { state: AssemblyJobState.RUNNING, tasks: [] }
+                )
+            );
+
+    it("says so when the assembly has no FeatureScript parts", async () => {
+        answer([]);
+        renderWithProviders(<AssembleDialog assembly={ASSEMBLY} />);
+        expect(await screen.findByText("No FeatureScript parts")).toBeTruthy();
+        expect(screen.queryByRole("button", { name: /Assemble/ })).toBeNull();
+    });
+
+    it("assembles the parts left ticked, flipping those asked, and only those that can be", async () => {
+        answer([
+            part("a", DeclaredPartStatus.READY, { canFlip: true }),
+            part("b", DeclaredPartStatus.READY, {
+                nut: { name: "#10-32 Nylock Nut" },
+                warning: "The closest screw, 1/2 in, is too long."
+            }),
+            part("c", DeclaredPartStatus.PLACED),
+            part("d", DeclaredPartStatus.UNPLACEABLE, {
+                reason: "FRCDesign's library doesn't have this part."
+            })
+        ]);
+        renderWithProviders(<AssembleDialog assembly={ASSEMBLY} />);
+
+        expect(await screen.findByText("Already placed.")).toBeTruthy();
+        expect(
+            screen.getByText("FRCDesign's library doesn't have this part.")
+        ).toBeTruthy();
+        expect(screen.getByLabelText("Part c")).toHaveProperty(
+            "disabled",
+            true
+        );
+        expect(screen.getByText("With a #10-32 Nylock Nut.")).toBeTruthy();
+        expect(
+            screen.getByText("The closest screw, 1/2 in, is too long.")
+        ).toBeTruthy();
+        // Only the part whose hole has a far side can flip
+        expect(screen.getAllByLabelText("Flip")).toHaveLength(1);
+
+        await userEvent.click(screen.getByLabelText("Flip"));
+        await userEvent.click(screen.getByLabelText("Part b"));
+        await userEvent.click(
+            screen.getByRole("button", { name: "Assemble 1 part" })
+        );
+        expect(apiPost).toHaveBeenCalledWith("/auto-assembly/declared", {
+            body: { assembly: ASSEMBLY, parts: ["a"], flipped: ["a"] }
+        });
+    });
+});
+
 describe("JobDetails", () => {
     const edge = (id: string) => ({
         occurrencePath: ["plate"],
@@ -894,6 +968,67 @@ describe("JobDetails", () => {
         ).toBeTruthy();
     });
 
+    it("lists each FeatureScript part with how it went", () => {
+        const queryClient = createTestQueryClient();
+        const done = (action: AssemblyTaskAction) => ({
+            action,
+            state: AssemblyTaskState.DONE
+        });
+        queryClient.setQueryData(assemblyJobQueryKey(ASSEMBLY), {
+            state: AssemblyJobState.COMPLETE,
+            kind: AssemblyRunKind.DECLARED_PARTS,
+            tasks: [
+                done(AssemblyTaskAction.INDEX),
+                {
+                    action: AssemblyTaskAction.REMOVE,
+                    state: AssemblyTaskState.SKIPPED
+                },
+                done(AssemblyTaskAction.INSERT),
+                done(AssemblyTaskAction.FASTEN)
+            ],
+            declared: [
+                {
+                    key: "plate|Fa.mateConnector",
+                    name: "1/2 in. Hex Bearing",
+                    status: DeclaredPartStatus.READY,
+                    hostPath: ["plate"],
+                    path: ["bearing1"],
+                    isFastened: true
+                },
+                {
+                    key: "plate|Fb.mateConnector",
+                    name: "3/8 in. Bushing",
+                    status: DeclaredPartStatus.PLACED,
+                    hostPath: ["plate"]
+                },
+                {
+                    key: "plate|Fc.mateConnector",
+                    name: "Custom bearing",
+                    status: DeclaredPartStatus.UNPLACEABLE,
+                    reason: "FRCDesign's library doesn't have this part.",
+                    hostPath: ["plate"]
+                }
+            ],
+            result: { inserted: 1, fastened: 1, replaced: 0 }
+        });
+        renderWithProviders(
+            <>
+                <JobDetailsTitle assembly={ASSEMBLY} />
+                <JobDetails assembly={ASSEMBLY} />
+            </>,
+            queryClient
+        );
+
+        expect(screen.getByText("Inserted 1 part with problems")).toBeTruthy();
+        expect(screen.getByText("Find parts")).toBeTruthy();
+        expect(screen.getByText("FeatureScript parts")).toBeTruthy();
+        expect(screen.getByText("1/2 in. Hex Bearing")).toBeTruthy();
+        expect(screen.getByText("Already placed.")).toBeTruthy();
+        expect(
+            screen.getByText("FRCDesign's library doesn't have this part.")
+        ).toBeTruthy();
+    });
+
     it("lists each screw's steps, lighting up what one inserted on hover, and says it updated screws", async () => {
         useOnshapeLaunch.setState({
             documentId: "doc",
@@ -968,5 +1103,36 @@ describe("JobDetails", () => {
             }),
             "*"
         );
+    });
+});
+
+describe("flipping", () => {
+    it("flips only what's picked, forgets a pick taken out, and flips every screw as one", () => {
+        const store = useAutoAssemblyStore.getState;
+        useAutoAssemblyStore.setState({ targets: [face("A"), face("B")] });
+
+        store().toggleFlip("plate|A");
+        store().toggleFlip("plate|gone");
+        expect(store().flipped).toEqual(["plate|A"]);
+
+        store().setTargets([face("B")]);
+        expect(store().flipped).toEqual([]);
+
+        store().toggleFlip(FLIP_SCREWS_KEY);
+        expect(store().flipScrews).toBe(true);
+        store().finishRun();
+        expect(store().flipScrews).toBe(false);
+
+        // Picked again, the same screws stay flipped; others don't
+        store().setReplaced([face("S")]);
+        store().toggleFlip(FLIP_SCREWS_KEY);
+        store().setReplaced([face("S")]);
+        expect(store().flipScrews).toBe(true);
+        // Named twice by one message, it's still the same screw
+        store().setReplaced([face("S"), face("S")]);
+        store().setReplaced([face("S")]);
+        expect(store().flipScrews).toBe(true);
+        store().setReplaced([face("T")]);
+        expect(store().flipScrews).toBe(false);
     });
 });

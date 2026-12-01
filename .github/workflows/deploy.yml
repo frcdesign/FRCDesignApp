@@ -2,18 +2,23 @@ name: Deploy
 
 on:
     push:
-        branches: [cert, main]
-        # The FeatureScripts and their tooling aren't part of the app's build.
+        branches: [staging, main]
+        # The FeatureScripts and their tooling aren't part of the app's build, but
+        # fs/src is: the browser's renderer and the renderer Container run it.
         paths-ignore:
             - featurescripts/**
-            - fs/**
+            - fs/tests/**
+            - fs/std/**
+            - fs/vscode-extension/**
             - docs/featurescripts/**
             - releases/**
-            - pyproject.toml
-            - uv.lock
+            - fs.toml
             - fs-studios.json
+            - seed.toml
             - .github/workflows/featurescripts.yml
             - .github/workflows/onshape.yml
+    # For the first deploy of a branch, or one again; only staging and main deploy.
+    workflow_dispatch:
 
 concurrency:
     group: deploy-${{ github.ref }}
@@ -22,6 +27,7 @@ concurrency:
 jobs:
     # The same check as ci.yml, before any deploy.
     ci:
+        if: github.ref_name == 'staging' || github.ref_name == 'main'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -37,15 +43,15 @@ jobs:
             - name: Check
               run: npm run check
 
-    # One job for both targets, so cert deploys exactly as production does.
+    # One job for both targets, so staging deploys exactly as production does.
     # `environment` can't read `env`, so it repeats the choice. Production's
     # GitHub Environment can require a reviewer.
     deploy:
         needs: ci
         runs-on: ubuntu-latest
-        environment: ${{ github.ref_name == 'main' && 'production' || 'cert' }}
+        environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         env:
-            TARGET: ${{ github.ref_name == 'main' && 'production' || 'cert' }}
+            TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         steps:
             - uses: actions/checkout@v4
 
@@ -55,7 +61,9 @@ jobs:
                   cache: npm
 
             - name: Install dependencies
-              run: npm ci
+              run: |
+                  npm ci
+                  echo "OPENCASCADE_VERSION=$(node -p 'require("opencascade.js/package.json").version')" >> "$GITHUB_ENV"
 
             # The @cloudflare/vite-plugin picks the Worker at build time from
             # CLOUDFLARE_ENV, and writes the config `wrangler deploy` reads.
@@ -82,6 +90,8 @@ jobs:
                       cp -Rn .release-assets/. dist/client/assets/
                   fi
 
+            # Also builds and pushes the renderer Container's image
+            # (containers/renderer), with the runner's Docker.
             - name: Apply migrations & deploy
               uses: cloudflare/wrangler-action@v3
               with:
@@ -89,6 +99,18 @@ jobs:
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
                   preCommands: wrangler d1 migrations apply DB --remote --env ${{ env.TARGET }}
                   command: deploy
+
+            # 50 MB, over a static asset's limit; the browser's renderer loads it from the parts cache
+            - name: Upload OpenCascade to the parts cache
+              uses: cloudflare/wrangler-action@v3
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  command: >-
+                      r2 object put
+                      ${{ env.TARGET == 'production' && 'frc-design-app-parts' || 'frc-design-app-parts-staging' }}/renderer/opencascade.full.${{ env.OPENCASCADE_VERSION }}.wasm
+                      --remote --content-type application/wasm
+                      --file node_modules/opencascade.js/dist/opencascade.full.wasm
 
             - name: Remember this release's assets for the next deploy
               run: rm -rf .release-assets && mv .own-assets .release-assets

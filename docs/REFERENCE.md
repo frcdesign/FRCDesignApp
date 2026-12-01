@@ -48,6 +48,10 @@ R2 is Cloudflare's blob storage. One bucket holds everything the app stores as a
 | --------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
 | `thumbnails/`   | Rendered thumbnails, by element, microversion and configuration           | Deleted by the load that orphans them             |
 | `search-index/` | Each library's serialized MiniSearch index, under a version for its shape | Rewritten on every index rebuild; built on a miss |
+| `exports/`      | Generated parts' STEP files, by element, microversion and configuration   | Deleted by the load that orphans them             |
+| `previews/`     | Preview meshes, by element, microversion and configuration                | Deleted with their element's thumbnails           |
+
+A second bucket, `PARTS`, is the environment's parts cache: generated parts' renders, which loads copy into `BLOB`, and each release's render source ([architecture/generated-parts.md](./architecture/generated-parts.md)).
 
 Every thumbnail the app shows is served from R2, never fetched from Onshape per view. How they are rendered, keyed, served and cleaned up is in [architecture/thumbnails.md](./architecture/thumbnails.md).
 
@@ -77,6 +81,8 @@ The asset binding is configured with `single-page-application` mode, which means
 ## How Users Get Into the App
 
 Onshape opens the app at `/init`, which sends a caller without a working session through Onshape sign-in and back, checks that the grant can edit the document (sending one that can't to `/document-access`), then hands off to the SPA at `/`. `/` resumes the last tab and group from `localStorage`. The sign-in flow, sessions and access are in [architecture/auth.md](./architecture/auth.md).
+
+Staging, the pull requests' Previews, and how staging signs them in and hands them access tokens are in [architecture/environments.md](./architecture/environments.md). The owner's one-time setup for them is [staging-runbook.md](./staging-runbook.md).
 
 The `/app` route reads Onshape's parameters off the url once per page load, into `ui-state` (`src/frontend/routes/app/route.tsx`). From then on the store is what the app reads, and in-app navigation keeps only the app's own parameters (`q`, `part`, `config`, `favorite`) in the url.
 

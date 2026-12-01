@@ -12,11 +12,11 @@ evaluator, and imports of `core/` all work as usual.
 ## Declaring one
 
 ```toml
-[tool.fs.documents.frcdesignlib-fasteners]   # the frontend document it's released into (see docs/featurescripts/fs-cli.md#documents)
+[documents.frcdesignlib-fasteners]   # the frontend document it's released into (see docs/featurescripts/fs-cli.md#documents)
 role = "frontend"
 url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 
-[tool.fs.parts.fasteners]
+[parts.fasteners]
 title = "Fasteners"        # its versions' names: "Fasteners - v1.2.0"
 folder = "fasteners"       # in featurescripts/: its FeatureScript and definition
 frontend = "frcdesignlib-fasteners"
@@ -31,30 +31,30 @@ offering its own sizes. A set can also take some of a folder's studios: the reta
 definition, since a set otherwise takes every definition in its folder:
 
 ```toml
-[tool.fs.parts.ftcFasteners]
+[parts.ftcFasteners]
 title = "FTC Fasteners"
 folder = "fasteners"
-definition = "ftcFastenerTables.py"   # the file in the folder configuring its Part Studios
+definition = "ftcFastenerTables.ts"   # the file in the folder configuring its Part Studios
 frontend = "configlib-fasteners"
 ```
 
 ```
-uv run fs build fasteners                         # build its Part Studios in the backend workspace
-uv run fs build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
-uv run fs build fasteners --diagnose              # find what Onshape refuses in a configuration
-uv run fs release fasteners --minor               # a soft release to its frontend document (on cert)
-uv run fs publish fasteners                       # on main: version the frontend for its soft release
-uv run fs release fasteners --to library          # a test release, to a library (any branch)
-uv run fs configuration <url>                     # print a Part Studio's configuration as Onshape stores it
-uv run fs features <url>                          # print its features as Onshape stores them, namespaces and all
+npm run fs -- build fasteners                         # build its Part Studios in the backend workspace
+npm run fs -- build fasteners --to enterprise         # ...or in another backend, pushing its FeatureScript there first
+npm run fs -- build fasteners --diagnose              # find what Onshape refuses in a configuration
+npm run fs -- release fasteners --minor               # a soft release to its frontend document (on staging)
+npm run fs -- publish fasteners                       # on main: version the frontend for its soft release
+npm run fs -- release fasteners --to library          # a test release, to a library (any branch)
+npm run fs -- configuration <url>                     # print a Part Studio's configuration as Onshape stores it
+npm run fs -- features <url>                          # print its features as Onshape stores them, namespaces and all
 ```
 
 The folder holds:
 
 - One Feature Studio defining every feature the set's Part Studios use (`fasteners/fasteners.fs`), and whatever it
   imports.
-- A definition (`fasteners/fastenerTables.py`, see [fs-cli.md](fs-cli.md#generated-files)), or one per set
-  sharing the folder (`fasteners/ftcFastenerTables.py`, which configures FTC's studios from `fastenerTables.py`'s
+- A definition (`fasteners/fastenerTables.ts`, see [fs-cli.md](fs-cli.md#generated-files)), or one per set
+  sharing the folder (`fasteners/ftcFastenerTables.ts`, which configures FTC's studios from `fastenerTables.ts`'s
   tables and writes no Feature Studio of its own), whose `STUDIOS`
   holds a `ConfiguredStudio` per Part Studio (see [Configured Part Studios](fs-cli.md#configured-part-studios)): its
   tab's name, its feature, and its configuration's inputs. Its `EXPORTS` write what reads the set outside Onshape
@@ -69,8 +69,8 @@ calls, so it's the first place to look at a change.
 Push it, then build the set's test Part Studios in the backend document:
 
 ```
-uv run fs push featurescripts/fasteners
-uv run fs build fasteners
+npm run fs -- push featurescripts/fasteners
+npm run fs -- build fasteners
 ```
 
 They're built in the backend's main workspace, which every branch pushes to (see [Branches](fs-cli.md#branches)), so
@@ -87,7 +87,7 @@ configuration stops the build. Nothing is versioned or recorded, so try as often
 what it imports, there first, as `fs push --to` does (see [Pushing to another backend](fs-cli.md#pushing-to-another-backend)),
 and builds from that copy. The backend's copy needn't be in sync.
 
-When Onshape refuses a configuration, `uv run fs build fasteners --diagnose` finds which part (`--to DOC` there too). It writes each studio's
+When Onshape refuses a configuration, `npm run fs -- build fasteners --diagnose` finds which part (`--to DOC` there too). It writes each studio's
 configuration in stages to a scratch `<tab> (DIAGNOSE)` Part Studio: none, the inputs with no conditions, then each
 input's conditions in turn, all its option rules together, since one alone could hide its default, which Onshape
 refuses. It prints each stage Onshape accepted,
@@ -97,8 +97,8 @@ a call per stage, about ten for the screw. Delete the scratch tabs after.
 ## Releasing
 
 ```
-uv run fs release fasteners --minor --dry-run    # the plan; a few read calls
-uv run fs release fasteners --minor -d "Added zinc screws"
+npm run fs -- release fasteners --minor --dry-run    # the plan; a few read calls
+npm run fs -- release fasteners --minor -d "Added zinc screws"
 ```
 
 A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#releasing)):
@@ -107,11 +107,14 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
 2. Creates a version named e.g. `Fasteners - v1.2.0` in the backend document.
 3. Points its frontend document's Feature Studio of the same name (`fasteners.fs`) at that version, creating it if
    needed: a small generated studio re-exporting the backend's, as the FeatureScripts' frontend's are.
-4. Builds each Part Studio in the frontend document, from that studio as just pushed, and writes the set's manifest
-   beside them as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. A studio whose feature makes a mate
-   connector names the id it gives it (`mateConnector`, from `ConfiguredStudio.mate_connector`), and others on its
-   top and bottom where it has them (`topMateConnector` and `bottomMateConnector`, from `top_mate_connector` and
-   `bottom_mate_connector`). A record naming one of these stands for its own configuration where it differs (a radial
+4. Builds each Part Studio in the frontend document, from that studio as just pushed. Beside them it writes the
+   set's render source, `fasteners.render.json` (see [rendering.md](rendering.md#rendering-for-frcdesignapp)), then
+   its manifest as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. The manifest names the release's folder in FRCDesignApp's parts
+   cache (`partFiles`: `fasteners/v1.2.0`, or a test release's `test/fasteners/<branch>-<commit>`) and its render
+   source's tab (`renderSource`). A studio whose feature makes a mate
+   connector names the id it gives it (`mateConnector`, from `ConfiguredStudio.mateConnector`), and others on its
+   top and bottom where it has them (`topMateConnector` and `bottomMateConnector`, from the studio's fields of the same
+   names). A record naming one of these stands for its own configuration where it differs (a radial
    bearing's `topMateConnector` is `mateConnector`, its top being where it seats). A fasten mate names a connector
    `<featureId>.<id>`, and Onshape's API shows no mate connector a feature makes, so this is how FRCDesignApp fastens
    to one, in that studio or any Part Studio using the feature. FRCDesignApp reads it when it loads
@@ -119,15 +122,15 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
 
    Each studio is built in the tab it was released in before, found by the studio's key (`"screw"`): where
    `<definition>.studios.json` records it for that document, else the `elementId` in the manifest released there (one
-   more read). A tab whose name isn't the studio's `tab_name` keeps its name, and the release says so: the manifest
+   more read). A tab whose name isn't the studio's `tabName` keeps its name, and the release says so: the manifest
    names each studio (`name`), which FRCDesignApp shows in place of the tab's, so renaming a studio needs nothing done
    in Onshape. A studio found neither way gets a new tab. The key is what ties the code to the tab, so never
    change a released studio's key, as with its option ids. For now a release also takes a tab by its name, for tabs
-   released before manifests named them (`TEMP:` in `fs/fs_cli/parts.py`). `fs build`'s `(TEST)` tabs are always found by
+   released before manifests named them (`TEMP:` in `fs/src/cli/parts.ts`). `fs build`'s `(TEST)` tabs are always found by
    name, since nothing records them.
 5. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
    each tab), and writes the definition's `EXPORTS` again.
-A release on `cert` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
+A release on `staging` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
 the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
 (`Fasteners - v1.2.0`).
 FRCDesignApp loads the frontend's version (or holds it for approval). Releases are numbered by the backend document's

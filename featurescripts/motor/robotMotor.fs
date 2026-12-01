@@ -1,20 +1,20 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-import(path : "01402b7c9eebd8bf0b5d3e52", version : "bb7c494edc43a307e631af8d");
-import(path : "0195d390c3944cd4fab21ce0", version : "82243acdb77d04d0ca39cd49");
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/stdHole.fs", version : "");
+import(path : "core/location.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 // Exports startOffsetPredicate's types
-export import(path : "b82468283e5ec09720bad185", version : "142c41c73cc2f8336c28931e");
+export import(path : "core/startOffset.fs", version : "");
 // Exports MateConnectorAxisType, a parameter type
-export import(path : "58d66340f7b70cfc86606676", version : "da525a155390a101429f7f9a");
+export import(path : "core/mounting.fs", version : "");
 // Exports Fit, a parameter type
-export import(path : "926d933eb33b11a3452660fd", version : "d69c937bc00dba371714fef9");
+export import(path : "core/fit.fs", version : "");
 // Exports Program, a parameter type
-export import(path : "3651d7ff6d8577f322b85723", version : "e98af2e09fb061040ac8dc07");
-export import(path : "aea74aaed887198c6e06badf", version : "886391893349d3d2d8007fb9");
+export import(path : "core/program.fs", version : "");
+export import(path : "motor/motorTables.gen.fs", version : "");
 import(path : "core/autoAssembly.fs", version : "");
 import(path : "core/simplify.fs", version : "");
 // FRCDesign's Block Motor (in its FRC library), a configurable Part Studio

@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "d82c5bf9082d0054f8f0b419", version : "85f89bc09b57a2add3d22385");
+import(path : "released/belt/robotBeltTables.gen.fs", version : "");
 
 export predicate beltTablePredicate(definition is map)
 {

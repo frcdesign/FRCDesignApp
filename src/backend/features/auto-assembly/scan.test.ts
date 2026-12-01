@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { DECLARED_SCAN, parseDeclaredScan } from "./part-scan";
 import {
     decodeFeatureScriptValue,
     DETERMINISTIC_ID,
-    holeScanLambda,
     parseStudioScan,
     scanScript
 } from "./scan";
@@ -137,20 +137,53 @@ describe("scanScript", () => {
     });
 });
 
-describe("holeScanLambda", () => {
-    it("is hole-scan.fs's function body, as a lambda", () => {
+describe("the hole scan", () => {
+    it("calls hole-scan.fs's lambda", () => {
         const script = scanScript({ edges: [], faces: [], planes: [] });
         expect(script).toContain(
-            "const scan = function(context is Context, queries is map)\n{\n"
+            "*/\nfunction(context is Context, queries is map)\n{\n"
         );
-        expect(script).toContain(
-            'return { "parts" : parts, "circles" : circles, "planes" : planes };'
+        expect(script).toMatch(
+            /return \{ "parts" : parts, "circles" : circles, "planes" : planes \};\n\};\n {4}return scan\(context, \{ {2}\}\);\n\}$/
+        );
+    });
+});
+
+describe("the declared-part scan", () => {
+    it("is part-scan.fs's lambda, as it is", () => {
+        expect(DECLARED_SCAN).toMatch(/^\/\*\*\n/);
+        expect(DECLARED_SCAN).toContain(
+            "*/\nfunction(context is Context, queries)\n{\n"
+        );
+        expect(DECLARED_SCAN).toMatch(
+            /return \{ "connectors" : connectors \};\n\}$/
         );
     });
 
-    it("needs the function's signature", () => {
-        expect(() => holeScanLambda("export function other() {}\n")).toThrow(
-            "fastenerHoleScan"
-        );
+    it("leaves out a connector whose declaration it can't read", () => {
+        const connector = {
+            partId: "JHD",
+            connectorId: "Fabc.place.mateConnector",
+            origin: [0, 0, 0],
+            xAxis: [1, 0, 0],
+            zAxis: [0, 0, 1],
+            declaration: {
+                version: 1,
+                kind: "BEARING",
+                documentId: "lib",
+                elementId: "bearings",
+                configuration: { size: "IN_1_2" },
+                name: "1/2 in. Hex Bearing",
+                connector: "mateConnector",
+                spec: { outerDiameter: 0.028575 }
+            }
+        };
+        const later = {
+            ...connector,
+            declaration: { ...connector.declaration, version: 2 }
+        };
+        expect(parseDeclaredScan({ connectors: [connector, later] })).toEqual([
+            connector
+        ]);
     });
 });

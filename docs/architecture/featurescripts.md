@@ -6,7 +6,7 @@ still the design below.
 ## Purpose
 
 A tab of the app, beside the libraries, that lists the released FeatureScripts
-in the public frontend document (`frontend` in `pyproject.toml`'s `[tool.fs]`),
+in the public frontend document (`frontend` in `fs.toml`),
 grouped by category: the folder each is in there, such as Lightening, Basic
 operations or Parts. It shows each one by its icon and name, lets a
 signed-in person favorite it, opens it onto
@@ -368,20 +368,20 @@ and edited by hand; see [The manifest](#the-manifest).
 reads one file for every feature:
 
 1. `fs check` requires a released feature's Feature Type Name to be the name
-   `feature_name_for` makes of its tab (`robotFrame.fs` → `Robot frame`), so
+   `featureNameFor` makes of its tab (`robotFrame.fs` → `Robot frame`), so
    the version names and the example's name agree with the feature's.
 2. After pushing the frontend studio, the release looks for the feature's
    example in the frontend workspace as the app does
    ([Finding the example](#finding-the-example)), and creates an empty Part
    Studio named `<Feature Type Name>` if there is none, saying so: "Created
    Robot frame; model an example in it before its release is hard (`fs publish`)."
-3. A release on cert is soft. Once it reaches main, `fs publish` versions the
+3. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version.
 4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
    output, e.g. `robotFrameIcon.svg`), to an image tab named
    `<Feature Type Name> icon.svg`, creating it on the first release and
-   replacing its contents when the icon changed (`upload_image`). A feature
+   replacing its contents when the icon changed (`uploadImage`). A feature
    with no `"Icon"` gets none.
 5. It reads `featurescripts.json` from the frontend workspace, puts the
    feature's entry in it — replacing the one with the same `studioElementId`,
@@ -438,7 +438,7 @@ tab-bar order in any folder (`findManifestTab`).
             "description": "Add tube, channel, angle, or extrusion along an edge, or extrude it from a point.",
             "version": "1.3.0",
             "iconElementId": "…",
-            "sourceUrl": "https://github.com/frcdesign/FRCDesignApp/blob/cert/featurescripts/released/frame/robotFrame.fs"
+            "sourceUrl": "https://github.com/frcdesign/FRCDesignApp/blob/main/featurescripts/released/frame/robotFrame.fs"
         }
     ]
 }

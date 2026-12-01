@@ -1,7 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-/* Generated from robotBeltTables.py by `fs gen` -- DO NOT EDIT */
+/* Generated from robotBeltTables.ts by `fs gen` -- DO NOT EDIT */
 
 export enum BeltType
 {
@@ -486,13 +486,7 @@ export const beltTable = {
                             "Custom" : { "beltType" : BeltType._5_MM_HTD, "beltWidth" : 15 * millimeter },
                         },
                     },
-                    "18 mm" : {
-                        "name" : "supplier",
-                        "displayName" : "Belt supplier",
-                        "entries" : {
-                            "Custom" : { "beltType" : BeltType._5_MM_HTD, "beltWidth" : 18 * millimeter },
-                        },
-                    },
+                    "18 mm" : { "beltType" : BeltType._5_MM_HTD, "beltWidth" : 18 * millimeter },
                 },
             },
             "RT25" : {

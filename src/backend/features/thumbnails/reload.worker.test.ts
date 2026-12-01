@@ -27,6 +27,10 @@ import { OnshapeApiError } from "../../lib/onshape/client";
 import { ThumbnailSize } from "./contract";
 import { thumbnailKey } from "./keys";
 import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
+import { saveGeneratedSet } from "../generated-parts/store";
+import { putPartFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 
 const db = getDb(env.DB);
 const MAIN_WORKSPACE = "w-main";
@@ -87,6 +91,96 @@ describe("reloading a thumbnail", () => {
             target.insertableId
         );
 
+        const row = await readRow();
+        expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
+        expect(row?.buildIssues).toEqual([]);
+    });
+
+    it("copies a generated part's from the parts cache, asking Onshape nothing", async () => {
+        const calls = mockThumbnails(rendered);
+        await saveInsertable(
+            db,
+            target,
+            parsedInsertable({ isGenerated: true })
+        );
+        await saveGeneratedSet(db, {
+            libraryId: TEST_LIBRARY_ID,
+            set: "fasteners",
+            groupId: TEST_GROUP_ID,
+            features: {
+                screw: { elementId: target.elementPath.elementId, type: "s" }
+            },
+            catalog: { partFiles: "fasteners/v1.0.0" }
+        });
+        const part = {
+            release: "fasteners/v1.0.0",
+            studio: "screw",
+            key: DEFAULT_CONFIGURATION_KEY
+        };
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.LARGE,
+            new TextEncoder().encode("large"),
+            "test"
+        );
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.SMALL,
+            new TextEncoder().encode("small"),
+            "test"
+        );
+
+        await reloadInsertableThumbnail(
+            db,
+            env.BLOB,
+            MOCK_ONSHAPE_API,
+            TEST_LIBRARY_ID,
+            target.insertableId,
+            env.PARTS
+        );
+
+        expect(calls).not.toHaveBeenCalled();
+        const stored = await env.BLOB.get(
+            thumbnailKey(
+                target.elementPath.elementId,
+                target.microversionId,
+                ThumbnailSize.LARGE
+            )
+        );
+        expect(await stored?.text()).toBe("large");
+        expect((await readRow())?.buildIssues).toEqual([]);
+    });
+
+    it("never asks Onshape for a generated part's, though the parts cache lacks them", async () => {
+        const calls = mockThumbnails(rendered);
+        await saveInsertable(
+            db,
+            target,
+            parsedInsertable({ isGenerated: true })
+        );
+        await saveGeneratedSet(db, {
+            libraryId: TEST_LIBRARY_ID,
+            set: "fasteners",
+            groupId: TEST_GROUP_ID,
+            features: {
+                screw: { elementId: target.elementPath.elementId, type: "s" }
+            },
+            // Nothing of it rendered yet
+            catalog: { partFiles: "fasteners/v1.0.0" }
+        });
+
+        await reloadInsertableThumbnail(
+            db,
+            env.BLOB,
+            MOCK_ONSHAPE_API,
+            TEST_LIBRARY_ID,
+            target.insertableId,
+            env.PARTS
+        );
+
+        expect(calls).not.toHaveBeenCalled();
         const row = await readRow();
         expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
         expect(row?.buildIssues).toEqual([]);

@@ -11,12 +11,15 @@ import {
     ASSEMBLY,
     BODY,
     mockAssemblyReads,
+    PLAN,
     workspaceElements
 } from "../../../__test_utils__/auto-assembly-fixtures";
 import { Program } from "./catalog";
 import {
     assemblyKey,
     AssemblyJobState,
+    AssemblyRunKind,
+    DeclaredPartStatus,
     AssemblyTaskAction,
     AssemblyTaskState,
     HoleStatus,
@@ -30,6 +33,7 @@ import {
 } from "./contract";
 import { reportJob } from "./jobs";
 import * as IndexHoles from "./index-holes";
+import * as IndexDeclared from "./index-declared";
 import * as Planner from "./planner";
 import { type HolePlan } from "./planner";
 import { StudioInput } from "./studios";
@@ -240,6 +244,89 @@ describe("POST /api/auto-assembly/insert", () => {
     });
 });
 
+describe("POST /api/auto-assembly/declared/check", () => {
+    it("answers the parts a run would find, each with whether it can flip", async () => {
+        vi.spyOn(IndexDeclared, "indexDeclared").mockResolvedValue([
+            {
+                connector: {
+                    key: "top|Fa.place.bearing1.mateConnector",
+                    hostPath: ["top"],
+                    connectorId: "Fa.place.bearing1.mateConnector",
+                    origin: [0, 0, 0],
+                    xAxis: [1, 0, 0],
+                    zAxis: [0, 0, 1],
+                    flip: { edgeId: "rim", origin: [0, 0, -0.01] },
+                    declaration: {
+                        version: 1,
+                        kind: "BEARING",
+                        documentId: "lib",
+                        elementId: "bearings",
+                        configuration: {},
+                        name: "Bearing",
+                        connector: "mateConnector",
+                        spec: {}
+                    }
+                },
+                status: DeclaredPartStatus.READY
+            }
+        ]);
+        const res = await post("/auto-assembly/declared/check", {
+            assembly: ASSEMBLY
+        });
+        expect(await res.json()).toEqual({
+            parts: [
+                {
+                    key: "top|Fa.place.bearing1.mateConnector",
+                    name: "Bearing",
+                    status: DeclaredPartStatus.READY,
+                    hostPath: ["top"],
+                    canFlip: true
+                }
+            ]
+        });
+    });
+});
+
+describe("POST /api/auto-assembly/declared", () => {
+    it("starts a declared-parts run, with no fasteners loaded", async () => {
+        const create = vi
+            .spyOn(env.AUTO_ASSEMBLY_WORKFLOW, "create")
+            .mockResolvedValue({ id: "run-1" } as WorkflowInstance);
+
+        const res = await post("/auto-assembly/declared", {
+            assembly: ASSEMBLY,
+            parts: ["top|Fa.place.bearing1.mateConnector"],
+            flipped: ["top|Fa.place.bearing1.mateConnector"]
+        });
+        expect(res.status).toBe(200);
+        expect(create.mock.calls[0][0]?.params).toMatchObject({
+            kind: AssemblyRunKind.DECLARED_PARTS,
+            request: {
+                assembly: ASSEMBLY,
+                parts: ["top|Fa.place.bearing1.mateConnector"],
+                flipped: ["top|Fa.place.bearing1.mateConnector"]
+            }
+        });
+        expect((await res.json<AssemblyJobStatus>()).kind).toBe(
+            AssemblyRunKind.DECLARED_PARTS
+        );
+    });
+
+    it("refuses a second run in an assembly while one goes", async () => {
+        await reportJob(env, ASSEMBLY, {
+            state: AssemblyJobState.RUNNING,
+            jobId: "running"
+        });
+        vi.spyOn(env.AUTO_ASSEMBLY_WORKFLOW, "get").mockResolvedValue({
+            status: () => Promise.resolve({ status: "running" })
+        } as unknown as WorkflowInstance);
+        expect(
+            (await post("/auto-assembly/declared", { assembly: ASSEMBLY }))
+                .status
+        ).toBe(409);
+    });
+});
+
 describe("GET /api/auto-assembly/job", () => {
     const readJob = async () =>
         (
@@ -375,7 +462,9 @@ describe("POST /api/auto-assembly/check", () => {
                     severity: ProblemSeverity.ERROR,
                     kind: ProblemKind.NOT_A_HOLE
                 }
-            ]
+            ],
+            previews: [],
+            flips: []
         });
     });
 });
@@ -584,6 +673,36 @@ describe("POST /api/auto-assembly/check, without options", () => {
         await check([{ ...BOTTOM_TOP, entityId: "BOTTOM-gone" }]);
 
         expect(reads.assembly).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("POST /api/auto-assembly/check's previews", () => {
+    it("places every part a run would insert", async () => {
+        publish();
+        vi.spyOn(IndexHoles, "indexHoles").mockResolvedValue({
+            circularEdges: [PLAN.circularEdge],
+            holes: [],
+            placed: [],
+            replacements: [],
+            pickEdges: { "top|TOP-top": [PLAN.circularEdge.key] },
+            unfound: []
+        });
+        vi.spyOn(Planner, "planHoles").mockReturnValue([PLAN]);
+
+        const res = await post("/auto-assembly/check", {
+            assembly: ASSEMBLY,
+            selectionMode: SelectionMode.LOCATIONS,
+            targets: BODY.targets,
+            options: BODY.options
+        });
+
+        const body: PickCheckOut = await res.json();
+        expect(body.previews?.map((part) => part.insertableId)).toEqual([
+            "washer-row",
+            "screw-row",
+            "washer-row",
+            "nut-row"
+        ]);
     });
 });
 

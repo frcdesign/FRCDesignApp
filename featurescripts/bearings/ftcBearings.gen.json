@@ -1,5 +1,5 @@
 {
-  "source": "featurescripts/bearings/ftcBearingTables.py",
+  "source": "featurescripts/bearings/ftcBearingTables.ts",
   "studios": {
     "bearing": {
       "name": "Bearing",

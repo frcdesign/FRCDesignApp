@@ -18,7 +18,15 @@ import {
     seedConfiguration,
     seedPartStudio
 } from "../../../__test_utils__";
-import { StepExportState, stepExportFilePath } from "./contract";
+import {
+    StepExportKind,
+    StepExportState,
+    stepExportFilePath,
+    storedStepFilePath
+} from "./contract";
+import { exportKey } from "./keys";
+import { eq } from "drizzle-orm";
+import { insertables } from "../../db/schema";
 import { EventType, UseSource } from "../analytics/usage";
 import { OnshapeApiError } from "../../lib/onshape/client";
 
@@ -63,7 +71,10 @@ describe("step export routes", () => {
         );
 
         expect(res.status).toBe(200);
-        expect(await res.json()).toEqual({ translationId: "tr-1" });
+        expect(await res.json()).toEqual({
+            kind: StepExportKind.TRANSLATION,
+            translationId: "tr-1"
+        });
         expect(start).toHaveBeenCalledWith(
             MOCK_ONSHAPE_API,
             TEST_PART_STUDIO_PATH,
@@ -115,6 +126,80 @@ describe("step export routes", () => {
 
         expect(res.status).toBe(403);
         expect(loggedEvents()).toEqual([]);
+    });
+
+    describe("a generated part", () => {
+        async function generated(): Promise<string> {
+            await db
+                .update(insertables)
+                .set({ isGenerated: true })
+                .where(eq(insertables.id, TEST_PART_STUDIO_ID));
+            const row = await db
+                .select({ microversionId: insertables.microversionId })
+                .from(insertables)
+                .where(eq(insertables.id, TEST_PART_STUDIO_ID))
+                .get();
+            return row!.microversionId;
+        }
+
+        it("answers with its stored file at once, asking Onshape nothing", async () => {
+            const microversionId = await generated();
+            await env.BLOB.put(
+                exportKey(TEST_PART_STUDIO_PATH.elementId, microversionId),
+                "ISO-10303-21;"
+            );
+            const start = vi.spyOn(TranslationEndpoints, "startStepExport");
+
+            const res = await createTestApp().request(
+                `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
+                jsonRequest("POST", {}),
+                env
+            );
+
+            const url = storedStepFilePath(
+                TEST_PART_STUDIO_ID,
+                microversionId,
+                ""
+            );
+            expect(await res.json()).toEqual({
+                kind: StepExportKind.STORED,
+                url
+            });
+            expect(start).not.toHaveBeenCalled();
+            expect(loggedEvents()).toMatchObject([
+                { type: EventType.DOWNLOAD, insertableId: TEST_PART_STUDIO_ID }
+            ]);
+
+            const file = await createTestApp().request(url, {}, env);
+            expect(file.status).toBe(200);
+            expect(file.headers.get("Content-Type")).toBe("model/step");
+            expect(await file.text()).toBe("ISO-10303-21;");
+        });
+
+        it("is rendered by the browser when no file is stored for it, never exported by Onshape", async () => {
+            await generated();
+            const start = vi.spyOn(TranslationEndpoints, "startStepExport");
+
+            const res = await createTestApp().request(
+                `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
+                jsonRequest("POST", {}),
+                env
+            );
+
+            expect(await res.json()).toEqual({ kind: StepExportKind.RENDER });
+            expect(start).not.toHaveBeenCalled();
+        });
+
+        it("serves only a file that's stored, to a signed-in caller", async () => {
+            const url = storedStepFilePath(TEST_PART_STUDIO_ID, "mv-x", "");
+            expect((await createTestApp().request(url, {}, env)).status).toBe(
+                404
+            );
+            expect(
+                (await createTestApp({ signedIn: false }).request(url, {}, env))
+                    .status
+            ).toBe(401);
+        });
     });
 
     it("exports the default without naming a configuration", async () => {

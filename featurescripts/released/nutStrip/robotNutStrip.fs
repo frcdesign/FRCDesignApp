@@ -1,12 +1,12 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-RobotNutStripIcon::import(path : "70fa8905356b9bb43809037c", version : "12b10c2429507285a4d9cef1");
+RobotNutStripIcon::import(path : "released/nutStrip/robotNutStripIcon.svg", version : "");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "dd81a3971f6dacd7133eb42f", version : "ddf07734d76b647377ae9c89");
-import(path : "e316d3a31f8726cbc70fe081", version : "06b6ea6894b44eb9aaebe9e5");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/cutStock.fs", version : "");
+import(path : "released/nutStrip/nutStripTables.gen.fs", version : "");
 // Also exports the enums used as parameter types
-export import(path : "9fc889bb93a3c29feb4f9ae5", version : "dc743d84eb93818b166598fe");
+export import(path : "core/linearStock.fs", version : "");
 
 /**
  * Places a nut strip along an edge, on a face, or between holes, or extrudes one from a point.
@@ -45,7 +45,7 @@ export const robotNutStrip = defineFeature(function(context is Context, id is Id
     });
 
 /**
- * The selected nut strip (see nutStripTables.py), as stock: a solid bar with its X and Y rows of tapped holes, and its
+ * The selected nut strip (see nutStripTables.ts), as stock: a solid bar with its X and Y rows of tapped holes, and its
  * center hole if it has one.
  */
 function getNutStrip(definition is map) returns Stock

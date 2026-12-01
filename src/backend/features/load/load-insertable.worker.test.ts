@@ -41,6 +41,17 @@ import * as BlobEndpoints from "../../lib/onshape/endpoints/blob-elements";
 import { NUT_MANIFEST } from "../../../__test_utils__/generated-fixtures";
 import { Vendor } from "../library/vendors";
 import { type OnshapeConfigurationResponse } from "../../lib/onshape/types";
+import { thumbnailKey } from "../thumbnails/keys";
+import { ThumbnailSize } from "../thumbnails/contract";
+import { parseOnshapeConfiguration } from "./parse-configuration";
+import {
+    normalizeSelection,
+    sameSelection,
+    toKey,
+    toSelection
+} from "../configurations/selection";
+import { putPartFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
 
 const db = getDb(env.DB);
 
@@ -450,7 +461,116 @@ describe("loadInsertable, for a generated studio", () => {
             partNumber: "90631A411",
             vendor: "McMaster-Carr"
         });
-        // Only the default parts, for the thumbnail and its composite check
-        expect(PartsEndpoints.getParts).toHaveBeenCalledTimes(1);
+        // A generated studio makes one part, so none of its parts are read
+        expect(PartsEndpoints.getParts).not.toHaveBeenCalled();
+    });
+
+    const RELEASE = "fasteners/v1.0.0";
+    const nutRecords = NUT_MANIFEST.studios.nut.records;
+
+    /** Caches each record's files, as the browser or the renderer Container would. */
+    async function seedPartsCache(
+        records: { values: Record<string, string> }[] = nutRecords
+    ) {
+        const parameters = parseOnshapeConfiguration(nutConfiguration());
+        await Promise.all(
+            records.flatMap((each) => {
+                const selection = toSelection(each.values, parameters);
+                const key = toKey(
+                    normalizeSelection(selection, parameters),
+                    parameters
+                );
+                return [
+                    PartFileKind.LARGE,
+                    PartFileKind.SMALL,
+                    PartFileKind.STEP,
+                    PartFileKind.MESH
+                ].map((kind) =>
+                    putPartFile(
+                        env.PARTS,
+                        { release: RELEASE, studio: "nut", key },
+                        kind,
+                        new Uint8Array([1]),
+                        "test"
+                    )
+                );
+            })
+        );
+    }
+
+    const cachedTarget = () =>
+        insertableTarget({
+            generated: {
+                set: "fasteners",
+                key: "nut",
+                manifestElementId: "manifest",
+                partFiles: RELEASE
+            }
+        });
+
+    it("serves every configuration the parts cache holds, asking Onshape for none", async () => {
+        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
+            nutConfiguration()
+        );
+        await seedPartsCache();
+
+        await loadInsertable(ctx(), cachedTarget());
+
+        expect(ThumbnailStore.uploadThumbnails).not.toHaveBeenCalled();
+        const row = await readInsertable(db);
+        const urls = ThumbnailStore.thumbnailUrls(
+            TEST_PART_STUDIO_PATH.elementId,
+            "mv-1"
+        );
+        expect(row?.smallThumbnailUrl).toBe(urls.small);
+        expect(row?.largeThumbnailUrl).toBe(urls.large);
+        const large = await env.BLOB.get(
+            thumbnailKey(
+                TEST_PART_STUDIO_PATH.elementId,
+                "mv-1",
+                ThumbnailSize.LARGE
+            )
+        );
+        expect(large?.httpMetadata?.contentType).toBe("image/png");
+        // The default's at the default keys, and every other at its own key
+        const configs = await env.BLOB.list({ prefix: "thumbnails/config/" });
+        expect(configs.objects).toHaveLength(2 * (nutRecords.length - 1));
+        // And every configuration's STEP file, the default's included
+        const steps = await env.BLOB.list({ prefix: "exports/" });
+        expect(steps.objects).toHaveLength(nutRecords.length);
+        // And its preview mesh, where the preview route serves it from
+        const meshes = await env.BLOB.list({ prefix: "previews/" });
+        expect(meshes.objects).toHaveLength(nutRecords.length);
+    });
+
+    it("points at the default's thumbnails though the cache lacks them, for the browser to render", async () => {
+        const configuration = nutConfiguration();
+        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
+            configuration
+        );
+        const parameters = parseOnshapeConfiguration(configuration);
+        const defaults = toSelection({}, parameters);
+        await seedPartsCache(
+            nutRecords.filter(
+                (each) =>
+                    !sameSelection(
+                        toSelection(each.values, parameters),
+                        defaults
+                    )
+            )
+        );
+
+        await loadInsertable(ctx(), cachedTarget());
+
+        expect(ThumbnailStore.uploadThumbnails).not.toHaveBeenCalled();
+        const row = await readInsertable(db);
+        expect(row?.largeThumbnailUrl).toBe(
+            ThumbnailStore.thumbnailUrls(
+                TEST_PART_STUDIO_PATH.elementId,
+                "mv-1"
+            ).large
+        );
+        const configs = await env.BLOB.list({ prefix: "thumbnails/config/" });
+        expect(configs.objects).toHaveLength(2 * (nutRecords.length - 1));
     });
 });

@@ -2,10 +2,17 @@
 
 ## Purpose
 
-Assembling parts into an assembly automatically. Today that's fasteners:
-putting a screw, and a washer and nut where they're wanted, in each hole picked
-in an assembly: sized to the hole, and long enough to go through everything on
-its axis. It acts on whatever assembly Onshape launched the app from, under the
+Assembling parts into an assembly automatically. It does two things:
+
+- **Fasteners**: putting a screw, and a washer and nut where they're wanted,
+  in each hole picked in an assembly. Each screw is sized to its hole, and long
+  enough to go through everything on its axis.
+- **FeatureScript parts**: putting in the parts robot-code's FeatureScripts
+  declared, such as Robot bearing's bearing and Robot bushing's bushing, each
+  fastened on the connector its feature made for it. The **Assemble
+  FeatureScript parts** button starts it, with nothing picked.
+
+It acts on whatever assembly Onshape launched the app from, under the
 caller's own Onshape permissions; the library's access levels have no say over
 it.
 
@@ -19,10 +26,10 @@ input of the same options, and the configuration's visibility conditions show
 only what's made.
 
 The FeatureScripts own everything the catalog says:
-`featurescripts/fasteners/fastenerTables.py` generates the features'
+`featurescripts/fasteners/fastenerTables.ts` generates the features'
 FeatureScript data, the Part Studios' configurations, and the manifest released
 beside them. The fasteners are a
-part set (`[tool.fs.parts.fasteners]`): `fs parts fasteners --release` releases
+part set (`[parts.fasteners]`): `fs release fasteners` releases
 them into FRCDesign's Fasteners library document, Part Studios and all, not to
 its public frontend document. They're generated parts (see
 [generated-parts.md](./generated-parts.md)): loading FRCDesignLib's Fasteners
@@ -524,12 +531,87 @@ class AutoAssemblyWorkflow extends WorkflowEntrypoint<
     AssemblyJobParams
 > {}
 
-interface AssemblyJobParams {
+type AssemblyJobParams = {
     /** Whose Onshape session the run borrows; see the load workflow. */
     sessionId: string;
     /** Who started it, whom its inserts are recorded for. */
     userId: string;
-    request: AutoAssemblyIn;
+} & (
+    | { kind?: AssemblyRunKind.FASTENERS; request: AutoAssemblyIn }
+    | { kind: AssemblyRunKind.DECLARED_PARTS; request: DeclaredPartsIn }
+);
+```
+
+`src/backend/features/auto-assembly/index-declared.ts`,
+`src/backend/features/auto-assembly/declared.ts`,
+`src/backend/features/auto-assembly/part-scan.ts` and
+`src/backend/features/auto-assembly/part-scan.fs`
+
+```ts
+// Reads the assembly, scans every Part Studio in it for declaring connectors, and plans each.
+async function indexDeclared(
+    client: OnshapeApi,
+    kv: KVNamespace,
+    db: Db,
+    assembly: ElementPath,
+    choices?: DeclaredChoices
+): Promise<DeclaredPlan[]>;
+// A Part Studio's declaring connectors, from KV where this edit was scanned before.
+async function scanDeclaredParts(
+    client: OnshapeApi,
+    kv: KVNamespace,
+    source: StudioSource
+): Promise<ScannedConnector[]>;
+function assemblyConnectors(
+    occurrences: PartOccurrence[],
+    scans: Map<string, ScannedConnector[]>
+): AssemblyConnector[];
+// Of a tab loaded more than once, the latest load.
+async function findProducts(
+    db: Db,
+    declarations: Declaration[]
+): Promise<Map<string, DeclaredProduct>>;
+function planDeclared(
+    connectors: AssemblyConnector[],
+    products: Map<string, DeclaredProduct>,
+    occurrences: PartOccurrence[],
+    choices?: DeclaredChoices
+): DeclaredPlan[];
+// Each ready part, then its screw's nut.
+function declaredInserts(plans: DeclaredPlan[]): DeclaredInsert[];
+function declaredInsertGroups(inserts: DeclaredInsert[]): object[];
+// Which parts a run places, and which flipped; every part, none flipped, by default.
+interface DeclaredChoices {
+    parts?: string[];
+    flipped?: string[];
+}
+// The part's connector first, the host's second, so the host stays put.
+function declaredMate(insert: DeclaredInsert, path: string[]): object;
+```
+
+`src/backend/features/auto-assembly/declared-screws.ts`
+
+```ts
+// Each ready declared screw planned as a picked hole is: its length and nut, or why not.
+function planScrews(
+    plans: DeclaredPlan[],
+    context: ScrewContext
+): DeclaredPlan[];
+
+interface ScrewContext {
+    catalog: Catalog;
+    holes: AssemblyHole[];
+    placed: PlacedScrew[];
+    /** The declared nuts' studios, by `productKey`. */
+    products: Map<string, DeclaredProduct>;
+}
+
+enum DeclaredPartStatus {
+    READY = "ready",
+    /** The part is already on its connector. */
+    PLACED = "placed",
+    /** The library has no such part, or it can't be fastened; `reason` says which. */
+    UNPLACEABLE = "unplaceable"
 }
 ```
 
@@ -593,8 +675,8 @@ function toStudioSource(
     assembly: ElementPath,
     microversions: ElementMicroversions
 ): StudioSource | undefined;
-// hole-scan.fs's fastenerHoleScan body, as the lambda Onshape evaluates.
-function holeScanLambda(source: string): string;
+// hole-scan.fs's lambda, called with the picked entities as its queries.
+function scanScript(selection: StudioSelection): string;
 // The studio's holes and what each pick gave, evaluating only what isn't cached.
 async function scanStudio(
     client: OnshapeApi,
@@ -811,6 +893,8 @@ interface Catalog {
 interface FastenerStudio {
     /** Its tab, loaded as an insertable, whose records name what it makes. */
     insertableId: string;
+    /** Its loaded version's, which its preview meshes are made from. */
+    microversionId: string;
     parameters: ConfigurationParameter[];
     location: StudioLocation;
     /** What a fasten mate names its mate connector by, as the studio's load found it. */
@@ -990,7 +1074,8 @@ interface EntityReference {
 // Why a step failed, in our words; Onshape's are for developers.
 function describeStepFailure(
     error: unknown,
-    action: AssemblyTaskAction
+    action: AssemblyTaskAction,
+    kind?: AssemblyRunKind
 ): string;
 function runFailure(message: string): Error;
 ```
@@ -1021,6 +1106,12 @@ interface JobDetailsProps {
     assembly: ElementPath;
 }
 ```
+
+`src/frontend/components/context-bar.tsx` holds the **Assemble FeatureScript
+parts** button (`AutoAssemblyActions`), which opens
+`src/frontend/features/auto-assembly/components/assemble-dialog.tsx`
+(`openAssembleDialog`). The dialog reads the parts with
+`useDeclaredPartsQuery` and starts a run with `useAssembleDeclaredMutation`.
 
 `src/frontend/routes/app/auto-assembly.tsx` is the route, with a notice
 outside an assembly. `src/backend/features/auto-assembly/geometry.ts` holds
@@ -1056,6 +1147,9 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
   from a version,
   `{documentId}|e|{elementMicroversionId}|…` for one from the assembly's own
   workspace, and `{documentId}|m|{documentMicroversionId}|…` otherwise.
+- **KV** `auto-assembly-declared:v{n}|{key}` — a Part Studio's declaring
+  connectors, for a month, under the same key as its holes
+  (`declaredScans` in `part-scan.ts`).
 - **KV** `assembly-job:{documentId}|{instanceId}|{elementId}` — the run an
   assembly last started (`AssemblyJobStatus`), for six hours: `RUNNING` with
   its workflow run id and each step's state, then how it ended, with each
@@ -1268,9 +1362,19 @@ _Select by_ decides what the picks are:
   assembly, as whole solid parts (`SOLID_BODIES`), each row named "Screw {n}";
   the run decides which picks are screws.
 
-The form offers no flipping for now. The insert route and the planner still
-take flipped holes (`flipped`, `flipScrews`), fastened from the far end of
-their holes, but the panel sends none.
+Each row of Faces and Circular edges has a flip toggle, Onshape's opposite
+direction button, lit while flipped. A flipped pick is fastened from the far
+end of its holes (`flipped`): a face flips every hole in it. Each row of
+Screws to update has one too, and it flips every screw at once
+(`flipScrews`). With FRCDesignApp Companion, the flip arrows on the holes in
+Onshape's view do the same (see
+[Flipping from Onshape's view](#flipping-from-onshapes-view)).
+
+The store keeps the flipped picks by `selectionKey` (`flipped`) and
+`flipScrews`. Taking a pick out drops its flip, and any change to the
+screws picked clears `flipScrews`. A new Select by, or a run starting,
+clears both. The panel sends `flipped` and `flipScrews` only when
+something is flipped, to the check and the run alike.
 
 A run takes one kind: only the lists Select by shows are sent, and changing
 Select by clears every pick. The button sits in a footer stuck to the bottom of
@@ -1349,6 +1453,15 @@ It also answers what the screw follows in the form:
   (`stackParts`). A washer facing the way the screw does is its screw washer;
   one facing back is its nut washer (`stackRoles`).
 
+Planned, it answers what the panel previews too:
+
+- `previews`: where each part of each ready hole would go, and the mesh to
+  draw it with (`previewParts`). See [previews.md](./previews.md).
+- `flips`: a flip arrow on each ready hole, and on each flipped one that
+  doesn't fit, so it can be flipped back (`flipHandles`). It sits on the
+  hole's circular edge and points the way the screw goes in. Its key is the
+  target the hole came from, or `FLIP_SCREWS_KEY` for screws to update.
+
 Each problem has a `ProblemKind` beside its message, for analytics.
 
 The form follows those answers, so a check's problems can be for a screw
@@ -1373,6 +1486,20 @@ edges. It indexes with `IndexScope.PICKS` (step 5 of the caching below). The
 last check's marks stay while the next goes, and the same picks and options
 are checked once. Insert and fasten's lists use
 the same route without options (see [fasten.md](./fasten.md)).
+
+### Flipping from Onshape's view
+
+With FRCDesignApp Companion connected, the panel passes the `flips` of the check
+of the picks as they are (none while one is going) to
+`usePartPreview` beside its previews:
+
+1. The extension draws each as a flip arrow over the hole, in Onshape's
+   manipulator look.
+2. A click on one posts its key back to the panel (`onCompanionFlip`).
+3. The panel toggles that pick's flip (`toggleFlip`), as its row's toggle
+   does. A key that's no longer picked is ignored.
+4. The next check plans it flipped, and answers its previews and arrows on
+   the far side.
 
 ### Caching Onshape's answers
 
@@ -1566,6 +1693,109 @@ recorded with why, and the steps after it are skipped.
     A failure to record is logged and nothing else. See
     [analytics.md](./analytics.md).
 
+### Choosing FeatureScript parts — `POST /api/auto-assembly/declared/check`
+
+On Auto Assembly's page in an assembly, the context bar under the header shows
+**Assemble FeatureScript parts**, in the library's context bar's row
+(`BarRow`). It's disabled while a run goes. Clicking it opens a dialog
+(`AssembleDialog`).
+
+The dialog asks the check route for the parts, afresh each time it opens
+(`useDeclaredPartsQuery`). The route finds them as a run's first step does
+(`indexDeclared`, below) and answers each part's plan, writing nothing. Then
+the dialog shows one of:
+
+- "Finding parts...", while it asks;
+- a notice that the assembly has no FeatureScript parts, when it has none;
+- each part, by its declaration's name, with a checkbox to place it.
+
+A part that's ready starts ticked. One already placed, or that can't be
+placed, is unticked and disabled, with why under it. A ready part whose hole
+has a far side also has **Flip**: placed on the far side, facing the other
+way. That's for a plate mirrored in the assembly, whose bearings an assembly
+mirror doesn't turn. Hovering a part lights up the part it goes on.
+
+**Assemble {n} parts** starts a run with the ticked parts and those flipped,
+and closes the dialog.
+
+### Placing FeatureScript parts — `POST /api/auto-assembly/declared`
+
+The route takes the parts to place and those to flip, by key. It answers 409
+while a run in the same assembly is still going. It needs no fasteners
+loaded. It creates an `AutoAssemblyWorkflow` run of kind
+`AssemblyRunKind.DECLARED_PARTS`, stores it as `RUNNING`, and answers that
+status.
+
+The run takes the same steps a fastener run does, but **Delete screws**, which
+it skips:
+
+1. **Find parts** (`index`, `indexDeclared`):
+    1. Reads the assembly as a fastener run does (`readAssembly`), and walks
+       it to its part occurrences.
+    2. Scans each distinct pinned Part Studio once, six at a time, but
+       standard content (`scanDeclaredParts`). The scan evaluates
+       `part-scan.fs`, which answers each mate connector carrying robot-code's
+       `frcAutoAssembly` attribute on a part. A connector on an Auto Assembly
+       body is left out. Each connector's id is the id of the operation that
+       made it, joined with `.`, as a fasten mate names it. Each connector's
+       far side is the host's circular edge on its axis farthest behind it:
+       the other rim of its hole.
+    3. Moves each connector into the assembly with its part
+       (`assemblyConnectors`). A Part Studio inserted twice gives each
+       instance its own.
+    4. Looks each declaration's document and tab up among the loaded
+       insertables (`findProducts`). Of a tab loaded more than once, the
+       latest load is taken, at its version.
+    5. Plans each connector chosen (`planDeclared`). It is **unplaceable**,
+       with why, when:
+        - the library has no such part, or it isn't a Part Studio;
+        - its load found no mate connector;
+        - it doesn't offer the declared configuration;
+        - it's a screw whose declared nut the library doesn't have, or offer.
+
+        It is **placed** when a part of the same tab has its origin on the
+        connector, or on its far side. A part chosen to flip is flipped when it
+        has a far side; a screw never is. Past 200 parts, the rest are
+        unplaceable until a run again.
+
+    6. With any screw ready, plans each as a picked hole is (`planScrews`),
+       with the loaded fasteners (`getFastenerSet`) and every Part Studio's
+       holes (`indexHoles`, read from the caches the prepare fills):
+        - from its connector, Z out of its holes, into the holes behind it;
+        - through a hole as deep as its `seatHeight` first, as wide as its
+          `seatHoleDiameter`: a COTS hat placed in the same run, which no
+          scan has;
+        - at its declared length, or with none, the length its holes need;
+        - with its declared nut where it comes out the far side, in its size:
+          from the nut's vendor where it makes it, else the screw's, else
+          one that does;
+        - into threads, with none.
+
+        A screw whose holes don't fit is unplaceable, with the planner's
+        reason; one with a library screw already in its hole is placed. A
+        warning is kept on the part. Without fasteners loaded, every screw is
+        unplaceable.
+
+    7. Names each screw and nut as its studio's records name its
+       configuration (`nameParts`).
+    8. Stores each part with its plan (`declared`). With any unplaceable, the
+       step finishes with a warning saying how many.
+
+2. **Insert parts** (`insert`): every ready part, each screw's nut after it,
+   in one `transformedinstances` call (`declaredInserts`), from its product's
+   version, with the declared configuration or a screw's planned one. Each
+   part's origin and axes land on its connector's; a flipped part's land on
+   its far side, Z turned back into the hole; a nut on its holes' far side,
+   facing back.
+3. **Fasten parts**: one fasten mate per part, one at a time (`mate-{n}`),
+   from the part's mate connector (its load's fasten info) to its host
+   connector (`declaredMate`). A flipped part is fastened to the implicit
+   connector at the center of its hole's far rim, which points out of the far
+   face; a nut to its holes' far edge's, as a fastener run's nut is.
+4. **Record inserts**: each part inserted is a use of its product, with
+   `UseSource.FEATURESCRIPT_PARTS`.
+5. **Finish**, as a fastener run does.
+
 ### Reporting
 
 `reportJob` stores the status and pushes `ASSEMBLY_JOB` with the assembly's
@@ -1578,8 +1808,11 @@ failed, at the running step, and the rest skipped.
 
 The page shows the run in a callout above the options — its step while it
 goes, saying the person can keep working, then how it went — with a Details modal
-(`JobDetails`). It lists **Index holes**, with its warning in yellow under it,
-then each screw ("Screw {n}") with its own steps: **Delete screw** for a screw
+(`JobDetails`). A declared-parts run lists **Find parts**, then each part
+under **FeatureScript parts**, by its declaration's name: inserted and
+fastened, already placed, or why it can't be. Hovering one lights up the
+part, or the part it goes on. A fastener run lists **Index holes**, with its
+warning in yellow under it, then each screw ("Screw {n}") with its own steps: **Delete screw** for a screw
 it updates, then **Insert screw**, **Add screw washer**, **Add nut** and **Add
 nut washer**, as the screw has them. A part's step follows the run's insert and
 fasten steps, and finishes with a warning when the part sits unmated. A step
@@ -1639,6 +1872,16 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 - Between edits to the assembly, checking the same picks again asks Onshape
   only for the workspace's tabs.
 - Fasteners are only ever inserted into an assembly in a workspace.
+- A declared part is inserted only from a tab the library loaded, at the
+  version it loaded last, and only fastened to the connector that declared
+  it. Nothing a run does edits a Part Studio.
+- A declared part already on its connector, on either side of its hole, is
+  never inserted again, so running it twice places nothing the second time.
+- A run places only the parts the dialog left ticked, and flips only those
+  whose hole has a far side.
+- A declared screw is planned by the same planner as a picked hole, so it gets
+  only lengths and nuts the catalog says its vendor makes, and none where its
+  holes don't fit.
 - The plan inserted is the run's own, made in its index step; the client never
   sends one.
 - One run at a time in an assembly.
@@ -1653,6 +1896,8 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 | ------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------- |
 | No fasteners are loaded              | The panel says so; insert answers 503                                 | Release them with `fs release`, load the Fasteners group |
 | The hole scan fails in a Part Studio | Index fails, naming Onshape's notice; the rest is skipped             | Fix the Part Studio, or skip what's in it                |
+| The part scan fails in a Part Studio | Find parts fails, naming Onshape's notice; the rest is skipped        | Fix the Part Studio                                      |
+| A declared part isn't in the library | That part is unplaceable, with why; the rest are placed               | Load its group, or release its part set                  |
 | No hole, or nothing fits             | That hole's plan is **no fit**, with why                              | Change the options or the hole                           |
 | The insert fails                     | Nothing is inserted; fastening is skipped                             | Run it again                                             |
 | A mate fails partway                 | The parts so far stay, some unmated                                   | Mate the rest by hand, or undo and run again             |
@@ -1663,6 +1908,25 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 | The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                             |
 
 ## Decisions
+
+- **FeatureScript parts go on their host connectors, with nothing picked.**
+  A feature puts a connector carrying its part's declaration on the part it
+  cut, so the part goes there with no mates to make. Auto Assembly bodies, the
+  simple stand-ins a feature can also draw, are left where they are.
+  Swapping one for its part, keeping its mates, is for later
+  (robot-code's Auto Assembly design doc).
+- **Declared screws go through the hole planner.** A FeatureScript knows
+  where a screw seats, but not what's behind it in the assembly. The planner
+  does, so "automatic length", a nut out the far side, and none into threads
+  come from it as they do for a picked hole. A part placed in the same run, a
+  COTS hat, is a stand-in hole of the thickness the hats part set gives.
+- **Flipping fastens to the hole's far rim.** A flipped part needs a seat on
+  the host's other face, which no FeatureScript declares. The rim's implicit
+  connector is one, and fastening to it is what places a fastener's nut, so a
+  flip needs nothing from robot-code.
+- **A declaration names a tab, not a version.** The run inserts from the
+  version the library loaded last, so a library fix reaches every declaration
+  without a FeatureScript release.
 
 - **The fastener set is cached by FRCDesignLib's cache version.** It changes
   only when a load changes the library, which bumps that version. So an
@@ -1729,6 +1993,10 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   answer, so the FeatureScript sits beside its parser (`hole-scan.fs`, imported
   as text), and a change to either is one commit, reviewed and deployed
   together.
+- **A scan's file is the lambda Onshape evaluates.** Each `.fs` file holds the
+  `function(context is Context, queries)` the endpoint takes, as it is sent,
+  with no header or imports. `fs check` and `fs format` cover it, with std's
+  common.fs in scope (`scripts` in `fs.toml`).
 - **Immutable keys, no webhooks.** A version, a document microversion and a
   tab's microversion each name geometry that can't change, so a scan keyed by
   one is cached for good, and the assembly's own reading says which key is
@@ -1753,10 +2021,12 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   API reference. Fastening a screw or nut to the washer under it puts it at the
   washer's thickness whichever washer was chosen, where moving the mate
   connector by a seat washer would fit only that one.
-- **A run, not a request, and no preview.** Indexing a large assembly and
-  mating each part takes many Onshape calls, longer than anyone should wait on
-  a panel; a workflow keeps going when the panel closes, and its stored status
-  says what each hole got. Its plan is the preview.
+- **A run, not a request.** Indexing a large assembly and mating each part
+  takes many Onshape calls, longer than anyone should wait on a panel; a
+  workflow keeps going when the panel closes, and its stored status says what
+  each hole got. The check's plan is what's previewed, through the preview
+  extension ([previews.md](./previews.md)); without it, the plan's marks on the
+  picks are the preview.
 - **The form is the configuration dialog's.** Its studio parameters are the
   Part Studios' configurations as Onshape answers them, rendered and settled by
   the code the insert menu uses, so a vendor's options show as they do in

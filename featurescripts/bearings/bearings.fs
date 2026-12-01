@@ -1,15 +1,15 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-import(path : "0794d10863d10d98a88c2ab4", version : "d292b4e6b25e9bc8369e8396");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
-export import(path : "9211f87982e44e327e4bdfbc", version : "2199803f5a8d2ec941a6be36");
+export import(path : "bearings/bearingTables.gen.fs", version : "");
 
 /**
  * FRCDesign's library bearings, generated for FRCDesignApp: flanged and radial ball bearings. They're made in a Part
- * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.py), so this dialog is
+ * Studio whose configuration sets every parameter and offers only what's made (see bearingTables.ts), so this dialog is
  * rarely seen: a flat list of enums, with no conditions, which the configuration filters. Each Part Studio fixes the
  * Catalog to its own, and the feature looks the bearing up in that catalog's alone, so an input its configuration hides
  * resolves to the one bearing that studio makes there.
@@ -59,7 +59,7 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         definition.catalog is BearingCatalog;
     }
     {
-        const choices = resolveChoices(BEARINGS[definition.catalog], definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]);
+        const choices = resolveChoices(catalogBearings(BEARINGS, definition.catalog), definition, ["vendor", "bearingType", "bore", "size", "dimensions", "seal"]);
         if (choices.unmade == "bearingType")
         {
             throw regenError("Selected vendor does not make this type of bearing, change the type.", ["bearingType"]);
@@ -133,6 +133,31 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
                     });
         }
     });
+
+/** `entries` (`BEARINGS`, or a level of it) with only the bearings `catalog` makes, and no level left empty. */
+export function catalogBearings(entries is map, catalog is BearingCatalog) returns map
+{
+    var found = {};
+    for (var key, value in entries)
+    {
+        if (value.catalogs != undefined)
+        {
+            if (isIn(catalog, value.catalogs))
+            {
+                found[key] = value;
+            }
+        }
+        else
+        {
+            const inner = catalogBearings(value, catalog);
+            if (size(inner) > 0)
+            {
+                found[key] = inner;
+            }
+        }
+    }
+    return found;
+}
 
 /**
  * `definition` with each of `parameters`, a level of `entries` each, set to the option it stands for (see `resolve`),
@@ -231,7 +256,7 @@ function sealPoint(points is array, index is number) returns Vector
 /**
  * Cuts a bore through the bearing: a hex's corners rounded to its `diameter` where it has one.
  */
-function cutBore(context is Context, id is Id, body is Query, boreShape is map, bottom is ValueWithUnits, width is ValueWithUnits)
+export function cutBore(context is Context, id is Id, body is Query, boreShape is map, bottom is ValueWithUnits, width is ValueWithUnits)
 {
     // From below the bearing to above it, so the cut doesn't share its faces
     const start = bottom - width;
@@ -265,10 +290,10 @@ function cutBore(context is Context, id is Id, body is Query, boreShape is map, 
 }
 
 /**
- * Sets a part's properties from its table entry (see bearingTables.py's `Record`): its name, its vendor and part
+ * Sets a part's properties from its table entry (see bearingTables.ts's `Record`): its name, its vendor and part
  * number, a link to buy it where it has them, and its material and appearance.
  */
-function setBearingProperties(context is Context, body is Query, entry is map)
+export function setBearingProperties(context is Context, body is Query, entry is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : entry.name });
     if (entry.vendor != undefined)

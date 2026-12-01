@@ -29,13 +29,32 @@ export function expectEqual(actual, expected)
 }
 
 /**
- * Throws unless `actual` is within `tolerance` of `expected` (numbers, or values with units).
+ * Throws unless `actual` equals `expected` as std's `tolerantEquals` compares them, with its tolerances: numbers,
+ * lengths, angles, vectors, coordinate systems, planes, lines, transforms.
  */
-export function expectNear(actual, expected, tolerance)
+export function expectTolerantEquals(actual, expected)
 {
-    if (abs(actual - expected) > tolerance)
+    if (!tolerantEquals(actual, expected))
     {
-        throw "Expected " ~ toString(expected) ~ " (within " ~ toString(tolerance) ~ "), but got " ~ toString(actual);
+        throw "Expected " ~ toString(expected) ~ ", but got " ~ toString(actual);
+    }
+}
+
+/**
+ * How closely what we build has to match a vendor's or FRCDesign's model, where a test reads its measurements: a tenth
+ * of a thou, more than accurate enough for robot parts.
+ */
+export const MODEL_ACCURACY = 0.0001 * inch;
+
+/**
+ * Throws unless `actual`, a length or a point, is within `MODEL_ACCURACY` of `measured`, what a model measures it as.
+ */
+export function expectMatchesModel(actual, measured)
+{
+    const off = actual is Vector ? norm(actual - measured) : abs(actual - measured);
+    if (off > MODEL_ACCURACY)
+    {
+        throw "Expected " ~ toString(measured) ~ " (a model's), but got " ~ toString(actual);
     }
 }
 

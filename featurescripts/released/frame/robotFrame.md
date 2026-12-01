@@ -8,7 +8,7 @@ writeup doesn't repeat.
 | File | What it is |
 | --- | --- |
 | `robotFrame.fs` | The feature: its dialog, the chosen frame as a `Stock`, checking its holes, and its editing logic |
-| `frameTables.py` | The frame tables' source (and extrusion and MAXTube cross sections); `fs gen` writes `frameTables.gen.fs` |
+| `frameTables.ts` | The frame tables' source (and extrusion and MAXTube cross sections); `fs gen` writes `frameTables.gen.fs` |
 | `../core/linearStock.fs` | Placing stock, and the Position and Tie holes to end groups |
 | `../core/cutStock.fs` | Building it: its profile extruded and its holes cut (`buildCutStock`) |
 | `vendor/` | Vendors' drawings and STEP files the tables and cross sections come from |
@@ -53,6 +53,8 @@ Since v1.2.0 (`fs changes robotFrame`).
 - WCP's 1x1 and 2x2 3/32 in. wall tubes' walls are 3/32 in. (0.09375 in.), as their 2x1's are, rather than 0.093 in.
 - Ends cut by trims (or miters) are tagged as frame caps, as an uncut end is, and shown (or colored) with the tied
   holes; they weren't.
+- Frame asks no question with one answer: a level with one option is gone (Last Anvil's 2x1 and its wall, REV's
+  Angle size, a tube's one wall, ThriftyBot's 2x1). Existing documents' frames still resolve.
 
 ## Strings
 

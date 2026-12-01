@@ -3,9 +3,6 @@
         "streetsidesoftware.code-spell-checker",
         "esbenp.prettier-vscode",
         "dbaeumer.vscode-eslint",
-        "vitest.explorer",
-        "ms-python.python"
-    ],
-    // The Python isn't formatted with Black: formatting on save would rewrite whole files
-    "unwantedRecommendations": ["ms-python.black-formatter"]
+        "vitest.explorer"
+    ]
 }

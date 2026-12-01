@@ -71,6 +71,8 @@ enum UseSource {
     RECENTS = "recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
+    /** An Auto Assembly run placing the parts FeatureScripts declared. */
+    FEATURESCRIPT_PARTS = "featurescript_parts",
     /** Imported from the legacy app's log, which never recorded where a use started. */
     UNKNOWN = "unknown",
     /** An edit, which inserts each copy it changes again; see `features/edit-parts`. */
@@ -1153,7 +1155,8 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   an insert also its target tab type and the quick-insert, fasten, fastenable
   (the part offered insert and fasten), preselected (fastened to picks made
   beforehand) and insert-location flags, which a download leaves null; an Auto
-  Assembly run's inserts have source `auto_assembly`, and an edit's `edit`; a version run adds its kind,
+  Assembly run's inserts have source `auto_assembly`, a FeatureScript parts
+  run's `featurescript_parts`, and an edit's `edit`; a version run adds its kind,
   scope, whether it was update-only, its outcome, and how many steps failed,
   versions it created and tabs it updated. A report adds its topic, category,
   source and the team number the reporter gave, a part report the element
@@ -1208,7 +1211,8 @@ no foreign key crosses between them):
   `insert` and `download` rows and either can be read alone. Beside its
   favorite, fasten and quick-insert counts it keeps, of inserts into an
   assembly of a part offering insert and fasten, `fastenable_count`, with the
-  `preselected_count` and `auto_assembly_count` inside it.
+  `preselected_count` and `auto_assembly_count` inside it. Both of Auto
+  Assembly's sources count toward `auto_assembly_count`, and toward its reach.
   `daily_target_metrics` and `daily_insertable_metrics` split by `UseTarget`:
   an insert's target tab type (`PARTSTUDIO`, `ASSEMBLY`, the same strings as
   `ElementType`), or `DOWNLOAD`. The targets sum to the uses.
@@ -1296,7 +1300,9 @@ no foreign key crosses between them):
    their replacements are inserts like any other. An edit
    ([edit-parts.md](./edit-parts.md)) calls `recordInserts` with an insert per
    copy it replaced, source `edit`, which the dashboard's source mix lists as
-   **Edit parts**;
+   **Edit parts**; a FeatureScript parts run calls `recordDeclaredInserts`,
+   an insert per part it placed, source `featurescript_parts`, which the
+   source mix lists as **FeatureScript parts**;
    `POST /api/step-export` calls `trackDownload` once Onshape accepts the
    export (see [download.md](./download.md)); `/init`'s
    handoff calls `POST /api/app-open`, which calls `trackAppOpen`; the
@@ -1478,7 +1484,7 @@ new way to reach the feature it shipped ("Button", "Context menu",
 feature's releases came with it, so that marker names the release alone. A nudge is something pointing people at the feature: a blue dot, a
 tip, a suggestion on its page, or a card on the splash screen. A tip making one part of a feature faster
 isn't one. A marker reads its nudge's name where it has one ("Suggested
-links"), else its kind. A nudge still on cert has no day and no marker until
+links"), else its kind. A nudge still on staging has no day and no marker until
 it reaches `main`. A label faces the middle of the chart, and one that would
 touch an earlier label drops a row. The tooltip gives a share's users and active users beside it.
 
