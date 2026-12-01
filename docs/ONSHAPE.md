@@ -225,7 +225,11 @@ the app makes of them.
   every Onshape user — _documented_. An enterprise's document is never public
   — _observed_. Whether any user may also export one is _unverified_. Some reads
   of a public document answer without credentials, but a translation doesn't
-  ("Unauthenticated API request", 401) — _observed_.
+  ("Unauthenticated API request", 401) — _observed_. Listing a public or
+  link-shared document's tabs is one of them: `fs` and demo mode
+  (`environments/demo.ts`) list them so — _observed_.
+- **A private OAuth app can be shared with a team,** whose members then see its
+  extensions; nobody else does — _observed_ by the owner, 2026-12-01.
 - **Teams** are owned by a company, or by a person (an old kind Onshape no
   longer creates). A team's events reach only a webhook registered on the
   company that owns it, by an admin of that company; a person's team has no

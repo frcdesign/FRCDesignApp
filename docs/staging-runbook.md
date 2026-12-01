@@ -11,10 +11,10 @@ needed again, except where a step says so.
 
 ## 1. Check whether a new grant signs you out elsewhere
 
-Staging signs in through production's OAuth app, so this has to be known
-before anyone relies on staging. Whether a new grant for the same user and app
-revokes that user's other refresh tokens is unverified
-([ONSHAPE.md](./ONSHAPE.md)).
+Staging signs in through production's OAuth app. Whether a new grant for the
+same user and app revokes that user's other refresh tokens is unverified
+([ONSHAPE.md](./ONSHAPE.md)). Either way staging works; at worst, someone
+switching between production and staging signs in again on each.
 
 1. In one browser, open <https://app.frcdesign.org> outside Onshape and sign
    in as the owner. Note the time.
@@ -25,9 +25,8 @@ revokes that user's other refresh tokens is unverified
 **It worked** if the first browser is still signed in. Record it in
 `docs/ONSHAPE.md` as _observed_, with the date.
 
-If the first browser is signed out, a grant revokes the others. Stop here:
-signing in on staging would sign people out of production. Staging then needs
-an OAuth app of its own before going on.
+If the first browser is signed out, a grant revokes the others: record that
+too.
 
 ## 2. Add staging's callback to production's OAuth app
 
@@ -43,28 +42,36 @@ do: staging signs them in and holds their tokens.
 
 ## 3. Create the staging Onshape app
 
-A private OAuth app, only for its extensions: sign-in still goes through
-production's.
+A private OAuth app, only for its extensions. Sign-in goes through
+production's app, so this one's client id and secret are never used.
 
 1. In the developer portal, **Create new OAuth application**:
     - Name: FRCDesignApp Staging
     - Primary format: `com.frc-design-app.staging`
-    - Redirect URLs: `https://staging.frcdesign.org/auth/callback`
-    - OAuth URL: `https://staging.frcdesign.org/auth/sign-in`
     - Permissions: read your profile information, read your documents
-2. On its **Extensions** tab, add the README test app's two, with
-   `https://staging.frcdesign.org` in place of `https://dev.frcdesign.org`.
+    - Redirect URLs and OAuth URL: unused. If the form insists on them, give
+      `https://staging.frcdesign.org/auth/callback` and
+      `https://staging.frcdesign.org/auth/sign-in`.
+2. On its **Extensions** tab, add two, each with the icon
+   `public/frc-design-app-staging.svg` (the yellow book), **Location** Element
+   right panel, and these:
+    - "FRC Design App Staging", **Context** Inside assembly, **Action URL**:
+      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+    - "FRC Design App Staging", **Context** Inside part studio, **Action URL**:
+      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
 3. In the [App Store](https://cad.onshape.com/appstore/myapps), **My apps**,
    subscribe to it.
 
 **It worked** if a document's right panel shows its icon. It opens an error
 page until step 10 deploys staging.
 
-## 4. Check who sees the staging app's extensions
+## 4. Share the staging app with the admin team
 
-Who sees a private app's extensions is unverified. Signed in as a tester's
-account, look for the icon; if it's missing, try sharing the app to them.
-Record what made it show in `docs/ONSHAPE.md` as _observed_.
+Share the private app with the admin team, so its members see the staging
+extensions and no one else does.
+
+**It worked** if a team member, signed in as themselves, sees the yellow book
+in a document's right panel.
 
 ## 5. Note the account's workers.dev subdomain
 
@@ -118,8 +125,9 @@ npx --yes wrangler@4.169.1 deploy -c wrangler.preview.jsonc
 
 In the repo's **Settings**, **Environments**:
 
-1. **`staging`**: create it, with the `cert` environment's secrets. Deployment
-   branches: `staging`.
+1. **`staging`**: create it; GitHub can't rename `cert`. Add the same secrets
+   `cert` has, with their values again, since GitHub never shows a secret's
+   value. Deployment branches: `staging`.
 2. **`pr`**: create it, with two secrets and nothing else:
     - `CLOUDFLARE_API_TOKEN`: step 6's token;
     - `CLOUDFLARE_ACCOUNT_ID`: the account's id.
@@ -219,12 +227,13 @@ Then **Reload all** on staging, as the owner.
 ## 14. Choose the demo document
 
 1. Pick an Onshape document you keep, for demos, with a Part Studio and an
-   Assembly.
-2. In a pull request, set these in `wrangler.jsonc`'s `staging` vars: Previews
-   take them from there.
-    - `DEMO_DOCUMENT_ID`: the document;
-    - `DEMO_WORKSPACE_ID`: its main workspace;
-    - `DEMO_PART_STUDIO_ID` and `DEMO_ASSEMBLY_ID`: the two tabs.
+   Assembly. Make it public, or share it by link: the app reads its tabs
+   without signing in.
+2. In a pull request, set `DEMO_DOCUMENT_URL` in `wrangler.jsonc`'s `staging`
+   vars to its url, opened in its main workspace
+   (`https://cad.onshape.com/documents/<id>/w/<id>/e/<id>`). Previews take it
+   from there. The tab the url is open in is the one demo mode opens for its
+   kind; for the other kind, the document's first.
 
 **It worked** if staging's settings offer **Demo document**, and in it an
 insert is disabled with "The demo document is read-only".

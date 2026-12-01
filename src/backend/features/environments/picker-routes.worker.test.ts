@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
+import { parseDemoUrl, resolveDemoDocument } from "./demo";
 import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
 import { BACKEND_DOCUMENT_ID } from "./settings";
@@ -145,5 +146,82 @@ describe("staging's picker", () => {
             { ...STAGING, WORKERS_SUBDOMAIN: undefined }
         );
         expect((await res.json<EnvironmentList>()).previews).toEqual([]);
+    });
+});
+
+describe("demo mode's document", () => {
+    const WORKSPACE = "b".repeat(24);
+    const STUDIO = "c".repeat(24);
+    const ASSEMBLY = "d".repeat(24);
+    const URL_ = `https://cad.onshape.com/documents/${DOCUMENT}/w/${WORKSPACE}/e/${STUDIO}`;
+    afterEach(() => vi.restoreAllMocks());
+
+    it("reads a document url, which has to name its workspace", () => {
+        expect(parseDemoUrl(URL_)).toEqual({
+            documentId: DOCUMENT,
+            workspaceId: WORKSPACE,
+            elementId: STUDIO
+        });
+        expect(
+            parseDemoUrl(`https://cad.onshape.com/documents/${DOCUMENT}`)
+        ).toBeUndefined();
+    });
+
+    it("finds its Part Studio and Assembly without credentials, and keeps them", async () => {
+        const fetchMock = vi
+            .spyOn(globalThis, "fetch")
+            .mockImplementation((_input, init) => {
+                expect(new Headers(init?.headers).has("Authorization")).toBe(
+                    false
+                );
+                return Promise.resolve(
+                    Response.json([
+                        { id: "e".repeat(24), elementType: "BLOB" },
+                        { id: ASSEMBLY, elementType: "ASSEMBLY" },
+                        { id: STUDIO, elementType: "PARTSTUDIO" }
+                    ])
+                );
+            });
+        const ask = async () =>
+            (
+                await (
+                    await createTestApp().request(
+                        "/api/environment",
+                        {},
+                        {
+                            ...STAGING,
+                            DEMO_DOCUMENT_URL: URL_
+                        }
+                    )
+                ).json<{ demo?: unknown }>()
+            ).demo;
+        const demo = {
+            documentId: DOCUMENT,
+            workspaceId: WORKSPACE,
+            partStudioId: STUDIO,
+            assemblyId: ASSEMBLY
+        };
+        expect(await ask()).toEqual(demo);
+        expect(await ask()).toEqual(demo);
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("offers none in production, or when Onshape won't show the document", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("", { status: 403 })
+        );
+        expect(
+            await resolveDemoDocument({
+                ...STAGING,
+                DEMO_DOCUMENT_URL: `https://cad.onshape.com/documents/${"f".repeat(24)}/w/${WORKSPACE}`
+            })
+        ).toBeUndefined();
+        expect(
+            await resolveDemoDocument({
+                ...env,
+                ENVIRONMENT: "production",
+                DEMO_DOCUMENT_URL: URL_
+            })
+        ).toBeUndefined();
     });
 });

@@ -81,10 +81,9 @@ describe("a Preview's wrangler config", () => {
         ).toContain("PREVIEW_WORKFLOW_RUNNER");
     });
 
-    it("takes demo mode's ids from staging's vars", () => {
+    it("takes demo mode's document from staging's vars", () => {
         const demo = {
-            DEMO_DOCUMENT_ID: "a".repeat(24),
-            DEMO_WORKSPACE_ID: "b".repeat(24)
+            DEMO_DOCUMENT_URL: `https://cad.onshape.com/documents/${"a".repeat(24)}`
         };
         const withDemo = previewConfig(
             {
@@ -99,7 +98,7 @@ describe("a Preview's wrangler config", () => {
             BUILD
         );
         expect(withDemo.previews.vars).toMatchObject(demo);
-        expect(config.previews.vars).not.toHaveProperty("DEMO_DOCUMENT_ID");
+        expect(config.previews.vars).not.toHaveProperty("DEMO_DOCUMENT_URL");
     });
 
     it("needs staging's workers.dev subdomain", () => {

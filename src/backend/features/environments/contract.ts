@@ -17,6 +17,6 @@ export interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** In a pull request's Preview, once every `DEMO_*` id is set. */
+    /** On staging and in a pull request's Preview, once `DEMO_DOCUMENT_URL` names a public document with a Part Studio and an Assembly. */
     demo?: DemoDocument;
 }

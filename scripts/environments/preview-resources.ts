@@ -39,13 +39,8 @@ function stagingVars(base: Json): Json {
     return (env.staging?.vars ?? {}) as Json;
 }
 
-/** Demo mode's ids, which a Preview takes from staging's vars. */
-const DEMO_VARS = [
-    "DEMO_DOCUMENT_ID",
-    "DEMO_WORKSPACE_ID",
-    "DEMO_PART_STUDIO_ID",
-    "DEMO_ASSEMBLY_ID"
-];
+/** Demo mode's document, which a Preview takes from staging's vars. */
+const DEMO_VARS = ["DEMO_DOCUMENT_URL"];
 
 /** The account's workers.dev subdomain, from wrangler.jsonc's staging vars. */
 export function workersSubdomainOf(base: Json): string {

@@ -49,12 +49,8 @@ export interface AppBindings {
     PREVIEW_NAME?: string;
     /** On staging, the account's workers.dev subdomain the Previews are served under; unset lists none. */
     WORKERS_SUBDOMAIN?: string;
-    /** Demo mode's document, which nothing changes; see `features/environments/demo.ts` and `lib/onshape/read-only.ts`. */
-    DEMO_DOCUMENT_ID?: string;
-    /** The demo document's workspace and tabs. */
-    DEMO_WORKSPACE_ID?: string;
-    DEMO_PART_STUDIO_ID?: string;
-    DEMO_ASSEMBLY_ID?: string;
+    /** Demo mode's document, a public Onshape document's url, which nothing changes; see `features/environments/demo.ts` and `lib/onshape/read-only.ts`. */
+    DEMO_DOCUMENT_URL?: string;
     /** On staging, a read-only GitHub token the picker lists pull requests with; unset asks GitHub without one. */
     GITHUB_TOKEN?: string;
     /** Signs render tickets (`generated-parts/render-ticket.ts`); unset, the browser can't upload renders. */
