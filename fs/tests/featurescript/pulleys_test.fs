@@ -42,6 +42,11 @@ export function testEveryPulleyFits()
             {
                 for (var width, pulley in widths)
                 {
+                    if (pulley.molded)
+                    {
+                        expectMoldedPulleyFits(pulley);
+                        continue;
+                    }
                     const hub = hubProfile(pulley);
                     expectTolerantEquals(hub[0], hub[size(hub) - 1]);
                     // The flanges' flare stays inside the pulley's ends
@@ -66,6 +71,28 @@ export function testEveryPulleyFits()
                 }
             }
         }
+    }
+}
+
+/** A molded pulley's core is inside its teeth's roots, its layers stack, and its engraving is on its flanges. */
+function expectMoldedPulleyFits(pulley is map)
+{
+    const root = getPulleyRadius(5 * millimeter, pulley.teeth) - 2.65 * millimeter;
+    expectTrue(pulley.coreRadius < root, "Core past the teeth's roots: " ~ pulley.partNumber);
+    var bottom = undefined;
+    for (var layer in pulley.layers)
+    {
+        expectTrue(layer.bottom < layer.top, "Empty layer: " ~ pulley.partNumber);
+        expectTrue(bottom == undefined || tolerantEquals(layer.bottom, bottom) || layer.bottom > bottom, "Layers out of order: " ~ pulley.partNumber);
+        expectTrue(size(layer.points) > 0 && size(layer.profile) > 0, "Layer without faces: " ~ pulley.partNumber);
+        bottom = layer.top;
+    }
+    if (pulley.flangeDiameter != undefined)
+    {
+        expectEqual(measured(pulley.layers[0].bottom), measured(-pulley.halfWidth));
+        expectEqual(measured(pulley.layers[size(pulley.layers) - 1].top), measured(pulley.halfWidth));
+        expectTrue(pulley.textDiameter / 2 - pulley.textHeight / 2 >= pulley.coreRadius, "Text on the core: " ~ pulley.partNumber);
+        expectTrue(pulley.textDiameter / 2 + pulley.textHeight / 2 <= pulley.flangeDiameter / 2 - pulley.rimChamfer, "Text past the flange: " ~ pulley.partNumber);
     }
 }
 

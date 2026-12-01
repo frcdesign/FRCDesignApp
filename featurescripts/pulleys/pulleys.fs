@@ -5,6 +5,7 @@ import(path : "core/bore.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/text.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 // Also exports the enums used as parameter types
@@ -13,12 +14,13 @@ export import(path : "pulleys/pulleyTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's aluminum HTD 5 mm timing pulleys, in a Part Studio
+ * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's HTD 5 mm timing pulleys, in a Part Studio
  * whose configuration sets every parameter and offers only what's made (see pulleyTables.ts), so this dialog is a flat
  * list of enums, with no conditions.
  *
  * Each pulley is centered on the origin, along the Z axis: its teeth, a flange on each side of them, and its hub, with
- * WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y. Its mate connector is at the origin,
+ * WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y; a molded (HXL) one is its teeth and
+ * flat flanges, engraved on both. Its mate connector is at the origin,
  * with Z along the axis and X toward +X, and ones on its +Z and -Z ends point out of it.
  */
 annotation { "Feature Type Name" : "Pulley",
@@ -55,14 +57,17 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         const pulley = choices.made;
 
         // 1. Its teeth, hub and flanges, with its pockets cut
-        const body = pulleyBody(context, id + "body", pulley);
+        const body = pulley.molded ? moldedBody(context, id + "body", pulley) : pulleyBody(context, id + "body", pulley);
 
-        // 2. Its bore, its notch, and WCP's engraving
-        cutBores(context, id + "bore", pulleyBore(pulley), [XY_PLANE], [undefined], [body], function(errorId is Id)
-            {
-                pulleyBody(context, errorId, pulley);
-            });
-        if (!pulley.hexBore)
+        // 2. Its bore (a molded one's is in its sections), its notch, and WCP's engraving
+        if (!pulley.molded)
+        {
+            cutBores(context, id + "bore", pulleyBore(pulley), [XY_PLANE], [undefined], [body], function(errorId is Id)
+                {
+                    pulleyBody(context, errorId, pulley);
+                });
+        }
+        if (!pulley.molded && !pulley.hexBore)
         {
             // WCP's SplineXS bore's teeth stop short of the shaft's: their tips are on this circle
             cutBores(context, id + "splineTips", SPLINE_XS_TIPS, [XY_PLANE], [undefined], [body], function(errorId is Id)
@@ -70,8 +75,14 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
                     pulleyBody(context, errorId, pulley);
                 });
         }
-        cutNotch(context, id + "notch", pulley, body);
-        engraveText(context, id + "text", pulley, body);
+        if (!pulley.molded)
+        {
+            cutNotch(context, id + "notch", pulley, body);
+        }
+        if (pulley.textDiameter != undefined)
+        {
+            engraveText(context, id + "text", pulley, body);
+        }
 
         // 3. Center it, and mark its ends, each pointing out of it
         opMateConnector(context, id + "mateConnector", {
@@ -148,6 +159,130 @@ export function pulleyBody(context is Context, id is Id, pulley is map) returns 
     }
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     return body;
+}
+
+/**
+ * A molded pulley: its teeth round its core, and on a 9 mm one, a flat flange each side, chamfered toward the teeth and
+ * rounded on its face, beyond its core. Its core is WCP's, in layers (`layers`): each a sketch of the section of WCP's
+ * model between two heights, its faces found by a point in each, extruded between them.
+ */
+export function moldedBody(context is Context, id is Id, pulley is map) returns Query
+{
+    sketchPulleyProfile(context, id + "profile", XY_PLANE, BeltType._5_MM_HTD, pulley.teeth, 0 * meter);
+    opExtrude(context, id + "teeth", {
+                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : pulley.teethHalfWidth,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : pulley.teethHalfWidth
+            });
+    const body = qCreatedBy(id + "teeth", EntityType.BODY);
+    const core = newSketchOnPlane(context, id + "core", { "sketchPlane" : XY_PLANE });
+    skCircle(core, "core", { "center" : vector(0, 0) * meter, "radius" : pulley.coreRadius });
+    skSolve(core);
+    opExtrude(context, id + "coreCut", {
+                "entities" : qSketchRegion(id + "core"),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.THROUGH_ALL,
+                "startBound" : BoundingType.THROUGH_ALL
+            });
+    opBoolean(context, id + "ring", {
+                "tools" : qCreatedBy(id + "coreCut", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+
+    if (pulley.flangeDiameter != undefined)
+    {
+        const rim = pulley.flangeDiameter / 2;
+        const inner = pulley.teethHalfWidth;
+        const face = pulley.halfWidth;
+        const round = pulley.rimRound;
+        const sketch = newSketchOnPlane(context, id + "flanges", { "sketchPlane" : PROFILE_PLANE });
+        for (var side in [-1, 1])
+        {
+            const at = function(r is ValueWithUnits, z is ValueWithUnits) returns Vector
+                {
+                    return vector(r, z * side);
+                };
+            const name = "side" ~ (side + 1);
+            skPolyline(sketch, name ~ "outline", { "points" : [at(rim - round, face), at(pulley.coreRadius, face), at(pulley.coreRadius, inner),
+                            at(rim - pulley.rimChamfer, inner), at(rim, inner + pulley.rimChamfer), at(rim, face - round)] });
+            skArc(sketch, name ~ "round", {
+                        "start" : at(rim, face - round),
+                        "mid" : at(rim - round * (1 - cos(45 * degree)), face - round * (1 - sin(45 * degree))),
+                        "end" : at(rim - round, face)
+                    });
+        }
+        skSolve(sketch);
+        opRevolve(context, id + "revolve", {
+                    "entities" : qSketchRegion(id + "flanges"),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+    }
+
+    for (var i, layer in pulley.layers)
+    {
+        const layerId = id + ("layer" ~ i);
+        const sketch = newSketchOnPlane(context, layerId + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION) });
+        sketchSection(sketch, layer.profile);
+        skSolve(sketch);
+        const regions = qSketchRegion(layerId + "sketch");
+        opExtrude(context, layerId + "extrude", {
+                    "entities" : qUnion(mapArray(layer.points, function(point)
+                            {
+                                return qContainsPoint(regions, vector(point[0], point[1], layer.bottom));
+                            })),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : layer.top - layer.bottom
+                });
+    }
+
+    opBoolean(context, id + "union", {
+                "tools" : qUnion([body, qCreatedBy(id + "revolve", EntityType.BODY), qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID)]),
+                "operationType" : BooleanOperationType.UNION
+            });
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    return body;
+}
+
+/**
+ * Adds a molded pulley's section to `sketch`: its entities as `pulleyTables.ts` writes them, in millimeters.
+ */
+function sketchSection(sketch is Sketch, entities is array)
+{
+    const at = function(x is number, y is number) returns Vector
+        {
+            return vector(x, y) * millimeter;
+        };
+    for (var i, entity in entities)
+    {
+        const name = "section" ~ i;
+        if (entity[0] == 0)
+        {
+            skLineSegment(sketch, name, { "start" : at(entity[1], entity[2]), "end" : at(entity[3], entity[4]) });
+        }
+        else if (entity[0] == 1)
+        {
+            skArc(sketch, name, { "start" : at(entity[1], entity[2]), "mid" : at(entity[3], entity[4]), "end" : at(entity[5], entity[6]) });
+        }
+        else if (entity[0] == 2)
+        {
+            skCircle(sketch, name, { "center" : at(entity[1], entity[2]), "radius" : entity[3] * millimeter });
+        }
+        else
+        {
+            var points = [];
+            for (var j = 1; j < size(entity); j += 2)
+            {
+                points = append(points, at(entity[j], entity[j + 1]));
+            }
+            skFitSpline(sketch, name, { "points" : points });
+        }
+    }
 }
 
 /**
@@ -286,110 +421,34 @@ function cutNotch(context is Context, id is Id, pulley is map, body is Query)
 }
 
 /**
- * WCP's engraving on its +Z flange, as WCP etches it: its tooth count and belt round the top (+Y), and WCP round the
- * bottom, each reading clockwise with the tops of its letters outward.
+ * WCP's engraving, as WCP etches it: its tooth count and belt round the top (+Y), and WCP round the bottom, each reading
+ * clockwise with the tops of its letters outward. It's on an aluminum pulley's +Z flange, and on both of a molded one's,
+ * its halves being the same molding, so each reads so from its own side.
  */
 function engraveText(context is Context, id is Id, pulley is map, body is Query)
 {
-    const radius = pulley.textDiameter / 2;
-    const regions = qUnion([
-                arcText(context, id + "size", pulley.teeth ~ "T - HTD 5mm", radius, pulley.textHeight, pulley.flangeHalfWidth, 90 * degree),
-                arcText(context, id + "vendor", "WCP", radius, pulley.textHeight, pulley.flangeHalfWidth, 270 * degree)
-            ]);
-    // The evaluator draws no text, so `fs render`'s pulleys have none
-    if (!isQueryEmpty(context, regions))
+    const face = pulley.molded ? pulley.halfWidth : pulley.flangeHalfWidth;
+    for (var side in (pulley.molded ? [1, -1] : [1]))
     {
-        opExtrude(context, id + "extrude", {
+        const sideId = id + ("side" ~ (side + 1));
+        const normal = side * Z_DIRECTION;
+        const regions = qUnion([
+                    arcTextFacing(context, sideId + "size", pulley.teeth ~ "T - HTD 5mm", pulley.textDiameter / 2, pulley.textHeight, side * face, 90 * degree, normal),
+                    arcTextFacing(context, sideId + "vendor", "WCP", pulley.textDiameter / 2, pulley.textHeight, side * face, 270 * degree, normal)
+                ]);
+        opExtrude(context, sideId + "extrude", {
                     "entities" : regions,
-                    "direction" : -Z_DIRECTION,
+                    "direction" : -normal,
                     "endBound" : BoundingType.BLIND,
                     "endDepth" : pulley.engravingDepth
                 });
-        opBoolean(context, id + "engrave", {
-                    "tools" : qCreatedBy(id + "extrude", EntityType.BODY),
-                    "targets" : body,
-                    "operationType" : BooleanOperationType.SUBTRACTION
-                });
     }
-    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-}
-
-/**
- * Sketches `text` round a circle of `radius` about Z, at height `z`, centered at `angle` (from +X, counterclockwise),
- * reading clockwise with the tops of its letters outward, each letter `height` tall about the circle. Returns its
- * regions, or nothing where no text can be drawn.
- */
-function arcText(context is Context, id is Id, text is string, radius is ValueWithUnits, height is ValueWithUnits, z is ValueWithUnits,
-    angle is ValueWithUnits) returns Query
-{
-    const whole = textWidth(context, id + "whole", text, height);
-    if (whole == undefined)
-    {
-        return qNothing();
-    }
-    // A space's width: kerning aside, what it adds between two letters
-    const space = textWidth(context, id + "spaced", "T T", height) - textWidth(context, id + "unspaced", "TT", height);
-
-    var regions = [];
-    var along = 0 * meter;
-    for (var i, character in splitIntoCharacters(text))
-    {
-        if (character == " ")
-        {
-            along += space;
-            continue;
-        }
-        const sketchId = id + ("letter" ~ i);
-        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : XY_PLANE });
-        skText(sketch, "text", {
-                    "text" : character,
-                    "fontName" : "OpenSans-Regular.ttf",
-                    "firstCorner" : vector(0 * meter, height / 2),
-                    "secondCorner" : vector(1 * meter, -height / 2)
-                });
-        skSolve(sketch);
-        const width = evLength(context, { "entities" : textBox(sketchId) });
-        const at = angle + (whole / 2 - along - width / 2) / radius * radian;
-        const outward = vector(cos(at), sin(at), 0);
-        const clockwise = vector(sin(at), -cos(at), 0);
-        cleanup(context, sketchId + "deleteBox", qCreatedBy(sketchId, EntityType.BODY)->qConstructionFilter(ConstructionObject.YES));
-        // Its inner faces are lost to the transform without tracking them
-        regions = append(regions, startTracking(context, qSketchRegion(sketchId, true)));
-        opTransform(context, sketchId + "place", {
-                    "bodies" : qCreatedBy(sketchId, EntityType.BODY),
-                    "transform" : toWorld(coordSystem(vector(0 * meter, 0 * meter, z) + outward * radius, clockwise, Z_DIRECTION)) *
-                        transform(vector(-width / 2, 0 * meter, 0 * meter))
-                });
-        along += width;
-    }
-    return qUnion(regions);
-}
-
-/**
- * How wide `text` is, `height` tall, as Onshape lays it out; or `undefined` where no text can be drawn.
- */
-function textWidth(context is Context, id is Id, text is string, height is ValueWithUnits)
-{
-    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : XY_PLANE });
-    skText(sketch, "text", {
-                "text" : text,
-                "fontName" : "OpenSans-Regular.ttf",
-                "firstCorner" : vector(0 * meter, height / 2),
-                "secondCorner" : vector(1 * meter, -height / 2)
+    opBoolean(context, id + "engrave", {
+                "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
             });
-    skSolve(sketch);
-    const top = textBox(id);
-    const width = isQueryEmpty(context, top) ? undefined : evLength(context, { "entities" : top });
-    cleanup(context, id + "delete", qCreatedBy(id, EntityType.BODY));
-    return width;
-}
-
-/**
- * The top of the box Onshape lays a sketch's text out in: as wide as the text.
- */
-function textBox(sketchId is Id) returns Query
-{
-    return qCreatedBy(sketchId, EntityType.EDGE)->qConstructionFilter(ConstructionObject.YES)->qNthElement(1);
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 }
 
 function setPulleyProperties(context is Context, body is Query, pulley is map)
@@ -397,7 +456,7 @@ function setPulleyProperties(context is Context, body is Query, pulley is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : pulley.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : pulley.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : pulley.partNumber });
-    // 6061-T6, black anodized
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
+    // WCP's aluminum pulleys are 6061-T6, black anodized; its molded ones black plastic
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : pulley.molded ? NYLON : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
 }

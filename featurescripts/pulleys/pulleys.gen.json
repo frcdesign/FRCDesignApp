@@ -368,6 +368,150 @@
           "partNumber": "WCP-0994",
           "url": "https://wcproducts.com/products/htd-timing-pulleys",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T30",
+            "width": "MM_9"
+          },
+          "name": "30t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2036",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T30",
+            "width": "IN_5_16"
+          },
+          "name": "30t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2037",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "width": "MM_9"
+          },
+          "name": "36t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2038",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "width": "IN_5_16"
+          },
+          "name": "36t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2039",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "width": "MM_9"
+          },
+          "name": "42t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2040",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "width": "IN_5_16"
+          },
+          "name": "42t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2041",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "width": "MM_9"
+          },
+          "name": "48t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2042",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "width": "IN_5_16"
+          },
+          "name": "48t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2043",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "width": "MM_9"
+          },
+          "name": "60t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2044",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "width": "IN_5_16"
+          },
+          "name": "60t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2045",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "width": "MM_9"
+          },
+          "name": "72t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2046",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "width": "IN_5_16"
+          },
+          "name": "72t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2047",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
         }
       ]
     }
@@ -384,7 +528,6 @@
       "bore": "SPLINE_XS",
       "teeth": 12,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.019098593,
       "flangeDiameter": 0.023,
       "overallWidth": 0.0142875,
@@ -396,7 +539,6 @@
       "bore": "SPLINE_XS",
       "teeth": 12,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.019098593,
       "flangeDiameter": 0.023,
       "overallWidth": 0.022225,
@@ -408,7 +550,6 @@
       "bore": "SPLINE_XS",
       "teeth": 14,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.022281692,
       "flangeDiameter": 0.026,
       "overallWidth": 0.0142875,
@@ -420,7 +561,6 @@
       "bore": "SPLINE_XS",
       "teeth": 14,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.022281692,
       "flangeDiameter": 0.026,
       "overallWidth": 0.022225,
@@ -432,7 +572,6 @@
       "bore": "SPLINE_XS",
       "teeth": 15,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.023873241,
       "flangeDiameter": 0.028,
       "overallWidth": 0.0142875,
@@ -444,7 +583,6 @@
       "bore": "SPLINE_XS",
       "teeth": 15,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.023873241,
       "flangeDiameter": 0.028,
       "overallWidth": 0.022225,
@@ -456,7 +594,6 @@
       "bore": "SPLINE_XS",
       "teeth": 16,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.025464791,
       "flangeDiameter": 0.029,
       "overallWidth": 0.0142875,
@@ -468,7 +605,6 @@
       "bore": "SPLINE_XS",
       "teeth": 16,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.025464791,
       "flangeDiameter": 0.029,
       "overallWidth": 0.022225,
@@ -480,7 +616,6 @@
       "bore": "SPLINE_XS",
       "teeth": 18,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.02864789,
       "flangeDiameter": 0.032,
       "overallWidth": 0.0142875,
@@ -492,7 +627,6 @@
       "bore": "SPLINE_XS",
       "teeth": 18,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.02864789,
       "flangeDiameter": 0.032,
       "overallWidth": 0.022225,
@@ -504,7 +638,6 @@
       "bore": "SPLINE_XS",
       "teeth": 20,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.031830989,
       "flangeDiameter": 0.036,
       "overallWidth": 0.0142875,
@@ -516,7 +649,6 @@
       "bore": "SPLINE_XS",
       "teeth": 20,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.031830989,
       "flangeDiameter": 0.036,
       "overallWidth": 0.022225,
@@ -528,7 +660,6 @@
       "bore": "SPLINE_XS",
       "teeth": 24,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.038197186,
       "flangeDiameter": 0.042,
       "overallWidth": 0.0142875,
@@ -540,7 +671,6 @@
       "bore": "SPLINE_XS",
       "teeth": 24,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.038197186,
       "flangeDiameter": 0.042,
       "overallWidth": 0.022225,
@@ -552,7 +682,6 @@
       "bore": "SPLINE_XS",
       "teeth": 30,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.047746483,
       "flangeDiameter": 0.051,
       "overallWidth": 0.0142875,
@@ -564,7 +693,6 @@
       "bore": "SPLINE_XS",
       "teeth": 30,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.047746483,
       "flangeDiameter": 0.051,
       "overallWidth": 0.022225,
@@ -576,7 +704,6 @@
       "bore": "SPLINE_XS",
       "teeth": 36,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.05729578,
       "flangeDiameter": 0.06,
       "overallWidth": 0.0142875,
@@ -588,7 +715,6 @@
       "bore": "SPLINE_XS",
       "teeth": 36,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.05729578,
       "flangeDiameter": 0.06,
       "overallWidth": 0.022225,
@@ -600,7 +726,6 @@
       "bore": "HEX_1_2",
       "teeth": 15,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.023873241,
       "flangeDiameter": 0.028,
       "overallWidth": 0.0142875,
@@ -612,7 +737,6 @@
       "bore": "HEX_1_2",
       "teeth": 15,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.023873241,
       "flangeDiameter": 0.028,
       "overallWidth": 0.022225,
@@ -624,7 +748,6 @@
       "bore": "HEX_1_2",
       "teeth": 18,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.02864789,
       "flangeDiameter": 0.032,
       "overallWidth": 0.0142875,
@@ -636,7 +759,6 @@
       "bore": "HEX_1_2",
       "teeth": 18,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.02864789,
       "flangeDiameter": 0.032,
       "overallWidth": 0.022225,
@@ -648,7 +770,6 @@
       "bore": "HEX_1_2",
       "teeth": 20,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.031830989,
       "flangeDiameter": 0.036,
       "overallWidth": 0.0142875,
@@ -660,7 +781,6 @@
       "bore": "HEX_1_2",
       "teeth": 20,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.031830989,
       "flangeDiameter": 0.036,
       "overallWidth": 0.022225,
@@ -672,7 +792,6 @@
       "bore": "HEX_1_2",
       "teeth": 24,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.038197186,
       "flangeDiameter": 0.042,
       "overallWidth": 0.0142875,
@@ -684,7 +803,6 @@
       "bore": "HEX_1_2",
       "teeth": 24,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.038197186,
       "flangeDiameter": 0.042,
       "overallWidth": 0.022225,
@@ -696,7 +814,6 @@
       "bore": "HEX_1_2",
       "teeth": 30,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.047746483,
       "flangeDiameter": 0.051,
       "overallWidth": 0.0142875,
@@ -708,7 +825,6 @@
       "bore": "HEX_1_2",
       "teeth": 30,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.047746483,
       "flangeDiameter": 0.051,
       "overallWidth": 0.022225,
@@ -720,7 +836,6 @@
       "bore": "HEX_1_2",
       "teeth": 36,
       "width": "MM_9",
-      "beltWidth": 0.009,
       "pitchDiameter": 0.05729578,
       "flangeDiameter": 0.06,
       "overallWidth": 0.0142875,
@@ -732,12 +847,137 @@
       "bore": "HEX_1_2",
       "teeth": 36,
       "width": "MM_15",
-      "beltWidth": 0.015,
       "pitchDiameter": 0.05729578,
       "flangeDiameter": 0.06,
       "overallWidth": 0.022225,
       "partNumber": "WCP-0994",
       "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.0508,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2036",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 30,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2037",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.060325,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2038",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 36,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2039",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 42,
+      "width": "MM_9",
+      "pitchDiameter": 0.066845076,
+      "flangeDiameter": 0.06985,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2040",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 42,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.066845076,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2041",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 48,
+      "width": "MM_9",
+      "pitchDiameter": 0.076394373,
+      "flangeDiameter": 0.079375,
+      "overallWidth": 0.0142876,
+      "partNumber": "WCP-2042",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 48,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.076394373,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2043",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 60,
+      "width": "MM_9",
+      "pitchDiameter": 0.095492966,
+      "flangeDiameter": 0.098425,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2044",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 60,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.095492966,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2045",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 72,
+      "width": "MM_9",
+      "pitchDiameter": 0.114591559,
+      "flangeDiameter": 0.117475,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2046",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": 72,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.114591559,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2047",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
     }
   ]
 }

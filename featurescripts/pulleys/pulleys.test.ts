@@ -1,6 +1,7 @@
 /**
  * WCP's pulleys, built offline as `fs render` builds them (on OpenCascade), measured against WCP's STEP files: the same
  * size, and within a few percent of their volume (Robot pulley's grooves are a little shallower than most of WCP's).
+ * Molded ones are measured against their models' volumes, screws left out (their STEP files are too big to keep).
  */
 
 import fs from "node:fs";
@@ -55,4 +56,33 @@ it.each([
     for (const axis of [0, 1, 2]) expect(Math.abs((hi[axis]! - lo[axis]!) * 1000 - wcp.size[axis]!)).toBeLessThan(0.01);
     const volume = volumeProperties(part!.shape!).volume * 1e9;
     expect(Math.abs(volume / wcp.volume - 1)).toBeLessThan(0.03);
+}, 120_000);
+
+// Each molded pulley's volume in WCP's STEP file, in cubic millimeters, its screws left out
+const MOLDED_VOLUMES: Record<string, number> = {
+    "WCP-2036": 11301.7,
+    "WCP-2037": 5955.6,
+    "WCP-2038": 18235.8,
+    "WCP-2039": 9472.4,
+    "WCP-2040": 26855.7,
+    "WCP-2041": 14179.2,
+    "WCP-2042": 36858.8,
+    "WCP-2043": 19243.8,
+    "WCP-2044": 59224.4,
+    "WCP-2045": 32080.8,
+    "WCP-2046": 84132.2,
+    "WCP-2047": 44684.9
+};
+
+// Slices: a 9 mm pulley, twice the layers, takes minutes to build here
+it.each([
+    [{ bore: "HXL", teeth: "T30", width: "IN_5_16" }, "WCP-2037"],
+    [{ bore: "HXL", teeth: "T60", width: "IN_5_16" }, "WCP-2045"]
+])("%j has WCP's model's pockets", (choices, partNumber) => {
+    const model = build(evaluator, studio, configuration(studio.studio, choices));
+    const [part] = model.parts();
+    expect(model.parts()).toHaveLength(1);
+    expect(part!.properties.get("PART_NUMBER")).toBe(partNumber);
+    const volume = volumeProperties(part!.shape!).volume * 1e9;
+    expect(Math.abs(volume / MOLDED_VOLUMES[partNumber]! - 1)).toBeLessThan(0.03);
 }, 120_000);
