@@ -437,8 +437,6 @@ file's features are), with Onshape's styles and its inputs as dropdowns (a check
 shows what the configuration shows with them: an option shows while a rule controlling it holds, and an input shows
 while its condition holds and it has an option shown; a hidden input keeps its value, which later conditions read.
 Where a choice is hidden, the panel shows the first option shown (what Onshape shows there isn't documented).
-Where a dropdown shows some of its options, it lists them all, unlike Onshape's: those shown on green, the rest
-dimmed and unclickable, so what's offered with the choices above it stands out.
 `fs/src/cli/configurations.ts` reads a configuration from Onshape's JSON (`parseConfiguration`: what
 `ConfiguredStudio.configurationBody` writes, or what `fs configuration URL` reads back from Onshape) and works out
 what it shows (`Configuration.state`), and the page's script (its `RUNTIME`) does the same; a test checks the two draw
