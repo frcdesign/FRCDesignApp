@@ -27,10 +27,13 @@ const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 const ENGRAVING_DEPTH = 0.001 * inch;
 
 annotation { "Feature Type Name" : "Sprocket",
-        "Feature Type Description" : "A sprocket from WCP, centered at the origin." ~ CREDIT }
+        "Feature Type Description" : "A sprocket from FRCDesign's library, centered on the origin." ~ CREDIT }
 export const librarySprocket = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is SprocketVendor;
+
         annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is SprocketBore;
 
@@ -44,18 +47,22 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         definition.material is SprocketMaterial;
     }
     {
-        const choices = resolveChoices(SPROCKETS, definition, ["bore", "teeth", "chain", "material"]);
+        const choices = resolveChoices(SPROCKETS, definition, ["vendor", "bore", "teeth", "chain", "material"]);
+        if (choices.unmade == "bore")
+        {
+            throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
+        }
         if (choices.unmade == "teeth")
         {
-            throw regenError("WCP does not make this sprocket with this many teeth, change the teeth.", ["teeth"]);
+            throw regenError("Selected vendor does not make this sprocket with this many teeth, change the teeth.", ["teeth"]);
         }
         if (choices.unmade == "chain")
         {
-            throw regenError("WCP does not make this sprocket for this chain, change the chain.", ["chain"]);
+            throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
         }
         if (choices.unmade != undefined)
         {
-            throw regenError("WCP does not make this sprocket in this material, change the material.", ["material"]);
+            throw regenError("Selected vendor does not make this sprocket in this material, change the material.", ["material"]);
         }
         const sprocket = choices.made;
 

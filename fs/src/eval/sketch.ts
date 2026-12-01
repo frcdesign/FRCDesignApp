@@ -205,15 +205,9 @@ export class RecordedSketch {
                 });
                 // Its box first, as Onshape makes it: its top is the second construction edge
                 layout.box.forEach(([start, end], i) => this.curves.push(new Curve("line", `${entity.id}.box${i}`, start, end, undefined, undefined, true, true)));
-                layout.outlines.forEach((outline, i) => {
-                    const id = `${entity.id}.${i}`;
-                    const [start, end] = [outline.points[0]!, outline.points[outline.points.length - 1]!];
-                    this.curves.push(
-                        outline.kind === "line"
-                            ? new Curve("line", id, start, end, undefined, undefined, true, construction)
-                            : new Curve("spline", id, start, end, undefined, undefined, true, construction, outline.points)
-                    );
-                });
+                layout.outlines.forEach(([start, end], i) =>
+                    this.curves.push(new Curve("line", `${entity.id}.${i}`, start, end, undefined, undefined, true, construction))
+                );
             } else if (kind === "point") {
                 this.points.push(point(value.getStr("position")));
             }

@@ -115,7 +115,7 @@ fails.
   regions inside another's hole. Construction edges are a wire body of their own, which `qConstructionFilter` finds.
   Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`), which every part set's are.
 - **Text**: `skText` draws each character's outline from Open Sans (`fs/src/eval/text.ts`; the fonts are in
-  `fs/fonts/`, embedded into `fonts.ts` by `npx tsx fs/src/cli/gen-fonts.ts`), its quadratic curves as fit splines,
+  `fs/fonts/`, embedded into `fonts.ts` by `npx tsx fs/src/cli/gen-fonts.ts`), its quadratic curves as short lines,
   inside a construction box as wide as the text. Any font is drawn as Open Sans, bold where its name says so, without
   kerning.
 - **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
@@ -126,7 +126,7 @@ fails.
   entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
   type, and contains point.
 - **Evaluations, properties and attributes**: `evSurfaceDefinition` (planes, cylinders, cones, spheres and tori, made
-  with std's own constructors), `evLength`, `setProperty` and `getProperty` (on bodies and faces), and attributes.
+  with std's own constructors), `evLength`, `evBox3d`, `setProperty` and `getProperty` (on bodies and faces), and attributes.
 
 What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
 `Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in

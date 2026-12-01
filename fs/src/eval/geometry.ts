@@ -1416,6 +1416,30 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
     );
     set("evSurfaceDefinition", operation(surfaceDefinition));
     set(
+        "evBox",
+        operation((interp, model, args) => {
+            const definition = definitionOf(args, 1);
+            const shapes = ids(model, definition.getStr("topology")).flatMap((tid) => model.bodies.get(tid)?.shape ?? model.entities.get(tid)?.shape ?? []);
+            if (!shapes.length) throw new OperationError("Select entities to bound");
+            const cSys = definition.getStr("cSys");
+            const placed =
+                cSys === undefined
+                    ? shapes
+                    : shapes.map((shape) =>
+                          transformed(shape, (trsf) => {
+                              const [origin, x, z] = coordSystem(cSys);
+                              trsf.SetTransformation_2(new (occ().gp_Ax3_3)(pnt(origin), dir(z), dir(x)));
+                          })
+                      );
+            const [min, max] = shapeBounds(placed);
+            const maker = makerOf(interp);
+            return FSMap.of([
+                ["minCorner", maker.point(min)],
+                ["maxCorner", maker.point(max)]
+            ]);
+        })
+    );
+    set(
         "evLength",
         operation((interp, model, args) => {
             const oc = occ();

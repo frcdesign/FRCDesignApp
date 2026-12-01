@@ -17,15 +17,16 @@ definition's `STUDIOS`, never by hand.
 
 | Feature | Name | Description |
 | --- | --- | --- |
-| `librarySprocket` | Sprocket | A sprocket from WCP, centered at the origin. |
+| `librarySprocket` | Sprocket | A sprocket from FRCDesign's library, centered on the origin. |
 
 The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| WCP does not make this sprocket with this many teeth, change the teeth. (error) | WCP makes none on this bore with these teeth | Teeth | none |
-| WCP does not make this sprocket for this chain, change the chain. (error) | WCP makes none on this bore with these teeth for this chain | Chain | none |
-| WCP does not make this sprocket in this material, change the material. (error) | WCP makes none of these in this material | Material | none |
+| Selected vendor does not make this bore, change the bore. (error) | The vendor makes no sprocket with this bore | Bore | none |
+| Selected vendor does not make this sprocket with this many teeth, change the teeth. (error) | It makes none on this bore with these teeth | Teeth | none |
+| Selected vendor does not make this sprocket for this chain, change the chain. (error) | It makes none on this bore with these teeth for this chain | Chain | none |
+| Selected vendor does not make this sprocket in this material, change the material. (error) | It makes none of these in this material | Material | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -39,7 +40,7 @@ anodized or black oxide, so general black (`BLACK`).
 
 ## How it works
 
-The configuration asks Bore, Teeth, Chain and Material, in that order, each laid out by `LookupTable` (see
+The configuration asks Vendor, Bore, Teeth, Chain and Material, in that order, each laid out by `LookupTable` (see
 docs/featurescripts/fs-cli.md's "Configured Part Studios"): an input shows only where more than one of its options is
 made with the choices before it. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded hex, 3/8 in hex, 8 mm keyed or
 SplineXL; HXL and SplineXL bores are plate sprockets. Chain shows where WCP makes a tooth count for both. Material

@@ -668,8 +668,15 @@
       ]
     }
   },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ],
   "sprockets": [
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XS",
       "teeth": "T10",
       "chain": "ANSI_25",
@@ -679,6 +686,7 @@
       "partNumber": "WCP-1019"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XS",
       "teeth": "T12",
       "chain": "ANSI_25",
@@ -688,6 +696,7 @@
       "partNumber": "WCP-1020"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T12",
       "chain": "ANSI_35",
@@ -697,6 +706,7 @@
       "partNumber": "WCP-0973"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T12",
       "chain": "ANSI_35",
@@ -706,6 +716,7 @@
       "partNumber": "WCP-0977"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T14",
       "chain": "ANSI_25",
@@ -715,6 +726,7 @@
       "partNumber": "WCP-0577"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T15",
       "chain": "ANSI_35",
@@ -724,6 +736,7 @@
       "partNumber": "WCP-0974"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T15",
       "chain": "ANSI_35",
@@ -733,6 +746,7 @@
       "partNumber": "WCP-0978"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T16",
       "chain": "ANSI_25",
@@ -742,6 +756,7 @@
       "partNumber": "WCP-0558"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T16",
       "chain": "ANSI_25",
@@ -751,6 +766,7 @@
       "partNumber": "WCP-0578"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T17",
       "chain": "ANSI_25",
@@ -760,6 +776,7 @@
       "partNumber": "WCP-0579"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T18",
       "chain": "ANSI_25",
@@ -769,6 +786,7 @@
       "partNumber": "WCP-0559"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T18",
       "chain": "ANSI_35",
@@ -778,6 +796,7 @@
       "partNumber": "WCP-0975"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T18",
       "chain": "ANSI_35",
@@ -787,6 +806,7 @@
       "partNumber": "WCP-0979"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T20",
       "chain": "ANSI_25",
@@ -796,6 +816,7 @@
       "partNumber": "WCP-0580"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T22",
       "chain": "ANSI_25",
@@ -805,6 +826,7 @@
       "partNumber": "WCP-0560"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T24",
       "chain": "ANSI_25",
@@ -814,6 +836,7 @@
       "partNumber": "WCP-0581"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T26",
       "chain": "ANSI_25",
@@ -823,6 +846,7 @@
       "partNumber": "WCP-2101"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T28",
       "chain": "ANSI_25",
@@ -832,6 +856,7 @@
       "partNumber": "WCP-2102"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T30",
       "chain": "ANSI_25",
@@ -841,6 +866,7 @@
       "partNumber": "WCP-2103"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T32",
       "chain": "ANSI_25",
@@ -850,6 +876,7 @@
       "partNumber": "WCP-2104"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T34",
       "chain": "ANSI_25",
@@ -859,6 +886,7 @@
       "partNumber": "WCP-2105"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_1_2",
       "teeth": "T36",
       "chain": "ANSI_25",
@@ -868,6 +896,7 @@
       "partNumber": "WCP-2106"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T18",
       "chain": "ANSI_35",
@@ -877,6 +906,7 @@
       "partNumber": "WCP-2000"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T24",
       "chain": "ANSI_25",
@@ -886,6 +916,7 @@
       "partNumber": "WCP-1990"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T24",
       "chain": "ANSI_35",
@@ -895,6 +926,7 @@
       "partNumber": "WCP-2001"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T30",
       "chain": "ANSI_25",
@@ -904,6 +936,7 @@
       "partNumber": "WCP-1991"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T30",
       "chain": "ANSI_35",
@@ -913,6 +946,7 @@
       "partNumber": "WCP-2002"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T36",
       "chain": "ANSI_25",
@@ -922,6 +956,7 @@
       "partNumber": "WCP-1992"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T36",
       "chain": "ANSI_35",
@@ -931,6 +966,7 @@
       "partNumber": "WCP-2003"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T42",
       "chain": "ANSI_25",
@@ -940,6 +976,7 @@
       "partNumber": "WCP-1993"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T42",
       "chain": "ANSI_35",
@@ -949,6 +986,7 @@
       "partNumber": "WCP-2004"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T48",
       "chain": "ANSI_25",
@@ -958,6 +996,7 @@
       "partNumber": "WCP-1994"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T48",
       "chain": "ANSI_35",
@@ -967,6 +1006,7 @@
       "partNumber": "WCP-2005"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T54",
       "chain": "ANSI_25",
@@ -976,6 +1016,7 @@
       "partNumber": "WCP-1995"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T54",
       "chain": "ANSI_35",
@@ -985,6 +1026,7 @@
       "partNumber": "WCP-2006"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T60",
       "chain": "ANSI_25",
@@ -994,6 +1036,7 @@
       "partNumber": "WCP-1996"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T60",
       "chain": "ANSI_35",
@@ -1003,6 +1046,7 @@
       "partNumber": "WCP-2007"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T66",
       "chain": "ANSI_25",
@@ -1012,6 +1056,7 @@
       "partNumber": "WCP-1997"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T66",
       "chain": "ANSI_35",
@@ -1021,6 +1066,7 @@
       "partNumber": "WCP-2008"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T72",
       "chain": "ANSI_25",
@@ -1030,6 +1076,7 @@
       "partNumber": "WCP-1998"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T72",
       "chain": "ANSI_35",
@@ -1039,6 +1086,7 @@
       "partNumber": "WCP-2009"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T84",
       "chain": "ANSI_25",
@@ -1048,6 +1096,7 @@
       "partNumber": "WCP-1999"
     },
     {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T84",
       "chain": "ANSI_35",
@@ -1057,6 +1106,7 @@
       "partNumber": "WCP-2010"
     },
     {
+      "vendor": "WCP",
       "bore": "ROUNDED_HEX_1_2",
       "teeth": "T9",
       "chain": "ANSI_35",
@@ -1066,6 +1116,7 @@
       "partNumber": "WCP-0976"
     },
     {
+      "vendor": "WCP",
       "bore": "ROUNDED_HEX_1_2",
       "teeth": "T12",
       "chain": "ANSI_25",
@@ -1075,6 +1126,7 @@
       "partNumber": "WCP-0576"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_3_8",
       "teeth": "T16",
       "chain": "ANSI_25",
@@ -1084,6 +1136,7 @@
       "partNumber": "217-5833"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_3_8",
       "teeth": "T18",
       "chain": "ANSI_25",
@@ -1093,6 +1146,7 @@
       "partNumber": "217-5834"
     },
     {
+      "vendor": "WCP",
       "bore": "HEX_3_8",
       "teeth": "T22",
       "chain": "ANSI_25",
@@ -1102,6 +1156,7 @@
       "partNumber": "217-5835"
     },
     {
+      "vendor": "WCP",
       "bore": "KEY_8MM",
       "teeth": "T10",
       "chain": "ANSI_25",
@@ -1111,6 +1166,7 @@
       "partNumber": "WCP-1419"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T18",
       "chain": "ANSI_35",
@@ -1120,6 +1176,7 @@
       "partNumber": "WCP-0980"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T24",
       "chain": "ANSI_25",
@@ -1129,6 +1186,7 @@
       "partNumber": "WCP-0964"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T30",
       "chain": "ANSI_25",
@@ -1138,6 +1196,7 @@
       "partNumber": "WCP-0965"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T42",
       "chain": "ANSI_35",
@@ -1147,6 +1206,7 @@
       "partNumber": "WCP-0984"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T48",
       "chain": "ANSI_35",
@@ -1156,6 +1216,7 @@
       "partNumber": "WCP-0985"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T54",
       "chain": "ANSI_25",
@@ -1165,6 +1226,7 @@
       "partNumber": "WCP-0969"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T54",
       "chain": "ANSI_35",
@@ -1174,6 +1236,7 @@
       "partNumber": "WCP-0986"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T60",
       "chain": "ANSI_35",
@@ -1183,6 +1246,7 @@
       "partNumber": "WCP-0987"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T66",
       "chain": "ANSI_25",
@@ -1192,6 +1256,7 @@
       "partNumber": "WCP-0971"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T66",
       "chain": "ANSI_35",
@@ -1201,6 +1266,7 @@
       "partNumber": "WCP-0988"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T72",
       "chain": "ANSI_25",
@@ -1210,6 +1276,7 @@
       "partNumber": "WCP-0972"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T72",
       "chain": "ANSI_35",
@@ -1219,6 +1286,7 @@
       "partNumber": "WCP-0989"
     },
     {
+      "vendor": "WCP",
       "bore": "SPLINE_XL",
       "teeth": "T84",
       "chain": "ANSI_35",

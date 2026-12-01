@@ -2,7 +2,7 @@
  * WCP's sprockets, generated for FRCDesignApp: every #25 and #35 sprocket on WCP's #25, #35 and HXL plate sprocket
  * pages (`CATALOG`), each built from its family's dimensions (`STYLES`) and what `measure` reads from its STEP file.
  *
- * The studio asks Bore, Teeth, Chain and Material, each shown only where more than one is made with the choices before it
+ * The studio asks Vendor, Bore, Teeth, Chain and Material, each shown only where more than one is made with the choices before it
  * (`LookupTable`): WCP sells a few in steel and aluminum. WCP's #25 chain in tube sprockets aren't offered.
  *
  * WCP's STEP files (`stepUrl`) are 1 to 4 MB each, so they aren't kept: `vendor/wcp-sprockets.json` holds what's read
@@ -29,6 +29,7 @@ const VENDOR_NAME = "West Coast Products";
 
 // Configuration
 
+export const SprocketVendor = new Enum("SprocketVendor", ["WCP"], { WCP: "WCP" });
 export const SprocketBore = new Enum("SprocketBore", ["SPLINE_XS", "HEX_1_2", "HXL", "ROUNDED_HEX_1_2", "HEX_3_8", "KEY_8MM", "SPLINE_XL"], {
     SPLINE_XS: "SplineXS",
     HEX_1_2: "1/2 in hex",
@@ -458,7 +459,7 @@ export const SprocketTeeth = new Enum(
 
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
-const sprocketKey = (sprocket: CatalogPart): Key => [sprocket.bore, `T${sprocket.teeth}`, sprocket.chain, sprocket.material];
+const sprocketKey = (sprocket: CatalogPart): Key => ["WCP", sprocket.bore, `T${sprocket.teeth}`, sprocket.chain, sprocket.material];
 
 function sortKey(sprocket: CatalogPart): number[] {
     return [
@@ -469,7 +470,7 @@ function sortKey(sprocket: CatalogPart): number[] {
     ];
 }
 
-/** Every sprocket, by (bore, teeth, chain, material, type). */
+/** Every sprocket, by (vendor, bore, teeth, chain, material). */
 export const SPROCKETS = new KeyMap<Key, CatalogPart>(
     keyOf,
     [...CATALOG]
@@ -481,8 +482,9 @@ export const SPROCKETS = new KeyMap<Key, CatalogPart>(
 );
 if (SPROCKETS.size !== CATALOG.length) throw new Error("Two sprockets have the same configuration");
 
-export const COLUMNS = ["bore", "teeth", "chain", "material"];
+export const COLUMNS = ["vendor", "bore", "teeth", "chain", "material"];
 export const ENUMS: Record<string, [string, Enum]> = {
+    vendor: ["Vendor", SprocketVendor],
     bore: ["Bore", SprocketBore],
     teeth: ["Teeth", SprocketTeeth],
     chain: ["Chain", SprocketChain],
@@ -490,7 +492,7 @@ export const ENUMS: Record<string, [string, Enum]> = {
 };
 export const SEAT_MATE_CONNECTOR = "mateConnector";
 // WCP's 16 tooth aluminum #25 hub sprocket, on 1/2 in hex
-export const DEFAULTS = ["HEX_1_2", "T16", "ANSI_25", "ALUMINUM"];
+export const DEFAULTS = ["WCP", "HEX_1_2", "T16", "ANSI_25", "ALUMINUM"];
 
 export const TABLE = new LookupTable(COLUMNS, SPROCKETS.keys());
 
@@ -718,6 +720,7 @@ export const CONTENTS = [
     new Import("core/sketchData.fs"),
     new Import("core/bore.fs"),
     new Import("chain/chainCommon.fs"),
+    SprocketVendor,
     SprocketBore,
     SprocketTeeth,
     SprocketChain,
@@ -734,11 +737,11 @@ export const CONTENTS = [
     ),
     outlineMap("SPROCKET_POCKETS", "WCP's plate sprockets' pockets, each with its centroid on +X (from its STEP files).", MEASURED.pockets),
     new Code(
-        "/** What WCP makes, by bore, teeth, chain and material: each sprocket's geometry and properties (see" +
+        "/** What WCP makes, by vendor, bore, teeth, chain and material: each sprocket's geometry and properties (see" +
             " sprocketTables.ts). */\nexport const SPROCKETS = " +
             nested(
                 SPROCKETS.items().map(([key, sprocket]): [Key, string] => [key, sprocketFields(sprocket)]),
-                [SprocketBore, SprocketTeeth, SprocketChain, SprocketMaterial]
+                [SprocketVendor, SprocketBore, SprocketTeeth, SprocketChain, SprocketMaterial]
             ) +
             ";"
     )
@@ -760,7 +763,9 @@ export function manifest(): Record<string, unknown> {
                 }
             ])
         ),
-        sprockets: SPROCKETS.items().map(([[bore, teeth, chain, material], sprocket]) => ({
+        vendors: SprocketVendor.values.map((id) => ({ id, name: SprocketVendor.names![id] })),
+        sprockets: SPROCKETS.items().map(([[vendor, bore, teeth, chain, material], sprocket]) => ({
+            vendor,
             bore,
             teeth,
             chain,

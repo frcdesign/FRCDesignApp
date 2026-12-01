@@ -12,7 +12,7 @@ import { stepFile } from "../src/cli/part-step.ts";
 import { previewMeshFile } from "../src/cli/part-preview.ts";
 import { decodePreviewMesh } from "../../src/backend/features/previews/contract.ts";
 import { png, render } from "../src/cli/raster.ts";
-import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
+import { geometryType, occ, shapeBounds, toPlain, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
 import { fontsModule } from "../src/cli/gen-fonts.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
@@ -170,6 +170,15 @@ export const broken = defineFeature(function(context is Context, id is Id, defin
                 });
         throw regenError("On purpose");
     });
+
+annotation { "Feature Type Name" : "Unmodeled" }
+export const unmodeled = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        opFitSpline(context, id + "spline", { "points" : [vector(0, 0, 0) * meter, vector(1, 1, 0) * millimeter] });
+    });
 `;
 
 beforeAll(async () => {
@@ -301,6 +310,30 @@ it("writes a part's preview mesh as the app reads it, in metres, in its colors",
 it("reports a failing feature's error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);
+});
+
+it("names a built-in the evaluator doesn't have, which a feature reports only as a regen error", () => {
+    expect(() => buildFeature(evaluator, "parts.fs", "unmodeled", {})).toThrow(/@opFitSpline isn't available in the evaluator/);
+});
+
+it("bounds entities, in a coordinate system of their own too", () => {
+    const context = evaluator.eval("newContextWithDefaults()");
+    evaluator.eval('drilledBlock(context, makeId("block"), {})', "parts.fs", { context });
+    const corners = (cSys: string) => {
+        const box = `evBox3d(context, { "topology" : qCreatedBy(makeId("block"), EntityType.BODY)${cSys} })`;
+        return [toPlain(evaluator.eval(`${box}.minCorner / millimeter`, "parts.fs", { context })), toPlain(evaluator.eval(`${box}.maxCorner / millimeter`, "parts.fs", { context }))].map(
+            (corner) => (corner as number[]).map((value) => Math.round(value * 1e6) / 1e6)
+        );
+    };
+    expect(corners("")).toEqual([
+        [-10, -10, 0],
+        [10, 10, 5]
+    ]);
+    // Seen from a system 10 mm along X, turned a quarter about Z
+    expect(corners(', "cSys" : coordSystem(vector(10, 0, 0) * millimeter, Y_DIRECTION, Z_DIRECTION)')).toEqual([
+        [-10, 0, 0],
+        [10, 20, 5]
+    ]);
 });
 
 it("rolls a failing feature's geometry back", () => {

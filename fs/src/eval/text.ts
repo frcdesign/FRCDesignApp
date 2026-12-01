@@ -1,6 +1,7 @@
 /**
- * `skText`'s text, laid out as the evaluator draws it: each character's outline from `fonts.ts`, as lines and fit
- * splines through its quadratic curves, and a construction box round it, as Onshape draws one.
+ * `skText`'s text, laid out as the evaluator draws it: each character's outline from `fonts.ts`, as lines, and a
+ * construction box round it, as Onshape draws one. Its quadratic curves are drawn as short lines: OpenCascade's booleans
+ * cut planar faces many times faster than splines', and an engraving's curves are too small to tell apart.
  *
  * The first line fills the box's height: from the font's ascender down to its descender, its baseline that far below
  * the box's top. Characters follow one another by their advances, without kerning. A font `fonts.ts` doesn't have is
@@ -25,11 +26,8 @@ export interface Font {
     glyphs: Record<string, Glyph>;
 }
 
-/** A piece of a character's outline: a line from its first point to its second, or a fit spline through its points. */
-export interface Outline {
-    kind: "line" | "spline";
-    points: Point[];
-}
+/** A line of a character's outline. */
+export type Outline = [Point, Point];
 
 export interface TextLayout {
     outlines: Outline[];
@@ -52,10 +50,10 @@ export function fontFor(fontName: string): Font {
     return FONTS[name] ?? FONTS[/bold/i.test(name) ? "OpenSans-Bold" : "OpenSans-Regular"]!;
 }
 
-// Points along each quadratic curve a fit spline goes through
-const CURVE_SAMPLES = 4;
+// Lines each quadratic curve is drawn as
+const CURVE_SEGMENTS = 6;
 
-/** A contour's outline pieces, in font units: lines between its points on the curve, and its quadratic curves. */
+/** A contour's outline, in font units: lines between its points on the curve, and along its quadratic curves. */
 function contourOutlines(contour: readonly number[]): Outline[] {
     const points: { x: number; y: number; on: boolean }[] = [];
     for (let i = 0; i < contour.length; i += 3) points.push({ x: contour[i]!, y: contour[i + 1]!, on: contour[i + 2] === 1 });
@@ -77,19 +75,20 @@ function contourOutlines(contour: readonly number[]): Outline[] {
         const next = ordered[(i + 1) % ordered.length]!;
         if (next.on) {
             if (from.x !== next.x || from.y !== next.y) {
-                outlines.push({ kind: "line", points: [[from.x, from.y], [next.x, next.y]] });
+                outlines.push([[from.x, from.y], [next.x, next.y]]);
             }
             i += 1;
             continue;
         }
         const to = ordered[(i + 2) % ordered.length]!;
-        const curve: Point[] = [];
-        for (let k = 0; k <= CURVE_SAMPLES; k++) {
-            const t = k / CURVE_SAMPLES;
+        let previous: Point = [from.x, from.y];
+        for (let k = 1; k <= CURVE_SEGMENTS; k++) {
+            const t = k / CURVE_SEGMENTS;
             const [a, b, c] = [(1 - t) ** 2, 2 * t * (1 - t), t ** 2];
-            curve.push([a * from.x + b * next.x + c * to.x, a * from.y + b * next.y + c * to.y]);
+            const point: Point = [a * from.x + b * next.x + c * to.x, a * from.y + b * next.y + c * to.y];
+            outlines.push([previous, point]);
+            previous = point;
         }
-        outlines.push({ kind: "spline", points: curve });
         i += 2;
     }
     return outlines;
@@ -114,7 +113,7 @@ export function layOutText(options: TextOptions): TextLayout {
             const glyph = font.glyphs[character] ?? missing;
             for (const contour of glyph.contours) {
                 for (const outline of contourOutlines(contour)) {
-                    placed.push({ kind: outline.kind, points: outline.points.map(([u, v]) => [x + u * scale, baseline + v * scale]) });
+                    placed.push(outline.map(([u, v]): Point => [x + u * scale, baseline + v * scale]) as Outline);
                 }
             }
             x += glyph.advance * scale;
@@ -125,7 +124,7 @@ export function layOutText(options: TextOptions): TextLayout {
     // Mirrored about the middle of the text, across or up and down
     const middle: Point = [left + width / 2, (top + bottom) / 2];
     const place = ([x, y]: Point): Point => [options.mirrorHorizontal ? 2 * middle[0] - x : x, options.mirrorVertical ? 2 * middle[1] - y : y];
-    const outlines = placed.map((outline) => ({ kind: outline.kind, points: outline.points.map(place) }));
+    const outlines = placed.map(([start, end]): Outline => [place(start), place(end)]);
     const corners: Point[] = [place([left, bottom]), place([left, top]), place([left + width, top]), place([left + width, bottom])];
     const box: [Point, Point][] = [
         [corners[0]!, corners[1]!],
