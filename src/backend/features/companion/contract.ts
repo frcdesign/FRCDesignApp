@@ -15,6 +15,7 @@ export const COMPANION_PROTOCOL_VERSION = 2;
 export const APP_ORIGINS = [
     "https://app.frcdesign.org",
     "https://dev.frcdesign.org",
+    "https://staging.frcdesign.org",
     "https://frc-design-app-cert.frcdesign-org.workers.dev"
 ];
 
