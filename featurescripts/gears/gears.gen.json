@@ -1440,6 +1440,600 @@
           "vendor": "West Coast Products",
           "partNumber": "WCP-1439",
           "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T32",
+            "material": "ALUMINUM"
+          },
+          "name": "32t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1936",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T34",
+            "material": "ALUMINUM"
+          },
+          "name": "34t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1937",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "material": "ALUMINUM"
+          },
+          "name": "36t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1938",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T38",
+            "material": "ALUMINUM"
+          },
+          "name": "38t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1939",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T40",
+            "material": "ALUMINUM"
+          },
+          "name": "40t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1940",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "material": "ALUMINUM"
+          },
+          "name": "42t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1941",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T44",
+            "material": "ALUMINUM"
+          },
+          "name": "44t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1942",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T46",
+            "material": "ALUMINUM"
+          },
+          "name": "46t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1943",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "material": "ALUMINUM"
+          },
+          "name": "48t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1944",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T50",
+            "material": "ALUMINUM"
+          },
+          "name": "50t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1945",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T52",
+            "material": "ALUMINUM"
+          },
+          "name": "52t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1946",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T54",
+            "material": "ALUMINUM"
+          },
+          "name": "54t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1947",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T56",
+            "material": "ALUMINUM"
+          },
+          "name": "56t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1948",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T58",
+            "material": "ALUMINUM"
+          },
+          "name": "58t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1949",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "material": "ALUMINUM"
+          },
+          "name": "60t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1950",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T62",
+            "material": "ALUMINUM"
+          },
+          "name": "62t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1951",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T64",
+            "material": "ALUMINUM"
+          },
+          "name": "64t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1952",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T66",
+            "material": "ALUMINUM"
+          },
+          "name": "66t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1953",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T68",
+            "material": "ALUMINUM"
+          },
+          "name": "68t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1954",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T70",
+            "material": "ALUMINUM"
+          },
+          "name": "70t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1955",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "material": "ALUMINUM"
+          },
+          "name": "72t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1956",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T74",
+            "material": "ALUMINUM"
+          },
+          "name": "74t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1957",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T76",
+            "material": "ALUMINUM"
+          },
+          "name": "76t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1958",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T78",
+            "material": "ALUMINUM"
+          },
+          "name": "78t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1959",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T80",
+            "material": "ALUMINUM"
+          },
+          "name": "80t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1960",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T82",
+            "material": "ALUMINUM"
+          },
+          "name": "82t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1961",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T84",
+            "material": "ALUMINUM"
+          },
+          "name": "84t Aluminum Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1962",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T32",
+            "material": "STEEL"
+          },
+          "name": "32t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1963",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T34",
+            "material": "STEEL"
+          },
+          "name": "34t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1964",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "material": "STEEL"
+          },
+          "name": "36t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1965",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T38",
+            "material": "STEEL"
+          },
+          "name": "38t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1966",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T40",
+            "material": "STEEL"
+          },
+          "name": "40t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1967",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "material": "STEEL"
+          },
+          "name": "42t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1968",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T44",
+            "material": "STEEL"
+          },
+          "name": "44t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1969",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T46",
+            "material": "STEEL"
+          },
+          "name": "46t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1970",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "material": "STEEL"
+          },
+          "name": "48t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1971",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T50",
+            "material": "STEEL"
+          },
+          "name": "50t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1972",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T52",
+            "material": "STEEL"
+          },
+          "name": "52t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1973",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T54",
+            "material": "STEEL"
+          },
+          "name": "54t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1974",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T56",
+            "material": "STEEL"
+          },
+          "name": "56t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1975",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T58",
+            "material": "STEEL"
+          },
+          "name": "58t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1976",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "material": "STEEL"
+          },
+          "name": "60t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1977",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T62",
+            "material": "STEEL"
+          },
+          "name": "62t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1978",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T64",
+            "material": "STEEL"
+          },
+          "name": "64t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1979",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T66",
+            "material": "STEEL"
+          },
+          "name": "66t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1980",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T68",
+            "material": "STEEL"
+          },
+          "name": "68t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1981",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T70",
+            "material": "STEEL"
+          },
+          "name": "70t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1982",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "material": "STEEL"
+          },
+          "name": "72t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1983",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T74",
+            "material": "STEEL"
+          },
+          "name": "74t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1984",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T76",
+            "material": "STEEL"
+          },
+          "name": "76t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1985",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T78",
+            "material": "STEEL"
+          },
+          "name": "78t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1986",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T80",
+            "material": "STEEL"
+          },
+          "name": "80t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1987",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T82",
+            "material": "STEEL"
+          },
+          "name": "82t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1988",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T84",
+            "material": "STEEL"
+          },
+          "name": "84t Steel Spur Gear (20 DP, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1989",
+          "material": "Steel"
         }
       ]
     }
@@ -3012,6 +3606,600 @@
       "pitchDiameter": 0.10668,
       "width": 0.0126492,
       "partNumber": "WCP-1439"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T32",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04064,
+      "width": 0.009525,
+      "partNumber": "WCP-1936"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T34",
+      "material": "ALUMINUM",
+      "toothCount": 34,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04318,
+      "width": 0.009525,
+      "partNumber": "WCP-1937"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T36",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04572,
+      "width": 0.009525,
+      "partNumber": "WCP-1938"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T38",
+      "material": "ALUMINUM",
+      "toothCount": 38,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04826,
+      "width": 0.009525,
+      "partNumber": "WCP-1939"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T40",
+      "material": "ALUMINUM",
+      "toothCount": 40,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0508,
+      "width": 0.009525,
+      "partNumber": "WCP-1940"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T42",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05334,
+      "width": 0.009525,
+      "partNumber": "WCP-1941"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T44",
+      "material": "ALUMINUM",
+      "toothCount": 44,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05588,
+      "width": 0.009525,
+      "partNumber": "WCP-1942"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T46",
+      "material": "ALUMINUM",
+      "toothCount": 46,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05842,
+      "width": 0.009525,
+      "partNumber": "WCP-1943"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T48",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06096,
+      "width": 0.009525,
+      "partNumber": "WCP-1944"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T50",
+      "material": "ALUMINUM",
+      "toothCount": 50,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0635,
+      "width": 0.009525,
+      "partNumber": "WCP-1945"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T52",
+      "material": "ALUMINUM",
+      "toothCount": 52,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06604,
+      "width": 0.009525,
+      "partNumber": "WCP-1946"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T54",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06858,
+      "width": 0.009525,
+      "partNumber": "WCP-1947"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T56",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07112,
+      "width": 0.009525,
+      "partNumber": "WCP-1948"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T58",
+      "material": "ALUMINUM",
+      "toothCount": 58,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07366,
+      "width": 0.009525,
+      "partNumber": "WCP-1949"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T60",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0762,
+      "width": 0.009525,
+      "partNumber": "WCP-1950"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T62",
+      "material": "ALUMINUM",
+      "toothCount": 62,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07874,
+      "width": 0.009525,
+      "partNumber": "WCP-1951"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T64",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08128,
+      "width": 0.009525,
+      "partNumber": "WCP-1952"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T66",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08382,
+      "width": 0.009525,
+      "partNumber": "WCP-1953"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T68",
+      "material": "ALUMINUM",
+      "toothCount": 68,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08636,
+      "width": 0.009525,
+      "partNumber": "WCP-1954"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T70",
+      "material": "ALUMINUM",
+      "toothCount": 70,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0889,
+      "width": 0.009525,
+      "partNumber": "WCP-1955"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T72",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09144,
+      "width": 0.009525,
+      "partNumber": "WCP-1956"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T74",
+      "material": "ALUMINUM",
+      "toothCount": 74,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09398,
+      "width": 0.009525,
+      "partNumber": "WCP-1957"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T76",
+      "material": "ALUMINUM",
+      "toothCount": 76,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09652,
+      "width": 0.009525,
+      "partNumber": "WCP-1958"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T78",
+      "material": "ALUMINUM",
+      "toothCount": 78,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09906,
+      "width": 0.009525,
+      "partNumber": "WCP-1959"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T80",
+      "material": "ALUMINUM",
+      "toothCount": 80,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.1016,
+      "width": 0.009525,
+      "partNumber": "WCP-1960"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T82",
+      "material": "ALUMINUM",
+      "toothCount": 82,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10414,
+      "width": 0.009525,
+      "partNumber": "WCP-1961"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T84",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10668,
+      "width": 0.009525,
+      "partNumber": "WCP-1962"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T32",
+      "material": "STEEL",
+      "toothCount": 32,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04064,
+      "width": 0.009525,
+      "partNumber": "WCP-1963"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T34",
+      "material": "STEEL",
+      "toothCount": 34,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04318,
+      "width": 0.009525,
+      "partNumber": "WCP-1964"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T36",
+      "material": "STEEL",
+      "toothCount": 36,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04572,
+      "width": 0.009525,
+      "partNumber": "WCP-1965"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T38",
+      "material": "STEEL",
+      "toothCount": 38,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.04826,
+      "width": 0.009525,
+      "partNumber": "WCP-1966"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T40",
+      "material": "STEEL",
+      "toothCount": 40,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0508,
+      "width": 0.009525,
+      "partNumber": "WCP-1967"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T42",
+      "material": "STEEL",
+      "toothCount": 42,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05334,
+      "width": 0.009525,
+      "partNumber": "WCP-1968"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T44",
+      "material": "STEEL",
+      "toothCount": 44,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05588,
+      "width": 0.009525,
+      "partNumber": "WCP-1969"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T46",
+      "material": "STEEL",
+      "toothCount": 46,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.05842,
+      "width": 0.009525,
+      "partNumber": "WCP-1970"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T48",
+      "material": "STEEL",
+      "toothCount": 48,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06096,
+      "width": 0.009525,
+      "partNumber": "WCP-1971"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T50",
+      "material": "STEEL",
+      "toothCount": 50,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0635,
+      "width": 0.009525,
+      "partNumber": "WCP-1972"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T52",
+      "material": "STEEL",
+      "toothCount": 52,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06604,
+      "width": 0.009525,
+      "partNumber": "WCP-1973"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T54",
+      "material": "STEEL",
+      "toothCount": 54,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.06858,
+      "width": 0.009525,
+      "partNumber": "WCP-1974"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T56",
+      "material": "STEEL",
+      "toothCount": 56,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07112,
+      "width": 0.009525,
+      "partNumber": "WCP-1975"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T58",
+      "material": "STEEL",
+      "toothCount": 58,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07366,
+      "width": 0.009525,
+      "partNumber": "WCP-1976"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T60",
+      "material": "STEEL",
+      "toothCount": 60,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0762,
+      "width": 0.009525,
+      "partNumber": "WCP-1977"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T62",
+      "material": "STEEL",
+      "toothCount": 62,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.07874,
+      "width": 0.009525,
+      "partNumber": "WCP-1978"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T64",
+      "material": "STEEL",
+      "toothCount": 64,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08128,
+      "width": 0.009525,
+      "partNumber": "WCP-1979"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T66",
+      "material": "STEEL",
+      "toothCount": 66,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08382,
+      "width": 0.009525,
+      "partNumber": "WCP-1980"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T68",
+      "material": "STEEL",
+      "toothCount": 68,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.08636,
+      "width": 0.009525,
+      "partNumber": "WCP-1981"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T70",
+      "material": "STEEL",
+      "toothCount": 70,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.0889,
+      "width": 0.009525,
+      "partNumber": "WCP-1982"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T72",
+      "material": "STEEL",
+      "toothCount": 72,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09144,
+      "width": 0.009525,
+      "partNumber": "WCP-1983"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T74",
+      "material": "STEEL",
+      "toothCount": 74,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09398,
+      "width": 0.009525,
+      "partNumber": "WCP-1984"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T76",
+      "material": "STEEL",
+      "toothCount": 76,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09652,
+      "width": 0.009525,
+      "partNumber": "WCP-1985"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T78",
+      "material": "STEEL",
+      "toothCount": 78,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.09906,
+      "width": 0.009525,
+      "partNumber": "WCP-1986"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T80",
+      "material": "STEEL",
+      "toothCount": 80,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.1016,
+      "width": 0.009525,
+      "partNumber": "WCP-1987"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T82",
+      "material": "STEEL",
+      "toothCount": 82,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10414,
+      "width": 0.009525,
+      "partNumber": "WCP-1988"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T84",
+      "material": "STEEL",
+      "toothCount": 84,
+      "diametralPitch": 20,
+      "pitchDiameter": 0.10668,
+      "width": 0.009525,
+      "partNumber": "WCP-1989"
     }
   ]
 }

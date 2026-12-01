@@ -96,7 +96,8 @@ export function testPocketsAreWCPsRimAndWeb()
         // Web-Pocketed Gears.PDF: a 0.188 in. (3/16 in.) rim inside the outside diameter, a 0.090 in. web, 0.125 in. fillets
         expectTolerantEquals(roundToPrecision((each.tipRadius - each.pocket.outerDiameter / 2) / inch, 4), 0.1875);
         expectTolerantEquals(roundToPrecision(each.pocket.web / inch, 3), 0.09);
-        expectTolerantEquals(each.pocket.fillet, 0.125 * inch);
+        // WCP's HXL gears' fillets are 0.1 in.
+        expectTrue(each.pocket.fillet == 0.125 * inch || each.pocket.fillet == 0.1 * inch, each.partNumber ~ "'s fillets");
         for (var section in pocketSections(each))
         {
             // Each fillet meets its wall and the floor: its ends are the fillet's radius from its center
@@ -105,11 +106,11 @@ export function testPocketsAreWCPsRimAndWeb()
                 expectTolerantEquals(abs(corner.start[0] - corner.end[0]), each.pocket.fillet);
                 expectTolerantEquals(abs(corner.start[1] - corner.end[1]), each.pocket.fillet);
             }
-            expectTolerantEquals(section.inner.start[0], each.hubDiameter / 2);
+            expectTolerantEquals(section.inner.start[0], each.pocket.innerDiameter / 2);
             expectTolerantEquals(section.outer.start[0], each.pocket.outerDiameter / 2);
             // The floor leaves the web
             const floor = section.inner.end[1];
-            expectTolerantEquals(each.pocket.sides == 2 ? abs(floor) * 2 : floor + each.faceWidth / 2, each.pocket.web);
+            expectTolerantEquals(each.pocket.sides == 2 ? abs(floor) * 2 : each.faceWidth / 2 - abs(floor), each.pocket.web);
         }
     }
 }
@@ -123,7 +124,7 @@ export function testOneSidedPocketsOpenUp()
     expectTolerantEquals(sections[0].inner.end[1], -0.1875 * inch + 0.09 * inch);
 }
 
-export function testMotionXHolesAreInTheWeb()
+export function testMotionXHolesAreBetweenTheBoreAndTheTeeth()
 {
     for (var each in eachGear())
     {
@@ -131,19 +132,30 @@ export function testMotionXHolesAreInTheWeb()
         {
             continue;
         }
-        expectTrue(match(each.name, ".*MotionX.*").hasMatch, each.partNumber);
+        // Clear of the bore, and the hub or pocket's inner wall around it
+        const inside = max(each.bore.across / cos(30 * degree), each.pocket == undefined ? 0 * inch : each.pocket.innerDiameter) / 2;
         for (var entity in MOTION_X_HOLES[each.motionX])
         {
             for (var point in [entity.start, entity.mid, entity.end])
             {
                 if (point != undefined)
                 {
-                    // Out past the hub, and inside the pocket's wall but where a hole cuts into it
-                    expectTrue(norm(point) > each.hubDiameter / 2, each.partNumber ~ "'s hole cuts its hub");
+                    expectTrue(norm(point) > inside, each.partNumber ~ "'s hole cuts its bore or hub");
                     expectTrue(norm(point) < each.rootRadius, each.partNumber ~ "'s hole cuts its teeth");
                 }
             }
         }
+    }
+}
+
+export function testSteelHXLGearsArePocketedAndHoledAsTheirDrawing()
+{
+    // Web-Steel HXL Bore Gears.pdf: pocketed from 46T, MotionX from 52T
+    for (var option, materials in GEARS[GearVendor.WCP][GearBore.HXL])
+    {
+        const steel = materials[GearMaterial.STEEL];
+        expectEqual(steel.pocket != undefined, steel.teeth >= 46);
+        expectEqual(steel.motionX != undefined, steel.teeth >= 52);
     }
 }
 

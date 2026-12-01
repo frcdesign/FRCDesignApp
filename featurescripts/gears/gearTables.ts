@@ -1,8 +1,8 @@
 /**
  * FRCDesign's library gears, generated for FRCDesignApp: WCP's 20 DP spur gears, as each of its STEP files has it.
  *
- * `CATALOG` is every gear on WCP's SplineXS, 3/8 in. hex and 1/2 in. hex gear pages, as each lists it. Each gear's shape
- * is measured from its STEP file (`https://wcproducts.info/files/frc/cad/<part number>.step`) into
+ * `CATALOG` is every gear on WCP's SplineXS, 3/8 in. hex, 1/2 in. hex and HXL gear pages, as each lists it. Each gear's
+ * shape is measured from its STEP file (`https://wcproducts.info/files/frc/cad/<part number>.step`) into
  * `vendor/wcp-gears.json`: `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP files>` measures them
  * again. WCP's drawings, for the numbers they give, are in `vendor/`.
  *
@@ -135,14 +135,24 @@ export const CATALOG: [string, string][] = [
     ).map(([teeth, part]): [string, string] => [
         part,
         `${teeth}t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2" Hex Bore)`
-    ])
+    ]),
+    // https://wcproducts.com/collections/hxl/products/aluminum-hxl-bore-gears and .../steel-hxl-bore-gears: WCP-1936 to
+    // WCP-1962, and WCP-1963 to WCP-1989, from 32T to 84T. Steel ones are pocketed from 46T and have MotionX holes from
+    // 52T (Web-Steel HXL Bore Gears.pdf), though their titles don't say so
+    ...(["Aluminum", "Steel"] as const).flatMap((material, set) =>
+        Array.from({ length: 27 }, (_, i): [string, string] => [
+            `WCP-${1936 + 27 * set + i}`,
+            `${32 + 2 * i}t ${material} Spur Gear (20 DP, HXL Bore)`
+        ])
+    )
 ];
 
 export const GearVendor = new Enum("GearVendor", ["WCP"], { WCP: "WCP" });
-export const GearBore = new Enum("GearBore", ["SPLINE_XS", "HEX_3_8", "HEX_1_2"], {
+export const GearBore = new Enum("GearBore", ["SPLINE_XS", "HEX_3_8", "HEX_1_2", "HXL"], {
     SPLINE_XS: "SplineXS",
     HEX_3_8: "3/8 in hex",
-    HEX_1_2: "1/2 in hex"
+    HEX_1_2: "1/2 in hex",
+    HXL: "HXL"
 });
 export const GearMaterial = new Enum("GearMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
 
@@ -170,7 +180,13 @@ export function readListing(partNumber: string, title: string): Listing {
         partNumber,
         title,
         teeth: Number(teeth[1]),
-        bore: title.includes("SplineXS") ? "SPLINE_XS" : title.includes('3/8" Hex') ? "HEX_3_8" : "HEX_1_2",
+        bore: title.includes("SplineXS")
+            ? "SPLINE_XS"
+            : title.includes("HXL")
+              ? "HXL"
+              : title.includes('3/8" Hex')
+                ? "HEX_3_8"
+                : "HEX_1_2",
         material: material[1]!.toUpperCase(),
         ...(centerDistance ? { centerDistance: Number(centerDistance[1]) } : {}),
         pocketed: title.includes("Pocketed"),
@@ -223,9 +239,10 @@ export interface Measured {
     hubDiameter?: number;
     hubLength?: number;
     bore: { shape: "hex" | "splineXs"; across?: number; roundedDiameter?: number; angle?: number };
-    // A slot down the hub's end, from the axis out
-    notch?: { angle: number; top: boolean };
-    pocket?: { sides: 1 | 2; web: number; outerDiameter: number; fillet: number };
+    // A slot from the axis out to `outerRadius`, `depth` into the top or bottom end: the hub's, or a face's
+    notch?: { angle: number; top: boolean; depth: number; outerRadius: number };
+    // Between its walls; a one-sided pocket opens up or down, its web on the other end
+    pocket?: { sides: 1 | 2; web: number; opensUp?: boolean; innerDiameter: number; outerDiameter: number; fillet: number };
     // MotionX holes, each a loop of entities: [x, y] points of a line, arc (start, middle, end) or spline
     holes?: { line?: number[][]; arc?: number[][]; spline?: number[][] }[][];
     // Engraved text: where each run of letters is, on which face
@@ -293,15 +310,20 @@ export function measure(step: StepFile, teeth: number): Measured {
     const toothFaces = planes.filter((face) => reach(face) > outmost - 0.05);
     const half = Math.max(...toothFaces.map((face) => Math.abs(z(face))));
     const top = Math.max(...planes.map((face) => Math.abs(z(face))));
-    const end = toothFaces
-        .filter((face) => Math.abs(Math.abs(z(face)) - half) < 1e-4)
-        .sort((a, b) => b.vertices.length - a.vertices.length)[0]!;
-    const segments: [Point, Point][] = [];
-    for (const ref of reader.outerLoop(end.id, end.instance).args[1] as Ref[]) {
-        const points = densePoints(reader.edge(ref, 1e-5));
-        for (let i = 0; i + 1 < points.length; i++) segments.push([points[i]!, points[i + 1]!]);
-    }
     const length = (point: Point): number => Math.hypot(point.x, point.y);
+    // The teeth's outline: the end whose outer loop keeps furthest from the axis, as a notch can join an end's to its bore
+    const outlines = toothFaces
+        .filter((face) => Math.abs(Math.abs(z(face)) - half) < 1e-4)
+        .map((face) => {
+            const outline: [Point, Point][] = [];
+            for (const ref of reader.outerLoop(face.id, face.instance).args[1] as Ref[]) {
+                const points = densePoints(reader.edge(ref, 1e-5));
+                for (let i = 0; i + 1 < points.length; i++) outline.push([points[i]!, points[i + 1]!]);
+            }
+            return outline;
+        });
+    const nearest = (outline: [Point, Point][]): number => Math.min(...outline.map(([point]) => length(point)));
+    const segments = outlines.reduce((a, b) => (nearest(b) > nearest(a) ? b : a));
     const tipRadius = Math.max(...segments.map(([point]) => length(point)));
     const rootRadius = Math.min(...segments.map(([point]) => length(point)));
     const pitchRadius = teeth / DIAMETRAL_PITCH / 2;
@@ -334,11 +356,17 @@ export function measure(step: StepFile, teeth: number): Measured {
     const hubRadius = hubFaces.length ? Math.max(...hubFaces.map((face) => face.radius)) : undefined;
     const hasHub = hubRadius !== undefined && top > half + 0.005;
 
-    // Bore: a hex's flats run end to end
-    const flats = sides.filter((face) => {
+    // Bore: a hex's flats run most of the way through (a notch in a face cuts one short), six at one distance, the nearest
+    // such (MotionX slots' sides are planes through it too, further out)
+    const throughPlanes = new Map<number, Map<string, Face>>();
+    for (const face of sides) {
         const zs = face.vertices.map((v) => v[2]!);
-        return Math.max(...zs) - Math.min(...zs) > 2 * top - 0.01 && reach(face) < 0.4;
-    });
+        if (Math.max(...zs) - Math.min(...zs) <= top || distance(face) < 0.1 || distance(face) > rootRadius - 0.05) continue;
+        const at = round2(distance(face));
+        if (!throughPlanes.has(at)) throughPlanes.set(at, new Map());
+        throughPlanes.get(at)!.set(face.normal.map((n) => n.toFixed(3)).join(), face);
+    }
+    const flats = [...[...throughPlanes].sort(([a], [b]) => a - b).find(([, byNormal]) => byNormal.size === 6)?.[1].values() ?? []];
     let bore: Measured["bore"] = { shape: "splineXs" };
     if (flats.length === 6) {
         const across = (2 * flats.reduce((sum, face) => sum + distance(face), 0)) / 6;
@@ -353,56 +381,76 @@ export function measure(step: StepFile, teeth: number): Measured {
         };
     }
 
-    // Notch: a slot 1/16 in. wide, in the hub
-    const notchFaces = sides.filter(
-        (face) => Math.abs(distance(face) - 0.03125) < 0.001 && reach(face) < (hubRadius ?? 0.5) + 0.01
-    );
+    // Notch: a slot 1/16 in. wide, out from the bore, a little way into an end (letters' sides are far shallower)
+    const notchFaces = sides.filter((face) => {
+        const zs = face.vertices.map((v) => v[2]!);
+        return Math.abs(distance(face) - 0.03125) < 0.001 && Math.max(...zs) - Math.min(...zs) > 0.01 && Math.max(...zs.map(Math.abs)) > top - 1e-3;
+    });
     let notch: Measured["notch"];
-    if (notchFaces.length && hasHub) {
+    if (notchFaces.length) {
         const vertices = notchFaces.flatMap((face) => face.vertices);
         const x = vertices.reduce((sum, v) => sum + v[0]!, 0);
         const y = vertices.reduce((sum, v) => sum + v[1]!, 0);
-        notch = { angle: round2(degrees(Math.atan2(y, x))), top: vertices.some((v) => v[2]! > half) };
-    }
-
-    // Pocket: filleted all round, so its fillets are tori
-    const tori = faces.filter((face) => face.type === "TOROIDAL_SURFACE");
-    let pocket: Measured["pocket"];
-    if (tori.length) {
-        const webs = [...new Set(planes.map((face) => round4(z(face))))].filter((level) => Math.abs(level) < half - 0.01);
-        const outer = Math.max(...tori.map((face) => face.radius)) + tori[0]!.minor;
-        const twoSided = webs.length === 2 && Math.abs(webs[0]! + webs[1]!) < 1e-3;
-        pocket = {
-            sides: twoSided ? 2 : 1,
-            web: round4(twoSided ? 2 * Math.abs(webs[0]!) : Math.min(...webs) + half),
-            outerDiameter: round4(2 * outer),
-            fillet: round4(tori[0]!.minor)
+        const zs = vertices.map((v) => Math.abs(v[2]!));
+        notch = {
+            angle: round2(degrees(Math.atan2(y, x))),
+            top: vertices.some((v) => v[2]! > 0 && Math.abs(v[2]! - top) < 1e-3),
+            depth: round4(Math.max(...zs) - Math.min(...zs)),
+            outerRadius: round4(Math.max(...vertices.map(radial)))
         };
     }
 
-    // MotionX: holes through the web, off the axis
+    // Pocket: filleted all round, so its fillets are tori, between its walls
+    const tori = faces.filter((face) => face.type === "TOROIDAL_SURFACE");
+    let pocket: Measured["pocket"];
+    if (tori.length) {
+        // The web's faces reach past the fillets' centers, where a notch's floor doesn't
+        const centers = Math.min(...tori.map((face) => face.radius));
+        const webs = [...new Set(planes.filter((face) => reach(face) > centers).map((face) => round4(z(face))))].filter(
+            (level) => Math.abs(level) < half - 0.01
+        );
+        const fillet = tori[0]!.minor;
+        const twoSided = webs.length === 2 && Math.abs(webs[0]! + webs[1]!) < 1e-3;
+        // A one-sided pocket's web is on the end it doesn't open from
+        const web = webs.reduce((a, b) => (Math.abs(a) > Math.abs(b) ? a : b));
+        pocket = {
+            sides: twoSided ? 2 : 1,
+            web: round4(twoSided ? 2 * Math.abs(webs[0]!) : half - Math.abs(web)),
+            ...(twoSided ? {} : { opensUp: web < 0 }),
+            innerDiameter: round4(2 * (Math.min(...tori.map((face) => face.radius)) - fillet)),
+            outerDiameter: round4(2 * (Math.max(...tori.map((face) => face.radius)) + fillet)),
+            fillet: round4(fillet)
+        };
+    }
+
+    // MotionX: holes through the web, off the axis, seen in whichever end the web's on
     let holes: Measured["holes"];
-    if (faces.some((face) => face.type === "CYLINDRICAL_SURFACE" && alongZ(face) && radial(face.origin) > 0.5)) {
-        const bottom = planes.filter((face) => Math.abs(z(face) + half) < 1e-4).sort((a, b) => reach(b) - reach(a))[0]!;
-        const outer = reader.outerLoop(bottom.id, bottom.instance);
-        holes = [];
-        for (const bound of bottom.instance.args[1] as Ref[]) {
-            const loop = step.get(step.get(bound).args[1]!);
-            if (loop === outer || loop.type !== "EDGE_LOOP") continue;
-            const entities = (loop.args[1] as Ref[]).map((ref) => reader.edge(ref, 1e-4));
-            if (Math.min(...entities.flatMap((entity) => densePoints(entity).map(length))) < (hubRadius ?? 0.4) + 0.05) continue;
-            // The face's engraved letters are loops in it too, but their curves are far smaller than a #10 hole's
-            if (!entities.some((entity) => entity instanceof Arc && arcRadius(entity) > 0.07)) continue;
-            const xy = (point: Point): number[] => [round4(point.x), round4(point.y)];
-            holes.push(
-                entities.map((entity) =>
-                    entity instanceof Line
-                        ? { line: [xy(entity.start), xy(entity.end)] }
-                        : entity instanceof Arc
-                          ? { arc: [xy(entity.start), xy(entity.mid), xy(entity.end)] }
-                          : { spline: (entity as FitSpline).points.map(xy) }
-                )
-            );
+    if (faces.some((face) => face.type === "CYLINDRICAL_SURFACE" && alongZ(face) && radial(face.origin) > 0.5 && face.radius > 0.07)) {
+        const ends = planes.filter((face) => Math.abs(Math.abs(z(face)) - half) < 1e-4).sort((a, b) => reach(b) - reach(a));
+        for (const face of ends) {
+            const outer = reader.outerLoop(face.id, face.instance);
+            const found: NonNullable<Measured["holes"]> = [];
+            for (const bound of face.instance.args[1] as Ref[]) {
+                const loop = step.get(step.get(bound).args[1]!);
+                if (loop === outer || loop.type !== "EDGE_LOOP") continue;
+                const entities = (loop.args[1] as Ref[]).map((ref) => reader.edge(ref, 1e-4));
+                // Not the bore's (a notch can join it to the face), out past its corners
+                const boreReach = bore.across === undefined ? 0.2 : bore.across / Math.sqrt(3);
+                if (Math.min(...entities.flatMap((entity) => densePoints(entity).map(length))) < boreReach + 0.02) continue;
+                // A #10 hole's round (0.098 in.), where the bore's corners and the engraved letters' curves are smaller
+                if (!entities.some((entity) => entity instanceof Arc && arcRadius(entity) > 0.09 && arcRadius(entity) < 0.2)) continue;
+                const xy = (point: Point): number[] => [round4(point.x), round4(point.y)];
+                found.push(
+                    entities.map((entity) =>
+                        entity instanceof Line
+                            ? { line: [xy(entity.start), xy(entity.end)] }
+                            : entity instanceof Arc
+                              ? { arc: [xy(entity.start), xy(entity.mid), xy(entity.end)] }
+                              : { spline: (entity as FitSpline).points.map(xy) }
+                    )
+                );
+            }
+            if (found.length > (holes?.length ?? 0)) holes = found;
         }
     }
 
@@ -537,12 +585,18 @@ export const MEASURED = JSON.parse(definitionFiles().readText(MEASUREMENTS)) as 
  * The text of each run of letters WCP engraves on a gear, told apart by how many letters it has: its teeth (`14T`), the
  * center distance it meshes at (`16T-CD`: a standard gear's is its own), its pitch alone (`20DP`) or with its teeth
  * (`24T - 20DP`), and WCP's logo, which is on the back of a gear with its teeth on the front, or beside its teeth and
- * pitch.
+ * pitch. Where the logo and the teeth are both on one face, the teeth are beside the pitch.
  */
 export function engravingText(listing: Listing, run: Measured["text"][number], runs: Measured["text"]): string {
+    const apart = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 180);
     switch (run.letters) {
-        case 3:
-            return run.logo || run.z < 0 || runs.some((other) => other.letters === 8) ? "WCP" : `${listing.teeth}T`;
+        case 3: {
+            if (run.logo || run.z < 0 || runs.some((other) => other.letters === 8)) return "WCP";
+            const pitch = runs.find((other) => other.letters === 4 && other.z === run.z);
+            const rival = runs.find((other) => other !== run && other.letters === 3 && other.z === run.z && !other.logo);
+            if (pitch && rival && apart(rival.angle, pitch.angle) < apart(run.angle, pitch.angle)) return "WCP";
+            return `${listing.teeth}T`;
+        }
         case 4:
             return "20DP";
         case 6:
@@ -582,14 +636,10 @@ export class Gear {
     }
 }
 
-// Their hubs are wider than their roots, so their ends don't show their roots: they're cut as these pinions are
-const SAME_ROOTS: Record<string, string> = { "WCP-1345": "WCP-1006", "WCP-1346": "WCP-1007" };
-
 export const GEAR_LIST = LISTINGS.map((listing) => {
     const measured = MEASURED[listing.partNumber];
     if (measured === undefined) throw new Error(`${listing.partNumber} isn't measured: run gearTables.ts measure`);
-    const twin = SAME_ROOTS[listing.partNumber];
-    return new Gear(listing, twin ? { ...measured, rootRadius: MEASURED[twin]!.rootRadius } : measured);
+    return new Gear(listing, measured);
 });
 
 export const GEARS = new KeyMap<Key, Gear>(keyOf, GEAR_LIST.map((gear): [Key, Gear] => [gear.key, gear]));
@@ -729,11 +779,22 @@ export function gearFields(gear: Gear): string {
         faceWidth: inch(m.faceWidth),
         ...(m.hubLength !== undefined ? { hubDiameter: inch(m.hubDiameter!), hubLength: inch(m.hubLength) } : {}),
         bore: fields(bore),
-        ...(m.notch ? { notch: fields({ angle: angle(m.notch.angle), top: String(m.notch.top) }) } : {}),
+        ...(m.notch
+            ? {
+                  notch: fields({
+                      angle: angle(m.notch.angle),
+                      top: String(m.notch.top),
+                      depth: inch(m.notch.depth),
+                      outerRadius: inch(m.notch.outerRadius)
+                  })
+              }
+            : {}),
         ...(m.pocket
             ? {
                   pocket: fields({
                       sides: number(m.pocket.sides),
+                      ...(m.pocket.opensUp !== undefined ? { opensUp: String(m.pocket.opensUp) } : {}),
+                      innerDiameter: inch(m.pocket.innerDiameter),
                       web: inch(m.pocket.web),
                       outerDiameter: inch(m.pocket.outerDiameter),
                       fillet: inch(m.pocket.fillet)

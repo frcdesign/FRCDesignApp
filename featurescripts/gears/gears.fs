@@ -164,23 +164,23 @@ function buildGearBody(context is Context, id is Id, gear is map) returns Query
 }
 
 /**
- * The pocket's cross section, in the plane of the axis (x out from it, y along it): from the hub out to its outer
- * diameter, down from a face to the web, its inner and outer corners filleted. A one sided pocket opens up, its web on
- * the gear's bottom face; a two sided one is open both ways, about a web in the middle.
+ * The pocket's cross section, in the plane of the axis (x out from it, y along it): between its walls, down from a face
+ * to the web, its inner and outer corners filleted. A one sided pocket opens up or down, its web on the other face; a two
+ * sided one is open both ways, about a web in the middle.
  *
  * @returns {array} : Each side's outline, as points and the fillets' middles: `{ "points", "fillets" }`.
  */
 export function pocketSections(gear is map) returns array
 {
     const pocket = gear.pocket;
-    const inner = gear.hubDiameter / 2;
+    const inner = pocket.innerDiameter / 2;
     const outer = pocket.outerDiameter / 2;
     const face = gear.faceWidth / 2;
-    const floors = pocket.sides == 2 ? [pocket.web / 2, -pocket.web / 2] : [-face + pocket.web];
+    const floors = pocket.sides == 2 ? [pocket.web / 2, -pocket.web / 2] : [pocket.opensUp ? pocket.web - face : face - pocket.web];
     var sections = [];
     for (var floor in floors)
     {
-        const up = floor > 0 * meter || pocket.sides == 1 ? 1 : -1;
+        const up = pocket.sides == 1 ? (pocket.opensUp ? 1 : -1) : (floor > 0 * meter ? 1 : -1);
         // Past the face, so the cut leaves no sliver
         const open = up * (face + 0.01 * inch);
         const r = pocket.fillet;
@@ -244,7 +244,8 @@ function cutMotionX(context is Context, id is Id, body is Query, gear is map)
 }
 
 /**
- * The hub's notch: a slot `NOTCH_WIDTH` wide from the axis out past the hub, down its end to the teeth's face.
+ * The notch: a slot `NOTCH_WIDTH` wide from the axis out, a little way into an end: down the hub to the teeth's face,
+ * or into the face itself.
  */
 const NOTCH_WIDTH = 0.0625 * inch;
 
@@ -253,18 +254,18 @@ function cutNotch(context is Context, id is Id, body is Query, gear is map)
     const notch = gear.notch;
     const up = notch.top ? 1 : -1;
     const along = vector(cos(notch.angle), sin(notch.angle), 0);
-    const end = plane(vector(0 * meter, 0 * meter, up * gear.hubLength / 2), up * Z_DIRECTION, along);
+    const end = plane(vector(0 * meter, 0 * meter, up * max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2), up * Z_DIRECTION, along);
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : end });
     skRectangle(sketch, "slot", {
                 "firstCorner" : vector(0 * meter, -NOTCH_WIDTH / 2),
-                "secondCorner" : vector(gear.hubDiameter / 2 + 0.01 * inch, NOTCH_WIDTH / 2)
+                "secondCorner" : vector(notch.outerRadius, NOTCH_WIDTH / 2)
             });
     skSolve(sketch);
     opExtrude(context, id + "tool", {
                 "entities" : qCreatedBy(id + "sketch", EntityType.FACE),
                 "direction" : -end.normal,
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : (gear.hubLength - gear.faceWidth) / 2,
+                "endDepth" : notch.depth,
                 "startBound" : BoundingType.BLIND,
                 "startDepth" : 0.01 * inch
             });
@@ -328,8 +329,8 @@ function throughCut(context is Context, id is Id, body is Query, faces is Query,
 }
 
 /**
- * A gear's bore, as `cutBores` cuts it: a hex as WCP sizes it (its corners rounded, for a rounded hex), or a SplineXS
- * spline at a close fit.
+ * A gear's bore, as `cutBores` cuts it: a hex as WCP sizes it (its corners rounded, for a rounded hex), WCP's HXL bore,
+ * or a SplineXS spline at a close fit.
  */
 export function gearBore(bore is GearBore, gear is map) returns Bore
 {
@@ -344,6 +345,10 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
                     "parameters" : ["bore"],
                     "chamferParameters" : []
                 } as Bore;
+    }
+    if (bore == GearBore.HXL)
+    {
+        return hxlBore(undefined);
     }
     return {
                 "shape" : BoreShape.HEX,
