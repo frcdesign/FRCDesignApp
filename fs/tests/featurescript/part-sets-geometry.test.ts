@@ -11,7 +11,7 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
+import { occ, shapeBounds, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -61,6 +61,22 @@ it.each([
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
+
+it.each([
+    // A hub sprocket, and pocketed plate sprockets of each chain
+    [{ bore: "HEX_1_2", teeth: "T24", chain: "ANSI_25", material: "ALUMINUM" }, "WCP-0581"],
+    [{ bore: "HXL", teeth: "T60", chain: "ANSI_25" }, "WCP-1996"],
+    [{ bore: "SPLINE_XL", teeth: "T42", chain: "ANSI_35" }, "WCP-0984"]
+])("sprockets %j measure WCP's model of %s", async (choices, sku) => {
+    const ref = (await partSetStudios(config, "sprockets"))[0]!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const volume = model.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
+    // What sprocketTables.ts's `measure` read of WCP's STEP file, in cubic inches
+    const measurements = JSON.parse(fs.readFileSync(join(config.codeDir, "sprockets", "vendor", "wcp-sprockets.json"), "utf8")) as {
+        parts: Record<string, { volume: number }>;
+    };
+    expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.01);
+}, 120_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP file and preview mesh, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");

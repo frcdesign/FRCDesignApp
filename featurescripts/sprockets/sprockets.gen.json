@@ -1,0 +1,1231 @@
+{
+  "source": "featurescripts/sprockets/sprocketTables.ts",
+  "studios": {
+    "sprocket": {
+      "name": "Sprocket",
+      "feature": "librarySprocket",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "bore": "SPLINE_XS",
+            "teeth": "T10"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1019",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XS",
+            "teeth": "T12"
+          },
+          "name": "12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1020",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T12",
+            "material": "ALUMINUM"
+          },
+          "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0973",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T12",
+            "material": "STEEL"
+          },
+          "name": "12t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0977",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T14"
+          },
+          "name": "14t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0577",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T15",
+            "material": "ALUMINUM"
+          },
+          "name": "15t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0974",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T15",
+            "material": "STEEL"
+          },
+          "name": "15t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0978",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T16",
+            "material": "ALUMINUM"
+          },
+          "name": "16t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0558",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T16",
+            "material": "STEEL"
+          },
+          "name": "16t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0578",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T17"
+          },
+          "name": "17t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0579",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T18",
+            "chain": "ANSI_25"
+          },
+          "name": "18t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0559",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T18",
+            "chain": "ANSI_35",
+            "material": "ALUMINUM"
+          },
+          "name": "18t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0975",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T18",
+            "chain": "ANSI_35",
+            "material": "STEEL"
+          },
+          "name": "18t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0979",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T20"
+          },
+          "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0580",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T22"
+          },
+          "name": "22t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0560",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T24"
+          },
+          "name": "24t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0581",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T26"
+          },
+          "name": "26t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2101",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T28"
+          },
+          "name": "28t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2102",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T30"
+          },
+          "name": "30t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2103",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T32"
+          },
+          "name": "32t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2104",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T34"
+          },
+          "name": "34t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2105",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_1_2",
+            "teeth": "T36"
+          },
+          "name": "36t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2106",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T18"
+          },
+          "name": "18t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2000",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T24",
+            "chain": "ANSI_25"
+          },
+          "name": "24t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1990",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T24",
+            "chain": "ANSI_35"
+          },
+          "name": "24t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2001",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T30",
+            "chain": "ANSI_25"
+          },
+          "name": "30t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1991",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T30",
+            "chain": "ANSI_35"
+          },
+          "name": "30t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2002",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "chain": "ANSI_25"
+          },
+          "name": "36t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1992",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T36",
+            "chain": "ANSI_35"
+          },
+          "name": "36t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2003",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "chain": "ANSI_25"
+          },
+          "name": "42t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1993",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T42",
+            "chain": "ANSI_35"
+          },
+          "name": "42t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2004",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "chain": "ANSI_25"
+          },
+          "name": "48t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1994",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T48",
+            "chain": "ANSI_35"
+          },
+          "name": "48t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2005",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T54",
+            "chain": "ANSI_25"
+          },
+          "name": "54t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1995",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T54",
+            "chain": "ANSI_35"
+          },
+          "name": "54t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2006",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "chain": "ANSI_25"
+          },
+          "name": "60t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1996",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T60",
+            "chain": "ANSI_35"
+          },
+          "name": "60t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2007",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T66",
+            "chain": "ANSI_25"
+          },
+          "name": "66t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1997",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T66",
+            "chain": "ANSI_35"
+          },
+          "name": "66t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2008",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "chain": "ANSI_25"
+          },
+          "name": "72t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1998",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T72",
+            "chain": "ANSI_35"
+          },
+          "name": "72t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2009",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T84",
+            "chain": "ANSI_25"
+          },
+          "name": "84t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1999",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HXL",
+            "teeth": "T84",
+            "chain": "ANSI_35"
+          },
+          "name": "84t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2010",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "ROUNDED_HEX_1_2",
+            "teeth": "T9"
+          },
+          "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0976",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "ROUNDED_HEX_1_2",
+            "teeth": "T12"
+          },
+          "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0576",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "HEX_3_8",
+            "teeth": "T16"
+          },
+          "name": "16t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5833",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_3_8",
+            "teeth": "T18"
+          },
+          "name": "18t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5834",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "HEX_3_8",
+            "teeth": "T22"
+          },
+          "name": "22t Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5835",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "KEY_8MM"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1419",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T18"
+          },
+          "name": "18t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0980",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T24"
+          },
+          "name": "24t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0964",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T30"
+          },
+          "name": "30t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0965",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T42"
+          },
+          "name": "42t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0984",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T48"
+          },
+          "name": "48t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0985",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T54",
+            "chain": "ANSI_25"
+          },
+          "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0969",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T54",
+            "chain": "ANSI_35"
+          },
+          "name": "54t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0986",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T60"
+          },
+          "name": "60t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0987",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T66",
+            "chain": "ANSI_25"
+          },
+          "name": "66t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0971",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T66",
+            "chain": "ANSI_35"
+          },
+          "name": "66t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0988",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T72",
+            "chain": "ANSI_25"
+          },
+          "name": "72t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0972",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T72",
+            "chain": "ANSI_35"
+          },
+          "name": "72t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0989",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "bore": "SPLINE_XL",
+            "teeth": "T84"
+          },
+          "name": "84t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1377",
+          "material": "Aluminum - 7075"
+        }
+      ]
+    }
+  },
+  "sprockets": [
+    {
+      "bore": "SPLINE_XS",
+      "teeth": "T10",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-1019"
+    },
+    {
+      "bore": "SPLINE_XS",
+      "teeth": "T12",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "WCP-1020"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T12",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "WCP-0973"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T12",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "WCP-0977"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T14",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 14,
+      "outsideDiameter": 0.031631168,
+      "partNumber": "WCP-0577"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T15",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "outsideDiameter": 0.050526602,
+      "partNumber": "WCP-0974"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T15",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 15,
+      "outsideDiameter": 0.050526602,
+      "partNumber": "WCP-0978"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T16",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "WCP-0558"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T16",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "WCP-0578"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T17",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 17,
+      "outsideDiameter": 0.0377795,
+      "partNumber": "WCP-0579"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T18",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "WCP-0559"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T18",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0975"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T18",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0979"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T20",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "outsideDiameter": 0.043902322,
+      "partNumber": "WCP-0580"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T22",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "WCP-0560"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T24",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-0581"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T26",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 26,
+      "outsideDiameter": 0.056106955,
+      "partNumber": "WCP-2101"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T28",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 28,
+      "outsideDiameter": 0.060167809,
+      "partNumber": "WCP-2102"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T30",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-2103"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T32",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "WCP-2104"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T34",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 34,
+      "outsideDiameter": 0.072337413,
+      "partNumber": "WCP-2105"
+    },
+    {
+      "bore": "HEX_1_2",
+      "teeth": "T36",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "WCP-2106"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T18",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-2000"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T24",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-1990"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T24",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.078064558,
+      "partNumber": "WCP-2001"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T30",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-1991"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T30",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.096339321,
+      "partNumber": "WCP-2002"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T36",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "WCP-1992"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T36",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.114586248,
+      "partNumber": "WCP-2003"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T42",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.088544861,
+      "partNumber": "WCP-1993"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T42",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.132817292,
+      "partNumber": "WCP-2004"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T48",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.100692278,
+      "partNumber": "WCP-1994"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T48",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "WCP-2005"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T54",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.11283529,
+      "partNumber": "WCP-1995"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T54",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.169252934,
+      "partNumber": "WCP-2006"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T60",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.124975218,
+      "partNumber": "WCP-1996"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T60",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "WCP-2007"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T66",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.137112905,
+      "partNumber": "WCP-1997"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T66",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.205669357,
+      "partNumber": "WCP-2008"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T72",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "WCP-1998"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T72",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "WCP-2009"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T84",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.173517323,
+      "partNumber": "WCP-1999"
+    },
+    {
+      "bore": "HXL",
+      "teeth": "T84",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "WCP-2010"
+    },
+    {
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T9",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.031884722,
+      "partNumber": "WCP-0976"
+    },
+    {
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T12",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "WCP-0576"
+    },
+    {
+      "bore": "HEX_3_8",
+      "teeth": "T16",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "217-5833"
+    },
+    {
+      "bore": "HEX_3_8",
+      "teeth": "T18",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "217-5834"
+    },
+    {
+      "bore": "HEX_3_8",
+      "teeth": "T22",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "217-5835"
+    },
+    {
+      "bore": "KEY_8MM",
+      "teeth": "T10",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-1419"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T18",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0980"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T24",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-0964"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T30",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-0965"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T42",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.132817292,
+      "partNumber": "WCP-0984"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T48",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "WCP-0985"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T54",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.11283529,
+      "partNumber": "WCP-0969"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T54",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.169252934,
+      "partNumber": "WCP-0986"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T60",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "WCP-0987"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T66",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.137112905,
+      "partNumber": "WCP-0971"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T66",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.205669357,
+      "partNumber": "WCP-0988"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T72",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "WCP-0972"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T72",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "WCP-0989"
+    },
+    {
+      "bore": "SPLINE_XL",
+      "teeth": "T84",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "WCP-1377"
+    }
+  ]
+}
