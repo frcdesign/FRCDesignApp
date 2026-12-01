@@ -57,16 +57,12 @@ function renderList(settings) {
     if (input.kind === "boolean") {
       control = fill(TEMPLATES.checkbox[values[input.id] === "true" ? "true" : "false"], { "%ID%": input.id });
     } else {
-      const offered = new Set(shownOptions(input, values).map(([id]) => id));
-      if (!offered.size) {
+      const options = shownOptions(input, values);
+      if (!options.length) {
         continue;
       }
-      // Every option: those shown green where some aren't, the rest dimmed and unclickable (as inputsHtml)
-      const marked = offered.size < input.options.length;
-      const names = Object.fromEntries(input.options);
-      const choices = input.options.map(([id, name]) => offered.has(id)
-        ? fill(marked ? option.replace(">%OPTION%", TEMPLATES.offered + ">%OPTION%") : option, { "%ID%": input.id, "%VALUE%": id, "%OPTION%": name })
-        : `<div class='os-select-choices-row'${TEMPLATES.unoffered}>${escapeHtml(name)}</div>`).join("");
+      const names = Object.fromEntries(options);
+      const choices = options.map(([id, name]) => fill(option, { "%ID%": input.id, "%VALUE%": id, "%OPTION%": name })).join("");
       control = fill(TEMPLATES.select, { "%NAME%": input.name, "%CHOICE%": names[values[input.id]] ?? values[input.id] })
         .replace(fill(option, {}), choices);
     }
