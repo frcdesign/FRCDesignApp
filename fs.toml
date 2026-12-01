@@ -137,7 +137,7 @@ title = "Gears"
 folder = "gears"
 definition = "gearTables.ts"
 
-# WCP's HTD 5 mm pulleys: aluminum (SplineXS and 1/2 in. hex) and plastic (HXL). Not released yet: give it its
+# WCP's, AndyMark's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys. Not released yet: give it its
 # FRCDesignLib document as its frontend.
 [parts.pulleys]
 title = "Pulleys"

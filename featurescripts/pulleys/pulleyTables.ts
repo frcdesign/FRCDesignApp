@@ -1,23 +1,25 @@
 /**
- * WCP's HTD 5 mm timing pulleys, generated for FRCDesignApp: every SplineXS and 1/2 in. hex bore pulley on WCP's
- * SplineXS HTD Timing Pulleys and Aluminum HTD Timing Pulleys pages, and every HXL bore one on its Plastic HTD Timing
- * Pulleys page, by vendor, bore, teeth and width. Run `npm run fs -- gen` after editing.
+ * Timing pulleys, generated for FRCDesignApp, by vendor, belt, bore, teeth (and material) and width: WCP's HTD 5 mm
+ * SplineXS, 1/2 in. hex and HXL pulleys, and each vendor's others FRCDesignLib carries whose STEP files their sites
+ * publish (`MEASURED_PULLEYS`). Run `npm run fs -- gen` after editing.
  *
  * This is the source of three things, which must agree:
  *
  * - pulleyTables.gen.fs: the enums and data the pulley feature builds from.
  * - The configuration of the Part Studio exposing it (`STUDIOS`), built by `fs build pulleys`: an input per feature
- *   parameter, laid out by `LookupTable` from what's made, so Teeth offers only what WCP makes with the bore chosen.
+ *   parameter, laid out by `LookupTable` from what's made, so each offers only what's made with the choices before it.
  * - pulleys.gen.json: the same catalog for FRCDesign, which inserts the studio with a configuration of these option ids.
  *   FRCDesign stores those configurations in documents, so never rename or remove a released option id; add new ones.
  *
- * Every dimension is measured from WCP's STEP files (vendor/, gzipped), and agrees with their drawings (vendor/Web-*):
- * their teeth, flanges and widths. Both widths of a pulley share its shape: the 15 mm one is the 9 mm one with its
- * teeth, and all beyond them, 7.9375 mm wider. Its teeth are Robot pulley's HTD 5 mm profile, which is WCP's simplest
- * (12T's and 15T's: a 1.499 mm groove with 0.432 mm fillets, to Robot pulley's 1.49 mm and 0.42 mm).
+ * WCP's aluminum HTD pulleys are drawn from dimensions measured from its STEP files (vendor/, gzipped), which agree with
+ * their drawings (vendor/Web-*): their teeth, flanges and widths. Both widths of a pulley share its shape: the 15 mm one
+ * is the 9 mm one with its teeth, and all beyond them, 7.9375 mm wider. Its teeth are Robot pulley's HTD 5 mm profile,
+ * which is WCP's simplest (12T's and 15T's: a 1.499 mm groove with 0.432 mm fillets, to Robot pulley's 1.49 mm and
+ * 0.42 mm).
  *
- * The HXL pulleys are molded plastic (`MOLDED_SHAPES`): a 9 mm one is two halves screwed together, each with its
- * flange, and a 5/16 in. slice has no flanges.
+ * The rest are layered: Robot pulley's teeth for their belt, round their vendor's own model cut into layers. WCP's HXL
+ * pulleys are molded plastic (`MOLDED_SHAPES`, `SECTIONS`): a 9 mm one is two halves screwed together, each with its
+ * flange, and a 5/16 in. slice has no flanges. Every other vendor's is `MEASURED_PULLEYS`, measured by `measurePulley`.
  */
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -27,6 +29,7 @@ import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import * as geometry from "../../fs/src/eval/geometry.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 // Each molded pulley's sections, measured from WCP's STEP files by `npx tsx featurescripts/pulleys/pulleyTables.ts
@@ -37,20 +40,46 @@ export const SECTIONS: Record<string, SectionLayer[]> = definitionFiles().stat(S
     ? JSON.parse(definitionFiles().readText(SECTIONS_PATH))
     : {};
 
-export const PulleyVendor = new Enum("PulleyVendor", ["WCP"], { WCP: "WCP" });
-const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products" };
-export const PulleyBore = new Enum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HXL"], {
-    SPLINE_XS: "SplineXS",
-    HEX_1_2: "1/2 in hex",
-    HXL: "HXL"
-});
-export const TEETH = [12, 14, 15, 16, 18, 20, 24, 30, 36, 42, 48, 60, 72];
-export const PulleyTeeth = new Enum(
-    "PulleyTeeth",
-    TEETH.map((teeth) => `T${teeth}`),
-    Object.fromEntries(TEETH.map((teeth) => [`T${teeth}`, `${teeth}T`]))
+// What the vendors' measured pulleys are built from (see `measured`): `npx tsx featurescripts/pulleys/pulleyTables.ts
+// measure <folder of their STEP files>` writes it
+export const MEASURED_PATH = join(FOLDER, "vendor", "measured.json");
+export const MEASURED: Record<string, Measured> = definitionFiles().stat(MEASURED_PATH) !== null
+    ? JSON.parse(definitionFiles().readText(MEASURED_PATH))
+    : {};
+
+export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "REV", "TTB"], { WCP: "WCP", AM: "AM", REV: "REV", TTB: "TTB" });
+const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "AndyMark", REV: "REV Robotics", TTB: "The Thrifty Bot" };
+export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
+// Each belt's teeth, as Robot pulley draws them: their pitch, and how far in from the pitch circle their lands and roots are
+const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
+    HTD_5MM: { pitch: 5, land: 0.57, root: 1.16 + 1.49 },
+    GT2_3MM: { pitch: 3, land: 0.38, root: 0.73 + 0.87 }
+};
+export const PulleyBore = new Enum(
+    "PulleyBore",
+    ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"],
+    {
+        SPLINE_XS: "SplineXS",
+        HEX_1_2: "1/2 in hex",
+        HEX_3_8: "3/8 in hex",
+        HXL: "HXL",
+        FALCON: "Falcon spline",
+        KEY_8MM: "8mm keyed",
+        RS550: "550 motor",
+        RS775: "775 motor",
+        BEARING: "1.125 in bearing",
+        HUB: "Hub"
+    }
 );
-export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "IN_5_16"], { MM_9: "9 mm", MM_15: "15 mm", IN_5_16: "5/16 in" });
+export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
+export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16"], {
+    MM_9: "9 mm",
+    MM_15: "15 mm",
+    MM_18: "18 mm",
+    MM_18_5: "18.5 mm",
+    MM_15_X2: "2x 15 mm",
+    IN_5_16: "5/16 in"
+});
 
 const PAGES: Record<string, string> = {
     SPLINE_XS: "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
@@ -196,14 +225,97 @@ const ODD_HUBS: Record<string, { hubLength: number; notchDepth: number }> = {
     "WCP-1634": { hubLength: 0.65, notchDepth: 0.35 }
 };
 
-/** One pulley WCP sells, and everything it's built from, in mm. */
+/**
+ * A pulley measured from its vendor's STEP file (`MEASURED`), and how its vendor names and sells it. `file` is its STEP
+ * file's name, where it isn't its part number's.
+ */
+export interface MeasuredSpec {
+    vendor: string;
+    belt: string;
+    bore: string;
+    teeth: number;
+    material: string;
+    width: string;
+    partNumber: string;
+    name: string;
+    url: string;
+    file?: string;
+    // Solids under this share of its biggest's volume are screws and nuts, left out: 3%, but where they're bigger
+    screws?: number;
+}
+
+const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
+const WCP_HTD = "https://wcproducts.com/products/htd-timing-pulleys";
+const AM = "https://andymark.com/products/";
+const TTB = "https://www.thethriftybot.com/products/";
+
+/** Every measured pulley: each vendor's, as its pages list them. */
+export const MEASURED_PULLEYS: MeasuredSpec[] = [
+    ...(
+        [
+            [24, "WCP-0662"],
+            [36, "WCP-0663"],
+            [48, "WCP-0664"],
+            [60, "WCP-0665"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "WCP", belt: "GT2_3MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2" Hex Bore)`, url: WCP_GT2
+    })),
+    { vendor: "WCP", belt: "GT2_3MM", bore: "SPLINE_XS", teeth: 16, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1178", name: "16t x 9mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "SPLINE_XS", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-1179", name: "16t x 15mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "FALCON", teeth: 16, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0603", name: "16t x 9mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "FALCON", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0318", name: "16t x 15mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0614", name: "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS550 Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "GT2_3MM", bore: "RS775", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0616", name: "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS775 Bore)", url: WCP_GT2 },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0076", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0077", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 18, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1659", name: "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "FALCON", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0319", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)", url: WCP_HTD },
+    { vendor: "REV", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "REV-21-1908", name: "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", url: "https://www.revrobotics.com/550-motor-pinions/" },
+    { vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "REV-21-1909", name: "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T", url: "https://www.revrobotics.com/neo-pinions/" },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_9", partNumber: "am-4625", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_18", partNumber: "am-4626", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HUB", teeth: 39, material: "PLASTIC", width: "MM_15_X2", partNumber: "am-2361a", name: "39 Tooth HTD Plastic Pulley Kit", url: `${AM}39-tooth-htd-plastic-pulley-kit`, screws: 0.05 },
+    { vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: 14, material: "PLASTIC", width: "MM_9", partNumber: "am-4960", name: "14 Tooth 0.375 in. Hex Bore HTD Pulley", url: `${AM}14-tooth-0-375-in-hex-bore-htd-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0061", name: "11 Tooth HTD 8mm Keyed Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0062", name: "11 Tooth HTD Falcon Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-falcon-motor-output-pulley` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0125", name: "18.5mm Wide 11 Tooth Spline XS Pulley", url: `${TTB}kraken-spline-pulleys` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-48T", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` }
+];
+
+/** One pulley a vendor sells, and everything it's built from, in mm. */
 export class Pulley {
     constructor(
         readonly bore: string,
         readonly teeth: number,
         readonly width: string,
-        readonly partNumber: string
+        readonly partNumber: string,
+        readonly spec?: MeasuredSpec
     ) {}
+
+    get vendor(): string {
+        return this.spec?.vendor ?? "WCP";
+    }
+
+    get belt(): string {
+        return this.spec?.belt ?? "HTD_5MM";
+    }
+
+    get material(): string {
+        return this.spec?.material ?? (this.molded ? "PLASTIC" : "ALUMINUM");
+    }
+
+    // Built from layers of its vendor's model: HXL ones, and every measured one
+    get layered(): boolean {
+        return this.molded || this.spec !== undefined;
+    }
+
+    get measured(): Measured {
+        const found = MEASURED[this.partNumber];
+        if (found === undefined) throw new Error(`${this.partNumber} isn't measured: run pulleyTables.ts measure`);
+        return found;
+    }
 
     get molded(): boolean {
         return this.bore === "HXL";
@@ -214,6 +326,12 @@ export class Pulley {
     }
 
     get width_(): Width {
+        if (this.spec !== undefined) {
+            const { teeth, layers } = this.measured;
+            const ends = layers.flatMap((layer) => [layer.bottom, layer.top]);
+            const overallWidth = pyRound(Math.max(...ends, teeth[1]) - Math.min(...ends, teeth[0]), 4);
+            return { label: PulleyWidth.names![this.width]!, teethWidth: pyRound(teeth[1] - teeth[0], 4), overallWidth };
+        }
         if (!this.molded) return WIDTHS[this.width]!;
         const width = MOLDED_WIDTHS[this.width]!;
         if (width.overallWidth === width.teethWidth) return width;
@@ -227,17 +345,26 @@ export class Pulley {
     }
 
     get key(): string[] {
-        return ["WCP", this.bore, `T${this.teeth}`, this.width];
+        return [this.vendor, this.belt, this.bore, teethOption(this), this.width];
     }
 
-    // As WCP's pages name it
+    // As its vendor's pages name it
     get name(): string {
+        if (this.spec !== undefined) return this.spec.name;
         if (this.width === "IN_5_16") return `${this.teeth}t x ${this.width_.label} Wide Plastic Pulley Slice (HTD 5mm, ${BORE_NAMES[this.bore]})`;
         return `${this.teeth}t x ${this.width_.label} Wide ${this.molded ? "Plastic" : "Aluminum"} Pulley (HTD 5mm, ${BORE_NAMES[this.bore]})`;
     }
 
     get url(): string {
-        return PAGES[this.bore]!;
+        return this.spec?.url ?? PAGES[this.bore]!;
+    }
+
+    /** Where its teeth's lands and roots are, and how far a layer reaches within its teeth, in mm from its axis. */
+    get radii(): { pitch: number; land: number; root: number; core: number } {
+        const belt = BELTS[this.belt]!;
+        const pitch = (this.teeth * belt.pitch) / Math.PI / 2;
+        const root = pitch - belt.root;
+        return { pitch, land: pitch - belt.land, root, core: this.molded ? coreRadius(this) : root - 0.25 };
     }
 
     /** Its sizes along its axis, from its center: where its teeth, flanges, hub and boss end. */
@@ -290,23 +417,49 @@ const HXL_PART_NUMBERS: [number, string, string][] = [
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-export const PULLEYS = new KeyMap<Key, Pulley>(
-    keyOf,
-    (
+/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`. */
+function teethOption(pulley: { teeth: number; material: string }): string {
+    return `T${pulley.teeth}_${pulley.material}`;
+}
+
+const ALL_PULLEYS: Pulley[] = [
+    ...(
         [
             ["SPLINE_XS", SPLINE_XS_PART_NUMBERS, "MM_15"],
             ["HEX_1_2", HEX_PART_NUMBERS, "MM_15"],
             ["HXL", HXL_PART_NUMBERS, "IN_5_16"]
         ] as const
     ).flatMap(([bore, rows, other]) =>
-        rows.flatMap(([teeth, narrow, wide]) =>
-            [new Pulley(bore, teeth, "MM_9", narrow), new Pulley(bore, teeth, other, wide)].map((pulley): [Key, Pulley] => [
-                pulley.key,
-                pulley
-            ])
-        )
-    )
+        rows.flatMap(([teeth, narrow, wide]) => [new Pulley(bore, teeth, "MM_9", narrow), new Pulley(bore, teeth, other, wide)])
+    ),
+    ...MEASURED_PULLEYS.map((spec) => new Pulley(spec.bore, spec.teeth, spec.width, spec.partNumber, spec))
+];
+
+const teethSorted = [...ALL_PULLEYS].sort((a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material));
+export const PulleyTeeth = new Enum(
+    "PulleyTeeth",
+    [...new Set(teethSorted.map(teethOption))],
+    Object.fromEntries(ALL_PULLEYS.map((pulley) => [teethOption(pulley), `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}`]))
 );
+
+/** Every pulley, by vendor, belt, bore, teeth (and material) and width, in the order of their enums. */
+export const PULLEYS = new KeyMap<Key, Pulley>(
+    keyOf,
+    [...ALL_PULLEYS]
+        .sort((a, b) => {
+            const order = (pulley: Pulley) => [
+                PulleyVendor.values.indexOf(pulley.vendor),
+                PulleyBelt.values.indexOf(pulley.belt),
+                PulleyBore.values.indexOf(pulley.bore),
+                PulleyTeeth.values.indexOf(teethOption(pulley)),
+                PulleyWidth.values.indexOf(pulley.width)
+            ];
+            const [x, y] = [order(a), order(b)];
+            return x.reduce((found, value, i) => found || value - y[i]!, 0);
+        })
+        .map((pulley): [Key, Pulley] => [pulley.key, pulley])
+);
+if (PULLEYS.size !== ALL_PULLEYS.length) throw new Error("Two pulleys have the same configuration");
 
 // Molded pulleys' sections
 
@@ -441,13 +594,312 @@ async function measureSections(stepFolder: string, partNumbers: string[]): Promi
     }
 }
 
+// Measuring other vendors' pulleys
+
+/**
+ * What's measured of a pulley: where its teeth are along its axis and its layers, in mm from its center, and its
+ * model's volume (mm³) and size across X, Y and Z, to check what's built from them against.
+ */
+export interface Measured {
+    teeth: [number, number];
+    layers: SectionLayer[];
+    volume: number;
+    size: [number, number, number];
+}
+
+/** A pulley to measure: its file, and where its teeth's roots and lands are, in mm from its axis. */
+export interface MeasureTarget {
+    partNumber: string;
+    file: string;
+    // Solids under this share of its biggest solid's volume are its screws and nuts
+    screws: number;
+    rootRadius: number;
+    landRadius: number;
+    // Within its teeth, its sections reach this far: the rest is Robot pulley's teeth
+    coreRadius: number;
+}
+
+// opencascade.js's typings give its enums and overloads poorly
+type Oc = any;
+type OcShape = any;
+
+const round4 = (value: number): number => pyRound(value, 4);
+// Layers thinner than this are an engraving's or a chamfer's edge: they take the layer below's (or above's) section
+const THIN_LAYER = 0.08;
+// The most a cone, torus or other curved face is stepped by
+const CURVED_STEP = 0.25;
+
+function surfaceOf(oc: Oc, face: OcShape): OcShape {
+    return new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+}
+
+function area(oc: Oc, face: OcShape): number {
+    const props = new oc.GProp_GProps_1();
+    oc.BRepGProp.SurfaceProperties_1(face, props, false, false);
+    const found = props.Mass();
+    props.delete();
+    return found;
+}
+
+/**
+ * The line most of a part's surfaces of revolution turn about: the axis of its cylinders and cones, weighted by their
+ * area. Teeth, bores and pockets add little to it.
+ */
+function findAxis(oc: Oc, shapes: OcShape[]): { point: geometry.Vec3; direction: geometry.Vec3 } {
+    const candidates: { point: geometry.Vec3; direction: geometry.Vec3; weight: number }[] = [];
+    const types = oc.GeomAbs_SurfaceType;
+    for (const face of shapes.flatMap((shape) => geometry.subshapes(shape, "FACE"))) {
+        const surface = surfaceOf(oc, face);
+        const type = surface.GetType();
+        const axis = type === types.GeomAbs_Cylinder ? surface.Cylinder().Axis() : type === types.GeomAbs_Cone ? surface.Cone().Axis() : undefined;
+        if (axis === undefined) continue;
+        let direction: geometry.Vec3 = [axis.Direction().X(), axis.Direction().Y(), axis.Direction().Z()];
+        const largest = direction.reduce((best, value, i) => (Math.abs(value) > Math.abs(direction[best]!) ? i : best), 0);
+        if (direction[largest]! < 0) direction = geometry.scale(direction, -1);
+        const location: geometry.Vec3 = [axis.Location().X(), axis.Location().Y(), axis.Location().Z()];
+        // The point on the axis nearest the origin, so candidates on one line agree
+        const point = geometry.sub(location, geometry.scale(direction, geometry.dot(location, direction)));
+        const weight = area(oc, face);
+        const same = candidates.find(
+            (each) => geometry.norm(geometry.sub(each.direction, direction)) < 1e-4 && geometry.norm(geometry.sub(each.point, point)) < 0.01
+        );
+        if (same) same.weight += weight;
+        else candidates.push({ point, direction, weight });
+    }
+    if (!candidates.length) throw new Error("No cylinder to find its axis by");
+    return candidates.reduce((best, each) => (each.weight > best.weight ? each : best));
+}
+
+/** Moves shapes so their axis is Z, through the origin, centered along it. */
+function aligned(oc: Oc, shapes: OcShape[]): OcShape[] {
+    const { point, direction } = findAxis(oc, shapes);
+    const rotation = new oc.gp_Trsf_1();
+    rotation.SetRotation_2(new oc.gp_Quaternion_3(new oc.gp_Vec_4(...direction), new oc.gp_Vec_4(0, 0, 1)));
+    const turned = shapes.map((shape) => new oc.BRepBuilderAPI_Transform_2(shape, rotation, true).Shape());
+    const axisPoint = new oc.gp_Pnt_3(...point).Transformed(rotation);
+    const [lo, hi] = geometry.shapeBounds(turned);
+    const move = new oc.gp_Trsf_1();
+    move.SetTranslation_1(new oc.gp_Vec_4(-axisPoint.X(), -axisPoint.Y(), -(lo[2] + hi[2]) / 2));
+    return turned.map((shape) => new oc.BRepBuilderAPI_Transform_2(shape, move, true).Shape());
+}
+
+/** Solids fused into one where OpenCascade can, so touching parts' sections share no edges. */
+function fused(oc: Oc, solids: OcShape[]): OcShape[] {
+    let [result, ...rest] = solids;
+    for (const solid of rest) {
+        const fuse = new oc.BRepAlgoAPI_Fuse_3(result, solid, new oc.Message_ProgressRange_1());
+        if (!fuse.IsDone() || fuse.HasErrors()) return solids;
+        result = fuse.Shape();
+    }
+    const found = geometry.subshapes(result, "SOLID");
+    return found.length ? found : solids;
+}
+
+/**
+ * Where its teeth are along Z: the heights most of its faces between their roots and lands span, which are neither
+ * planes across Z nor turned about it (their flanks).
+ */
+function teethSpan(oc: Oc, shapes: OcShape[], target: MeasureTarget): [number, number] {
+    const types = oc.GeomAbs_SurfaceType;
+    const spans: [number, number][] = [];
+    for (const face of shapes.flatMap((shape) => geometry.subshapes(shape, "FACE"))) {
+        const surface = surfaceOf(oc, face);
+        const type = surface.GetType();
+        if (type === types.GeomAbs_Plane) continue;
+        if (type === types.GeomAbs_Cylinder || type === types.GeomAbs_Cone) {
+            const axis = type === types.GeomAbs_Cylinder ? surface.Cylinder().Axis() : surface.Cone().Axis();
+            const onAxis = Math.abs(Math.abs(axis.Direction().Z()) - 1) < 1e-6 && Math.hypot(axis.Location().X(), axis.Location().Y()) < 0.01;
+            if (onAxis) continue;
+        }
+        const [lo, hi] = geometry.shapeBounds([face]);
+        const radius = Math.hypot((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2);
+        if (radius < target.rootRadius - 0.6 || radius > target.landRadius + 0.3 || hi[2] - lo[2] < 0.3) continue;
+        spans.push([lo[2], hi[2]]);
+    }
+    if (!spans.length) throw new Error(`${target.partNumber}: no teeth found`);
+    const counts = new Map<string, number>();
+    for (const [lo, hi] of spans) counts.set(`${lo.toFixed(2)} ${hi.toFixed(2)}`, (counts.get(`${lo.toFixed(2)} ${hi.toFixed(2)}`) ?? 0) + 1);
+    const [common] = [...counts].reduce((best, each) => (each[1] > best[1] ? each : best));
+    let [lo, hi] = common.split(" ").map(Number) as [number, number];
+    // Taking in each span which shares most of it, then those which meet it end to end: a kit's halves' teeth
+    for (const [a, b] of spans) {
+        const overlap = Math.min(b, hi) - Math.max(a, lo);
+        if (overlap > 0.5 * (hi - lo)) [lo, hi] = [Math.min(lo, a), Math.max(hi, b)];
+    }
+    for (let grown = true; grown; ) {
+        grown = false;
+        for (const [a, b] of spans) {
+            const length = b - a;
+            if (length < 0.5 * (hi - lo) || (Math.abs(a - hi) > 0.05 && Math.abs(b - lo) > 0.05)) continue;
+            [lo, hi] = [Math.min(lo, a), Math.max(hi, b)];
+            grown = true;
+        }
+    }
+    return [round4(lo), round4(hi)];
+}
+
+/** A section's edges as sketch entities, each from its start to its end. */
+function entityOf(oc: Oc, edge: OcShape, reversed: boolean): SectionEntity {
+    const point = (p: OcShape): [number, number] => [round4(p.X()), round4(p.Y())];
+    const curve = new oc.BRepAdaptor_Curve_2(oc.TopoDS.Edge_1(edge));
+    let [first, last] = [curve.FirstParameter(), curve.LastParameter()];
+    if (reversed) [first, last] = [last, first];
+    const at = (t: number) => point(curve.Value(t));
+    const type = curve.GetType();
+    if (type === oc.GeomAbs_CurveType.GeomAbs_Line) return { line: [...at(first), ...at(last)] };
+    if (type === oc.GeomAbs_CurveType.GeomAbs_Circle) {
+        const circle = curve.Circle();
+        if (Math.abs(Math.abs(last - first) - 2 * Math.PI) < 1e-9) return { circle: [...point(circle.Location()), round4(circle.Radius())] };
+        return { arc: [...at(first), ...at((first + last) / 2), ...at(last)] };
+    }
+    return { spline: Array.from({ length: 13 }, (_, i) => at(first + ((last - first) * i) / 12)) };
+}
+
+/** A face's loops, its outside first. */
+function faceLoops(oc: Oc, face: OcShape): SectionEntity[][] {
+    const outer = oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face));
+    const wires = [outer];
+    const explorer = new oc.TopExp_Explorer_2(face, oc.TopAbs_ShapeEnum.TopAbs_WIRE, oc.TopAbs_ShapeEnum.TopAbs_SHAPE);
+    for (; explorer.More(); explorer.Next()) if (!explorer.Current().IsSame(outer)) wires.push(explorer.Current());
+    return wires.map((wire: OcShape) => {
+        const found: SectionEntity[] = [];
+        const edges = new oc.BRepTools_WireExplorer_2(oc.TopoDS.Wire_1(wire));
+        while (edges.More()) {
+            found.push(entityOf(oc, edges.Current(), edges.Orientation() === oc.TopAbs_Orientation.TopAbs_REVERSED));
+            edges.Next();
+        }
+        return found;
+    });
+}
+
+function planeHeight(oc: Oc, face: OcShape): number | undefined {
+    const surface = surfaceOf(oc, face);
+    if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Plane) return undefined;
+    const plane = surface.Plane();
+    return Math.abs(Math.abs(plane.Axis().Direction().Z()) - 1) < 1e-9 ? plane.Location().Z() : undefined;
+}
+
+/**
+ * The heights between which its sections are cut: its faces across Z, its teeth's ends, and steps up every curved face
+ * other than a cylinder about Z, outside its teeth (in them, only its core's are).
+ */
+function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number]): number[] {
+    const types = oc.GeomAbs_SurfaceType;
+    const heights: number[] = [...teeth];
+    const [lo, hi] = geometry.shapeBounds(shapes);
+    heights.push(lo[2], hi[2]);
+    for (const face of shapes.flatMap((shape) => geometry.subshapes(shape, "FACE"))) {
+        const z = planeHeight(oc, face);
+        if (z !== undefined) {
+            heights.push(z);
+            continue;
+        }
+        const surface = surfaceOf(oc, face);
+        const type = surface.GetType();
+        if (type === types.GeomAbs_Plane || type === types.GeomAbs_Cylinder) continue;
+        const [faceLo, faceHi] = geometry.shapeBounds([face]);
+        const revolved = type === types.GeomAbs_Cone || type === types.GeomAbs_Torus || type === types.GeomAbs_Sphere || type === types.GeomAbs_SurfaceOfRevolution;
+        const ranges: [number, number][] = revolved
+            ? [[faceLo[2], faceHi[2]]]
+            : [
+                  [faceLo[2], Math.min(faceHi[2], teeth[0])],
+                  [Math.max(faceLo[2], teeth[1]), faceHi[2]]
+              ];
+        for (const [a, b] of ranges) {
+            if (b - a < 1e-3) continue;
+            const steps = Math.min(8, Math.ceil((b - a) / CURVED_STEP));
+            for (let i = 0; i <= steps; i++) heights.push(a + ((b - a) * i) / steps);
+        }
+    }
+    heights.sort((a, b) => a - b);
+    return heights.filter((z, i) => i === 0 || z - heights[i - 1]! > 1e-4);
+}
+
+/** The section at height `z` within `radius` of the axis: its faces' loops, each entity once. */
+function section(oc: Oc, shapes: OcShape[], z: number, radius: number): SectionEntity[][][] {
+    const axes = new oc.gp_Ax2_3(new oc.gp_Pnt_3(0, 0, z - 0.001), new oc.gp_Dir_4(0, 0, 1));
+    const slab = new oc.BRepPrimAPI_MakeCylinder_3(axes, radius, 0.002).Shape();
+    return shapes
+        .flatMap((shape) => geometry.subshapes(new oc.BRepAlgoAPI_Common_3(shape, slab, new oc.Message_ProgressRange_1()).Shape(), "FACE"))
+        .filter((face) => Math.abs((planeHeight(oc, face) ?? Infinity) - (z - 0.001)) < 1e-6)
+        .map((face) => faceLoops(oc, face));
+}
+
+/** Reads a STEP file's solids, but its screws and nuts: those under `screws` of its biggest solid's volume. */
+function readSolids(oc: Oc, step: Uint8Array, screws: number): OcShape[] {
+    oc.FS.writeFile("/pulley.step", step);
+    const reader = new oc.STEPControl_Reader_1();
+    reader.ReadFile("/pulley.step");
+    reader.TransferRoots(new oc.Message_ProgressRange_1());
+    const solids = geometry.subshapes(reader.OneShape(), "SOLID");
+    oc.FS.unlink("/pulley.step");
+    const volumes = solids.map((solid) => geometry.volumeProperties(solid).volume);
+    const biggest = Math.max(...volumes);
+    return solids.filter((_, i) => volumes[i]! > screws * biggest);
+}
+
+/** Measures one pulley: its axis found and centered, its teeth's span, and its layers (`Measured`). */
+export async function measurePulley(stepFolder: string, target: MeasureTarget): Promise<Measured> {
+    const nodeFs = await import("node:fs");
+    const { loadGeometryKernel } = await import("../../fs/src/eval/geometry-node.ts");
+    await loadGeometryKernel();
+    const oc = geometry.occ() as Oc;
+    const shapes = fused(oc, aligned(oc, readSolids(oc, nodeFs.readFileSync(join(stepFolder, target.file)), target.screws)));
+    const teeth = teethSpan(oc, shapes, target);
+    const [lo, hi] = geometry.shapeBounds(shapes);
+    const volume = round4(shapes.reduce((sum, shape) => sum + geometry.volumeProperties(shape).volume, 0));
+    const size = [0, 1, 2].map((i) => round4(hi[i]! - lo[i]!)) as [number, number, number];
+    const outside = Math.max(...[lo, hi].flatMap((corner) => [Math.abs(corner[0]), Math.abs(corner[1])])) * 1.5;
+    const heights = layerHeights(oc, shapes, teeth);
+    const layers: SectionLayer[] = [];
+    for (let i = 0; i + 1 < heights.length; i++) {
+        const [bottom, top] = [heights[i]!, heights[i + 1]!];
+        const middle = (bottom + top) / 2;
+        const inTeeth = middle > teeth[0] && middle < teeth[1];
+        const previous = layers.at(-1);
+        const atTeethEnd = teeth.some((end) => Math.abs(bottom - end) < 1e-6);
+        // A thin layer takes the one below's section, but not across the teeth's ends
+        if (top - bottom < THIN_LAYER && previous !== undefined && previous.top === round4(bottom) && !atTeethEnd) {
+            previous.top = round4(top);
+            continue;
+        }
+        const faces = section(oc, shapes, middle, inTeeth ? target.coreRadius : outside);
+        if (!faces.length) continue;
+        if (previous !== undefined && previous.top === round4(bottom) && JSON.stringify(previous.faces) === JSON.stringify(faces)) previous.top = round4(top);
+        else layers.push({ bottom: round4(bottom), top: round4(top), faces });
+    }
+    return { teeth, layers, volume, size };
+}
+
+/** Writes each pulley's measurements to `path` as it's measured, beside those already there. */
+async function measurePulleys(stepFolder: string, targets: MeasureTarget[], path: string): Promise<void> {
+    const nodeFs = await import("node:fs");
+    for (const target of targets) {
+        const measured = await measurePulley(stepFolder, target);
+        const saved: Record<string, Measured> = nodeFs.existsSync(path) ? JSON.parse(nodeFs.readFileSync(path, "utf8")) : {};
+        saved[target.partNumber] = measured;
+        const sorted = Object.fromEntries(Object.entries(saved).sort(([a], [b]) => a.localeCompare(b)));
+        nodeFs.writeFileSync(path, jsonDumps(sorted) + "\n");
+        console.log(`${target.partNumber}: teeth ${measured.teeth.join(" to ")}, ${measured.layers.length} layers`);
+    }
+}
+
 const script = scriptArguments(import.meta.url);
 if (script !== null) {
-    if (script[0] !== "sections" || script.length < 2) {
-        console.error("Usage: npx tsx featurescripts/pulleys/pulleyTables.ts sections <folder of WCP's STEP files> [part number...]");
+    if (!["sections", "measure"].includes(script[0]!) || script.length < 2) {
+        console.error("Usage: npx tsx featurescripts/pulleys/pulleyTables.ts sections|measure <folder of STEP files> [part number...]");
         process.exit(1);
     }
-    await measureSections(script[1]!, script.slice(2));
+    if (script[0] === "sections") {
+        await measureSections(script[1]!, script.slice(2));
+    } else {
+        const wanted = MEASURED_PULLEYS.filter((spec) => script.length === 2 || script.slice(2).includes(spec.partNumber));
+        const targets = wanted.map((spec) => {
+            const radii = new Pulley(spec.bore, spec.teeth, spec.width, spec.partNumber, spec).radii;
+            return { partNumber: spec.partNumber, file: spec.file ?? `${spec.partNumber}.step`, screws: spec.screws ?? 0.03, rootRadius: radii.root, landRadius: radii.land, coreRadius: radii.core };
+        });
+        await measurePulleys(script[1]!, targets, MEASURED_PATH);
+    }
     process.exit(0);
 }
 
@@ -562,7 +1014,7 @@ export function joined(original: SectionEntity[]): SectionEntity[] {
 
 /** A molded pulley's layers, as FeatureScript: each one's heights, its sketch, and a point in each of its faces. */
 function layerFields(pulley: Pulley): string {
-    const layers = SECTIONS[pulley.partNumber];
+    const layers = pulley.spec !== undefined ? pulley.measured.layers : SECTIONS[pulley.partNumber];
     if (layers === undefined) throw new Error(`No sections for ${pulley.partNumber}: run pulleyTables.ts sections`);
     return (
         "[" +
@@ -570,7 +1022,8 @@ function layerFields(pulley: Pulley): string {
             .map(
                 (layer) =>
                     `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, ` +
-                    `"profile" : [${layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity).join(", ")}], ` +
+                    // Faces of separate solids can share an edge: it's drawn once
+                    `"profile" : [${[...new Set(layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity))].join(", ")}], ` +
                     `"points" : [${layer.faces.map((face, i) => {
                         try {
                             return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
@@ -595,24 +1048,25 @@ export class Record_ {
         return {
             values: this.values,
             name: this.pulley.name,
-            vendor: VENDOR_NAMES.WCP,
+            vendor: VENDOR_NAMES[this.pulley.vendor],
             partNumber: this.pulley.partNumber,
             url: this.pulley.url,
-            material: this.pulley.molded ? "Nylon 6/6" : "Aluminum - 6061"
+            material: this.pulley.material === "PLASTIC" ? "Nylon 6/6" : "Aluminum - 6061"
         };
     }
 }
 export { Record_ as Record };
 
-export const COLUMNS = ["vendor", "bore", "teeth", "width"];
+export const COLUMNS = ["vendor", "belt", "bore", "teeth", "width"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", PulleyVendor],
+    belt: ["Belt", PulleyBelt],
     bore: ["Bore", PulleyBore],
     teeth: ["Teeth", PulleyTeeth],
     width: ["Width", PulleyWidth]
 };
 // FRCDesign's most used: WCP's 24T, 9 mm wide, 1/2 in. hex pulley
-export const DEFAULTS = ["WCP", "HEX_1_2", "T24", "MM_9"];
+export const DEFAULTS = ["WCP", "HTD_5MM", "HEX_1_2", "T24_ALUMINUM", "MM_9"];
 
 export const TABLE = new LookupTable(COLUMNS, PULLEYS.keys());
 
@@ -667,7 +1121,30 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 }
 
 function properties(pulley: Pulley): Record<string, string> {
-    return { name: string(pulley.name), vendor: string(VENDOR_NAMES.WCP!), partNumber: string(pulley.partNumber) };
+    return {
+        name: string(pulley.name),
+        vendor: string(VENDOR_NAMES[pulley.vendor]!),
+        partNumber: string(pulley.partNumber),
+        plastic: String(pulley.material === "PLASTIC"),
+        // AndyMark's aluminum pulleys are clear anodized; the rest black
+        clear: String(pulley.vendor === "AM" && pulley.material === "ALUMINUM")
+    };
+}
+
+/** A measured pulley's fields: where its teeth are, how far it reaches each way, and its layers. */
+function measuredFields(pulley: Pulley): string {
+    const { teeth } = pulley.measured;
+    return fields({
+        teeth: number(pulley.teeth),
+        belt: PulleyBelt.get(pulley.belt),
+        layered: "true",
+        teethBottom: mm(teeth[0]),
+        teethTop: mm(teeth[1]),
+        halfWidth: mm(pulley.width_.overallWidth / 2),
+        coreRadius: mm(pyRound(pulley.radii.core, 4)),
+        layers: layerFields(pulley),
+        ...properties(pulley)
+    });
 }
 
 /** A molded pulley's fields: its widths, and a 9 mm one's flanges, recesses and engraving. */
@@ -677,8 +1154,11 @@ function moldedFields(pulley: Pulley): string {
     const flanged = width.overallWidth > width.teethWidth;
     return fields({
         teeth: number(pulley.teeth),
+        belt: PulleyBelt.get(pulley.belt),
+        layered: "true",
         molded: "true",
-        teethHalfWidth: mm(width.teethWidth / 2),
+        teethBottom: mm(-width.teethWidth / 2),
+        teethTop: mm(width.teethWidth / 2),
         halfWidth: mm(width.overallWidth / 2),
         coreRadius: mm(pyRound(coreRadius(pulley), 4)),
         layers: layerFields(pulley),
@@ -697,12 +1177,15 @@ function moldedFields(pulley: Pulley): string {
 }
 
 function pulleyFields(pulley: Pulley): string {
+    if (pulley.spec !== undefined) return measuredFields(pulley);
     if (pulley.molded) return moldedFields(pulley);
     const shape = pulley.shape;
     const extents = pulley.extents;
     const optional = (key: string, value: number | undefined): Record<string, string> => (value === undefined ? {} : { [key]: mm(value) });
     return fields({
         teeth: number(pulley.teeth),
+        belt: PulleyBelt.get(pulley.belt),
+        layered: "false",
         molded: "false",
         hexBore: String(pulley.bore === "HEX_1_2"),
         teethHalfWidth: mm(extents.teeth),
@@ -729,15 +1212,16 @@ function pulleyFields(pulley: Pulley): string {
 
 export const CONTENTS = [
     PulleyVendor,
+    PulleyBelt,
     PulleyBore,
     PulleyTeeth,
     PulleyWidth,
     new Code(
-        "/** What each vendor makes, by vendor, bore, teeth and width: each pulley's sizes and properties (see" +
+        "/** What each vendor makes, by vendor, belt, bore, teeth and width: each pulley's sizes and properties (see" +
             " pulleyTables.ts). */\nexport const PULLEYS = " +
             nested(
                 PULLEYS.items().map(([key, pulley]): [Key, string] => [key, pulleyFields(pulley)]),
-                [PulleyVendor, PulleyBore, PulleyTeeth, PulleyWidth]
+                [PulleyVendor, PulleyBelt, PulleyBore, PulleyTeeth, PulleyWidth]
             ) +
             ";"
     )
@@ -762,13 +1246,18 @@ export function manifest(): Record<string, unknown> {
             ])
         ),
         vendors: PulleyVendor.values.map((id) => ({ id, name: PulleyVendor.names![id] })),
-        pulleys: PULLEYS.items().map(([[vendor, bore, , width], pulley]) => ({
+        pulleys: PULLEYS.items().map(([[vendor, belt, bore, teeth, width], pulley]) => ({
             vendor,
+            belt,
             bore,
-            teeth: pulley.teeth,
+            teeth,
+            material: pulley.material,
+            toothCount: pulley.teeth,
             width,
-            pitchDiameter: meters((pulley.teeth * 5) / Math.PI),
-            ...(pulley.molded
+            pitchDiameter: meters(2 * pulley.radii.pitch),
+            ...(pulley.spec !== undefined
+                ? {}
+                : pulley.molded
                 ? width === "MM_9"
                     ? { flangeDiameter: meters(pulley.moldedShape.flangeDiameter) }
                     : {}

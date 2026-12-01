@@ -1,7 +1,8 @@
 /**
- * WCP's pulleys, built offline as `fs render` builds them (on OpenCascade), measured against WCP's STEP files: the same
- * size, and within a few percent of their volume (Robot pulley's grooves are a little shallower than most of WCP's).
- * Molded ones are measured against their models' volumes, screws left out (their STEP files are too big to keep).
+ * Pulleys, built offline as `fs render` builds them (on OpenCascade), measured against their vendors' STEP files: the
+ * same size, and within a few percent of their volume (Robot pulley's grooves are a little shallower than most
+ * vendors'). Molded and measured ones are checked against what was measured of their models, screws left out (their
+ * STEP files aren't kept).
  */
 
 import fs from "node:fs";
@@ -13,6 +14,7 @@ import { occ, shapeBounds, volumeProperties, type Vec3 } from "../../fs/src/eval
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
 import { join } from "../../fs/src/util/path.ts";
+import { MEASURED } from "./pulleyTables.ts";
 
 const config = loadConfig(nodeFiles, process.cwd());
 let evaluator: Evaluator;
@@ -40,12 +42,12 @@ function stepMeasures(file: string): { size: Vec3; volume: number } {
 
 it.each([
     // A hex boss, the most used
-    [{ bore: "HEX_1_2", teeth: "T24", width: "MM_9" }, "WCP-0564.step.gz"],
+    [{ bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "WCP-0564.step.gz"],
     // No boss: its hub runs to its ends
-    [{ bore: "SPLINE_XS", teeth: "T12", width: "MM_9" }, "WCP-2576.step.gz"],
-    [{ bore: "HEX_1_2", teeth: "T15", width: "MM_9" }, "WCP-1420.step.gz"],
+    [{ bore: "SPLINE_XS", teeth: "T12_ALUMINUM", width: "MM_9" }, "WCP-2576.step.gz"],
+    [{ bore: "HEX_1_2", teeth: "T15_ALUMINUM", width: "MM_9" }, "WCP-1420.step.gz"],
     // Pockets, at the wider width
-    [{ bore: "SPLINE_XS", teeth: "T36", width: "MM_15" }, "WCP-2262.step.gz"]
+    [{ bore: "SPLINE_XS", teeth: "T36_ALUMINUM", width: "MM_15" }, "WCP-2262.step.gz"]
 ])("%j measures WCP's model", (choices, file) => {
     const model = build(evaluator, studio, configuration(studio.studio, choices));
     const [part] = model.parts();
@@ -76,8 +78,8 @@ const MOLDED_VOLUMES: Record<string, number> = {
 
 // Slices: a 9 mm pulley, twice the layers, takes minutes to build here
 it.each([
-    [{ bore: "HXL", teeth: "T30", width: "IN_5_16" }, "WCP-2037"],
-    [{ bore: "HXL", teeth: "T60", width: "IN_5_16" }, "WCP-2045"]
+    [{ bore: "HXL", teeth: "T30_PLASTIC", width: "IN_5_16" }, "WCP-2037"],
+    [{ bore: "HXL", teeth: "T60_PLASTIC", width: "IN_5_16" }, "WCP-2045"]
 ])("%j has WCP's model's pockets", (choices, partNumber) => {
     const model = build(evaluator, studio, configuration(studio.studio, choices));
     const [part] = model.parts();
@@ -85,4 +87,29 @@ it.each([
     expect(part!.properties.get("PART_NUMBER")).toBe(partNumber);
     const volume = volumeProperties(part!.shape!).volume * 1e9;
     expect(Math.abs(volume / MOLDED_VOLUMES[partNumber]! - 1)).toBeLessThan(0.03);
+}, 120_000);
+
+// One of each vendor and belt, and each kind of bore their models give
+it.each([
+    [{ vendor: "WCP", belt: "GT2_3MM", bore: "HEX_1_2", teeth: "T36_ALUMINUM", width: "MM_9" }, "WCP-0663"],
+    [{ vendor: "WCP", belt: "GT2_3MM", bore: "RS550", teeth: "T12_ALUMINUM", width: "MM_9" }, "WCP-0614"],
+    [{ vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: "T18_ALUMINUM", width: "MM_9" }, "WCP-1659"],
+    [{ vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: "T16_ALUMINUM", width: "MM_15" }, "REV-21-1909"],
+    [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "am-4625"],
+    [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: "T14_PLASTIC", width: "MM_9" }, "am-4960"],
+    // TTB's 11T teeth are fuller than Robot pulley's: 7% of so small a pulley
+    [{ vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: "T11_ALUMINUM", width: "MM_18_5" }, "TTB-0062", 0.08],
+    [{ vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: "T48_ALUMINUM", width: "MM_18_5" }, "TTB-48T"]
+])("%j measures its vendor's model, %s", (choices, partNumber, tolerance = 0.04) => {
+    const model = build(evaluator, studio, configuration(studio.studio, choices));
+    const [part] = model.parts();
+    expect(model.parts()).toHaveLength(1);
+    expect(part!.properties.get("PART_NUMBER")).toBe(partNumber);
+    const measured = MEASURED[partNumber]!;
+    const [lo, hi] = shapeBounds([part!.shape!]);
+    // Its width exactly; across, a vendor's teeth may stand a little proud of Robot pulley's
+    expect(Math.abs((hi[2]! - lo[2]!) * 1000 - measured.size[2])).toBeLessThan(0.01);
+    for (const axis of [0, 1]) expect(Math.abs((hi[axis]! - lo[axis]!) * 1000 - measured.size[axis]!)).toBeLessThan(0.5);
+    const volume = volumeProperties(part!.shape!).volume * 1e9;
+    expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(tolerance);
 }, 120_000);
