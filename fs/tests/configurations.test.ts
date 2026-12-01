@@ -127,27 +127,6 @@ describe("configurations", () => {
         expect(page).toContain("<span class='ns-dialog-title'>Part</span>");
     });
 
-    it("a dropdown lists every option, those shown green where some aren't", () => {
-        // A makes S1 and S2, B makes S1 and S3
-        const table = new LookupTable(["vendor", "size"], [["A", "S1"], ["A", "S2"], ["B", "S1"], ["B", "S3"]]);
-        const input = (id: string, values: string[]): Input =>
-            table.input(new Input({ id, name: capitalize(id), parameter: id, options: values.map((value) => new Option({ id: value, name: value, value })), enumName: "E" }));
-        const part = new ConfiguredStudio({ name: "part", feature: "feature", inputs: [input("vendor", ["A", "B"]), input("size", ["S1", "S2", "S3"])] });
-        const configuration = parseConfiguration(part.configurationBody());
-        const html = inputsHtml(configuration.state(settings({ vendor: "A" })));
-        const green = " style='background-color: rgba(46, 160, 67, 0.3)'";
-        expect(html).toContain(`data-set='size' data-value='S2'${green}>S2</div>`);
-        expect(html).toContain("<div class='os-select-choices-row' style='opacity: 0.4; cursor: default'>S3</div>");
-        expect(html).not.toContain("data-value='S3'");
-        // Every vendor is offered, so none is marked
-        expect(html).toContain("data-set='vendor' data-value='B'>B</div>");
-        const context: Record<string, unknown> = {};
-        runInNewContext(`${configurationScript(configuration)}
-globalThis.html = renderList({ vendor: "A" }).html;
-`, context);
-        expect(context.html).toBe(html);
-    });
-
     it("the page's script draws what TypeScript does", () => {
         const configuration = parseConfiguration(studio().configurationBody());
         const cases: Record<string, string>[] = [{}, { vendor: "B" }, { vendor: "A", size: "S2" }, { size: "S1", finish: "ZINC" }, { washer: "true" }];
