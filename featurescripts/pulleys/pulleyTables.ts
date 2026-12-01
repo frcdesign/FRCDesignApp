@@ -47,8 +47,14 @@ export const MEASURED: Record<string, Measured> = definitionFiles().stat(MEASURE
     ? JSON.parse(definitionFiles().readText(MEASURED_PATH))
     : {};
 
-export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "REV", "TTB"], { WCP: "WCP", AM: "AM", REV: "REV", TTB: "TTB" });
-const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "AndyMark", REV: "REV Robotics", TTB: "The Thrifty Bot" };
+export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "LAI", "REV", "TTB"], { WCP: "WCP", AM: "AM", LAI: "LAI", REV: "REV", TTB: "TTB" });
+const VENDOR_NAMES: Record<string, string> = {
+    WCP: "West Coast Products",
+    AM: "AndyMark",
+    LAI: "Last Anvil Innovations",
+    REV: "REV Robotics",
+    TTB: "The Thrifty Bot"
+};
 export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
 // Each belt's teeth, as Robot pulley draws them: their pitch, and how far in from the pitch circle their lands and roots are
 const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
@@ -242,12 +248,15 @@ export interface MeasuredSpec {
     file?: string;
     // Solids under this share of its biggest's volume are screws and nuts, left out: 3%, but where they're bigger
     screws?: number;
+    // Where a vendor makes two of the same teeth, bore and width: the other, as Last Anvil's reinforced pulleys
+    reinforced?: boolean;
 }
 
 const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
 const WCP_HTD = "https://wcproducts.com/products/htd-timing-pulleys";
 const AM = "https://andymark.com/products/";
 const TTB = "https://www.thethriftybot.com/products/";
+const LAI = "https://lastanvil.com/products/";
 
 /** Every measured pulley: each vendor's, as its pages list them. */
 export const MEASURED_PULLEYS: MeasuredSpec[] = [
@@ -281,7 +290,28 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
     { vendor: "TTB", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0061", name: "11 Tooth HTD 8mm Keyed Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley` },
     { vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0062", name: "11 Tooth HTD Falcon Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-falcon-motor-output-pulley` },
     { vendor: "TTB", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0125", name: "18.5mm Wide 11 Tooth Spline XS Pulley", url: `${TTB}kraken-spline-pulleys` },
-    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-48T", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` }
+    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-48T", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` },
+    ...(
+        [
+            [18, "240107"],
+            [24, "240108"],
+            [30, "240109"],
+            [36, "240110"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}T Pulley HTD 5mm - 9mm Wide`, url: `${LAI}pulley-htd-5-mm`
+    })),
+    ...(
+        [
+            [24, "240328"],
+            [30, "240329"],
+            [36, "240330"]
+        ] as const
+    ).map(([teeth, partNumber]) => ({
+        vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
+        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, reinforced: true
+    }))
 ];
 
 /** One pulley a vendor sells, and everything it's built from, in mm. */
@@ -417,9 +447,13 @@ const HXL_PART_NUMBERS: [number, string, string][] = [
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`. */
-function teethOption(pulley: { teeth: number; material: string }): string {
-    return `T${pulley.teeth}_${pulley.material}`;
+/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`, and `_REINFORCED` if it is. */
+function teethOption(pulley: Pulley): string {
+    return `T${pulley.teeth}_${pulley.material}${pulley.spec?.reinforced ? "_REINFORCED" : ""}`;
+}
+
+function teethName(pulley: Pulley): string {
+    return `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}${pulley.spec?.reinforced ? " (Reinforced)" : ""}`;
 }
 
 const ALL_PULLEYS: Pulley[] = [
@@ -435,11 +469,13 @@ const ALL_PULLEYS: Pulley[] = [
     ...MEASURED_PULLEYS.map((spec) => new Pulley(spec.bore, spec.teeth, spec.width, spec.partNumber, spec))
 ];
 
-const teethSorted = [...ALL_PULLEYS].sort((a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material));
+const teethSorted = [...ALL_PULLEYS].sort(
+    (a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) || Number(!!a.spec?.reinforced) - Number(!!b.spec?.reinforced)
+);
 export const PulleyTeeth = new Enum(
     "PulleyTeeth",
     [...new Set(teethSorted.map(teethOption))],
-    Object.fromEntries(ALL_PULLEYS.map((pulley) => [teethOption(pulley), `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}`]))
+    Object.fromEntries(ALL_PULLEYS.map((pulley) => [teethOption(pulley), teethName(pulley)]))
 );
 
 /** Every pulley, by vendor, belt, bore, teeth (and material) and width, in the order of their enums. */

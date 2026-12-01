@@ -14,9 +14,9 @@ export import(path : "pulleys/pulleyTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's, AndyMark's, REV's and The Thrifty Bot's HTD 5mm
- * and GT2 3mm timing pulleys, in a Part Studio whose configuration sets every parameter and offers only what's made
- * (see pulleyTables.ts), so this dialog is a flat list of enums, with no conditions.
+ * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty
+ * Bot's HTD 5mm and GT2 3mm timing pulleys, in a Part Studio whose configuration sets every parameter and offers only
+ * what's made (see pulleyTables.ts), so this dialog is a flat list of enums, with no conditions.
  *
  * Each pulley is centered on the origin, along the Z axis. A WCP aluminum HTD one is its teeth, a flange on each side of
  * them, and its hub, with WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y. The rest are

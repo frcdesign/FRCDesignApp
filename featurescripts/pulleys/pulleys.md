@@ -3,7 +3,7 @@
 ## Summary
 
 FRCDesign's library pulleys, generated for FRCDesignApp: `libraryPulley`, the HTD 5mm and GT2 3mm timing pulleys of
-WCP, AndyMark, REV and The Thrifty Bot that FRCDesignLib carries, built in one Part Studio whose configuration sets
+WCP, AndyMark, Last Anvil, REV and The Thrifty Bot that FRCDesignLib carries, built in one Part Studio whose configuration sets
 every parameter. Files:
 
 - `pulleys.fs`: the feature.
@@ -41,14 +41,15 @@ The configuration only offers what's made, so these show only in the feature's o
 
 An aluminum one is Aluminum - 6061 (`ALUMINUM`), a plastic one Nylon 6/6 (`NYLON`). Each is black (`BLACK`) but
 AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`). Its Vendor is its vendor's name (West Coast
-Products, AndyMark, REV Robotics, The Thrifty Bot), with its part number.
+Products, AndyMark, Last Anvil Innovations, REV Robotics, The Thrifty Bot), with its part number.
 
 ## How it works
 
 The configuration asks Vendor, Belt, Bore, Teeth and Width, laid out by `LookupTable` as the bearings' are, so each
 offers only what's made with the choices before it, and is shown only where more than one is. Teeth names the
-material, as `24T Aluminum`, as the gears' and sprockets' do. The default is FRCDesign's most used,
-WCP's 24T, 9 mm wide, hex pulley (WCP-0564). What each vendor makes:
+material, as `24T Aluminum`, as the gears' and sprockets' do, and Last Anvil's reinforced ones say so, as
+`24T Aluminum (Reinforced)`. The default is FRCDesign's most used, WCP's 24T, 9 mm wide, hex pulley (WCP-0564).
+What each vendor makes:
 
 - WCP, HTD 5mm: SplineXS 12T to 36T and 1/2 in hex 15T to 36T, each 9 mm or 15 mm wide; HXL 30T to 72T, 9 mm wide or a
   5/16 in slice; 8mm keyed 12T (9 and 15 mm) and 18T (9 mm); Falcon spline 12T, 15 mm.
@@ -56,6 +57,7 @@ WCP's 24T, 9 mm wide, hex pulley (WCP-0564). What each vendor makes:
   motor 12T, 9 mm.
 - AndyMark, HTD 5mm: 1/2 in hex 24T aluminum, 9 and 18 mm; 39T plastic (its kit, two halves) for two 15 mm belts, its
   bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm.
+- Last Anvil (LAI), HTD 5mm: 1/2 in hex 18T to 36T, 9 mm, and reinforced (thicker flanges) 24T to 36T, 9 mm.
 - REV, GT2 3mm: 550 motor 12T, 9 mm; 8mm keyed 16T, 15 mm.
 - The Thrifty Bot, HTD 5mm: 11T 8mm keyed, Falcon spline and SplineXS, and 48T with a 1.125 in bearing bore, each
   18.5 mm.
@@ -125,7 +127,6 @@ offline, so the tests leave them to `fs render`.
 ## Issues found
 
 - FRCDesignLib also carries these, which aren't here: their vendors' sites have no STEP file of them.
-  - Lumberjack's (LAI) HTD 5mm 1/2 in hex pulleys, regular and reinforced: no site for them was found.
   - The Thrifty Bot's 1/2 in hex (15T to 36T) and SplineXS (18T to 48T) pulleys: their pages have a drawing only.
   - AndyMark's 24T plastic pulleys come as separate halves and an extension, with a STEP file of each, and its 42T
     only as the extension: neither is one model to measure.

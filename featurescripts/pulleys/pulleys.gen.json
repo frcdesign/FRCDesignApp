@@ -826,6 +826,83 @@
         },
         {
           "values": {
+            "vendor": "LAI",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240107",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240108",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T24_ALUMINUM_REINFORCED"
+          },
+          "name": "24T Pulley RHTD 5mm",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240328",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240109",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T30_ALUMINUM_REINFORCED"
+          },
+          "name": "30T Pulley RHTD 5mm",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240329",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240110",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T36_ALUMINUM_REINFORCED"
+          },
+          "name": "36T Pulley RHTD 5mm",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240330",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
             "vendor": "REV",
             "bore": "KEY_8MM"
           },
@@ -901,6 +978,10 @@
     {
       "id": "AM",
       "name": "AM"
+    },
+    {
+      "id": "LAI",
+      "name": "LAI"
     },
     {
       "id": "REV",
@@ -1727,6 +1808,97 @@
       "overallWidth": 0.037338,
       "partNumber": "am-2361a",
       "url": "https://andymark.com/products/39-tooth-htd-plastic-pulley-kit"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_9",
+      "pitchDiameter": 0.02864789,
+      "overallWidth": 0.0145,
+      "partNumber": "240107",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.0145,
+      "partNumber": "240108",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.015875,
+      "partNumber": "240328",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.0145,
+      "partNumber": "240109",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.015875,
+      "partNumber": "240329",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.0145,
+      "partNumber": "240110",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.015875,
+      "partNumber": "240330",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
     },
     {
       "vendor": "REV",

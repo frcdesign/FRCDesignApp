@@ -97,6 +97,7 @@ it.each([
     [{ vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: "T16_ALUMINUM", width: "MM_15" }, "REV-21-1909"],
     [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "am-4625"],
     [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: "T14_PLASTIC", width: "MM_9" }, "am-4960"],
+    [{ vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T30_ALUMINUM_REINFORCED", width: "MM_9" }, "240329"],
     // TTB's 11T teeth are fuller than Robot pulley's: 7% of so small a pulley
     [{ vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: "T11_ALUMINUM", width: "MM_18_5" }, "TTB-0062", 0.08],
     [{ vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: "T48_ALUMINUM", width: "MM_18_5" }, "TTB-48T"]
