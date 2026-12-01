@@ -69,19 +69,25 @@ const fromByte = (n: number) => (n & 0xff) / 255;
 
 /**
  * Bytes, as the spec's `BTGraphicsAppearance` writes `color` and `rgbaColor`:
- * `[r, g, b]` or `[r, g, b, a]`, or the same base64-encoded; or `#rrggbb`.
- * Always 0 to 255, never guessed from the values.
+ * `[r, g, b]` or `[r, g, b, a]`, or the same base64-encoded; or `rrggbb`, with
+ * or without `#`. Always 0 to 255, never guessed from the values.
  */
 function toColor(value: unknown): PreviewColor | undefined {
-    if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
+    // Six hex digits is never base64 of three or four bytes (four or eight characters), so it reads as hex first
+    const hex =
+        typeof value === "string"
+            ? /^#?([0-9a-f]{6})$/i.exec(value)?.[1]
+            : undefined;
+    if (hex) {
         const channel = (at: number) =>
-            parseInt(value.slice(at, at + 2), 16) / 255;
-        return [channel(1), channel(3), channel(5), 1];
+            parseInt(hex.slice(at, at + 2), 16) / 255;
+        return [channel(0), channel(2), channel(4), 1];
     }
     const bytes = typeof value === "string" ? fromBase64(value) : value;
     if (
         !Array.isArray(bytes) ||
         bytes.length < 3 ||
+        bytes.length > 4 ||
         !bytes.every((n) => Number.isInteger(n))
     ) {
         return undefined;

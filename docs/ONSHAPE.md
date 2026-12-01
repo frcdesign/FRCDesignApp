@@ -221,7 +221,7 @@ the app makes of them.
   `opacity` — _documented_. `toPreviewMesh` reads `rgbaColor`, else `color`
   with `opacity`, each from 0 to 255; a byte array that comes base64-encoded,
   or with Java's signed bytes, reads the same. A `color` of the entity's own,
-  `#rrggbb`, is read too. A face with none takes its body's, and a body with
+  `rrggbb`, with or without `#`, is read too. A face with none takes its body's, and a body with
   none Onshape's default gray.
 
 ## Accounts, companies and teams
