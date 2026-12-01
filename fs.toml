@@ -123,3 +123,10 @@ definition = "bushingTables.ts"
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# WCP's aluminum HTD 5 mm pulleys, SplineXS and 1/2 in. hex bore. Not released yet: give it its FRCDesignLib document as
+# its frontend.
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
