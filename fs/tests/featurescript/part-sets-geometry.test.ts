@@ -26,7 +26,8 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    const refs = [...(await partSetStudios(config, "bearings")), ...(await partSetStudios(config, "gears"))];
+    studios = new Map(refs.map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
 /** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
@@ -61,6 +62,27 @@ it.each([
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
+
+it.each([
+    // Each drawing's outside diameter, and its overall width: its hub's, or its teeth's
+    [{ bore: "HEX_1_2", teeth: "T40", material: "ALUMINUM" }, 2.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T60_POCKETED_MOTION_X", material: "STEEL" }, 3.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T14_CD16_ROUNDED", material: "STEEL" }, 0.902, 0.498],
+    [{ bore: "HEX_3_8", teeth: "T26_POCKETED", material: "STEEL" }, 1.4, 0.498],
+    [{ bore: "SPLINE_XS", teeth: "T10_CD12", material: "STEEL" }, 0.687, 0.75],
+    [{ bore: "SPLINE_XS", teeth: "T8_CD10_WIDE", material: "STEEL" }, 0.578, 0.498]
+])("gears/gear %j is its drawing's size", (choices, diameter, width) => {
+    const ref = studios.get("gears/gear")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(model.parts()).toHaveLength(1);
+    const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+    // Drawings give 3 places, in inches. Its tips are round, but needn't be on an axis: across X or Y, it's short of
+    // its diameter by up to how far a tip's corner falls from the circle
+    const across = Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 0.0254;
+    expect(across).toBeLessThan(diameter + 0.0015);
+    expect(across).toBeGreaterThan(diameter * Math.cos(Math.PI / Number(/\d+/.exec(choices.teeth)![0])) - 0.0015);
+    expect(Math.abs((hi[2] - lo[2]) / 0.0254 - width)).toBeLessThan(0.0015);
+}, 120_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP file and preview mesh, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
