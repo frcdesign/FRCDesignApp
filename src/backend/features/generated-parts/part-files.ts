@@ -179,6 +179,7 @@ export async function copyPartFiles(
                             "model/step"
                         )
                     ),
+                // Only FRCDesignShaper draws it, and the preview route makes one from Onshape without it
                 mesh &&
                     limit(() =>
                         copyFile(
@@ -194,7 +195,9 @@ export async function copyPartFiles(
                             key,
                             PREVIEW_MESH_CONTENT_TYPE
                         )
-                    )
+                    ).catch((error: unknown) => {
+                        console.warn(`Skipped a preview mesh: ${mesh}`, error);
+                    })
             ]);
             return thumbnails;
         })

@@ -538,6 +538,27 @@ describe("loadInsertable, for a generated studio", () => {
         expect(meshes.objects).toHaveLength(nutRecords.length);
     });
 
+    it("loads without the preview meshes its index names but its release lacks", async () => {
+        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
+            nutConfiguration()
+        );
+        vi.spyOn(console, "warn").mockImplementation(() => undefined);
+        await seedPartFiles();
+        const meshes = await env.PARTS.list({ prefix: PART_FILES });
+        await env.PARTS.delete(
+            meshes.objects
+                .map((object) => object.key)
+                .filter((key) => key.endsWith(".mesh"))
+        );
+
+        await loadInsertable(ctx(), partFilesTarget());
+
+        const steps = await env.BLOB.list({ prefix: "exports/" });
+        expect(steps.objects).toHaveLength(nutRecords.length);
+        const previews = await env.BLOB.list({ prefix: "previews/" });
+        expect(previews.objects).toHaveLength(0);
+    });
+
     it("asks Onshape for the default's thumbnails when its release's files lack them", async () => {
         const configuration = nutConfiguration();
         vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
