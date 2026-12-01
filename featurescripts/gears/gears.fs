@@ -349,13 +349,16 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
             } as Bore;
 }
 
+// WCP's aluminum gears' color, #DED3B5
+const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
+
 function setGearProperties(context is Context, body is Query, gear is map)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : gear.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : gear.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : gear.partNumber });
-    // WCP's aluminum gears are 7075-T6, bare; its steel ones 4140, black
+    // WCP's aluminum gears are 7075-T6; its steel ones 4140, black
     const aluminum = gear.material == GearMaterial.ALUMINUM;
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : aluminum ? ALUMINUM_7075 : STEEL });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : aluminum ? MEDIUM_GRAY : BLACK });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : aluminum ? ALUMINUM_GEAR_COLOR : BLACK });
 }

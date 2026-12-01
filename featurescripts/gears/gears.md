@@ -36,7 +36,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | Gear | WCP's listing: `40t Aluminum Spur Gear (20 DP, 1/2" Hex Bore)` |
 
 Each has West Coast Products as its Vendor and its part number. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
-WCP's drawings say 7075-T6), medium grey; steel ones Steel (4140), black, as WCP's are.
+WCP's drawings say 7075-T6), #DED3B5; steel ones Steel (4140), black, as WCP's are.
 
 Engraved on them, as WCP's STEP files have it: `14T`, `16T-CD`, `20DP`, `24T - 20DP` and `WCP`.
 
