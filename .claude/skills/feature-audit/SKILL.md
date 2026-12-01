@@ -27,7 +27,9 @@ the user's say-so).
    each choice shows (a long press shows a parameter's tooltip by touch), in any combination: the page compiles the
    precondition's conditions to JavaScript and draws the dialog itself. Setting a parameter back to its default unsets it. Array items can't be added there;
    `npm run fs -- ui <file> --set name=value` renders any state as a PNG. For a part set's Feature Studio (fasteners,
-   bearings), it shows each of its Part Studios' configuration panels instead, as Onshape will (see docs/featurescripts/parts.md).
+   bearings), it shows each of its Part Studios' configuration panels instead, as Onshape will (see docs/featurescripts/parts.md),
+   and a Parts section with each one's default part in 3D, built offline (see docs/featurescripts/rendering.md; the
+   `part-render` skill shows other configurations).
 
 The page also lists every option of each lookup table the feature's parameters use (a row per path through its
 levels, without values), to glance through rather than clicking through the dialog. For a writeup, `npm run fs -- table <file or folder> --name <table> --md`

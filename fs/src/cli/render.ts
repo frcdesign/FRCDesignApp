@@ -2,8 +2,8 @@
  * `fs render`: builds FeatureScript-backed parts (part sets' configurations, see docs/featurescripts/parts.md) offline,
  * with the evaluator's geometry (`fs/src/eval/geometry.ts`, OpenCascade), and writes what they look like and what they
  * are: a PNG of each, its metadata (`.json`: name, vendor, part number, material, mass, size, mate connectors, threads)
- * and, with `--step` or `--all`, a STEP file. `--all` writes every configuration as a catalog, with FRCDesignApp's two
- * thumbnail sizes, its preview mesh, and an `index.json` of them.
+ * and, with `--step` or `--all`, a STEP file, and a page showing them in 3D (part-page.ts). `--all` writes every
+ * configuration as a catalog, with FRCDesignApp's two thumbnail sizes, its preview mesh, and an `index.json` of them.
  *
  * No Onshape involved: see docs/featurescripts/rendering.md.
  */
@@ -17,7 +17,8 @@ import { dirname, join } from "../util/path.ts";
 import { type Config, type PartSet } from "./config.ts";
 import { configuredStudios, type Combination, type ConfiguredStudio } from "./configured-studios.ts";
 import { loadDefinition } from "./definitions.ts";
-import { meshPart, metadata } from "./part-mesh.ts";
+import { meshPart, metadata, type PartMesh } from "./part-mesh.ts";
+import { type PageEntry, pageMesh, partPage } from "./part-page.ts";
 import { stepFile } from "./part-step.ts";
 import { previewMeshFile } from "./part-preview.ts";
 import { png, render, VIEWS } from "./raster.ts";
@@ -89,6 +90,40 @@ export function parseChoices(values: readonly string[]): Record<string, string> 
     return choices;
 }
 
+/**
+ * The configurations to render: `choices` (where the studio has those inputs) with the rest at defaults, or, for each
+ * `each` input, every option of it offered with them.
+ */
+function combinationsFor(ref: StudioRef, choices: Readonly<Record<string, string>>, each: readonly string[]): Combination[] {
+    const own = ownChoices(ref, choices);
+    const base = configuration(ref.studio, own);
+    const order = ref.studio.configuredInputs().map((input) => input.id);
+    // Of several studios, each varies the inputs it has
+    const varied = each.filter((id) => order.includes(id));
+    if (!varied.length) return [base];
+    const last = Math.max(...varied.map((id) => order.indexOf(id)));
+    const found: Combination[] = [];
+    const seen = new Set<string>();
+    for (const combination of ref.studio.combinations()) {
+        if (Object.entries(own).some(([id, option]) => combination[id] !== option)) continue;
+        let fixed: Combination;
+        try {
+            fixed = configuration(ref.studio, { ...own, ...Object.fromEntries(varied.flatMap((id) => (id in combination ? [[id, combination[id]!]] : []))) });
+        } catch (caught) {
+            if (caught instanceof RenderError) continue;
+            throw caught;
+        }
+        // The inputs before those varied stay at their defaults
+        const kept = Object.keys(fixed).every((id) => varied.includes(id) || id in own || order.indexOf(id) > last || fixed[id] === base[id]);
+        const key = JSON.stringify(fixed);
+        if (kept && !seen.has(key)) {
+            seen.add(key);
+            found.push(fixed);
+        }
+    }
+    return found.length ? found : [base];
+}
+
 /** Every configuration of the studio with `choices` (those it has). */
 function everyCombination(ref: StudioRef, choices: Readonly<Record<string, string>>): Combination[] {
     const own = ownChoices(ref, choices);
@@ -101,10 +136,10 @@ function ownChoices(ref: StudioRef, choices: Readonly<Record<string, string>>): 
     return Object.fromEntries(Object.entries(choices).filter(([id]) => inputs.has(id)));
 }
 
-/** Reports an input `--set` names which none of the studios has (each studio uses those it has). */
-function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string, string>>): void {
+/** Reports an input `--set` or `--each` names which none of the studios has (each studio uses those it has). */
+function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string, string>>, each: readonly string[] = []): void {
     const have = new Set(refs.flatMap((ref) => ref.studio.configuredInputs().map((input) => input.id)));
-    const unknown = Object.keys(choices).filter((id) => !have.has(id));
+    const unknown = [...new Set([...Object.keys(choices), ...each])].filter((id) => !have.has(id));
     if (!unknown.length) return;
     const where = refs.length === 1 ? `${label(refs[0]!)} has no input` : `None of ${refs.map(label).join(", ")} has an input`;
     throw new RenderError(`${where} ${unknown.join(", ")}: ${refs.length === 1 ? "it has" : "they have"} ${[...have].sort().join(", ")}`);
@@ -132,7 +167,7 @@ export function writeConfiguration(
     output: string,
     stem: string,
     options: { view: string; size: number; step: boolean; preview?: boolean; thumbnails?: readonly [number, number][] }
-): { files: Record<string, string>; info: Record<string, unknown> } {
+): { files: Record<string, string>; info: Record<string, unknown>; mesh: PartMesh } {
     const mesh = meshPart(model);
     const info = metadata(model);
     const files: Record<string, string> = {};
@@ -153,7 +188,39 @@ export function writeConfiguration(
     }
     writeText(join(output, `${stem}.json`), JSON.stringify(info, null, 4) + "\n");
     files.json = `${stem}.json`;
-    return { files, info };
+    return { files, info, mesh };
+}
+
+/** Its choices by name: each input's and its option's. */
+function choiceNames(ref: StudioRef, combination: Combination): [string, string][] {
+    return ref.studio.configuredInputs().flatMap((input): [string, string][] => {
+        const option = combination[input.id];
+        if (option === undefined) return [];
+        if (input.kind === "boolean") return [[input.name, option === "true" ? "Yes" : "No"]];
+        return [[input.name, input.options.find((each) => each.id === option)?.name ?? option]];
+    });
+}
+
+/** A built configuration as the viewer page shows it. */
+export function pageEntry(model: GeometryModel, ref: StudioRef, combination: Combination, mesh: PartMesh = meshPart(model)): PageEntry {
+    const name = configurationName(ref.studio, combination);
+    return {
+        key: `${label(ref)}:${name}`,
+        label: name,
+        studio: `${ref.partSet.title} · ${ref.studio.tabName}`,
+        target: label(ref),
+        configuration: combination,
+        choices: choiceNames(ref, combination),
+        metadata: { ...metadata(model), partSet: ref.partSet.name, studio: ref.studio.name, configuration: combination },
+        mesh: pageMesh(mesh)
+    };
+}
+
+/** The viewer page's title: its part sets', and its studio's when there's one. */
+function pageTitle(refs: readonly StudioRef[]): string {
+    const sets = [...new Set(refs.map((ref) => ref.partSet.title))].join(" & ");
+    const studios = [...new Set(refs.map((ref) => ref.studio.tabName))];
+    return studios.length === 1 && !sets.includes(studios[0]!) ? `${sets} ${studios[0]}` : sets;
 }
 
 // The command
@@ -161,6 +228,7 @@ export function writeConfiguration(
 export interface RenderArgs {
     targets: string[];
     set: string[];
+    each?: string[];
     all: boolean;
     checkAll: boolean;
     step: boolean;
@@ -168,6 +236,10 @@ export interface RenderArgs {
     size: number;
     limit: number;
     output?: string | undefined;
+    /** Write the page as an Artifact's, its data in parts.json */
+    artifact?: boolean;
+    noPage?: boolean;
+    title?: string | undefined;
 }
 
 export async function renderCommand(config: Config, args: RenderArgs): Promise<number> {
@@ -182,12 +254,13 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
     const refs: StudioRef[] = [];
     for (const target of targets) refs.push(...(await selected(config, target)));
     const choices = parseChoices(args.set);
-    checkInputs(refs, choices);
+    const each = args.each ?? [];
+    checkInputs(refs, choices, each);
     const evaluator = await geometryEvaluator(config);
     if (args.checkAll) return checkAll(evaluator, refs);
 
     const work = refs.flatMap((ref) => {
-        const found = args.all ? everyCombination(ref, choices) : [configuration(ref.studio, ownChoices(ref, choices))];
+        const found = args.all ? everyCombination(ref, choices) : combinationsFor(ref, choices, each);
         return found.map((combination) => [ref, combination] as const);
     });
     if (!args.all && work.length > args.limit) {
@@ -196,6 +269,7 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
     const output = args.output ?? join(config.root, ".fs-render", args.targets.map((target) => target.replaceAll("/", "-")).join("-") || "all");
     mkdirs(output);
     const catalog: Record<string, unknown>[] = [];
+    const entries: PageEntry[] = [];
     let failed = 0;
     const started = Date.now();
     for (const [ref, combination] of work) {
@@ -212,7 +286,7 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
             failed++;
             continue;
         }
-        const { files, info } = writeConfiguration(model, output, stem, {
+        const { files, info, mesh } = writeConfiguration(model, output, stem, {
             view: args.view,
             size: args.size,
             step: args.step || args.all,
@@ -227,6 +301,7 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
         const mass = part.mass ? `, ${(part.mass * 1000).toFixed(2)} g` : "";
         console.log(`${label(ref)} ${name}: ${part.name ?? ""}${mass} (${((Date.now() - began) / 1000).toFixed(1)}s)`);
         catalog.push({ partSet: ref.partSet.name, studio: ref.studio.name, configuration: combination, files });
+        if (!args.noPage) entries.push(pageEntry(model, ref, combination, mesh));
     }
     if (args.all) {
         const index = {
@@ -237,6 +312,16 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
         console.log(`Wrote ${catalog.length} configuration${catalog.length === 1 ? "" : "s"} and their index.json to ${displayPath(output)}/ (${seconds(started)})`);
     } else {
         console.log(`Wrote ${catalog.length} configuration${catalog.length === 1 ? "" : "s"} to ${displayPath(output)}/`);
+        if (entries.length) {
+            const { page, data } = partPage(args.title ?? pageTitle(refs), entries, { artifact: args.artifact ?? false });
+            writeText(join(output, "index.html"), page);
+            if (data !== undefined) {
+                writeText(join(output, "parts.json"), data);
+                console.log(`Wrote ${displayPath(join(output, "index.html"))}, an Artifact's page: publish it with parts.json beside it`);
+            } else {
+                console.log(`Wrote ${displayPath(join(output, "index.html"))}`);
+            }
+        }
     }
     return failed ? 1 : 0;
 }
@@ -271,6 +356,86 @@ function checkAll(evaluator: Evaluator, refs: readonly StudioRef[]): number {
         }
     }
     return failedTotal ? 1 : 0;
+}
+
+// The parts `fs audit` and VS Code's preview show
+
+/** The studios of the part sets using a feature the Feature Studio at `path` defines (or `feature`). */
+export async function featureStudios(config: Config, path: string, feature?: string | null): Promise<StudioRef[]> {
+    const resolved = nodeFiles.resolve(path);
+    const sets = config.parts.filter(
+        (partSet) => partSet.definition !== null && resolved.startsWith(nodeFiles.resolve(join(config.codeDir, partSet.folder)) + "/")
+    );
+    const refs: StudioRef[] = [];
+    for (const partSet of sets) refs.push(...(await partSetStudios(config, partSet.name)));
+    return refs.filter((ref) => nodeFiles.resolve(ref.featureModule) === resolved && (feature == null || ref.studio.feature === feature));
+}
+
+/**
+ * For `fs audit` of a part set's Feature Studio: a viewer page (its data inline) of each of its studios' default
+ * configurations, which shows the one its configuration panels choose; undefined for any other file.
+ */
+export async function featurePartsPage(config: Config, path: string, feature?: string | null): Promise<string | undefined> {
+    const refs = await featureStudios(config, path, feature);
+    if (!refs.length) return undefined;
+    const evaluator = await geometryEvaluator(config);
+    const entries: PageEntry[] = [];
+    for (const ref of refs) {
+        const combination = configuration(ref.studio);
+        try {
+            entries.push(pageEntry(build(evaluator, ref, combination), ref, combination));
+        } catch (caught) {
+            if (!(caught instanceof RenderError)) throw caught;
+            console.log(`Note: ${caught.message}`);
+        }
+    }
+    return entries.length ? partPage(pageTitle(refs), entries).page : undefined;
+}
+
+/** The configuration a configuration panel shows: its settings the studio offers, the rest as `configuration` picks them. */
+function panelConfiguration(ref: StudioRef, settings: Readonly<Record<string, string>>): Combination {
+    const chosen: Record<string, string> = {};
+    for (const input of ref.studio.configuredInputs()) {
+        const option = settings[input.id];
+        if (option === undefined) continue;
+        try {
+            configuration(ref.studio, { ...chosen, [input.id]: option });
+            chosen[input.id] = option;
+        } catch (caught) {
+            if (!(caught instanceof RenderError)) throw caught;
+        }
+    }
+    return configuration(ref.studio, chosen);
+}
+
+/**
+ * Builds the configurations VS Code's preview chooses, through the language server. It keeps its evaluator while the
+ * FeatureScripts it reads are unchanged on disk, so each build after the first takes a moment.
+ */
+export class PartBuilder {
+    private evaluator: Evaluator | undefined;
+    private stamp = "";
+
+    constructor(private readonly config: Config) {}
+
+    private async freshEvaluator(): Promise<Evaluator> {
+        const stamp = [this.config.codeDir, this.config.stdDir]
+            .flatMap((root) => rglob(root, (name) => name.endsWith(".fs")))
+            .map((path) => `${path}:${nodeFiles.stat(path)?.key ?? ""}`)
+            .join("|");
+        if (this.evaluator === undefined || stamp !== this.stamp) {
+            this.evaluator = await geometryEvaluator(this.config);
+            this.stamp = stamp;
+        }
+        return this.evaluator;
+    }
+
+    /** `target`'s (`SET/STUDIO`) configuration with a panel's `settings` (input id to option id), built. */
+    async build(target: string, settings: Readonly<Record<string, string>>): Promise<PageEntry> {
+        const [ref] = await selected(this.config, target);
+        const combination = panelConfiguration(ref!, settings);
+        return pageEntry(build(await this.freshEvaluator(), ref!, combination), ref!, combination);
+    }
 }
 
 export function renderTargetHelp(): string {

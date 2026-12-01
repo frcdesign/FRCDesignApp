@@ -35,7 +35,9 @@ The extension provides:
   Onshape's (its name, a number's value, and its description), with its default and UI hints under it. The language
   server renders it, keeping the parsed std library between renders, so it updates in tens of milliseconds; the
   script making its controls work is `fs/src/cli/dialog-page.js` (shared with `fs audit`'s page), which the server gives
-  it, so changing that needs only `npx tsx fs/src/cli/gen-assets.ts`, `npm run build`, and **Restart Language Server**. `fs audit --open`, run from VS Code, opens it
+  it, so changing that needs only `npx tsx fs/src/cli/gen-assets.ts`, `npm run build`, and **Restart Language Server**. `fs audit --open`, run from VS Code, opens it.
+  A part set's Feature Studio shows its Part Studios' configuration panels, and under them the part the chosen
+  configuration builds, in 3D: the language server builds it offline from the saved files, as `fs render` does
 - Hovers with doc comments laid out like Onshape's [FsDoc](https://cad.onshape.com/FsDoc/library.html) (for std
   symbols too), signatures, enum variants, feature definition fields, a feature's parameter on `definition.x` (how it's
   declared, its name, and whether it's hidden), and the file an import refers to

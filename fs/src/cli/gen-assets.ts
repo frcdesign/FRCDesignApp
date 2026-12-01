@@ -19,7 +19,9 @@ export const ASSETS: [string, string][] = [
     ["DIALOG_PAGE_SCRIPT", "dialog-page.js"],
     ["LIVE_DIALOG_RUNTIME", "live-dialog-runtime.js"],
     ["CONFIGURATIONS_RUNTIME", "configurations-runtime.js"],
-    ["AUDIT_DIALOG_SCRIPT", "audit-dialog.js"]
+    ["AUDIT_DIALOG_SCRIPT", "audit-dialog.js"],
+    ["PART_PAGE_STYLE", "part-page.css"],
+    ["PART_PAGE_SCRIPT", "part-page.js"]
 ];
 
 /** The folders of fs/onshape_icons/ whose icons a dialog shows (see ui.ts's PARAMETER_ICONS and ICON_VALUES). */

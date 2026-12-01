@@ -574,6 +574,7 @@ describe.skipIf(!HAS_PREVIEW)("preview", () => {
             expect(result.html).toContain("<span class='ns-dialog-title'>Part</span>");
             expect(result.html).toContain("data-set='size' data-value='SMALL'");
             expect(result.settings).toEqual([["size", "LARGE"]]);
+            expect(result.partSet).toBe(true);
             // Its default unsets it
             result = await client.request("featurescript/renderUi", { uri, settings: [["size", "SMALL"]] });
             expect(result.settings).toEqual([]);
@@ -595,6 +596,11 @@ describe.skipIf(!HAS_PREVIEW)("preview", () => {
             const page = await client.request("featurescript/previewPage", {});
             expect(page.script).toContain("function dialogPage(root, host)");
             expect(page.style).toContain(".writeup");
+            expect(page.partsPage).toContain("Building the part");
+            // Only a part set's Feature Studio has parts to build
+            expect(await client.request("featurescript/buildPart", { uri, settings: [] })).toEqual({
+                error: "widget.fs isn't a part set's Feature Studio."
+            });
 
             open(client, uri, WIDGET + "const x = ;\n");
             const result = await client.request("featurescript/audit", { uri });
