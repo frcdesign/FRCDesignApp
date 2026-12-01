@@ -82,7 +82,7 @@ the FeatureScripts of the release the manifest names:
   staging's, and each Preview's. A configuration's files are keyed by release,
   renderer version, studio and configuration key
   (`partFileCacheKey`): `<release>/r<RENDERER_VERSION>/<studio>/<key>.<kind>`,
-  the kinds `300x300`, `70x40`, `step` and `json`. A new renderer version never
+  the kinds `300x300`, `70x40`, `step`, `mesh` and `json`. A new renderer version never
   serves an old one's files.
 - **The browser renders what the cache lacks.** A thumbnail miss or a
   download of a generated part asks for a render ticket, renders in a Web
@@ -94,6 +94,16 @@ the FeatureScripts of the release the manifest names:
 OpenCascade's WebAssembly is 50 MB, over a static asset's 25 MiB limit. The
 deploy uploads it to the parts cache (`opencascadeKey`), and the Worker serves
 it with an immutable cache header.
+
+A load copies each configuration's files into `BLOB` under the keys the app
+serves them from (`serveCachedFile`):
+
+- its thumbnails, as [thumbnails.md](./thumbnails.md) keys them;
+- its STEP file, under `exports/`;
+- its preview mesh, under `previews/` (see [previews.md](./previews.md)).
+
+A configuration whose mesh isn't rendered yet has no preview until it is. The
+preview route never asks Onshape for a generated part's mesh.
 
 ## Storage
 

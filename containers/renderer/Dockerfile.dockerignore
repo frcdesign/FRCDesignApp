@@ -4,3 +4,4 @@
 !containers/renderer/package-lock.json
 !containers/renderer/server.ts
 !fs/src
+!src/backend/features/previews/contract.ts

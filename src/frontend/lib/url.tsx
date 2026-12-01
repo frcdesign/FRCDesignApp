@@ -7,6 +7,7 @@ import {
 } from "@backend/lib/onshape/path";
 import { type PartialSelection } from "@backend/features/configurations/contract";
 import { encodeQueryConfiguration } from "@backend/features/configurations/utils";
+import { COMPANION_NAME } from "@backend/features/companion/contract";
 import { notifications } from "@mantine/notifications";
 import { LinkIcon } from "@phosphor-icons/react";
 import { IconSize } from "./style-constants";
@@ -37,6 +38,10 @@ export function toOnshapeOrigin(server: string | undefined): string {
 
 /** Opened in a new window so the insert menu stays. */
 export const SETUP_URL = "/setup";
+
+/** The extension in each store, found by its name, so a rename stays one edit. */
+export const COMPANION_CHROME_URL = `https://chromewebstore.google.com/search/${encodeURIComponent(COMPANION_NAME)}`;
+export const COMPANION_FIREFOX_URL = `https://addons.mozilla.org/firefox/search/?q=${encodeURIComponent(COMPANION_NAME)}`;
 
 /** Onshape fills in whatever the configuration leaves out. */
 export function makeUrl(

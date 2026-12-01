@@ -18,7 +18,7 @@ export interface AppBindings {
     ASSETS: Fetcher;
     /** Thumbnails and search indexes; prefixes keep them apart. */
     BLOB: R2Bucket;
-    /** robot-code's part sets' files, which loads copy into `BLOB`; only ever read. See `generated-parts/part-files.ts`. */
+    /** This environment's parts cache: generated parts' renders, which loads copy into `BLOB`. See `generated-parts/parts-cache.ts`. */
     PARTS: R2Bucket;
     /** The seed archive, bound in Previews; see `environments/seed.ts`. */
     SEED?: R2Bucket;

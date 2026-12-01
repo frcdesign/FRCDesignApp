@@ -151,9 +151,10 @@ group that has never loaded is refused.
 is deleted. For each element of the document, past and present, it lists both
 prefixes and deletes objects whose `(elementId, microversionId)` no insertable
 row in **any** library names and no group thumbnail url points at. It cleans
-generated parts' STEP files under `exports/` by the same rule. A forced
-reload also deletes every configuration render of the document
-(`dropRenders`), so bad ones are redone. It keeps thumbnails copied from a
+generated parts' STEP files under `exports/`, and preview meshes under
+`previews/` (see [previews.md](./previews.md)), by the same rule. A forced
+reload also deletes every configuration render and preview mesh of the
+document (`dropRenders`), so bad ones are redone. It keeps thumbnails and meshes copied from a
 release's files (custom metadata `source: part-files`), which the same reload
 has just copied again.
 

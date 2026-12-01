@@ -11,6 +11,7 @@ import {
     ASSEMBLY,
     BODY,
     mockAssemblyReads,
+    PLAN,
     workspaceElements
 } from "../../../__test_utils__/auto-assembly-fixtures";
 import { Program } from "./catalog";
@@ -461,7 +462,9 @@ describe("POST /api/auto-assembly/check", () => {
                     severity: ProblemSeverity.ERROR,
                     kind: ProblemKind.NOT_A_HOLE
                 }
-            ]
+            ],
+            previews: [],
+            flips: []
         });
     });
 });
@@ -670,6 +673,36 @@ describe("POST /api/auto-assembly/check, without options", () => {
         await check([{ ...BOTTOM_TOP, entityId: "BOTTOM-gone" }]);
 
         expect(reads.assembly).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("POST /api/auto-assembly/check's previews", () => {
+    it("places every part a run would insert", async () => {
+        publish();
+        vi.spyOn(IndexHoles, "indexHoles").mockResolvedValue({
+            circularEdges: [PLAN.circularEdge],
+            holes: [],
+            placed: [],
+            replacements: [],
+            pickEdges: { "top|TOP-top": [PLAN.circularEdge.key] },
+            unfound: []
+        });
+        vi.spyOn(Planner, "planHoles").mockReturnValue([PLAN]);
+
+        const res = await post("/auto-assembly/check", {
+            assembly: ASSEMBLY,
+            selectionMode: SelectionMode.LOCATIONS,
+            targets: BODY.targets,
+            options: BODY.options
+        });
+
+        const body: PickCheckOut = await res.json();
+        expect(body.previews?.map((part) => part.insertableId)).toEqual([
+            "washer-row",
+            "screw-row",
+            "washer-row",
+            "nut-row"
+        ]);
     });
 });
 

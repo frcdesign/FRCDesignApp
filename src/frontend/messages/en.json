@@ -259,6 +259,8 @@
     "feedbackErrorReportTitle": "Send a report",
     "feedbackTopicApp": "FRCDesignApp",
     "feedbackTopicVersionManager": "Version Manager",
+    "feedbackTopicAutoAssembly": "Auto Assembly",
+    "feedbackTopicMassAnalysis": "Mass Analysis",
     "feedbackTopicFrcDesignLib": "FRCDesignLib",
     "feedbackTopicMkcad": "MKCad",
     "feedbackTopicConfigLib": "ConfigLib",
@@ -1001,6 +1003,8 @@
     "feedbackAreaPartLibrary": "Part Library",
     "feedbackAreaApp": "FRCDesignApp",
     "feedbackAreaVersionManager": "Version Manager",
+    "feedbackAreaAutoAssembly": "Auto Assembly",
+    "feedbackAreaMassAnalysis": "Mass Analysis",
     "feedbackAreaFeatureScripts": "FeatureScripts",
     "feedbackLibraryLabel": "Library",
     "feedbackFeatureScriptLabel": "FeatureScript",
@@ -1346,5 +1350,9 @@
     "demoDocument": "Demo document",
     "demoDocumentOff": "Off",
     "demoDocumentPartStudio": "Part Studio",
-    "demoDocumentAssembly": "Assembly"
+    "demoDocumentAssembly": "Assembly",
+    "companionGet": "Get {name}",
+    "companionConnected": "{name} connected",
+    "companionTip": "Tip: Get the {name} extension to preview Auto Assembly's parts in Onshape, and flip them there.",
+    "companionTipAction": "Get it"
 }

@@ -39,12 +39,11 @@ interface ForumSettings {
 }
 
 export const DISCORD_FORUMS: Record<DiscordForum, ForumSettings> = {
+    /** Tagged by type alone: the report's Topic line names the app or the utility. */
     [DiscordForum.APP]: {
         channel: "frcdesignapp-feedback",
         invite: "https://discord.gg/vJXPVbxddV",
         tags: {
-            [FeedbackTopic.APP]: "1566636688627736646",
-            [FeedbackTopic.VERSION_MANAGER]: "1566636709913829576",
             [FeedbackCategory.BUG]: "1566636728180277448",
             [FeedbackCategory.FEATURE_REQUEST]: "1566636742272880640",
             [FeedbackCategory.KUDOS]: "1567414956595486730",
@@ -99,6 +98,8 @@ export const DISCORD_FORUMS: Record<DiscordForum, ForumSettings> = {
 export const TOPIC_FORUMS: Record<FeedbackTopic, DiscordForum> = {
     [FeedbackTopic.APP]: DiscordForum.APP,
     [FeedbackTopic.VERSION_MANAGER]: DiscordForum.APP,
+    [FeedbackTopic.AUTO_ASSEMBLY]: DiscordForum.APP,
+    [FeedbackTopic.MASS_ANALYSIS]: DiscordForum.APP,
     [FeedbackTopic.FRC_DESIGN_LIB]: DiscordForum.LIBRARY,
     [FeedbackTopic.MKCAD]: DiscordForum.LIBRARY,
     [FeedbackTopic.CONFIG_LIB]: DiscordForum.CONFIG_LIB,

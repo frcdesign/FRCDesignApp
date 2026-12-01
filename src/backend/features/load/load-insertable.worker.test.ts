@@ -483,7 +483,8 @@ describe("loadInsertable, for a generated studio", () => {
                 return [
                     PartFileKind.LARGE,
                     PartFileKind.SMALL,
-                    PartFileKind.STEP
+                    PartFileKind.STEP,
+                    PartFileKind.MESH
                 ].map((kind) =>
                     putPartFile(
                         env.PARTS,
@@ -537,6 +538,9 @@ describe("loadInsertable, for a generated studio", () => {
         // And every configuration's STEP file, the default's included
         const steps = await env.BLOB.list({ prefix: "exports/" });
         expect(steps.objects).toHaveLength(nutRecords.length);
+        // And its preview mesh, where the preview route serves it from
+        const meshes = await env.BLOB.list({ prefix: "previews/" });
+        expect(meshes.objects).toHaveLength(nutRecords.length);
     });
 
     it("points at the default's thumbnails though the cache lacks them, for the browser to render", async () => {
