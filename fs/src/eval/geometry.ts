@@ -597,6 +597,8 @@ const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> 
         return found.filter((tid) => allowed.includes(model.owner(tid)!.bodyType));
     },
     UNION: (model, query) => unique(items(query.getStr("subqueries")).flatMap((each) => evaluateQuery(model, each))),
+    // The parts inside composite parts, which the evaluator never makes
+    CONTAINED_IN_COMPOSITE: () => [],
     INTERSECTION: (model, query) => {
         const sets = items(query.getStr("subqueries")).map((each) => evaluateQuery(model, each));
         if (!sets.length) return [];
@@ -636,7 +638,8 @@ const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> 
         return subquery(model, query).filter((tid) => kinds.includes(model.kind(tid)!));
     },
     OWNED_BY_PART: (model, query) => {
-        const owners = unique(subquery(model, query, "part").flatMap((tid) => model.owner(tid)?.tid ?? []));
+        // Bodies alone own entities: std's evLength counts an edge's own length, and its body's edges only for a body
+        const owners = unique(subquery(model, query, "part").filter((tid) => model.bodies.has(tid)));
         const kinds = kindsOf(query);
         const found: string[] = [];
         for (const owner of owners) {
@@ -780,8 +783,13 @@ class SketchGeometry {
     }
 
     wireBody(): TopoDS_Shape | undefined {
-        const shapes = [...this.edges, ...this.construction, ...this.points];
+        const shapes = [...this.edges, ...this.points];
         return shapes.length ? compound(shapes) : undefined;
+    }
+
+    /** Its construction edges, a body of their own, so `qConstructionFilter` tells them from the rest. */
+    constructionBody(): TopoDS_Shape | undefined {
+        return this.construction.length ? compound(this.construction) : undefined;
     }
 
     /** The faces the sketch's (non-construction) edges bound: a face big enough to hold them all, split by them, but for the pieces touching its border. */
@@ -882,6 +890,8 @@ function solveSketch(model: GeometryModel, sketchId: FeatureId, sketch: Sketch):
     const regions = geometry.regions();
     const wire = geometry.wireBody();
     if (wire !== undefined) model.addBody("WIRE", wire, sketchId, { sketch: sketchId });
+    const construction = geometry.constructionBody();
+    if (construction !== undefined) model.addBody("WIRE", construction, sketchId, { sketch: sketchId, construction: true });
     let regionIds: string[] = [];
     let inner: string[] = [];
     if (regions.length) {
@@ -1405,6 +1415,22 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         operation((_, model, args) => evaluateQuery(model, definitionOf(args, 1).getStr("query")).length)
     );
     set("evSurfaceDefinition", operation(surfaceDefinition));
+    set(
+        "evLength",
+        operation((interp, model, args) => {
+            const oc = occ();
+            let total = 0;
+            for (const tid of ids(model, definitionOf(args, 1).getStr("edges"))) {
+                const entity = model.entities.get(tid);
+                if (entity?.kind !== "EDGE") continue;
+                const props = new oc.GProp_GProps_1();
+                oc.BRepGProp.LinearProperties(entity.shape, props, false, false);
+                total += props.Mass();
+                props.delete();
+            }
+            return makerOf(interp).length(total);
+        })
+    );
 
     set(
         "setProperty",

@@ -3,6 +3,7 @@
  * rollback, on FeatureScript written here, so they don't depend on what's in the features.
  */
 
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildFeature, BuildError } from "../src/eval/build-part.ts";
@@ -13,7 +14,9 @@ import { decodePreviewMesh } from "../../src/backend/features/previews/contract.
 import { png, render } from "../src/cli/raster.ts";
 import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
+import { fontsModule } from "../src/cli/gen-fonts.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
+import { fontFor } from "../src/eval/text.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
 
@@ -49,6 +52,25 @@ export const ring = defineFeature(function(context is Context, id is Id, definit
                 });
         opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
         setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Ring" });
+    });
+
+annotation { "Feature Type Name" : "Label" }
+export const label = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skText(sketch, "text", { "text" : "TOP", "fontName" : "OpenSans-Bold.ttf", "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(100, 10) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch", true),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 1 * millimeter
+                });
+        const top = qCreatedBy(id + "sketch", EntityType.EDGE)->qConstructionFilter(ConstructionObject.YES)->qNthElement(1);
+        setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "" ~ evLength(context, { "entities" : top }) / millimeter });
     });
 
 annotation { "Feature Type Name" : "Drilled block" }
@@ -177,6 +199,30 @@ it.each([
     expect(volumeProperties(part.shape!).volume).toBeCloseTo(Math.PI * expected * 1e-9, 15);
     expect([...model.bodies.values()].filter((body) => body.sketch !== undefined)).toEqual([]);
     expect(part.properties.get("NAME")).toBe("Ring");
+});
+
+it("draws text in its font, with its counters, as wide as its box's top", () => {
+    const font = fontFor("OpenSans-Bold.ttf");
+    const scale = 10 / (font.ascender - font.descender);
+    const parts = buildFeature(evaluator, "parts.fs", "label", {}).parts();
+    // T, O with its counter, and P with its
+    expect(parts).toHaveLength(3);
+    const advances = [..."TOP"].reduce((sum, character) => sum + font.glyphs[character]!.advance, 0);
+    expect(Number(parts[0]!.properties.get("NAME"))).toBeCloseTo(advances * scale, 9);
+    const [lo, hi] = shapeBounds(parts.map((part) => part.shape!));
+    expect(hi[1] * 1000).toBeLessThan(10);
+    // The T sits on the baseline, the descender above the box's bottom
+    const t = parts.reduce((a, b) => (volumeProperties(a.shape!).center[0] < volumeProperties(b.shape!).center[0] ? a : b));
+    expect(shapeBounds([t.shape!])[0][1] * 1000).toBeCloseTo(-font.descender * scale, 6);
+    const o = parts.find((part) => volumeProperties(part.shape!).center[0] * 1000 > 0.3 * advances * scale && volumeProperties(part.shape!).center[0] * 1000 < 0.6 * advances * scale)!;
+    // Its counter is a hole: the middle of the O is empty
+    expect(volumeProperties(o.shape!).volume).toBeLessThan(((hi[1] - lo[1]) * (font.glyphs.O!.advance * scale) / 1000) * 1e-3 * 0.6);
+});
+
+it("fonts.ts is generated from the fonts it embeds", () => {
+    // As checked out, which may have Windows line endings
+    const generated = readFileSync(fileURLToPath(new URL("../src/eval/fonts.ts", import.meta.url)), "utf-8").replace(/\r\n/g, "\n");
+    expect(generated, "run npx tsx fs/src/cli/gen-fonts.ts").toBe(fontsModule());
 });
 
 it("cuts with a revolved tool, keeping the target's identity, and finds and measures the hole", () => {
