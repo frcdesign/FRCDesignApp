@@ -1,5 +1,5 @@
 /**
- * A built part as FRCDesignApp's preview mesh: what the FRCDesignShaper extension draws in Onshape's view before the
+ * A built part as FRCDesignApp's preview mesh: what the FRCDesignApp Companion extension draws in Onshape's view before the
  * part is inserted. Its format is the app's (`encodePreviewMesh`), so a load copies the file as it is.
  */
 

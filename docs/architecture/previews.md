@@ -1,4 +1,4 @@
-# Previews and FRCDesignShaper
+# Previews and FRCDesignApp Companion
 
 ## Purpose
 
@@ -14,10 +14,10 @@ There are three pieces:
   Onshape's tessellation, and stored.
 - **The panel** fetches the meshes and posts them, with the flip arrows, to the
   Onshape page.
-- **FRCDesignShaper** draws them in Onshape's view, and tells the panel when an
+- **FRCDesignApp Companion** draws them in Onshape's view, and tells the panel when an
   arrow is clicked.
 
-FRCDesignShaper is a browser extension, `src/extension/`, built for Chrome
+FRCDesignApp Companion is a browser extension, `src/extension/`, built for Chrome
 and for Firefox. Its name is a working one, kept in one place
 (`COMPANION_NAME`); the code calls it the Companion. It is deliberately light.
 It draws only what the panel sends, calls no API and fetches nothing. The
@@ -56,7 +56,7 @@ function useCompanionTip(): () => void;
 extension
 
 ```ts
-const COMPANION_NAME = "FRCDesignShaper";
+const COMPANION_NAME = "FRCDesignApp Companion";
 function parseCompanionRequest(data: unknown): CompanionRequest | undefined;
 function parseCompanionMessage(data: unknown): CompanionMessage | undefined;
 const APP_ORIGINS: string[];
@@ -337,8 +337,10 @@ Both offers show only inside Onshape, in a browser that can install it
 
 4. **Nothing otherwise.** If the viewer, the camera, Onshape's context or the
    pass can't be found, nothing is drawn. A draw that throws, or Onshape
-   drawing no frame with the preview in 1.5 seconds, counts as a failure, and
-   after three, drawing stays off until the page reloads.
+   not running the hooked pass within 1.5 seconds while its tab is shown,
+   counts as a failure. A frame drawn starts the count again; after three in
+   a row, drawing stays off until the page reloads. A hidden tab draws no
+   frames, so it never counts.
 5. Every 400 ms it checks the viewer, pass and wrapped `draw` are still the
    ones it found, since Onshape swaps them as tabs change, and draws again
    where it should.
@@ -356,7 +358,12 @@ Both offers show only inside Onshape, in a browser that can install it
 3. Each is drawn as Onshape draws its manipulators: white, outlined gray, and
    blue under the mouse, with a "Flip" tooltip.
 4. A press on one stops there, so Onshape neither picks nor rotates. Its
-   release posts `flip` with the arrow's key to the panel that said `hello`.
+   release posts `flip` with the arrow's key to the panel that said `hello`,
+   only when the press began on the same arrow: a rotate let go over one
+   flips nothing.
+5. The panel sends arrows only for a check of the picks as they are. While
+   the next check is going they're gone, so a second click can't undo a flip
+   before it's drawn.
 
 ## User-facing strings
 

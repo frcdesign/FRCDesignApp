@@ -1122,5 +1122,13 @@ describe("flipping", () => {
         expect(store().flipScrews).toBe(true);
         store().finishRun();
         expect(store().flipScrews).toBe(false);
+
+        // Picked again, the same screws stay flipped; others don't
+        store().setReplaced([face("S")]);
+        store().toggleFlip(FLIP_SCREWS_KEY);
+        store().setReplaced([face("S")]);
+        expect(store().flipScrews).toBe(true);
+        store().setReplaced([face("T")]);
+        expect(store().flipScrews).toBe(false);
     });
 });

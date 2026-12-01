@@ -1366,13 +1366,14 @@ Each row of Faces and Circular edges has a flip toggle, Onshape's opposite
 direction button, lit while flipped. A flipped pick is fastened from the far
 end of its holes (`flipped`): a face flips every hole in it. Each row of
 Screws to update has one too, and it flips every screw at once
-(`flipScrews`). With FRCDesignShaper, the flip arrows on the holes in
+(`flipScrews`). With FRCDesignApp Companion, the flip arrows on the holes in
 Onshape's view do the same (see
 [Flipping from Onshape's view](#flipping-from-onshapes-view)).
 
 The store keeps the flipped picks by `selectionKey` (`flipped`) and
-`flipScrews`. Taking a pick out drops its flip. A new Select by, or a run
-starting, clears both. The panel sends `flipped` and `flipScrews` only when
+`flipScrews`. Taking a pick out drops its flip, and any change to the
+screws picked clears `flipScrews`. A new Select by, or a run starting,
+clears both. The panel sends `flipped` and `flipScrews` only when
 something is flipped, to the check and the run alike.
 
 A run takes one kind: only the lists Select by shows are sent, and changing
@@ -1488,7 +1489,8 @@ the same route without options (see [fasten.md](./fasten.md)).
 
 ### Flipping from Onshape's view
 
-With FRCDesignShaper connected, the panel passes the last check's `flips` to
+With FRCDesignApp Companion connected, the panel passes the `flips` of the check
+of the picks as they are (none while one is going) to
 `usePartPreview` beside its previews:
 
 1. The extension draws each as a flip arrow over the hole, in Onshape's

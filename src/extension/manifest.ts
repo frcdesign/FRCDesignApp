@@ -1,4 +1,4 @@
-/** FRCDesignShaper's manifest for each browser it's built for; `vite.extension.config.ts` writes it. */
+/** FRCDesignApp Companion's manifest for each browser it's built for; `vite.extension.config.ts` writes it. */
 import { COMPANION_NAME } from "../backend/features/companion/contract";
 
 export enum CompanionBrowser {

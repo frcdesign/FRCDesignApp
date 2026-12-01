@@ -1,4 +1,4 @@
-/** Shows parts in Onshape's graphics window, and flip arrows on them, through FRCDesignShaper. */
+/** Shows parts in Onshape's graphics window, and flip arrows on them, through FRCDesignApp Companion. */
 import { COMPANION_SOURCE } from "@backend/features/companion/contract";
 import {
     type FlipHandle,

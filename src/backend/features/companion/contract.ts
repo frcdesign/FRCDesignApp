@@ -1,12 +1,12 @@
 /**
- * What the app's panel and FRCDesignShaper, the browser extension in the
+ * What the app's panel and FRCDesignApp Companion, the browser extension in the
  * Onshape page around it, post each other. A leaf, so the frontend and the
  * extension can import it.
  */
 import { type FlipHandle, type PreviewInstance } from "../previews/contract";
 
 /** The extension's name, wherever the app or the extension shows it. */
-export const COMPANION_NAME = "FRCDesignShaper";
+export const COMPANION_NAME = "FRCDesignApp Companion";
 
 export const COMPANION_SOURCE = "frcdesign-companion";
 export const COMPANION_PROTOCOL_VERSION = 2;

@@ -60,7 +60,7 @@ team, plus one owner set by configuration.
   insert menu) offering **Report an issue** on closing. Fastening an insert to
   circular edges is recorded by the insert request itself, and `markHintSeen`
   shows it at once. The splash screen is recorded once a card on it is picked
-  or it is closed. FRCDesignShaper answering records
+  or it is closed. FRCDesignApp Companion answering records
   `Hint.CONNECTED_COMPANION` (see [previews.md](./previews.md)). Kept until
   deleted; losing it only shows a dot again. The
   day each dot shipped is listed in

@@ -41,7 +41,7 @@ Each configuration's files go in `<set>/<studio>/<choices>`:
 
 - `.300x300.png` and `.70x40.png`: its thumbnails at the two sizes FRCDesignApp stores Onshape's (`ThumbnailSize`),
   the part fitted and centered in each;
-- `.mesh`: its preview mesh, which FRCDesignShaper draws in Onshape's view before the part is inserted. It's the
+- `.mesh`: its preview mesh, which FRCDesignApp Companion draws in Onshape's view before the part is inserted. It's the
   thumbnails' mesh, in metres, its triangles grouped by color, with its edges, written in the app's own format
   (`encodePreviewMesh`, `fs/src/cli/part-preview.ts`), so a load copies it as it is;
 - `.step` and `.json`, as above.

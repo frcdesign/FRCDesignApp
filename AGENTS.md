@@ -82,7 +82,7 @@ The app is `src/`. Beside it are the FeatureScripts and their tooling, which
 is no shared directory: the backend owns the contract, and the frontend imports
 it through the `@backend/*` alias. Imports within a side stay relative.
 
-`src/extension/` is FRCDesignShaper, the browser extension that draws
+`src/extension/` is FRCDesignApp Companion, the browser extension that draws
 previews and flip arrows in Onshape's graphics window. It is built on its own (`npm run
 build:extension`, into `dist-extension/chrome/` and `dist-extension/firefox/`).
 Like the frontend, it imports only

@@ -5,6 +5,7 @@
  * at the hole, and follows the camera every frame.
  */
 import { type FlipHandle } from "@backend/features/previews/contract";
+import { COMPANION_NAME } from "@backend/features/companion/contract";
 import {
     type Camera,
     findViewer,
@@ -117,7 +118,13 @@ export class FlipHandles {
         }
         this.overlay?.remove();
         this.overlay = undefined;
+        this.hideLabel();
         this.label.remove();
+    }
+
+    /** A removed arrow never hears the pointer leave, so its tooltip is hidden by hand. */
+    private hideLabel() {
+        this.label.style.display = "none";
     }
 
     /** Every frame while shown, since nothing says when Onshape's camera moves. */
@@ -129,12 +136,13 @@ export class FlipHandles {
             const camera = viewer && readCamera(viewer);
             if (!canvas || !camera) {
                 this.overlay?.remove();
+                this.hideLabel();
                 return;
             }
             this.layOut(canvas, camera);
         } catch (error) {
             console.warn(
-                "[FRCDesignShaper] Drawing flip arrows failed.",
+                `[${COMPANION_NAME}] Drawing flip arrows failed.`,
                 error
             );
             this.clear();
@@ -154,6 +162,9 @@ export class FlipHandles {
             overlay.append(this.arrow());
         }
         while (overlay.childElementCount > this.handles.length) {
+            if (overlay.lastElementChild?.matches(":hover")) {
+                this.hideLabel();
+            }
             overlay.lastElementChild?.remove();
         }
         this.handles.forEach((handle, index) => {
@@ -218,10 +229,20 @@ export class FlipHandles {
                 event.preventDefault();
             });
         }
+        // Only a press that started on this arrow flips it, not a rotate let go over it
+        let pressed: number | undefined;
+        group.addEventListener("pointerdown", (event) => {
+            pressed = event.button === 0 ? event.pointerId : undefined;
+        });
+        group.addEventListener("pointerleave", () => {
+            pressed = undefined;
+        });
         group.addEventListener("pointerup", (event) => {
             event.stopPropagation();
+            const isClick = pressed === event.pointerId;
+            pressed = undefined;
             const key = group.dataset.key;
-            if (key !== undefined) {
+            if (isClick && key !== undefined) {
                 this.onFlip?.(key);
             }
         });

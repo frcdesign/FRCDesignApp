@@ -1,4 +1,4 @@
-/** FRCDesignShaper, the extension in the Onshape page the panel is in, when it's installed. */
+/** FRCDesignApp Companion, the extension in the Onshape page the panel is in, when it's installed. */
 import {
     COMPANION_PROTOCOL_VERSION,
     COMPANION_SOURCE,

@@ -1,4 +1,5 @@
 /** Shows a preview in Onshape's graphics window, drawn into its own frame. */
+import { COMPANION_NAME } from "@backend/features/companion/contract";
 import {
     decodePreviewMesh,
     type PreviewInstance,
@@ -15,10 +16,10 @@ import {
     viewerContext
 } from "./onshape-viewer";
 
-/** How long Onshape gets to draw a frame with the preview in it before it counts as a failure. */
+/** How long Onshape gets to run the hooked pass, while the tab is shown, before it counts as a failure. */
 const IN_SCENE_TIMEOUT = 1500;
 const SYNC_INTERVAL = 400;
-/** Drawing that has failed this often stays off until the page reloads. */
+/** Drawing that has failed this often in a row stays off until the page reloads. */
 const MAX_FAILURES = 3;
 
 export type PreviewMode = "scene" | "none";
@@ -108,6 +109,9 @@ export class PreviewController {
                 scene.pass.draw === scene.hook;
             if (!isCurrent) {
                 this.detachScene();
+            } else if (document.hidden) {
+                // A hidden tab draws no frames; the wait starts again once it's shown
+                scene.attachedAt = Date.now();
             } else if (
                 !scene.hasDrawn &&
                 Date.now() - scene.attachedAt > IN_SCENE_TIMEOUT
@@ -164,6 +168,8 @@ export class PreviewController {
         if (!scene) {
             return;
         }
+        // Onshape ran the hooked pass, so it's the right one, even for a frame drawn off screen
+        scene.hasDrawn = true;
         try {
             const gl = viewerContext(scene.viewer);
             const camera = readCamera(scene.viewer);
@@ -177,7 +183,8 @@ export class PreviewController {
                 return;
             }
             scene.renderer.drawInScene(camera);
-            scene.hasDrawn = true;
+            // Only failures in a row turn drawing off
+            this.failures = 0;
         } catch (error) {
             window.setTimeout(() => {
                 this.fail(error);
@@ -209,7 +216,7 @@ export class PreviewController {
     private fail(reason: unknown) {
         this.failures++;
         console.warn(
-            "[FRCDesignShaper] Drawing in Onshape's view failed.",
+            `[${COMPANION_NAME}] Drawing in Onshape's view failed.`,
             reason
         );
         this.detachScene();
