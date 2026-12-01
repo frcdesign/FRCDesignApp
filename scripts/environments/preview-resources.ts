@@ -18,11 +18,18 @@ export interface PreviewResources {
     d1: string;
     kv: string;
     blob: string;
+    /** Its parts cache, bound as PARTS. */
+    parts: string;
 }
 
 export function previewResources(name: PreviewName): PreviewResources {
     const base = `${PREVIEW_WORKER_NAME}-${name}`;
-    return { d1: `${base}-db`, kv: base, blob: `${base}-blob` };
+    return {
+        d1: `${base}-db`,
+        kv: base,
+        blob: `${base}-blob`,
+        parts: `${base}-parts`
+    };
 }
 
 type Json = Record<string, unknown>;
@@ -185,6 +192,7 @@ export function previewConfig(
             kv_namespaces: [{ binding: "KV", id: ids.kvId }],
             r2_buckets: [
                 { binding: "BLOB", bucket_name: resources.blob },
+                { binding: "PARTS", bucket_name: resources.parts },
                 { binding: "SEED", bucket_name: SEED_ARCHIVE_BUCKET }
             ],
             durable_objects: durableObjects

@@ -96,7 +96,6 @@ export default defineConfig({
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
-                    // Without history, which costs seconds of git a run.
                     featureScriptsBundle(),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
@@ -104,7 +103,11 @@ export default defineConfig({
                             wrangler: { configPath: "./wrangler.jsonc" },
                             miniflare: {
                                 // Test-only binding consumed by apply-migrations.ts.
-                                bindings: { TEST_MIGRATIONS: migrations },
+                                bindings: {
+                                    TEST_MIGRATIONS: migrations,
+                                    RENDER_TICKET_SECRET:
+                                        "test-render-ticket-secret"
+                                },
                                 // Bound in Previews alone, which wrangler.jsonc doesn't declare.
                                 r2Buckets: ["SEED"]
                             }

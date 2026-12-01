@@ -152,6 +152,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         largeThumbnailUrl={insertable.largeThumbnailUrl}
                         configurationKey={configurationKey}
                         selection={report?.selection ?? selection ?? {}}
+                        isGenerated={insertable.isGenerated}
                     />
                 </Stack>
             </AppModalTop>

@@ -53,6 +53,17 @@ The insert menu's remaining tips are in
 | "Still inserting {name}. Onshape is taking longer than usual..."                  | Loading toast     |                        | An insert has gone 15 s without an answer            | **⚑** New |
 | "Onshape timed out while inserting. If your part doesn't appear, file a report."  | Error toast       |                        | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
 
+## Insert menu preview
+
+The live preview of the configuration picked, at the top of the insert menu:
+`PreviewImage` in `src/frontend/features/thumbnails/components/thumbnail.tsx`.
+
+| String                                                              | Kind                | Where             | When                                           | Review |
+| ------------------------------------------------------------------- | ------------------- | ----------------- | ---------------------------------------------- | ------ |
+| "Part failed to regenerate." / "Your configuration may be invalid." | Notice, description | In the preview    | The configuration builds no part               |        |
+| "The thumbnail could not be loaded."                                | Notice              | In the preview    | The render failed or timed out                 |        |
+| "You can still insert the part." / "You can still derive the part." | Notice description  | Under that notice | Inside Onshape, in an assembly / a Part Studio |        |
+
 ## Group page
 
 | String                                    | Kind                           | Where                 | When                                                      | Review                              |

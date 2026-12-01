@@ -176,11 +176,9 @@ describe("step export routes", () => {
             expect(await file.text()).toBe("ISO-10303-21;");
         });
 
-        it("is exported by Onshape when no file is stored for it", async () => {
+        it("is rendered by the browser when no file is stored for it, never exported by Onshape", async () => {
             await generated();
-            vi.spyOn(TranslationEndpoints, "startStepExport").mockResolvedValue(
-                translation()
-            );
+            const start = vi.spyOn(TranslationEndpoints, "startStepExport");
 
             const res = await createTestApp().request(
                 `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
@@ -188,9 +186,8 @@ describe("step export routes", () => {
                 env
             );
 
-            expect(await res.json()).toMatchObject({
-                kind: StepExportKind.TRANSLATION
-            });
+            expect(await res.json()).toEqual({ kind: StepExportKind.RENDER });
+            expect(start).not.toHaveBeenCalled();
         });
 
         it("serves only a file that's stored, to a signed-in caller", async () => {

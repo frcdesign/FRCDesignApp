@@ -63,6 +63,7 @@ describe("a Preview's wrangler config", () => {
         ]);
         expect(config.previews.r2_buckets).toEqual([
             { binding: "BLOB", bucket_name: resources.blob },
+            { binding: "PARTS", bucket_name: resources.parts },
             { binding: "SEED", bucket_name: SEED_ARCHIVE_BUCKET }
         ]);
     });

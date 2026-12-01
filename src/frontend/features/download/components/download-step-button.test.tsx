@@ -19,12 +19,18 @@ import { apiGet, apiPost } from "../../../lib/api-client";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { queryClient } from "../../../lib/query-client";
 import { accessDataQueryKey } from "../../../lib/query-keys";
+import { renderMissing } from "../../generated-parts/renderer";
 import { DownloadStepButton } from "./download-step-button";
 import { DownloadStepMenuSection } from "./download-step-menu-section";
 import { Menu } from "@mantine/core";
 
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
+}));
+
+vi.mock("../../generated-parts/renderer", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    renderMissing: vi.fn(() => Promise.resolve())
 }));
 
 vi.mock("../../../lib/api-client", () => ({
@@ -52,6 +58,7 @@ const INSERTABLE: InsertableOut = {
     supportsFasten: false,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 
@@ -199,6 +206,35 @@ describe("DownloadStepButton", () => {
         await waitFor(() =>
             expect(savedFiles).toEqual(["/api/step-file/insertable/ins?v=mv"])
         );
+        expect(statusPolls()).toBe(0);
+    });
+
+    it("renders a generated part's missing file here, then saves the stored one", async () => {
+        const user = userEvent.setup();
+        vi.mocked(apiPost)
+            .mockResolvedValueOnce({ kind: StepExportKind.RENDER })
+            .mockResolvedValueOnce({
+                kind: StepExportKind.STORED,
+                url: "/api/step-file/insertable/ins?v=mv"
+            });
+        seedAccess(true);
+        renderWithProviders(
+            <DownloadStepButton
+                insertable={{ ...INSERTABLE, isGenerated: true }}
+                selection={{ size: "2" }}
+                isFavorite
+                source={UseSource.SEARCH}
+            />,
+            queryClient
+        );
+
+        await user.click(screen.getByText("Download STEP"));
+
+        await waitFor(() =>
+            expect(savedFiles).toEqual(["/api/step-file/insertable/ins?v=mv"])
+        );
+        expect(renderMissing).toHaveBeenCalledWith("ins", { size: "2" });
+        expect(apiPost).toHaveBeenCalledTimes(2);
         expect(statusPolls()).toBe(0);
     });
 

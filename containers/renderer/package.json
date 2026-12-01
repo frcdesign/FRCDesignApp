@@ -1,0 +1,12 @@
+{
+    "name": "frc-design-app-renderer",
+    "private": true,
+    "type": "module",
+    "description": "The renderer Container's dependencies: what fs/src/cli/render-part.ts imports, at the root package-lock.json's versions.",
+    "dependencies": {
+        "fflate": "0.8.3",
+        "opencascade.js": "2.0.0-beta.b5ff984",
+        "smol-toml": "1.9.1",
+        "tsx": "4.23.15"
+    }
+}

@@ -1,12 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { type Db } from "../../db/client";
-import {
-    configurations,
-    generatedSets,
-    groups,
-    insertables,
-    PLACEHOLDER_VERSION_ID
-} from "../../db/schema";
+import { groups, insertables, PLACEHOLDER_VERSION_ID } from "../../db/schema";
 import {
     type BuildIssue,
     BuildIssueType,
@@ -26,14 +20,11 @@ import {
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { type ThumbnailUrls } from "./contract";
-import { type ThumbnailSubject } from "./keys";
 import { thumbnailUrls, uploadThumbnails } from "./store";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
-import {
-    copyPartFiles,
-    partFileKey,
-    readStudioFiles
-} from "../generated-parts/part-files";
+import { generatedPartOf } from "../generated-parts/generated-part";
+import { serveCachedFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
 import {
     documentThumbnailElement,
     withoutDeprecated
@@ -97,69 +88,32 @@ function reloaded(urls: ThumbnailUrls, buildIssues: BuildIssue[]) {
 }
 
 /**
- * A generated part's default thumbnails, copied again from the files its
- * release uploaded. False when its release uploaded none, or not the default's,
- * or they can't be read, so the reload asks Onshape instead.
+ * A generated part's default thumbnails, copied again from the parts cache.
+ * One the cache lacks is left to the browser to render.
  */
 async function copyDefaultPartFiles(
     db: Db,
     parts: R2Bucket,
     bucket: R2Bucket,
-    libraryId: LibraryId,
-    insertableId: string,
-    subject: ThumbnailSubject
-): Promise<boolean> {
-    const sets = await db
-        .select({
-            features: generatedSets.features,
-            catalog: generatedSets.catalog
-        })
-        .from(generatedSets)
-        .where(eq(generatedSets.libraryId, libraryId));
-    for (const set of sets) {
-        const studio = Object.entries(set.features).find(
-            ([, feature]) => feature.elementId === subject.elementId
-        )?.[0];
-        const partFiles = (set.catalog as Record<string, unknown>).partFiles;
-        if (studio === undefined || typeof partFiles !== "string") {
-            continue;
-        }
-        const parameters =
-            (
-                await db
-                    .select({ parameters: configurations.parameters })
-                    .from(configurations)
-                    .where(eq(configurations.insertableId, insertableId))
-                    .get()
-            )?.parameters ?? [];
-        try {
-            const defaults = (
-                await readStudioFiles(parts, partFiles, studio)
-            ).filter(
-                (each) =>
-                    partFileKey(each.configuration, parameters) ===
-                    DEFAULT_CONFIGURATION_KEY
-            );
-            return await copyPartFiles(
-                parts,
-                bucket,
-                partFiles,
-                defaults,
-                subject,
-                parameters
-            );
-        } catch (error) {
-            // Onshape can still render it, as a load falls back to
-            console.error(`Failed to copy part files: ${partFiles}`, error);
-            return false;
-        }
-    }
-    return false;
+    insertableId: string
+): Promise<void> {
+    const part = await generatedPartOf(db, insertableId);
+    if (part === undefined) return;
+    const cached = {
+        release: part.release,
+        studio: part.studio,
+        key: DEFAULT_CONFIGURATION_KEY
+    };
+    await Promise.all(
+        [PartFileKind.LARGE, PartFileKind.SMALL].map((kind) =>
+            serveCachedFile(parts, bucket, cached, kind, part.subject)
+        )
+    );
 }
 
 /**
  * Re-fetches one insertable's thumbnails and records them on its row: a
- * generated part's from its release's files (`parts`), any other's from Onshape.
+ * generated part's from the parts cache (`parts`), any other's from Onshape.
  */
 export async function reloadInsertableThumbnail(
     db: Db,
@@ -194,19 +148,12 @@ export async function reloadInsertableThumbnail(
         elementId: row.elementId,
         microversionId: row.microversionId
     };
-    const copied =
-        row.isGenerated &&
-        parts !== undefined &&
-        (await copyDefaultPartFiles(
-            db,
-            parts,
-            bucket,
-            libraryId,
-            insertableId,
-            subject
-        ));
     let urls: ThumbnailUrls;
-    if (copied) {
+    // A generated part's thumbnails never come from Onshape
+    if (row.isGenerated) {
+        if (parts !== undefined) {
+            await copyDefaultPartFiles(db, parts, bucket, insertableId);
+        }
         urls = thumbnailUrls(subject.elementId, subject.microversionId);
     } else {
         const document = await getDocument(onshapeApi, {

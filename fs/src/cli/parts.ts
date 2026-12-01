@@ -37,6 +37,7 @@ import {
     versionBackend
 } from "./release.ts";
 import type { Remote, RemoteStudio } from "./remote.ts";
+import { renderSource, renderSourceTab } from "./render-source.ts";
 import { latestRelease, nextVersion, ReleasedVersion, type VersionType } from "./versions.ts";
 import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
@@ -360,7 +361,8 @@ export async function knownTabs(
  */
 export function releasedManifestsFrom(
     exported: Readonly<Record<string, string>>,
-    built: Readonly<Record<string, Pick<Built, "elementId">>>
+    built: Readonly<Record<string, Pick<Built, "elementId">>>,
+    release?: ManifestRelease
 ): Record<string, Uint8Array> {
     const manifests: Record<string, Uint8Array> = {};
     for (const [name, text] of Object.entries(exported)) {
@@ -370,6 +372,7 @@ export function releasedManifestsFrom(
             delete studio.location;
             studio.elementId = built[key]!.elementId;
         }
+        if (release) Object.assign(manifest, release);
         // Indented, for people reading it in Onshape
         manifests[removeSuffix(name, MANIFEST_SUFFIX) + RELEASED_MANIFEST_SUFFIX] = new TextEncoder().encode(
             dumpJson(manifest, 4) + "\n"
@@ -378,12 +381,28 @@ export function releasedManifestsFrom(
     return manifests;
 }
 
+/** What a release's manifests name besides their studios: its folder in the parts cache, and its render source's tab. */
+export interface ManifestRelease {
+    partFiles: string;
+    renderSource: string;
+}
+
 export async function releasedManifests(
     definition: string,
-    built: Readonly<Record<string, Built>>
+    built: Readonly<Record<string, Built>>,
+    release?: ManifestRelease
 ): Promise<Record<string, Uint8Array>> {
-    return releasedManifestsFrom(exportsOf(await run(definition)), built);
+    return releasedManifestsFrom(exportsOf(await run(definition)), built, release);
 }
+
+/** A release's folder in the parts cache: `<set>/v<version>`, or a test release's, named for its branch and commit. */
+export function releaseFolder(plan: PartReleasePlan): string {
+    if (plan.released) return `${plan.partSet.name}/v${plan.released.version.format()}`;
+    return `test/${plan.partSet.name}/${plan.versionName.replace(/[^A-Za-z0-9._]+/g, "-")}`;
+}
+
+/** Where a release's render source comes from; tests, whose repos have no std, replace it. */
+export const releaseSources = { renderSource };
 
 export async function runPartRelease(
     workspace: Workspace,
@@ -418,8 +437,13 @@ export async function runPartRelease(
             )
         ]);
     }
+    // Written before the manifests naming it, so a load never finds a manifest without its source
+    const release = { partFiles: releaseFolder(plan), renderSource: renderSourceTab(plan.partSet) };
+    log(`Writing ${release.renderSource} in the ${plan.label}...`);
+    const source = await releaseSources.renderSource(workspace.config, plan.partSet, release.partFiles);
+    await remote.putFile(plan.target, release.renderSource, new TextEncoder().encode(JSON.stringify(source)), "application/json");
     for (const [definition, studios] of built) {
-        for (const [tab, manifest] of Object.entries(await releasedManifests(definition, studios))) {
+        for (const [tab, manifest] of Object.entries(await releasedManifests(definition, studios, release))) {
             log(`Writing ${tab} in the ${plan.label}...`);
             await remote.putFile(plan.target, tab, manifest, "application/json");
         }

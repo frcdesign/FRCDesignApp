@@ -5,7 +5,7 @@
  */
 import { eq, inArray } from "drizzle-orm";
 import { EXPORT_PREFIX, parseExportKey } from "../download/keys";
-import { PART_FILES_SOURCE } from "../generated-parts/part-files";
+import { PART_FILES_SOURCE } from "../generated-parts/parts-cache";
 import { chunkForInArray } from "../../db/chunk";
 import { type Db } from "../../db/client";
 import { groups, insertables } from "../../db/schema";

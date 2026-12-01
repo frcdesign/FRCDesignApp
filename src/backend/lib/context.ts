@@ -10,6 +10,7 @@ import type { LibraryId } from "../features/library/library-id";
 import { type OAuthApi } from "./onshape/client";
 import type { EventLog } from "../features/analytics/event-log";
 import type { PreviewWorkflowRunner } from "./preview-workflows/runner";
+import type { PartRenderer } from "../features/generated-parts/renderer-container";
 
 export interface AppBindings {
     DB: D1Database;
@@ -38,6 +39,8 @@ export interface AppBindings {
     FEATURESCRIPTS_DOCUMENT_ID?: string;
     /** Relays pushes to open clients; see `features/push`. */
     CLIENT_RELAY: DurableObjectNamespace<ClientRelay>;
+    /** Renders the parts cache's gaps in a Container; unbound in Previews. See `generated-parts/renderer-container.ts`. */
+    PART_RENDERER?: DurableObjectNamespace<PartRenderer>;
     /** Where the app is served, without a trailing slash; see `wrangler.jsonc`. */
     APP_URL: string;
     /** Which deployment this is; see `features/environments/environment.ts`. Unset in dev. */
@@ -54,6 +57,8 @@ export interface AppBindings {
     DEMO_ASSEMBLY_ID?: string;
     /** On staging, a read-only GitHub token the picker lists pull requests with; unset asks GitHub without one. */
     GITHUB_TOKEN?: string;
+    /** Signs render tickets (`generated-parts/render-ticket.ts`); unset, the browser can't upload renders. */
+    RENDER_TICKET_SECRET?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

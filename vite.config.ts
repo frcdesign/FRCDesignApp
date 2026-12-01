@@ -19,6 +19,9 @@ export const alias = {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
     resolve: { alias },
+    // The generated-parts renderer worker loads OpenCascade with a dynamic
+    // import, which needs a format that splits chunks.
+    worker: { format: "es" },
     define: {
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.
         "import.meta.env.VITE_BUILD_ID": JSON.stringify(

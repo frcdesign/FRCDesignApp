@@ -460,11 +460,14 @@ Cloudflare token can be read.
    pull request, still open, at the commit that was built.
 4. Its deploy job runs in the `pr` environment. It checks out the default
    branch for its scripts and `wrangler`, and runs nothing from the artifact.
-5. `cloudflare.ts provision` makes the Preview's D1, KV and R2 if they're new.
+5. `cloudflare.ts provision` makes the Preview's D1, KV and R2 if they're new:
+   its `BLOB`, and its parts cache, `PARTS`.
 6. `preview-config.ts` writes the whole `wrangler.preview.jsonc` itself: the
    artifact's bundle as `main` with `no_bundle`, its assets, no Workflows, and
    a `previews` block pointing at this Preview's resources. The artifact's own
-   wrangler config is never read.
+   wrangler config is never read. It also sets a random `RENDER_TICKET_SECRET`
+   for this deploy, and uploads OpenCascade's WebAssembly to the parts cache,
+   for the browser's renderer.
 7. A new D1 gets the seed's `d1.sql`. Then the artifact's migrations are
    applied; they reach only this Preview's D1.
 8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
@@ -628,6 +631,9 @@ its element id, and deletes the tabs of deleted files.
   is built where no secret is readable. Only a `workflow_run` job from the
   default branch holds the token, and it runs nothing from the build. A second
   account would add setup without protecting more.
+- **A Preview's parts cache is its own, and starts empty.** It binds no
+  renderer Container, so its browsers render what it shows and fill it. A
+  staging copy would need staging's bucket bound to CI.
 - **The workers.dev subdomain is a staging var,** `WORKERS_SUBDOMAIN`. Staging
   and the deploy job both need it, and the dashboard is its only source.
 - **Workflows run in a Durable Object in Previews.** Cloudflare doesn't make

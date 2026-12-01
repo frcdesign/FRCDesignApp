@@ -45,8 +45,9 @@ export function stepFile(model: GeometryModel): Uint8Array {
     }
     const path = "/part.step";
     if (writer.Write(path) !== oc.IFSelect_ReturnStatus.IFSelect_RetDone) throw new Error("OpenCascade couldn't write its STEP file");
-    const bytes = oc.FS.readFile(path);
+    const text = new TextDecoder().decode(oc.FS.readFile(path));
     oc.FS.unlink(path);
     writer.delete();
-    return bytes;
+    // OpenCascade stamps the header with the time; a fixed one makes a render's bytes depend on its inputs alone
+    return new TextEncoder().encode(text.replace(/^(FILE_NAME\('[^']*',)'[^']*'/m, "$1'1970-01-01T00:00:00'"));
 }

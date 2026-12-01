@@ -149,8 +149,33 @@ Optionally, `GITHUB_TOKEN`: a fine-grained token with read-only access to this
 public repository's pull requests. The picker lists pull requests with it;
 without one, GitHub's limit for callers without a token applies.
 
-Keep the Discord webhooks the `cert` Worker had. Staging needs no other
-secret: nothing calls it with one.
+Keep the Discord webhooks the `cert` Worker had.
+
+Then the parts cache, which generated parts' renders live in (see
+[architecture/generated-parts.md](./architecture/generated-parts.md)). Each
+environment has its own bucket and its own ticket secret:
+
+```sh
+npx wrangler r2 bucket create frc-design-app-parts-staging
+npx wrangler r2 bucket create frc-design-app-parts
+npx wrangler r2 bucket create frc-design-app-parts-dev
+openssl rand -hex 32 | npx wrangler secret put RENDER_TICKET_SECRET --env staging
+openssl rand -hex 32 | npx wrangler secret put RENDER_TICKET_SECRET --env production
+```
+
+For `npm run dev`, put a `RENDER_TICKET_SECRET` of your own in `.dev.vars`.
+
+The renderer Container needs the account on the Workers Paid plan, with
+Containers available. Each deploy builds its image with Docker, which GitHub's
+runners have, and uploads OpenCascade's WebAssembly to the parts cache.
+
+**It worked** if, after step 10's deploy,
+`curl -sI https://staging.frcdesign.org/api/generated-parts/opencascade/2.0.0-beta.b5ff984.wasm`
+answers 200, and the dashboard lists the renderer Container under **Workers &
+Pages**, **Containers**.
+
+Once production serves its parts from its own cache, delete the old
+`frcdesign-parts` bucket, which nothing binds any more.
 
 ## 10. Merge, rename `cert` to `staging`, and deploy
 
@@ -226,6 +251,13 @@ thumbnails.
 6. **Back to staging**, then close the pull request. **Preview closed**
    deletes the Preview and its resources, and staging drops the choice.
 
+## 16a. Try a generated part
+
+1. Release a part set to a library (`npm run fs -- release fasteners --to library`), and load that group on staging.
+2. Open a configuration nobody has rendered: its preview renders in the browser, then shows.
+3. Download its STEP file: it renders if need be, then saves.
+4. Load the group again: the configurations the Container rendered meanwhile show at once.
+
 ## 17. Checks to record
 
 Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
@@ -238,4 +270,7 @@ Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 - whether Workers Builds would build Previews for forks. The workflows here
   use GitHub Actions, which skip forks;
 - that `workflow_run` runs `preview.yml` from the default branch and its
-  deploy job can read `pr`'s secrets, while the pull request's build can't.
+  deploy job can read `pr`'s secrets, while the pull request's build can't;
+- how long a first render in the browser takes, OpenCascade's download
+  included, and whether Containers run in Worker Previews (Cloudflare documents
+  partial support; Previews bind none for now).

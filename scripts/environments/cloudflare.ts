@@ -119,7 +119,11 @@ export async function provision(
             "/storage/kv/namespaces",
             { title: resources.kv }
         ));
-    for (const bucket of [resources.blob, SEED_ARCHIVE_BUCKET]) {
+    for (const bucket of [
+        resources.blob,
+        resources.parts,
+        SEED_ARCHIVE_BUCKET
+    ]) {
         try {
             await cloudflare.call("GET", `/r2/buckets/${bucket}`);
         } catch (error) {
@@ -132,7 +136,7 @@ export async function provision(
     return { d1Id: database!.uuid, kvId: namespace.id, fresh };
 }
 
-/** The bucket must be empty, which the Preview's own teardown route sees to first. */
+/** The buckets must be empty, which the Preview's own teardown route sees to first. */
 export async function teardown(
     cloudflare: Cloudflare,
     name: PreviewName
@@ -154,6 +158,7 @@ export async function teardown(
         );
     }
     await remove(`R2 ${resources.blob}`, `/r2/buckets/${resources.blob}`);
+    await remove(`R2 ${resources.parts}`, `/r2/buckets/${resources.parts}`);
     return deleted;
 }
 

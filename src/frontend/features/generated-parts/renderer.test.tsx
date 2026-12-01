@@ -1,0 +1,187 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    CONTENT_SHA256_HEADER,
+    PartFileKind,
+    RENDER_TICKET_HEADER,
+    type RenderTicketOut
+} from "@backend/features/generated-parts/render-contract";
+import { apiPost } from "../../lib/api-client";
+import { renderMissing } from "./renderer";
+import { renderInWorker } from "./worker-client";
+
+vi.mock("../../lib/api-client", () => ({ apiPost: vi.fn() }));
+
+vi.mock("./worker-client", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    renderInWorker: vi.fn()
+}));
+
+const TICKET: RenderTicketOut = {
+    ticket: "signed",
+    release: "screws/3",
+    studio: "button",
+    choices: { size: "10_32", length: "0_5" },
+    rendererVersion: 1,
+    missing: [PartFileKind.LARGE, PartFileKind.STEP],
+    sourceUrl: "/api/generated-parts/source/screws/3",
+    wasmUrl: "https://assets.example/opencascade.full.wasm"
+};
+
+const bytes = (text: string) => new TextEncoder().encode(text);
+
+const RENDERED = {
+    [PartFileKind.LARGE]: bytes("large"),
+    [PartFileKind.SMALL]: bytes("small"),
+    [PartFileKind.STEP]: bytes("step"),
+    [PartFileKind.JSON]: bytes("{}")
+};
+
+async function sha256(text: string): Promise<string> {
+    const digest = await crypto.subtle.digest("SHA-256", bytes(text));
+    return Array.from(new Uint8Array(digest), (byte) =>
+        byte.toString(16).padStart(2, "0")
+    ).join("");
+}
+
+/** Cache Storage as the browser has it, in memory. */
+function fakeCaches(): Map<string, Uint8Array> {
+    const stored = new Map<string, Uint8Array>();
+    const cache = {
+        match: (url: string) => {
+            const body = stored.get(url);
+            return Promise.resolve(
+                body && new Response(body as Uint8Array<ArrayBuffer>)
+            );
+        },
+        put: async (url: string, response: Response) => {
+            stored.set(url, new Uint8Array(await response.arrayBuffer()));
+        }
+    };
+    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
+    return stored;
+}
+
+interface Upload {
+    url: string;
+    ticket: string | null;
+    sha: string | null;
+    body: string;
+}
+
+let uploads: Upload[];
+
+beforeEach(() => {
+    uploads = [];
+    vi.mocked(apiPost).mockResolvedValue(TICKET);
+    vi.mocked(renderInWorker).mockResolvedValue(RENDERED);
+    vi.stubGlobal(
+        "fetch",
+        vi.fn((url: string, init: RequestInit) => {
+            const headers = new Headers(init.headers);
+            uploads.push({
+                url,
+                ticket: headers.get(RENDER_TICKET_HEADER),
+                sha: headers.get(CONTENT_SHA256_HEADER),
+                body: new TextDecoder().decode(init.body as Uint8Array)
+            });
+            return Promise.resolve(new Response(null, { status: 201 }));
+        })
+    );
+});
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.mocked(apiPost).mockReset();
+    vi.mocked(renderInWorker).mockReset();
+});
+
+describe("renderMissing", () => {
+    it("renders the ticket's configuration and uploads each missing file with its hash", async () => {
+        await renderMissing("ins", { size: "10_32" });
+
+        expect(apiPost).toHaveBeenCalledWith("/generated-parts/render-ticket", {
+            body: { insertableId: "ins", selection: { size: "10_32" } }
+        });
+        expect(renderInWorker).toHaveBeenCalledWith({
+            sourceUrl: TICKET.sourceUrl,
+            wasmUrl: TICKET.wasmUrl,
+            studio: "button",
+            choices: TICKET.choices
+        });
+        expect(uploads).toEqual(
+            expect.arrayContaining([
+                {
+                    url: "/api/generated-parts/files/300x300",
+                    ticket: "signed",
+                    sha: await sha256("large"),
+                    body: "large"
+                },
+                {
+                    url: "/api/generated-parts/files/step",
+                    ticket: "signed",
+                    sha: await sha256("step"),
+                    body: "step"
+                }
+            ])
+        );
+        expect(uploads).toHaveLength(2);
+    });
+
+    it("renders nothing when the server already has every file", async () => {
+        vi.mocked(apiPost).mockResolvedValue({ ...TICKET, missing: [] });
+
+        await renderMissing("ins", { size: "10_32" });
+
+        expect(renderInWorker).not.toHaveBeenCalled();
+        expect(uploads).toEqual([]);
+    });
+
+    it("asks once for concurrent requests of one configuration", async () => {
+        await Promise.all([
+            renderMissing("ins", { size: "10_32", length: "0_5" }),
+            renderMissing("ins", { length: "0_5", size: "10_32" }),
+            renderMissing("ins", { length: "0_5", size: "10_32", x: undefined })
+        ]);
+
+        expect(apiPost).toHaveBeenCalledTimes(1);
+        expect(renderInWorker).toHaveBeenCalledTimes(1);
+    });
+
+    it("asks again for another configuration, or once the first is done", async () => {
+        await Promise.all([
+            renderMissing("ins", { size: "10_32" }),
+            renderMissing("ins", { size: "1_4_20" })
+        ]);
+        await renderMissing("ins", { size: "10_32" });
+
+        expect(apiPost).toHaveBeenCalledTimes(3);
+    });
+
+    it("keeps what it rendered, and uploads it again without rendering", async () => {
+        const kept = fakeCaches();
+
+        await renderMissing("ins", { size: "10_32" });
+        await renderMissing("ins", { size: "10_32" });
+
+        expect(kept.size).toBe(4);
+        expect(renderInWorker).toHaveBeenCalledTimes(1);
+        expect(uploads).toHaveLength(4);
+    });
+
+    it("still renders and uploads when Cache Storage refuses", async () => {
+        vi.stubGlobal("caches", {
+            open: () => Promise.reject(new Error("private window"))
+        });
+
+        await renderMissing("ins", { size: "10_32" });
+
+        expect(renderInWorker).toHaveBeenCalledTimes(1);
+        expect(uploads).toHaveLength(2);
+    });
+
+    it("fails when the server refuses an upload", async () => {
+        vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 403 }));
+
+        await expect(renderMissing("ins", { size: "10_32" })).rejects.toThrow();
+    });
+});

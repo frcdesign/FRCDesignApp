@@ -10,6 +10,7 @@ import { Role, loadConfig } from "../src/cli/config.ts";
 import { FrcDesign, find } from "../src/cli/cots.ts";
 import { main, onshapeRemote, terminal } from "../src/cli/main.ts";
 import { OnshapeRemote, RemoteImage, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
+import { releaseSources } from "../src/cli/parts.ts";
 import { State, contentHash, toPathImports } from "../src/cli/state.ts";
 import { StdMetadata } from "../src/cli/std.ts";
 import { ReleasedVersion, formatVersion, nextVersion, parseSemVersion } from "../src/cli/versions.ts";
@@ -62,6 +63,14 @@ beforeEach(() => {
     onshape = new FakeOnshape();
     capsys = new Captured();
     vi.spyOn(terminal, "isatty").mockReturnValue(false);
+    // Building a render source needs std, which these repos don't have
+    vi.spyOn(releaseSources, "renderSource").mockImplementation(async (_config, _partSet, release) => ({
+        release,
+        codeDir: "featurescripts",
+        stdDir: "fs/std",
+        files: {},
+        studios: {}
+    }));
     regenerated.length = 0;
 });
 
@@ -1256,13 +1265,18 @@ describe("part sets", () => {
         expect(out).toContain("  3. Build Screw in the frontend document (parts-frontend), and write its manifest there");
         expect(out).not.toContain("Create version Parts - v0.1.0 in the frontend document");
         expect(onshape.versionsByDocument.has("front")).toBe(false);
-        // Its manifest beside its Part Studios, naming each by its tab there
+        // Its render source, then its manifest beside its Part Studios, naming each by its tab there, its folder in the
+        // parts cache and its source
         const files = [...onshape.filesOf(PART_FRONTEND, "lw").values()];
-        expect(files.length).toBe(1);
-        const [name, data] = files[0]!;
-        expect(name).toBe("parts.parts.json");
+        expect(files.map(([each]) => each)).toEqual(["parts.render.json", "parts.parts.json"]);
+        expect(JSON.parse(text(files[0]![1])).release).toBe("parts/v0.1.0");
+        const [, data] = files[1]!;
         const screw = onshape.partStudiosOf(PART_FRONTEND, "lw").get("Screw");
-        expect(JSON.parse(text(data))).toEqual({ studios: { screw: { feature: "partScrew", mateConnector: "mc", elementId: screw } } });
+        expect(JSON.parse(text(data))).toEqual({
+            studios: { screw: { feature: "partScrew", mateConnector: "mc", elementId: screw } },
+            partFiles: "parts/v0.1.0",
+            renderSource: "parts.render.json"
+        });
         // Indented, to read in Onshape
         expect(text(data).startsWith('{\n    "studios": {\n')).toBe(true);
 
@@ -1329,7 +1343,8 @@ describe("part sets", () => {
         expect(versionNames(LIBRARY)).toEqual(["Parts test - no branch"]);
         expect([...onshape.partStudiosOf(LIBRARY, "lw").keys()]).toEqual(["Screw"]);
         const files = [...onshape.filesOf(LIBRARY, "lw").values()];
-        expect(files.map(([name]) => name)).toEqual(["parts.parts.json"]);
+        expect(files.map(([name]) => name)).toEqual(["parts.render.json", "parts.parts.json"]);
+        expect(JSON.parse(text(files[1]![1])).partFiles).toBe("test/parts/Parts-test-no-branch");
         // Nothing recorded, released, or in the frontend
         expect(fs.existsSync(local("Parts/partTables.studios.json"))).toBe(false);
         expect(onshape.versionsByDocument.has(PART_FRONTEND)).toBe(false);

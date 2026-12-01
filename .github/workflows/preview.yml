@@ -103,10 +103,20 @@ jobs:
               run: npx tsx scripts/environments/cloudflare.ts provision "$PREVIEW"
 
             - name: Write the Preview's wrangler config
-              run: npx tsx scripts/environments/preview-config.ts "$PREVIEW" "$D1_ID" "$KV_ID" "$RUNNER_TEMP/preview-build"
+              run: |
+                  export RENDER_TICKET_SECRET=$(openssl rand -hex 32)
+                  npx tsx scripts/environments/preview-config.ts "$PREVIEW" "$D1_ID" "$KV_ID" "$RUNNER_TEMP/preview-build"
               env:
                   D1_ID: ${{ steps.resources.outputs.d1_id }}
                   KV_ID: ${{ steps.resources.outputs.kv_id }}
+
+            # 50 MB, over a static asset's limit; the browser's renderer loads it from the parts cache
+            - name: Upload OpenCascade to the parts cache
+              run: |
+                  version=$(node -p 'require("./node_modules/opencascade.js/package.json").version')
+                  key="frc-design-app-preview-$PREVIEW-parts/renderer/opencascade.full.$version.wasm"
+                  $WRANGLER r2 object put "$key" --remote --content-type application/wasm \
+                      --file node_modules/opencascade.js/dist/opencascade.full.wasm
 
             - name: Restore the seed into a new D1
               if: steps.resources.outputs.fresh == 'true'

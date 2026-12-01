@@ -52,9 +52,9 @@
             "bucket_name": "frc-design-app-dev-blob"
         },
         {
-            // robot-code's part sets' files, which loads copy into BLOB; read only.
+            // The parts cache: this environment's renders of generated parts; see generated-parts.md.
             "binding": "PARTS",
-            "bucket_name": "frcdesign-parts"
+            "bucket_name": "frc-design-app-parts-dev"
         }
     ],
     "workflows": [
@@ -88,8 +88,13 @@
     ],
     // Inherited by every environment. v2 swaps the thumbnail render queue,
     // replaced by RenderThumbnailWorkflow, for the push hub.
+    // PART_RENDERER has no Container here: `wrangler dev` would need Docker.
+    // Without one, its jobs are dropped and the browser renders instead.
     "durable_objects": {
-        "bindings": [{ "name": "CLIENT_RELAY", "class_name": "ClientRelay" }]
+        "bindings": [
+            { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+            { "name": "PART_RENDERER", "class_name": "PartRenderer" }
+        ]
     },
     "migrations": [
         {
@@ -104,6 +109,10 @@
         {
             "tag": "v3",
             "renamed_classes": [{ "from": "PushHub", "to": "ClientRelay" }]
+        },
+        {
+            "tag": "v4",
+            "new_sqlite_classes": ["PartRenderer"]
         }
     ],
     /**
@@ -157,9 +166,9 @@
                     "bucket_name": "frc-design-app-cert-blob"
                 },
                 {
-                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    // The parts cache: this environment's renders of generated parts; see generated-parts.md.
                     "binding": "PARTS",
-                    "bucket_name": "frcdesign-parts"
+                    "bucket_name": "frc-design-app-parts-staging"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
@@ -200,9 +209,21 @@
             ],
             "durable_objects": {
                 "bindings": [
-                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" }
+                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+                    { "name": "PART_RENDERER", "class_name": "PartRenderer" }
                 ]
             },
+            // Renders the parts cache's gaps; see renderer-container.ts. Built
+            // from the repo root, which the Dockerfile copies fs/src from.
+            "containers": [
+                {
+                    "class_name": "PartRenderer",
+                    "image": "./containers/renderer/Dockerfile",
+                    "image_build_context": ".",
+                    "max_instances": 3,
+                    "instance_type": "standard-1"
+                }
+            ],
             "vars": {
                 "OWNER_USER_ID": "5eace32713a966103efd2a9c",
                 // Production, not because staging is production, but because
@@ -243,9 +264,9 @@
                     "bucket_name": "frc-design-app-prod-blob"
                 },
                 {
-                    // robot-code's part sets' files, which loads copy into BLOB; read only.
+                    // The parts cache: this environment's renders of generated parts; see generated-parts.md.
                     "binding": "PARTS",
-                    "bucket_name": "frcdesign-parts"
+                    "bucket_name": "frc-design-app-parts"
                 }
             ],
             // The analytics event log; see scripts/event-log/README.md.
@@ -286,9 +307,21 @@
             ],
             "durable_objects": {
                 "bindings": [
-                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" }
+                    { "name": "CLIENT_RELAY", "class_name": "ClientRelay" },
+                    { "name": "PART_RENDERER", "class_name": "PartRenderer" }
                 ]
             },
+            // Renders the parts cache's gaps; see renderer-container.ts. Built
+            // from the repo root, which the Dockerfile copies fs/src from.
+            "containers": [
+                {
+                    "class_name": "PartRenderer",
+                    "image": "./containers/renderer/Dockerfile",
+                    "image_build_context": ".",
+                    "max_instances": 3,
+                    "instance_type": "standard-1"
+                }
+            ],
             "vars": {
                 "OWNER_USER_ID": "5eace32713a966103efd2a9c",
                 "NODE_ENV": "production",

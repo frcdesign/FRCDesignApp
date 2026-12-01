@@ -6,6 +6,7 @@ export { VersionManagerWorkflow } from "./features/version-manager/workflow";
 export { AutoAssemblyWorkflow } from "./features/auto-assembly/workflow";
 export { LoadFeatureScriptsWorkflow } from "./features/featurescripts/workflow";
 export { PreviewWorkflowRunner } from "./lib/preview-workflows/runner";
+export { PartRenderer } from "./features/generated-parts/renderer-container";
 import { createApp } from "./app";
 import { productionAuth } from "./features/auth/request-auth";
 import type { AppBindings } from "./lib/context";

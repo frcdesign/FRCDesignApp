@@ -40,3 +40,33 @@ describe("fs and Push FeatureScripts", () => {
         });
     });
 });
+
+// Every renderer, in the browser and the Container, is fs's; the server keys the cache by its version
+describe("the renderer and the parts cache", () => {
+    it("agree on the renderer, its OpenCascade, and the kinds of file", async () => {
+        const fs = await import("../fs/src/cli/renderer-version.ts");
+        const cache =
+            await import("../src/backend/features/generated-parts/render-contract.ts");
+        const { readFileSync } = await import("node:fs");
+        const pkg = JSON.parse(readFileSync("package.json", "utf-8")) as {
+            dependencies: Record<string, string>;
+            devDependencies?: Record<string, string>;
+        };
+        expect(cache.RENDERER_VERSION).toBe(fs.RENDERER_VERSION);
+        expect(cache.PART_FILE_KINDS).toEqual(fs.PART_FILE_KINDS);
+        expect(cache.OPENCASCADE_VERSION).toBe(
+            pkg.devDependencies?.["opencascade.js"] ??
+                pkg.dependencies["opencascade.js"]
+        );
+        // The renderer Container installs its own; a different OpenCascade would render other bytes
+        const container = JSON.parse(
+            readFileSync("containers/renderer/package.json", "utf-8")
+        ) as { dependencies: Record<string, string> };
+        expect(container.dependencies["opencascade.js"]).toBe(
+            cache.OPENCASCADE_VERSION
+        );
+        expect(container.dependencies.fflate).toBe(
+            pkg.dependencies.fflate.replace(/^\^/, "")
+        );
+    });
+});

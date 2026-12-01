@@ -43,8 +43,7 @@ Each configuration's files go in `<set>/<studio>/<choices>`:
   the part fitted and centered in each;
 - `.step` and `.json`, as above.
 
-Its `index.json` is what a release's part files hold, and what a load reads
-(`src/backend/features/generated-parts/part-files.ts`):
+Its `index.json` lists them:
 
 ```json
 {
@@ -110,3 +109,23 @@ opencascade.js's typings give each enum member as `{}`, so `geometry.ts` passes 
 
 `fs/tests/geometry.test.ts` tests the operations, queries, rollback and errors on FeatureScript of its own: regions with
 and without inner loops, a revolved cut, arcs, an intersection, and measured volumes.
+
+## Rendering for FRCDesignApp
+
+FRCDesignApp never asks Onshape for a generated part's thumbnails or STEP files: it renders them with this renderer.
+`fs/src/cli/render-part.ts` is the part of it that runs anywhere, on the same code as the command. The browser's Web
+Worker and the renderer Container run it, as `fs render` does (see
+[generated-parts.md](../architecture/generated-parts.md#rendering-and-the-parts-cache)).
+
+- **The render source.** `fs release` writes `<set>.render.json` beside a part set's manifests (`renderSource` in
+  `fs/src/cli/render-source.ts`). It holds every file building each studio's default reads, std's included, and each
+  studio's inputs. `sourceEvaluator` evaluates from those files alone, so a render anywhere builds what the release
+  built.
+- **`renderPart`** builds one configuration from a source and returns its files by kind: `300x300` and `70x40` PNGs
+  from the `iso` view, its STEP file, and its metadata as JSON.
+- **The same bytes everywhere.** PNGs are deflated with fflate, and the STEP header's time is fixed, so a render's
+  files depend on its inputs alone.
+- **`RENDERER_VERSION`** keys every cached file. Bump it whenever a render's output may change: the evaluator, the
+  mesher, the rasterizer, the STEP writer, std, or opencascade.js. FRCDesignApp's copy in
+  `src/backend/features/generated-parts/render-contract.ts` must match it; `scripts/featurescripts-bundle.test.ts`
+  checks they do.

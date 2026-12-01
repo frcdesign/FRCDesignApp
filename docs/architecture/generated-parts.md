@@ -24,7 +24,18 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/manifest.ts`               | The released manifest: `findManifestTabs`, `parseManifest`, `generatedTabs`, `releasedStudio`, `releasedCatalog` |
 | `src/backend/features/generated-parts/store.ts`                  | `saveGeneratedSet`, `getGeneratedSet`, `generatedFeatures`: the stored catalogs                                  |
 | `src/backend/features/generated-parts/records.ts`                | `generatedConfiguration`: a studio's records as a load stores them                                               |
-| `src/backend/features/generated-parts/part-files.ts`             | `readStudioFiles`, `copyPartFiles`: the release's files in `PARTS`, copied into `BLOB`                           |
+| `src/backend/features/generated-parts/render-contract.ts`        | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe                      |
+| `src/backend/features/generated-parts/parts-cache.ts`            | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`                       |
+| `src/backend/features/generated-parts/generated-part.ts`         | `generatedPartOf`: an insertable's release and studio                                                            |
+| `src/backend/features/generated-parts/render-routes.ts`          | Render tickets, uploads, and the render source and OpenCascade served from the cache                             |
+| `src/backend/features/generated-parts/render-ticket.ts`          | `signTicket`, `verifyTicket`, `spendTicket`                                                                      |
+| `src/backend/features/generated-parts/renderer-container.ts`     | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`                                |
+| `containers/renderer/`                                           | The renderer Container's image and server                                                                        |
+| `src/frontend/features/generated-parts/renderer.ts`              | `renderMissing`: the browser's render, kept in Cache Storage and uploaded                                        |
+| `src/frontend/features/generated-parts/render-worker.ts`         | The Web Worker running the renderer                                                                              |
+| `fs/src/cli/render-part.ts`                                      | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`                            |
+| `fs/src/cli/render-source.ts`                                    | `renderSource`: what `fs release` writes beside a release's manifests                                            |
+| `src/backend/features/mass-analysis/generated-mass.ts`           | `withGeneratedMasses`: a generated part's mass from its render                                                   |
 | `src/backend/lib/onshape/endpoints/blob-elements.ts`             | `getBlobText`: a file tab's contents                                                                             |
 | `src/backend/features/load/load-group.ts`                        | `readGeneratedTabsStep`: which tabs the version's manifests name, storing each's catalog                         |
 | `src/backend/features/load/load-insertable.ts`                   | `probeInsertable`: a generated tab's records come from `generatedConfiguration`                                  |
@@ -50,29 +61,39 @@ Each release writes the manifest into the library document as a file tab named
   second on its top where it has one (`topMateConnector`, a washer's);
 - its records.
 
-The manifest also names `partFiles`, when the release uploaded its files: its
-folder in the parts bucket. The rest of the manifest is the set's catalog,
-which Auto Assembly reads.
+The manifest also names `partFiles`, the release's folder in the parts cache
+(`<set>/v<version>`, or a test release's `test/<set>/<branch>-<commit>`), and
+`renderSource`, the file tab beside it holding the release's render source.
+The rest of the manifest is the set's catalog, which Auto Assembly reads.
 
-### Part files
+### Rendering, and the parts cache
 
-robot-code renders every configuration offline when it releases a set. It
-uploads the files to an R2 bucket of its own, bound here as `PARTS`
-(`frcdesign-parts`), in a folder per release that never changes once written:
+Nothing about a generated part's files comes from Onshape: not its
+thumbnails, its STEP files, or the facts the app reads about it, like its mass.
+Each is rendered by `fs render`'s renderer (`fs/src/cli/render-part.ts`), from
+the FeatureScripts of the release the manifest names:
 
-```
-<set>/v<version>/index.json
-<set>/v<version>/<set>/<studio>/<choices>.300x300.png
-<set>/v<version>/<set>/<studio>/<choices>.70x40.png
-test/<set>/<branch>-<commit>/...      test releases
-```
+- **The render source.** `fs release` records every file building each studio's
+  default reads, std's included, with each studio's inputs, and writes them
+  beside the manifests as `<set>.render.json`. A load copies it into the parts
+  cache once. A render anywhere builds from it alone, so it builds what the
+  release built.
+- **The parts cache.** `PARTS` is each environment's own bucket: production's,
+  staging's, and each Preview's. A configuration's files are keyed by release,
+  renderer version, studio and configuration key
+  (`partFileCacheKey`): `<release>/r<RENDERER_VERSION>/<studio>/<key>.<kind>`,
+  the kinds `300x300`, `70x40`, `step` and `json`. A new renderer version never
+  serves an old one's files.
+- **The browser renders what the cache lacks.** A thumbnail miss or a
+  download of a generated part asks for a render ticket, renders in a Web
+  Worker, keeps the files in Cache Storage and uploads them.
+- **The renderer Container fills gaps.** A Worker can't hold OpenCascade, so a
+  Container runs the renderer under Node, behind the `PartRenderer` Durable
+  Object, which writes the cache.
 
-The index has an entry per configuration: its `studio` (the manifest's key
-under `studios`), its `configuration` (parameter id to option id, a selection
-as `toSelection` reads it) and its `files`. robot-code checks the index lists
-every configuration the records list. The app derives each key itself, so
-robot-code never computes one. A manifest without `partFiles` loads as
-before: Onshape renders its thumbnails.
+OpenCascade's WebAssembly is 50 MB, over a static asset's 25 MiB limit. The
+deploy uploads it to the parts cache (`opencascadeKey`), and the Worker serves
+it with an immutable cache header.
 
 ## Storage
 
@@ -97,6 +118,23 @@ can't store on the set's insertables:
 Replaced by each load of the group releasing it. The studios' records aren't
 kept here: a load reads them from the version it loads, in Onshape.
 
+**R2** `PARTS`, the parts cache, one bucket per environment
+(`frc-design-app-parts`, `-staging`, `-dev`, and `frc-design-app-preview-<name>-parts`):
+
+- `<release>/source.json`: the release's render source, copied by a load.
+- `<release>/r<renderer>/<studio>/<key>.<kind>`: a configuration's files. Each
+  is written once and never overwritten; custom metadata `uploader` names who
+  wrote it (a user id, or `container`).
+- `renderer/opencascade.full.<version>.wasm`: uploaded by each deploy.
+
+Nothing expires: a release's files never change.
+
+**KV** `render-ticket` (`kvStore`): each kind of file a render ticket has
+uploaded, by `<ticket id>:<kind>`, for the ticket's 15 minutes.
+
+**Cache Storage** `generated-parts`, in each browser: the files it rendered,
+kept so a failed upload needn't render again.
+
 ## Flows
 
 ### Loading a generated tab
@@ -117,6 +155,9 @@ kept here: a load reads them from the version it loads, in Onshape.
 4. Each such tab's `InsertableTarget` carries its `generated` set and key, is
    named as its manifest names it, and carries the manifest's `partFiles` when
    present. A manifest without names leaves the tab's name unchanged.
+5. `cacheRenderSource` copies the release's render source tab into the parts
+   cache, unless it's there already: one Onshape call per release, per
+   environment.
 
 `probeInsertable`, after reading the tab's configuration (one Onshape call):
 
@@ -128,10 +169,52 @@ kept here: a load reads them from the version it loads, in Onshape.
    configuration's is a record, and the records' vendors are its vendors. No
    configuration is probed, and `decideIndexing` isn't consulted.
 
-The default parts are still read, for the thumbnail and the composite check.
-So is fasten info. With `partFiles`, the load copies every configuration's
-thumbnails from `PARTS` (see
+Its parts aren't read: a generated studio makes exactly one part, never a
+composite, which `fs render` checks. Its configuration parameters and fasten
+info are, since they describe the Part Studio inserted into Onshape. The load
+copies every configuration the parts cache holds to where the app serves it,
+and points the insertable at its default thumbnail's urls, cached or not (see
 [thumbnails.md](./thumbnails.md#generated-parts-thumbnails-during-a-load)).
+It queues the configurations the cache lacks for the renderer Container.
+
+### Rendering in the browser
+
+1. A thumbnail miss, or a download answered `StepExportKind.RENDER`, calls
+   `renderMissing` with the insertable and selection. Concurrent calls for one
+   configuration share one render.
+2. `POST /api/generated-parts/render-ticket`, signed in, answers the release,
+   studio, choices and the kinds the cache lacks, with a ticket. It copies any
+   kind cached since the load to where the app serves it.
+3. With nothing missing, that's all. Otherwise the Web Worker loads
+   OpenCascade (once, from `wasmUrl`) and the render source (once a release),
+   and renders the configuration.
+4. The files are kept in Cache Storage, then each missing kind is uploaded:
+   `PUT /api/generated-parts/files/<kind>`, with the ticket and the body's
+   SHA-256.
+5. The server accepts an upload only when all of these hold:
+    - the session is valid;
+    - the ticket was signed by the Worker, hasn't expired, and hasn't been
+      spent on this kind;
+    - the hash matches the body;
+    - the file is its kind: a PNG of the kind's size, a STEP file's header, or
+      a JSON object, within 8 MiB.
+6. It writes the cache, unless the key is there already, and copies the
+   cached file to where the app serves it.
+
+### Filling gaps with the renderer Container
+
+`queueRenders` hands the configurations a load found missing to the
+`PartRenderer` Durable Object named for the release. It works through them one
+at a time, in the background:
+
+1. It skips any configuration now cached.
+2. It starts the Container and renders each one.
+3. It writes the cache as `container`, and copies the files to where the app
+   serves them.
+
+A failed job is retried a few times, then dropped with a logged error; the
+browser still renders it on demand. Previews bind no Container, so the browser
+renders theirs.
 
 Insert and fasten is always on for a generated tab. Every load sets it, and
 the toggle refuses to change it (`refuseGenerated`). Its mate connector is the
@@ -180,9 +263,14 @@ insert and fasten switch. The library list's rows don't mark it.
 - A set's stored catalog is the one released in the version its group last
   loaded.
 - A generated part's name is its manifest's, whatever its tab is named.
-- A generated tab's stored files come from the release its manifest names.
-  The app only reads `PARTS`; robot-code only writes it.
-- A generated part's name is its manifest's, whatever its tab is named.
+- No Onshape call is made for a generated part's files: its thumbnails, STEP
+  files and metadata come from the parts cache, or a render.
+- A generated part's files are rendered from its release's render source, by
+  `fs/src/cli/render-part.ts` at `RENDERER_VERSION`, and keyed by both.
+- A cached file is written once: the first write of a key wins, and nothing
+  overwrites it.
+- Only a signed-in user, with a ticket the Worker signed for that key, or the
+  renderer Container, writes the parts cache.
 
 ## Failure and recovery
 
@@ -192,7 +280,10 @@ insert and fasten switch. The library list's rows don't mark it.
 | Failed to find manifest's part studio | That tab's load fails                              | Release the set again                                     |
 | Manifest too large                    | That tab's load fails                              | Split what the step returns (records apart from the rest) |
 | Catalog not one Auto Assembly reads   | Auto Assembly says no fasteners are loaded         | Release the set and deploy the app together               |
-| Part files missing or unreadable      | Onshape renders the default; the rest on demand    | Release the set again                                     |
+| A configuration not rendered yet      | Its thumbnail misses; the browser renders it       | Nothing: the render fills the cache                       |
+| Missing render source                 | The group's load fails                             | Release the set again                                     |
+| A configuration fails to build        | Its preview says it failed to regenerate           | Fix the part set's FeatureScript and release again        |
+| Rendering isn't set up (no secret)    | Tickets answer 503; misses stay missing            | Set `RENDER_TICKET_SECRET`                                |
 
 ## Decisions
 
@@ -214,13 +305,29 @@ insert and fasten switch. The library list's rows don't mark it.
   part set needs no app change.
 - **The catalog is stored at load.** What Auto Assembly offers is what the
   library loaded, so a release reaches it with the group's next load.
-- **Part files in R2, named by the manifest.** robot-code writes a release's
-  files to its own bucket, never to D1: they change nothing until a load of
-  the version naming them copies them. So a library shows a release's files
-  once it loads that version, and test releases and reloads work unchanged.
+- **Rendered by the app's own renderer, never Onshape.** The files are what
+  `fs render` draws from the release's FeatureScripts. A part looks and
+  measures the same everywhere, and costs no API calls.
+- **A Worker never renders.** OpenCascade's heap exceeds an isolate's 128 MB.
+  The browser renders on demand, and a Container fills gaps.
+- **Browser uploads are trusted.** A ticket names the exact key, and the Worker
+  signs it. The server checks the session, the hash and the file's kind. A bad
+  upload can only fill a key nobody had rendered, and the first write wins.
+- **One cache per environment.** No environment writes another's, and a
+  Preview's goes with it.
+- **The render source rides in the library document.** A load reads it with
+  the manifest, from the version it loads. Each environment gets the exact
+  release without another's credentials. Std is in it, so a std update can't
+  change an old release's renders.
+- **OpenCascade from R2, not a custom build.** The full build is 50 MB, over a
+  static asset's limit. A build of only the classes the renderer uses needs
+  Emscripten, which the repo doesn't build with yet. Served immutably, it's
+  downloaded once a browser either way.
+- **Parameters and fasten info still come from Onshape.** They describe the
+  Part Studio inserted into Onshape, not the part's files.
 - **A flag on the insertable, and the rest in `generated_sets`.** An insertable
   only needs to know it's generated. What belongs to the whole set (its
   catalog, and which tab and feature each studio is) is stored once, with the
   set.
 
-_Last reviewed: 2026-11-09_
+_Last reviewed: 2026-11-30_

@@ -296,7 +296,7 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   one to read its metadata).
 - `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
   tabs, an example, its icon, and `featurescripts.json`); 1 more to look up a document's workspace when its url names
-  none. A part set's: 4 to 5 per Part Studio built. `fs deprecate`: about 12.
+  none. A part set's: 4 to 5 per Part Studio built, and 1 to write its render source. `fs deprecate`: about 12.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.

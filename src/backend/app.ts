@@ -29,6 +29,7 @@ import { loadRoutes } from "./features/load/routes";
 import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
+import { renderRoutes } from "./features/generated-parts/render-routes";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -60,6 +61,7 @@ const apiRoutes = [
     massAnalysisRoutes,
     editPartsRoutes,
     downloadRoutes,
+    renderRoutes,
     featureScriptRoutes,
     environmentRoutes,
     proxyRoutes,

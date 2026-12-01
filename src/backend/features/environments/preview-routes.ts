@@ -73,10 +73,12 @@ previewRoutes.post(
     }
 );
 
-/** POST /api/preview/teardown: empties a page of the bucket, which R2 won't delete otherwise. */
+/** POST /api/preview/teardown: empties a page of the buckets, which R2 won't delete otherwise. */
 previewRoutes.post("/preview/teardown", async (c) => {
     requirePreview(c);
-    return c.json({ emptied: await deletePage(c.env.BLOB) });
+    const emptied =
+        (await deletePage(c.env.BLOB)) && (await deletePage(c.env.PARTS));
+    return c.json({ emptied });
 });
 
 /** GET /api/seed/status: Rebuild seed polls it until `archived`. */

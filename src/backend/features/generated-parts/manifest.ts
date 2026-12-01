@@ -39,8 +39,10 @@ const studioSchema = z.object({
 const manifestSchema = z
     .object({
         studios: z.record(z.string(), studioSchema),
-        /** The release's folder in the parts bucket (`part-files.ts`); without it, Onshape renders and exports the set. */
-        partFiles: z.string().optional()
+        /** The release's folder in the parts cache (`parts-cache.ts`). */
+        partFiles: z.string().optional(),
+        /** The file tab holding the release's render source, which a load copies into the parts cache. */
+        renderSource: z.string().optional()
     })
     .loose();
 
@@ -51,7 +53,7 @@ export interface GeneratedTab {
     manifestElementId: string;
     /** Shown in place of the tab's name, which a release leaves as it finds it. */
     name?: string;
-    /** Its release's folder in the parts bucket, where robot-code uploaded its files. */
+    /** Its release's folder in the parts cache. */
     partFiles?: string;
 }
 

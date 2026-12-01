@@ -42,6 +42,7 @@ const SHAFT: InsertableOut = {
     supportsFasten: true,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: false,
+    isGenerated: false,
     vendors: []
 };
 

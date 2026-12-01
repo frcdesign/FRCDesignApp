@@ -107,8 +107,11 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
 2. Creates a version named e.g. `Fasteners - v1.2.0` in the backend document.
 3. Points its frontend document's Feature Studio of the same name (`fasteners.fs`) at that version, creating it if
    needed: a small generated studio re-exporting the backend's, as the FeatureScripts' frontend's are.
-4. Builds each Part Studio in the frontend document, from that studio as just pushed, and writes the set's manifest
-   beside them as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. A studio whose feature makes a mate
+4. Builds each Part Studio in the frontend document, from that studio as just pushed. Beside them it writes the
+   set's render source, `fasteners.render.json` (see [rendering.md](rendering.md#rendering-for-frcdesignapp)), then
+   its manifest as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. The manifest names the release's folder in FRCDesignApp's parts
+   cache (`partFiles`: `fasteners/v1.2.0`, or a test release's `test/fasteners/<branch>-<commit>`) and its render
+   source's tab (`renderSource`). A studio whose feature makes a mate
    connector names the id it gives it (`mateConnector`, from `ConfiguredStudio.mateConnector`), and others on its
    top and bottom where it has them (`topMateConnector` and `bottomMateConnector`, from the studio's fields of the same
    names). A record naming one of these stands for its own configuration where it differs (a radial

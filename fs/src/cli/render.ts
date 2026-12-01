@@ -8,7 +8,6 @@
  * No Onshape involved: see docs/featurescripts/rendering.md.
  */
 
-import { buildFeature, BuildError } from "../eval/build-part.ts";
 import type { GeometryModel } from "../eval/geometry.ts";
 import { loadGeometryKernel } from "../eval/geometry-node.ts";
 import { Evaluator } from "../eval/index.ts";
@@ -16,13 +15,14 @@ import { displayPath, mkdirs, readText, rglob, writeBytes, writeText } from "../
 import { nodeFiles } from "../util/node-files.ts";
 import { dirname, join } from "../util/path.ts";
 import { type Config, type PartSet } from "./config.ts";
-import { configuredStudios, inputShows, shows, type Combination, type ConfiguredStudio, type Input } from "./configured-studios.ts";
+import { configuredStudios, type Combination, type ConfiguredStudio } from "./configured-studios.ts";
 import { loadDefinition } from "./definitions.ts";
 import { meshPart, metadata } from "./part-mesh.ts";
 import { stepFile } from "./part-step.ts";
 import { png, render, VIEWS } from "./raster.ts";
+import { APP_THUMBNAILS, buildStudio, configuration, configurationName, RenderError } from "./render-part.ts";
 
-export class RenderError extends Error {}
+export { APP_THUMBNAILS, configuration, configurationName, featureDefinition, RenderError } from "./render-part.ts";
 
 export interface StudioRef {
     partSet: PartSet;
@@ -34,15 +34,6 @@ export interface StudioRef {
 function label(ref: StudioRef): string {
     return `${ref.partSet.name}/${ref.studio.name}`;
 }
-
-/**
- * The thumbnails a catalog holds of each configuration, as FRCDesignApp stores Onshape's (its `ThumbnailSize`): wide by
- * high, named `WxH` as there.
- */
-export const APP_THUMBNAILS: readonly [number, number][] = [
-    [300, 300],
-    [70, 40]
-];
 
 function definitionPath(config: Config, partSet: PartSet): string {
     if (partSet.definition === null) throw new RenderError(`${partSet.name} has no TypeScript definition`);
@@ -97,66 +88,6 @@ export function parseChoices(values: readonly string[]): Record<string, string> 
     return choices;
 }
 
-/**
- * A configuration of the studio: `choices` (input id to option id), checked against what it offers, the rest at their
- * defaults (or, where a default isn't shown with the choices, the first option that is).
- */
-export function configuration(studio: ConfiguredStudio, choices: Readonly<Record<string, string>> = {}): Combination {
-    const inputs = studio.configuredInputs();
-    for (const id of Object.keys(choices)) {
-        if (!inputs.some((input) => input.id === id)) {
-            throw new RenderError(`${studio.name} has no input ${JSON.stringify(id)}: it has ${inputs.map((input) => input.id).join(", ")}`);
-        }
-    }
-    const combination: Record<string, string> = {};
-    for (const input of inputs) {
-        if (!inputShows(input, combination)) continue;
-        const options = input.kind === "boolean" ? ["false", "true"] : input.options.filter((option) => shows(option, combination)).map((option) => option.id);
-        if (!options.length) continue;
-        const chosen = choices[input.id];
-        if (chosen !== undefined) {
-            if (!options.includes(chosen)) {
-                throw new RenderError(`${input.id}=${chosen} isn't offered with ${JSON.stringify(combination)}: choose one of ${options.join(", ")}`);
-            }
-            combination[input.id] = chosen;
-        } else {
-            combination[input.id] = options.includes(input.defaultOption) ? input.defaultOption : options[0]!;
-        }
-    }
-    return combination;
-}
-
-const UNITS: Record<string, string> = { in: "inch", inch: "inch", mm: "millimeter", cm: "centimeter", m: "meter", ft: "foot", deg: "degree", rad: "radian" };
-
-/** An Onshape quantity expression (`0.5 in`, `3 mm`) as FeatureScript (`0.5 * inch`). */
-function quantity(value: string): string {
-    const match = /^\s*([-+]?[\d.]+(?:e[-+]?\d+)?)\s*([a-z]+)\s*$/.exec(value);
-    if (match === null || UNITS[match[2]!] === undefined) throw new RenderError(`Can't read the quantity ${JSON.stringify(value)}`);
-    return `${match[1]} * ${UNITS[match[2]!]}`;
-}
-
-function expression(input: Input, chosen: string): string {
-    if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
-    const option = input.options.find((item) => item.id === chosen);
-    if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);
-    return input.kind === "enum" ? `${input.enumName}.${option.value}` : quantity(option.value);
-}
-
-/** The feature's parameters for a configuration, as FeatureScript expressions: a hidden input's default, a fixed input's one option. */
-export function featureDefinition(studio: ConfiguredStudio, combination: Combination): Record<string, string> {
-    return Object.fromEntries(studio.inputs.map((input) => [input.parameter, expression(input, combination[input.id] ?? input.defaultOption)]));
-}
-
-/** Its choices as a file name: `MCMASTER-NO_10_32-BUTTON-BLACK-IN_0_5`. */
-export function configurationName(studio: ConfiguredStudio, combination: Combination): string {
-    return (
-        studio
-            .configuredInputs()
-            .flatMap((input) => combination[input.id] ?? [])
-            .join("-") || "default"
-    );
-}
-
 /** Every configuration of the studio with `choices` (those it has). */
 function everyCombination(ref: StudioRef, choices: Readonly<Record<string, string>>): Combination[] {
     const own = ownChoices(ref, choices);
@@ -182,12 +113,7 @@ function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string
 
 /** Builds a configuration, returning its Part Studio's model. */
 export function build(evaluator: Evaluator, ref: StudioRef, combination: Combination): GeometryModel {
-    try {
-        return buildFeature(evaluator, ref.featureModule, ref.studio.feature, featureDefinition(ref.studio, combination));
-    } catch (caught) {
-        if (caught instanceof BuildError) throw new RenderError(`${label(ref)} ${configurationName(ref.studio, combination)}: ${caught.message}`);
-        throw caught;
-    }
+    return buildStudio(evaluator, ref.featureModule, ref.studio, combination);
 }
 
 export async function geometryEvaluator(config: Config): Promise<Evaluator> {
