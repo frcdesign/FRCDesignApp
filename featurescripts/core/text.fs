@@ -128,26 +128,24 @@ export function arcTextFacing(context is Context, id is Id, text is string, radi
             along += space;
             continue;
         }
+        const width = textWidth(context, id + ("width" ~ i), character, height);
+        const at = angle + side * (whole / 2 - along - width / 2) / radius * radian;
+        const outward = vector(cos(at), sin(at), 0);
+        // Sketched where it goes, its middle on the circle, so it needs no transform (nor, to keep its inner faces through
+        // one, tracking, which the evaluator can't do)
         const sketchId = id + ("letter" ~ i);
-        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : XY_PLANE });
+        const sketch = newSketchOnPlane(context, sketchId, {
+                    "sketchPlane" : plane(vector(0 * meter, 0 * meter, z) + outward * radius, normal, cross(outward, normal))
+                });
         skText(sketch, "text", {
                     "text" : character,
                     "fontName" : "OpenSans-Regular.ttf",
-                    "firstCorner" : vector(0 * meter, height / 2),
-                    "secondCorner" : vector(1 * meter, -height / 2)
+                    "firstCorner" : vector(-width / 2, height / 2),
+                    "secondCorner" : vector(1 * meter - width / 2, -height / 2)
                 });
         skSolve(sketch);
-        const width = evLength(context, { "entities" : textBox(sketchId) });
-        const at = angle + side * (whole / 2 - along - width / 2) / radius * radian;
-        const outward = vector(cos(at), sin(at), 0);
         cleanup(context, sketchId + "deleteBox", qCreatedBy(sketchId, EntityType.BODY)->qConstructionFilter(ConstructionObject.YES));
-        // Its inner faces are lost to the transform without tracking them
-        regions = append(regions, startTracking(context, qSketchRegion(sketchId, true)));
-        opTransform(context, sketchId + "place", {
-                    "bodies" : qCreatedBy(sketchId, EntityType.BODY),
-                    "transform" : toWorld(coordSystem(vector(0 * meter, 0 * meter, z) + outward * radius, cross(outward, normal), normal)) *
-                        transform(vector(-width / 2, 0 * meter, 0 * meter))
-                });
+        regions = append(regions, qSketchRegion(sketchId, true));
         along += width;
     }
     return qUnion(regions);
