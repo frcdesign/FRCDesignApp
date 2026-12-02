@@ -1,10 +1,13 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
+import(path : "onshape/std/decalUtils.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 // Also exports the enums used as parameter types
-export import(path : "motors/motorPartTables.gen.fs", version : "");
+export import(path : "motorParts/motorPartTables.gen.fs", version : "");
 
 /**
  * FRCDesign's library motors, generated for FRCDesignApp: each motor one part, with its accessories built into it (see
@@ -119,7 +122,10 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
                 break;
             }
         }
-        var body = qNothing();
+        // Consecutive operations that all add, or all cut, are combined with one boolean
+        var tools = [];
+        var cutting = false;
+        var combined = 0;
         var built = [];
         for (var i = 0; i < size(motor.operations); i += 1)
         {
@@ -128,34 +134,20 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
             {
                 continue;
             }
+            if (tools != [] && operation.cut != cutting)
+            {
+                combine(context, id + ("combine" ~ combined), id, tools, cutting);
+                combined += 1;
+                tools = [];
+            }
+            cutting = operation.cut;
             const operationId = id + ("operation" ~ i);
-            const tool = buildOperation(context, operationId, operation, shift);
-            if (built == [])
-            {
-                body = tool;
-            }
-            else
-            {
-                if (operation.cut)
-                {
-                    opBoolean(context, operationId + "boolean", {
-                                "tools" : tool,
-                                "targets" : body,
-                                "operationType" : BooleanOperationType.SUBTRACTION
-                            });
-                }
-                else
-                {
-                    opBoolean(context, operationId + "boolean", {
-                                "tools" : qUnion([body, tool]),
-                                "operationType" : BooleanOperationType.UNION
-                            });
-                }
-            }
-            body = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID)->qSketchFilter(SketchObject.NO);
-            built = append(built, [operationId, operation.color]);
+            tools = append(tools, buildOperation(context, operationId, operation, shift));
+            built = append(built, [operationId, operation]);
         }
+        combine(context, id + ("combine" ~ combined), id, tools, cutting);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        const body = solidsCreatedBy(id);
 
         setMotorProperties(context, body, motor, definition);
         // Later operations' faces take their colors over earlier ones'
@@ -165,7 +157,18 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
             const made = qIntersection([faces, qCreatedBy(each[0], EntityType.FACE)]);
             if (!isQueryEmpty(context, made))
             {
-                setProperty(context, { "entities" : made, "propertyType" : PropertyType.APPEARANCE, "value" : each[1] });
+                setProperty(context, { "entities" : made, "propertyType" : PropertyType.APPEARANCE, "value" : each[1].color });
+            }
+            if (each[1].hole != undefined)
+            {
+                markHoles(context, each[0], each[1], shift, made);
+            }
+        }
+        for (var i, decal in motor.decals)
+        {
+            if (meetsChoices(definition, decal.when))
+            {
+                placeDecal(context, id + ("decal" ~ i), decal, shift, faces);
             }
         }
 
@@ -174,6 +177,29 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
                     "owner" : body
                 });
     });
+
+function solidsCreatedBy(id is Id) returns Query
+{
+    return qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID)->qSketchFilter(SketchObject.NO);
+}
+
+/** Adds `tools` to the part or cuts them from it, the part being every other solid `featureId` has made. */
+function combine(context is Context, id is Id, featureId is Id, tools is array, cut is boolean)
+{
+    const solids = solidsCreatedBy(featureId);
+    if (cut)
+    {
+        opBoolean(context, id, {
+                    "tools" : qUnion(tools),
+                    "targets" : qSubtraction(solids, qUnion(tools)),
+                    "operationType" : BooleanOperationType.SUBTRACTION
+                });
+    }
+    else if (size(evaluateQuery(context, solids)) > 1)
+    {
+        opBoolean(context, id, { "tools" : solids, "operationType" : BooleanOperationType.UNION });
+    }
+}
 
 /** Whether `definition`'s choices meet `when` (each parameter it names one of its values), as motorPartTables.ts's `meets`. */
 export function meetsChoices(definition is map, when) returns boolean
@@ -198,11 +224,12 @@ export function meetsChoices(definition is map, when) returns boolean
  */
 function buildOperation(context is Context, id is Id, operation is map, shift is ValueWithUnits) returns Query
 {
-    const up = vector(0 * meter, 0 * meter, shift);
     if (operation.operation == MotorOperation.REVOLVE)
     {
         // Sketch x is the radius, sketch y world Z
-        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(up, -Y_DIRECTION, X_DIRECTION) });
+        const sketch = newSketchOnPlane(context, id + "sketch", {
+                    "sketchPlane" : plane(vector(0 * meter, 0 * meter, shift), -Y_DIRECTION, X_DIRECTION)
+                });
         sketchPath(sketch, "profile", operation.profile);
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
@@ -212,23 +239,19 @@ function buildOperation(context is Context, id is Id, operation is map, shift is
                 });
         return qCreatedBy(id + "revolve", EntityType.BODY);
     }
-    const base = operation.plane == undefined ? XY_PLANE : operation.plane;
-    const count = operation.count == undefined ? 1 : operation.count;
-    const start = operation.start == undefined ? 0 * degree : operation.start;
-    // A pattern's instances are each sketched on the plane turned about the Z axis
-    for (var instance = 0; instance < count; instance += 1)
+    for (var instance, sketchPlane in instancePlanes(operation, shift))
     {
-        const turned = rotationAround(Z_AXIS, start + instance * 360 * degree / count) * base;
         const instanceId = id + ("instance" ~ instance);
-        const sketch = newSketchOnPlane(context, instanceId + "sketch", {
-                    "sketchPlane" : plane(turned.origin + up + turned.normal * operation.from, turned.normal, turned.x)
-                });
-        for (var i = 0; i < size(operation.shapes); i += 1)
+        const sketch = newSketchOnPlane(context, instanceId + "sketch", { "sketchPlane" : sketchPlane });
+        for (var i, shape in operation.shapes)
         {
-            const shape = operation.shapes[i];
             if (shape.path != undefined)
             {
                 sketchPath(sketch, "shape" ~ i, shape.path);
+            }
+            else if (shape.sketchData != undefined)
+            {
+                skDataArray(sketch, "shape" ~ i, { "sketchDataArray" : shape.sketchData });
             }
             else
             {
@@ -238,12 +261,125 @@ function buildOperation(context is Context, id is Id, operation is map, shift is
         skSolve(sketch);
         opExtrude(context, instanceId + "extrude", {
                     "entities" : qSketchRegion(instanceId + "sketch", true),
-                    "direction" : turned.normal,
+                    "direction" : sketchPlane.normal,
                     "endBound" : BoundingType.BLIND,
                     "endDepth" : operation.to - operation.from
                 });
     }
-    return qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID)->qSketchFilter(SketchObject.NO);
+    return solidsCreatedBy(id);
+}
+
+/**
+ * The planes an extrude's instances are sketched on, at its `from`, `shift` up the Z axis: its plane, turned about the
+ * Z axis for each instance of its pattern.
+ */
+function instancePlanes(operation is map, shift is ValueWithUnits) returns array
+{
+    const base = operation.plane == undefined ? XY_PLANE : operation.plane;
+    const count = operation.count == undefined ? 1 : operation.count;
+    const start = operation.start == undefined ? 0 * degree : operation.start;
+    var planes = [];
+    for (var instance = 0; instance < count; instance += 1)
+    {
+        const turned = rotationAround(Z_AXIS, start + instance * 360 * degree / count) * base;
+        const origin = turned.origin + vector(0 * meter, 0 * meter, shift) + turned.normal * operation.from;
+        planes = append(planes, plane(origin, turned.normal, turned.x));
+    }
+    return planes;
+}
+
+/**
+ * Where each hole a cut makes (its `hole`) opens, with its Z axis into the hole, and how deep a blind one is: an
+ * extrude's at each of its circles, a revolve's on the Z axis.
+ */
+function holeStarts(operation is map, shift is ValueWithUnits) returns array
+{
+    const hole = operation.hole;
+    var starts = [];
+    if (operation.operation == MotorOperation.REVOLVE)
+    {
+        var far = hole.mouth;
+        for (var point in operation.profile)
+        {
+            if (point is Vector && abs(point[1] - hole.mouth) > abs(far - hole.mouth))
+            {
+                far = point[1];
+            }
+        }
+        const into = far > hole.mouth ? Z_DIRECTION : -Z_DIRECTION;
+        starts = [{ "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, hole.mouth + shift), X_DIRECTION, into),
+                    "depth" : abs(far - hole.mouth) }];
+    }
+    else
+    {
+        const far = abs(operation.from - hole.mouth) > abs(operation.to - hole.mouth) ? operation.from : operation.to;
+        for (var sketchPlane in instancePlanes(operation, shift))
+        {
+            const into = far > hole.mouth ? sketchPlane.normal : -sketchPlane.normal;
+            for (var shape in operation.shapes)
+            {
+                const center = planeToWorld(sketchPlane, shape.center) + sketchPlane.normal * (hole.mouth - operation.from);
+                starts = append(starts, { "coordSystem" : coordSystem(center, sketchPlane.x, into), "depth" : abs(far - hole.mouth) });
+            }
+        }
+    }
+    if (hole.through)
+    {
+        starts = mapArray(starts, function(start)
+            {
+                return { "coordSystem" : start.coordSystem };
+            });
+    }
+    return starts;
+}
+
+/**
+ * Marks the holes an operation cut (its `hole`), with the hole attributes and cosmetic threads std's Hole feature gives
+ * them. `faces` are the part's faces it made.
+ */
+function markHoles(context is Context, id is Id, operation is map, shift is ValueWithUnits, faces is Query)
+{
+    const walls = evaluateQuery(context, faces->qGeometry(GeometryType.CYLINDER));
+    var holes = [];
+    for (var start in holeStarts(operation, shift))
+    {
+        var found = [];
+        for (var wall in walls)
+        {
+            const axis = evSurfaceDefinition(context, { "face" : wall }).coordSystem;
+            const offset = start.coordSystem.origin - axis.origin;
+            if (tolerantEquals(offset, dot(offset, axis.zAxis) * axis.zAxis))
+            {
+                found = append(found, wall);
+            }
+        }
+        if (found != [])
+        {
+            holes = append(holes, mergeMaps(start, { "faces" : qUnion(found) }));
+        }
+    }
+    setHoleAttributes(context, id, holes, operation.hole.spec);
+}
+
+/**
+ * Places a decal (see motorPartTables.ts's `MotorDecal`) on the face among `faces` at its center, `shift` up the Z axis.
+ */
+function placeDecal(context is Context, id is Id, decal is map, shift is ValueWithUnits, faces is Query)
+{
+    const at = decal.at + vector(0 * meter, 0 * meter, shift);
+    var uvTransform = createUvTransform(decal.width, false, decal.height, false, 0 * degree);
+    // Its center at `at`, as std's Decal feature centers an image by default
+    uvTransform.translation = vector(0.5, 0.5);
+    if (decal.normal != undefined)
+    {
+        const face = qContainsPoint(faces->qGeometry(GeometryType.PLANE), at);
+        associateDecalAttribute(context, face, createPlanarDecal(id, decal.image, coordSystem(at, decal.x, decal.normal), uvTransform));
+        return;
+    }
+    const face = qContainsPoint(faces->qGeometry(GeometryType.CYLINDER), at);
+    var cylinder = evSurfaceDefinition(context, { "face" : face });
+    cylinder.coordSystem = coordSystem(vector(0 * meter, 0 * meter, at[2]), normalize(vector(at[0], at[1], 0 * meter)), Z_DIRECTION);
+    associateDecalAttribute(context, face, createCylindricalDecal(id, decal.image, cylinder, uvTransform));
 }
 
 /** Draws a closed path: lines between points, or arcs through a `through` point between them. */

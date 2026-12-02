@@ -8,7 +8,7 @@
         { "when": { "neoVersion": ["V1_0"] }, "name": "NEO Brushless Motor V1.0" }
     ],
     "mass": 0.4255,
-    "source": "FRCDesignLib's NEO Brushless Motor, simplified (Motors & Servos, 44ea8a976ead8dcadb96d4a5), its V1.0, V1.1 and Cut Shaft (VersaPlanetary) configurations; checked against REV-21-1650-DR. The connector's 1° tilt is left out.",
+    "source": "FRCDesignLib's NEO Brushless Motor, simplified (Motors & Servos, 44ea8a976ead8dcadb96d4a5), its V1.0, V1.1 and Cut Shaft (VersaPlanetary) configurations; checked against REV-21-1650-DR. The connector's 1\u00b0 tilt is left out.",
     "inputs": [
         {
             "id": "neoVersion",
@@ -61,14 +61,16 @@
             "color": "#cccccc",
             "cut": true,
             "when": { "neoVersion": ["V1_1"], "neoCutShaft": ["false"] },
-            "profile": [[0, 19.92], [2.02, 19.92], [2.02, 35.5], [0, 35.5]]
+            "profile": [[0, 19.92], [2.02, 19.92], [2.02, 35.5], [0, 35.5]],
+            "hole": { "thread": "NO_10_32", "mouth": 35 }
         },
         {
             "op": "revolve",
             "color": "#373737",
             "cut": true,
             "when": { "neoVersion": ["V1_1"] },
-            "profile": [[0, -58.5], [2.02, -58.5], [2.02, -53.75], [0, -53.75]]
+            "profile": [[0, -58.5], [2.02, -58.5], [2.02, -53.75], [0, -53.75]],
+            "hole": { "thread": "NO_10_32", "mouth": -58.25 }
         },
         {
             "op": "extrude",
@@ -77,16 +79,22 @@
             "pattern": { "count": 4 },
             "shapes": [{ "circle": [25.4, 0, 2.02] }],
             "from": -5.5,
-            "to": 0.1
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
         },
         {
             "op": "extrude",
             "color": "#373737",
             "cut": true,
             "when": { "neoVersion": ["V1_1"] },
-            "shapes": [{ "circle": [17.96, 17.96, 2.02] }, { "circle": [-17.96, 17.96, 2.02] }, { "circle": [-17.96, -17.96, 2.02] }],
+            "shapes": [
+                { "circle": [17.96, 17.96, 2.02] },
+                { "circle": [-17.96, 17.96, 2.02] },
+                { "circle": [-17.96, -17.96, 2.02] }
+            ],
             "from": -5.5,
-            "to": 0.1
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
         },
         {
             "op": "extrude",

@@ -5,11 +5,7 @@
     "mass": 0.2948,
     "source": "FRCDesignLib's Minion Brushless Motor, simplified (Motors & Servos, 1e490f667f2060acc06d66b0)",
     "operations": [
-        {
-            "op": "revolve",
-            "color": "#373737",
-            "profile": [[0, 0], [18.5, 0], [19, -0.5], [19, -10.8], [0, -10.8]]
-        },
+        { "op": "revolve", "color": "#373737", "profile": [[0, 0], [18.5, 0], [19, -0.5], [19, -10.8], [0, -10.8]] },
         {
             "op": "revolve",
             "color": "#282828",
@@ -37,7 +33,7 @@
             "op": "extrude",
             "color": "#373737",
             "cut": true,
-            "shapes": [{"rect": [11.71, -6.05, 20, 6.05]}],
+            "shapes": [{ "rect": [11.71, -6.05, 20, 6.05] }],
             "from": -0.5,
             "to": 0.1
         },
@@ -45,7 +41,9 @@
             "op": "extrude",
             "color": "#373737",
             "cut": true,
-            "shapes": [{"path": [[17.38, -6.17], {"through": [18.5, -0.17]}, [17.38, 6.18], [20, 6.18], [20, -6.17]]}],
+            "shapes": [
+                { "path": [[17.38, -6.17], { "through": [18.5, -0.17] }, [17.38, 6.18], [20, 6.18], [20, -6.17]] }
+            ],
             "from": -5.63,
             "to": -1.35
         },
@@ -53,7 +51,7 @@
             "op": "extrude",
             "color": "#c90202",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [4.01, -3.5, 2.03]}],
+            "shapes": [{ "circle": [4.01, -3.5, 2.03] }],
             "from": 17.4,
             "to": 23.35
         },
@@ -61,7 +59,7 @@
             "op": "extrude",
             "color": "#191919",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [-0.09, -3.5, 2.03]}],
+            "shapes": [{ "circle": [-0.09, -3.5, 2.03] }],
             "from": 17.4,
             "to": 23.35
         },
@@ -69,7 +67,7 @@
             "op": "extrude",
             "color": "#ffffff",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [-4.19, -3.5, 2.03]}],
+            "shapes": [{ "circle": [-4.19, -3.5, 2.03] }],
             "from": 17.4,
             "to": 23.35
         },
@@ -77,7 +75,7 @@
             "op": "extrude",
             "color": "#404040",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [-2.85, -6.9, 0.5]}],
+            "shapes": [{ "circle": [-2.85, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -85,7 +83,7 @@
             "op": "extrude",
             "color": "#00ff00",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [-1.75, -6.9, 0.5]}],
+            "shapes": [{ "circle": [-1.75, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -93,7 +91,7 @@
             "op": "extrude",
             "color": "#ffff00",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [-0.65, -6.9, 0.5]}],
+            "shapes": [{ "circle": [-0.65, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -101,7 +99,7 @@
             "op": "extrude",
             "color": "#0000ff",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [0.45, -6.9, 0.5]}],
+            "shapes": [{ "circle": [0.45, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -109,7 +107,7 @@
             "op": "extrude",
             "color": "#ffffff",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [1.55, -6.9, 0.5]}],
+            "shapes": [{ "circle": [1.55, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -117,7 +115,7 @@
             "op": "extrude",
             "color": "#ff0000",
             "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
-            "shapes": [{"circle": [2.65, -6.9, 0.5]}],
+            "shapes": [{ "circle": [2.65, -6.9, 0.5] }],
             "from": 18,
             "to": 25.16
         },
@@ -130,26 +128,46 @@
                 { "circle": [6.35, 11, 2.02] },
                 { "circle": [-6.35, -11, 2.02] },
                 { "circle": [-6.35, 11, 2.02] },
-                { "circle": [-12.7, 0, 2.02] },
+                { "circle": [-12.7, 0, 2.02] }
+            ],
+            "from": -5.5,
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#c0c0c0",
+            "cut": true,
+            "shapes": [
                 { "circle": [11.66, -8.62, 1.65] },
                 { "circle": [13.23, 9, 1.65] },
                 { "circle": [-11.66, 8.62, 1.65] },
-                { "circle": [-13.23, -9, 1.65] },
-                { "circle": [0, -12.5, 1.25] },
-                { "circle": [0, 12.5, 1.25] }
+                { "circle": [-13.23, -9, 1.65] }
             ],
             "from": -5.5,
-            "to": 0.1
+            "to": 0.1,
+            "hole": { "thread": "M4", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#c0c0c0",
+            "cut": true,
+            "shapes": [{ "circle": [0, -12.5, 1.25] }, { "circle": [0, 12.5, 1.25] }],
+            "from": -5.5,
+            "to": 0.1,
+            "hole": { "thread": "M3", "mouth": 0 }
         },
         { "op": "revolve", "color": "#cccccc", "profile": [[0, 0], [8, 0], [8, 1.5], [0, 1.5]] },
         { "op": "revolve", "color": "#404040", "profile": [[8, 0], [9.4, 0], [9.4, 2], [8, 2]] },
         { "op": "revolve", "color": "#878c8c", "profile": [[0, 1.5], [5, 1.5], [5, 1.7], [0, 1.7]] },
         { "op": "extrude", "color": "#373737", "shapes": [{ "circle": [0.36, -0.09, 4.83] }], "from": 1.7, "to": 2.5 },
+        { "op": "revolve", "color": "#cccccc", "profile": [[0, 1.7], [3.97, 1.7], [3.97, 22.5], [3.47, 23], [0, 23]] },
         {
             "op": "revolve",
             "color": "#cccccc",
-            "profile": [[0, 1.7], [3.97, 1.7], [3.97, 22.5], [3.47, 23], [0, 23]]
-        },
-        { "op": "revolve", "color": "#cccccc", "cut": true, "profile": [[0, -1], [2.02, -1], [2.02, 23.1], [0, 23.1]] }
+            "cut": true,
+            "profile": [[0, -1], [2.02, -1], [2.02, 23.1], [0, 23.1]],
+            "hole": { "thread": "NO_10_32", "mouth": 23 }
+        }
     ]
 }

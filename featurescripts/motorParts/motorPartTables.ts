@@ -10,16 +10,17 @@
  * This is the source of three things, which must agree:
  *
  * - motorPartTables.gen.fs: the enums and data the motor feature builds from.
- * - The configuration of the Part Studio exposing it (`STUDIOS`), built by `fs build motors` and released by
- *   `fs release motors`.
- * - motors.gen.json: the same catalog for FRCDesign, which inserts the studio with a configuration of these option
+ * - The configuration of the Part Studio exposing it (`STUDIOS`), built by `fs build motorParts` and released by
+ *   `fs release motorParts`.
+ * - motorParts.gen.json: the same catalog for FRCDesign, which inserts the studio with a configuration of these option
  *   ids. FRCDesign stores those configurations in documents, so never rename or remove a released option id; add new
  *   ones.
  */
 
 import { ConfiguredStudio, Input, Option, readLocations, type Combination } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code } from "../../fs/src/cli/gen.ts";
+import { Code, Import } from "../../fs/src/cli/gen.ts";
+import { MetricSize, METRIC_SIZES, SIZES, type Size } from "../fasteners/fastenerTables.ts";
 import { Enum, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
@@ -35,8 +36,28 @@ export type Point = [number, number];
  */
 export type Path = (Point | { through: Point })[];
 
-/** A closed shape in an extrude's sketch. Every region inside one shape but no other is extruded. */
-export type Shape = { path: Path } | { circle: [number, number, number] } | { rect: [number, number, number, number] };
+/**
+ * A closed shape in an extrude's sketch. Every region inside one shape but no other is extruded. A `profile` is a
+ * shaft's, drawn from core/boreProfiles.gen.fs, centered at the sketch's origin.
+ */
+export type Shape =
+    | { path: Path }
+    | { circle: [number, number, number] }
+    | { rect: [number, number, number, number] }
+    | { profile: "SPLINE_XS" };
+
+/**
+ * Marks a cut's cylindrical faces as holes, as std's Hole feature does (core/tappedHole.fs): tapped with `thread`, or
+ * clearing `clearance`'s screw, each a `FastenerSize` id. An extrude's holes are its circles; a revolve's, on the Z
+ * axis. `mouth` is where a hole opens: along the extrude's normal, or for a revolve, Z. It runs from there to the cut's
+ * far end, or `through` the part.
+ */
+export interface Hole {
+    thread?: string;
+    clearance?: string;
+    mouth: number;
+    through?: boolean;
+}
 
 /** Which choices an operation, a part's name or its mass needs: each input's options, any of which is enough. */
 export type When = Record<string, string[]>;
@@ -53,6 +74,7 @@ export interface Revolve extends Operation {
     op: "revolve";
     profile: Path;
     cut?: boolean;
+    hole?: Hole;
 }
 
 /**
@@ -68,6 +90,7 @@ export interface Extrude extends Operation {
     cut?: boolean;
     plane?: { origin: [number, number, number]; normal: [number, number, number]; x: [number, number, number] };
     pattern?: { count: number; start?: number };
+    hole?: Hole;
 }
 
 export type MotorOperation = Revolve | Extrude;
@@ -113,8 +136,22 @@ export interface MotorShape {
     origins?: { when: When; z: number }[];
     inputs?: MotorInput[];
     operations: MotorOperation[];
+    decals?: MotorDecal[];
     /** Where its measurements came from. */
     source: string;
+}
+
+/**
+ * Its vendor's artwork on one of its faces: the image `decals/<image>`, `size` (width, height) across, centered at `at`.
+ * On a planar face, `plane` gives the face's normal and the image's right; without one, it wraps the cylindrical face
+ * around the Z axis that `at` is on.
+ */
+export interface MotorDecal {
+    image: string;
+    when?: When;
+    at: [number, number, number];
+    size: [number, number];
+    plane?: { normal: [number, number, number]; x: [number, number, number] };
 }
 
 // The Motor list's order: FRCDesign's (`fs cots motor`)
@@ -169,6 +206,23 @@ export const INPUT_ENUMS: Enum[] = MOTORS.flatMap((motor) =>
         )
 );
 
+/** A `FastenerSize` id's size, as the fasteners' tables have it. */
+export function fastenerSize(id: string): Size | MetricSize {
+    const size = [...SIZES, ...METRIC_SIZES].find((each) => each.id === id);
+    if (size === undefined) throw new Error(`No fastener size ${id}`);
+    return size;
+}
+
+/** A hole-making cut's diameter, in millimeters: its circles', or the widest of its revolved profile. */
+export function holeDiameter(operation: MotorOperation): number {
+    if (operation.op === "revolve") {
+        return 2 * Math.max(...operation.profile.flatMap((each) => (Array.isArray(each) ? [each[0]] : [])));
+    }
+    const radii = new Set(operation.shapes.map((shape) => ("circle" in shape ? shape.circle[2] : NaN)));
+    if (radii.size !== 1 || radii.has(NaN)) throw new Error("A hole-making extrude's shapes are circles of one size");
+    return 2 * [...radii][0]!;
+}
+
 function check(motor: MotorShape): void {
     const inputs = new Map((motor.inputs ?? []).map((input) => [input.id, input]));
     const checkWhen = (when: When | undefined, where: string): void => {
@@ -185,7 +239,17 @@ function check(motor: MotorShape): void {
     motor.variants?.forEach((variant, index) => checkWhen(variant.when, `variant ${index}`));
     motor.masses?.forEach((mass, index) => checkWhen(mass.when, `mass ${index}`));
     motor.origins?.forEach((origin, index) => checkWhen(origin.when, `origin ${index}`));
+    motor.decals?.forEach((decal, index) => checkWhen(decal.when, `decal ${index}`));
     for (const input of inputs.values()) checkWhen(input.shownWhen, `input ${input.id}`);
+    motor.operations.forEach((operation, index) => {
+        if (operation.hole === undefined) return;
+        const where = `${motor.id} operation ${index}`;
+        if (!operation.cut) throw new Error(`${where}: only a cut makes holes`);
+        const { thread, clearance } = operation.hole;
+        if ((thread === undefined) === (clearance === undefined)) throw new Error(`${where}: a hole is tapped or clears a screw`);
+        fastenerSize(thread ?? clearance!);
+        holeDiameter(operation);
+    });
     if (motor.operations[0]?.when !== undefined || motor.operations[0]?.cut) {
         throw new Error(`${motor.id}: its first operation is always built, and adds`);
     }
@@ -246,7 +310,7 @@ export const STUDIOS = {
     })
 };
 
-// Where the studio was last released: `fs release motors` records it beside this file
+// Where the studio was last released: `fs release motorParts` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
 
 /** Whether `choices` (input id to option id, "true" or "false" for a checkbox) meet `when`. */
@@ -309,10 +373,64 @@ function shape(each: Shape): string {
     if ("path" in each) return `{ "path" : ${path(each.path)} }`;
     if ("circle" in each) {
         const [x, y, r] = each.circle;
-        return `{ "center" : ${point([x, y])}, "radius" : ${number(r)} * millimeter }`;
+        return `{ "center" : ${point([x, y])}, "radius" : ${millimeters(r)} }`;
     }
+    if ("profile" in each) return `{ "sketchData" : SPLINE_XS_BORES[Fit.NONE] }`;
     const [x0, y0, x1, y1] = each.rect;
-    return `{ "path" : ${path([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])} }`;
+    return `{ "path" : ${path(rectPath(x0, y0, x1, y1))} }`;
+}
+
+const rectPath = (x0: number, y0: number, x1: number, y1: number): Path => [
+    [x0, y0],
+    [x1, y0],
+    [x1, y1],
+    [x0, y1]
+];
+
+function turnPoint([x, y]: Point, degrees: number): Point {
+    const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    const round = (value: number): number => Math.round(value * 1e6) / 1e6;
+    return [round(x * c - y * s), round(x * s + y * c)];
+}
+
+function turnShape(each: Shape, degrees: number): Shape {
+    if ("profile" in each) throw new Error("A profile isn't patterned");
+    if ("circle" in each) {
+        const [x, y, r] = each.circle;
+        return { circle: [...turnPoint([x, y], degrees), r] };
+    }
+    const points = "path" in each ? each.path : rectPath(...each.rect);
+    return { path: points.map((each) => (Array.isArray(each) ? turnPoint(each, degrees) : { through: turnPoint(each.through, degrees) })) };
+}
+
+/**
+ * An extrude on the XY plane with its pattern's instances drawn in its one sketch: turned about the Z axis, they stay
+ * on its plane. On other planes, each instance is sketched on its own.
+ */
+export function foldPattern(op: Extrude): Extrude {
+    if (op.plane !== undefined || op.pattern === undefined) return op;
+    const { count, start = 0 } = op.pattern;
+    const shapes = Array.from({ length: count }, (_, i) => op.shapes.map((each) => turnShape(each, start + (i * 360) / count))).flat();
+    const { pattern: _, ...rest } = op;
+    return { ...rest, shapes };
+}
+
+const millimeters = (value: number): string => `${number(value)} * millimeter`;
+
+/** `setHoleAttributes`'s spec for a cut's holes. */
+function holeSpec(op: MotorOperation, hole: Hole): string {
+    const diameter = `"holeDiameter" : ${millimeters(holeDiameter(op))}`;
+    if (hole.clearance !== undefined) return `{ ${diameter}, "size" : ${string(fastenerSize(hole.clearance).holeTableSize)} }`;
+    const size = fastenerSize(hole.thread!);
+    const length = (value: number): string => (size.unit === "mm" ? millimeters(value) : `${number(value)} * inch`);
+    const pitch = size instanceof MetricSize ? `${number(size.pitch)} mm` : `${size.threadsPerInch} tpi`;
+    const thread = [
+        `"size" : ${string(size.holeTableSize)}`,
+        `"pitch" : ${string(pitch)}`,
+        `"majorDiameter" : ${length(size.majorDiameter)}`,
+        `"tapDrillDiameter" : ${length(size.tapDrillDiameter)}`
+    ];
+    return `{ ${diameter}, "size" : ${string(size.holeTableSize)}, "thread" : { ${thread.join(", ")} } }`;
 }
 
 function when(motor: MotorShape, value: When): string {
@@ -335,18 +453,47 @@ function operation(motor: MotorShape, op: MotorOperation): string {
     if (op.op === "revolve") {
         fields.push(`"profile" : ${path(op.profile)}`);
     } else {
-        fields.push(`"shapes" : [${op.shapes.map(shape).join(", ")}]`);
-        fields.push(`"from" : ${number(op.from)} * millimeter`, `"to" : ${number(op.to)} * millimeter`);
+        const folded = foldPattern(op);
+        fields.push(`"shapes" : [${folded.shapes.map(shape).join(", ")}]`);
+        fields.push(`"from" : ${millimeters(op.from)}`, `"to" : ${millimeters(op.to)}`);
         if (op.plane) {
             fields.push(
                 `"plane" : plane(${vector3(op.plane.origin)} * millimeter, ${vector3(op.plane.normal)}, ${vector3(op.plane.x)})`
             );
         }
-        if (op.pattern) {
-            fields.push(`"count" : ${op.pattern.count}`);
-            if (op.pattern.start) fields.push(`"start" : ${number(op.pattern.start)} * degree`);
+        if (folded.pattern) {
+            fields.push(`"count" : ${folded.pattern.count}`);
+            if (folded.pattern.start) fields.push(`"start" : ${number(folded.pattern.start)} * degree`);
         }
     }
+    if (op.hole) {
+        const hole = [
+            `"spec" : ${holeSpec(op, op.hole)}`,
+            `"mouth" : ${millimeters(op.hole.mouth)}`,
+            `"through" : ${op.hole.through ? "true" : "false"}`
+        ];
+        fields.push(`"hole" : { ${hole.join(", ")} }`);
+    }
+    return `{ ${fields.join(", ")} }`;
+}
+
+/** The namespace an image in `decals/` is imported into: `kraken-x60.png` is `DecalKrakenX60Png`. */
+export const decalNamespace = (image: string): string =>
+    "Decal" +
+    image
+        .split(/[^A-Za-z0-9]+/)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join("");
+
+function decal(motor: MotorShape, each: MotorDecal): string {
+    const fields = [
+        `"image" : ${decalNamespace(each.image)}::BLOB_DATA`,
+        `"at" : ${vector3(each.at)} * millimeter`,
+        `"width" : ${millimeters(each.size[0])}`,
+        `"height" : ${millimeters(each.size[1])}`
+    ];
+    if (each.when) fields.push(`"when" : ${when(motor, each.when)}`);
+    if (each.plane) fields.push(`"normal" : ${vector3(each.plane.normal)}`, `"x" : ${vector3(each.plane.x)}`);
     return `{ ${fields.join(", ")} }`;
 }
 
@@ -368,15 +515,21 @@ function motorEntry(motor: MotorShape): string {
         `"mass" : ${number(motor.mass)} * kilogram`,
         `"masses" : [${masses.join(", ")}]`,
         `"origins" : [${(motor.origins ?? [])
-            .map((origin) => `{ "when" : ${when(motor, origin.when)}, "z" : ${number(origin.z)} * millimeter }`)
+            .map((origin) => `{ "when" : ${when(motor, origin.when)}, "z" : ${millimeters(origin.z)} }`)
             .join(", ")}]`,
         `"variants" : [${variants.join(", ")}]`,
+        `"decals" : [${(motor.decals ?? []).map((each) => decal(motor, each)).join(", ")}]`,
         `"operations" : [\n            ${motor.operations.map((op) => operation(motor, op)).join(",\n            ")}\n        ]`
     ];
     return `    ${Motor.get(motor.id)} : {\n        ${fields.join(",\n        ")}\n    }`;
 }
 
+const DECAL_IMAGES = [...new Set(MOTORS.flatMap((motor) => (motor.decals ?? []).map((each) => each.image)))];
+
 export const CONTENTS = [
+    new Import("core/boreProfiles.gen.fs"),
+    new Import("core/fit.fs"),
+    ...DECAL_IMAGES.map((image) => new Import(`motorParts/decals/${image}`, false, decalNamespace(image))),
     Motor,
     ...INPUT_ENUMS,
     new Code(
@@ -384,7 +537,7 @@ export const CONTENTS = [
             "export enum MotorOperation\n{\n    REVOLVE,\n    EXTRUDE\n}\n"
     ),
     new Code(
-        "/** Each motor's part, its mass with each choice, and the operations it's built from. */\n" +
+        "/** Each motor's part, its mass with each choice, its decals, and the operations it's built from. */\n" +
             `export const MOTORS = {\n${MOTORS.map(motorEntry).join(",\n")}\n};`
     )
 ];
@@ -393,7 +546,7 @@ export const CONTENTS = [
 
 export function manifest(): Record<string, unknown> {
     return {
-        source: "featurescripts/motors/motorPartTables.ts",
+        source: "featurescripts/motorParts/motorPartTables.ts",
         studios: Object.fromEntries(
             Object.entries(STUDIOS).map(([name, studio]) => [
                 name,
@@ -404,4 +557,4 @@ export function manifest(): Record<string, unknown> {
     };
 }
 
-export const EXPORTS = { "motors.gen.json": jsonDumps(manifest(), 2) + "\n" };
+export const EXPORTS = { "motorParts.gen.json": jsonDumps(manifest(), 2) + "\n" };

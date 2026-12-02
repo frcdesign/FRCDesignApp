@@ -196,8 +196,11 @@ is short:
 | Swerve Drive Specialties | `SDS` | SDS |
 | Last Anvil Innovations | `LAI` | LAI |
 | McMaster-Carr | `MCMASTER` | McMaster-Carr |
+| VEX Robotics | `VEX` | VEX |
+| CTR Electronics | `CTRE` | CTRE |
 
-The fasteners and bearings say `ANDYMARK` and `THRIFTYBOT`. The fasteners' are released, so they stay.
+The fasteners and bearings say `ANDYMARK`, and the bearings and bushings `THRIFTYBOT`. The fasteners' are released,
+so they stay.
 
 ## One option
 

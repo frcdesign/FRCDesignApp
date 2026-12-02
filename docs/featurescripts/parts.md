@@ -66,9 +66,13 @@ calls, so it's the first place to look at a change.
 
 ## Parts measured from FRCDesignLib's models
 
-The motors (`motors/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored, and
-built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
+The motors (`motorParts/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored,
+and built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
 FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is.
+A cut can mark its holes (`hole`): tapped, with cosmetic threads, or clearance, as std's Hole feature marks them. A
+motor's `decals` place its vendor's artwork on its faces. `fs/tests/featurescript/motor-parts.test.ts` checks each
+motor's face against Robot motor's (`motor/motorTables.ts`): its tapped holes' screws, bolt circles and angles, and its
+pilot.
 
 ## Trying a change
 
