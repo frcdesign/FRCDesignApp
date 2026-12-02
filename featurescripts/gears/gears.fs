@@ -47,15 +47,15 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
         const choices = resolveChoices(GEARS, definition, ["vendor", "pitch", "bore", "teeth"]);
         if (choices.unmade == "pitch")
         {
-            throw regenError("Selected vendor does not make this pitch, change the pitch.", ["pitch"]);
+            throw regenError("Selected vendor does not make this gear in this pitch, change the pitch.", ["pitch"]);
         }
         if (choices.unmade == "bore")
         {
-            throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
+            throw regenError("Selected vendor does not make this gear with this bore, change the bore.", ["bore"]);
         }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this gear with this bore, change the teeth.", ["teeth"]);
+            throw regenError("Selected vendor does not make this gear with these teeth, change the teeth.", ["teeth"]);
         }
         const gear = choices.made;
         const ends = gearEnds(gear);

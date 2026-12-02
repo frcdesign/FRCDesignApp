@@ -33,7 +33,6 @@ export const SECTIONS_PATH = join(FOLDER, "vendor", "gear-sections.json");
 export const INCH = 0.0254;
 // WCP's 20 DP gears' (`measure`'s); a sectioned gear's is fitted to it
 export const PRESSURE_ANGLE = 14.5;
-export const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "AndyMark", REV: "REV Robotics" };
 
 /** Every gear of WCP's, as its pages list it. Its title says its teeth, material, pitch, bore and variant. */
 export const CATALOG: [string, string][] = [
@@ -317,7 +316,7 @@ export const REV_CATALOG: { pitch: number; rows: Row[]; centerDistances?: Record
     { pitch: 32, rows: [["REV-41-1660", 12, "RS550", "BRASS"]] }
 ];
 
-export const GearVendor = new Enum("GearVendor", ["WCP", "AM", "REV"], { WCP: "WCP", AM: "AM", REV: "REV" });
+export const GearVendor = new Enum("GearVendor", ["WCP", "AM", "REV"], { WCP: "WCP", AM: "AndyMark", REV: "REV" });
 export const GearPitch = new Enum("GearPitch", ["DP_10", "DP_20", "DP_32"], { DP_10: "10 DP", DP_20: "20 DP", DP_32: "32 DP" });
 export const GearBore = new Enum(
     "GearBore",
@@ -1345,7 +1344,7 @@ export class Gear {
     }
 
     get vendorName(): string {
-        return VENDOR_NAMES[this.listing.vendor]!;
+        return GearVendor.names![this.listing.vendor]!;
     }
 
     // WCP's aluminum is 7075; AndyMark doesn't say, so its is 6061, as gears.fs's

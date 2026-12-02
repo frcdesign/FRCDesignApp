@@ -57,7 +57,7 @@ export function testRootsPitchConesAndTipsAreInOrder()
 
 export function testPairsShareAPressureAngle()
 {
-    // Most are drawn at 20 degrees; TheThriftyBot's flanks fit 16.25 best, and AndyMark's miters 18.75. A pair's agree
+    // Most are drawn at 20 degrees; The Thrifty Bot's flanks fit 16.25 best, and AndyMark's miters 18.75. A pair's agree
     for (var each in eachGear())
     {
         expectTrue(each.pressureAngle > 15 * degree && each.pressureAngle < 22 * degree, each.partNumber ~ "'s pressure angle");

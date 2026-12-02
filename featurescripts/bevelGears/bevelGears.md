@@ -18,7 +18,7 @@ The gears are FRCDesignLib's (its Gears document's Bevel Gear Part Studios), eac
 - AndyMark: am-4869, its 20T 3/8 in. hex gear; am-2620 and am-2621, its 2:1 pair; and its miter gears am-3772 and
   am-3776. FRCDesignLib calls am-4869 1.25 module; AndyMark's page and STEP file make it 1.5 module (30 mm pitch
   diameter), which it is here.
-- TheThriftyBot: its v1 15T and 45T 1.25 module pair (TTB-S-015, TTB-S-016), from the STEP files its pair's page
+- The Thrifty Bot: its v1 15T and 45T 1.25 module pair (TTB-S-015, TTB-S-016), from the STEP files its pair's page
   links, and its v2 pair (TTB-S-07, TTB-S-08, Thrifty Swerve's), cut out of Thrifty Swerve's STEP file. Both 15Ts have a 3/8 in.
   rounded hex bore (0.202 in. to its corners), where FRCDesignLib says 3/8 in. hex.
 
@@ -34,8 +34,8 @@ The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this bore, change the bore. (error) | The vendor makes no bevel gear with this bore | Bore | none |
-| Selected vendor does not make this gear with this bore, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
+| Selected vendor does not make this bevel gear with this bore, change the bore. (error) | The vendor makes no bevel gear with this bore | Bore | none |
+| Selected vendor does not make this bevel gear with these teeth, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -43,14 +43,14 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Bevel gear | The vendor's listing: `15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)` |
 
-Each has its vendor's name as its Vendor, and its part number. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
+Each has its vendor's short name as its Vendor, and its part number. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
 WCP's are 7075-T6), #DED3B5; steel ones Steel, black.
 
 ## How it works
 
-The configuration asks Vendor (WCP, AM or TTB), Bore and Teeth, each laid out by `LookupTable` as the bearings' are: an
+The configuration asks Vendor (WCP, AndyMark or ThriftyBot), Bore and Teeth, each laid out by `LookupTable` as the bearings' are: an
 input shows only where more than one of its options is made with the choices before it. A Teeth option names a gear's
-material, pitch and ratio, and TheThriftyBot's revision: `15T Steel (12 DP, 3:1)`, `30T Aluminum (12 DP, 2:1)`,
+material, pitch and ratio, and The Thrifty Bot's revision: `15T Steel (12 DP, 3:1)`, `30T Aluminum (12 DP, 2:1)`,
 `15T Steel (1.25 Module, 3:1, v2)`. The ratio is the pair's, so one gear can come in several: WCP's 15T steel 1/2 in.
 hex gear is in its 1:1, 2:1 and 3:1 pairs. The default is WCP's 15T steel pinion of its 3:1 pair, on 1/2 in. hex
 (WCP-2440).
@@ -102,6 +102,6 @@ Nothing is tried and caught: a failed operation fails the feature.
 
 - Engraved text isn't modeled.
 - None of the geometry has run in Onshape.
-- AndyMark's teeth fit spherical involutes of 18.75 to 20.75 degrees best, where its pages say 20, and TheThriftyBot's
+- AndyMark's teeth fit spherical involutes of 18.75 to 20.75 degrees best, where its pages say 20, and The Thrifty Bot's
   16.25 to 16.5: their flanks aren't quite spherical involutes. They're built as measured; each pair's agree.
 - Measuring takes a minute or several a gear. Up to four at once is fine on a machine with room to spare.

@@ -31,9 +31,9 @@ The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this bore, change the bore. (error) | The vendor makes no sprocket with this bore | Bore | none |
-| Selected vendor does not make this sprocket with this many teeth, change the teeth. (error) | It makes none on this bore with these teeth | Teeth | none |
-| Selected vendor does not make this sprocket for this chain, change the chain. (error) | It makes none on this bore with these teeth for this chain | Chain | none |
+| Selected vendor does not make this sprocket for this chain, change the chain. (error) | The vendor makes no sprocket for this chain | Chain | none |
+| Selected vendor does not make this sprocket with this bore, change the bore. (error) | It makes none for this chain with this bore | Bore | none |
+| Selected vendor does not make this sprocket with these teeth, change the teeth. (error) | It makes none for this chain on this bore with these teeth | Teeth | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -41,13 +41,13 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Sprocket | The vendor's own: `16t Aluminum Double Hub Sprocket (#25 Chain, 1/2" Hex Bore)`, `#25 Billet Sprocket - 48T`, `50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket` |
 
-Each has its vendor (West Coast Products, AndyMark, REV Robotics or The Thrifty Bot) and its vendor's part number.
+Each has its vendor (WCP, AndyMark, REV or ThriftyBot) and its vendor's part number.
 Steel is `STEEL`. Aluminum is 7075 (`ALUMINUM_7075`) for WCP's and REV's MAXSpline #25 hub
 sprockets, and 6061 (`ALUMINUM`) for the rest, as each vendor lists it. Every one is general black (`BLACK`).
 
 ## How it works
 
-The configuration asks Vendor, Bore, Teeth and Chain, in that order, each laid out by `LookupTable` (see
+The configuration asks Vendor, Chain, Bore and Teeth, in that order, each laid out by `LookupTable` (see
 docs/featurescripts/fs-cli.md's "Configured Part Studios"): an input shows only where more than one of its options is
 made with the choices before it. Vendor is WCP, AM, REV or TTB. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded
 hex, 3/8 in hex, 8 mm keyed (CIM and NEO), SplineXL, MAXSpline, 1.125 in round (a bearing's seat) or Falcon spline.

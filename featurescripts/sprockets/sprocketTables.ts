@@ -3,7 +3,7 @@
  * family's dimensions (`STYLES`) and what `measure` reads from their STEP files; the rest from the layers
  * `measureLayers` reads from theirs.
  *
- * The studio asks Vendor, Bore, Teeth and Chain, each shown only where more than one is made with the choices before it
+ * The studio asks Vendor, Chain, Bore and Teeth, each shown only where more than one is made with the choices before it
  * (`LookupTable`). Teeth names the material too, as `16T Steel`, and where a vendor makes two of a kind, which:
  * `16T Aluminum (Double)`. WCP's #25 chain in tube sprockets aren't offered.
  *
@@ -31,13 +31,12 @@ export const INCH = 0.0254;
 
 // Configuration
 
-export const SprocketVendor = new Enum("SprocketVendor", ["WCP", "AM", "REV", "TTB"], { WCP: "WCP", AM: "AM", REV: "REV", TTB: "TTB" });
-export const VENDOR_NAMES: Record<string, string> = {
-    WCP: "West Coast Products",
+export const SprocketVendor = new Enum("SprocketVendor", ["WCP", "AM", "REV", "TTB"], {
+    WCP: "WCP",
     AM: "AndyMark",
-    REV: "REV Robotics",
-    TTB: "The Thrifty Bot"
-};
+    REV: "REV",
+    TTB: "ThriftyBot"
+});
 export const SprocketBore = new Enum(
     "SprocketBore",
     ["SPLINE_XS", "HEX_1_2", "HXL", "ROUNDED_HEX_1_2", "HEX_3_8", "KEY_8MM", "SPLINE_XL", "MAX_SPLINE", "ROUND_1_125", "FALCON_SPLINE"],
@@ -1091,20 +1090,20 @@ export const SprocketTeeth = new Enum(
 
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
-const sprocketKey = (sprocket: CatalogPart): Key => [sprocket.vendor, sprocket.bore, teethOption(sprocket), sprocket.chain];
+const sprocketKey = (sprocket: CatalogPart): Key => [sprocket.vendor, sprocket.chain, sprocket.bore, teethOption(sprocket)];
 
 function sortKey(sprocket: CatalogPart): number[] {
     return [
         SprocketVendor.values.indexOf(sprocket.vendor),
+        SprocketChain.values.indexOf(sprocket.chain),
         SprocketBore.values.indexOf(sprocket.bore),
         sprocket.teeth,
-        SprocketChain.values.indexOf(sprocket.chain),
         SprocketMaterial.values.indexOf(sprocket.material),
         variantIndex(sprocket)
     ];
 }
 
-/** Every sprocket, by (vendor, bore, teeth and material, chain). */
+/** Every sprocket, by (vendor, chain, bore, teeth and material). */
 export const SPROCKETS = new KeyMap<Key, CatalogPart>(
     keyOf,
     [...CATALOG]
@@ -1116,16 +1115,16 @@ export const SPROCKETS = new KeyMap<Key, CatalogPart>(
 );
 if (SPROCKETS.size !== CATALOG.length) throw new Error("Two sprockets have the same configuration");
 
-export const COLUMNS = ["vendor", "bore", "teeth", "chain"];
+export const COLUMNS = ["vendor", "chain", "bore", "teeth"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", SprocketVendor],
+    chain: ["Chain", SprocketChain],
     bore: ["Bore", SprocketBore],
-    teeth: ["Teeth", SprocketTeeth],
-    chain: ["Chain", SprocketChain]
+    teeth: ["Teeth", SprocketTeeth]
 };
 export const SEAT_MATE_CONNECTOR = "mateConnector";
 // WCP's 16 tooth aluminum #25 hub sprocket, on 1/2 in hex
-export const DEFAULTS = ["WCP", "HEX_1_2", "T16_ALUMINUM", "ANSI_25"];
+export const DEFAULTS = ["WCP", "ANSI_25", "HEX_1_2", "T16_ALUMINUM"];
 
 export const TABLE = new LookupTable(COLUMNS, SPROCKETS.keys());
 
@@ -1166,7 +1165,7 @@ export class Record_ {
         return {
             values: this.values,
             name: this.sprocket.name,
-            vendor: VENDOR_NAMES[this.sprocket.vendor],
+            vendor: SprocketVendor.names![this.sprocket.vendor],
             partNumber: this.sprocket.sku,
             material: materialOf(this.sprocket).name
         };
@@ -1379,7 +1378,7 @@ function layeredFields(sprocket: CatalogPart, common: Record<string, string>): s
 function sprocketFields(sprocket: CatalogPart): string {
     const common = {
         name: string(sprocket.name),
-        vendor: string(VENDOR_NAMES[sprocket.vendor]!),
+        vendor: string(SprocketVendor.names![sprocket.vendor]!),
         partNumber: string(sprocket.sku),
         material: materialOf(sprocket).constant,
         appearance: "BLACK",
@@ -1470,11 +1469,11 @@ export const CONTENTS = [
             "\n};"
     ),
     new Code(
-        "/** What each vendor makes, by vendor, bore, teeth and chain: each sprocket's geometry and properties (see" +
+        "/** What each vendor makes, by vendor, chain, bore and teeth: each sprocket's geometry and properties (see" +
             " sprocketTables.ts). */\nexport const SPROCKETS = " +
             nested(
                 SPROCKETS.items().map(([key, sprocket]): [Key, string] => [key, sprocketFields(sprocket)]),
-                [SprocketVendor, SprocketBore, SprocketTeeth, SprocketChain]
+                [SprocketVendor, SprocketChain, SprocketBore, SprocketTeeth]
             ) +
             ";"
     )
@@ -1496,8 +1495,8 @@ export function manifest(): Record<string, unknown> {
                 }
             ])
         ),
-        vendors: SprocketVendor.values.map((id) => ({ id, name: VENDOR_NAMES[id] })),
-        sprockets: SPROCKETS.items().map(([[vendor, bore, teeth, chain], sprocket]) => ({
+        vendors: SprocketVendor.values.map((id) => ({ id, name: SprocketVendor.names![id] })),
+        sprockets: SPROCKETS.items().map(([[vendor, chain, bore, teeth], sprocket]) => ({
             vendor,
             bore,
             teeth,

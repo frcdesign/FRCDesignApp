@@ -48,7 +48,7 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         const choices = resolveChoices(PULLEYS, definition, ["vendor", "belt", "bore", "teeth", "width"]);
         if (choices.unmade == "belt")
         {
-            throw regenError("Selected vendor does not make pulleys for this belt, change the belt.", ["belt"]);
+            throw regenError("Selected vendor does not make this pulley for this belt, change the belt.", ["belt"]);
         }
         if (choices.unmade == "bore")
         {
@@ -551,6 +551,7 @@ function setPulleyProperties(context is Context, body is Query, pulley is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : pulley.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : pulley.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : pulley.partNumber });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : pulley.url });
     // Aluminum ones are 6061-T6, black anodized but AndyMark's, which are clear; plastic ones black
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : pulley.plastic ? NYLON : ALUMINUM });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : pulley.clear ? MEDIUM_GRAY : BLACK });

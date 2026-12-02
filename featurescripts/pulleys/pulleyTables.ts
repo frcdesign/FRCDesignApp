@@ -47,14 +47,13 @@ export const MEASURED: Record<string, Measured> = definitionFiles().stat(MEASURE
     ? JSON.parse(definitionFiles().readText(MEASURED_PATH))
     : {};
 
-export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "LAI", "REV", "TTB"], { WCP: "WCP", AM: "AM", LAI: "LAI", REV: "REV", TTB: "TTB" });
-const VENDOR_NAMES: Record<string, string> = {
-    WCP: "West Coast Products",
+export const PulleyVendor = new Enum("PulleyVendor", ["WCP", "AM", "LAI", "REV", "TTB"], {
+    WCP: "WCP",
     AM: "AndyMark",
-    LAI: "Last Anvil Innovations",
-    REV: "REV Robotics",
-    TTB: "The Thrifty Bot"
-};
+    LAI: "LAI",
+    REV: "REV",
+    TTB: "ThriftyBot"
+});
 export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
 // Each belt's teeth, as Robot pulley draws them: their pitch, and how far in from the pitch circle their lands and roots are
 const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
@@ -1322,7 +1321,7 @@ export class Record_ {
         return {
             values: this.values,
             name: this.pulley.name,
-            vendor: VENDOR_NAMES[this.pulley.vendor],
+            vendor: PulleyVendor.names![this.pulley.vendor],
             partNumber: this.pulley.partNumber,
             url: this.pulley.url,
             material: this.pulley.material === "PLASTIC" ? "Nylon 6/6" : "Aluminum - 6061"
@@ -1397,8 +1396,9 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 function properties(pulley: Pulley): Record<string, string> {
     return {
         name: string(pulley.name),
-        vendor: string(VENDOR_NAMES[pulley.vendor]!),
+        vendor: string(PulleyVendor.names![pulley.vendor]!),
         partNumber: string(pulley.partNumber),
+        url: string(pulley.url),
         plastic: String(pulley.material === "PLASTIC"),
         // AndyMark's aluminum pulleys are clear anodized; the rest black
         clear: String(pulley.vendor === "AM" && pulley.material === "ALUMINUM")

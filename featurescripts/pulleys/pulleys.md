@@ -28,7 +28,7 @@ The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make pulleys for this belt, change the belt. (error) | The vendor makes none for this belt | Belt | none |
+| Selected vendor does not make this pulley for this belt, change the belt. (error) | The vendor makes none for this belt | Belt | none |
 | Selected vendor does not make this pulley with this bore, change the bore. (error) | None for this belt with this bore | Bore | none |
 | Selected vendor does not make this pulley with these teeth, change the teeth. (error) | None with this many teeth in this bore | Teeth | none |
 | Selected vendor does not make this pulley in this width, change the width. (error) | None this wide | Width | none |
@@ -40,8 +40,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | Pulley | Its vendor's name for it: WCP's `24t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2" Hex Bore)`, REV's `GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T`, AndyMark's `24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley` |
 
 An aluminum one is Aluminum - 6061 (`ALUMINUM`), a plastic one Nylon 6/6 (`NYLON`). Each is black (`BLACK`) but
-AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`). Its Vendor is its vendor's name (West Coast
-Products, AndyMark, Last Anvil Innovations, REV Robotics, The Thrifty Bot), with its part number.
+AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`). Its Vendor is its vendor's short name (WCP,
+AndyMark, LAI, REV, ThriftyBot), with its part number, and its product page as its Description.
 
 ## How it works
 

@@ -23,8 +23,7 @@ export const MEASUREMENTS = join(FOLDER, "vendor", "bevel-gears.json");
 
 export const INCH = 0.0254;
 
-export const BevelGearVendor = new Enum("BevelGearVendor", ["WCP", "AM", "TTB"], { WCP: "WCP", AM: "AM", TTB: "TTB" });
-const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "AndyMark", TTB: "TheThriftyBot" };
+export const BevelGearVendor = new Enum("BevelGearVendor", ["WCP", "AM", "TTB"], { WCP: "WCP", AM: "AndyMark", TTB: "ThriftyBot" });
 
 export const BevelGearBore = new Enum(
     "BevelGearBore",
@@ -50,7 +49,7 @@ export interface Listing {
     pitch: { dp: number } | { module: number };
     bore: string;
     material: "ALUMINUM" | "STEEL";
-    // A revision, where a vendor sells more than one: TheThriftyBot's `v1` and `v2`
+    // A revision, where a vendor sells more than one: The Thrifty Bot's `v1` and `v2`
     version?: string;
 }
 
@@ -914,7 +913,7 @@ export class BevelGear {
     }
 
     get vendorName(): string {
-        return VENDOR_NAMES[this.listing.vendor]!;
+        return BevelGearVendor.names![this.listing.vendor]!;
     }
 
     get material(): string {

@@ -124,7 +124,7 @@ title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
 
-# WCP's #25 and #35 sprockets: hub and plate (SplineXL and HXL). Not released yet: give it its FRCDesignLib
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.sprockets]
 title = "Sprockets"

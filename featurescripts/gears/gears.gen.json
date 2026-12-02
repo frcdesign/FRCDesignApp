@@ -17,7 +17,7 @@
             "teeth": "T8_STEEL_CD10"
           },
           "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1006",
           "material": "Steel"
         },
@@ -29,7 +29,7 @@
             "teeth": "T9_STEEL_CD10"
           },
           "name": "9t Steel Spur Gear (20 DP, 10t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1007",
           "material": "Steel"
         },
@@ -41,7 +41,7 @@
             "teeth": "T10_STEEL_CD12"
           },
           "name": "10t Steel Spur Gear (20 DP, 12t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1008",
           "material": "Steel"
         },
@@ -53,7 +53,7 @@
             "teeth": "T11_STEEL_CD12"
           },
           "name": "11t Steel Spur Gear (20 DP, 12t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1009",
           "material": "Steel"
         },
@@ -65,7 +65,7 @@
             "teeth": "T12_STEEL"
           },
           "name": "12t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1010",
           "material": "Steel"
         },
@@ -77,7 +77,7 @@
             "teeth": "T12_STEEL_CD14"
           },
           "name": "12t Steel Spur Gear (20 DP, 14t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1011",
           "material": "Steel"
         },
@@ -89,7 +89,7 @@
             "teeth": "T13_STEEL_CD14"
           },
           "name": "13t Steel Spur Gear (20 DP, 14t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1012",
           "material": "Steel"
         },
@@ -101,7 +101,7 @@
             "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1013",
           "material": "Steel"
         },
@@ -113,7 +113,7 @@
             "teeth": "T14_STEEL_CD16"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1014",
           "material": "Steel"
         },
@@ -125,7 +125,7 @@
             "teeth": "T15_STEEL_CD16"
           },
           "name": "15t Steel Spur Gear (20 DP, 16t Center Distance, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1015",
           "material": "Steel"
         },
@@ -137,7 +137,7 @@
             "teeth": "T16_STEEL"
           },
           "name": "16t Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1016",
           "material": "Steel"
         },
@@ -149,7 +149,7 @@
             "teeth": "T8_STEEL_CD10_WIDE"
           },
           "name": "8t x 1/2\" Wide Steel Spur Gear (20 DP, 10t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1345",
           "material": "Steel"
         },
@@ -161,7 +161,7 @@
             "teeth": "T9_STEEL_CD10_WIDE"
           },
           "name": "9t x 1/2\" Wide Steel Spur Gear (20 DP, 10t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1346",
           "material": "Steel"
         },
@@ -173,7 +173,7 @@
             "teeth": "T10_STEEL_CD12_WIDE"
           },
           "name": "10t x 1/2\" Wide Steel Spur Gear (20 DP, 12t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1347",
           "material": "Steel"
         },
@@ -185,7 +185,7 @@
             "teeth": "T11_STEEL_CD12_WIDE"
           },
           "name": "11t x 1/2\" Wide Steel Spur Gear (20 DP, 12t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1348",
           "material": "Steel"
         },
@@ -197,7 +197,7 @@
             "teeth": "T12_STEEL_CD14_WIDE"
           },
           "name": "12t x 1/2\" Wide Steel Spur Gear (20 DP, 14t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1349",
           "material": "Steel"
         },
@@ -209,7 +209,7 @@
             "teeth": "T12_STEEL_WIDE"
           },
           "name": "12t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1350",
           "material": "Steel"
         },
@@ -221,7 +221,7 @@
             "teeth": "T13_STEEL_CD14_WIDE"
           },
           "name": "13t x 1/2\" Wide Steel Spur Gear (20 DP, 14t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1351",
           "material": "Steel"
         },
@@ -233,7 +233,7 @@
             "teeth": "T14_STEEL_CD16_WIDE"
           },
           "name": "14t x 1/2\" Wide Steel Spur Gear (20 DP, 16t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1352",
           "material": "Steel"
         },
@@ -245,7 +245,7 @@
             "teeth": "T14_STEEL_WIDE"
           },
           "name": "14t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1353",
           "material": "Steel"
         },
@@ -257,7 +257,7 @@
             "teeth": "T15_STEEL_CD16_WIDE"
           },
           "name": "15t x 1/2\" Wide Steel Spur Gear (20 DP, 16t CD, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1382",
           "material": "Steel"
         },
@@ -269,7 +269,7 @@
             "teeth": "T16_STEEL_WIDE"
           },
           "name": "16t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1383",
           "material": "Steel"
         },
@@ -281,7 +281,7 @@
             "teeth": "T18_STEEL_WIDE"
           },
           "name": "18t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1384",
           "material": "Steel"
         },
@@ -293,7 +293,7 @@
             "teeth": "T20_STEEL_WIDE"
           },
           "name": "20t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1385",
           "material": "Steel"
         },
@@ -305,7 +305,7 @@
             "teeth": "T22_STEEL_WIDE"
           },
           "name": "22t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1386",
           "material": "Steel"
         },
@@ -317,7 +317,7 @@
             "teeth": "T24_STEEL_WIDE"
           },
           "name": "24t x 1/2\" Wide Steel Spur Gear (20 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1387",
           "material": "Steel"
         },
@@ -329,7 +329,7 @@
             "teeth": "T14_ALUMINUM"
           },
           "name": "14t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0680",
           "material": "Aluminum - 7075"
         },
@@ -341,7 +341,7 @@
             "teeth": "T14_ALUMINUM_CD16"
           },
           "name": "14t Aluminum Spur Gear (20 DP, 16t Center Distance, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1718",
           "material": "Aluminum - 7075"
         },
@@ -353,7 +353,7 @@
             "teeth": "T16_ALUMINUM"
           },
           "name": "16t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0681",
           "material": "Aluminum - 7075"
         },
@@ -365,7 +365,7 @@
             "teeth": "T16_ALUMINUM_CD18"
           },
           "name": "16t Aluminum Spur Gear (20 DP, 18t Center Distance, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1720",
           "material": "Aluminum - 7075"
         },
@@ -377,7 +377,7 @@
             "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0682",
           "material": "Aluminum - 7075"
         },
@@ -389,7 +389,7 @@
             "teeth": "T20_ALUMINUM"
           },
           "name": "20t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0683",
           "material": "Aluminum - 7075"
         },
@@ -401,7 +401,7 @@
             "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0684",
           "material": "Aluminum - 7075"
         },
@@ -413,7 +413,7 @@
             "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0685",
           "material": "Aluminum - 7075"
         },
@@ -425,7 +425,7 @@
             "teeth": "T26_ALUMINUM"
           },
           "name": "26t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0686",
           "material": "Aluminum - 7075"
         },
@@ -437,7 +437,7 @@
             "teeth": "T28_ALUMINUM"
           },
           "name": "28t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0687",
           "material": "Aluminum - 7075"
         },
@@ -449,7 +449,7 @@
             "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0688",
           "material": "Aluminum - 7075"
         },
@@ -461,7 +461,7 @@
             "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0689",
           "material": "Aluminum - 7075"
         },
@@ -473,7 +473,7 @@
             "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0690",
           "material": "Aluminum - 7075"
         },
@@ -485,7 +485,7 @@
             "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0691",
           "material": "Aluminum - 7075"
         },
@@ -497,7 +497,7 @@
             "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0692",
           "material": "Aluminum - 7075"
         },
@@ -509,7 +509,7 @@
             "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0693",
           "material": "Aluminum - 7075"
         },
@@ -521,7 +521,7 @@
             "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0694",
           "material": "Aluminum - 7075"
         },
@@ -533,7 +533,7 @@
             "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0695",
           "material": "Aluminum - 7075"
         },
@@ -545,7 +545,7 @@
             "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0696",
           "material": "Aluminum - 7075"
         },
@@ -557,7 +557,7 @@
             "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0114",
           "material": "Aluminum - 7075"
         },
@@ -569,7 +569,7 @@
             "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0698",
           "material": "Aluminum - 7075"
         },
@@ -581,7 +581,7 @@
             "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0699",
           "material": "Aluminum - 7075"
         },
@@ -593,7 +593,7 @@
             "teeth": "T18_ALUMINUM"
           },
           "name": "18t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0700",
           "material": "Aluminum - 7075"
         },
@@ -605,7 +605,7 @@
             "teeth": "T20_ALUMINUM"
           },
           "name": "20t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0701",
           "material": "Aluminum - 7075"
         },
@@ -617,7 +617,7 @@
             "teeth": "T22_ALUMINUM"
           },
           "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0702",
           "material": "Aluminum - 7075"
         },
@@ -629,7 +629,7 @@
             "teeth": "T24_ALUMINUM"
           },
           "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0703",
           "material": "Aluminum - 7075"
         },
@@ -641,7 +641,7 @@
             "teeth": "T26_ALUMINUM"
           },
           "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0704",
           "material": "Aluminum - 7075"
         },
@@ -653,7 +653,7 @@
             "teeth": "T28_ALUMINUM"
           },
           "name": "28t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0705",
           "material": "Aluminum - 7075"
         },
@@ -665,7 +665,7 @@
             "teeth": "T30_ALUMINUM"
           },
           "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0706",
           "material": "Aluminum - 7075"
         },
@@ -677,7 +677,7 @@
             "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0707",
           "material": "Aluminum - 7075"
         },
@@ -689,7 +689,7 @@
             "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0708",
           "material": "Aluminum - 7075"
         },
@@ -701,7 +701,7 @@
             "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0709",
           "material": "Aluminum - 7075"
         },
@@ -713,7 +713,7 @@
             "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0710",
           "material": "Aluminum - 7075"
         },
@@ -725,7 +725,7 @@
             "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0711",
           "material": "Aluminum - 7075"
         },
@@ -737,7 +737,7 @@
             "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0712",
           "material": "Aluminum - 7075"
         },
@@ -749,7 +749,7 @@
             "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0713",
           "material": "Aluminum - 7075"
         },
@@ -761,7 +761,7 @@
             "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0714",
           "material": "Aluminum - 7075"
         },
@@ -773,7 +773,7 @@
             "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0188",
           "material": "Aluminum - 7075"
         },
@@ -785,7 +785,7 @@
             "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0715",
           "material": "Aluminum - 7075"
         },
@@ -797,7 +797,7 @@
             "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0716",
           "material": "Aluminum - 7075"
         },
@@ -809,7 +809,7 @@
             "teeth": "T54_ALUMINUM"
           },
           "name": "54t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0717",
           "material": "Aluminum - 7075"
         },
@@ -821,7 +821,7 @@
             "teeth": "T56_ALUMINUM"
           },
           "name": "56t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0718",
           "material": "Aluminum - 7075"
         },
@@ -833,7 +833,7 @@
             "teeth": "T58_ALUMINUM"
           },
           "name": "58t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0719",
           "material": "Aluminum - 7075"
         },
@@ -845,7 +845,7 @@
             "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0720",
           "material": "Aluminum - 7075"
         },
@@ -857,7 +857,7 @@
             "teeth": "T62_ALUMINUM"
           },
           "name": "62t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0721",
           "material": "Aluminum - 7075"
         },
@@ -869,7 +869,7 @@
             "teeth": "T64_ALUMINUM"
           },
           "name": "64t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0722",
           "material": "Aluminum - 7075"
         },
@@ -881,7 +881,7 @@
             "teeth": "T66_ALUMINUM"
           },
           "name": "66t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0171",
           "material": "Aluminum - 7075"
         },
@@ -893,7 +893,7 @@
             "teeth": "T68_ALUMINUM"
           },
           "name": "68t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0723",
           "material": "Aluminum - 7075"
         },
@@ -905,7 +905,7 @@
             "teeth": "T70_ALUMINUM"
           },
           "name": "70t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0172",
           "material": "Aluminum - 7075"
         },
@@ -917,7 +917,7 @@
             "teeth": "T72_ALUMINUM"
           },
           "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0724",
           "material": "Aluminum - 7075"
         },
@@ -929,7 +929,7 @@
             "teeth": "T74_ALUMINUM"
           },
           "name": "74t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0725",
           "material": "Aluminum - 7075"
         },
@@ -941,7 +941,7 @@
             "teeth": "T76_ALUMINUM"
           },
           "name": "76t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0726",
           "material": "Aluminum - 7075"
         },
@@ -953,7 +953,7 @@
             "teeth": "T78_ALUMINUM"
           },
           "name": "78t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0727",
           "material": "Aluminum - 7075"
         },
@@ -965,7 +965,7 @@
             "teeth": "T80_ALUMINUM"
           },
           "name": "80t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0728",
           "material": "Aluminum - 7075"
         },
@@ -977,7 +977,7 @@
             "teeth": "T82_ALUMINUM"
           },
           "name": "82t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0729",
           "material": "Aluminum - 7075"
         },
@@ -989,7 +989,7 @@
             "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0730",
           "material": "Aluminum - 7075"
         },
@@ -1001,7 +1001,7 @@
             "teeth": "T40_ALUMINUM_POCKETED"
           },
           "name": "40t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0116",
           "material": "Aluminum - 7075"
         },
@@ -1013,7 +1013,7 @@
             "teeth": "T42_ALUMINUM_POCKETED"
           },
           "name": "42t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0117",
           "material": "Aluminum - 7075"
         },
@@ -1025,7 +1025,7 @@
             "teeth": "T44_ALUMINUM_POCKETED"
           },
           "name": "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0118",
           "material": "Aluminum - 7075"
         },
@@ -1037,7 +1037,7 @@
             "teeth": "T46_ALUMINUM_POCKETED"
           },
           "name": "46t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0136",
           "material": "Aluminum - 7075"
         },
@@ -1049,7 +1049,7 @@
             "teeth": "T48_ALUMINUM_POCKETED"
           },
           "name": "48t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0137",
           "material": "Aluminum - 7075"
         },
@@ -1061,7 +1061,7 @@
             "teeth": "T50_ALUMINUM_POCKETED"
           },
           "name": "50t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0119",
           "material": "Aluminum - 7075"
         },
@@ -1073,7 +1073,7 @@
             "teeth": "T52_ALUMINUM_POCKETED"
           },
           "name": "52t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0138",
           "material": "Aluminum - 7075"
         },
@@ -1085,7 +1085,7 @@
             "teeth": "T54_ALUMINUM_POCKETED"
           },
           "name": "54t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0120",
           "material": "Aluminum - 7075"
         },
@@ -1097,7 +1097,7 @@
             "teeth": "T56_ALUMINUM_POCKETED"
           },
           "name": "56t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0139",
           "material": "Aluminum - 7075"
         },
@@ -1109,7 +1109,7 @@
             "teeth": "T58_ALUMINUM_POCKETED"
           },
           "name": "58t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0140",
           "material": "Aluminum - 7075"
         },
@@ -1121,7 +1121,7 @@
             "teeth": "T60_ALUMINUM_POCKETED"
           },
           "name": "60t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0121",
           "material": "Aluminum - 7075"
         },
@@ -1133,7 +1133,7 @@
             "teeth": "T62_ALUMINUM_POCKETED"
           },
           "name": "62t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0141",
           "material": "Aluminum - 7075"
         },
@@ -1145,7 +1145,7 @@
             "teeth": "T64_ALUMINUM_POCKETED"
           },
           "name": "64t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0122",
           "material": "Aluminum - 7075"
         },
@@ -1157,7 +1157,7 @@
             "teeth": "T66_ALUMINUM_POCKETED"
           },
           "name": "66t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0142",
           "material": "Aluminum - 7075"
         },
@@ -1169,7 +1169,7 @@
             "teeth": "T68_ALUMINUM_POCKETED"
           },
           "name": "68t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0143",
           "material": "Aluminum - 7075"
         },
@@ -1181,7 +1181,7 @@
             "teeth": "T70_ALUMINUM_POCKETED"
           },
           "name": "70t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0144",
           "material": "Aluminum - 7075"
         },
@@ -1193,7 +1193,7 @@
             "teeth": "T72_ALUMINUM_POCKETED"
           },
           "name": "72t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0123",
           "material": "Aluminum - 7075"
         },
@@ -1205,7 +1205,7 @@
             "teeth": "T74_ALUMINUM_POCKETED"
           },
           "name": "74t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0145",
           "material": "Aluminum - 7075"
         },
@@ -1217,7 +1217,7 @@
             "teeth": "T76_ALUMINUM_POCKETED"
           },
           "name": "76t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0146",
           "material": "Aluminum - 7075"
         },
@@ -1229,7 +1229,7 @@
             "teeth": "T78_ALUMINUM_POCKETED"
           },
           "name": "78t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0147",
           "material": "Aluminum - 7075"
         },
@@ -1241,7 +1241,7 @@
             "teeth": "T80_ALUMINUM_POCKETED"
           },
           "name": "80t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0148",
           "material": "Aluminum - 7075"
         },
@@ -1253,7 +1253,7 @@
             "teeth": "T82_ALUMINUM_POCKETED"
           },
           "name": "82t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0149",
           "material": "Aluminum - 7075"
         },
@@ -1265,7 +1265,7 @@
             "teeth": "T84_ALUMINUM_POCKETED"
           },
           "name": "84t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0124",
           "material": "Aluminum - 7075"
         },
@@ -1277,7 +1277,7 @@
             "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0731",
           "material": "Steel"
         },
@@ -1289,7 +1289,7 @@
             "teeth": "T14_STEEL_CD16"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1717",
           "material": "Steel"
         },
@@ -1301,7 +1301,7 @@
             "teeth": "T16_STEEL"
           },
           "name": "16t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0732",
           "material": "Steel"
         },
@@ -1313,7 +1313,7 @@
             "teeth": "T16_STEEL_CD18"
           },
           "name": "16t Steel Spur Gear (20 DP, 18t Center Distance, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1719",
           "material": "Steel"
         },
@@ -1325,7 +1325,7 @@
             "teeth": "T18_STEEL"
           },
           "name": "18t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0432",
           "material": "Steel"
         },
@@ -1337,7 +1337,7 @@
             "teeth": "T20_STEEL"
           },
           "name": "20t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0433",
           "material": "Steel"
         },
@@ -1349,7 +1349,7 @@
             "teeth": "T22_STEEL"
           },
           "name": "22t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0434",
           "material": "Steel"
         },
@@ -1361,7 +1361,7 @@
             "teeth": "T24_STEEL"
           },
           "name": "24t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0538",
           "material": "Steel"
         },
@@ -1373,7 +1373,7 @@
             "teeth": "T26_STEEL_POCKETED"
           },
           "name": "26t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0539",
           "material": "Steel"
         },
@@ -1385,7 +1385,7 @@
             "teeth": "T28_STEEL_POCKETED"
           },
           "name": "28t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0546",
           "material": "Steel"
         },
@@ -1397,7 +1397,7 @@
             "teeth": "T30_STEEL_POCKETED"
           },
           "name": "30t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0547",
           "material": "Steel"
         },
@@ -1409,7 +1409,7 @@
             "teeth": "T32_STEEL_POCKETED"
           },
           "name": "32t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0540",
           "material": "Steel"
         },
@@ -1421,7 +1421,7 @@
             "teeth": "T34_STEEL_POCKETED"
           },
           "name": "34t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0548",
           "material": "Steel"
         },
@@ -1433,7 +1433,7 @@
             "teeth": "T36_STEEL_POCKETED"
           },
           "name": "36t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0549",
           "material": "Steel"
         },
@@ -1445,7 +1445,7 @@
             "teeth": "T38_STEEL_POCKETED"
           },
           "name": "38t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0550",
           "material": "Steel"
         },
@@ -1457,7 +1457,7 @@
             "teeth": "T40_STEEL_POCKETED"
           },
           "name": "40t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0551",
           "material": "Steel"
         },
@@ -1469,7 +1469,7 @@
             "teeth": "T42_STEEL_POCKETED"
           },
           "name": "42t Pocketed Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0541",
           "material": "Steel"
         },
@@ -1481,7 +1481,7 @@
             "teeth": "T14_STEEL_CD16_ROUNDED"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2705",
           "material": "Steel"
         },
@@ -1493,7 +1493,7 @@
             "teeth": "T15_STEEL_CD16_ROUNDED"
           },
           "name": "15t Steel Spur Gear (20 DP, 16t Center Distance, 1/2\" Rounded Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2706",
           "material": "Steel"
         },
@@ -1505,7 +1505,7 @@
             "teeth": "T16_STEEL_ROUNDED"
           },
           "name": "16t Steel Spur Gear (20 DP, 1/2\" Rounded Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0290",
           "material": "Steel"
         },
@@ -1517,7 +1517,7 @@
             "teeth": "T18_STEEL"
           },
           "name": "18t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0733",
           "material": "Steel"
         },
@@ -1529,7 +1529,7 @@
             "teeth": "T20_STEEL"
           },
           "name": "20t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0734",
           "material": "Steel"
         },
@@ -1541,7 +1541,7 @@
             "teeth": "T22_STEEL"
           },
           "name": "22t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0735",
           "material": "Steel"
         },
@@ -1553,7 +1553,7 @@
             "teeth": "T24_STEEL"
           },
           "name": "24t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0736",
           "material": "Steel"
         },
@@ -1565,7 +1565,7 @@
             "teeth": "T26_STEEL"
           },
           "name": "26t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0737",
           "material": "Steel"
         },
@@ -1577,7 +1577,7 @@
             "teeth": "T28_STEEL"
           },
           "name": "28t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0738",
           "material": "Steel"
         },
@@ -1589,7 +1589,7 @@
             "teeth": "T36_STEEL"
           },
           "name": "36t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0175",
           "material": "Steel"
         },
@@ -1601,7 +1601,7 @@
             "teeth": "T38_STEEL"
           },
           "name": "38t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0176",
           "material": "Steel"
         },
@@ -1613,7 +1613,7 @@
             "teeth": "T30_STEEL_POCKETED"
           },
           "name": "30t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0553",
           "material": "Steel"
         },
@@ -1625,7 +1625,7 @@
             "teeth": "T32_STEEL_POCKETED"
           },
           "name": "32t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0554",
           "material": "Steel"
         },
@@ -1637,7 +1637,7 @@
             "teeth": "T34_STEEL_POCKETED"
           },
           "name": "34t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0542",
           "material": "Steel"
         },
@@ -1649,7 +1649,7 @@
             "teeth": "T36_STEEL_POCKETED"
           },
           "name": "36t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0555",
           "material": "Steel"
         },
@@ -1661,7 +1661,7 @@
             "teeth": "T38_STEEL_POCKETED"
           },
           "name": "38t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0556",
           "material": "Steel"
         },
@@ -1673,7 +1673,7 @@
             "teeth": "T40_STEEL_POCKETED"
           },
           "name": "40t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0177",
           "material": "Steel"
         },
@@ -1685,7 +1685,7 @@
             "teeth": "T42_STEEL_POCKETED"
           },
           "name": "42t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0178",
           "material": "Steel"
         },
@@ -1697,7 +1697,7 @@
             "teeth": "T44_STEEL_POCKETED"
           },
           "name": "44t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0179",
           "material": "Steel"
         },
@@ -1709,7 +1709,7 @@
             "teeth": "T46_STEEL_POCKETED"
           },
           "name": "46t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0180",
           "material": "Steel"
         },
@@ -1721,7 +1721,7 @@
             "teeth": "T48_STEEL_POCKETED"
           },
           "name": "48t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0181",
           "material": "Steel"
         },
@@ -1733,7 +1733,7 @@
             "teeth": "T50_STEEL_POCKETED"
           },
           "name": "50t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0182",
           "material": "Steel"
         },
@@ -1745,7 +1745,7 @@
             "teeth": "T52_STEEL_POCKETED"
           },
           "name": "52t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0183",
           "material": "Steel"
         },
@@ -1757,7 +1757,7 @@
             "teeth": "T58_STEEL_POCKETED"
           },
           "name": "58t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0186",
           "material": "Steel"
         },
@@ -1769,7 +1769,7 @@
             "teeth": "T52_STEEL_POCKETED_MOTION_X"
           },
           "name": "52t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1143",
           "material": "Steel"
         },
@@ -1781,7 +1781,7 @@
             "teeth": "T54_STEEL_POCKETED_MOTION_X"
           },
           "name": "54t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1144",
           "material": "Steel"
         },
@@ -1793,7 +1793,7 @@
             "teeth": "T56_STEEL_POCKETED_MOTION_X"
           },
           "name": "56t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1145",
           "material": "Steel"
         },
@@ -1805,7 +1805,7 @@
             "teeth": "T58_STEEL_POCKETED_MOTION_X"
           },
           "name": "58t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1146",
           "material": "Steel"
         },
@@ -1817,7 +1817,7 @@
             "teeth": "T60_STEEL_POCKETED_MOTION_X"
           },
           "name": "60t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1147",
           "material": "Steel"
         },
@@ -1829,7 +1829,7 @@
             "teeth": "T62_STEEL_POCKETED_MOTION_X"
           },
           "name": "62t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1148",
           "material": "Steel"
         },
@@ -1841,7 +1841,7 @@
             "teeth": "T64_STEEL_POCKETED_MOTION_X"
           },
           "name": "64t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1149",
           "material": "Steel"
         },
@@ -1853,7 +1853,7 @@
             "teeth": "T66_STEEL_POCKETED_MOTION_X"
           },
           "name": "66t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1430",
           "material": "Steel"
         },
@@ -1865,7 +1865,7 @@
             "teeth": "T68_STEEL_POCKETED_MOTION_X"
           },
           "name": "68t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1431",
           "material": "Steel"
         },
@@ -1877,7 +1877,7 @@
             "teeth": "T70_STEEL_POCKETED_MOTION_X"
           },
           "name": "70t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1432",
           "material": "Steel"
         },
@@ -1889,7 +1889,7 @@
             "teeth": "T72_STEEL_POCKETED_MOTION_X"
           },
           "name": "72t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1433",
           "material": "Steel"
         },
@@ -1901,7 +1901,7 @@
             "teeth": "T74_STEEL_POCKETED_MOTION_X"
           },
           "name": "74t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1434",
           "material": "Steel"
         },
@@ -1913,7 +1913,7 @@
             "teeth": "T76_STEEL_POCKETED_MOTION_X"
           },
           "name": "76t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1435",
           "material": "Steel"
         },
@@ -1925,7 +1925,7 @@
             "teeth": "T78_STEEL_POCKETED_MOTION_X"
           },
           "name": "78t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1436",
           "material": "Steel"
         },
@@ -1937,7 +1937,7 @@
             "teeth": "T80_STEEL_POCKETED_MOTION_X"
           },
           "name": "80t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1437",
           "material": "Steel"
         },
@@ -1949,7 +1949,7 @@
             "teeth": "T82_STEEL_POCKETED_MOTION_X"
           },
           "name": "82t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1438",
           "material": "Steel"
         },
@@ -1961,7 +1961,7 @@
             "teeth": "T84_STEEL_POCKETED_MOTION_X"
           },
           "name": "84t Pocketed Steel Spur Gear with MotionX (20 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1439",
           "material": "Steel"
         },
@@ -1973,7 +1973,7 @@
             "teeth": "T32_ALUMINUM"
           },
           "name": "32t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1936",
           "material": "Aluminum - 7075"
         },
@@ -1985,7 +1985,7 @@
             "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1937",
           "material": "Aluminum - 7075"
         },
@@ -1997,7 +1997,7 @@
             "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1938",
           "material": "Aluminum - 7075"
         },
@@ -2009,7 +2009,7 @@
             "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1939",
           "material": "Aluminum - 7075"
         },
@@ -2021,7 +2021,7 @@
             "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1940",
           "material": "Aluminum - 7075"
         },
@@ -2033,7 +2033,7 @@
             "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1941",
           "material": "Aluminum - 7075"
         },
@@ -2045,7 +2045,7 @@
             "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1942",
           "material": "Aluminum - 7075"
         },
@@ -2057,7 +2057,7 @@
             "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1943",
           "material": "Aluminum - 7075"
         },
@@ -2069,7 +2069,7 @@
             "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1944",
           "material": "Aluminum - 7075"
         },
@@ -2081,7 +2081,7 @@
             "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1945",
           "material": "Aluminum - 7075"
         },
@@ -2093,7 +2093,7 @@
             "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1946",
           "material": "Aluminum - 7075"
         },
@@ -2105,7 +2105,7 @@
             "teeth": "T54_ALUMINUM"
           },
           "name": "54t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1947",
           "material": "Aluminum - 7075"
         },
@@ -2117,7 +2117,7 @@
             "teeth": "T56_ALUMINUM"
           },
           "name": "56t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1948",
           "material": "Aluminum - 7075"
         },
@@ -2129,7 +2129,7 @@
             "teeth": "T58_ALUMINUM"
           },
           "name": "58t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1949",
           "material": "Aluminum - 7075"
         },
@@ -2141,7 +2141,7 @@
             "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1950",
           "material": "Aluminum - 7075"
         },
@@ -2153,7 +2153,7 @@
             "teeth": "T62_ALUMINUM"
           },
           "name": "62t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1951",
           "material": "Aluminum - 7075"
         },
@@ -2165,7 +2165,7 @@
             "teeth": "T64_ALUMINUM"
           },
           "name": "64t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1952",
           "material": "Aluminum - 7075"
         },
@@ -2177,7 +2177,7 @@
             "teeth": "T66_ALUMINUM"
           },
           "name": "66t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1953",
           "material": "Aluminum - 7075"
         },
@@ -2189,7 +2189,7 @@
             "teeth": "T68_ALUMINUM"
           },
           "name": "68t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1954",
           "material": "Aluminum - 7075"
         },
@@ -2201,7 +2201,7 @@
             "teeth": "T70_ALUMINUM"
           },
           "name": "70t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1955",
           "material": "Aluminum - 7075"
         },
@@ -2213,7 +2213,7 @@
             "teeth": "T72_ALUMINUM"
           },
           "name": "72t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1956",
           "material": "Aluminum - 7075"
         },
@@ -2225,7 +2225,7 @@
             "teeth": "T74_ALUMINUM"
           },
           "name": "74t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1957",
           "material": "Aluminum - 7075"
         },
@@ -2237,7 +2237,7 @@
             "teeth": "T76_ALUMINUM"
           },
           "name": "76t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1958",
           "material": "Aluminum - 7075"
         },
@@ -2249,7 +2249,7 @@
             "teeth": "T78_ALUMINUM"
           },
           "name": "78t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1959",
           "material": "Aluminum - 7075"
         },
@@ -2261,7 +2261,7 @@
             "teeth": "T80_ALUMINUM"
           },
           "name": "80t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1960",
           "material": "Aluminum - 7075"
         },
@@ -2273,7 +2273,7 @@
             "teeth": "T82_ALUMINUM"
           },
           "name": "82t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1961",
           "material": "Aluminum - 7075"
         },
@@ -2285,7 +2285,7 @@
             "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1962",
           "material": "Aluminum - 7075"
         },
@@ -2297,7 +2297,7 @@
             "teeth": "T32_STEEL"
           },
           "name": "32t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1963",
           "material": "Steel"
         },
@@ -2309,7 +2309,7 @@
             "teeth": "T34_STEEL"
           },
           "name": "34t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1964",
           "material": "Steel"
         },
@@ -2321,7 +2321,7 @@
             "teeth": "T36_STEEL"
           },
           "name": "36t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1965",
           "material": "Steel"
         },
@@ -2333,7 +2333,7 @@
             "teeth": "T38_STEEL"
           },
           "name": "38t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1966",
           "material": "Steel"
         },
@@ -2345,7 +2345,7 @@
             "teeth": "T40_STEEL"
           },
           "name": "40t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1967",
           "material": "Steel"
         },
@@ -2357,7 +2357,7 @@
             "teeth": "T42_STEEL"
           },
           "name": "42t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1968",
           "material": "Steel"
         },
@@ -2369,7 +2369,7 @@
             "teeth": "T44_STEEL"
           },
           "name": "44t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1969",
           "material": "Steel"
         },
@@ -2381,7 +2381,7 @@
             "teeth": "T46_STEEL"
           },
           "name": "46t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1970",
           "material": "Steel"
         },
@@ -2393,7 +2393,7 @@
             "teeth": "T48_STEEL"
           },
           "name": "48t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1971",
           "material": "Steel"
         },
@@ -2405,7 +2405,7 @@
             "teeth": "T50_STEEL"
           },
           "name": "50t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1972",
           "material": "Steel"
         },
@@ -2417,7 +2417,7 @@
             "teeth": "T52_STEEL"
           },
           "name": "52t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1973",
           "material": "Steel"
         },
@@ -2429,7 +2429,7 @@
             "teeth": "T54_STEEL"
           },
           "name": "54t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1974",
           "material": "Steel"
         },
@@ -2441,7 +2441,7 @@
             "teeth": "T56_STEEL"
           },
           "name": "56t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1975",
           "material": "Steel"
         },
@@ -2453,7 +2453,7 @@
             "teeth": "T58_STEEL"
           },
           "name": "58t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1976",
           "material": "Steel"
         },
@@ -2465,7 +2465,7 @@
             "teeth": "T60_STEEL"
           },
           "name": "60t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1977",
           "material": "Steel"
         },
@@ -2477,7 +2477,7 @@
             "teeth": "T62_STEEL"
           },
           "name": "62t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1978",
           "material": "Steel"
         },
@@ -2489,7 +2489,7 @@
             "teeth": "T64_STEEL"
           },
           "name": "64t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1979",
           "material": "Steel"
         },
@@ -2501,7 +2501,7 @@
             "teeth": "T66_STEEL"
           },
           "name": "66t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1980",
           "material": "Steel"
         },
@@ -2513,7 +2513,7 @@
             "teeth": "T68_STEEL"
           },
           "name": "68t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1981",
           "material": "Steel"
         },
@@ -2525,7 +2525,7 @@
             "teeth": "T70_STEEL"
           },
           "name": "70t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1982",
           "material": "Steel"
         },
@@ -2537,7 +2537,7 @@
             "teeth": "T72_STEEL"
           },
           "name": "72t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1983",
           "material": "Steel"
         },
@@ -2549,7 +2549,7 @@
             "teeth": "T74_STEEL"
           },
           "name": "74t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1984",
           "material": "Steel"
         },
@@ -2561,7 +2561,7 @@
             "teeth": "T76_STEEL"
           },
           "name": "76t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1985",
           "material": "Steel"
         },
@@ -2573,7 +2573,7 @@
             "teeth": "T78_STEEL"
           },
           "name": "78t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1986",
           "material": "Steel"
         },
@@ -2585,7 +2585,7 @@
             "teeth": "T80_STEEL"
           },
           "name": "80t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1987",
           "material": "Steel"
         },
@@ -2597,7 +2597,7 @@
             "teeth": "T82_STEEL"
           },
           "name": "82t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1988",
           "material": "Steel"
         },
@@ -2609,7 +2609,7 @@
             "teeth": "T84_STEEL"
           },
           "name": "84t Steel Spur Gear (20 DP, HXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1989",
           "material": "Steel"
         },
@@ -2620,7 +2620,7 @@
             "bore": "ROUND_8MM"
           },
           "name": "9t Steel Spur Gear (20 DP, 10t Center Distance, 8mm Round Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0898",
           "material": "Steel"
         },
@@ -2632,7 +2632,7 @@
             "teeth": "T10_STEEL_CD12"
           },
           "name": "10t Steel Spur Gear (20 DP, 12t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0899",
           "material": "Steel"
         },
@@ -2644,7 +2644,7 @@
             "teeth": "T11_STEEL_CD12"
           },
           "name": "11t Steel Spur Gear (20 DP, 12t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0900",
           "material": "Steel"
         },
@@ -2656,7 +2656,7 @@
             "teeth": "T12_STEEL"
           },
           "name": "12t Steel Spur Gear (20 DP, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0901",
           "material": "Steel"
         },
@@ -2668,7 +2668,7 @@
             "teeth": "T12_STEEL_CD14"
           },
           "name": "12t Steel Spur Gear (20 DP, 14t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1136",
           "material": "Steel"
         },
@@ -2680,7 +2680,7 @@
             "teeth": "T13_STEEL_CD14"
           },
           "name": "13t Steel Spur Gear (20 DP, 14t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0902",
           "material": "Steel"
         },
@@ -2692,7 +2692,7 @@
             "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0903",
           "material": "Steel"
         },
@@ -2704,7 +2704,7 @@
             "teeth": "T14_STEEL_CD16"
           },
           "name": "14t Steel Spur Gear (20 DP, 16t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1234",
           "material": "Steel"
         },
@@ -2716,7 +2716,7 @@
             "teeth": "T15_STEEL_CD16"
           },
           "name": "15t Steel Spur Gear (20 DP, 16t Center Distance, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1235",
           "material": "Steel"
         },
@@ -2728,7 +2728,7 @@
             "teeth": "T16_STEEL"
           },
           "name": "16t Steel Spur Gear (20 DP, 8mm Key Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1236",
           "material": "Steel"
         },
@@ -2740,7 +2740,7 @@
             "teeth": "T8_STEEL_CD10"
           },
           "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0489",
           "material": "Steel"
         },
@@ -2752,7 +2752,7 @@
             "teeth": "T9_STEEL_CD10"
           },
           "name": "9t Steel Spur Gear (20 DP, 10t Center Distance, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0490",
           "material": "Steel"
         },
@@ -2764,7 +2764,7 @@
             "teeth": "T10_STEEL_CD12"
           },
           "name": "10t Steel Spur Gear (20 DP, 12t Center Distance, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0491",
           "material": "Steel"
         },
@@ -2776,7 +2776,7 @@
             "teeth": "T11_STEEL_CD12"
           },
           "name": "11t Steel Spur Gear (20 DP, 12t Center Distance, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0492",
           "material": "Steel"
         },
@@ -2788,7 +2788,7 @@
             "teeth": "T12_STEEL"
           },
           "name": "12t Steel Spur Gear (20 DP, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0493",
           "material": "Steel"
         },
@@ -2800,7 +2800,7 @@
             "teeth": "T13_STEEL_CD14"
           },
           "name": "13t Steel Spur Gear (20 DP, 14t Center Distance, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0494",
           "material": "Steel"
         },
@@ -2812,7 +2812,7 @@
             "teeth": "T14_STEEL"
           },
           "name": "14t Steel Spur Gear (20 DP, Falcon Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0495",
           "material": "Steel"
         },
@@ -2824,7 +2824,7 @@
             "teeth": "T6_STEEL_CD8"
           },
           "name": "6t Steel Spur Gear (20 DP, 8t Center Distance, RS550/775 Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1150",
           "material": "Steel"
         },
@@ -2836,7 +2836,7 @@
             "teeth": "T8_STEEL_CD10"
           },
           "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, RS550/775 Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1151",
           "material": "Steel"
         },
@@ -2848,7 +2848,7 @@
             "teeth": "T6_STEEL_CD8"
           },
           "name": "6t Steel Spur Gear (20 DP, 8t Center Distance, BAG Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0904",
           "material": "Steel"
         },
@@ -2860,7 +2860,7 @@
             "teeth": "T8_STEEL_CD10"
           },
           "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, BAG Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0905",
           "material": "Steel"
         },
@@ -2871,7 +2871,7 @@
             "bore": "SPLINE_XS"
           },
           "name": "10t Steel Spur Gear (10 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1005",
           "material": "Steel"
         },
@@ -2883,7 +2883,7 @@
             "teeth": "T10_STEEL"
           },
           "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0750",
           "material": "Steel"
         },
@@ -2895,7 +2895,7 @@
             "teeth": "T10_ALUMINUM"
           },
           "name": "10t Aluminum Spur Gear (10 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0552",
           "material": "Aluminum - 7075"
         },
@@ -2906,7 +2906,7 @@
             "bore": "RS775"
           },
           "name": "12t Steel Spur Gear (32 DP, RS775 Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0739",
           "material": "Steel"
         },
@@ -2917,7 +2917,7 @@
             "bore": "SPLINE_XS"
           },
           "name": "15t Steel Spur Gear (32 DP, 8mm SplineXS Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1464",
           "material": "Steel"
         },
@@ -2928,7 +2928,7 @@
             "bore": "KEY_8MM"
           },
           "name": "20t Steel Spur Gear (32 DP, CIM Motor)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0740",
           "material": "Steel"
         },
@@ -2940,7 +2940,7 @@
             "teeth": "T20_STEEL"
           },
           "name": "20t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0741",
           "material": "Steel"
         },
@@ -2952,7 +2952,7 @@
             "teeth": "T40_STEEL"
           },
           "name": "40t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0746",
           "material": "Steel"
         },
@@ -2964,7 +2964,7 @@
             "teeth": "T60_STEEL"
           },
           "name": "60t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0747",
           "material": "Steel"
         },
@@ -2976,7 +2976,7 @@
             "teeth": "T80_STEEL"
           },
           "name": "80t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0748",
           "material": "Steel"
         },
@@ -2988,7 +2988,7 @@
             "teeth": "T100_STEEL"
           },
           "name": "100t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0749",
           "material": "Steel"
         },
@@ -3000,7 +3000,7 @@
             "teeth": "T34_STEEL"
           },
           "name": "34t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1082",
           "material": "Steel"
         },
@@ -3012,7 +3012,7 @@
             "teeth": "T36_STEEL"
           },
           "name": "36t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1083",
           "material": "Steel"
         },
@@ -3024,7 +3024,7 @@
             "teeth": "T38_STEEL"
           },
           "name": "38t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1084",
           "material": "Steel"
         },
@@ -3036,7 +3036,7 @@
             "teeth": "T40_STEEL"
           },
           "name": "40t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1085",
           "material": "Steel"
         },
@@ -3048,7 +3048,7 @@
             "teeth": "T42_STEEL"
           },
           "name": "42t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1086",
           "material": "Steel"
         },
@@ -3060,7 +3060,7 @@
             "teeth": "T44_STEEL"
           },
           "name": "44t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1087",
           "material": "Steel"
         },
@@ -3072,7 +3072,7 @@
             "teeth": "T46_STEEL"
           },
           "name": "46t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1088",
           "material": "Steel"
         },
@@ -3084,7 +3084,7 @@
             "teeth": "T48_STEEL"
           },
           "name": "48t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1089",
           "material": "Steel"
         },
@@ -3096,7 +3096,7 @@
             "teeth": "T50_STEEL"
           },
           "name": "50t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1090",
           "material": "Steel"
         },
@@ -3108,7 +3108,7 @@
             "teeth": "T52_STEEL"
           },
           "name": "52t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1091",
           "material": "Steel"
         },
@@ -3120,7 +3120,7 @@
             "teeth": "T54_STEEL"
           },
           "name": "54t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1092",
           "material": "Steel"
         },
@@ -3132,7 +3132,7 @@
             "teeth": "T56_STEEL"
           },
           "name": "56t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1093",
           "material": "Steel"
         },
@@ -3144,7 +3144,7 @@
             "teeth": "T58_STEEL"
           },
           "name": "58t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1094",
           "material": "Steel"
         },
@@ -3156,7 +3156,7 @@
             "teeth": "T60_STEEL"
           },
           "name": "60t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1095",
           "material": "Steel"
         },
@@ -3168,7 +3168,7 @@
             "teeth": "T62_STEEL"
           },
           "name": "62t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1096",
           "material": "Steel"
         },
@@ -3180,7 +3180,7 @@
             "teeth": "T64_STEEL"
           },
           "name": "64t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1097",
           "material": "Steel"
         },
@@ -3192,7 +3192,7 @@
             "teeth": "T66_STEEL"
           },
           "name": "66t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1098",
           "material": "Steel"
         },
@@ -3204,7 +3204,7 @@
             "teeth": "T68_STEEL"
           },
           "name": "68t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1099",
           "material": "Steel"
         },
@@ -3216,7 +3216,7 @@
             "teeth": "T70_STEEL"
           },
           "name": "70t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1100",
           "material": "Steel"
         },
@@ -3228,7 +3228,7 @@
             "teeth": "T72_STEEL"
           },
           "name": "72t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1101",
           "material": "Steel"
         },
@@ -3240,7 +3240,7 @@
             "teeth": "T74_STEEL"
           },
           "name": "74t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1102",
           "material": "Steel"
         },
@@ -3252,7 +3252,7 @@
             "teeth": "T76_STEEL"
           },
           "name": "76t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1103",
           "material": "Steel"
         },
@@ -3264,7 +3264,7 @@
             "teeth": "T78_STEEL"
           },
           "name": "78t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1104",
           "material": "Steel"
         },
@@ -3276,7 +3276,7 @@
             "teeth": "T80_STEEL"
           },
           "name": "80t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1105",
           "material": "Steel"
         },
@@ -3288,7 +3288,7 @@
             "teeth": "T82_STEEL"
           },
           "name": "82t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1106",
           "material": "Steel"
         },
@@ -3300,7 +3300,7 @@
             "teeth": "T84_STEEL"
           },
           "name": "84t Steel Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1107",
           "material": "Steel"
         },
@@ -3312,7 +3312,7 @@
             "teeth": "T34_ALUMINUM"
           },
           "name": "34t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1191",
           "material": "Aluminum - 7075"
         },
@@ -3324,7 +3324,7 @@
             "teeth": "T36_ALUMINUM"
           },
           "name": "36t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1192",
           "material": "Aluminum - 7075"
         },
@@ -3336,7 +3336,7 @@
             "teeth": "T38_ALUMINUM"
           },
           "name": "38t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1193",
           "material": "Aluminum - 7075"
         },
@@ -3348,7 +3348,7 @@
             "teeth": "T40_ALUMINUM"
           },
           "name": "40t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1194",
           "material": "Aluminum - 7075"
         },
@@ -3360,7 +3360,7 @@
             "teeth": "T42_ALUMINUM"
           },
           "name": "42t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1195",
           "material": "Aluminum - 7075"
         },
@@ -3372,7 +3372,7 @@
             "teeth": "T44_ALUMINUM"
           },
           "name": "44t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1196",
           "material": "Aluminum - 7075"
         },
@@ -3384,7 +3384,7 @@
             "teeth": "T46_ALUMINUM"
           },
           "name": "46t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1197",
           "material": "Aluminum - 7075"
         },
@@ -3396,7 +3396,7 @@
             "teeth": "T48_ALUMINUM"
           },
           "name": "48t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1198",
           "material": "Aluminum - 7075"
         },
@@ -3408,7 +3408,7 @@
             "teeth": "T50_ALUMINUM"
           },
           "name": "50t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1199",
           "material": "Aluminum - 7075"
         },
@@ -3420,7 +3420,7 @@
             "teeth": "T52_ALUMINUM"
           },
           "name": "52t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1200",
           "material": "Aluminum - 7075"
         },
@@ -3432,7 +3432,7 @@
             "teeth": "T54_ALUMINUM"
           },
           "name": "54t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1201",
           "material": "Aluminum - 7075"
         },
@@ -3444,7 +3444,7 @@
             "teeth": "T56_ALUMINUM"
           },
           "name": "56t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1202",
           "material": "Aluminum - 7075"
         },
@@ -3456,7 +3456,7 @@
             "teeth": "T58_ALUMINUM"
           },
           "name": "58t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1203",
           "material": "Aluminum - 7075"
         },
@@ -3468,7 +3468,7 @@
             "teeth": "T60_ALUMINUM"
           },
           "name": "60t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1204",
           "material": "Aluminum - 7075"
         },
@@ -3480,7 +3480,7 @@
             "teeth": "T62_ALUMINUM"
           },
           "name": "62t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1205",
           "material": "Aluminum - 7075"
         },
@@ -3492,7 +3492,7 @@
             "teeth": "T64_ALUMINUM"
           },
           "name": "64t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1206",
           "material": "Aluminum - 7075"
         },
@@ -3504,7 +3504,7 @@
             "teeth": "T66_ALUMINUM"
           },
           "name": "66t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1207",
           "material": "Aluminum - 7075"
         },
@@ -3516,7 +3516,7 @@
             "teeth": "T68_ALUMINUM"
           },
           "name": "68t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1208",
           "material": "Aluminum - 7075"
         },
@@ -3528,7 +3528,7 @@
             "teeth": "T70_ALUMINUM"
           },
           "name": "70t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1209",
           "material": "Aluminum - 7075"
         },
@@ -3540,7 +3540,7 @@
             "teeth": "T72_ALUMINUM"
           },
           "name": "72t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1210",
           "material": "Aluminum - 7075"
         },
@@ -3552,7 +3552,7 @@
             "teeth": "T74_ALUMINUM"
           },
           "name": "74t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1211",
           "material": "Aluminum - 7075"
         },
@@ -3564,7 +3564,7 @@
             "teeth": "T76_ALUMINUM"
           },
           "name": "76t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1212",
           "material": "Aluminum - 7075"
         },
@@ -3576,7 +3576,7 @@
             "teeth": "T78_ALUMINUM"
           },
           "name": "78t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1213",
           "material": "Aluminum - 7075"
         },
@@ -3588,7 +3588,7 @@
             "teeth": "T80_ALUMINUM"
           },
           "name": "80t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1214",
           "material": "Aluminum - 7075"
         },
@@ -3600,7 +3600,7 @@
             "teeth": "T82_ALUMINUM"
           },
           "name": "82t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1215",
           "material": "Aluminum - 7075"
         },
@@ -3612,7 +3612,7 @@
             "teeth": "T84_ALUMINUM"
           },
           "name": "84t Aluminum Spur Gear (20 DP, SplineXL Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-1216",
           "material": "Aluminum - 7075"
         },
@@ -4797,7 +4797,7 @@
             "teeth": "T14_STEEL_CD16_ROUNDED"
           },
           "name": "20DP Gear - 1/2in Rounded Hex - 14T (16T C-C)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3361",
           "material": "Steel"
         },
@@ -4809,7 +4809,7 @@
             "teeth": "T15_STEEL_CD16_ROUNDED"
           },
           "name": "20DP Gear - 1/2in Rounded Hex - 15T (16T C-C)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3362",
           "material": "Steel"
         },
@@ -4821,7 +4821,7 @@
             "teeth": "T16_STEEL_ROUNDED"
           },
           "name": "20DP Gear - 1/2in Rounded Hex - 16T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2196",
           "material": "Steel"
         },
@@ -4833,7 +4833,7 @@
             "teeth": "T18_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 18T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1920",
           "material": "Steel"
         },
@@ -4845,7 +4845,7 @@
             "teeth": "T20_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 20T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1921",
           "material": "Steel"
         },
@@ -4857,7 +4857,7 @@
             "teeth": "T22_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 22T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1922",
           "material": "Steel"
         },
@@ -4869,7 +4869,7 @@
             "teeth": "T24_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 24T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1923",
           "material": "Steel"
         },
@@ -4881,7 +4881,7 @@
             "teeth": "T26_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 26T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1924",
           "material": "Steel"
         },
@@ -4893,7 +4893,7 @@
             "teeth": "T28_STEEL"
           },
           "name": "20DP Gear - 1/2in Hex - 28T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1925",
           "material": "Steel"
         },
@@ -4905,7 +4905,7 @@
             "teeth": "T30_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 30T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1926",
           "material": "Steel"
         },
@@ -4917,7 +4917,7 @@
             "teeth": "T32_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 32T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1927",
           "material": "Steel"
         },
@@ -4929,7 +4929,7 @@
             "teeth": "T34_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 34T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1928",
           "material": "Steel"
         },
@@ -4941,7 +4941,7 @@
             "teeth": "T36_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 36T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1929",
           "material": "Steel"
         },
@@ -4953,7 +4953,7 @@
             "teeth": "T38_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 38T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1930",
           "material": "Steel"
         },
@@ -4965,7 +4965,7 @@
             "teeth": "T40_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 40T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1931",
           "material": "Steel"
         },
@@ -4977,7 +4977,7 @@
             "teeth": "T42_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 42T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1932",
           "material": "Steel"
         },
@@ -4989,7 +4989,7 @@
             "teeth": "T44_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 44T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1933",
           "material": "Steel"
         },
@@ -5001,7 +5001,7 @@
             "teeth": "T46_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 46T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1934",
           "material": "Steel"
         },
@@ -5013,7 +5013,7 @@
             "teeth": "T48_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 48T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1935",
           "material": "Steel"
         },
@@ -5025,7 +5025,7 @@
             "teeth": "T50_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 50T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1936",
           "material": "Steel"
         },
@@ -5037,7 +5037,7 @@
             "teeth": "T52_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 52T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1937",
           "material": "Steel"
         },
@@ -5049,7 +5049,7 @@
             "teeth": "T54_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 54T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1938",
           "material": "Steel"
         },
@@ -5061,7 +5061,7 @@
             "teeth": "T56_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 56T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1939",
           "material": "Steel"
         },
@@ -5073,7 +5073,7 @@
             "teeth": "T58_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 58T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1940",
           "material": "Steel"
         },
@@ -5085,7 +5085,7 @@
             "teeth": "T60_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 60T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1941",
           "material": "Steel"
         },
@@ -5097,7 +5097,7 @@
             "teeth": "T62_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 62T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1942",
           "material": "Steel"
         },
@@ -5109,7 +5109,7 @@
             "teeth": "T64_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 64T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1943",
           "material": "Steel"
         },
@@ -5121,7 +5121,7 @@
             "teeth": "T66_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 66T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1944",
           "material": "Steel"
         },
@@ -5133,7 +5133,7 @@
             "teeth": "T68_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 68T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1945",
           "material": "Steel"
         },
@@ -5145,7 +5145,7 @@
             "teeth": "T72_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 72T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1947",
           "material": "Steel"
         },
@@ -5157,7 +5157,7 @@
             "teeth": "T80_STEEL_POCKETED"
           },
           "name": "20DP Gear - 1/2in Hex - 80T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1951",
           "material": "Steel"
         },
@@ -5169,7 +5169,7 @@
             "teeth": "T18_STEEL"
           },
           "name": "20DP Gear - 15T Spline - 18T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-4008",
           "material": "Steel"
         },
@@ -5181,7 +5181,7 @@
             "teeth": "T20_STEEL"
           },
           "name": "20DP Gear - 15T Spline - 20T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-4007",
           "material": "Steel"
         },
@@ -5193,7 +5193,7 @@
             "teeth": "T22_STEEL"
           },
           "name": "20DP Gear - 15T Spline - 22T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-4006",
           "material": "Steel"
         },
@@ -5205,7 +5205,7 @@
             "teeth": "T24_STEEL"
           },
           "name": "20DP Gear - 15T Spline - 24T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-4005",
           "material": "Steel"
         },
@@ -5217,7 +5217,7 @@
             "teeth": "T10_STEEL_CD12"
           },
           "name": "20DP Gear - 8mm Keyed - 10T (12T C-C)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1998",
           "material": "Steel"
         },
@@ -5229,7 +5229,7 @@
             "teeth": "T11_STEEL_CD12"
           },
           "name": "20DP Gear - 8mm Keyed - 11T (12T C-C)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1999",
           "material": "Steel"
         },
@@ -5241,7 +5241,7 @@
             "teeth": "T12_STEEL"
           },
           "name": "20DP Gear - 8mm Keyed - 12T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2000",
           "material": "Steel"
         },
@@ -5253,7 +5253,7 @@
             "teeth": "T13_STEEL_CD14"
           },
           "name": "20DP Gear - 8mm Keyed - 13T (14T C-C)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2001",
           "material": "Steel"
         },
@@ -5265,7 +5265,7 @@
             "teeth": "T14_STEEL"
           },
           "name": "20DP Gear - 8mm Keyed - 14T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2002",
           "material": "Steel"
         },
@@ -5275,7 +5275,7 @@
             "pitch": "DP_32"
           },
           "name": "32DP Brass Gear - 550 Motor - 12T",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-41-1660",
           "material": "Brass"
         }
@@ -5289,7 +5289,7 @@
     },
     {
       "id": "AM",
-      "name": "AM"
+      "name": "AndyMark"
     },
     {
       "id": "REV",

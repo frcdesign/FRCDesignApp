@@ -35,9 +35,9 @@ The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this pitch, change the pitch. (error) | The vendor makes no gear of this pitch | Pitch | none |
-| Selected vendor does not make this bore, change the bore. (error) | The vendor makes no gear of this pitch with this bore | Bore | none |
-| Selected vendor does not make this gear with this bore, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
+| Selected vendor does not make this gear in this pitch, change the pitch. (error) | The vendor makes no gear of this pitch | Pitch | none |
+| Selected vendor does not make this gear with this bore, change the bore. (error) | The vendor makes no gear of this pitch with this bore | Bore | none |
+| Selected vendor does not make this gear with these teeth, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -60,7 +60,7 @@ gears have no engraving.
 
 ## How it works
 
-The configuration asks Vendor (WCP, AM or REV), Pitch (10, 20 or 32 DP), Bore and Teeth, each laid out by
+The configuration asks Vendor (WCP, AndyMark or REV), Pitch (10, 20 or 32 DP), Bore and Teeth, each laid out by
 `LookupTable` as the bearings' are: an input shows only where more than one of its options is made with the choices
 before it. The bores are SplineXS, SplineXL, 3/8 in. and 1/2 in. hex, HXL, 8 mm key (CIM/NEO), 8 mm round, Falcon
 spline, 550, 550/775, 775 and BAG. REV's 15T spline is SplineXS: its 15 teeth are WCP's within 0.03 mm.

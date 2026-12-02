@@ -60,7 +60,7 @@ export function testEverySprocketHasItsPropertiesAndAWayToEngrave()
 {
     const sprockets = made(SPROCKETS);
     expectEqual(size(sprockets), 160);
-    const vendors = ["West Coast Products", "AndyMark", "REV Robotics", "The Thrifty Bot"];
+    const vendors = ["WCP", "AndyMark", "REV", "ThriftyBot"];
     for (var sprocket in sprockets)
     {
         expectTrue(isIn(sprocket.vendor, vendors), "Each sprocket's vendor is one of FRCDesignLib's");

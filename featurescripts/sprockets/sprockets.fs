@@ -43,28 +43,28 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.vendor is SprocketVendor;
 
+        annotation { "Name" : "Chain", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.chain is SprocketChain;
+
         annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is SprocketBore;
 
         annotation { "Name" : "Teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.teeth is SprocketTeeth;
-
-        annotation { "Name" : "Chain", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.chain is SprocketChain;
     }
     {
-        const choices = resolveChoices(SPROCKETS, definition, ["vendor", "bore", "teeth", "chain"]);
+        const choices = resolveChoices(SPROCKETS, definition, ["vendor", "chain", "bore", "teeth"]);
+        if (choices.unmade == "chain")
+        {
+            throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
+        }
         if (choices.unmade == "bore")
         {
-            throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
-        }
-        if (choices.unmade == "teeth")
-        {
-            throw regenError("Selected vendor does not make this sprocket with this many teeth, change the teeth.", ["teeth"]);
+            throw regenError("Selected vendor does not make this sprocket with this bore, change the bore.", ["bore"]);
         }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
+            throw regenError("Selected vendor does not make this sprocket with these teeth, change the teeth.", ["teeth"]);
         }
         const sprocket = choices.made;
         const tipRadius = ansiOutsideDiameter(sprocket.chainType, sprocket.teeth) / 2;

@@ -36,11 +36,11 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
         const choices = resolveChoices(BEVEL_GEARS, definition, ["vendor", "bore", "teeth"]);
         if (choices.unmade == "bore")
         {
-            throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
+            throw regenError("Selected vendor does not make this bevel gear with this bore, change the bore.", ["bore"]);
         }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make this gear with this bore, change the teeth.", ["teeth"]);
+            throw regenError("Selected vendor does not make this bevel gear with these teeth, change the teeth.", ["teeth"]);
         }
         const gear = choices.made;
 

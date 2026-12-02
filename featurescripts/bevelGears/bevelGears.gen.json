@@ -16,7 +16,7 @@
             "teeth": "T15_STEEL_12DP_1_1"
           },
           "name": "15t Steel Bevel Gear (12 DP, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0751",
           "material": "Steel"
         },
@@ -27,7 +27,7 @@
             "teeth": "T15_STEEL_12DP_1_1"
           },
           "name": "15t 1:1 Steel Bevel Gear (15t:15t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2140",
           "material": "Steel"
         },
@@ -38,7 +38,7 @@
             "teeth": "T15_ALUMINUM_12DP_1_1"
           },
           "name": "15t 1:1 Aluminum Bevel Gear (15t:15t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2141",
           "material": "Aluminum - 7075"
         },
@@ -49,7 +49,7 @@
             "teeth": "T15_STEEL_12DP_2_1"
           },
           "name": "15t 2:1 Steel Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2437",
           "material": "Steel"
         },
@@ -60,7 +60,7 @@
             "teeth": "T30_STEEL_12DP_2_1"
           },
           "name": "30t 2:1 Steel Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2438",
           "material": "Steel"
         },
@@ -71,7 +71,7 @@
             "teeth": "T30_ALUMINUM_12DP_2_1"
           },
           "name": "30t 2:1 Aluminum Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2439",
           "material": "Aluminum - 7075"
         },
@@ -82,7 +82,7 @@
             "teeth": "T15_STEEL_12DP_3_1"
           },
           "name": "15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2440",
           "material": "Steel"
         },
@@ -93,7 +93,7 @@
             "teeth": "T45_STEEL_12DP_3_1"
           },
           "name": "45t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2441",
           "material": "Steel"
         },
@@ -104,7 +104,7 @@
             "teeth": "T45_ALUMINUM_12DP_3_1"
           },
           "name": "45t 3:1 Aluminum Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2442",
           "material": "Aluminum - 7075"
         },
@@ -115,7 +115,7 @@
             "teeth": "T45_STEEL_M1_5_3_1"
           },
           "name": "45t Steel Bevel Gear (1.5 Module, 1\" Round Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0233",
           "material": "Steel"
         },
@@ -126,7 +126,7 @@
             "teeth": "T45_ALUMINUM_M1_5_3_1"
           },
           "name": "45t Aluminum Bevel Gear (1.5 Module, 1\" Round Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0453",
           "material": "Aluminum - 7075"
         },
@@ -137,7 +137,7 @@
             "teeth": "T15_STEEL_M1_5_3_1"
           },
           "name": "15t Steel Bevel Gear (1.5 Module, 3/8\" Hex Bore)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0276",
           "material": "Steel"
         },
@@ -202,7 +202,7 @@
             "teeth": "T15_STEEL_M1_25_3_1_V1"
           },
           "name": "15t v1 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
-          "vendor": "TheThriftyBot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-S-015",
           "material": "Steel"
         },
@@ -213,7 +213,7 @@
             "teeth": "T45_STEEL_M1_25_3_1_V1"
           },
           "name": "45t v1 Steel Bevel Gear (1.25 Module, 1\" Round Bore)",
-          "vendor": "TheThriftyBot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-S-016",
           "material": "Steel"
         },
@@ -224,7 +224,7 @@
             "teeth": "T45_STEEL_M1_25_3_1_V2"
           },
           "name": "45t v2 Steel Bevel Gear (1.25 Module, 1\" Round Bore)",
-          "vendor": "TheThriftyBot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-S-07",
           "material": "Steel"
         },
@@ -235,7 +235,7 @@
             "teeth": "T15_STEEL_M1_25_3_1_V2"
           },
           "name": "15t v2 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
-          "vendor": "TheThriftyBot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-S-08",
           "material": "Steel"
         }
@@ -249,11 +249,11 @@
     },
     {
       "id": "AM",
-      "name": "AM"
+      "name": "AndyMark"
     },
     {
       "id": "TTB",
-      "name": "TTB"
+      "name": "ThriftyBot"
     }
   ],
   "bevelGears": [
