@@ -110,7 +110,7 @@ designation's standard. None is assumed.
 
 `libraryBearing`:
 
-1. Resolves each choice with `resolveChoices`: a hidden input keeps whatever it was last set to, so it stands for the
+1. Resolves each choice with `resolveChoices` (`core/choices.fs`): a hidden input keeps whatever it was last set to, so it stands for the
    one option made there. Anything else not made is an error.
 2. Revolves the bearing's half section (`bearingProfile`, in `PROFILE_PLANE`) a full turn about Z: a solid from the
    axis, with the shields between its races recessed a sixteenth of its width from each face. Each race is 0.3 of the

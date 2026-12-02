@@ -5,6 +5,7 @@ import(path : "onshape/std/externalThread.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/choices.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
@@ -55,7 +56,7 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
         definition.fullyThreaded is boolean;
     }
     {
-        const choices = resolveChoices(SCREWS, definition, ["vendor", "size", "head", "finish", "length"]);
+        const choices = resolveChoices(SCREWS, definition, ["vendor", "size", "head", "finish", "length"], FASTENER_RESOLVER);
         if (choices.unmade == "length")
         {
             throw regenError("Selected vendor does not make this screw, change the length.", ["length"]);
@@ -223,7 +224,7 @@ export const fastenerWasher = defineFeature(function(context is Context, id is I
         definition.finish is WasherFinish;
     }
     {
-        const choices = resolveChoices(WASHERS, definition, ["vendor", "size", "washerType", "finish"]);
+        const choices = resolveChoices(WASHERS, definition, ["vendor", "size", "washerType", "finish"], FASTENER_RESOLVER);
         if (choices.unmade == "finish")
         {
             throw regenError("Selected vendor does not make this washer in this finish, change the finish.", ["finish"]);
@@ -281,7 +282,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
         definition.finish is NutFinish;
     }
     {
-        const choices = resolveChoices(NUTS, definition, ["vendor", "size", "nutType", "finish"]);
+        const choices = resolveChoices(NUTS, definition, ["vendor", "size", "nutType", "finish"], FASTENER_RESOLVER);
         if (choices.unmade == "finish")
         {
             throw regenError("Selected vendor does not make this nut in this finish, change the finish.", ["finish"]);
@@ -374,7 +375,7 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         definition.size is RetainerSize;
     }
     {
-        const choices = resolveChoices(RETAINERS, definition, ["vendor", "retainerType", "size"]);
+        const choices = resolveChoices(RETAINERS, definition, ["vendor", "retainerType", "size"], FASTENER_RESOLVER);
         if (choices.unmade != undefined)
         {
             throw regenError("Selected vendor does not make this retention ring for this shaft, change the shaft size.", ["size"]);
@@ -438,24 +439,12 @@ predicate sizePredicate(definition is map)
 }
 
 /**
- * `definition` with each of `parameters`, a level of `entries` each, set to the option it stands for (see `resolve`),
- * and what they make (`made`); or the first parameter nothing is made in (`unmade`).
+ * `resolve`, as the function `resolveChoices` takes.
  */
-export function resolveChoices(entries is map, definition is map, parameters is array) returns map
-{
-    var level = entries;
-    for (var parameter in parameters)
+export const FASTENER_RESOLVER = function(entries is map, value)
     {
-        const option = resolve(level, definition[parameter]);
-        if (option == undefined)
-        {
-            return { "unmade" : parameter };
-        }
-        definition[parameter] = option;
-        level = level[option];
-    }
-    return { "definition" : definition, "made" : level };
-}
+        return resolve(entries, value);
+    };
 
 /**
  * The option of `entries` an input holding `value` stands for: `value` where it's made, or else the one option made.

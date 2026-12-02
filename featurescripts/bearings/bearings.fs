@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/choices.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bearings/bearingTables.gen.fs", version : "");
 
@@ -157,40 +158,6 @@ export function catalogBearings(entries is map, catalog is BearingCatalog) retur
         }
     }
     return found;
-}
-
-/**
- * `definition` with each of `parameters`, a level of `entries` each, set to the option it stands for (see `resolve`),
- * and what they make (`made`); or the first parameter nothing is made in (`unmade`).
- */
-export function resolveChoices(entries is map, definition is map, parameters is array) returns map
-{
-    var level = entries;
-    for (var parameter in parameters)
-    {
-        const option = resolve(level, definition[parameter]);
-        if (option == undefined)
-        {
-            return { "unmade" : parameter };
-        }
-        definition[parameter] = option;
-        level = level[option];
-    }
-    return { "definition" : definition, "made" : level };
-}
-
-/**
- * The option of `entries` an input holding `value` stands for: `value` where it's made, or else the one option made.
- * The configuration hides an input where only one of its options is made, and a hidden input keeps whatever it was last
- * set to.
- */
-export function resolve(entries is map, value)
-{
-    if (entries[value] != undefined)
-    {
-        return value;
-    }
-    return size(entries) == 1 ? keys(entries)[0] : undefined;
 }
 
 // The XZ plane, with the sketch's X along the radius and its Y along the axis

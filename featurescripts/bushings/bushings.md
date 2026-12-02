@@ -68,7 +68,7 @@ wide, REV's stepped one) aren't either. The 3/8 in ID bushing with a 1/2 in hex 
 
 `libraryBushing`:
 
-1. Resolves each choice with the bearings' `resolveChoices`: a hidden input keeps whatever it was last set to, so it
+1. Resolves each choice with `resolveChoices` (`core/choices.fs`): a hidden input keeps whatever it was last set to, so it
    stands for the one option made there. Anything else not made is an error.
 2. Revolves its half section (`bushingProfile`, in `PROFILE_PLANE`) a full turn about Z: a solid from the axis, its
    flange above the origin, and its body below.

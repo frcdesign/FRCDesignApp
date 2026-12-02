@@ -60,6 +60,16 @@ The folder holds:
   tab's name, its feature, and its configuration's inputs. Its `EXPORTS` write what reads the set outside Onshape
   (FRCDesignApp's manifest, `fasteners.gen.json`), including where each Part Studio was last released.
 
+A definition builds these from `fs/src/cli/part-sets.ts`:
+
+- `nested`, `fsMap` and `fsFields` write its tables as FeatureScript maps.
+- `listInput` makes an enum's input, for its `LookupTable` to narrow.
+- `partManifest`, `studiosManifest` and `vendorsManifest` write its manifest.
+
+Its vendor enum comes from `vendorEnum` in `fs/src/cli/vendors.ts` (see
+[featurescript-style.md](featurescript-style.md#vendor-goes-first)). The feature resolves its hidden inputs with
+`resolveChoices`, in `core/choices.fs`.
+
 `fs audit` on the set's Feature Studio, and VS Code's feature preview of it, show its Part Studios' configurations as
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
 calls, so it's the first place to look at a change.
