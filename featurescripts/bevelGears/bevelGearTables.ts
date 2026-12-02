@@ -512,7 +512,8 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
             if (surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone) {
                 const cone = surface.Cone();
                 const at = point(cone.Apex());
-                const semi = cone.SemiAngle();
+                // A mirrored placement (as in an assembly) makes it negative
+                const semi = Math.abs(cone.SemiAngle());
                 if (Math.hypot(at[0], at[1]) < 1e-3 && semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
                     const key = `${semi.toFixed(6)} ${at[2].toFixed(3)}`;
                     const found = cones.get(key) ?? { apex: at[2], count: 0 };
