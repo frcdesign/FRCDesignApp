@@ -139,8 +139,8 @@ jobs:
             - name: Deploy the Preview
               id: deploy
               run: |
-                  $WRANGLER preview --name "$PREVIEW" --json -c wrangler.preview.jsonc > preview.json
-                  echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
+                  $WRANGLER preview --name "$PREVIEW" -c wrangler.preview.jsonc
+                  echo "url=$(npx tsx scripts/environments/preview-config.ts origin "$PREVIEW")" >> "$GITHUB_OUTPUT"
 
             - name: Copy the seed's thumbnails in
               if: steps.seed.outputs.restored == 'true'
