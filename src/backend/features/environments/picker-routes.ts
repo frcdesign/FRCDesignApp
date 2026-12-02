@@ -7,6 +7,7 @@ import { requireSignInMiddleware } from "../auth/guards";
 import {
     getChosenPreview,
     isStaging,
+    previewOriginFor,
     previewsSubdomain,
     setChosenPreview
 } from "./choice";
@@ -16,7 +17,7 @@ import {
     type EnvironmentList,
     SettingsUpdate
 } from "./picker-contract";
-import { listLivePreviews } from "./previews";
+import { answersAsPreview, listLivePreviews } from "./previews";
 import { getPreviewSettings, saveFeatureScriptDocument } from "./settings";
 
 /** Staging's picker, mounted at /api. */
@@ -33,6 +34,16 @@ async function isOwner(c: AppContext): Promise<boolean> {
     );
 }
 
+/** A seed Preview that isn't deployed would leave the panel nowhere to open. */
+async function isSeedLive(c: AppContext): Promise<boolean> {
+    const origin = previewOriginFor(c, SEED_PREVIEW);
+    return origin !== undefined && (await answersAsPreview(origin));
+}
+
+async function canOpenSeed(c: AppContext): Promise<boolean> {
+    return (await isOwner(c)) && (await isSeedLive(c));
+}
+
 /** GET /api/environments */
 pickerRoutes.get(
     "/environments",
@@ -47,7 +58,7 @@ pickerRoutes.get(
                 c.env.GITHUB_TOKEN
             ),
             chosen: getChosenPreview(c),
-            canOpenSeed: await isOwner(c),
+            canOpenSeed: await canOpenSeed(c),
             settings: await getPreviewSettings(
                 c.env.DB,
                 await c.var.getUserId()
@@ -70,15 +81,16 @@ pickerRoutes.post(
             return c.json({});
         }
         const name = toPreviewName(preview);
-        const live = await listLivePreviews(
-            c.env.KV,
-            previewsSubdomain(c),
-            c.env.GITHUB_TOKEN
-        );
         const allowed =
             name === SEED_PREVIEW
-                ? await isOwner(c)
-                : live.some((each) => each.name === name);
+                ? await canOpenSeed(c)
+                : (
+                      await listLivePreviews(
+                          c.env.KV,
+                          previewsSubdomain(c),
+                          c.env.GITHUB_TOKEN
+                      )
+                  ).some((each) => each.name === name);
         if (name === undefined || !allowed) {
             throw handledError(
                 "That pull request has no Preview.",
@@ -128,7 +140,7 @@ export async function isChoiceLive(
     c: AppContext,
     preview: string
 ): Promise<boolean> {
-    if (preview === SEED_PREVIEW) return true;
+    if (preview === SEED_PREVIEW) return isSeedLive(c);
     try {
         const live = await listLivePreviews(
             c.env.KV,

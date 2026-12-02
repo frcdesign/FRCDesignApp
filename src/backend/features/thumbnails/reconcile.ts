@@ -1,7 +1,7 @@
 /**
- * Deletes a document's stored thumbnails, preview meshes and generated
- * parts' STEP files nothing points at any more. Nothing else expires them, so
- * an edited or removed element would leave its files behind for good.
+ * Deletes a document's stored thumbnails, and generated parts' STEP files,
+ * nothing points at any more. Nothing else expires them, so an edited or
+ * removed element would leave its files behind for good.
  */
 import { eq, inArray } from "drizzle-orm";
 import { EXPORT_PREFIX, parseExportKey } from "../download/keys";
@@ -16,7 +16,6 @@ import {
     subjectKey,
     type ThumbnailSubject
 } from "./keys";
-import { parsePreviewKey, PREVIEW_PREFIX } from "../previews/store";
 
 /** R2 returns at most this many per call, and takes at most this many to delete. */
 const R2_BATCH = 1000;
@@ -31,7 +30,7 @@ interface StaleThumbnailsScope {
     documentId: string;
     /** Every element of the document the thumbnails could belong to, past and present. */
     elementIds: string[];
-    /** Drops every configuration render and preview too, for a forced reload to redo. */
+    /** Drops every configuration render too, for a forced reload to redo. */
     dropRenders?: boolean;
     /** What the caller points at beyond the libraries' rows, such as FeatureScripts' examples. */
     alsoLive?: ThumbnailSubject[];
@@ -71,11 +70,6 @@ export async function deleteStaleThumbnails(
                 prefix: `${EXPORT_PREFIX}${elementId}/`,
                 parse: parseExportKey,
                 renders: false
-            },
-            {
-                prefix: `${PREVIEW_PREFIX}${elementId}/`,
-                parse: parsePreviewKey,
-                renders: true
             }
         ];
         for (const { prefix, parse, renders } of listings) {
