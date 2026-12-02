@@ -73,6 +73,8 @@ export interface NutUse {
 export interface PulleyUse {
     choices: { vendor: string; bore: string; teeth: string; width: string };
     placements: Placement[];
+    // Its faces' colour (sRGB, 0 to 255) once united with the block: else clear aluminum
+    color?: readonly [number, number, number];
 }
 
 export interface Kit {
