@@ -115,6 +115,24 @@ export const drilledBlock = defineFeature(function(context is Context, id is Id,
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
     });
 
+annotation { "Feature Type Name" : "Frustum" }
+export const frustum = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        // A 10 mm square, lofted 5 mm up to a 6 mm one drawn clockwise
+        const bottom = newSketchOnPlane(context, id + "bottom", { "sketchPlane" : XY_PLANE });
+        skRectangle(bottom, "square", { "firstCorner" : vector(-5, -5) * millimeter, "secondCorner" : vector(5, 5) * millimeter });
+        skSolve(bottom);
+        const top = newSketchOnPlane(context, id + "top", { "sketchPlane" : plane(vector(0, 0, 5) * millimeter, Z_DIRECTION, X_DIRECTION) });
+        skPolyline(top, "square", { "points" : [vector(-3, -3) * millimeter, vector(-3, 3) * millimeter, vector(3, 3) * millimeter,
+                    vector(3, -3) * millimeter, vector(-3, -3) * millimeter] });
+        skSolve(top);
+        opLoft(context, id + "loft", { "profileSubqueries" : [qSketchRegion(id + "bottom"), qSketchRegion(id + "top")], "bodyType" : ToolBodyType.SOLID });
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+    });
+
 annotation { "Feature Type Name" : "Slot" }
 export const slot = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -244,6 +262,14 @@ it("cuts with a revolved tool, keeping the target's identity, and finds and meas
     const hole = model.attributes.filter((each) => each.name === "hole");
     expect(hole).toHaveLength(1);
     expect(geometryType(model, hole[0]!.entity)).toBe("CYLINDER");
+});
+
+it("lofts straight between profiles, whichever way round they're drawn", () => {
+    const frustum = onlyPart(buildFeature(evaluator, "parts.fs", "frustum", {}));
+    // A square frustum's volume: h / 3 (A1 + A2 + sqrt(A1 A2))
+    expect(volumeProperties(frustum.shape!).volume).toBeCloseTo(((5 / 3) * (100 + 36 + 60)) * 1e-9, 15);
+    const [lo, hi] = shapeBounds([frustum.shape!]);
+    expect(hi[2] - lo[2]).toBeCloseTo(5e-3, 6);
 });
 
 it("builds arcs as arcs, and intersects bodies", () => {
