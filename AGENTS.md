@@ -82,6 +82,13 @@ The app is `src/`. Beside it are the FeatureScripts and their tooling, which
 is no shared directory: the backend owns the contract, and the frontend imports
 it through the `@backend/*` alias. Imports within a side stay relative.
 
+`src/extension/` is FRCDesignApp Companion, the browser extension that draws
+previews and flip arrows in Onshape's graphics window. It is built on its own (`npm run
+build:extension`, into `dist-extension/chrome/` and `dist-extension/firefox/`).
+Like the frontend, it imports only
+leaf modules from the backend, through `@backend/*`;
+`features/companion/contract.ts` is its contract with the app's panel.
+
 Both sides are organized the same way:
 
 - `features/<feature>/` — everything one feature owns. Backend features hold
@@ -232,7 +239,7 @@ and in code; "inserts" means only the ones that went into Onshape.
 `README.md`: thumbnails, configurations, loading, favorites, recents, insert and
 fasten, auth (with access levels and environment variables), search,
 analytics, build issues and the admin card, the Version Manager, Auto Assembly,
-Mass Analysis, editing parts, and generated parts. Each states the area's
+Mass Analysis, editing parts, generated parts, and previews. Each states the area's
 flows, storage, **invariants**, failure modes and decisions. Read the area's
 document before changing it, and check the change against its invariants.
 

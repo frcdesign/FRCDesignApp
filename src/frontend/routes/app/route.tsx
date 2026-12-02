@@ -1,3 +1,4 @@
+import { useCompanionHandshake } from "../../features/companion/connection";
 import {
     createFileRoute,
     Outlet,
@@ -60,6 +61,7 @@ function App() {
     const { ref: headerRef, height: headerHeight } = useElementSize();
 
     useMessageListener();
+    useCompanionHandshake();
     usePushSync();
     useVersionJobToasts();
     useAssemblyJobToasts();

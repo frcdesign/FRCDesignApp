@@ -17,6 +17,8 @@ export enum PartFileKind {
     LARGE = "300x300",
     SMALL = "70x40",
     STEP = "step",
+    /** The preview mesh FRCDesignApp Companion draws (`encodePreviewMesh`). */
+    MESH = "mesh",
     JSON = "json"
 }
 
@@ -24,6 +26,7 @@ export const PART_FILE_KINDS = [
     PartFileKind.LARGE,
     PartFileKind.SMALL,
     PartFileKind.STEP,
+    PartFileKind.MESH,
     PartFileKind.JSON
 ] as const;
 

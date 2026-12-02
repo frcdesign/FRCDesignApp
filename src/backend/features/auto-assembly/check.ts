@@ -1,6 +1,8 @@
 /** Why each pick won't do what it was picked for, from a run's own indexing and plans. Pure. */
+import { type FlipHandle } from "../previews/contract";
 import {
     type ExistingScrew,
+    FLIP_SCREWS_KEY,
     type FastenerOptions,
     HoleStatus,
     type PickCheckIn,
@@ -8,8 +10,10 @@ import {
     type AssemblyPickProblem,
     type PlannedHole,
     ProblemKind,
-    ProblemSeverity
+    ProblemSeverity,
+    SelectionMode
 } from "./contract";
+import { type HolePlan } from "./planner";
 import { type IndexedHoles } from "./index-holes";
 import { pickKey } from "./picked";
 import {
@@ -240,4 +244,45 @@ export function isFollowing(
     return Object.values(StudioInput).some(
         (input) => settled[input] !== current[input]
     );
+}
+
+/**
+ * A flip arrow on each hole a run would fasten, and on each it can't only
+ * because it's flipped, so it can be flipped back. It points the way the screw
+ * goes in. Clicking flips the pick the hole came from: a face flips every hole
+ * in it, as `flipped` does, and an existing screw flips them all.
+ */
+export function flipHandles(
+    request: Pick<PickCheckIn, "selectionMode" | "targets">,
+    indexed: Pick<IndexedHoles, "pickEdges">,
+    plans: HolePlan[]
+): FlipHandle[] {
+    const handles: FlipHandle[] = [];
+    for (const { planned, circularEdge } of plans) {
+        if (planned.status !== HoleStatus.READY && !circularEdge.isFlipped) {
+            continue;
+        }
+        const key =
+            request.selectionMode === SelectionMode.SCREWS
+                ? FLIP_SCREWS_KEY
+                : request.targets
+                      .map(pickKey)
+                      .find((pick) =>
+                          (indexed.pickEdges[pick] ?? []).includes(planned.key)
+                      );
+        if (key === undefined) {
+            continue;
+        }
+        handles.push({
+            key,
+            origin: circularEdge.center,
+            // 0 - n, so an axis never holds -0
+            axis: [
+                0 - circularEdge.normal[0],
+                0 - circularEdge.normal[1],
+                0 - circularEdge.normal[2]
+            ]
+        });
+    }
+    return handles;
 }
