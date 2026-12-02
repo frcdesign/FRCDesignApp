@@ -20,8 +20,8 @@ The description ends with the credit.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make a plug for this tube, change the dimensions. (error) | The vendor makes no plug for this tube | Dimensions | none |
-| Selected vendor does not make a plug for this wall, change the wall. (error) | The vendor makes no plug for this tube's wall | Wall | none |
+| Selected vendor does not make this tube plug in these dimensions, change the dimensions. (error) | The vendor makes no plug for this tube | Dimensions | none |
+| Selected vendor does not make this tube plug for this wall, change the wall. (error) | The vendor makes no plug for this tube's wall | Wall | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

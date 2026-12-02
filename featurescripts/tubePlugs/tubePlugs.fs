@@ -40,11 +40,11 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
         const choices = resolveChoices(TUBE_PLUGS, definition, ["vendor", "dimensions", "wall"]);
         if (choices.unmade == "dimensions")
         {
-            throw regenError("Selected vendor does not make a plug for this tube, change the dimensions.", ["dimensions"]);
+            throw regenError("Selected vendor does not make this tube plug in these dimensions, change the dimensions.", ["dimensions"]);
         }
         if (choices.unmade != undefined)
         {
-            throw regenError("Selected vendor does not make a plug for this wall, change the wall.", ["wall"]);
+            throw regenError("Selected vendor does not make this tube plug for this wall, change the wall.", ["wall"]);
         }
         const plug = choices.made;
 
