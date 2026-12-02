@@ -123,3 +123,10 @@ definition = "bushingTables.ts"
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# Tube plugs from WCP, REV, The Thrifty Bot, Swyft, SDS and Last Anvil, each modeled from what its vendor publishes. Not
+# released yet: give it its FRCDesignLib document as its frontend.
+[parts.tubePlugs]
+title = "Tube Plugs"
+folder = "tubePlugs"
+definition = "tubePlugTables.ts"
