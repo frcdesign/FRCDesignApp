@@ -1082,7 +1082,8 @@ function loft(model: GeometryModel, op: FeatureId, profiles: string[][]): void {
         for (; wires.More(); wires.Next()) count++;
         wires.delete();
         if (count !== 1) throw new OperationError("A loft's profile with holes isn't supported");
-        sections.AddWire(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face!)));    }
+        sections.AddWire(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face!)));
+    }
     sections.Build(progress());
     if (!sections.IsDone()) throw new OperationError("The loft failed");
     // Lofted from wires running clockwise, the solid is inside out: its volume negative, which breaks booleans with it
