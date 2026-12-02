@@ -18,7 +18,6 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { join } from "../../src/util/path.ts";
-import { decodePreviewMesh } from "../../../src/backend/features/previews/contract.ts";
 
 let config: Config;
 let evaluator: Evaluator;
@@ -64,7 +63,7 @@ it.each([
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
 
-it("builds each motor, as its configuration defaults, as one part of FRCDesignLib's mass", async () => {
+it("builds each motor, as its configuration defaults, as one part of its vendor's mass", async () => {
     const [ref] = await partSetStudios(config, "motors");
     for (const motor of MOTORS) {
         const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id }));
@@ -74,7 +73,7 @@ it("builds each motor, as its configuration defaults, as one part of FRCDesignLi
     }
 }, 300_000);
 
-it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP file and preview mesh, named in index.json", async () => {
+it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const code = await renderCommand(config, {
         targets: ["bearings/specialtyBearing"],
@@ -95,10 +94,7 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP f
     for (const entry of index.configurations) {
         expect(entry.studio).toBe("specialtyBearing");
         expect(entry.configuration).toMatchObject({ vendor: "WCP", type: "FLANGED", size: "MM_30" });
-        expect(Object.keys(entry.files).sort()).toEqual(["300x300", "70x40", "json", "mesh", "step"]);
-        const mesh = fs.readFileSync(`${output}/${entry.files.mesh}`);
-        const decoded = decodePreviewMesh(mesh.buffer.slice(mesh.byteOffset, mesh.byteOffset + mesh.byteLength) as ArrayBuffer);
-        expect(decoded?.indices.length).toBeGreaterThan(0);
+        expect(Object.keys(entry.files).sort()).toEqual(["300x300", "70x40", "json", "step"]);
         for (const [kind, size] of [["300x300", [300, 300]], ["70x40", [70, 40]]] as const) {
             const png = fs.readFileSync(`${output}/${entry.files[kind]}`);
             expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual(size);

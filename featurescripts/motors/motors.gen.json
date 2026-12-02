@@ -13,7 +13,7 @@
             "krakenX60BackCap": "NONE"
           },
           "name": "Kraken X60 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0940",
           "material": "Motor"
         },
@@ -23,7 +23,7 @@
             "krakenX60BackCap": "STANDARD"
           },
           "name": "Kraken X60 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0940",
           "material": "Motor"
         },
@@ -33,7 +33,7 @@
             "krakenX60BackCap": "WCP_POWERPOLE"
           },
           "name": "Kraken X60 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0940",
           "material": "Motor"
         },
@@ -43,7 +43,7 @@
             "krakenX60BackCap": "REFIRE"
           },
           "name": "Kraken X60 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0940",
           "material": "Motor"
         },
@@ -53,7 +53,7 @@
             "krakenX44BackCap": "NONE"
           },
           "name": "Kraken X44 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0941",
           "material": "Motor"
         },
@@ -63,7 +63,7 @@
             "krakenX44BackCap": "STANDARD"
           },
           "name": "Kraken X44 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0941",
           "material": "Motor"
         },
@@ -73,7 +73,7 @@
             "krakenX44BackCap": "WCP_FLIPPED_POWERPOLE"
           },
           "name": "Kraken X44 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0941",
           "material": "Motor"
         },
@@ -84,7 +84,7 @@
             "krakenX44BoardCase": "false"
           },
           "name": "Kraken X44 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0941",
           "material": "Motor"
         },
@@ -95,7 +95,7 @@
             "krakenX44BoardCase": "true"
           },
           "name": "Kraken X44 Brushless Motor",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-0941",
           "material": "Motor"
         },
@@ -106,7 +106,7 @@
             "falconCoolingPort": "false"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -117,7 +117,7 @@
             "falconCoolingPort": "true"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -128,7 +128,7 @@
             "falconCoolingPort": "false"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -139,7 +139,7 @@
             "falconCoolingPort": "true"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -150,7 +150,7 @@
             "falconCoolingPort": "false"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -161,7 +161,7 @@
             "falconCoolingPort": "true"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -172,7 +172,7 @@
             "falconCoolingPort": "false"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -183,7 +183,7 @@
             "falconCoolingPort": "true"
           },
           "name": "Falcon 500 Brushless Motor (V1/2)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -195,7 +195,7 @@
             "falconV3CoolingPort2": "false"
           },
           "name": "Falcon 500 Brushless Motor (V3)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -207,7 +207,7 @@
             "falconV3CoolingPort2": "true"
           },
           "name": "Falcon 500 Brushless Motor (V3)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -219,7 +219,7 @@
             "falconV3CoolingPort2": "false"
           },
           "name": "Falcon 500 Brushless Motor (V3)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -231,7 +231,7 @@
             "falconV3CoolingPort2": "true"
           },
           "name": "Falcon 500 Brushless Motor (V3)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -243,7 +243,7 @@
             "falconV3CoolingPort2": "false"
           },
           "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -255,7 +255,7 @@
             "falconV3CoolingPort2": "true"
           },
           "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -267,7 +267,7 @@
             "falconV3CoolingPort2": "false"
           },
           "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -279,7 +279,7 @@
             "falconV3CoolingPort2": "true"
           },
           "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-6515",
           "material": "Motor"
         },
@@ -290,7 +290,7 @@
             "neoCutShaft": "false"
           },
           "name": "NEO Brushless Motor V1.0",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1650",
           "material": "Motor"
         },
@@ -301,7 +301,7 @@
             "neoCutShaft": "true"
           },
           "name": "NEO Brushless Motor V1.0 (Cut Shaft)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1650",
           "material": "Motor"
         },
@@ -312,7 +312,7 @@
             "neoCutShaft": "false"
           },
           "name": "NEO Brushless Motor V1.1",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1650",
           "material": "Motor"
         },
@@ -323,7 +323,7 @@
             "neoCutShaft": "true"
           },
           "name": "NEO Brushless Motor V1.1 (Cut Shaft)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1650",
           "material": "Motor"
         },
@@ -332,7 +332,7 @@
             "motor": "NEO_2"
           },
           "name": "NEO 2.0 Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1653",
           "material": "Motor"
         },
@@ -343,7 +343,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -354,7 +354,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -365,7 +365,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -376,7 +376,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -387,7 +387,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -398,7 +398,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -409,7 +409,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -420,7 +420,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -431,7 +431,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -442,7 +442,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -453,7 +453,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -464,7 +464,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -475,7 +475,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -486,7 +486,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -497,7 +497,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -508,7 +508,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -519,7 +519,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -530,7 +530,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -541,7 +541,7 @@
             "vortexFrontMount": "SPARK_FLEX"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -552,7 +552,7 @@
             "vortexFrontMount": "SOLO_ADAPTER"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -563,7 +563,7 @@
             "vortexFrontMount": "NONE"
           },
           "name": "NEO Vortex Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1652",
           "material": "Motor"
         },
@@ -572,7 +572,7 @@
             "motor": "NEO_550"
           },
           "name": "NEO 550 Brushless Motor",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-1651",
           "material": "Motor"
         },
@@ -649,7 +649,7 @@
             "miniCimCutShaft": "false"
           },
           "name": "Mini CIM Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -660,7 +660,7 @@
             "miniCimCutShaft": "true"
           },
           "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -671,7 +671,7 @@
             "miniCimCutShaft": "false"
           },
           "name": "Mini CIM Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -682,7 +682,7 @@
             "miniCimCutShaft": "true"
           },
           "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -693,7 +693,7 @@
             "miniCimCutShaft": "false"
           },
           "name": "Mini CIM Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -704,7 +704,7 @@
             "miniCimCutShaft": "true"
           },
           "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-3371",
           "material": "Motor"
         },
@@ -716,7 +716,7 @@
             "rs775BackMount": "NONE"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -729,7 +729,7 @@
             "rs775ConnectAngle": "DEG_0"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -742,7 +742,7 @@
             "rs775ConnectAngle": "DEG_45"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -755,7 +755,7 @@
             "rs775ConnectAngle": "DEG_90"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -768,7 +768,7 @@
             "rs775ConnectAngle": "DEG_135"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -781,7 +781,7 @@
             "rs775ConnectAngle": "DEG_180"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -794,7 +794,7 @@
             "rs775ConnectAngle": "DEG_225"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -807,7 +807,7 @@
             "rs775ConnectAngle": "DEG_270"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -820,7 +820,7 @@
             "rs775ConnectAngle": "DEG_315"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -832,7 +832,7 @@
             "rs775BackMount": "OZZYBOARD"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -844,7 +844,7 @@
             "rs775BackMount": "NONE"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -857,7 +857,7 @@
             "rs775ConnectAngle": "DEG_0"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -870,7 +870,7 @@
             "rs775ConnectAngle": "DEG_45"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -883,7 +883,7 @@
             "rs775ConnectAngle": "DEG_90"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -896,7 +896,7 @@
             "rs775ConnectAngle": "DEG_135"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -909,7 +909,7 @@
             "rs775ConnectAngle": "DEG_180"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -922,7 +922,7 @@
             "rs775ConnectAngle": "DEG_225"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -935,7 +935,7 @@
             "rs775ConnectAngle": "DEG_270"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -948,7 +948,7 @@
             "rs775ConnectAngle": "DEG_315"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -960,7 +960,7 @@
             "rs775BackMount": "OZZYBOARD"
           },
           "name": "775pro Motor",
-          "vendor": "VEXpro",
+          "vendor": "VEX",
           "partNumber": "217-4347",
           "material": "Motor"
         },
@@ -1225,7 +1225,7 @@
             "motor": "MINION"
           },
           "name": "Minion Brushless Motor",
-          "vendor": "CTR Electronics",
+          "vendor": "CTRE",
           "partNumber": "24-777378",
           "material": "Motor"
         },
@@ -1234,7 +1234,7 @@
             "motor": "PULSAR_775"
           },
           "name": "Thrifty Pulsar 775 Brushless Motor",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0350",
           "material": "Motor"
         }
@@ -1264,7 +1264,7 @@
       "id": "FALCON_500_V3",
       "name": "Falcon 500 (V3)",
       "partName": "Falcon 500 Brushless Motor (V3)",
-      "mass": 0.5443
+      "mass": 0.567
     },
     {
       "id": "NEO",
@@ -1282,7 +1282,7 @@
       "id": "NEO_VORTEX",
       "name": "NEO Vortex",
       "partName": "NEO Vortex Brushless Motor",
-      "mass": 0.4445
+      "mass": 0.447
     },
     {
       "id": "NEO_550",

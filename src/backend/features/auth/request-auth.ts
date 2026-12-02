@@ -24,7 +24,7 @@ import {
     saveSession
 } from "./session";
 import { cookieNames } from "./cookie-options";
-import { getSessionCompanyId } from "./company";
+import { getDocumentCompanyId, getSessionCompanyId } from "./company";
 import { PERSONAL_COMPANY_ID } from "./personal-company";
 
 /** Stable fake user id used for FORCE_SIGNED_IN testing sessions. */
@@ -122,7 +122,7 @@ function getCachedUserId(c: AppContext): Promise<string> {
 
 /**
  * The session is the launching user's, for the company their Onshape session is
- * in. Every personal account shares one company, so only the user id tells two
+ * in or the document's. Every personal account shares one company, so only the user id tells two
  * apart.
  */
 export async function isAuthenticated(c: AppContext): Promise<boolean> {
@@ -143,7 +143,12 @@ async function findAuthProblem(c: AppContext): Promise<string | undefined> {
         const sessionInfo = await getSessionInfo(onshapeApi);
         // Onshape reports no company outside an enterprise.
         const tokenCompanyId = sessionInfo.company?.id ?? PERSONAL_COMPANY_ID;
-        if (getSessionCompanyId(c) !== tokenCompanyId) {
+        // The document's own company's grant can edit it: a personal grant
+        // for a personal document opened from an enterprise's session.
+        if (
+            tokenCompanyId !== getSessionCompanyId(c) &&
+            tokenCompanyId !== getDocumentCompanyId(c)
+        ) {
             return "session is another company's";
         }
         const launchUserId = c.req.query("userId");

@@ -6,7 +6,9 @@ import { type ReactNode } from "react";
 import { PERSONAL_COMPANY_ID } from "@backend/features/auth/personal-company";
 import {
     ACCESS_PROBLEM_PARAM,
-    AccessProblem
+    AccessProblem,
+    PERSONAL_SIGN_IN_PARAM,
+    SIGN_IN_ATTEMPTED_PARAM
 } from "@backend/features/entry/access-problem";
 import { PageNotice } from "../../components/app-notice";
 import { OpenUrlButton } from "../../components/open-url-button";
@@ -63,11 +65,19 @@ function DocumentAccess(): ReactNode {
             />
         );
     }
-    if (problem === AccessProblem.OTHER_ACCOUNT && isPersonalDocument) {
+    if (
+        (problem === AccessProblem.OTHER_ACCOUNT ||
+            problem === AccessProblem.OTHER_ACCOUNT_AGAIN) &&
+        isPersonalDocument
+    ) {
         return (
             <PageNotice
                 title={title}
-                description={m.documentAccessOtherAccount()}
+                description={
+                    problem === AccessProblem.OTHER_ACCOUNT_AGAIN
+                        ? m.documentAccessOtherAccountAgain()
+                        : m.documentAccessOtherAccount()
+                }
                 action={
                     <Group gap="xs" justify="center" wrap="wrap">
                         <Button
@@ -100,13 +110,17 @@ function DocumentAccess(): ReactNode {
 /**
  * Asks for no company, so Onshape lets the caller choose their personal
  * account, and returns to `/init`, which checks the grant against the document.
+ * Marked as a sign-in already made, so `/init` keeps whichever account was chosen.
  */
 function signInToPersonalAccount(launch: OnshapeLaunch): void {
     const entries = Object.entries(launch).filter(
         (entry): entry is [string, string] => typeof entry[1] === "string"
     );
+    const init = new URLSearchParams(entries);
+    init.set(SIGN_IN_ATTEMPTED_PARAM, "1");
+    init.set(PERSONAL_SIGN_IN_PARAM, "1");
     const query = new URLSearchParams({
-        redirectUrl: `/init?${new URLSearchParams(entries).toString()}`
+        redirectUrl: `/init?${init.toString()}`
     });
     window.location.href = `/auth/sign-in?${query.toString()}`;
 }

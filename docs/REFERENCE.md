@@ -49,7 +49,6 @@ R2 is Cloudflare's blob storage. One bucket holds everything the app stores as a
 | `thumbnails/`   | Rendered thumbnails, by element, microversion and configuration           | Deleted by the load that orphans them             |
 | `search-index/` | Each library's serialized MiniSearch index, under a version for its shape | Rewritten on every index rebuild; built on a miss |
 | `exports/`      | Generated parts' STEP files, by element, microversion and configuration   | Deleted by the load that orphans them             |
-| `previews/`     | Preview meshes, by element, microversion and configuration                | Deleted with their element's thumbnails           |
 
 A second bucket, `PARTS`, is the environment's parts cache: generated parts' renders, which loads copy into `BLOB`, and each release's render source ([architecture/generated-parts.md](./architecture/generated-parts.md)).
 

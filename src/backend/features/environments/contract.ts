@@ -17,6 +17,6 @@ export interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** On staging and in a pull request's Preview, once `DEMO_DOCUMENT_URL` names a public document with a Part Studio and an Assembly. */
+    /** On staging and in a pull request's Preview: the seed's test document (`environments/demo.ts`). */
     demo?: DemoDocument;
 }

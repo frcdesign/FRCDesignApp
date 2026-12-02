@@ -44,7 +44,7 @@ featureScriptPushRoutes.get(
         const target: PushTarget = {
             documentId,
             canEdit: documentId !== undefined && (await canEdit(c, documentId)),
-            settingsUrl: `${STAGING_URL}/environments`
+            settingsUrl: `${STAGING_URL}/api/environments/back`
         };
         return c.json(target);
     }

@@ -56,9 +56,9 @@ production's app, so this one's client id and secret are never used.
    `public/frc-design-app-staging.svg` (the yellow book), **Location** Element
    right panel, and these:
     - "FRC Design App Staging", **Context** Inside assembly, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
     - "FRC Design App Staging", **Context** Inside part studio, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
 3. In the [App Store](https://cad.onshape.com/appstore/myapps), **My apps**,
    subscribe to it.
 
@@ -106,14 +106,23 @@ lists the account and those permissions.
 ## 7. Deploy the base Worker
 
 Every Preview is a Preview of `frc-design-app-preview`, which has to exist
-first. Build it as CI's build job does, then deploy it as the deploy job does:
+first. Skip this step if **Workers & Pages** already lists it: a Preview
+deploy may have made it.
+
+Otherwise, build it as CI's build job does, then deploy it as the deploy job
+does. `cloudflare.ts` calls Cloudflare's API with step 6's token, not
+`wrangler login`:
 
 ```sh
+export CLOUDFLARE_API_TOKEN='step 6 token'
+export CLOUDFLARE_ACCOUNT_ID='the account id'
 npm run build
-mkdir -p preview-build && cp -r "$(dirname dist/*/wrangler.json)" preview-build/worker
+rm -rf preview-build && mkdir -p preview-build
+cp -r "$(dirname dist/*/wrangler.json)" preview-build/worker
 cp -r dist/client preview-build/client && cp -r drizzle preview-build/drizzle
-npx tsx scripts/environments/cloudflare.ts provision seed
-npx tsx scripts/environments/preview-config.ts seed <d1_id> <kv_id> preview-build
+npx tsx scripts/environments/cloudflare.ts provision seed | tee provision.out
+npx tsx scripts/environments/preview-config.ts seed \
+    "$(sed -n 's/^d1_id=//p' provision.out)" "$(sed -n 's/^kv_id=//p' provision.out)" preview-build
 npx wrangler d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
 npx --yes wrangler@4.169.1 deploy -c wrangler.preview.jsonc
 ```
@@ -224,16 +233,11 @@ nothing.
 `scripts/environments/match-staging-groups.ts` says how, in its comment.
 Then **Reload all** on staging, as the owner.
 
-## 14. Choose the demo document
+## 14. Check demo mode
 
-1. Pick an Onshape document you keep, for demos, with a Part Studio and an
-   Assembly. Make it public, or share it by link: the app reads its tabs
-   without signing in.
-2. In a pull request, set `DEMO_DOCUMENT_URL` in `wrangler.jsonc`'s `staging`
-   vars to its url, opened in its main workspace
-   (`https://cad.onshape.com/documents/<id>/w/<id>/e/<id>`). Previews take it
-   from there. The tab the url is open in is the one demo mode opens for its
-   kind; for the other kind, the document's first.
+Demo mode opens the seed's first document, the FRCDesignLib test document
+(`library` in `fs.toml`). It needs nothing set, but the document must stay
+public or shared by link, with a Part Studio and an Assembly.
 
 **It worked** if staging's settings offer **Demo document**, and in it an
 insert is disabled with "The demo document is read-only".
@@ -243,8 +247,9 @@ insert is disabled with "The demo document is read-only".
 1. Add MKCad's test documents to `seed.toml`, and merge it.
 2. **Actions**, **Rebuild seed**, **Run workflow** on `staging`.
 3. When the run says to, open the app in Onshape and choose **Seed** in
-   staging's picker. It's offered to the owner alone.
-4. On the seed's banner, **Build seed**. When the groups have loaded,
+   staging's build menu, **Staging** in the navbar. It's offered to the owner
+   alone, once the seed's Preview is up.
+4. In the seed's build menu, **Build seed**. When the groups have loaded,
    **Finish and archive**.
 5. The run sees it archived, and exports the D1.
 6. Pin each document's version in `seed.toml` from the seed page's groups, and
@@ -257,11 +262,13 @@ thumbnails.
 
 1. Open a pull request from a branch of this repository. **Preview** runs,
    and its summary has the url.
-2. In Onshape, open staging, **Switch**, and choose the pull request.
+2. In Onshape, open staging, open **Staging** in the navbar, and choose the
+   pull request.
 3. The panel reopens on the Preview, signed in through staging, with the
-   banner saying so.
-4. **Push FeatureScripts**. It asks for settings if you can't edit the
-   backend document; choose your own there.
+   navbar saying so.
+4. **Push FeatureScripts**, in that menu. If you can't edit the backend
+   document, it sends you back to staging: choose your own in **Preview
+   settings**.
 5. Change a pushed studio in Onshape, push again, and check it's listed as
    "edited in Onshape".
 6. **Back to staging**, then close the pull request. **Preview closed**

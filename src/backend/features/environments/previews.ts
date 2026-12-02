@@ -3,6 +3,7 @@
  * GitHub, which needs no secret for a public repository, and checked against
  * each Preview's own `/api/environment`.
  */
+import { rateLimitedError } from "../../lib/api-error";
 import { kvStore } from "../../lib/kv-store";
 import type { LivePreview } from "./picker-contract";
 import {
@@ -17,6 +18,38 @@ const livePreviews = kvStore<LivePreview[]>("live-previews", {
     ttlSeconds: 60
 });
 const CACHE_ID = "open";
+
+/** The client shows its own wording, naming `GITHUB_TOKEN`; this is for the logs. */
+export const GITHUB_RATE_LIMITED = "GitHub rate limit reached";
+
+/** GitHub answers a spent limit with 429, or 403 with no requests remaining. */
+function rateLimitedFor(res: Response): number | undefined {
+    const spent =
+        res.status === 429 ||
+        (res.status === 403 &&
+            res.headers.get("x-ratelimit-remaining") === "0");
+    if (!spent) return undefined;
+    const retryAfter = Number(res.headers.get("retry-after"));
+    if (retryAfter > 0) return retryAfter;
+    const reset = Number(res.headers.get("x-ratelimit-reset"));
+    return reset > 0 ? Math.max(1, Math.ceil(reset - Date.now() / 1000)) : 60;
+}
+
+/** Whether the Worker at `origin` is up and deployed as a Preview. */
+export async function answersAsPreview(
+    origin: string,
+    fetcher: typeof fetch = fetch
+): Promise<boolean> {
+    try {
+        const answer = await fetcher(`${origin}/api/environment`);
+        const info = answer.ok
+            ? await answer.json<{ kind?: string }>()
+            : undefined;
+        return info?.kind === "preview";
+    } catch {
+        return false;
+    }
+}
 
 interface PullRequest {
     number: number;
@@ -46,6 +79,14 @@ export async function listLivePreviews(
         `https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100`,
         { headers }
     );
+    const retryAfter = rateLimitedFor(res);
+    if (retryAfter !== undefined) {
+        console.warn("GitHub rate-limited the picker", {
+            withToken: githubToken !== undefined,
+            retryAfterSeconds: retryAfter
+        });
+        throw rateLimitedError(GITHUB_RATE_LIMITED, retryAfter);
+    }
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     const pulls = (await res.json<PullRequest[]>()).filter(
         // A fork's pull request gets no Preview.
@@ -55,15 +96,7 @@ export async function listLivePreviews(
         pulls.map(async (pull): Promise<LivePreview | undefined> => {
             const name = prPreviewName(pull.number);
             const url = previewOrigin(name, subdomain);
-            try {
-                const answer = await fetcher(`${url}/api/environment`);
-                const info = answer.ok
-                    ? await answer.json<{ kind?: string }>()
-                    : undefined;
-                if (info?.kind !== "preview") return undefined;
-            } catch {
-                return undefined;
-            }
+            if (!(await answersAsPreview(url, fetcher))) return undefined;
             return {
                 name,
                 number: pull.number,

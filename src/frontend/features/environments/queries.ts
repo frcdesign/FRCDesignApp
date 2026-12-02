@@ -5,7 +5,7 @@ import { type SeedStatus } from "@backend/features/environments/seed-contract";
 import { apiGet, apiPost } from "../../lib/api-client";
 import { useDeploymentDemo } from "../../lib/onshape-emulation";
 
-/** Fixed for a deploy. The banner mounts it with the app, which keeps `useDeploymentDemo` current. */
+/** Fixed for a deploy. The navbar's build menu mounts it with the app, which keeps `useDeploymentDemo` current. */
 export function useEnvironmentInfo(): EnvironmentInfo | undefined {
     const { data } = useQuery({
         queryKey: ["environment"],

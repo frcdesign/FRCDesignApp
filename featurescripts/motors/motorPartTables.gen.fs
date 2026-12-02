@@ -182,7 +182,7 @@ export enum MotorOperation
 export const MOTORS = {
     Motor.KRAKEN_X60 : {
         "name" : "Kraken X60 Brushless Motor",
-        "vendor" : "West Coast Products",
+        "vendor" : "WCP",
         "partNumber" : "WCP-0940",
         "mass" : 0.5443 * kilogram,
         "masses" : [{ "when" : { "krakenX60BackCap" : [MotorKrakenX60BackCap.STANDARD] }, "mass" : 0.006 * kilogram }, { "when" : { "krakenX60BackCap" : [MotorKrakenX60BackCap.WCP_POWERPOLE] }, "mass" : 0.019958 * kilogram }, { "when" : { "krakenX60BackCap" : [MotorKrakenX60BackCap.REFIRE] }, "mass" : 0.01983 * kilogram }],
@@ -241,7 +241,7 @@ export const MOTORS = {
     },
     Motor.KRAKEN_X44 : {
         "name" : "Kraken X44 Brushless Motor",
-        "vendor" : "West Coast Products",
+        "vendor" : "WCP",
         "partNumber" : "WCP-0941",
         "mass" : 0.3402 * kilogram,
         "masses" : [{ "when" : { "krakenX44BackCap" : [MotorKrakenX44BackCap.WCP_FLIPPED_POWERPOLE] }, "mass" : 0.018597 * kilogram }, { "when" : { "krakenX44BackCap" : [MotorKrakenX44BackCap.REFIRE] }, "mass" : 0.0117 * kilogram }, { "when" : { "krakenX44BackCap" : [MotorKrakenX44BackCap.REFIRE], "krakenX44BoardCase" : [true] }, "mass" : 0.00547 * kilogram }],
@@ -295,7 +295,7 @@ export const MOTORS = {
     },
     Motor.FALCON_500 : {
         "name" : "Falcon 500 Brushless Motor (V1/2)",
-        "vendor" : "VEXpro",
+        "vendor" : "VEX",
         "partNumber" : "217-6515",
         "mass" : 0.4536 * kilogram,
         "masses" : [{ "when" : { "falconShaft" : [MotorFalconShaft.LONG] }, "mass" : 0.04536 * kilogram }, { "when" : { "falconShaft" : [MotorFalconShaft.SHORT] }, "mass" : 0.03175 * kilogram }, { "when" : { "falconShaft" : [MotorFalconShaft.KEYED_8MM] }, "mass" : 0.02268 * kilogram }],
@@ -325,9 +325,9 @@ export const MOTORS = {
     },
     Motor.FALCON_500_V3 : {
         "name" : "Falcon 500 Brushless Motor (V3)",
-        "vendor" : "VEXpro",
+        "vendor" : "VEX",
         "partNumber" : "217-6515",
-        "mass" : 0.5443 * kilogram,
+        "mass" : 0.567 * kilogram,
         "masses" : [],
         "origins" : [],
         "variants" : [{ "when" : { "falconV3Shaft" : [MotorFalconV3Shaft.SHORT] }, "name" : "Falcon 500 Brushless Motor (V3) (Cut Shaft)" }],
@@ -363,7 +363,7 @@ export const MOTORS = {
     },
     Motor.NEO : {
         "name" : "NEO Brushless Motor V1.1",
-        "vendor" : "REV Robotics",
+        "vendor" : "REV",
         "partNumber" : "REV-21-1650",
         "mass" : 0.4255 * kilogram,
         "masses" : [],
@@ -388,7 +388,7 @@ export const MOTORS = {
     },
     Motor.NEO_2 : {
         "name" : "NEO 2.0 Brushless Motor",
-        "vendor" : "REV Robotics",
+        "vendor" : "REV",
         "partNumber" : "REV-21-1653",
         "mass" : 0.3638 * kilogram,
         "masses" : [],
@@ -416,9 +416,9 @@ export const MOTORS = {
     },
     Motor.NEO_VORTEX : {
         "name" : "NEO Vortex Brushless Motor",
-        "vendor" : "REV Robotics",
+        "vendor" : "REV",
         "partNumber" : "REV-21-1652",
-        "mass" : 0.4445 * kilogram,
+        "mass" : 0.447 * kilogram,
         "masses" : [{ "when" : { "vortexFrontMount" : [MotorVortexFrontMount.SPARK_FLEX] }, "mass" : 0.141974 * kilogram }, { "when" : { "vortexFrontMount" : [MotorVortexFrontMount.SOLO_ADAPTER] }, "mass" : 0.094801 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.KEYED_8MM] }, "mass" : 0.056 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.GEAR_7T] }, "mass" : 0.071 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.MAXSWERVE] }, "mass" : 0.05 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.FALCON_SPLINE] }, "mass" : 0.052163 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.SPLINE_XS] }, "mass" : 0.052163 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.MAXPLANETARY] }, "mass" : 0.055 * kilogram }, { "when" : { "vortexShaft" : [MotorVortexShaft.KEYED_8MM, MotorVortexShaft.GEAR_7T, MotorVortexShaft.MAXSWERVE, MotorVortexShaft.FALCON_SPLINE, MotorVortexShaft.SPLINE_XS, MotorVortexShaft.MAXPLANETARY] }, "mass" : 0.0057 * kilogram }],
         "origins" : [{ "when" : { "vortexFrontMount" : [MotorVortexFrontMount.NONE] }, "z" : -19.7 * millimeter }],
         "variants" : [],
@@ -473,7 +473,7 @@ export const MOTORS = {
     },
     Motor.NEO_550 : {
         "name" : "NEO 550 Brushless Motor",
-        "vendor" : "REV Robotics",
+        "vendor" : "REV",
         "partNumber" : "REV-21-1651",
         "mass" : 0.142 * kilogram,
         "masses" : [],
@@ -520,7 +520,7 @@ export const MOTORS = {
     },
     Motor.MINI_CIM : {
         "name" : "Mini CIM Motor",
-        "vendor" : "VEXpro",
+        "vendor" : "VEX",
         "partNumber" : "217-3371",
         "mass" : 0.9798 * kilogram,
         "masses" : [{ "when" : { "miniCimEncoder" : [MotorMiniCimEncoder.CIMCODER, MotorMiniCimEncoder.CIMCODER_256] }, "mass" : 0.03 * kilogram }],
@@ -544,10 +544,10 @@ export const MOTORS = {
     },
     Motor.RS_775 : {
         "name" : "775pro Motor",
-        "vendor" : "VEXpro",
+        "vendor" : "VEX",
         "partNumber" : "217-4347",
         "mass" : 0.3629 * kilogram,
-        "masses" : [{ "when" : { "rs775VentSpacer" : [true] }, "mass" : 0.0018 * kilogram }, { "when" : { "rs775BackMount" : [MotorRs775BackMount.CONNECT] }, "mass" : 0.018144 * kilogram }, { "when" : { "rs775BackMount" : [MotorRs775BackMount.OZZYBOARD] }, "mass" : 0.017 * kilogram }],
+        "masses" : [{ "when" : { "rs775Type" : [MotorRs775Type.REDLINE] }, "mass" : 0.0027 * kilogram }, { "when" : { "rs775VentSpacer" : [true] }, "mass" : 0.0018 * kilogram }, { "when" : { "rs775BackMount" : [MotorRs775BackMount.CONNECT] }, "mass" : 0.018144 * kilogram }, { "when" : { "rs775BackMount" : [MotorRs775BackMount.OZZYBOARD] }, "mass" : 0.017 * kilogram }],
         "origins" : [],
         "variants" : [{ "when" : { "rs775Type" : [MotorRs775Type.REDLINE] }, "name" : "775 RedLine Motor", "vendor" : "AndyMark", "partNumber" : "am-3775a" }],
         "operations" : [
@@ -622,7 +622,7 @@ export const MOTORS = {
     },
     Motor.MINION : {
         "name" : "Minion Brushless Motor",
-        "vendor" : "CTR Electronics",
+        "vendor" : "CTRE",
         "partNumber" : "24-777378",
         "mass" : 0.2948 * kilogram,
         "masses" : [],
@@ -655,7 +655,7 @@ export const MOTORS = {
     },
     Motor.PULSAR_775 : {
         "name" : "Thrifty Pulsar 775 Brushless Motor",
-        "vendor" : "The Thrifty Bot",
+        "vendor" : "ThriftyBot",
         "partNumber" : "TTB-0350",
         "mass" : 0.2948 * kilogram,
         "masses" : [],
