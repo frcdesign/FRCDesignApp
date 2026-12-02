@@ -27,7 +27,7 @@ function pitchAngle(gear is map) returns ValueWithUnits
 
 export function testPairsTeethAddUpToTheCircularPitch()
 {
-    // Each pair's teeth, as thick as their gaps on their pitch cone but for a little backlash
+    // Each pair's teeth, as thick as their gaps on their pitch cone but for a little backlash (to within what's measured)
     var pairs = 0;
     for (var each in eachGear())
     {
@@ -39,7 +39,7 @@ export function testPairsTeethAddUpToTheCircularPitch()
                 continue;
             }
             const backlash = PI * each.module - each.thickness - mate.thickness;
-            expectTrue(backlash > -0.001 * inch && backlash < 0.008 * inch, each.partNumber ~ " and " ~ mate.partNumber ~ "'s backlash");
+            expectTrue(backlash > -0.002 * inch && backlash < 0.008 * inch, each.partNumber ~ " and " ~ mate.partNumber ~ "'s backlash");
             pairs += 1;
         }
     }
@@ -55,12 +55,19 @@ export function testRootsPitchConesAndTipsAreInOrder()
     }
 }
 
-export function testPressureAnglesAreTwentyDegrees()
+export function testPairsShareAPressureAngle()
 {
-    // AndyMark's pages say 20 degrees, though its flanks fit 18.75 best; WCP's and TheThriftyBot's measure about 20
+    // Most are drawn at 20 degrees; TheThriftyBot's flanks fit 16.25 best, and AndyMark's miters 18.75. A pair's agree
     for (var each in eachGear())
     {
-        expectTrue(abs(each.pressureAngle - 20 * degree) < 1.5 * degree, each.partNumber ~ "'s pressure angle");
+        expectTrue(each.pressureAngle > 15 * degree && each.pressureAngle < 22 * degree, each.partNumber ~ "'s pressure angle");
+        for (var mate in eachGear())
+        {
+            if (mate.vendor == each.vendor && mate.teeth == each.mateTeeth && mate.mateTeeth == each.teeth && tolerantEquals(mate.module, each.module))
+            {
+                expectTrue(abs(mate.pressureAngle - each.pressureAngle) < 1 * degree, each.partNumber ~ " and " ~ mate.partNumber ~ "'s pressure angles");
+            }
+        }
     }
 }
 

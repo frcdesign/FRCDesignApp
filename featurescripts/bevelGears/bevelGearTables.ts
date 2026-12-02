@@ -78,8 +78,6 @@ export const CATALOG: Listing[] = [
     listing("WCP", "WCP-2440", '15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 15, 45, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2441", '45t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2442", '45t 3:1 Aluminum Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "ALUMINUM"),
-    listing("WCP", "WCP-0233", '45t Steel Bevel Gear (1.5 Module, 1" Round Bore)', 45, 15, { module: 1.5 }, "ROUND_1", "STEEL"),
-    listing("WCP", "WCP-0453", '45t Aluminum Bevel Gear (1.5 Module, 1" Round Bore)', 45, 15, { module: 1.5 }, "ROUND_1", "ALUMINUM"),
     listing("WCP", "WCP-0276", '15t Steel Bevel Gear (1.5 Module, 3/8" Hex Bore)', 15, 45, { module: 1.5 }, "HEX_3_8", "STEEL"),
     // https://andymark.com/search?q=bevel+gear: those with STEP files (not SDS's gears, or am-4826)
     listing("AM", "am-4869", "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear", 20, 20, { module: 1.5 }, "HEX_3_8", "STEEL"),
@@ -92,7 +90,6 @@ export const CATALOG: Listing[] = [
     // are TTB-S-07 and TTB-S-08 in its module's STEP file, linked from https://www.thethriftybot.com/products/thrifty-swerve
     listing("TTB", "TTB-S-015", '15t v1 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v1"),
     listing("TTB", "TTB-S-016", '45t v1 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v1"),
-    listing("TTB", "TTB-S-07", '45t v2 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v2"),
     listing("TTB", "TTB-S-08", '15t v2 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v2")
 ];
 

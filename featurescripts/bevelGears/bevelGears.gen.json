@@ -176,6 +176,7 @@
         {
           "values": {
             "vendor": "TTB",
+            "bore": "ROUNDED_HEX_3_8",
             "teeth": "T15_STEEL_M1_25_3_1_V1"
           },
           "name": "15t v1 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
@@ -186,6 +187,17 @@
         {
           "values": {
             "vendor": "TTB",
+            "bore": "ROUND_1"
+          },
+          "name": "45t v1 Steel Bevel Gear (1.25 Module, 1\" Round Bore)",
+          "vendor": "TheThriftyBot",
+          "partNumber": "TTB-S-016",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "bore": "ROUNDED_HEX_3_8",
             "teeth": "T15_STEEL_M1_25_3_1_V2"
           },
           "name": "15t v2 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
@@ -402,6 +414,18 @@
       "pitchDiameter": 0.01875,
       "height": 0.015678404,
       "partNumber": "TTB-S-015"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "ROUND_1",
+      "teeth": "T45_STEEL_M1_25_3_1_V1",
+      "material": "STEEL",
+      "toothCount": 45,
+      "mateTeeth": 15,
+      "module": 0.00125,
+      "pitchDiameter": 0.05625,
+      "height": 0.006363716,
+      "partNumber": "TTB-S-016"
     },
     {
       "vendor": "TTB",
