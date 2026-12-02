@@ -1146,6 +1146,32 @@ function historyCreators(model: GeometryModel, algorithm: History, inputs: reado
     return (piece) => origins.get(piece.HashCode(HASH_BOUND))?.find(([shape]) => shape.IsSame(piece))?.[1] ?? op;
 }
 
+/**
+ * Gives the faces a boolean modified the properties (appearance, name) of the faces they came from, as Onshape keeps a
+ * face's appearance through a boolean. Call after the result's bodies are added.
+ */
+function carryFaceProperties(model: GeometryModel, algorithm: History, inputs: readonly TopoDS_Shape[], result: TopoDS_Shape): void {
+    const carried = new Map<number, [TopoDS_Shape, Map<string, Value>][]>();
+    for (const shape of inputs) {
+        for (const face of subshapes(shape, "FACE")) {
+            const tid = model.idOf(face);
+            const properties = tid === undefined ? undefined : model.faceProperties.get(tid);
+            if (properties === undefined) continue;
+            for (const modified of itemsOf(algorithm.Modified(face))) {
+                const hash = modified.HashCode(HASH_BOUND);
+                carried.set(hash, [...(carried.get(hash) ?? []), [modified, properties]]);
+            }
+        }
+    }
+    if (!carried.size) return;
+    for (const face of subshapes(result, "FACE")) {
+        const tid = model.idOf(face);
+        if (tid === undefined || model.faceProperties.has(tid)) continue;
+        const properties = carried.get(face.HashCode(HASH_BOUND))?.find(([shape]) => shape.IsSame(face))?.[1];
+        if (properties !== undefined) model.faceProperties.set(tid, new Map(properties));
+    }
+}
+
 /** Replaces `consumed` with the pieces of a boolean's result: the first keeps `keep`'s identity and mate connectors. */
 function replace(model: GeometryModel, op: FeatureId, result: TopoDS_Shape, creators: (shape: TopoDS_Shape) => FeatureId, consumed: Body[], keep: Body): void {
     const pieces = solids(result);
@@ -1180,6 +1206,7 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
         algorithm.Build(progress());
         if (!algorithm.IsDone()) throw new OperationError("The union failed");
         replace(model, op, algorithm.Shape(), historyCreators(model, algorithm, shapes, op), group, group[0]!);
+        carryFaceProperties(model, algorithm, shapes, algorithm.Shape());
         algorithm.delete();
     } else if (operation === "SUBTRACTION") {
         if (!targetBodies.length) throw new OperationError("Select solid bodies for the subtraction's targets");
@@ -1191,6 +1218,7 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
             algorithm.Build(progress());
             if (!algorithm.IsDone()) throw new OperationError("The subtraction failed");
             replace(model, op, algorithm.Shape(), historyCreators(model, algorithm, [target.shape!, ...toolShapes], op), [target], target);
+            carryFaceProperties(model, algorithm, [target.shape!, ...toolShapes], algorithm.Shape());
             algorithm.delete();
         }
         if (!keepTools) for (const tool of toolBodies) if (!targetBodies.includes(tool)) model.removeBody(tool.tid);
@@ -1215,6 +1243,53 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
     } else {
         throw new OperationError(`Boolean ${operation} isn't supported`);
     }
+}
+
+/** A `Transform` as its 3x3 linear part's rows and its translation. */
+function transformOf(value: Value | undefined): { rows: number[][]; translation: Vec3 } {
+    const linear = untag(field(value, "linear"));
+    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a 3x3 matrix");
+    const rows = linear.items.map((row) => {
+        row = untag(row);
+        if (!(row instanceof FSArray) || row.items.length !== 3) throw new OperationError("expected a 3x3 matrix");
+        return row.items.map((item) => number(item));
+    });
+    return { rows, translation: vec3(field(value, "translation")) };
+}
+
+/** Moves bodies, and the mate connectors they own, keeping their ids and their entities' creators. */
+function transformBodies(model: GeometryModel, tids: string[], { rows, translation }: { rows: number[][]; translation: Vec3 }): void {
+    const oc = occ();
+    const apply = (p: Vec3): Vec3 => [0, 1, 2].map((i) => rows[i]![0]! * p[0] + rows[i]![1]! * p[1] + rows[i]![2]! * p[2] + translation[i]!) as Vec3;
+    const turn = (v: Vec3): Vec3 => unit([0, 1, 2].map((i) => rows[i]![0]! * v[0] + rows[i]![1]! * v[1] + rows[i]![2]! * v[2]) as Vec3);
+    const trsf = new oc.gp_Trsf_1();
+    const [r0, r1, r2] = rows as [number[], number[], number[]];
+    trsf.SetValues(r0[0]!, r0[1]!, r0[2]!, translation[0], r1[0]!, r1[1]!, r1[2]!, translation[1], r2[0]!, r2[1]!, r2[2]!, translation[2]);
+    for (const tid of tids) {
+        const body = model.owner(tid);
+        if (body === undefined || body.tid !== tid) continue;
+        if (body.coordSystem !== undefined) {
+            const [origin, x, z] = body.coordSystem;
+            model.bodies.set(tid, { ...body, coordSystem: [apply(origin), turn(x), turn(z)] });
+            continue;
+        }
+        if (body.shape === undefined) continue;
+        const algorithm = new oc.BRepBuilderAPI_Transform_2(body.shape, trsf, true);
+        const creators = historyCreators(model, algorithm, [body.shape], body.createdBy);
+        const mates = [...model.bodies.values()].filter((mate) => mate.owner === tid);
+        model.addBody(body.bodyType, algorithm.Shape(), body.createdBy, {
+            tid,
+            properties: new Map(body.properties),
+            construction: body.construction,
+            creators
+        });
+        algorithm.delete();
+        for (const mate of mates) {
+            const [origin, x, z] = mate.coordSystem!;
+            model.bodies.set(mate.tid, { ...mate, coordSystem: [apply(origin), turn(x), turn(z)] });
+        }
+    }
+    trsf.delete();
 }
 
 function constructionPlane(model: GeometryModel, op: FeatureId, origin: Vec3, normal: Vec3, x: Vec3, size = 0.15): void {
@@ -1456,6 +1531,14 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         "opDeleteBodies",
         operation((_, model, args) => {
             for (const tid of ids(model, definitionOf(args).getStr("entities"))) if (model.owner(tid)?.tid === tid) model.removeBody(tid);
+            return undefined;
+        })
+    );
+    set(
+        "opTransform",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            transformBodies(model, ids(model, d.getStr("bodies")), transformOf(d.getStr("transform")));
             return undefined;
         })
     );

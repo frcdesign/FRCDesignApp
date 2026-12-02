@@ -1,0 +1,321 @@
+{
+  "source": "featurescripts/elevatorBlocks/blockTables.ts",
+  "studios": {
+    "elevatorBlock": {
+      "name": "Elevator Block",
+      "feature": "libraryElevatorBlock",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, WCP Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, Custom Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, No Hardstops or Fasteners)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, WCP Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, Custom Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, No Hardstops or Fasteners)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (None Pulley, WCP Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (None Pulley, Custom Hardstops)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (None Pulley, No Hardstops or Fasteners)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2113"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "ALIGNMENT_PIN"
+          },
+          "name": "#10-32 x .156\" L Alignment Pin (Steel, Black Oxide)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2115"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "PLATE"
+          },
+          "name": "Plate Bearing Block",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1458"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_1_2"
+          },
+          "name": "Elevator Bearing Block - Inline",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0199"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_5_8"
+          },
+          "name": "Elevator Bearing Block - Inline",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0199"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_3_4"
+          },
+          "name": "Elevator Bearing Block - Inline",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0199"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE_CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Inline Clamping (WCP)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0897"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Clamping (WCP)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0323"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "LONG",
+            "tubePlug": "YES"
+          },
+          "name": "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1810"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "LONG",
+            "tubePlug": "NO"
+          },
+          "name": "Elevator Corner Bearing Block (Long Spacers)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2072"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "SHORT",
+            "tubePlug": "YES"
+          },
+          "name": "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1810"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "SHORT",
+            "tubePlug": "NO"
+          },
+          "name": "Elevator Corner Bearing Block (Short Spacers)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2072"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "spacerLength": "LONG"
+          },
+          "name": "Elevator Bearing Block (Long Spacers)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "spacerLength": "SHORT"
+          },
+          "name": "Elevator Bearing Block (Short Spacers)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "version": "V2"
+          },
+          "name": "Sliding Elevator Bearing Block V2",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-ELEV-SLIDE"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "version": "V1"
+          },
+          "name": "Sliding Elevator Bearing Block V1",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-ELEV-SLIDE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "BEARING"
+          },
+          "name": "Elevator Bearing Block (REV)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-20-2051"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Clamping (REV)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2636"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_FACE",
+            "mountingHardware": "NO"
+          },
+          "name": "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2634"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_FACE",
+            "mountingHardware": "YES"
+          },
+          "name": "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2634"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_END"
+          },
+          "name": "Elevator Bearing Block - MAXLift End-Mount (REV)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2618"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "SDS",
+      "name": "SDS"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "The Thrifty Bot"
+    }
+  ]
+}

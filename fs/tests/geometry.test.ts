@@ -187,6 +187,31 @@ export const broken = defineFeature(function(context is Context, id is Id, defin
         throw regenError("On purpose");
     });
 
+annotation { "Feature Type Name" : "Moved" }
+export const moved = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "r", { "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(2, 3) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 4 * millimeter
+                });
+        const body = qCreatedBy(id + "extrude", EntityType.BODY);
+        opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+        // Its Z onto X, and 10 mm along Y
+        opTransform(context, id + "transform", {
+                    "bodies" : body,
+                    "transform" : toWorld(coordSystem(vector(0, 10, 0) * millimeter, Y_DIRECTION, X_DIRECTION))
+                });
+    });
+
 annotation { "Feature Type Name" : "Unmodeled" }
 export const unmodeled = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -280,6 +305,23 @@ it("builds arcs as arcs, and intersects bodies", () => {
     const common = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "true" }));
     expect(volumeProperties(common.shape!).volume).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
     expect(common.createdBy).toEqual(["slot", "common"]);
+});
+
+it("transforms a body and the mate connectors it owns, keeping its identity", () => {
+    const model = buildFeature(evaluator, "parts.fs", "moved", {});
+    const part = onlyPart(model);
+    const [lo, hi] = shapeBounds([part.shape!]);
+    // Its 2 x 3 x 4 mm box: X onto Y, Y onto Z, Z onto X, then 10 mm along Y
+    expect(lo.map((v) => v * 1e3)).toEqual([expect.closeTo(0, 6), expect.closeTo(10, 6), expect.closeTo(0, 6)]);
+    expect(hi.map((v) => v * 1e3)).toEqual([expect.closeTo(4, 6), expect.closeTo(12, 6), expect.closeTo(3, 6)]);
+    expect(part.createdBy).toEqual(["moved", "extrude"]);
+    const [mate] = model.mateConnectors();
+    expect(mate?.owner).toBe(part.tid);
+    expect(mate?.coordSystem?.map((v) => v.map((x) => Math.round(x * 1e6) / 1e6 + 0))).toEqual([
+        [0, 0.01, 0],
+        [0, 1, 0],
+        [1, 0, 0]
+    ]);
 });
 
 it("writes a part as STEP, in millimeters, named as it is", () => {
