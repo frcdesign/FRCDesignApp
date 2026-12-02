@@ -59,10 +59,11 @@ export function testToothFormIsTangentThroughEachSide()
 export function testEverySprocketHasItsPropertiesAndAWayToEngrave()
 {
     const sprockets = made(SPROCKETS);
-    expectEqual(size(sprockets), 62);
+    expectEqual(size(sprockets), 188);
+    const vendors = ["West Coast Products", "AndyMark", "REV Robotics", "VEX Robotics", "The Thrifty Bot"];
     for (var sprocket in sprockets)
     {
-        expectEqual(sprocket.vendor, "West Coast Products");
+        expectTrue(isIn(sprocket.vendor, vendors), "Each sprocket's vendor is one of FRCDesignLib's");
         expectTrue(sprocket.name is string && sprocket.partNumber is string, "Each sprocket has a name and part number");
         if (sprocket.text != undefined)
         {
