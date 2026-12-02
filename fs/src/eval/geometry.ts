@@ -602,6 +602,8 @@ const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> 
         return found.filter((tid) => allowed.includes(model.owner(tid)!.bodyType));
     },
     UNION: (model, query) => unique(items(query.getStr("subqueries")).flatMap((each) => evaluateQuery(model, each))),
+    // The parts inside composite parts, which the evaluator never makes
+    CONTAINED_IN_COMPOSITE: () => [],
     INTERSECTION: (model, query) => {
         const sets = items(query.getStr("subqueries")).map((each) => evaluateQuery(model, each));
         if (!sets.length) return [];
@@ -641,7 +643,8 @@ const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> 
         return subquery(model, query).filter((tid) => kinds.includes(model.kind(tid)!));
     },
     OWNED_BY_PART: (model, query) => {
-        const owners = unique(subquery(model, query, "part").flatMap((tid) => model.owner(tid)?.tid ?? []));
+        // Bodies alone own entities: std's evLength counts an edge's own length, and its body's edges only for a body
+        const owners = unique(subquery(model, query, "part").filter((tid) => model.bodies.has(tid)));
         const kinds = kindsOf(query);
         const found: string[] = [];
         for (const owner of owners) {
@@ -785,8 +788,13 @@ class SketchGeometry {
     }
 
     wireBody(): TopoDS_Shape | undefined {
-        const shapes = [...this.edges, ...this.construction, ...this.points];
+        const shapes = [...this.edges, ...this.points];
         return shapes.length ? compound(shapes) : undefined;
+    }
+
+    /** Its construction edges, a body of their own, so `qConstructionFilter` tells them from the rest. */
+    constructionBody(): TopoDS_Shape | undefined {
+        return this.construction.length ? compound(this.construction) : undefined;
     }
 
     /** The faces the sketch's (non-construction) edges bound: a face big enough to hold them all, split by them, but for the pieces touching its border. */
@@ -887,6 +895,8 @@ function solveSketch(model: GeometryModel, sketchId: FeatureId, sketch: Sketch):
     const regions = geometry.regions();
     const wire = geometry.wireBody();
     if (wire !== undefined) model.addBody("WIRE", wire, sketchId, { sketch: sketchId });
+    const construction = geometry.constructionBody();
+    if (construction !== undefined) model.addBody("WIRE", construction, sketchId, { sketch: sketchId, construction: true });
     let regionIds: string[] = [];
     let inner: string[] = [];
     if (regions.length) {
@@ -1058,6 +1068,61 @@ function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [
         return each;
     });
     newSolids(model, op, made);
+}
+
+/**
+ * Lofts a solid through faces' outlines, one face per profile, in order: ruled, each outline joined to the next by
+ * straight lines, as Onshape's loft between two profiles is. A profile with holes isn't supported: loft each loop and
+ * subtract.
+ */
+function loft(model: GeometryModel, op: FeatureId, profiles: string[][]): void {
+    const oc = occ();
+    if (profiles.length < 2) throw new OperationError("A loft needs two profiles");
+    const sections = new oc.BRepOffsetAPI_ThruSections(true, true, 1e-6);
+    for (const tids of profiles) {
+        const [face, ...rest] = faces(model, tids);
+        if (rest.length) throw new OperationError("A loft's profile is one face");
+        const wires = new oc.TopExp_Explorer_2(face!, oc.TopAbs_ShapeEnum.TopAbs_WIRE as never, oc.TopAbs_ShapeEnum.TopAbs_SHAPE as never);
+        let count = 0;
+        for (; wires.More(); wires.Next()) count++;
+        wires.delete();
+        if (count !== 1) throw new OperationError("A loft's profile with holes isn't supported");
+        sections.AddWire(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face!)));
+    }
+    sections.Build(progress());
+    if (!sections.IsDone()) throw new OperationError("The loft failed");
+    // Lofted from wires running clockwise, the solid is inside out: its volume negative, which breaks booleans with it
+    const shape = sections.Shape();
+    const made = { shape: volumeProperties(shape).volume < 0 ? shape.Reversed() : shape, start: [sections.FirstShape()], end: [sections.LastShape()] };
+    sections.delete();
+    newSolids(model, op, [made]);
+}
+
+/** A `Transform`: its linear part's rows, and its translation. */
+function transformOf(value: Value | undefined): { rows: number[][]; translation: Vec3 } {
+    const linear = untag(field(value, "linear"));
+    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a 3 by 3 matrix");
+    const rows = linear.items.map((row) => {
+        row = untag(row);
+        if (!(row instanceof FSArray) || row.items.length !== 3) throw new OperationError("expected a 3 by 3 matrix");
+        return row.items.map((item) => number(item));
+    });
+    return { rows, translation: vec3(field(value, "translation")) };
+}
+
+/** Copies solids once per transform, each a new body. */
+function pattern(model: GeometryModel, op: FeatureId, bodyIds: string[], transforms: { rows: number[][]; translation: Vec3 }[]): void {
+    const sources = [...new Set(bodyIds.map((tid) => model.owner(tid)).filter((body) => body?.bodyType === "SOLID") as Body[])];
+    if (!sources.length) throw new OperationError("Select solids to pattern");
+    for (const { rows, translation } of transforms) {
+        for (const source of sources) {
+            const [a, b, c] = rows as [number[], number[], number[]];
+            const shape = transformed(source.shape!, (trsf) =>
+                trsf.SetValues(a[0]!, a[1]!, a[2]!, translation[0], b[0]!, b[1]!, b[2]!, translation[1], c[0]!, c[1]!, c[2]!, translation[2])
+            );
+            model.addBody("SOLID", shape, op);
+        }
+    }
 }
 
 interface History {
@@ -1341,6 +1406,27 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         })
     );
     set(
+        "opLoft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            if (enumName(d.getStr("bodyType")) === "SHEET") throw new OperationError("A sheet loft isn't supported");
+            const profiles = d.getStr("profileSubqueries");
+            if (!(profiles instanceof FSArray)) throw new OperationError("A loft's profiles are an array of queries");
+            loft(model, idParts(args[1]), profiles.items.map((query) => ids(model, query)));
+            return undefined;
+        })
+    );
+    set(
+        "opPattern",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const transforms = untag(d.getStr("transforms"));
+            if (!(transforms instanceof FSArray)) throw new OperationError("A pattern's transforms are an array");
+            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), transforms.items.map(transformOf));
+            return undefined;
+        })
+    );
+    set(
         "opBoolean",
         operation((_, model, args) => {
             const d = definitionOf(args);
@@ -1418,6 +1504,46 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
                 return shape === undefined ? [] : [shape];
             });
             return makerOf(interp).volume(shapes.reduce((sum, shape) => sum + volumeProperties(shape).volume, 0));
+        })
+    );
+    set(
+        "evBox",
+        operation((interp, model, args) => {
+            const definition = definitionOf(args, 1);
+            const shapes = ids(model, definition.getStr("topology")).flatMap((tid) => model.bodies.get(tid)?.shape ?? model.entities.get(tid)?.shape ?? []);
+            if (!shapes.length) throw new OperationError("Select entities to bound");
+            const cSys = definition.getStr("cSys");
+            const placed =
+                cSys === undefined
+                    ? shapes
+                    : shapes.map((shape) =>
+                          transformed(shape, (trsf) => {
+                              const [origin, x, z] = coordSystem(cSys);
+                              trsf.SetTransformation_2(new (occ().gp_Ax3_3)(pnt(origin), dir(z), dir(x)));
+                          })
+                      );
+            const [min, max] = shapeBounds(placed);
+            const maker = makerOf(interp);
+            return FSMap.of([
+                ["minCorner", maker.point(min)],
+                ["maxCorner", maker.point(max)]
+            ]);
+        })
+    );
+    set(
+        "evLength",
+        operation((interp, model, args) => {
+            const oc = occ();
+            let total = 0;
+            for (const tid of ids(model, definitionOf(args, 1).getStr("edges"))) {
+                const entity = model.entities.get(tid);
+                if (entity?.kind !== "EDGE") continue;
+                const props = new oc.GProp_GProps_1();
+                oc.BRepGProp.LinearProperties(entity.shape, props, false, false);
+                total += props.Mass();
+                props.delete();
+            }
+            return makerOf(interp).length(total);
         })
     );
 

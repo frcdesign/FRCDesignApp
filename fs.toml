@@ -130,3 +130,30 @@ definition = "hatTables.ts"
 title = "Tube Plugs"
 folder = "tubePlugs"
 definition = "tubePlugTables.ts"
+
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"
+
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"
+
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys. Not released yet: give it
+# its FRCDesignLib document as its frontend.
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
+
+# Straight bevel gears, each vendor's as its STEP file has it. Not released yet: give it its FRCDesignLib document as its
+# frontend.
+[parts.bevelGears]
+title = "Bevel Gears"
+folder = "bevelGears"
+definition = "bevelGearTables.ts"

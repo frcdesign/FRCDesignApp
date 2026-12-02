@@ -182,6 +182,16 @@ the app makes of them.
     - a row's `relatedOccurrences` are its item's instances, each a path of
       instance ids from the top assembly down, joined by `/` or as an array.
 
+## Sketch text
+
+- **`skText` fits a font to its box** by making the font's line, from its
+  ascender to its descender, the box's height, its baseline the ascender below
+  the box's top — _unverified_. The evaluator draws text so
+  (`fs/src/eval/text.ts`); measuring text Onshape draws would tell.
+- **Its construction box** is as wide as the text, its top the second
+  construction edge `qCreatedBy` finds, as `core/text.fs`'s `opText` measures
+  it — _unverified_, beyond that `opText` works.
+
 ## Thumbnails
 
 [thumbnails.md](./architecture/thumbnails.md) covers how the app uses these.

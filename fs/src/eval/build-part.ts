@@ -19,10 +19,14 @@ export function buildFeature(evaluator: Evaluator, module: string, feature: stri
         .map(([key, value]) => `${JSON.stringify(key)} : ${value}`)
         .join(", ");
     const context = evaluator.eval("newContextWithDefaults()");
+    evaluator.interpreter.missingBuiltin = undefined;
     try {
         evaluator.eval(`${feature}(context, makeId(${JSON.stringify(feature)}), { ${entries} })`, module, { context });
     } catch (caught) {
-        if (caught instanceof FSError) throw new BuildError(caught.message);
+        if (caught instanceof FSError) {
+            const errors = geometryModel(context)?.errors ?? [];
+            throw new BuildError(errors.length ? `${caught.message} (${errors.at(-1)})` : caught.message);
+        }
         throw caught;
     }
     const model = geometryModel(context);
@@ -32,6 +36,7 @@ export function buildFeature(evaluator: Evaluator, module: string, feature: stri
         const reason = status.getStr("statusMsg") ?? status.getStr("statusEnum");
         let message = reason === undefined ? "the feature failed" : text(reason);
         if (model.errors.length) message += ` (${model.errors.at(-1)})`;
+        else if (evaluator.interpreter.missingBuiltin !== undefined) message += ` (@${evaluator.interpreter.missingBuiltin} isn't available in the evaluator)`;
         throw new BuildError(message);
     }
     return model;

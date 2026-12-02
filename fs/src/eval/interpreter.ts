@@ -366,6 +366,8 @@ export class Interpreter {
     /** The overload `operator` chose, by the operator and its arguments' types (see `operatorChoice`) */
     operatorChoices = new Map<string, DeclFunction | undefined>();
     builtins: ReadonlyMap<string, BuiltinFunction> = BUILTINS;
+    /** The last built-in called that the evaluator doesn't have: a feature's `try` reports it only as a regen error. */
+    missingBuiltin: string | undefined;
     output: string[] = [];
     trace: string[] = [];
     private typeCache = new WeakMap<ast.TypeRef, string | FSType>();
@@ -1305,7 +1307,10 @@ export class Compiler {
         const name = node.name;
         const at = node.at;
         return (scope) => {
-            if (builtin === undefined) throw error(`@${name} isn't available in the evaluator`, at);
+            if (builtin === undefined) {
+                interpreter.missingBuiltin = name;
+                throw error(`@${name} isn't available in the evaluator`, at);
+            }
             const values = args.map((arg) => arg(scope));
             try {
                 return builtin(interpreter, values, at);

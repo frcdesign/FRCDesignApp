@@ -1,0 +1,3546 @@
+{
+  "source": "featurescripts/sprockets/sprocketTables.ts",
+  "studios": {
+    "sprocket": {
+      "name": "Sprocket",
+      "feature": "librarySprocket",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XS",
+            "teeth": "T10_STEEL"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1019",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XS",
+            "teeth": "T12_STEEL"
+          },
+          "name": "12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1020",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T14_STEEL"
+          },
+          "name": "14t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0577",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T16_ALUMINUM"
+          },
+          "name": "16t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0558",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T16_STEEL"
+          },
+          "name": "16t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0578",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T17_ALUMINUM"
+          },
+          "name": "17t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0579",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0559",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T20_ALUMINUM"
+          },
+          "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0580",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0560",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0581",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T26_ALUMINUM"
+          },
+          "name": "26t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2101",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T28_ALUMINUM"
+          },
+          "name": "28t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2102",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2103",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T32_ALUMINUM"
+          },
+          "name": "32t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2104",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T34_ALUMINUM"
+          },
+          "name": "34t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2105",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2106",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0576",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1990",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1991",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1992",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T42_ALUMINUM"
+          },
+          "name": "42t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1993",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T48_ALUMINUM"
+          },
+          "name": "48t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1994",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T54_ALUMINUM"
+          },
+          "name": "54t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1995",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T60_ALUMINUM"
+          },
+          "name": "60t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1996",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T66_ALUMINUM"
+          },
+          "name": "66t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1997",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T72_ALUMINUM"
+          },
+          "name": "72t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1998",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HXL",
+            "teeth": "T84_ALUMINUM"
+          },
+          "name": "84t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1999",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T16_ALUMINUM"
+          },
+          "name": "16T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "217-5833",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "217-5834",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "217-5835",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XL",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0964",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XL",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0965",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XL",
+            "teeth": "T54_ALUMINUM"
+          },
+          "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0969",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XL",
+            "teeth": "T66_ALUMINUM"
+          },
+          "name": "66t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0971",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "SPLINE_XL",
+            "teeth": "T72_ALUMINUM"
+          },
+          "name": "72t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0972",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "FALCON"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, Falcon Spline Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0582",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1419",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T12_ALUMINUM"
+          },
+          "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0973",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T12_STEEL"
+          },
+          "name": "12t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0977",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T15_ALUMINUM"
+          },
+          "name": "15t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0974",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T15_STEEL"
+          },
+          "name": "15t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0978",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0975",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T18_STEEL"
+          },
+          "name": "18t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0979",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0976",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2000",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2001",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2002",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2003",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T42_ALUMINUM"
+          },
+          "name": "42t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2004",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T48_ALUMINUM"
+          },
+          "name": "48t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2005",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T54_ALUMINUM"
+          },
+          "name": "54t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2006",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T60_ALUMINUM"
+          },
+          "name": "60t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2007",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T66_ALUMINUM"
+          },
+          "name": "66t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2008",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T72_ALUMINUM"
+          },
+          "name": "72t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2009",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "HXL",
+            "teeth": "T84_ALUMINUM"
+          },
+          "name": "84t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2010",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0980",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T42_ALUMINUM"
+          },
+          "name": "42t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0984",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T48_ALUMINUM"
+          },
+          "name": "48t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0985",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T54_ALUMINUM"
+          },
+          "name": "54t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0986",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T60_ALUMINUM"
+          },
+          "name": "60t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0987",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T66_ALUMINUM"
+          },
+          "name": "66t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0988",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T72_ALUMINUM"
+          },
+          "name": "72t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0989",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "SPLINE_XL",
+            "teeth": "T84_ALUMINUM"
+          },
+          "name": "84t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1377",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T14_ALUMINUM"
+          },
+          "name": "14T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4773",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T17_ALUMINUM_DOUBLE"
+          },
+          "name": "25 Series 17 Tooth 0.5 in. Hex Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-3999",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4775",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4777",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T26_ALUMINUM"
+          },
+          "name": "26T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4779",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T14_ALUMINUM"
+          },
+          "name": "14T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4774",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4776",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4778",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "25 Series 24 Tooth 0.375 in. Hex Bore Aluminum Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-3630",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T26_ALUMINUM"
+          },
+          "name": "26T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4780",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T32_ALUMINUM"
+          },
+          "name": "32T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4781",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T38_ALUMINUM"
+          },
+          "name": "38T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4782",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T44_ALUMINUM"
+          },
+          "name": "44T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4783",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T50_ALUMINUM"
+          },
+          "name": "50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4784",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T56_ALUMINUM"
+          },
+          "name": "56T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4785",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T62_ALUMINUM"
+          },
+          "name": "62T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4786",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T68_ALUMINUM"
+          },
+          "name": "68T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4787",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T74_ALUMINUM"
+          },
+          "name": "74T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4788",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM",
+            "teeth": "T10_ALUMINUM"
+          },
+          "name": "10T 25 Chain 8 mm Key Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4772",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM",
+            "teeth": "T10_ALUMINUM_SINGLE_HUB"
+          },
+          "name": "25 Series 10 Tooth 8 mm Bore Aluminum Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-0505",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T10_STEEL"
+          },
+          "name": "10T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4789",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T14_STEEL"
+          },
+          "name": "14T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4790",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T18_STEEL"
+          },
+          "name": "18T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4791",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4792",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T28_ALUMINUM"
+          },
+          "name": "28T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4793",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T34_ALUMINUM"
+          },
+          "name": "34T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4794",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T40_ALUMINUM"
+          },
+          "name": "40T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4795",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T46_ALUMINUM"
+          },
+          "name": "46T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4796",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T52_ALUMINUM"
+          },
+          "name": "52T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4797",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T58_ALUMINUM"
+          },
+          "name": "58T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4798",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T64_ALUMINUM"
+          },
+          "name": "64T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4799",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T16_STEEL"
+          },
+          "name": "#25 Hub Sprocket - 1/2in Hex - 16T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2016",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T16_STEEL_DOUBLE"
+          },
+          "name": "#25 Hub Sprocket - 1/2in Hex - 16T - Double",
+          "vendor": "REV",
+          "partNumber": "REV-21-2012",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "#25 Hub Sprocket - 1/2in Hex - 24T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2017",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T32_ALUMINUM"
+          },
+          "name": "#25 Hub Sprocket - 1/2in Hex - 32T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2018",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "#25 Hub Sprocket - 1/2in Hex - 12T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2014",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "#25 Hub Sprocket - MAXSpline - 24T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2015",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T32_ALUMINUM"
+          },
+          "name": "#25 Hub Sprocket - MAXSpline - 32T",
+          "vendor": "REV",
+          "partNumber": "REV-21-2019",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T40_ALUMINUM_BILLET"
+          },
+          "name": "#25 Billet Sprocket - 40T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3370",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T48_ALUMINUM_PLATE"
+          },
+          "name": "#25 Plate Sprocket - MAXSpline - 48T",
+          "vendor": "REV",
+          "partNumber": "REV-21-1964",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T48_ALUMINUM_BILLET"
+          },
+          "name": "#25 Billet Sprocket - 48T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3374",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T56_ALUMINUM_BILLET"
+          },
+          "name": "#25 Billet Sprocket - 56T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3378",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T64_ALUMINUM_PLATE"
+          },
+          "name": "#25 Plate Sprocket - MAXSpline - 64T",
+          "vendor": "REV",
+          "partNumber": "REV-21-1972",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T64_ALUMINUM_BILLET"
+          },
+          "name": "#25 Billet Sprocket - 64T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3382",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_25",
+            "bore": "MAX_SPLINE",
+            "teeth": "T72_ALUMINUM_BILLET"
+          },
+          "name": "#25 Billet Sprocket - 72T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3386",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T10_STEEL"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 10T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3707",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T11_STEEL"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 11T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3708",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T12_STEEL"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 12T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3709",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T16_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 16T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3710",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 18T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3711",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T20_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 20T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3712",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 24T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3713",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "#35 Hub Sprocket - 1/2in Hex - 9T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3706",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T16_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - MAXSpline - 16T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3714",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - MAXSpline - 18T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3715",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T20_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - MAXSpline - 20T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3716",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "#35 Hub Sprocket - MAXSpline - 24T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3717",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T28_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 28T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3718",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T32_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 32T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3719",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T36_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 36T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3720",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T40_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 40T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3721",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T44_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 44T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3722",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T48_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 48T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3723",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T52_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 52T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3724",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T56_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 56T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3725",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T60_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 60T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3726",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T64_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 64T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3727",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T68_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 68T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3728",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T72_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 72T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3729",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T76_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 76T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3730",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "chain": "ANSI_35",
+            "bore": "MAX_SPLINE",
+            "teeth": "T80_ALUMINUM_BILLET"
+          },
+          "name": "#35 Billet Sprocket - 80T",
+          "vendor": "REV",
+          "partNumber": "REV-21-3731",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T14_STEEL"
+          },
+          "name": "14T 1/2\" Hex #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0253",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "HEX_1_2",
+            "teeth": "T17_STEEL_DOUBLE"
+          },
+          "name": "17T 1/2\" Hex Bore #25 Double Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0254",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T9_STEEL"
+          },
+          "name": "9T 3/8\" Hex #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0250",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "HEX_3_8",
+            "teeth": "T12_STEEL"
+          },
+          "name": "12T 3/8\" Hex #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0252",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T36_ALUMINUM_PLATE"
+          },
+          "name": "36T Plate Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0274",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T36_ALUMINUM_BILLET"
+          },
+          "name": "36T Billet Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0248",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T48_ALUMINUM_PLATE"
+          },
+          "name": "48T Plate Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0275",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T60_ALUMINUM_PLATE"
+          },
+          "name": "60T Plate Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0276",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T60_ALUMINUM_BILLET"
+          },
+          "name": "60T Billet Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0249",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T72_ALUMINUM_PLATE"
+          },
+          "name": "72T Plate Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0277",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T84_ALUMINUM_PLATE"
+          },
+          "name": "84T Plate Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0278",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T84_ALUMINUM_BILLET"
+          },
+          "name": "84T Billet Bearing Hole #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0285",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM"
+          },
+          "name": "9T 8mm Keyed #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0251",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T10_STEEL"
+          },
+          "name": "10T 1/2\" Hex #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0257",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "HEX_1_2",
+            "teeth": "T12_STEEL_DOUBLE"
+          },
+          "name": "12T 1/2\" Hex Bore #35 Chain Steel Double Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0258",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "HEX_3_8"
+          },
+          "name": "7T 3/8\" Hex Bore #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0255",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T24_ALUMINUM_PLATE"
+          },
+          "name": "24T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0279",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T36_ALUMINUM_PLATE"
+          },
+          "name": "36T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0280",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T36_ALUMINUM_BILLET"
+          },
+          "name": "36T Billet Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0245",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T48_ALUMINUM_PLATE"
+          },
+          "name": "48T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0281",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T60_ALUMINUM_PLATE"
+          },
+          "name": "60T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0284",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T60_ALUMINUM_BILLET"
+          },
+          "name": "60T Billet Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0246",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T72_ALUMINUM_PLATE"
+          },
+          "name": "72T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0282",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T84_ALUMINUM_PLATE"
+          },
+          "name": "84T Plate Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0283",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "BEARING",
+            "teeth": "T84_ALUMINUM_BILLET"
+          },
+          "name": "84T Billet Bearing Hole #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0247",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "KEY_8MM"
+          },
+          "name": "7T 8mm Keyed #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0256",
+          "material": "Steel"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "AM",
+      "name": "AndyMark"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "TTB",
+      "name": "ThriftyBot"
+    }
+  ],
+  "sprockets": [
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XS",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-1019"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XS",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "WCP-1020"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T14_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 14,
+      "outsideDiameter": 0.031631168,
+      "partNumber": "WCP-0577"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T16_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "WCP-0558"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T16_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "WCP-0578"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T17_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 17,
+      "outsideDiameter": 0.0377795,
+      "partNumber": "WCP-0579"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "WCP-0559"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T20_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "outsideDiameter": 0.043902322,
+      "partNumber": "WCP-0580"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "WCP-0560"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-0581"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T26_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 26,
+      "outsideDiameter": 0.056106955,
+      "partNumber": "WCP-2101"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T28_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 28,
+      "outsideDiameter": 0.060167809,
+      "partNumber": "WCP-2102"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-2103"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T32_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "WCP-2104"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T34_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 34,
+      "outsideDiameter": 0.072337413,
+      "partNumber": "WCP-2105"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "WCP-2106"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "WCP-0576"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-1990"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T30_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-1991"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T36_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "WCP-1992"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T42_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.088544861,
+      "partNumber": "WCP-1993"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T48_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.100692278,
+      "partNumber": "WCP-1994"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T54_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.11283529,
+      "partNumber": "WCP-1995"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T60_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.124975218,
+      "partNumber": "WCP-1996"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T66_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.137112905,
+      "partNumber": "WCP-1997"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T72_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "WCP-1998"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T84_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.173517323,
+      "partNumber": "WCP-1999"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T16_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "217-5833"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "217-5834"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "217-5835"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "WCP-0964"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T30_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.064226214,
+      "partNumber": "WCP-0965"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T54_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.11283529,
+      "partNumber": "WCP-0969"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T66_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.137112905,
+      "partNumber": "WCP-0971"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T72_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "WCP-0972"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "FALCON",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-0582"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "KEY_8MM",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-1419"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T12_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "WCP-0973"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "WCP-0977"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "outsideDiameter": 0.050526602,
+      "partNumber": "WCP-0974"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 15,
+      "outsideDiameter": 0.050526602,
+      "partNumber": "WCP-0978"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0975"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T18_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0979"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.031884722,
+      "partNumber": "WCP-0976"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-2000"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.078064558,
+      "partNumber": "WCP-2001"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T30_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "outsideDiameter": 0.096339321,
+      "partNumber": "WCP-2002"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T36_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.114586248,
+      "partNumber": "WCP-2003"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T42_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.132817292,
+      "partNumber": "WCP-2004"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T48_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "WCP-2005"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T54_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.169252934,
+      "partNumber": "WCP-2006"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T60_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "WCP-2007"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T66_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.205669357,
+      "partNumber": "WCP-2008"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T72_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "WCP-2009"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HXL",
+      "teeth": "T84_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "WCP-2010"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "WCP-0980"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T42_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 42,
+      "outsideDiameter": 0.132817292,
+      "partNumber": "WCP-0984"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T48_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "WCP-0985"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T54_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 54,
+      "outsideDiameter": 0.169252934,
+      "partNumber": "WCP-0986"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T60_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "WCP-0987"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T66_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 66,
+      "outsideDiameter": 0.205669357,
+      "partNumber": "WCP-0988"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T72_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "WCP-0989"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "SPLINE_XL",
+      "teeth": "T84_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "WCP-1377"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T14_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 14,
+      "outsideDiameter": 0.031631168,
+      "partNumber": "am-4773"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T17_ALUMINUM_DOUBLE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 17,
+      "outsideDiameter": 0.0377795,
+      "partNumber": "am-3999"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "am-4775"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "am-4777"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T26_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 26,
+      "outsideDiameter": 0.056106955,
+      "partNumber": "am-4779"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T14_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 14,
+      "outsideDiameter": 0.031631168,
+      "partNumber": "am-4774"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "am-4776"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "am-4778"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "am-3630"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T26_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 26,
+      "outsideDiameter": 0.056106955,
+      "partNumber": "am-4780"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T32_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "am-4781"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T38_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 38,
+      "outsideDiameter": 0.080443104,
+      "partNumber": "am-4782"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T44_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 44,
+      "outsideDiameter": 0.092594601,
+      "partNumber": "am-4783"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T50_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 50,
+      "outsideDiameter": 0.10474036,
+      "partNumber": "am-4784"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T56_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "outsideDiameter": 0.116882226,
+      "partNumber": "am-4785"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T62_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 62,
+      "outsideDiameter": 0.129021331,
+      "partNumber": "am-4786"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T68_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 68,
+      "outsideDiameter": 0.141158405,
+      "partNumber": "am-4787"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T74_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 74,
+      "outsideDiameter": 0.153293944,
+      "partNumber": "am-4788"
+    },
+    {
+      "vendor": "AM",
+      "bore": "KEY_8MM",
+      "teeth": "T10_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "am-4772"
+    },
+    {
+      "vendor": "AM",
+      "bore": "KEY_8MM",
+      "teeth": "T10_ALUMINUM_SINGLE_HUB",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "am-0505"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.035029936,
+      "partNumber": "am-4789"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T14_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 14,
+      "outsideDiameter": 0.047446752,
+      "partNumber": "am-4790"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "am-4791"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.07196283,
+      "partNumber": "am-4792"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T28_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 28,
+      "outsideDiameter": 0.090251713,
+      "partNumber": "am-4793"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T34_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 34,
+      "outsideDiameter": 0.10850612,
+      "partNumber": "am-4794"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T40_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 40,
+      "outsideDiameter": 0.1267416,
+      "partNumber": "am-4795"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T46_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 46,
+      "outsideDiameter": 0.144965571,
+      "partNumber": "am-4796"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T52_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 52,
+      "outsideDiameter": 0.163182022,
+      "partNumber": "am-4797"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T58_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 58,
+      "outsideDiameter": 0.181393288,
+      "partNumber": "am-4798"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T64_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "outsideDiameter": 0.199600829,
+      "partNumber": "am-4799"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T16_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "REV-21-2016"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T16_STEEL_DOUBLE",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "REV-21-2012"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "REV-21-2017"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T32_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "REV-21-2018"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "REV-21-2014"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.052043039,
+      "partNumber": "REV-21-2015"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T32_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "REV-21-2019"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T40_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 40,
+      "outsideDiameter": 0.0844944,
+      "partNumber": "REV-21-3370"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T48_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.100692278,
+      "partNumber": "REV-21-1964"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T48_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.100692278,
+      "partNumber": "REV-21-3374"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T56_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "outsideDiameter": 0.116882226,
+      "partNumber": "REV-21-3378"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T64_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "outsideDiameter": 0.133067219,
+      "partNumber": "REV-21-1972"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T64_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "outsideDiameter": 0.133067219,
+      "partNumber": "REV-21-3382"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T72_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "REV-21-3386"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.035029936,
+      "partNumber": "REV-21-3707"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T11_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 11,
+      "outsideDiameter": 0.038154171,
+      "partNumber": "REV-21-3708"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "REV-21-3709"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T16_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.053600409,
+      "partNumber": "REV-21-3710"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "REV-21-3711"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T20_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "outsideDiameter": 0.065853483,
+      "partNumber": "REV-21-3712"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.078064558,
+      "partNumber": "REV-21-3713"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.031884722,
+      "partNumber": "REV-21-3706"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T16_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.053600409,
+      "partNumber": "REV-21-3714"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.059733959,
+      "partNumber": "REV-21-3715"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T20_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "outsideDiameter": 0.065853483,
+      "partNumber": "REV-21-3716"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T24_ALUMINUM",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.078064558,
+      "partNumber": "REV-21-3717"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T28_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 28,
+      "outsideDiameter": 0.090251713,
+      "partNumber": "REV-21-3718"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T32_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.102423948,
+      "partNumber": "REV-21-3719"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T36_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.114586248,
+      "partNumber": "REV-21-3720"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T40_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 40,
+      "outsideDiameter": 0.1267416,
+      "partNumber": "REV-21-3721"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T44_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 44,
+      "outsideDiameter": 0.138891902,
+      "partNumber": "REV-21-3722"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T48_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "REV-21-3723"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T52_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 52,
+      "outsideDiameter": 0.163182022,
+      "partNumber": "REV-21-3724"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T56_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "outsideDiameter": 0.175323339,
+      "partNumber": "REV-21-3725"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T60_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "REV-21-3726"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T64_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 64,
+      "outsideDiameter": 0.199600829,
+      "partNumber": "REV-21-3727"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T68_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 68,
+      "outsideDiameter": 0.211737608,
+      "partNumber": "REV-21-3728"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T72_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "REV-21-3729"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T76_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 76,
+      "outsideDiameter": 0.236008267,
+      "partNumber": "REV-21-3730"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "teeth": "T80_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 80,
+      "outsideDiameter": 0.248142438,
+      "partNumber": "REV-21-3731"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "teeth": "T14_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 14,
+      "outsideDiameter": 0.031631168,
+      "partNumber": "TTB-0253"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "teeth": "T17_STEEL_DOUBLE",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 17,
+      "outsideDiameter": 0.0377795,
+      "partNumber": "TTB-0254"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_3_8",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.021256482,
+      "partNumber": "TTB-0250"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_3_8",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "TTB-0252"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T36_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "TTB-0274"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T36_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.076390832,
+      "partNumber": "TTB-0248"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T48_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.100692278,
+      "partNumber": "TTB-0275"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T60_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.124975218,
+      "partNumber": "TTB-0276"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T60_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.124975218,
+      "partNumber": "TTB-0249"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T72_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.149248911,
+      "partNumber": "TTB-0277"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T84_ALUMINUM_PLATE",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.173517323,
+      "partNumber": "TTB-0278"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T84_ALUMINUM_BILLET",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.173517323,
+      "partNumber": "TTB-0285"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "KEY_8MM",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.021256482,
+      "partNumber": "TTB-0251"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.035029936,
+      "partNumber": "TTB-0257"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "teeth": "T12_STEEL_DOUBLE",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.041262784,
+      "partNumber": "TTB-0258"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_3_8",
+      "teeth": "T7_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 7,
+      "outsideDiameter": 0.025493866,
+      "partNumber": "TTB-0255"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T24_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "outsideDiameter": 0.078064558,
+      "partNumber": "TTB-0279"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T36_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.114586248,
+      "partNumber": "TTB-0280"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T36_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "outsideDiameter": 0.114586248,
+      "partNumber": "TTB-0245"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T48_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "outsideDiameter": 0.151038417,
+      "partNumber": "TTB-0281"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T60_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "TTB-0284"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T60_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "outsideDiameter": 0.187462827,
+      "partNumber": "TTB-0246"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T72_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 72,
+      "outsideDiameter": 0.223873367,
+      "partNumber": "TTB-0282"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T84_ALUMINUM_PLATE",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "TTB-0283"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "BEARING",
+      "teeth": "T84_ALUMINUM_BILLET",
+      "chain": "ANSI_35",
+      "material": "ALUMINUM",
+      "toothCount": 84,
+      "outsideDiameter": 0.260275984,
+      "partNumber": "TTB-0247"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "KEY_8MM",
+      "teeth": "T7_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 7,
+      "outsideDiameter": 0.025493866,
+      "partNumber": "TTB-0256"
+    }
+  ]
+}

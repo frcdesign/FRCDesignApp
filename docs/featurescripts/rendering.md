@@ -110,9 +110,13 @@ fails.
 - **Sketches**: a solved sketch's entities become edges on its plane (a wire body): lines, arcs, circles and fit
   splines. The regions they bound become faces (a sheet body), found by splitting a face larger than the sketch by its
   edges, so a circle inside another makes a ring and a disk. `qSketchRegion`'s `filterInnerLoops` leaves out the
-  regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
-  which every part set's are.
-- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
+  regions inside another's hole. Construction edges are a wire body of their own, which `qConstructionFilter` finds.
+  Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`), which every part set's are.
+- **Text**: `skText` draws each character's outline from Open Sans (`fs/src/eval/text.ts`; the fonts are in
+  `fs/fonts/`, embedded into `fonts.ts` by `npx tsx fs/src/cli/gen-fonts.ts`), its quadratic curves as short lines,
+  inside a construction box as wide as the text. Any font is drawn as Open Sans, bold where its name says so, without
+  kerning.
+- **Operations**: extrude (blind, through all), revolve, loft (ruled, solid, between faces' outlines without holes), pattern (of solids, by transforms), boolean (union, subtraction, intersection), mate connectors,
   deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
   union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
   from OpenCascade's history.
@@ -120,7 +124,7 @@ fails.
   entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
   type, and contains point.
 - **Evaluations, properties and attributes**: `evSurfaceDefinition` (planes, cylinders, cones, spheres and tori, made
-  with std's own constructors), `setProperty` and `getProperty` (on bodies and faces), and attributes.
+  with std's own constructors), `evLength`, `evBox3d`, `setProperty` and `getProperty` (on bodies and faces), and attributes.
 
 What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
 `Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in

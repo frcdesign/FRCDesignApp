@@ -131,6 +131,34 @@ it.each(CHAIN_TYPES.map((chainType, i) => [chainType, [6, 16, 100][i]!] as const
     }
 );
 
+it.each([
+    ["ANSI_25", 9],
+    ["ANSI_25", 84],
+    ["ANSI_35", 18]
+] as const)("ANSI sprocket profile (%s, %i teeth)", (chainType, teeth) => {
+    const evaluator = sharedEvaluator();
+    const context = newContext();
+    evaluator.eval(
+        `sketchAnsiSprocketProfile(context, newId() + "profile", XY_PLANE, ChainType.${chainType}, ${teeth}, 3 * degree, undefined)`,
+        "sprockets/sprockets.fs",
+        { context }
+    );
+    const form = toPython(evaluator.eval(`ansiToothForm(ChainType.${chainType}, ${teeth})`, "sprockets/sprockets.fs")) as Json;
+    const loop = one(recordedSketch(context, "profile").loops());
+    expect(loop.closed).toBe(true);
+    // Per tooth: a seating curve, each side's working curve, line and topping curve, and a tip
+    expect(loop.curves.length).toBe(8 * teeth);
+    // Every joint is smooth but where the topping curves meet the tips
+    for (const [before, after] of loop.joints()) {
+        if (!before.id.startsWith("tip") && !after.id.startsWith("tip")) expectTangent(before, after);
+    }
+    expectApprox(min(loop.curves.map((curve) => curve.nearest())), form.center[0] - form.seatRadius, { abs: 1e-9 });
+    expectApprox(max(loop.curves.map((curve) => curve.farthest())), form.tipRadius, { abs: 1e-9 });
+    // Clocked: the first seat's roller is 3 degrees from X
+    const seat = loop.curves.find((curve) => curve.id === "seat0")!;
+    expectApprox(Math.atan2(seat.center![1], seat.center![0]), radians(3), { abs: 1e-9 });
+});
+
 it("goBILDA sprocket pitch diameter", () => {
     // goBILDA's 14 tooth 8mm sprocket: 35.95 mm pitch diameter
     const [, form] = sprocketProfile("ISO_05B", 14);

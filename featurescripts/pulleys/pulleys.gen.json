@@ -1,0 +1,1982 @@
+{
+  "source": "featurescripts/pulleys/pulleyTables.ts",
+  "studios": {
+    "pulley": {
+      "name": "Pulley",
+      "feature": "libraryPulley",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T12_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2576",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T12_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2577",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T14_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "14t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1801",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T14_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "14t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1803",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T15_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "15t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2253",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T15_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "15t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2258",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T16_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "16t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1802",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T16_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "16t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1804",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T18_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1634",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T18_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "18t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1805",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T20_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "20t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2254",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T20_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "20t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2259",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T24_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "24t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2255",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T24_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "24t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2260",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T30_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "30t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2256",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T30_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "30t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2261",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T36_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "36t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2257",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T36_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "36t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2262",
+          "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T15_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "15t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1420",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T15_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "15t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0562",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0563",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T18_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "18t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0991",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T20_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "20t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1754",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T20_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "20t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1755",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "24t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0564",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "24t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0992",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T30_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "30t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0565",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T30_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "30t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0993",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T36_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "36t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0990",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HEX_1_2",
+            "teeth": "T36_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "36t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0994",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T30_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "30t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2036",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T30_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "30t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2037",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T36_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "36t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2038",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T36_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "36t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2039",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T42_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "42t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2040",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T42_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "42t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2041",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T48_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "48t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2042",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T48_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "48t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2043",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T60_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "60t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2044",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T60_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "60t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2045",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T72_PLASTIC",
+            "width": "MM_9"
+          },
+          "name": "72t x 9mm Wide Plastic Pulley (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2046",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "HXL",
+            "teeth": "T72_PLASTIC",
+            "width": "IN_5_16"
+          },
+          "name": "72t x 5/16\" Wide Plastic Pulley Slice (HTD 5mm, HXL Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2047",
+          "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "FALCON"
+          },
+          "name": "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0319",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "KEY_8MM",
+            "teeth": "T12_ALUMINUM",
+            "width": "MM_9"
+          },
+          "name": "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0076",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "KEY_8MM",
+            "teeth": "T12_ALUMINUM",
+            "width": "MM_15"
+          },
+          "name": "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0077",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "KEY_8MM",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1659",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "SPLINE_XS",
+            "width": "MM_9"
+          },
+          "name": "16t x 9mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1178",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "SPLINE_XS",
+            "width": "MM_15"
+          },
+          "name": "16t x 15mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1179",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0662",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "HEX_1_2",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0663",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "HEX_1_2",
+            "teeth": "T48_ALUMINUM"
+          },
+          "name": "48t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0664",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "HEX_1_2",
+            "teeth": "T60_ALUMINUM"
+          },
+          "name": "60t x 9mm Wide Aluminum Pulley (GT2 3mm, 1/2\" Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0665",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "FALCON",
+            "width": "MM_9"
+          },
+          "name": "16t x 9mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0603",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "FALCON",
+            "width": "MM_15"
+          },
+          "name": "16t x 15mm Wide Aluminum Pulley (GT2 3mm, Falcon Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0318",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "RS550"
+          },
+          "name": "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS550 Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0614",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "GT2_3MM",
+            "bore": "RS775"
+          },
+          "name": "12t x 9mm Wide Aluminum Pulley (GT2 3mm, RS775 Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0616",
+          "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_1_2",
+            "width": "MM_9"
+          },
+          "name": "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley",
+          "vendor": "AndyMark",
+          "partNumber": "am-4625",
+          "url": "https://andymark.com/products/24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_1_2",
+            "width": "MM_18"
+          },
+          "name": "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley",
+          "vendor": "AndyMark",
+          "partNumber": "am-4626",
+          "url": "https://andymark.com/products/24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_3_8"
+          },
+          "name": "14 Tooth 0.375 in. Hex Bore HTD Pulley",
+          "vendor": "AndyMark",
+          "partNumber": "am-4960",
+          "url": "https://andymark.com/products/14-tooth-0-375-in-hex-bore-htd-pulley",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HUB"
+          },
+          "name": "39 Tooth HTD Plastic Pulley Kit",
+          "vendor": "AndyMark",
+          "partNumber": "am-2361a",
+          "url": "https://andymark.com/products/39-tooth-htd-plastic-pulley-kit",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "LAI",
+          "partNumber": "240107",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T24_ALUMINUM"
+          },
+          "name": "24T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "LAI",
+          "partNumber": "240108",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T24_ALUMINUM_REINFORCED"
+          },
+          "name": "24T Pulley RHTD 5mm",
+          "vendor": "LAI",
+          "partNumber": "240328",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T30_ALUMINUM"
+          },
+          "name": "30T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "LAI",
+          "partNumber": "240109",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T30_ALUMINUM_REINFORCED"
+          },
+          "name": "30T Pulley RHTD 5mm",
+          "vendor": "LAI",
+          "partNumber": "240329",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T36_ALUMINUM"
+          },
+          "name": "36T Pulley HTD 5mm - 9mm Wide",
+          "vendor": "LAI",
+          "partNumber": "240110",
+          "url": "https://lastanvil.com/products/pulley-htd-5-mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "LAI",
+            "teeth": "T36_ALUMINUM_REINFORCED"
+          },
+          "name": "36T Pulley RHTD 5mm",
+          "vendor": "LAI",
+          "partNumber": "240330",
+          "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "KEY_8MM"
+          },
+          "name": "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T",
+          "vendor": "REV",
+          "partNumber": "REV-21-1909",
+          "url": "https://www.revrobotics.com/neo-pinions/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "RS550"
+          },
+          "name": "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth",
+          "vendor": "REV",
+          "partNumber": "REV-21-1908",
+          "url": "https://www.revrobotics.com/550-motor-pinions/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "bore": "SPLINE_XS"
+          },
+          "name": "18.5mm Wide 11 Tooth Spline XS Pulley",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0125",
+          "url": "https://www.thethriftybot.com/products/kraken-spline-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "bore": "BEARING"
+          },
+          "name": "48 Tooth HTD Pulley - Bearing / Hub Bore",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-48T",
+          "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "bore": "FALCON"
+          },
+          "name": "11 Tooth HTD Falcon Motor Output Pulley",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0062",
+          "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-falcon-motor-output-pulley",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "bore": "KEY_8MM"
+          },
+          "name": "11 Tooth HTD 8mm Keyed Motor Output Pulley",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0061",
+          "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "AM",
+      "name": "AndyMark"
+    },
+    {
+      "id": "LAI",
+      "name": "LAI"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "TTB",
+      "name": "ThriftyBot"
+    }
+  ],
+  "pulleys": [
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.019098593,
+      "flangeDiameter": 0.023,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2576",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_15",
+      "pitchDiameter": 0.019098593,
+      "flangeDiameter": 0.023,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2577",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T14_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 14,
+      "width": "MM_9",
+      "pitchDiameter": 0.022281692,
+      "flangeDiameter": 0.026,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-1801",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T14_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 14,
+      "width": "MM_15",
+      "pitchDiameter": 0.022281692,
+      "flangeDiameter": 0.026,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-1803",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T15_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "width": "MM_9",
+      "pitchDiameter": 0.023873241,
+      "flangeDiameter": 0.028,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2253",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T15_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "width": "MM_15",
+      "pitchDiameter": 0.023873241,
+      "flangeDiameter": 0.028,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2258",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_9",
+      "pitchDiameter": 0.025464791,
+      "flangeDiameter": 0.029,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-1802",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_15",
+      "pitchDiameter": 0.025464791,
+      "flangeDiameter": 0.029,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-1804",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_9",
+      "pitchDiameter": 0.02864789,
+      "flangeDiameter": 0.032,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-1634",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_15",
+      "pitchDiameter": 0.02864789,
+      "flangeDiameter": 0.032,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-1805",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T20_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "width": "MM_9",
+      "pitchDiameter": 0.031830989,
+      "flangeDiameter": 0.036,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2254",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T20_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "width": "MM_15",
+      "pitchDiameter": 0.031830989,
+      "flangeDiameter": 0.036,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2259",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2255",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_15",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2260",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.051,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2256",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_15",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.051,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2261",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.06,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-2257",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_15",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.06,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-2262",
+      "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T15_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "width": "MM_9",
+      "pitchDiameter": 0.023873241,
+      "flangeDiameter": 0.028,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-1420",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T15_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "width": "MM_15",
+      "pitchDiameter": 0.023873241,
+      "flangeDiameter": 0.028,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-0562",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_9",
+      "pitchDiameter": 0.02864789,
+      "flangeDiameter": 0.032,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-0563",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_15",
+      "pitchDiameter": 0.02864789,
+      "flangeDiameter": 0.032,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-0991",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T20_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "width": "MM_9",
+      "pitchDiameter": 0.031830989,
+      "flangeDiameter": 0.036,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-1754",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T20_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 20,
+      "width": "MM_15",
+      "pitchDiameter": 0.031830989,
+      "flangeDiameter": 0.036,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-1755",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-0564",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_15",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-0992",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.051,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-0565",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_15",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.051,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-0993",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.06,
+      "overallWidth": 0.0142875,
+      "partNumber": "WCP-0990",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_15",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.06,
+      "overallWidth": 0.022225,
+      "partNumber": "WCP-0994",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T30_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "flangeDiameter": 0.0508,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2036",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T30_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 30,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2037",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T36_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "flangeDiameter": 0.060325,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2038",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T36_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 36,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2039",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T42_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 42,
+      "width": "MM_9",
+      "pitchDiameter": 0.066845076,
+      "flangeDiameter": 0.06985,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2040",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T42_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 42,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.066845076,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2041",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T48_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 48,
+      "width": "MM_9",
+      "pitchDiameter": 0.076394373,
+      "flangeDiameter": 0.079375,
+      "overallWidth": 0.0142876,
+      "partNumber": "WCP-2042",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T48_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 48,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.076394373,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2043",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T60_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 60,
+      "width": "MM_9",
+      "pitchDiameter": 0.095492966,
+      "flangeDiameter": 0.098425,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2044",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T60_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 60,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.095492966,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2045",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T72_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 72,
+      "width": "MM_9",
+      "pitchDiameter": 0.114591559,
+      "flangeDiameter": 0.117475,
+      "overallWidth": 0.0141126,
+      "partNumber": "WCP-2046",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "HXL",
+      "teeth": "T72_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 72,
+      "width": "IN_5_16",
+      "pitchDiameter": 0.114591559,
+      "overallWidth": 0.0079375,
+      "partNumber": "WCP-2047",
+      "url": "https://wcproducts.com/collections/hxl/products/plastic-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "FALCON",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_15",
+      "pitchDiameter": 0.019098593,
+      "overallWidth": 0.0301,
+      "partNumber": "WCP-0319",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "KEY_8MM",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.019098593,
+      "overallWidth": 0.0145,
+      "partNumber": "WCP-0076",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "KEY_8MM",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_15",
+      "pitchDiameter": 0.019098593,
+      "overallWidth": 0.022,
+      "partNumber": "WCP-0077",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "KEY_8MM",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_9",
+      "pitchDiameter": 0.02864789,
+      "overallWidth": 0.0142876,
+      "partNumber": "WCP-1659",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_9",
+      "pitchDiameter": 0.015278875,
+      "overallWidth": 0.01905,
+      "partNumber": "WCP-1178",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_15",
+      "pitchDiameter": 0.015278875,
+      "overallWidth": 0.0317373,
+      "partNumber": "WCP-1179",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.022918312,
+      "overallWidth": 0.015875,
+      "partNumber": "WCP-0662",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.034377468,
+      "overallWidth": 0.015875,
+      "partNumber": "WCP-0663",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "HEX_1_2",
+      "teeth": "T48_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "width": "MM_9",
+      "pitchDiameter": 0.045836624,
+      "overallWidth": 0.015875,
+      "partNumber": "WCP-0664",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "HEX_1_2",
+      "teeth": "T60_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 60,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.015875,
+      "partNumber": "WCP-0665",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "FALCON",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_9",
+      "pitchDiameter": 0.015278875,
+      "overallWidth": 0.01905,
+      "partNumber": "WCP-0603",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "FALCON",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_15",
+      "pitchDiameter": 0.015278875,
+      "overallWidth": 0.0301498,
+      "partNumber": "WCP-0318",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "RS550",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.011459156,
+      "overallWidth": 0.0175,
+      "partNumber": "WCP-0614",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "GT2_3MM",
+      "bore": "RS775",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.011459156,
+      "overallWidth": 0.0195,
+      "partNumber": "WCP-0616",
+      "url": "https://wcproducts.com/products/gt2-timing-pulleys-belts"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.0127,
+      "partNumber": "am-4625",
+      "url": "https://andymark.com/products/24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_18",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.022225,
+      "partNumber": "am-4626",
+      "url": "https://andymark.com/products/24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "HEX_3_8",
+      "teeth": "T14_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 14,
+      "width": "MM_9",
+      "pitchDiameter": 0.022281692,
+      "overallWidth": 0.0127,
+      "partNumber": "am-4960",
+      "url": "https://andymark.com/products/14-tooth-0-375-in-hex-bore-htd-pulley"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "HUB",
+      "teeth": "T39_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 39,
+      "width": "MM_15_X2",
+      "pitchDiameter": 0.062070428,
+      "overallWidth": 0.037338,
+      "partNumber": "am-2361a",
+      "url": "https://andymark.com/products/39-tooth-htd-plastic-pulley-kit"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T18_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "width": "MM_9",
+      "pitchDiameter": 0.02864789,
+      "overallWidth": 0.0145,
+      "partNumber": "240107",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.0145,
+      "partNumber": "240108",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "overallWidth": 0.015875,
+      "partNumber": "240328",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.0145,
+      "partNumber": "240109",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "width": "MM_9",
+      "pitchDiameter": 0.047746483,
+      "overallWidth": 0.015875,
+      "partNumber": "240329",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.0145,
+      "partNumber": "240110",
+      "url": "https://lastanvil.com/products/pulley-htd-5-mm"
+    },
+    {
+      "vendor": "LAI",
+      "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T36_ALUMINUM_REINFORCED",
+      "material": "ALUMINUM",
+      "toothCount": 36,
+      "width": "MM_9",
+      "pitchDiameter": 0.05729578,
+      "overallWidth": 0.015875,
+      "partNumber": "240330",
+      "url": "https://lastanvil.com/products/reinforced-htd-pulley-5mm"
+    },
+    {
+      "vendor": "REV",
+      "belt": "GT2_3MM",
+      "bore": "KEY_8MM",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "MM_15",
+      "pitchDiameter": 0.015278875,
+      "overallWidth": 0.0254,
+      "partNumber": "REV-21-1909",
+      "url": "https://www.revrobotics.com/neo-pinions/"
+    },
+    {
+      "vendor": "REV",
+      "belt": "GT2_3MM",
+      "bore": "RS550",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.011459156,
+      "overallWidth": 0.015875,
+      "partNumber": "REV-21-1908",
+      "url": "https://www.revrobotics.com/550-motor-pinions/"
+    },
+    {
+      "vendor": "TTB",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T11_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 11,
+      "width": "MM_18_5",
+      "pitchDiameter": 0.017507044,
+      "overallWidth": 0.021675,
+      "partNumber": "TTB-0125",
+      "url": "https://www.thethriftybot.com/products/kraken-spline-pulleys"
+    },
+    {
+      "vendor": "TTB",
+      "belt": "HTD_5MM",
+      "bore": "BEARING",
+      "teeth": "T48_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "width": "MM_18_5",
+      "pitchDiameter": 0.076394373,
+      "overallWidth": 0.022691,
+      "partNumber": "TTB-48T",
+      "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore"
+    },
+    {
+      "vendor": "TTB",
+      "belt": "HTD_5MM",
+      "bore": "FALCON",
+      "teeth": "T11_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 11,
+      "width": "MM_18_5",
+      "pitchDiameter": 0.017507044,
+      "overallWidth": 0.021675,
+      "partNumber": "TTB-0062",
+      "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-falcon-motor-output-pulley"
+    },
+    {
+      "vendor": "TTB",
+      "belt": "HTD_5MM",
+      "bore": "KEY_8MM",
+      "teeth": "T11_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 11,
+      "width": "MM_18_5",
+      "pitchDiameter": 0.017507044,
+      "overallWidth": 0.021675,
+      "partNumber": "TTB-0061",
+      "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley"
+    }
+  ]
+}
