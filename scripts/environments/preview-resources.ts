@@ -39,9 +39,6 @@ function stagingVars(base: Json): Json {
     return (env.staging?.vars ?? {}) as Json;
 }
 
-/** Demo mode's document, which a Preview takes from staging's vars. */
-const DEMO_VARS = ["DEMO_DOCUMENT_URL"];
-
 /** The account's workers.dev subdomain, from wrangler.jsonc's staging vars. */
 export function workersSubdomainOf(base: Json): string {
     const raw = stagingVars(base).WORKERS_SUBDOMAIN;
@@ -192,12 +189,7 @@ export function previewConfig(
                 NODE_ENV: "production",
                 APP_URL: previewOrigin(name, workersSubdomainOf(base)),
                 OWNER_USER_ID: vars.OWNER_USER_ID,
-                FEATURESCRIPTS_DOCUMENT_ID: vars.FEATURESCRIPTS_DOCUMENT_ID,
-                ...Object.fromEntries(
-                    DEMO_VARS.filter((key) => key in stagingVars(base)).map(
-                        (key) => [key, stagingVars(base)[key]]
-                    )
-                )
+                FEATURESCRIPTS_DOCUMENT_ID: vars.FEATURESCRIPTS_DOCUMENT_ID
             },
             d1_databases: [d1Binding(name, ids, build)],
             kv_namespaces: [{ binding: "KV", id: ids.kvId }],

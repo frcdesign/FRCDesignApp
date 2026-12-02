@@ -1,4 +1,3 @@
-import { useCompanionHandshake } from "../../features/companion/connection";
 import {
     createFileRoute,
     Outlet,
@@ -30,7 +29,6 @@ import { usePushSync } from "../../lib/push-sync";
 import { useVersionJobToasts } from "../../features/version-manager/job-toasts";
 import { useAssemblyJobToasts } from "../../features/auto-assembly/job-toasts";
 import { RootAppError } from "../../components/root-error";
-import { EnvironmentBanner } from "../../features/environments/components/environment-banner";
 
 export const Route = createFileRoute("/app")({
     component: App,
@@ -62,7 +60,6 @@ function App() {
     const { ref: headerRef, height: headerHeight } = useElementSize();
 
     useMessageListener();
-    useCompanionHandshake();
     usePushSync();
     useVersionJobToasts();
     useAssemblyJobToasts();
@@ -71,7 +68,6 @@ function App() {
         <AppShell header={{ height: headerHeight || 56 }}>
             <AppShell.Header>
                 <div ref={headerRef}>
-                    <EnvironmentBanner />
                     <AppNavbar />
                 </div>
             </AppShell.Header>

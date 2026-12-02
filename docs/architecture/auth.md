@@ -60,9 +60,7 @@ team, plus one owner set by configuration.
   insert menu) offering **Report an issue** on closing. Fastening an insert to
   circular edges is recorded by the insert request itself, and `markHintSeen`
   shows it at once. The splash screen is recorded once a card on it is picked
-  or it is closed. FRCDesignApp Companion answering records
-  `Hint.CONNECTED_COMPANION` (see [previews.md](./previews.md)). Kept until
-  deleted; losing it only shows a dot again. The
+  or it is closed. Kept until deleted; losing it only shows a dot again. The
   day each dot shipped is listed in
   `src/frontend/features/dashboard/nudges.ts`, which marks it on the
   dashboard's Feature usage; a new hint adds its entry there.
@@ -86,10 +84,12 @@ team, plus one owner set by configuration.
    and `cad` everywhere else, an educator plan's classroom included. Onshape
    sends it only when the action URL names it. A version or microversion goes
    to `/version-error`.
-2. With no session, one whose grant is for another company than the session
-   company, or one for another user than the launch's `userId`, `/init` sends
-   the caller through sign-in and back, passing on `sessionCompanyId`, marked
-   so it never loops.
+2. With no session, one whose grant is for neither the session company nor
+   the document's company, or one for another user than the launch's `userId`,
+   `/init` sends the caller through sign-in and back, marked
+   (`SIGN_IN_ATTEMPTED_PARAM`) so it never loops. It passes on
+   `sessionCompanyId`, except for a personal document, whose personal account
+   only Onshape's chooser offers.
 3. `/auth/sign-in?sessionCompanyId=` stores `{ state, redirectUrl }` in the
    login cookie and redirects to Onshape's authorize page. It names the session
    company as `company_id` when it is an enterprise's (`getSignInCompanyId`),
@@ -121,11 +121,17 @@ team, plus one owner set by configuration.
    `problem` (`AccessProblem`): `classroom` for a classroom's document;
    `other-account` for a personal one under a company's grant (`sessioninfo`),
    which only the caller can have chosen; and `view-only` otherwise. A
-   document that sends no `permissionSet` opens the app.
+   document that sends no `permissionSet` opens the app. `other-account` on
+   the `/init` the access page's **Sign in** returns to
+   (`PERSONAL_SIGN_IN_PARAM`) is `other-account-again`: the caller chose the
+   enterprise again.
 6. `/document-access` says the app can't edit the document, and what to do:
     - **`other-account` on a personal document**: "Sign in and choose your
-      personal account". **Sign in** goes through sign-in naming no company and
-      back to `/init`.
+      personal account, cad.onshape.com". **Sign in** goes through sign-in
+      naming no company and back to `/init`, marked as signed in already, so
+      `/init` keeps the account chosen rather than asking for the session's.
+    - **`other-account-again`**: "Onshape signed you in to your enterprise
+      again", and the same **Sign in**.
     - **`classroom`**: the grant for a classroom is the caller's to give on
       Onshape's side, so **Open Applications page** opens Onshape's
       Applications page (`/user/applications` on the launch's server).
@@ -154,7 +160,7 @@ Onshape:
 - `getUserId` — resolved from Onshape once and kept on the session.
 - `getAccessLevel(libraryId)` — see below.
 - `isAuthenticated` — the session works, its company matches the launch's
-  session company, **and** its user is the launch's `userId` when Onshape
+  session company or the document's company, **and** its user is the launch's `userId` when Onshape
   sends one.
 
 ### Access levels
@@ -209,22 +215,21 @@ each of them and each guard reads that library's access. The section and the
 
 ## Environment variables
 
-| Name                                     | Where it is set                                      | Read by                                            | Effect                                                                                                  |
-| ---------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | Secrets per environment; `.env` locally              | `onshape-oauth.ts`                                 | The Onshape OAuth app                                                                                   |
-| `OWNER_USER_ID`                          | `wrangler.jsonc` vars                                | `request-auth.ts`, `background-sessions.ts`        | The owner; unset grants nobody                                                                          |
-| `NODE_ENV`                               | `wrangler.jsonc` vars                                | `request-auth.ts`                                  | Anything but `production` arms the two dev overrides below                                              |
-| `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                               | Server and client                                  | Server grants it (dev only); client views the app at it by default                                      |
-| `FORCE_SIGNED_IN`                        | `.env`                                               | `request-auth.ts`                                  | Dev only: signed in as a fake user with no Onshape session                                              |
-| `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev     | `onshape-oauth.ts`, webhooks, `vite.config.ts`     | Where the app is served: the OAuth redirect uri, every webhook url, and the host the dev server accepts |
-| `ENVIRONMENT`, `PREVIEW_NAME`            | `wrangler.jsonc` vars; a Preview's from CI           | `environments/choice.ts`, `preview-auth/routes.ts` | Which deployment this is; a Preview signs in through staging ([environments.md](./environments.md))     |
-| `GITHUB_TOKEN`                           | Staging's secret, optional                           | `environments/previews.ts`                         | A read-only token the picker lists pull requests with; unset asks GitHub without one                    |
-| `DEMO_DOCUMENT_URL`                      | Staging's `wrangler.jsonc` vars; a Preview's from CI | `environments/demo.ts`, `onshape/read-only.ts`     | Demo mode's document, public and open in its workspace, which nothing writes to; unset offers none      |
-| `FEATURESCRIPTS_DOCUMENT_ID`             | `wrangler.jsonc` vars                                | `featurescripts/workflow.ts`                       | The frontend document the FeatureScripts tab loads; unset loads nothing                                 |
-| `DISCORD_APP_WEBHOOK_URL`                | Secret per environment; `.env` locally               | `feedback/channels.ts`                             | Discord webhook for reports about the app and the Version Manager; unset refuses them                   |
-| `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                             | The same, for FRCDesignLib and MKCad                                                                    |
-| `DISCORD_CONFIG_LIB_WEBHOOK_URL`         | Secret per environment; `.env` locally               | `feedback/channels.ts`                             | The same, for ConfigLib                                                                                 |
-| `DISCORD_FEATURESCRIPTS_WEBHOOK_URL`     | Secret per environment; `.env` locally               | `feedback/channels.ts`                             | The same, for FeatureScripts                                                                            |
+| Name                                     | Where it is set                                  | Read by                                            | Effect                                                                                                  |
+| ---------------------------------------- | ------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | Secrets per environment; `.env` locally          | `onshape-oauth.ts`                                 | The Onshape OAuth app                                                                                   |
+| `OWNER_USER_ID`                          | `wrangler.jsonc` vars                            | `request-auth.ts`, `background-sessions.ts`        | The owner; unset grants nobody                                                                          |
+| `NODE_ENV`                               | `wrangler.jsonc` vars                            | `request-auth.ts`                                  | Anything but `production` arms the two dev overrides below                                              |
+| `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                           | Server and client                                  | Server grants it (dev only); client views the app at it by default                                      |
+| `FORCE_SIGNED_IN`                        | `.env`                                           | `request-auth.ts`                                  | Dev only: signed in as a fake user with no Onshape session                                              |
+| `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev | `onshape-oauth.ts`, webhooks, `vite.config.ts`     | Where the app is served: the OAuth redirect uri, every webhook url, and the host the dev server accepts |
+| `ENVIRONMENT`, `PREVIEW_NAME`            | `wrangler.jsonc` vars; a Preview's from CI       | `environments/choice.ts`, `preview-auth/routes.ts` | Which deployment this is; a Preview signs in through staging ([environments.md](./environments.md))     |
+| `GITHUB_TOKEN`                           | Staging's secret, optional                       | `environments/previews.ts`                         | A read-only token the picker lists pull requests with; unset asks GitHub without one                    |
+| `FEATURESCRIPTS_DOCUMENT_ID`             | `wrangler.jsonc` vars                            | `featurescripts/workflow.ts`                       | The frontend document the FeatureScripts tab loads; unset loads nothing                                 |
+| `DISCORD_APP_WEBHOOK_URL`                | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | Discord webhook for reports about the app and the Version Manager; unset refuses them                   |
+| `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL`     | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for FRCDesignLib and MKCad                                                                    |
+| `DISCORD_CONFIG_LIB_WEBHOOK_URL`         | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for ConfigLib                                                                                 |
+| `DISCORD_FEATURESCRIPTS_WEBHOOK_URL`     | Secret per environment; `.env` locally           | `feedback/channels.ts`                             | The same, for FeatureScripts                                                                            |
 
 `README.md` also lists `API_ACCESS_KEY` and `API_SECRET_KEY`, which no code
 reads.
@@ -272,6 +277,7 @@ missing.
 | The session is another user's than the launch's                  | `/init` sends the caller through sign-in for the session company                                       | Automatic, once                                            |
 | A classroom's document the grant can't edit                      | `/init` sends the launch to `/document-access` with `classroom`                                        | **Open Applications page**; **Send a report**              |
 | A company's grant for a personal document                        | `/init` sends the launch to `/document-access`                                                         | **Sign in**, choosing the personal account                 |
+| The caller chose the enterprise again at that **Sign in**        | `/init` sends the launch to `/document-access` with `other-account-again`                              | **Sign in**, choosing cad.onshape.com                      |
 | Document public or shared view-only                              | `/init` sends the launch to `/document-access`                                                         | Edit access from the document's owner                      |
 | Team membership changed in Onshape                               | Synced when its webhook arrives                                                                        | **Refresh** beside the admin team, for a missed delivery   |
 | No saved background session                                      | A load whose requester's session lapses fails                                                          | The owner or a team member opens the app                   |
@@ -302,6 +308,11 @@ missing.
   and then can't see the owner's own document. Onshape names the launching
   user in `userId`, and the session's user comes back with its company from
   the same `sessioninfo` call, so comparing them costs nothing.
+- **A personal grant opens a personal document from any session.** An
+  enterprise's grant can't edit a personal document, and OAuth can't be asked
+  for the personal account. Holding the session to the session company made
+  `/init` sign in as the enterprise again straight after the caller chose
+  their personal account, so **Sign in** on the access page never took.
 - **Onshape teams as the permission source.** Library admins already manage the
   documents in Onshape; the app mirrors that rather than keeping its own roles.
 - **Synced, not live.** Asking Onshape on every request would spend the

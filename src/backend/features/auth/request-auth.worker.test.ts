@@ -225,6 +225,13 @@ describe("the launch's sign-in check", () => {
         ).toBe("/auth/sign-in");
     });
 
+    // Signing in as the enterprise again would take the personal grant away.
+    it("takes a personal session for a personal document in an enterprise's session", async () => {
+        expect(
+            await launchAs("user-a", "companyId=cad&sessionCompanyId=company-1")
+        ).toBe("/");
+    });
+
     it("takes the session's word for it when the launch names nobody", async () => {
         expect(await launchAs("user-a", "")).toBe("/");
     });

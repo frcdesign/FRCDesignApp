@@ -1,0 +1,94 @@
+import { List, Text } from "@mantine/core";
+import { modals } from "@mantine/modals";
+import { notifications } from "@mantine/notifications";
+import {
+    type PushConflict,
+    type PushResult
+} from "@backend/features/featurescript-push/contract";
+import { m } from "../../../paraglide/messages";
+import { getPushTarget, pushFeatureScripts } from "../picker-queries";
+
+function describeConflict({ path, lastPushedFrom }: PushConflict): string {
+    return lastPushedFrom === undefined
+        ? m.pushFeatureScriptsEditedInOnshape({ path })
+        : m.pushFeatureScriptsPushedFromBranch({
+              path,
+              branch: lastPushedFrom
+          });
+}
+
+function report(result: PushResult): void {
+    notifications.show({
+        message: m.pushFeatureScriptsDone({
+            created: result.created.length,
+            updated: result.updated.length
+        })
+    });
+}
+
+async function push(overwrite: string[]): Promise<void> {
+    try {
+        const result = await pushFeatureScripts(overwrite);
+        if (result.conflicts.length === 0) {
+            report(result);
+            return;
+        }
+        modals.openConfirmModal({
+            title: m.pushFeatureScriptsConflictTitle(),
+            children: (
+                <>
+                    <Text size="sm">
+                        {m.pushFeatureScriptsConflictDescription()}
+                    </Text>
+                    <List size="sm" mt="xs">
+                        {result.conflicts.map((conflict) => (
+                            <List.Item key={conflict.path}>
+                                {describeConflict(conflict)}
+                            </List.Item>
+                        ))}
+                    </List>
+                </>
+            ),
+            labels: {
+                confirm: m.pushFeatureScriptsOverwrite(),
+                cancel: m.pushFeatureScriptsCancel()
+            },
+            onConfirm: () =>
+                void push(result.conflicts.map((conflict) => conflict.path))
+        });
+    } catch (error) {
+        notifications.show({
+            color: "red",
+            message: m.pushFeatureScriptsFailed()
+        });
+        console.error("Push FeatureScripts failed", error);
+    }
+}
+
+/**
+ * A pull request's Preview: writes its FeatureScripts to the user's
+ * FeatureScript document, asking before overwriting a studio changed elsewhere.
+ * `launchQuery` reopens the panel on staging, whose build menu sets the document.
+ */
+export async function startPushFeatureScripts(
+    launchQuery: string
+): Promise<void> {
+    const target = await getPushTarget();
+    if (target.canEdit) {
+        await push([]);
+        return;
+    }
+    modals.openConfirmModal({
+        title: m.pushFeatureScriptsNoAccessTitle(),
+        children: (
+            <Text size="sm">{m.pushFeatureScriptsNoAccessDescription()}</Text>
+        ),
+        labels: {
+            confirm: m.pushFeatureScriptsBackToStaging(),
+            cancel: m.pushFeatureScriptsCancel()
+        },
+        onConfirm: () => {
+            window.location.href = `${target.settingsUrl}?${launchQuery}`;
+        }
+    });
+}

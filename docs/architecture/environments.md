@@ -58,7 +58,7 @@ GET /api/environment
 `src/backend/features/environments/contract.ts`
 
 ```ts
-/** GET /api/environment: which deployment this is, for the banner and demo mode. */
+/** GET /api/environment: which deployment this is, for the build menu and demo mode. */
 interface EnvironmentInfo {
     kind: EnvironmentKind;
     /** A Preview's pull request; undefined for the seed's Preview. */
@@ -66,7 +66,7 @@ interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** On staging and in a pull request's Preview, once `DEMO_DOCUMENT_URL` names a public document with a Part Studio and an Assembly. */
+    /** On staging and in a pull request's Preview: the seed's test document (`environments/demo.ts`). */
     demo?: DemoDocument;
 }
 
@@ -93,9 +93,7 @@ function useDemoReadOnly(): string | undefined;
 `src/backend/features/environments/demo.ts`
 
 ```ts
-/** The url's document, workspace and tab; undefined unless it names a workspace. */
-function parseDemoUrl(url: string | undefined): DemoUrl | undefined;
-/** The document no call may change, known without asking Onshape. */
+/** The seed's first document, where demo mode is offered: the document no call may change. */
 function demoDocumentIdOf(env: AppBindings): string | undefined;
 /** The demo document with a Part Studio and an Assembly, read without credentials and kept a day. */
 function resolveDemoDocument(
@@ -298,7 +296,7 @@ interface EnvironmentList {
     previews: LivePreview[];
     /** The Preview this browser opens; undefined for staging. */
     chosen?: PreviewName;
-    /** The seed's Preview is offered to the owner alone. */
+    /** The owner, while the seed's Preview answers. */
     canOpenSeed: boolean;
     settings: PreviewSettings;
 }
@@ -376,14 +374,14 @@ build: the branch's name, from `FS_BRANCH` in CI, and the FeatureScripts it
 changed since its merge-base with staging. Each carries its `contentHash` at the
 merge-base. On staging and main it carries every FeatureScript.
 
-`src/frontend/routes/_pages/environments.tsx` is the picker;
-`src/frontend/features/environments/components/push-featurescripts-button.tsx`
-is the button.
-
-`src/frontend/features/environments/components/environment-banner.tsx`
+`src/frontend/features/environments/components/environment-menu.tsx` is the
+navbar's build menu, and the picker on staging.
+`src/frontend/features/environments/components/push-featurescripts.tsx`
+is its **Push FeatureScripts**.
 
 ```ts
-function EnvironmentBanner(): ReactNode;
+function EnvironmentMenu(): ReactNode;
+function startPushFeatureScripts(launchQuery: string): Promise<void>;
 ```
 
 The seed's tooling:
@@ -403,7 +401,7 @@ The seed's tooling:
 | `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
 | `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                              | 8 hours                       |
 | `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`              | 30 days                       |
-| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's ids, by `DEMO_DOCUMENT_URL`                  | A day                         |
+| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's workspace and tabs                           | A day                         |
 | `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
 | `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
 | A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
@@ -468,11 +466,13 @@ Cloudflare token can be read.
    wrangler config is never read. It also sets a random `RENDER_TICKET_SECRET`
    for this deploy, and uploads OpenCascade's WebAssembly to the parts cache,
    for the browser's renderer.
-7. A new D1 gets the seed's `d1.sql`. Then the artifact's migrations are
+7. A new D1 gets the seed's `d1.sql`, if Rebuild seed has made one; without
+   it the Preview starts empty. Then the artifact's migrations are
    applied; they reach only this Preview's D1.
 8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
    its url on the pull request.
-9. A new Preview copies the seed's thumbnails in, a page per call.
+9. A new Preview given the seed copies the seed's thumbnails in, a page per
+   call.
 
 `preview-closed.yml` is trusted the same way: on `workflow_run` of the build's
 close event, from the default branch. It empties the bucket, deletes the
@@ -495,8 +495,9 @@ A Preview's Workflow binding would run the base Worker's code, so
 
 1. The owner runs **Rebuild seed** on `staging`. It makes the seed Preview's
    resources afresh and deploys it.
-2. The owner picks **Seed** in staging's picker. Staging signs the seed
-   Preview in as the owner, and as no one else.
+2. The owner picks **Seed** in staging's build menu, offered while the seed's
+   Preview answers. Staging signs the seed Preview in as the owner, and as no
+   one else.
 3. On the seed Preview's `/seed` page, **Build seed** loads `seed.toml`'s
    groups, forced, as the owner.
 4. **Finish and archive** finalizes the seed and copies its thumbnails to the
@@ -506,25 +507,30 @@ A Preview's Workflow binding would run the base Worker's code, so
 
 ### The picker
 
-1. Staging's banner links **Switch** to `/environments`, keeping the launch.
-2. The picker lists staging, the live Previews, and **Seed** for the owner.
-   A Preview is live when its pull request is open on this repository and its
-   `/api/environment` answers as a Preview.
+1. The navbar names the build, **Staging**, **PR #n** or **Seed**, in a
+   menu. Production has none.
+2. On staging, opening it lists staging and the live Previews under **Open in
+   this panel**, and **Seed** under **Owner** for the owner. A Preview is live
+   when its pull request is open on this repository and its
+   `/api/environment` answers as a Preview. The seed is live when its
+   `/api/environment` answers.
 3. Choosing one sets this browser's choice and reopens the panel through
    `/init`.
-4. A Preview's banner has **Back to staging**, which clears the choice.
-5. When `/init` finds the chosen pull request closed, it drops the choice and
-   opens staging.
+4. A Preview's menu has **Back to staging**, which clears the choice. Staging's
+   menu then offers the other builds.
+5. When `/init` finds the chosen pull request closed, or the seed not
+   answering, it drops the choice and opens staging.
 
-The picker's **Settings** hold the **FeatureScript document**, by url or id.
+Staging's menu has **Preview settings**, a dialog holding the **FeatureScript
+document**, by url or id.
 Staging keeps it in `preview_settings` and puts it in each grant, so the
 Preview knows where Push FeatureScripts writes.
 
 ### Push FeatureScripts
 
-1. In a pull request's Preview, the banner's **Push FeatureScripts** first asks
-   `push-target` whether the user can edit their FeatureScript document. If not,
-   it offers the picker's settings.
+1. In a pull request's Preview, the build menu's **Push FeatureScripts** first
+   asks `push-target` whether the user can edit their FeatureScript document.
+   If not, it offers **Back to staging**, whose menu has **Preview settings**.
 2. `pushFeatureScripts` lists the main workspace's tabs, and pairs every
    FeatureScript and image in the code folder with one (`pairTabs`). In the
    backend document a path takes the tab `fs-studios.json` names; otherwise,
@@ -552,12 +558,12 @@ its element id, and deletes the tabs of deleted files.
 
 ### Demo mode
 
-1. `DEMO_DOCUMENT_URL` names a public or link-shared document, open in its
-   workspace. A Preview takes it from staging's vars (`preview-config.ts`).
+1. The demo document is the seed's first group in `seed.toml`, the
+   FRCDesignLib test document.
 2. Staging and a pull request's Preview send `demo` in `/api/environment`.
-   `resolveDemoDocument` lists the document's tabs without credentials: the
-   tab the url is open in for its kind, else the first Part Studio and the
-   first Assembly. What it finds is kept in `demo-document` for a day.
+   `resolveDemoDocument` reads the document's default workspace and tabs
+   without credentials, and takes its first Part Studio and first Assembly.
+   What it finds is kept in `demo-document` for a day.
 3. Settings' **Demo document** offers it to anyone signed in outside Onshape.
 4. Choosing **Part Studio** or **Assembly** opens the panel as if Onshape had
    launched it in that tab. Reads reach Onshape for real.
@@ -572,7 +578,7 @@ its element id, and deletes the tabs of deleted files.
 
 ## Invariants
 
-- Production shows no banner; staging and every Preview do.
+- Production shows no build menu; staging and every Preview do.
 - A Preview's name is `pr-<number>` or `seed`, and its origin is
   `previewOrigin(name)`. Nothing else is taken as a Preview's origin.
 
@@ -606,7 +612,8 @@ its element id, and deletes the tabs of deleted files.
 - Every studio it writes ends with a push record in the same call.
 - It never deletes a tab and never commits.
 - The picker's choice is per person and per browser; a closed pull request's
-  choice is dropped at the next `/init`.
+  choice, or a seed that doesn't answer, is dropped at the next `/init`. No
+  choice leaves the panel on a build that isn't there.
 
 ## Failure and recovery
 
@@ -615,7 +622,7 @@ its element id, and deletes the tabs of deleted files.
 | A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging | Open the panel again                           |
 | The staging session can't refresh       | Staging's token route fails with a 401                                        | Sign in on staging again                       |
 | Staging is down                         | A Preview can't sign in, or refresh once its token expires                    | Wait for staging                               |
-| GitHub refuses the picker's listing     | The picker fails to load; `/init` keeps the choice                            | Set `GITHUB_TOKEN` on staging                  |
+| GitHub rate-limits the picker's listing | The menu says "GitHub rate limit reached"; `/init` keeps the choice           | Set `GITHUB_TOKEN` on staging                  |
 | A file imports a tab its document lacks | The push fails naming it                                                      | Push it with `fs push NAME --to` that document |
 | A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                           | Fix the step; start another                    |
 | Rebuild seed waits forever              | The job times out after four hours                                            | Build and finish the seed, then run it again   |
@@ -623,6 +630,11 @@ its element id, and deletes the tabs of deleted files.
 
 ## Decisions
 
+- **The picker is the navbar's menu, not a page.** It sits beside the app's
+  own controls, in the same UI. A Preview can't list the builds, which needs
+  staging's cookies, so its menu goes back to staging instead.
+- **The seed is offered only while it answers.** A choice of a Preview that
+  isn't up sends every launch of the panel to nothing, with no menu to leave by.
 - **No workspace per pull request.** As with git branches, two pull requests
   shouldn't change one studio at once; the push record catches it.
 - **Conflicts are decided from a record in Onshape, not git history.** Every
@@ -660,10 +672,10 @@ its element id, and deletes the tabs of deleted files.
 - **The demo document's guard is in the Worker** (`refuseReadOnlyWrite`), for
   every call the app makes. It keeps honest code off the demo document; it
   isn't a security boundary.
-- **The demo document is one url in config,** not secret. The tabs are read
-  from it, without credentials, so the document has to be public or shared by
-  link. A Preview takes the url from staging's vars, so its
-  `/api/environment` asks nothing of staging.
+- **The demo document is the seed's test document,** so there's nothing else
+  to keep up in Onshape or in config. Its tabs are read without credentials,
+  so it has to stay public or shared by link, as `fs` already needs. The app
+  can't write to it on staging or in a Preview; `fs`'s test releases still do.
 
 - **Previews are named by pull request number,** not branch. A number needs
   no escaping into a hostname, and survives a branch rename.

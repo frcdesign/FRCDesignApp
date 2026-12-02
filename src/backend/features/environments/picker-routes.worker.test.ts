@@ -2,7 +2,8 @@ import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
-import { parseDemoUrl, resolveDemoDocument } from "./demo";
+import { demoDocumentIdOf, resolveDemoDocument } from "./demo";
+import { LibraryId } from "../library/library-id";
 import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
 import { BACKEND_DOCUMENT_ID } from "./settings";
@@ -16,8 +17,13 @@ const STAGING = {
 const CHOICE = "__Host-frc-design-app-preview";
 const DOCUMENT = "a".repeat(24);
 
-/** GitHub's open pull requests, and which of their Previews answer. */
-function fakeGitHub(open: number[], live: number[], forks: number[] = []) {
+/** GitHub's open pull requests, and which of their Previews answer; the seed's when `seedLive`. */
+function fakeGitHub(
+    open: number[],
+    live: number[],
+    forks: number[] = [],
+    seedLive = false
+) {
     return vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
         const url = String(input instanceof Request ? input.url : input);
         if (url.startsWith("https://api.github.com/")) {
@@ -39,8 +45,9 @@ function fakeGitHub(open: number[], live: number[], forks: number[] = []) {
             );
         }
         const number = Number(/pr-(\d+)-/.exec(url)?.[1]);
+        const isSeed = url.startsWith(previewOrigin("seed", SUBDOMAIN));
         return Promise.resolve(
-            live.includes(number)
+            (isSeed && seedLive) || live.includes(number)
                 ? Response.json({ kind: "preview" })
                 : new Response("", { status: 404 })
         );
@@ -59,6 +66,25 @@ describe("staging's picker", () => {
     beforeEach(() => resetDb(getDb(env.DB)));
     afterEach(() => vi.restoreAllMocks());
 
+    it("names GitHub's rate limit when it refuses the listing", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("{}", {
+                status: 403,
+                headers: {
+                    "x-ratelimit-remaining": "0",
+                    "x-ratelimit-reset": String(
+                        Math.floor(Date.now() / 1000) + 600
+                    )
+                }
+            })
+        );
+        const res = await request("/api/environments");
+        expect(res.status).toBe(429);
+        expect(await res.json()).toMatchObject({
+            message: "GitHub rate limit reached"
+        });
+    });
+
     it("lists this repository's open pull requests with a live Preview", async () => {
         fakeGitHub([3, 5, 7], [5, 7], [9]);
         const res = await request("/api/environments");
@@ -75,19 +101,35 @@ describe("staging's picker", () => {
         });
     });
 
+    const choose = (preview: string | null, userId = "user") =>
+        request(
+            "/api/environments/choice",
+            jsonRequest("POST", { preview }),
+            userId
+        );
+
     it("chooses only a live Preview, and the seed's for the owner alone", async () => {
-        fakeGitHub([5], [5]);
-        const choose = (preview: string | null, userId = "user") =>
-            request(
-                "/api/environments/choice",
-                jsonRequest("POST", { preview }),
-                userId
-            );
+        fakeGitHub([5], [5], [], true);
         const chosen = await choose("pr-5");
         expect(chosen.headers.get("Set-Cookie")).toContain(`${CHOICE}=pr-5`);
         expect((await choose("pr-6")).status).toBe(404);
         expect((await choose("seed")).status).toBe(404);
         expect((await choose("seed", env.OWNER_USER_ID)).status).toBe(200);
+    });
+
+    // Choosing a seed that isn't deployed would leave the panel nowhere to open.
+    it("offers the seed only while its Preview answers", async () => {
+        fakeGitHub([], []);
+        const res = await request("/api/environments", {}, env.OWNER_USER_ID);
+        const list = await res.json<EnvironmentList>();
+        expect(list.canOpenSeed).toBe(false);
+        expect((await choose("seed", env.OWNER_USER_ID)).status).toBe(404);
+
+        const open = await request("/init?documentId=d", {
+            headers: { Cookie: `${CHOICE}=seed` }
+        });
+        expect(open.headers.get("Location")).not.toContain("seed");
+        expect(open.headers.get("Set-Cookie")).toContain(`${CHOICE}=;`);
     });
 
     it("keeps the FeatureScript document a user picks, by url or id", async () => {
@@ -153,75 +195,62 @@ describe("demo mode's document", () => {
     const WORKSPACE = "b".repeat(24);
     const STUDIO = "c".repeat(24);
     const ASSEMBLY = "d".repeat(24);
-    const URL_ = `https://cad.onshape.com/documents/${DOCUMENT}/w/${WORKSPACE}/e/${STUDIO}`;
+    const GROUPS = [
+        { libraryId: LibraryId.FRC_DESIGN_LIB, documentId: DOCUMENT },
+        { libraryId: LibraryId.CONFIG_LIB, documentId: "e".repeat(24) }
+    ];
     afterEach(() => vi.restoreAllMocks());
 
-    it("reads a document url, which has to name its workspace", () => {
-        expect(parseDemoUrl(URL_)).toEqual({
-            documentId: DOCUMENT,
-            workspaceId: WORKSPACE,
-            elementId: STUDIO
-        });
+    it("is the seed's first document, offered on staging and pull requests' Previews alone", () => {
+        expect(demoDocumentIdOf(STAGING, GROUPS)).toBe(DOCUMENT);
         expect(
-            parseDemoUrl(`https://cad.onshape.com/documents/${DOCUMENT}`)
-        ).toBeUndefined();
+            demoDocumentIdOf(
+                { ENVIRONMENT: "preview", PREVIEW_NAME: "pr-3" },
+                GROUPS
+            )
+        ).toBe(DOCUMENT);
+        for (const env of [
+            { ENVIRONMENT: "production" },
+            { ENVIRONMENT: undefined },
+            { ENVIRONMENT: "preview", PREVIEW_NAME: "seed" }
+        ]) {
+            expect(demoDocumentIdOf(env, GROUPS)).toBeUndefined();
+        }
     });
 
-    it("finds its Part Studio and Assembly without credentials, and keeps them", async () => {
+    it("finds its workspace and first Part Studio and Assembly without credentials, and keeps them", async () => {
         const fetchMock = vi
             .spyOn(globalThis, "fetch")
-            .mockImplementation((_input, init) => {
+            .mockImplementation((input, init) => {
                 expect(new Headers(init?.headers).has("Authorization")).toBe(
                     false
                 );
+                const url = input instanceof Request ? input.url : input;
                 return Promise.resolve(
-                    Response.json([
-                        { id: "e".repeat(24), elementType: "BLOB" },
-                        { id: ASSEMBLY, elementType: "ASSEMBLY" },
-                        { id: STUDIO, elementType: "PARTSTUDIO" }
-                    ])
+                    new URL(url).pathname.endsWith("/elements")
+                        ? Response.json([
+                              { id: "f".repeat(24), elementType: "BLOB" },
+                              { id: ASSEMBLY, elementType: "ASSEMBLY" },
+                              { id: STUDIO, elementType: "PARTSTUDIO" }
+                          ])
+                        : Response.json({ defaultWorkspace: { id: WORKSPACE } })
                 );
             });
-        const ask = async () =>
-            (
-                await (
-                    await createTestApp().request(
-                        "/api/environment",
-                        {},
-                        {
-                            ...STAGING,
-                            DEMO_DOCUMENT_URL: URL_
-                        }
-                    )
-                ).json<{ demo?: unknown }>()
-            ).demo;
         const demo = {
             documentId: DOCUMENT,
             workspaceId: WORKSPACE,
             partStudioId: STUDIO,
             assemblyId: ASSEMBLY
         };
-        expect(await ask()).toEqual(demo);
-        expect(await ask()).toEqual(demo);
-        expect(fetchMock).toHaveBeenCalledTimes(1);
+        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
+        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
+        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
-    it("offers none in production, or when Onshape won't show the document", async () => {
+    it("offers none when Onshape won't show the document", async () => {
         vi.spyOn(globalThis, "fetch").mockResolvedValue(
             new Response("", { status: 403 })
         );
-        expect(
-            await resolveDemoDocument({
-                ...STAGING,
-                DEMO_DOCUMENT_URL: `https://cad.onshape.com/documents/${"f".repeat(24)}/w/${WORKSPACE}`
-            })
-        ).toBeUndefined();
-        expect(
-            await resolveDemoDocument({
-                ...env,
-                ENVIRONMENT: "production",
-                DEMO_DOCUMENT_URL: URL_
-            })
-        ).toBeUndefined();
+        expect(await resolveDemoDocument(STAGING, GROUPS)).toBeUndefined();
     });
 });
