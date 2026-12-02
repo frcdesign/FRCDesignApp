@@ -632,13 +632,12 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
     const pitchHalf = fit(pressure).pitchHalf;
     if (!Number.isFinite(pitchHalf)) throw new Error("Found no flank to fit");
 
-    // A tooth's middle, and its roots' angle from the apex
+    // A tooth's middle
     const pitch = (2 * Math.PI) / teeth;
     const middles = teethAt(low.loop, (low.root + low.tip) / 2).map((t) => t.middle);
     const sin = middles.reduce((s, m) => s + Math.sin(m * teeth), 0);
     const cos = middles.reduce((s, m) => s + Math.cos(m * teeth), 0);
     const toothAngle = (((Math.atan2(sin, cos) / teeth) % pitch) + pitch) % pitch;
-    const rootAngle = (polar(low, low.root, apex) + polar(high, high.root, apex)) / 2;
 
     /** Its outline through the middle of a tooth (or a gap, `offset` half a pitch) whose cut has no holes in it. */
     const outlineAt = (offset: number): Point[] => {
@@ -658,6 +657,18 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
     };
     const outline = outlineAt(0);
     const gapOutline = outlineAt(pitch / 2);
+    // Its roots' angle from the apex: through a gap's middle, its outline runs straight along its root toward the apex.
+    // Cuts across its teeth find them apart somewhere up a filleted root, so they're only for an outline without one
+    let rootAngle = (polar(low, low.root, apex) + polar(high, high.root, apex)) / 2;
+    let rootRun = 2.5;
+    for (let i = 0; i < gapOutline.length; i++) {
+        const [a, b] = [gapOutline[i]!, gapOutline[(i + 1) % gapOutline.length]!];
+        const [pa, pb] = [Math.atan2(a[0], apex - a[1]), Math.atan2(b[0], apex - b[1])];
+        const run = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (Math.abs(pa - pb) < 1e-3 && pa < pitchAngle && pa > pitchAngle - Math.PI / 12 && run > rootRun) {
+            [rootAngle, rootRun] = [(pa + pb) / 2, run];
+        }
+    }
 
     // Its gaps: where the outline crosses the root cone's line, from the apex
     const rootLine = (z: number): number => (apex - z) * Math.tan(rootAngle);

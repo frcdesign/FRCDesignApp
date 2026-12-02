@@ -66,9 +66,10 @@ back, its axis up the Z axis toward its apex, then:
    its tips is a cone a little further from it, and a mirrored placement misplaces `Cone()`'s apex. Else (WCP's 12 DP roots are filleted), its flanks are cones through its apex,
    so a tooth is as wide at the same angle from it: the apex is the height at which the two cuts agree.
 3. From the apex: the pressure angle whose spherical involutes fit its flanks best is its own, and with it, the tooth
-   thickness on its pitch cone (from its teeth and its mate's, at a right angle) that fits them. Its roots' and tips' angles from
-   its axis, and where its gaps end along its pitch cone (`gapReach`, over the cone distance), come from the cuts and
-   its outline.
+   thickness on its pitch cone (from its teeth and its mate's, at a right angle) that fits them. Its tips' angle from
+   its axis, and where its gaps end along its pitch cone (`gapReach`, over the cone distance), come from its outline.
+   Its roots' angle is where its outline through a gap's middle runs straight toward its apex: the bottom of a
+   filleted root, which the cuts can't find. Without such a run, it's where the cuts find its teeth apart.
 4. Cuts through its axis, at a tooth's middle and at a gap's, give its turned outlines (`outline`, `gapOutline`): `[r,
    z]` points, its bore and its bore's chamfers filled in. Engraved text, 0.001 in. deep, is smoothed away.
 5. Cuts across its axis, between the heights of its flat faces, give its bore and holes (`layers`, as lines, arcs,
