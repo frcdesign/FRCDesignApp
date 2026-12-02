@@ -11,8 +11,9 @@
  * - pulleys.gen.json: the same catalog for FRCDesign, which inserts the studio with a configuration of these option ids.
  *   FRCDesign stores those configurations in documents, so never rename or remove a released option id; add new ones.
  *
- * WCP's aluminum HTD pulleys are drawn from dimensions measured from its STEP files (vendor/, gzipped), which agree with
- * their drawings (vendor/Web-*): their teeth, flanges and widths. Both widths of a pulley share its shape: the 15 mm one
+ * WCP's aluminum HTD pulleys are drawn from dimensions measured from its STEP files, which agree with their drawings
+ * (vendor/Web-*). The STEP files aren't kept: download one from `https://wcproducts.info/files/frc/cad/<part number>.step`.
+ * Measured from them: their teeth, flanges and widths. Both widths of a pulley share its shape: the 15 mm one
  * is the 9 mm one with its teeth, and all beyond them, 7.9375 mm wider. Its teeth are Robot pulley's HTD 5 mm profile,
  * which is WCP's simplest (12T's and 15T's: a 1.499 mm groove with 0.432 mm fillets, to Robot pulley's 1.49 mm and
  * 0.42 mm).

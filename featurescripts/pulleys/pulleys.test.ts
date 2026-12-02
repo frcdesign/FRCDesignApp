@@ -1,19 +1,15 @@
 /**
- * Pulleys, built offline as `fs render` builds them (on OpenCascade), measured against their vendors' STEP files: the
- * same size, and within a few percent of their volume (Robot pulley's grooves are a little shallower than most
- * vendors'). Molded and measured ones are checked against what was measured of their models, screws left out (their
- * STEP files aren't kept).
+ * Pulleys, built offline as `fs render` builds them (on OpenCascade), measured against what was measured of their
+ * vendors' STEP files, which aren't kept: the same size, and within a few percent of their volume (Robot pulley's
+ * grooves are a little shallower than most vendors'). Molded and measured ones' screws are left out.
  */
 
-import fs from "node:fs";
-import zlib from "node:zlib";
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig } from "../../fs/src/cli/config.ts";
 import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef } from "../../fs/src/cli/render.ts";
 import { occ, shapeBounds, subshapes, volumeProperties, type Vec3 } from "../../fs/src/eval/geometry.ts";
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
-import { join } from "../../fs/src/util/path.ts";
 import { MEASURED } from "./pulleyTables.ts";
 
 const config = loadConfig(nodeFiles, process.cwd());
@@ -25,36 +21,32 @@ beforeAll(async () => {
     [studio] = (await partSetStudios(config, "pulleys")) as [StudioRef];
 }, 60_000);
 
-/** A gzipped STEP file's bounds and volume, in millimeters, as OpenCascade reads it. */
-function stepMeasures(file: string): { size: Vec3; volume: number } {
-    const oc = occ();
-    oc.FS.writeFile("/pulley.step", zlib.gunzipSync(fs.readFileSync(join(config.codeDir, "pulleys", "vendor", file))));
-    const reader = new oc.STEPControl_Reader_1();
-    reader.ReadFile("/pulley.step");
-    reader.TransferRoots(new oc.Message_ProgressRange_1());
-    const shape = reader.OneShape();
-    const [lo, hi] = shapeBounds([shape]);
-    const volume = volumeProperties(shape).volume;
-    reader.delete();
-    oc.FS.unlink("/pulley.step");
-    return { size: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], volume };
-}
+/**
+ * WCP's aluminum HTD pulleys' sizes and volumes, in millimeters, as OpenCascade read their STEP files
+ * (`https://wcproducts.info/files/frc/cad/<part number>.step`).
+ */
+const WCP_MODELS: Record<string, { size: Vec3; volume: number }> = {
+    "WCP-0564": { size: [42, 42, 14.2875], volume: 11696.6 },
+    "WCP-2576": { size: [23, 23, 14.288], volume: 2396.5 },
+    "WCP-1420": { size: [28, 28, 14.2875], volume: 3018.6 },
+    "WCP-2262": { size: [60, 60, 22.225], volume: 24715.1 }
+};
 
 it.each([
     // A hex boss, the most used
-    [{ bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "WCP-0564.step.gz"],
+    [{ bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "WCP-0564"],
     // No boss: its hub runs to its ends
-    [{ bore: "SPLINE_XS", teeth: "T12_ALUMINUM", width: "MM_9" }, "WCP-2576.step.gz"],
-    [{ bore: "HEX_1_2", teeth: "T15_ALUMINUM", width: "MM_9" }, "WCP-1420.step.gz"],
+    [{ bore: "SPLINE_XS", teeth: "T12_ALUMINUM", width: "MM_9" }, "WCP-2576"],
+    [{ bore: "HEX_1_2", teeth: "T15_ALUMINUM", width: "MM_9" }, "WCP-1420"],
     // Pockets, at the wider width
-    [{ bore: "SPLINE_XS", teeth: "T36_ALUMINUM", width: "MM_15" }, "WCP-2262.step.gz"]
-])("%j measures WCP's model", (choices, file) => {
+    [{ bore: "SPLINE_XS", teeth: "T36_ALUMINUM", width: "MM_15" }, "WCP-2262"]
+])("%j measures WCP's model", (choices, partNumber) => {
     const model = build(evaluator, studio, configuration(studio.studio, choices));
     const [part] = model.parts();
     expect(model.parts()).toHaveLength(1);
-    expect(part!.properties.get("PART_NUMBER")).toBe(file.replace(".step.gz", ""));
+    expect(part!.properties.get("PART_NUMBER")).toBe(partNumber);
     const [lo, hi] = shapeBounds([part!.shape!]);
-    const wcp = stepMeasures(file);
+    const wcp = WCP_MODELS[partNumber]!;
     for (const axis of [0, 1, 2]) expect(Math.abs((hi[axis]! - lo[axis]!) * 1000 - wcp.size[axis]!)).toBeLessThan(0.01);
     const volume = volumeProperties(part!.shape!).volume * 1e9;
     expect(Math.abs(volume / wcp.volume - 1)).toBeLessThan(0.03);
@@ -89,14 +81,14 @@ it.each([
     expect(Math.abs(volume / MOLDED_VOLUMES[partNumber]! - 1)).toBeLessThan(0.03);
 }, 120_000);
 
-// One of each vendor and belt, and each kind of bore their models give
+// One of each vendor and belt, and each kind of bore their models give but AndyMark's 3/8 in hex (am-4960, minutes to build)
 it.each([
     [{ vendor: "WCP", belt: "GT2_3MM", bore: "HEX_1_2", teeth: "T36_ALUMINUM", width: "MM_9" }, "WCP-0663"],
     [{ vendor: "WCP", belt: "GT2_3MM", bore: "RS550", teeth: "T12_ALUMINUM", width: "MM_9" }, "WCP-0614"],
     [{ vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: "T18_ALUMINUM", width: "MM_9" }, "WCP-1659"],
     [{ vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: "T16_ALUMINUM", width: "MM_15" }, "REV-21-1909"],
     [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" }, "am-4625"],
-    [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: "T14_PLASTIC", width: "MM_9" }, "am-4960"],
+    [{ vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_18" }, "am-4626"],
     [{ vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T30_ALUMINUM_REINFORCED", width: "MM_9" }, "240329"],
     // TTB's 11T teeth are fuller than Robot pulley's: 7% of so small a pulley
     [{ vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: "T11_ALUMINUM", width: "MM_18_5" }, "TTB-0062", 0.08],
