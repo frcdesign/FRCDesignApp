@@ -102,8 +102,9 @@ it.each([
 }, 120_000);
 
 it.each([
-    // A pinion, a flat gear with holes, a miter gear, and a module gear with a round bore
+    // A pinion, one on a long hub, a flat gear with holes, a miter gear, and a module gear with a round bore
     [{ vendor: "WCP", bore: "HEX_1_2", teeth: "T15_STEEL_12DP_3_1" }, "WCP-2440"],
+    [{ vendor: "WCP", bore: "HEX_3_8", teeth: "T15_STEEL_12DP_1_1" }, "WCP-0751"],
     [{ vendor: "WCP", bore: "HEX_1_2", teeth: "T45_STEEL_12DP_3_1" }, "WCP-2441"],
     [{ vendor: "AM", bore: "HEX_1_2", teeth: "T20_STEEL_M1_25_1_1" }, "am-3772"],
     [{ vendor: "TTB", bore: "ROUND_1", teeth: "T45_STEEL_M1_25_3_1_V1" }, "TTB-S-016"]

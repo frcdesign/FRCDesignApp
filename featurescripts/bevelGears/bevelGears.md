@@ -80,13 +80,13 @@ back, its axis up the Z axis toward its apex, then:
 
 The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.fs), then:
 
-1. `revolveOutline` revolves its outline through a tooth's middle.
+1. `revolveOutline` revolves its outlines through a tooth's middle (its blank) and through a gap's.
 2. `cutTeeth` cuts its gaps, as Robot gear cuts a bevel gear's: `sketchToothGap` sketches a gap of `bevelGearForm`
    (gearCommon.fs's `sphericalBevelForm`, with its vendor's pressure angle and thickness, and its roots and tips a little
    past its vendor's), on the plane square to its pitch cone at its back. It's lofted to the same gap scaled toward its
-   apex, past both ends of its vendor's gaps, patterned once per tooth, and cut from the blank.
-3. Its outline through a gap's middle is revolved and joined on, which restores its roots, hub, back and front where
-   the cut reaches past them.
+   apex, past both ends of its vendor's gaps, and patterned once per tooth.
+3. The gaps, less its outline through a gap's middle, are cut from the blank: they leave its roots, hub, back and front
+   as its vendor's are where they reach past them.
 4. `cutLayer` cuts each layer's loops through it, from its bottom to its top: its bore and holes. The layers run end
    to end from its back to its top (`throughLayers`): one too thin to measure, under engraved text, is filled by the
    one below it.

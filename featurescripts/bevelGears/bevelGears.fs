@@ -44,15 +44,11 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
         }
         const gear = choices.made;
 
-        // 1. Its blank, through a tooth's middle; its teeth's gaps cut from it, and what's left through a gap's middle
-        // joined back on
+        // 1. Its blank, through a tooth's middle, and its teeth's gaps cut from it, but for what's there through a gap's
+        // middle
         const body = revolveOutline(context, id + "blank", gear.outline);
-        cutTeeth(context, id + "teeth", body, gear);
         const gapBody = revolveOutline(context, id + "gapBlank", gear.gapOutline);
-        opBoolean(context, id + "joinGap", {
-                    "tools" : qUnion([body, gapBody]),
-                    "operationType" : BooleanOperationType.UNION
-                });
+        cutTeeth(context, id + "teeth", body, gapBody, gear);
 
         // 2. Its bore and holes, a layer at a time
         const top = max(mapArray(gear.outline, point => point[1])) * inch;
@@ -126,12 +122,13 @@ export function bevelGearForm(gear is map) returns map
 }
 
 /**
- * Cuts its teeth's gaps, as Robot gear cuts a bevel gear's: a gap sketched on the plane square to its pitch cone
+ * Cuts its teeth's gaps, but for what's in `keep` (its outline through a gap's middle, revolved), as Robot gear cuts a
+ * bevel gear's: a gap sketched on the plane square to its pitch cone
  * through the middle of the gap after its first tooth (at `toothAngle`), lofted to the same gap scaled toward its apex,
  * so its flanks run straight to it. It runs past where its vendor's gaps end (`gapReach`, along its pitch cone over
  * the cone distance), and is patterned once per tooth.
  */
-function cutTeeth(context is Context, id is Id, body is Query, gear is map)
+function cutTeeth(context is Context, id is Id, body is Query, keep is Query, gear is map)
 {
     const cones = bevelCones(gear.module, gear.teeth, gear.mateTeeth, 90 * degree);
     const pitchAngle = cones.pitchAngle;
@@ -150,7 +147,7 @@ function cutTeeth(context is Context, id is Id, body is Query, gear is map)
     const gapRadial = gapTurn.linear * radial;
     const gapAround = cross(axis, gapTurn.linear * x);
     const toothLine = 180 * degree / form.teeth;
-    const scales = [gear.gapReach[1] + 0.1, gear.gapReach[0] * 0.75];
+    const scales = [gear.gapReach[1] + 0.05, gear.gapReach[0] - 0.05];
 
     var gapFaces = [];
     for (var i, scale in scales)
@@ -175,9 +172,16 @@ function cutTeeth(context is Context, id is Id, body is Query, gear is map)
                 "transforms" : transforms,
                 "instanceNames" : names
             });
+    // Less what's there through a gap's middle, which they reach past to cut through its ends
+    const gaps = qUnion([gap, qCreatedBy(id + "gaps", EntityType.BODY)]);
+    opBoolean(context, id + "trim", {
+                "targets" : gaps,
+                "tools" : keep,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
     opBoolean(context, id + "cut", {
                 "targets" : body,
-                "tools" : qUnion([gap, qCreatedBy(id + "gaps", EntityType.BODY)]),
+                "tools" : gaps,
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
 }
