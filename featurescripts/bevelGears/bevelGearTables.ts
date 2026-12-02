@@ -28,12 +28,13 @@ const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "
 
 export const BevelGearBore = new Enum(
     "BevelGearBore",
-    ["HEX_3_8", "ROUNDED_HEX_3_8", "HEX_1_2", "KEYED_8MM"],
+    ["HEX_3_8", "ROUNDED_HEX_3_8", "HEX_1_2", "KEYED_8MM", "ROUND_1"],
     {
         HEX_3_8: "3/8 in hex",
         ROUNDED_HEX_3_8: "3/8 in rounded hex",
         HEX_1_2: "1/2 in hex",
-        KEYED_8MM: "8 mm keyed"
+        KEYED_8MM: "8 mm keyed",
+        ROUND_1: "1 in round"
     }
 );
 export const BevelGearMaterial = new Enum("BevelGearMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
@@ -77,6 +78,8 @@ export const CATALOG: Listing[] = [
     listing("WCP", "WCP-2440", '15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 15, 45, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2441", '45t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2442", '45t 3:1 Aluminum Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "ALUMINUM"),
+    listing("WCP", "WCP-0233", '45t Steel Bevel Gear (1.5 Module, 1" Round Bore)', 45, 15, { module: 1.5 }, "ROUND_1", "STEEL"),
+    listing("WCP", "WCP-0453", '45t Aluminum Bevel Gear (1.5 Module, 1" Round Bore)', 45, 15, { module: 1.5 }, "ROUND_1", "ALUMINUM"),
     listing("WCP", "WCP-0276", '15t Steel Bevel Gear (1.5 Module, 3/8" Hex Bore)', 15, 45, { module: 1.5 }, "HEX_3_8", "STEEL"),
     // https://andymark.com/search?q=bevel+gear: those with STEP files (not SDS's gears, or am-4826)
     listing("AM", "am-4869", "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear", 20, 20, { module: 1.5 }, "HEX_3_8", "STEEL"),
@@ -88,6 +91,8 @@ export const CATALOG: Listing[] = [
     // Google Drive folder it links. Thrifty Swerve's (v2, https://www.thethriftybot.com/products/thrifty-swerve-bevel-gear-kit)
     // are TTB-S-07 and TTB-S-08 in its module's STEP file, linked from https://www.thethriftybot.com/products/thrifty-swerve
     listing("TTB", "TTB-S-015", '15t v1 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v1"),
+    listing("TTB", "TTB-S-016", '45t v1 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v1"),
+    listing("TTB", "TTB-S-07", '45t v2 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v2"),
     listing("TTB", "TTB-S-08", '15t v2 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v2")
 ];
 
@@ -342,6 +347,8 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         }
         return root === undefined ? undefined : { root, tip };
     };
+    // Whether its teeth are known to face up (by its root cones), so a cut round it needn't tell
+    let facesUp = false;
     const cutAt = (across: boolean, at: number): Cut => {
         if (across) {
             // Where it crosses the plane: each edge as [radius, angle] points between NaNs. A section, not a boolean,
@@ -380,7 +387,7 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         }
         // Heights taken up or down, whichever way its teeth stand out: its tips are then its furthest
         let best: Cut | undefined;
-        for (const up of [true, false]) {
+        for (const up of facesUp ? [true] : [true, false]) {
             const sign = up ? 1 : -1;
             const loop = lines.flatMap((line) => [...line.map(([x, y, z]): Point => [sign * z, Math.atan2(y, x)]), [NaN, NaN] as Point]);
             const found = rootOf(loop);
@@ -455,8 +462,8 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
     };
     /**
      * Two cuts finding all its teeth from root to tip, that see them from different angles: two across its axis as far
-     * apart as they can be; or for a flat gear whose teeth only one such cut finds whole, that and one round its axis
-     * (OpenCascade fails cutting some round it). And whether its teeth point up, toward its apex: its tips come in
+     * apart as they can be for a gear whose teeth point up it; for a flat one, one across it and one round it, or two
+     * across it where none round it finds them whole. And whether its teeth point up, toward its apex: its tips come in
      * toward it.
      */
     const teethCuts = (): { low: Cut; high: Cut; up: boolean; z1: number; r1: number } => {
@@ -474,10 +481,12 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
             const cut = tryCut(true, z0 + (z1 - z0) * f);
             if (cut !== undefined) planes.push(cut);
         }
-        if (planes.length >= 2) {
+        const acrossBoth = (): { low: Cut; high: Cut; up: boolean; z1: number; r1: number } => {
             const [low, high] = [planes[planes.length - 1]!, planes[0]!];
             return { low, high, up: high.tip < low.tip, z1, r1 };
-        }
+        };
+        // Two across a flat gear see its teeth from much the same angle, so one goes round it if it can
+        if (planes.length >= 2 && pitchAngle <= Math.PI / 4) return acrossBoth();
         const rounds: Cut[] = [];
         for (const f of [0.7, 0.8, 0.6, 0.5, 0.9, 0.4]) {
             const cut = tryCut(false, r0 + (r1 - r0) * f);
@@ -487,6 +496,7 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
             // Without one across it, two round it as far apart as they find its teeth whole
             if (rounds.length === 2) return { low: rounds[0]!, high: rounds[1]!, up: rounds[0]!.up!, z1, r1 };
         }
+        if (planes.length >= 2) return acrossBoth();
         throw new Error("Found its teeth whole in too few cuts");
     };
     // Stood on its back, its teeth up
@@ -494,9 +504,39 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         const [lo] = bounds();
         shape = transform(shape, (trsf) => trsf.SetTranslation_1(new oc.gp_Vec_4(0, 0, -lo[2])));
     };
+    /**
+     * The apex of its gaps' roots, where they're cones, one per gap (WCP's 12 DP gears' are filleted): straight bevel
+     * gears' roots run to their apex.
+     */
+    const rootConeApex = (): number | undefined => {
+        const cones = new Map<string, { apex: number; count: number }>();
+        for (const face of geometry.subshapes(shape, "FACE")) {
+            const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+            if (surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone) {
+                const cone = surface.Cone();
+                const at = point(cone.Apex());
+                const semi = cone.SemiAngle();
+                if (Math.hypot(at[0], at[1]) < 1e-3 && semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
+                    const key = `${semi.toFixed(6)} ${at[2].toFixed(3)}`;
+                    const found = cones.get(key) ?? { apex: at[2], count: 0 };
+                    found.count++;
+                    cones.set(key, found);
+                }
+            }
+            surface.delete();
+        }
+        return [...cones.values()].find(({ count }) => count >= teeth)?.apex;
+    };
     standUp();
+    // A flat gear's cuts can't always tell which way its teeth face, but its root cones' apex can
+    const coneApex = rootConeApex();
+    if (coneApex !== undefined && coneApex < (bounds()[0][2] + bounds()[1][2]) / 2) {
+        shape = transform(shape, (trsf) => trsf.SetRotation_1(new oc.gp_Ax1_2(new oc.gp_Pnt_3(0, 0, 0), new oc.gp_Dir_4(1, 0, 0)), Math.PI));
+        standUp();
+    }
+    facesUp = coneApex !== undefined;
     let found = teethCuts();
-    if (!found.up) {
+    if (!found.up && coneApex === undefined) {
         shape = transform(shape, (trsf) => trsf.SetRotation_1(new oc.gp_Ax1_2(new oc.gp_Pnt_3(0, 0, 0), new oc.gp_Dir_4(1, 0, 0)), Math.PI));
         standUp();
         found = teethCuts();
@@ -537,9 +577,11 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         }
         return count < samples / 3 ? Infinity : sum / count;
     };
-    // Anywhere above its teeth, up to well past where its flanks' corners point
+    const rootCone = rootConeApex();
+    if (rootCone !== undefined && rootCone <= z1) throw new Error("Its roots' cones point down");
+    // Else (WCP's are filleted), anywhere above its teeth, up to well past where its flanks' corners point
     let [from, to] = [z1 + 0.1, z1 + 3 * r1];
-    for (let pass = 0; pass < 8; pass++) {
+    for (let pass = 0; rootCone === undefined && pass < 8; pass++) {
         let best = from;
         const steps = 300;
         for (let i = 0; i <= steps; i++) {
@@ -549,8 +591,8 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         const step = (to - from) / steps;
         [from, to] = [Math.max(z1 + 0.1, best - 2 * step), best + 2 * step];
     }
-    const apex = (from + to) / 2;
-    if (!Number.isFinite(mismatch(apex))) throw new Error("Found no apex its teeth's widths agree about");
+    const apex = rootCone ?? (from + to) / 2;
+    if (rootCone === undefined && !Number.isFinite(mismatch(apex))) throw new Error("Found no apex its teeth's widths agree about");
 
     // Each sample's angle from the apex, and its tooth's half width there
     const flank = [low, high].flatMap((cut, i) => [lowWidths, highWidths][i]!.map(([s, w]) => [polar(cut, s, apex), w / 2]));
