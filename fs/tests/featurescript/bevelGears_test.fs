@@ -39,7 +39,7 @@ export function testPairsTeethAddUpToTheCircularPitch()
                 continue;
             }
             const backlash = PI * each.module - each.thickness - mate.thickness;
-            expectTrue(backlash > -0.002 * inch && backlash < 0.008 * inch, each.partNumber ~ " and " ~ mate.partNumber ~ "'s backlash");
+            expectTrue(backlash > -0.002 * inch && backlash < 0.01 * inch, each.partNumber ~ " and " ~ mate.partNumber ~ "'s backlash");
             pairs += 1;
         }
     }

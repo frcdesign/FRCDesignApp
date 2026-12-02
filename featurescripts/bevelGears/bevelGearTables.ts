@@ -78,6 +78,7 @@ export const CATALOG: Listing[] = [
     listing("WCP", "WCP-2440", '15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 15, 45, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2441", '45t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "STEEL"),
     listing("WCP", "WCP-2442", '45t 3:1 Aluminum Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)', 45, 15, { dp: 12 }, "HEX_1_2", "ALUMINUM"),
+    listing("WCP", "WCP-0233", '45t Steel Bevel Gear (1.5 Module, 1" Round Bore)', 45, 15, { module: 1.5 }, "ROUND_1", "STEEL"),
     listing("WCP", "WCP-0276", '15t Steel Bevel Gear (1.5 Module, 3/8" Hex Bore)', 15, 45, { module: 1.5 }, "HEX_3_8", "STEEL"),
     // https://andymark.com/search?q=bevel+gear: those with STEP files (not SDS's gears, or am-4826)
     listing("AM", "am-4869", "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear", 20, 20, { module: 1.5 }, "HEX_3_8", "STEEL"),
@@ -253,10 +254,7 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
     const transform = (shape: any, set: (trsf: any) => void): any => {
         const trsf = new oc.gp_Trsf_1();
         set(trsf);
-        const made = new oc.BRepBuilderAPI_Transform_2(shape, trsf, true);
-        const result = made.Shape();
-        made.delete();
-        return result;
+        return new oc.BRepBuilderAPI_Transform_2(shape, trsf, true).Shape();
     };
     // Onto the Z axis, then the right way up, on its back
     let shape = transform(read, (trsf) => trsf.SetTranslation_1(new oc.gp_Vec_4(...geometry.scale(location, -1))));
@@ -508,24 +506,31 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
      * gears' roots run to their apex.
      */
     const rootConeApex = (): number | undefined => {
-        const cones = new Map<string, { apex: number; count: number }>();
+        const cones = new Map<string, { apex: number; semi: number; count: number }>();
         for (const face of geometry.subshapes(shape, "FACE")) {
             const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
             if (surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone) {
-                const cone = surface.Cone();
-                const at = point(cone.Apex());
-                // A mirrored placement (as in an assembly) makes it negative
-                const semi = Math.abs(cone.SemiAngle());
-                if (Math.hypot(at[0], at[1]) < 1e-3 && semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
-                    const key = `${semi.toFixed(6)} ${at[2].toFixed(3)}`;
-                    const found = cones.get(key) ?? { apex: at[2], count: 0 };
+                // From points on it: a mirrored placement (as in an assembly) misplaces `Cone()`'s apex and angle
+                const [u0, u1, v0, v1] = [surface.FirstUParameter(), surface.LastUParameter(), surface.FirstVParameter(), surface.LastVParameter()];
+                const at = (u: number, v: number): Point => {
+                    const p = point(surface.Value(u, v));
+                    return [Math.hypot(p[0], p[1]), p[2]];
+                };
+                const [a, b, c] = [at(u0, v0), at(u1, v0), at((u0 + u1) / 2, v1)];
+                const coaxial = Math.abs(a[0] - b[0]) < 1e-3 && Math.abs(a[1] - b[1]) < 1e-3 && Math.abs(c[1] - a[1]) > 1e-3;
+                const semi = Math.atan2(Math.abs(c[0] - a[0]), Math.abs(c[1] - a[1]));
+                if (coaxial && semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
+                    const apex = a[1] - (a[0] * (c[1] - a[1])) / (c[0] - a[0]);
+                    const key = `${semi.toFixed(5)} ${apex.toFixed(3)}`;
+                    const found = cones.get(key) ?? { apex, semi, count: 0 };
                     found.count++;
                     cones.set(key, found);
                 }
             }
             surface.delete();
         }
-        return [...cones.values()].find(({ count }) => count >= teeth)?.apex;
+        // Nearest its pitch cone: a chamfer on its tips can be a cone a little further from it
+        return [...cones.values()].filter(({ count }) => count >= teeth).sort((p, q) => q.semi - p.semi)[0]?.apex;
     };
     standUp();
     // A flat gear's cuts can't always tell which way its teeth face, but its root cones' apex can
