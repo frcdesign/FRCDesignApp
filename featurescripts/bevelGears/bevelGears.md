@@ -43,7 +43,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Bevel gear | The vendor's listing: `15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2" Hex Bore)` |
 
-Each has its vendor's short name as its Vendor, and its part number. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
+Each has its vendor's short name as its Vendor, its part number, and where it's sold as its Description (WCP's bevel
+gears page, or a search of AndyMark's or ThriftyBot's site for its part number), set by `setPartProperties`. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
 WCP's are 7075-T6), #DED3B5; steel ones Steel, black.
 
 ## How it works

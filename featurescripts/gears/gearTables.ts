@@ -25,6 +25,8 @@ import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { interiorPoint, joined, type SectionEntity, type SectionLayer } from "../core/lib/sections.ts";
+import { boreEnum } from "../core/lib/bores.ts";
+import { searchUrl } from "../core/lib/pages.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-gears.json");
@@ -318,24 +320,7 @@ export const REV_CATALOG: { pitch: number; rows: Row[]; centerDistances?: Record
 
 export const GearVendor = new Enum("GearVendor", ["WCP", "AM", "REV"], { WCP: "WCP", AM: "AndyMark", REV: "REV" });
 export const GearPitch = new Enum("GearPitch", ["DP_10", "DP_20", "DP_32"], { DP_10: "10 DP", DP_20: "20 DP", DP_32: "32 DP" });
-export const GearBore = new Enum(
-    "GearBore",
-    ["SPLINE_XS", "SPLINE_XL", "HEX_3_8", "HEX_1_2", "HXL", "KEY_8MM", "ROUND_8MM", "FALCON", "RS550", "RS550_775", "RS775", "BAG"],
-    {
-        SPLINE_XS: "SplineXS",
-        SPLINE_XL: "SplineXL",
-        HEX_3_8: "3/8 in hex",
-        HEX_1_2: "1/2 in hex",
-        HXL: "HXL",
-        KEY_8MM: "8 mm key (CIM/NEO)",
-        ROUND_8MM: "8 mm round",
-        FALCON: "Falcon spline",
-        RS550: "550",
-        RS550_775: "550/775",
-        RS775: "775",
-        BAG: "BAG"
-    }
-);
+export const GearBore = boreEnum("GearBore", ["SPLINE_XS", "SPLINE_XL", "HEX_3_8", "HEX_1_2", "HXL", "KEY_8MM", "ROUND_8MM", "FALCON", "RS550", "RS550_775", "RS775", "BAG"]);
 export const GearMaterial = new Enum("GearMaterial", ["ALUMINUM", "STEEL", "BRASS"], { ALUMINUM: "Aluminum", STEEL: "Steel", BRASS: "Brass" });
 
 /** What a vendor lists of a gear. */
@@ -451,6 +436,32 @@ export const LISTINGS = [
     ...AM_CATALOG.flatMap(({ pitch, rows }) => rows.map((row) => amListing(pitch, row))),
     ...REV_CATALOG.flatMap(({ pitch, rows, centerDistances }) => rows.map((row) => revListing(pitch, row, centerDistances?.[row[0]])))
 ];
+
+/**
+ * Where a gear is sold: the WCP page its catalog lists it under (see `CATALOG`), or a search of its vendor's site for
+ * its part number.
+ */
+export function gearUrl(listing: Listing): string {
+    if (listing.vendor !== "WCP") return searchUrl(listing.vendor, listing.partNumber);
+    const page = (slug: string): string => `https://wcproducts.com/products/${slug}`;
+    if (listing.diametralPitch === 10) return page("10dp-gears");
+    if (listing.diametralPitch === 32) return page("32dp-gears");
+    const material = listing.material === "ALUMINUM" ? "aluminum" : "steel";
+    switch (listing.bore) {
+        case "SPLINE_XS":
+            return page("splinexs-bore-gears");
+        case "SPLINE_XL":
+            return page(`${material}-splinexl-gears`);
+        case "HEX_3_8":
+            return page(`${material}-3-8-hex-bore-gears`);
+        case "HEX_1_2":
+            return page(listing.pocketed && material === "aluminum" ? "aluminum-hex-bore-pocketed-gears" : `${material}-hex-bore-gears`);
+        case "HXL":
+            return `https://wcproducts.com/collections/hxl/products/${material}-hxl-bore-gears`;
+        default:
+            return page("20dp-motor-gears");
+    }
+}
 
 /** A listing's Teeth option: its teeth, material and variant, as `T14_STEEL_CD16_ROUNDED` and `14T Steel (16T CD, Rounded Hex)`. */
 export function teethOption(listing: Listing): [string, string] {
@@ -1555,6 +1566,7 @@ export function gearFields(gear: Gear): string {
         name: string(gear.name),
         vendor: string(gear.vendorName),
         partNumber: string(gear.listing.partNumber),
+        url: string(gearUrl(gear.listing)),
         material: GearMaterial.get(gear.listing.material)
     };
     const s = gear.sectioned;

@@ -17,6 +17,8 @@ import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { boreEnum } from "../core/lib/bores.ts";
+import { searchUrl } from "../core/lib/pages.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "bevel-gears.json");
@@ -25,17 +27,7 @@ export const INCH = 0.0254;
 
 export const BevelGearVendor = new Enum("BevelGearVendor", ["WCP", "AM", "TTB"], { WCP: "WCP", AM: "AndyMark", TTB: "ThriftyBot" });
 
-export const BevelGearBore = new Enum(
-    "BevelGearBore",
-    ["HEX_3_8", "ROUNDED_HEX_3_8", "HEX_1_2", "KEYED_8MM", "ROUND_1"],
-    {
-        HEX_3_8: "3/8 in hex",
-        ROUNDED_HEX_3_8: "3/8 in rounded hex",
-        HEX_1_2: "1/2 in hex",
-        KEYED_8MM: "8 mm keyed",
-        ROUND_1: "1 in round"
-    }
-);
+export const BevelGearBore = boreEnum("BevelGearBore", ["HEX_3_8", "ROUNDED_HEX_3_8", "HEX_1_2", "KEY_8MM", "ROUND_1"]);
 export const BevelGearMaterial = new Enum("BevelGearMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
 
 /** A bevel gear as its vendor lists it. Its pitch is a diametral pitch (`dp`, teeth per inch) or a module (mm). */
@@ -83,9 +75,9 @@ export const CATALOG: Listing[] = [
     // https://andymark.com/search?q=bevel+gear: those with STEP files (not SDS's gears, or am-4826)
     listing("AM", "am-4869", "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear", 20, 20, { module: 1.5 }, "HEX_3_8", "STEEL"),
     listing("AM", "am-2620", "40 Tooth 1.25 Module 0.375 in. Hex Bore Steel Bevel Gear", 40, 20, { module: 1.25 }, "HEX_3_8", "STEEL"),
-    listing("AM", "am-2621", "20 Tooth 1.25 Module 8 mm Round Bore Steel Bevel Gear", 20, 40, { module: 1.25 }, "KEYED_8MM", "STEEL"),
+    listing("AM", "am-2621", "20 Tooth 1.25 Module 8 mm Round Bore Steel Bevel Gear", 20, 40, { module: 1.25 }, "KEY_8MM", "STEEL"),
     listing("AM", "am-3772", "20 Tooth 1.25 Module 0.5 in. Hex Bore Steel Miter Gear", 20, 20, { module: 1.25 }, "HEX_1_2", "STEEL"),
-    listing("AM", "am-3776", "20 Tooth 1.25 Module 8 mm Round Bore Steel Miter Gear", 20, 20, { module: 1.25 }, "KEYED_8MM", "STEEL"),
+    listing("AM", "am-3776", "20 Tooth 1.25 Module 8 mm Round Bore Steel Miter Gear", 20, 20, { module: 1.25 }, "KEY_8MM", "STEEL"),
     // https://www.thethriftybot.com/products/15t-45t-bevel-gear-pair-set-1-25-module (v1): its STEP files are in the
     // Google Drive folder it links. Thrifty Swerve's (v2, https://www.thethriftybot.com/products/thrifty-swerve-bevel-gear-kit)
     // are TTB-S-07 and TTB-S-08 in its module's STEP file, linked from https://www.thethriftybot.com/products/thrifty-swerve
@@ -1064,6 +1056,7 @@ export function bevelGearFields(gear: BevelGear): string {
         name: string(gear.name),
         vendor: string(gear.vendorName),
         partNumber: string(gear.listing.partNumber),
+        url: string(gear.listing.vendor === "WCP" ? "https://wcproducts.com/products/bevel-gears" : searchUrl(gear.listing.vendor, gear.listing.partNumber)),
         material: BevelGearMaterial.get(gear.listing.material),
         teeth: number(gear.listing.teeth),
         mateTeeth: number(gear.listing.mateTeeth),

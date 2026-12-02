@@ -166,7 +166,7 @@
         {
           "values": {
             "vendor": "AM",
-            "bore": "KEYED_8MM",
+            "bore": "KEY_8MM",
             "teeth": "T20_STEEL_M1_25_2_1"
           },
           "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Bevel Gear",
@@ -187,7 +187,7 @@
         {
           "values": {
             "vendor": "AM",
-            "bore": "KEYED_8MM",
+            "bore": "KEY_8MM",
             "teeth": "T20_STEEL_M1_25_1_1"
           },
           "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Miter Gear",
@@ -427,7 +427,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "KEYED_8MM",
+      "bore": "KEY_8MM",
       "teeth": "T20_STEEL_M1_25_2_1",
       "material": "STEEL",
       "toothCount": 20,
@@ -451,7 +451,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "KEYED_8MM",
+      "bore": "KEY_8MM",
       "teeth": "T20_STEEL_M1_25_1_1",
       "material": "STEEL",
       "toothCount": 20,

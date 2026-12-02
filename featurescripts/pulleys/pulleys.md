@@ -43,7 +43,8 @@ The configuration only offers what's made, so these show only in the feature's o
 
 An aluminum one is Aluminum - 6061 (`ALUMINUM`), a plastic one Nylon 6/6 (`NYLON`). Each is black (`BLACK`) but
 AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`). Its Vendor is its vendor's short name (WCP,
-AndyMark, LAI, REV, ThriftyBot), with its part number, and its product page as its Description.
+AndyMark, LAI, REV, ThriftyBot), with its part number, and its product page as its Description, set by
+`setPartProperties`. Bores are labeled and ordered as every part set's are (`core/lib/bores.ts`).
 
 ## How it works
 
@@ -54,14 +55,14 @@ material, as `24T Aluminum`, as the gears' and sprockets' do, and Last Anvil's r
 What each vendor makes:
 
 - WCP, HTD 5mm: SplineXS 12T to 36T and 1/2 in hex 15T to 36T, each 9 mm or 15 mm wide; HXL 30T to 72T, 9 mm wide or a
-  5/16 in slice; 8mm keyed 12T (9 and 15 mm) and 18T (9 mm); Falcon spline 12T, 15 mm.
+  5/16 in slice; 8 mm keyed 12T (9 and 15 mm) and 18T (9 mm); Falcon spline 12T, 15 mm.
 - WCP, GT2 3mm: 1/2 in hex 24T, 36T, 48T and 60T, 9 mm; SplineXS and Falcon spline 16T, 9 and 15 mm; 550 and 775
   motor 12T, 9 mm.
 - AndyMark, HTD 5mm: 1/2 in hex 24T aluminum, 9 and 18 mm; 39T plastic (its kit, two halves) for two 15 mm belts, its
   bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm.
 - Last Anvil (LAI), HTD 5mm: 1/2 in hex 18T to 36T, 9 mm, and reinforced (thicker flanges) 24T to 36T, 9 mm.
-- REV, GT2 3mm: 550 motor 12T, 9 mm; 8mm keyed 16T, 15 mm.
-- The Thrifty Bot, HTD 5mm: 11T 8mm keyed, Falcon spline and SplineXS, and 48T with a 1.125 in bearing bore, each
+- REV, GT2 3mm: 550 motor 12T, 9 mm; 8 mm keyed 16T, 15 mm.
+- The Thrifty Bot, HTD 5mm: 11T 8 mm keyed, Falcon spline and SplineXS, and 48T with a 1.125 in bearing bore, each
   18.5 mm.
 
 Each aluminum pulley is centered on the origin, along Z:

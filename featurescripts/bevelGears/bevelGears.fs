@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
@@ -77,7 +78,8 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setBevelGearProperties(context, body, gear);
+        const aluminum = gear.material == BevelGearMaterial.ALUMINUM;
+        setPartProperties(context, body, gear, aluminum ? ALUMINUM_7075 : STEEL, aluminum ? ALUMINUM_GEAR_COLOR : BLACK);
     });
 
 // The plane through the axis its outlines are sketched on: x out from the axis, y up it
@@ -276,17 +278,4 @@ function sketchLoop(sketch is Sketch, name is string, entities is array)
             skFitSpline(sketch, entityName, { "points" : points });
         }
     }
-}
-
-// Aluminum gears' color, #DED3B5
-const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
-
-function setBevelGearProperties(context is Context, body is Query, gear is map)
-{
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : gear.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : gear.vendor });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : gear.partNumber });
-    const aluminum = gear.material == BevelGearMaterial.ALUMINUM;
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : aluminum ? ALUMINUM_7075 : STEEL });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : aluminum ? ALUMINUM_GEAR_COLOR : BLACK });
 }

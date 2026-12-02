@@ -937,6 +937,17 @@
         {
           "values": {
             "vendor": "TTB",
+            "bore": "BEARING"
+          },
+          "name": "48 Tooth HTD Pulley - Bearing / Hub Bore",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-48T",
+          "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
             "bore": "FALCON"
           },
           "name": "11 Tooth HTD Falcon Motor Output Pulley",
@@ -954,17 +965,6 @@
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0061",
           "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "TTB",
-            "bore": "BEARING"
-          },
-          "name": "48 Tooth HTD Pulley - Bearing / Hub Bore",
-          "vendor": "ThriftyBot",
-          "partNumber": "TTB-48T",
-          "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore",
           "material": "Aluminum - 6061"
         }
       ]
@@ -1942,6 +1942,19 @@
     {
       "vendor": "TTB",
       "belt": "HTD_5MM",
+      "bore": "BEARING",
+      "teeth": "T48_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 48,
+      "width": "MM_18_5",
+      "pitchDiameter": 0.076394373,
+      "overallWidth": 0.022691,
+      "partNumber": "TTB-48T",
+      "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore"
+    },
+    {
+      "vendor": "TTB",
+      "belt": "HTD_5MM",
       "bore": "FALCON",
       "teeth": "T11_ALUMINUM",
       "material": "ALUMINUM",
@@ -1964,19 +1977,6 @@
       "overallWidth": 0.021675,
       "partNumber": "TTB-0061",
       "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley"
-    },
-    {
-      "vendor": "TTB",
-      "belt": "HTD_5MM",
-      "bore": "BEARING",
-      "teeth": "T48_ALUMINUM",
-      "material": "ALUMINUM",
-      "toothCount": 48,
-      "width": "MM_18_5",
-      "pitchDiameter": 0.076394373,
-      "overallWidth": 0.022691,
-      "partNumber": "TTB-48T",
-      "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore"
     }
   ]
 }

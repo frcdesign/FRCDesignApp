@@ -31,6 +31,7 @@ import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import * as geometry from "../../fs/src/eval/geometry.ts";
+import { boreEnum } from "../core/lib/bores.ts";
 import {
     interiorPoint,
     joined,
@@ -76,22 +77,7 @@ const BELTS: Record<string, { pitch: number; land: number; root: number }> = {
     HTD_5MM: { pitch: 5, land: 0.57, root: 1.16 + 1.49 },
     GT2_3MM: { pitch: 3, land: 0.38, root: 0.73 + 0.87 }
 };
-export const PulleyBore = new Enum(
-    "PulleyBore",
-    ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"],
-    {
-        SPLINE_XS: "SplineXS",
-        HEX_1_2: "1/2 in hex",
-        HEX_3_8: "3/8 in hex",
-        HXL: "HXL",
-        FALCON: "Falcon spline",
-        KEY_8MM: "8mm keyed",
-        RS550: "550 motor",
-        RS775: "775 motor",
-        BEARING: "1.125 in bearing",
-        HUB: "Hub"
-    }
-);
+export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
 export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
 export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16"], {
     MM_9: "9 mm",

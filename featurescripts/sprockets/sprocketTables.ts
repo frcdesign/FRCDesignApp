@@ -22,6 +22,8 @@ import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { boreEnum } from "../core/lib/bores.ts";
+import { searchUrl } from "../core/lib/pages.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-sprockets.json");
@@ -37,22 +39,7 @@ export const SprocketVendor = new Enum("SprocketVendor", ["WCP", "AM", "REV", "T
     REV: "REV",
     TTB: "ThriftyBot"
 });
-export const SprocketBore = new Enum(
-    "SprocketBore",
-    ["SPLINE_XS", "HEX_1_2", "HXL", "ROUNDED_HEX_1_2", "HEX_3_8", "KEY_8MM", "SPLINE_XL", "MAX_SPLINE", "ROUND_1_125", "FALCON_SPLINE"],
-    {
-        SPLINE_XS: "SplineXS",
-        HEX_1_2: "1/2 in hex",
-        HXL: "HXL",
-        ROUNDED_HEX_1_2: "1/2 in rounded hex",
-        HEX_3_8: "3/8 in hex",
-        KEY_8MM: "8 mm keyed",
-        SPLINE_XL: "SplineXL",
-        MAX_SPLINE: "MAXSpline",
-        ROUND_1_125: "1.125 in round",
-        FALCON_SPLINE: "Falcon spline"
-    }
-);
+export const SprocketBore = boreEnum("SprocketBore", ["SPLINE_XS", "HEX_1_2", "HXL", "ROUNDED_HEX_1_2", "HEX_3_8", "KEY_8MM", "SPLINE_XL", "MAX_SPLINE", "BEARING", "FALCON"]);
 export const SprocketChain = new Enum("SprocketChain", ["ANSI_25", "ANSI_35"], { ANSI_25: "#25", ANSI_35: "#35" });
 export const SprocketMaterial = new Enum("SprocketMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
 /** What tells a vendor's sprockets with the same teeth apart, where it makes more than one on a bore. */
@@ -124,9 +111,9 @@ const BORES: Record<string, BoreSpec> = {
     HXL: { shape: "HXL", across: 1.1245 },
     MAX_SPLINE: { shape: "SPLINE", spline: "MAX_SPLINE", across: 1.375 },
     // A 1.125 in bearing's seat
-    ROUND_1_125: { shape: "ROUND", across: 1.125, clearance: 0.001 },
+    BEARING: { shape: "ROUND", across: 1.125, clearance: 0.001 },
     // WCP-0582's
-    FALCON_SPLINE: { shape: "OUTLINE", across: 0.31496 }
+    FALCON: { shape: "OUTLINE", across: 0.31496 }
 };
 
 /** One of the sprockets the set makes. */
@@ -216,11 +203,11 @@ const OTHER_VENDORS: CatalogPart[] = [
     measured("AM", "am-4772", 10, "ANSI_25", "KEY_8MM", AL, "10T 25 Chain 8 mm Key Symmetrical Hub Sprocket", { alloy: "6061" }),
     measured("AM", "am-0505", 10, "ANSI_25", "KEY_8MM", AL, "25 Series 10 Tooth 8 mm Bore Aluminum Sprocket", { variant: "SINGLE_HUB", alloy: "6061" }),
     ...[32, 38, 44, 50, 56, 62, 68, 74].map((teeth, i) =>
-        measured("AM", `am-${4781 + i}`, teeth, "ANSI_25", "ROUND_1_125", AL, `${teeth}T 25 Chain 1.125 in. Bearing Bore Plate Sprocket`, { alloy: "6061" })
+        measured("AM", `am-${4781 + i}`, teeth, "ANSI_25", "BEARING", AL, `${teeth}T 25 Chain 1.125 in. Bearing Bore Plate Sprocket`, { alloy: "6061" })
     ),
     ...[10, 14, 18].map((teeth, i) => measured("AM", `am-${4789 + i}`, teeth, "ANSI_35", "HEX_1_2", ST, `${teeth}T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket`)),
     ...[22, 28, 34, 40, 46, 52, 58, 64].map((teeth, i) =>
-        measured("AM", `am-${4792 + i}`, teeth, "ANSI_35", "ROUND_1_125", AL, `${teeth}T 35 Chain 1.125 in. Bearing Bore Plate Sprocket`, { alloy: "6061" })
+        measured("AM", `am-${4792 + i}`, teeth, "ANSI_35", "BEARING", AL, `${teeth}T 35 Chain 1.125 in. Bearing Bore Plate Sprocket`, { alloy: "6061" })
     ),
     // REV's ION #25 Sprockets
     measured("REV", "REV-21-2014", 12, "ANSI_25", "ROUNDED_HEX_1_2", ST, "#25 Hub Sprocket - 1/2in Hex - 12T"),
@@ -257,7 +244,7 @@ const OTHER_VENDORS: CatalogPart[] = [
     measured("TTB", "TTB-0254", 17, "ANSI_25", "HEX_1_2", ST, '17T 1/2" Hex Bore #25 Double Sprocket', { variant: "DOUBLE" }),
     ...([[36, "BILLET", "0248"], [36, "PLATE", "0274"], [48, "PLATE", "0275"], [60, "BILLET", "0249"], [60, "PLATE", "0276"], [72, "PLATE", "0277"], [84, "BILLET", "0285"], [84, "PLATE", "0278"]] as const).map(
         ([teeth, variant, sku]) =>
-            measured("TTB", `TTB-${sku}`, teeth, "ANSI_25", "ROUND_1_125", AL, `${teeth}T ${variant === "BILLET" ? "Billet" : "Plate"} Bearing Hole #25 Chain Sprocket`, { variant, alloy: "6061" })
+            measured("TTB", `TTB-${sku}`, teeth, "ANSI_25", "BEARING", AL, `${teeth}T ${variant === "BILLET" ? "Billet" : "Plate"} Bearing Hole #25 Chain Sprocket`, { variant, alloy: "6061" })
     ),
     measured("TTB", "TTB-0255", 7, "ANSI_35", "HEX_3_8", ST, '7T 3/8" Hex Bore #35 Chain Sprocket'),
     measured("TTB", "TTB-0256", 7, "ANSI_35", "KEY_8MM", ST, "7T 8mm Keyed #35 Chain Sprocket"),
@@ -265,7 +252,7 @@ const OTHER_VENDORS: CatalogPart[] = [
     measured("TTB", "TTB-0258", 12, "ANSI_35", "HEX_1_2", ST, '12T 1/2" Hex Bore #35 Chain Steel Double Sprocket', { variant: "DOUBLE" }),
     ...([[24, "PLATE", "0279"], [36, "BILLET", "0245"], [36, "PLATE", "0280"], [48, "PLATE", "0281"], [60, "BILLET", "0246"], [60, "PLATE", "0284"], [72, "PLATE", "0282"], [84, "BILLET", "0247"], [84, "PLATE", "0283"]] as const).map(
         ([teeth, variant, sku]) =>
-            measured("TTB", `TTB-${sku}`, teeth, "ANSI_35", "ROUND_1_125", AL, `${teeth}T ${variant === "BILLET" ? "Billet" : "Plate"} Bearing Hole #35 Chain Sprocket`, { variant, alloy: "6061" })
+            measured("TTB", `TTB-${sku}`, teeth, "ANSI_35", "BEARING", AL, `${teeth}T ${variant === "BILLET" ? "Billet" : "Plate"} Bearing Hole #35 Chain Sprocket`, { variant, alloy: "6061" })
     )
 ];
 
@@ -328,7 +315,7 @@ export const CATALOG: CatalogPart[] = [
         ([teeth, weight], index) => plate(`WCP-${2000 + index}`, teeth, "ANSI_35", "HXL", weight)
     ),
     // WCP's Falcon 500 pinion, which FRCDesignLib carries
-    measured("WCP", "WCP-0582", 10, "ANSI_25", "FALCON_SPLINE", "STEEL", "10t Steel Double Hub Sprocket (#25 Chain, Falcon Spline Bore)"),
+    measured("WCP", "WCP-0582", 10, "ANSI_25", "FALCON", "STEEL", "10t Steel Double Hub Sprocket (#25 Chain, Falcon Spline Bore)"),
     ...OTHER_VENDORS
 ];
 
@@ -1279,7 +1266,7 @@ function boreFields(sprocket: CatalogPart): string {
     const angle = spec.shape === "HEX" && measuredCorner !== undefined ? round((((measuredCorner % 60) + 60) % 60), 2) : (spec.angle ?? 0);
     const bore =
         spec.shape === "HXL"
-            ? "hxlBore(undefined)"
+            ? 'hxlBore(undefined, ["bore"])'
             : fields({
                   shape: `BoreShape.${spec.shape}`,
                   across: inch(spec.across),
@@ -1380,6 +1367,7 @@ function sprocketFields(sprocket: CatalogPart): string {
         name: string(sprocket.name),
         vendor: string(SprocketVendor.names![sprocket.vendor]!),
         partNumber: string(sprocket.sku),
+        url: string(searchUrl(sprocket.vendor, sprocket.sku)),
         material: materialOf(sprocket).constant,
         appearance: "BLACK",
         chainType: `ChainType.${sprocket.chain}`,

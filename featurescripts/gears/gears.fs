@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/bore.fs", version : "");
@@ -116,7 +117,8 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setGearProperties(context, body, gear, choices.definition.vendor);
+        const made = gearMaterial(gear, choices.definition.vendor);
+        setPartProperties(context, body, gear, made.material, made.appearance);
     });
 
 // A fillet's radius, as a fraction of the full round's: vendors' are as full as fits below the involute
@@ -566,8 +568,6 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
             } as Bore;
 }
 
-// Aluminum gears' color, #DED3B5: WCP's
-const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
 const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
 
 /**
@@ -587,14 +587,4 @@ export function gearMaterial(gear is map, vendor is GearVendor) returns map
         return { "material" : BRASS, "appearance" : BRASS_YELLOW };
     }
     return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? ZINC_COATED_STEEL : BLACK };
-}
-
-function setGearProperties(context is Context, body is Query, gear is map, vendor is GearVendor)
-{
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : gear.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : gear.vendor });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : gear.partNumber });
-    const made = gearMaterial(gear, vendor);
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : made.material });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : made.appearance });
 }

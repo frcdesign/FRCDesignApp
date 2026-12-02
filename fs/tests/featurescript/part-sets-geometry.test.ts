@@ -83,9 +83,9 @@ it.each([
     [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL", chain: "ANSI_25" }, "REV-21-2016"],
     [{ vendor: "REV", bore: "MAX_SPLINE", teeth: "T40_ALUMINUM_BILLET", chain: "ANSI_25" }, "REV-21-3370"],
     [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL_DOUBLE", chain: "ANSI_25" }, "REV-21-2012"],
-    [{ vendor: "AM", bore: "ROUND_1_125", teeth: "T32_ALUMINUM", chain: "ANSI_25" }, "am-4781"],
-    [{ vendor: "TTB", bore: "ROUND_1_125", teeth: "T36_ALUMINUM_BILLET", chain: "ANSI_25" }, "TTB-0248"],
-    [{ vendor: "WCP", bore: "FALCON_SPLINE", teeth: "T10_STEEL", chain: "ANSI_25" }, "WCP-0582"]
+    [{ vendor: "AM", bore: "BEARING", teeth: "T32_ALUMINUM", chain: "ANSI_25" }, "am-4781"],
+    [{ vendor: "TTB", bore: "BEARING", teeth: "T36_ALUMINUM_BILLET", chain: "ANSI_25" }, "TTB-0248"],
+    [{ vendor: "WCP", bore: "FALCON", teeth: "T10_STEEL", chain: "ANSI_25" }, "WCP-0582"]
 ])("sprockets %j measure the vendor's model of %s", (choices, sku) => {
     const ref = studios.get("sprockets/sprocket")!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));

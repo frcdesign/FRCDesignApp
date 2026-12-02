@@ -47,8 +47,9 @@ The configuration only offers what's made, so these show only in the feature's o
 | Gear (AndyMark) | AndyMark's: `40 Tooth 20 DP 0.5 in. Hex Bore Steel Pocketed Gear` |
 | Gear (REV) | REV's: `20DP Gear - 1/2in Hex - 18T`, `20DP Gear - 8mm Keyed - 10T (12T C-C)` |
 
-Each has its vendor (West Coast Products, AndyMark or REV Robotics) and its part number. Its material and color
-(`gearMaterial`):
+Each has its vendor (West Coast Products, AndyMark or REV Robotics), its part number, and where it's sold as its
+Description (`gearUrl`: WCP's page for it, or a search of AndyMark's or REV's site for its part number). Its material
+and color (`gearMaterial`), set with the other part sets' `setPartProperties`:
 
 - WCP's aluminum is Aluminum - 7075 (`ALUMINUM_7075`; WCP's drawings say 7075-T6), AndyMark's Aluminum - 6061, as
   AndyMark doesn't say. Every aluminum gear is #DED3B5.
@@ -62,8 +63,9 @@ gears have no engraving.
 
 The configuration asks Vendor (WCP, AndyMark or REV), Pitch (10, 20 or 32 DP), Bore and Teeth, each laid out by
 `LookupTable` as the bearings' are: an input shows only where more than one of its options is made with the choices
-before it. The bores are SplineXS, SplineXL, 3/8 in. and 1/2 in. hex, HXL, 8 mm key (CIM/NEO), 8 mm round, Falcon
-spline, 550, 550/775, 775 and BAG. REV's 15T spline is SplineXS: its 15 teeth are WCP's within 0.03 mm.
+before it. The bores are SplineXS, 1/2 in hex, HXL, 3/8 in hex, SplineXL, Falcon spline, 8 mm keyed (CIM and NEO),
+8 mm round, 550 motor, 550/775 motor, 775 motor and BAG motor, labeled and ordered as every part set's are
+(`core/lib/bores.ts`). REV's 15T spline is SplineXS: its 15 teeth are WCP's within 0.03 mm.
 
 A Teeth option names a gear's material and variant: `40T Steel (Pocketed)`, `52T Steel (Pocketed, MotionX)`, `14T
 Aluminum (16T CD)` (thickened to mesh at a 16T gear's center distance), `16T Steel (Rounded Hex)` (a ThunderHex bore)

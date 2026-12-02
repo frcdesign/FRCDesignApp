@@ -205,6 +205,17 @@
           "values": {
             "vendor": "WCP",
             "chain": "ANSI_25",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0576",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
             "bore": "HXL",
             "teeth": "T24_ALUMINUM"
           },
@@ -325,17 +336,6 @@
           "values": {
             "vendor": "WCP",
             "chain": "ANSI_25",
-            "bore": "ROUNDED_HEX_1_2"
-          },
-          "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0576",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "chain": "ANSI_25",
             "bore": "HEX_3_8",
             "teeth": "T16_ALUMINUM"
           },
@@ -367,17 +367,6 @@
           "vendor": "WCP",
           "partNumber": "217-5835",
           "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "chain": "ANSI_25",
-            "bore": "KEY_8MM"
-          },
-          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
-          "vendor": "WCP",
-          "partNumber": "WCP-1419",
-          "material": "Steel"
         },
         {
           "values": {
@@ -443,11 +432,22 @@
           "values": {
             "vendor": "WCP",
             "chain": "ANSI_25",
-            "bore": "FALCON_SPLINE"
+            "bore": "FALCON"
           },
           "name": "10t Steel Double Hub Sprocket (#25 Chain, Falcon Spline Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0582",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM"
+          },
+          "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1419",
           "material": "Steel"
         },
         {
@@ -520,6 +520,17 @@
           "name": "18t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0979",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "chain": "ANSI_35",
+            "bore": "ROUNDED_HEX_1_2"
+          },
+          "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0976",
           "material": "Steel"
         },
         {
@@ -653,17 +664,6 @@
           "vendor": "WCP",
           "partNumber": "WCP-2010",
           "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "chain": "ANSI_35",
-            "bore": "ROUNDED_HEX_1_2"
-          },
-          "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0976",
-          "material": "Steel"
         },
         {
           "values": {
@@ -885,6 +885,102 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T32_ALUMINUM"
+          },
+          "name": "32T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4781",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T38_ALUMINUM"
+          },
+          "name": "38T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4782",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T44_ALUMINUM"
+          },
+          "name": "44T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4783",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T50_ALUMINUM"
+          },
+          "name": "50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4784",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T56_ALUMINUM"
+          },
+          "name": "56T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4785",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T62_ALUMINUM"
+          },
+          "name": "62T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4786",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T68_ALUMINUM"
+          },
+          "name": "68T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4787",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
+            "bore": "BEARING",
+            "teeth": "T74_ALUMINUM"
+          },
+          "name": "74T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
+          "vendor": "AndyMark",
+          "partNumber": "am-4788",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "chain": "ANSI_25",
             "bore": "KEY_8MM",
             "teeth": "T10_ALUMINUM"
           },
@@ -903,102 +999,6 @@
           "name": "25 Series 10 Tooth 8 mm Bore Aluminum Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-0505",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T32_ALUMINUM"
-          },
-          "name": "32T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4781",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T38_ALUMINUM"
-          },
-          "name": "38T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4782",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T44_ALUMINUM"
-          },
-          "name": "44T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4783",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T50_ALUMINUM"
-          },
-          "name": "50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4784",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T56_ALUMINUM"
-          },
-          "name": "56T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4785",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T62_ALUMINUM"
-          },
-          "name": "62T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4786",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T68_ALUMINUM"
-          },
-          "name": "68T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4787",
-          "material": "Aluminum - 6061"
-        },
-        {
-          "values": {
-            "vendor": "AM",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
-            "teeth": "T74_ALUMINUM"
-          },
-          "name": "74T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
-          "vendor": "AndyMark",
-          "partNumber": "am-4788",
           "material": "Aluminum - 6061"
         },
         {
@@ -1041,7 +1041,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T22_ALUMINUM"
           },
           "name": "22T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1053,7 +1053,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T28_ALUMINUM"
           },
           "name": "28T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1065,7 +1065,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T34_ALUMINUM"
           },
           "name": "34T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1077,7 +1077,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T40_ALUMINUM"
           },
           "name": "40T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1089,7 +1089,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T46_ALUMINUM"
           },
           "name": "46T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1101,7 +1101,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T52_ALUMINUM"
           },
           "name": "52T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1113,7 +1113,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T58_ALUMINUM"
           },
           "name": "58T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1125,7 +1125,7 @@
           "values": {
             "vendor": "AM",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T64_ALUMINUM"
           },
           "name": "64T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
@@ -1663,18 +1663,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "KEY_8MM"
-          },
-          "name": "9T 8mm Keyed #25 Chain Sprocket",
-          "vendor": "ThriftyBot",
-          "partNumber": "TTB-0251",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "TTB",
-            "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T36_ALUMINUM_PLATE"
           },
           "name": "36T Plate Bearing Hole #25 Chain Sprocket",
@@ -1686,7 +1675,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T36_ALUMINUM_BILLET"
           },
           "name": "36T Billet Bearing Hole #25 Chain Sprocket",
@@ -1698,7 +1687,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T48_ALUMINUM_PLATE"
           },
           "name": "48T Plate Bearing Hole #25 Chain Sprocket",
@@ -1710,7 +1699,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T60_ALUMINUM_PLATE"
           },
           "name": "60T Plate Bearing Hole #25 Chain Sprocket",
@@ -1722,7 +1711,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T60_ALUMINUM_BILLET"
           },
           "name": "60T Billet Bearing Hole #25 Chain Sprocket",
@@ -1734,7 +1723,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T72_ALUMINUM_PLATE"
           },
           "name": "72T Plate Bearing Hole #25 Chain Sprocket",
@@ -1746,7 +1735,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T84_ALUMINUM_PLATE"
           },
           "name": "84T Plate Bearing Hole #25 Chain Sprocket",
@@ -1758,13 +1747,24 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_25",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T84_ALUMINUM_BILLET"
           },
           "name": "84T Billet Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0285",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_25",
+            "bore": "KEY_8MM"
+          },
+          "name": "9T 8mm Keyed #25 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0251",
+          "material": "Steel"
         },
         {
           "values": {
@@ -1805,18 +1805,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "KEY_8MM"
-          },
-          "name": "7T 8mm Keyed #35 Chain Sprocket",
-          "vendor": "ThriftyBot",
-          "partNumber": "TTB-0256",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "TTB",
-            "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T24_ALUMINUM_PLATE"
           },
           "name": "24T Plate Bearing Hole #35 Chain Sprocket",
@@ -1828,7 +1817,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T36_ALUMINUM_PLATE"
           },
           "name": "36T Plate Bearing Hole #35 Chain Sprocket",
@@ -1840,7 +1829,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T36_ALUMINUM_BILLET"
           },
           "name": "36T Billet Bearing Hole #35 Chain Sprocket",
@@ -1852,7 +1841,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T48_ALUMINUM_PLATE"
           },
           "name": "48T Plate Bearing Hole #35 Chain Sprocket",
@@ -1864,7 +1853,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T60_ALUMINUM_PLATE"
           },
           "name": "60T Plate Bearing Hole #35 Chain Sprocket",
@@ -1876,7 +1865,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T60_ALUMINUM_BILLET"
           },
           "name": "60T Billet Bearing Hole #35 Chain Sprocket",
@@ -1888,7 +1877,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T72_ALUMINUM_PLATE"
           },
           "name": "72T Plate Bearing Hole #35 Chain Sprocket",
@@ -1900,7 +1889,7 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T84_ALUMINUM_PLATE"
           },
           "name": "84T Plate Bearing Hole #35 Chain Sprocket",
@@ -1912,13 +1901,24 @@
           "values": {
             "vendor": "TTB",
             "chain": "ANSI_35",
-            "bore": "ROUND_1_125",
+            "bore": "BEARING",
             "teeth": "T84_ALUMINUM_BILLET"
           },
           "name": "84T Billet Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0247",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "chain": "ANSI_35",
+            "bore": "KEY_8MM"
+          },
+          "name": "7T 8mm Keyed #35 Chain Sprocket",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0256",
+          "material": "Steel"
         }
       ]
     }
@@ -2104,6 +2104,16 @@
     },
     {
       "vendor": "WCP",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T12_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 12,
+      "outsideDiameter": 0.027508523,
+      "partNumber": "WCP-0576"
+    },
+    {
+      "vendor": "WCP",
       "bore": "HXL",
       "teeth": "T24_ALUMINUM",
       "chain": "ANSI_25",
@@ -2204,16 +2214,6 @@
     },
     {
       "vendor": "WCP",
-      "bore": "ROUNDED_HEX_1_2",
-      "teeth": "T12_STEEL",
-      "chain": "ANSI_25",
-      "material": "STEEL",
-      "toothCount": 12,
-      "outsideDiameter": 0.027508523,
-      "partNumber": "WCP-0576"
-    },
-    {
-      "vendor": "WCP",
       "bore": "HEX_3_8",
       "teeth": "T16_ALUMINUM",
       "chain": "ANSI_25",
@@ -2241,16 +2241,6 @@
       "toothCount": 22,
       "outsideDiameter": 0.04797522,
       "partNumber": "217-5835"
-    },
-    {
-      "vendor": "WCP",
-      "bore": "KEY_8MM",
-      "teeth": "T10_STEEL",
-      "chain": "ANSI_25",
-      "material": "STEEL",
-      "toothCount": 10,
-      "outsideDiameter": 0.02335329,
-      "partNumber": "WCP-1419"
     },
     {
       "vendor": "WCP",
@@ -2304,13 +2294,23 @@
     },
     {
       "vendor": "WCP",
-      "bore": "FALCON_SPLINE",
+      "bore": "FALCON",
       "teeth": "T10_STEEL",
       "chain": "ANSI_25",
       "material": "STEEL",
       "toothCount": 10,
       "outsideDiameter": 0.02335329,
       "partNumber": "WCP-0582"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "KEY_8MM",
+      "teeth": "T10_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 10,
+      "outsideDiameter": 0.02335329,
+      "partNumber": "WCP-1419"
     },
     {
       "vendor": "WCP",
@@ -2371,6 +2371,16 @@
       "toothCount": 18,
       "outsideDiameter": 0.059733959,
       "partNumber": "WCP-0979"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUNDED_HEX_1_2",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.031884722,
+      "partNumber": "WCP-0976"
     },
     {
       "vendor": "WCP",
@@ -2481,16 +2491,6 @@
       "toothCount": 84,
       "outsideDiameter": 0.260275984,
       "partNumber": "WCP-2010"
-    },
-    {
-      "vendor": "WCP",
-      "bore": "ROUNDED_HEX_1_2",
-      "teeth": "T9_STEEL",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 9,
-      "outsideDiameter": 0.031884722,
-      "partNumber": "WCP-0976"
     },
     {
       "vendor": "WCP",
@@ -2674,6 +2674,86 @@
     },
     {
       "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T32_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 32,
+      "outsideDiameter": 0.068282632,
+      "partNumber": "am-4781"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T38_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 38,
+      "outsideDiameter": 0.080443104,
+      "partNumber": "am-4782"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T44_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 44,
+      "outsideDiameter": 0.092594601,
+      "partNumber": "am-4783"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T50_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 50,
+      "outsideDiameter": 0.10474036,
+      "partNumber": "am-4784"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T56_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 56,
+      "outsideDiameter": 0.116882226,
+      "partNumber": "am-4785"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T62_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 62,
+      "outsideDiameter": 0.129021331,
+      "partNumber": "am-4786"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T68_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 68,
+      "outsideDiameter": 0.141158405,
+      "partNumber": "am-4787"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING",
+      "teeth": "T74_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 74,
+      "outsideDiameter": 0.153293944,
+      "partNumber": "am-4788"
+    },
+    {
+      "vendor": "AM",
       "bore": "KEY_8MM",
       "teeth": "T10_ALUMINUM",
       "chain": "ANSI_25",
@@ -2691,86 +2771,6 @@
       "toothCount": 10,
       "outsideDiameter": 0.02335329,
       "partNumber": "am-0505"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T32_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 32,
-      "outsideDiameter": 0.068282632,
-      "partNumber": "am-4781"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T38_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 38,
-      "outsideDiameter": 0.080443104,
-      "partNumber": "am-4782"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T44_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 44,
-      "outsideDiameter": 0.092594601,
-      "partNumber": "am-4783"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T50_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 50,
-      "outsideDiameter": 0.10474036,
-      "partNumber": "am-4784"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T56_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 56,
-      "outsideDiameter": 0.116882226,
-      "partNumber": "am-4785"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T62_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 62,
-      "outsideDiameter": 0.129021331,
-      "partNumber": "am-4786"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T68_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 68,
-      "outsideDiameter": 0.141158405,
-      "partNumber": "am-4787"
-    },
-    {
-      "vendor": "AM",
-      "bore": "ROUND_1_125",
-      "teeth": "T74_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 74,
-      "outsideDiameter": 0.153293944,
-      "partNumber": "am-4788"
     },
     {
       "vendor": "AM",
@@ -2804,7 +2804,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T22_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2814,7 +2814,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T28_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2824,7 +2824,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T34_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2834,7 +2834,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T40_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2844,7 +2844,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T46_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2854,7 +2854,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T52_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2864,7 +2864,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T58_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -2874,7 +2874,7 @@
     },
     {
       "vendor": "AM",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T64_ALUMINUM",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3324,17 +3324,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "KEY_8MM",
-      "teeth": "T9_STEEL",
-      "chain": "ANSI_25",
-      "material": "STEEL",
-      "toothCount": 9,
-      "outsideDiameter": 0.021256482,
-      "partNumber": "TTB-0251"
-    },
-    {
-      "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T36_ALUMINUM_PLATE",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3344,7 +3334,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T36_ALUMINUM_BILLET",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3354,7 +3344,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T48_ALUMINUM_PLATE",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3364,7 +3354,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T60_ALUMINUM_PLATE",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3374,7 +3364,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T60_ALUMINUM_BILLET",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3384,7 +3374,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T72_ALUMINUM_PLATE",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3394,7 +3384,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T84_ALUMINUM_PLATE",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
@@ -3404,13 +3394,23 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T84_ALUMINUM_BILLET",
       "chain": "ANSI_25",
       "material": "ALUMINUM",
       "toothCount": 84,
       "outsideDiameter": 0.173517323,
       "partNumber": "TTB-0285"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "KEY_8MM",
+      "teeth": "T9_STEEL",
+      "chain": "ANSI_25",
+      "material": "STEEL",
+      "toothCount": 9,
+      "outsideDiameter": 0.021256482,
+      "partNumber": "TTB-0251"
     },
     {
       "vendor": "TTB",
@@ -3444,17 +3444,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "KEY_8MM",
-      "teeth": "T7_STEEL",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 7,
-      "outsideDiameter": 0.025493866,
-      "partNumber": "TTB-0256"
-    },
-    {
-      "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T24_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3464,7 +3454,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T36_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3474,7 +3464,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T36_ALUMINUM_BILLET",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3484,7 +3474,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T48_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3494,7 +3484,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T60_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3504,7 +3494,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T60_ALUMINUM_BILLET",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3514,7 +3504,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T72_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3524,7 +3514,7 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T84_ALUMINUM_PLATE",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
@@ -3534,13 +3524,23 @@
     },
     {
       "vendor": "TTB",
-      "bore": "ROUND_1_125",
+      "bore": "BEARING",
       "teeth": "T84_ALUMINUM_BILLET",
       "chain": "ANSI_35",
       "material": "ALUMINUM",
       "toothCount": 84,
       "outsideDiameter": 0.260275984,
       "partNumber": "TTB-0247"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "KEY_8MM",
+      "teeth": "T7_STEEL",
+      "chain": "ANSI_35",
+      "material": "STEEL",
+      "toothCount": 7,
+      "outsideDiameter": 0.025493866,
+      "partNumber": "TTB-0256"
     }
   ]
 }

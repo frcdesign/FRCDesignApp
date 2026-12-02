@@ -41,7 +41,8 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Sprocket | The vendor's own: `16t Aluminum Double Hub Sprocket (#25 Chain, 1/2" Hex Bore)`, `#25 Billet Sprocket - 48T`, `50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket` |
 
-Each has its vendor (WCP, AndyMark, REV or ThriftyBot) and its vendor's part number.
+Each has its vendor (WCP, AndyMark, REV or ThriftyBot), its vendor's part number, and a search of its vendor's site
+for it as its Description.
 Steel is `STEEL`. Aluminum is 7075 (`ALUMINUM_7075`) for WCP's and REV's MAXSpline #25 hub
 sprockets, and 6061 (`ALUMINUM`) for the rest, as each vendor lists it. Every one is general black (`BLACK`).
 
@@ -49,8 +50,9 @@ sprockets, and 6061 (`ALUMINUM`) for the rest, as each vendor lists it. Every on
 
 The configuration asks Vendor, Chain, Bore and Teeth, in that order, each laid out by `LookupTable` (see
 docs/featurescripts/fs-cli.md's "Configured Part Studios"): an input shows only where more than one of its options is
-made with the choices before it. Vendor is WCP, AM, REV or TTB. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded
-hex, 3/8 in hex, 8 mm keyed (CIM and NEO), SplineXL, MAXSpline, 1.125 in round (a bearing's seat) or Falcon spline.
+made with the choices before it. Vendor is WCP, AM, REV or TTB. Bore is SplineXS, 1/2 in hex, 1/2 in rounded
+hex, HXL, 3/8 in hex, SplineXL, MAXSpline, 1.125 in bearing (a bearing's seat), Falcon spline or 8 mm keyed (CIM and
+NEO), labeled and ordered as every part set's are (`core/lib/bores.ts`).
 
 A Teeth option names the material too, as `16T Aluminum` and `16T Steel`. Where a vendor makes two of a kind on a bore,
 it names which too: `16T Aluminum (Single Hub)` and `16T Aluminum (Double)`, a double sprocket, two rows of teeth for
@@ -152,7 +154,7 @@ The measurements run one STEP file to a process: OpenCascade runs out of memory,
 6. Cuts the slot across a WCP hub's top, its pockets through it, and its engraving 0.001 in deep into its face.
 7. Adds its mate connectors on the axis: at the origin pointing up (`mateConnector`); its top, pointing up
    (`topMateConnector`); and its bottom, pointing down (`bottomMateConnector`). Then it deletes the sketches and sets
-   the part's properties (the bearings' `setBearingProperties`).
+   the part's properties (`setPartProperties`, in `core/libraryPart.fs`).
 
 Every operation is one the offline renderer models (see docs/featurescripts/rendering.md): the bore is cut with
 `boreTool` rather than `cutBores`, which tracks its edges for a chamfer.

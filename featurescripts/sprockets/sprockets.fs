@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
 import(path : "core/sketchData.fs", version : "");
 import(path : "core/bore.fs", version : "");
 import(path : "chain/chainCommon.fs", version : "");
@@ -20,9 +21,6 @@ import(path : "bearings/bearings.fs", version : "");
  * and engraving; the rest, and WCP's Falcon pinion, the layers measured from their vendors' STEP files. It has a mate
  * connector at the origin pointing up, one on its top pointing up, and one on its bottom pointing down.
  */
-
-// The XZ plane, with the sketch's X along the radius and its Y along the axis
-const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 
 // How deep WCP's STEP files engrave
 // fs check: ignore small-constant: a depth WCP models, not a tolerance
@@ -227,7 +225,7 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setBearingProperties(context, sprocketBody, sprocket);
+        setPartProperties(context, sprocketBody, sprocket, sprocket.material, sprocket.appearance);
     });
 
 /**
@@ -618,13 +616,4 @@ function extrudeSketch(context is Context, id is Id, plane is Plane, draw is fun
                     "endDepth" : depth
                 });
     return qCreatedBy(id + "extrude", EntityType.BODY);
-}
-
-function subtract(context is Context, id is Id, target is Query, tools is Query)
-{
-    opBoolean(context, id, {
-                "tools" : tools,
-                "targets" : target,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
 }
