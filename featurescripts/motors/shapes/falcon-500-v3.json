@@ -1,0 +1,271 @@
+{
+    "id": "FALCON_500_V3",
+    "name": "Falcon 500 (V3)",
+    "part": { "name": "Falcon 500 Brushless Motor (V3)", "vendor": "VEXpro", "partNumber": "217-6515" },
+    "variants": [{ "when": { "falconV3Shaft": ["SHORT"] }, "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)" }],
+    "mass": 0.5443,
+    "source": "FRCDesignLib's Falcon 500 Brushless Motor (V3), simplified (Motors & Servos, 1e490f667f2060acc06d66b0): its spline is modeled as its outer diameter, each cooling port's fitting screw as a stepped head with its hex socket, and the back's logo is left out",
+    "inputs": [
+        {
+            "id": "falconV3Shaft",
+            "name": "Shaft",
+            "options": [
+                { "id": "LONG", "name": "Long" },
+                { "id": "SHORT", "name": "Short (cut down)" }
+            ],
+            "default": "LONG"
+        },
+        { "id": "falconV3CoolingPort1", "name": "Cooling port 1 open", "kind": "boolean", "default": "false" },
+        { "id": "falconV3CoolingPort2", "name": "Cooling port 2 open", "kind": "boolean", "default": "false" }
+    ],
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [
+                [0, -82.15], [21.5, -82.15], [23, -80.65], [23, -64.25], [30, -59.28], [30, 0], [9.5, 0], [9.47, 3.57], [9.03, 4],
+                [6.5, 4], [6, 3.5], [6, -1], [0, -1]
+            ]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "profile": [[0, -1], [6, -1], [6, 3.5], [0, 3.5]]
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, 3.4], [4.98, 3.4], [4.98, 4.5], [4.48, 5], [0, 5]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [29.34, -10, 31, 10] }],
+            "from": -57.25,
+            "to": 0.1,
+            "pattern": { "count": 3, "start": -90 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "circle": [25.4, 0, 2.02] }],
+            "from": -9.52,
+            "to": 0.1,
+            "pattern": { "count": 6 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "path": [[-2.82, 26.25], { "through": [0, 23.43] }, [2.82, 26.25], [3.56, 27.6], [3.56, 31], [-3.56, 31], [-3.56, 27.6]] }],
+            "from": -0.5,
+            "to": 0.1,
+            "pattern": { "count": 3 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [
+                        [-22.235, -5.31], [22.235, -5.31], { "through": [22.85, 0.5] }, [21.96, 6.34], [-21.96, 6.34],
+                        { "through": [-22.85, 0.5] }
+                    ]
+                }
+            ],
+            "from": -89.85,
+            "to": -80.79
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "path": [[19.85, -3.82], [23.5, -3.82], [23.5, -0.23], [21.29, -0.23]] },
+                { "path": [[21.29, 1.26], [23.5, 1.26], [23.5, 4.85], [19.86, 4.85]] },
+                { "path": [[-19.85, -3.82], [-21.29, -0.23], [-23.5, -0.23], [-23.5, -3.82]] },
+                { "path": [[-21.29, 1.26], [-19.86, 4.85], [-23.5, 4.85], [-23.5, 1.26]] }
+            ],
+            "from": -89.95,
+            "to": -82.15
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [
+                        [-10.66, 6.34], [10.66, 6.34], [10.66, 11.85], [4.2, 16.17], [2.74, 15.75], { "through": [0, 13.97] },
+                        [-2.74, 15.75], [-4.2, 16.17], [-10.66, 11.85]
+                    ]
+                }
+            ],
+            "from": -86.15,
+            "to": -81.85
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "shapes": [{ "circle": [-1.74, 0, 2.25] }],
+            "plane": { "origin": [22, 0, -66.95], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [{ "circle": [2.78, 0, 2.25] }],
+            "plane": { "origin": [22, 0, -66.95], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#ffd80e",
+            "shapes": [{ "circle": [-1.74, 0, 0.75] }, { "circle": [1.28, 0, 0.75] }],
+            "plane": { "origin": [22, 0, -71.35], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#59b031",
+            "shapes": [{ "circle": [-0.23, 0, 0.75] }, { "circle": [2.79, 0, 0.75] }],
+            "plane": { "origin": [22, 0, -71.35], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "falconV3CoolingPort1": ["true"] },
+            "shapes": [{ "circle": [0, 0, 2.02] }],
+            "plane": { "origin": [26, 0, -46.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 4,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort1": ["false"] },
+            "shapes": [{ "circle": [0, 0, 4.58] }],
+            "plane": { "origin": [29, 0, -46.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 0.87,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort1": ["false"] },
+            "shapes": [{ "circle": [0, 0, 4.07] }],
+            "plane": { "origin": [29, 0, -46.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0.8,
+            "to": 1.885,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort1": ["false"] },
+            "shapes": [{ "circle": [0, 0, 3.06] }],
+            "plane": { "origin": [29, 0, -46.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 1.8,
+            "to": 2.9,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "falconV3CoolingPort1": ["false"] },
+            "shapes": [{ "path": [[1.59, -0.917], [1.59, 0.917], [0, 1.833], [-1.59, 0.917], [-1.59, -0.917], [0, -1.833]] }],
+            "plane": { "origin": [29, 0, -46.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 1.39,
+            "to": 3,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "falconV3CoolingPort2": ["true"] },
+            "shapes": [{ "circle": [0, 0, 2.02] }],
+            "plane": { "origin": [26, 0, -14.75], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 4,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort2": ["false"] },
+            "shapes": [{ "circle": [0, 0, 4.58] }],
+            "plane": { "origin": [29, 0, -14.75], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 0.87,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort2": ["false"] },
+            "shapes": [{ "circle": [0, 0, 4.07] }],
+            "plane": { "origin": [29, 0, -14.75], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0.8,
+            "to": 1.885,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "falconV3CoolingPort2": ["false"] },
+            "shapes": [{ "circle": [0, 0, 3.06] }],
+            "plane": { "origin": [29, 0, -14.75], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 1.8,
+            "to": 2.9,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "falconV3CoolingPort2": ["false"] },
+            "shapes": [{ "path": [[1.59, -0.917], [1.59, 0.917], [0, 1.833], [-1.59, 0.917], [-1.59, -0.917], [0, -1.833]] }],
+            "plane": { "origin": [29, 0, -14.75], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 1.39,
+            "to": 3,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "when": { "falconV3Shaft": ["LONG"] },
+            "profile": [[0, 4.9], [3.98, 4.9], [3.98, 34.46], [3.25, 35.19], [0, 35.19]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "cut": true,
+            "when": { "falconV3Shaft": ["LONG"] },
+            "profile": [[0, 20.11], [1.73, 20.11], [1.73, 35.3], [0, 35.3]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "when": { "falconV3Shaft": ["SHORT"] },
+            "profile": [[0, 4.9], [3.98, 4.9], [3.98, 13.17], [3.25, 13.9], [0, 13.9]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "cut": true,
+            "when": { "falconV3Shaft": ["SHORT"] },
+            "profile": [[0, -1.18], [1.73, -1.18], [1.73, 14], [0, 14]]
+        }
+    ]
+}

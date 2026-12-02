@@ -1,6 +1,6 @@
 /**
  * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors' STEP
- * files do, and a catalog's files are what FRCDesignApp's loads read.
+ * files do, motors weigh what FRCDesignLib's do, and a catalog's files are what FRCDesignApp's loads read.
  */
 
 import fs from "node:fs";
@@ -11,6 +11,8 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
+import { MOTORS, partFor } from "../../../featurescripts/motors/motorPartTables.ts";
 import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -61,6 +63,16 @@ it.each([
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
+
+it("builds each motor, as its configuration defaults, as one part of FRCDesignLib's mass", async () => {
+    const [ref] = await partSetStudios(config, "motors");
+    for (const motor of MOTORS) {
+        const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id }));
+        const parts = metadata(model).parts as { name: string; mass: number }[];
+        expect(parts.map((part) => part.name), motor.id).toEqual([partFor(motor, {}).name]);
+        expect(parts[0]!.mass, motor.id).toBeCloseTo(partFor(motor, {}).mass, 6);
+    }
+}, 300_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails, STEP file and preview mesh, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");

@@ -64,6 +64,12 @@ The folder holds:
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
 calls, so it's the first place to look at a change.
 
+## Parts measured from FRCDesignLib's models
+
+The motors (`motors/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored, and
+built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
+FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is.
+
 ## Trying a change
 
 Push it, then build the set's test Part Studios in the backend document:

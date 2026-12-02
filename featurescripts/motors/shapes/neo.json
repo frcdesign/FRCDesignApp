@@ -1,0 +1,136 @@
+{
+    "id": "NEO",
+    "name": "NEO",
+    "part": { "name": "NEO Brushless Motor V1.1", "vendor": "REV Robotics", "partNumber": "REV-21-1650" },
+    "variants": [
+        { "when": { "neoVersion": ["V1_0"], "neoCutShaft": ["true"] }, "name": "NEO Brushless Motor V1.0 (Cut Shaft)" },
+        { "when": { "neoCutShaft": ["true"] }, "name": "NEO Brushless Motor V1.1 (Cut Shaft)" },
+        { "when": { "neoVersion": ["V1_0"] }, "name": "NEO Brushless Motor V1.0" }
+    ],
+    "mass": 0.4255,
+    "source": "FRCDesignLib's NEO Brushless Motor, simplified (Motors & Servos, 44ea8a976ead8dcadb96d4a5), its V1.0, V1.1 and Cut Shaft (VersaPlanetary) configurations; checked against REV-21-1650-DR. The connector's 1° tilt is left out.",
+    "inputs": [
+        {
+            "id": "neoVersion",
+            "name": "Version",
+            "options": [{ "id": "V1_0", "name": "V1.0" }, { "id": "V1_1", "name": "V1.1" }],
+            "default": "V1_1"
+        },
+        { "id": "neoCutShaft", "name": "Cut shaft (VersaPlanetary)", "kind": "boolean", "default": "false" }
+    ],
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, -58.25], [28.48, -58.25], [28.99, -57.74], [29.99, -0.51], [29.49, 0], [9.53, 0], [9.53, 2.99], [9.02, 3.5], [0, 3.5]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "when": { "neoCutShaft": ["false"] },
+            "profile": [[0, 3.5], [4, 3.5], [4, 34.49], [3.49, 35], [0, 35]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "when": { "neoCutShaft": ["true"] },
+            "profile": [[0, 3.5], [4, 3.5], [4, 13.53], [0, 13.53]]
+        },
+        {
+            "op": "extrude",
+            "color": "#cccccc",
+            "cut": true,
+            "when": { "neoVersion": ["V1_0"] },
+            "plane": { "origin": [0, -2.85, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "shapes": [{ "path": [[-1, 7], { "through": [0, 6] }, [1, 7], [1, 29], { "through": [0, 30] }, [-1, 29]] }],
+            "from": 0,
+            "to": 2
+        },
+        {
+            "op": "extrude",
+            "color": "#cccccc",
+            "cut": true,
+            "when": { "neoVersion": ["V1_1"] },
+            "plane": { "origin": [0, -2.8, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "shapes": [{ "path": [[-1, 7], { "through": [0, 6] }, [1, 7], [1, 29], { "through": [0, 30] }, [-1, 29]] }],
+            "from": 0,
+            "to": 2
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "cut": true,
+            "when": { "neoVersion": ["V1_1"], "neoCutShaft": ["false"] },
+            "profile": [[0, 19.92], [2.02, 19.92], [2.02, 35.5], [0, 35.5]]
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "cut": true,
+            "when": { "neoVersion": ["V1_1"] },
+            "profile": [[0, -58.5], [2.02, -58.5], [2.02, -53.75], [0, -53.75]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "pattern": { "count": 4 },
+            "shapes": [{ "circle": [25.4, 0, 2.02] }],
+            "from": -5.5,
+            "to": 0.1
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "neoVersion": ["V1_1"] },
+            "shapes": [{ "circle": [17.96, 17.96, 2.02] }, { "circle": [-17.96, 17.96, 2.02] }, { "circle": [-17.96, -17.96, 2.02] }],
+            "from": -5.5,
+            "to": 0.1
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [
+                {
+                    "path": [[-6.7, -7.71], [6.7, -7.71], { "through": [9.06, -5.35] }, [6.7, -2.99], [-6.7, -2.99], { "through": [-9.06, -5.35] }]
+                }
+            ],
+            "from": 25,
+            "to": 34.9
+        },
+        {
+            "op": "extrude",
+            "color": "#ffffff",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [-6.62, -5.45, 2.25] }],
+            "from": 34,
+            "to": 38.9
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [-2.06, -5.45, 2.25] }],
+            "from": 34,
+            "to": 38.9
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [2.49, -5.45, 2.25] }],
+            "from": 34,
+            "to": 38.9
+        },
+        {
+            "op": "extrude",
+            "color": "#4d4d4d",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [7.03, -5.42, 2] }],
+            "from": 34,
+            "to": 38.9
+        }
+    ]
+}

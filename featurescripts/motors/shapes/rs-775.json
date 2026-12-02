@@ -1,0 +1,819 @@
+{
+    "id": "RS_775",
+    "name": "RS-775",
+    "part": { "name": "775pro Motor", "vendor": "VEXpro", "partNumber": "217-4347" },
+    "variants": [
+        {
+            "when": { "rs775Type": ["REDLINE"] },
+            "name": "775 RedLine Motor",
+            "partNumber": "am-3775a",
+            "vendor": "AndyMark"
+        }
+    ],
+    "mass": 0.3629,
+    "masses": [
+        { "when": { "rs775VentSpacer": ["true"] }, "mass": 0.0018 },
+        { "when": { "rs775BackMount": ["CONNECT"] }, "mass": 0.018144 },
+        { "when": { "rs775BackMount": ["OZZYBOARD"] }, "mass": 0.017 }
+    ],
+    "source": "FRCDesignLib's RS-775 assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the 775pro or 775 RedLine, the vent plate spacer, and the 775 Connect or Ozzyboard at the back. Masses are FRCDesignLib's but the vent spacer's (0.0018 kg, aluminum) and the Ozzyboard's (0.017 kg, as the 775 Connect's), estimated.",
+    "inputs": [
+        {
+            "id": "rs775Type",
+            "name": "Type",
+            "options": [
+                { "id": "PRO", "name": "775pro" },
+                { "id": "REDLINE", "name": "775 RedLine" }
+            ],
+            "default": "PRO"
+        },
+        { "id": "rs775VentSpacer", "name": "Vent spacer", "kind": "boolean", "default": "false" },
+        {
+            "id": "rs775BackMount",
+            "name": "Back mount",
+            "options": [
+                { "id": "NONE", "name": "None" },
+                { "id": "CONNECT", "name": "775 Connect" },
+                { "id": "OZZYBOARD", "name": "Ozzyboard" }
+            ],
+            "default": "NONE"
+        },
+        {
+            "id": "rs775ConnectAngle",
+            "name": "Connector angle",
+            "options": [
+                { "id": "DEG_0", "name": "0 degrees" },
+                { "id": "DEG_45", "name": "45 degrees" },
+                { "id": "DEG_90", "name": "90 degrees" },
+                { "id": "DEG_135", "name": "135 degrees" },
+                { "id": "DEG_180", "name": "180 degrees" },
+                { "id": "DEG_225", "name": "225 degrees" },
+                { "id": "DEG_270", "name": "270 degrees" },
+                { "id": "DEG_315", "name": "315 degrees" }
+            ],
+            "default": "DEG_0",
+            "shownWhen": { "rs775BackMount": ["CONNECT"] }
+        }
+    ],
+    "operations": [
+        { "op": "revolve", "color": "#cbcbcb", "profile": [[0, -60], [5, -60], [5, -10], [0, -10]] },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "when": { "rs775Type": ["PRO"] },
+            "profile": [[0, 2.6], [4.95, 2.6], [4.95, 4], [7.48, 4], [8.75, 2.73], [8.75, 0], [18.86, 0], [21.15, -2.29], [21.15, -65.51], [20.3, -65.51], [20.3, -64.49], [8.75, -64.49], [8.75, -70.08], [6.6, -70.08], [5.52, -72.11], [4.96, -71.82], [5.88, -70.08], [0, -70.08]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cedae4",
+            "when": { "rs775Type": ["REDLINE"] },
+            "profile": [[0, 2.6], [4.95, 2.6], [4.95, 4], [7.48, 4], [8.75, 2.73], [8.75, 0], [18.86, 0], [21.15, -2.29], [21.15, -65.51], [20.3, -65.51], [20.3, -64.49], [8.75, -64.49], [8.75, -70.08], [6.6, -70.08], [5.52, -72.11], [4.96, -71.82], [5.88, -70.08], [0, -70.08]]
+        },
+        {
+            "op": "extrude",
+            "color": "#cbcbcb",
+            "when": { "rs775Type": ["PRO"] },
+            "shapes": [
+                {
+                    "path": [[12.95, -12.18], [12.95, 12.18], { "through": [0, 17.78] }, [-12.95, 12.18], [-12.95, -12.18], { "through": [0, -17.78] }]
+                }
+            ],
+            "from": -66.27,
+            "to": -64.3
+        },
+        {
+            "op": "extrude",
+            "color": "#cedae4",
+            "when": { "rs775Type": ["REDLINE"] },
+            "shapes": [
+                {
+                    "path": [[12.95, -12.18], [12.95, 12.18], { "through": [0, 17.78] }, [-12.95, 12.18], [-12.95, -12.18], { "through": [0, -17.78] }]
+                }
+            ],
+            "from": -66.27,
+            "to": -64.3
+        },
+        {
+            "op": "extrude",
+            "color": "#cbcbcb",
+            "cut": true,
+            "when": { "rs775Type": ["PRO"] },
+            "shapes": [
+                { "circle": [14.5, 0, 1.65] },
+                { "circle": [-14.5, 0, 1.65] }
+            ],
+            "from": -11.5,
+            "to": 0.1
+        },
+        {
+            "op": "extrude",
+            "color": "#cedae4",
+            "cut": true,
+            "when": { "rs775Type": ["REDLINE"] },
+            "shapes": [
+                { "circle": [14.5, 0, 1.65] },
+                { "circle": [-14.5, 0, 1.65] }
+            ],
+            "from": -11.5,
+            "to": 0.1
+        },
+        {
+            "op": "extrude",
+            "color": "#b2b2b2",
+            "when": { "rs775Type": ["PRO"] },
+            "shapes": [
+                {
+                    "path": [[5.8, -21.66], { "through": [0, 22.42] }, [-5.8, -21.66], [-5.435, -20.28], { "through": [0, 21] }, [5.435, -20.28]]
+                }
+            ],
+            "from": -41.1,
+            "to": -7.1
+        },
+        {
+            "op": "extrude",
+            "color": "#c80202",
+            "when": { "rs775Type": ["REDLINE"] },
+            "shapes": [
+                {
+                    "path": [[5.8, -21.66], { "through": [0, 22.42] }, [-5.8, -21.66], [-5.435, -20.28], { "through": [0, 21] }, [5.435, -20.28]]
+                }
+            ],
+            "from": -41.1,
+            "to": -7.1
+        },
+        { "op": "revolve", "color": "#cccccc", "profile": [[0, 2.6], [4.95, 2.6], [4.95, 2.73], [0, 2.73]] },
+        {
+            "op": "revolve",
+            "color": "#b3b3b3",
+            "profile": [[0, 2], [2.5, 2], [2.5, 12.55], [2.25, 12.8], [0, 12.8]]
+        },
+        {
+            "op": "revolve",
+            "color": "#b3b3b3",
+            "profile": [[0, -74.95], [2.25, -74.95], [2.5, -74.7], [2.5, -69.5], [0, -69.5]]
+        },
+        {
+            "op": "extrude",
+            "color": "#2d2d2d",
+            "cut": true,
+            "plane": { "origin": [18.97, 0, -45.99], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "pattern": { "count": 4, "start": 41.1 },
+            "shapes": [
+                {
+                    "path": [[-3.42, -2.98], [3.42, -2.98], { "through": [6.4, 0] }, [3.42, 2.98], [-3.42, 2.98], { "through": [-6.4, 0] }]
+                }
+            ],
+            "from": 0,
+            "to": 4
+        },
+        {
+            "op": "extrude",
+            "color": "#2d2d2d",
+            "cut": true,
+            "shapes": [
+                {
+                    "path": [[3.28, 10.63], { "through": [5.34, 9.75] }, [7.18, 8.49], [10.4, 10.52], { "through": [7.12, 12.97] }, [3.28, 14.43]]
+                },
+                {
+                    "path": [[-3.28, 10.63], { "through": [-5.34, 9.75] }, [-7.18, 8.49], [-10.4, 10.52], { "through": [-7.12, 12.97] }, [-3.28, 14.43]]
+                },
+                {
+                    "path": [[3.28, -10.63], { "through": [5.34, -9.75] }, [7.18, -8.49], [10.4, -10.52], { "through": [7.12, -12.97] }, [3.28, -14.43]]
+                },
+                {
+                    "path": [[-3.28, -10.63], { "through": [-5.34, -9.75] }, [-7.18, -8.49], [-10.4, -10.52], { "through": [-7.12, -12.97] }, [-3.28, -14.43]]
+                }
+            ],
+            "from": -66.4,
+            "to": -64.68
+        },
+        {
+            "op": "extrude",
+            "color": "#2d2d2d",
+            "cut": true,
+            "shapes": [
+                {
+                    "path": [[12.898, 6.291], { "through": [9.433, 10.814] }, [4.482, 13.632], [5.294, 16.102], { "through": [11.143, 12.773] }, [15.235, 7.43]]
+                },
+                {
+                    "path": [[-12.898, 6.291], { "through": [-9.433, 10.814] }, [-4.482, 13.632], [-5.294, 16.102], { "through": [-11.143, 12.773] }, [-15.235, 7.43]]
+                },
+                {
+                    "path": [[12.898, -6.291], { "through": [9.433, -10.814] }, [4.482, -13.632], [5.294, -16.102], { "through": [11.143, -12.773] }, [15.235, -7.43]]
+                },
+                {
+                    "path": [[-12.898, -6.291], { "through": [-9.433, -10.814] }, [-4.482, -13.632], [-5.294, -16.102], { "through": [-11.143, -12.773] }, [-15.235, -7.43]]
+                }
+            ],
+            "from": -0.25,
+            "to": 0.1
+        },
+        {
+            "op": "extrude",
+            "color": "#0a0a0a",
+            "pattern": { "count": 2 },
+            "shapes": [
+                { "path": [[14.86, -7.39], [18.91, -7.39], { "through": [20.3, 0] }, [18.91, 7.39], [14.86, 7.39]] }
+            ],
+            "from": -66.15,
+            "to": -64.3
+        },
+        {
+            "op": "extrude",
+            "color": "#ffc10e",
+            "pattern": { "count": 2 },
+            "shapes": [
+                { "rect": [17, -2.3, 17.5, 2.3] }
+            ],
+            "from": -72.88,
+            "to": -64.8
+        },
+        {
+            "op": "extrude",
+            "color": "#ffc10e",
+            "cut": true,
+            "plane": { "origin": [16.9, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "pattern": { "count": 2 },
+            "shapes": [
+                {
+                    "path": [[-0.95, -69], { "through": [0, -68.05] }, [0.95, -69], [0.95, -70.02], { "through": [0, -70.97] }, [-0.95, -70.02]]
+                }
+            ],
+            "from": 0,
+            "to": 0.7
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "rs775VentSpacer": ["true"] },
+            "shapes": [
+                {
+                    "path": [[11.94, -4.32], [17.6, -4.32], { "through": [19.81, 0] }, [17.6, 4.32], [11.94, 4.32], { "through": [8.98, 8.98] }, [4.32, 11.94], [4.32, 17.6], { "through": [0, 19.81] }, [-4.32, 17.6], [-4.32, 11.94], { "through": [-8.98, 8.98] }, [-11.94, 4.32], [-17.6, 4.32], { "through": [-19.81, 0] }, [-17.6, -4.32], [-11.94, -4.32], { "through": [-8.98, -8.98] }, [-4.32, -11.94], [-4.32, -17.6], { "through": [0, -19.81] }, [4.32, -17.6], [4.32, -11.94], { "through": [8.98, -8.98] }]
+                },
+                { "circle": [0, 0, 8.8] },
+                { "circle": [14.48, 0, 2.1] },
+                { "circle": [-14.48, 0, 2.1] },
+                { "circle": [0, 14.48, 2.1] },
+                { "circle": [0, -14.48, 2.1] }
+            ],
+            "from": -0.05,
+            "to": 1.52
+        },
+        {
+            "op": "revolve",
+            "color": "#90cff1",
+            "when": { "rs775BackMount": ["CONNECT"] },
+            "profile": [[8.81, -66.2], [22.5, -66.2], [22.5, -75.86], [20.54, -77.82], [6.9, -77.82], [6.9, -71.32], [8.81, -71.32]]
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 0 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_0"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 0 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_0"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 0 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_0"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 0 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_0"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 0 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_0"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 45 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_45"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 45 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_45"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 45 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_45"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 45 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_45"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 45 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_45"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 90 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_90"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 90 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_90"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 90 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_90"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 90 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_90"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 90 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_90"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 135 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_135"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 135 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_135"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 135 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_135"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 135 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_135"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 135 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_135"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 180 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_180"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 180 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_180"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 180 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_180"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 180 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_180"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 180 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_180"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 225 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_225"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 225 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_225"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 225 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_225"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 225 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_225"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 225 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_225"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 270 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_270"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 270 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_270"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 270 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_270"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 270 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_270"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 270 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_270"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#90cff1",
+            "pattern": { "count": 1, "start": 315 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_315"] },
+            "shapes": [
+                { "path": [[19.93, -10.43], [8.31, -32.65], [-8.31, -32.65], [-19.93, -10.43]] }
+            ],
+            "from": -77.82,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "pattern": { "count": 1, "start": 315 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_315"] },
+            "shapes": [
+                { "rect": [0.04, -30.17, 7.82, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "pattern": { "count": 1, "start": 315 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_315"] },
+            "shapes": [
+                { "rect": [-7.88, -30.17, -0.1, -22.43] }
+            ],
+            "from": -69.27,
+            "to": -44.68
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "pattern": { "count": 1, "start": 315 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_315"] },
+            "shapes": [
+                { "rect": [0.93, -29.39, 6.93, -26.39] },
+                { "rect": [1.02, -23.49, 6.85, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "pattern": { "count": 1, "start": 315 },
+            "when": { "rs775BackMount": ["CONNECT"], "rs775ConnectAngle": ["DEG_315"] },
+            "shapes": [
+                { "rect": [-6.99, -29.39, -1, -26.39] },
+                { "rect": [-6.91, -23.49, -1.07, -22.3] }
+            ],
+            "from": -52.61,
+            "to": -44.6
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                {
+                    "path": [[8.84, 5.01], [11.84, 5.01], { "through": [13.96, 4.13] }, [14.84, 2.01], [14.84, -5.39], [9.02, -19.6], { "through": [7.92, -20.92] }, [6.26, -21.42], [-6.26, -21.42], { "through": [-7.92, -20.92] }, [-9.02, -19.6], [-14.84, -5.39], [-14.84, 2.01], { "through": [-13.96, 4.13] }, [-11.84, 5.01], [-8.84, 5.01], [-8.84, 0], { "through": [0, -8.84] }, [8.84, 0]]
+                }
+            ],
+            "from": -67.47,
+            "to": -66.2
+        },
+        {
+            "op": "extrude",
+            "color": "#666666",
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                {
+                    "path": [[12, 5], [16.75, 5], { "through": [18.87, 4.12] }, [19.75, 2], [19.75, 0], { "through": [18.37, -7.24] }, [14.43, -13.49], { "through": [10.05, -20.41] }, [8.5, -28.81], { "through": [8.15, -29.66] }, [7.3, -30.01], [-7.3, -30.01], { "through": [-8.15, -29.66] }, [-8.5, -28.81], { "through": [-10.05, -20.41] }, [-14.43, -13.49], { "through": [-18.37, -7.24] }, [-19.75, 0], [-19.75, 2], { "through": [-18.87, 4.12] }, [-16.75, 5], [-12, 5], { "through": [-9.88, 4.12] }, [-9, 2], [-9, 0], { "through": [0, -9] }, [9, 0], [9, 2], { "through": [9.88, 4.12] }]
+                }
+            ],
+            "from": -69.07,
+            "to": -67.4
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                {
+                    "path": [[9, 2], { "through": [12, 5] }, [14.25, 3.98], [14.75, 2.66], [14.75, -2.45], { "through": [15.48, -4.22] }, [17.25, -4.95], { "through": [19.02, -5.76] }, [19.27, -7.69], { "through": [17.52, -11.12] }, [15.16, -14.17], { "through": [10.98, -20.78] }, [9.5, -28.81], { "through": [8.86, -30.37] }, [7.3, -31.01], [-7.3, -31.01], { "through": [-8.86, -30.37] }, [-9.5, -28.81], { "through": [-10.98, -20.78] }, [-15.16, -14.17], { "through": [-17.52, -11.12] }, [-19.27, -7.69], { "through": [-19.02, -5.76] }, [-17.25, -4.95], { "through": [-15.48, -4.22] }, [-14.75, -2.45], [-14.75, 2.66], [-14.25, 3.98], { "through": [-12, 5] }, [-9, 2], [-9, 0], { "through": [0, -9] }, [9, 0]]
+                }
+            ],
+            "from": -74.57,
+            "to": -67.57
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                { "rect": [0.02, -29.81, 7.89, -21.94] }
+            ],
+            "from": -67.6,
+            "to": -42.83
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                { "rect": [-7.86, -29.81, -0.01, -21.94] }
+            ],
+            "from": -67.6,
+            "to": -42.83
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "cut": true,
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                { "rect": [0.77, -29.05, 7.13, -25.87] }
+            ],
+            "from": -52.36,
+            "to": -42.7
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "cut": true,
+            "when": { "rs775BackMount": ["OZZYBOARD"] },
+            "shapes": [
+                { "rect": [-7.1, -29.05, -0.74, -25.87] }
+            ],
+            "from": -52.36,
+            "to": -42.7
+        }
+    ]
+}

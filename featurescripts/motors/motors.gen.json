@@ -1,0 +1,1324 @@
+{
+  "source": "featurescripts/motors/motorPartTables.ts",
+  "studios": {
+    "motor": {
+      "name": "Motor",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "motor": "KRAKEN_X60",
+            "krakenX60BackCap": "NONE"
+          },
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X60",
+            "krakenX60BackCap": "STANDARD"
+          },
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X60",
+            "krakenX60BackCap": "WCP_POWERPOLE"
+          },
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X60",
+            "krakenX60BackCap": "REFIRE"
+          },
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44",
+            "krakenX44BackCap": "NONE"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44",
+            "krakenX44BackCap": "STANDARD"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44",
+            "krakenX44BackCap": "WCP_FLIPPED_POWERPOLE"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44",
+            "krakenX44BackCap": "REFIRE",
+            "krakenX44BoardCase": "false"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44",
+            "krakenX44BackCap": "REFIRE",
+            "krakenX44BoardCase": "true"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "NONE",
+            "falconCoolingPort": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "NONE",
+            "falconCoolingPort": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "LONG",
+            "falconCoolingPort": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "LONG",
+            "falconCoolingPort": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "SHORT",
+            "falconCoolingPort": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "SHORT",
+            "falconCoolingPort": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "KEYED_8MM",
+            "falconCoolingPort": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500",
+            "falconShaft": "KEYED_8MM",
+            "falconCoolingPort": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "LONG",
+            "falconV3CoolingPort1": "false",
+            "falconV3CoolingPort2": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "LONG",
+            "falconV3CoolingPort1": "false",
+            "falconV3CoolingPort2": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "LONG",
+            "falconV3CoolingPort1": "true",
+            "falconV3CoolingPort2": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "LONG",
+            "falconV3CoolingPort1": "true",
+            "falconV3CoolingPort2": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "SHORT",
+            "falconV3CoolingPort1": "false",
+            "falconV3CoolingPort2": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "SHORT",
+            "falconV3CoolingPort1": "false",
+            "falconV3CoolingPort2": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "SHORT",
+            "falconV3CoolingPort1": "true",
+            "falconV3CoolingPort2": "false"
+          },
+          "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3",
+            "falconV3Shaft": "SHORT",
+            "falconV3CoolingPort1": "true",
+            "falconV3CoolingPort2": "true"
+          },
+          "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO",
+            "neoVersion": "V1_0",
+            "neoCutShaft": "false"
+          },
+          "name": "NEO Brushless Motor V1.0",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO",
+            "neoVersion": "V1_0",
+            "neoCutShaft": "true"
+          },
+          "name": "NEO Brushless Motor V1.0 (Cut Shaft)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO",
+            "neoVersion": "V1_1",
+            "neoCutShaft": "false"
+          },
+          "name": "NEO Brushless Motor V1.1",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO",
+            "neoVersion": "V1_1",
+            "neoCutShaft": "true"
+          },
+          "name": "NEO Brushless Motor V1.1 (Cut Shaft)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_2"
+          },
+          "name": "NEO 2.0 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1653",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "NONE",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "NONE",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "NONE",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "KEYED_8MM",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "KEYED_8MM",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "KEYED_8MM",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "GEAR_7T",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "GEAR_7T",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "GEAR_7T",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXSWERVE",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXSWERVE",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXSWERVE",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "FALCON_SPLINE",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "FALCON_SPLINE",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "FALCON_SPLINE",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "SPLINE_XS",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "SPLINE_XS",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "SPLINE_XS",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXPLANETARY",
+            "vortexFrontMount": "SPARK_FLEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXPLANETARY",
+            "vortexFrontMount": "SOLO_ADAPTER"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX",
+            "vortexShaft": "MAXPLANETARY",
+            "vortexFrontMount": "NONE"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "NEO_550"
+          },
+          "name": "NEO 550 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1651",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "NONE",
+            "cimCutShaft": "false"
+          },
+          "name": "CIM Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "NONE",
+            "cimCutShaft": "true"
+          },
+          "name": "CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "CIMCODER",
+            "cimCutShaft": "false"
+          },
+          "name": "CIM Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "CIMCODER",
+            "cimCutShaft": "true"
+          },
+          "name": "CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "CIMCODER_256",
+            "cimCutShaft": "false"
+          },
+          "name": "CIM Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "CIM",
+            "cimEncoder": "CIMCODER_256",
+            "cimCutShaft": "true"
+          },
+          "name": "CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "NONE",
+            "miniCimCutShaft": "false"
+          },
+          "name": "Mini CIM Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "NONE",
+            "miniCimCutShaft": "true"
+          },
+          "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "CIMCODER",
+            "miniCimCutShaft": "false"
+          },
+          "name": "Mini CIM Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "CIMCODER",
+            "miniCimCutShaft": "true"
+          },
+          "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "CIMCODER_256",
+            "miniCimCutShaft": "false"
+          },
+          "name": "Mini CIM Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINI_CIM",
+            "miniCimEncoder": "CIMCODER_256",
+            "miniCimCutShaft": "true"
+          },
+          "name": "Mini CIM Motor (Shaft Cut to 3/8\")",
+          "vendor": "VEXpro",
+          "partNumber": "217-3371",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "NONE"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_0"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_45"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_90"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_135"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_180"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_225"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_270"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_315"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "OZZYBOARD"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "NONE"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_0"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_45"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_90"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_135"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_180"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_225"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_270"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_315"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "PRO",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "OZZYBOARD"
+          },
+          "name": "775pro Motor",
+          "vendor": "VEXpro",
+          "partNumber": "217-4347",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "NONE"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_0"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_45"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_90"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_135"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_180"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_225"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_270"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_315"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "false",
+            "rs775BackMount": "OZZYBOARD"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "NONE"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_0"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_45"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_90"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_135"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_180"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_225"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_270"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "CONNECT",
+            "rs775ConnectAngle": "DEG_315"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775",
+            "rs775Type": "REDLINE",
+            "rs775VentSpacer": "true",
+            "rs775BackMount": "OZZYBOARD"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "MINION"
+          },
+          "name": "Minion Brushless Motor",
+          "vendor": "CTR Electronics",
+          "partNumber": "24-777378",
+          "material": "Motor"
+        },
+        {
+          "values": {
+            "motor": "PULSAR_775"
+          },
+          "name": "Thrifty Pulsar 775 Brushless Motor",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0350",
+          "material": "Motor"
+        }
+      ]
+    }
+  },
+  "motors": [
+    {
+      "id": "KRAKEN_X60",
+      "name": "Kraken X60",
+      "partName": "Kraken X60 Brushless Motor",
+      "mass": 0.5443
+    },
+    {
+      "id": "KRAKEN_X44",
+      "name": "Kraken X44",
+      "partName": "Kraken X44 Brushless Motor",
+      "mass": 0.3402
+    },
+    {
+      "id": "FALCON_500",
+      "name": "Falcon 500 (V1/2)",
+      "partName": "Falcon 500 Brushless Motor (V1/2)",
+      "mass": 0.4536
+    },
+    {
+      "id": "FALCON_500_V3",
+      "name": "Falcon 500 (V3)",
+      "partName": "Falcon 500 Brushless Motor (V3)",
+      "mass": 0.5443
+    },
+    {
+      "id": "NEO",
+      "name": "NEO",
+      "partName": "NEO Brushless Motor V1.1",
+      "mass": 0.4255
+    },
+    {
+      "id": "NEO_2",
+      "name": "NEO 2.0",
+      "partName": "NEO 2.0 Brushless Motor",
+      "mass": 0.3638
+    },
+    {
+      "id": "NEO_VORTEX",
+      "name": "NEO Vortex",
+      "partName": "NEO Vortex Brushless Motor",
+      "mass": 0.4445
+    },
+    {
+      "id": "NEO_550",
+      "name": "NEO 550",
+      "partName": "NEO 550 Brushless Motor",
+      "mass": 0.142
+    },
+    {
+      "id": "CIM",
+      "name": "CIM",
+      "partName": "CIM Motor",
+      "mass": 1.2701
+    },
+    {
+      "id": "MINI_CIM",
+      "name": "Mini CIM",
+      "partName": "Mini CIM Motor",
+      "mass": 0.9798
+    },
+    {
+      "id": "RS_775",
+      "name": "RS-775",
+      "partName": "775pro Motor",
+      "mass": 0.3629
+    },
+    {
+      "id": "MINION",
+      "name": "Minion",
+      "partName": "Minion Brushless Motor",
+      "mass": 0.2948
+    },
+    {
+      "id": "PULSAR_775",
+      "name": "Pulsar 775",
+      "partName": "Thrifty Pulsar 775 Brushless Motor",
+      "mass": 0.2948
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+    "id": "FALCON_500",
+    "name": "Falcon 500 (V1/2)",
+    "part": { "name": "Falcon 500 Brushless Motor (V1/2)", "vendor": "VEXpro", "partNumber": "217-6515" },
+    "mass": 0.4536,
+    "masses": [
+        { "when": { "falconShaft": ["LONG"] }, "mass": 0.04536 },
+        { "when": { "falconShaft": ["SHORT"] }, "mass": 0.03175 },
+        { "when": { "falconShaft": ["KEYED_8MM"] }, "mass": 0.02268 }
+    ],
+    "source": "FRCDesignLib's Falcon 500 Brushless Motor (V1/2), simplified, with its Long Shaft V2, Short Shaft V2 and 8mm Keyed Falcon Shaft placed as its assembly places them (Motors & Servos, 15710549e439233462c28b22): splines are modeled as their outer diameter, and the back's logo is left out",
+    "inputs": [
+        {
+            "id": "falconShaft",
+            "name": "Shaft",
+            "options": [
+                { "id": "NONE", "name": "None" },
+                { "id": "LONG", "name": "Long" },
+                { "id": "SHORT", "name": "Short" },
+                { "id": "KEYED_8MM", "name": "8mm keyed" }
+            ],
+            "default": "LONG"
+        },
+        { "id": "falconCoolingPort", "name": "Cooling port open", "kind": "boolean", "default": "false" }
+    ],
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [
+                [0, -73.3], [21.5, -73.3], [23, -71.8], [23, -55.4], [30, -50.43], [30, 0], [9.5, 0], [9.47, 3.58], [9.04, 4],
+                [6.5, 4], [6, 3.5], [6, -1], [0, -1]
+            ]
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "profile": [[0, -1], [6, -1], [6, 2.5], [4.2, 2.5], [4, 2.3], [4, 0], [0, 0]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [29.34, -10, 31, 10] }],
+            "from": -48.4,
+            "to": 0.1,
+            "pattern": { "count": 3, "start": -90 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "circle": [25.4, 0, 2.02] }],
+            "from": -9.52,
+            "to": 0.1,
+            "pattern": { "count": 6 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [
+                        [-22.23, -5.33], [22.23, -5.33], { "through": [22.85, 0.5] }, [21.96, 6.34], [-21.96, 6.34],
+                        { "through": [-22.85, 0.5] }
+                    ]
+                }
+            ],
+            "from": -81,
+            "to": -71.94
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "path": [[19.76, -3.84], [23.5, -3.84], [23.5, -0.24], [21.37, -0.24]] },
+                { "path": [[21.27, 1.25], [23.5, 1.25], [23.5, 4.85], [19.6, 4.85]] },
+                { "path": [[-19.76, -3.84], [-21.37, -0.24], [-23.5, -0.24], [-23.5, -3.84]] },
+                { "path": [[-21.27, 1.25], [-19.6, 4.85], [-23.5, 4.85], [-23.5, 1.25]] }
+            ],
+            "from": -81.1,
+            "to": -73.3
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [
+                        [-10.66, 6.34], [10.66, 6.34], [10.66, 11.78], [4.17, 16.12], [2.8, 15.73], { "through": [0, 13.92] },
+                        [-2.8, 15.73], [-4.17, 16.12], [-10.66, 11.78]
+                    ]
+                }
+            ],
+            "from": -77.3,
+            "to": -73
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "shapes": [{ "circle": [-1.74, 0, 2.25] }],
+            "plane": { "origin": [22, 0, -58.1], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "shapes": [{ "circle": [2.78, 0, 2.25] }],
+            "plane": { "origin": [22, 0, -58.1], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#ffd80e",
+            "shapes": [{ "circle": [-1.74, 0, 0.75] }, { "circle": [1.28, 0, 0.75] }],
+            "plane": { "origin": [22, 0, -62.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#59b031",
+            "shapes": [{ "circle": [-0.23, 0, 0.75] }, { "circle": [2.79, 0, 0.75] }],
+            "plane": { "origin": [22, 0, -62.5], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 8.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "falconCoolingPort": ["true"] },
+            "shapes": [{ "circle": [0, 0, 2.02] }],
+            "plane": { "origin": [26, 0, -26.2], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "from": 0,
+            "to": 4,
+            "pattern": { "count": 1, "start": 30 }
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "when": { "falconShaft": ["LONG"] },
+            "profile": [[0, -0.5], [4, -0.5], [4, 2.3], [3.98, 2.3], [3.98, 34.04], [3.22, 34.8], [0, 34.8]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "cut": true,
+            "when": { "falconShaft": ["LONG"] },
+            "profile": [[0, 19.72], [1.73, 19.72], [1.73, 35], [0, 35]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "when": { "falconShaft": ["SHORT"] },
+            "profile": [[0, -0.5], [4, -0.5], [4, 2.3], [3.98, 2.3], [3.98, 13.14], [3.22, 13.9], [0, 13.9]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "cut": true,
+            "when": { "falconShaft": ["SHORT"] },
+            "profile": [[0, -2.2], [1.73, -2.2], [1.73, 14], [0, 14]]
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "when": { "falconShaft": ["KEYED_8MM"] },
+            "profile": [[0, -0.5], [4, -0.5], [4, 34.55], [3.75, 34.8], [0, 34.8]]
+        },
+        {
+            "op": "extrude",
+            "color": "#cbcbcb",
+            "cut": true,
+            "when": { "falconShaft": ["KEYED_8MM"] },
+            "shapes": [{ "path": [[-1, 8.8], { "through": [0, 7.8] }, [1, 8.8], [1, 28.8], { "through": [0, 29.8] }, [-1, 28.8]] }],
+            "plane": { "origin": [0, -2.85, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "from": 0,
+            "to": 2,
+            "pattern": { "count": 1, "start": -6 }
+        },
+        {
+            "op": "revolve",
+            "color": "#cbcbcb",
+            "cut": true,
+            "when": { "falconShaft": ["KEYED_8MM"] },
+            "profile": [[0, 25.28], [2.02, 25.28], [2.02, 35], [0, 35]]
+        }
+    ]
+}
