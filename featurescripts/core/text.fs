@@ -109,46 +109,91 @@ export function arcText(context is Context, id is Id, text is string, radius is 
 export function arcTextFacing(context is Context, id is Id, text is string, radius is ValueWithUnits, height is ValueWithUnits,
     z is ValueWithUnits, angle is ValueWithUnits, normal is Vector) returns Query
 {
-    const whole = textWidth(context, id + "whole", text, height);
-    if (whole == undefined)
-    {
-        return qNothing();
-    }
-    // Seen from below, clockwise runs the other way round Z
-    const side = dot(normal, Z_DIRECTION) > 0 ? 1 : -1;
-    // A space's width: kerning aside, what it adds between two letters
-    const space = textWidth(context, id + "spaced", "T T", height) - textWidth(context, id + "unspaced", "TT", height);
+    return arcTextLaidOut(context, id, arcTextLayout(context, id + "layout", text, height), radius, z, angle, normal);
+}
 
-    var regions = [];
-    var along = 0 * meter;
+/**
+ * How `text` is laid out round a circle, `height` tall: each of its characters and its width, as Onshape lays it out
+ * alone (a space's, what it adds between two letters), and their sum. A character with no glyph is left out. Measure
+ * it once for text drawn more than once (`arcTextLaidOut`).
+ *
+ * @returns {{
+ *      @field characters {array} : Each character drawn, and its width: `{ "character", "width" }`.
+ *      @field width {ValueWithUnits} : Their widths' sum.
+ *      @field height {ValueWithUnits}
+ * }}
+ */
+export function arcTextLayout(context is Context, id is Id, text is string, height is ValueWithUnits) returns map
+{
+    var widths = {};
+    var characters = [];
+    var total = 0 * meter;
     for (var i, character in splitIntoCharacters(text))
     {
-        if (character == " ")
+        if (widths[character] == undefined)
         {
-            along += space;
-            continue;
+            widths[character] = character == " "
+                ? spaceWidth(context, id + ("space" ~ i), height)
+                : textWidth(context, id + ("width" ~ i), character, height);
+            // A character with no glyph is measured as nothing, once
+            widths[character] = widths[character] ?? 0 * meter;
         }
-        const width = textWidth(context, id + ("width" ~ i), character, height);
-        const at = angle + side * (whole / 2 - along - width / 2) / radius * radian;
-        const outward = vector(cos(at), sin(at), 0);
-        // Sketched where it goes, its middle on the circle, so it needs no transform (nor, to keep its inner faces through
-        // one, tracking, which the evaluator can't do)
-        const sketchId = id + ("letter" ~ i);
-        const sketch = newSketchOnPlane(context, sketchId, {
-                    "sketchPlane" : plane(vector(0 * meter, 0 * meter, z) + outward * radius, normal, cross(outward, normal))
-                });
-        skText(sketch, "text", {
-                    "text" : character,
-                    "fontName" : "OpenSans-Regular.ttf",
-                    "firstCorner" : vector(-width / 2, height / 2),
-                    "secondCorner" : vector(1 * meter - width / 2, -height / 2)
-                });
-        skSolve(sketch);
-        cleanup(context, sketchId + "deleteBox", qCreatedBy(sketchId, EntityType.BODY)->qConstructionFilter(ConstructionObject.YES));
-        regions = append(regions, qSketchRegion(sketchId, true));
+        if (widths[character] > 0 * meter)
+        {
+            characters = append(characters, { "character" : character, "width" : widths[character] });
+            total += widths[character];
+        }
+    }
+    return { "characters" : characters, "width" : total, "height" : height };
+}
+
+/**
+ * Sketches text laid out by `arcTextLayout` round a circle of `radius` about Z, at height `z`, centered at `angle`, as
+ * `arcTextFacing` does. Returns its regions, or nothing where it has none.
+ */
+export function arcTextLaidOut(context is Context, id is Id, layout is map, radius is ValueWithUnits, z is ValueWithUnits, angle is ValueWithUnits,
+    normal is Vector) returns Query
+{
+    // Seen from below, clockwise runs the other way round Z
+    const side = dot(normal, Z_DIRECTION) > 0 ? 1 : -1;
+    var regions = [];
+    var along = 0 * meter;
+    for (var i, drawn in layout.characters)
+    {
+        const width = drawn.width;
+        if (drawn.character != " ")
+        {
+            const at = angle + side * (layout.width / 2 - along - width / 2) / radius * radian;
+            const outward = vector(cos(at), sin(at), 0);
+            // Sketched where it goes, its middle on the circle, so it needs no transform (nor, to keep its inner faces
+            // through one, tracking, which the evaluator can't do)
+            const sketchId = id + ("letter" ~ i);
+            const sketch = newSketchOnPlane(context, sketchId, {
+                        "sketchPlane" : plane(vector(0 * meter, 0 * meter, z) + outward * radius, normal, cross(outward, normal))
+                    });
+            skText(sketch, "text", {
+                        "text" : drawn.character,
+                        "fontName" : "OpenSans-Regular.ttf",
+                        "firstCorner" : vector(-width / 2, layout.height / 2),
+                        "secondCorner" : vector(1 * meter - width / 2, -layout.height / 2)
+                    });
+            skSolve(sketch);
+            cleanup(context, sketchId + "deleteBox", qCreatedBy(sketchId, EntityType.BODY)->qConstructionFilter(ConstructionObject.YES));
+            regions = append(regions, qSketchRegion(sketchId, true));
+        }
         along += width;
     }
     return qUnion(regions);
+}
+
+/**
+ * A space's width, `height` tall: kerning aside, what it adds between two letters.
+ */
+function spaceWidth(context is Context, id is Id, height is ValueWithUnits)
+{
+    const spaced = textWidth(context, id + "spaced", "T T", height);
+    const unspaced = textWidth(context, id + "unspaced", "TT", height);
+    return spaced == undefined || unspaced == undefined ? undefined : spaced - unspaced;
 }
 
 /**

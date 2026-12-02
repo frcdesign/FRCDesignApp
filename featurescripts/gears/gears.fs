@@ -554,7 +554,7 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
     }
     if (bore == GearBore.HXL)
     {
-        return hxlBore(undefined);
+        return hxlBore(undefined, ["bore"]);
     }
     return {
                 "shape" : BoreShape.HEX,

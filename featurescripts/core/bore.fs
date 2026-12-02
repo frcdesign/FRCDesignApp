@@ -201,6 +201,10 @@ export predicate mateBorePredicate(definition is map)
  *      @field roundedDiameter {ValueWithUnits} : @optional A hex's corners rounded to this diameter, as a rounded hex
  *              shaft's bore's are: the bore is what both the hex and this circle enclose.
  *      @field cornerRadius {ValueWithUnits} : @optional A hex's corners filleted to this radius.
+ *      @field tipDiameter {ValueWithUnits} : @optional A spline's teeth's tips cut back to this circle: the bore is what
+ *              either encloses.
+ *      @field outline {array} : @optional Its outline as measured from its vendor's model, as `skSection` draws it, in
+ *              place of its shape's.
  *      @field chamfer {ValueWithUnits} : @optional Its entrance chamfer's distance, if it has one.
  *      @field parameters {array} : The parameters which set it, for errors: its shape's, size's, and fit's.
  *      @field chamferParameters {array} : Its entrance chamfer's.
@@ -218,6 +222,8 @@ export predicate canBeBore(value)
     value.fit == undefined || value.fit is Fit;
     value.roundedDiameter == undefined || isLength(value.roundedDiameter);
     value.cornerRadius == undefined || isLength(value.cornerRadius);
+    value.tipDiameter == undefined || isLength(value.tipDiameter);
+    value.outline == undefined || value.outline is array;
     value.chamfer == undefined || isLength(value.chamfer);
     value.parameters is array;
     value.chamferParameters is array;
@@ -253,8 +259,15 @@ export function definitionBore(definition is map)
 /**
  * WCP's HXL bore, for its 1-1/8 in. hex tube: a hex 1.1245 in. across its flats with its corners filleted to 0.08 in.
  * (WCP-1990's STEP file), sized as WCP makes it rather than by a fit.
+ *
+ * @param chamfer {ValueWithUnits} : @optional Its entrance chamfer's distance, if it has one.
+ * @param parameters {array} : The parameters which set it, for errors.
  */
-export function hxlBore(chamfer) returns Bore
+export function hxlBore(chamfer, parameters is array) returns Bore
+precondition
+{
+    chamfer == undefined || isLength(chamfer);
+}
 {
     return {
                 "shape" : BoreShape.HEX,
@@ -262,8 +275,8 @@ export function hxlBore(chamfer) returns Bore
                 "clearance" : 0 * meter,
                 "cornerRadius" : 0.08 * inch,
                 "chamfer" : chamfer,
-                "parameters" : [],
-                "chamferParameters" : []
+                "parameters" : parameters,
+                "chamferParameters" : parameters
             } as Bore;
 }
 
@@ -382,7 +395,11 @@ export function boreTool(context is Context, id is Id, bore is Bore, plane is Pl
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
     var region = qCreatedBy(id + "sketch", EntityType.FACE);
-    if (bore.shape == BoreShape.HEX && bore.cornerRadius != undefined)
+    if (bore.outline != undefined)
+    {
+        skSection(sketch, "outline", bore.outline);
+    }
+    else if (bore.shape == BoreShape.HEX && bore.cornerRadius != undefined)
     {
         skFilletedHex(sketch, bore.across + bore.clearance, bore.cornerRadius);
     }
@@ -421,6 +438,10 @@ export function boreTool(context is Context, id is Id, bore is Bore, plane is Pl
                     "location" : vector(0, 0) * meter
                 });
     }
+    if (bore.tipDiameter != undefined)
+    {
+        skCircle(sketch, "tips", { "center" : vector(0, 0) * meter, "radius" : bore.tipDiameter / 2 });
+    }
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
                 "entities" : region,
@@ -428,7 +449,7 @@ export function boreTool(context is Context, id is Id, bore is Bore, plane is Pl
                 "endBound" : BoundingType.THROUGH_ALL,
                 "startBound" : BoundingType.THROUGH_ALL
             });
-    if (bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
+    if (bore.outline == undefined && bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
     {
         // A spline's sketched at its nominal size, so its fit is added here (half on each side)
         opOffsetFace(context, id + "offsetFace", {

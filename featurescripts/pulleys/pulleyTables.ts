@@ -30,6 +30,21 @@ import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import * as geometry from "../../fs/src/eval/geometry.ts";
+import {
+    interiorPoint,
+    joined,
+    matchesEdgeForEdge,
+    polygon,
+    sameFaces,
+    sameLoop,
+    sectionEntity,
+    type SectionEntity,
+    type SectionLayer,
+    simplified,
+    throughBore
+} from "../core/lib/sections.ts";
+
+export type { SectionEntity, SectionLayer };
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 // Each molded pulley's sections, measured from WCP's STEP files by `npx tsx featurescripts/pulleys/pulleyTables.ts
@@ -497,25 +512,6 @@ export const PULLEYS = new KeyMap<Key, Pulley>(
 if (PULLEYS.size !== ALL_PULLEYS.length) throw new Error("Two pulleys have the same configuration");
 
 // Molded pulleys' sections
-
-/** A sketch entity of a section, in mm: a line's ends, an arc's start, middle and end, a circle, or a spline's points. */
-export type SectionEntity =
-    | { line: [number, number, number, number] }
-    | { arc: [number, number, number, number, number, number] }
-    | { circle: [number, number, number] }
-    | { spline: [number, number][] };
-
-/**
- * A layer of a layered pulley, between two heights (mm, from its center): its material's faces, each its loops. Where
- * its faces slope between its ends, `topFaces` are its section at its top, face for face and loop for loop, and it's
- * lofted from one to the other.
- */
-export interface SectionLayer {
-    bottom: number;
-    top: number;
-    faces: SectionEntity[][][];
-    topFaces?: SectionEntity[][][];
-}
 
 /**
  * How far out a molded pulley's sections reach: inside its teeth's roots (Robot pulley's, and WCP's, which are a little
@@ -1164,150 +1160,109 @@ if (script !== null) {
 }
 
 
-// A section's entities as `sketchSection` (pulleys.fs) draws them, numbers in millimeters: a line `[0, its ends]`, an
-// arc `[1, its start, middle and end]`, a circle `[2, its center, its radius]`, a spline `[3, its points]`. A
-// `SketchDataArray` of them would be twice the size, and these are most of the Feature Studio
-function sketchEntity(entity: SectionEntity): string {
-    const numbers = "line" in entity ? [0, ...entity.line] : "arc" in entity ? [1, ...entity.arc] : "circle" in entity ? [2, ...entity.circle] : [3, ...entity.spline.flat()];
-    return "[" + numbers.map(number).join(", ") + "]";
-}
-
-/** A loop as a polygon, in mm: each entity's points, an arc's through a circle, a circle's round it. */
-function polygon(loop: SectionEntity[]): [number, number][] {
-    const points: [number, number][] = [];
-    for (const entity of loop) {
-        if ("line" in entity) points.push([entity.line[0], entity.line[1]]);
-        else if ("spline" in entity) points.push(...entity.spline.slice(0, -1));
-        else if ("circle" in entity) {
-            const [x, y, r] = entity.circle;
-            for (let i = 0; i < 64; i++) points.push([x + r * Math.cos((i * Math.PI) / 32), y + r * Math.sin((i * Math.PI) / 32)]);
-        } else {
-            // Through its start, middle and end: its center, and the sweep from its start through its middle
-            const [ax, ay, bx, by, cx, cy] = entity.arc;
-            const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
-            const ux = ((ax ** 2 + ay ** 2) * (by - cy) + (bx ** 2 + by ** 2) * (cy - ay) + (cx ** 2 + cy ** 2) * (ay - by)) / d;
-            const uy = ((ax ** 2 + ay ** 2) * (cx - bx) + (bx ** 2 + by ** 2) * (ax - cx) + (cx ** 2 + cy ** 2) * (bx - ax)) / d;
-            const r = Math.hypot(ax - ux, ay - uy);
-            const angle = (x: number, y: number) => Math.atan2(y - uy, x - ux);
-            const start = angle(ax, ay);
-            const turn = (to: number) => ((to - start) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-            const counterclockwise = turn(angle(bx, by)) < turn(angle(cx, cy));
-            const sweep = counterclockwise ? turn(angle(cx, cy)) : turn(angle(cx, cy)) - 2 * Math.PI;
-            for (let i = 0; i < 16; i++) points.push([ux + r * Math.cos(start + (sweep * i) / 16), uy + r * Math.sin(start + (sweep * i) / 16)]);
-        }
-    }
-    return points;
-}
-
-function inside([x, y]: readonly [number, number], points: readonly [number, number][]): boolean {
-    let found = false;
-    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-        const [xi, yi] = points[i]!;
-        const [xj, yj] = points[j]!;
-        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) found = !found;
-    }
-    return found;
-}
-
-function distanceToSegments([x, y]: readonly [number, number], points: readonly [number, number][]): number {
-    let nearest = Infinity;
-    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-        const [ax, ay] = points[j]!;
-        const [bx, by] = points[i]!;
-        const length = (bx - ax) ** 2 + (by - ay) ** 2;
-        const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length));
-        nearest = Math.min(nearest, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
-    }
-    return nearest;
-}
+// How thin a sloped layer is extruded rather than lofted, in two halves: its bottom's section, then its top's
+const THIN_LOFT = 0.3;
 
 /**
- * A point inside a face (its first loop its outside, the rest its holes), to find its region by: beside the middle of
- * one of its loops' edges, as far in as it's clear of every edge (the first found, from the furthest in).
+ * A layered pulley's layers as it's built, and its bore where it's cut once through them all (`throughBore`): splines
+ * drawn as lines and arcs; a sloped layer lofted only where it's thicker than `THIN_LOFT` and its ends match edge for
+ * edge, else in two halves; and alike layers joined.
  */
-export function interiorPoint(face: SectionEntity[][]): [number, number] {
-    const [outside, ...holes] = face.map((loop) => polygon(joined(loop)));
-    const loops = [outside!, ...holes];
-    for (const offset of [0.4, 0.2, 0.1, 0.05, 0.01]) {
-        for (const loop of loops) {
-            for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
-                const [ax, ay] = loop[j]!;
-                const [bx, by] = loop[i]!;
-                const length = Math.hypot(bx - ax, by - ay);
-                if (length < 2 * offset) continue;
-                for (const side of [-1, 1]) {
-                    const candidate: [number, number] = [(ax + bx) / 2 - (side * offset * (by - ay)) / length, (ay + by) / 2 + (side * offset * (bx - ax)) / length];
-                    if (!inside(candidate, outside!) || holes.some((hole) => inside(candidate, hole))) continue;
-                    if (loops.every((each) => distanceToSegments(candidate, each) > offset / 2)) return [pyRound(candidate[0], 4), pyRound(candidate[1], 4)];
-                }
+export function builtLayers(measured: SectionLayer[]): { layers: SectionLayer[]; bore?: SectionEntity[] } {
+    const cut = throughBore(measured);
+    // A face too small to find a point in once simplified (an engraved letter's) keeps its splines
+    const tidy = (faces: SectionEntity[][][]): SectionEntity[][][] =>
+        faces.map((face) => {
+            const simple = face.map((loop) => simplified(joined(loop)));
+            try {
+                interiorPoint(simple);
+                return simple;
+            } catch {
+                return face.map(joined);
             }
+        });
+    const raw = (faces: SectionEntity[][][]): SectionEntity[][][] => faces.map((face) => face.map(joined));
+    const matched = (bottom: SectionEntity[][][], top: SectionEntity[][][]): boolean =>
+        bottom.every((face, f) => face.every((loop, l) => matchesEdgeForEdge(loop, top[f]![l]!)));
+    const layers: SectionLayer[] = [];
+    const push = (layer: SectionLayer): void => {
+        const previous = layers.at(-1);
+        if (previous !== undefined && previous.topFaces === undefined && layer.topFaces === undefined && sameFaces(previous.faces, layer.faces)) {
+            previous.top = layer.top;
+        } else {
+            layers.push(layer);
+        }
+    };
+    for (const { bottom, top, faces: bottomFaces, topFaces: topEnd } of cut?.layers ?? measured) {
+        const faces = tidy(bottomFaces);
+        if (topEnd === undefined) {
+            push({ bottom, top, faces });
+            continue;
+        }
+        const topFaces = tidy(topEnd);
+        if (top - bottom >= THIN_LOFT && sameFaces(faces, topFaces)) {
+            push({ bottom, top, faces });
+        } else if (top - bottom >= THIN_LOFT && matched(faces, topFaces)) {
+            push({ bottom, top, faces, topFaces });
+        } else if (top - bottom >= THIN_LOFT && matched(raw(bottomFaces), raw(topEnd))) {
+            push({ bottom, top, faces: raw(bottomFaces), topFaces: raw(topEnd) });
+        } else {
+            const middle = pyRound((bottom + top) / 2, 4);
+            push({ bottom, top: middle, faces });
+            push({ bottom: middle, top, faces: topFaces });
         }
     }
-    throw new Error("No point inside a section's face");
+    return { layers, ...(cut ? { bore: simplified(cut.bore) } : {}) };
 }
 
-/**
- * A loop whose pieces meet exactly: each starts where the one before it ends. OpenCascade samples each edge's ends on
- * its own curve, a few ten-thousandths of a millimeter from its neighbors', which leaves the loop open in a sketch. Its
- * arcs so short their points round into a line are lines, and pieces that round to nothing are left out.
- */
-export function joined(original: SectionEntity[]): SectionEntity[] {
-    const loop = original
-        .map((entity): SectionEntity => {
-            if (!("arc" in entity)) return entity;
-            const [ax, ay, bx, by, cx, cy] = entity.arc;
-            const cross = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-            return Math.abs(cross) < 1e-8 ? { line: [ax, ay, cx, cy] } : entity;
-        })
-        .filter((entity) => !("line" in entity) || Math.hypot(entity.line[2] - entity.line[0], entity.line[3] - entity.line[1]) > 1e-4);
-    if (loop.length < 2) return loop;
-    const end = (entity: SectionEntity): [number, number] =>
-        "line" in entity ? [entity.line[2], entity.line[3]] : "arc" in entity ? [entity.arc[4], entity.arc[5]] : "spline" in entity ? entity.spline.at(-1)! : [0, 0];
-    return loop.map((entity, i): SectionEntity => {
-        const [x, y] = end(loop[(i + loop.length - 1) % loop.length]!);
-        if ("line" in entity) return { line: [x, y, entity.line[2], entity.line[3]] };
-        if ("arc" in entity) return { arc: [x, y, ...(entity.arc.slice(2) as [number, number, number, number])] };
-        if ("spline" in entity) return { spline: [[x, y], ...entity.spline.slice(1)] };
-        return entity;
-    });
-}
+const BUILT = new Map<string, ReturnType<typeof builtLayers>>();
 
-/** A molded pulley's layers, as FeatureScript: each one's heights, its sketch, and a point in each of its faces. */
-function layerFields(pulley: Pulley): string {
+function layersOf(pulley: Pulley): ReturnType<typeof builtLayers> {
     const layers = pulley.spec !== undefined ? pulley.measured.layers : SECTIONS[pulley.partNumber];
     if (layers === undefined) throw new Error(`No sections for ${pulley.partNumber}: run pulleyTables.ts sections`);
+    if (!BUILT.has(pulley.partNumber)) BUILT.set(pulley.partNumber, builtLayers(layers));
+    return BUILT.get(pulley.partNumber)!;
+}
+
+const loopCode = (loop: SectionEntity[]): string => `[${loop.map(sectionEntity).join(", ")}]`;
+
+/**
+ * A layered pulley's layers, as FeatureScript: each one's heights, and its sketch and a point in each of its faces; or
+ * a sloped one's loops, each its two ends, or one where it's straight.
+ */
+function layerFields(pulley: Pulley): string {
+    const { layers } = layersOf(pulley);
     return (
         "[" +
         layers
-            .map(
-                (layer) =>
-                    layer.topFaces !== undefined
-                        ? `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, "lofts" : [` +
-                          layer.faces
-                              .map(
-                                  (face, f) =>
-                                      "[" +
-                                      face
-                                          .map((loop, l) => `[[${joined(loop).map(sketchEntity).join(", ")}], [${joined(layer.topFaces![f]![l]!).map(sketchEntity).join(", ")}]]`)
-                                          .join(", ") +
-                                      "]"
-                              )
-                              .join(", ") +
-                          "] }"
-                        : `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, ` +
-                    // Faces of separate solids can share an edge: it's drawn once
-                    `"profile" : [${[...new Set(layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity))].join(", ")}], ` +
-                    `"points" : [${layer.faces.map((face, i) => {
-                        try {
-                            return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
-                        } catch (error) {
-                            throw new Error(`${pulley.partNumber}'s layer from ${layer.bottom} to ${layer.top} mm, face ${i}: ${(error as Error).message} (${JSON.stringify(face).slice(0, 300)})`);
-                        }
-                    }).join(", ")}] }`
-            )
+            .map((layer) => {
+                const heights = `"bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}`;
+                const topFaces = layer.topFaces;
+                if (topFaces !== undefined) {
+                    const lofts = layer.faces.map(
+                        (face, f) =>
+                            "[" + face.map((loop, l) => (sameLoop(loop, topFaces[f]![l]!) ? `[${loopCode(loop)}]` : `[${loopCode(loop)}, ${loopCode(topFaces[f]![l]!)}]`)).join(", ") + "]"
+                    );
+                    return `{ ${heights}, "lofts" : [${lofts.join(", ")}] }`;
+                }
+                const points = layer.faces.map((face, i) => {
+                    try {
+                        return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
+                    } catch (error) {
+                        throw new Error(`${pulley.partNumber}'s layer from ${layer.bottom} to ${layer.top} mm, face ${i}: ${(error as Error).message} (${JSON.stringify(face).slice(0, 300)})`);
+                    }
+                });
+                return `{ ${heights}, "profile" : [${layer.faces.flat(2).map(sectionEntity).join(", ")}], "points" : [${points.join(", ")}] }`;
+            })
             .join(", ") +
         "]"
     );
+}
+
+/** A layered pulley's bore, cut once through its layers, as `skSection` draws it; or none, where its layers keep theirs. */
+function boreFields(pulley: Pulley): Record<string, string> {
+    const { bore } = layersOf(pulley);
+    return bore === undefined ? {} : { boreOutline: loopCode(bore) };
 }
 
 /** One configuration of the studio: its inputs' options, and the pulley it makes. */
@@ -1417,6 +1372,7 @@ function measuredFields(pulley: Pulley): string {
         halfWidth: mm(pulley.width_.overallWidth / 2),
         coreRadius: mm(pyRound(pulley.radii.core, 4)),
         layers: layerFields(pulley),
+        ...boreFields(pulley),
         ...(pulley.measured.cones
             ? { coneSlivers: "[" + pulley.measured.cones.map((sliver) => "[" + sliver.flat().map(number).join(", ") + "]").join(", ") + "]" }
             : {}),
@@ -1439,6 +1395,7 @@ function moldedFields(pulley: Pulley): string {
         halfWidth: mm(width.overallWidth / 2),
         coreRadius: mm(pyRound(coreRadius(pulley), 4)),
         layers: layerFields(pulley),
+        ...boreFields(pulley),
         ...(flanged
             ? {
                   flangeDiameter: mm(shape.flangeDiameter),

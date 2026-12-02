@@ -24,7 +24,7 @@ import { Enum, inch, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import { interiorPoint, joined, type SectionEntity, type SectionLayer } from "../pulleys/pulleyTables.ts";
+import { interiorPoint, joined, type SectionEntity, type SectionLayer } from "../core/lib/sections.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-gears.json");
