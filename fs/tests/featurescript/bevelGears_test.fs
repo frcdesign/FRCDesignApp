@@ -131,3 +131,20 @@ export function testLayersAreInsideTheGear()
         expectTrue(size(each.layers) > 0, each.partNumber ~ " has a bore");
     }
 }
+
+export function testChamfersAreConesAboutTheBore()
+{
+    var found = 0;
+    for (var each in eachGear())
+    {
+        const top = max(mapArray(each.outline, point => point[1]));
+        for (var ends in each.chamfers)
+        {
+            expectTrue(ends[0][1] < ends[1][1] && ends[0][1] > -1e-4 && ends[1][1] < top + 1e-4, each.partNumber ~ "'s chamfers run up it");
+            expectTrue(ends[0][0] > 0 && ends[1][0] > 0 && abs(ends[1][0] - ends[0][0]) > 1e-3, each.partNumber ~ "'s chamfers are cones");
+            found += 1;
+        }
+    }
+    // AndyMark's miter gear's hex bore is countersunk
+    expectTrue(found > 0, "Found no chamfers");
+}

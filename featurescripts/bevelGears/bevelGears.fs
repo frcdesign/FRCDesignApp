@@ -56,6 +56,11 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
         {
             cutLayer(context, id + ("layer" ~ i), body, layer, top);
         }
+        // Its bore's chamfers and countersinks, each a cone about its axis
+        for (var i, chamfer in gear.chamfers)
+        {
+            cutChamfer(context, id + ("chamfer" ~ i), body, chamfer);
+        }
 
         // 3. Its apex, and its ends, each pointing out
         opMateConnector(context, id + "mateConnector", {
@@ -214,6 +219,23 @@ function cutLayer(context is Context, id is Id, body is Query, layer is map, top
     opExtrude(context, id + "tool", extrude);
     opBoolean(context, id + "cut", {
                 "tools" : qCreatedBy(id + "tool", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+}
+
+/**
+ * Cuts away what's inside a cone about the Z axis, between the `[r, z]` ends (in inches) of a line along it.
+ */
+function cutChamfer(context is Context, id is Id, body is Query, ends is array)
+{
+    // Past each end, so the cut leaves no sliver at the face it meets
+    const past = normalize(vector(ends[1]) - vector(ends[0])) * 0.01;
+    const a = vector(ends[0]) - past;
+    const b = vector(ends[1]) + past;
+    const tool = revolveOutline(context, id + "tool", [[0, a[1]], [a[0], a[1]], [b[0], b[1]], [0, b[1]]]);
+    opBoolean(context, id + "cut", {
+                "tools" : tool,
                 "targets" : body,
                 "operationType" : BooleanOperationType.SUBTRACTION
             });

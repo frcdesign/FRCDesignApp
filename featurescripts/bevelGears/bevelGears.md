@@ -14,17 +14,15 @@ by hand.
 The gears are FRCDesignLib's (its Gears document's Bevel Gear Part Studios), each built from its vendor's STEP file:
 
 - WCP: its 12 DP gears (15T 1:1 on 3/8 in. and 1/2 in. hex; the 2:1 and 3:1 pairs on 1/2 in. hex, steel and aluminum),
-  and the 15T of its 1.5 module 3:1 pair, on 3/8 in. hex.
+  and its 1.5 module 3:1 pair: the 15T on 3/8 in. hex, the 45T in steel and aluminum on 1 in. round.
 - AndyMark: am-4869, its 20T 3/8 in. hex gear; am-2620 and am-2621, its 2:1 pair; and its miter gears am-3772 and
   am-3776. FRCDesignLib calls am-4869 1.25 module; AndyMark's page and STEP file make it 1.5 module (30 mm pitch
   diameter), which it is here.
 - TheThriftyBot: its v1 15T and 45T 1.25 module pair (TTB-S-015, TTB-S-016), from the STEP files its pair's page
-  links, and its v2 15T (TTB-S-08, Thrifty Swerve's), cut out of Thrifty Swerve's STEP file. Both 15Ts have a 3/8 in.
+  links, and its v2 pair (TTB-S-07, TTB-S-08, Thrifty Swerve's), cut out of Thrifty Swerve's STEP file. Both 15Ts have a 3/8 in.
   rounded hex bore (0.202 in. to its corners), where FRCDesignLib says 3/8 in. hex.
 
-Not yet here: WCP's 1.5 module 45T (WCP-0233, WCP-0453), whose STEP file OpenCascade's booleans fault on, and
-TheThriftyBot's v2 45T (TTB-S-07), which measures mirrored, its tips below its back (it's placed mirrored in Thrifty
-Swerve's assembly).
+FRCDesignLib also has a VEX bevel gear, left out: VEX publishes no CAD for it.
 
 ## Strings
 
@@ -64,19 +62,22 @@ back, its axis up the Z axis toward its apex, then:
    across it twice. A flat one is cut across it once, and round it once, on a cylinder: across it, only one cut finds its
    teeth whole. The cuts are sections, not booleans, which OpenCascade faults on for some files.
 2. Its apex: where its gaps' roots are cones, one per gap, theirs (straight bevel gears' roots run to the apex), which
-   also tells which way its teeth face. Else (WCP's 12 DP roots are filleted), its flanks are cones through its apex,
+   also tells which way its teeth face. They're the cones nearest its pitch cone, found from points on them: a chamfer on
+   its tips is a cone a little further from it, and a mirrored placement misplaces `Cone()`'s apex. Else (WCP's 12 DP roots are filleted), its flanks are cones through its apex,
    so a tooth is as wide at the same angle from it: the apex is the height at which the two cuts agree.
 3. From the apex: the pressure angle whose spherical involutes fit its flanks best is its own, and with it, the tooth
    thickness on its pitch cone (from its teeth and its mate's, at a right angle) that fits them. Its roots' and tips' angles from
    its axis, and where its gaps end along its pitch cone (`gapReach`, over the cone distance), come from the cuts and
    its outline.
 4. Cuts through its axis, at a tooth's middle and at a gap's, give its turned outlines (`outline`, `gapOutline`): `[r,
-   z]` points, its bore filled in. Engraved text, 0.001 in. deep, is smoothed away.
+   z]` points, its bore and its bore's chamfers filled in. Engraved text, 0.001 in. deep, is smoothed away.
 5. Cuts across its axis, between the heights of its flat faces, give its bore and holes (`layers`, as lines, arcs,
    circles and splines): what a disk as wide as the cut has that the gear doesn't (`voidsAt`). Its bore is the void
    round the axis, notch and all: a notch running from the bore out through a hub's wall leaves the bore no hole of
    its own in the section. Its holes are the others. Voids reaching the rim are its teeth's gaps, and others round the
    axis air between a hub and a rim, so neither is kept.
+6. Its bore's chamfers and countersinks (`chamfers`): cones about its axis at its bore, with air inside them and the gear
+   outside, each as the `[r, z]` ends of a line along it. A layer whose middle is in one takes the bore beside it.
 
 The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.fs), then:
 
@@ -90,7 +91,8 @@ The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.
 4. `cutLayer` cuts each layer's loops through it, from its bottom to its top: its bore and holes. The layers run end
    to end from its back to its top (`throughLayers`): one too thin to measure, under engraved text, is filled by the
    one below it.
-5. A mate connector at its apex pointing up its axis, as Robot gear's bevel gears have; one on its top, pointing up; and
+5. `cutChamfer` cuts away what's inside each chamfer's cone, revolved about its axis.
+6. A mate connector at its apex pointing up its axis, as Robot gear's bevel gears have; one on its top, pointing up; and
    one on its back, pointing down. Then its properties.
 
 Nothing is tried and caught: a failed operation fails the feature.
@@ -101,5 +103,4 @@ Nothing is tried and caught: a failed operation fails the feature.
 - None of the geometry has run in Onshape.
 - AndyMark's teeth fit spherical involutes of 18.75 to 20.75 degrees best, where its pages say 20, and TheThriftyBot's
   16.25 to 16.5: their flanks aren't quite spherical involutes. They're built as measured; each pair's agree.
-- Measuring every gear takes a few minutes each, and OpenCascade can crash when several run at once: measure them one
-  or two at a time.
+- Measuring takes a minute or several a gear. Up to four at once is fine on a machine with room to spare.

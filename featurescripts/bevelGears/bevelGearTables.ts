@@ -3,7 +3,7 @@
  * them.
  *
  * `CATALOG` is every bevel gear each vendor lists. Each one's shape is measured from its STEP file into
- * `vendor/bevel-gears.json` (see bevelGearMeasure.ts): `npx tsx featurescripts/bevelGears/bevelGearTables.ts measure
+ * `vendor/bevel-gears.json` (`measureBevelGear`): `npx tsx featurescripts/bevelGears/bevelGearTables.ts measure
  * <folder of STEP files> [part numbers]` measures them again, from `<part number>.step` in the folder.
  *
  * The studio asks Vendor, Bore and Teeth, each shown only where more than one is made with the choices before it
@@ -188,6 +188,8 @@ export interface Measured {
     outline: [number, number][];
     gapOutline: [number, number][];
     layers: Layer[];
+    // Its bore's chamfers and countersinks: cones about its axis, each as the [r, z] ends of a line along it
+    chamfers: [[number, number], [number, number]][];
     // Its STEP file's shape: its diameter and height, and its volume in cubic inches
     diameter: number;
     height: number;
@@ -503,6 +505,24 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         const [lo] = bounds();
         shape = transform(shape, (trsf) => trsf.SetTranslation_1(new oc.gp_Vec_4(0, 0, -lo[2])));
     };
+    /** A cone face about its axis, as the line along it (`[r, z]` at each end) and a point in its middle. */
+    const coaxialCone = (face: any): { ends: [Point, Point]; middle: Vec3 } | undefined => {
+        const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+        try {
+            if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Cone) return undefined;
+            // From points on it: a mirrored placement (as in an assembly) misplaces `Cone()`'s apex and angle
+            const [u0, u1, v0, v1] = [surface.FirstUParameter(), surface.LastUParameter(), surface.FirstVParameter(), surface.LastVParameter()];
+            const at = (t: number, v: number): Vec3 => point(surface.Value(u0 + (u1 - u0) * t, v));
+            const rz = ([x, y, z]: Vec3): Point => [Math.hypot(x, y), z];
+            const ring = [0.1, 0.5, 0.9].map((t) => rz(at(t, v0)));
+            if (ring.some(([r, z]) => Math.abs(r - ring[0]![0]) > 1e-3 || Math.abs(z - ring[0]![1]) > 1e-3)) return undefined;
+            const ends: [Point, Point] = [ring[1]!, rz(at(0.5, v1))];
+            if (Math.abs(ends[1][1] - ends[0][1]) < 1e-3) return undefined;
+            return { ends, middle: at(0.5, (v0 + v1) / 2) };
+        } finally {
+            surface.delete();
+        }
+    };
     /**
      * The apex of its gaps' roots, where they're cones, one per gap (WCP's 12 DP gears' are filleted): straight bevel
      * gears' roots run to their apex.
@@ -510,26 +530,17 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
     const rootConeApex = (): number | undefined => {
         const cones = new Map<string, { apex: number; semi: number; count: number }>();
         for (const face of geometry.subshapes(shape, "FACE")) {
-            const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
-            if (surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone) {
-                // From points on it: a mirrored placement (as in an assembly) misplaces `Cone()`'s apex and angle
-                const [u0, u1, v0, v1] = [surface.FirstUParameter(), surface.LastUParameter(), surface.FirstVParameter(), surface.LastVParameter()];
-                const at = (u: number, v: number): Point => {
-                    const p = point(surface.Value(u, v));
-                    return [Math.hypot(p[0], p[1]), p[2]];
-                };
-                const [a, b, c] = [at(u0, v0), at(u1, v0), at((u0 + u1) / 2, v1)];
-                const coaxial = Math.abs(a[0] - b[0]) < 1e-3 && Math.abs(a[1] - b[1]) < 1e-3 && Math.abs(c[1] - a[1]) > 1e-3;
-                const semi = Math.atan2(Math.abs(c[0] - a[0]), Math.abs(c[1] - a[1]));
-                if (coaxial && semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
-                    const apex = a[1] - (a[0] * (c[1] - a[1])) / (c[0] - a[0]);
-                    const key = `${semi.toFixed(5)} ${apex.toFixed(3)}`;
-                    const found = cones.get(key) ?? { apex, semi, count: 0 };
-                    found.count++;
-                    cones.set(key, found);
-                }
+            const cone = coaxialCone(face);
+            if (cone === undefined) continue;
+            const [a, c] = cone.ends;
+            const semi = Math.atan2(Math.abs(c[0] - a[0]), Math.abs(c[1] - a[1]));
+            if (semi < pitchAngle && semi > pitchAngle - Math.PI / 12) {
+                const apex = a[1] - (a[0] * (c[1] - a[1])) / (c[0] - a[0]);
+                const key = `${semi.toFixed(5)} ${apex.toFixed(3)}`;
+                const found = cones.get(key) ?? { apex, semi, count: 0 };
+                found.count++;
+                cones.set(key, found);
             }
-            surface.delete();
         }
         // Nearest its pitch cone: a chamfer on its tips can be a cone a little further from it
         return [...cones.values()].filter(({ count }) => count >= teeth).sort((p, q) => q.semi - p.semi)[0]?.apex;
@@ -760,21 +771,67 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
             return furthest < reach - 0.05 && (roundAxis || (!inner.length && !encloses(outer!, [0, 0])));
         });
     };
-    const layers: Layer[] = [];
+    const cuts: { bottom: number; top: number; voids: any[] }[] = [];
     for (let i = 0; i + 1 < heights.length; i++) {
         const [bottom, top] = [heights[i]!, heights[i + 1]!];
-        if (top - bottom < 0.1) continue;
-        const middle = (bottom + top) / 2;
-        const loops = voidsAt(middle).map((face: any) => {
-                const entities: SectionEntity[] = [];
-                const edges = new oc.BRepTools_WireExplorer_2(oc.TopoDS.Wire_1(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face))));
-                while (edges.More()) {
-                    entities.push(entity(edges.Current(), edges.Orientation() === oc.TopAbs_Orientation.TopAbs_REVERSED));
-                    edges.Next();
-                }
-                return entities;
-            });
-        const layer = { bottom: round(bottom / MM_PER_INCH), top: round(top / MM_PER_INCH), loops };
+        if (top - bottom >= 0.1) cuts.push({ bottom, top, voids: voidsAt((bottom + top) / 2) });
+    }
+    // How far its bore reaches from its axis, at its widest
+    const boreReach = Math.max(
+        0,
+        ...cuts.flatMap(({ voids }) =>
+            voids.flatMap((face: any) => {
+                const [outer] = loopPolylines(face, [0, 0, 0], [1, 0, 0], [0, 1, 0]);
+                return encloses(outer!, [0, 0]) ? [Math.max(...outer!.map(([u, v]) => Math.hypot(u, v)))] : [];
+            })
+        )
+    );
+    /** Whether a point is in it. */
+    const holds = (p: Vec3): boolean => {
+        const classifier = new oc.BRepClass3d_SolidClassifier_3(shape, new oc.gp_Pnt_3(...p), 1e-6);
+        const state = classifier.State();
+        classifier.delete();
+        return state === oc.TopAbs_State.TopAbs_IN;
+    };
+    // Its bore's chamfers and countersinks: cones about its axis at its bore, with air inside them and it outside
+    const chamfers = new Map<string, [Point, Point]>();
+    for (const face of geometry.subshapes(shape, "FACE")) {
+        const cone = coaxialCone(face);
+        if (cone === undefined || Math.min(cone.ends[0][0], cone.ends[1][0]) > boreReach + 0.25) continue;
+        const [x, y, z] = cone.middle;
+        const out = (by: number): Vec3 => [x * (1 + by / Math.hypot(x, y)), y * (1 + by / Math.hypot(x, y)), z];
+        if (!holds(out(0.05)) || holds(out(-0.05))) continue;
+        const ends = [...cone.ends].sort((a, b) => a[1] - b[1]) as [Point, Point];
+        chamfers.set(JSON.stringify(ends.map((end) => end.map(round))), ends);
+    }
+    const chamfered = (z: number): boolean => [...chamfers.values()].some(([a, b]) => z > a[1] && z < b[1]);
+    /** Whether a point of an outline is in a chamfer: air, as its bore is. */
+    const inChamfer = ([r, z]: Point): boolean =>
+        [...chamfers.values()].some(([a, b]) => z > a[1] - 1e-3 && z < b[1] + 1e-3 && r < a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + 0.02);
+    const filled = (points: Point[]): Point[] => points.map(([r, z]): Point => [inChamfer([r, z]) ? 0 : r, z]);
+
+    // A cut through a chamfer takes the bore beside it: the chamfer is cut as a cone
+    const plain = cuts.filter(({ bottom, top }) => !chamfered((bottom + top) / 2));
+    const layers: Layer[] = [];
+    for (const cut of cuts) {
+        const middle = (cut.bottom + cut.top) / 2;
+        const nearest = chamfered(middle)
+            ? plain.reduce<(typeof cuts)[number] | undefined>(
+                  (best, each) =>
+                      best === undefined || Math.abs((each.bottom + each.top) / 2 - middle) < Math.abs((best.bottom + best.top) / 2 - middle) ? each : best,
+                  undefined
+              )
+            : cut;
+        const loops = (nearest ?? cut).voids.map((face: any) => {
+            const entities: SectionEntity[] = [];
+            const edges = new oc.BRepTools_WireExplorer_2(oc.TopoDS.Wire_1(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face))));
+            while (edges.More()) {
+                entities.push(entity(edges.Current(), edges.Orientation() === oc.TopAbs_Orientation.TopAbs_REVERSED));
+                edges.Next();
+            }
+            return entities;
+        });
+        const layer = { bottom: round(cut.bottom / MM_PER_INCH), top: round(cut.top / MM_PER_INCH), loops };
         const previous = layers.at(-1);
         if (previous !== undefined && JSON.stringify(previous.loops) === JSON.stringify(loops)) {
             previous.top = layer.top;
@@ -792,9 +849,10 @@ export async function measureBevelGear(step: Uint8Array, teeth: number, pitchAng
         rootAngle: pyRound(degrees(rootAngle), 4),
         tipAngle: pyRound(degrees(tipAngle), 4),
         gapReach: [round(front / coneDistance), round(back / coneDistance)],
-        outline: simplify(outline),
-        gapOutline: simplify(gapOutline),
+        outline: simplify(filled(outline)),
+        gapOutline: simplify(filled(gapOutline)),
         layers,
+        chamfers: [...chamfers.values()].map((ends) => ends.map(([r, z]) => [round(r / MM_PER_INCH), round(z / MM_PER_INCH)]) as [[number, number], [number, number]]),
         diameter: round(Math.max(hi[0] - lo[0], hi[1] - lo[1]) / MM_PER_INCH),
         height: round((hi[2] - lo[2]) / MM_PER_INCH),
         volume: round(geometry.volumeProperties(shape).volume / MM_PER_INCH ** 3)
@@ -1009,7 +1067,8 @@ export function bevelGearFields(gear: BevelGear): string {
         apex: inch(m.apex),
         outline: "[" + m.outline.map(numbers).join(", ") + "]",
         gapOutline: "[" + m.gapOutline.map(numbers).join(", ") + "]",
-        layers: "[" + layers.join(", ") + "]"
+        layers: "[" + layers.join(", ") + "]",
+        chamfers: "[" + m.chamfers.map((ends) => "[" + ends.map(numbers).join(", ") + "]").join(", ") + "]"
     });
 }
 

@@ -1,15 +1,15 @@
 {
  "am-2620": {
   "teeth": 40,
-  "apex": 0.92974,
-  "pressureAngle": 20.75,
-  "thickness": 0.07599,
+  "apex": 0.92929,
+  "pressureAngle": 20.25,
+  "thickness": 0.07645,
   "toothAngle": 4.5,
-  "rootAngle": 60.213,
-  "tipAngle": 65.9723,
+  "rootAngle": 61.1403,
+  "tipAngle": 65.9941,
   "gapReach": [
-   0.71511,
-   1.00178
+   0.71437,
+   1.00082
   ],
   "outline": [
    [
@@ -45,12 +45,8 @@
     0.49622
    ],
    [
-    0.21654,
-    0.49622
-   ],
-   [
     0,
-    0.47654
+    0.49622
    ],
    [
     0,
@@ -83,12 +79,8 @@
     0.49622
    ],
    [
-    0.21654,
-    0.49622
-   ],
-   [
     0,
-    0.47654
+    0.49622
    ],
    [
     0,
@@ -261,21 +253,33 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.19685,
+     0.47654
+    ],
+    [
+     0.21654,
+     0.49622
+    ]
+   ]
+  ],
   "diameter": 1.99858,
   "height": 0.60544,
   "volume": 0.6857
  },
  "am-2621": {
   "teeth": 20,
-  "apex": 1.41743,
+  "apex": 1.41732,
   "pressureAngle": 20,
-  "thickness": 0.07788,
+  "thickness": 0.07793,
   "toothAngle": 9,
-  "rootAngle": 23.3775,
-  "tipAngle": 29.1245,
+  "rootAngle": 23.3832,
+  "tipAngle": 29.1284,
   "gapReach": [
-   0.71495,
-   1.00161
+   0.71485,
+   1.00151
   ],
   "outline": [
    [
@@ -303,19 +307,11 @@
     0.66929
    ],
    [
-    0.17323,
+    0,
     0.66929
    ],
    [
     0,
-    0.65354
-   ],
-   [
-    0,
-    0.01575
-   ],
-   [
-    0.17323,
     0
    ],
    [
@@ -345,19 +341,11 @@
     0.66929
    ],
    [
-    0.17323,
+    0,
     0.66929
    ],
    [
     0,
-    0.65354
-   ],
-   [
-    0,
-    0.01575
-   ],
-   [
-    0.17323,
     0
    ],
    [
@@ -423,21 +411,43 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.15748,
+     0.65354
+    ],
+    [
+     0.17323,
+     0.66929
+    ]
+   ],
+   [
+    [
+     0.17323,
+     0
+    ],
+    [
+     0.15748,
+     0.01575
+    ]
+   ]
+  ],
   "diameter": 1.04553,
   "height": 0.72636,
   "volume": 0.34517
  },
  "am-3772": {
   "teeth": 20,
-  "apex": 0.9062,
+  "apex": 0.90551,
   "pressureAngle": 18.75,
-  "thickness": 0.07685,
+  "thickness": 0.0772,
   "toothAngle": 9,
-  "rootAngle": 39.935,
-  "tipAngle": 49.0012,
+  "rootAngle": 40.0729,
+  "tipAngle": 49.0446,
   "gapReach": [
-   0.60646,
-   1.00462
+   0.60613,
+   1.00371
   ],
   "outline": [
    [
@@ -461,12 +471,8 @@
     0.59837
    ],
    [
-    0.34305,
-    0.59837
-   ],
-   [
     0,
-    0.52314
+    0.59837
    ],
    [
     0,
@@ -491,12 +497,8 @@
     0.37007
    ],
    [
-    0.29648,
-    0.5518
-   ],
-   [
     0,
-    0.51093
+    0.5518
    ],
    [
     0,
@@ -565,21 +567,33 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.24997,
+     0.50529
+    ],
+    [
+     0.34305,
+     0.59837
+    ]
+   ]
+  ],
   "diameter": 1.03032,
   "height": 0.59838,
   "volume": 0.20559
  },
  "am-3776": {
   "teeth": 20,
-  "apex": 0.9062,
+  "apex": 0.90551,
   "pressureAngle": 18.75,
-  "thickness": 0.07685,
+  "thickness": 0.0772,
   "toothAngle": 9,
-  "rootAngle": 39.935,
-  "tipAngle": 49.0012,
+  "rootAngle": 40.0722,
+  "tipAngle": 49.0446,
   "gapReach": [
-   0.66388,
-   1.00462
+   0.66304,
+   1.00371
   ],
   "outline": [
    [
@@ -588,10 +602,6 @@
    ],
    [
     0,
-    0.00787
-   ],
-   [
-    0.16535,
     0
    ],
    [
@@ -627,7 +637,7 @@
     0.51181
    ],
    [
-    0.16535,
+    0,
     0.51181
    ]
   ],
@@ -638,10 +648,6 @@
    ],
    [
     0,
-    0.00787
-   ],
-   [
-    0.16535,
     0
    ],
    [
@@ -669,7 +675,7 @@
     0.51181
    ],
    [
-    0.16535,
+    0,
     0.51181
    ]
   ],
@@ -737,21 +743,43 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.15748,
+     0.50394
+    ],
+    [
+     0.16535,
+     0.51181
+    ]
+   ],
+   [
+    [
+     0.16535,
+     0
+    ],
+    [
+     0.15748,
+     0.00787
+    ]
+   ]
+  ],
   "diameter": 1.03032,
   "height": 0.59838,
   "volume": 0.27495
  },
  "am-4869": {
   "teeth": 20,
-  "apex": 1.00041,
+  "apex": 1,
   "pressureAngle": 18.75,
-  "thickness": 0.09116,
+  "thickness": 0.09135,
   "toothAngle": 9,
-  "rootAngle": 39.9607,
-  "tipAngle": 49.0233,
+  "rootAngle": 39.9976,
+  "tipAngle": 49.0446,
   "gapReach": [
-   0.62564,
-   1.00422
+   0.62526,
+   1.00382
   ],
   "outline": [
    [
@@ -971,21 +999,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 1.23622,
   "height": 0.65146,
   "volume": 0.23828
  },
  "TTB-S-015": {
   "teeth": 15,
-  "apex": 1.41803,
+  "apex": 1.41732,
   "pressureAngle": 16.25,
-  "thickness": 0.07745,
-  "toothAngle": 11.999,
-  "rootAngle": 15.4179,
-  "tipAngle": 20.8367,
+  "thickness": 0.07765,
+  "toothAngle": 12,
+  "rootAngle": 15.4274,
+  "tipAngle": 20.8493,
   "gapReach": [
-   0.73175,
-   1.00197
+   0.73116,
+   1.00138
   ],
   "outline": [
    [
@@ -1173,21 +1202,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 0.81486,
   "height": 0.61726,
   "volume": 0.10545
  },
  "TTB-S-016": {
   "teeth": 45,
-  "apex": 0.48955,
+  "apex": 0.48877,
   "pressureAngle": 16.5,
-  "thickness": 0.07593,
+  "thickness": 0.07645,
   "toothAngle": 4,
-  "rootAngle": 69.8788,
-  "tipAngle": 73.9416,
+  "rootAngle": 69.9222,
+  "tipAngle": 73.9785,
   "gapReach": [
-   0.73068,
-   0.99847
+   0.73045,
+   0.99824
   ],
   "outline": [
    [
@@ -1411,6 +1441,7 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 2.2338,
   "height": 0.25068,
   "volume": 0.45855
@@ -1565,15 +1596,15 @@
  },
  "TTB-S-08": {
   "teeth": 15,
-  "apex": 1.41813,
+  "apex": 1.41732,
   "pressureAngle": 16.25,
-  "thickness": 0.07742,
-  "toothAngle": 18.795,
-  "rootAngle": 15.4166,
-  "tipAngle": 20.8349,
+  "thickness": 0.07766,
+  "toothAngle": 18.796,
+  "rootAngle": 15.4265,
+  "tipAngle": 20.8493,
   "gapReach": [
-   0.73183,
-   1.00205
+   0.73116,
+   1.00138
   ],
   "outline": [
    [
@@ -1761,6 +1792,7 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 0.81479,
   "height": 0.61726,
   "volume": 0.10545
@@ -2279,21 +2311,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 2.68527,
   "height": 0.63784,
   "volume": 1.13785
  },
  "WCP-0276": {
   "teeth": 15,
-  "apex": 1.44566,
+  "apex": 1.44542,
   "pressureAngle": 20,
-  "thickness": 0.08505,
-  "toothAngle": 12,
-  "rootAngle": 15.4198,
-  "tipAngle": 20.8436,
+  "thickness": 0.08516,
+  "toothAngle": 12.001,
+  "rootAngle": 15.4201,
+  "tipAngle": 20.8483,
   "gapReach": [
-   0.71457,
-   1.00165
+   0.71439,
+   1.00149
   ],
   "outline": [
    [
@@ -2433,6 +2466,7 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 0.9774,
   "height": 0.49977,
   "volume": 0.13469
@@ -2951,21 +2985,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 2.68527,
   "height": 0.63784,
   "volume": 1.13791
  },
  "WCP-0751": {
   "teeth": 15,
-  "apex": 1.24964,
-  "pressureAngle": 19.75,
-  "thickness": 0.1315,
+  "apex": 1.24951,
+  "pressureAngle": 20.25,
+  "thickness": 0.12996,
   "toothAngle": 12,
-  "rootAngle": 39.6716,
-  "tipAngle": 49.3293,
+  "rootAngle": 39.687,
+  "tipAngle": 49.3354,
   "gapReach": [
-   0.59473,
-   1.00408
+   0.59468,
+   1.00395
   ],
   "outline": [
    [
@@ -2981,11 +3016,11 @@
     0.84502
    ],
    [
-    0.32249,
+    0,
     0.84501
    ],
    [
-    0.3125,
+    0,
     0.83502
    ],
    [
@@ -3031,11 +3066,11 @@
     0.84502
    ],
    [
-    0.3225,
+    0,
     0.84502
    ],
    [
-    0.3125,
+    0,
     0.83502
    ],
    [
@@ -3153,21 +3188,33 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.3125,
+     0.83502
+    ],
+    [
+     0.3225,
+     0.84502
+    ]
+   ]
+  ],
   "diameter": 1.34239,
   "height": 0.84502,
   "volume": 0.40826
  },
  "WCP-2140": {
   "teeth": 15,
-  "apex": 0.7509,
-  "pressureAngle": 20.25,
-  "thickness": 0.13048,
+  "apex": 0.7502,
+  "pressureAngle": 20,
+  "thickness": 0.13086,
   "toothAngle": 6,
-  "rootAngle": 38.5833,
-  "tipAngle": 50.3414,
+  "rootAngle": 38.742,
+  "tipAngle": 50.3758,
   "gapReach": [
-   0.59976,
-   1.00703
+   0.59769,
+   1.00616
   ],
   "outline": [
    [
@@ -3187,11 +3234,11 @@
     0.41939
    ],
    [
-    0.34061,
+    0,
     0.41939
    ],
    [
-    0.33061,
+    0,
     0.40939
    ],
    [
@@ -3330,6 +3377,18 @@
      ]
     ]
    }
+  ],
+  "chamfers": [
+   [
+    [
+     0.33061,
+     0.40939
+    ],
+    [
+     0.34061,
+     0.41939
+    ]
+   ]
   ],
   "diameter": 1.36523,
   "height": 0.41939,
@@ -3337,15 +3396,15 @@
  },
  "WCP-2141": {
   "teeth": 15,
-  "apex": 0.7509,
-  "pressureAngle": 20.25,
-  "thickness": 0.13048,
+  "apex": 0.7502,
+  "pressureAngle": 20,
+  "thickness": 0.13086,
   "toothAngle": 6,
-  "rootAngle": 38.5833,
-  "tipAngle": 50.3414,
+  "rootAngle": 38.742,
+  "tipAngle": 50.3758,
   "gapReach": [
-   0.59976,
-   1.00703
+   0.59769,
+   1.00616
   ],
   "outline": [
    [
@@ -3365,11 +3424,11 @@
     0.41939
    ],
    [
-    0.34061,
+    0,
     0.41939
    ],
    [
-    0.33061,
+    0,
     0.40939
    ],
    [
@@ -3509,21 +3568,33 @@
     ]
    }
   ],
+  "chamfers": [
+   [
+    [
+     0.33061,
+     0.40939
+    ],
+    [
+     0.34061,
+     0.41939
+    ]
+   ]
+  ],
   "diameter": 1.36523,
   "height": 0.41939,
   "volume": 0.2166
  },
  "WCP-2437": {
   "teeth": 15,
-  "apex": 1.37501,
-  "pressureAngle": 20.25,
-  "thickness": 0.15183,
+  "apex": 1.37471,
+  "pressureAngle": 20,
+  "thickness": 0.15184,
   "toothAngle": 6,
-  "rootAngle": 23.7026,
-  "tipAngle": 31.1415,
+  "rootAngle": 23.9012,
+  "tipAngle": 31.148,
   "gapReach": [
-   0.75743,
-   1.00126
+   0.7515,
+   1.00089
   ],
   "outline": [
    [
@@ -3725,21 +3796,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 1.44632,
   "height": 0.49388,
   "volume": 0.30845
  },
  "WCP-2438": {
   "teeth": 30,
-  "apex": 0.87419,
-  "pressureAngle": 20.5,
-  "thickness": 0.11072,
+  "apex": 0.87535,
+  "pressureAngle": 20.75,
+  "thickness": 0.10993,
   "toothAngle": 0,
-  "rootAngle": 58.2625,
-  "tipAngle": 65.7019,
+  "rootAngle": 60.4271,
+  "tipAngle": 65.6587,
   "gapReach": [
-   0.74133,
-   1.00383
+   0.72492,
+   1.00149
   ],
   "outline": [
    [
@@ -4277,21 +4349,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 2.54882,
   "height": 0.44948,
   "volume": 1.07313
  },
  "WCP-2439": {
   "teeth": 30,
-  "apex": 0.87419,
-  "pressureAngle": 20.5,
-  "thickness": 0.11072,
+  "apex": 0.87535,
+  "pressureAngle": 20.75,
+  "thickness": 0.10993,
   "toothAngle": 0,
-  "rootAngle": 58.2625,
-  "tipAngle": 65.7019,
+  "rootAngle": 60.4271,
+  "tipAngle": 65.6587,
   "gapReach": [
-   0.74133,
-   1.00383
+   0.72492,
+   1.00149
   ],
   "outline": [
    [
@@ -4829,21 +4902,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 2.54882,
   "height": 0.44948,
   "volume": 1.07313
  },
  "WCP-2440": {
   "teeth": 15,
-  "apex": 1.99983,
+  "apex": 1.99944,
   "pressureAngle": 20,
-  "thickness": 0.15575,
-  "toothAngle": 6.001,
-  "rootAngle": 16.5646,
-  "tipAngle": 21.8321,
+  "thickness": 0.15574,
+  "toothAngle": 6,
+  "rootAngle": 16.6749,
+  "tipAngle": 21.8363,
   "gapReach": [
-   0.83665,
-   1.00045
+   0.83127,
+   1.0002
   ],
   "outline": [
    [
@@ -5053,21 +5127,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 1.46811,
   "height": 0.50911,
   "volume": 0.32481
  },
  "WCP-2441": {
   "teeth": 45,
-  "apex": 0.87417,
+  "apex": 0.87569,
   "pressureAngle": 20.25,
-  "thickness": 0.10677,
+  "thickness": 0.10567,
   "toothAngle": 6,
-  "rootAngle": 67.7484,
-  "tipAngle": 73.0159,
+  "rootAngle": 69.4205,
+  "tipAngle": 72.9736,
   "gapReach": [
-   0.81503,
-   1.00209
+   0.80575,
+   1.00081
   ],
   "outline": [
    [
@@ -6389,21 +6464,22 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 3.78064,
   "height": 0.40357,
   "volume": 1.99363
  },
  "WCP-2442": {
   "teeth": 45,
-  "apex": 0.87417,
+  "apex": 0.87569,
   "pressureAngle": 20.25,
-  "thickness": 0.10677,
+  "thickness": 0.10567,
   "toothAngle": 6,
-  "rootAngle": 67.7484,
-  "tipAngle": 73.0159,
+  "rootAngle": 69.4205,
+  "tipAngle": 72.9736,
   "gapReach": [
-   0.81503,
-   1.00209
+   0.80575,
+   1.00081
   ],
   "outline": [
    [
@@ -7725,6 +7801,7 @@
     ]
    }
   ],
+  "chamfers": [],
   "diameter": 3.78064,
   "height": 0.40357,
   "volume": 1.99363
