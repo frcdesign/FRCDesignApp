@@ -56,9 +56,9 @@ production's app, so this one's client id and secret are never used.
    `public/frc-design-app-staging.svg` (the yellow book), **Location** Element
    right panel, and these:
     - "FRC Design App Staging", **Context** Inside assembly, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
     - "FRC Design App Staging", **Context** Inside part studio, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
 3. In the [App Store](https://cad.onshape.com/appstore/myapps), **My apps**,
    subscribe to it.
 
