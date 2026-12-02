@@ -893,8 +893,6 @@ interface Catalog {
 interface FastenerStudio {
     /** Its tab, loaded as an insertable, whose records name what it makes. */
     insertableId: string;
-    /** Its loaded version's, which its preview meshes are made from. */
-    microversionId: string;
     parameters: ConfigurationParameter[];
     location: StudioLocation;
     /** What a fasten mate names its mate connector by, as the studio's load found it. */
@@ -1367,19 +1365,9 @@ _Select by_ decides what the picks are:
   assembly, as whole solid parts (`SOLID_BODIES`), each row named "Screw {n}";
   the run decides which picks are screws.
 
-Each row of Faces and Circular edges has a flip toggle, Onshape's opposite
-direction button, lit while flipped. A flipped pick is fastened from the far
-end of its holes (`flipped`): a face flips every hole in it. Each row of
-Screws to update has one too, and it flips every screw at once
-(`flipScrews`). With FRCDesignApp Companion, the flip arrows on the holes in
-Onshape's view do the same (see
-[Flipping from Onshape's view](#flipping-from-onshapes-view)).
-
-The store keeps the flipped picks by `selectionKey` (`flipped`) and
-`flipScrews`. Taking a pick out drops its flip, and any change to the
-screws picked clears `flipScrews`. A new Select by, or a run starting,
-clears both. The panel sends `flipped` and `flipScrews` only when
-something is flipped, to the check and the run alike.
+The form offers no flipping for now. The insert route and the planner still
+take flipped holes (`flipped`, `flipScrews`), fastened from the far end of
+their holes, but the panel sends none.
 
 A run takes one kind: only the lists Select by shows are sent, and changing
 Select by clears every pick. The button sits in a footer stuck to the bottom of
@@ -1458,15 +1446,6 @@ It also answers what the screw follows in the form:
   (`stackParts`). A washer facing the way the screw does is its screw washer;
   one facing back is its nut washer (`stackRoles`).
 
-Planned, it answers what the panel previews too:
-
-- `previews`: where each part of each ready hole would go, and the mesh to
-  draw it with (`previewParts`). See [previews.md](./previews.md).
-- `flips`: a flip arrow on each ready hole, and on each flipped one that
-  doesn't fit, so it can be flipped back (`flipHandles`). It sits on the
-  hole's circular edge and points the way the screw goes in. Its key is the
-  target the hole came from, or `FLIP_SCREWS_KEY` for screws to update.
-
 Each problem has a `ProblemKind` beside its message, for analytics.
 
 The form follows those answers, so a check's problems can be for a screw
@@ -1491,20 +1470,6 @@ edges. It indexes with `IndexScope.PICKS` (step 5 of the caching below). The
 last check's marks stay while the next goes, and the same picks and options
 are checked once. Insert and fasten's lists use
 the same route without options (see [fasten.md](./fasten.md)).
-
-### Flipping from Onshape's view
-
-With FRCDesignApp Companion connected, the panel passes the `flips` of the check
-of the picks as they are (none while one is going) to
-`usePartPreview` beside its previews:
-
-1. The extension draws each as a flip arrow over the hole, in Onshape's
-   manipulator look.
-2. A click on one posts its key back to the panel (`onCompanionFlip`).
-3. The panel toggles that pick's flip (`toggleFlip`), as its row's toggle
-   does. A key that's no longer picked is ignored.
-4. The next check plans it flipped, and answers its previews and arrows on
-   the far side.
 
 ### Caching Onshape's answers
 
@@ -2026,12 +1991,10 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   API reference. Fastening a screw or nut to the washer under it puts it at the
   washer's thickness whichever washer was chosen, where moving the mate
   connector by a seat washer would fit only that one.
-- **A run, not a request.** Indexing a large assembly and mating each part
-  takes many Onshape calls, longer than anyone should wait on a panel; a
-  workflow keeps going when the panel closes, and its stored status says what
-  each hole got. The check's plan is what's previewed, through the preview
-  extension ([previews.md](./previews.md)); without it, the plan's marks on the
-  picks are the preview.
+- **A run, not a request, and no preview.** Indexing a large assembly and
+  mating each part takes many Onshape calls, longer than anyone should wait on
+  a panel; a workflow keeps going when the panel closes, and its stored status
+  says what each hole got. Its plan is the preview.
 - **The form is the configuration dialog's.** Its studio parameters are the
   Part Studios' configurations as Onshape answers them, rendered and settled by
   the code the insert menu uses, so a vendor's options show as they do in

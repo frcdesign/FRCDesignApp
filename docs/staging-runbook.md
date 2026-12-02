@@ -56,9 +56,9 @@ production's app, so this one's client id and secret are never used.
    `public/frc-design-app-staging.svg` (the yellow book), **Location** Element
    right panel, and these:
     - "FRC Design App Staging", **Context** Inside assembly, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=ASSEMBLY&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
     - "FRC Design App Staging", **Context** Inside part studio, **Action URL**:
-      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}&sessionCompanyId={$sessionCompanyId}`
+      `https://staging.frcdesign.org/init?elementType=PARTSTUDIO&documentId={$documentId}&instanceType={$workspaceOrVersion}&instanceId={$workspaceOrVersionId}&elementId={$elementId}`
 3. In the [App Store](https://cad.onshape.com/appstore/myapps), **My apps**,
    subscribe to it.
 
@@ -247,8 +247,9 @@ insert is disabled with "The demo document is read-only".
 1. Add MKCad's test documents to `seed.toml`, and merge it.
 2. **Actions**, **Rebuild seed**, **Run workflow** on `staging`.
 3. When the run says to, open the app in Onshape and choose **Seed** in
-   staging's picker. It's offered to the owner alone.
-4. On the seed's banner, **Build seed**. When the groups have loaded,
+   staging's build menu, **Staging** in the navbar. It's offered to the owner
+   alone, once the seed's Preview is up.
+4. In the seed's build menu, **Build seed**. When the groups have loaded,
    **Finish and archive**.
 5. The run sees it archived, and exports the D1.
 6. Pin each document's version in `seed.toml` from the seed page's groups, and
@@ -261,11 +262,13 @@ thumbnails.
 
 1. Open a pull request from a branch of this repository. **Preview** runs,
    and its summary has the url.
-2. In Onshape, open staging, **Switch**, and choose the pull request.
+2. In Onshape, open staging, open **Staging** in the navbar, and choose the
+   pull request.
 3. The panel reopens on the Preview, signed in through staging, with the
-   banner saying so.
-4. **Push FeatureScripts**. It asks for settings if you can't edit the
-   backend document; choose your own there.
+   navbar saying so.
+4. **Push FeatureScripts**, in that menu. If you can't edit the backend
+   document, it sends you back to staging: choose your own in **Preview
+   settings**.
 5. Change a pushed studio in Onshape, push again, and check it's listed as
    "edited in Onshape".
 6. **Back to staging**, then close the pull request. **Preview closed**

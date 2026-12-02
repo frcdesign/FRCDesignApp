@@ -29,9 +29,8 @@ import { declaredPart, MAX_DECLARED_PARTS } from "./declared";
 import { indexDeclared } from "./index-declared";
 import { IndexScope, indexHoles } from "./index-holes";
 import { planHoles } from "./planner";
-import { flipHandles, isFollowing, pickedHole, pickProblems } from "./check";
+import { isFollowing, pickedHole, pickProblems } from "./check";
 import { trackAssemblyCheck } from "../analytics/tracking";
-import { placements, previewParts } from "./insert";
 import {
     entitySchema,
     INCONSISTENT_PICK_MESSAGE,
@@ -255,7 +254,7 @@ autoAssemblyRoutes.post(
             options &&
             options.program === Program.FRC &&
             isEveryPartMade(set, options);
-        const plans = canPlan
+        const planned = canPlan
             ? planHoles(
                   indexed.circularEdges,
                   indexed.holes,
@@ -263,9 +262,8 @@ autoAssemblyRoutes.post(
                   options,
                   set.catalog,
                   { stopPlane: indexed.stopPlane }
-              )
+              ).map((plan) => plan.planned)
             : undefined;
-        const planned = plans?.map((plan) => plan.planned);
         const follow = {
             ...(planned ? pickedHole(request, indexed, planned) : {}),
             ...(indexed.firstScrew ? { existingScrew: indexed.firstScrew } : {})
@@ -290,16 +288,7 @@ autoAssemblyRoutes.post(
                 }))
             });
         }
-        return c.json({
-            problems,
-            ...follow,
-            ...(set && plans
-                ? {
-                      previews: previewParts(set, placements(set, plans)),
-                      flips: flipHandles(request, indexed, plans)
-                  }
-                : {})
-        } satisfies PickCheckOut);
+        return c.json({ problems, ...follow } satisfies PickCheckOut);
     }
 );
 

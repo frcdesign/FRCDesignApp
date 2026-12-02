@@ -6,7 +6,6 @@ import {
     AssemblyRunKind,
     DeclaredPartStatus,
     FastenerMode,
-    FLIP_SCREWS_KEY,
     AssemblyTaskAction,
     AssemblyTaskState,
     PickList,
@@ -74,10 +73,7 @@ const { navigateToTab } = vi.hoisted(() => ({ navigateToTab: vi.fn() }));
 vi.mock("../../../lib/tabs", () => ({ useNavigateToTab: () => navigateToTab }));
 
 // Signed out, so the job query only reads what a test seeds
-vi.mock("../../auth/access-level", () => ({
-    useIsSignedIn: () => false,
-    useAccessData: () => ({ signedIn: false, seenHints: [], isPending: false })
-}));
+vi.mock("../../auth/access-level", () => ({ useIsSignedIn: () => false }));
 
 const team = vi.hoisted(() => ({
     settings: undefined as TeamSettings | undefined
@@ -1140,36 +1136,5 @@ describe("JobDetails", () => {
             }),
             "*"
         );
-    });
-});
-
-describe("flipping", () => {
-    it("flips only what's picked, forgets a pick taken out, and flips every screw as one", () => {
-        const store = useAutoAssemblyStore.getState;
-        useAutoAssemblyStore.setState({ targets: [face("A"), face("B")] });
-
-        store().toggleFlip("plate|A");
-        store().toggleFlip("plate|gone");
-        expect(store().flipped).toEqual(["plate|A"]);
-
-        store().setTargets([face("B")]);
-        expect(store().flipped).toEqual([]);
-
-        store().toggleFlip(FLIP_SCREWS_KEY);
-        expect(store().flipScrews).toBe(true);
-        store().finishRun();
-        expect(store().flipScrews).toBe(false);
-
-        // Picked again, the same screws stay flipped; others don't
-        store().setReplaced([face("S")]);
-        store().toggleFlip(FLIP_SCREWS_KEY);
-        store().setReplaced([face("S")]);
-        expect(store().flipScrews).toBe(true);
-        // Named twice by one message, it's still the same screw
-        store().setReplaced([face("S"), face("S")]);
-        store().setReplaced([face("S")]);
-        expect(store().flipScrews).toBe(true);
-        store().setReplaced([face("T")]);
-        expect(store().flipScrews).toBe(false);
     });
 });

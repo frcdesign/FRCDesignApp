@@ -1,7 +1,5 @@
-import { ActionIcon, Button, Stack, Tooltip } from "@mantine/core";
-import { ArrowsDownUpIcon } from "@phosphor-icons/react";
+import { Button, Stack, Tooltip } from "@mantine/core";
 import { useDemoReadOnly } from "../../../lib/onshape-params";
-import { usePartPreview } from "../../preview/queries";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { Program } from "@backend/features/auto-assembly/catalog";
@@ -9,7 +7,6 @@ import {
     AssemblyJobState,
     type AutoAssemblyIn,
     FastenerMode,
-    FLIP_SCREWS_KEY,
     type PickCheckIn,
     SelectionMode,
     StopCondition
@@ -29,7 +26,7 @@ import {
 import { StatusIcon } from "../../../components/status-icon";
 import { Callout } from "../../../components/callout";
 import { Status } from "../../../lib/status";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { IconSize } from "../../../lib/style-constants";
 import { ParameterGrid } from "../../../components/parameter-input";
 import { PanelFooter } from "../../../components/panel-footer";
 import { showInfoToast } from "../../../lib/notifications";
@@ -180,9 +177,6 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const excluded = useAutoAssemblyStore((state) => state.excluded);
     const replaced = useAutoAssemblyStore((state) => state.replaced);
     const stopFace = useAutoAssemblyStore((state) => state.stopFace);
-    const flipped = useAutoAssemblyStore((state) => state.flipped);
-    const flipScrews = useAutoAssemblyStore((state) => state.flipScrews);
-    const toggleFlip = useAutoAssemblyStore((state) => state.toggleFlip);
     const specified = useAutoAssemblyStore((state) => state.specified);
     const setTargets = useAutoAssemblyStore((state) => state.setTargets);
     const setExcluded = useAutoAssemblyStore((state) => state.setExcluded);
@@ -213,30 +207,9 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             replaced: isScrews ? toSelectedEntities(replaced) : [],
             ...(isStopFace && stopFace.length > 0
                 ? { stopFace: toSelectedEntities(stopFace)[0] }
-                : {}),
-            // Sent only when something is flipped, as a run without flips always was
-            ...(!isScrews && flipped.length > 0
-                ? {
-                      flipped: toSelectedEntities(
-                          targets.filter((target) =>
-                              flipped.includes(selectionKey(target))
-                          )
-                      )
-                  }
-                : {}),
-            ...(isScrews && flipScrews ? { flipScrews: true } : {})
+                : {})
         }),
-        [
-            isFaces,
-            isScrews,
-            isStopFace,
-            targets,
-            excluded,
-            replaced,
-            stopFace,
-            flipped,
-            flipScrews
-        ]
+        [isFaces, isScrews, isStopFace, targets, excluded, replaced, stopFace]
     );
     const pickCount =
         picks.targets.length + picks.excluded.length + picks.replaced.length;
@@ -268,20 +241,8 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
         isHoleCountersunk,
         existingScrew,
         isChecking,
-        hold,
-        previews,
-        flips
+        hold
     } = usePickProblems(checkBody);
-    const previewFlips = useMemo(
-        () => ({ handles: flips ?? [], onFlip: toggleFlip }),
-        [flips, toggleFlip]
-    );
-    // Only a planned check has previews to wait for
-    usePartPreview(
-        previews,
-        isChecking && checkBody?.options !== undefined,
-        previewFlips
-    );
 
     // Opened afresh, as an Onshape feature dialog: nothing set by hand yet
     useEffect(open, [open]);
@@ -314,14 +275,6 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     }, [existingScrew, set, followScrew, followParts]);
 
     const isRunning = job?.state === AssemblyJobState.RUNNING;
-    const flipButton = (key: string, isFlipped: boolean) => (
-        <FlipButton
-            isFlipped={isFlipped}
-            onClick={() => {
-                toggleFlip(key);
-            }}
-        />
-    );
     const problem = (entity: OnshapeSelection) =>
         problems.get(selectionKey(entity));
     // Every hole or screw picked has an error, so a run would fasten nothing
@@ -383,14 +336,6 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                                         filter={PLANAR_FACES}
                                         problem={problem}
                                         isChecking={isChecking}
-                                        rowSection={(entity) =>
-                                            flipButton(
-                                                selectionKey(entity),
-                                                flipped.includes(
-                                                    selectionKey(entity)
-                                                )
-                                            )
-                                        }
                                     />
                                 </FullWidthRow>
                                 <FullWidthRow>
@@ -419,14 +364,6 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                                     filter={CIRCULAR_EDGES}
                                     problem={problem}
                                     isChecking={isChecking}
-                                    rowSection={(entity) =>
-                                        flipButton(
-                                            selectionKey(entity),
-                                            flipped.includes(
-                                                selectionKey(entity)
-                                            )
-                                        )
-                                    }
                                 />
                             </FullWidthRow>
                         )}
@@ -442,9 +379,6 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                                     filter={SOLID_BODIES}
                                     problem={problem}
                                     isChecking={isChecking}
-                                    rowSection={() =>
-                                        flipButton(FLIP_SCREWS_KEY, flipScrews)
-                                    }
                                     describe={(_entity, index) =>
                                         m.autoAssemblyScrewRow({
                                             index: index + 1
@@ -486,30 +420,5 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                 </Tooltip>
             </PanelFooter>
         </>
-    );
-}
-
-interface FlipButtonProps {
-    isFlipped: boolean;
-    onClick: () => void;
-}
-
-/** Onshape's opposite direction toggle: lit while flipped. */
-function FlipButton(props: FlipButtonProps): ReactNode {
-    const { isFlipped, onClick } = props;
-    return (
-        <Tooltip label={m.autoAssemblyFlip()}>
-            <ActionIcon
-                variant={isFlipped ? "light" : "subtle"}
-                color={isFlipped ? StatusColor.INFO : StatusColor.NEUTRAL}
-                size="sm"
-                onClick={(event) => {
-                    event.stopPropagation();
-                    onClick();
-                }}
-            >
-                <ArrowsDownUpIcon size={IconSize.TINY} />
-            </ActionIcon>
-        </Tooltip>
     );
 }

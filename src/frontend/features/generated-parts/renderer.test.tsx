@@ -33,7 +33,6 @@ const RENDERED = {
     [PartFileKind.LARGE]: bytes("large"),
     [PartFileKind.SMALL]: bytes("small"),
     [PartFileKind.STEP]: bytes("step"),
-    [PartFileKind.MESH]: bytes("mesh"),
     [PartFileKind.JSON]: bytes("{}")
 };
 
@@ -164,7 +163,7 @@ describe("renderMissing", () => {
         await renderMissing("ins", { size: "10_32" });
         await renderMissing("ins", { size: "10_32" });
 
-        expect(kept.size).toBe(5);
+        expect(kept.size).toBe(4);
         expect(renderInWorker).toHaveBeenCalledTimes(1);
         expect(uploads).toHaveLength(4);
     });

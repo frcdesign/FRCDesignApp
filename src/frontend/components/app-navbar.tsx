@@ -76,7 +76,7 @@ import {
 } from "../lib/tabs";
 import { useRefreshVersionManagerMutation } from "../features/version-manager/queries";
 import { RefreshButton } from "./refresh-button";
-import { CompanionButton } from "../features/companion/components/companion-button";
+import { EnvironmentMenu } from "../features/environments/components/environment-menu";
 
 /** Stretched so a full-height child's underline lands on the row's border. */
 export function NavbarRow(props: PropsWithChildren): ReactNode {
@@ -123,6 +123,7 @@ export function AppNavbar(): ReactNode {
             <NavbarRow>
                 <PagePicker />
                 <Group gap="xs" ml="auto" className={styles.noShrink}>
+                    <EnvironmentMenu />
                     <SignInButton />
                     {isVersionManager && workspace && (
                         <VersionManagerRefreshButton workspace={workspace} />
@@ -325,7 +326,6 @@ function PagePicker(): ReactNode {
 export function SettingsControls(): ReactNode {
     return (
         <Group gap={0}>
-            <CompanionButton />
             <ThemeToggle />
             <TeamButton />
             <SettingsButton />

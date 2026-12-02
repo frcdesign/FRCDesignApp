@@ -3,7 +3,14 @@ import { cacheMiddleware } from "../../lib/cache";
 import { getApp, type AppContext } from "../../lib/context";
 import { requireSignInMiddleware } from "../auth/guards";
 import { trackAppOpen } from "../analytics/tracking";
-import { ACCESS_PROBLEM_PARAM } from "./access-problem";
+import {
+    ACCESS_PROBLEM_PARAM,
+    AccessProblem,
+    PERSONAL_SIGN_IN_PARAM,
+    SIGN_IN_ATTEMPTED_PARAM
+} from "./access-problem";
+import { getDocumentCompanyId } from "../auth/company";
+import { PERSONAL_COMPANY_ID } from "../auth/personal-company";
 import {
     getChosenPreview,
     isStaging,
@@ -14,17 +21,14 @@ import { isChoiceLive } from "../environments/picker-routes";
 import { checkLaunchDocument } from "./document-access";
 import { recordLaunch } from "../teams/membership";
 
-/** Marks the `/init` a sign-in returns to; see {@link needsSignIn}. */
-const SIGN_IN_ATTEMPTED = "signInAttempted";
-
 /**
  * No session, or one for another company than the caller's Onshape session. Asked once,
- * marked by `SIGN_IN_ATTEMPTED`: Onshape may hand back a token for the company
+ * marked by `SIGN_IN_ATTEMPTED_PARAM`: Onshape may hand back a token for the company
  * the caller is signed in to whatever is asked, which would otherwise loop.
  */
 async function needsSignIn(c: AppContext): Promise<boolean> {
     return (
-        c.req.query(SIGN_IN_ATTEMPTED) === undefined &&
+        c.req.query(SIGN_IN_ATTEMPTED_PARAM) === undefined &&
         !(await c.var.isAuthenticated())
     );
 }
@@ -32,14 +36,15 @@ async function needsSignIn(c: AppContext): Promise<boolean> {
 /** Where the gate sends a caller Onshape will not take, and back to here. */
 function getSignInUrl(c: AppContext): string {
     const url = new URL(c.req.url);
-    url.searchParams.set(SIGN_IN_ATTEMPTED, "1");
+    url.searchParams.set(SIGN_IN_ATTEMPTED_PARAM, "1");
     // Cloudflare strips the port in local dev, so come back relatively.
     const query = new URLSearchParams({
         redirectUrl: url.pathname + url.search
     });
-    // Sign-in names it as the company when it is an enterprise's.
+    // Sign-in names it as the company when it is an enterprise's. A personal
+    // document wants the personal account, which only Onshape's chooser offers.
     const sessionCompanyId = c.req.query("sessionCompanyId");
-    if (sessionCompanyId) {
+    if (sessionCompanyId && getDocumentCompanyId(c) !== PERSONAL_COMPANY_ID) {
         query.set("sessionCompanyId", sessionCompanyId);
     }
     return `/auth/sign-in?${query.toString()}`;
@@ -73,13 +78,18 @@ entryRoutes.get("/init", cacheMiddleware(), async (c) => {
     }
     const search = new URL(c.req.url).searchParams;
     // Ours, and spent: the app is being opened, however that turned out.
-    search.delete(SIGN_IN_ATTEMPTED);
-    const { problem, document } = await checkLaunchDocument(
-        c,
-        c.req.query("documentId")
-    );
-    if (document) {
-        await recordLaunch(c, document);
+    search.delete(SIGN_IN_ATTEMPTED_PARAM);
+    search.delete(PERSONAL_SIGN_IN_PARAM);
+    const launch = await checkLaunchDocument(c, c.req.query("documentId"));
+    if (launch.document) {
+        await recordLaunch(c, launch.document);
+    }
+    let problem = launch.problem;
+    if (
+        problem === AccessProblem.OTHER_ACCOUNT &&
+        c.req.query(PERSONAL_SIGN_IN_PARAM) !== undefined
+    ) {
+        problem = AccessProblem.OTHER_ACCOUNT_AGAIN;
     }
     if (problem) {
         search.set(ACCESS_PROBLEM_PARAM, problem);

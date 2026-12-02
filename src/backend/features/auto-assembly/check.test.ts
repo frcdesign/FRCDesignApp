@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { flipHandles, pickedHole, pickProblems } from "./check";
+import { pickedHole, pickProblems } from "./check";
 import {
-    FLIP_SCREWS_KEY,
     HoleStatus,
     type PlannedHole,
     ProblemKind,
     ProblemSeverity,
     type SelectedEntity,
-    SelectedEntityType,
-    SelectionMode
+    SelectedEntityType
 } from "./contract";
-import { type HolePlan } from "./planner";
 import { type IndexedHoles } from "./index-holes";
 
 const pick = (
@@ -281,68 +278,5 @@ describe("pickedHole", () => {
         expect(
             pickedHole({ targets: [], replaced: [] }, holes, planned)
         ).toEqual({});
-    });
-});
-
-describe("flipHandles", () => {
-    const plan = (
-        key: string,
-        status: HoleStatus,
-        isFlipped = false
-    ): HolePlan => ({
-        planned: { key, status },
-        circularEdge: {
-            key,
-            occurrencePath: ["plate"],
-            edgeId: key,
-            center: [1, 2, 3],
-            normal: [0, 0, 1],
-            radius: 0.0025,
-            ...(isFlipped ? { isFlipped: true } : {})
-        }
-    });
-
-    it("puts one on each hole a run fastens, keyed by the pick it came from, pointing in", () => {
-        const handles = flipHandles(
-            {
-                selectionMode: SelectionMode.FACES,
-                targets: [pick("F", SelectedEntityType.FACE)]
-            },
-            { pickEdges: { "plate|F": ["plate|A", "plate|B"] } },
-            [
-                plan("plate|A", HoleStatus.READY),
-                plan("plate|B", HoleStatus.NO_FIT)
-            ]
-        );
-
-        expect(handles).toEqual([
-            { key: "plate|F", origin: [1, 2, 3], axis: [0, 0, -1] }
-        ]);
-    });
-
-    it("keeps one on a flipped hole that doesn't fit, so it can be flipped back", () => {
-        const handles = flipHandles(
-            { selectionMode: SelectionMode.LOCATIONS, targets: [pick("A")] },
-            { pickEdges: { "plate|A": ["plate|A"] } },
-            [plan("plate|A", HoleStatus.NO_FIT, true)]
-        );
-
-        expect(handles.map((handle) => handle.key)).toEqual(["plate|A"]);
-    });
-
-    it("keys every existing screw's to flipping them all", () => {
-        const handles = flipHandles(
-            { selectionMode: SelectionMode.SCREWS, targets: [] },
-            { pickEdges: {} },
-            [
-                plan("plate|A", HoleStatus.READY),
-                plan("plate|B", HoleStatus.READY)
-            ]
-        );
-
-        expect(handles.map((handle) => handle.key)).toEqual([
-            FLIP_SCREWS_KEY,
-            FLIP_SCREWS_KEY
-        ]);
     });
 });

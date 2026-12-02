@@ -35,6 +35,22 @@ function rateLimitedFor(res: Response): number | undefined {
     return reset > 0 ? Math.max(1, Math.ceil(reset - Date.now() / 1000)) : 60;
 }
 
+/** Whether the Worker at `origin` is up and deployed as a Preview. */
+export async function answersAsPreview(
+    origin: string,
+    fetcher: typeof fetch = fetch
+): Promise<boolean> {
+    try {
+        const answer = await fetcher(`${origin}/api/environment`);
+        const info = answer.ok
+            ? await answer.json<{ kind?: string }>()
+            : undefined;
+        return info?.kind === "preview";
+    } catch {
+        return false;
+    }
+}
+
 interface PullRequest {
     number: number;
     title: string;
@@ -80,15 +96,7 @@ export async function listLivePreviews(
         pulls.map(async (pull): Promise<LivePreview | undefined> => {
             const name = prPreviewName(pull.number);
             const url = previewOrigin(name, subdomain);
-            try {
-                const answer = await fetcher(`${url}/api/environment`);
-                const info = answer.ok
-                    ? await answer.json<{ kind?: string }>()
-                    : undefined;
-                if (info?.kind !== "preview") return undefined;
-            } catch {
-                return undefined;
-            }
+            if (!(await answersAsPreview(url, fetcher))) return undefined;
             return {
                 name,
                 number: pull.number,

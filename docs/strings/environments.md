@@ -4,44 +4,44 @@ What [environments.md](../architecture/environments.md) shows a person on
 staging and the Previews. Messages are keyed `environment…` in
 `src/frontend/messages/en.json`.
 
-## The banner
+## The build menu
 
-| String         | Kind  | Where            | When                                   | Review    |
-| -------------- | ----- | ---------------- | -------------------------------------- | --------- |
-| "PR #{number}" | Label | Above the navbar | A pull request's Preview               | **⚑** New |
-| "Seed"         | Label | Above the navbar | The seed's Preview                     | **⚑** New |
-| "Staging"      | Label | Above the navbar | Staging                                | **⚑** New |
-| "Pull request" | Link  | Beside the label | A pull request's Preview; opens the PR | **⚑** New |
-| "Build seed"   | Link  | Beside the label | The seed's Preview; opens `/seed`      | **⚑** New |
+| String            | Kind        | Where      | When                                   | Review    |
+| ----------------- | ----------- | ---------- | -------------------------------------- | --------- |
+| "Staging"         | Menu button | The navbar | Staging                                | **⚑** New |
+| "PR #{number}"    | Menu button | The navbar | A pull request's Preview               | **⚑** New |
+| "Seed"            | Menu button | The navbar | The seed's Preview                     | **⚑** New |
+| "Pull request"    | Menu item   | The menu   | A pull request's Preview; opens the PR | **⚑** New |
+| "Build seed"      | Menu item   | The menu   | The seed's Preview; opens `/seed`      | **⚑** New |
+| "Back to staging" | Menu item   | The menu   | A Preview; clears the choice           | **⚑** New |
 
-## The banner's actions
+## Staging's builds
 
-| String                                                                                                               | Kind                       | Where               | When                                           | Review    |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------- | ---------------------------------------------- | --------- |
-| "Switch"                                                                                                             | Link                       | The banner          | Staging and Previews; opens the picker         | **⚑** New |
-| "Back to staging"                                                                                                    | Link                       | The banner          | A Preview; clears the choice                   | **⚑** New |
-| "Push FeatureScripts"                                                                                                | Button                     | The banner          | A pull request's Preview                       | **⚑** New |
-| "Created {created}, updated {updated}"                                                                               | Toast                      | Bottom of the panel | A push finished                                | **⚑** New |
-| "Failed to push FeatureScripts"                                                                                      | Toast                      | Bottom of the panel | A push failed                                  | **⚑** New |
-| "Conflicts" / "Onshape's copies of these aren't this branch's."                                                      | Dialog title, text         | Over the panel      | A push found conflicts; the studios are listed | **⚑** New |
-| "{path}: edited in Onshape" / "{path}: last pushed from {branch}"                                                    | List items                 | The dialog          | One per conflict, by its reason                | **⚑** New |
-| "Overwrite" / "Cancel"                                                                                               | Buttons                    | The dialog          | With it                                        | **⚑** New |
-| "Can't edit your FeatureScript document" / "Choose a document you can edit in staging's settings." / "Open settings" | Dialog title, text, button | Over the panel      | The user can't edit the document               | **⚑** New |
+| String                                                         | Kind                     | Where                | When                                                                  | Review    |
+| -------------------------------------------------------------- | ------------------------ | -------------------- | --------------------------------------------------------------------- | --------- |
+| "Open in this panel"                                           | Menu section             | Staging's menu       | Signed in                                                             | **⚑** New |
+| "Staging" / "#{number}: {title}"                               | Menu items               | Under it             | Signed in; the branch under each pull request's; the open one checked | **⚑** New |
+| "No pull request has a Preview"                                | Disabled item            | Under it             | None is live                                                          | **⚑** New |
+| "Owner" / "Seed"                                               | Menu section, item       | Under the builds     | The owner, while the seed's Preview answers                           | **⚑** New |
+| "Loading builds..." / "Failed to load builds"                  | Disabled item            | In place of the list | Loading, failed                                                       | **⚑** New |
+| "GitHub rate limit reached"                                    | Disabled item            | In place of the list | GitHub refuses the listing for its rate limit                         | **⚑** New |
+| "Sign in to choose a build"                                    | Menu item                | In place of the list | Signed out                                                            | **⚑** New |
+| "Preview settings"                                             | Menu item, dialog title  | The menu's foot      | Always on staging                                                     | **⚑** New |
+| "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | The dialog           | "The backend document" is its placeholder                             | **⚑** New |
+| "Save" / "Use the backend document"                            | Buttons                  | The dialog           | Always                                                                | **⚑** New |
+| "Not an Onshape document"                                      | Error                    | Under the input      | It names no document                                                  | **⚑** New |
 
-## The picker
+## Push FeatureScripts
 
-| String                                                                    | Kind                     | Where                | When                                                                   | Review    |
-| ------------------------------------------------------------------------- | ------------------------ | -------------------- | ---------------------------------------------------------------------- | --------- |
-| "Environment"                                                             | Title                    | Top of the page      | Signed in                                                              | **⚑** New |
-| "Staging" / "#{number}: {title}" / "Seed"                                 | Radio labels             | The list             | Signed in; the branch is under each pull request's; Seed for the owner | **⚑** New |
-| "No pull request has a Preview."                                          | Note                     | Under the list       | None is live                                                           | **⚑** New |
-| "Settings"                                                                | Heading                  | Under the list       | Signed in                                                              | **⚑** New |
-| "FeatureScript document" / "Where Push FeatureScripts writes."            | Input label, description | Settings             | Signed in; "The backend document" is its placeholder                   | **⚑** New |
-| "Save" / "Use the backend document"                                       | Buttons                  | Settings             | Signed in                                                              | **⚑** New |
-| "Not an Onshape document"                                                 | Error                    | Under the input      | It names no document                                                   | **⚑** New |
-| "Loading environments..." / "Failed to load environments"                 | Loading, error           | In place of the page | Loading, failed                                                        | **⚑** New |
-| "GitHub rate limit reached." / "Set GITHUB_TOKEN on staging to raise it." | Title, description       | In place of the page | GitHub refuses the picker's listing for its rate limit                 | **⚑** New |
-| "Sign in to choose an environment" / "Sign in"                            | Notice, button           | In place of the page | Signed out                                                             | **⚑** New |
+| String                                                                                                                                         | Kind                       | Where               | When                                           | Review    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------- | ---------------------------------------------- | --------- |
+| "Push FeatureScripts"                                                                                                                          | Menu item                  | A Preview's menu    | A pull request's Preview                       | **⚑** New |
+| "Created {created}, updated {updated}"                                                                                                         | Toast                      | Bottom of the panel | A push finished                                | **⚑** New |
+| "Failed to push FeatureScripts"                                                                                                                | Toast                      | Bottom of the panel | A push failed                                  | **⚑** New |
+| "Conflicts" / "Onshape's copies of these aren't this branch's."                                                                                | Dialog title, text         | Over the panel      | A push found conflicts; the studios are listed | **⚑** New |
+| "{path}: edited in Onshape" / "{path}: last pushed from {branch}"                                                                              | List items                 | The dialog          | One per conflict, by its reason                | **⚑** New |
+| "Overwrite" / "Cancel"                                                                                                                         | Buttons                    | The dialog          | With it                                        | **⚑** New |
+| "Can't edit your FeatureScript document" / "Choose a document you can edit in Preview settings, under Staging on staging." / "Back to staging" | Dialog title, text, button | Over the panel      | The user can't edit the document               | **⚑** New |
 
 ## The seed page
 

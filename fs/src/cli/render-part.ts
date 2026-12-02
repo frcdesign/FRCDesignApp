@@ -19,7 +19,6 @@ import {
     shows
 } from "./configured-studios.ts";
 import { meshPart, metadata } from "./part-mesh.ts";
-import { previewMeshFile } from "./part-preview.ts";
 import { stepFile } from "./part-step.ts";
 import { png, render } from "./raster.ts";
 import type { PartFileKind } from "./renderer-version.ts";
@@ -133,7 +132,7 @@ export function buildStudio(evaluator: Evaluator, featureModule: string, studio:
     }
 }
 
-/** A built configuration's files: its thumbnails from `THUMBNAIL_VIEW`, its STEP file, preview mesh and metadata. */
+/** A built configuration's files: its thumbnails from `THUMBNAIL_VIEW`, its STEP file and its metadata. */
 export function partFiles(model: GeometryModel): RenderedPart {
     const mesh = meshPart(model);
     const info = metadata(model);
@@ -143,7 +142,6 @@ export function partFiles(model: GeometryModel): RenderedPart {
             "300x300": thumbnail(APP_THUMBNAILS[0]!),
             "70x40": thumbnail(APP_THUMBNAILS[1]!),
             step: stepFile(model),
-            mesh: previewMeshFile(mesh),
             json: new TextEncoder().encode(JSON.stringify(info, null, 4) + "\n")
         },
         info
