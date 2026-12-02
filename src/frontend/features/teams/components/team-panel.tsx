@@ -23,7 +23,7 @@ import { ReactNode, useId, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
     DEFAULT_LIBRARY,
-    type TeamLibraryId,
+    type LibraryId,
     toTeamLibraryId
 } from "@backend/features/library/library-id";
 import {
@@ -352,7 +352,7 @@ function TeamLibrarySettings(props: TeamLibrarySettingsProps): ReactNode {
 }
 
 /** Shows a library and closes the panel over it. */
-function useOpenLibrary(): (libraryId: TeamLibraryId) => void {
+function useOpenLibrary(): (libraryId: LibraryId) => void {
     const navigate = useNavigate();
     const modal = useAppModal();
     return (libraryId) => {
@@ -370,7 +370,10 @@ interface DeleteLibraryButtonProps {
 function DeleteLibraryButton(props: DeleteLibraryButtonProps): ReactNode {
     const { team } = props;
     const libraryQuery = useLibraryQuery();
-    const deleteLibrary = useDeleteTeamLibraryMutation(team.id);
+    const openLibrary = useOpenLibrary();
+    const deleteLibrary = useDeleteTeamLibraryMutation(team.id, () =>
+        openLibrary(DEFAULT_LIBRARY)
+    );
     const isEmpty = libraryQuery.data?.groupOrder.length === 0;
 
     const confirm = () =>
@@ -378,12 +381,7 @@ function DeleteLibraryButton(props: DeleteLibraryButtonProps): ReactNode {
             title: m.teamLibraryDeleteTitle(),
             text: m.teamLibraryDeleteText(),
             confirmLabel: m.teamLibraryDelete(),
-            onConfirm: () =>
-                deleteLibrary.mutate(undefined, {
-                    onSuccess: () => {
-                        updateUiState({ tabId: DEFAULT_LIBRARY });
-                    }
-                })
+            onConfirm: () => deleteLibrary.mutate()
         });
 
     return (

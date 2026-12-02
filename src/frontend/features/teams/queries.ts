@@ -216,11 +216,18 @@ export function useCreateTeamLibraryMutation(teamId: string) {
     });
 }
 
-export function useDeleteTeamLibraryMutation(teamId: string) {
+/** `onDeleted` runs here, not in `mutate`'s options: the refetch unmounts the button that deleted it. */
+export function useDeleteTeamLibraryMutation(
+    teamId: string,
+    onDeleted: () => void
+) {
     const invalidate = useInvalidateTeams();
     return useMutation({
         mutationFn: () => apiDelete(`${toTeamPath(teamId)}/library`),
-        onSuccess: () => showSuccessToast(m.teamLibraryDeleted()),
+        onSuccess: () => {
+            showSuccessToast(m.teamLibraryDeleted());
+            onDeleted();
+        },
         onError: (error) =>
             showReportableErrorToast(m.teamLibraryDeleteFailed(), error),
         onSettled: invalidate
