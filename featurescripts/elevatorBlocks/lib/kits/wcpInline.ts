@@ -175,7 +175,7 @@ function block(): Body {
     ];
     return {
         name: "Elevator Inline Bearing Block",
-        vendor: "West Coast Products",
+        vendor: "WCP",
         partNumber: "WCP-0199-001",
         material: "ALUMINUM",
         color: ALUMINUM_CLEAR,
@@ -185,7 +185,7 @@ function block(): Body {
 
 const dowelPin = (): Body => ({
     name: "1/4 in x 2.5 in Dowel Pin",
-    vendor: "West Coast Products",
+    vendor: "WCP",
     partNumber: "WCP-0199-004",
     material: "STEEL",
     color: STEEL_GRAY,
@@ -205,7 +205,7 @@ function shoulderBolt(y: number, underHead: number): Body {
     const socket = polygon(Array.from({ length: 6 }, (_, i): P2 => [y + (0.125 / Math.sqrt(3)) * Math.cos((i * Math.PI) / 3), 0.5 + (0.125 / Math.sqrt(3)) * Math.sin((i * Math.PI) / 3)]));
     return {
         name: "1/4 in x 7/8 in Shoulder Bolt (#10-32)",
-        vendor: "West Coast Products",
+        vendor: "WCP",
         partNumber: "WCP-0474",
         material: "STEEL",
         color: STEEL_GRAY,
@@ -229,7 +229,7 @@ function shoulderBolt(y: number, underHead: number): Body {
 
 const spacer = (name: string, partNumber: string, material: "ALUMINUM" | "PLASTIC", origin: P3, inner: number, outer: number, length: number): Body => ({
     name,
-    vendor: "West Coast Products",
+    vendor: "WCP",
     partNumber,
     material,
     color: material === "ALUMINUM" ? ALUMINUM_CLEAR : PRINTED_BLACK,
@@ -243,7 +243,7 @@ function washers(bearingWidth: number, inboard: number, outboard: number): Body[
     const stack = (side: 1 | -1, from: number, count: number, direction: 1 | -1) =>
         Array.from({ length: count }, (_, i): Body => ({
             name: "1/4 in Washer (0.010 in)",
-            vendor: "West Coast Products",
+            vendor: "WCP",
             partNumber: "WCP-0039",
             material: "STEEL",
             color: STEEL_GRAY,

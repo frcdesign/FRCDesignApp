@@ -298,6 +298,11 @@ class Maker {
         return this.interpreter.binary("*", meters, this.unit("meter"), undefined);
     }
 
+    volume(cubicMeters: number): Value {
+        const meter = this.unit("meter");
+        return this.interpreter.binary("*", this.interpreter.binary("*", this.length(cubicMeters), meter, undefined), meter, undefined);
+    }
+
     angle(radians: number): Value {
         return this.interpreter.binary("*", radians, this.unit("radian"), undefined);
     }
@@ -1245,18 +1250,6 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
     }
 }
 
-/** A `Transform` as its 3x3 linear part's rows and its translation. */
-function transformOf(value: Value | undefined): { rows: number[][]; translation: Vec3 } {
-    const linear = untag(field(value, "linear"));
-    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a 3x3 matrix");
-    const rows = linear.items.map((row) => {
-        row = untag(row);
-        if (!(row instanceof FSArray) || row.items.length !== 3) throw new OperationError("expected a 3x3 matrix");
-        return row.items.map((item) => number(item));
-    });
-    return { rows, translation: vec3(field(value, "translation")) };
-}
-
 /** Moves bodies, and the mate connectors they own, keeping their ids and their entities' creators. */
 function transformBodies(model: GeometryModel, tids: string[], { rows, translation }: { rows: number[][]; translation: Vec3 }): void {
     const oc = occ();
@@ -1574,6 +1567,16 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         operation((_, model, args) => evaluateQuery(model, definitionOf(args, 1).getStr("query")).length)
     );
     set("evSurfaceDefinition", operation(surfaceDefinition));
+    set(
+        "evVolume",
+        operation((interp, model, args) => {
+            const shapes = ids(model, definitionOf(args, 1).getStr("bodies")).flatMap((tid) => {
+                const shape = model.bodies.get(tid)?.shape;
+                return shape === undefined ? [] : [shape];
+            });
+            return makerOf(interp).volume(shapes.reduce((sum, shape) => sum + volumeProperties(shape).volume, 0));
+        })
+    );
     set(
         "evBox",
         operation((interp, model, args) => {

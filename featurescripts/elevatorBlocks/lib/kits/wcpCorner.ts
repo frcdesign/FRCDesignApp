@@ -9,7 +9,7 @@ import { cut, hole, prism, revolved, rounded, roundedRect, tube } from "../block
 
 const ALUMINUM: [number, number, number] = [230, 230, 230];
 const BLACK_OXIDE: [number, number, number] = [40, 40, 40];
-const WCP = "West Coast Products";
+const WCP = "WCP";
 
 /*
  * The body is pocketed from both faces in curved ribs and fillets, so it's drawn as WCP's model sliced into layers

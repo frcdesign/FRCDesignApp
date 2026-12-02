@@ -37,8 +37,10 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | The block | FRCDesignLib's assembly name: `Elevator Bearing Block - Inline` |
 
-It has its vendor's name as its Vendor, the kit's part number, and the block body's material and colour. Its
-faces keep each component's colour.
+It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot), the kit's part number, and the block body's
+colour. Its faces keep each component's colour. Its mass is the kit's weight as its vendor publishes it
+(`publishedMass`), through an Elevator block material of that density. WCP publishes no weight for its plate
+bearing block, which takes its block body's material.
 
 ## How it works
 
@@ -63,13 +65,16 @@ along +Z.
    colour: its kind's or finish's usual one, unless the kit gives another. `getProperty` can't read a part's colour
    in the feature's own context, so the kit carries it.
 4. Every part is united into one, which takes the kit's name and part number and the first body's vendor,
-   material and colour. Every part touches another, with no running clearances, so the union leaves one solid:
+   material and colour. Where the kit has a published mass, its material's density is that mass over `evVolume`. Every part touches another, with no running clearances, so the union leaves one solid:
    `fs render --check-all` fails a configuration that makes more.
 5. A `mateConnector` at the origin points up.
 
 ## Issues found
 
-- The part's mass is its volume at the block body's density: bearings and screws weigh as aluminum.
+- WCP's plate bearing block weighs its volume at aluminum's density, bearings and screws included: WCP publishes no
+  weight for it.
+- Each published weight is for the kit as sold, so options that leave parts out (no pulley, no hardstops, no
+  mounting hardware) weigh the same.
 - None of the geometry has run in Onshape: it's built offline with `fs render`, and checked against each vendor
   STEP's volumes.
 - Each vendor body is within 2% of its STEP's volume, but SDS's: SDS publishes only Parasolid, so its body is checked

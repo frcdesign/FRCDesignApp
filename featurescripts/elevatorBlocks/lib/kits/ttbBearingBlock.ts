@@ -119,7 +119,7 @@ const bearings: Kit["bearings"] = [
 
 export const BLOCKS: Block[] = [
     {
-        vendor: "THRIFTYBOT",
+        vendor: "TTB",
         blockType: { id: "BEARING", name: "Bearing block" },
         choices: [{ input: "version", inputName: "Version", id: "V2", name: "V2" }],
         name: "Sliding Elevator Bearing Block V2",
@@ -143,7 +143,7 @@ export const BLOCKS: Block[] = [
         }
     },
     {
-        vendor: "THRIFTYBOT",
+        vendor: "TTB",
         blockType: { id: "BEARING", name: "Bearing block" },
         choices: [{ input: "version", inputName: "Version", id: "V1", name: "V1" }],
         name: "Sliding Elevator Bearing Block V1",

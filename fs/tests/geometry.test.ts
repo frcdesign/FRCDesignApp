@@ -108,6 +108,8 @@ export const drilledBlock = defineFeature(function(context is Context, id is Id,
         const cylinder = evSurfaceDefinition(context, { "face" : hole });
         if (abs(cylinder.radius - 3 * millimeter) > 1e-9 * meter)
             throw regenError("Expected a 3 mm radius");
+        if (abs(evVolume(context, { "entities" : block }) - (2000 - 45 * PI) * millimeter ^ 3) > 1e-12 * meter ^ 3)
+            throw regenError("Expected the drilled block's volume");
         setAttribute(context, { "entities" : hole, "name" : "hole", "attribute" : { "diameter" : 6 * millimeter } });
         opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : block });
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });

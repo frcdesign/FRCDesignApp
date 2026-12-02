@@ -104,7 +104,7 @@ const pin = revolved([PIN_X, -1.2254, PIN_Z], [0, 1, 0], [
 // The bearings' catalog has no 4 mm x 13 mm x 5 mm bearing
 const bearing624 = (y: number, direction: number) => ({
     name: "4mm ID Bearing (13mm OD, 5mm WD, Shielded)",
-    vendor: "REV Robotics",
+    vendor: "REV",
     partNumber: "624ZZ",
     material: "STEEL" as const,
     color: STEEL,
@@ -115,8 +115,8 @@ const up = (origin: P2 | P3, z = 0.4862): P3 => (origin.length === 3 ? (origin a
 
 const kit = (mountingHardware: boolean): Kit => ({
     bodies: [
-        { name: "MAXLift Face Mount Block", vendor: "REV Robotics", partNumber: "REV-21-2634-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
-        { name: "Mid Tube Block Roller Pin", vendor: "REV Robotics", partNumber: "REV-21-2634-P02", material: "STEEL", color: STEEL, steps: [pin] },
+        { name: "MAXLift Face Mount Block", vendor: "REV", partNumber: "REV-21-2634-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
+        { name: "Mid Tube Block Roller Pin", vendor: "REV", partNumber: "REV-21-2634-P02", material: "STEEL", color: STEEL, steps: [pin] },
         bearing624(1.0433, 1),
         bearing624(-1.0433, -1)
     ],

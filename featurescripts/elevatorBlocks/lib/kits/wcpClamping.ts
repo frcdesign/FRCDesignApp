@@ -143,9 +143,9 @@ export const BLOCKS: Block[] = [
         partNumber: "WCP-0323",
         kit: {
             bodies: [
-                { name: "WCP-0323-001", vendor: "West Coast Products", partNumber: "WCP-0323-001", material: "ALUMINUM", color: ALUMINUM, steps: block },
-                { name: "WCP-0574", vendor: "West Coast Products", partNumber: "WCP-0574", material: "STEEL", color: BLACK_OXIDE, steps: [screw0574] },
-                { name: "WCP-0473", vendor: "West Coast Products", partNumber: "WCP-0473", material: "STEEL", color: BLACK_OXIDE, steps: [bolt0473] }
+                { name: "WCP-0323-001", vendor: "WCP", partNumber: "WCP-0323-001", material: "ALUMINUM", color: ALUMINUM, steps: block },
+                { name: "WCP-0574", vendor: "WCP", partNumber: "WCP-0574", material: "STEEL", color: BLACK_OXIDE, steps: [screw0574] },
+                { name: "WCP-0473", vendor: "WCP", partNumber: "WCP-0473", material: "STEEL", color: BLACK_OXIDE, steps: [bolt0473] }
             ],
             bearings: [
                 // One on the stub, one on WCP-0574's shoulder, each with its top face toward the block

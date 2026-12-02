@@ -3,7 +3,7 @@ import type { Block } from "../block.ts";
 import type { Body, Kit, Loop, P2, P3, Step } from "../blockGeometry.ts";
 import { circle, cut, hole, mirrored, polygon, prism, revolved, rounded, slot, tube } from "../blockGeometry.ts";
 
-const VENDOR = "Swerve Drive Specialties";
+const VENDOR = "SDS";
 const CLEAR = [230, 230, 230] as const;
 const BLACK = [55, 55, 55] as const;
 

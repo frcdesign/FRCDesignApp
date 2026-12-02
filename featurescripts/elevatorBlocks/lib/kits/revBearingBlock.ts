@@ -67,7 +67,7 @@ export const BLOCKS: Block[] = [
         partNumber: "REV-20-2051",
         kit: {
             bodies: [
-                { name: "Elevator Bearing Block", vendor: "REV Robotics", partNumber: "REV-20-2051", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
+                { name: "Elevator Bearing Block", vendor: "REV", partNumber: "REV-20-2051", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
                 {
                     name: '#10-24 Shoulder Bolt (1/4" OD x 1/4" L Shoulder, 0.625" L)',
                     vendor: "McMaster-Carr",

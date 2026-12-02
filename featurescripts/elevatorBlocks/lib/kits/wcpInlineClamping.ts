@@ -174,10 +174,10 @@ export const BLOCKS: Block[] = [
         partNumber: "WCP-0897",
         kit: {
             bodies: [
-                { name: "WCP-0897-001", vendor: "West Coast Products", partNumber: "WCP-0897-001", material: "ALUMINUM", color: ALUMINUM, steps: block },
+                { name: "WCP-0897-001", vendor: "WCP", partNumber: "WCP-0897-001", material: "ALUMINUM", color: ALUMINUM, steps: block },
                 {
                     name: "WCP-0897-002",
-                    vendor: "West Coast Products",
+                    vendor: "WCP",
                     partNumber: "WCP-0897-002",
                     material: "STEEL",
                     color: DOWEL,
@@ -193,7 +193,7 @@ export const BLOCKS: Block[] = [
                 },
                 ...[-1.375, 1.375].map((y) => ({
                     name: "WCP-0473",
-                    vendor: "West Coast Products",
+                    vendor: "WCP",
                     partNumber: "WCP-0473",
                     material: "STEEL" as const,
                     color: BLACK_OXIDE,

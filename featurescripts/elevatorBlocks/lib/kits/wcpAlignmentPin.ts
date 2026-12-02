@@ -30,7 +30,7 @@ export const BLOCKS: Block[] = [
             bodies: [
                 {
                     name: "#10-32 x 0.156\" L Alignment Pin (Steel, Black Oxide)",
-                    vendor: "West Coast Products",
+                    vendor: "WCP",
                     partNumber: "WCP-2115",
                     material: "STEEL",
                     color: [40, 40, 40],

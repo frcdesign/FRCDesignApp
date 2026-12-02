@@ -108,10 +108,10 @@ export const BLOCKS: Block[] = [
         partNumber: "REV-21-2618",
         kit: {
             bodies: [
-                { name: "REV-21-2618-P01-revB", vendor: "REV Robotics", partNumber: "REV-21-2618-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
-                { name: "REV-21-2622", vendor: "REV Robotics", partNumber: "REV-21-2622", material: "STEEL", color: STEEL, steps: [spacer(AXLE_X)] },
-                { name: "REV-21-2622", vendor: "REV Robotics", partNumber: "REV-21-2622", material: "STEEL", color: STEEL, steps: [spacer(-AXLE_X)] },
-                { name: "REV-21-2623", vendor: "REV Robotics", partNumber: "REV-21-2623", material: "STEEL", color: STEEL, steps: [pin] }
+                { name: "REV-21-2618-P01-revB", vendor: "REV", partNumber: "REV-21-2618-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
+                { name: "REV-21-2622", vendor: "REV", partNumber: "REV-21-2622", material: "STEEL", color: STEEL, steps: [spacer(AXLE_X)] },
+                { name: "REV-21-2622", vendor: "REV", partNumber: "REV-21-2622", material: "STEEL", color: STEEL, steps: [spacer(-AXLE_X)] },
+                { name: "REV-21-2623", vendor: "REV", partNumber: "REV-21-2623", material: "STEEL", color: STEEL, steps: [pin] }
             ],
             bearings: [
                 {

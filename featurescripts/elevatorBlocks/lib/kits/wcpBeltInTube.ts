@@ -10,7 +10,7 @@ import { cut, hole, mirrored, polygon, prism, rect, revolved, rounded, roundedRe
 const ALUMINUM: [number, number, number] = [230, 230, 230];
 const BLACK_ANODIZE: [number, number, number] = [55, 55, 55];
 const STEEL: [number, number, number] = [179, 179, 179];
-const WCP = "West Coast Products";
+const WCP = "WCP";
 
 /** A point on the circle about `center` halfway round the shorter arc from `from` to `to`. */
 function midArc(center: P2, from: P2, to: P2): P2 {
@@ -221,7 +221,7 @@ function kit(pulley: Pulley, stop: Hardstop): Kit {
                   ],
         pulleys:
             pulley === "TOOTHED"
-                ? [{ choices: { vendor: "WCP", bore: "HEX_1_2", teeth: "T15", width: "MM_15" }, placements: [{ origin: axleAt(0), z: [1, 0, 0], x: [0, 1, 0] }], color: BLACK_ANODIZE }]
+                ? [{ choices: { vendor: "WCP", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T15_ALUMINUM", width: "MM_15" }, placements: [{ origin: axleAt(0), z: [1, 0, 0], x: [0, 1, 0] }], color: BLACK_ANODIZE }]
                 : []
     };
 }

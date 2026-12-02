@@ -17,18 +17,43 @@ import type { Block } from "./lib/block.ts";
 import { bodyCode, kitCode } from "./lib/blockGeometry.ts";
 import { BLOCKS } from "./lib/kits/index.ts";
 
-export const ElevatorBlockVendor = new Enum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "THRIFTYBOT"], {
+export const ElevatorBlockVendor = new Enum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "TTB"], {
     WCP: "WCP",
     REV: "REV",
     SDS: "SDS",
-    THRIFTYBOT: "The Thrifty Bot"
+    TTB: "ThriftyBot"
 });
-const VENDOR_NAMES: Record<string, string> = {
-    WCP: "West Coast Products",
-    REV: "REV Robotics",
-    SDS: "Swerve Drive Specialties",
-    THRIFTYBOT: "The Thrifty Bot"
-};
+
+const POUND = 0.45359237;
+/**
+ * Each kit's weight as its vendor publishes it, in kilograms, by part number: WCP's Elevator Components page
+ * (wcproducts.ca), REV's product pages, The Thrifty Bot's Sliding Elevator Bearing Block Kit page (one block of the kit,
+ * with its hardware), and SDS's Billet Elevator Bearing Block page, by spacer. WCP publishes none for its plate bearing
+ * block (WCP-1458), which weighs its volume at aluminum's density.
+ */
+function publishedMass(block: Block): number | undefined {
+    const kilograms = publishedKilograms(block);
+    return kilograms === undefined ? undefined : Math.round(kilograms * 1e6) / 1e6;
+}
+
+function publishedKilograms(block: Block): number | undefined {
+    if (block.vendor === "SDS") return (block.choices.some((choice) => choice.id === "LONG") ? 0.26 : 0.25) * POUND;
+    const pounds: Record<string, number> = {
+        "WCP-2113": 0.248,
+        "WCP-2115": 0.002,
+        "WCP-0199": 0.31,
+        "WCP-0897": 0.157,
+        "WCP-0323": 0.092,
+        "WCP-1810": 0.273,
+        "WCP-2072": 0.237,
+        "TTB-ELEV-SLIDE": 3 / 16
+    };
+    const grams: Record<string, number> = { "REV-20-2051": 26, "REV-21-2636": 33, "REV-21-2634": 86, "REV-21-2618": 100 };
+    const partNumber = block.partNumber ?? "";
+    if (partNumber in pounds) return pounds[partNumber]! * POUND;
+    if (partNumber in grams) return grams[partNumber]! / 1000;
+    return undefined;
+}
 
 const NONE = "NONE";
 const pascal = (id: string) => id[0]!.toUpperCase() + id.slice(1);
@@ -116,7 +141,7 @@ class Record_ {
         return {
             values: this.values,
             name: this.block.name,
-            vendor: VENDOR_NAMES[this.block.vendor],
+            vendor: ElevatorBlockVendor.names![this.block.vendor],
             ...(this.block.partNumber ? { partNumber: this.block.partNumber } : {})
         };
     }
@@ -176,7 +201,7 @@ export const CONTENTS = [
         "/** What each vendor makes, by vendor, type and each input after: each kit's parts (see blockTables.ts). */\nexport const ELEVATOR_BLOCKS = " +
             (CATALOG.size
                 ? nested(
-                      CATALOG.items().map(([key, block]): [Key, string] => [key, kitCode(block.kit, block.name, block.partNumber, (body) => `BODIES[${BODIES.get(bodyCode(body))}]`)]),
+                      CATALOG.items().map(([key, block]): [Key, string] => [key, kitCode(block.kit, block.name, block.partNumber, publishedMass(block), (body) => `BODIES[${BODIES.get(bodyCode(body))}]`)]),
                       COLUMNS.map((id) => ENUMS[id]![1])
                   )
                 : "{}") +
@@ -199,7 +224,12 @@ export function manifest(): Record<string, unknown> {
                 }
             ])
         ),
-        vendors: ElevatorBlockVendor.values.map((id) => ({ id, name: ElevatorBlockVendor.names![id] }))
+        vendors: ElevatorBlockVendor.values.map((id) => ({ id, name: ElevatorBlockVendor.names![id] })),
+        elevatorBlocks: CATALOG.items().map(([key, block]) => ({
+            ...Object.fromEntries(COLUMNS.map((id, index) => [id, key[index]])),
+            ...(block.partNumber ? { partNumber: block.partNumber } : {}),
+            ...(publishedMass(block) === undefined ? {} : { mass: publishedMass(block) })
+        }))
     };
 }
 

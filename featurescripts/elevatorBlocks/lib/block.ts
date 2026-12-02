@@ -16,7 +16,7 @@ export interface Choice {
  * one option.
  */
 export interface Block {
-    vendor: "WCP" | "REV" | "SDS" | "THRIFTYBOT";
+    vendor: "WCP" | "REV" | "SDS" | "TTB";
     // Its type's option id (`INLINE`) and name (`Inline bearing block`)
     blockType: { id: string; name: string };
     choices: Choice[];

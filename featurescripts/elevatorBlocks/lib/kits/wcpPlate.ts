@@ -9,7 +9,7 @@ import { circle, cut, hole, prism, revolved } from "../blockGeometry.ts";
 
 const ALUMINUM: [number, number, number] = [230, 230, 230];
 const STEEL: [number, number, number] = [179, 179, 179];
-const WCP = "West Coast Products";
+const WCP = "WCP";
 
 /** A point on the circle about `center` halfway round the shorter arc from `from` to `to`. */
 function midArc(center: P2, from: P2, to: P2): P2 {

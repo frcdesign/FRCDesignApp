@@ -71,7 +71,7 @@ export interface NutUse {
 
 /** A pulley from the pulleys' catalog: its feature's parameters, by option id. Centered on its origin, its axis Z. */
 export interface PulleyUse {
-    choices: { vendor: string; bore: string; teeth: string; width: string };
+    choices: { vendor: string; belt: string; bore: string; teeth: string; width: string };
     placements: Placement[];
     // Its faces' colour (sRGB, 0 to 255) once united with the block: else clear aluminum
     color?: readonly [number, number, number];
@@ -287,7 +287,7 @@ const ENUM_NAMES: Record<string, string> = {
     catalog: "BearingCatalog"
 };
 const SCREW_ENUMS: Record<string, string> = { vendor: "FastenerVendor", size: "FastenerSize", head: "ScrewHead", finish: "ScrewFinish", length: "ScrewLength" };
-const PULLEY_ENUMS: Record<string, string> = { vendor: "PulleyVendor", bore: "PulleyBore", teeth: "PulleyTeeth", width: "PulleyWidth" };
+const PULLEY_ENUMS: Record<string, string> = { vendor: "PulleyVendor", belt: "PulleyBelt", bore: "PulleyBore", teeth: "PulleyTeeth", width: "PulleyWidth" };
 const NUT_ENUMS: Record<string, string> = { vendor: "FastenerVendor", size: "FastenerSize", nutType: "NutType", finish: "NutFinish" };
 
 type Rgb = readonly [number, number, number];
@@ -307,13 +307,14 @@ const choicesCode = (choices: Record<string, string | undefined>, enums: Record<
     fsMap(Object.entries(choices).map(([key, value]) => [key, value === undefined ? undefined : `${enums[key]}.${value}`]));
 
 /**
- * A kit as FeatureScript: its parts, and the name and part number of the one part they're united into. `body` writes
- * each body, or a reference to where it's written once.
+ * A kit as FeatureScript: its parts, and the name, part number and mass (in kilograms) of the one part they're united
+ * into. `body` writes each body, or a reference to where it's written once.
  */
-export function kitCode(kit: Kit, name: string, partNumber?: string, body: (body: Body) => string = bodyCode): string {
+export function kitCode(kit: Kit, name: string, partNumber?: string, mass?: number, body: (body: Body) => string = bodyCode): string {
     return fsMap([
         ["name", string(name)],
         ["partNumber", partNumber && string(partNumber)],
+        ["mass", mass === undefined ? undefined : `${number(mass)} * kilogram`],
         ["bodies", fsArray(kit.bodies.map(body))],
         ["bearings", fsArray(kit.bearings.map((use) => useCode(use, ENUM_NAMES, STEEL)))],
         ["screws", fsArray(kit.screws.map((use) => useCode(use, SCREW_ENUMS, FINISHES[use.choices.finish] ?? STEEL)))],

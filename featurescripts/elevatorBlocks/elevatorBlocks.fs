@@ -46,6 +46,15 @@ export const libraryElevatorBlock = defineFeature(function(context is Context, i
         opBoolean(context, id + "union", { "tools" : parts, "operationType" : BooleanOperationType.UNION });
         const block = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
         setBodyProperties(context, block, mergeMaps(kit.bodies[0], { "name" : kit.name, "partNumber" : kit.partNumber }));
+        if (kit.mass != undefined)
+        {
+            // The vendor's published weight, through a density: the kit's bearings and screws aren't aluminum
+            setProperty(context, {
+                        "entities" : block,
+                        "propertyType" : PropertyType.MATERIAL,
+                        "value" : material("Elevator block", kit.mass / evVolume(context, { "entities" : block }))
+                    });
+        }
 
         // Seat it on its tube's face
         opMateConnector(context, id + "mateConnector", {

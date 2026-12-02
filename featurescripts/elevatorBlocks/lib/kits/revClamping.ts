@@ -89,11 +89,11 @@ export const BLOCKS: Block[] = [
         partNumber: "REV-21-2636",
         kit: {
             bodies: [
-                { name: "REV-21-2636-P01", vendor: "REV Robotics", partNumber: "REV-21-2636-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
+                { name: "REV-21-2636-P01", vendor: "REV", partNumber: "REV-21-2636-P01", material: "ALUMINUM", color: BLACK_ANODIZE, steps: block },
                 // The bearings' catalog has no 4 mm x 12 mm x 4 mm bearing: under the 126ZZ, on the post's 4 mm step
                 {
                     name: "4mm ID Bearing (12mm OD, 4mm WD, Shielded)",
-                    vendor: "REV Robotics",
+                    vendor: "REV",
                     partNumber: "604ZZ",
                     material: "STEEL",
                     color: STEEL,
