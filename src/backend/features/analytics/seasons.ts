@@ -14,19 +14,21 @@ export const LIBRARY_PROGRAM: Record<LibraryId, Program> = {
     [LibraryId.CONFIG_LIB]: Program.FTC
 };
 
-/** Inclusive. FTC's season spans New Year. */
-const SPANS: Record<Program, { startMonth: number; endMonth: number }> = {
-    [Program.FRC]: { startMonth: 1, endMonth: 4 },
-    [Program.FTC]: { startMonth: 9, endMonth: 4 }
+/** Inclusive. FTC's season opens at its kickoff, and spans New Year. */
+const SPANS: Record<
+    Program,
+    { startMonth: number; startDay: number; endMonth: number }
+> = {
+    [Program.FRC]: { startMonth: 1, startDay: 1, endMonth: 4 },
+    [Program.FTC]: { startMonth: 9, startDay: 12, endMonth: 4 }
 };
 
 export interface Season {
     program: Program;
-    /** Inclusive day keys, always a whole first and last month. */
+    /** Inclusive day keys: kickoff to the last day of the championship's month. */
     from: string;
     to: string;
-    /** Those months as `YYYY-MM`, which is all a chart marker needs. */
-    startMonth: string;
+    /** The championship's month as `YYYY-MM`, which is all its chart marker needs. */
     endMonth: string;
     /** The year it ends in: FTC's Sept 2026 – Apr 2027 is the 2027 season. */
     year: number;
@@ -50,16 +52,15 @@ function endOfMonth(year: number, month: number): string {
 
 /** The season of the given program that ends in `year`. */
 export function seasonOf(program: Program, year: number): Season {
-    const { startMonth, endMonth } = SPANS[program];
+    const { startMonth, startDay, endMonth } = SPANS[program];
     // A start month after the end month means the season opened last year.
     const startYear = startMonth > endMonth ? year - 1 : year;
     const years =
         startYear === year ? `${year}` : `${startYear}–${pad(year % 100)}`;
     return {
         program,
-        from: `${startYear}-${pad(startMonth)}-01`,
+        from: `${startYear}-${pad(startMonth)}-${pad(startDay)}`,
         to: endOfMonth(year, endMonth),
-        startMonth: `${startYear}-${pad(startMonth)}`,
         endMonth: `${year}-${pad(endMonth)}`,
         year,
         years,
