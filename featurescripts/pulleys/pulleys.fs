@@ -14,13 +14,14 @@ export import(path : "pulleys/pulleyTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's HTD 5 mm timing pulleys, in a Part Studio
- * whose configuration sets every parameter and offers only what's made (see pulleyTables.ts), so this dialog is a flat
- * list of enums, with no conditions.
+ * FRCDesign's library pulleys, generated for FRCDesignApp: WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty
+ * Bot's HTD 5mm and GT2 3mm timing pulleys, in a Part Studio whose configuration sets every parameter and offers only
+ * what's made (see pulleyTables.ts), so this dialog is a flat list of enums, with no conditions.
  *
- * Each pulley is centered on the origin, along the Z axis: its teeth, a flange on each side of them, and its hub, with
- * WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y; a molded (HXL) one is its teeth and
- * flat flanges, engraved on both. Its mate connector is at the origin,
+ * Each pulley is centered on the origin, along the Z axis. A WCP aluminum HTD one is its teeth, a flange on each side of
+ * them, and its hub, with WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y. The rest are
+ * layered (`layeredBody`): their teeth round their vendor's model, cut in layers; a molded (HXL) one has flat flanges,
+ * engraved on both. Its mate connector is at the origin,
  * with Z along the axis and X toward +X, and ones on its +Z and -Z ends point out of it.
  */
 annotation { "Feature Type Name" : "Pulley",
@@ -30,6 +31,9 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
     {
         annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.vendor is PulleyVendor;
+
+        annotation { "Name" : "Belt", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.belt is PulleyBelt;
 
         annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is PulleyBore;
@@ -41,7 +45,11 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         definition.width is PulleyWidth;
     }
     {
-        const choices = resolveChoices(PULLEYS, definition, ["vendor", "bore", "teeth", "width"]);
+        const choices = resolveChoices(PULLEYS, definition, ["vendor", "belt", "bore", "teeth", "width"]);
+        if (choices.unmade == "belt")
+        {
+            throw regenError("Selected vendor does not make pulleys for this belt, change the belt.", ["belt"]);
+        }
         if (choices.unmade == "bore")
         {
             throw regenError("Selected vendor does not make this pulley with this bore, change the bore.", ["bore"]);
@@ -57,17 +65,17 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         const pulley = choices.made;
 
         // 1. Its teeth, hub and flanges, with its pockets cut
-        const body = pulley.molded ? moldedBody(context, id + "body", pulley) : pulleyBody(context, id + "body", pulley);
+        const body = pulley.layered ? layeredBody(context, id + "body", pulley) : pulleyBody(context, id + "body", pulley);
 
-        // 2. Its bore (a molded one's is in its sections), its notch, and WCP's engraving
-        if (!pulley.molded)
+        // 2. Its bore (a layered one's is in its layers), its notch, and WCP's engraving
+        if (!pulley.layered)
         {
             cutBores(context, id + "bore", pulleyBore(pulley), [XY_PLANE], [undefined], [body], function(errorId is Id)
                 {
                     pulleyBody(context, errorId, pulley);
                 });
         }
-        if (!pulley.molded && !pulley.hexBore)
+        if (!pulley.layered && !pulley.hexBore)
         {
             // WCP's SplineXS bore's teeth stop short of the shaft's: their tips are on this circle
             cutBores(context, id + "splineTips", SPLINE_XS_TIPS, [XY_PLANE], [undefined], [body], function(errorId is Id)
@@ -75,7 +83,7 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
                     pulleyBody(context, errorId, pulley);
                 });
         }
-        if (!pulley.molded)
+        if (!pulley.layered)
         {
             cutNotch(context, id + "notch", pulley, body);
         }
@@ -161,21 +169,27 @@ export function pulleyBody(context is Context, id is Id, pulley is map) returns 
     return body;
 }
 
+// Each belt's teeth, as Robot pulley draws them
+const BELT_TYPES = {
+        PulleyBelt.HTD_5MM : BeltType._5_MM_HTD,
+        PulleyBelt.GT2_3MM : BeltType._3_MM_GT2
+    };
+
 /**
- * A molded pulley: its teeth round its core, and on a 9 mm one, a flat flange each side, chamfered toward the teeth and
- * rounded on its face, beyond its core. Its core is WCP's, in layers (`layers`): each a sketch of the section of WCP's
- * model between two heights, its faces found by a point in each, extruded between them.
+ * A pulley built from its vendor's model: Robot pulley's teeth for its belt, from `teethBottom` to `teethTop`, round
+ * its core, and the model's own shape in layers (`layers`): each a sketch of the model's section between two heights,
+ * its faces found by a point in each, extruded between them. Within its teeth, a layer reaches only its core radius.
+ * A molded (HXL) one adds a flat flange each side, chamfered toward the teeth and rounded on its face, beyond its core.
  */
-export function moldedBody(context is Context, id is Id, pulley is map) returns Query
+export function layeredBody(context is Context, id is Id, pulley is map) returns Query
 {
-    sketchPulleyProfile(context, id + "profile", XY_PLANE, BeltType._5_MM_HTD, pulley.teeth, 0 * meter);
+    sketchPulleyProfile(context, id + "profile", plane(vector(0 * meter, 0 * meter, pulley.teethBottom), Z_DIRECTION, X_DIRECTION),
+        BELT_TYPES[pulley.belt], pulley.teeth, 0 * meter);
     opExtrude(context, id + "teeth", {
                 "entities" : qCreatedBy(id + "profile", EntityType.FACE),
                 "direction" : Z_DIRECTION,
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : pulley.teethHalfWidth,
-                "startBound" : BoundingType.BLIND,
-                "startDepth" : pulley.teethHalfWidth
+                "endDepth" : pulley.teethTop - pulley.teethBottom
             });
     const body = qCreatedBy(id + "teeth", EntityType.BODY);
     const core = newSketchOnPlane(context, id + "core", { "sketchPlane" : XY_PLANE });
@@ -196,7 +210,7 @@ export function moldedBody(context is Context, id is Id, pulley is map) returns 
     if (pulley.flangeDiameter != undefined)
     {
         const rim = pulley.flangeDiameter / 2;
-        const inner = pulley.teethHalfWidth;
+        const inner = pulley.teethTop;
         const face = pulley.halfWidth;
         const round = pulley.rimRound;
         const sketch = newSketchOnPlane(context, id + "flanges", { "sketchPlane" : PROFILE_PLANE });
@@ -226,6 +240,11 @@ export function moldedBody(context is Context, id is Id, pulley is map) returns 
     for (var i, layer in pulley.layers)
     {
         const layerId = id + ("layer" ~ i);
+        if (layer.lofts != undefined)
+        {
+            loftLayer(context, layerId, layer);
+            continue;
+        }
         const sketch = newSketchOnPlane(context, layerId + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION) });
         sketchSection(sketch, layer.profile);
         skSolve(sketch);
@@ -245,12 +264,88 @@ export function moldedBody(context is Context, id is Id, pulley is map) returns 
                 "tools" : qUnion([body, qCreatedBy(id + "revolve", EntityType.BODY), qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID)]),
                 "operationType" : BooleanOperationType.UNION
             });
+    if (pulley.coneSlivers != undefined)
+    {
+        cutConeSlivers(context, id + "cones", pulley, body);
+    }
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     return body;
 }
 
 /**
- * Adds a molded pulley's section to `sketch`: its entities as `pulleyTables.ts` writes them, in millimeters.
+ * Cuts each cone about its axis out of a layered pulley: its countersinks, chamfers and flanges' flares, which its layers
+ * leave square. Each sliver is the outline (radius, height, in millimeters) between the cone and the layers' edge.
+ */
+function cutConeSlivers(context is Context, id is Id, pulley is map, body is Query)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
+    for (var i, sliver in pulley.coneSlivers)
+    {
+        const corner = function(i is number) returns Vector
+            {
+                return vector(sliver[2 * i], sliver[2 * i + 1]) * millimeter;
+            };
+        var points = [];
+        for (var j = 0; j < size(sliver) / 2; j += 1)
+        {
+            points = append(points, corner(j));
+        }
+        skPolyline(sketch, "sliver" ~ i, { "points" : append(points, corner(0)) });
+    }
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                "angleForward" : 2 * PI * radian
+            });
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id + "revolve", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+}
+
+/**
+ * A layer whose faces slope between its ends (molded drafts, fillets): each face lofted, loop by loop, from its bottom's
+ * section to its top's, straight between them, and its holes' lofts cut from its outline's.
+ */
+function loftLayer(context is Context, id is Id, layer is map)
+{
+    for (var f, face in layer.lofts)
+    {
+        for (var l, loop in face)
+        {
+            const loopId = id + ("face" ~ f ~ "loop" ~ l);
+            for (var end in [0, 1])
+            {
+                const height = end == 0 ? layer.bottom : layer.top;
+                const sketch = newSketchOnPlane(context, loopId + ("end" ~ end), { "sketchPlane" : plane(vector(0 * meter, 0 * meter, height), Z_DIRECTION, X_DIRECTION) });
+                sketchSection(sketch, loop[end]);
+                skSolve(sketch);
+            }
+            opLoft(context, loopId + "loft", {
+                        "profileSubqueries" : [qSketchRegion(loopId + "end0"), qSketchRegion(loopId + "end1")],
+                        "bodyType" : ToolBodyType.SOLID
+                    });
+        }
+        if (size(face) > 1)
+        {
+            var holes = [];
+            for (var l = 1; l < size(face); l += 1)
+            {
+                holes = append(holes, qCreatedBy(id + ("face" ~ f ~ "loop" ~ l) + "loft", EntityType.BODY));
+            }
+            opBoolean(context, id + ("face" ~ f ~ "holes"), {
+                        "tools" : qUnion(holes),
+                        "targets" : qCreatedBy(id + ("face" ~ f ~ "loop0") + "loft", EntityType.BODY),
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+        }
+    }
+}
+
+/**
+ * Adds a layered pulley's section to `sketch`: its entities as `pulleyTables.ts` writes them, in millimeters.
  */
 function sketchSection(sketch is Sketch, entities is array)
 {
@@ -427,7 +522,7 @@ function cutNotch(context is Context, id is Id, pulley is map, body is Query)
  */
 function engraveText(context is Context, id is Id, pulley is map, body is Query)
 {
-    const face = pulley.molded ? pulley.halfWidth : pulley.flangeHalfWidth;
+    const face = pulley.layered ? pulley.halfWidth : pulley.flangeHalfWidth;
     for (var side in (pulley.molded ? [1, -1] : [1]))
     {
         const sideId = id + ("side" ~ (side + 1));
@@ -456,7 +551,7 @@ function setPulleyProperties(context is Context, body is Query, pulley is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : pulley.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : pulley.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : pulley.partNumber });
-    // WCP's aluminum pulleys are 6061-T6, black anodized; its molded ones black plastic
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : pulley.molded ? NYLON : ALUMINUM });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
+    // Aluminum ones are 6061-T6, black anodized but AndyMark's, which are clear; plastic ones black
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : pulley.plastic ? NYLON : ALUMINUM });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : pulley.clear ? MEDIUM_GRAY : BLACK });
 }
