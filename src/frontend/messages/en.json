@@ -1325,6 +1325,8 @@
     "environmentsNone": "No pull request has a Preview.",
     "environmentsLoading": "Loading environments...",
     "environmentsFailed": "Failed to load environments",
+    "environmentsRateLimited": "GitHub rate limit reached.",
+    "environmentsRateLimitedDescription": "Set GITHUB_TOKEN on staging to raise it.",
     "environmentsSignInTitle": "Sign in to choose an environment",
     "environmentsSignIn": "Sign in",
     "environmentsSettings": "Settings",

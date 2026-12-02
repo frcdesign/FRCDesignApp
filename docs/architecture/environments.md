@@ -615,7 +615,7 @@ its element id, and deletes the tabs of deleted files.
 | A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging | Open the panel again                           |
 | The staging session can't refresh       | Staging's token route fails with a 401                                        | Sign in on staging again                       |
 | Staging is down                         | A Preview can't sign in, or refresh once its token expires                    | Wait for staging                               |
-| GitHub refuses the picker's listing     | The picker fails to load; `/init` keeps the choice                            | Set `GITHUB_TOKEN` on staging                  |
+| GitHub rate-limits the picker's listing | The picker says "GitHub rate limit reached"; `/init` keeps the choice         | Set `GITHUB_TOKEN` on staging                  |
 | A file imports a tab its document lacks | The push fails naming it                                                      | Push it with `fs push NAME --to` that document |
 | A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                           | Fix the step; start another                    |
 | Rebuild seed waits forever              | The job times out after four hours                                            | Build and finish the seed, then run it again   |

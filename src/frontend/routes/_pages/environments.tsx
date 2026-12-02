@@ -15,6 +15,7 @@ import { type ReactNode, useState } from "react";
 import { type EnvironmentList } from "@backend/features/environments/picker-contract";
 import { SEED_PREVIEW } from "@backend/features/environments/names";
 import { PageNotice, SectionLoading } from "../../components/app-notice";
+import { AppError } from "../../lib/errors";
 import { useIsSignedIn } from "../../features/auth/access-level";
 import { startSignIn } from "../../features/auth/sign-in";
 import {
@@ -54,10 +55,19 @@ function Environments(): ReactNode {
 }
 
 function Picker(): ReactNode {
-    const { data, isPending, isError } = useEnvironmentList();
+    const { data, isPending, error } = useEnvironmentList();
     const [choosing, setChoosing] = useState(false);
     if (isPending) return <SectionLoading title={m.environmentsLoading()} />;
-    if (isError) return <PageNotice title={m.environmentsFailed()} />;
+    if (error) {
+        return error instanceof AppError && error.request?.status === 429 ? (
+            <PageNotice
+                title={m.environmentsRateLimited()}
+                description={m.environmentsRateLimitedDescription()}
+            />
+        ) : (
+            <PageNotice title={m.environmentsFailed()} />
+        );
+    }
 
     const choose = async (value: string) => {
         setChoosing(true);

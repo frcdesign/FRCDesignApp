@@ -60,6 +60,25 @@ describe("staging's picker", () => {
     beforeEach(() => resetDb(getDb(env.DB)));
     afterEach(() => vi.restoreAllMocks());
 
+    it("names GitHub's rate limit when it refuses the listing", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("{}", {
+                status: 403,
+                headers: {
+                    "x-ratelimit-remaining": "0",
+                    "x-ratelimit-reset": String(
+                        Math.floor(Date.now() / 1000) + 600
+                    )
+                }
+            })
+        );
+        const res = await request("/api/environments");
+        expect(res.status).toBe(429);
+        expect(await res.json()).toMatchObject({
+            message: "GitHub rate limit reached"
+        });
+    });
+
     it("lists this repository's open pull requests with a live Preview", async () => {
         fakeGitHub([3, 5, 7], [5, 7], [9]);
         const res = await request("/api/environments");

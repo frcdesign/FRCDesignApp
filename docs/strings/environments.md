@@ -30,17 +30,18 @@ staging and the Previews. Messages are keyed `environment…` in
 
 ## The picker
 
-| String                                                         | Kind                     | Where                | When                                                                   | Review    |
-| -------------------------------------------------------------- | ------------------------ | -------------------- | ---------------------------------------------------------------------- | --------- |
-| "Environment"                                                  | Title                    | Top of the page      | Signed in                                                              | **⚑** New |
-| "Staging" / "#{number}: {title}" / "Seed"                      | Radio labels             | The list             | Signed in; the branch is under each pull request's; Seed for the owner | **⚑** New |
-| "No pull request has a Preview."                               | Note                     | Under the list       | None is live                                                           | **⚑** New |
-| "Settings"                                                     | Heading                  | Under the list       | Signed in                                                              | **⚑** New |
-| "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | Settings             | Signed in; "The backend document" is its placeholder                   | **⚑** New |
-| "Save" / "Use the backend document"                            | Buttons                  | Settings             | Signed in                                                              | **⚑** New |
-| "Not an Onshape document"                                      | Error                    | Under the input      | It names no document                                                   | **⚑** New |
-| "Loading environments..." / "Failed to load environments"      | Loading, error           | In place of the page | Loading, failed                                                        | **⚑** New |
-| "Sign in to choose an environment" / "Sign in"                 | Notice, button           | In place of the page | Signed out                                                             | **⚑** New |
+| String                                                                    | Kind                     | Where                | When                                                                   | Review    |
+| ------------------------------------------------------------------------- | ------------------------ | -------------------- | ---------------------------------------------------------------------- | --------- |
+| "Environment"                                                             | Title                    | Top of the page      | Signed in                                                              | **⚑** New |
+| "Staging" / "#{number}: {title}" / "Seed"                                 | Radio labels             | The list             | Signed in; the branch is under each pull request's; Seed for the owner | **⚑** New |
+| "No pull request has a Preview."                                          | Note                     | Under the list       | None is live                                                           | **⚑** New |
+| "Settings"                                                                | Heading                  | Under the list       | Signed in                                                              | **⚑** New |
+| "FeatureScript document" / "Where Push FeatureScripts writes."            | Input label, description | Settings             | Signed in; "The backend document" is its placeholder                   | **⚑** New |
+| "Save" / "Use the backend document"                                       | Buttons                  | Settings             | Signed in                                                              | **⚑** New |
+| "Not an Onshape document"                                                 | Error                    | Under the input      | It names no document                                                   | **⚑** New |
+| "Loading environments..." / "Failed to load environments"                 | Loading, error           | In place of the page | Loading, failed                                                        | **⚑** New |
+| "GitHub rate limit reached." / "Set GITHUB_TOKEN on staging to raise it." | Title, description       | In place of the page | GitHub refuses the picker's listing for its rate limit                 | **⚑** New |
+| "Sign in to choose an environment" / "Sign in"                            | Notice, button           | In place of the page | Signed out                                                             | **⚑** New |
 
 ## The seed page
 
