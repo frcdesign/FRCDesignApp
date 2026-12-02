@@ -1,7 +1,7 @@
 {
     "id": "NEO_2",
     "name": "NEO 2.0",
-    "part": { "name": "NEO 2.0 Brushless Motor", "vendor": "REV Robotics", "partNumber": "REV-21-1653" },
+    "part": { "name": "NEO 2.0 Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1653" },
     "mass": 0.3638,
     "source": "FRCDesignLib's NEO 2.0 Brushless Motor, simplified (Motors & Servos, 1a8ba92802371b4fd7dbfef0); checked against REV-21-1653-DR. The 15T spline is its 8 mm outer diameter; the connector's latch, the flange's 1 mm fillets and the pilot's seal groove are left out.",
     "operations": [

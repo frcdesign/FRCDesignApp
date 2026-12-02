@@ -1,7 +1,7 @@
 {
     "id": "RS_775",
     "name": "RS-775",
-    "part": { "name": "775pro Motor", "vendor": "VEXpro", "partNumber": "217-4347" },
+    "part": { "name": "775pro Motor", "vendor": "VEX", "partNumber": "217-4347" },
     "variants": [
         {
             "when": { "rs775Type": ["REDLINE"] },
@@ -12,11 +12,12 @@
     ],
     "mass": 0.3629,
     "masses": [
+        { "when": { "rs775Type": ["REDLINE"] }, "mass": 0.0027 },
         { "when": { "rs775VentSpacer": ["true"] }, "mass": 0.0018 },
         { "when": { "rs775BackMount": ["CONNECT"] }, "mass": 0.018144 },
         { "when": { "rs775BackMount": ["OZZYBOARD"] }, "mass": 0.017 }
     ],
-    "source": "FRCDesignLib's RS-775 assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the 775pro or 775 RedLine, the vent plate spacer, and the 775 Connect or Ozzyboard at the back. Masses are FRCDesignLib's but the vent spacer's (0.0018 kg, aluminum) and the Ozzyboard's (0.017 kg, as the 775 Connect's), estimated.",
+    "source": "FRCDesignLib's RS-775 assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the 775pro or 775 RedLine, the vent plate spacer, and the 775 Connect or Ozzyboard at the back. The motors' masses are their vendors' published weights (the 775pro 0.8 lb, the 775 RedLine 0.806 lb); the others are FRCDesignLib's but the vent spacer's (0.0018 kg, aluminum) and the Ozzyboard's (0.017 kg, as the 775 Connect's), estimated.",
     "inputs": [
         {
             "id": "rs775Type",

@@ -1,8 +1,8 @@
 {
     "id": "NEO_VORTEX",
     "name": "NEO Vortex",
-    "part": { "name": "NEO Vortex Brushless Motor", "vendor": "REV Robotics", "partNumber": "REV-21-1652" },
-    "mass": 0.4445,
+    "part": { "name": "NEO Vortex Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1652" },
+    "mass": 0.447,
     "origins": [{ "when": { "vortexFrontMount": ["NONE"] }, "z": -19.7 }],
     "masses": [
         { "when": { "vortexFrontMount": ["SPARK_FLEX"] }, "mass": 0.141974 },
@@ -20,7 +20,7 @@
             "mass": 0.0057
         }
     ],
-    "source": "FRCDesignLib's NEO Vortex assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the motor, its shafts with the #10-32 shaft end screw, and the SPARK Flex or Solo Adapter in front, in the assembly's frame (the SPARK Flex's front face at the origin). Masses are FRCDesignLib's but the MAXPlanetary coupler's (0.055 kg) and the screw's (0.0057 kg), estimated from their volumes.",
+    "source": "FRCDesignLib's NEO Vortex assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the motor, its shafts with the #10-32 shaft end screw, and the SPARK Flex or Solo Adapter in front, in the assembly's frame (the SPARK Flex's front face at the origin). Masses are REV's published weights (the motor 447 g, the SPARK Flex 142 g, the Solo Adapter 95 g); the shafts' are FRCDesignLib's, as REV publishes none, and the MAXPlanetary coupler's (0.055 kg) and the screw's (0.0057 kg), estimated from their volumes.",
     "inputs": [
         {
             "id": "vortexShaft",

@@ -1,9 +1,9 @@
 {
     "id": "FALCON_500_V3",
     "name": "Falcon 500 (V3)",
-    "part": { "name": "Falcon 500 Brushless Motor (V3)", "vendor": "VEXpro", "partNumber": "217-6515" },
+    "part": { "name": "Falcon 500 Brushless Motor (V3)", "vendor": "VEX", "partNumber": "217-6515" },
     "variants": [{ "when": { "falconV3Shaft": ["SHORT"] }, "name": "Falcon 500 Brushless Motor (V3) (Cut Shaft)" }],
-    "mass": 0.5443,
+    "mass": 0.567,
     "source": "FRCDesignLib's Falcon 500 Brushless Motor (V3), simplified (Motors & Servos, 1e490f667f2060acc06d66b0): its spline is modeled as its outer diameter, each cooling port's fitting screw as a stepped head with its hex socket, and the back's logo is left out",
     "inputs": [
         {

@@ -1,7 +1,7 @@
 {
     "id": "FALCON_500",
     "name": "Falcon 500 (V1/2)",
-    "part": { "name": "Falcon 500 Brushless Motor (V1/2)", "vendor": "VEXpro", "partNumber": "217-6515" },
+    "part": { "name": "Falcon 500 Brushless Motor (V1/2)", "vendor": "VEX", "partNumber": "217-6515" },
     "mass": 0.4536,
     "masses": [
         { "when": { "falconShaft": ["LONG"] }, "mass": 0.04536 },

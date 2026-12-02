@@ -1,7 +1,7 @@
 {
     "id": "NEO_550",
     "name": "NEO 550",
-    "part": { "name": "NEO 550 Brushless Motor", "vendor": "REV Robotics", "partNumber": "REV-21-1651" },
+    "part": { "name": "NEO 550 Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1651" },
     "mass": 0.142,
     "source": "FRCDesignLib's NEO 550 Brushless Motor, simplified (Motors & Servos, 9476bb3a984197286b9d8028); checked against REV-21-1651-DR. The holes' drill points are left out.",
     "operations": [

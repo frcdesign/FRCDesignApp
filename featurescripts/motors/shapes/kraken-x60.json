@@ -1,7 +1,7 @@
 {
     "id": "KRAKEN_X60",
     "name": "Kraken X60",
-    "part": { "name": "Kraken X60 Brushless Motor", "vendor": "West Coast Products", "partNumber": "WCP-0940" },
+    "part": { "name": "Kraken X60 Brushless Motor", "vendor": "WCP", "partNumber": "WCP-0940" },
     "mass": 0.5443,
     "masses": [
         { "when": { "krakenX60BackCap": ["STANDARD"] }, "mass": 0.006 },

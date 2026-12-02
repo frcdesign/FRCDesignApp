@@ -1,7 +1,7 @@
 {
     "id": "KRAKEN_X44",
     "name": "Kraken X44",
-    "part": { "name": "Kraken X44 Brushless Motor", "vendor": "West Coast Products", "partNumber": "WCP-0941" },
+    "part": { "name": "Kraken X44 Brushless Motor", "vendor": "WCP", "partNumber": "WCP-0941" },
     "mass": 0.3402,
     "masses": [
         { "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] }, "mass": 0.018597 },

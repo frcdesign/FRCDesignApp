@@ -1,7 +1,7 @@
 {
     "id": "PULSAR_775",
     "name": "Pulsar 775",
-    "part": { "name": "Thrifty Pulsar 775 Brushless Motor", "vendor": "The Thrifty Bot", "partNumber": "TTB-0350" },
+    "part": { "name": "Thrifty Pulsar 775 Brushless Motor", "vendor": "ThriftyBot", "partNumber": "TTB-0350" },
     "mass": 0.2948,
     "source": "FRCDesignLib's Thrifty Pulsar 775 Brushless Motor (Motors & Servos, 1e490f667f2060acc06d66b0), checked against TTB-0350-DR: its 15T SplineXS shaft is modeled as its 8 mm outer diameter, and its countersinks and text are left out",
     "operations": [

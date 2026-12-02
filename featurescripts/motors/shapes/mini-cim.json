@@ -1,7 +1,7 @@
 {
     "id": "MINI_CIM",
     "name": "Mini CIM",
-    "part": { "name": "Mini CIM Motor", "vendor": "VEXpro", "partNumber": "217-3371" },
+    "part": { "name": "Mini CIM Motor", "vendor": "VEX", "partNumber": "217-3371" },
     "variants": [{ "when": { "miniCimCutShaft": ["true"] }, "name": "Mini CIM Motor (Shaft Cut to 3/8\")" }],
     "mass": 0.9798,
     "masses": [{ "when": { "miniCimEncoder": ["CIMCODER", "CIMCODER_256"] }, "mass": 0.03 }],

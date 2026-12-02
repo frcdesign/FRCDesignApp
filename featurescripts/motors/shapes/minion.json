@@ -1,7 +1,7 @@
 {
     "id": "MINION",
     "name": "Minion",
-    "part": { "name": "Minion Brushless Motor", "vendor": "CTR Electronics", "partNumber": "24-777378" },
+    "part": { "name": "Minion Brushless Motor", "vendor": "CTRE", "partNumber": "24-777378" },
     "mass": 0.2948,
     "source": "FRCDesignLib's Minion Brushless Motor, simplified (Motors & Servos, 1e490f667f2060acc06d66b0)",
     "operations": [

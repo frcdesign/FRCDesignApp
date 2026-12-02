@@ -30,8 +30,9 @@ Vendor options are left out: the part is already simple, and Vendor only names w
 | --- | --- |
 | Motor | FRCDesignLib's part name for the motor (`Kraken X60 Brushless Motor`), or a variant's for some choices (`NEO Brushless Motor V1.0`, `CIM Motor (Shaft Cut to 3/8")`, `775 RedLine Motor`) |
 
-Each has its vendor and part number as FRCDesignLib's motor does. Its material is Motor, with a density that gives it
-FRCDesignLib's mass, plus what each accessory chosen adds (the shape file's `masses`). Each face is colored as
+Each has its vendor's short name (WCP, REV, VEX, CTRE, AndyMark, ThriftyBot) and its part number. Its material is
+Motor, with a density that gives it its vendor's published weight, plus what each accessory chosen adds (the shape
+file's `masses`). Each face is colored as
 FRCDesignLib's model colors it.
 
 ## How it works

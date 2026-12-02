@@ -1,7 +1,7 @@
 {
     "id": "NEO",
     "name": "NEO",
-    "part": { "name": "NEO Brushless Motor V1.1", "vendor": "REV Robotics", "partNumber": "REV-21-1650" },
+    "part": { "name": "NEO Brushless Motor V1.1", "vendor": "REV", "partNumber": "REV-21-1650" },
     "variants": [
         { "when": { "neoVersion": ["V1_0"], "neoCutShaft": ["true"] }, "name": "NEO Brushless Motor V1.0 (Cut Shaft)" },
         { "when": { "neoCutShaft": ["true"] }, "name": "NEO Brushless Motor V1.1 (Cut Shaft)" },
