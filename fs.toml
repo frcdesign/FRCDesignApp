@@ -157,3 +157,10 @@ definition = "pulleyTables.ts"
 title = "Bevel Gears"
 folder = "bevelGears"
 definition = "bevelGearTables.ts"
+
+# FRCDesignLib's elevator blocks, each one part that looks like its whole kit: the vendor's own parts, with the bearings,
+# screws, nuts and pulleys in it. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.elevatorBlocks]
+title = "Elevator Blocks"
+folder = "elevatorBlocks"
+definition = "blockTables.ts"

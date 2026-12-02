@@ -124,7 +124,7 @@ fails.
   entity, body type, entity filter, owned by body, owner body, sketch and construction filters, nth element, geometry
   type, and contains point.
 - **Evaluations, properties and attributes**: `evSurfaceDefinition` (planes, cylinders, cones, spheres and tori, made
-  with std's own constructors), `evLength`, `evBox3d`, `setProperty` and `getProperty` (on bodies and faces), and attributes.
+  with std's own constructors), `evLength`, `evBox3d`, `evVolume`, `setProperty` and `getProperty` (on bodies and faces), and attributes.
 
 What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
 `Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in

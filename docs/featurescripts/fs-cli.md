@@ -603,7 +603,7 @@ npm run fs -- gen                # rewrite every .gen.fs file whose definition c
 npm run fs -- push               # push them
 ```
 
-Every `.ts` file in `featurescripts/` is a definition, except tests (`*.test.ts`). `fs gen` loads each with `import()`. One
+Every `.ts` file in `featurescripts/` is a definition, except tests (`*.test.ts`) and modules in a `lib/` folder, which definitions share (`elevatorBlocks/lib/`). `fs gen` loads each with `import()`. One
 configuring Part Studios from another definition's tables exports `STUDIOS` (and `EXPORTS`) without `CONTENTS`, and writes no `.gen.fs` file (`fasteners/ftcFastenerTables.ts`). Generated files keep their `FeatureScript` version
 (`fs update-std` changes it); new ones use the std version in `fs/std/`. Tests fail if a checked-in `.gen.fs` file is
 out of date, or a profile isn't a closed loop.

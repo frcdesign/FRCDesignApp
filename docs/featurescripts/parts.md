@@ -74,6 +74,19 @@ Its vendor enum comes from `vendorEnum` in `fs/src/cli/vendors.ts` (see
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
 calls, so it's the first place to look at a change.
 
+## Kits as one part
+
+A product sold as a kit, like an elevator block, is still one part per configuration. The elevator blocks
+(`elevatorBlocks/`) build the vendor's own parts from data, sketched and extruded or revolved (`lib/blockGeometry.ts`).
+They take the bearings, screws, nuts and pulleys from those sets' features, placed and coloured. Then they unite
+everything into one part, each component keeping its colour on its faces. So every component touches another with a
+shared face: pins at their bores' nominal size, with no running clearance. A kit that leaves two solids fails
+`fs render --check-all`.
+
+The part weighs what its components do, each at its own material's density. Its material carries that mass as a
+density, so each configuration weighs what it holds. Its open tapped holes get hole attributes and cosmetic threads
+(`core/tappedHole.fs`), as the Hole feature's do.
+
 ## Trying a change
 
 Push it, then build the set's test Part Studios in the backend document:
