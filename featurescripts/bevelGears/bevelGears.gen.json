@@ -111,12 +111,24 @@
         {
           "values": {
             "vendor": "WCP",
-            "bore": "ROUND_1"
+            "bore": "ROUND_1",
+            "teeth": "T45_STEEL_M1_5_3_1"
           },
           "name": "45t Steel Bevel Gear (1.5 Module, 1\" Round Bore)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0233",
           "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND_1",
+            "teeth": "T45_ALUMINUM_M1_5_3_1"
+          },
+          "name": "45t Aluminum Bevel Gear (1.5 Module, 1\" Round Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0453",
+          "material": "Aluminum - 7075"
         },
         {
           "values": {
@@ -352,6 +364,18 @@
       "pitchDiameter": 0.0675,
       "height": 0.016201136,
       "partNumber": "WCP-0233"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1",
+      "teeth": "T45_ALUMINUM_M1_5_3_1",
+      "material": "ALUMINUM",
+      "toothCount": 45,
+      "mateTeeth": 15,
+      "module": 0.0015,
+      "pitchDiameter": 0.0675,
+      "height": 0.016201136,
+      "partNumber": "WCP-0453"
     },
     {
       "vendor": "WCP",
