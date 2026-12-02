@@ -37,6 +37,7 @@ import {
 } from "../configurations/contract";
 import { canonicalValues } from "../configurations/selection";
 import { toDayKey } from "./day";
+import { creditedTeamId } from "../teams/context";
 import type {
     AssemblyCheckSummary,
     AssemblyRunSummary
@@ -60,6 +61,8 @@ export interface UseEvent {
     /** Whether the part was favorited, not where the use came from. */
     isFavorite: boolean;
     source: UseSource;
+    /** The document the part went into, which decides its team; undefined for a download. */
+    targetDocumentId: string | undefined;
 }
 
 export interface InsertEvent extends UseEvent {
@@ -99,11 +102,17 @@ export async function recordInserts(
     userId: string,
     inserts: InsertEvent[]
 ): Promise<void> {
+    // Every insert of a batch went into one document.
+    const teamId = await creditedTeamId(
+        env,
+        userId,
+        inserts[0]?.targetDocumentId
+    );
     await recordBatch(
         env,
         inserts.map((event) => ({
             event: {
-                ...columnsOfUse(EventType.INSERT, event, userId),
+                ...columnsOfUse(EventType.INSERT, event, userId, teamId),
                 targetElementType: event.targetElementType,
                 isQuickInsert: event.isQuickInsert,
                 fasten: event.fasten,
@@ -118,14 +127,16 @@ export async function recordInserts(
 
 /** As `trackInsert`, for a STEP export Onshape has accepted. */
 export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
-    return runInBackground(c, "record a download", async () =>
-        record(
+    return runInBackground(c, "record a download", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
                 ...columnsOfUse(
                     EventType.DOWNLOAD,
                     event,
-                    await c.var.getUserId()
+                    userId,
+                    await creditedTeamId(c.env, userId, event.targetDocumentId)
                 ),
                 targetElementType: null,
                 isQuickInsert: null,
@@ -135,18 +146,19 @@ export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
                 atInsertLocation: null
             },
             event.parameters
-        )
-    );
+        );
+    });
 }
 
 /** The columns every use fills in; its kind adds the rest. */
 function columnsOfUse(
     type: EventType.INSERT | EventType.DOWNLOAD,
     event: UseEvent,
-    userId: string
+    userId: string,
+    teamId: string | null
 ) {
     return {
-        ...eventCore(type, event.libraryId, userId),
+        ...eventCore(type, event.libraryId, userId, teamId),
         ...NOT_A_VERSION_RUN,
         ...NOT_A_REPORT,
         ...NOT_A_FEATURE_ADD,
@@ -159,13 +171,22 @@ function columnsOfUse(
     };
 }
 
-/** As `trackInsert`, for a launch from Onshape. */
-export function trackAppOpen(c: AppContext): Promise<void> {
-    return runInBackground(c, "record an app open", async () =>
-        record(
+/** As `trackInsert`, for a launch from Onshape into `documentId`. */
+export function trackAppOpen(
+    c: AppContext,
+    documentId: string | undefined
+): Promise<void> {
+    return runInBackground(c, "record an app open", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
-                ...eventCore(EventType.APP_OPEN, null, await c.var.getUserId()),
+                ...eventCore(
+                    EventType.APP_OPEN,
+                    null,
+                    userId,
+                    await creditedTeamId(c.env, userId, documentId)
+                ),
                 ...NO_ELEMENT,
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
@@ -174,8 +195,8 @@ export function trackAppOpen(c: AppContext): Promise<void> {
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
-        )
-    );
+        );
+    });
 }
 
 /** Canonical, so "5 in" and "(2 + 3) in" count as one. Null when there's nothing to configure. */
@@ -192,6 +213,7 @@ function eventCore(
     type: EventType,
     libraryId: LibraryId | null,
     userId: string,
+    teamId: string | null,
     id: string = crypto.randomUUID()
 ): EventCore {
     const now = Date.now();
@@ -202,13 +224,16 @@ function eventCore(
         day: toDayKey(now),
         libraryId,
         userId,
-        schemaVersion: EVENT_SCHEMA_VERSION
+        schemaVersion: EVENT_SCHEMA_VERSION,
+        teamId
     };
 }
 
 /** A finished push or pull; see `features/version-manager`. */
 export interface VersionRunEvent {
     userId: string;
+    /** The document the run started from, which decides its team. */
+    documentId: string;
     kind: VersionJobKind;
     scope: PushScopeKind | PullScopeKind;
     /** How it ended. */
@@ -224,7 +249,12 @@ export async function trackVersionRun(
     await record(
         env,
         {
-            ...eventCore(EventType.VERSION_RUN, null, event.userId),
+            ...eventCore(
+                EventType.VERSION_RUN,
+                null,
+                event.userId,
+                await creditedTeamId(env, event.userId, event.documentId)
+            ),
             ...NO_ELEMENT,
             ...NOT_A_USE,
             ...NOT_A_REPORT,
@@ -246,12 +276,18 @@ export async function trackVersionRun(
 export async function trackAssemblyRun(
     env: TrackingBindings,
     userId: string,
+    documentId: string,
     summary: AssemblyRunSummary
 ): Promise<void> {
     await record(
         env,
         {
-            ...eventCore(EventType.ASSEMBLY_RUN, null, userId),
+            ...eventCore(
+                EventType.ASSEMBLY_RUN,
+                null,
+                userId,
+                await creditedTeamId(env, userId, documentId)
+            ),
             ...NO_ELEMENT,
             ...NOT_A_USE,
             ...NOT_A_VERSION_RUN,
@@ -267,16 +303,19 @@ export async function trackAssemblyRun(
 /** As `trackInsert`, once a check of Auto Assembly's picks answered problems. Not a use. */
 export function trackAssemblyCheck(
     c: AppContext,
+    documentId: string,
     summary: AssemblyCheckSummary
 ): Promise<void> {
-    return runInBackground(c, "record an Auto Assembly check", async () =>
-        record(
+    return runInBackground(c, "record an Auto Assembly check", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
                 ...eventCore(
                     EventType.ASSEMBLY_CHECK,
                     null,
-                    await c.var.getUserId()
+                    userId,
+                    await creditedTeamId(c.env, userId, documentId)
                 ),
                 ...NO_ELEMENT,
                 ...NOT_A_USE,
@@ -287,8 +326,8 @@ export function trackAssemblyCheck(
                 assemblyCheck: summary
             },
             []
-        )
-    );
+        );
+    });
 }
 
 /** A report already posted to Discord; see `features/feedback`. */
@@ -315,7 +354,7 @@ export function trackReport(c: AppContext, event: ReportEvent): Promise<void> {
     const element: ElementColumns = event.part
         ? { ...event.part.path, insertableId: event.part.insertableId }
         : NO_ELEMENT;
-    return runInBackground(c, "record a report", () =>
+    return runInBackground(c, "record a report", async () =>
         record(
             c.env,
             {
@@ -323,6 +362,9 @@ export function trackReport(c: AppContext, event: ReportEvent): Promise<void> {
                     EventType.REPORT,
                     event.libraryId ?? null,
                     event.userId ?? SIGNED_OUT_USER_ID,
+                    event.userId
+                        ? await creditedTeamId(c.env, event.userId, undefined)
+                        : null,
                     event.id
                 ),
                 ...element,
@@ -344,6 +386,8 @@ export function trackReport(c: AppContext, event: ReportEvent): Promise<void> {
 export interface FeatureAddEvent {
     featureType: string;
     path: ElementPath;
+    /** The Part Studio's document, which decides its team. */
+    targetDocumentId: string;
 }
 
 /** As `trackInsert`, once Onshape accepted the feature. Not a use: it belongs to no library. */
@@ -351,14 +395,16 @@ export function trackFeatureAdd(
     c: AppContext,
     event: FeatureAddEvent
 ): Promise<void> {
-    return runInBackground(c, "record a FeatureScript add", async () =>
-        record(
+    return runInBackground(c, "record a FeatureScript add", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
                 ...eventCore(
                     EventType.FEATURE_ADD,
                     null,
-                    await c.var.getUserId()
+                    userId,
+                    await creditedTeamId(c.env, userId, event.targetDocumentId)
                 ),
                 ...event.path,
                 insertableId: null,
@@ -369,8 +415,8 @@ export function trackFeatureAdd(
                 featureType: event.featureType
             },
             []
-        )
-    );
+        );
+    });
 }
 
 /** A favorite's default configuration, saved; `path` is its part in the loaded version. */
@@ -385,14 +431,16 @@ export function trackDefaultSelection(
     c: AppContext,
     event: DefaultSelectionEvent
 ): Promise<void> {
-    return runInBackground(c, "record a default configuration", async () =>
-        record(
+    return runInBackground(c, "record a default configuration", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
                 ...eventCore(
                     EventType.DEFAULT_SELECTION,
                     event.libraryId,
-                    await c.var.getUserId()
+                    userId,
+                    await creditedTeamId(c.env, userId, undefined)
                 ),
                 ...event.path,
                 insertableId: event.insertableId,
@@ -403,8 +451,8 @@ export function trackDefaultSelection(
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
-        )
-    );
+        );
+    });
 }
 
 /** As `trackInsert`, once the BOM is read. Not a use: it belongs to no library. */
@@ -412,14 +460,16 @@ export function trackMassReport(
     c: AppContext,
     assembly: ElementPath
 ): Promise<void> {
-    return runInBackground(c, "record a mass report", async () =>
-        record(
+    return runInBackground(c, "record a mass report", async () => {
+        const userId = await c.var.getUserId();
+        await record(
             c.env,
             {
                 ...eventCore(
                     EventType.MASS_REPORT,
                     null,
-                    await c.var.getUserId()
+                    userId,
+                    await creditedTeamId(c.env, userId, assembly.documentId)
                 ),
                 documentId: assembly.documentId,
                 instanceType: assembly.instanceType,
@@ -433,8 +483,8 @@ export function trackMassReport(
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
-        )
-    );
+        );
+    });
 }
 
 /** Batched so neither half lands without the other. */
@@ -451,8 +501,8 @@ interface Recorded {
     parameters: ConfigurationParameter[];
 }
 
-/** What recording reaches: D1 for the rollups, and the event log's stream. */
-type TrackingBindings = Pick<AppBindings, "DB" | "EVENT_LOG">;
+/** What recording reaches: D1 for the rollups, KV for the team, and the event log's stream. */
+type TrackingBindings = Pick<AppBindings, "DB" | "EVENT_LOG" | "KV">;
 
 /**
  * The rollups first, in one batch so none lands without the rest, then the

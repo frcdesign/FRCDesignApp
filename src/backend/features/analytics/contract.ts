@@ -1,4 +1,5 @@
 import { LibraryId } from "../library/library-id";
+import { type Histogram } from "./histogram";
 import type { ElementPath } from "../../lib/onshape/path";
 import { AppFeature, UseSource, UseTarget } from "./usage";
 import type {
@@ -375,4 +376,12 @@ export interface FeatureReachOut {
 /** Reports are counted from `daily_report_metrics`, which names nobody. */
 export function splitsNewUsers(feature: AppFeature): boolean {
     return feature !== AppFeature.REPORT;
+}
+
+/** `GET /api/analytics/overview/distributions`: all time, over everybody who used a part. */
+export interface DistributionsOut {
+    users: number;
+    usesPerUser: Histogram;
+    /** Including those who keep none. */
+    favoritesPerUser: Histogram;
 }

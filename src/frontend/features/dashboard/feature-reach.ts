@@ -330,5 +330,9 @@ export function featureLabel(feature: AppFeature): string {
             return m.dashboardFeatureMassAnalysis();
         case AppFeature.REPORT:
             return m.dashboardFeatureReport();
+        case AppFeature.TEAM_FAVORITES:
+            return m.dashboardFeatureTeamFavorites();
+        case AppFeature.TEAM_RECENTS:
+            return m.dashboardFeatureTeamRecents();
     }
 }

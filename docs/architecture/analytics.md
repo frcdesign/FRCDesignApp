@@ -69,6 +69,10 @@ enum UseSource {
     BROWSE = "browse",
     FAVORITES = "favorites",
     RECENTS = "recents",
+    /** The current team's favorites; see `features/teams`. */
+    TEAM_FAVORITES = "team_favorites",
+    /** What the current team's members inserted lately. */
+    TEAM_RECENTS = "team_recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
     /** An Auto Assembly run placing the parts FeatureScripts declared. */
@@ -99,7 +103,11 @@ enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
-    REPORT = "report"
+    REPORT = "report",
+    /** A use started from the current team's favorites. */
+    TEAM_FAVORITES = "team_favorites",
+    /** A use started from what the team inserted lately. */
+    TEAM_RECENTS = "team_recents"
 }
 ```
 
@@ -115,7 +123,11 @@ function trackInsert(
     instances = 1
 ): Promise<void>;
 function trackDownload(c: AppContext, event: UseEvent): Promise<void>;
-function trackAppOpen(c: AppContext): Promise<void>;
+// `documentId` is the launch's, which decides the open's team.
+function trackAppOpen(
+    c: AppContext,
+    documentId: string | undefined
+): Promise<void>;
 function trackReport(c: AppContext, event: ReportEvent): Promise<void>;
 function trackDefaultSelection(
     c: AppContext,
@@ -140,7 +152,7 @@ function trackAssemblyCheck(
 ): Promise<void>;
 // Awaited by Auto Assembly's `record-inserts` step: one event per part.
 async function recordInserts(
-    db: Db,
+    env: AppBindings,
     userId: string,
     inserts: InsertEvent[]
 ): Promise<void>;
@@ -164,6 +176,8 @@ interface UseEvent {
     /** Whether the part was favorited, not where the use came from. */
     isFavorite: boolean;
     source: UseSource;
+    /** The document the part went into, which decides its team; undefined for a download. */
+    targetDocumentId: string | undefined;
 }
 
 interface InsertEvent extends UseEvent {
@@ -189,6 +203,8 @@ interface DefaultSelectionEvent {
 /** A finished push or pull; see `features/version-manager`. */
 interface VersionRunEvent {
     userId: string;
+    /** The document the run started from, which decides its team. */
+    documentId: string;
     kind: VersionJobKind;
     scope: PushScopeKind | PullScopeKind;
     /** How it ended. */
@@ -285,6 +301,8 @@ type LoggedEvent = {
     assemblyRun: AssemblyRunSummary | null;
     /** An Auto Assembly check that answered problems: each, on its pick; from schema version 5. */
     assemblyCheck: AssemblyCheckSummary | null;
+    /** The team the event is credited to (`resolveTeamContext`); null for none, and before schema version 6. */
+    teamId: string | null;
 };
 ```
 
@@ -313,6 +331,7 @@ type EventCore = Pick<
     | "libraryId"
     | "userId"
     | "schemaVersion"
+    | "teamId"
 >;
 
 /** The part a use or a part report named. */
@@ -415,12 +434,49 @@ GET /api/analytics/overview/version-manager                         VersionManag
 GET /api/analytics/overview/featurescripts                          FeatureScriptUsageOut
 GET /api/analytics/overview/feature-reach                           FeatureReachOut
 GET /api/analytics/overview/health                                  LibraryHealthCounts, every library's
+GET /api/analytics/overview/distributions                           DistributionsOut, all time
 GET /api/analytics/overview/reports                                 ReportSummary
 GET /api/analytics/summary/library/:libraryId                       LibrarySummaryOut
 GET /api/analytics/health/library/:libraryId?v=                     LibraryHealthCounts, cached by the library's version
 GET /api/analytics/parts/library/:libraryId                         PartUsageOut[]
 GET /api/analytics/insertable/library/:libraryId/element/:elementId InsertableReportOut
 GET /api/analytics/auto-assembly                                    AutoAssemblyUsageOut
+```
+
+`src/backend/features/analytics/histogram.ts`, a leaf the dashboard and the
+team page share
+
+```ts
+interface HistogramBin {
+    /** Inclusive. */
+    from: number;
+    /** Exclusive. */
+    to: number;
+    count: number;
+}
+
+interface Histogram {
+    bins: HistogramBin[];
+    /** Counts of whole things, so a bin reads "2–4" rather than "2–5". */
+    integer: boolean;
+}
+
+// Edges at 0, 1, 2, 5, 10, 20, 50, ... past the largest; empty leading bins dropped.
+function toHistogram(values: number[], integer: boolean): Histogram;
+```
+
+`src/backend/features/analytics/distribution-queries.ts`
+
+```ts
+async function getDistributions(db: Db): Promise<DistributionsOut>;
+
+/** All time, over everybody who used a part. */
+interface DistributionsOut {
+    users: number;
+    usesPerUser: Histogram;
+    /** Including those who keep none. */
+    favoritesPerUser: Histogram;
+}
 ```
 
 `src/backend/features/analytics/metric-queries.ts`, `growth.ts`,
@@ -1205,7 +1261,16 @@ no foreign key crosses between them):
   `daily_featurescript_metrics`, `daily_featurescript_users`,
   `daily_feature_users`, `daily_assembly_run_metrics`,
   `daily_assembly_option_metrics`, `daily_assembly_hole_metrics`,
-  `daily_assembly_stack_metrics`, `daily_assembly_check_problems`.
+  `daily_assembly_stack_metrics`, `daily_assembly_check_problems`,
+  `daily_team_metrics`, `daily_team_users`.
+- An event's `team_id`, in `data`, names the team it is credited to, which
+  `resolveTeamContext` decides (see [teams.md](./teams.md)). It is null for none,
+  and absent before schema version 6.
+- `daily_team_metrics` is keyed by category, day and team: the team's count of
+  every use (`uses`), and of each `AppFeature` `featuresOf` gives.
+  `daily_team_users` is keyed by team, day and user: who did anything credited
+  to the team, its active members. Only an event with a team writes them, beside
+  every other rollup it writes.
 - A use writes every library rollup, an insert and a download alike.
   `daily_metrics` keeps a row per event type, so the uses are the sum of the
   `insert` and `download` rows and either can be read alone. Beside its
@@ -1324,16 +1389,22 @@ no foreign key crosses between them):
    [favorites.md](./favorites.md)); `GET /api/mass-analysis` calls
    `trackMassReport` once the BOM is read (see
    [mass-analysis.md](./mass-analysis.md)).
-2. A use, an open, a FeatureScript add, a report, a default configuration and a
+2. Each tracker resolves the event's team from the document the work went
+   into (`creditedTeamId`): an insert's target, the launch's for an open, the
+   Part Studio's for a FeatureScript add, the assembly's for an Auto Assembly
+   run or check and a mass report, the run's for a version run. A download, a
+   report and a default configuration name none, so they get the user's chosen
+   team.
+3. A use, an open, a FeatureScript add, a report, a default configuration and a
    mass report are recorded in the background (`runInBackground`),
    after the response; a workflow's step swallows a failure to record. So
    tracking never slows or fails what the user asked for.
-3. The selection is stored canonically (`canonicalValues`), so `5 in` and
+4. The selection is stored canonically (`canonicalValues`), so `5 in` and
    `(2 + 3) in` count as one value.
-4. `recordBatch` writes the events' rollup rows in one D1 batch, so none
+5. `recordBatch` writes the events' rollup rows in one D1 batch, so none
    lands without the rest, one query against D1's per-invocation limit however
    many statements it holds. `record` does the same for one event.
-5. Then it sends the events to the log (`logEvents`). A failed send is
+6. Then it sends the events to the log (`logEvents`). A failed send is
    reported, not thrown: a workflow step retried for it would count its
    rollups twice.
 
@@ -1387,7 +1458,11 @@ The dashboard is a sibling of `/app`, a full-screen page outside the Onshape
 panel. Its routes read only rollups and return only aggregates:
 
 - **Overview** — one route per area, each fetched by its own query, so every
-  section shows as soon as its numbers arrive: **usage** (totals, the metric
+  section shows as soon as its numbers arrive: **distributions** (all time,
+  among everybody with a use in `user_stats`: their uses summed across
+  libraries, and the favorites they keep, none included; `getDistributions`
+  bins both with `toHistogram` at 1, 2, 5, 10, 20, 50 and on, dropping empty
+  leading bins), **usage** (totals, the metric
   series behind the headline tiles, growth), **series**
   (uses per library per day, which the chart plots a day per point up to 90
   days and a week per point past that, `pickChartGranularity`), **sources**
@@ -1532,7 +1607,10 @@ is withheld while its baseline reaches back before tracking began.
   FeatureScript add its two, `daily_featurescript_metrics` and
   `daily_featurescript_users`. A report writes `daily_report_metrics` alone,
   with a library or without, and a default configuration nothing else. Every
-  other rollup is keyed by library.
+  other rollup is keyed by library. The team rollups are the exception to all
+  of it: any event with a team writes them, in addition.
+- A team's numbers are read only by its members, through
+  `GET /api/teams/:teamId/report`, never through an analytics route.
 - `featuresOf` is the one place that says which events are a use of which
   feature.
 - Everybody a rollup names has a record in `users`, dated no later than the
@@ -1715,6 +1793,10 @@ is withheld while its baseline reaches back before tracking began.
   never between parts.
 - **Public aggregates.** The numbers are useful to the community, and nothing
   per-user is exposed.
+- **A team's numbers are not public.** A team is a handful of people, so its
+  counts are close to per-user. They live behind the team's own members, and
+  rank it against the others only as a percentile among ten or more (see
+  [teams.md](./teams.md)).
 - **Fastenable inserts are their own denominator.** Preselection and Auto
   Assembly only place parts that offer insert and fasten, into an assembly;
   measured against every insert they would read as rare however often they

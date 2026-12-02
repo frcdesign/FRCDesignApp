@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import { vendorPreferencesFor } from "../../teams/context";
 import { handledError, internalError } from "../../../lib/api-error";
 import { getFastenerSet } from "../../auto-assembly/fastener-set";
 import { generatedFeatures } from "../../generated-parts/store";
@@ -335,7 +336,12 @@ insertableRoutes.post(
                 const { selection, parameters } = await readSelection(
                     db,
                     insertableId,
-                    body.selection
+                    body.selection,
+                    await vendorPreferencesFor(
+                        c.env,
+                        await c.var.getUserId(),
+                        targetPath.documentId
+                    )
                 );
 
                 const feature = new DerivedFeature(
@@ -362,7 +368,8 @@ insertableRoutes.post(
                     libraryId: row.libraryId,
                     insertableId,
                     selection,
-                    parameters
+                    parameters,
+                    targetDocumentId: targetPath.documentId
                 });
                 await trackInsert(c, {
                     libraryId: row.libraryId,
@@ -374,6 +381,7 @@ insertableRoutes.post(
                     isFavorite: body.isFavorite,
                     isQuickInsert: body.isQuickInsert,
                     source: body.source,
+                    targetDocumentId: targetPath.documentId,
                     // Insert-and-fasten is only offered for assembly targets.
                     fasten: false,
                     fastenable: row.fastenInfo !== null,
@@ -437,7 +445,12 @@ insertableRoutes.post(
                 const { selection, parameters } = await readSelection(
                     db,
                     insertableId,
-                    body.selection
+                    body.selection,
+                    await vendorPreferencesFor(
+                        c.env,
+                        await c.var.getUserId(),
+                        targetPath.documentId
+                    )
                 );
 
                 // Only the overrides: a whole selection can exceed what Onshape accepts.
@@ -477,6 +490,7 @@ insertableRoutes.post(
                             isFavorite: body.isFavorite,
                             isQuickInsert: body.isQuickInsert,
                             source: body.source,
+                            targetDocumentId: targetPath.documentId,
                             fasten,
                             fastenable: row.fastenInfo !== null,
                             preselected,
@@ -542,7 +556,8 @@ insertableRoutes.post(
                     libraryId: row.libraryId,
                     insertableId,
                     selection,
-                    parameters
+                    parameters,
+                    targetDocumentId: targetPath.documentId
                 });
 
                 if (!body.fasten) {

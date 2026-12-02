@@ -14,6 +14,7 @@ import { productionAuth } from "./features/auth/request-auth";
 import type { AppBindings } from "./lib/context";
 import { setReadOnlyDocument } from "./lib/onshape/read-only";
 import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
+import { refreshFirstTeams } from "./features/teams/first-teams";
 
 setReadOnlyDocument(() => demoDocumentIdOf(env));
 
@@ -21,5 +22,9 @@ const app = createApp(productionAuth);
 
 export default {
     fetch: (request, env, ctx) =>
-        app.fetch(request, withPreviewWorkflows(env), ctx)
+        app.fetch(request, withPreviewWorkflows(env), ctx),
+    // The only cron, weekly; see `wrangler.jsonc`.
+    scheduled: (_controller, env, ctx) => {
+        ctx.waitUntil(refreshFirstTeams(env));
+    }
 } satisfies ExportedHandler<AppBindings>;

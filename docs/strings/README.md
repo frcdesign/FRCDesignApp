@@ -21,6 +21,7 @@ user.
 | [fasten.md](./fasten.md)                   | Insert and fasten's card, toasts and tip                 |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis's page, its chart and parts without a mass |
 | [environments.md](./environments.md)       | Staging and Previews: the build menu                     |
+| [teams.md](./teams.md)                     | Team switching, registering, settings, the team page     |
 
 ## Shape of a file
 

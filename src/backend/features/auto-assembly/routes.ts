@@ -280,7 +280,7 @@ autoAssemblyRoutes.post(
         // Insert and fasten checks without options; only Auto Assembly's problems are counted
         if (options && problems.length > 0) {
             const assembly = assemblyKey(request.assembly);
-            await trackAssemblyCheck(c, {
+            await trackAssemblyCheck(c, request.assembly.documentId, {
                 problems: problems.map(({ key, kind, severity }) => ({
                     pick: `${assembly}|${key}`,
                     kind,

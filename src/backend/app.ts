@@ -33,6 +33,8 @@ import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
 import { renderRoutes } from "./features/generated-parts/render-routes";
+import { teamRoutes } from "./features/teams/routes";
+import { teamFavoriteRoutes } from "./features/teams/favorites";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -70,7 +72,9 @@ const apiRoutes = [
     previewAuthRoutes,
     previewRoutes,
     pickerRoutes,
-    featureScriptPushRoutes
+    featureScriptPushRoutes,
+    teamRoutes,
+    teamFavoriteRoutes
 ];
 
 export function createApp(resolveAuth: AuthResolver) {
