@@ -342,6 +342,64 @@ describe("POST /api/feedback", () => {
         ).toBeDefined();
     });
 
+    describe("an error report with nothing typed", () => {
+        const crash = (overrides: Partial<FeedbackIn> = {}) =>
+            body({
+                source: FeedbackSource.ERROR,
+                title: "Crash: TypeError: Failed to fetch",
+                message: "",
+                diagnostics: {
+                    ...DIAGNOSTICS,
+                    build: "a67f5c98d579c08093c563f59d73a70d5a4a0000"
+                },
+                ...overrides
+            });
+
+        it("posts an error many people hit once, and counts every report", async () => {
+            const first = await (await send(crash())).json<FeedbackOut>();
+            const second = await send(crash());
+
+            expect(second.status).toBe(200);
+            expect((await second.json<FeedbackOut>()).reportId).toBe(
+                first.reportId
+            );
+            expect(post).toHaveBeenCalledTimes(1);
+            expect(loggedEvents()).toHaveLength(2);
+        });
+
+        it("posts it again from a new build", async () => {
+            await send(crash());
+            await send(
+                crash({
+                    diagnostics: {
+                        ...DIAGNOSTICS,
+                        build: "67d1a5d2000000000000000000000000000000000"
+                    }
+                })
+            );
+
+            expect(post).toHaveBeenCalledTimes(2);
+        });
+
+        it("posts every report someone wrote in", async () => {
+            await send(crash());
+            await send(
+                crash({ message: "It crashed when I opened bearings." })
+            );
+
+            expect(post).toHaveBeenCalledTimes(2);
+        });
+
+        it("posts it again once a post fails", async () => {
+            post.mockRejectedValueOnce(new Error("Discord is down"));
+            expect((await send(crash())).status).toBe(500);
+
+            await send(crash());
+
+            expect(post).toHaveBeenCalledTimes(2);
+        });
+    });
+
     it("says the reporter was signed in, never who they are", async () => {
         const userId = "5eace32713a966103efd2a9d";
 

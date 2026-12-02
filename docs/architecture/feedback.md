@@ -28,6 +28,7 @@ who they are beyond what they typed, nor anything about their own documents.
 | `src/backend/features/feedback/reported-part.ts`                     | `findReportedPart`: the part, its link and its configuration as the reader sees      |
 | `src/backend/features/feedback/reported-featurescript.ts`            | `findReportedFeatureScript`: the feature, its version and its links                  |
 | `src/backend/features/feedback/rate-limit.ts`                        | `takeReportSlot`: reports per reporter per hour                                      |
+| `src/backend/features/feedback/duplicates.ts`                        | `errorSignature`, `findPostedError`: an untyped error report posted once a day       |
 | `src/backend/features/analytics/tracking.ts`                         | `trackReport`, which records each sent report                                        |
 | `src/backend/features/analytics/report-queries.ts`                   | The dashboard's report counts and most reported parts                                |
 | `src/frontend/features/feedback/components/feedback-form.tsx`        | The one form every report is sent from                                               |
@@ -47,6 +48,8 @@ who they are beyond what they typed, nor anything about their own documents.
 
 - **Discord**, not ours: each report is one thread in the topic's forum
   channel.
+- **KV** `feedback-error:` — by an untyped error report's signature
+  (`errorSignature`), the id of the report posted for it, for a day.
 - **KV** `feedback-sent:` — by reporter (`user:<id>` signed in, `ip:<address>`
   otherwise), the times of their reports in the last hour, for an hour.
 - **Workers Logs** — each report as one `event: "report"` entry: everything
@@ -192,7 +195,12 @@ teamNumber?, featureScript?, part?, diagnostics }`, where `part` is
    (`findReportedFeatureScript`), and refuses with a 404 one that isn't. The
    post names it with its version and links its Feature Studio in the loaded
    frontend version, and its source when it has one.
-6. The report is logged, then `postToDiscord` posts the message with
+6. An error report with nothing typed has a signature: its topic, title, build,
+   and the part or FeatureScript it names (`errorSignature`). If a report with
+   the same signature was posted in the last day, this one isn't posted, and
+   the route answers with the first one's id. It is still logged and recorded.
+   A crash many people hit is one thread, not one each.
+7. The report is logged, then `postToDiscord` posts the message with
    `?wait=true`, opening a thread named by the title (`thread_name`) under the report's tags (`applied_tags`). The
    message is two embeds: the report in its type's color (title, link to the
    part, what they typed, then the part, its configuration, the error (with its
@@ -202,10 +210,10 @@ teamNumber?, featureScript?, part?, diagnostics }`, where `part` is
    level (per library from the server, one level when they agree, and the
    level viewed at when someone chose one), cookies (names only), build, window,
    browser) with the report id in its footer.
-7. Once posted, `trackReport` records it in the background, under the id the
+8. Once posted, or matched to a post, `trackReport` records it in the background, under the id the
    post quotes in its footer, with the team number when there is one and the
    feature's type when it names a FeatureScript.
-8. The form turns into a success notice (`ReportSent`, a `SectionNotice`):
+9. The form turns into a success notice (`ReportSent`, a `SectionNotice`):
    "Report sent!", "You can find your report in #frcdesignlib-feedback if you want
    to follow up in Discord.", and **Open Discord**, the forum's invite
    (`forumInvite`). Replies happen only there. If anything failed, the form
@@ -219,7 +227,9 @@ parts still in the library, each opening the part's page.
 
 ## Invariants
 
-- A report reaches Discord before it is recorded; a failed post records
+- An untyped error report is posted at most once a day per signature, short of
+  KV's lag; a report someone wrote in is always posted.
+- A report reaches Discord, or matches one posted, before it is recorded; a failed post records
   nothing, and a failed record never fails the report.
 - Text a reporter typed can never mention anyone (`allowed_mentions` is empty).
 - A report names a part in the topic's own library, or any library for an
@@ -275,6 +285,13 @@ parts still in the library, each opening the part's page.
 - **FeatureScript errors are the app's.** A FeatureScript that fails to add
   is the app failing to add it, so its report goes to the app's forum, and
   the FeatureScripts forum holds bugs, requests and kudos about the features.
+- **Untyped error reports are deduplicated, typed ones never.** One click sends
+  a crash, so every tab that hits it sends the same post. A report someone
+  wrote in says something the first didn't. The build is in the signature, so
+  a crash that survives a fix gets a thread of its own. KV's lag lets reports
+  in the same minute from different places each post, which bounds a flood
+  without a Durable Object. A duplicate is still recorded, so the dashboard
+  counts how many hit it.
 - **Signed out may report, rate-limited by address.** A sign-in that fails is
   exactly when a report is wanted; the limit bounds what an open endpoint can
   post. KV's lag lets two reports at the same moment both pass, which is fine
