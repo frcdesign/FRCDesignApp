@@ -171,7 +171,7 @@ function block(): Body {
     const tongue: Step[] = [
         prism("z", [-1, 0], [roundedRect([-0.4325, -0.9325], [0.4325, 0.9325], 0.125)]),
         cut(prism("z", [-1, 0], [roundedRect([-0.3538, -0.775], [0.3538, 0.775], 0.125)])),
-        ...[-0.25, -0.5, -0.75].map((z) => hole("y", [z, 0], 0.159, [-0.9325, 0.9325]))
+        ...[-0.25, -0.5, -0.75].map((z) => hole("y", [z, 0], 0.159, [-0.9325, 0.9325], { size: "NO_10_32" }))
     ];
     return {
         name: "Elevator Inline Bearing Block",
@@ -341,7 +341,8 @@ export const BLOCKS: Block[] = OPTIONS.map((option) => ({
     vendor: "WCP",
     blockType: { id: "INLINE", name: "Inline" },
     choices: [{ input: "bearingSize", inputName: "Bearing size", id: option.id, name: option.name }],
-    name: "Elevator Bearing Block - Inline",
+    // WCP sells one kit, WCP-0199, with 3/4 in bearings: the others take its block with smaller ones
+    name: `Elevator Bearing Block - Inline (${option.name} Bearings)`,
     partNumber: "WCP-0199",
     kit: kit(option)
 }));

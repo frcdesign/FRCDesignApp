@@ -136,13 +136,13 @@ function body1810(): Body {
         steps: [
             ...layers(BANDS_1810),
             // Tapped #10-32 holes into its +X end, and #10 holes through that end wall
-            ...[0, 0.5, -0.5].map((y) => hole("x", [y, 0.75], 0.159, [0.211, 0.5])),
+            ...[0, 0.5, -0.5].map((y) => hole("x", [y, 0.75], 0.159, [0.5, 0.211], { size: "NO_10_32", blind: true })),
             ...[0.25, -0.25].flatMap((y) => [0.5, 1].map((z) => hole("x", [y, z], 0.196, [0.365, 0.5]))),
             // The plug, inside a 2x1x1/16 tube: open front and back below its top strap, #10-32 holes through its sides
             prism("x", [-1.5, -0.5], [roundedRect([-0.9325, 0.3175], [0.9325, 1.1825], 0.098)]),
             cut(prism("x", [-1.5, -0.5], [bore])),
             cut(prism("z", [0.3, 1.2], [rounded([[-1.6, -0.6825], [-0.75, -0.6825], [-0.75, 0.6825], [-1.6, 0.6825]], [0, 0.1, 0.1, 0])])),
-            ...[-0.75, -1, -1.25].map((x) => hole("y", [0.75, x], 0.159, [-0.9325, 0.9325]))
+            ...[-0.75, -1, -1.25].map((x) => hole("y", [0.75, x], 0.159, [-0.9325, 0.9325], { size: "NO_10_32" }))
         ]
     };
 }

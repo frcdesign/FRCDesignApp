@@ -94,7 +94,7 @@ const block: Step[] = [
     hole("y", [BOLT, 0], 0.159, [yOf(0.3798), yOf(-0.0653)]),
     // Mounting holes through the web, counterbored from the back
     hole("z", [0.25, 0], 0.196, [0, 0.1875]),
-    hole("z", [-0.25, 0], 0.159, [0, 0.1875]),
+    hole("z", [-0.25, 0], 0.159, [0, 0.1875], { size: "NO_10_32" }),
     hole("z", [0.25, 0], 0.4, [0.1875, 0.7]),
     hole("z", [-0.25, 0], 0.4, [0.1875, 0.7]),
     // Rounded top and bottom edges across the width

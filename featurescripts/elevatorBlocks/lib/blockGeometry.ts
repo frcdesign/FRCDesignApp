@@ -1,13 +1,11 @@
 /**
- * The shapes elevator blocks are described in, and their FeatureScript: each of a kit's own parts as steps of sketched
- * loops, extruded or revolved, added or cut, as `elevatorBlocks.fs`'s `buildBody` builds them; and its bearings and
- * screws as the bearings' and fasteners' choices, placed. Lengths are in inches.
+ * The shapes elevator blocks are described in: each of a kit's own parts as steps of sketched loops, extruded or
+ * revolved, added or cut, as `elevatorBlocks.fs`'s `buildBody` builds them; and its bearings and screws as the bearings'
+ * and fasteners' choices, placed. Lengths are in inches. `kitCode.ts` writes them as FeatureScript.
  *
  * A kit's frame: the face of the tube it rides on, or mounts to, is the XY plane, the block out of it along +Z, its travel
  * along X.
  */
-
-import { inch, number, string } from "../../../fs/src/cli/tables.ts";
 
 export type P2 = readonly [number, number];
 export type P3 = readonly [number, number, number];
@@ -30,6 +28,18 @@ export interface Step {
     depth?: number;
     revolve?: boolean;
     cut?: boolean;
+    // A tapped hole's thread
+    thread?: Thread;
+}
+
+/** The threads a kit's open tapped holes have: `FastenerSize`s. */
+export type ThreadSize = "NO_8_32" | "NO_10_32" | "QUARTER_20" | "M3";
+
+/** A tapped hole's thread: where it opens, along its step's axis, and whether it ends inside the part. */
+export interface Thread {
+    size: ThreadSize;
+    opening: number;
+    blind: boolean;
 }
 
 export type Material = "ALUMINUM" | "STEEL" | "PLASTIC" | "NYLON" | "ACETAL";
@@ -186,9 +196,15 @@ export function prism(axis: Axis, [from, to]: readonly [number, number], loops: 
 
 export const cut = (step: Step): Step => ({ ...step, cut: true });
 
-/** A round hole of `diameter` along `axis` through `center` (in the plane's coordinates), from `from` to `to`. */
-export const hole = (axis: Axis, center: P2, diameter: number, span: readonly [number, number]): Step =>
-    cut(prism(axis, span, [circle(center, diameter)]));
+/**
+ * A round hole of `diameter` along `axis` through `center` (in the plane's coordinates), over `span`. A tapped hole a
+ * screw doesn't fill has its `thread`, and opens at `span[0]`.
+ */
+export function hole(axis: Axis, center: P2, diameter: number, span: readonly [number, number], thread?: { size: ThreadSize; blind?: boolean }): Step {
+    const step = cut(prism(axis, span, [circle(center, diameter)]));
+    if (thread === undefined) return step;
+    return { ...step, thread: { size: thread.size, opening: span[0], blind: thread.blind ?? false } };
+}
 
 /**
  * A profile of (radius, height) points revolved about the axis through `origin` along `direction` (a unit vector along
@@ -219,7 +235,8 @@ export function mirrored(steps: Step[], axis: Axis): Step[] {
         const plane = PLANES[(["x", "y", "z"] as Axis[]).find((a) => PLANES[a].normal.join() === step.normal.join())!];
         // Extruded along the mirrored axis, its plane moves to its far side, so it extrudes back over the mirrored span
         const start = step.normal[i] === 1 ? (step.origin.map((v, j) => v + step.normal[j]! * step.depth!) as unknown as P3) : step.origin;
-        return { ...step, origin: flip(start), loops: step.loops.map((loop) => mirrorLoop(loop, plane, i)) };
+        const thread = step.thread === undefined || step.normal[i] === 0 ? step.thread : { ...step.thread, opening: -step.thread.opening };
+        return { ...step, origin: flip(start), loops: step.loops.map((loop) => mirrorLoop(loop, plane, i)), ...(thread ? { thread } : {}) };
     });
 }
 
@@ -232,93 +249,3 @@ function mirrorLoop(loop: Loop, plane: (typeof PLANES)[Axis], index: number): Lo
     return { start: flip(loop.start), segments: loop.segments.map((s) => ({ to: flip(s.to), ...(s.through ? { through: flip(s.through) } : {}) })) };
 }
 
-// FeatureScript
-
-const r6 = (value: number) => Math.round(value * 1e6) / 1e6 + 0;
-const vec2 = (p: P2) => `vector(${number(r6(p[0]))}, ${number(r6(p[1]))}) * inch`;
-const vec3 = (p: P3) => `vector(${number(r6(p[0]))}, ${number(r6(p[1]))}, ${number(r6(p[2]))}) * inch`;
-const dir3 = (p: P3) => `vector(${number(p[0])}, ${number(p[1])}, ${number(p[2])})`;
-
-export function fsMap(entries: [string, string | undefined][]): string {
-    return "{ " + entries.filter(([, value]) => value !== undefined).map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }";
-}
-const fsArray = (items: string[]) => `[${items.join(", ")}]`;
-
-function loopCode(loop: Loop): string {
-    if ("radius" in loop) return fsMap([["center", vec2(loop.center)], ["radius", inch(loop.radius)]]);
-    return fsMap([
-        ["start", vec2(loop.start)],
-        ["segments", fsArray(loop.segments.map((s) => fsMap([["to", vec2(s.to)], ["through", s.through && vec2(s.through)]])))]
-    ]);
-}
-
-function stepCode(step: Step): string {
-    return fsMap([
-        ["origin", vec3(step.origin)],
-        ["normal", dir3(step.normal)],
-        ["x", dir3(step.x)],
-        ["loops", fsArray(step.loops.map(loopCode))],
-        ["depth", step.depth === undefined ? undefined : inch(step.depth)],
-        ["revolve", step.revolve ? "true" : "false"],
-        ["cut", step.cut ? "true" : "false"]
-    ]);
-}
-
-export function bodyCode(body: Body): string {
-    return fsMap([
-        ["name", string(body.name)],
-        ["vendor", string(body.vendor)],
-        ["partNumber", body.partNumber && string(body.partNumber)],
-        ["material", string(body.material)],
-        ["color", colorCode(body.color)],
-        ["steps", fsArray(body.steps.map(stepCode))]
-    ]);
-}
-
-const placementCode = (p: Placement) => fsMap([["origin", vec3(p.origin)], ["z", dir3(p.z)], ["x", dir3(p.x)]]);
-
-const ENUM_NAMES: Record<string, string> = {
-    vendor: "BearingVendor",
-    bearingType: "BearingType",
-    bore: "BearingBore",
-    size: "BearingSize",
-    dimensions: "BearingDimensions",
-    seal: "BearingSeal",
-    catalog: "BearingCatalog"
-};
-const SCREW_ENUMS: Record<string, string> = { vendor: "FastenerVendor", size: "FastenerSize", head: "ScrewHead", finish: "ScrewFinish", length: "ScrewLength" };
-const PULLEY_ENUMS: Record<string, string> = { vendor: "PulleyVendor", belt: "PulleyBelt", bore: "PulleyBore", teeth: "PulleyTeeth", width: "PulleyWidth" };
-const NUT_ENUMS: Record<string, string> = { vendor: "FastenerVendor", size: "FastenerSize", nutType: "NutType", finish: "NutFinish" };
-
-type Rgb = readonly [number, number, number];
-const STEEL: Rgb = [179, 179, 179];
-const FINISHES: Record<string, Rgb> = { BLACK: [55, 55, 55], ZINC_PLATED: [225, 231, 236], ALUMINUM: [230, 230, 230], STAINLESS: [179, 179, 179] };
-const colorCode = (rgb: Rgb) => fsArray(rgb.map((c) => number(Math.round((c / 255) * 1e4) / 1e4)));
-
-function useCode(use: { choices: Record<string, string | undefined>; placements: Placement[]; color?: Rgb }, enums: Record<string, string>, color: Rgb): string {
-    return fsMap([
-        ["choices", choicesCode(use.choices, enums)],
-        ["placements", fsArray(use.placements.map(placementCode))],
-        ["color", colorCode(use.color ?? color)]
-    ]);
-}
-
-const choicesCode = (choices: Record<string, string | undefined>, enums: Record<string, string>) =>
-    fsMap(Object.entries(choices).map(([key, value]) => [key, value === undefined ? undefined : `${enums[key]}.${value}`]));
-
-/**
- * A kit as FeatureScript: its parts, and the name, part number and mass (in kilograms) of the one part they're united
- * into. `body` writes each body, or a reference to where it's written once.
- */
-export function kitCode(kit: Kit, name: string, partNumber?: string, mass?: number, body: (body: Body) => string = bodyCode): string {
-    return fsMap([
-        ["name", string(name)],
-        ["partNumber", partNumber && string(partNumber)],
-        ["mass", mass === undefined ? undefined : `${number(mass)} * kilogram`],
-        ["bodies", fsArray(kit.bodies.map(body))],
-        ["bearings", fsArray(kit.bearings.map((use) => useCode(use, ENUM_NAMES, STEEL)))],
-        ["screws", fsArray(kit.screws.map((use) => useCode(use, SCREW_ENUMS, FINISHES[use.choices.finish] ?? STEEL)))],
-        ["nuts", fsArray((kit.nuts ?? []).map((use) => useCode(use, NUT_ENUMS, FINISHES[use.choices.finish] ?? STEEL)))],
-        ["pulleys", fsArray((kit.pulleys ?? []).map((use) => useCode(use, PULLEY_ENUMS, FINISHES.ALUMINUM!)))]
-    ]);
-}

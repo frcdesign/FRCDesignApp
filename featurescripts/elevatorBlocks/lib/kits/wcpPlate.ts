@@ -4,7 +4,7 @@
 // clamp the inner bearing between them; the outer bearings straddle the plate. From the STEP's (x, y, z):
 // (z, y, 0.3125 - x).
 import type { Block } from "../block.ts";
-import type { Body, Kit, Loop, P2, P3, Segment } from "../blockGeometry.ts";
+import type { Body, Kit, Loop, P2, P3, Segment, ThreadSize } from "../blockGeometry.ts";
 import { circle, cut, hole, prism, revolved } from "../blockGeometry.ts";
 
 const ALUMINUM: [number, number, number] = [230, 230, 230];
@@ -72,7 +72,7 @@ function half(side: 1 | -1): Body {
         [-0.5, 0.8],
         [-0.5, 0.283]
     ]);
-    const alongY = (p: P2, d: number, a: number, b: number) => hole("y", m(p), d, span(a, b));
+    const alongY = (p: P2, d: number, a: number, b: number, thread?: { size: ThreadSize }) => hole("y", m(p), d, span(a, b), thread);
     return {
         name: "Plate Bearing Block",
         vendor: WCP,
@@ -88,8 +88,8 @@ function half(side: 1 | -1): Body {
             // The clamping screws: clearance here, tapped for the other half's; the mounting holes, tapped
             alongY([-0.25, 0.5], 0.196, 0.125, 0.5),
             alongY([-0.25, -0.5], 0.159, 0.125, 0.6563),
-            alongY([0, 0.25], 0.159, 0.125, 0.6563),
-            alongY([0, -0.25], 0.159, 0.125, 0.6563),
+            alongY([0, 0.25], 0.159, 0.125, 0.6563, { size: "NO_10_32" }),
+            alongY([0, -0.25], 0.159, 0.125, 0.6563, { size: "NO_10_32" }),
             // The outer bearing's shoulder bolt: its shoulder's bore, then tapped #10-32
             hole("z", [0, side * OUTER_Y], 0.25, [0, EDGE - 0.1613]),
             hole("z", [0, side * OUTER_Y], 0.159, [EDGE - 0.1613, EDGE + 0.4375])

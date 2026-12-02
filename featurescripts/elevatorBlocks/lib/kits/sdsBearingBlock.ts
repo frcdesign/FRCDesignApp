@@ -89,7 +89,7 @@ function body(): Body {
     const slotEnd = hole("z", [AXIS_X, 1.19], 0.25, [FRONT, 0.5]);
     // The cam followers' 1/4-20 holes, tapped where the stud's thread is
     const camClearance = hole("z", [AXIS_X, CAM_Y], 0.25, [FRONT, 0.5875]);
-    const camTapped = hole("z", [AXIS_X, CAM_Y], 0.213, [0.5875, 0.8125]);
+    const camTapped = hole("z", [AXIS_X, CAM_Y], 0.213, [0.5875, 0.8125], { size: "QUARTER_20" });
     // Each ear is a 0.094 wall round a pocket from the back
     const earPocket = cut(
         prism("z", [0.8125, 1.3], [

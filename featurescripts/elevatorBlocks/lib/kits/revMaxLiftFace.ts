@@ -156,14 +156,24 @@ const kit = (mountingHardware: boolean): Kit => ({
         : []
 });
 
+// REV sells one kit, REV-21-2634: the mounting screws are bought apart
 const base = {
     vendor: "REV" as const,
     blockType: { id: "MAXLIFT_FACE", name: "MAXLift face mount" },
-    name: "Elevator Bearing Block - MAXLift Face-Mount (REV)",
     partNumber: "REV-21-2634"
 };
 
 export const BLOCKS: Block[] = [
-    { ...base, choices: [{ input: "mountingHardware", inputName: "Mounting hardware", id: "NO", name: "No" }], kit: kit(false) },
-    { ...base, choices: [{ input: "mountingHardware", inputName: "Mounting hardware", id: "YES", name: "Yes" }], kit: kit(true) }
+    {
+        ...base,
+        choices: [{ input: "mountingHardware", inputName: "Mounting hardware", id: "NO", name: "No" }],
+        name: "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+        kit: kit(false)
+    },
+    {
+        ...base,
+        choices: [{ input: "mountingHardware", inputName: "Mounting hardware", id: "YES", name: "Yes" }],
+        name: "Elevator Bearing Block - MAXLift Face-Mount with Mounting Hardware (REV)",
+        kit: kit(true)
+    }
 ];

@@ -103,7 +103,7 @@ const oneSide: Step[] = [
     // Mounting holes off the center line
     hole("z", at(0.5, 0), 0.196, [0, 0.1875]),
     hole("z", at(0.5, 0), 0.33, [0.1875, TOP]),
-    hole("z", at(0.25, -0.25), 0.159, [0, TOP])
+    hole("z", at(0.25, -0.25), 0.159, [0, TOP], { size: "NO_10_32" })
 ];
 
 const block: Step[] = [

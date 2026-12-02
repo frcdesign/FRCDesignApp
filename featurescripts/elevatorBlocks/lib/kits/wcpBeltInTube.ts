@@ -59,15 +59,15 @@ function body(): Body {
         ...mirrored([cut(prism("x", [0.7088, 0.8775], [rect([-0.5, 0.3944], [-0.0272, 0.7079])]))], "x"),
         cut(prism("x", [0.7088, 0.8775], [rect([-0.5, 0.3944], [-0.0272, 0.7079])])),
         hole("x", AXLE, 0.196, [-1, 1]),
-        // Seven #10-32 holes in the top, counterbored for the alignment pins
+        // Seven #10-32 holes in the top into the cavity, counterbored for the alignment pins
         ...([[0, 0], [0.5, 0], [-0.5, 0], [0.25, 0.25], [0.25, -0.25], [-0.25, 0.25], [-0.25, -0.25]] as P2[]).flatMap((p) => [
-            hole("z", p, 0.159, [1.25, 1.4375]),
+            hole("z", p, 0.159, [1.4375, 1.25], { size: "NO_10_32" }),
             hole("z", p, 0.196, [1.4375, 1.5])
         ]),
         // The plug: hollow, windowed front and back, four #10-32 holes through each side
         cut(prism("z", [-1.25, 0], [roundedRect([-0.7088, -0.375], [0.7088, 0.375], 0.125)])),
         cut(prism("y", [-0.4325, 0.4325], [roundedRect([-1.0, -0.6825], [-0.1562, 0.6825], 0.1)])),
-        ...[-0.25, -0.5, -0.75, -1].map((z) => hole("x", [0, z], 0.159, [-0.9325, 0.9325]))
+        ...[-0.25, -0.5, -0.75, -1].map((z) => hole("x", [0, z], 0.159, [-0.9325, 0.9325], { size: "NO_10_32" }))
     ];
     return { name: "Elevator Belt in Tube Block", vendor: WCP, partNumber: "WCP-2113-001", material: "ALUMINUM", color: ALUMINUM, steps };
 }
@@ -229,7 +229,7 @@ function kit(pulley: Pulley, stop: Hardstop): Kit {
 const PULLEYS: { id: Pulley; name: string; label: string }[] = [
     { id: "SMOOTH", name: "Smooth", label: "Smooth" },
     { id: "TOOTHED", name: "Toothed", label: "Toothed" },
-    { id: "NONE_PULLEY", name: "None", label: "None" }
+    { id: "NONE_PULLEY", name: "None", label: "No" }
 ];
 const HARDSTOPS: { id: Hardstop; name: string; label: string }[] = [
     { id: "WCP", name: "WCP", label: "WCP Hardstops" },

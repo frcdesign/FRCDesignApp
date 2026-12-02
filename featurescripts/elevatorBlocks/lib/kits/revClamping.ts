@@ -73,7 +73,7 @@ const block: Step[] = [
     ),
     // Mounting holes, #10 clearance and tapped #10-32, each under a nut pocket
     hole("z", [0.25, 0], 0.1968, [0, 0.1875]),
-    hole("z", [-0.25, 0], 0.159, [0, 0.1875]),
+    hole("z", [-0.25, 0], 0.159, [0, 0.1875], { size: "NO_10_32" }),
     nutPocket(0.25),
     nutPocket(-0.25)
 ];

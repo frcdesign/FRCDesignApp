@@ -9,7 +9,8 @@ own parts, modeled from its STEP files, with the bearings, screws, spacers and p
 - `elevatorBlocks.fs`: the feature, and `buildKit`/`buildBody`, which build a kit from data.
 - `blockTables.ts`: the catalog, its configuration and enums, the data in `blockTables.gen.fs`, and FRCDesign's
   manifest `elevatorBlocks.gen.json`.
-- `lib/blockGeometry.ts`: the shapes a kit is written in, and their FeatureScript.
+- `lib/blockGeometry.ts`: the shapes a kit is written in.
+- `lib/kitCode.ts`: kits as FeatureScript, written to build in as few operations as make the same part.
 - `lib/block.ts` and `lib/kits/`: each FRCDesignLib tab's blocks, a file each, listed in `lib/kits/index.ts`.
 
 Unreleased. It's a part set (`[parts.elevatorBlocks]`, see docs/featurescripts/parts.md) with no frontend document yet:
@@ -35,12 +36,16 @@ The configuration only offers what's made, so these show only in the feature's o
 
 | Part | Name |
 | --- | --- |
-| The block | FRCDesignLib's assembly name: `Elevator Bearing Block - Inline` |
+| The block | FRCDesignLib's assembly name, with what the configuration changes: `Elevator Bearing Block - Inline (3/4 in Bearings)` |
 
 It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot), the kit's part number, and the block body's
-colour. Its faces keep each component's colour. Its mass is the kit's weight as its vendor publishes it
-(`publishedMass`), through an Elevator block material of that density. WCP publishes no weight for its plate
-bearing block, which takes its block body's material.
+colour. Its faces keep each component's colour.
+
+Its mass is what its components weigh, each at its material's density: the vendor's parts at theirs (aluminum,
+steel, Onyx for printed spacers), bearings, screws and nuts at steel's, pulleys at aluminum's. So a configuration that
+leaves out the pulley, the hardstops or the mounting screws weighs that much less. Its material is named for its main
+body's (`Aluminum - 6061`), at the density that gives that mass. `PUBLISHED_WEIGHTS` holds each vendor's published
+weight, which `elevator-blocks-geometry.test.ts` checks the configuration sold against.
 
 ## How it works
 
@@ -52,31 +57,33 @@ feature's parameters are the same inputs, declared by the generated `elevatorBlo
 The kit sits with the face of the tube it rides on, or mounts to, on the XY plane at the origin, the block out of it
 along +Z.
 
-1. `resolveChoices` (the bearings') finds the kit in `ELEVATOR_BLOCKS`, nested by `ELEVATOR_BLOCK_INPUTS`. Its bodies
-   are written once, in `BODIES`, since options share most of them.
-2. `buildKit` builds the vendor's parts and turned COTS parts with `buildBody`: each part's steps in order, each a
-   sketch of loops (circles, or lines and three-point arcs) on its plane. A step is extruded along the plane's normal
-   or revolved about its y axis, then united with the part or cut from it. Each part gets its name, vendor, part
-   number, material and appearance.
-   Each part's faces are coloured its colour.
+1. `resolveChoices` (the bearings') finds the kit in `ELEVATOR_BLOCKS`, nested by `ELEVATOR_BLOCK_INPUTS`.
+2. `buildKit` builds the kit's pieces with `buildBody`. `lib/kitCode.ts` makes a piece of the bodies of one colour
+   and material, since they're united anyway: one body with cuts first, then the bodies it adds. Each step is a
+   sketch of loops (circles, or lines and three-point arcs) on its plane. It's extruded along the plane's normal or
+   revolved about its y axis, then united with the piece or cut from it. Steps in a row that all cut, or all add, on
+   one plane and to one depth share a sketch. Steps and pieces are written once, in `ELEVATOR_BLOCK_STEPS` and
+   `BODIES`, since options share most of them. Each piece's faces are coloured its colour.
 3. It builds each bearing with `libraryBearing` (from the FRC catalog, or the one the kit names), each screw with
-   `fastenerScrew`, each nut with `fastenerNut` and each pulley with `libraryPulley`, once per placement, at the origin. Their own mate connectors are
-   deleted, each is moved onto its placement's coordinate system (`opTransform`), and its faces are coloured its use's
-   colour: its kind's or finish's usual one, unless the kit gives another. `getProperty` can't read a part's colour
-   in the feature's own context, so the kit carries it.
-4. Every part is united into one, which takes the kit's name and part number and the first body's vendor,
-   material and colour. Where the kit has a published mass, its material's density is that mass over `evVolume`. Every part touches another, with no running clearances, so the union leaves one solid:
-   `fs render --check-all` fails a configuration that makes more.
-5. A `mateConnector` at the origin points up.
+   `fastenerScrew`, each nut with `fastenerNut` and each pulley with `libraryPulley`. Each is built once, at the
+   origin, and its mate connectors deleted. It's copied onto each placement's coordinate system (`opPattern`,
+   `opTransform`), and its faces coloured its use's colour: its kind's or finish's usual one, unless the kit gives
+   another. `getProperty` can't read a part's colour in the feature's own context, so the kit carries it.
+4. Every part is united into one, unless there's just one. It takes the kit's name, vendor, part number and colour,
+   and the material that gives it its mass. Every part touches another, with no running clearances, so the union
+   leaves one solid: `fs render --check-all` fails a configuration that makes more.
+5. Each open tapped hole (a `hole` with a `thread`) gets the Hole feature's attributes and a cosmetic thread
+   (`setHoleAttributes`), on the sides its step cut. A hole a screw in the kit fills has none.
+6. A `mateConnector` at the origin points up.
 
 ## Issues found
 
-- WCP's plate bearing block weighs its volume at aluminum's density, bearings and screws included: WCP publishes no
-  weight for it.
-- Each published weight is for the kit as sold, so options that leave parts out (no pulley, no hardstops, no
-  mounting hardware) weigh the same.
-- None of the geometry has run in Onshape: it's built offline with `fs render`, and checked against each vendor
-  STEP's volumes.
+- A block's mass leaves out what isn't modeled: WCP-2113's alignment pins, bearings' plastic cages and seals.
+- WCP sells one Inline kit, WCP-0199, with 3/4 in bearings, and REV one MAXLift face-mount kit, REV-21-2634, without
+  its mounting screws. Their other configurations share that part number, named for what they change.
+- None of the geometry has run in Onshape. The kits were built offline with `fs render` and checked against each
+  vendor STEP's volumes, before they were merged into pieces and given hole attributes. That version, and
+  `elevator-blocks-geometry.test.ts`, haven't run yet.
 - Each vendor body is within 2% of its STEP's volume, but SDS's: SDS publishes only Parasolid, so its body is checked
   by its bounds and kit weight alone.
 - REV's MAXLift blocks use 604ZZ and 624ZZ bearings (4 mm bore), which no bearing catalog has. They're bodies shaped

@@ -14,7 +14,8 @@ import { Enum, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import type { Block } from "./lib/block.ts";
-import { bodyCode, kitCode } from "./lib/blockGeometry.ts";
+import type { Material } from "./lib/blockGeometry.ts";
+import { KitWriter } from "./lib/kitCode.ts";
 import { BLOCKS } from "./lib/kits/index.ts";
 
 export const ElevatorBlockVendor = new Enum("ElevatorBlockVendor", ["WCP", "REV", "SDS", "TTB"], {
@@ -26,34 +27,36 @@ export const ElevatorBlockVendor = new Enum("ElevatorBlockVendor", ["WCP", "REV"
 
 const POUND = 0.45359237;
 /**
- * Each kit's weight as its vendor publishes it, in kilograms, by part number: WCP's Elevator Components page
- * (wcproducts.ca), REV's product pages, The Thrifty Bot's Sliding Elevator Bearing Block Kit page (one block of the kit,
- * with its hardware), and SDS's Billet Elevator Bearing Block page, by spacer. WCP publishes none for its plate bearing
- * block (WCP-1458), which weighs its volume at aluminum's density.
+ * Each kit's weight as its vendor publishes it, in kilograms, for the configuration it's sold as: WCP's Elevator
+ * Components page (wcproducts.ca), REV's product pages, The Thrifty Bot's Sliding Elevator Bearing Block Kit page (one
+ * block of the kit, with its hardware), and SDS's Billet Elevator Bearing Block page. A block weighs what its own parts
+ * do (`buildKit`); these check that against the vendor (`elevator-blocks.test.ts`).
  */
-function publishedMass(block: Block): number | undefined {
-    const kilograms = publishedKilograms(block);
-    return kilograms === undefined ? undefined : Math.round(kilograms * 1e6) / 1e6;
-}
+export const PUBLISHED_WEIGHTS: Record<string, number> = {
+    "WCP-2113": 0.248 * POUND,
+    "WCP-0199": 0.31 * POUND,
+    "WCP-0897": 0.157 * POUND,
+    "WCP-0323": 0.092 * POUND,
+    "WCP-1810": 0.273 * POUND,
+    "WCP-2072": 0.237 * POUND,
+    "TTB-ELEV-SLIDE": (3 / 16) * POUND,
+    "REV-20-2051": 0.026,
+    "REV-21-2636": 0.033,
+    "REV-21-2634": 0.086,
+    "REV-21-2618": 0.1,
+    // Short spacer, then long
+    SDS: 0.25 * POUND,
+    "SDS-LONG": 0.26 * POUND
+};
 
-function publishedKilograms(block: Block): number | undefined {
-    if (block.vendor === "SDS") return (block.choices.some((choice) => choice.id === "LONG") ? 0.26 : 0.25) * POUND;
-    const pounds: Record<string, number> = {
-        "WCP-2113": 0.248,
-        "WCP-2115": 0.002,
-        "WCP-0199": 0.31,
-        "WCP-0897": 0.157,
-        "WCP-0323": 0.092,
-        "WCP-1810": 0.273,
-        "WCP-2072": 0.237,
-        "TTB-ELEV-SLIDE": 3 / 16
-    };
-    const grams: Record<string, number> = { "REV-20-2051": 26, "REV-21-2636": 33, "REV-21-2634": 86, "REV-21-2618": 100 };
-    const partNumber = block.partNumber ?? "";
-    if (partNumber in pounds) return pounds[partNumber]! * POUND;
-    if (partNumber in grams) return grams[partNumber]! / 1000;
-    return undefined;
-}
+// Each material's name, as robotProperties.fs's
+const MATERIAL_NAMES: Record<Material, string> = {
+    ALUMINUM: "Aluminum - 6061",
+    STEEL: "Steel",
+    PLASTIC: "Onyx",
+    NYLON: "Nylon 6/6",
+    ACETAL: "Acetal"
+};
 
 const NONE = "NONE";
 const pascal = (id: string) => id[0]!.toUpperCase() + id.slice(1);
@@ -137,12 +140,13 @@ class Record_ {
         readonly block: Block
     ) {}
 
-    manifest(): Record<string, unknown> {
+    manifest(): { values: Record<string, string>; name: string; vendor: string; partNumber?: string; material: string } {
         return {
             values: this.values,
             name: this.block.name,
-            vendor: ElevatorBlockVendor.names![this.block.vendor],
-            ...(this.block.partNumber ? { partNumber: this.block.partNumber } : {})
+            vendor: ElevatorBlockVendor.names![this.block.vendor]!,
+            ...(this.block.partNumber ? { partNumber: this.block.partNumber } : {}),
+            material: MATERIAL_NAMES[this.block.kit.bodies[0]!.material]
         };
     }
 }
@@ -153,6 +157,9 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
         CATALOG.items().map(([key, block]): [Key, Record_] => [key, new Record_(TABLE.shown(key), block)])
     )
 };
+
+/** What FRCDesign's manifest says of each configuration. */
+export const MANIFEST_RECORDS = RECORDS.elevatorBlock!.values().map((record) => record.manifest());
 
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
 
@@ -168,7 +175,7 @@ function nested(entries: [Key, string][], enums: Enum[], indent = 0): string {
     const lines = [...groups].map(
         ([first, rest]) =>
             `${pad}    ${enums[0]!.get(first)} : ` +
-            (enums.length === 1 ? rest.find(([key]) => key.length === 0)![1] : nested(rest, enums.slice(1), indent + 4))
+            (enums.length === 1 ? rest.find(([key]) => key.length === 0)![1].replaceAll("\n", `\n${pad}    `) : nested(rest, enums.slice(1), indent + 4))
     );
     return "{\n" + lines.join(",\n") + `\n${pad}}`;
 }
@@ -181,9 +188,16 @@ const predicate =
     }).join("\n") +
     "}";
 
-// Each distinct body, written once: blocks share most of theirs between options
-const BODIES = new Map<string, number>();
-for (const block of BLOCKS) for (const body of block.kit.bodies) if (!BODIES.has(bodyCode(body))) BODIES.set(bodyCode(body), BODIES.size);
+const WRITER = new KitWriter();
+const KITS = CATALOG.size
+    ? nested(
+          CATALOG.items().map(([key, block]): [Key, string] => [
+              key,
+              WRITER.kit(block.kit, { name: block.name, vendor: ElevatorBlockVendor.names![block.vendor]!, ...(block.partNumber ? { partNumber: block.partNumber } : {}) })
+          ]),
+          COLUMNS.map((id) => ENUMS[id]![1])
+      )
+    : "{}";
 
 export const CONTENTS = [
     new Import("bearings/bearingTables.gen.fs"),
@@ -196,17 +210,9 @@ export const CONTENTS = [
             COLUMNS.map(string).join(", ") +
             "];"
     ),
-    new Code("/** Every kit's bodies, each once: `ELEVATOR_BLOCKS` refers to them by index. */\nconst BODIES = [\n    " + [...BODIES.keys()].join(",\n    ") + "\n];"),
-    new Code(
-        "/** What each vendor makes, by vendor, type and each input after: each kit's parts (see blockTables.ts). */\nexport const ELEVATOR_BLOCKS = " +
-            (CATALOG.size
-                ? nested(
-                      CATALOG.items().map(([key, block]): [Key, string] => [key, kitCode(block.kit, block.name, block.partNumber, publishedMass(block), (body) => `BODIES[${BODIES.get(bodyCode(body))}]`)]),
-                      COLUMNS.map((id) => ENUMS[id]![1])
-                  )
-                : "{}") +
-            ";"
-    )
+    new Code("/** Every kit's steps, each once, in inches: `BODIES` refers to them by index (see lib/kitCode.ts). */\nexport const ELEVATOR_BLOCK_STEPS = " + WRITER.stepsCode() + ";"),
+    new Code("/** Every kit's pieces, each once: `ELEVATOR_BLOCKS` refers to them by index. */\nconst BODIES = " + WRITER.bodiesCode() + ";"),
+    new Code("/** What each vendor makes, by vendor, type and each input after: each kit's parts (see blockTables.ts). */\nexport const ELEVATOR_BLOCKS = " + KITS + ";")
 ];
 
 // FRCDesign's manifest
@@ -227,8 +233,7 @@ export function manifest(): Record<string, unknown> {
         vendors: ElevatorBlockVendor.values.map((id) => ({ id, name: ElevatorBlockVendor.names![id] })),
         elevatorBlocks: CATALOG.items().map(([key, block]) => ({
             ...Object.fromEntries(COLUMNS.map((id, index) => [id, key[index]])),
-            ...(block.partNumber ? { partNumber: block.partNumber } : {}),
-            ...(publishedMass(block) === undefined ? {} : { mass: publishedMass(block) })
+            ...(block.partNumber ? { partNumber: block.partNumber } : {})
         }))
     };
 }
