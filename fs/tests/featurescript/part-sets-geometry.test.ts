@@ -1,6 +1,7 @@
 /**
  * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings and bevel gears measure
- * what vendors' STEP files do, and a catalog's files are what FRCDesignApp's loads read.
+ * what vendors' STEP files do, each motor option is one part, as dense as a motor, its holes marked, and a catalog's files
+ * are what FRCDesignApp's loads read.
  */
 
 import fs from "node:fs";
@@ -14,6 +15,7 @@ import { pageMesh } from "../../src/cli/part-page.ts";
 import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
+import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -196,6 +198,83 @@ it.each([
     const volume = volumeProperties(part!.shape!).volume / 0.0254 ** 3;
     expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(0.03);
 }, 300_000);
+
+/** A motor's defaults, then each other option of each of its inputs, with what shows that input. */
+function motorChoices(motor: MotorShape): Record<string, string>[] {
+    const found: Record<string, string>[] = [{}];
+    for (const input of motor.inputs ?? []) {
+        const options = input.kind === "boolean" ? ["true", "false"] : input.options!.map((option) => option.id);
+        const shownWith = Object.fromEntries(Object.entries(input.shownWhen ?? {}).map(([id, values]) => [id, values[0]!]));
+        for (const option of options) if (option !== input.default) found.push({ ...shownWith, [input.id]: option });
+    }
+    return found;
+}
+
+/** The holes a motor's cuts mark with these choices, tapped and clearance. */
+function expectedHoles(motor: MotorShape, choices: Record<string, string>): { tapped: number; clearance: number } {
+    const all = { ...Object.fromEntries((motor.inputs ?? []).map((input) => [input.id, input.default])), ...choices };
+    const holes = { tapped: 0, clearance: 0 };
+    for (const op of motor.operations) {
+        if (op.hole === undefined || !meets(op.when, all)) continue;
+        const count = op.op === "revolve" ? 1 : op.shapes.length * (op.pattern?.count ?? 1);
+        holes[op.hole.thread === undefined ? "clearance" : "tapped"] += count;
+    }
+    return holes;
+}
+
+// Weighed against its volume, each part's density is a motor's: more than aluminum's, less than copper's
+const MOTOR_DENSITY = [2000, 6000];
+
+it("builds each option of each motor as one part, as dense as a motor, its holes marked and tapped", async () => {
+    const [ref] = await partSetStudios(config, "motorParts");
+    for (const motor of MOTORS) {
+        for (const choices of motorChoices(motor)) {
+            const label = `${motor.id} ${JSON.stringify(choices)}`;
+            const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id, ...choices }));
+            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; density: number }[]; bounds: { min: Vec3; max: Vec3 } };
+            const part = partFor(motor, choices);
+            expect(info.parts.map(({ name, vendor, partNumber }) => ({ name, vendor, partNumber })), label).toEqual([
+                { name: part.name, vendor: part.vendor, partNumber: part.partNumber }
+            ]);
+            expect(info.parts[0]!.density, label).toBeGreaterThan(MOTOR_DENSITY[0]!);
+            expect(info.parts[0]!.density, label).toBeLessThan(MOTOR_DENSITY[1]!);
+            // Its mounting face at the origin: the motor behind it, its shaft in front
+            expect(info.bounds.min[2], label).toBeLessThan(0);
+            expect(info.bounds.max[2], label).toBeGreaterThan(0);
+
+            const faces = new Set(model.parts().flatMap((body) => body.faces));
+            const holes = new Map<string, Record<string, unknown>>();
+            for (const each of model.attributes) {
+                const attribute = toPlain(each.value) as Record<string, unknown>;
+                if (each.name !== undefined || !faces.has(each.entity) || typeof attribute?.attributeId !== "string") continue;
+                holes.set(attribute.attributeId, attribute);
+                if (attribute.isTappedHole) {
+                    const thread = model.attributes.find((other) => other.entity === each.entity && other.name === "cosmeticThreadAttribute");
+                    expect(thread, `${label} ${attribute.attributeId}`).toBeDefined();
+                    expect(attribute.majorDiameter, label).toBeGreaterThan(0);
+                }
+            }
+            const tapped = [...holes.values()].filter((hole) => hole.isTappedHole).length;
+            expect({ tapped, clearance: holes.size - tapped }, label).toEqual(expectedHoles(motor, choices));
+        }
+    }
+}, 600_000);
+
+it("taps the Kraken X60's face for #10-32 on its 2 in. bolt circle, 8.06 mm deep", async () => {
+    const [ref] = await partSetStudios(config, "motorParts");
+    const model = build(evaluator, ref!, configuration(ref!.studio, { motor: "KRAKEN_X60" }));
+    const face = new Map<string, Record<string, unknown>>();
+    for (const each of model.attributes) {
+        const attribute = toPlain(each.value) as Record<string, unknown>;
+        if (typeof attribute?.attributeId === "string" && attribute.attributeId.includes("operation16")) face.set(attribute.attributeId, attribute);
+    }
+    expect(face.size).toBe(11);
+    for (const hole of face.values()) {
+        expect(hole).toMatchObject({ isTappedHole: true, tapSize: "#10-32", endType: "BLIND" });
+        expect(hole.majorDiameter as number).toBeCloseTo(0.19 * 0.0254, 9);
+        expect(hole.holeDepth as number).toBeCloseTo(8.06e-3, 9);
+    }
+}, 60_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");

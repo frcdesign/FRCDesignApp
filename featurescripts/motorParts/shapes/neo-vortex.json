@@ -1,0 +1,537 @@
+{
+    "id": "NEO_VORTEX",
+    "name": "NEO Vortex",
+    "part": { "name": "NEO Vortex Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1652" },
+    "mass": 0.447,
+    "origins": [{ "when": { "vortexFrontMount": ["NONE"] }, "z": -19.7 }],
+    "masses": [
+        { "when": { "vortexFrontMount": ["SPARK_FLEX"] }, "mass": 0.141974 },
+        { "when": { "vortexFrontMount": ["SOLO_ADAPTER"] }, "mass": 0.094801 },
+        { "when": { "vortexShaft": ["KEYED_8MM"] }, "mass": 0.056 },
+        { "when": { "vortexShaft": ["GEAR_7T"] }, "mass": 0.071 },
+        { "when": { "vortexShaft": ["MAXSWERVE"] }, "mass": 0.05 },
+        { "when": { "vortexShaft": ["FALCON_SPLINE"] }, "mass": 0.052163 },
+        { "when": { "vortexShaft": ["SPLINE_XS"] }, "mass": 0.052163 },
+        { "when": { "vortexShaft": ["MAXPLANETARY"] }, "mass": 0.055 },
+        {
+            "when": {
+                "vortexShaft": ["KEYED_8MM", "GEAR_7T", "MAXSWERVE", "FALCON_SPLINE", "SPLINE_XS", "MAXPLANETARY"]
+            },
+            "mass": 0.0057
+        }
+    ],
+    "source": "FRCDesignLib's NEO Vortex assembly, simplified (Motors & Servos, 15710549e439233462c28b22): the motor, its shafts with the #10-32 shaft end screw, and the SPARK Flex or Solo Adapter in front, in the assembly's frame (the SPARK Flex's front face at the origin). Masses are REV's published weights (the motor 447 g, the SPARK Flex 142 g, the Solo Adapter 95 g); the shafts' are FRCDesignLib's, as REV publishes none, and the MAXPlanetary coupler's (0.055 kg) and the screw's (0.0057 kg), estimated from their volumes.",
+    "inputs": [
+        {
+            "id": "vortexShaft",
+            "name": "Shaft",
+            "options": [
+                { "id": "NONE", "name": "None" },
+                { "id": "KEYED_8MM", "name": "8mm keyed" },
+                { "id": "GEAR_7T", "name": "7T 20 DP gear" },
+                { "id": "MAXSWERVE", "name": "MAXSwerve" },
+                { "id": "FALCON_SPLINE", "name": "Falcon spline" },
+                { "id": "SPLINE_XS", "name": "SplineXS" },
+                { "id": "MAXPLANETARY", "name": "MAXPlanetary" }
+            ],
+            "default": "KEYED_8MM"
+        },
+        {
+            "id": "vortexFrontMount",
+            "name": "Front mount",
+            "options": [
+                { "id": "SPARK_FLEX", "name": "SPARK Flex" },
+                { "id": "SOLO_ADAPTER", "name": "Solo Adapter" },
+                { "id": "NONE", "name": "None" }
+            ],
+            "default": "SPARK_FLEX"
+        }
+    ],
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, -19.7], [8.49, -19.7], [8.49, -20.76], [9.68, -20.76], [9.68, -22.2], [15, -22.2], [15, -21.7], [18, -21.7], [18, -29.21], [29.9, -29.21], [25, -37.58], [25, -78.68], [23.98, -79.7], [8.87, -79.7], [8.87, -75.7], [0, -75.7]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [[27.639, 11.536], [20.943, 21.127], { "through": [17.626, 24.131] }, [13.334, 25.4], [-13.334, 25.4], { "through": [-17.626, 24.131] }, [-20.943, 21.127], [-27.639, 11.536], { "through": [-29.95, 0] }, [-27.639, -11.536], [-20.943, -21.127], { "through": [-17.626, -24.131] }, [-13.334, -25.4], [13.334, -25.4], { "through": [17.626, -24.131] }, [20.943, -21.127], [27.639, -11.536], { "through": [29.95, 0] }]
+                }
+            ],
+            "from": -29.21,
+            "to": -28.2
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [[26.295, 10.596], [19.602, 20.187], { "through": [17.844, 22.024] }, [15.616, 23.246], [13.25, 25.4], [-13.25, 25.4], [-15.616, 23.246], { "through": [-17.844, 22.024] }, [-19.602, 20.187], [-26.295, 10.596], { "through": [-28.35, 0] }, [-26.295, -10.596], [-19.602, -20.187], { "through": [-17.844, -22.024] }, [-15.616, -23.246], [-13.25, -25.4], [13.25, -25.4], [15.616, -23.246], { "through": [17.844, -22.024] }, [19.602, -20.187], [26.295, -10.596], { "through": [28.35, 0] }]
+                }
+            ],
+            "from": -28.2,
+            "to": -25.2
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                { "circle": [13.25, 22.37, 3] },
+                { "circle": [-13.25, 22.37, 3] },
+                { "circle": [13.25, -22.37, 3] },
+                { "circle": [-13.25, -22.37, 3] }
+            ],
+            "from": -29.21,
+            "to": -22.2
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [[-17.87, 19.094], { "through": [-27.81, 0] }, [-17.87, -19.094], { "through": [-13.2, -17] }, [-12.926, -12.033], { "through": [-19.19, 0] }, [-12.926, 12.033], { "through": [-13.2, 17] }]
+                }
+            ],
+            "from": -25.3,
+            "to": -21.2
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                { "circle": [-23.5, 0, 4.1] },
+                { "circle": [-19.67, 11.43, 4.1] },
+                { "circle": [-19.67, -11.43, 4.1] }
+            ],
+            "from": -21.3,
+            "to": -13.45
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [-32, 25.4, 32, 32] }, { "rect": [-32, -32, 32, -25.4] }],
+            "from": -37.7,
+            "to": -29
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [-6.25, -26, 10.64, -16.25] }],
+            "from": -28.2,
+            "to": -21.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [{ "rect": [-5.65, -23, 9.65, -17] }],
+            "from": -28.3,
+            "to": -22.05
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "circle": [-23.5, 0, 2.9] },
+                { "circle": [-19.67, 11.43, 2.9] },
+                { "circle": [-19.67, -11.43, 2.9] }
+            ],
+            "from": -21.2,
+            "to": -13.3
+        },
+        {
+            "op": "extrude",
+            "color": "#ffc10e",
+            "shapes": [
+                { "circle": [-23.5, 0, 2.36] },
+                { "circle": [-19.67, 11.43, 2.36] },
+                { "circle": [-19.67, -11.43, 2.36] }
+            ],
+            "from": -21.25,
+            "to": -14.2
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "vortexFrontMount": ["NONE"] },
+            "cut": true,
+            "shapes": [
+                { "circle": [13.25, 22.37, 1.25] },
+                { "circle": [-13.25, 22.37, 1.25] },
+                { "circle": [13.25, -22.37, 1.25] },
+                { "circle": [-13.25, -22.37, 1.25] }
+            ],
+            "from": -28.2,
+            "to": -22.1,
+            "hole": { "thread": "M3", "mouth": -22.2 }
+        },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "profile": [[9.6, -22.3], [15.1, -22.3], [15.1, -21.73], [9.6, -21.73]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [
+                {
+                    "path": [[27.089, 12.323], [20.943, 21.127], { "through": [18.349, 23.684] }, [15.015, 25.15], [-15.015, 25.15], { "through": [-18.349, 23.684] }, [-20.943, 21.127], [-27.089, 12.323], { "through": [-29.76, 0] }, [-27.089, -12.323], [-20.943, -21.127], { "through": [-18.349, -23.684] }, [-15.015, -25.15], [15.015, -25.15], { "through": [18.349, -23.684] }, [20.943, -21.127], [27.089, -12.323], { "through": [29.76, 0] }]
+                }
+            ],
+            "from": -28.2,
+            "to": -1
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [
+                {
+                    "path": [[26.653, 12.074], [20.533, 20.84], { "through": [18.092, 23.254] }, [14.956, 24.65], [-14.956, 24.65], { "through": [-18.092, 23.254] }, [-20.533, 20.84], [-26.653, 12.074], { "through": [-29.26, 0] }, [-26.653, -12.074], [-20.533, -20.84], { "through": [-18.092, -23.254] }, [-14.956, -24.65], [14.956, -24.65], { "through": [18.092, -23.254] }, [20.533, -20.84], [26.653, -12.074], { "through": [29.26, 0] }]
+                }
+            ],
+            "from": -1.05,
+            "to": 0
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "cut": true,
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "profile": [[0, 0.1], [16.36, 0.1], [16.26, 0], [15.75, -0.51], [15.75, -1.6], [10.79, -1.6], [8.25, -4.14], [8.25, -18.15], [9.65, -19.55], [9.65, -19.7], [0, -19.7]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [
+                { "circle": [25.4, 0, 2.02] },
+                { "circle": [17.961, 17.961, 2.02] },
+                { "circle": [-17.961, 17.961, 2.02] },
+                { "circle": [-25.4, 0, 2.02] },
+                { "circle": [-17.961, -17.961, 2.02] },
+                { "circle": [17.961, -17.961, 2.02] }
+            ],
+            "from": -6.35,
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": {
+                "origin": [20.086, 14.064, 0],
+                "normal": [0.819152, 0.573576, 0],
+                "x": [-0.573576, 0.819152, 0]
+            },
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [{ "rect": [-6.63, -23.6, 6.63, -17.8] }],
+            "from": 0,
+            "to": 6
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "plane": { "origin": [28.6, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [{ "circle": [-5, -9.1, 2.25] }],
+            "from": 0,
+            "to": 6.6
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "plane": { "origin": [28.6, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [{ "circle": [5, -9.1, 2.25] }],
+            "from": 0,
+            "to": 6.6
+        },
+        {
+            "op": "extrude",
+            "color": "#59b031",
+            "plane": { "origin": [29.5, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [{ "circle": [2.44, -13.5, 0.75] }, { "circle": [-0.81, -13.5, 0.75] }],
+            "from": 0,
+            "to": 5.7
+        },
+        {
+            "op": "extrude",
+            "color": "#ffd80e",
+            "plane": { "origin": [29.5, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SPARK_FLEX"] },
+            "shapes": [{ "circle": [0.81, -13.5, 0.75] }, { "circle": [-2.44, -13.5, 0.75] }],
+            "from": 0,
+            "to": 5.7
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [
+                {
+                    "path": [[27.247, 12.166], [20.976, 21.15], { "through": [18.295, 23.769] }, [14.843, 25.23], [-14.843, 25.23], { "through": [-18.295, 23.769] }, [-20.976, 21.15], [-27.247, 12.166], { "through": [-29.84, 0] }, [-27.247, -12.166], [-20.976, -21.15], { "through": [-18.295, -23.769] }, [-14.843, -25.23], [14.843, -25.23], { "through": [18.295, -23.769] }, [20.976, -21.15], [27.247, -12.166], { "through": [29.84, 0] }]
+                }
+            ],
+            "from": -28.2,
+            "to": -1.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [
+                {
+                    "path": [[26.591, 11.795], [20.361, 20.72], { "through": [17.912, 23.123] }, [14.761, 24.48], [-14.761, 24.48], { "through": [-17.912, 23.123] }, [-20.361, 20.72], [-26.591, 11.795], { "through": [-29.09, 0] }, [-26.591, -11.795], [-20.361, -20.72], { "through": [-17.912, -23.123] }, [-14.761, -24.48], [14.761, -24.48], { "through": [17.912, -23.123] }, [20.361, -20.72], [26.591, -11.795], { "through": [29.09, 0] }]
+                }
+            ],
+            "from": -1.55,
+            "to": 0
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "cut": true,
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "profile": [[0, 0.1], [16.36, 0.1], [16.26, 0], [15.75, -0.51], [15.75, -1.6], [10.79, -1.6], [8.25, -4.14], [8.25, -18.15], [9.65, -19.55], [9.65, -19.7], [0, -19.7]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [
+                { "circle": [25.4, 0, 2.02] },
+                { "circle": [17.961, 17.961, 2.02] },
+                { "circle": [-17.961, 17.961, 2.02] },
+                { "circle": [-25.4, 0, 2.02] },
+                { "circle": [-17.961, -17.961, 2.02] },
+                { "circle": [17.961, -17.961, 2.02] }
+            ],
+            "from": -6.35,
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#ffffff",
+            "cut": true,
+            "plane": { "origin": [25.3, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [{ "rect": [-6.44, -22.04, 6.44, -18.26] }],
+            "from": 0,
+            "to": 6
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "plane": { "origin": [29.56, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [{ "circle": [0, -11.95, 2.25] }],
+            "from": 0,
+            "to": 12
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "plane": { "origin": [28.3, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [{ "circle": [-6.51, -9.6, 2.25] }],
+            "from": 0,
+            "to": 13.26
+        },
+        {
+            "op": "extrude",
+            "color": "#ffffff",
+            "plane": { "origin": [28.3, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "when": { "vortexFrontMount": ["SOLO_ADAPTER"] },
+            "shapes": [{ "circle": [6.51, -9.6, 2.25] }],
+            "from": 0,
+            "to": 13.26
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "path": [[6.35, 3.666], [0, 7.332], [-6.35, 3.666], [-6.35, -3.666], [0, -7.332], [6.35, -3.666]] }
+            ],
+            "from": -75.7,
+            "to": -19.7
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["KEYED_8MM"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -18.15], [6.89, -17.66], { "through": [5.68, -17.02] }, [5, -15.38], [5, 3.7], [4, 3.7], [4, 35.15], [3.75, 35.4], [0, 35.4]]
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["KEYED_8MM"] },
+            "cut": true,
+            "profile": [[0, 19.12], [2.02, 20.33], [2.02, 35.5], [0, 35.5]],
+            "hole": { "thread": "NO_10_32", "mouth": 35.4 }
+        },
+        {
+            "op": "extrude",
+            "color": "#e6e6e6",
+            "cut": true,
+            "plane": { "origin": [0, 2.8, 0], "normal": [0, 1, 0], "x": [-1, 0, 0] },
+            "when": { "vortexShaft": ["KEYED_8MM"] },
+            "shapes": [
+                {
+                    "path": [[-1, 7.4], { "through": [0, 6.4] }, [1, 7.4], [1, 29.4], { "through": [0, 30.4] }, [-1, 29.4]]
+                }
+            ],
+            "from": 0,
+            "to": 2
+        },
+        {
+            "op": "revolve",
+            "color": "#c6c6c6",
+            "when": { "vortexShaft": ["GEAR_7T"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -18], [7, -17.7], [6.37, -17.7], [6.37, 3.18], [0, 3.18]]
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["GEAR_7T"] },
+            "profile": [[6, -17.7], [7.25, -17.7], [7.25, -1.82], [6.87, -1.82], [6.87, 3.18], [6, 3.18]]
+        },
+        {
+            "op": "extrude",
+            "color": "#c6c6c6",
+            "when": { "vortexShaft": ["GEAR_7T"] },
+            "shapes": [
+                {
+                    "path": [[1.099, 3.596], [1.189, 4.288], [0.86, 5.432], [0.166, 6.348], [-0.166, 6.348], [-0.86, 5.432], [-1.189, 4.288], [-1.099, 3.596], { "through": [-1.631, 3.388] }, [-2.126, 3.101], [-2.611, 3.603], [-3.711, 4.06], [-4.859, 4.088], [-5.067, 3.828], [-4.784, 2.714], [-4.094, 1.744], [-3.497, 1.382], { "through": [-3.666, 0.837] }, [-3.75, 0.272], [-4.445, 0.205], [-5.488, -0.37], [-6.226, -1.25], [-6.152, -1.575], [-5.105, -2.048], [-3.916, -2.114], [-3.261, -1.872], { "through": [-2.94, -2.344] }, [-2.551, -2.763], [-2.932, -3.348], [-3.132, -4.521], [-2.904, -5.647], [-2.604, -5.791], [-1.582, -5.268], [-0.789, -4.379], [-0.57, -3.717], { "through": [0, -3.76] }, [0.57, -3.717], [0.789, -4.379], [1.582, -5.268], [2.604, -5.791], [2.904, -5.647], [3.132, -4.521], [2.932, -3.348], [2.551, -2.763], { "through": [2.94, -2.344] }, [3.261, -1.872], [3.916, -2.114], [5.105, -2.048], [6.152, -1.575], [6.226, -1.25], [5.488, -0.37], [4.445, 0.205], [3.75, 0.272], { "through": [3.666, 0.837] }, [3.497, 1.382], [4.094, 1.744], [4.784, 2.714], [5.067, 3.828], [4.859, 4.088], [3.711, 4.06], [2.611, 3.603], [2.126, 3.101], { "through": [1.631, 3.388] }]
+                }
+            ],
+            "from": 3,
+            "to": 38.12
+        },
+        {
+            "op": "extrude",
+            "color": "#c6c6c6",
+            "cut": true,
+            "when": { "vortexShaft": ["GEAR_7T"] },
+            "shapes": [{ "circle": [0, 0, 2.02] }],
+            "from": 13.1,
+            "to": 38.2,
+            "hole": { "thread": "NO_10_32", "mouth": 38.12 }
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["MAXSWERVE"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -18.16], [6.87, -17.67], { "through": [4.97, -16.73] }, [4, -14.38], [4, 18.35], [4.5, 18.85], [4.5, 21.7], [4, 21.7], [4, 35.15], [3.74, 35.41], [0, 35.41]]
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["MAXSWERVE"] },
+            "cut": true,
+            "profile": [[0, -5.81], [2.02, -4.6], [2.02, 35.51], [0, 35.51]],
+            "hole": { "thread": "NO_10_32", "mouth": 35.41 }
+        },
+        {
+            "op": "extrude",
+            "color": "#e6e6e6",
+            "cut": true,
+            "plane": { "origin": [0, 3.2, 0], "normal": [0, 1, 0], "x": [-1, 0, 0] },
+            "when": { "vortexShaft": ["MAXSWERVE"] },
+            "shapes": [{ "rect": [-5, 20.3, 5, 36] }],
+            "from": 0,
+            "to": 2
+        },
+        {
+            "op": "extrude",
+            "color": "#e6e6e6",
+            "plane": { "origin": [0, 3.2, 0], "normal": [0, 1, 0], "x": [-1, 0, 0] },
+            "when": { "vortexShaft": ["MAXSWERVE"] },
+            "shapes": [{ "path": [[-1, 21.6], [1, 21.6], [1, 29], { "through": [0, 30] }, [-1, 29]] }],
+            "from": 0,
+            "to": 1.6
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["FALCON_SPLINE"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -18.15], [6.89, -17.66], { "through": [5.68, -17.02] }, [5, -15.38], [5, -5.5], { "through": [4.28, -5.21] }, [3.99, -4.5], [3.99, 5], [3.72, 5], [3.72, 34.76], [3.29, 35.18], [0, 35.18]]
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["FALCON_SPLINE"] },
+            "cut": true,
+            "profile": [[0, 8.74], [1.73, 9.78], [1.73, 35.28], [0, 35.28]],
+            "hole": { "thread": "NO_8_32", "mouth": 35.18 }
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["SPLINE_XS"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -18.15], [7.04, -17.7], { "through": [5.88, -16.98] }, [5, -14.86], [5, -5], [4, -4.5], [0, -4.5]]
+        },
+        {
+            "op": "extrude",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["SPLINE_XS"] },
+            "shapes": [{ "profile": "SPLINE_XS" }],
+            "from": -4.5,
+            "to": 37.37
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["SPLINE_XS"] },
+            "cut": true,
+            "profile": [[0, 16.31], [2.02, 17.52], [2.02, 37.47], [0, 37.47]],
+            "hole": { "thread": "NO_10_32", "mouth": 37.37 }
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "when": { "vortexShaft": ["MAXPLANETARY"] },
+            "profile": [[0, -40.27], [6.6, -40.27], [6.6, -19.2], [7.32, -19.2], [7.32, -17.63], [7, -17.38], [7, -3.41], { "through": [7.74, -1.61] }, [9.54, -0.87], [11.77, -0.87], [12.7, 0.53], [12.7, 5.95], [0, 5.95]]
+        },
+        {
+            "op": "revolve",
+            "color": "#e6e6e6",
+            "cut": true,
+            "when": { "vortexShaft": ["MAXPLANETARY"] },
+            "profile": [[0, 6.05], [9.8, 6.05], [9.8, 2.3], [9, 2.3], { "through": [6.17, 1.13] }, [5, -1.7], [5, -15], [0, -15]]
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "when": {
+                "vortexShaft": ["KEYED_8MM", "GEAR_7T", "MAXSWERVE", "FALCON_SPLINE", "SPLINE_XS", "MAXPLANETARY"]
+            },
+            "profile": [[0, -75.2], [7.94, -75.2], [7.94, -75.7], [8.5, -76.3], [8.5, -76.7], [3.16, -79.51], [0, -79.51]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "when": {
+                "vortexShaft": ["KEYED_8MM", "GEAR_7T", "MAXSWERVE", "FALCON_SPLINE", "SPLINE_XS", "MAXPLANETARY"]
+            },
+            "shapes": [
+                { "path": [[1.98, 1.143], [0, 2.286], [-1.98, 1.143], [-1.98, -1.143], [0, -2.286], [1.98, -1.143]] }
+            ],
+            "from": -79.6,
+            "to": -76.34
+        }
+    ]
+}

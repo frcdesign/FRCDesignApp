@@ -1,0 +1,91 @@
+{
+    "id": "NEO_550",
+    "name": "NEO 550",
+    "part": { "name": "NEO 550 Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1651" },
+    "mass": 0.142,
+    "source": "FRCDesignLib's NEO 550 Brushless Motor, simplified (Motors & Servos, 9476bb3a984197286b9d8028); checked against REV-21-1651-DR. The holes' drill points are left out.",
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#404040",
+            "profile": [[0, -44.5], [10.5, -44.5], [17.5, -36], [17.5, -7.7], [12.5, -7.7], [12.5, -7], [17.5, -7], [17.5, -0.25], [17.25, 0], [6.5, 0], [6.5, 4.3], [6.3, 4.5], [5.2, 4.5], [5, 4.3], [5, 0], [0, 0]]
+        },
+        { "op": "revolve", "color": "#d7a01e", "profile": [[0, -0.1], [3.81, -0.1], [3.81, 4.37], [0, 4.37]] },
+        {
+            "op": "revolve",
+            "color": "#cccccc",
+            "profile": [[0, 4.3], [2, 4.3], [2, 4.5], [1.59, 4.5], [1.59, 11.3], [1.39, 11.5], [0, 11.5]]
+        },
+        {
+            "op": "revolve",
+            "color": "#404040",
+            "cut": true,
+            "profile": [[0, -44.6], [2, -44.6], [2, -44.4], [0, -44.4]]
+        },
+        { "op": "revolve", "color": "#cccccc", "profile": [[0, -44.5], [1.95, -44.5], [1.95, -44.3], [0, -44.3]] },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "cut": true,
+            "pattern": { "count": 4 },
+            "shapes": [{ "circle": [12.5, 0, 1.25] }],
+            "from": -4.75,
+            "to": 0.1,
+            "hole": { "thread": "M3", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "cut": true,
+            "pattern": { "count": 6, "start": 30 },
+            "shapes": [{ "circle": [8, 0, 1.25] }],
+            "from": -44.6,
+            "to": -39.5,
+            "hole": { "thread": "M3", "mouth": -44.5 }
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [
+                {
+                    "path": [[-5.49, -7], [5.49, -7], { "through": [7.49, -5] }, [5.49, -3], [-5.49, -3], { "through": [-7.49, -5] }]
+                }
+            ],
+            "from": 14,
+            "to": 18.8
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [5.5, -5, 1.63] }],
+            "from": 18,
+            "to": 28.8
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [1.99, -5, 1.63] }],
+            "from": 18,
+            "to": 28.8
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [-1.5, -5, 1.63] }],
+            "from": 18,
+            "to": 28.8
+        },
+        {
+            "op": "extrude",
+            "color": "#ffffff",
+            "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
+            "shapes": [{ "circle": [-5.5, -5, 1.75] }],
+            "from": 18,
+            "to": 28.8
+        }
+    ]
+}

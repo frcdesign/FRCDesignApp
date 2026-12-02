@@ -117,6 +117,13 @@ title = "Bushings"
 folder = "bushings"
 definition = "bushingTables.ts"
 
+# FRC's motors, each one part with its accessories, modeled from FRCDesignLib's. Not released yet: give it its
+# FRCDesignLib document as its frontend.
+[parts.motorParts]
+title = "Motors"
+folder = "motorParts"
+definition = "motorPartTables.ts"
+
 # WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.bearingHats]

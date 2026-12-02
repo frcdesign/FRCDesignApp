@@ -202,7 +202,8 @@ is short:
 
 `VENDORS` in `fs/src/cli/vendors.ts` holds this table, and a part set's definition makes its vendor enum with
 `vendorEnum`, so the two can't drift; `fs/tests/gen.test.ts` checks the table here against it. A new vendor goes in
-both. The fasteners and bearings say `ANDYMARK` and `THRIFTYBOT`. The fasteners' are released, so they stay.
+both. The fasteners and bearings say `ANDYMARK`, and the bearings and bushings `THRIFTYBOT`. The fasteners' are
+released, so they stay.
 
 ## One option
 

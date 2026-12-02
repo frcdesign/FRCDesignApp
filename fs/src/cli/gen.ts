@@ -39,11 +39,13 @@ export interface Item {
 export class Import {
     constructor(
         readonly path: string,
-        readonly exported = false
+        readonly exported = false,
+        /** Imported into this namespace, as an image tab is for its `BLOB_DATA`. */
+        readonly namespace?: string
     ) {}
 
     renderWith(resolve: Resolver): string {
-        const prefix = this.exported ? "export " : "";
+        const prefix = (this.exported ? "export " : "") + (this.namespace === undefined ? "" : `${this.namespace}::`);
         return `${prefix}import(path : "${resolve(this.path)}", version : "");\n`;
     }
 }

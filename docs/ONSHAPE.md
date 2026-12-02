@@ -113,6 +113,20 @@ The testbench's **Copy tab** tries both
   `isTappedHole` with its `majorDiameter`. Its edges carry none, but in sheet
   metal. Std's source (`hole.fs`, `holeAttribute.fs`) says so; std's types are
   internal, so this can change — _documented_.
+- **A decal is a `"decals"` attribute** on a planar or cylindrical face: an
+  array of `DecalData`, each an image, a planar or cylindrical projection and
+  a UV transform. Std's `decalUtils.fs` exports `createPlanarDecal`,
+  `createCylindricalDecal`, `createUvTransform` and `associateDecalAttribute`
+  (which appends to the face's array), not marked internal, so any feature can
+  place one. A planar decal's image has its lower-left corner at its plane's
+  origin, and the UV transform scales it to its width and height; std's Decal
+  feature centers it by translating the UV by (0.5, 0.5). A cylindrical one is
+  centered on its coordinate system's X axis, which lies on the cylinder's
+  axis — _documented_ (std's source).
+- An image's `ImageData` is the `BLOB_DATA` of an imported image tab: its
+  `imageWidth`, `imageHeight` and `mediaType`. Std's Decal feature takes the
+  same type from its Image parameter. That a decal made from an imported
+  `BLOB_DATA`, rather than a parameter, renders is _unverified_.
 
 ## Configurations
 

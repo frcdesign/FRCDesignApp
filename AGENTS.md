@@ -149,7 +149,8 @@ A part's vendor is the first thing asked of it, as in the FeatureScripts'
 lookup tables, dialogs and generated Part Studios
 (`docs/featurescripts/featurescript-style.md`, "Vendor goes first"). Where the app lays a part's choices out itself — a form
 such as Auto Assembly's, a filter, a list of options — Vendor comes first; a
-configuration's own parameters keep the order Onshape gives them.
+configuration's own parameters keep the order Onshape gives them. A part that is the
+same whoever sells it, such as a motor, asks no vendor.
 
 # Feedback
 

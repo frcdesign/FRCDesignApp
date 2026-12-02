@@ -87,6 +87,16 @@ The part weighs what its components do, each at its own material's density. Its 
 density, so each configuration weighs what it holds. Its open tapped holes get hole attributes and cosmetic threads
 (`core/tappedHole.fs`), as the Hole feature's do.
 
+## Parts measured from FRCDesignLib's models
+
+The motors (`motorParts/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored,
+and built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
+FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is.
+A cut can mark its holes (`hole`): tapped, with cosmetic threads, or clearance, as std's Hole feature marks them. A
+motor's `decals` place its vendor's artwork on its faces. `fs/tests/featurescript/motor-parts.test.ts` checks each
+motor's face against Robot motor's (`motor/motorTables.ts`): its tapped holes' screws, bolt circles and angles, and its
+pilot.
+
 ## Trying a change
 
 Push it, then build the set's test Part Studios in the backend document:
