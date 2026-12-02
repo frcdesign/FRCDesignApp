@@ -1,6 +1,6 @@
 /**
- * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors' STEP
- * files do, and a catalog's files are what FRCDesignApp's loads read.
+ * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings and bevel gears measure
+ * what vendors' STEP files do, and a catalog's files are what FRCDesignApp's loads read.
  */
 
 import fs from "node:fs";
@@ -25,7 +25,7 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    const refs = (await Promise.all(["bearings", "gears", "sprockets"].map((set) => partSetStudios(config, set)))).flat();
+    const refs = (await Promise.all(["bearings", "gears", "sprockets", "bevelGears"].map((set) => partSetStudios(config, set)))).flat();
     studios = new Map(refs.map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
@@ -162,6 +162,34 @@ it.each([
     const sections = JSON.parse(fs.readFileSync(join(config.codeDir, "gears", "vendor", "gear-sections.json"), "utf8")) as Record<string, { volume: number }>;
     expect(Math.abs(volume / sections[partNumber]!.volume - 1)).toBeLessThan(0.04);
 }, 120_000);
+
+it.each([
+    // A pinion, one on a long hub, a flat gear with holes, a miter gear, and a module gear with a round bore
+    [{ vendor: "WCP", bore: "HEX_1_2", teeth: "T15_STEEL_12DP_3_1" }, "WCP-2440"],
+    [{ vendor: "WCP", bore: "HEX_3_8", teeth: "T15_STEEL_12DP_1_1" }, "WCP-0751"],
+    [{ vendor: "WCP", bore: "HEX_1_2", teeth: "T45_STEEL_12DP_3_1" }, "WCP-2441"],
+    [{ vendor: "AM", bore: "HEX_1_2", teeth: "T20_STEEL_M1_25_1_1" }, "am-3772"],
+    [{ vendor: "TTB", bore: "ROUND_1", teeth: "T45_STEEL_M1_25_3_1_V1" }, "TTB-S-016"]
+])("bevelGears %j measures its vendor's model, %s", (choices, partNumber) => {
+    const ref = studios.get("bevelGears/bevelGear")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(model.parts()).toHaveLength(1);
+    const [part] = model.parts();
+    expect(part!.properties.get("PART_NUMBER")).toBe(partNumber);
+    // What bevelGearTables.ts's `measure` read of its STEP file, in inches
+    const measured = (
+        JSON.parse(fs.readFileSync(join(config.codeDir, "bevelGears", "vendor", "bevel-gears.json"), "utf8")) as Record<
+            string,
+            { diameter: number; height: number; volume: number }
+        >
+    )[partNumber]!;
+    const [lo, hi] = shapeBounds([part!.shape!]);
+    // Its teeth are clocked as its vendor's, so its width across X or Y is theirs
+    expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 0.0254 - measured.diameter)).toBeLessThan(0.002);
+    expect(Math.abs((hi[2] - lo[2]) / 0.0254 - measured.height)).toBeLessThan(0.002);
+    const volume = volumeProperties(part!.shape!).volume / 0.0254 ** 3;
+    expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(0.03);
+}, 300_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");

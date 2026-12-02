@@ -114,7 +114,7 @@ fails.
   `fs/fonts/`, embedded into `fonts.ts` by `npx tsx fs/src/cli/gen-fonts.ts`), its quadratic curves as short lines,
   inside a construction box as wide as the text. Any font is drawn as Open Sans, bold where its name says so, without
   kerning.
-- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
+- **Operations**: extrude (blind, through all), revolve, loft (ruled, solid, between faces' outer loops), pattern (of solids, by transforms), boolean (union, subtraction, intersection), mate connectors,
   deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
   union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
   from OpenCascade's history.
