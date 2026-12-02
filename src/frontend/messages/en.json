@@ -1477,6 +1477,5 @@
     "teamAdminTeamDescription": "Its members are the admins. Leave empty for the organizations' admins.",
     "teamAdminTeamPlaceholder": "Onshape team link",
     "teamAdminTeamSet": "Set",
-    "teamAdminTeamClear": "Clear admin team",
-    "demoDocumentAssembly": "Assembly"
+    "teamAdminTeamClear": "Clear admin team"
 }
