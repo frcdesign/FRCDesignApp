@@ -1,5 +1,5 @@
 /** Reads and writes of who is on which team, and what each document's organization is. */
-import { and, desc, eq, gte, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     firstTeams,
@@ -9,7 +9,6 @@ import {
 } from "../../db/schema";
 import { kvStore } from "../../lib/kv-store";
 import {
-    MEMBERSHIP_DAYS,
     ONSHAPE_RECHECK_HOURS,
     OrganizationKind,
     TeamRole,
@@ -111,21 +110,11 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
     });
 }
 
-/** The earliest last-seen a membership can have and still count. */
-export function membershipCutoff(now = Date.now()): Date {
-    return new Date(now - MEMBERSHIP_DAYS * 24 * 60 * 60 * 1000);
-}
-
-/** Only memberships a launch proved within `MEMBERSHIP_DAYS`. */
-export function isCurrentMember() {
-    return gte(teamMembers.lastSeenAt, membershipCutoff());
-}
-
 export function getMemberships(db: Db, userId: string) {
     return db
         .select({ teamId: teamMembers.teamId, role: teamMembers.role })
         .from(teamMembers)
-        .where(and(eq(teamMembers.userId, userId), isCurrentMember()))
+        .where(eq(teamMembers.userId, userId))
         .orderBy(desc(teamMembers.lastSeenAt))
         .all();
 }
@@ -139,11 +128,7 @@ export async function getRole(
         .select({ role: teamMembers.role })
         .from(teamMembers)
         .where(
-            and(
-                eq(teamMembers.teamId, teamId),
-                eq(teamMembers.userId, userId),
-                isCurrentMember()
-            )
+            and(eq(teamMembers.teamId, teamId), eq(teamMembers.userId, userId))
         )
         .get();
     return row?.role;
@@ -157,32 +142,20 @@ export function getOrganizationRegistrations(db: Db, companyId: string) {
         .all();
 }
 
-/**
- * Joins a member or moves an existing one's last seen. A role Onshape was just
- * asked about replaces the stored one; without one, the stored role stands.
- */
+/** Joins a member, or sets an existing one's role. */
 export function upsertMember(
     db: Db,
     teamId: string,
     userId: string,
-    checked: TeamRole | undefined,
+    role: TeamRole,
     now: Date
 ) {
     return db
         .insert(teamMembers)
-        .values({
-            teamId,
-            userId,
-            role: checked ?? TeamRole.MEMBER,
-            joinedAt: now,
-            lastSeenAt: now,
-            roleCheckedAt: checked ? now : new Date(0)
-        })
+        .values({ teamId, userId, role, joinedAt: now, lastSeenAt: now })
         .onConflictDoUpdate({
             target: [teamMembers.teamId, teamMembers.userId],
-            set: checked
-                ? { lastSeenAt: now, role: checked, roleCheckedAt: now }
-                : { lastSeenAt: now }
+            set: { role }
         });
 }
 

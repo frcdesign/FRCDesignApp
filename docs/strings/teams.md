@@ -43,18 +43,23 @@ Opened by **Team**, beside settings in the navbar.
 
 In the Team panel, for an admin of the current team.
 
-| String                                                         | Kind                                          | Where                 | When                                  | Review    |
-| -------------------------------------------------------------- | --------------------------------------------- | --------------------- | ------------------------------------- | --------- |
-| "Team settings"                                                | Section header                                | The Team panel        | Always                                | **⚑** New |
-| "Edit favorites" / "Everyone" / "Admins only"                  | Row label, options                            | Team settings         | Always                                | **⚑** New |
-| "Generic vendor"                                               | Row label                                     | Team settings         | Always                                | **⚑** New |
-| "Require" / "Prefer" / "No preference" / "Avoid" / "Ban"       | Options                                       | Generic vendor        | Always                                | **⚑** New |
-| "Preferred vendors"                                            | Multi-select label                            | Team settings         | Always                                | **⚑** New |
-| "Team colors" / "Name" / "Hex or RGB" / "Add" / "Remove color" | Section header, placeholders, button, tooltip | The Team panel        | Add while under six colors            | **⚑** New |
-| "Organizations"                                                | Section header                                | The Team panel        | Always                                | **⚑** New |
-| "{organization}, one Onshape team"                             | Row                                           | Under Organizations   | A subteam registration                | **⚑** New |
-| "Refresh members" / "Remove"                                   | Tooltips                                      | An organization's row | Refresh only for a subteam            | **⚑** New |
-| "Failed to save team settings" / "Failed to update team"       | Error toasts                                  |                       | A setting or organization edit failed |           |
+| String                                                                                                                | Kind                                          | Where                 | When                                                 | Review    |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------- | ---------------------------------------------------- | --------- |
+| "Team settings"                                                                                                       | Section header                                | The Team panel        | Always                                               | **⚑** New |
+| "Edit favorites" / "Everyone" / "Admins only"                                                                         | Row label, options                            | Team settings         | Always                                               | **⚑** New |
+| "Generic vendor"                                                                                                      | Row label                                     | Team settings         | Always                                               | **⚑** New |
+| "Require" / "Prefer" / "No preference" / "Avoid" / "Ban"                                                              | Options                                       | Generic vendor        | Always                                               | **⚑** New |
+| "Preferred vendors"                                                                                                   | Multi-select label                            | Team settings         | Always                                               | **⚑** New |
+| "Team colors" / "Name" / "Hex or RGB" / "Add" / "Remove color"                                                        | Section header, placeholders, button, tooltip | The Team panel        | Add while under six colors                           | **⚑** New |
+| "Organizations"                                                                                                       | Section header                                | The Team panel        | Always                                               | **⚑** New |
+| "{organization}, one Onshape team"                                                                                    | Row                                           | Under Organizations   | A subteam registration                               | **⚑** New |
+| "Remove"                                                                                                              | Tooltip                                       | An organization's row | Always                                               | **⚑** New |
+| "Admin team" / "Its members are the admins. Leave empty for the organizations' admins." / "Onshape team link" / "Set" | Input label, description, placeholder, button | Under Organizations   | No admin team                                        | **⚑** New |
+| "Admin team" / "{name}" / "Clear admin team"                                                                          | Row label, value, tooltip                     | Under Organizations   | An admin team                                        | **⚑** New |
+| "Sync members"                                                                                                        | Button                                        | Under Organizations   | Always                                               | **⚑** New |
+| "Failed to sync members"                                                                                              | Error toast                                   |                       | A roster Onshape wouldn't list                       | **⚑** New |
+| "Onshape wouldn't list {names}." / "You aren't in {name}."                                                            | Errors, from the server                       |                       | A sync that failed; an admin team without the caller | **⚑** New |
+| "Failed to save team settings" / "Failed to update team"                                                              | Error toasts                                  |                       | A setting or organization edit failed                |           |
 
 ## Favorites, recents and color
 

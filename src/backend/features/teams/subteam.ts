@@ -2,14 +2,14 @@ import { HttpStatus } from "http-status-ts";
 import { handledError } from "../../lib/api-error";
 import { type OAuthApi } from "../../lib/onshape/client";
 import { getTeam, getTeamMembers } from "../../lib/onshape/endpoints/teams";
-import { type SubteamMember } from "./contract";
+import { type OrganizationMember } from "./contract";
 
 /** The members of an Onshape team, refused unless the organization owns it. */
 export async function readSubteam(
     api: OAuthApi,
     subteamId: string,
     companyId: string
-): Promise<SubteamMember[]> {
+): Promise<OrganizationMember[]> {
     const team = await getTeam(api, subteamId);
     if (team.owner.id !== companyId) {
         throw handledError(

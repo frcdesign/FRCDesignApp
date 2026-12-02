@@ -62,16 +62,14 @@ export function toVendorPreferences(
 }
 
 /** An Onshape team's member, as a registration keeps it. */
-export interface SubteamMember {
+/** Someone on an organization's roster, as Onshape last listed it. */
+export interface OrganizationMember {
     userId: string;
-    /** Administers the Onshape team, which makes them the team's admin. */
+    /** Administers the company or its Onshape team, which makes them the team's admin. */
     admin: boolean;
 }
 
-/** A membership no launch has proven again in this long lapses. */
-export const MEMBERSHIP_DAYS = 90;
-
-/** How long a role or a subteam's members are trusted before a launch asks Onshape again. */
+/** How long a synced roster stands before a company admin's launch syncs it again. */
 export const ONSHAPE_RECHECK_HOURS = 24;
 
 export const MAX_TEAM_COLORS = 6;
@@ -163,13 +161,23 @@ export interface TeamOrganizationOut {
     companyId: string;
     kind: OrganizationKind;
     name: string;
-    /** The Onshape team whose members join; undefined for every editor. */
+    /** The Onshape team whose members join; undefined for everyone in the organization. */
     subteamId?: string;
+    /** When its roster was last read from Onshape, in epoch ms. */
+    syncedAt: number;
+}
+
+/** An Onshape team whose members are a team's admins, in place of its organizations' admins. */
+export interface AdminTeamOut {
+    id: string;
+    name: string;
 }
 
 /** What a team admin sees and manages. */
 export interface TeamAdminOut {
     organizations: TeamOrganizationOut[];
+    /** Undefined while the organizations' own admins are the team's. */
+    adminTeam?: AdminTeamOut;
 }
 
 /** What a team is ranked in: every use, and each feature's. */

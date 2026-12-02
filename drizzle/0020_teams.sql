@@ -31,7 +31,6 @@ CREATE TABLE `team_members` (
 	`role` text NOT NULL,
 	`joined_at` integer NOT NULL,
 	`last_seen_at` integer NOT NULL,
-	`role_checked_at` integer NOT NULL,
 	PRIMARY KEY(`team_id`, `user_id`),
 	FOREIGN KEY (`team_id`) REFERENCES `teams`(`id`) ON UPDATE no action ON DELETE cascade
 );
@@ -44,8 +43,8 @@ CREATE TABLE `team_organizations` (
 	`kind` text NOT NULL,
 	`name` text NOT NULL,
 	`subteam_id` text DEFAULT '' NOT NULL,
-	`subteam_members` text DEFAULT '[]' NOT NULL,
-	`synced_at` integer,
+	`members` text DEFAULT '[]' NOT NULL,
+	`synced_at` integer NOT NULL,
 	`registered_at` integer NOT NULL,
 	`registered_by` text NOT NULL,
 	FOREIGN KEY (`team_id`) REFERENCES `teams`(`id`) ON UPDATE no action ON DELETE cascade
@@ -76,6 +75,9 @@ CREATE TABLE `teams` (
 	`vendor_ranking` text DEFAULT '[]' NOT NULL,
 	`colors` text DEFAULT '[]' NOT NULL,
 	`generic_vendor` text DEFAULT 'any' NOT NULL,
+	`admin_team_id` text,
+	`admin_team_name` text,
+	`admin_team_members` text DEFAULT '[]' NOT NULL,
 	`registered_at` integer NOT NULL,
 	`registered_by` text NOT NULL
 );

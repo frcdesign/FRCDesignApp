@@ -5,7 +5,7 @@ import { getDb } from "../../db/client";
 import { firstTeams, teamOrganizations, teams } from "../../db/schema";
 import { handledError } from "../../lib/api-error";
 import { cacheMiddleware } from "../../lib/cache";
-import { type AppContext, getApp } from "../../lib/context";
+import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
 import {
@@ -35,21 +35,23 @@ import {
 } from "./guards";
 import { getTeamRecents } from "./recents";
 import { registerOrganization } from "./register";
-import { readSubteam } from "./subteam";
+import { isCompanyAdmin } from "./membership";
+import { applyRosters, readAdminTeam, syncTeam } from "./roster";
 import { getTeamReport } from "./report";
 import {
     chosenTeamStore,
     documentOwnerStore,
     getMyTeams,
     getOrganizationRegistrations,
-    companyAdminStore,
     getTeamsById,
     toFirstTeam
 } from "./store";
-import { getCompany } from "../../lib/onshape/endpoints/companies";
-import { describeError } from "../../lib/error-text";
+import { getTeam } from "../../lib/onshape/endpoints/teams";
 
 export const teamRoutes = getApp();
+
+/** An Onshape id: 24 hex digits. */
+const ONSHAPE_ID = /^[0-9a-f]{24}$/;
 
 /** GET /api/teams/context?documentId= */
 teamRoutes.get(
@@ -100,29 +102,6 @@ teamRoutes.get(
 );
 
 const SEARCH_LIMIT = 20;
-
-/** Whether the caller administers the company, cached a day; undefined when Onshape won't say. */
-async function isCompanyAdmin(
-    c: AppContext,
-    companyId: string,
-    userId: string
-): Promise<boolean | undefined> {
-    const key = `${companyId}:${userId}`;
-    const cached = await companyAdminStore.get(c.env.KV, key);
-    if (cached !== undefined) return cached;
-    try {
-        const admin =
-            (await getCompany(await c.var.getOnshapeApi(), companyId)).admin ===
-            true;
-        await companyAdminStore.put(c.env.KV, key, admin);
-        return admin;
-    } catch (error) {
-        console.warn(
-            `Failed to read a company's admins: ${describeError(error)}`
-        );
-        return undefined;
-    }
-}
 
 /** GET /api/teams/first?q=&program=: by number's leading digits, or name; every program without one. */
 teamRoutes.get(
@@ -218,19 +197,29 @@ teamRoutes.get(
     async (c) => {
         const teamId = getTeamParam(c);
         const db = getDb(c.env.DB);
-        const organizations = await db
-            .select()
-            .from(teamOrganizations)
-            .where(eq(teamOrganizations.teamId, teamId))
-            .all();
+        const [team, organizations] = await Promise.all([
+            db.select().from(teams).where(eq(teams.id, teamId)).get(),
+            db
+                .select()
+                .from(teamOrganizations)
+                .where(eq(teamOrganizations.teamId, teamId))
+                .all()
+        ]);
         return c.json({
             organizations: organizations.map((organization) => ({
                 id: organization.id,
                 companyId: organization.companyId,
                 kind: organization.kind,
                 name: organization.name,
-                subteamId: organization.subteamId || undefined
-            }))
+                subteamId: organization.subteamId || undefined,
+                syncedAt: organization.syncedAt.getTime()
+            })),
+            adminTeam: team?.adminTeamId
+                ? {
+                      id: team.adminTeamId,
+                      name: team.adminTeamName ?? team.adminTeamId
+                  }
+                : undefined
         } satisfies TeamAdminOut);
     }
 );
@@ -296,7 +285,9 @@ teamRoutes.delete(
     teamRoute() + "/organizations/:organizationId",
     requireTeamAdminMiddleware,
     async (c) => {
-        await getDb(c.env.DB)
+        const db = getDb(c.env.DB);
+        const teamId = getTeamParam(c);
+        await db
             .delete(teamOrganizations)
             .where(
                 and(
@@ -304,48 +295,80 @@ teamRoutes.delete(
                         teamOrganizations.id,
                         getRequiredParam(c, "organizationId")
                     ),
-                    eq(teamOrganizations.teamId, getTeamParam(c))
+                    eq(teamOrganizations.teamId, teamId)
                 )
             );
+        await applyRosters(db, teamId, new Date());
         return c.json({ success: true });
     }
 );
 
-/** POST /api/teams/:teamId/organizations/:organizationId/refresh: syncs a subteam's members. */
+/** POST /api/teams/:teamId/sync: reads every roster and the admin team again, under the caller's session. */
 teamRoutes.post(
-    teamRoute() + "/organizations/:organizationId/refresh",
+    teamRoute() + "/sync",
     requireTeamAdminMiddleware,
     async (c) => {
-        const db = getDb(c.env.DB);
-        const organization = await db
-            .select()
-            .from(teamOrganizations)
-            .where(
-                and(
-                    eq(
-                        teamOrganizations.id,
-                        getRequiredParam(c, "organizationId")
-                    ),
-                    eq(teamOrganizations.teamId, getTeamParam(c))
-                )
-            )
-            .get();
-        if (!organization?.subteamId) {
+        const failed = await syncTeam(
+            getDb(c.env.DB),
+            await c.var.getOnshapeApi(),
+            getTeamParam(c),
+            new Date()
+        );
+        if (failed.length > 0) {
             throw handledError(
-                "That organization has no Onshape team.",
-                HttpStatus.BAD_REQUEST
+                `Onshape wouldn't list ${failed.join(", ")}.`,
+                HttpStatus.BAD_GATEWAY
             );
         }
-        const subteamMembers = await readSubteam(
-            await c.var.getOnshapeApi(),
-            organization.subteamId,
-            organization.companyId
-        );
-        await db
-            .update(teamOrganizations)
-            .set({ subteamMembers, syncedAt: new Date() })
-            .where(eq(teamOrganizations.id, organization.id));
-        return c.json({});
+        return c.json({ success: true });
+    }
+);
+
+/** POST /api/teams/:teamId/admin-team: `{ adminTeamId? }`, an Onshape team whose members are the admins; none for the organizations' own. */
+teamRoutes.post(
+    teamRoute() + "/admin-team",
+    requireTeamAdminMiddleware,
+    validate(
+        "json",
+        z.object({ adminTeamId: z.string().regex(ONSHAPE_ID).optional() })
+    ),
+    async (c) => {
+        const { adminTeamId } = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        const teamId = getTeamParam(c);
+        if (adminTeamId === undefined) {
+            await db
+                .update(teams)
+                .set({
+                    adminTeamId: null,
+                    adminTeamName: null,
+                    adminTeamMembers: []
+                })
+                .where(eq(teams.id, teamId));
+        } else {
+            const api = await c.var.getOnshapeApi();
+            const [team, members] = await Promise.all([
+                getTeam(api, adminTeamId),
+                readAdminTeam(api, adminTeamId)
+            ]);
+            // Setting one you aren't in would leave you unable to undo it.
+            if (!members.includes(await c.var.getUserId())) {
+                throw handledError(
+                    `You aren't in ${team.name}.`,
+                    HttpStatus.BAD_REQUEST
+                );
+            }
+            await db
+                .update(teams)
+                .set({
+                    adminTeamId,
+                    adminTeamName: team.name,
+                    adminTeamMembers: members
+                })
+                .where(eq(teams.id, teamId));
+        }
+        await applyRosters(db, teamId, new Date());
+        return c.json({ success: true });
     }
 );
 

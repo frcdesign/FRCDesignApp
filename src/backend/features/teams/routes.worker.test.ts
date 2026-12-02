@@ -43,7 +43,7 @@ import {
     TeamContextSource,
     TeamRole,
     type FirstTeam,
-    type SubteamMember,
+    type OrganizationMember,
     type TeamContextOut,
     type TeamReportOut
 } from "./contract";
@@ -110,18 +110,17 @@ async function seedTeam(
         number?: number;
         companyId?: string;
         subteamId?: string;
-        subteamMembers?: SubteamMember[];
+        roster?: OrganizationMember[];
+        /** When the roster was last read from Onshape. */
+        syncedAt?: Date;
         admins?: string[];
         members?: string[];
-        /** When their memberships were last proven and their roles checked. */
-        seenAt?: Date;
     } = {}
 ): Promise<string> {
     const id = options.id ?? crypto.randomUUID();
     const number = options.number ?? 254;
     await seedFirst(number);
     const now = new Date();
-    const seenAt = options.seenAt ?? now;
     await db.insert(teams).values({
         id,
         program: Program.FRC,
@@ -136,8 +135,8 @@ async function seedTeam(
             kind: "enterprise" as never,
             name: "School",
             subteamId: options.subteamId ?? "",
-            subteamMembers: options.subteamMembers ?? [],
-            syncedAt: options.subteamId ? now : null,
+            members: options.roster ?? [],
+            syncedAt: options.syncedAt ?? now,
             registeredAt: now,
             registeredBy: "someone"
         });
@@ -151,9 +150,8 @@ async function seedTeam(
                 teamId: id,
                 userId,
                 role,
-                joinedAt: seenAt,
-                lastSeenAt: seenAt,
-                roleCheckedAt: seenAt
+                joinedAt: now,
+                lastSeenAt: now
             });
         }
     }
@@ -194,134 +192,222 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-describe("membership at launch", () => {
-    it("joins every editor of a registered organization", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
-        await launch(orgDocument());
-        expect(await memberIds(teamId)).toEqual([TEST_USER_ID]);
-    });
+function companyAdmin(admin: boolean) {
+    return vi
+        .spyOn(Companies, "getCompany")
+        .mockResolvedValue({ id: COMPANY, name: "School", admin });
+}
 
-    it("doesn't join a caller who can only view the document", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
-        await launch(orgDocument([OnshapePermission.READ]));
-        expect(await memberIds(teamId)).toEqual([]);
-    });
+/** The company's people as Onshape lists them, or only its admins when asked for those. */
+function companyUsers(
+    users: { id: string; admin?: boolean; guest?: boolean }[]
+) {
+    return vi
+        .spyOn(Companies, "getCompanyUsers")
+        .mockImplementation((_api, _companyId, adminsOnly) =>
+            Promise.resolve(
+                users
+                    .filter((user) => !adminsOnly || user.admin)
+                    .map((user) => ({
+                        admin: user.admin ?? false,
+                        guest: user.guest,
+                        user: { id: user.id }
+                    }))
+            )
+        );
+}
 
-    it("joins a subteam's team only for its members", async () => {
+function roleOf(teamId: string, userId = TEST_USER_ID) {
+    return db
+        .select({ role: teamMembers.role })
+        .from(teamMembers)
+        .where(
+            and(eq(teamMembers.teamId, teamId), eq(teamMembers.userId, userId))
+        )
+        .get()
+        .then((row) => row?.role);
+}
+
+function sync(teamId: string, userId = TEST_USER_ID) {
+    return createTestApp({ userId }).request(
+        `/api/teams/${teamId}/sync`,
+        jsonRequest("POST"),
+        env
+    );
+}
+
+const ADMIN_TEAM = "a".repeat(24);
+const DAY_AGO = new Date(Date.now() - 25 * 60 * 60 * 1000);
+
+describe("membership synced from Onshape", () => {
+    it("syncs a day-old roster on a company admin's launch, adding and removing people", async () => {
         const teamId = await seedTeam({
             companyId: COMPANY,
-            subteamId: "onshape-team",
-            subteamMembers: [{ userId: "in-subteam", admin: false }]
+            roster: [
+                { userId: TEST_USER_ID, admin: true },
+                { userId: "leaver", admin: false }
+            ],
+            syncedAt: DAY_AGO,
+            admins: [TEST_USER_ID],
+            members: ["leaver"]
         });
-        await launch(orgDocument(), "in-subteam");
-        await launch(orgDocument(), "outsider");
-        expect(await memberIds(teamId)).toEqual(["in-subteam"]);
+        companyAdmin(true);
+        companyUsers([
+            { id: TEST_USER_ID, admin: true },
+            { id: "newcomer" },
+            { id: "guest", guest: true }
+        ]);
+        await launch(orgDocument());
+        expect(await memberIds(teamId)).toEqual(
+            ["newcomer", TEST_USER_ID].sort()
+        );
+        expect(await roleOf(teamId, "newcomer")).toBe(TeamRole.MEMBER);
+        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
     });
 
-    function roleOf(teamId: string, userId = TEST_USER_ID) {
-        return db
-            .select({ role: teamMembers.role })
-            .from(teamMembers)
-            .where(
-                and(
-                    eq(teamMembers.teamId, teamId),
-                    eq(teamMembers.userId, userId)
-                )
-            )
-            .get()
-            .then((row) => row?.role);
-    }
-
-    function companyAdmin(admin: boolean) {
-        return vi
-            .spyOn(Companies, "getCompany")
-            .mockResolvedValue({ id: COMPANY, name: "School", admin });
-    }
-
-    it("makes a company's admin the team's admin, and its other editors members", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
-        companyAdmin(true);
-        await launch(orgDocument());
-        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
-
-        vi.restoreAllMocks();
+    it("doesn't sync on a member's launch", async () => {
+        await seedTeam({
+            companyId: COMPANY,
+            syncedAt: DAY_AGO,
+            members: ["student"]
+        });
+        const listed = companyUsers([{ id: "student" }]);
         companyAdmin(false);
         await launch(orgDocument(), "student");
-        expect(await roleOf(teamId, "student")).toBe(TeamRole.MEMBER);
+        expect(listed).not.toHaveBeenCalled();
     });
 
-    it("asks Onshape about a role once a day, then follows its answer", async () => {
-        const teamId = await seedTeam({
-            companyId: COMPANY,
-            admins: [TEST_USER_ID]
-        });
-        const asked = companyAdmin(false);
+    it("doesn't sync a roster synced within a day", async () => {
+        await seedTeam({ companyId: COMPANY, admins: [TEST_USER_ID] });
+        const listed = companyUsers([{ id: TEST_USER_ID, admin: true }]);
+        companyAdmin(true);
         await launch(orgDocument());
-        expect(asked).not.toHaveBeenCalled();
-        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
-
-        const dayAgo = new Date(Date.now() - 25 * 60 * 60 * 1000);
-        await db
-            .update(teamMembers)
-            .set({ roleCheckedAt: dayAgo })
-            .where(eq(teamMembers.teamId, teamId));
-        await launch(orgDocument());
-        expect(asked).toHaveBeenCalledOnce();
-        expect(await roleOf(teamId)).toBe(TeamRole.MEMBER);
+        expect(listed).not.toHaveBeenCalled();
     });
 
-    it("keeps the stored role when Onshape won't say", async () => {
+    it("keeps the last roster when Onshape won't list it", async () => {
         const teamId = await seedTeam({
             companyId: COMPANY,
+            roster: [
+                { userId: TEST_USER_ID, admin: true },
+                { userId: "student", admin: false }
+            ],
             admins: [TEST_USER_ID],
-            seenAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+            members: ["student"]
         });
-        vi.spyOn(Companies, "getCompany").mockRejectedValue(new Error("403"));
-        await launch(orgDocument());
-        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
+        vi.spyOn(Companies, "getCompanyUsers").mockRejectedValue(
+            new Error("403")
+        );
+        expect((await sync(teamId)).status).toBe(502);
+        expect(await memberIds(teamId)).toEqual(
+            ["student", TEST_USER_ID].sort()
+        );
     });
 
-    it("makes an Onshape team's admin the team's admin, re-reading a day-old subteam", async () => {
+    it("lets a subteam's members join, administered by its admins and the company's", async () => {
         const teamId = await seedTeam({
             companyId: COMPANY,
             subteamId: "onshape-team",
-            subteamMembers: []
+            admins: [TEST_USER_ID]
         });
-        await db
-            .update(teamOrganizations)
-            .set({ syncedAt: new Date(Date.now() - 25 * 60 * 60 * 1000) })
-            .where(eq(teamOrganizations.teamId, teamId));
         vi.spyOn(Teams, "getTeam").mockResolvedValue({
             id: "onshape-team",
             name: "FRC",
             owner: { type: OnshapeOwnerType.COMPANY, id: COMPANY }
         });
         vi.spyOn(Teams, "getTeamMembers").mockResolvedValue([
-            { admin: true, member: { id: TEST_USER_ID } }
+            { admin: false, member: { id: "student" } },
+            { admin: true, member: { id: "lead" } }
         ]);
-        companyAdmin(false);
-        await launch(orgDocument());
+        companyUsers([{ id: TEST_USER_ID, admin: true }, { id: "outsider" }]);
+        expect((await sync(teamId)).status).toBe(200);
+        expect(await memberIds(teamId)).toEqual(
+            ["lead", "student", TEST_USER_ID].sort()
+        );
+        expect(await roleOf(teamId, "lead")).toBe(TeamRole.ADMIN);
+        expect(await roleOf(teamId, "student")).toBe(TeamRole.MEMBER);
         expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
     });
 
-    it("lets a membership no launch proved in 90 days lapse", async () => {
+    it("lets an admin team decide the admins, and clearing it hands them back", async () => {
         const teamId = await seedTeam({
-            members: [TEST_USER_ID],
-            seenAt: new Date(Date.now() - 91 * 24 * 60 * 60 * 1000)
+            companyId: COMPANY,
+            roster: [
+                { userId: TEST_USER_ID, admin: false },
+                { userId: "principal", admin: true },
+                { userId: "mentor", admin: false }
+            ],
+            admins: [TEST_USER_ID, "principal"],
+            members: ["mentor"]
         });
-        expect((await getContext()).teams).toEqual([]);
-        const report = await createTestApp().request(
-            `/api/teams/${teamId}/report`,
-            jsonRequest("GET"),
+        vi.spyOn(Teams, "getTeam").mockResolvedValue({
+            id: ADMIN_TEAM,
+            name: "Leads",
+            owner: { type: OnshapeOwnerType.COMPANY, id: COMPANY }
+        });
+        vi.spyOn(Teams, "getTeamMembers").mockResolvedValue([
+            { admin: false, member: { id: TEST_USER_ID } },
+            { admin: false, member: { id: "mentor" } }
+        ]);
+        const setAdminTeam = (adminTeamId?: string) =>
+            createTestApp().request(
+                `/api/teams/${teamId}/admin-team`,
+                jsonRequest("POST", { adminTeamId }),
+                env
+            );
+
+        expect((await setAdminTeam(ADMIN_TEAM)).status).toBe(200);
+        expect(await roleOf(teamId, "mentor")).toBe(TeamRole.ADMIN);
+        expect(await roleOf(teamId, "principal")).toBe(TeamRole.MEMBER);
+        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
+
+        expect((await setAdminTeam()).status).toBe(200);
+        expect(await roleOf(teamId, "principal")).toBe(TeamRole.ADMIN);
+        expect(await roleOf(teamId)).toBe(TeamRole.MEMBER);
+    });
+
+    it("refuses an admin team the caller isn't in", async () => {
+        const teamId = await seedTeam({ admins: [TEST_USER_ID] });
+        vi.spyOn(Teams, "getTeam").mockResolvedValue({
+            id: ADMIN_TEAM,
+            name: "Leads",
+            owner: { type: OnshapeOwnerType.COMPANY, id: COMPANY }
+        });
+        vi.spyOn(Teams, "getTeamMembers").mockResolvedValue([
+            { admin: false, member: { id: "someone-else" } }
+        ]);
+        const res = await createTestApp().request(
+            `/api/teams/${teamId}/admin-team`,
+            jsonRequest("POST", { adminTeamId: ADMIN_TEAM }),
             env
         );
-        expect(report.status).toBe(403);
+        expect(res.status).toBe(400);
+        expect(await roleOf(teamId)).toBe(TeamRole.ADMIN);
+    });
+
+    it("removes an organization's people with it", async () => {
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            roster: [{ userId: "student", admin: false }],
+            admins: [TEST_USER_ID],
+            members: ["student"]
+        });
+        const [organization] = await db.select().from(teamOrganizations);
+        await createTestApp().request(
+            `/api/teams/${teamId}/organizations/${organization.id}`,
+            jsonRequest("DELETE"),
+            env
+        );
+        expect(await memberIds(teamId)).toEqual([]);
     });
 });
 
 describe("team context", () => {
     it("credits an organization's document to its team", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            members: [TEST_USER_ID]
+        });
         await launch(orgDocument());
 
         const context = await getContext(ORG_DOC);
@@ -335,7 +421,10 @@ describe("team context", () => {
     });
 
     it("keeps the document's team even after choosing Personal", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            members: [TEST_USER_ID]
+        });
         await launch(orgDocument());
         await choose(PERSONAL);
         expect((await getContext(ORG_DOC)).current?.teamId).toBe(teamId);
@@ -369,16 +458,16 @@ describe("team context", () => {
         const frc = await seedTeam({
             companyId: COMPANY,
             subteamId: "frc",
-            subteamMembers: [{ userId: TEST_USER_ID, admin: false }]
+            members: [TEST_USER_ID]
         });
-        const ftc = await seedTeam({ number: 9999 });
+        const ftc = await seedTeam({ number: 9999, members: [TEST_USER_ID] });
         await db.insert(teamOrganizations).values({
             teamId: ftc,
             companyId: COMPANY,
             kind: "enterprise" as never,
             name: "School",
             subteamId: "ftc",
-            subteamMembers: [{ userId: TEST_USER_ID, admin: false }],
+            syncedAt: new Date(),
             registeredAt: new Date(),
             registeredBy: "someone"
         });
@@ -433,6 +522,7 @@ describe("POST /api/teams/register", () => {
             name: "School",
             admin
         });
+        companyUsers([{ id: TEST_USER_ID, admin }, { id: "student" }]);
     }
 
     it("creates the team with the caller as its admin", async () => {
@@ -458,6 +548,7 @@ describe("POST /api/teams/register", () => {
             }
         ]);
         expect(context.organization?.name).toBe("School");
+        expect(await roleOf(teamId, "student")).toBe(TeamRole.MEMBER);
     });
 
     it("refuses anyone but a company admin", async () => {
@@ -529,8 +620,9 @@ describe("POST /api/teams/register", () => {
         });
         expect(res.status).toBe(200);
         const row = await db.select().from(teamOrganizations).get();
-        expect(row?.subteamMembers).toEqual([
-            { userId: "student", admin: false }
+        expect(row?.members).toEqual([
+            { userId: "student", admin: false },
+            { userId: TEST_USER_ID, admin: true }
         ]);
     });
 
@@ -691,7 +783,10 @@ describe("team usage", () => {
     }
 
     it("credits an insert to the team and its rollups", async () => {
-        const teamId = await seedTeam({ companyId: COMPANY });
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            members: [TEST_USER_ID]
+        });
         await launch(orgDocument());
         await recordInserts(env, TEST_USER_ID, [insertInto(ORG_DOC)]);
 

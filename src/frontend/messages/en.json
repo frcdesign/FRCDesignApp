@@ -1429,7 +1429,6 @@
     "teamColorPlaceholder": "Hex or RGB",
     "teamOrganizations": "Organizations",
     "teamOrganizationSubteam": "{organization}, one Onshape team",
-    "teamRefreshSubteam": "Refresh members",
     "teamRemove": "Remove",
     "teamFirstTeams": "FIRST teams",
     "teamRefreshFirst": "Refresh",
@@ -1474,5 +1473,12 @@
     "teamMedalBronze": "Bronze",
     "teamDashboardTeams": "Teams",
     "teamDashboardUsesPerMember": "Uses per member",
-    "teamDashboardYourTeam": "Your team"
+    "teamDashboardYourTeam": "Your team",
+    "teamSyncMembers": "Sync members",
+    "teamSyncFailed": "Failed to sync members",
+    "teamAdminTeam": "Admin team",
+    "teamAdminTeamDescription": "Its members are the admins. Leave empty for the organizations' admins.",
+    "teamAdminTeamPlaceholder": "Onshape team link",
+    "teamAdminTeamSet": "Set",
+    "teamAdminTeamClear": "Clear admin team"
 }

@@ -24,7 +24,7 @@ import {
     GenericVendorPolicy,
     OrganizationKind,
     Program,
-    type SubteamMember,
+    type OrganizationMember,
     type TeamColor,
     TeamRole
 } from "../features/teams/contract";
@@ -349,6 +349,14 @@ export const teams = sqliteTable(
             .$type<GenericVendorPolicy>()
             .notNull()
             .default(GenericVendorPolicy.ANY),
+        // An Onshape team whose members are the team's admins; null for its organizations' admins.
+        adminTeamId: text("admin_team_id"),
+        adminTeamName: text("admin_team_name"),
+        // The admin team's members as last synced.
+        adminTeamMembers: text("admin_team_members", { mode: "json" })
+            .$type<string[]>()
+            .notNull()
+            .default([]),
         registeredAt: integer("registered_at", {
             mode: "timestamp_ms"
         }).notNull(),
@@ -374,15 +382,15 @@ export const teamOrganizations = sqliteTable(
         kind: text("kind").$type<OrganizationKind>().notNull(),
         // As Onshape named it at registration.
         name: text("name").notNull(),
-        // Empty for every editor: SQLite's unique lets nulls repeat.
+        // Empty for everyone in the organization: SQLite's unique lets nulls repeat.
         subteamId: text("subteam_id").notNull().default(""),
-        // The subteam's members as last synced from Onshape; empty without one.
-        subteamMembers: text("subteam_members", { mode: "json" })
-            .$type<SubteamMember[]>()
+        // Its roster as last synced from Onshape: the subteam's members, or the company's people.
+        members: text("members", { mode: "json" })
+            .$type<OrganizationMember[]>()
             .notNull()
             .default([]),
-        // When `subteam_members` was last read from Onshape; a launch re-reads it a day on.
-        syncedAt: integer("synced_at", { mode: "timestamp_ms" }),
+        // When `members` was last read from Onshape; a company admin's launch syncs it a day on.
+        syncedAt: integer("synced_at", { mode: "timestamp_ms" }).notNull(),
         registeredAt: integer("registered_at", {
             mode: "timestamp_ms"
         }).notNull(),
@@ -402,15 +410,11 @@ export const teamMembers = sqliteTable(
             .notNull()
             .references(() => teams.id, { onDelete: "cascade" }),
         userId: text("user_id").notNull(),
-        // Inherited from Onshape: an admin of a registered organization or subteam.
+        // Synced from Onshape: the union of its organizations' rosters, and its admin team.
         role: text("role").$type<TeamRole>().notNull(),
         joinedAt: integer("joined_at", { mode: "timestamp_ms" }).notNull(),
-        // Moved by every launch that proves membership again; lapses past `MEMBERSHIP_DAYS`.
-        lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" }).notNull(),
-        // When Onshape last said whether they administer it; a launch asks again a day on.
-        roleCheckedAt: integer("role_checked_at", {
-            mode: "timestamp_ms"
-        }).notNull()
+        // Their latest launch from one of its organizations' documents, or when they joined; orders their teams.
+        lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" }).notNull()
     },
     (t) => [
         primaryKey({ columns: [t.teamId, t.userId] }),

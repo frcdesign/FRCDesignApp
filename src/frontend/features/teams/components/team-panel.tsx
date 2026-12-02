@@ -27,6 +27,7 @@ import {
     TeamContextSource,
     TeamRole,
     teamLabel,
+    type AdminTeamOut,
     type MyTeam
 } from "@backend/features/teams/contract";
 import { getVendorName, Vendor } from "@backend/features/library/vendors";
@@ -51,8 +52,10 @@ import {
     useTeamAdminMutation,
     useTeamAdminQuery,
     useTeamContextQuery,
+    useSyncTeamMutation,
     useTeamSettingsMutation
 } from "../queries";
+import { parseOnshapeTeamId } from "../onshape-team";
 
 /** The Team panel: which team, its dashboard, registering, and the current team's settings for its admins. */
 export function TeamPanelContent(): ReactNode {
@@ -334,47 +337,33 @@ interface TeamOrganizationsProps {
     teamId: string;
 }
 
-/** The organizations and Onshape teams whose people are the team. */
+/** The organizations and Onshape teams whose people are the team, synced from Onshape. */
 function TeamOrganizations(props: TeamOrganizationsProps): ReactNode {
     const { teamId } = props;
     const adminQuery = useTeamAdminQuery(teamId);
     const removeOrganization = useTeamAdminMutation((id: string) =>
         teamApi.removeOrganization(teamId, id)
     );
-    const refreshOrganization = useTeamAdminMutation((id: string) =>
-        teamApi.refreshOrganization(teamId, id)
-    );
+    const syncMutation = useSyncTeamMutation(teamId);
 
     if (!adminQuery.data) return null;
 
     return (
-        <Stack gap={4}>
-            {adminQuery.data.organizations.map((organization) => (
-                <Group
-                    key={organization.id}
-                    justify="space-between"
-                    wrap="nowrap"
-                >
-                    <Text size="sm">
-                        {organization.subteamId
-                            ? m.teamOrganizationSubteam({
-                                  organization: organization.name
-                              })
-                            : organization.name}
-                    </Text>
-                    <Group gap={4} wrap="nowrap">
-                        {organization.subteamId && (
-                            <ActionIcon
-                                variant="subtle"
-                                title={m.teamRefreshSubteam()}
-                                loading={refreshOrganization.isPending}
-                                onClick={() =>
-                                    refreshOrganization.mutate(organization.id)
-                                }
-                            >
-                                <ArrowsClockwiseIcon />
-                            </ActionIcon>
-                        )}
+        <Stack gap="xs">
+            <Stack gap={4}>
+                {adminQuery.data.organizations.map((organization) => (
+                    <Group
+                        key={organization.id}
+                        justify="space-between"
+                        wrap="nowrap"
+                    >
+                        <Text size="sm">
+                            {organization.subteamId
+                                ? m.teamOrganizationSubteam({
+                                      organization: organization.name
+                                  })
+                                : organization.name}
+                        </Text>
                         <ActionIcon
                             variant="subtle"
                             color="red"
@@ -386,9 +375,81 @@ function TeamOrganizations(props: TeamOrganizationsProps): ReactNode {
                             <TrashIcon />
                         </ActionIcon>
                     </Group>
-                </Group>
-            ))}
+                ))}
+            </Stack>
+            <AdminTeamRow
+                teamId={teamId}
+                adminTeam={adminQuery.data.adminTeam}
+            />
+            <Button
+                leftSection={<ArrowsClockwiseIcon />}
+                loading={syncMutation.isPending}
+                onClick={() => syncMutation.mutate()}
+            >
+                {m.teamSyncMembers()}
+            </Button>
         </Stack>
+    );
+}
+
+interface AdminTeamRowProps {
+    teamId: string;
+    adminTeam: AdminTeamOut | undefined;
+}
+
+/** An Onshape team whose members are the admins, set by link; clearing it hands admin back to the organizations' admins. */
+function AdminTeamRow(props: AdminTeamRowProps): ReactNode {
+    const { teamId, adminTeam } = props;
+    const [input, setInput] = useState("");
+    const setAdminTeam = useTeamAdminMutation(
+        (adminTeamId: string | undefined) =>
+            teamApi.setAdminTeam(teamId, adminTeamId)
+    );
+    const inputId = useId();
+    const adminTeamId = input.trim() ? parseOnshapeTeamId(input) : undefined;
+    const invalid = input.trim() !== "" && adminTeamId === undefined;
+
+    if (adminTeam) {
+        return (
+            <InputRow label={m.teamAdminTeam()}>
+                <Group gap={4} wrap="nowrap">
+                    <Text size="sm">{adminTeam.name}</Text>
+                    <ActionIcon
+                        variant="subtle"
+                        title={m.teamAdminTeamClear()}
+                        loading={setAdminTeam.isPending}
+                        onClick={() => setAdminTeam.mutate(undefined)}
+                    >
+                        <XIcon />
+                    </ActionIcon>
+                </Group>
+            </InputRow>
+        );
+    }
+    return (
+        <Group gap="xs" align="flex-end" wrap="nowrap">
+            <TextInput
+                id={inputId}
+                flex={1}
+                label={m.teamAdminTeam()}
+                description={m.teamAdminTeamDescription()}
+                placeholder={m.teamAdminTeamPlaceholder()}
+                value={input}
+                onChange={(event) => setInput(event.currentTarget.value)}
+                error={invalid ? m.teamRegisterSubteamInvalid() : undefined}
+            />
+            <Button
+                disabled={adminTeamId === undefined}
+                loading={setAdminTeam.isPending}
+                onClick={() =>
+                    setAdminTeam.mutate(adminTeamId, {
+                        onSuccess: () => setInput("")
+                    })
+                }
+            >
+                {m.teamAdminTeamSet()}
+            </Button>
+        </Group>
     );
 }
 

@@ -1,4 +1,4 @@
-/** Registering an organization to a team: the only team flow that asks Onshape anything. */
+/** Registering an organization to a team, which reads its roster from Onshape. */
 import { and, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { BatchItem } from "drizzle-orm/batch";
@@ -9,9 +9,9 @@ import { type AppContext } from "../../lib/context";
 import { getCompany } from "../../lib/onshape/endpoints/companies";
 import { getDocument } from "../../lib/onshape/endpoints/documents";
 import { type RegisterTeamIn, TeamRole } from "./contract";
-import { readSubteam } from "./subteam";
+import { applyRosters, readRoster } from "./roster";
 import { toDocumentOwner } from "./membership";
-import { documentOwnerStore, getRole, upsertMember } from "./store";
+import { documentOwnerStore, getRole } from "./store";
 
 /** Returns the team the organization joined. */
 export async function registerOrganization(
@@ -40,10 +40,6 @@ export async function registerOrganization(
             `Only an admin of ${company.name} can register it to a team.`
         );
     }
-    const subteamMembers = request.subteamId
-        ? await readSubteam(api, request.subteamId, owner.companyId)
-        : [];
-
     const subteamId = request.subteamId ?? "";
     const taken = await db
         .select({ id: teamOrganizations.id })
@@ -121,6 +117,11 @@ export async function registerOrganization(
         throw handledError("Choose a team.", HttpStatus.BAD_REQUEST);
     }
 
+    // Last of the reads: every check that could refuse is done.
+    const members = await readRoster(api, {
+        companyId: owner.companyId,
+        subteamId
+    });
     writes.push(
         db.insert(teamOrganizations).values({
             teamId,
@@ -128,13 +129,13 @@ export async function registerOrganization(
             kind: owner.kind,
             name: company.name,
             subteamId,
-            subteamMembers,
-            syncedAt: request.subteamId ? now : null,
+            members,
+            syncedAt: now,
             registeredAt: now,
             registeredBy: userId
-        }),
-        upsertMember(db, teamId, userId, TeamRole.ADMIN, now)
+        })
     );
     await db.batch([writes[0], ...writes.slice(1)]);
+    await applyRosters(db, teamId, now);
     return teamId;
 }

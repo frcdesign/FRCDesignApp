@@ -73,7 +73,8 @@ function renderPanel(context: TeamContextOut, documentId?: string) {
                 id: "organization-1",
                 companyId: "company-1",
                 kind: OrganizationKind.CLASSROOM,
-                name: "Poof High"
+                name: "Poof High",
+                syncedAt: 0
             }
         ]
     });

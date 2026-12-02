@@ -174,9 +174,19 @@ export function useTeamAdminMutation<T>(run: (input: T) => Promise<unknown>) {
 export const teamApi = {
     removeOrganization: (teamId: string, organizationId: string) =>
         apiDelete(`${toTeamPath(teamId)}/organizations/${organizationId}`),
-    refreshOrganization: (teamId: string, organizationId: string) =>
-        apiPost(`${toTeamPath(teamId)}/organizations/${organizationId}/refresh`)
+    setAdminTeam: (teamId: string, adminTeamId: string | undefined) =>
+        apiPost(`${toTeamPath(teamId)}/admin-team`, { body: { adminTeamId } })
 };
+
+/** Reads the team's rosters and admin team from Onshape again. */
+export function useSyncTeamMutation(teamId: string) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: () => apiPost(`${toTeamPath(teamId)}/sync`),
+        onError: (error) => showReportableErrorToast(m.teamSyncFailed(), error),
+        onSettled: invalidate
+    });
+}
 
 export function useTeamReportQuery(teamId: string) {
     return useQuery({
