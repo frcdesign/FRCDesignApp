@@ -1349,9 +1349,5 @@
     "demoDocument": "Demo document",
     "demoDocumentOff": "Off",
     "demoDocumentPartStudio": "Part Studio",
-    "demoDocumentAssembly": "Assembly",
-    "companionGet": "Get {name}",
-    "companionConnected": "{name} connected",
-    "companionTip": "Tip: Get the {name} extension to preview Auto Assembly's parts in Onshape, and flip them there.",
-    "companionTipAction": "Get it"
+    "demoDocumentAssembly": "Assembly"
 }

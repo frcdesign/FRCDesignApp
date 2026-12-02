@@ -4,11 +4,10 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import {
     type ExistingScrew,
     type FastenerMode,
-    FLIP_SCREWS_KEY,
     SelectionMode
 } from "@backend/features/auto-assembly/contract";
 import { StudioInput } from "@backend/features/auto-assembly/studios";
-import { type OnshapeSelection, selectionKey } from "../../lib/selection";
+import { type OnshapeSelection } from "../../lib/selection";
 import { type Choices, defaultChoices, Part } from "./options";
 import { FormInput } from "./parameters";
 
@@ -30,10 +29,6 @@ interface AutoAssemblyState extends Choices {
     replaced: OnshapeSelection[];
     /** The planar face the Face stop condition stops at: one at most. */
     stopFace: OnshapeSelection[];
-    /** The targets fastened from the far end of their holes, by `selectionKey`. */
-    flipped: string[];
-    /** Every screw to update goes in from the other end of its holes. */
-    flipScrews: boolean;
     /**
      * The inputs set by hand since the panel opened or a run started
      * (`specifiedKey`), as Onshape's editing logic calls them specified: what's
@@ -59,18 +54,7 @@ interface AutoAssemblyState extends Choices {
     setExcluded: (excluded: OnshapeSelection[]) => void;
     setReplaced: (replaced: OnshapeSelection[]) => void;
     setStopFace: (stopFace: OnshapeSelection[]) => void;
-    /** Flips a target by its key, or every screw by `FLIP_SCREWS_KEY`, or flips it back. */
-    toggleFlip: (key: string) => void;
 }
-
-/** No picks, so nothing flipped. */
-const NO_PICKS = {
-    targets: [],
-    excluded: [],
-    replaced: [],
-    flipped: [],
-    flipScrews: false
-};
 
 /** Each washer's and the nut's vendor follows the screw's, but where it's specified; each settles back to one making it. */
 function withVendor(
@@ -142,8 +126,6 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
             excluded: [],
             replaced: [],
             stopFace: [],
-            flipped: [],
-            flipScrews: false,
             specified: [],
             open: () => set({ specified: [] }),
             setForm: (id, value) =>
@@ -151,7 +133,7 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                     form: { ...state.form, [id]: value },
                     // Picks of one kind mean nothing as the other
                     ...(id === FormInput.SELECT_BY && state.form[id] !== value
-                        ? NO_PICKS
+                        ? { targets: [], excluded: [], replaced: [] }
                         : {})
                 })),
             setMode: (mode) => set({ mode }),
@@ -185,11 +167,13 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                         ...state.form,
                         [FormInput.SELECT_BY]: SelectionMode.SCREWS
                     },
-                    ...NO_PICKS,
+                    targets: [],
+                    excluded: [],
                     replaced: [screw],
                     specified: []
                 })),
-            finishRun: () => set({ ...NO_PICKS, specified: [] }),
+            finishRun: () =>
+                set({ targets: [], excluded: [], replaced: [], specified: [] }),
             setPart: (part, id, value) =>
                 set((state) => ({
                     parts: {
@@ -209,49 +193,11 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                         specifiedKey(part, ADDED)
                     )
                 })),
-            setTargets: (targets) =>
-                set((state) => {
-                    const keys = new Set(targets.map(selectionKey));
-                    return {
-                        targets,
-                        flipped: state.flipped.filter((key) => keys.has(key))
-                    };
-                }),
+            setTargets: (targets) => set({ targets }),
             setExcluded: (excluded) => set({ excluded }),
-            // Flipping every screw was asked for these screws, not the next ones
-            setReplaced: (replaced) =>
-                set((state) => {
-                    // As sets: one selection message can name a part twice
-                    const keys = new Set(replaced.map(selectionKey));
-                    const before = new Set(state.replaced.map(selectionKey));
-                    const isSame =
-                        keys.size === before.size &&
-                        [...before].every((key) => keys.has(key));
-                    return isSame
-                        ? { replaced }
-                        : { replaced, flipScrews: false };
-                }),
+            setReplaced: (replaced) => set({ replaced }),
             // A new pick takes the old one's place
-            setStopFace: (stopFace) => set({ stopFace: stopFace.slice(-1) }),
-            toggleFlip: (key) =>
-                set((state) => {
-                    if (key === FLIP_SCREWS_KEY) {
-                        return { flipScrews: !state.flipScrews };
-                    }
-                    if (state.flipped.includes(key)) {
-                        return {
-                            flipped: state.flipped.filter(
-                                (each) => each !== key
-                            )
-                        };
-                    }
-                    // Only a pick can be flipped; an arrow from a check that's since changed is ignored
-                    return state.targets.some(
-                        (target) => selectionKey(target) === key
-                    )
-                        ? { flipped: [...state.flipped, key] }
-                        : {};
-                })
+            setStopFace: (stopFace) => set({ stopFace: stopFace.slice(-1) })
         }),
         {
             name: "autoAssembly",

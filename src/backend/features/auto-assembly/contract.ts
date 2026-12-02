@@ -1,5 +1,4 @@
 /** What Auto Assembly's routes take and answer. A leaf module: the client imports it. */
-import { type FlipHandle, type PreviewPart } from "../previews/contract";
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
@@ -153,10 +152,6 @@ export interface PickCheckOut {
     holeSize?: string;
     /** Whether that hole is countersunk: what Head follows until it's chosen by hand. */
     isHoleCountersunk?: boolean;
-    /** Every part a run would insert, where it would go; only when planned. */
-    previews?: PreviewPart[];
-    /** A flip arrow on each hole a run would fasten, keyed by what clicking it flips (`flipKeyOf`); only when planned. */
-    flips?: FlipHandle[];
     /** The first screw to update and what's on it: what the form follows until it's chosen by hand. */
     existingScrew?: ExistingScrew;
 }
@@ -168,9 +163,6 @@ export interface ExistingScrew {
     nut?: Selection;
     nutWasher?: Selection;
 }
-
-/** A flip handle's key for every screw to update at once, as `flipScrews` flips them. */
-export const FLIP_SCREWS_KEY = "screws";
 
 /** Which of the form's lists a pick was made in. */
 export enum PickList {

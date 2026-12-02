@@ -8,7 +8,5 @@ export enum Hint {
     /** Seen once an insert has fastened to picked circular edges, rather than on opening. */
     FASTENED_TO_CIRCULAR_EDGES = "fastened-to-circular-edges",
     /** Seen once the splash screen is answered or closed. */
-    SAW_SPLASH_SCREEN = "saw-splash-screen",
-    /** Seen once the Companion has answered, on any computer. */
-    CONNECTED_COMPANION = "connected-companion"
+    SAW_SPLASH_SCREEN = "saw-splash-screen"
 }

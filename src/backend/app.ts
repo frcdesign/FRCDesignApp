@@ -19,7 +19,6 @@ import { insertLocationRoutes } from "./features/insert-location/routes";
 import { insertableRoutes } from "./features/library/insertables/routes";
 import { libraryRoutes } from "./features/library/routes";
 import { thumbnailRoutes } from "./features/thumbnails/routes";
-import { previewMeshRoutes } from "./features/previews/routes";
 import { versionManagerRoutes } from "./features/version-manager/routes";
 import { autoAssemblyRoutes } from "./features/auto-assembly/routes";
 import { massAnalysisRoutes } from "./features/mass-analysis/routes";
@@ -48,7 +47,6 @@ const apiRoutes = [
     insertLocationRoutes,
     configurationRoutes,
     thumbnailRoutes,
-    previewMeshRoutes,
     favoriteRoutes,
     recentRoutes,
     buildStatusRoutes,
