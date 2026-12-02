@@ -5,11 +5,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.07645,
   "toothAngle": 4.5,
-  "rootAngle": 61.1403,
+  "rootAngle": 60.2335,
   "tipAngle": 65.9941,
   "gapReach": [
-   0.71437,
-   1.00082
+   0.71491,
+   1.00158
   ],
   "outline": [
    [
@@ -275,11 +275,11 @@
   "pressureAngle": 20,
   "thickness": 0.07793,
   "toothAngle": 9,
-  "rootAngle": 23.3832,
+  "rootAngle": 23.3663,
   "tipAngle": 29.1284,
   "gapReach": [
-   0.71485,
-   1.00151
+   0.71486,
+   1.00153
   ],
   "outline": [
    [
@@ -443,11 +443,11 @@
   "pressureAngle": 18.75,
   "thickness": 0.0772,
   "toothAngle": 9,
-  "rootAngle": 40.0729,
+  "rootAngle": 39.9696,
   "tipAngle": 49.0446,
   "gapReach": [
-   0.60613,
-   1.00371
+   0.60556,
+   1.00387
   ],
   "outline": [
    [
@@ -589,11 +589,11 @@
   "pressureAngle": 18.75,
   "thickness": 0.0772,
   "toothAngle": 9,
-  "rootAngle": 40.0722,
+  "rootAngle": 39.9696,
   "tipAngle": 49.0446,
   "gapReach": [
-   0.66304,
-   1.00371
+   0.66314,
+   1.00387
   ],
   "outline": [
    [
@@ -775,11 +775,11 @@
   "pressureAngle": 18.75,
   "thickness": 0.09135,
   "toothAngle": 9,
-  "rootAngle": 39.9976,
+  "rootAngle": 39.9694,
   "tipAngle": 49.0446,
   "gapReach": [
-   0.62526,
-   1.00382
+   0.62528,
+   1.00387
   ],
   "outline": [
    [
@@ -1010,11 +1010,11 @@
   "pressureAngle": 16.25,
   "thickness": 0.07765,
   "toothAngle": 12,
-  "rootAngle": 15.4274,
+  "rootAngle": 15.418,
   "tipAngle": 20.8493,
   "gapReach": [
-   0.73116,
-   1.00138
+   0.73117,
+   1.00139
   ],
   "outline": [
    [
@@ -1213,11 +1213,11 @@
   "pressureAngle": 16.5,
   "thickness": 0.07645,
   "toothAngle": 4,
-  "rootAngle": 69.9222,
+  "rootAngle": 68.5481,
   "tipAngle": 73.9785,
   "gapReach": [
-   0.73045,
-   0.99824
+   0.73117,
+   0.99923
   ],
   "outline": [
    [
@@ -1452,11 +1452,11 @@
   "pressureAngle": 16.5,
   "thickness": 0.07645,
   "toothAngle": 4.353,
-  "rootAngle": 69.9222,
+  "rootAngle": 68.5481,
   "tipAngle": 73.9791,
   "gapReach": [
-   0.73045,
-   0.99824
+   0.73117,
+   0.99923
   ],
   "outline": [
    [
@@ -1600,11 +1600,11 @@
   "pressureAngle": 16.25,
   "thickness": 0.07766,
   "toothAngle": 18.796,
-  "rootAngle": 15.4265,
+  "rootAngle": 15.418,
   "tipAngle": 20.8493,
   "gapReach": [
-   0.73116,
-   1.00138
+   0.73117,
+   1.00139
   ],
   "outline": [
    [
@@ -1803,11 +1803,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.09239,
   "toothAngle": 3.999,
-  "rootAngle": 69.7867,
+  "rootAngle": 68.55,
   "tipAngle": 73.9817,
   "gapReach": [
-   0.71924,
-   1.00047
+   0.7199,
+   1.00138
   ],
   "outline": [
    [
@@ -2322,10 +2322,10 @@
   "pressureAngle": 20,
   "thickness": 0.08516,
   "toothAngle": 12.001,
-  "rootAngle": 15.4201,
+  "rootAngle": 15.4163,
   "tipAngle": 20.8483,
   "gapReach": [
-   0.71439,
+   0.71438,
    1.00149
   ],
   "outline": [
@@ -2477,11 +2477,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.09239,
   "toothAngle": 3.999,
-  "rootAngle": 69.7867,
+  "rootAngle": 68.55,
   "tipAngle": 73.9817,
   "gapReach": [
-   0.71924,
-   1.00047
+   0.7199,
+   1.00138
   ],
   "outline": [
    [
@@ -2996,11 +2996,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.12996,
   "toothAngle": 12,
-  "rootAngle": 39.687,
+  "rootAngle": 39.6537,
   "tipAngle": 49.3354,
   "gapReach": [
-   0.59468,
-   1.00395
+   0.59439,
+   1.00401
   ],
   "outline": [
    [
@@ -3210,11 +3210,11 @@
   "pressureAngle": 20,
   "thickness": 0.13086,
   "toothAngle": 6,
-  "rootAngle": 38.742,
+  "rootAngle": 38.5989,
   "tipAngle": 50.3758,
   "gapReach": [
-   0.59769,
-   1.00616
+   0.59956,
+   1.00644
   ],
   "outline": [
    [
@@ -3400,11 +3400,11 @@
   "pressureAngle": 20,
   "thickness": 0.13086,
   "toothAngle": 6,
-  "rootAngle": 38.742,
+  "rootAngle": 38.5989,
   "tipAngle": 50.3758,
   "gapReach": [
-   0.59769,
-   1.00616
+   0.59956,
+   1.00644
   ],
   "outline": [
    [
@@ -3590,11 +3590,11 @@
   "pressureAngle": 20,
   "thickness": 0.15184,
   "toothAngle": 6,
-  "rootAngle": 23.9012,
+  "rootAngle": 23.6943,
   "tipAngle": 31.148,
   "gapReach": [
-   0.7515,
-   1.00089
+   0.75768,
+   1.00107
   ],
   "outline": [
    [
@@ -3807,11 +3807,11 @@
   "pressureAngle": 20.75,
   "thickness": 0.10993,
   "toothAngle": 0,
-  "rootAngle": 60.4271,
+  "rootAngle": 58.1981,
   "tipAngle": 65.6587,
   "gapReach": [
-   0.72492,
-   1.00149
+   0.74185,
+   1.0043
   ],
   "outline": [
    [
@@ -4360,11 +4360,11 @@
   "pressureAngle": 20.75,
   "thickness": 0.10993,
   "toothAngle": 0,
-  "rootAngle": 60.4271,
+  "rootAngle": 58.1981,
   "tipAngle": 65.6587,
   "gapReach": [
-   0.72492,
-   1.00149
+   0.74185,
+   1.0043
   ],
   "outline": [
    [
@@ -4913,11 +4913,11 @@
   "pressureAngle": 20,
   "thickness": 0.15574,
   "toothAngle": 6,
-  "rootAngle": 16.6749,
+  "rootAngle": 16.5584,
   "tipAngle": 21.8363,
   "gapReach": [
-   0.83127,
-   1.0002
+   0.83695,
+   1.00027
   ],
   "outline": [
    [
@@ -5138,11 +5138,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.10567,
   "toothAngle": 6,
-  "rootAngle": 69.4205,
+  "rootAngle": 67.6925,
   "tipAngle": 72.9736,
   "gapReach": [
-   0.80575,
-   1.00081
+   0.81536,
+   1.0024
   ],
   "outline": [
    [
@@ -6475,11 +6475,11 @@
   "pressureAngle": 20.25,
   "thickness": 0.10567,
   "toothAngle": 6,
-  "rootAngle": 69.4205,
+  "rootAngle": 67.6925,
   "tipAngle": 72.9736,
   "gapReach": [
-   0.80575,
-   1.00081
+   0.81536,
+   1.0024
   ],
   "outline": [
    [
