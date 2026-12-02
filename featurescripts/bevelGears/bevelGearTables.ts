@@ -92,6 +92,7 @@ export const CATALOG: Listing[] = [
     // are TTB-S-07 and TTB-S-08 in its module's STEP file, linked from https://www.thethriftybot.com/products/thrifty-swerve
     listing("TTB", "TTB-S-015", '15t v1 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v1"),
     listing("TTB", "TTB-S-016", '45t v1 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v1"),
+    listing("TTB", "TTB-S-07", '45t v2 Steel Bevel Gear (1.25 Module, 1" Round Bore)', 45, 15, { module: 1.25 }, "ROUND_1", "STEEL", "v2"),
     listing("TTB", "TTB-S-08", '15t v2 Steel Bevel Gear (1.25 Module, 3/8" Hex Bore)', 15, 45, { module: 1.25 }, "ROUNDED_HEX_3_8", "STEEL", "v2")
 ];
 
