@@ -106,14 +106,23 @@ lists the account and those permissions.
 ## 7. Deploy the base Worker
 
 Every Preview is a Preview of `frc-design-app-preview`, which has to exist
-first. Build it as CI's build job does, then deploy it as the deploy job does:
+first. Skip this step if **Workers & Pages** already lists it: a Preview
+deploy may have made it.
+
+Otherwise, build it as CI's build job does, then deploy it as the deploy job
+does. `cloudflare.ts` calls Cloudflare's API with step 6's token, not
+`wrangler login`:
 
 ```sh
+export CLOUDFLARE_API_TOKEN='step 6 token'
+export CLOUDFLARE_ACCOUNT_ID='the account id'
 npm run build
-mkdir -p preview-build && cp -r "$(dirname dist/*/wrangler.json)" preview-build/worker
+rm -rf preview-build && mkdir -p preview-build
+cp -r "$(dirname dist/*/wrangler.json)" preview-build/worker
 cp -r dist/client preview-build/client && cp -r drizzle preview-build/drizzle
-npx tsx scripts/environments/cloudflare.ts provision seed
-npx tsx scripts/environments/preview-config.ts seed <d1_id> <kv_id> preview-build
+npx tsx scripts/environments/cloudflare.ts provision seed | tee provision.out
+npx tsx scripts/environments/preview-config.ts seed \
+    "$(sed -n 's/^d1_id=//p' provision.out)" "$(sed -n 's/^kv_id=//p' provision.out)" preview-build
 npx wrangler d1 migrations apply DB --remote -c wrangler.preview-migrations.jsonc
 npx --yes wrangler@4.169.1 deploy -c wrangler.preview.jsonc
 ```
