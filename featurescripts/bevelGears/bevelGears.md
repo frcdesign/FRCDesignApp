@@ -14,12 +14,17 @@ by hand.
 The gears are FRCDesignLib's (its Gears document's Bevel Gear Part Studios), each built from its vendor's STEP file:
 
 - WCP: its 12 DP gears (15T 1:1 on 3/8 in. and 1/2 in. hex; the 2:1 and 3:1 pairs on 1/2 in. hex, steel and aluminum),
-  and its 1.5 module 3:1 pair (the 15T on 3/8 in. hex, the 45T steel and aluminum).
+  and the 15T of its 1.5 module 3:1 pair, on 3/8 in. hex.
 - AndyMark: am-4869, its 20T 3/8 in. hex gear; am-2620 and am-2621, its 2:1 pair; and its miter gears am-3772 and
   am-3776. FRCDesignLib calls am-4869 1.25 module; AndyMark's page and STEP file make it 1.5 module (30 mm pitch
   diameter), which it is here.
-- TheThriftyBot: both revisions of its 15T and 45T 1.25 module pair. v1 is TTB-S-015 and TTB-S-016, from the STEP files
-  its pair's page links; v2 (Thrifty Swerve's) is TTB-S-08 and TTB-S-07, cut out of Thrifty Swerve's STEP file.
+- TheThriftyBot: its v1 15T and 45T 1.25 module pair (TTB-S-015, TTB-S-016), from the STEP files its pair's page
+  links, and its v2 15T (TTB-S-08, Thrifty Swerve's), cut out of Thrifty Swerve's STEP file. Both 15Ts have a 3/8 in.
+  rounded hex bore (0.202 in. to its corners), where FRCDesignLib says 3/8 in. hex.
+
+Not yet here: WCP's 1.5 module 45T (WCP-0233, WCP-0453), whose STEP file OpenCascade's booleans fault on, and
+TheThriftyBot's v2 45T (TTB-S-07), which measures mirrored, its tips below its back (it's placed mirrored in Thrifty
+Swerve's assembly).
 
 ## Strings
 
@@ -47,25 +52,27 @@ WCP's are 7075-T6), #DED3B5; steel ones Steel, black.
 
 The configuration asks Vendor (WCP, AM or TTB), Bore and Teeth, each laid out by `LookupTable` as the bearings' are: an
 input shows only where more than one of its options is made with the choices before it. A Teeth option names a gear's
-material, pitch and ratio, and TheThriftyBot's revision: `15T Steel (12 DP, 3:1)`, `45T Aluminum (1.5 Module, 3:1)`,
+material, pitch and ratio, and TheThriftyBot's revision: `15T Steel (12 DP, 3:1)`, `30T Aluminum (12 DP, 2:1)`,
 `15T Steel (1.25 Module, 3:1, v2)`. The ratio is the pair's, so one gear can come in several: WCP's 15T steel 1/2 in.
-hex gear is in its 1:1, 2:1 and 3:1 pairs. The default is WCP's 15T steel
-pinion of its 3:1 pair, on 1/2 in. hex (WCP-2440).
+hex gear is in its 1:1, 2:1 and 3:1 pairs. The default is WCP's 15T steel pinion of its 3:1 pair, on 1/2 in. hex
+(WCP-2440).
 
 `bevelGearTables.ts measure` reads each STEP file on OpenCascade (`measureBevelGear`). It turns the gear to stand on its
 back, its axis up the Z axis toward its apex, then:
 
 1. Two cuts through its teeth give each tooth's angular width at each point. A gear whose teeth point up its axis is cut
    across it twice. A flat one is cut across it once, and round it once, on a cylinder: across it, only one cut finds its
-   teeth whole. Its flanks are cones through its apex, so a tooth is as wide at the same angle from the apex: the apex
-   is the height at which the two cuts agree.
-2. From the apex: its pitch cone (from its teeth and its mate's, at a right angle) gives each tooth's thickness there,
-   and the pressure angle whose spherical involutes fit its flanks best is its own. Its roots' and tips' angles from
+   teeth whole. The cuts are sections, not booleans, which OpenCascade faults on for some files.
+2. Its apex: where its gaps' roots are cones, one per gap, theirs (straight bevel gears' roots run to the apex), which
+   also tells which way its teeth face. Else (WCP's 12 DP roots are filleted), its flanks are cones through its apex,
+   so a tooth is as wide at the same angle from it: the apex is the height at which the two cuts agree.
+3. From the apex: the pressure angle whose spherical involutes fit its flanks best is its own, and with it, the tooth
+   thickness on its pitch cone (from its teeth and its mate's, at a right angle) that fits them. Its roots' and tips' angles from
    its axis, and where its gaps end along its pitch cone (`gapReach`, over the cone distance), come from the cuts and
    its outline.
-3. Cuts through its axis, at a tooth's middle and at a gap's, give its turned outlines (`outline`, `gapOutline`): `[r,
+4. Cuts through its axis, at a tooth's middle and at a gap's, give its turned outlines (`outline`, `gapOutline`): `[r,
    z]` points, its bore filled in. Engraved text, 0.001 in. deep, is smoothed away.
-4. Cuts across its axis, between the heights of its flat faces, give its bore and holes (`layers`, as lines, arcs,
+5. Cuts across its axis, between the heights of its flat faces, give its bore and holes (`layers`, as lines, arcs,
    circles and splines): what a disk as wide as the cut has that the gear doesn't (`voidsAt`). Its bore is the void
    round the axis, notch and all: a notch running from the bore out through a hub's wall leaves the bore no hole of
    its own in the section. Its holes are the others. Voids reaching the rim are its teeth's gaps, and others round the
@@ -92,5 +99,7 @@ Nothing is tried and caught: a failed operation fails the feature.
 
 - Engraved text isn't modeled.
 - None of the geometry has run in Onshape.
-- AndyMark's teeth fit spherical involutes of 18.75 degrees best, where its pages say 20: their flanks aren't quite
-  spherical involutes. They're built as measured.
+- AndyMark's teeth fit spherical involutes of 18.75 to 20.75 degrees best, where its pages say 20, and TheThriftyBot's
+  16.25 to 16.5: their flanks aren't quite spherical involutes. They're built as measured; each pair's agree.
+- Measuring every gear takes a few minutes each, and OpenCascade can crash when several run at once: measure them one
+  or two at a time.

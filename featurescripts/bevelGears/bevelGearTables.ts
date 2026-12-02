@@ -142,11 +142,13 @@ export const BevelGearTeeth = new Enum(
 //
 // The gear is turned to stand on its back, its axis up +Z toward its apex. Then:
 //
-// - Two cuts through its teeth (across its axis, or round it for a flat gear) give its teeth's widths. Its flanks are
-//   cones through its apex, so a tooth is as wide at the same angle from it: the apex is where the cuts agree. The
-//   pitch cone (from the teeth of the pair) then gives each tooth's thickness, and the flanks' shape its pressure angle.
+// - Two cuts through its teeth (across its axis, or round it for a flat gear) give its teeth's widths.
+// - Its apex is its root cones', where its gaps have them; else, as its flanks are cones through it, where the two cuts
+//   agree on a tooth's width at the same angle from it.
+// - Its pressure angle is the one whose spherical involutes fit its flanks best, and with it, its teeth's thickness on
+//   its pitch cone (from the teeth of the pair).
 // - Cuts through its axis at a tooth's middle and a gap's give its turned outlines.
-// - Cuts across its axis between the heights of its flat faces give its bore and holes: each layer's inner loops.
+// - Cuts across its axis between the heights of its flat faces give its bore and holes: what's cut from it there.
 
 const MM_PER_INCH = 25.4;
 
