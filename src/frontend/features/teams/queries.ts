@@ -4,7 +4,6 @@ import { useMemo } from "react";
 import {
     type FirstTeam,
     type MyTeam,
-    type Program,
     type RegisterTeamIn,
     type TeamAdminOut,
     type TeamContextOut,
@@ -112,14 +111,13 @@ export function useChooseTeamMutation() {
     });
 }
 
-export function useFirstTeamSearch(program: Program, query: string) {
+/** Both programs' teams, by number or name. */
+export function useFirstTeamSearch(query: string) {
     const isSignedIn = useIsSignedIn();
     return useQuery({
-        queryKey: [TEAMS_KEY, "first", program, query],
+        queryKey: [TEAMS_KEY, "first", query],
         queryFn: () =>
-            apiGet<FirstTeam[]>("/teams/first", {
-                query: { program, q: query }
-            }),
+            apiGet<FirstTeam[]>("/teams/first", { query: { q: query } }),
         enabled: isSignedIn && query.trim().length > 0,
         staleTime: 5 * 60 * 1000
     });

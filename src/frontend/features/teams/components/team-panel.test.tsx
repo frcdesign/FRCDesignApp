@@ -176,7 +176,7 @@ describe("registering an organization", () => {
             );
         }
         queryClient.setQueryData<FirstTeam[]>(
-            ["teams", "first", Program.FRC, "1678"],
+            ["teams", "first", "1678"],
             [{ program: Program.FRC, number: 1678, name: "Citrus Circuits" }]
         );
         renderWithProviders(

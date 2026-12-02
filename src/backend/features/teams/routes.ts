@@ -124,13 +124,16 @@ async function isCompanyAdmin(
     }
 }
 
-/** GET /api/teams/first?program=&q=: by number's leading digits, or name. */
+/** GET /api/teams/first?q=&program=: by number's leading digits, or name; every program without one. */
 teamRoutes.get(
     "/teams/first",
     requireSignInMiddleware,
     validate(
         "query",
-        z.object({ program: z.enum(Program), q: z.string().trim().max(60) })
+        z.object({
+            program: z.enum(Program).optional(),
+            q: z.string().trim().max(60)
+        })
     ),
     async (c) => {
         const { program, q } = c.req.valid("query");
@@ -141,14 +144,14 @@ teamRoutes.get(
             .from(firstTeams)
             .where(
                 and(
-                    eq(firstTeams.program, program),
+                    program ? eq(firstTeams.program, program) : undefined,
                     or(
                         like(sql`cast(${firstTeams.number} as text)`, pattern),
                         like(firstTeams.name, `%${pattern}`)
                     )
                 )
             )
-            .orderBy(asc(firstTeams.number))
+            .orderBy(asc(firstTeams.number), asc(firstTeams.program))
             .limit(SEARCH_LIMIT)
             .all();
         return c.json(

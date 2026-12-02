@@ -230,7 +230,6 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
                     />
                     <MultiSelect
                         label={m.teamPreferredVendors()}
-                        description={m.teamPreferredVendorsDescription()}
                         data={Object.values(Vendor).map((vendor) => ({
                             value: vendor,
                             label: getVendorName(vendor)

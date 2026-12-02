@@ -27,9 +27,8 @@ Opened by **Team**, beside settings in the navbar.
 | ------------------------------------------------------------------------------- | ---------------------- | ---------------- | ------------------------------------------------------------ | --------------- |
 | "Register team"                                                                 | Modal title, button    |                  | From the Team panel, or by Team itself for a company's admin | **⚑** New       |
 | "Links {organization} to a FIRST team."                                         | Description            | Top of the modal | The organization has a name on record                        | **⚑** New       |
-| "FRC" / "FTC"                                                                   | Segmented control      | Top of the modal | Always                                                       |                 |
 | "Team" / "Number or name"                                                       | Select label, hint     |                  | Always                                                       | **⚑** New       |
-| "Your teams" / "{program} teams"                                                | Option groups          | Team             | Your teams only while you are on one                         | **⚑** New       |
+| "Your teams" / "FIRST teams"                                                    | Option groups          | Team             | Both groups have teams                                       | **⚑** New       |
 | "No team found"                                                                 | Empty dropdown         | Team             | The search matched nothing                                   |                 |
 | "Onshape team"                                                                  | Input label            |                  | Always                                                       | **⚑** New       |
 | "Only its members join. Leave empty for everyone in the organization."          | Description            | Onshape team     | Always                                                       | **⚑** Two ideas |
@@ -44,19 +43,18 @@ Opened by **Team**, beside settings in the navbar.
 
 In the Team panel, for an admin of the current team.
 
-| String                                                         | Kind                                          | Where                   | When                                  | Review    |
-| -------------------------------------------------------------- | --------------------------------------------- | ----------------------- | ------------------------------------- | --------- |
-| "Team settings"                                                | Section header                                | The Team panel          | Always                                | **⚑** New |
-| "Edit favorites" / "Everyone" / "Admins only"                  | Row label, options                            | Team settings           | Always                                | **⚑** New |
-| "Generic vendor"                                               | Row label                                     | Team settings           | Always                                | **⚑** New |
-| "Require" / "Prefer" / "No preference" / "Avoid" / "Ban"       | Options                                       | Generic vendor          | Always                                | **⚑** New |
-| "Preferred vendors"                                            | Multi-select label                            | Team settings           | Always                                | **⚑** New |
-| "In the order picked: first listed first."                     | Description                                   | Under Preferred vendors | Always                                | **⚑** New |
-| "Team colors" / "Name" / "Hex or RGB" / "Add" / "Remove color" | Section header, placeholders, button, tooltip | The Team panel          | Add while under six colors            | **⚑** New |
-| "Organizations"                                                | Section header                                | The Team panel          | Always                                | **⚑** New |
-| "{organization}, one Onshape team"                             | Row                                           | Under Organizations     | A subteam registration                | **⚑** New |
-| "Refresh members" / "Remove"                                   | Tooltips                                      | An organization's row   | Refresh only for a subteam            | **⚑** New |
-| "Failed to save team settings" / "Failed to update team"       | Error toasts                                  |                         | A setting or organization edit failed |           |
+| String                                                         | Kind                                          | Where                 | When                                  | Review    |
+| -------------------------------------------------------------- | --------------------------------------------- | --------------------- | ------------------------------------- | --------- |
+| "Team settings"                                                | Section header                                | The Team panel        | Always                                | **⚑** New |
+| "Edit favorites" / "Everyone" / "Admins only"                  | Row label, options                            | Team settings         | Always                                | **⚑** New |
+| "Generic vendor"                                               | Row label                                     | Team settings         | Always                                | **⚑** New |
+| "Require" / "Prefer" / "No preference" / "Avoid" / "Ban"       | Options                                       | Generic vendor        | Always                                | **⚑** New |
+| "Preferred vendors"                                            | Multi-select label                            | Team settings         | Always                                | **⚑** New |
+| "Team colors" / "Name" / "Hex or RGB" / "Add" / "Remove color" | Section header, placeholders, button, tooltip | The Team panel        | Add while under six colors            | **⚑** New |
+| "Organizations"                                                | Section header                                | The Team panel        | Always                                | **⚑** New |
+| "{organization}, one Onshape team"                             | Row                                           | Under Organizations   | A subteam registration                | **⚑** New |
+| "Refresh members" / "Remove"                                   | Tooltips                                      | An organization's row | Refresh only for a subteam            | **⚑** New |
+| "Failed to save team settings" / "Failed to update team"       | Error toasts                                  |                       | A setting or organization edit failed |           |
 
 ## Favorites, recents and color
 

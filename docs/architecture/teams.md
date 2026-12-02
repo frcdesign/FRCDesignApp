@@ -137,7 +137,7 @@ const requireTeamFavoritesEditorMiddleware: MiddlewareHandler<AppContextEnv>;
 
 ```text
 GET    /api/teams/context?documentId=                             TeamContextOut
-GET    /api/teams/first?program=&q=                               FirstTeam[], by number or name
+GET    /api/teams/first?q=&program=                               FirstTeam[], by number or name; every program without one
 POST   /api/teams/register                                        RegisterTeamIn → { teamId }
 POST   /api/teams/chosen                                          { teamId?: string | "personal" }
 POST   /api/teams/refresh-first                                   owner
@@ -497,14 +497,17 @@ list. `uiState.sections` holds the open state of the Team panel's sections.
 2. Pressing **Team** opens the register dialog itself when the caller
    administers that company (`organization.isAdmin`) and the document isn't
    one of their teams'.
-3. The dialog's one **Team** select offers two groups:
+3. The dialog's one **Team** select lists two groups, filtered by what is
+   typed:
     - **Your teams**: those the caller administers, then those they only belong
       to, disabled;
-    - FIRST's teams in the chosen program, searched by number or name. A team
-      the caller is already on is left out.
+    - **FIRST teams** of both programs, searched by number or name. A team the
+      caller is already on is left out.
 
-    Picking one of theirs adds the organization to it; picking a FIRST team
-    makes a new team. An Onshape team link or id is optional.
+    Group headers show only while both groups have teams. The pick stays
+    listed, and its label in the field is not searched. Picking one of theirs
+    adds the organization to it; picking a FIRST team makes a new team. An
+    Onshape team link or id is optional.
 
 4. `registerOrganization` reads the document (`getDocument`). A document no
    company owns is refused.

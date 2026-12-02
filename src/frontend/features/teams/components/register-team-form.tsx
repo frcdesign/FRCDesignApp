@@ -1,11 +1,11 @@
-import { Button, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Button, Select, TextInput } from "@mantine/core";
 import { ReactNode, useState } from "react";
 import { useDebouncedValue } from "@mantine/hooks";
 import {
-    Program,
     TeamRole,
     teamLabel,
     type DocumentOrganization,
+    type FirstTeam,
     type MyTeam
 } from "@backend/features/teams/contract";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
@@ -16,10 +16,18 @@ import { m } from "../../../paraglide/messages";
 import { useFirstTeamSearch, useRegisterTeamMutation } from "../queries";
 import { parseOnshapeTeamId } from "../onshape-team";
 
-/** A team of the caller's, which the organization joins. */
-const TEAM_PREFIX = "team:";
-/** A FIRST team's number, which a new team claims. */
-const FIRST_PREFIX = "first:";
+/** What the Team select picked. */
+type Pick = { team: MyTeam } | { first: FirstTeam };
+
+function pickValue(pick: Pick): string {
+    return "team" in pick
+        ? `team:${pick.team.id}`
+        : `first:${pick.first.program}:${pick.first.number}`;
+}
+
+function pickLabel(pick: Pick): string {
+    return teamLabel("team" in pick ? pick.team.first : pick.first);
+}
 
 interface RegisterTeamFormProps {
     documentId: string;
@@ -31,77 +39,83 @@ interface RegisterTeamFormProps {
 export function RegisterTeamForm(props: RegisterTeamFormProps): ReactNode {
     const { documentId, organization, teams } = props;
     const modal = useAppModal();
-    const [program, setProgram] = useState(Program.FRC);
+    const [pick, setPick] = useState<Pick>();
     const [search, setSearch] = useState("");
-    const [debounced] = useDebouncedValue(search, 250);
-    const [value, setValue] = useState<string | null>(null);
+    // Picking fills the field with the pick's label, which isn't a search.
+    const typed = pick && search === pickLabel(pick) ? "" : search.trim();
+    const [debounced] = useDebouncedValue(typed, 250);
     const [subteam, setSubteam] = useState("");
-    const searchQuery = useFirstTeamSearch(program, debounced);
+    const searchQuery = useFirstTeamSearch(debounced);
     const registerMutation = useRegisterTeamMutation();
 
-    const typed = search.trim().toLowerCase();
-    // Shown so a member sees their team, but only an admin adds to it.
-    const yourTeams = teams
-        .filter(
+    const isYours = (first: FirstTeam) =>
+        teams.some(
             (team) =>
-                value === TEAM_PREFIX + team.id ||
-                teamLabel(team.first).toLowerCase().includes(typed)
+                team.first.program === first.program &&
+                team.first.number === first.number
+        );
+    const yours: Pick[] = teams
+        .filter((team) =>
+            teamLabel(team.first).toLowerCase().includes(typed.toLowerCase())
         )
+        // Shown so a member sees their team, but only an admin adds to it.
         .sort(
             (a, b) =>
                 Number(b.role === TeamRole.ADMIN) -
                 Number(a.role === TeamRole.ADMIN)
-        );
-    const firstTeams = (searchQuery.data ?? []).filter(
-        (first) =>
-            !teams.some(
-                (team) =>
-                    team.first.program === first.program &&
-                    team.first.number === first.number
-            )
+        )
+        .map((team) => ({ team }));
+    const found: Pick[] = (typed ? (searchQuery.data ?? []) : [])
+        .filter((first) => !isYours(first))
+        .map((first) => ({ first }));
+    // The pick stays listed whatever the search shows.
+    if (
+        pick &&
+        ![...yours, ...found].some(
+            (each) => pickValue(each) === pickValue(pick)
+        )
+    ) {
+        ("team" in pick ? yours : found).unshift(pick);
+    }
+    const toOption = (each: Pick) => ({
+        value: pickValue(each),
+        label: pickLabel(each),
+        disabled: "team" in each && each.team.role !== TeamRole.ADMIN
+    });
+    const byValue = new Map(
+        [...yours, ...found].map((each) => [pickValue(each), each])
     );
-    const data = [
-        ...(yourTeams.length > 0
+    // Headers only tell two lists apart.
+    const data =
+        yours.length > 0 && found.length > 0
             ? [
                   {
                       group: m.teamRegisterYourTeams(),
-                      items: yourTeams.map((team) => ({
-                          value: TEAM_PREFIX + team.id,
-                          label: teamLabel(team.first),
-                          disabled: team.role !== TeamRole.ADMIN
-                      }))
-                  }
-              ]
-            : []),
-        ...(firstTeams.length > 0
-            ? [
+                      items: yours.map(toOption)
+                  },
                   {
-                      group: m.teamRegisterFirstTeams({ program }),
-                      items: firstTeams.map((first) => ({
-                          value: FIRST_PREFIX + first.number,
-                          label: teamLabel(first)
-                      }))
+                      group: m.teamRegisterFirstTeams(),
+                      items: found.map(toOption)
                   }
               ]
-            : [])
-    ];
+            : [...yours, ...found].map(toOption);
 
     const subteamId = subteam.trim() ? parseOnshapeTeamId(subteam) : undefined;
     const subteamInvalid = subteam.trim() !== "" && subteamId === undefined;
-    const ready = !subteamInvalid && value !== null;
+    const ready = !subteamInvalid && pick !== undefined;
 
     const register = () => {
-        if (value === null) return;
+        if (!pick) return;
         registerMutation.mutate(
             {
                 documentId,
                 subteamId,
-                ...(value.startsWith(TEAM_PREFIX)
-                    ? { teamId: value.slice(TEAM_PREFIX.length) }
+                ...("team" in pick
+                    ? { teamId: pick.team.id }
                     : {
                           first: {
-                              program,
-                              number: Number(value.slice(FIRST_PREFIX.length))
+                              program: pick.first.program,
+                              number: pick.first.number
                           }
                       })
             },
@@ -126,27 +140,22 @@ export function RegisterTeamForm(props: RegisterTeamFormProps): ReactNode {
                         })}
                     </div>
                 )}
-                <SegmentedControl
-                    value={program}
-                    onChange={(next) => {
-                        setProgram(next);
-                        if (value?.startsWith(FIRST_PREFIX)) setValue(null);
-                    }}
-                    data={Object.values(Program)}
-                />
                 <Select
                     label={m.teamRegisterTeam()}
                     placeholder={m.teamRegisterTeamPlaceholder()}
                     searchable
                     searchValue={search}
                     onSearchChange={setSearch}
-                    // The server searched FIRST's teams; the caller's are always offered.
+                    // Filtered already: the caller's here, FIRST's by the server.
                     filter={({ options }) => options}
                     data={data}
-                    value={value}
-                    onChange={setValue}
+                    value={pick ? pickValue(pick) : null}
+                    checkIconPosition="right"
+                    onChange={(value) =>
+                        setPick(value ? byValue.get(value) : undefined)
+                    }
                     nothingFoundMessage={
-                        debounced && !searchQuery.isPending
+                        debounced && !searchQuery.isFetching
                             ? m.teamRegisterNoTeam()
                             : undefined
                     }

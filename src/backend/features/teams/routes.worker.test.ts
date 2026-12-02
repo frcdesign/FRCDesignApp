@@ -41,6 +41,7 @@ import {
     Program,
     TeamContextSource,
     TeamRole,
+    type FirstTeam,
     type SubteamMember,
     type TeamContextOut,
     type TeamReportOut
@@ -386,6 +387,32 @@ describe("team context", () => {
         expect((await getContext(ORG_DOC)).current?.teamId).toBe(ftc);
         await choose(frc);
         expect((await getContext(ORG_DOC)).current?.teamId).toBe(frc);
+    });
+});
+
+describe("GET /api/teams/first", () => {
+    async function search(query: string): Promise<FirstTeam[]> {
+        const res = await createTestApp().request(
+            `/api/teams/first?${query}`,
+            jsonRequest("GET"),
+            env
+        );
+        expect(res.status).toBe(200);
+        return res.json();
+    }
+
+    it("searches every program without one, by number", async () => {
+        await seedFirst(254, Program.FRC);
+        await seedFirst(2540, Program.FTC);
+        await seedFirst(971, Program.FRC);
+
+        const found = await search("q=254");
+        expect(found.map((team) => [team.program, team.number])).toEqual([
+            [Program.FRC, 254],
+            [Program.FTC, 2540]
+        ]);
+        const frc = await search("q=254&program=FRC");
+        expect(frc.map((team) => team.number)).toEqual([254]);
     });
 });
 
