@@ -776,8 +776,6 @@ async function measureLayers(folder: string, skus: string[]): Promise<void> {
         for (const each of [cut, plane, direction, point]) each.delete();
         return points;
     };
-    const facePoints = (face: any): [number, number][] =>
-        geometry.subshapes(face, "EDGE").flatMap((edge: any) => geometry.edgePolyline(edge, 0.002).map(([x, y]): [number, number] => [x, y]));
     const transformed = (shape: any, transform: any): any => new oc.BRepBuilderAPI_Transform_2(shape, transform, true).Shape();
     /** The heights of its faces across the axis, at least `gap` (inches) apart. */
     const heightsOf = (shape: any, gap: number): number[] => {
@@ -1308,7 +1306,8 @@ const sectionEntity = (entity: SectionEntity): string => "[" + entity.map(number
  */
 export function coneTriangle(cone: MeasuredSprocket["cones"][number]): [number, number][] {
     const past = 0.002;
-    const [a, b] = [[cone.radii[0], cone.bottom], [cone.radii[1], cone.top]] as [number, number][];
+    const a: [number, number] = [cone.radii[0], cone.bottom];
+    const b: [number, number] = [cone.radii[1], cone.top];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const along = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
     const start: [number, number] = [a[0] - past * along[0]!, a[1] - past * along[1]!];
