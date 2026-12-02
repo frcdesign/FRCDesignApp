@@ -224,16 +224,11 @@ nothing.
 `scripts/environments/match-staging-groups.ts` says how, in its comment.
 Then **Reload all** on staging, as the owner.
 
-## 14. Choose the demo document
+## 14. Check demo mode
 
-1. Pick an Onshape document you keep, for demos, with a Part Studio and an
-   Assembly. Make it public, or share it by link: the app reads its tabs
-   without signing in.
-2. In a pull request, set `DEMO_DOCUMENT_URL` in `wrangler.jsonc`'s `staging`
-   vars to its url, opened in its main workspace
-   (`https://cad.onshape.com/documents/<id>/w/<id>/e/<id>`). Previews take it
-   from there. The tab the url is open in is the one demo mode opens for its
-   kind; for the other kind, the document's first.
+Demo mode opens the seed's first document, the FRCDesignLib test document
+(`library` in `fs.toml`). It needs nothing set, but the document must stay
+public or shared by link, with a Part Studio and an Assembly.
 
 **It worked** if staging's settings offer **Demo document**, and in it an
 insert is disabled with "The demo document is read-only".

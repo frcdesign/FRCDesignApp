@@ -66,7 +66,7 @@ interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** On staging and in a pull request's Preview, once `DEMO_DOCUMENT_URL` names a public document with a Part Studio and an Assembly. */
+    /** On staging and in a pull request's Preview: the seed's test document (`environments/demo.ts`). */
     demo?: DemoDocument;
 }
 
@@ -93,9 +93,7 @@ function useDemoReadOnly(): string | undefined;
 `src/backend/features/environments/demo.ts`
 
 ```ts
-/** The url's document, workspace and tab; undefined unless it names a workspace. */
-function parseDemoUrl(url: string | undefined): DemoUrl | undefined;
-/** The document no call may change, known without asking Onshape. */
+/** The seed's first document, where demo mode is offered: the document no call may change. */
 function demoDocumentIdOf(env: AppBindings): string | undefined;
 /** The demo document with a Part Studio and an Assembly, read without credentials and kept a day. */
 function resolveDemoDocument(
@@ -403,7 +401,7 @@ The seed's tooling:
 | `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
 | `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                              | 8 hours                       |
 | `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`              | 30 days                       |
-| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's ids, by `DEMO_DOCUMENT_URL`                  | A day                         |
+| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's workspace and tabs                           | A day                         |
 | `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
 | `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
 | A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
@@ -554,12 +552,12 @@ its element id, and deletes the tabs of deleted files.
 
 ### Demo mode
 
-1. `DEMO_DOCUMENT_URL` names a public or link-shared document, open in its
-   workspace. A Preview takes it from staging's vars (`preview-config.ts`).
+1. The demo document is the seed's first group in `seed.toml`, the
+   FRCDesignLib test document.
 2. Staging and a pull request's Preview send `demo` in `/api/environment`.
-   `resolveDemoDocument` lists the document's tabs without credentials: the
-   tab the url is open in for its kind, else the first Part Studio and the
-   first Assembly. What it finds is kept in `demo-document` for a day.
+   `resolveDemoDocument` reads the document's default workspace and tabs
+   without credentials, and takes its first Part Studio and first Assembly.
+   What it finds is kept in `demo-document` for a day.
 3. Settings' **Demo document** offers it to anyone signed in outside Onshape.
 4. Choosing **Part Studio** or **Assembly** opens the panel as if Onshape had
    launched it in that tab. Reads reach Onshape for real.
@@ -662,10 +660,10 @@ its element id, and deletes the tabs of deleted files.
 - **The demo document's guard is in the Worker** (`refuseReadOnlyWrite`), for
   every call the app makes. It keeps honest code off the demo document; it
   isn't a security boundary.
-- **The demo document is one url in config,** not secret. The tabs are read
-  from it, without credentials, so the document has to be public or shared by
-  link. A Preview takes the url from staging's vars, so its
-  `/api/environment` asks nothing of staging.
+- **The demo document is the seed's test document,** so there's nothing else
+  to keep up in Onshape or in config. Its tabs are read without credentials,
+  so it has to stay public or shared by link, as `fs` already needs. The app
+  can't write to it on staging or in a Preview; `fs`'s test releases still do.
 
 - **Previews are named by pull request number,** not branch. A number needs
   no escaping into a hostname, and survives a branch rename.
