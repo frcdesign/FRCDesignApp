@@ -11,7 +11,7 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
+import { occ, shapeBounds, subshapes, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -76,6 +76,43 @@ it.each([
         parts: Record<string, { volume: number }>;
     };
     expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.01);
+}, 120_000);
+
+it.each([
+    // Built from the layers measured from each vendor's STEP file: hubs, doubles, plates and billets
+    [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL", chain: "ANSI_25" }, "REV-21-2016"],
+    [{ vendor: "REV", bore: "MAX_SPLINE", teeth: "T40_ALUMINUM_BILLET", chain: "ANSI_25" }, "REV-21-3370"],
+    [{ vendor: "VEX", bore: "HEX_1_2", teeth: "T16_ALUMINUM_DOUBLE", chain: "ANSI_25" }, "217-7371"],
+    [{ vendor: "AM", bore: "ROUND_1_125", teeth: "T32_ALUMINUM", chain: "ANSI_25" }, "am-4781"],
+    [{ vendor: "TTB", bore: "ROUND_1_125", teeth: "T36_ALUMINUM_BILLET", chain: "ANSI_25" }, "TTB-0248"],
+    [{ vendor: "WCP", bore: "FALCON_SPLINE", teeth: "T10_STEEL", chain: "ANSI_25" }, "WCP-0582"]
+])("sprockets %j measure the vendor's model of %s", (choices, sku) => {
+    const ref = studios.get("sprockets/sprocket")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(model.parts()).toHaveLength(1);
+    const volume = model.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
+    // What sprocketTables.ts's `measureLayers` read of the vendor's STEP file, in cubic inches
+    const measurements = JSON.parse(fs.readFileSync(join(config.codeDir, "sprockets", "vendor", "measured-sprockets.json"), "utf8")) as {
+        parts: Record<string, { volume: number }>;
+    };
+    // Layers miss a little: hubs' chamfers and fillets, and what's beside a row past its core
+    expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.05);
+}, 120_000);
+
+it("a measured sprocket's countersinks are cones, not steps", () => {
+    // am-4773: its bore's countersink at each end
+    const ref = studios.get("sprockets/sprocket")!;
+    const model = build(evaluator, ref, configuration(ref.studio, { vendor: "AM", bore: "HEX_1_2", teeth: "T14_ALUMINUM" }));
+    const oc = occ();
+    const faces = model.parts().flatMap((body) => subshapes(body.shape!, "FACE"));
+    // Within its countersinks, 0.305 in round: not its teeth's chamfers
+    const cones = faces.filter((face) => {
+        const [lo, hi] = shapeBounds([face]);
+        const reach = Math.max(...[lo[0], lo[1], hi[0], hi[1]].map(Math.abs)) / 0.0254;
+        return new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true).GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone && reach < 0.31;
+    });
+    // Each one face or more
+    expect(cones.length).toBeGreaterThanOrEqual(2);
 }, 120_000);
 
 it.each([

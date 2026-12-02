@@ -12,11 +12,13 @@ export import(path : "sprockets/sprocketTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * WCP's sprockets, generated for FRCDesignApp, in a Part Studio whose configuration sets every parameter and offers only
- * what WCP sells (see sprocketTables.ts), so this dialog is a flat list of enums, with no conditions.
+ * Every vendor's sprockets FRCDesignLib carries, generated for FRCDesignApp, in a Part Studio whose configuration sets
+ * every parameter and offers only what each vendor sells (see sprocketTables.ts), so this dialog is a flat list of
+ * enums, with no conditions.
  *
- * Each sprocket is built along the Z axis, centered on its plate, with ANSI teeth and WCP's hubs, bores, pockets and engraving. It has a mate connector at the origin pointing up, one on its top
- * pointing up, and one on its bottom pointing down.
+ * Each sprocket is built along the Z axis, centered on its teeth, with ANSI teeth. WCP's have WCP's hubs, bores, pockets
+ * and engraving; the rest, and WCP's Falcon pinion, the layers measured from their vendors' STEP files. It has a mate
+ * connector at the origin pointing up, one on its top pointing up, and one on its bottom pointing down.
  */
 
 // The XZ plane, with the sketch's X along the radius and its Y along the axis
@@ -25,6 +27,13 @@ const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 // How deep WCP's STEP files engrave
 // fs check: ignore small-constant: a depth WCP models, not a tolerance
 const ENGRAVING_DEPTH = 0.001 * inch;
+
+// How far a measured sprocket's rows of teeth reach into its layers
+// fs check: ignore small-constant: an overlap, so the bodies unite
+const CORE_OVERLAP = 0.002 * inch;
+
+// A body smaller than this across is a speck, not a sprocket
+const SPECK_SIZE = 0.25 * inch;
 
 annotation { "Feature Type Name" : "Sprocket",
         "Feature Type Description" : "A sprocket from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -58,15 +67,23 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
             throw regenError("Selected vendor does not make this sprocket for this chain, change the chain.", ["chain"]);
         }
         const sprocket = choices.made;
+        const tipRadius = ansiOutsideDiameter(sprocket.chainType, sprocket.teeth) / 2;
 
-        // 1. Its plate, toothed, and its hub through it
-        const bottom = plane(vector(0 * meter, 0 * meter, -sprocket.thickness / 2), Z_DIRECTION, X_DIRECTION);
-        opExtrude(context, id + "plate", {
-                    "entities" : sketchAnsiSprocketProfile(context, id + "profile", bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking),
-                    "direction" : Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : sprocket.thickness
-                });
+        // 1. Its plate, toothed, and its hub through it; or its rows of teeth and the layers measured inside them
+        if (sprocket.layers != undefined)
+        {
+            buildLayers(context, id, sprocket);
+        }
+        else
+        {
+            const bottom = plane(vector(0 * meter, 0 * meter, -sprocket.thickness / 2), Z_DIRECTION, X_DIRECTION);
+            opExtrude(context, id + "plate", {
+                        "entities" : sketchAnsiSprocketProfile(context, id + "profile", bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking, undefined),
+                        "direction" : Z_DIRECTION,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : sprocket.thickness
+                    });
+        }
         if (sprocket.hub != undefined)
         {
             opBoolean(context, id + "union", {
@@ -80,19 +97,29 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         {
             toolIds = append(toolIds, qCreatedBy(id + tool, EntityType.BODY));
         }
+        for (var j = 0; j < size(sprocket.cones == undefined ? [] : sprocket.cones); j += 1)
+        {
+            toolIds = append(toolIds, qCreatedBy(id + ("coneTool" ~ j), EntityType.BODY));
+        }
         const sprocketBody = qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), qUnion(toolIds));
 
-        // 2. Its teeth's chamfers
-        if (sprocket.chamfer != undefined)
-        {
-            const tipRadius = ansiOutsideDiameter(sprocket.chainType, sprocket.teeth) / 2;
-            subtract(context, id + "chamfer", sprocketBody, revolveSections(context, id + "chamferTool", chamferSections(sprocket.thickness, sprocket.chamfer, tipRadius)));
-        }
-
-        // 3. Its bore, and its keyway where it has one
+        // 2. Its bore, and its keyway where it has one: before its chamfers, which the offline evaluator then fails to cut
+        // some bores after
         const boreAngle = sprocket.bore.angle;
         const borePlane = plane(WORLD_ORIGIN, Z_DIRECTION, vector(cos(boreAngle), sin(boreAngle), 0));
-        subtract(context, id + "bore", sprocketBody, boreTool(context, id + "boreTool", sprocket.bore.shape, borePlane));
+        var bore;
+        if (sprocket.bore.outline != undefined)
+        {
+            bore = extrudeSketch(context, id + "boreTool", borePlane, function(sketch is Sketch)
+                {
+                    sketchSection(sketch, "bore", sprocket.bore.outline);
+                }, undefined);
+        }
+        else
+        {
+            bore = boreTool(context, id + "boreTool", sprocket.bore.shape, borePlane);
+        }
+        subtract(context, id + "bore", sprocketBody, bore);
         if (sprocket.bore.key != undefined)
         {
             const key = sprocket.bore.key;
@@ -100,6 +127,35 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
                     {
                         skRectangle(sketch, "key", { "firstCorner" : vector(-key.width / 2, 0 * meter), "secondCorner" : vector(key.width / 2, key.reach) });
                     }, undefined));
+        }
+
+        // 3. Its teeth's chamfers
+        var chamfers = [];
+        if (sprocket.chamfer != undefined)
+        {
+            chamfers = chamferSections(-sprocket.thickness / 2, sprocket.thickness / 2, sprocket.chamfer, tipRadius);
+        }
+        for (var row in sprocket.rows == undefined ? [] : sprocket.rows)
+        {
+            if (row.chamfer != undefined)
+            {
+                chamfers = concatenateArrays([chamfers, chamferSections(row.bottom, row.top, row.chamfer, tipRadius)]);
+            }
+        }
+        if (chamfers != [])
+        {
+            subtract(context, id + "chamfer", sprocketBody, revolveSections(context, id + "chamferTool", chamfers));
+        }
+        // A measured sprocket's cones: what's past each, a triangle in the profile plane, cut one by one, as the offline
+        // evaluator fails at some together
+        for (var j, cone in sprocket.cones == undefined ? [] : sprocket.cones)
+        {
+            var section = [];
+            for (var i, point in cone)
+            {
+                section = append(section, { "operation" : SketchOperation.LINE, "start" : point, "end" : cone[(i + 1) % size(cone)] });
+            }
+            subtract(context, id + ("cone" ~ j), sprocketBody, revolveSections(context, id + ("coneTool" ~ j), [section as SketchDataArray]));
         }
 
         // 4. The slot across its hub's top, its plate's pockets, and its engraving
@@ -136,6 +192,24 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
                             skDataArray(sketch, "letter" ~ i, { "sketchDataArray" : letterSketchData(letter[0], letter[1], text.inner, text.height) });
                         }
                     }, ENGRAVING_DEPTH));
+        }
+
+        // OpenCascade can leave specks of a measured sprocket where its teeth's chamfers meet its layers
+        if (sprocket.layers != undefined)
+        {
+            var specks = [];
+            for (var body in evaluateQuery(context, sprocketBody))
+            {
+                const bounds = evBox3d(context, { "topology" : body });
+                if (norm(bounds.maxCorner - bounds.minCorner) < SPECK_SIZE)
+                {
+                    specks = append(specks, body);
+                }
+            }
+            if (specks != [])
+            {
+                opDeleteBodies(context, id + "deleteSpecks", { "entities" : qUnion(specks) });
+            }
         }
 
         // 5. Seat it, and mark its top and bottom, each pointing out of it
@@ -261,10 +335,11 @@ function arcMiddle(center is Vector, start is Vector, end is Vector) returns Vec
 
 /**
  * Sketches a sprocket's toothed profile with ANSI B29.1's tooth form (see `ansiToothForm`) on `plane`, centered on it,
- * a roller's seat at `clocking` from its X axis, and returns its face.
+ * a roller's seat at `clocking` from its X axis, and returns its face: outside a circle of radius `core`, where it's
+ * defined.
  */
 export function sketchAnsiSprocketProfile(context is Context, id is Id, plane is Plane, chainType is ChainType, teeth is number,
-    clocking is ValueWithUnits) returns Query
+    clocking is ValueWithUnits, core) returns Query
 {
     const form = ansiToothForm(chainType, teeth);
     const toothAngle = 360 * degree / teeth;
@@ -305,7 +380,15 @@ export function sketchAnsiSprocketProfile(context is Context, id is Id, plane is
             skArc(sketch, "tip" ~ tooth, { "start" : turn(topping.end), "mid" : turn(tipMiddle), "end" : turn(tipEnd) });
         }
     }
+    if (core != undefined)
+    {
+        skCircle(sketch, "core", { "center" : vector(0, 0) * meter, "radius" : core });
+    }
     skSolve(sketch);
+    if (core != undefined)
+    {
+        return qCreatedBy(id, EntityType.FACE)->qSubtraction(qCreatedBy(id, EntityType.FACE)->qContainsPoint(plane.origin));
+    }
     return qCreatedBy(id, EntityType.FACE);
 }
 
@@ -375,17 +458,16 @@ export function letterSketchData(letter is string, angle is ValueWithUnits, inne
 }
 
 /**
- * The teeth's chamfers' tool sections, revolved about the axis: a wedge past each face of a plate `thickness` thick,
- * centered on the origin, cutting `chamfer.radial` in from the tips at the face, back to the tips `chamfer.axial` in
- * from it.
+ * The teeth's chamfers' tool sections, revolved about the axis: a wedge past each face of a row of teeth from `bottom`
+ * to `top`, cutting `chamfer.radial` in from the tips at the face, back to the tips `chamfer.axial` in from it.
  */
-export function chamferSections(thickness is ValueWithUnits, chamfer is map, tipRadius is ValueWithUnits) returns array
+export function chamferSections(bottom is ValueWithUnits, top is ValueWithUnits, chamfer is map, tipRadius is ValueWithUnits) returns array
 {
     const past = 0.05 * inch;
     var sections = [];
     for (var side in [1, -1])
     {
-        const face = side * thickness / 2;
+        const face = side == 1 ? top : bottom;
         const points = [
                 vector(tipRadius - chamfer.radial, face),
                 vector(tipRadius - chamfer.radial, face + side * past),
@@ -400,6 +482,100 @@ export function chamferSections(thickness is ValueWithUnits, chamfer is map, tip
         sections = append(sections, section as SketchDataArray);
     }
     return sections;
+}
+
+/**
+ * A sprocket measured from its vendor's STEP file: each row of its teeth, inside out to its `core`, and each of its
+ * layers (see sprocketTables.ts's `measureLayers`), united.
+ */
+function buildLayers(context is Context, id is Id, sprocket is map)
+{
+    for (var i, row in sprocket.rows)
+    {
+        const bottom = plane(vector(0 * meter, 0 * meter, row.bottom), Z_DIRECTION, X_DIRECTION);
+        // Into its layers a little, so they unite
+        const profile = sketchAnsiSprocketProfile(context, id + ("row" ~ i), bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking,
+            sprocket.core - CORE_OVERLAP);
+        opExtrude(context, id + ("rows" ~ i), {
+                    "entities" : profile,
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : row.top - row.bottom
+                });
+    }
+    for (var i, layer in sprocket.layers)
+    {
+        if (layer.points == [])
+        {
+            continue;
+        }
+        const bottom = plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION);
+        const sketchId = id + ("layer" ~ i);
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : bottom });
+        sketchSection(sketch, "section", layer.profile);
+        skSolve(sketch);
+        var regions = [];
+        for (var point in layer.points)
+        {
+            regions = append(regions, qSketchRegion(sketchId)->qContainsPoint(planeToWorld(bottom, point)));
+        }
+        opExtrude(context, id + ("layers" ~ i), {
+                    "entities" : qUnion(regions),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : layer.top - layer.bottom
+                });
+    }
+    var bodies = [];
+    for (var i = 0; i < size(sprocket.rows); i += 1)
+    {
+        bodies = append(bodies, qCreatedBy(id + ("rows" ~ i), EntityType.BODY));
+    }
+    for (var i = 0; i < size(sprocket.layers); i += 1)
+    {
+        bodies = append(bodies, qCreatedBy(id + ("layers" ~ i), EntityType.BODY));
+    }
+    opBoolean(context, id + "layersUnion", {
+                "tools" : qUnion(bodies),
+                "operationType" : BooleanOperationType.UNION
+            });
+}
+
+/**
+ * Sketches a measured section's entities (sprocketTables.ts's `SectionEntity`), in inches: a line `[0, its ends]`, an
+ * arc `[1, its start, middle and end]`, a circle `[2, its center, its radius]`, a spline `[3, its points]`.
+ */
+function sketchSection(sketch is Sketch, name is string, entities is array)
+{
+    const at = function(x is number, y is number) returns Vector
+        {
+            return vector(x, y) * inch;
+        };
+    for (var i, entity in entities)
+    {
+        const entityId = name ~ i;
+        if (entity[0] == 0)
+        {
+            skLineSegment(sketch, entityId, { "start" : at(entity[1], entity[2]), "end" : at(entity[3], entity[4]) });
+        }
+        else if (entity[0] == 1)
+        {
+            skArc(sketch, entityId, { "start" : at(entity[1], entity[2]), "mid" : at(entity[3], entity[4]), "end" : at(entity[5], entity[6]) });
+        }
+        else if (entity[0] == 2)
+        {
+            skCircle(sketch, entityId, { "center" : at(entity[1], entity[2]), "radius" : entity[3] * inch });
+        }
+        else
+        {
+            var points = [];
+            for (var j = 1; j < size(entity); j += 2)
+            {
+                points = append(points, at(entity[j], entity[j + 1]));
+            }
+            skFitSpline(sketch, entityId, { "points" : points });
+        }
+    }
 }
 
 /**

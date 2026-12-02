@@ -139,7 +139,7 @@ it.each([
     const evaluator = sharedEvaluator();
     const context = newContext();
     evaluator.eval(
-        `sketchAnsiSprocketProfile(context, newId() + "profile", XY_PLANE, ChainType.${chainType}, ${teeth}, 3 * degree)`,
+        `sketchAnsiSprocketProfile(context, newId() + "profile", XY_PLANE, ChainType.${chainType}, ${teeth}, 3 * degree, undefined)`,
         "sprockets/sprockets.fs",
         { context }
     );
