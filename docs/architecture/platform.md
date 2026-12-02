@@ -25,6 +25,7 @@ their Onshape calls and link here for how those calls behave.
 | `src/backend/features/load/steps.ts`              | Workflow retry policies for Onshape and thumbnail steps                                                                |
 | `src/backend/features/load/context.ts`            | The load's limiters                                                                                                    |
 | `src/backend/lib/cache.ts`                        | `CachePolicy`, `cacheMiddleware`, `setCache`                                                                           |
+| `src/backend/lib/assets.ts`                       | `serveAsset`: a build file cached for a year, or a 404 nothing caches                                                  |
 | `src/backend/features/push/`                      | `ClientRelay` Durable Object, message contract, `notify.ts` senders                                                    |
 | `src/frontend/lib/api-client.ts`                  | `apiGet`, `apiPost`, `apiDelete`, `loadImage`; appends `?v=` for cached reads                                          |
 | `src/frontend/lib/errors.ts`                      | `AppError`, `handleAppError`, `getAppErrorHandler`                                                                     |
@@ -274,9 +275,9 @@ that reconnects refreshes the library, since pushes during the outage are lost.
   miss is `no-store`.
 - **Everything else** from `/api` is `private, no-store`.
 - **The bundle.** Vite names every file under `/assets/` by a hash of its
-  contents, and `public/_headers` answers those
-  `public, max-age=31536000, immutable`, so a second visit asks for none of
-  them. `index.html`, which names them, keeps Cloudflare's default
+  contents, in base36. The Worker serves `/assets/*` (`serveAsset`) and
+  answers a file it finds `public, max-age=31536000, immutable`, so a second
+  visit asks for none of them. A file the deploy lacks is a `no-store` 404. `index.html`, which names them, keeps Cloudflare's default
   `max-age=0, must-revalidate`, so a deploy is picked up on the next load.
   Each deploy also carries the previous release's `/assets/` files; see
   **Decisions**.
@@ -298,6 +299,8 @@ that reconnects refreshes the library, since pushes during the outage are lost.
 - A failed `/api` response always carries `{ kind, message }`, and only
   `handled`, `forbidden` and `sign-in-required` messages reach the user verbatim.
 - A cached `/api` url always includes its version.
+- A url under `/assets/` is never answered with `index.html`: what is cached
+  there for a year is the file it names.
 - A push carries no data a viewer isn't already allowed to fetch.
 
 ## Decisions
@@ -334,6 +337,14 @@ that reconnects refreshes the library, since pushes during the outage are lost.
   succeeds. A tab two releases old, or one whose release's cache GitHub has
   evicted (seven days unused), still misses, and `reloadOnStaleBuild` reloads
   it.
+- **The Worker serves `/assets/*`.** `run_worker_first` is a list, which turns
+  off Cloudflare's navigation-only SPA fallback, so a missing asset would get
+  `index.html` with a 200. A chunk asked for while a deploy rolls out can miss,
+  and the edge and the browser cached that HTML as the chunk for a year.
+  `serveAsset` turns the fallback into a `no-store` 404, which
+  `reloadOnStaleBuild` recovers from. It runs before the middleware, so a chunk
+  costs no auth lookup. Hashes are base36 since browsers still hold that HTML
+  under base64 chunk names.
 - **Client queries ignore the browser's online flag.** TanStack Query's
   default `networkMode` pauses every fetch from an `offline` event until an
   `online` one. A browser can report offline while requests still go through,

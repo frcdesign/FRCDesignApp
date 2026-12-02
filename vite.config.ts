@@ -24,6 +24,13 @@ export default defineConfig(({ mode }) => ({
             process.env.GITHUB_SHA ?? "dev"
         )
     },
+    build: {
+        rolldownOptions: {
+            // Not the default base64: some browsers hold index.html, cached for a
+            // year, under base64-named chunks' urls.
+            output: { hashCharacters: "base36" }
+        }
+    },
     plugins: [
         tanstackRouter({
             routesDirectory: "src/frontend/routes",
