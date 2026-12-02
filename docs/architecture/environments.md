@@ -468,11 +468,13 @@ Cloudflare token can be read.
    wrangler config is never read. It also sets a random `RENDER_TICKET_SECRET`
    for this deploy, and uploads OpenCascade's WebAssembly to the parts cache,
    for the browser's renderer.
-7. A new D1 gets the seed's `d1.sql`. Then the artifact's migrations are
+7. A new D1 gets the seed's `d1.sql`, if Rebuild seed has made one; without
+   it the Preview starts empty. Then the artifact's migrations are
    applied; they reach only this Preview's D1.
 8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
    its url on the pull request.
-9. A new Preview copies the seed's thumbnails in, a page per call.
+9. A new Preview given the seed copies the seed's thumbnails in, a page per
+   call.
 
 `preview-closed.yml` is trusted the same way: on `workflow_run` of the build's
 close event, from the default branch. It empties the bucket, deletes the

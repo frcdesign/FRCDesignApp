@@ -118,12 +118,18 @@ jobs:
                   $WRANGLER r2 object put "$key" --remote --content-type application/wasm \
                       --file node_modules/opencascade.js/dist/opencascade.full.wasm
 
+            # Until Rebuild seed has run, there's no seed: the Preview starts empty.
             - name: Restore the seed into a new D1
+              id: seed
               if: steps.resources.outputs.fresh == 'true'
               run: |
-                  $WRANGLER r2 object get "$SEED_ARCHIVE/d1.sql" --file seed.sql --remote \
-                      -c wrangler.preview-migrations.jsonc
+                  if ! $WRANGLER r2 object get "$SEED_ARCHIVE/d1.sql" --file seed.sql --remote \
+                      -c wrangler.preview-migrations.jsonc; then
+                      echo "::warning::There's no seed yet, so this Preview starts empty. Run Rebuild seed."
+                      exit 0
+                  fi
                   $WRANGLER d1 execute DB --remote --file seed.sql -y -c wrangler.preview-migrations.jsonc
+                  echo "restored=true" >> "$GITHUB_OUTPUT"
               env:
                   SEED_ARCHIVE: frc-design-app-preview-seed
 
@@ -137,7 +143,7 @@ jobs:
                   echo "url=$(jq -r '.preview.urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
 
             - name: Copy the seed's thumbnails in
-              if: steps.resources.outputs.fresh == 'true'
+              if: steps.seed.outputs.restored == 'true'
               run: |
                   cursor=""
                   while :; do
