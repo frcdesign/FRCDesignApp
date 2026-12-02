@@ -646,7 +646,7 @@ export interface Measured {
     layers: SectionLayer[];
     volume: number;
     size: [number, number, number];
-    // Each cone about its axis, as the sliver of it a layer leaves: a triangle (radius, height) of three corners, in mm
+    // Each cone about its axis, as the sliver of it a layer leaves: its corners (radius, height), in mm
     cones?: [number, number][][];
 }
 
@@ -674,6 +674,8 @@ const ENGRAVED_LAYER = 0.0254;
 const SLAB = 0.002;
 // How far inside a layer's end its section is cut where a face lies across Z there
 const INSET = 0.003;
+// How far a rim's cone's sliver reaches past its full end's radius
+const SLIVER_MARGIN = 0.05;
 // The most a cone, torus or other curved face is stepped by
 const CURVED_STEP = 0.25;
 
@@ -875,19 +877,25 @@ function axialCones(oc: Oc, shapes: OcShape[]): AxialCone[] {
         const widerAtTop = radius(top) > radius(bottom);
         const full = hole === widerAtTop ? "bottom" : "top";
         const [fullZ, otherZ] = full === "bottom" ? [bottom, top] : [top, bottom];
+        // A hole's whole inside, to the axis: else a face that just meets the full end's radius, as a hex bore's flats
+        // can, leaves a hairline of material. A rim's, a margin out past it
+        const beyond = hole ? 0 : radius(fullZ) + SLIVER_MARGIN;
         const sliver: [number, number][] = [
             [radius(bottom), bottom],
             [radius(top), top],
-            [radius(fullZ), otherZ]
+            [beyond, top],
+            [beyond, bottom]
         ];
-        const empty = [0.33, 0.5, 0.67].every((weight) => {
-            const r = (sliver[0]![0] + sliver[1]![0] + sliver[2]![0]) / 3;
-            const z = (sliver[0]![1] + sliver[1]![1] + sliver[2]![1]) / 3;
-            const [r2, z2] = [r * weight + radius(middle) * (1 - weight), z * weight + middle * (1 - weight)];
-            return Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8).every(
-                (a) => !isInside(oc, shapes, [r2 * Math.cos(a), r2 * Math.sin(a), z2])
-            );
-        });
+        // The triangle between the cone and the full end's radius, and what's past it: for a hole, out from the axis
+        const samples: [number, number][] = [0.33, 0.5, 0.67].map((weight) => [
+            ((radius(bottom) + radius(top) + radius(fullZ)) / 3) * weight + radius(middle) * (1 - weight),
+            ((bottom + top + otherZ) / 3) * weight + middle * (1 - weight)
+        ]);
+        if (hole) samples.push(...[0.1, 0.4, 0.7, 0.95].map((share): [number, number] => [radius(fullZ) * share, middle]));
+        else samples.push([radius(fullZ) + SLIVER_MARGIN / 2, middle]);
+        const empty = samples.every(([r, z]) =>
+            Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8).every((a) => !isInside(oc, shapes, [r * Math.cos(a), r * Math.sin(a), z]))
+        );
         if (empty) found.push({ face, bottom, top, full, sliver: sliver.map(([r, z]) => [round4(r), round4(z)]), radius });
     }
     return found;
@@ -957,7 +965,7 @@ function flatHeights(oc: Oc, shapes: OcShape[]): number[] {
 }
 
 /**
- * A section taken just inside a layer's end, its arcs on a cone across the layer moved out (or in) to the cone at that
+ * A section taken just inside a layer's end, its circles on a cone across the layer moved out (or in) to the cone at that
  * end: else, once the cone's sliver is cut, a ring a few microns wide is left where the layer meets the next.
  */
 function snappedToCones(faces: SectionEntity[][][], at: number, bottom: number, top: number, cones: readonly AxialCone[]): SectionEntity[][][] {
@@ -973,9 +981,12 @@ function snappedToCones(faces: SectionEntity[][][], at: number, bottom: number, 
         }
         return undefined;
     };
+    // Only a loop that's all on the cone, a circle: an arc meeting a line (a hex bore's corner) stays where it meets it
     return faces.map((face) =>
         face.map((loop) =>
-            loop.map((entity): SectionEntity => {
+            !loop.every((entity) => "circle" in entity || ("arc" in entity && snap(entity.arc) !== undefined))
+                ? loop
+                : loop.map((entity): SectionEntity => {
                 if ("circle" in entity) {
                     const [x, y, r] = entity.circle;
                     const cone = Math.hypot(x, y) < 1e-3 ? across.find((each) => Math.abs(each.radius(at) - r) < 5e-4) : undefined;

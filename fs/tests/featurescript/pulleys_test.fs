@@ -94,7 +94,7 @@ function expectLayeredPulleyFits(pulley is map)
     {
         expectTrue(layer.bottom < layer.top, "Empty layer: " ~ pulley.partNumber);
         expectTrue(bottom == undefined || tolerantEquals(layer.bottom, bottom) || layer.bottom > bottom, "Layers out of order: " ~ pulley.partNumber);
-        expectTrue(size(layer.points) > 0 && size(layer.profile) > 0, "Layer without faces: " ~ pulley.partNumber);
+        expectTrue(layer.lofts != undefined ? size(layer.lofts) > 0 : size(layer.points) > 0 && size(layer.profile) > 0, "Layer without faces: " ~ pulley.partNumber);
         bottom = layer.top;
     }
     if (pulley.flangeDiameter != undefined)

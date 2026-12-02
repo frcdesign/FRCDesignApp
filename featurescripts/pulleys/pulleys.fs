@@ -274,7 +274,7 @@ export function layeredBody(context is Context, id is Id, pulley is map) returns
 
 /**
  * Cuts each cone about its axis out of a layered pulley: its countersinks, chamfers and flanges' flares, which its layers
- * leave square. Each sliver is the triangle (radius, height, in millimeters) between the cone and the layer's edge.
+ * leave square. Each sliver is the outline (radius, height, in millimeters) between the cone and the layers' edge.
  */
 function cutConeSlivers(context is Context, id is Id, pulley is map, body is Query)
 {
@@ -285,7 +285,12 @@ function cutConeSlivers(context is Context, id is Id, pulley is map, body is Que
             {
                 return vector(sliver[2 * i], sliver[2 * i + 1]) * millimeter;
             };
-        skPolyline(sketch, "sliver" ~ i, { "points" : [corner(0), corner(1), corner(2), corner(0)] });
+        var points = [];
+        for (var j = 0; j < size(sliver) / 2; j += 1)
+        {
+            points = append(points, corner(j));
+        }
+        skPolyline(sketch, "sliver" ~ i, { "points" : append(points, corner(0)) });
     }
     skSolve(sketch);
     opRevolve(context, id + "revolve", {

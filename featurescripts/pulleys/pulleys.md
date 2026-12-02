@@ -91,8 +91,8 @@ Every other pulley is centered too, and built from its vendor's own model (`laye
    holes are all in them. A layer whose section slopes between its ends, a molded draft's, is lofted from its bottom's
    section to its top's instead (`loftLayer`), each loop lofted on its own and its holes' lofts cut from its outline's.
 3. Its cones about its axis (countersinks, chamfers, flanges' flares) cut smooth (`cutConeSlivers`): each layer across
-   one is its section at the cone's fuller end, and the sliver between the cone and that end, a triangle revolved
-   about the axis, is cut away.
+   one is its section at the cone's fuller end, and what's between the cone and that end (a hole's whole inside, a rim's
+   to 0.05 mm past it), revolved about the axis, is cut away.
 4. Its mate connectors, as an aluminum one's.
 
 `measurePulley` (in `pulleyTables.ts`) measures each:
