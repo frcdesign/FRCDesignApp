@@ -143,3 +143,10 @@ definition = "gearTables.ts"
 title = "Pulleys"
 folder = "pulleys"
 definition = "pulleyTables.ts"
+
+# Straight bevel gears, each vendor's as its STEP file has it. Not released yet: give it its FRCDesignLib document as its
+# frontend.
+[parts.bevelGears]
+title = "Bevel Gears"
+folder = "bevelGears"
+definition = "bevelGearTables.ts"

@@ -1065,6 +1065,53 @@ function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [
     newSolids(model, op, made);
 }
 
+/**
+ * Lofts a solid through faces' outer loops, one face per profile, in order: ruled, each loop joined to the next by
+ * straight lines, as Onshape's loft between two profiles is.
+ */
+function loft(model: GeometryModel, op: FeatureId, profiles: string[][]): void {
+    const oc = occ();
+    if (profiles.length < 2) throw new OperationError("A loft needs two profiles");
+    const sections = new oc.BRepOffsetAPI_ThruSections(true, true, 1e-6);
+    for (const profile of profiles) {
+        const [face, ...rest] = faces(model, profile);
+        if (rest.length) throw new OperationError("Each of a loft's profiles is one face");
+        sections.AddWire(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face!)));
+    }
+    sections.Build(progress());
+    if (!sections.IsDone()) throw new OperationError("The loft failed");
+    const made = { shape: sections.Shape(), start: [sections.FirstShape()], end: [sections.LastShape()] };
+    sections.delete();
+    newSolids(model, op, [made]);
+}
+
+/** A `Transform`: its linear part's rows, and its translation. */
+function transformOf(value: Value | undefined): { rows: number[][]; translation: Vec3 } {
+    const linear = untag(field(value, "linear"));
+    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a 3 by 3 matrix");
+    const rows = linear.items.map((row) => {
+        row = untag(row);
+        if (!(row instanceof FSArray) || row.items.length !== 3) throw new OperationError("expected a 3 by 3 matrix");
+        return row.items.map((item) => number(item));
+    });
+    return { rows, translation: vec3(field(value, "translation")) };
+}
+
+/** Copies solids once per transform, each a new body. */
+function pattern(model: GeometryModel, op: FeatureId, bodyIds: string[], transforms: { rows: number[][]; translation: Vec3 }[]): void {
+    const sources = [...new Set(bodyIds.map((tid) => model.owner(tid)).filter((body) => body?.bodyType === "SOLID") as Body[])];
+    if (!sources.length) throw new OperationError("Select solids to pattern");
+    for (const { rows, translation } of transforms) {
+        for (const source of sources) {
+            const [a, b, c] = rows as [number[], number[], number[]];
+            const shape = transformed(source.shape!, (trsf) =>
+                trsf.SetValues(a[0]!, a[1]!, a[2]!, translation[0], b[0]!, b[1]!, b[2]!, translation[1], c[0]!, c[1]!, c[2]!, translation[2])
+            );
+            model.addBody("SOLID", shape, op);
+        }
+    }
+}
+
 interface History {
     Modified(shape: TopoDS_Shape): TopTools_ListOfShape;
 }
@@ -1342,6 +1389,27 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
             const forward = optionalNumber(d.getStr("angleForward"), 0);
             const back = optionalNumber(d.getStr("angleBack"), 0);
             revolve(model, idParts(args[1]), ids(model, d.getStr("entities")), line(d.getStr("axis")), forward, back);
+            return undefined;
+        })
+    );
+    set(
+        "opLoft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            if (enumName(d.getStr("bodyType")) === "SHEET") throw new OperationError("A sheet loft isn't supported");
+            const profiles = d.getStr("profileSubqueries");
+            if (!(profiles instanceof FSArray)) throw new OperationError("A loft's profiles are an array of queries");
+            loft(model, idParts(args[1]), profiles.items.map((query) => ids(model, query)));
+            return undefined;
+        })
+    );
+    set(
+        "opPattern",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const transforms = untag(d.getStr("transforms"));
+            if (!(transforms instanceof FSArray)) throw new OperationError("A pattern's transforms are an array");
+            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), transforms.items.map(transformOf));
             return undefined;
         })
     );

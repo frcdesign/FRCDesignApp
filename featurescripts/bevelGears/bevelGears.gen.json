@@ -1,0 +1,419 @@
+{
+  "source": "featurescripts/bevelGears/bevelGearTables.ts",
+  "studios": {
+    "bevelGear": {
+      "name": "Bevel Gear",
+      "feature": "libraryBevelGear",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_3_8",
+            "teeth": "T15_STEEL_12DP_1_1"
+          },
+          "name": "15t Steel Bevel Gear (12 DP, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0751",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T15_STEEL_12DP_1_1"
+          },
+          "name": "15t 1:1 Steel Bevel Gear (15t:15t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2140",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T15_ALUMINUM_12DP_1_1"
+          },
+          "name": "15t 1:1 Aluminum Bevel Gear (15t:15t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2141",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T15_STEEL_12DP_2_1"
+          },
+          "name": "15t 2:1 Steel Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2437",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T30_STEEL_12DP_2_1"
+          },
+          "name": "30t 2:1 Steel Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2438",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T30_ALUMINUM_12DP_2_1"
+          },
+          "name": "30t 2:1 Aluminum Bevel Gear (15t:30t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2439",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T15_STEEL_12DP_3_1"
+          },
+          "name": "15t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2440",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T45_STEEL_12DP_3_1"
+          },
+          "name": "45t 3:1 Steel Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2441",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "teeth": "T45_ALUMINUM_12DP_3_1"
+          },
+          "name": "45t 3:1 Aluminum Bevel Gear (15t:45t, 12 DP, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2442",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_3_8",
+            "teeth": "T15_STEEL_M1_5_3_1"
+          },
+          "name": "15t Steel Bevel Gear (1.5 Module, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0276",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_3_8",
+            "teeth": "T20_STEEL_M1_5_1_1"
+          },
+          "name": "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear",
+          "vendor": "AndyMark",
+          "partNumber": "am-4869",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_3_8",
+            "teeth": "T40_STEEL_M1_25_2_1"
+          },
+          "name": "40 Tooth 1.25 Module 0.375 in. Hex Bore Steel Bevel Gear",
+          "vendor": "AndyMark",
+          "partNumber": "am-2620",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "KEYED_8MM",
+            "teeth": "T20_STEEL_M1_25_2_1"
+          },
+          "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Bevel Gear",
+          "vendor": "AndyMark",
+          "partNumber": "am-2621",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_1_2"
+          },
+          "name": "20 Tooth 1.25 Module 0.5 in. Hex Bore Steel Miter Gear",
+          "vendor": "AndyMark",
+          "partNumber": "am-3772",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "KEYED_8MM",
+            "teeth": "T20_STEEL_M1_25_1_1"
+          },
+          "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Miter Gear",
+          "vendor": "AndyMark",
+          "partNumber": "am-3776",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "teeth": "T15_STEEL_M1_25_3_1_V1"
+          },
+          "name": "15t v1 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
+          "vendor": "TheThriftyBot",
+          "partNumber": "TTB-S-015",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "teeth": "T15_STEEL_M1_25_3_1_V2"
+          },
+          "name": "15t v2 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
+          "vendor": "TheThriftyBot",
+          "partNumber": "TTB-S-08",
+          "material": "Steel"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "AM",
+      "name": "AM"
+    },
+    {
+      "id": "TTB",
+      "name": "TTB"
+    }
+  ],
+  "bevelGears": [
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T15_STEEL_12DP_1_1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.03175,
+      "height": 0.021463508,
+      "partNumber": "WCP-0751"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_STEEL_12DP_1_1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.03175,
+      "height": 0.010652506,
+      "partNumber": "WCP-2140"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_ALUMINUM_12DP_1_1",
+      "material": "ALUMINUM",
+      "toothCount": 15,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.03175,
+      "height": 0.010652506,
+      "partNumber": "WCP-2141"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_STEEL_12DP_2_1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 30,
+      "module": 0.002116667,
+      "pitchDiameter": 0.03175,
+      "height": 0.012544552,
+      "partNumber": "WCP-2437"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T30_STEEL_12DP_2_1",
+      "material": "STEEL",
+      "toothCount": 30,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.0635,
+      "height": 0.011416792,
+      "partNumber": "WCP-2438"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T30_ALUMINUM_12DP_2_1",
+      "material": "ALUMINUM",
+      "toothCount": 30,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.0635,
+      "height": 0.011416792,
+      "partNumber": "WCP-2439"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T15_STEEL_12DP_3_1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 45,
+      "module": 0.002116667,
+      "pitchDiameter": 0.03175,
+      "height": 0.012931394,
+      "partNumber": "WCP-2440"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T45_STEEL_12DP_3_1",
+      "material": "STEEL",
+      "toothCount": 45,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.09525,
+      "height": 0.010250678,
+      "partNumber": "WCP-2441"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "teeth": "T45_ALUMINUM_12DP_3_1",
+      "material": "ALUMINUM",
+      "toothCount": 45,
+      "mateTeeth": 15,
+      "module": 0.002116667,
+      "pitchDiameter": 0.09525,
+      "height": 0.010250678,
+      "partNumber": "WCP-2442"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T15_STEEL_M1_5_3_1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 45,
+      "module": 0.0015,
+      "pitchDiameter": 0.0225,
+      "height": 0.012694158,
+      "partNumber": "WCP-0276"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T20_STEEL_M1_5_1_1",
+      "material": "STEEL",
+      "toothCount": 20,
+      "mateTeeth": 20,
+      "module": 0.0015,
+      "pitchDiameter": 0.03,
+      "height": 0.016547084,
+      "partNumber": "am-4869"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "teeth": "T40_STEEL_M1_25_2_1",
+      "material": "STEEL",
+      "toothCount": 40,
+      "mateTeeth": 20,
+      "module": 0.00125,
+      "pitchDiameter": 0.05,
+      "height": 0.015378176,
+      "partNumber": "am-2620"
+    },
+    {
+      "vendor": "AM",
+      "bore": "KEYED_8MM",
+      "teeth": "T20_STEEL_M1_25_2_1",
+      "material": "STEEL",
+      "toothCount": 20,
+      "mateTeeth": 40,
+      "module": 0.00125,
+      "pitchDiameter": 0.025,
+      "height": 0.018449544,
+      "partNumber": "am-2621"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "teeth": "T20_STEEL_M1_25_1_1",
+      "material": "STEEL",
+      "toothCount": 20,
+      "mateTeeth": 20,
+      "module": 0.00125,
+      "pitchDiameter": 0.025,
+      "height": 0.015198598,
+      "partNumber": "am-3772"
+    },
+    {
+      "vendor": "AM",
+      "bore": "KEYED_8MM",
+      "teeth": "T20_STEEL_M1_25_1_1",
+      "material": "STEEL",
+      "toothCount": 20,
+      "mateTeeth": 20,
+      "module": 0.00125,
+      "pitchDiameter": 0.025,
+      "height": 0.015198598,
+      "partNumber": "am-3776"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "ROUNDED_HEX_3_8",
+      "teeth": "T15_STEEL_M1_25_3_1_V1",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 45,
+      "module": 0.00125,
+      "pitchDiameter": 0.01875,
+      "height": 0.015678404,
+      "partNumber": "TTB-S-015"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "ROUNDED_HEX_3_8",
+      "teeth": "T15_STEEL_M1_25_3_1_V2",
+      "material": "STEEL",
+      "toothCount": 15,
+      "mateTeeth": 45,
+      "module": 0.00125,
+      "pitchDiameter": 0.01875,
+      "height": 0.015678404,
+      "partNumber": "TTB-S-08"
+    }
+  ]
+}
