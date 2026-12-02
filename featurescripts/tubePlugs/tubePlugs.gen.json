@@ -138,7 +138,8 @@
           "name": "Tube Plug (1 x 1 in, MAXTube Classic)",
           "vendor": "REV",
           "partNumber": "REV-21-2712",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.015
         },
         {
           "values": {
@@ -149,7 +150,8 @@
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
           "vendor": "REV",
           "partNumber": "REV-21-3610",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.019
         },
         {
           "values": {
@@ -160,7 +162,8 @@
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
           "vendor": "REV",
           "partNumber": "REV-21-3611",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.012
         },
         {
           "values": {
@@ -171,7 +174,8 @@
           "name": "Tube Plug (2 x 1 in, MAXTube Classic Light)",
           "vendor": "REV",
           "partNumber": "REV-21-2711",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.031
         },
         {
           "values": {
@@ -182,7 +186,8 @@
           "name": "Tube Plug (2 x 1 in, MAXTube Classic)",
           "vendor": "REV",
           "partNumber": "REV-21-2710",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.029
         },
         {
           "values": {
@@ -193,7 +198,8 @@
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
           "vendor": "REV",
           "partNumber": "REV-21-3612",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.036
         },
         {
           "values": {
@@ -204,7 +210,8 @@
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
           "vendor": "REV",
           "partNumber": "REV-21-3613",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.03
         },
         {
           "values": {
@@ -215,7 +222,8 @@
           "name": "Tube Plug (2 x 1 in, 3/16 in Wall)",
           "vendor": "REV",
           "partNumber": "REV-21-3616",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.024
         },
         {
           "values": {
@@ -226,7 +234,7 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0259",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -237,7 +245,7 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0259",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -259,7 +267,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic Light)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -270,7 +278,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -281,7 +289,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.05 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -292,7 +300,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, 1/16 in Wall)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -303,7 +311,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.08 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -314,7 +322,7 @@
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.1 in)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -336,7 +344,7 @@
           "name": "Tube Plug with Sleeve (2 x 2 in, 1/16 in Wall)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0261",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -358,7 +366,7 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
           "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-01",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {
@@ -369,7 +377,7 @@
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
           "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-01",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061 and PLA"
         },
         {
           "values": {

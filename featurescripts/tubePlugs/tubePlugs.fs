@@ -61,20 +61,7 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
         const body = qCreatedBy(id + "block", EntityType.BODY);
 
         // 2. Its holes down the end face, and across it through the tube's walls
-        for (var i, hole in plug.endHoles)
-        {
-            const origin = vector(hole[0], hole[1], 0 * meter);
-            cutHole(context, id + ("endHole" ~ i), body, coordSystem(origin, X_DIRECTION, -Z_DIRECTION), plug.length, hole[2]);
-        }
-        for (var i, hole in plug.sideHoles)
-        {
-            const alongX = hole[0] == "X";
-            const direction = alongX ? X_DIRECTION : Y_DIRECTION;
-            const across = alongX ? Y_DIRECTION : X_DIRECTION;
-            const reach = (alongX ? plug.width : plug.height) / 2;
-            const origin = across * hole[1] - Z_DIRECTION * plug.sideHoleDepth - direction * reach;
-            cutHole(context, id + ("sideHole" ~ i), body, coordSystem(origin, across, direction), 2 * reach, true);
-        }
+        cutHoles(context, id + "holes", body, plug);
 
         // 3. Seat it on the tube's end, and mark its bottom
         opMateConnector(context, id + "mateConnector", {
@@ -96,7 +83,8 @@ const THREAD = { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * in
 const CLEARANCE_DIAMETER = 0.201 * inch;
 
 /**
- * A `width` by `height` rectangle centered on the origin, its corners rounded to `radius`.
+ * A `width` by `height` rectangle centered on the origin, its corners rounded to `radius`. The elevator blocks'
+ * `roundedRect` draws the same: one shared builder should replace both.
  */
 function skRoundedRectangle(sketch is Sketch, width is ValueWithUnits, height is ValueWithUnits, radius is ValueWithUnits)
 {
@@ -118,34 +106,110 @@ function skRoundedRectangle(sketch is Sketch, width is ValueWithUnits, height is
 }
 
 /**
- * A hole into `body` from `start` along its Z axis, `depth` deep: tapped #10-32, or a #10 clearance hole.
+ * Every hole of `plug`, each where it starts (`coordSystem`, its Z axis along the hole), whether it's tapped, and which
+ * way it's drilled: `"END"` down the end face, or `"X"` or `"Y"` across the block along that axis. Each goes through.
  */
-function cutHole(context is Context, id is Id, body is Query, start is CoordSystem, depth is ValueWithUnits, tapped is boolean)
+function plugHoles(plug is map) returns array
 {
-    const diameter = tapped ? THREAD.tapDrillDiameter : CLEARANCE_DIAMETER;
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(start) });
-    skCircle(sketch, "circle", { "center" : vector(0, 0) * meter, "radius" : diameter / 2 });
-    skSolve(sketch);
-    opExtrude(context, id + "tool", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "direction" : start.zAxis,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : depth
-            });
+    var holes = [];
+    for (var hole in plug.endHoles)
+    {
+        const origin = vector(hole[0], hole[1], 0 * meter);
+        holes = append(holes, { "coordSystem" : coordSystem(origin, X_DIRECTION, -Z_DIRECTION), "tapped" : hole[2], "drill" : "END" });
+    }
+    for (var hole in plug.sideHoles)
+    {
+        const alongX = hole[0] == "X";
+        const direction = alongX ? X_DIRECTION : Y_DIRECTION;
+        const across = alongX ? Y_DIRECTION : X_DIRECTION;
+        const reach = (alongX ? plug.width : plug.height) / 2;
+        const origin = across * hole[1] - Z_DIRECTION * plug.sideHoleDepth - direction * reach;
+        holes = append(holes, { "coordSystem" : coordSystem(origin, across, direction), "tapped" : true, "drill" : hole[0] });
+    }
+    return holes;
+}
+
+/**
+ * Cuts every hole of `plug` into `body`, one sketch for each way they're drilled and one subtraction, and marks them as
+ * the std Hole feature would: tapped #10-32, or a #10 clearance hole.
+ */
+function cutHoles(context is Context, id is Id, body is Query, plug is map)
+{
+    const holes = plugHoles(plug);
+    const depths = { "END" : plug.length, "X" : plug.width, "Y" : plug.height };
+    for (var drill, depth in depths)
+    {
+        const drilled = filter(holes, function(hole) { return hole.drill == drill; });
+        if (drilled == [])
+        {
+            continue;
+        }
+        const sketchPlane = plane(drilled[0].coordSystem);
+        const sketch = newSketchOnPlane(context, id + ("sketch" ~ drill), { "sketchPlane" : sketchPlane });
+        for (var i, hole in drilled)
+        {
+            skCircle(sketch, "circle" ~ i, {
+                        "center" : worldToPlane(sketchPlane, hole.coordSystem.origin),
+                        "radius" : holeDiameter(hole) / 2
+                    });
+        }
+        skSolve(sketch);
+        opExtrude(context, id + ("tool" ~ drill), {
+                    "entities" : qSketchRegion(id + ("sketch" ~ drill)),
+                    "direction" : sketchPlane.normal,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : depth
+                });
+    }
     opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "tool", EntityType.BODY),
+                "tools" : qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID),
                 "targets" : body,
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
-    const holes = [{ "faces" : qCreatedBy(id + "cut", EntityType.FACE)->qGeometry(GeometryType.CYLINDER), "coordSystem" : start }];
-    if (tapped)
+
+    // The tool or the cut may be credited with a hole's faces, and a hole crossing another is split, so they're found
+    // by their axes
+    const faces = evaluateQuery(context, qCreatedBy(id, EntityType.FACE)->qOwnedByBody(body)->qGeometry(GeometryType.CYLINDER));
+    const cylinders = mapArray(faces, function(face) { return evSurfaceDefinition(context, { "face" : face }); });
+    var tapped = [];
+    var clearance = [];
+    for (var hole in holes)
     {
-        setTappedThroughHoles(context, id, holes, THREAD);
+        var found = [];
+        for (var i, cylinder in cylinders)
+        {
+            if (isHoleSurface(cylinder, hole))
+            {
+                found = append(found, faces[i]);
+            }
+        }
+        const marked = { "faces" : qUnion(found), "coordSystem" : hole.coordSystem };
+        if (hole.tapped)
+        {
+            tapped = append(tapped, marked);
+        }
+        else
+        {
+            clearance = append(clearance, marked);
+        }
     }
-    else
-    {
-        setHoleAttributes(context, id, holes, { "holeDiameter" : diameter, "size" : THREAD.size });
-    }
+    setTappedThroughHoles(context, id + "tapped", tapped, THREAD);
+    setHoleAttributes(context, id + "clearance", clearance, { "holeDiameter" : CLEARANCE_DIAMETER, "size" : THREAD.size });
+}
+
+function holeDiameter(hole is map) returns ValueWithUnits
+{
+    return hole.tapped ? THREAD.tapDrillDiameter : CLEARANCE_DIAMETER;
+}
+
+/** Whether `cylinder` is the wall of `hole`: its diameter, on its axis. */
+predicate isHoleSurface(cylinder is Cylinder, hole is map)
+{
+    tolerantEquals(2 * cylinder.radius, holeDiameter(hole));
+    parallelVectors(cylinder.coordSystem.zAxis, hole.coordSystem.zAxis);
+    const offset = hole.coordSystem.origin - cylinder.coordSystem.origin;
+    const along = dot(offset, hole.coordSystem.zAxis);
+    tolerantEquals(norm(offset - along * hole.coordSystem.zAxis), 0 * meter);
 }
 
 function setTubePlugProperties(context is Context, body is Query, plug is map)
@@ -156,6 +220,33 @@ function setTubePlugProperties(context is Context, body is Query, plug is map)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : plug.partNumber });
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : plug.appearance });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : plugMaterial(context, body, plug) });
+    setProperty(context, {
+                "entities" : body,
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : color(plug.color[0], plug.color[1], plug.color[2])
+            });
+}
+
+/** What a sleeve is printed in. */
+const PLA = material("PLA", 1.24 * gram / centimeter ^ 3);
+
+/**
+ * Aluminum, at the density giving the vendor's published weight where it has one, as the block leaves out its pockets.
+ * A sleeved plug is an aluminum plug in a PLA sleeve, at their combined density.
+ */
+function plugMaterial(context is Context, body is Query, plug is map) returns Material
+{
+    const volume = evVolume(context, { "entities" : body });
+    if (plug.mass != undefined)
+    {
+        return material(ALUMINUM.name, plug.mass / volume);
+    }
+    if (plug.core != undefined)
+    {
+        // Their corners are rounded alike, so the sleeve's section is the difference of the rectangles'
+        const sleeve = (plug.width * plug.height - plug.core[0] * plug.core[1]) * plug.length;
+        return material("Aluminum - 6061 and PLA", (ALUMINUM.density * (volume - sleeve) + PLA.density * sleeve) / volume);
+    }
+    return ALUMINUM;
 }

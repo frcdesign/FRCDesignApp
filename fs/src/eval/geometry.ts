@@ -298,6 +298,11 @@ class Maker {
         return this.interpreter.binary("*", meters, this.unit("meter"), undefined);
     }
 
+    volume(cubicMeters: number): Value {
+        const meter = this.unit("meter");
+        return this.interpreter.binary("*", this.interpreter.binary("*", this.length(cubicMeters), meter, undefined), meter, undefined);
+    }
+
     angle(radians: number): Value {
         return this.interpreter.binary("*", radians, this.unit("radian"), undefined);
     }
@@ -1405,6 +1410,16 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         operation((_, model, args) => evaluateQuery(model, definitionOf(args, 1).getStr("query")).length)
     );
     set("evSurfaceDefinition", operation(surfaceDefinition));
+    set(
+        "evVolume",
+        operation((interp, model, args) => {
+            const shapes = ids(model, definitionOf(args, 1).getStr("bodies")).flatMap((tid) => {
+                const shape = model.bodies.get(tid)?.shape;
+                return shape === undefined ? [] : [shape];
+            });
+            return makerOf(interp).volume(shapes.reduce((sum, shape) => sum + volumeProperties(shape).volume, 0));
+        })
+    );
 
     set(
         "setProperty",

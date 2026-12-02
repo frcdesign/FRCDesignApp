@@ -11,7 +11,7 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
+import { geometryType, occ, shapeBounds, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -158,3 +158,42 @@ it("tube plugs are their section and length, less their holes", async () => {
         expect(volume).toBeLessThan(plug.section[0] * plug.section[1] * LENGTH - 0.01 * (plug.endHoles.length + plug.sideHoles.length));
     }
 }, 300_000);
+
+it.each([
+    // Its center end hole and both side holes cross, and two of its end holes are clearance holes
+    [{ vendor: "TTB", dimensions: "TUBE_1X1", wall: "WALL_1_8" }, 5, 2],
+    [{ vendor: "TTB", dimensions: "TUBE_2X2", wall: "WALL_1_8" }, 15, 0]
+])("tube plug %j marks its holes tapped #10-32 or #10 clearance", (choices, tappedCount, clearanceCount) => {
+    const ref = studios.get("tubePlugs/tubePlug")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const holes = new Map<string, { attribute: Record<string, unknown>; faces: string[] }>();
+    for (const each of model.attributes) {
+        if (each.name !== undefined) continue;
+        const attribute = toPlain(each.value) as Record<string, unknown>;
+        const hole = holes.get(attribute.attributeId as string) ?? { attribute, faces: [] };
+        hole.faces.push(each.entity);
+        holes.set(attribute.attributeId as string, hole);
+    }
+    const threaded = new Set(model.attributes.filter((each) => each.name === "cosmeticThreadAttribute").map((each) => each.entity));
+    const tapped = [...holes.values()].filter((hole) => hole.attribute.isTappedHole === true);
+    const clearance = [...holes.values()].filter((hole) => hole.attribute.isTappedHole === false);
+    expect([tapped.length, clearance.length]).toEqual([tappedCount, clearanceCount]);
+    const faces = [...holes.values()].flatMap((hole) => hole.faces);
+    // No face is two holes'
+    expect(new Set(faces).size).toBe(faces.length);
+    for (const hole of holes.values()) {
+        expect(hole.faces.length).toBeGreaterThan(0);
+        for (const face of hole.faces) expect(geometryType(model, face)).toBe("CYLINDER");
+        expect(hole.attribute.endType).toBe("THROUGH");
+        expect(hole.attribute.standardComponentSizeDesignation).toBe("#10");
+    }
+    for (const hole of tapped) {
+        expect(hole.attribute.holeDiameter).toBeCloseTo(0.159 * 0.0254, 9);
+        expect(hole.attribute.tapSize).toContain("#10");
+        for (const face of hole.faces) expect(threaded.has(face)).toBe(true);
+    }
+    for (const hole of clearance) {
+        expect(hole.attribute.holeDiameter).toBeCloseTo(0.201 * 0.0254, 9);
+        for (const face of hole.faces) expect(threaded.has(face)).toBe(false);
+    }
+}, 120_000);

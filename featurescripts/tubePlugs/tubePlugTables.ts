@@ -9,8 +9,8 @@
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code, Import } from "../../fs/src/cli/gen.ts";
-import { Enum, inch, string } from "../../fs/src/cli/tables.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
@@ -94,6 +94,11 @@ function sides(tube: string, axes: readonly ("X" | "Y")[] = ["X", "Y"]): SideHol
     return axes.flatMap((axis) => row(axis === "X" ? height : width).map((offset): SideHole => [axis, offset]));
 }
 
+/** sRGB, 0 to 255 */
+export type Rgb = readonly [number, number, number];
+export const BLACK_ANODIZE: Rgb = [55, 55, 55];
+export const CLEAR_ALUMINUM: Rgb = [230, 230, 230];
+
 export class Plug {
     constructor(
         readonly partNumber: string | undefined,
@@ -101,11 +106,15 @@ export class Plug {
         readonly section: [number, number],
         readonly endHoles: EndHole[],
         readonly sideHoles: SideHole[],
-        readonly black: boolean,
-        /** Whether it's sold for a thicker wall, with a sleeve for this one. */
-        readonly sleeve = false,
+        readonly color: Rgb,
+        /** Sold for a thicker wall, with a printed sleeve for this one: the aluminum plug's section, in inches. */
+        readonly core?: [number, number],
         readonly lightened = false
     ) {}
+
+    get sleeve(): boolean {
+        return this.core !== undefined;
+    }
 }
 
 // Every plug is 0.75 in long, its side holes 0.5 in into the tube, as each vendor's drawings or pages have them
@@ -135,12 +144,12 @@ function wcp(tube: string, wall: string, partNumber: string): [Key, Plug] {
         TUBE_2X2: five(1)
     };
     // WCP calls its fit slip to light press
-    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.005), ends[tube]!, sides(tube), false)];
+    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.005), ends[tube]!, sides(tube), CLEAR_ALUMINUM)];
 }
 
 function rev(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
     const [, width] = TUBES[tube]!;
-    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), true)];
+    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), BLACK_ANODIZE)];
 }
 
 function thriftyBot(tube: string, wall: string): [Key, Plug] {
@@ -151,25 +160,26 @@ function thriftyBot(tube: string, wall: string): [Key, Plug] {
         TUBE_2X1: endRow(2),
         TUBE_2X2: [-0.5, 0, 0.5].flatMap((y) => endRow(2).map(([x]): EndHole => [x, y, true]))
     };
-    const sleeve = wall !== "WALL_1_8";
-    return [["TTB", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), true, sleeve)];
+    const core = wall === "WALL_1_8" ? undefined : fits(tube, "WALL_1_8");
+    return [["TTB", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), BLACK_ANODIZE, core)];
 }
 
 function swyft(tube: string, wall: string, partNumber: string, { sleeve = false, lightened = false } = {}): [Key, Plug] {
     const [, width] = TUBES[tube]!;
     const ends = tube === "TUBE_1X1" ? five(0.375) : endRow(width);
-    return [["SWYFT", tube, wall], new Plug(partNumber, fits(tube, wall), ends, sides(tube), true, sleeve, lightened)];
+    const core = sleeve ? fits(tube, "WALL_1_8") : undefined;
+    return [["SWYFT", tube, wall], new Plug(partNumber, fits(tube, wall), ends, sides(tube), BLACK_ANODIZE, core, lightened)];
 }
 
 function sds(tube: string): [Key, Plug] {
     const [, width] = TUBES[tube]!;
     // Tapped through the 1 in direction only, so long screws pass through
-    return [["SDS", tube, "WALL_1_16"], new Plug(undefined, fits(tube, "WALL_1_16"), endRow(width), sides(tube, ["Y"]), false)];
+    return [["SDS", tube, "WALL_1_16"], new Plug(undefined, fits(tube, "WALL_1_16"), endRow(width), sides(tube, ["Y"]), CLEAR_ALUMINUM)];
 }
 
 function lai(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
     const ends = tube === "TUBE_1X1" ? five(0.375) : endRow(2);
-    return [["LAI", tube, wall], new Plug(partNumber, section, ends, sides(tube), false)];
+    return [["LAI", tube, wall], new Plug(partNumber, section, ends, sides(tube), CLEAR_ALUMINUM)];
 }
 
 /**
@@ -232,6 +242,26 @@ export const PLUGS = new KeyMap<Key, Plug>(keyOf, [
     lai("TUBE_2X1", "WALL_1_8", "240105", [1.735, 0.735])
 ]);
 
+/**
+ * Each plug's weight as its vendor publishes it, in kilograms, by part number: REV's MAXTube Endcaps page
+ * (https://www.revrobotics.com/MAXTube-Endcaps/). No other vendor publishes one.
+ */
+const PUBLISHED_GRAMS: Record<string, number> = {
+    "REV-21-2712": 15,
+    "REV-21-3610": 19,
+    "REV-21-3611": 12,
+    "REV-21-2711": 31,
+    "REV-21-2710": 29,
+    "REV-21-3612": 36,
+    "REV-21-3613": 30,
+    "REV-21-3616": 24
+};
+
+export function publishedMass(plug: Plug): number | undefined {
+    const grams = plug.partNumber === undefined ? undefined : PUBLISHED_GRAMS[plug.partNumber];
+    return grams === undefined ? undefined : grams / 1000;
+}
+
 /** The wall as a plug's name says it: `1/16 in Wall`, or a named tube's own name. */
 function wallName(wall: string): string {
     const name = WALLS[wall]![0];
@@ -242,6 +272,9 @@ export function plugName([, tube, wall]: Key, plug: Plug): string {
     const kind = plug.sleeve ? "Tube Plug with Sleeve" : plug.lightened ? "Lightened Tube Plug" : "Tube Plug";
     return `${kind} (${TUBES[tube]![0]}, ${wallName(wall)})`;
 }
+
+// A sleeved plug's material, as tubePlugs.fs names it
+export const SLEEVED_MATERIAL = "Aluminum - 6061 and PLA";
 
 export const COLUMNS = ["vendor", "dimensions", "wall"];
 const ENUMS: Record<string, [string, Enum]> = {
@@ -285,7 +318,8 @@ export class Record_ {
             name: plugName(this.key, this.plug),
             vendor: TubePlugVendor.names![this.key[0]],
             ...(this.plug.partNumber ? { partNumber: this.plug.partNumber } : {}),
-            material: "Aluminum - 6061"
+            material: this.plug.sleeve ? SLEEVED_MATERIAL : "Aluminum - 6061",
+            ...(publishedMass(this.plug) === undefined ? {} : { mass: publishedMass(this.plug) })
         };
     }
 }
@@ -323,7 +357,9 @@ function plugFields(key: Key, plug: Plug): string {
         name: string(plugName(key, plug)),
         vendor: string(TubePlugVendor.names![key[0]]!),
         ...(plug.partNumber ? { partNumber: string(plug.partNumber) } : {}),
-        appearance: plug.black ? "BLACK" : "LIGHT_GRAY"
+        ...(plug.core ? { core: list(plug.core.map(inch)) } : {}),
+        ...(publishedMass(plug) === undefined ? {} : { mass: `${number(publishedMass(plug)!)} * kilogram` }),
+        color: list(plug.color.map((c) => number(Math.round((c / 255) * 1e4) / 1e4)))
     });
 }
 
@@ -343,7 +379,6 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 }
 
 export const CONTENTS = [
-    new Import("core/robotProperties.fs"),
     TubePlugVendor,
     TubePlugDimensions,
     TubePlugWall,
