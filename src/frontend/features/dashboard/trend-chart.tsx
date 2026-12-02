@@ -1,11 +1,19 @@
 import { LineChart, type ChartReferenceLineProps } from "@mantine/charts";
 import { type ReactNode } from "react";
-import type { DailyUsePoint } from "@backend/features/analytics/contract";
-import { LibraryId } from "@backend/features/library/library-id";
-import { getLibraryName } from "../../lib/library";
-import { getLibraryShade } from "../../theme";
+import {
+    type DailyUsePoint,
+    TEAM_LIBRARIES_SERIES,
+    type UseSeriesKey,
+    USE_SERIES_KEYS
+} from "@backend/features/analytics/contract";
+import { getLibraryColor, toShade } from "../../theme";
 import { MUTED_MARK, PrimaryColor } from "../../lib/style-constants";
-import { toChartData, type BucketPoint, type Granularity } from "./series";
+import {
+    getUseSeriesName,
+    toChartData,
+    type BucketPoint,
+    type Granularity
+} from "./series";
 import { Program, seasonsBetween } from "@backend/features/analytics/seasons";
 import {
     isPercentage,
@@ -16,6 +24,15 @@ import { formatCount, formatPercent } from "./format";
 
 // Imported here so the styles land in the dashboard's chunk.
 import "@mantine/charts/styles.layer.css";
+
+// Team libraries share FRCDesignLib's green, so their line needs its own.
+const TEAM_LIBRARIES_CHART_COLOR = "teal";
+
+function getUseSeriesColor(key: UseSeriesKey): string {
+    return key === TEAM_LIBRARIES_SERIES
+        ? TEAM_LIBRARIES_CHART_COLOR
+        : getLibraryColor(key);
+}
 
 // Keeps the hover panel short enough to fit beside a tile on a laptop.
 const DETAIL_HEIGHT = 160;
@@ -80,8 +97,7 @@ export function LibraryUsesChart({
     programs,
     granularity
 }: LibraryUsesChartProps): ReactNode {
-    const libraryIds = Object.values(LibraryId);
-    const data = toChartData(series, libraryIds, granularity);
+    const data = toChartData(series, USE_SERIES_KEYS, granularity);
     return (
         <LineChart
             h={h}
@@ -93,9 +109,9 @@ export function LibraryUsesChart({
             curveType="monotone"
             yAxisLabel="Total uses"
             referenceLines={seasonLines(programs, data)}
-            series={libraryIds.map((libraryId) => ({
-                name: getLibraryName(libraryId),
-                color: getLibraryShade(libraryId)
+            series={USE_SERIES_KEYS.map((key) => ({
+                name: getUseSeriesName(key),
+                color: toShade(getUseSeriesColor(key))
             }))}
         />
     );

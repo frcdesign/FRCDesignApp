@@ -13,11 +13,19 @@ import {
 } from "@mantine/core";
 import {
     ArrowsClockwiseIcon,
+    BooksIcon,
+    PlusIcon,
     TrashIcon,
     UsersThreeIcon,
     XIcon
 } from "@phosphor-icons/react";
 import { ReactNode, useId, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import {
+    DEFAULT_LIBRARY,
+    type LibraryId,
+    toTeamLibraryId
+} from "@backend/features/library/library-id";
 import {
     GenericVendorPolicy,
     MAX_COLOR_NAME_LENGTH,
@@ -38,15 +46,23 @@ import { SettingSelect } from "../../../components/setting-select";
 import {
     SectionId,
     setOpenedSections,
+    updateUiState,
     useOpenedSections
 } from "../../../lib/ui-state";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { useAppModal } from "../../../components/open-app-modal";
+import { openDeleteConfirm } from "../../../components/alerts";
+import { getTabPath } from "../../../lib/app-tab";
+import { LibraryIdOverride } from "../../../lib/library";
+import { StatusColor } from "../../../lib/style-constants";
+import { useLibraryQuery } from "../../library/queries";
 import { m } from "../../../paraglide/messages";
 import { openRegisterTeam } from "../open-register";
 import {
     teamApi,
     useChooseTeamMutation,
+    useCreateTeamLibraryMutation,
+    useDeleteTeamLibraryMutation,
     useRefreshFirstTeamsMutation,
     useCurrentTeam,
     useTeamAdminMutation,
@@ -171,17 +187,17 @@ interface TeamAdminFormProps {
     team: MyTeam;
 }
 
-/** Who edits the team's favorites; a switch's two states, read as who. */
-enum FavoritesEditors {
+/** Who edits the team's favorites or library; a switch's two states, read as who. */
+enum Editors {
     EVERYONE = "everyone",
     ADMINS = "admins"
 }
 
-function favoritesEditorsLabel(editors: FavoritesEditors): string {
+function editorsLabel(editors: Editors): string {
     switch (editors) {
-        case FavoritesEditors.EVERYONE:
+        case Editors.EVERYONE:
             return m.teamEditFavoritesEveryone();
-        case FavoritesEditors.ADMINS:
+        case Editors.ADMINS:
             return m.teamEditFavoritesAdmins();
     }
 }
@@ -189,6 +205,7 @@ function favoritesEditorsLabel(editors: FavoritesEditors): string {
 const TEAM_SECTION_IDS = [
     SectionId.TEAM_SETTINGS,
     SectionId.TEAM_COLORS,
+    SectionId.TEAM_LIBRARY,
     SectionId.TEAM_ORGANIZATIONS
 ];
 
@@ -210,15 +227,14 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
                         label={m.teamEditFavorites()}
                         value={
                             settings.membersEditFavorites
-                                ? FavoritesEditors.EVERYONE
-                                : FavoritesEditors.ADMINS
+                                ? Editors.EVERYONE
+                                : Editors.ADMINS
                         }
-                        options={Object.values(FavoritesEditors)}
-                        optionLabel={favoritesEditorsLabel}
+                        options={Object.values(Editors)}
+                        optionLabel={editorsLabel}
                         onSelect={(value) =>
                             settingsMutation.mutate({
-                                membersEditFavorites:
-                                    value === FavoritesEditors.EVERYONE
+                                membersEditFavorites: value === Editors.EVERYONE
                             })
                         }
                     />
@@ -254,12 +270,132 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
             </AppSection>
             <Divider my="sm" />
             <AppSection
+                value={SectionId.TEAM_LIBRARY}
+                name={m.teamLibraryLibrary()}
+            >
+                <TeamLibrarySettings team={team} />
+            </AppSection>
+            <Divider my="sm" />
+            <AppSection
                 value={SectionId.TEAM_ORGANIZATIONS}
                 name={m.teamOrganizations()}
             >
                 <TeamOrganizations teamId={team.id} />
             </AppSection>
         </AppSections>
+    );
+}
+
+interface TeamLibrarySettingsProps {
+    team: MyTeam;
+}
+
+/** Creating the team's library, then who edits it, opening it and deleting it. */
+function TeamLibrarySettings(props: TeamLibrarySettingsProps): ReactNode {
+    const { team } = props;
+    const createLibrary = useCreateTeamLibraryMutation(team.id);
+    const settingsMutation = useTeamSettingsMutation(team.id);
+    const openLibrary = useOpenLibrary();
+
+    if (!team.hasLibrary) {
+        return (
+            <Stack gap="xs">
+                <Text size="xs" c="dimmed">
+                    {m.teamLibraryNewDescription()}
+                </Text>
+                <Button
+                    leftSection={<PlusIcon />}
+                    loading={createLibrary.isPending}
+                    onClick={() =>
+                        createLibrary.mutate(undefined, {
+                            onSuccess: ({ libraryId }) => openLibrary(libraryId)
+                        })
+                    }
+                >
+                    {m.teamLibraryCreate()}
+                </Button>
+            </Stack>
+        );
+    }
+    const libraryId = toTeamLibraryId(team.id);
+    return (
+        <Stack gap="sm">
+            <SettingSelect
+                label={m.teamEditLibrary()}
+                value={
+                    team.settings.membersEditLibrary
+                        ? Editors.EVERYONE
+                        : Editors.ADMINS
+                }
+                options={Object.values(Editors)}
+                optionLabel={editorsLabel}
+                onSelect={(value) =>
+                    settingsMutation.mutate({
+                        membersEditLibrary: value === Editors.EVERYONE
+                    })
+                }
+            />
+            <Group grow gap="xs">
+                <Button
+                    variant="light"
+                    leftSection={<BooksIcon />}
+                    onClick={() => openLibrary(libraryId)}
+                >
+                    {m.teamLibraryOpen()}
+                </Button>
+                <LibraryIdOverride value={libraryId}>
+                    <DeleteLibraryButton team={team} />
+                </LibraryIdOverride>
+            </Group>
+        </Stack>
+    );
+}
+
+/** Shows a library and closes the panel over it. */
+function useOpenLibrary(): (libraryId: LibraryId) => void {
+    const navigate = useNavigate();
+    const modal = useAppModal();
+    return (libraryId) => {
+        updateUiState({ tabId: libraryId });
+        void navigate({ to: getTabPath(libraryId) });
+        modal.close();
+    };
+}
+
+interface DeleteLibraryButtonProps {
+    team: MyTeam;
+}
+
+/** Under `LibraryIdOverride`, so the library read is the team's. */
+function DeleteLibraryButton(props: DeleteLibraryButtonProps): ReactNode {
+    const { team } = props;
+    const libraryQuery = useLibraryQuery();
+    const openLibrary = useOpenLibrary();
+    const deleteLibrary = useDeleteTeamLibraryMutation(team.id, () =>
+        openLibrary(DEFAULT_LIBRARY)
+    );
+    const isEmpty = libraryQuery.data?.groupOrder.length === 0;
+
+    const confirm = () =>
+        openDeleteConfirm({
+            title: m.teamLibraryDeleteTitle(),
+            text: m.teamLibraryDeleteText(),
+            confirmLabel: m.teamLibraryDelete(),
+            onConfirm: () => deleteLibrary.mutate()
+        });
+
+    return (
+        <Button
+            variant="light"
+            color={StatusColor.ERROR}
+            leftSection={<TrashIcon />}
+            disabled={!isEmpty}
+            title={isEmpty ? undefined : m.teamLibraryDeleteGroupsFirst()}
+            loading={deleteLibrary.isPending}
+            onClick={confirm}
+        >
+            {m.teamLibraryDelete()}
+        </Button>
     );
 }
 

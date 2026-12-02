@@ -19,12 +19,20 @@ import type {
     ConfigurationKey,
     PartialSelection
 } from "@backend/features/configurations/contract";
-import type { LibraryId } from "@backend/features/library/library-id";
+import {
+    type LibraryId,
+    type TeamLibraryId,
+    toTeamLibraryId
+} from "@backend/features/library/library-id";
 import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
 import { toLibraryPath } from "../../lib/api-paths";
 import { useLibraryId } from "../../lib/library";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
-import { recentsQueryKey, libraryQueryKey } from "../../lib/query-keys";
+import {
+    recentsQueryKey,
+    libraryQueryKey,
+    teamContextQueryKey as contextKey
+} from "../../lib/query-keys";
 import { showReportableErrorToast } from "../../lib/errors";
 import { showSuccessToast } from "../../lib/notifications";
 import { useIsSignedIn } from "../auth/access-level";
@@ -33,7 +41,7 @@ import { m } from "../../paraglide/messages";
 const TEAMS_KEY = "teams";
 
 export function teamContextQueryKey(documentId: string | undefined) {
-    return [TEAMS_KEY, "context", documentId ?? ""];
+    return contextKey(documentId ?? "");
 }
 
 function teamAdminQueryKey(teamId: string) {
@@ -84,6 +92,23 @@ export function useCurrentTeam(): MyTeam | undefined {
 
 export function useCurrentTeamSettings(): TeamSettings | undefined {
     return useCurrentTeam()?.settings;
+}
+
+export interface TeamLibrary {
+    libraryId: TeamLibraryId;
+    team: MyTeam;
+}
+
+/** The libraries of the caller's teams, in the order of their teams. */
+export function useTeamLibraries(): TeamLibrary[] {
+    const { data } = useTeamContextQuery();
+    return useMemo(
+        () =>
+            (data?.teams ?? [])
+                .filter((team) => team.hasLibrary)
+                .map((team) => ({ libraryId: toTeamLibraryId(team.id), team })),
+        [data]
+    );
 }
 
 /** Whether the caller may add, order and remove the current team's favorites. */
@@ -177,6 +202,37 @@ export const teamApi = {
     setAdminTeam: (teamId: string, adminTeamId: string | undefined) =>
         apiPost(`${toTeamPath(teamId)}/admin-team`, { body: { adminTeamId } })
 };
+
+export function useCreateTeamLibraryMutation(teamId: string) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: () =>
+            apiPost<{ libraryId: TeamLibraryId }>(
+                `${toTeamPath(teamId)}/library`
+            ),
+        onError: (error) =>
+            showReportableErrorToast(m.teamLibraryCreateFailed(), error),
+        onSettled: invalidate
+    });
+}
+
+/** `onDeleted` runs here, not in `mutate`'s options: the refetch unmounts the button that deleted it. */
+export function useDeleteTeamLibraryMutation(
+    teamId: string,
+    onDeleted: () => void
+) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: () => apiDelete(`${toTeamPath(teamId)}/library`),
+        onSuccess: () => {
+            showSuccessToast(m.teamLibraryDeleted());
+            onDeleted();
+        },
+        onError: (error) =>
+            showReportableErrorToast(m.teamLibraryDeleteFailed(), error),
+        onSettled: invalidate
+    });
+}
 
 /** Reads the team's rosters and admin team from Onshape again. */
 export function useSyncTeamMutation(teamId: string) {

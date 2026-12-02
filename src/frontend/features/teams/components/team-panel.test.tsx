@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     AccessLevel,
@@ -52,7 +52,8 @@ function team(role = TeamRole.MEMBER): MyTeam {
         id: "team-1",
         first: { program: Program.FRC, number: 254, name: "Poofs" },
         role,
-        settings: DEFAULT_TEAM_SETTINGS
+        settings: DEFAULT_TEAM_SETTINGS,
+        hasLibrary: false
     };
 }
 
@@ -158,6 +159,41 @@ describe("the Team panel", () => {
             body: { colors: [{ name: "Poof Blue", hex: "#1f3c88" }] }
         });
         screen.getByText("Poof High");
+    });
+
+    it("lets an admin create the team's library", async () => {
+        mocks.apiPost.mockResolvedValue({ libraryId: "team-team-1" });
+        renderPanel({
+            teams: [team(TeamRole.ADMIN)],
+            current: { teamId: "team-1", source: TeamContextSource.CHOSEN }
+        });
+
+        await userEvent.click(
+            screen.getByRole("button", { name: "Create library" })
+        );
+        expect(mocks.apiPost).toHaveBeenCalledWith("/teams/team-1/library");
+    });
+
+    it("lets an admin choose who edits the library", async () => {
+        const user = userEvent.setup();
+        mocks.apiPost.mockResolvedValue({});
+        renderPanel({
+            teams: [{ ...team(TeamRole.ADMIN), hasLibrary: true }],
+            current: { teamId: "team-1", source: TeamContextSource.CHOSEN }
+        });
+
+        screen.getByRole("button", { name: "Open library" });
+        const editLibrary = screen.getByRole("combobox", {
+            name: "Edit library"
+        });
+        await user.click(editLibrary);
+        const listbox = document.getElementById(
+            editLibrary.getAttribute("aria-controls") ?? ""
+        );
+        await user.click(within(listbox!).getByText("Everyone"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/teams/team-1/settings", {
+            body: { membersEditLibrary: true }
+        });
     });
 });
 

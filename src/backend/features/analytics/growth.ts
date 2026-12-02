@@ -5,7 +5,7 @@ import { LibraryId } from "../library/library-id";
 import { USE_EVENT_TYPES } from "./usage";
 import {
     baselineWindow,
-    LIBRARY_PROGRAM,
+    libraryProgram,
     Program,
     seasonWindow
 } from "./seasons";
@@ -218,7 +218,7 @@ export async function getGrowth(
     trackingSince: string | undefined,
     libraryId?: LibraryId
 ): Promise<GrowthOut> {
-    const program = libraryId ? LIBRARY_PROGRAM[libraryId] : Program.FTC;
+    const program = libraryId ? libraryProgram(libraryId) : Program.FTC;
     const season = seasonWindow(program, through);
     const baseline = baselineWindow(season);
     const windows = {

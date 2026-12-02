@@ -100,6 +100,8 @@ export const MAX_COLOR_NAME_LENGTH = 30;
 export interface TeamSettings {
     /** Whether members, not only admins, may add, order and remove team favorites. */
     membersEditFavorites: boolean;
+    /** Whether members, not only admins, may add and reload the team library's documents. */
+    membersEditLibrary: boolean;
     /** Most preferred first; a vendor left out ranks after every listed one. */
     vendorRanking: Vendor[];
     /** In the order offered. At most `MAX_TEAM_COLORS`. */
@@ -109,6 +111,7 @@ export interface TeamSettings {
 
 export const DEFAULT_TEAM_SETTINGS: TeamSettings = {
     membersEditFavorites: false,
+    membersEditLibrary: false,
     vendorRanking: [],
     colors: [],
     genericVendor: GenericVendorPolicy.ANY
@@ -120,6 +123,8 @@ export interface MyTeam {
     first: FirstTeam;
     role: TeamRole;
     settings: TeamSettings;
+    /** Whether an admin has created the team's library (`toTeamLibraryId`). */
+    hasLibrary: boolean;
 }
 
 /** The organization that owns the launch's document, as the server knows it. */

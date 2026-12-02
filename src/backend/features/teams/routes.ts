@@ -2,7 +2,15 @@ import { and, asc, eq, like, or, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import { z } from "zod";
 import { getDb } from "../../db/client";
-import { firstTeams, teamOrganizations, teams } from "../../db/schema";
+import {
+    firstTeams,
+    groups,
+    libraries,
+    teamOrganizations,
+    teams
+} from "../../db/schema";
+import { bumpLibraryVersion } from "../library/db";
+import { toTeamLibraryId } from "../library/library-id";
 import { handledError } from "../../lib/api-error";
 import { cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
@@ -234,6 +242,7 @@ teamRoutes.post(
         "json",
         z.object({
             membersEditFavorites: z.boolean().optional(),
+            membersEditLibrary: z.boolean().optional(),
             vendorRanking: z.array(z.enum(Vendor)).optional(),
             genericVendor: z.enum(GenericVendorPolicy).optional(),
             colors: z
@@ -410,3 +419,42 @@ teamRoutes.post("/teams/refresh-first", requireOwnerMiddleware, async (c) => {
     await refreshFirstTeams(c.env);
     return c.json({ success: true });
 });
+
+/** POST /api/teams/:teamId/library: creates the team's library, once. */
+teamRoutes.post(
+    teamRoute() + "/library",
+    requireTeamAdminMiddleware,
+    async (c) => {
+        const libraryId = toTeamLibraryId(getTeamParam(c));
+        const db = getDb(c.env.DB);
+        await db
+            .insert(libraries)
+            .values({ id: libraryId })
+            .onConflictDoNothing();
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ libraryId });
+    }
+);
+
+/** DELETE /api/teams/:teamId/library: only once its groups are gone. */
+teamRoutes.delete(
+    teamRoute() + "/library",
+    requireTeamAdminMiddleware,
+    async (c) => {
+        const libraryId = toTeamLibraryId(getTeamParam(c));
+        const db = getDb(c.env.DB);
+        const group = await db
+            .select({ id: groups.id })
+            .from(groups)
+            .where(eq(groups.libraryId, libraryId))
+            .get();
+        if (group) {
+            throw handledError(
+                "Delete the library's groups first.",
+                HttpStatus.CONFLICT
+            );
+        }
+        await db.delete(libraries).where(eq(libraries.id, libraryId));
+        return c.json({ success: true });
+    }
+);

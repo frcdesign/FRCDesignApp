@@ -337,6 +337,11 @@ export const teams = sqliteTable(
         })
             .notNull()
             .default(false),
+        membersEditLibrary: integer("members_edit_library", {
+            mode: "boolean"
+        })
+            .notNull()
+            .default(false),
         vendorRanking: text("vendor_ranking", { mode: "json" })
             .$type<Vendor[]>()
             .notNull()

@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { CachePolicy, cacheMiddleware } from "../../lib/cache";
+import { cacheMiddleware, libraryCacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { getDb } from "../../db/client";
@@ -27,7 +27,7 @@ libraryRoutes.get(
 /** GET /api/library-data/library/:libraryId?v=:cacheVersion */
 libraryRoutes.get(
     "/library-data" + libraryRoute(),
-    cacheMiddleware(CachePolicy.PUBLIC_CACHE),
+    libraryCacheMiddleware(),
     async (c) => {
         const libraryId = getLibraryParam(c);
         const db = getDb(c.env.DB);
@@ -38,7 +38,7 @@ libraryRoutes.get(
 /** GET /api/search-db/library/:libraryId?v=:cacheVersion. No `Content-Encoding`: the runtime compresses. */
 libraryRoutes.get(
     "/search-db" + libraryRoute(),
-    cacheMiddleware(CachePolicy.PUBLIC_CACHE),
+    libraryCacheMiddleware(),
     async (c) => {
         const libraryId = getLibraryParam(c);
 

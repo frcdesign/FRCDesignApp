@@ -1,0 +1,1 @@
+ALTER TABLE `teams` ADD `members_edit_library` integer DEFAULT false NOT NULL;

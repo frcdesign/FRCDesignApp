@@ -6,7 +6,7 @@ import type {
     DailyMetricPoint
 } from "@backend/features/analytics/contract";
 import { LibraryId } from "@backend/features/library/library-id";
-import { LIBRARY_PROGRAM, Program } from "@backend/features/analytics/seasons";
+import { libraryProgram, Program } from "@backend/features/analytics/seasons";
 import { METRICS, toTrend } from "./metrics";
 import { SectionCard } from "../../components/section";
 import { m } from "../../paraglide/messages";
@@ -49,7 +49,7 @@ export function UsesOverTimeCard({
                 metric={METRICS.uses}
                 trend={toTrend(series, METRICS.uses)}
                 h={PAGE_CHART_HEIGHT}
-                programs={[LIBRARY_PROGRAM[libraryId]]}
+                programs={[libraryProgram(libraryId)]}
             />
         </SectionCard>
     );

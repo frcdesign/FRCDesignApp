@@ -9,7 +9,11 @@ import {
 import { accessDataQueryKey } from "../../lib/query-keys";
 import { toLibraryPath } from "../../lib/api-paths";
 import { useLibraryId } from "../../lib/library";
-import { LibraryId } from "@backend/features/library/library-id";
+import {
+    BUILT_IN_LIBRARIES,
+    type LibraryId
+} from "@backend/features/library/library-id";
+import { useTeamLibraries } from "../teams/queries";
 import { apiGet } from "../../lib/api-client";
 import { useUiState } from "../../lib/ui-state";
 
@@ -72,24 +76,29 @@ export function useAccessData(): ResolvedAccessData {
     );
 }
 
-const LIBRARY_IDS = Object.values(LibraryId);
-
-/** As `useAccessData`, for every library at once. */
-export function useEveryLibraryAccess(): Record<LibraryId, ResolvedAccessData> {
+/** As `useAccessData`, for every library the caller can see, team libraries included. */
+export function useEveryLibraryAccess(): Partial<
+    Record<LibraryId, ResolvedAccessData>
+> {
     const chosenLevel = useUiState((state) => state.accessLevel);
+    const teamLibraries = useTeamLibraries();
+    const libraryIds: LibraryId[] = [
+        ...BUILT_IN_LIBRARIES,
+        ...teamLibraries.map((library) => library.libraryId)
+    ];
     return useQueries({
-        queries: LIBRARY_IDS.map(getAccessDataQuery),
+        queries: libraryIds.map(getAccessDataQuery),
         combine: (results) =>
             Object.fromEntries(
                 results.map((result, index) => [
-                    LIBRARY_IDS[index],
+                    libraryIds[index],
                     resolveAccessData(
                         result.data ?? DEFAULT_ACCESS_DATA,
                         chosenLevel,
                         result.isPending
                     )
                 ])
-            ) as Record<LibraryId, ResolvedAccessData>
+            ) as Partial<Record<LibraryId, ResolvedAccessData>>
     });
 }
 

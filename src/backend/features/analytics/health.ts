@@ -1,7 +1,7 @@
-import { and, eq, type SQL } from "drizzle-orm";
+import { and, eq, inArray, type SQL } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
-import { LibraryId } from "../library/library-id";
+import { BUILT_IN_LIBRARIES, LibraryId } from "../library/library-id";
 import { ElementType } from "../../lib/onshape/element-type";
 import type { LibraryHealthCounts } from "./contract";
 import {
@@ -14,12 +14,14 @@ import {
 /** Hidden insertables skip the build checks, so they aren't counted at all. */
 function visibleIn(libraryId: LibraryId | undefined): SQL | undefined {
     return and(
-        libraryId ? eq(insertables.libraryId, libraryId) : undefined,
+        libraryId
+            ? eq(insertables.libraryId, libraryId)
+            : inArray(insertables.libraryId, [...BUILT_IN_LIBRARIES]),
         eq(insertables.isVisible, true)
     );
 }
 
-/** One library's, or every library's together when `libraryId` is undefined. */
+/** One library's, or the built-in libraries' together when `libraryId` is undefined. */
 export async function getHealthCounts(
     db: Db,
     libraryId?: LibraryId
@@ -28,7 +30,11 @@ export async function getHealthCounts(
         db
             .select({ buildIssues: groups.buildIssues })
             .from(groups)
-            .where(libraryId ? eq(groups.libraryId, libraryId) : undefined)
+            .where(
+                libraryId
+                    ? eq(groups.libraryId, libraryId)
+                    : inArray(groups.libraryId, [...BUILT_IN_LIBRARIES])
+            )
             .all(),
         db
             .select({

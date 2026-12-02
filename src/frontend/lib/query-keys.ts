@@ -218,3 +218,14 @@ export function massReportQueryKey(assembly: ElementPath | undefined) {
         ]
     ];
 }
+
+export function teamsQueryKey() {
+    return ["teams"];
+}
+
+/** Each launch document has its own; with no document, a prefix of every one. */
+export function teamContextQueryKey(documentId?: string) {
+    return documentId === undefined
+        ? [...teamsQueryKey(), "context"]
+        : [...teamsQueryKey(), "context", documentId];
+}

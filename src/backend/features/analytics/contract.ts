@@ -1,4 +1,9 @@
-import { LibraryId } from "../library/library-id";
+import {
+    BUILT_IN_LIBRARIES,
+    type BuiltInLibraryId,
+    isBuiltInLibraryId,
+    LibraryId
+} from "../library/library-id";
 import { type Histogram } from "./histogram";
 import type { ElementPath } from "../../lib/onshape/path";
 import { AppFeature, UseSource, UseTarget } from "./usage";
@@ -53,10 +58,25 @@ export interface AnalyticsTotals {
     favorites: number;
 }
 
-/** One day of the range chart; `counts` is keyed by library id. */
+/** One day of the range chart. */
 export interface DailyUsePoint {
     day: string;
-    counts: Partial<Record<LibraryId, number>>;
+    counts: Partial<Record<UseSeriesKey, number>>;
+}
+
+/** Every team library shares one line, so no team's numbers show on their own. */
+export const TEAM_LIBRARIES_SERIES = "team";
+
+/** A line of the uses chart: a built-in library, or the team libraries together. */
+export type UseSeriesKey = BuiltInLibraryId | typeof TEAM_LIBRARIES_SERIES;
+
+export const USE_SERIES_KEYS: readonly UseSeriesKey[] = [
+    ...BUILT_IN_LIBRARIES,
+    TEAM_LIBRARIES_SERIES
+];
+
+export function toUseSeriesKey(libraryId: LibraryId): UseSeriesKey {
+    return isBuiltInLibraryId(libraryId) ? libraryId : TEAM_LIBRARIES_SERIES;
 }
 
 /** One series backs every trend, so a tile and its chart can't disagree. */

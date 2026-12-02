@@ -1,4 +1,6 @@
 import { type MiddlewareHandler } from "hono";
+import { isTeamLibraryId } from "../features/library/library-id";
+import { getLibraryParam } from "./route-params";
 import { internalError } from "./api-error";
 import { HttpStatus } from "http-status-ts";
 import { type AppContextEnv } from "./context";
@@ -63,4 +65,14 @@ export function cacheMiddleware(
         }
         c.header("Cache-Control", cacheControl(policy));
     };
+}
+
+/** Public for a built-in library; a team's is only its members' to keep. */
+export function libraryCacheMiddleware(): MiddlewareHandler<AppContextEnv> {
+    const publicCache = cacheMiddleware(CachePolicy.PUBLIC_CACHE);
+    const privateCache = cacheMiddleware(CachePolicy.PRIVATE_CACHE);
+    return (c, next) =>
+        isTeamLibraryId(getLibraryParam(c))
+            ? privateCache(c, next)
+            : publicCache(c, next);
 }

@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TEST_LIBRARY_ID, resetDb, seedLibrary } from "../../../__test_utils__";
 import { MockOnshapeApi } from "../../../__test_utils__/mock-onshape-api";
 import { getDb } from "../../db/client";
-import { libraries } from "../../db/schema";
+import { libraries, teamMembers, teams } from "../../db/schema";
+import { toTeamLibraryId } from "../library/library-id";
+import { Program, TeamRole } from "../teams/contract";
 import { eq } from "drizzle-orm";
 import {
     getBackgroundOnshapeApi,
@@ -88,5 +90,62 @@ describe("finding a session to work in the background with", () => {
     it("finds nothing when no session works", async () => {
         sessions(["admin-session", "member-session"]);
         expect(await find()).toBeUndefined();
+    });
+});
+
+describe("a team library's background session", () => {
+    const TEAM = crypto.randomUUID();
+
+    beforeEach(async () => {
+        await resetDb(db);
+        const now = new Date();
+        await db.insert(teams).values({
+            id: TEAM,
+            program: Program.FRC,
+            number: 7415,
+            registeredAt: now,
+            registeredBy: "team-admin"
+        });
+        await db.insert(teamMembers).values([
+            {
+                teamId: TEAM,
+                userId: "team-member",
+                role: TeamRole.MEMBER,
+                joinedAt: now,
+                lastSeenAt: now
+            },
+            {
+                teamId: TEAM,
+                userId: "team-admin",
+                role: TeamRole.ADMIN,
+                joinedAt: now,
+                lastSeenAt: now
+            }
+        ]);
+        await db.insert(libraries).values({ id: toTeamLibraryId(TEAM) });
+        await rememberBackgroundSession(env.KV, OWNER, "owner-session");
+        await rememberBackgroundSession(
+            env.KV,
+            "team-member",
+            "member-session"
+        );
+        await rememberBackgroundSession(env.KV, "team-admin", "admin-session");
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    const find = () =>
+        getBackgroundOnshapeApi({ ...env, OWNER_USER_ID: OWNER }, [
+            toTeamLibraryId(TEAM)
+        ]);
+
+    // A team's documents are its own, so the owner's session can't read them.
+    it("is a team admin's, never the owner's", async () => {
+        const apis = sessions();
+        expect(await find()).toBe(apis.get("admin-session"));
+    });
+
+    it("falls back to a member's", async () => {
+        const apis = sessions(["admin-session"]);
+        expect(await find()).toBe(apis.get("member-session"));
     });
 });

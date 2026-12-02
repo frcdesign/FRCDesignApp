@@ -31,6 +31,9 @@ import {
     useUiState
 } from "../../../../lib/ui-state";
 import { useVendorFilters } from "../../../../features/settings/vendor-filters";
+import { EmptyTeamLibrary } from "../../../../features/teams/components/empty-team-library";
+import { isTeamLibraryId } from "@backend/features/library/library-id";
+import { m } from "../../../../paraglide/messages";
 
 export const Route = createFileRoute("/app/library/$libraryId/")({
     component: HomeList,
@@ -183,13 +186,14 @@ function LibraryTitle(props: LibraryTitleProps): ReactNode {
 
 function LibraryList() {
     const libraryQuery = useLibraryQuery();
+    const libraryId = useLibraryId();
 
     if (libraryQuery.isPending) {
-        return <SectionLoading title="Loading groups..." />;
+        return <SectionLoading title={m.libraryLoadingGroups()} />;
     } else if (libraryQuery.isError) {
         return (
             <SectionError
-                title="Failed to load groups."
+                title={m.libraryLoadGroupsFailed()}
                 error={libraryQuery.error}
             />
         );
@@ -198,10 +202,13 @@ function LibraryList() {
     const groups = libraryQuery.data.groups;
     const groupOrder = libraryQuery.data.groupOrder;
 
+    if (groupOrder.length <= 0 && isTeamLibraryId(libraryId)) {
+        return <EmptyTeamLibrary />;
+    }
     if (groupOrder.length <= 0) {
         return (
             <SectionNotice
-                title="No groups found"
+                title={m.libraryNoGroups()}
                 action={
                     <RequireAccessLevel>
                         <AddGroupButton />

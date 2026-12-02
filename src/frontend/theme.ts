@@ -21,7 +21,10 @@ import {
     useDashboardLibraryId,
     useIsDashboard
 } from "./features/dashboard/dashboard-nav";
-import { LibraryId } from "@backend/features/library/library-id";
+import {
+    isTeamLibraryId,
+    LibraryId
+} from "@backend/features/library/library-id";
 import { useIsVersionManager } from "./features/version-manager/navigation";
 import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
@@ -47,8 +50,14 @@ const frcGreen: MantineColorsTuple = [
     "#236b28"
 ];
 
+/** Every team's library wears the app's own green. */
+export const TEAM_LIBRARY_COLOR = "frcGreen";
+
 /** Falls back for unknown libraries and non-library tabs. */
 export function getLibraryColor(libraryId: string): string {
+    if (isTeamLibraryId(libraryId)) {
+        return TEAM_LIBRARY_COLOR;
+    }
     switch (libraryId) {
         case LibraryId.CONFIG_LIB:
             return "orange";

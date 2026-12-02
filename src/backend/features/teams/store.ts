@@ -3,11 +3,13 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     firstTeams,
+    libraries,
     teamMembers,
     teamOrganizations,
     teams
 } from "../../db/schema";
 import { kvStore } from "../../lib/kv-store";
+import { toTeamLibraryId } from "../library/library-id";
 import {
     ONSHAPE_RECHECK_HOURS,
     OrganizationKind,
@@ -56,6 +58,7 @@ export function toFirstTeam(
 export function toSettings(team: TeamRow): TeamSettings {
     return {
         membersEditFavorites: team.membersEditFavorites,
+        membersEditLibrary: team.membersEditLibrary,
         vendorRanking: team.vendorRanking,
         colors: team.colors,
         genericVendor: team.genericVendor
@@ -91,10 +94,18 @@ export async function getTeamsById(
 /** The caller's teams, the one they were last seen on first. */
 export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
     const memberships = await getMemberships(db, userId);
-    const byId = await getTeamsById(
-        db,
-        memberships.map((membership) => membership.teamId)
-    );
+    const teamIds = memberships.map((membership) => membership.teamId);
+    const [byId, libraryRows] = await Promise.all([
+        getTeamsById(db, teamIds),
+        teamIds.length === 0
+            ? []
+            : db
+                  .select({ id: libraries.id })
+                  .from(libraries)
+                  .where(inArray(libraries.id, teamIds.map(toTeamLibraryId)))
+                  .all()
+    ]);
+    const withLibrary = new Set<string>(libraryRows.map((row) => row.id));
     return memberships.flatMap((membership) => {
         const found = byId.get(membership.teamId);
         return found
@@ -103,7 +114,10 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
                       id: found.team.id,
                       first: found.first,
                       role: membership.role,
-                      settings: toSettings(found.team)
+                      settings: toSettings(found.team),
+                      hasLibrary: withLibrary.has(
+                          toTeamLibraryId(found.team.id)
+                      )
                   }
               ]
             : [];

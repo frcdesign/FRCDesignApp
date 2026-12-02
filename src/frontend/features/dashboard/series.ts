@@ -1,11 +1,20 @@
 /** Points keep the raw key beside the label, so a reference line can match "2026-01". */
 
-import type {
-    DailyUsePoint,
-    DailyMetricPoint
+import {
+    type DailyUsePoint,
+    type DailyMetricPoint,
+    TEAM_LIBRARIES_SERIES,
+    type UseSeriesKey
 } from "@backend/features/analytics/contract";
-import { LibraryId } from "@backend/features/library/library-id";
 import { getLibraryName } from "../../lib/library";
+import { m } from "../../paraglide/messages";
+
+/** A line's name in the legend. */
+export function getUseSeriesName(key: UseSeriesKey): string {
+    return key === TEAM_LIBRARIES_SERIES
+        ? m.dashboardTeamLibraries()
+        : getLibraryName(key);
+}
 
 /** The longest span still worth a point per day: a quarter of daily points. */
 const DAILY_DAYS = 120;
@@ -115,16 +124,16 @@ type ChartPoint = BucketPoint & Record<string, string | number>;
 /** One record per x value, keyed by library name for the legend. */
 export function toChartData(
     series: DailyUsePoint[],
-    libraryIds: LibraryId[],
+    keys: readonly UseSeriesKey[],
     granularity: Granularity = pickGranularity(series.map((p) => p.day))
 ): ChartPoint[] {
     return bucketBy(
         series,
         granularity,
-        () => new Map<LibraryId, number>(),
+        () => new Map<UseSeriesKey, number>(),
         (counts, point) => {
-            for (const [libraryId, count] of Object.entries(point.counts)) {
-                const id = libraryId as LibraryId;
+            for (const [key, count] of Object.entries(point.counts)) {
+                const id = key as UseSeriesKey;
                 counts.set(id, (counts.get(id) ?? 0) + (count ?? 0));
             }
         }
@@ -134,8 +143,8 @@ export function toChartData(
             label: formatBucket(bucket, granularity)
         };
         // Every series needs a value on every point, or lines break up.
-        for (const libraryId of libraryIds) {
-            point[getLibraryName(libraryId)] = totals.get(libraryId) ?? 0;
+        for (const key of keys) {
+            point[getUseSeriesName(key)] = totals.get(key) ?? 0;
         }
         return point;
     });

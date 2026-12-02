@@ -133,6 +133,9 @@ export function libraryTopic(libraryId: LibraryId): FeedbackTopic {
             return FeedbackTopic.MKCAD;
         case LibraryId.CONFIG_LIB:
             return FeedbackTopic.CONFIG_LIB;
+        default:
+            // A team's library is the team's to look after; what's left is the app.
+            return FeedbackTopic.APP;
     }
 }
 

@@ -1,15 +1,21 @@
 /**
  * Work nobody is signed in behind, like a webhook's load, still calls Onshape
- * as someone: the owner or a member of the library's admin team, whoever still
- * has a session Onshape takes. Only their sessions are kept by user id.
+ * as someone: the owner or a member of the library's admin team, or for a
+ * team library its team's admins and members, whoever still has a session
+ * Onshape takes. Only the sessions of those who can edit are kept by user id.
  */
 import { type OAuthApi } from "../../lib/onshape/client";
 import { getSessionInfo } from "../../lib/onshape/endpoints/users";
 import type { AppBindings } from "../../lib/context";
 import { getDb } from "../../db/client";
-import { libraries } from "../../db/schema";
-import { inArray } from "drizzle-orm";
-import type { LibraryId } from "../library/library-id";
+import { libraries, teamMembers } from "../../db/schema";
+import { desc, inArray } from "drizzle-orm";
+import {
+    getTeamLibraryTeamId,
+    isTeamLibraryId,
+    type LibraryId
+} from "../library/library-id";
+import { TeamRole } from "../teams/contract";
 import { getOnshapeApiFromSessionId } from "./request-auth";
 import { kvStore } from "../../lib/kv-store";
 
@@ -66,9 +72,12 @@ export async function getBackgroundOnshapeApi(
     env: AppBindings,
     libraryIds: LibraryId[]
 ): Promise<OAuthApi | undefined> {
-    const owner = env.OWNER_USER_ID
-        ? await getLiveApi(env.KV, env.OWNER_USER_ID)
-        : undefined;
+    // A team's documents are private to it, so the owner's session can't read them.
+    const ownerCanRead = libraryIds.some((id) => !isTeamLibraryId(id));
+    const owner =
+        env.OWNER_USER_ID && ownerCanRead
+            ? await getLiveApi(env.KV, env.OWNER_USER_ID)
+            : undefined;
     return (
         owner ??
         (await getTeamApi(env, libraryIds)) ??
@@ -83,11 +92,33 @@ async function getTeamApi(
     if (libraryIds.length === 0) {
         return undefined;
     }
-    const rows = await getDb(env.DB)
-        .select({ adminTeam: libraries.adminTeam })
-        .from(libraries)
-        .where(inArray(libraries.id, libraryIds));
-    const members = rows.flatMap((row) => row.adminTeam);
+    const db = getDb(env.DB);
+    const teamIds = libraryIds
+        .filter(isTeamLibraryId)
+        .map((libraryId) => getTeamLibraryTeamId(libraryId));
+    const [rows, teamRows] = await Promise.all([
+        db
+            .select({ adminTeam: libraries.adminTeam })
+            .from(libraries)
+            .where(inArray(libraries.id, libraryIds)),
+        teamIds.length === 0
+            ? []
+            : db
+                  .select({
+                      userId: teamMembers.userId,
+                      role: teamMembers.role
+                  })
+                  .from(teamMembers)
+                  .where(inArray(teamMembers.teamId, teamIds))
+                  .orderBy(desc(teamMembers.lastSeenAt))
+    ]);
+    const members = [
+        ...rows.flatMap((row) => row.adminTeam),
+        ...teamRows.map((row) => ({
+            userId: row.userId,
+            isTeamAdmin: row.role === TeamRole.ADMIN
+        }))
+    ];
     const userIds = new Set([
         ...members.filter((m) => m.isTeamAdmin).map((m) => m.userId),
         ...members.filter((m) => !m.isTeamAdmin).map((m) => m.userId)

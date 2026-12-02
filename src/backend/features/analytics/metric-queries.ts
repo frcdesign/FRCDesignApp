@@ -30,6 +30,7 @@ import {
     type UseTargets,
     type AnalyticsTotals,
     type DailyUsePoint,
+    toUseSeriesKey,
     type DailyMetricPoint,
     type UseSourceUsage,
     type VersionManagerTotals
@@ -418,7 +419,8 @@ export async function getSeries(
     const byDay = new Map<string, DailyUsePoint>();
     for (const row of rows) {
         const point = byDay.get(row.day) ?? { day: row.day, counts: {} };
-        point.counts[row.libraryId] = Number(row.count ?? 0);
+        const key = toUseSeriesKey(row.libraryId);
+        point.counts[key] = (point.counts[key] ?? 0) + Number(row.count ?? 0);
         byDay.set(row.day, point);
     }
     // A missing day is a zero, or the line jumps across it.

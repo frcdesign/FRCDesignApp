@@ -15,7 +15,8 @@ import {
     type Icon,
     MagnifyingGlassIcon,
     MoonIcon,
-    SunIcon
+    SunIcon,
+    UsersThreeIcon
 } from "@phosphor-icons/react";
 import {
     IconSize,
@@ -53,7 +54,7 @@ import { useNeedsSignIn } from "../features/auth/access-level";
 import { startSignIn } from "../features/auth/sign-in";
 import { getLibraryVersionQuery } from "../features/library/queries";
 import { getFeatureScriptsVersionQuery } from "../features/featurescripts/queries";
-import { LibraryId } from "@backend/features/library/library-id";
+import { BUILT_IN_LIBRARIES } from "@backend/features/library/library-id";
 import { getLibraryColor, toShade } from "../theme";
 import { queryClient } from "../lib/query-client";
 import { ContextBar } from "./context-bar";
@@ -67,7 +68,8 @@ import { useIsFeatureScripts } from "../features/featurescripts/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
-import { type AppTab, UtilityTab } from "../lib/app-tab";
+import { type AppTab, isLibraryTab, UtilityTab } from "../lib/app-tab";
+import { useTeamLibraries } from "../features/teams/queries";
 import {
     getTabName,
     getUtilityColor,
@@ -179,7 +181,9 @@ interface AppPage {
 function useAppPages(): AppPage[] {
     const isNew = useIsAutoAssemblyNew();
 
-    const libraries = Object.values(LibraryId).map((libraryId) => ({
+    const teamLibraries = useTeamLibraries();
+
+    const libraries = BUILT_IN_LIBRARIES.map((libraryId) => ({
         tab: libraryId,
         group: getLibraryProgram(libraryId),
         icon: BooksIcon,
@@ -192,6 +196,13 @@ function useAppPages(): AppPage[] {
         )
     }));
 
+    const teamPages = teamLibraries.map((library) => ({
+        tab: library.libraryId,
+        group: getLibraryProgram(library.libraryId),
+        icon: UsersThreeIcon,
+        color: getLibraryColor(library.libraryId)
+    }));
+
     const utility = (tab: UtilityTab): AppPage => ({
         tab,
         group: UTILITIES_GROUP,
@@ -201,6 +212,7 @@ function useAppPages(): AppPage[] {
 
     return [
         ...libraries,
+        ...teamPages,
         // Listed everywhere: a page without what it acts on says what it needs.
         utility(UtilityTab.FEATURESCRIPTS),
         utility(UtilityTab.VERSION_MANAGER),
@@ -245,8 +257,9 @@ function PagePicker(): ReactNode {
 
     // Warm the versions on hover, so picking one has nothing left to wait for.
     const prefetchVersions = () => {
-        for (const libraryId of Object.values(LibraryId)) {
-            void queryClient.prefetchQuery(getLibraryVersionQuery(libraryId));
+        for (const page of pages) {
+            if (!isLibraryTab(page.tab)) continue;
+            void queryClient.prefetchQuery(getLibraryVersionQuery(page.tab));
         }
         void queryClient.prefetchQuery(getFeatureScriptsVersionQuery());
     };

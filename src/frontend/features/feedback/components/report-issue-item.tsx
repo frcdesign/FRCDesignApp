@@ -2,6 +2,7 @@ import { Menu } from "@mantine/core";
 import { FlagIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
 import { Hint } from "@backend/features/hints/contract";
+import { isTeamLibraryId } from "@backend/features/library/library-id";
 import { DotIndicator } from "../../../components/dot-indicator";
 import { useLibraryId } from "../../../lib/library";
 import { useHasSeenHint } from "../../hints/queries";
@@ -13,6 +14,10 @@ import { m } from "../../../paraglide/messages";
 export function ReportIssueItem(props: ReportedPartChoice): ReactNode {
     const libraryId = useLibraryId();
     const hasOpened = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
+    // A team looks after its own parts; there is nobody on the forum to fix them.
+    if (isTeamLibraryId(libraryId)) {
+        return null;
+    }
     return (
         <Menu.Item
             leftSection={
