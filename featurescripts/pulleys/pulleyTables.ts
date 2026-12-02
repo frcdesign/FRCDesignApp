@@ -506,11 +506,16 @@ export type SectionEntity =
     | { circle: [number, number, number] }
     | { spline: [number, number][] };
 
-/** A layer of a molded pulley, between two heights (mm, from its center): its material's faces, each its loops. */
+/**
+ * A layer of a layered pulley, between two heights (mm, from its center): its material's faces, each its loops. Where
+ * its faces slope between its ends, `topFaces` are its section at its top, face for face and loop for loop, and it's
+ * lofted from one to the other.
+ */
 export interface SectionLayer {
     bottom: number;
     top: number;
     faces: SectionEntity[][][];
+    topFaces?: SectionEntity[][][];
 }
 
 /**
@@ -641,6 +646,8 @@ export interface Measured {
     layers: SectionLayer[];
     volume: number;
     size: [number, number, number];
+    // Each cone about its axis, as the sliver of it a layer leaves: a triangle (radius, height) of three corners, in mm
+    cones?: [number, number][][];
 }
 
 /** A pulley to measure: its file, and where its teeth's roots and lands are, in mm from its axis. */
@@ -663,6 +670,10 @@ const round4 = (value: number): number => pyRound(value, 4);
 // Layers thinner than this are an edge's sliver: they take the layer below's section. Engraving, 0.001 in. deep, is kept
 const THIN_LAYER = 0.08;
 const ENGRAVED_LAYER = 0.0254;
+// How thick a slice of the model a section is cut from, upward from its height
+const SLAB = 0.002;
+// How far inside a layer's end its section is cut where a face lies across Z there
+const INSET = 0.003;
 // The most a cone, torus or other curved face is stepped by
 const CURVED_STEP = 0.25;
 
@@ -817,10 +828,174 @@ function planeHeight(oc: Oc, face: OcShape): number | undefined {
 }
 
 /**
- * The heights between which its sections are cut: its faces across Z, its teeth's ends, and steps up every curved face
- * other than a cylinder about Z, outside its teeth (in them, only its core's are).
+ * A cone about the axis: a countersink, chamfer or flange's flare. Layers are cut at its ends, and each one within it
+ * takes its section at the cone's fuller end (`full`), so it holds the cone's sliver, the triangle between the cone
+ * and that end's radius: the feature revolves it and cuts it away.
  */
-function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number]): number[] {
+interface AxialCone {
+    face: OcShape;
+    bottom: number;
+    top: number;
+    full: "bottom" | "top";
+    sliver: [number, number][];
+    radius: (z: number) => number;
+}
+
+function isInside(oc: Oc, shapes: OcShape[], point: geometry.Vec3): boolean {
+    return shapes.some((shape) => {
+        const classifier = new oc.BRepClass3d_SolidClassifier_3(shape, new oc.gp_Pnt_3(...point), 1e-6);
+        const inside = classifier.State() === oc.TopAbs_State.TopAbs_IN;
+        classifier.delete();
+        return inside;
+    });
+}
+
+/**
+ * Its cones about Z whose sliver is empty all the way round (checked at 16 angles), so cutting it away cuts nothing
+ * else. A cone is a hole's where its material is outside it, fuller where it's narrower; a boss's or rim's where its
+ * material is inside, fuller where it's wider.
+ */
+function axialCones(oc: Oc, shapes: OcShape[]): AxialCone[] {
+    const found: AxialCone[] = [];
+    for (const face of shapes.flatMap((shape) => geometry.subshapes(shape, "FACE"))) {
+        const surface = surfaceOf(oc, face);
+        if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Cone) continue;
+        const cone = surface.Cone();
+        const axis = cone.Axis();
+        if (Math.abs(Math.abs(axis.Direction().Z()) - 1) > 1e-6 || Math.hypot(axis.Location().X(), axis.Location().Y()) > 0.01) continue;
+        const radius = (z: number): number => cone.RefRadius() + (z - cone.Location().Z()) * axis.Direction().Z() * Math.tan(cone.SemiAngle());
+        const [lo, hi] = geometry.shapeBounds([face]);
+        const [bottom, top] = [lo[2], hi[2]];
+        if (top - bottom < 0.01 || Math.abs(radius(top) - radius(bottom)) < 0.01) continue;
+        const onFace = surface.Value((surface.FirstUParameter() + surface.LastUParameter()) / 2, (surface.FirstVParameter() + surface.LastVParameter()) / 2);
+        const angle = Math.atan2(onFace.Y(), onFace.X());
+        const middle = (bottom + top) / 2;
+        const inward = radius(middle) - 0.02;
+        const hole = !isInside(oc, shapes, [inward * Math.cos(angle), inward * Math.sin(angle), middle]);
+        const widerAtTop = radius(top) > radius(bottom);
+        const full = hole === widerAtTop ? "bottom" : "top";
+        const [fullZ, otherZ] = full === "bottom" ? [bottom, top] : [top, bottom];
+        const sliver: [number, number][] = [
+            [radius(bottom), bottom],
+            [radius(top), top],
+            [radius(fullZ), otherZ]
+        ];
+        const empty = [0.33, 0.5, 0.67].every((weight) => {
+            const r = (sliver[0]![0] + sliver[1]![0] + sliver[2]![0]) / 3;
+            const z = (sliver[0]![1] + sliver[1]![1] + sliver[2]![1]) / 3;
+            const [r2, z2] = [r * weight + radius(middle) * (1 - weight), z * weight + middle * (1 - weight)];
+            return Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8).every(
+                (a) => !isInside(oc, shapes, [r2 * Math.cos(a), r2 * Math.sin(a), z2])
+            );
+        });
+        if (empty) found.push({ face, bottom, top, full, sliver: sliver.map(([r, z]) => [round4(r), round4(z)]), radius });
+    }
+    return found;
+}
+
+/** A loop's middle, the average of its points, and its size, their average distance from it. */
+function loopCenter(loop: SectionEntity[]): [number, number, number] {
+    const points = polygon(joined(loop));
+    const [x, y] = [points.reduce((sum, [px]) => sum + px, 0) / points.length, points.reduce((sum, [, py]) => sum + py, 0) / points.length];
+    return [x, y, points.reduce((sum, [px, py]) => sum + Math.hypot(px - x, py - y), 0) / points.length];
+}
+
+/**
+ * The top of a layer's section, face for face and loop for loop with its bottom's (each the nearest in place and size,
+ * within 1.5 mm in all, of those with as many loops), or undefined where they don't match.
+ */
+function matchedTop(bottom: SectionEntity[][][], top: SectionEntity[][][]): SectionEntity[][][] | undefined {
+    if (bottom.length !== top.length) return undefined;
+    const nearest = <T>(center: [number, number, number], candidates: T[], centerOf: (each: T) => [number, number, number]): T | undefined => {
+        let best: T | undefined;
+        let distance = 1.5;
+        for (const each of candidates) {
+            const [x, y, size] = centerOf(each);
+            const d = Math.hypot(x - center[0], y - center[1]) + Math.abs(size - center[2]);
+            if (d < distance) [best, distance] = [each, d];
+        }
+        return best;
+    };
+    const left = [...top];
+    const matched: SectionEntity[][][] = [];
+    for (const face of bottom) {
+        const twin = nearest(loopCenter(face[0]!), left.filter((each) => each.length === face.length), (each) => loopCenter(each[0]!));
+        if (twin === undefined) return undefined;
+        left.splice(left.indexOf(twin), 1);
+        const holes = twin.slice(1);
+        const loops = [twin[0]!];
+        for (const hole of face.slice(1)) {
+            const found = nearest(loopCenter(hole), holes, loopCenter);
+            if (found === undefined) return undefined;
+            holes.splice(holes.indexOf(found), 1);
+            loops.push(found);
+        }
+        matched.push(loops);
+    }
+    return matched;
+}
+
+/** The height a layer's section is taken at: its cones' fuller end, where every cone across it agrees, else its middle. */
+function sectionHeight(bottom: number, top: number, cones: readonly AxialCone[], flats: readonly number[]): number {
+    const across = cones.filter((cone) => cone.bottom <= bottom + 1e-6 && cone.top >= top - 1e-6);
+    const ends = new Set(across.map((cone) => cone.full));
+    if (ends.size !== 1 || top - bottom < 0.01) return (bottom + top) / 2;
+    return ends.has("bottom") ? endHeight(bottom, 1, flats) : endHeight(top, -1, flats);
+}
+
+/**
+ * Where a layer's section at its end is cut: at the end itself, which its neighbor shares, but just inside it where a
+ * face lies across Z there (a section there would be that face's edge).
+ */
+function endHeight(end: number, inward: 1 | -1, flats: readonly number[]): number {
+    return flats.some((flat) => Math.abs(flat - end) < 1e-4) ? end + inward * INSET : end;
+}
+
+/** The heights of its faces across Z. */
+function flatHeights(oc: Oc, shapes: OcShape[]): number[] {
+    return shapes.flatMap((shape) => geometry.subshapes(shape, "FACE")).flatMap((face) => planeHeight(oc, face) ?? []);
+}
+
+/**
+ * A section taken just inside a layer's end, its arcs on a cone across the layer moved out (or in) to the cone at that
+ * end: else, once the cone's sliver is cut, a ring a few microns wide is left where the layer meets the next.
+ */
+function snappedToCones(faces: SectionEntity[][][], at: number, bottom: number, top: number, cones: readonly AxialCone[]): SectionEntity[][][] {
+    const across = cones.filter((cone) => cone.bottom <= bottom + 1e-6 && cone.top >= top - 1e-6);
+    if (!across.length || at === (bottom + top) / 2) return faces;
+    const end = Math.abs(at - bottom) < Math.abs(at - top) ? bottom : top;
+    const snap = (points: number[]): number[] | undefined => {
+        for (const cone of across) {
+            const [from, to] = [cone.radius(at), cone.radius(end)];
+            const radii = [];
+            for (let i = 0; i < points.length; i += 2) radii.push(Math.hypot(points[i]!, points[i + 1]!));
+            if (radii.every((r) => Math.abs(r - from) < 5e-4)) return points.map((value) => round4((value * to) / from));
+        }
+        return undefined;
+    };
+    return faces.map((face) =>
+        face.map((loop) =>
+            loop.map((entity): SectionEntity => {
+                if ("circle" in entity) {
+                    const [x, y, r] = entity.circle;
+                    const cone = Math.hypot(x, y) < 1e-3 ? across.find((each) => Math.abs(each.radius(at) - r) < 5e-4) : undefined;
+                    return cone ? { circle: [x, y, round4(cone.radius(end))] } : entity;
+                }
+                if ("arc" in entity) {
+                    const moved = snap(entity.arc);
+                    return moved ? { arc: moved as [number, number, number, number, number, number] } : entity;
+                }
+                return entity;
+            })
+        )
+    );
+}
+
+/**
+ * The heights between which its sections are cut: its faces across Z, its teeth's ends, and the ends of its cones and
+ * every other curved face but a cylinder about Z, outside its teeth (in them, only its core's are).
+ */
+function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number], cones: readonly AxialCone[]): number[] {
     const types = oc.GeomAbs_SurfaceType;
     const heights: number[] = [...teeth];
     const [lo, hi] = geometry.shapeBounds(shapes);
@@ -834,6 +1009,11 @@ function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number]): numbe
         const surface = surfaceOf(oc, face);
         const type = surface.GetType();
         if (type === types.GeomAbs_Plane || type === types.GeomAbs_Cylinder) continue;
+        const cone = cones.find((each) => each.face.IsSame(face));
+        if (cone !== undefined) {
+            heights.push(cone.bottom, cone.top);
+            continue;
+        }
         const [faceLo, faceHi] = geometry.shapeBounds([face]);
         const revolved = type === types.GeomAbs_Cone || type === types.GeomAbs_Torus || type === types.GeomAbs_Sphere || type === types.GeomAbs_SurfaceOfRevolution;
         const ranges: [number, number][] = revolved
@@ -842,11 +1022,7 @@ function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number]): numbe
                   [faceLo[2], Math.min(faceHi[2], teeth[0])],
                   [Math.max(faceLo[2], teeth[1]), faceHi[2]]
               ];
-        for (const [a, b] of ranges) {
-            if (b - a < 1e-3) continue;
-            const steps = Math.min(8, Math.ceil((b - a) / CURVED_STEP));
-            for (let i = 0; i <= steps; i++) heights.push(a + ((b - a) * i) / steps);
-        }
+        for (const [a, b] of ranges) if (b - a >= 1e-3) heights.push(a, b);
     }
     heights.sort((a, b) => a - b);
     return heights.filter((z, i) => i === 0 || z - heights[i - 1]! > 1e-4);
@@ -854,11 +1030,11 @@ function layerHeights(oc: Oc, shapes: OcShape[], teeth: [number, number]): numbe
 
 /** The section at height `z` within `radius` of the axis: its faces' loops, each entity once. */
 function section(oc: Oc, shapes: OcShape[], z: number, radius: number): SectionEntity[][][] {
-    const axes = new oc.gp_Ax2_3(new oc.gp_Pnt_3(0, 0, z - 0.001), new oc.gp_Dir_4(0, 0, 1));
-    const slab = new oc.BRepPrimAPI_MakeCylinder_3(axes, radius, 0.002).Shape();
+    const axes = new oc.gp_Ax2_3(new oc.gp_Pnt_3(0, 0, z), new oc.gp_Dir_4(0, 0, 1));
+    const slab = new oc.BRepPrimAPI_MakeCylinder_3(axes, radius, SLAB).Shape();
     return shapes
         .flatMap((shape) => geometry.subshapes(new oc.BRepAlgoAPI_Common_3(shape, slab, new oc.Message_ProgressRange_1()).Shape(), "FACE"))
-        .filter((face) => Math.abs((planeHeight(oc, face) ?? Infinity) - (z - 0.001)) < 1e-6)
+        .filter((face) => Math.abs((planeHeight(oc, face) ?? Infinity) - z) < 1e-6)
         .map((face) => faceLoops(oc, face));
 }
 
@@ -887,7 +1063,9 @@ export async function measurePulley(stepFolder: string, target: MeasureTarget): 
     const volume = round4(shapes.reduce((sum, shape) => sum + geometry.volumeProperties(shape).volume, 0));
     const size = [0, 1, 2].map((i) => round4(hi[i]! - lo[i]!)) as [number, number, number];
     const outside = Math.max(...[lo, hi].flatMap((corner) => [Math.abs(corner[0]), Math.abs(corner[1])])) * 1.5;
-    const heights = layerHeights(oc, shapes, teeth);
+    const cones = axialCones(oc, shapes);
+    const heights = layerHeights(oc, shapes, teeth, cones);
+    const flats = flatHeights(oc, shapes);
     const layers: SectionLayer[] = [];
     for (let i = 0; i + 1 < heights.length; i++) {
         const [bottom, top] = [heights[i]!, heights[i + 1]!];
@@ -901,12 +1079,43 @@ export async function measurePulley(stepFolder: string, target: MeasureTarget): 
             previous.top = round4(top);
             continue;
         }
-        const faces = section(oc, shapes, middle, inTeeth ? target.coreRadius : outside);
-        if (!faces.length) continue;
-        if (previous !== undefined && previous.top === round4(bottom) && JSON.stringify(previous.faces) === JSON.stringify(faces)) previous.top = round4(top);
-        else layers.push({ bottom: round4(bottom), top: round4(top), faces });
+        const radius = inTeeth ? target.coreRadius : outside;
+        const push = (layer: SectionLayer): void => {
+            const last = layers.at(-1);
+            const same = last !== undefined && last.top === layer.bottom && !last.topFaces && !layer.topFaces;
+            if (same && JSON.stringify(last.faces) === JSON.stringify(layer.faces)) last.top = layer.top;
+            else layers.push(layer);
+        };
+        const across = cones.some((cone) => cone.bottom <= bottom + 1e-6 && cone.top >= top - 1e-6);
+        if (across || top - bottom < 0.02) {
+            const at = sectionHeight(bottom, top, cones, flats);
+            const faces = snappedToCones(section(oc, shapes, at, radius), at, bottom, top, cones);
+            if (faces.length) push({ bottom: round4(bottom), top: round4(top), faces });
+            continue;
+        }
+        const faces = section(oc, shapes, endHeight(bottom, 1, flats), radius);
+        const topFaces = section(oc, shapes, endHeight(top, -1, flats), radius);
+        if (!faces.length && !topFaces.length) continue;
+        if (JSON.stringify(faces) === JSON.stringify(topFaces)) {
+            push({ bottom: round4(bottom), top: round4(top), faces });
+            continue;
+        }
+        const matched = faces.length ? matchedTop(faces, topFaces) : undefined;
+        if (matched !== undefined) {
+            push({ bottom: round4(bottom), top: round4(top), faces, topFaces: matched });
+            continue;
+        }
+        // Where its ends don't match loop for loop, steps
+        const steps = Math.min(8, Math.ceil((top - bottom) / CURVED_STEP));
+        for (let step = 0; step < steps; step++) {
+            const [a, b] = [bottom + ((top - bottom) * step) / steps, bottom + ((top - bottom) * (step + 1)) / steps];
+            const stepFaces = section(oc, shapes, (a + b) / 2, radius);
+            if (stepFaces.length) push({ bottom: round4(a), top: round4(b), faces: stepFaces });
+        }
     }
-    return { teeth, layers, volume, size };
+    // A cone split in faces has one sliver
+    const slivers = [...new Map(cones.map((cone) => [JSON.stringify(cone.sliver), cone.sliver])).values()];
+    return { teeth, layers, volume, size, ...(slivers.length ? { cones: slivers } : {}) };
 }
 
 /** Writes each pulley's measurements to `path` as it's measured, beside those already there. */
@@ -925,18 +1134,21 @@ async function measurePulleys(stepFolder: string, targets: MeasureTarget[], path
 const script = scriptArguments(import.meta.url);
 if (script !== null) {
     if (!["sections", "measure"].includes(script[0]!) || script.length < 2) {
-        console.error("Usage: npx tsx featurescripts/pulleys/pulleyTables.ts sections|measure <folder of STEP files> [part number...]");
+        console.error("Usage: npx tsx featurescripts/pulleys/pulleyTables.ts sections|measure <folder of STEP files> [part number...] [--out <file>]");
         process.exit(1);
     }
     if (script[0] === "sections") {
         await measureSections(script[1]!, script.slice(2));
     } else {
-        const wanted = MEASURED_PULLEYS.filter((spec) => script.length === 2 || script.slice(2).includes(spec.partNumber));
+        const out = script.indexOf("--out");
+        const path = out >= 0 ? script[out + 1]! : MEASURED_PATH;
+        const parts = script.slice(2).filter((_, i) => i + 2 !== out && i + 2 !== out + 1);
+        const wanted = MEASURED_PULLEYS.filter((spec) => !parts.length || parts.includes(spec.partNumber));
         const targets = wanted.map((spec) => {
             const radii = new Pulley(spec.bore, spec.teeth, spec.width, spec.partNumber, spec).radii;
             return { partNumber: spec.partNumber, file: spec.file ?? `${spec.partNumber}.step`, screws: spec.screws ?? 0.03, rootRadius: radii.root, landRadius: radii.land, coreRadius: radii.core };
         });
-        await measurePulleys(script[1]!, targets, MEASURED_PATH);
+        await measurePulleys(script[1]!, targets, path);
     }
     process.exit(0);
 }
@@ -1059,7 +1271,20 @@ function layerFields(pulley: Pulley): string {
         layers
             .map(
                 (layer) =>
-                    `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, ` +
+                    layer.topFaces !== undefined
+                        ? `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, "lofts" : [` +
+                          layer.faces
+                              .map(
+                                  (face, f) =>
+                                      "[" +
+                                      face
+                                          .map((loop, l) => `[[${joined(loop).map(sketchEntity).join(", ")}], [${joined(layer.topFaces![f]![l]!).map(sketchEntity).join(", ")}]]`)
+                                          .join(", ") +
+                                      "]"
+                              )
+                              .join(", ") +
+                          "] }"
+                        : `{ "bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}, ` +
                     // Faces of separate solids can share an edge: it's drawn once
                     `"profile" : [${[...new Set(layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity))].join(", ")}], ` +
                     `"points" : [${layer.faces.map((face, i) => {
@@ -1181,6 +1406,9 @@ function measuredFields(pulley: Pulley): string {
         halfWidth: mm(pulley.width_.overallWidth / 2),
         coreRadius: mm(pyRound(pulley.radii.core, 4)),
         layers: layerFields(pulley),
+        ...(pulley.measured.cones
+            ? { coneSlivers: "[" + pulley.measured.cones.map((sliver) => "[" + sliver.flat().map(number).join(", ") + "]").join(", ") + "]" }
+            : {}),
         ...properties(pulley)
     });
 }

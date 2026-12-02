@@ -1065,6 +1065,35 @@ function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [
     newSolids(model, op, made);
 }
 
+/**
+ * A solid lofted through faces' outlines, in order: ruled, straight from each to the next. A profile with holes isn't
+ * supported: loft each loop and subtract.
+ */
+function loft(model: GeometryModel, op: FeatureId, profiles: string[][]): void {
+    const oc = occ();
+    if (profiles.length < 2) throw new OperationError("A loft needs two profiles");
+    const sections = new oc.BRepOffsetAPI_ThruSections(true, true, 1e-6);
+    const ends: TopoDS_Shape[] = [];
+    for (const tids of profiles) {
+        const [face, ...rest] = faces(model, tids);
+        if (rest.length) throw new OperationError("A loft's profile is one face");
+        const wires = new oc.TopExp_Explorer_2(face!, oc.TopAbs_ShapeEnum.TopAbs_WIRE as never, oc.TopAbs_ShapeEnum.TopAbs_SHAPE as never);
+        let count = 0;
+        for (; wires.More(); wires.Next()) count++;
+        wires.delete();
+        if (count !== 1) throw new OperationError("A loft's profile with holes isn't supported");
+        sections.AddWire(oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face!)));
+        ends.push(face!);
+    }
+    sections.Build(progress());
+    if (!sections.IsDone()) throw new OperationError("The loft failed");
+    // Lofted from wires running clockwise, the solid is inside out: its volume negative, which breaks booleans with it
+    const shape = sections.Shape();
+    const made = { shape: volumeProperties(shape).volume < 0 ? shape.Reversed() : shape, start: [sections.FirstShape()], end: [sections.LastShape()] };
+    sections.delete();
+    newSolids(model, op, [made]);
+}
+
 interface History {
     Modified(shape: TopoDS_Shape): TopTools_ListOfShape;
 }
@@ -1342,6 +1371,16 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
             const forward = optionalNumber(d.getStr("angleForward"), 0);
             const back = optionalNumber(d.getStr("angleBack"), 0);
             revolve(model, idParts(args[1]), ids(model, d.getStr("entities")), line(d.getStr("axis")), forward, back);
+            return undefined;
+        })
+    );
+    set(
+        "opLoft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const profiles = d.getStr("profileSubqueries");
+            if (!(profiles instanceof FSArray)) throw new OperationError("A loft's profileSubqueries is an array of queries");
+            loft(model, idParts(args[1]), profiles.items.map((query) => ids(model, query)));
             return undefined;
         })
     );

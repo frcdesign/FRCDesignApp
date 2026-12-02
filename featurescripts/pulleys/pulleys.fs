@@ -240,6 +240,11 @@ export function layeredBody(context is Context, id is Id, pulley is map) returns
     for (var i, layer in pulley.layers)
     {
         const layerId = id + ("layer" ~ i);
+        if (layer.lofts != undefined)
+        {
+            loftLayer(context, layerId, layer);
+            continue;
+        }
         const sketch = newSketchOnPlane(context, layerId + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION) });
         sketchSection(sketch, layer.profile);
         skSolve(sketch);
@@ -259,8 +264,79 @@ export function layeredBody(context is Context, id is Id, pulley is map) returns
                 "tools" : qUnion([body, qCreatedBy(id + "revolve", EntityType.BODY), qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID)]),
                 "operationType" : BooleanOperationType.UNION
             });
+    if (pulley.coneSlivers != undefined)
+    {
+        cutConeSlivers(context, id + "cones", pulley, body);
+    }
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     return body;
+}
+
+/**
+ * Cuts each cone about its axis out of a layered pulley: its countersinks, chamfers and flanges' flares, which its layers
+ * leave square. Each sliver is the triangle (radius, height, in millimeters) between the cone and the layer's edge.
+ */
+function cutConeSlivers(context is Context, id is Id, pulley is map, body is Query)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
+    for (var i, sliver in pulley.coneSlivers)
+    {
+        const corner = function(i is number) returns Vector
+            {
+                return vector(sliver[2 * i], sliver[2 * i + 1]) * millimeter;
+            };
+        skPolyline(sketch, "sliver" ~ i, { "points" : [corner(0), corner(1), corner(2), corner(0)] });
+    }
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                "angleForward" : 2 * PI * radian
+            });
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id + "revolve", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+}
+
+/**
+ * A layer whose faces slope between its ends (molded drafts, fillets): each face lofted, loop by loop, from its bottom's
+ * section to its top's, straight between them, and its holes' lofts cut from its outline's.
+ */
+function loftLayer(context is Context, id is Id, layer is map)
+{
+    for (var f, face in layer.lofts)
+    {
+        for (var l, loop in face)
+        {
+            const loopId = id + ("face" ~ f ~ "loop" ~ l);
+            for (var end in [0, 1])
+            {
+                const height = end == 0 ? layer.bottom : layer.top;
+                const sketch = newSketchOnPlane(context, loopId + ("end" ~ end), { "sketchPlane" : plane(vector(0 * meter, 0 * meter, height), Z_DIRECTION, X_DIRECTION) });
+                sketchSection(sketch, loop[end]);
+                skSolve(sketch);
+            }
+            opLoft(context, loopId + "loft", {
+                        "profileSubqueries" : [qSketchRegion(loopId + "end0"), qSketchRegion(loopId + "end1")],
+                        "bodyType" : ToolBodyType.SOLID
+                    });
+        }
+        if (size(face) > 1)
+        {
+            var holes = [];
+            for (var l = 1; l < size(face); l += 1)
+            {
+                holes = append(holes, qCreatedBy(id + ("face" ~ f ~ "loop" ~ l) + "loft", EntityType.BODY));
+            }
+            opBoolean(context, id + ("face" ~ f ~ "holes"), {
+                        "tools" : qUnion(holes),
+                        "targets" : qCreatedBy(id + ("face" ~ f ~ "loop0") + "loft", EntityType.BODY),
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+        }
+    }
 }
 
 /**

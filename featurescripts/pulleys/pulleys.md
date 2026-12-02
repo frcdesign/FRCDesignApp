@@ -89,7 +89,10 @@ Every other pulley is centered too, and built from its vendor's own model (`laye
 2. The rest, in layers: each is its vendor's model cut between two heights, within the core radius between the teeth's
    ends and whole beyond them, extruded between those heights (`sketchSection`). Its bore, hub, flanges, pockets and
    holes are all in them.
-3. Its mate connectors, as an aluminum one's.
+3. Its cones about its axis (countersinks, chamfers, flanges' flares) cut smooth (`cutConeSlivers`): each layer across
+   one is its section at the cone's fuller end, and the sliver between the cone and that end, a triangle revolved
+   about the axis, is cut away.
+4. Its mate connectors, as an aluminum one's.
 
 `measurePulley` (in `pulleyTables.ts`) measures each:
 
@@ -98,11 +101,13 @@ Every other pulley is centered too, and built from its vendor's own model (`laye
 2. It finds its axis, the line its cylinders and cones turn about, weighted by their area, and moves the model so the
    axis is Z, centered along it.
 3. Its teeth are where most faces between their roots and lands, neither planes across Z nor turned about it, reach.
-4. Layers are cut between every height where a face lies across Z, the teeth's ends, and steps (at most 0.25 mm) up
-   cones, tori and other curved faces. A layer thinner than 0.08 mm, an edge's sliver, takes the one below's section,
+4. Its cones about the axis (`axialCones`) are found, each where its sliver is empty all the way round (16 angles), so
+   cutting it cuts nothing else. A hole's cone is fuller where it's narrower; a rim's where it's wider.
+5. Layers are cut between every height where a face lies across Z, the teeth's ends, its cones' ends, and steps (at
+   most 0.25 mm) up tori and other curved faces. A layer across a cone takes its section at the cone's fuller end. A layer thinner than 0.08 mm, an edge's sliver, takes the one below's section,
    but not across the teeth's ends; a vendor's engraving, 0.001 in. deep, is a layer of its own. Layers with the same
    section are joined.
-5. It records the model's volume and size, which `pulleys.test.ts` checks the built pulley against.
+6. It records the model's volume and size, which `pulleys.test.ts` checks the built pulley against.
 
 A molded (HXL) pulley is built the same way, from WCP's model (`layeredBody`):
 
@@ -122,7 +127,8 @@ Every dimension is measured from its vendor's STEP file. `pulleys.test.ts` build
 SplineXS, with and without a boss, pocketed, both widths) and checks each is WCP's size and within 3% of its volume;
 two molded slices against WCP's volumes, screws left out; and one measured pulley of each vendor and belt, and each
 kind of bore, against its model's width (exactly), size across (within 0.5 mm) and volume (within 4%; 8% for The
-Thrifty Bot's 11T, whose teeth are fuller than Robot pulley's). A 9 mm molded one takes two to three minutes to build
+Thrifty Bot's 11T, whose teeth are fuller than Robot pulley's). It checks AndyMark's 24T aluminum pulley's countersunk bore
+is cones, not steps, and within 1% of its model's volume. A 9 mm molded one takes two to three minutes to build
 offline, so the tests leave them to `fs render`.
 
 ## Issues found
@@ -134,9 +140,9 @@ offline, so the tests leave them to `fs render`.
 - FRCDesignLib's Width options for AndyMark's plastic pulleys (single and double) aren't AndyMark's: here each is the
   kit AndyMark sells.
 - WCP sells its Falcon spline HTD 12T 15 mm wide (WCP-0319), not 9 mm as FRCDesignLib lists it.
-- A layered pulley's curved faces outside its teeth (flanges' flares, chamfers, molded drafts) are steps up to 0.25 mm
-  tall: AndyMark's 24T aluminum pulley's countersunk bore shows them plainly. The offline evaluator has no loft or
-  draft to make them smooth.
+- A layered pulley's sloped faces that aren't cones about its axis are steps up to 0.25 mm tall: molded plastic's
+  draft (AndyMark's 14T and 39T, WCP's HXL pulleys), fillets, and the countersinks of Last Anvil's screw holes, which
+  are off its axis. The offline evaluator has no loft or draft to make them smooth.
 - Engraving is the vendor's where its model has it (WCP's keyed, Falcon HTD and GT2 SplineXS pulleys, AndyMark's 14T,
   Last Anvil's). WCP's GT2 hex, Falcon GT2 and motor pinions, REV's, The Thrifty Bot's and AndyMark's aluminum
   models have none. AndyMark's 39T kit is measured as before, engraving merged away: measuring it with engraving kept

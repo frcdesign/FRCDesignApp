@@ -10,7 +10,7 @@ import zlib from "node:zlib";
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig } from "../../fs/src/cli/config.ts";
 import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef } from "../../fs/src/cli/render.ts";
-import { occ, shapeBounds, volumeProperties, type Vec3 } from "../../fs/src/eval/geometry.ts";
+import { occ, shapeBounds, subshapes, volumeProperties, type Vec3 } from "../../fs/src/eval/geometry.ts";
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
 import { join } from "../../fs/src/util/path.ts";
@@ -113,4 +113,20 @@ it.each([
     for (const axis of [0, 1]) expect(Math.abs((hi[axis]! - lo[axis]!) * 1000 - measured.size[axis]!)).toBeLessThan(0.5);
     const volume = volumeProperties(part!.shape!).volume * 1e9;
     expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(tolerance);
+}, 120_000);
+
+it("cuts a countersunk bore's cone smooth, not in steps", () => {
+    // AndyMark's 24T aluminum pulley's 1/2 in. hex bore is countersunk 45° each side, from 6.35 mm to 7.747 mm
+    const choices = { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" };
+    const [part] = build(evaluator, studio, configuration(studio.studio, choices)).parts();
+    const oc = occ();
+    const cones = subshapes(part!.shape!, "FACE").filter((face) => {
+        const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+        const found = surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone && Math.abs(Math.abs(surface.Cone().Axis().Direction().Z()) - 1) < 1e-6;
+        surface.delete();
+        return found;
+    });
+    expect(cones.length).toBeGreaterThanOrEqual(2);
+    const volume = volumeProperties(part!.shape!).volume * 1e9;
+    expect(Math.abs(volume / MEASURED["am-4625"]!.volume - 1)).toBeLessThan(0.01);
 }, 120_000);
