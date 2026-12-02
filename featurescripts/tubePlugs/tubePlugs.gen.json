@@ -15,7 +15,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2066",
           "material": "Aluminum - 6061"
         },
@@ -26,7 +26,7 @@
             "wall": "WALL_3_32"
           },
           "name": "Tube Plug (1 x 1 in, 3/32 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2065",
           "material": "Aluminum - 6061"
         },
@@ -37,7 +37,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2064",
           "material": "Aluminum - 6061"
         },
@@ -48,7 +48,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2069",
           "material": "Aluminum - 6061"
         },
@@ -59,7 +59,7 @@
             "wall": "WALL_3_32"
           },
           "name": "Tube Plug (2 x 1 in, 3/32 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2068",
           "material": "Aluminum - 6061"
         },
@@ -70,7 +70,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2067",
           "material": "Aluminum - 6061"
         },
@@ -81,7 +81,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (1.5 x 1.5 in, 1/16 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2071",
           "material": "Aluminum - 6061"
         },
@@ -92,7 +92,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1.5 x 1.5 in, 1/8 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2070",
           "material": "Aluminum - 6061"
         },
@@ -103,7 +103,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (2 x 2 in, 1/16 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2109",
           "material": "Aluminum - 6061"
         },
@@ -114,7 +114,7 @@
             "wall": "WALL_3_32"
           },
           "name": "Tube Plug (2 x 2 in, 3/32 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2108",
           "material": "Aluminum - 6061"
         },
@@ -125,7 +125,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 2 in, 1/8 in Wall)",
-          "vendor": "West Coast Products",
+          "vendor": "WCP",
           "partNumber": "WCP-2107",
           "material": "Aluminum - 6061"
         },
@@ -136,7 +136,7 @@
             "wall": "MAXTUBE_CLASSIC"
           },
           "name": "Tube Plug (1 x 1 in, MAXTube Classic)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2712",
           "material": "Aluminum - 6061"
         },
@@ -147,7 +147,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3610",
           "material": "Aluminum - 6061"
         },
@@ -158,7 +158,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3611",
           "material": "Aluminum - 6061"
         },
@@ -169,7 +169,7 @@
             "wall": "MAXTUBE_CLASSIC_LIGHT"
           },
           "name": "Tube Plug (2 x 1 in, MAXTube Classic Light)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2711",
           "material": "Aluminum - 6061"
         },
@@ -180,7 +180,7 @@
             "wall": "MAXTUBE_CLASSIC"
           },
           "name": "Tube Plug (2 x 1 in, MAXTube Classic)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-2710",
           "material": "Aluminum - 6061"
         },
@@ -191,7 +191,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3612",
           "material": "Aluminum - 6061"
         },
@@ -202,7 +202,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3613",
           "material": "Aluminum - 6061"
         },
@@ -213,139 +213,139 @@
             "wall": "WALL_3_16"
           },
           "name": "Tube Plug (2 x 1 in, 3/16 in Wall)",
-          "vendor": "REV Robotics",
+          "vendor": "REV",
           "partNumber": "REV-21-3616",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_1X1",
             "wall": "MAXTUBE_CLASSIC"
           },
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0259",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_1X1",
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0259",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_1X1",
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0259",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "MAXTUBE_CLASSIC_LIGHT"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic Light)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "MAXTUBE_CLASSIC"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, MAXTube Classic)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "VERSATUBE_0_05"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.05 in)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, 1/16 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "VERSATUBE_0_08"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.08 in)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "VERSATUBE_0_1"
           },
           "name": "Tube Plug with Sleeve (2 x 1 in, VersaTube 0.1 in)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X1",
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0260",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X2",
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug with Sleeve (2 x 2 in, 1/16 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0261",
           "material": "Aluminum - 6061"
         },
         {
           "values": {
-            "vendor": "THRIFTYBOT",
+            "vendor": "TTB",
             "dimensions": "TUBE_2X2",
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 2 in, 1/8 in Wall)",
-          "vendor": "The Thrifty Bot",
+          "vendor": "ThriftyBot",
           "partNumber": "TTB-0261",
           "material": "Aluminum - 6061"
         },
@@ -356,7 +356,7 @@
             "wall": "MAXTUBE_CLASSIC"
           },
           "name": "Tube Plug with Sleeve (1 x 1 in, MAXTube Classic)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-01",
           "material": "Aluminum - 6061"
         },
@@ -367,7 +367,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug with Sleeve (1 x 1 in, 1/16 in Wall)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-01",
           "material": "Aluminum - 6061"
         },
@@ -378,7 +378,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-01",
           "material": "Aluminum - 6061"
         },
@@ -389,7 +389,7 @@
             "wall": "WALL_0_035"
           },
           "name": "Lightened Tube Plug (2 x 1 in, 0.035 in Wall)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-13",
           "material": "Aluminum - 6061"
         },
@@ -400,7 +400,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Lightened Tube Plug (2 x 1 in, 1/16 in Wall)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-12",
           "material": "Aluminum - 6061"
         },
@@ -411,7 +411,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
-          "vendor": "Swyft Robotics",
+          "vendor": "Swyft",
           "partNumber": "SR-TUBEBLOCK-11",
           "material": "Aluminum - 6061"
         },
@@ -421,7 +421,7 @@
             "dimensions": "TUBE_1X1"
           },
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
-          "vendor": "Swerve Drive Specialties",
+          "vendor": "SDS",
           "material": "Aluminum - 6061"
         },
         {
@@ -430,7 +430,7 @@
             "dimensions": "TUBE_2X1"
           },
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
-          "vendor": "Swerve Drive Specialties",
+          "vendor": "SDS",
           "material": "Aluminum - 6061"
         },
         {
@@ -440,7 +440,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (1 x 1 in, 1/16 in Wall)",
-          "vendor": "Last Anvil Innovations",
+          "vendor": "LAI",
           "partNumber": "240102",
           "material": "Aluminum - 6061"
         },
@@ -451,7 +451,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (1 x 1 in, 1/8 in Wall)",
-          "vendor": "Last Anvil Innovations",
+          "vendor": "LAI",
           "partNumber": "240103",
           "material": "Aluminum - 6061"
         },
@@ -462,7 +462,7 @@
             "wall": "WALL_1_16"
           },
           "name": "Tube Plug (2 x 1 in, 1/16 in Wall)",
-          "vendor": "Last Anvil Innovations",
+          "vendor": "LAI",
           "partNumber": "240104",
           "material": "Aluminum - 6061"
         },
@@ -473,7 +473,7 @@
             "wall": "WALL_1_8"
           },
           "name": "Tube Plug (2 x 1 in, 1/8 in Wall)",
-          "vendor": "Last Anvil Innovations",
+          "vendor": "LAI",
           "partNumber": "240105",
           "material": "Aluminum - 6061"
         }
@@ -490,7 +490,7 @@
       "name": "REV"
     },
     {
-      "id": "THRIFTYBOT",
+      "id": "TTB",
       "name": "ThriftyBot"
     },
     {
@@ -660,7 +660,7 @@
       "partNumber": "REV-21-3616"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_1X1",
       "wall": "MAXTUBE_CLASSIC",
       "width": 0.022987,
@@ -668,7 +668,7 @@
       "partNumber": "TTB-0259"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_1X1",
       "wall": "WALL_1_16",
       "width": 0.021844,
@@ -676,7 +676,7 @@
       "partNumber": "TTB-0259"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_1X1",
       "wall": "WALL_1_8",
       "width": 0.018669,
@@ -684,7 +684,7 @@
       "partNumber": "TTB-0259"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "MAXTUBE_CLASSIC_LIGHT",
       "width": 0.048387,
@@ -692,7 +692,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "MAXTUBE_CLASSIC",
       "width": 0.048387,
@@ -700,7 +700,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "VERSATUBE_0_05",
       "width": 0.047879,
@@ -708,7 +708,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "WALL_1_16",
       "width": 0.047244,
@@ -716,7 +716,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "VERSATUBE_0_08",
       "width": 0.046355,
@@ -724,7 +724,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "VERSATUBE_0_1",
       "width": 0.045339,
@@ -732,7 +732,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X1",
       "wall": "WALL_1_8",
       "width": 0.044069,
@@ -740,7 +740,7 @@
       "partNumber": "TTB-0260"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X2",
       "wall": "WALL_1_16",
       "width": 0.047244,
@@ -748,7 +748,7 @@
       "partNumber": "TTB-0261"
     },
     {
-      "vendor": "THRIFTYBOT",
+      "vendor": "TTB",
       "dimensions": "TUBE_2X2",
       "wall": "WALL_1_8",
       "width": 0.044069,
