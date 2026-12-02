@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import { z } from "zod";
-import { getApp } from "../../lib/context";
+import type { MiddlewareHandler } from "hono";
+import { type AppContextEnv, getApp } from "../../lib/context";
 import { handledError } from "../../lib/api-error";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
@@ -21,11 +22,25 @@ import {
     requireOwnerMiddleware
 } from "../auth/guards";
 import { ensureLibrary } from "../library/db";
-import type { LibraryId } from "../library/library-id";
+import { isTeamLibraryId, type LibraryId } from "../library/library-id";
 import type { AdminTeamOut } from "./contract";
 import { syncAdminTeam } from "./sync";
 
 export const adminTeamRoutes = getApp();
+
+// A team library's admins and editors come from its FIRST team (features/teams).
+const requireBuiltInLibrary: MiddlewareHandler<AppContextEnv> = async (
+    c,
+    next
+) => {
+    if (isTeamLibraryId(getLibraryParam(c))) {
+        throw handledError(
+            "A team library has no admin team.",
+            HttpStatus.BAD_REQUEST
+        );
+    }
+    await next();
+};
 
 const setAdminTeamBody = z.object({
     /** Null takes the team away, leaving only the owner able to edit. */
@@ -91,6 +106,7 @@ const UNREADABLE_TEAM =
 adminTeamRoutes.post(
     "/admin-team" + libraryRoute(),
     requireOwnerMiddleware,
+    requireBuiltInLibrary,
     validate("json", setAdminTeamBody),
     async (c) => {
         const libraryId = getLibraryParam(c);
@@ -164,6 +180,7 @@ adminTeamRoutes.post(
 adminTeamRoutes.post(
     "/admin-team/refresh" + libraryRoute(),
     requireAdminMiddleware,
+    requireBuiltInLibrary,
     async (c) => {
         const libraryId = getLibraryParam(c);
         await syncAdminTeam(c.env, await c.var.getOnshapeApi(), libraryId);

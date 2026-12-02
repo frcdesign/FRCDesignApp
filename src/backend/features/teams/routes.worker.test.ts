@@ -5,6 +5,8 @@ import { getDb } from "../../db/client";
 import {
     configurations,
     firstTeams,
+    groups,
+    insertables,
     teamMembers,
     teamOrganizations,
     teams
@@ -28,6 +30,7 @@ import {
 } from "../../../__test_utils__";
 import { ParameterRole, ParameterType } from "../configurations/contract";
 import { Vendor } from "../library/vendors";
+import { toTeamLibraryId } from "../library/library-id";
 import { readSelection } from "../library/insertables/read-selection";
 import { vendorPreferencesFor } from "./context";
 import { dailyTeamMetrics, dailyTeamUsers } from "../analytics/schema";
@@ -972,5 +975,103 @@ describe("the document's organization", () => {
         expect((await getContext(ORG_DOC)).organization?.isAdmin).toBe(true);
         expect((await getContext(ORG_DOC)).organization?.isAdmin).toBe(true);
         expect(asked).toHaveBeenCalledOnce();
+    });
+});
+
+describe("a team's library", () => {
+    function libraryRequest(
+        teamId: string,
+        method: "POST" | "DELETE",
+        userId = TEST_USER_ID
+    ) {
+        return createTestApp({ userId }).request(
+            `/api/teams/${teamId}/library`,
+            jsonRequest(method),
+            env
+        );
+    }
+
+    function readVersion(teamId: string, userId = TEST_USER_ID) {
+        return createTestApp({ userId }).request(
+            `/api/library-version/library/${toTeamLibraryId(teamId)}`,
+            jsonRequest("GET"),
+            env
+        );
+    }
+
+    it("is created by an admin, and shows on the team", async () => {
+        const teamId = await seedTeam({ admins: [TEST_USER_ID] });
+        expect((await getContext()).teams[0].hasLibrary).toBe(false);
+        expect((await libraryRequest(teamId, "POST")).status).toBe(200);
+        expect((await getContext()).teams[0].hasLibrary).toBe(true);
+    });
+
+    it("can't be created by a member", async () => {
+        const teamId = await seedTeam({ members: [TEST_USER_ID] });
+        expect((await libraryRequest(teamId, "POST")).status).toBe(403);
+        expect((await getContext()).teams[0].hasLibrary).toBe(false);
+    });
+
+    it("is read by the team's members and nobody else", async () => {
+        const teamId = await seedTeam({
+            admins: ["admin"],
+            members: [TEST_USER_ID]
+        });
+        await libraryRequest(teamId, "POST", "admin");
+        expect((await readVersion(teamId)).status).toBe(200);
+        expect((await readVersion(teamId, "stranger")).status).toBe(403);
+    });
+
+    it("answers 404 before an admin creates it", async () => {
+        const teamId = await seedTeam({ members: [TEST_USER_ID] });
+        expect((await readVersion(teamId)).status).toBe(404);
+    });
+
+    it("refuses a part in it to someone off the team", async () => {
+        const teamId = await seedTeam({ admins: [TEST_USER_ID] });
+        await libraryRequest(teamId, "POST");
+        const libraryId = toTeamLibraryId(teamId);
+        await db.insert(groups).values({
+            id: "team-group",
+            libraryId,
+            name: "Drive",
+            documentId: "document",
+            versionId: "version"
+        });
+        await db.insert(insertables).values({
+            id: "team-part",
+            elementId: "element",
+            groupId: "team-group",
+            documentId: "document",
+            libraryId,
+            name: "Swerve module",
+            elementType: ElementType.PART_STUDIO,
+            microversionId: "microversion",
+            versionId: "version"
+        });
+        const res = await createTestApp({ userId: "stranger" }).request(
+            "/api/configuration/insertable/team-part",
+            jsonRequest("GET"),
+            env
+        );
+        expect(res.status).toBe(403);
+    });
+
+    it("is deleted only once its groups are gone", async () => {
+        const teamId = await seedTeam({ admins: [TEST_USER_ID] });
+        await libraryRequest(teamId, "POST");
+        await db.insert(groups).values({
+            libraryId: toTeamLibraryId(teamId),
+            name: "Drive",
+            documentId: "document",
+            versionId: "version"
+        });
+        expect((await libraryRequest(teamId, "DELETE")).status).toBe(409);
+
+        await db
+            .delete(groups)
+            .where(eq(groups.libraryId, toTeamLibraryId(teamId)));
+        expect((await libraryRequest(teamId, "DELETE")).status).toBe(200);
+        expect((await getContext()).teams[0].hasLibrary).toBe(false);
     });
 });

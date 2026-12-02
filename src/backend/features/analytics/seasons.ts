@@ -1,4 +1,8 @@
-import { LibraryId } from "../library/library-id";
+import {
+    BuiltInLibraryId,
+    isBuiltInLibraryId,
+    LibraryId
+} from "../library/library-id";
 import { addDays } from "./day";
 
 /** Usage is compared by season: a Jan–Apr competition's year is nothing like a calendar one. */
@@ -8,11 +12,18 @@ export enum Program {
 }
 
 /** Which competition each library serves. */
-export const LIBRARY_PROGRAM: Record<LibraryId, Program> = {
+export const LIBRARY_PROGRAM: Record<BuiltInLibraryId, Program> = {
     [LibraryId.FRC_DESIGN_LIB]: Program.FRC,
     [LibraryId.MKCAD]: Program.FRC,
     [LibraryId.CONFIG_LIB]: Program.FTC
 };
+
+/** A team library is taken to be FRC's, as most teams using the app are. */
+export function libraryProgram(libraryId: LibraryId): Program {
+    return isBuiltInLibraryId(libraryId)
+        ? LIBRARY_PROGRAM[libraryId]
+        : Program.FRC;
+}
 
 /** Inclusive. FTC's season spans New Year. */
 const SPANS: Record<Program, { startMonth: number; endMonth: number }> = {

@@ -12,7 +12,10 @@ import {
     hasEditorAccess,
     isWithinAccessLevel
 } from "@backend/features/auth/access-level";
-import { LibraryId } from "@backend/features/library/library-id";
+import {
+    isTeamLibraryId,
+    type LibraryId
+} from "@backend/features/library/library-id";
 import { type AppTab, getTabPath } from "../../../lib/app-tab";
 import { InputRow } from "../../../components/input-row";
 import { SettingSelect } from "../../../components/setting-select";
@@ -256,7 +259,9 @@ interface HighestAccess {
 /** Across every library, since the admin settings reach each one. */
 function useHighestAccess(): HighestAccess {
     const access = useEveryLibraryAccess();
-    const libraries = Object.values(access);
+    const libraries = Object.values(access).filter(
+        (library) => library !== undefined
+    );
     return {
         maxAccessLevel: highestLevel(
             libraries.map((library) => library.maxAccessLevel)
@@ -282,11 +287,14 @@ function scopeLabel(scope: AdminScope): string {
 /** Each library the viewed level edits, then the app's own for the owner. */
 function useAdminScopes(): AdminScope[] {
     const access = useEveryLibraryAccess();
-    const libraries = Object.values(LibraryId).filter((libraryId) =>
-        hasEditorAccess(access[libraryId].currentAccessLevel)
+    const libraries = (Object.keys(access) as LibraryId[]).filter(
+        (libraryId) => {
+            const level = access[libraryId]?.currentAccessLevel;
+            return level !== undefined && hasEditorAccess(level);
+        }
     );
     const isOwner = Object.values(access).some(
-        (library) => library.currentAccessLevel === AccessLevel.OWNER
+        (library) => library?.currentAccessLevel === AccessLevel.OWNER
     );
     return isOwner ? [...libraries, APP_SCOPE] : libraries;
 }
@@ -321,7 +329,7 @@ function AdminSettings(): ReactNode {
                         <AppAdminSettings />
                     ) : (
                         <LibraryIdOverride value={scope}>
-                            <LibraryAdminSettings />
+                            <LibraryAdminSettings libraryId={scope} />
                         </LibraryIdOverride>
                     )}
                 </>
@@ -351,8 +359,13 @@ function AppAdminSettings(): ReactNode {
     );
 }
 
+interface LibraryAdminSettingsProps {
+    libraryId: LibraryId;
+}
+
 /** Under `LibraryIdOverride`, so each setting and guard reads the chosen library. */
-function LibraryAdminSettings(): ReactNode {
+function LibraryAdminSettings(props: LibraryAdminSettingsProps): ReactNode {
+    const { libraryId } = props;
     return (
         <>
             <RequireAccessLevel>
@@ -370,13 +383,19 @@ function LibraryAdminSettings(): ReactNode {
             </RequireAccessLevel>
             <RequireAccessLevel>
                 <HeldVersionsSetting />
-                <AdminTeamSetting />
             </RequireAccessLevel>
-            <RequireAccessLevel accessLevel={AccessLevel.ADMIN}>
-                <InputRow label={m.settingsAdminTeamMembers()}>
-                    <RefreshAdminTeamButton />
-                </InputRow>
-            </RequireAccessLevel>
+            {!isTeamLibraryId(libraryId) && (
+                <>
+                    <RequireAccessLevel>
+                        <AdminTeamSetting />
+                    </RequireAccessLevel>
+                    <RequireAccessLevel accessLevel={AccessLevel.ADMIN}>
+                        <InputRow label={m.settingsAdminTeamMembers()}>
+                            <RefreshAdminTeamButton />
+                        </InputRow>
+                    </RequireAccessLevel>
+                </>
+            )}
         </>
     );
 }

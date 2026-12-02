@@ -1,8 +1,7 @@
 /** Route patterns and their param readers, so mounts and lookups stay in sync. */
 import { internalError } from "./api-error";
 import { HttpStatus } from "http-status-ts";
-import z from "zod";
-import { LibraryId } from "../features/library/library-id";
+import { type LibraryId, parseLibraryId } from "../features/library/library-id";
 import { type AppContext } from "./context";
 
 export function libraryRoute(): string {
@@ -11,11 +10,11 @@ export function libraryRoute(): string {
 
 export function getLibraryParam(c: AppContext): LibraryId {
     const libraryId = c.req.param("libraryId");
-    const parsed = z.enum(LibraryId).safeParse(libraryId);
-    if (!parsed.success) {
+    const parsed = parseLibraryId(libraryId);
+    if (!parsed) {
         throw internalError("Invalid libraryId", HttpStatus.BAD_REQUEST);
     }
-    return parsed.data;
+    return parsed;
 }
 
 export function insertableRoute(): string {

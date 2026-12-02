@@ -5,7 +5,7 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import type { AppBindings } from "../../lib/context";
-import { LibraryId } from "../library/library-id";
+import { type LibraryId, parseLibraryId } from "../library/library-id";
 import {
     PUSH_LIBRARY_PARAM,
     PUSH_WORKSPACE_PARAM,
@@ -58,7 +58,7 @@ function toTag(message: PushMessage): string | undefined {
 }
 
 function isLibraryId(value: string | null): value is LibraryId {
-    return Object.values<string | null>(LibraryId).includes(value);
+    return value !== null && parseLibraryId(value) !== undefined;
 }
 
 /** The one instance every client connects to. */

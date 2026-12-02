@@ -107,7 +107,9 @@ enum AppFeature {
     /** A use started from the current team's favorites. */
     TEAM_FAVORITES = "team_favorites",
     /** A use started from what the team inserted lately. */
-    TEAM_RECENTS = "team_recents"
+    TEAM_RECENTS = "team_recents",
+    /** A use of a part from a team's own library. */
+    TEAM_LIBRARIES = "team_libraries"
 }
 ```
 
@@ -571,7 +573,7 @@ async function getReportedParts(
     range: DayRange
 ): Promise<ReportedPartOut[]>;
 // `health.ts`: build-issue and part counts, hidden elements left out; every
-// library's together without a `libraryId`.
+// built-in libraries' together without a `libraryId`.
 async function getHealthCounts(
     db: Db,
     libraryId?: LibraryId
@@ -638,7 +640,10 @@ enum Program {
 }
 
 /** Which competition each library serves. */
-const LIBRARY_PROGRAM: Record<LibraryId, Program>;
+const LIBRARY_PROGRAM: Record<BuiltInLibraryId, Program>;
+
+/** A team library is taken to be FRC's, as most teams using the app are. */
+function libraryProgram(libraryId: LibraryId): Program;
 ```
 
 `src/backend/features/analytics/contract.ts`, a leaf module the frontend also
@@ -672,11 +677,19 @@ interface AnalyticsTotals {
     favorites: number;
 }
 
-/** One day of the range chart; `counts` is keyed by library id. */
+/** One day of the range chart. */
 interface DailyUsePoint {
     day: string;
-    counts: Partial<Record<LibraryId, number>>;
+    counts: Partial<Record<UseSeriesKey, number>>;
 }
+
+/** Every team library shares one line, so no team's numbers show on their own. */
+const TEAM_LIBRARIES_SERIES = "team";
+
+/** A line of the uses chart: a built-in library, or the team libraries together. */
+type UseSeriesKey = BuiltInLibraryId | typeof TEAM_LIBRARIES_SERIES;
+
+function toUseSeriesKey(libraryId: LibraryId): UseSeriesKey;
 
 /** One series backs every trend, so a tile and its chart can't disagree. */
 interface DailyMetricPoint {
@@ -1595,7 +1608,12 @@ is withheld while its baseline reaches back before tracking began.
 
 - Tracking never fails or delays the request it records.
 - Analytics routes are public: they never call `getUserId()` or
-  `getOnshapeApi()`, and never return anything about one user.
+  `getOnshapeApi()`, and never return anything about one user. Only the gate
+  on a team library's own pages asks who the caller is.
+- The app-wide views never name a team library or its parts: uses chart them
+  as one **Team libraries** line, overview health counts the built-in
+  libraries alone, and a team library's own pages pass its membership gate
+  ([team-libraries.md](./team-libraries.md)).
 - Every rollup is derivable from the event log alone, so the rollups can be
   rebuilt by replaying it.
 - The log never holds an event the rollups don't count.

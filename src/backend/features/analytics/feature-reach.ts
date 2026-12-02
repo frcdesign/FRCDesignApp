@@ -1,3 +1,4 @@
+import { isTeamLibraryId } from "../library/library-id";
 import {
     and,
     countDistinct,
@@ -69,6 +70,8 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (use.preselected) features.push(AppFeature.PRESELECTION);
     if (use.atInsertLocation) features.push(AppFeature.INSERT_LOCATION);
     if (use.target === UseTarget.DOWNLOAD) features.push(AppFeature.DOWNLOAD);
+    if (isTeamLibraryId(use.libraryId))
+        features.push(AppFeature.TEAM_LIBRARIES);
     return features;
 }
 

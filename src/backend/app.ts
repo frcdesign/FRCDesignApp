@@ -1,4 +1,5 @@
 import { analyticsRoutes } from "./features/analytics/routes";
+import { teamLibraryGate } from "./features/teams/access";
 import { accessRoutes, authRoutes } from "./features/auth/routes";
 import { buildStatusRoutes } from "./features/build-checker/routes";
 import { configurationRoutes } from "./features/configurations/routes";
@@ -84,6 +85,7 @@ export function createApp(resolveAuth: AuthResolver) {
     app.use("*", logger());
 
     app.use("*", bindAuth(resolveAuth));
+    app.use("/api/*", teamLibraryGate);
 
     for (const routes of apiRoutes) {
         app.route("/api", routes);

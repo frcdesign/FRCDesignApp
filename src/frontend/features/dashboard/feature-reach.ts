@@ -328,6 +328,8 @@ export function featureLabel(feature: AppFeature): string {
             return m.dashboardFeatureFeatureScripts();
         case AppFeature.MASS_ANALYSIS:
             return m.dashboardFeatureMassAnalysis();
+        case AppFeature.TEAM_LIBRARIES:
+            return m.dashboardFeatureTeamLibraries();
         case AppFeature.REPORT:
             return m.dashboardFeatureReport();
         case AppFeature.TEAM_FAVORITES:

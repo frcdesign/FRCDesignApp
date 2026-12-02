@@ -6,9 +6,10 @@ import { productionAuth } from "./request-auth";
 import { createApp } from "../../app";
 import { jsonRequest, resetDb, seedLibrary } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
-import { libraries } from "../../db/schema";
+import { libraries, teamMembers, teams } from "../../db/schema";
 import { eq } from "drizzle-orm";
-import { LibraryId } from "../library/library-id";
+import { LibraryId, toTeamLibraryId } from "../library/library-id";
+import { Program, TeamRole } from "../teams/contract";
 import { saveSession } from "./session";
 import * as Users from "../../lib/onshape/endpoints/users";
 import * as Documents from "../../lib/onshape/endpoints/documents";
@@ -158,6 +159,85 @@ describe("access from a library's admin team", () => {
         expect(await accessLevelOf(OWNER, LibraryId.CONFIG_LIB)).toBe(
             AccessLevel.OWNER
         );
+    });
+});
+
+describe("access to a team library", () => {
+    const TEAM = crypto.randomUUID();
+    const LIBRARY = toTeamLibraryId(TEAM);
+
+    beforeEach(async () => {
+        const db = getDb(env.DB);
+        await resetDb(db);
+        const now = new Date();
+        await db.insert(teams).values({
+            id: TEAM,
+            program: Program.FRC,
+            number: 7415,
+            registeredAt: now,
+            registeredBy: "admin"
+        });
+        await db.insert(teamMembers).values([
+            {
+                teamId: TEAM,
+                userId: "admin",
+                role: TeamRole.ADMIN,
+                joinedAt: now,
+                lastSeenAt: now
+            },
+            {
+                teamId: TEAM,
+                userId: "member",
+                role: TeamRole.MEMBER,
+                joinedAt: now,
+                lastSeenAt: now
+            }
+        ]);
+        await db.insert(libraries).values({ id: LIBRARY });
+    });
+
+    async function request(userId: string): Promise<Response> {
+        const sessionId = crypto.randomUUID();
+        await saveSession(env.KV, sessionId, {
+            accessToken: "token",
+            refreshToken: "refresh",
+            expiresAt: Date.now() + 60_000,
+            userId
+        });
+        return app.request(
+            `/api/access-data/library/${LIBRARY}`,
+            {
+                method: "GET",
+                headers: {
+                    Cookie: `__Host-frc-design-app-session=${sessionId}`
+                }
+            },
+            env
+        );
+    }
+
+    async function accessLevelOf(userId: string): Promise<AccessLevel> {
+        const body: { maxAccessLevel: AccessLevel } = await (
+            await request(userId)
+        ).json();
+        return body.maxAccessLevel;
+    }
+
+    it("makes the team's admins its admins, and its members users", async () => {
+        expect(await accessLevelOf("admin")).toBe(AccessLevel.ADMIN);
+        expect(await accessLevelOf("member")).toBe(AccessLevel.USER);
+    });
+
+    it("makes members editors while the team lets them", async () => {
+        await getDb(env.DB)
+            .update(teams)
+            .set({ membersEditLibrary: true })
+            .where(eq(teams.id, TEAM));
+        expect(await accessLevelOf("member")).toBe(AccessLevel.EDITOR);
+    });
+
+    it("refuses someone off the team", async () => {
+        expect((await request("stranger")).status).toBe(403);
     });
 });
 

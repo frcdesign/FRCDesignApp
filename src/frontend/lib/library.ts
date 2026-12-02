@@ -1,11 +1,20 @@
 /** Which library is being shown, and how each one is spelled to the user. */
 import { createContext, use } from "react";
 import { notFound, useMatch, useParams } from "@tanstack/react-router";
-import * as z from "zod";
 import {
     DEFAULT_LIBRARY,
-    LibraryId
+    isTeamLibraryId,
+    LibraryId,
+    parseLibraryId,
+    toTeamLibraryId
 } from "@backend/features/library/library-id";
+import {
+    teamLabel,
+    type TeamContextOut
+} from "@backend/features/teams/contract";
+import { queryClient } from "./query-client";
+import { teamContextQueryKey } from "./query-keys";
+import { m } from "../paraglide/messages";
 
 /** Points what reads the library at another than the one shown, as the admin settings do. */
 export const LibraryIdOverride = createContext<LibraryId | undefined>(
@@ -32,15 +41,13 @@ export function useShownLibraryId(): LibraryId | undefined {
     return params?.libraryId ?? dashboardParams?.libraryId;
 }
 
-const LibraryIdType = z.enum(LibraryId);
-
 /** 404s an unknown id rather than hiding the bad url. */
-export function parseLibraryId(libraryId: string): LibraryId {
-    const parsed = LibraryIdType.safeParse(libraryId);
-    if (!parsed.success) {
+export function parseLibraryParam(libraryId: string): LibraryId {
+    const parsed = parseLibraryId(libraryId);
+    if (!parsed) {
         throw notFound();
     }
-    return parsed.data;
+    return parsed;
 }
 
 export function getLibraryName(libraryId: string): string {
@@ -51,6 +58,18 @@ export function getLibraryName(libraryId: string): string {
             return "ConfigLib";
         case LibraryId.MKCAD:
             return "MKCad";
+    }
+    if (isTeamLibraryId(libraryId)) {
+        // Read from the cache the tab list fills, so a name never waits on a fetch.
+        const teams = queryClient
+            .getQueriesData<TeamContextOut>({
+                queryKey: teamContextQueryKey()
+            })
+            .flatMap(([, data]) => data?.teams ?? []);
+        const team = teams.find(
+            (each) => toTeamLibraryId(each.id) === libraryId
+        );
+        return team ? teamLabel(team.first) : m.teamLibraryFallbackName();
     }
     throw new Error("Unknown library: " + libraryId);
 }
@@ -63,6 +82,9 @@ export function getLibraryProgram(libraryId: string): string {
             return "FRC";
         case LibraryId.CONFIG_LIB:
             return "FTC";
+    }
+    if (isTeamLibraryId(libraryId)) {
+        return m.teamLibrariesGroup();
     }
     throw new Error("Unknown library: " + libraryId);
 }

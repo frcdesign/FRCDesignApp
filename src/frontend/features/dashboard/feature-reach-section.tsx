@@ -420,6 +420,7 @@ function formatTimes(count: number, feature: AppFeature): string {
         case AppFeature.DOWNLOAD:
         case AppFeature.TEAM_FAVORITES:
         case AppFeature.TEAM_RECENTS:
+        case AppFeature.TEAM_LIBRARIES:
             return m.dashboardFeatureReachUses({ count });
     }
 }

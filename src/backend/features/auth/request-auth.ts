@@ -4,7 +4,17 @@ import { OAuthApi } from "../../lib/onshape/client";
 import { tokenFromStaging } from "../preview-auth/staging-token";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
 import { type AppContext, type AuthResolver } from "../../lib/context";
-import type { LibraryId } from "../library/library-id";
+import { eq } from "drizzle-orm";
+import { getDb } from "../../db/client";
+import { teams } from "../../db/schema";
+import {
+    getTeamLibraryTeamId,
+    isTeamLibraryId,
+    type LibraryId,
+    type TeamLibraryId
+} from "../library/library-id";
+import { TeamRole } from "../teams/contract";
+import { getRole } from "../teams/store";
 import { getAdminTeam } from "../admin-team/store";
 import { AccessLevel, hasEditorAccess } from "./access-level";
 import {
@@ -219,12 +229,38 @@ async function lookUpAccessLevel(
     if (c.env.OWNER_USER_ID && userId === c.env.OWNER_USER_ID) {
         return AccessLevel.OWNER;
     }
+    if (isTeamLibraryId(libraryId)) {
+        return lookUpTeamLibraryAccessLevel(c, libraryId, userId);
+    }
     const adminTeam = await getAdminTeam(c.env, libraryId);
     const member = adminTeam.find((entry) => entry.userId === userId);
     if (!member) {
         return AccessLevel.USER;
     }
     return member.isTeamAdmin ? AccessLevel.ADMIN : AccessLevel.EDITOR;
+}
+
+/** The team's admins administer it; its members edit it while the team lets them. */
+async function lookUpTeamLibraryAccessLevel(
+    c: AppContext,
+    libraryId: TeamLibraryId,
+    userId: string
+): Promise<AccessLevel> {
+    const db = getDb(c.env.DB);
+    const teamId = getTeamLibraryTeamId(libraryId);
+    const role = await getRole(db, teamId, userId);
+    if (role === TeamRole.ADMIN) {
+        return AccessLevel.ADMIN;
+    }
+    if (role !== TeamRole.MEMBER) {
+        return AccessLevel.USER;
+    }
+    const team = await db
+        .select({ membersEditLibrary: teams.membersEditLibrary })
+        .from(teams)
+        .where(eq(teams.id, teamId))
+        .get();
+    return team?.membersEditLibrary ? AccessLevel.EDITOR : AccessLevel.USER;
 }
 
 /** So a load nobody is signed in behind, like a webhook's, can borrow the session in dev. */

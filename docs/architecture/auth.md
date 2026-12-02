@@ -178,7 +178,8 @@ Onshape:
 
 `getAccessLevel` returns owner for `OWNER_USER_ID`, otherwise looks the caller
 up in the library's stored `admin_team`. It is a database read, never an Onshape
-call. The team is synced when the owner sets it, when Onshape's
+call. A team library's comes from its team's synced roles instead
+([team-libraries.md](./team-libraries.md)). The team is synced when the owner sets it, when Onshape's
 `onshape.team.addmember` or `.removemember` arrives for it, and when an admin
 presses **Refresh**. Onshape sends a team's events only to a webhook on the
 company that owns it, an enterprise or an educator plan's classroom, so setting

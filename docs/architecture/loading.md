@@ -214,7 +214,9 @@ picks the first of these that works, per call:
 
 A borrowed session is one saved under `background-session:` in KV, which
 happens whenever the owner's or an admin team member's access is checked (they
-open the app).
+open the app). A team library skips the owner, whose session can't read the
+team's documents, and tries its team's admins, then its members
+([team-libraries.md](./team-libraries.md)).
 "Works" means its tokens refresh and Onshape accepts one call; a failing one is
 skipped for the next. The requester's session is tried again on every call, so
 one that expires mid-load falls through to a borrowed one and the load carries

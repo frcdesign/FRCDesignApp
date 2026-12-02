@@ -1,15 +1,22 @@
 import { useAddGroupMutation } from "../queries";
-import { Button, Menu, TextInput } from "@mantine/core";
+import { Button, Divider, Menu, Stack, TextInput } from "@mantine/core";
 import { openAppModal } from "../../../components/open-app-modal";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
-import { PlusIcon } from "@phosphor-icons/react";
+import { FileIcon, PlusIcon } from "@phosphor-icons/react";
 import { ReactNode, useState } from "react";
+import { useTargetWorkspace } from "../../../lib/onshape-params";
+import { m } from "../../../paraglide/messages";
 
 function openAddGroupMenu(selectedGroupId?: string) {
     openAppModal({
-        title: "Add group",
+        title: m.addGroupTitle(),
         children: <AddGroupMenuContent selectedGroupId={selectedGroupId} />
     });
+}
+
+/** What the add mutation parses a document id out of. */
+function toDocumentUrl(documentId: string): string {
+    return `https://cad.onshape.com/documents/${documentId}`;
 }
 
 interface AddGroupMenuContentProps {
@@ -19,19 +26,39 @@ interface AddGroupMenuContentProps {
 function AddGroupMenuContent(props: AddGroupMenuContentProps): ReactNode {
     const { selectedGroupId } = props;
     const [url, setUrl] = useState("");
+    const workspace = useTargetWorkspace();
 
     const mutation = useAddGroupMutation(selectedGroupId);
 
     return (
         <>
             <AppModalBody>
-                <TextInput
-                    data-autofocus
-                    placeholder="Document url..."
-                    value={url}
-                    onChange={(event) => setUrl(event.currentTarget.value)}
-                    error={mutation.isError}
-                />
+                <Stack gap="sm">
+                    {workspace && (
+                        <>
+                            <Button
+                                variant="light"
+                                leftSection={<FileIcon />}
+                                onClick={() =>
+                                    mutation.mutate(
+                                        toDocumentUrl(workspace.documentId)
+                                    )
+                                }
+                                loading={mutation.isPending}
+                            >
+                                {m.addGroupThisDocument()}
+                            </Button>
+                            <Divider label={m.addGroupOr()} />
+                        </>
+                    )}
+                    <TextInput
+                        data-autofocus
+                        placeholder={m.addGroupUrlPlaceholder()}
+                        value={url}
+                        onChange={(event) => setUrl(event.currentTarget.value)}
+                        error={mutation.isError}
+                    />
+                </Stack>
             </AppModalBody>
             <AppModalFooter>
                 <Button
@@ -40,7 +67,7 @@ function AddGroupMenuContent(props: AddGroupMenuContentProps): ReactNode {
                     onClick={() => mutation.mutate(url)}
                     loading={mutation.isPending}
                 >
-                    Add
+                    {m.addGroupAdd()}
                 </Button>
             </AppModalFooter>
         </>
@@ -50,7 +77,7 @@ function AddGroupMenuContent(props: AddGroupMenuContentProps): ReactNode {
 export function AddGroupButton(): ReactNode {
     return (
         <Button leftSection={<PlusIcon />} onClick={() => openAddGroupMenu()}>
-            Add group
+            {m.addGroupButton()}
         </Button>
     );
 }
@@ -65,7 +92,36 @@ export function AddGroupItem(props: AddGroupItemProps): ReactNode {
             leftSection={<PlusIcon />}
             onClick={() => openAddGroupMenu(props.selectedGroupId)}
         >
-            Add group
+            {m.addGroupButton()}
         </Menu.Item>
+    );
+}
+
+/** One click when the panel is open in a document; otherwise the url form. */
+export function AddThisDocumentButton(): ReactNode {
+    const workspace = useTargetWorkspace();
+    const mutation = useAddGroupMutation();
+    if (!workspace) {
+        return <AddGroupButton />;
+    }
+    return (
+        <Stack gap="xs" align="center">
+            <Button
+                leftSection={<PlusIcon />}
+                loading={mutation.isPending}
+                onClick={() =>
+                    mutation.mutate(toDocumentUrl(workspace.documentId))
+                }
+            >
+                {m.addGroupThisDocument()}
+            </Button>
+            <Button
+                variant="subtle"
+                size="compact-sm"
+                onClick={() => openAddGroupMenu()}
+            >
+                {m.addGroupOtherDocument()}
+            </Button>
+        </Stack>
     );
 }

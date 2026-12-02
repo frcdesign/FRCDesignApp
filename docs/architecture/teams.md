@@ -170,6 +170,8 @@ POST   /api/teams/:teamId/settings                                admin: Partial
 DELETE /api/teams/:teamId/organizations/:organizationId           admin
 POST   /api/teams/:teamId/sync                                    admin: reads every roster again
 POST   /api/teams/:teamId/admin-team                              admin: { adminTeamId? }
+POST   /api/teams/:teamId/library                                 admin: { libraryId }
+DELETE /api/teams/:teamId/library                                 admin
 GET    /api/teams/:teamId/favorites/library/:libraryId            member: FavoritesData
 POST   /api/teams/:teamId/favorites/library/:libraryId?insertableId=&id=   favorites editor
 DELETE /api/teams/:teamId/favorites/:favoriteId                   favorites editor
@@ -286,6 +288,8 @@ interface FirstTeam {
 interface TeamSettings {
     /** Whether members, not only admins, may add, order and remove team favorites. */
     membersEditFavorites: boolean;
+    /** Whether members, not only admins, may add and reload the team library's documents. */
+    membersEditLibrary: boolean;
     /** Most preferred first; a vendor left out ranks after every listed one. */
     vendorRanking: Vendor[];
     /** In the order offered. At most `MAX_TEAM_COLORS`. */
@@ -326,6 +330,8 @@ interface MyTeam {
     first: FirstTeam;
     role: TeamRole;
     settings: TeamSettings;
+    /** Whether an admin has created the team's library (`toTeamLibraryId`). */
+    hasLibrary: boolean;
 }
 
 /** The organization that owns the launch's document, as the server knows it. */
@@ -457,7 +463,8 @@ insertables:
   province, country, rookie year, and the latest season FIRST listed it in.
   Primary key on program and number. A team FIRST stops listing keeps its row.
 - `teams` — a registered team: its id, the program and number it claims,
-  `members_edit_favorites`, `vendor_ranking`, `colors` and `generic_vendor`,
+  `members_edit_favorites`, `members_edit_library`, `vendor_ranking`, `colors`
+  and `generic_vendor`,
   and who registered
   it when. Several rows may claim one number.
 - `team_organizations` — one organization registered to one team: its company
@@ -586,13 +593,15 @@ list. `uiState.sections` holds the open state of the Team panel's sections.
 The navbar's **Team**, beside settings and shown signed in, opens the Team
 panel (`openTeamPanel`). Its **Team** select lists the user's teams, and
 **Personal** outside a team's document. In a team's document it is disabled,
-and says "Set by this document". An admin of the current team sees three
+and says "Set by this document". An admin of the current team sees four
 folding sections below (`AppSections`):
 
 - **Team settings**: **Edit favorites**, Everyone or Admins only
   (`membersEditFavorites`); **Generic vendor** (`GenericVendorPolicy`); and
   **Preferred vendors**;
 - **Team colors**, each a name and a color;
+- **Library**: **Create library**, or **Edit library**, **Open library** and
+  **Delete library** once it exists ([team-libraries.md](./team-libraries.md));
 - **Organizations**, each with **Remove**; **Admin team**; and **Sync
   members**.
 

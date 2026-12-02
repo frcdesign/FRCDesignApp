@@ -102,5 +102,7 @@ export enum AppFeature {
     /** A use started from the current team's favorites. */
     TEAM_FAVORITES = "team_favorites",
     /** A use started from what the team inserted lately. */
-    TEAM_RECENTS = "team_recents"
+    TEAM_RECENTS = "team_recents",
+    /** A use of a part from a team's own library. */
+    TEAM_LIBRARIES = "team_libraries"
 }

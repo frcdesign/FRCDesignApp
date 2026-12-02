@@ -88,6 +88,7 @@ function anonymousGet(path: string) {
         getOnshapeApi: () => Promise.reject(new Error("no session")),
         getUserId: () => Promise.reject(new Error("no session")),
         getAccessLevel: () => Promise.reject(new Error("no session")),
+        getMemberships: () => Promise.resolve([]),
         // Not a throw: an anonymous caller is simply not authenticated.
         isAuthenticated: () => Promise.resolve(false)
     }));
@@ -1471,20 +1472,28 @@ describe("analytics routes", () => {
                 kind: ProblemKind.NO_FIT,
                 severity: ProblemSeverity.ERROR
             });
-            await trackAssemblyCheck(authedContext(TEST_USER_ID), "assembly-doc", {
-                problems: [
-                    pick(1),
-                    pick(2),
-                    {
-                        pick: "assembly|pick-3",
-                        kind: ProblemKind.ALREADY_FASTENED,
-                        severity: ProblemSeverity.WARNING
-                    }
-                ]
-            });
-            await trackAssemblyCheck(authedContext("someone-else"), "assembly-doc", {
-                problems: [pick(1)]
-            });
+            await trackAssemblyCheck(
+                authedContext(TEST_USER_ID),
+                "assembly-doc",
+                {
+                    problems: [
+                        pick(1),
+                        pick(2),
+                        {
+                            pick: "assembly|pick-3",
+                            kind: ProblemKind.ALREADY_FASTENED,
+                            severity: ProblemSeverity.WARNING
+                        }
+                    ]
+                }
+            );
+            await trackAssemblyCheck(
+                authedContext("someone-else"),
+                "assembly-doc",
+                {
+                    problems: [pick(1)]
+                }
+            );
 
             const body = await get();
             expect(body.checkProblems).toMatchObject({

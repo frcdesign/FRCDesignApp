@@ -8,7 +8,7 @@ import {
     getLibraryVersionQuery
 } from "../../../../features/library/queries";
 import { getSearchDbQuery } from "../../../../features/search/queries";
-import { parseLibraryId } from "../../../../lib/library";
+import { parseLibraryParam } from "../../../../lib/library";
 import { useAppParamMirror } from "../../../../lib/app-params";
 import { getUiState, updateUiState } from "../../../../lib/ui-state";
 import { useRestoreInsertMenu } from "../../../../features/insert/restore-insert-menu";
@@ -16,7 +16,7 @@ import { useRestoreInsertMenu } from "../../../../features/insert/restore-insert
 export const Route = createFileRoute("/app/library/$libraryId")({
     component: Library,
     params: {
-        parse: ({ libraryId }) => ({ libraryId: parseLibraryId(libraryId) }),
+        parse: ({ libraryId }) => ({ libraryId: parseLibraryParam(libraryId) }),
         stringify: ({ libraryId }) => ({ libraryId })
     },
     /**
