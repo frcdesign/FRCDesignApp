@@ -6,5 +6,5 @@
 export const RENDERER_VERSION = 1;
 
 /** A rendered configuration's files, by kind, as `fs render --all` names them. */
-export type PartFileKind = "300x300" | "70x40" | "step" | "json";
-export const PART_FILE_KINDS: readonly PartFileKind[] = ["300x300", "70x40", "step", "json"];
+export type PartFileKind = "300x300" | "70x40" | "step" | "mesh" | "json";
+export const PART_FILE_KINDS: readonly PartFileKind[] = ["300x300", "70x40", "step", "mesh", "json"];

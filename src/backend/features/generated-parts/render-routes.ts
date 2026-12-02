@@ -12,6 +12,7 @@ import {
     readSelection,
     selectionSchema
 } from "../library/insertables/read-selection";
+import { decodePreviewMesh } from "../previews/contract";
 import { generatedPartOf } from "./generated-part";
 import { missingKinds, putPartFile, serveCachedFile } from "./parts-cache";
 import {
@@ -136,6 +137,8 @@ export function isPartFile(kind: PartFileKind, body: Uint8Array): boolean {
                 new TextDecoder().decode(body.subarray(0, 13)) ===
                 "ISO-10303-21;"
             );
+        case PartFileKind.MESH:
+            return decodePreviewMesh(body.slice().buffer) !== undefined;
         case PartFileKind.JSON:
             try {
                 const parsed: unknown = JSON.parse(

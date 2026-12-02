@@ -7,6 +7,8 @@ COPY containers/renderer/package.json containers/renderer/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 COPY fs/src fs/src
+# The preview mesh's format, which fs/src/cli/part-preview.ts imports
+COPY src/backend/features/previews/contract.ts src/backend/features/previews/contract.ts
 COPY containers/renderer/server.ts containers/renderer/server.ts
 
 ENV NODE_ENV=production

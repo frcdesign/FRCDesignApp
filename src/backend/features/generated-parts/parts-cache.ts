@@ -2,7 +2,7 @@
  * The parts cache (`PARTS`): this environment's own renders of its releases'
  * generated parts, and each release's render source. Browsers and the renderer
  * Container write it, an object once, and a load copies what it holds into
- * `BLOB`, where thumbnails and downloads are served from. Nothing about a
+ * `BLOB`, where thumbnails, downloads and previews are served from. Nothing about a
  * generated part's files comes from Onshape.
  */
 import { CachePolicy, immutableCacheControl } from "../../lib/cache";
@@ -11,6 +11,8 @@ import {
     DEFAULT_CONFIGURATION_KEY
 } from "../configurations/contract";
 import { exportKey } from "../download/keys";
+import { PREVIEW_MESH_CONTENT_TYPE } from "../previews/contract";
+import { previewKey } from "../previews/store";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { thumbnailKey, type ThumbnailSubject } from "../thumbnails/keys";
 import {
@@ -24,9 +26,9 @@ import {
 export const PART_FILES_SOURCE = "part-files";
 
 /**
- * Configurations copied per Workflow step. Each costs up to six R2 calls (a get
- * and a put for each thumbnail size and its STEP file), 600 a batch, inside
- * staging's 1,000-subrequest limit (`wrangler.jsonc`).
+ * Configurations copied per Workflow step. Each costs up to eight R2 calls (a
+ * get and a put for each thumbnail size, its STEP file and its preview mesh),
+ * 800 a batch, inside staging's 1,000-subrequest limit (`wrangler.jsonc`).
  */
 export const PART_FILES_BATCH = 100;
 
@@ -46,6 +48,7 @@ const CONTENT_TYPES: Record<PartFileKind, string> = {
     [PartFileKind.LARGE]: "image/png",
     [PartFileKind.SMALL]: "image/png",
     [PartFileKind.STEP]: "model/step",
+    [PartFileKind.MESH]: PREVIEW_MESH_CONTENT_TYPE,
     [PartFileKind.JSON]: "application/json"
 };
 
@@ -146,6 +149,8 @@ function servedKey(
             );
         case PartFileKind.STEP:
             return exportKey(subject.elementId, subject.microversionId, key);
+        case PartFileKind.MESH:
+            return previewKey(subject.elementId, subject.microversionId, key);
         case PartFileKind.JSON:
             return undefined;
     }
@@ -153,7 +158,8 @@ function servedKey(
 
 /**
  * Copies a cached file to where the app serves it for an insertable's tab:
- * thumbnails to `thumbnailKey`, a STEP file to `exportKey`. Metadata is read
+ * thumbnails to `thumbnailKey`, a STEP file to `exportKey`, a preview mesh to
+ * `previewKey`. Metadata is read
  * from the cache itself. Whether there was a file to copy.
  */
 export async function serveCachedFile(
