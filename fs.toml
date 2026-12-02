@@ -131,7 +131,7 @@ title = "Sprockets"
 folder = "sprockets"
 definition = "sprocketTables.ts"
 
-# WCP's 20 DP spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
 [parts.gears]
 title = "Gears"
 folder = "gears"

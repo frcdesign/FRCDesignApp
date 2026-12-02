@@ -1,12 +1,17 @@
 /**
- * FRCDesign's library gears, generated for FRCDesignApp: WCP's 20 DP spur gears, as each of its STEP files has it.
+ * FRCDesign's library gears, generated for FRCDesignApp: WCP's, AndyMark's and REV's spur gears, each as its vendor's
+ * STEP file has it.
  *
- * `CATALOG` is every gear on WCP's SplineXS, 3/8 in. hex, 1/2 in. hex (plain and pocketed) and HXL gear pages, as each lists it. Each gear's
- * shape is measured from its STEP file (`https://wcproducts.info/files/frc/cad/<part number>.step`) into
- * `vendor/wcp-gears.json`: `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP files>` measures them
- * again. WCP's drawings, for the numbers they give, are in `vendor/`.
+ * `CATALOG`, `AM_CATALOG` and `REV_CATALOG` are every spur gear FRCDesignLib's Gears document has of theirs, as each
+ * vendor lists it. WCP's gears on its SplineXS, 3/8 in. hex, 1/2 in. hex (plain and pocketed) and HXL 20 DP pages are
+ * measured into `vendor/wcp-gears.json` (`measure`): `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP
+ * files>` measures them again. Every other gear's teeth are fitted, and the rest of it cut into layers, into
+ * `vendor/gear-sections.json` (`measureSectioned`): `npx tsx featurescripts/gears/gearTables.ts sections <folder of STEP
+ * files> [part number...]`. The STEP files are WCP's `https://wcproducts.info/files/frc/cad/<part number>.step`,
+ * AndyMark's from documents.andymark.com, and REV's `https://www.revrobotics.com/content/cad/<part number>.STEP`.
+ * WCP's drawings, for the numbers they give, are in `vendor/`.
  *
- * The studio asks Vendor, Bore and Teeth, each shown only where more than one is made with the choices before it
+ * The studio asks Vendor, Pitch, Bore and Teeth, each shown only where more than one is made with the choices before it
  * (`LookupTable`). Teeth names a gear's material and variant too: `40T Steel (Pocketed)`, `14T Aluminum (16T CD)`.
  */
 
@@ -15,20 +20,22 @@ import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/d
 import { Code, Import } from "../../fs/src/cli/gen.ts";
 import { Arc, type Entity, FitSpline, Line, Point, Profile, SketchMap } from "../../fs/src/cli/sketches.ts";
 import { type Instance, type Ref, StepFile } from "../../fs/src/cli/step.ts";
-import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
+import { Enum, inch, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { interiorPoint, joined, type SectionEntity, type SectionLayer } from "../pulleys/pulleyTables.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-gears.json");
+export const SECTIONS_PATH = join(FOLDER, "vendor", "gear-sections.json");
 
 export const INCH = 0.0254;
-export const DIAMETRAL_PITCH = 20;
+// WCP's 20 DP gears' (`measure`'s); a sectioned gear's is fitted to it
 export const PRESSURE_ANGLE = 14.5;
-const VENDOR_NAME = "West Coast Products";
+export const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", AM: "AndyMark", REV: "REV Robotics" };
 
-/** Every gear on WCP's pages, as each lists it. Its title says its teeth, material, bore and variant. */
+/** Every gear of WCP's, as its pages list it. Its title says its teeth, material, pitch, bore and variant. */
 export const CATALOG: [string, string][] = [
     // https://wcproducts.com/products/splinexs-bore-gears
     ["WCP-1006", '8t Steel Spur Gear (20 DP, 10t Center Distance, 8mm SplineXS Bore)'],
@@ -154,23 +161,191 @@ export const CATALOG: [string, string][] = [
             `WCP-${1936 + 27 * set + i}`,
             `${32 + 2 * i}t ${material} Spur Gear (20 DP, HXL Bore)`
         ])
+    ),
+    // https://wcproducts.com/products/20dp-motor-gears: its CIM/NEO, Falcon, 550/775 and BAG pinions
+    ["WCP-0898", '9t Steel Spur Gear (20 DP, 10t Center Distance, 8mm Round Bore)'],
+    ["WCP-0899", '10t Steel Spur Gear (20 DP, 12t Center Distance, 8mm Key Bore)'],
+    ["WCP-0900", '11t Steel Spur Gear (20 DP, 12t Center Distance, 8mm Key Bore)'],
+    ["WCP-0901", '12t Steel Spur Gear (20 DP, 8mm Key Bore)'],
+    ["WCP-1136", '12t Steel Spur Gear (20 DP, 14t Center Distance, 8mm Key Bore)'],
+    ["WCP-0902", '13t Steel Spur Gear (20 DP, 14t Center Distance, 8mm Key Bore)'],
+    ["WCP-0903", '14t Steel Spur Gear (20 DP, 8mm Key Bore)'],
+    ["WCP-1234", '14t Steel Spur Gear (20 DP, 16t Center Distance, 8mm Key Bore)'],
+    ["WCP-1235", '15t Steel Spur Gear (20 DP, 16t Center Distance, 8mm Key Bore)'],
+    ["WCP-1236", '16t Steel Spur Gear (20 DP, 8mm Key Bore)'],
+    ["WCP-0489", '8t Steel Spur Gear (20 DP, 10t Center Distance, Falcon Bore)'],
+    ["WCP-0490", '9t Steel Spur Gear (20 DP, 10t Center Distance, Falcon Bore)'],
+    ["WCP-0491", '10t Steel Spur Gear (20 DP, 12t Center Distance, Falcon Bore)'],
+    ["WCP-0492", '11t Steel Spur Gear (20 DP, 12t Center Distance, Falcon Bore)'],
+    ["WCP-0493", '12t Steel Spur Gear (20 DP, Falcon Bore)'],
+    ["WCP-0494", '13t Steel Spur Gear (20 DP, 14t Center Distance, Falcon Bore)'],
+    ["WCP-0495", '14t Steel Spur Gear (20 DP, Falcon Bore)'],
+    ["WCP-1150", '6t Steel Spur Gear (20 DP, 8t Center Distance, RS550/775 Bore)'],
+    ["WCP-1151", '8t Steel Spur Gear (20 DP, 10t Center Distance, RS550/775 Bore)'],
+    ["WCP-0904", '6t Steel Spur Gear (20 DP, 8t Center Distance, BAG Bore)'],
+    ["WCP-0905", '8t Steel Spur Gear (20 DP, 10t Center Distance, BAG Bore)'],
+    // https://wcproducts.com/products/10dp-gears
+    ["WCP-1005", '10t Steel Spur Gear (10 DP, 8mm SplineXS Bore)'],
+    ["WCP-0750", '10t Steel Spur Gear (10 DP, 1/2" Hex Bore)'],
+    ["WCP-0552", '10t Aluminum Spur Gear (10 DP, 1/2" Hex Bore)'],
+    // https://wcproducts.com/products/32dp-gears
+    ["WCP-0739", '12t Steel Spur Gear (32 DP, RS775 Bore)'],
+    ["WCP-1464", '15t Steel Spur Gear (32 DP, 8mm SplineXS Bore)'],
+    ["WCP-0740", '20t Steel Spur Gear (32 DP, CIM Motor)'],
+    ["WCP-0741", '20t Steel Spur Gear (32 DP, 3/8" Hex Bore)'],
+    ["WCP-0746", '40t Steel Spur Gear (32 DP, 3/8" Hex Bore)'],
+    ["WCP-0747", '60t Steel Spur Gear (32 DP, 3/8" Hex Bore)'],
+    ["WCP-0748", '80t Steel Spur Gear (32 DP, 3/8" Hex Bore)'],
+    ["WCP-0749", '100t Steel Spur Gear (32 DP, 3/8" Hex Bore)'],
+    // https://wcproducts.com/products/steel-splinexl-gears and .../aluminum-splinexl-gears: WCP-1082 to WCP-1107, and
+    // WCP-1191 to WCP-1216, from 34T to 84T. The aluminum page lists only some now; FRCDesignLib has them all
+    ...(["Steel", "Aluminum"] as const).flatMap((material, set) =>
+        Array.from({ length: 26 }, (_, i): [string, string] => [
+            `WCP-${[1082, 1191][set]! + i}`,
+            `${34 + 2 * i}t ${material} Spur Gear (20 DP, SplineXL Bore)`
+        ])
     )
 ];
 
-export const GearVendor = new Enum("GearVendor", ["WCP"], { WCP: "WCP" });
-export const GearBore = new Enum("GearBore", ["SPLINE_XS", "HEX_3_8", "HEX_1_2", "HXL"], {
-    SPLINE_XS: "SplineXS",
-    HEX_3_8: "3/8 in hex",
-    HEX_1_2: "1/2 in hex",
-    HXL: "HXL"
-});
-export const GearMaterial = new Enum("GearMaterial", ["ALUMINUM", "STEEL"], { ALUMINUM: "Aluminum", STEEL: "Steel" });
+/** A part number, teeth, bore, material and whether it's pocketed: AndyMark's and REV's listings, tersely. */
+type Row = [string, number, string, string, boolean?];
 
-/** What a catalog title says of a gear. */
+/**
+ * AndyMark's gears, from its Standard 20 DP Gears, Standard 32 DP Gears, 20 DP Pinion Gears and 32 DP Pinion Gears
+ * pages (https://andymark.com/products/<page>): 4140 steel, zinc plated, or aluminum.
+ */
+export const AM_CATALOG: { pitch: number; rows: Row[] }[] = [
+    {
+        pitch: 20,
+        rows: [
+            ...(
+                [
+                    ["am-3484", 14], ["am-4389", 15], ["am-4665", 16], ["am-4390", 17], ["am-3534", 18], ["am-3645", 19],
+                    ["am-3820", 20], ["am-3646", 21], ["am-3485", 24], ["am-3647", 28], ["am-4720", 50]
+                ] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_3_8", "STEEL"]),
+            ...(
+                [
+                    ["am-4391", 25], ["am-4392", 28], ["am-5134", 29], ["am-3536", 30], ["am-5136", 32], ["am-3537", 34],
+                    ["am-4186", 35], ["am-5138", 36], ["am-3538", 38], ["am-3976", 40], ["am-5139", 43], ["am-5140", 45],
+                    ["am-5141", 46], ["am-5142", 48], ["am-4367", 50], ["am-4733", 52], ["am-5143", 56]
+                ] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_3_8", "STEEL", true]),
+            ...(
+                [["am-5146", 35], ["am-5149", 43], ["am-5152", 45], ["am-5154", 50], ["am-5156", 56]] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_3_8", "ALUMINUM", true]),
+            ...(
+                [
+                    ["am-4212", 18], ["am-5131", 19], ["am-4213", 20], ["am-5132", 21], ["am-4214", 24], ["am-3535", 25],
+                    ["am-5133", 28], ["am-5135", 29], ["am-4709", 36], ["am-4710", 40], ["am-4711", 43], ["am-4712", 45],
+                    ["am-4713", 46], ["am-4714", 48], ["am-4715", 50]
+                ] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_1_2", "STEEL"]),
+            ...(
+                [
+                    ["am-4215", 30], ["am-3815", 32], ["am-5137", 34], ["am-3486", 35], ["am-3816", 36], ["am-3718", 38],
+                    ["am-3487", 40], ["am-4393", 43], ["am-4394", 45], ["am-3819", 46], ["am-4395", 48], ["am-3488", 50],
+                    ["am-3821", 52], ["am-3822", 56]
+                ] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_1_2", "STEEL", true]),
+            ...(
+                [["am-5147", 35], ["am-5148", 40], ["am-5151", 43], ["am-5153", 45], ["am-5155", 50], ["am-5157", 56]] as const
+            ).map(([part, teeth]): Row => [part, teeth, "HEX_1_2", "ALUMINUM", true]),
+            ...(
+                [["am-0741", 12], ["am-0034", 14], ["am-0259", 15], ["am-4075", 16], ["am-2357", 17], ["am-4880", 18]] as const
+            ).map(([part, teeth]): Row => [part, teeth, "KEY_8MM", "STEEL"]),
+            ["am-4146", 12, "FALCON", "STEEL"],
+            ["am-4147", 14, "FALCON", "STEEL"]
+        ]
+    },
+    {
+        pitch: 32,
+        rows: [
+            ["am-4324", 19, "HEX_3_8", "STEEL"],
+            ["am-4325", 20, "HEX_3_8", "STEEL"],
+            ["am-4326", 32, "HEX_3_8", "STEEL"],
+            ["am-4327", 35, "HEX_3_8", "STEEL"],
+            ["am-4328", 40, "HEX_3_8", "STEEL", true],
+            ["am-3694", 45, "HEX_3_8", "STEEL", true],
+            ["am-3533", 85, "HEX_3_8", "STEEL", true],
+            ["am-4330", 32, "HEX_1_2", "STEEL"],
+            ["am-4331", 35, "HEX_1_2", "STEEL"],
+            ["am-4332", 40, "HEX_1_2", "STEEL"],
+            ["am-4333", 45, "HEX_1_2", "STEEL"],
+            ["am-4334", 60, "HEX_1_2", "STEEL", true],
+            ["am-4335", 85, "HEX_1_2", "STEEL", true],
+            ["am-3482", 15, "ROUND_8MM", "STEEL"],
+            ["am-4323", 20, "KEY_8MM", "STEEL"],
+            ["am-4148", 15, "FALCON", "STEEL"],
+            ["am-4032", 12, "RS550", "STEEL"],
+            ["am-4319", 14, "RS550", "STEEL"],
+            ["am-4320", 15, "RS550", "STEEL"],
+            ["am-3657", 12, "RS775", "STEEL"],
+            ["am-4321", 14, "RS775", "STEEL"],
+            ["am-4322", 15, "RS775", "STEEL"]
+        ]
+    }
+];
+
+/**
+ * REV's gears, from its 20DP Gears - 1/2in Hex, 20DP Gear - 15T Spline, NEO Pinions and 550 Motor Pinions pages: 4140
+ * steel, and a brass 32 DP pinion. Its 14T and 15T rounded hex gears mesh at a 16T's center distance; its 10T to 12T
+ * NEO pinions share a 12T's pitch circle, and its 13T a 14T's.
+ */
+export const REV_CATALOG: { pitch: number; rows: Row[]; centerDistances?: Record<string, number> }[] = [
+    {
+        pitch: 20,
+        rows: [
+            ["REV-21-3361", 14, "HEX_1_2", "STEEL"],
+            ["REV-21-3362", 15, "HEX_1_2", "STEEL"],
+            ["REV-21-2196", 16, "HEX_1_2", "STEEL"],
+            ...Array.from({ length: 26 }, (_, i): Row => [`REV-21-${1920 + i}`, 18 + 2 * i, "HEX_1_2", "STEEL", i >= 6]),
+            ["REV-21-1947", 72, "HEX_1_2", "STEEL", true],
+            ["REV-21-1951", 80, "HEX_1_2", "STEEL", true],
+            ["REV-21-4008", 18, "SPLINE_XS", "STEEL"],
+            ["REV-21-4007", 20, "SPLINE_XS", "STEEL"],
+            ["REV-21-4006", 22, "SPLINE_XS", "STEEL"],
+            ["REV-21-4005", 24, "SPLINE_XS", "STEEL"],
+            ["REV-21-1998", 10, "KEY_8MM", "STEEL"],
+            ["REV-21-1999", 11, "KEY_8MM", "STEEL"],
+            ["REV-21-2000", 12, "KEY_8MM", "STEEL"],
+            ["REV-21-2001", 13, "KEY_8MM", "STEEL"],
+            ["REV-21-2002", 14, "KEY_8MM", "STEEL"]
+        ],
+        centerDistances: { "REV-21-3361": 16, "REV-21-3362": 16, "REV-21-1998": 12, "REV-21-1999": 12, "REV-21-2001": 14 }
+    },
+    { pitch: 32, rows: [["REV-41-1660", 12, "RS550", "BRASS"]] }
+];
+
+export const GearVendor = new Enum("GearVendor", ["WCP", "AM", "REV"], { WCP: "WCP", AM: "AM", REV: "REV" });
+export const GearPitch = new Enum("GearPitch", ["DP_10", "DP_20", "DP_32"], { DP_10: "10 DP", DP_20: "20 DP", DP_32: "32 DP" });
+export const GearBore = new Enum(
+    "GearBore",
+    ["SPLINE_XS", "SPLINE_XL", "HEX_3_8", "HEX_1_2", "HXL", "KEY_8MM", "ROUND_8MM", "FALCON", "RS550", "RS550_775", "RS775", "BAG"],
+    {
+        SPLINE_XS: "SplineXS",
+        SPLINE_XL: "SplineXL",
+        HEX_3_8: "3/8 in hex",
+        HEX_1_2: "1/2 in hex",
+        HXL: "HXL",
+        KEY_8MM: "8 mm key (CIM/NEO)",
+        ROUND_8MM: "8 mm round",
+        FALCON: "Falcon spline",
+        RS550: "550",
+        RS550_775: "550/775",
+        RS775: "775",
+        BAG: "BAG"
+    }
+);
+export const GearMaterial = new Enum("GearMaterial", ["ALUMINUM", "STEEL", "BRASS"], { ALUMINUM: "Aluminum", STEEL: "Steel", BRASS: "Brass" });
+
+/** What a vendor lists of a gear. */
 export interface Listing {
+    vendor: string;
     partNumber: string;
     title: string;
     teeth: number;
+    diametralPitch: number;
     bore: string;
     material: string;
     // The teeth of the gear whose center distance it meshes at
@@ -181,22 +356,37 @@ export interface Listing {
     wide: boolean;
 }
 
+// How WCP's titles name each bore, the first that matches
+const WCP_BORES: [string, string][] = [
+    ["SplineXS", "SPLINE_XS"],
+    ["SplineXL", "SPLINE_XL"],
+    ["HXL", "HXL"],
+    ['3/8" Hex', "HEX_3_8"],
+    ['1/2"', "HEX_1_2"],
+    ["8mm Key", "KEY_8MM"],
+    ["CIM Motor", "KEY_8MM"],
+    ["8mm Round", "ROUND_8MM"],
+    ["Falcon", "FALCON"],
+    ["RS550/775", "RS550_775"],
+    ["RS775", "RS775"],
+    ["BAG", "BAG"]
+];
+
+/** A WCP gear's listing, from its title. */
 export function readListing(partNumber: string, title: string): Listing {
     const teeth = /^(\d+)t /.exec(title);
     const material = /\b(Aluminum|Steel)\b/.exec(title);
-    if (teeth === null || material === null) throw new Error(`Can't read ${title}`);
+    const pitch = /(\d+) DP/.exec(title);
+    const bore = WCP_BORES.find(([name]) => title.includes(name));
+    if (teeth === null || material === null || pitch === null || bore === undefined) throw new Error(`Can't read ${title}`);
     const centerDistance = /(\d+)t (?:Center Distance|CD)/.exec(title);
     return {
+        vendor: "WCP",
         partNumber,
         title,
         teeth: Number(teeth[1]),
-        bore: title.includes("SplineXS")
-            ? "SPLINE_XS"
-            : title.includes("HXL")
-              ? "HXL"
-              : title.includes('3/8" Hex')
-                ? "HEX_3_8"
-                : "HEX_1_2",
+        diametralPitch: Number(pitch[1]),
+        bore: bore[1],
         material: material[1]!.toUpperCase(),
         ...(centerDistance ? { centerDistance: Number(centerDistance[1]) } : {}),
         pocketed: title.includes("Pocketed"),
@@ -206,7 +396,62 @@ export function readListing(partNumber: string, title: string): Listing {
     };
 }
 
-export const LISTINGS = CATALOG.map(([partNumber, title]) => readListing(partNumber, title));
+// How AndyMark and REV name each bore, in their gears' names
+const AM_BORES: Record<string, string> = {
+    HEX_3_8: "0.375 in. Hex Bore",
+    HEX_1_2: "0.5 in. Hex Bore",
+    KEY_8MM: "8 mm Key Bore",
+    ROUND_8MM: "8 mm Round Bore",
+    FALCON: "Falcon Spline Bore",
+    RS550: "0.125 in. Round Bore",
+    RS775: "5 mm Round Bore"
+};
+const REV_BORES: Record<string, string> = { HEX_1_2: "1/2in Hex", SPLINE_XS: "15T Spline", KEY_8MM: "8mm Keyed", RS550: "550 Motor" };
+const REV_ROUNDED = new Set(["REV-21-3361", "REV-21-3362", "REV-21-2196"]);
+
+/** An AndyMark gear's listing: its name as AndyMark's, `40 Tooth 20 DP 0.5 in. Hex Bore Steel Pocketed Gear`. */
+function amListing(pitch: number, [partNumber, teeth, bore, material, pocketed]: Row): Listing {
+    const made = material === "ALUMINUM" ? "Aluminum" : "Steel";
+    return {
+        vendor: "AM",
+        partNumber,
+        title: `${teeth} Tooth ${pitch} DP ${AM_BORES[bore]} ${made} ${pocketed ? "Pocketed " : ""}Gear`,
+        teeth,
+        diametralPitch: pitch,
+        bore,
+        material,
+        pocketed: pocketed ?? false,
+        motionX: false,
+        rounded: false,
+        wide: false
+    };
+}
+
+/** A REV gear's listing: its name as REV's, `20DP Gear - 1/2in Hex - 18T`. */
+function revListing(pitch: number, [partNumber, teeth, bore, material, pocketed]: Row, centerDistance?: number): Listing {
+    const rounded = REV_ROUNDED.has(partNumber);
+    const cd = centerDistance === undefined ? "" : ` (${centerDistance}T C-C)`;
+    return {
+        vendor: "REV",
+        partNumber,
+        title: `${pitch}DP ${material === "BRASS" ? "Brass " : ""}Gear - ${rounded ? "1/2in Rounded Hex" : REV_BORES[bore]} - ${teeth}T${cd}`,
+        teeth,
+        diametralPitch: pitch,
+        bore,
+        material,
+        ...(centerDistance === undefined ? {} : { centerDistance }),
+        pocketed: pocketed ?? false,
+        motionX: false,
+        rounded,
+        wide: false
+    };
+}
+
+export const LISTINGS = [
+    ...CATALOG.map(([partNumber, title]) => readListing(partNumber, title)),
+    ...AM_CATALOG.flatMap(({ pitch, rows }) => rows.map((row) => amListing(pitch, row))),
+    ...REV_CATALOG.flatMap(({ pitch, rows, centerDistances }) => rows.map((row) => revListing(pitch, row, centerDistances?.[row[0]])))
+];
 
 /** A listing's Teeth option: its teeth, material and variant, as `T14_STEEL_CD16_ROUNDED` and `14T Steel (16T CD, Rounded Hex)`. */
 export function teethOption(listing: Listing): [string, string] {
@@ -278,7 +523,7 @@ interface Face {
 }
 
 /** A STEP file's gear of `teeth`, measured (see `Measured`). */
-export function measure(step: StepFile, teeth: number): Measured {
+export function measure(step: StepFile, teeth: number, diametralPitch = 20): Measured {
     // `StepFile`'s loop and edge readers
     const reader = step as unknown as {
         outerLoop(id: number, face: Instance): Instance;
@@ -338,7 +583,7 @@ export function measure(step: StepFile, teeth: number): Measured {
     const segments = outlines.reduce((a, b) => (nearest(b) > nearest(a) ? b : a));
     const tipRadius = Math.max(...segments.map(([point]) => length(point)));
     const rootRadius = Math.min(...segments.map(([point]) => length(point)));
-    const pitchRadius = teeth / DIAMETRAL_PITCH / 2;
+    const pitchRadius = teeth / diametralPitch / 2;
     const tips = segments.filter(([point]) => length(point) > tipRadius - 0.001).map(([point]) => Math.atan2(point.y, point.x));
     const crossings: number[] = [];
     for (const [a, b] of segments) {
@@ -360,7 +605,7 @@ export function measure(step: StepFile, teeth: number): Measured {
     });
     const thickness = spans.reduce((sum, [a, b]) => sum + (b - a) * pitchRadius, 0) / spans.length;
     // A normal offset turns an involute about its base circle, thickening the tooth twice it over cos α on the pitch circle
-    const flankOffset = ((thickness - Math.PI / (2 * DIAMETRAL_PITCH)) / 2) * Math.cos((PRESSURE_ANGLE * Math.PI) / 180);
+    const flankOffset = ((thickness - Math.PI / (2 * diametralPitch)) / 2) * Math.cos((PRESSURE_ANGLE * Math.PI) / 180);
     const centers = spans.map(([a, b]) => degrees((a + b) / 2) % (360 / teeth)).sort((a, b) => a - b);
 
     // Hub: the largest cylinder reaching its ends
@@ -575,11 +820,422 @@ function densePoints(entity: Entity): Point[] {
     });
 }
 
+// Measuring a vendor's gear in sections: its teeth fitted from a section across them, and everything inside their
+// roots and beyond their faces cut into layers, as the pulleys' molded cores are (pulleyTables.ts). Node only: it reads
+// STEP files with OpenCascade
+
+/** A gear's teeth, in inches and degrees, about Z, its teeth's faces centered on the origin. */
+export interface TeethForm {
+    teeth: number;
+    diametralPitch: number;
+    // Fitted to its flanks' involutes: their base circle, about the pitch circle
+    pressureAngle: number;
+    tipRadius: number;
+    rootRadius: number;
+    // As `Measured`'s: from a standard tooth, half the circular pitch thick on the pitch circle
+    flankOffset: number;
+    // A tooth's center, in [0, 360 / teeth)
+    toothAngle: number;
+    faceWidth: number;
+}
+
+/** A gear measured from its vendor's STEP file: its teeth, and its layers (mm), inside `coreRadius` across its teeth. */
+export interface Sectioned extends TeethForm {
+    // Its ends, from its teeth's middle
+    bottom: number;
+    top: number;
+    coreRadius: number;
+    layers: SectionLayer[];
+    cones: Cone[];
+    // Its vendor's model's, in cubic inches: what it's built to
+    volume: number;
+}
+
+/**
+ * A cone about the axis (mm, from its teeth's middle): a chamfer or countersink. `hole` where its material is outside
+ * it, as a bore's countersink, and inside it, as a hub's chamfer. The layers it's in are its fuller end's section, and
+ * the feature cuts the rest away: the ring between that end's radius and the cone.
+ */
+export interface Cone {
+    bottom: number;
+    top: number;
+    bottomRadius: number;
+    topRadius: number;
+    hole: boolean;
+}
+
+const MM_PER_INCH = 25.4;
+// Layers thinner than this (mm) join the one below: WCP's engraving is 0.0254 mm deep
+const THIN_LAYER = 0.05;
+// How far inside its roots a gear's core reaches across its teeth (mm): its teeth, and the rest beyond, are Robot gear's
+const CORE_INSET = 0.25;
+
+export interface SectionedListing {
+    partNumber: string;
+    teeth: number;
+    diametralPitch: number;
+}
+
+/**
+ * Measures each of `listings` from `<stepFolder>/<part number>.step`, calling `save` with each as it's measured.
+ */
+export async function measureSectioned(
+    stepFolder: string,
+    listings: readonly SectionedListing[],
+    // `middle`: its teeth's middle along Z, in inches, from the STEP file's origin
+    save: (partNumber: string, measured: Sectioned, middle: number) => void
+): Promise<void> {
+    const nodeFs = await import("node:fs");
+    const { join } = await import("../../fs/src/util/path.ts");
+    const { loadGeometryKernel } = await import("../../fs/src/eval/geometry-node.ts");
+    const geometry = await import("../../fs/src/eval/geometry.ts");
+    await loadGeometryKernel();
+    // opencascade.js's typings give its enums and overloads poorly
+    const oc = geometry.occ() as any;
+    const progress = () => new oc.Message_ProgressRange_1();
+    const round = (value: number): number => pyRound(value, 4);
+    const point = (p: any): [number, number] => [round(p.X()), round(p.Y())];
+
+    const entity = (edge: any, reversed: boolean): SectionEntity => {
+        const curve = new oc.BRepAdaptor_Curve_2(oc.TopoDS.Edge_1(edge));
+        let [first, last] = [curve.FirstParameter(), curve.LastParameter()];
+        if (reversed) [first, last] = [last, first];
+        const at = (t: number) => point(curve.Value(t));
+        const type = curve.GetType();
+        if (type === oc.GeomAbs_CurveType.GeomAbs_Line) return { line: [...at(first), ...at(last)] };
+        if (type === oc.GeomAbs_CurveType.GeomAbs_Circle) {
+            const circle = curve.Circle();
+            if (Math.abs(Math.abs(last - first) - 2 * Math.PI) < 1e-9) return { circle: [...point(circle.Location()), round(circle.Radius())] };
+            return { arc: [...at(first), ...at((first + last) / 2), ...at(last)] };
+        }
+        return { spline: Array.from({ length: 13 }, (_, i) => at(first + ((last - first) * i) / 12)) };
+    };
+    const wires = (face: any): any[] => {
+        const outer = oc.BRepTools.OuterWire(oc.TopoDS.Face_1(face));
+        const found = [outer];
+        const explorer = new oc.TopExp_Explorer_2(face, oc.TopAbs_ShapeEnum.TopAbs_WIRE, oc.TopAbs_ShapeEnum.TopAbs_SHAPE);
+        for (; explorer.More(); explorer.Next()) if (!explorer.Current().IsSame(outer)) found.push(explorer.Current());
+        return found;
+    };
+    const edges = (wire: any): [any, boolean][] => {
+        const found: [any, boolean][] = [];
+        const explorer = new oc.BRepTools_WireExplorer_2(oc.TopoDS.Wire_1(wire));
+        for (; explorer.More(); explorer.Next()) found.push([explorer.Current(), explorer.Orientation() === oc.TopAbs_Orientation.TopAbs_REVERSED]);
+        return found;
+    };
+    const loops = (face: any): SectionEntity[][] => wires(face).map((wire) => edges(wire).map(([edge, reversed]) => entity(edge, reversed)));
+    const planeHeight = (face: any): number | undefined => {
+        const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+        if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Plane) return undefined;
+        const plane = surface.Plane();
+        return Math.abs(Math.abs(plane.Axis().Direction().Z()) - 1) < 1e-9 ? plane.Location().Z() : undefined;
+    };
+    // The faces of `shape`'s section at `z`, out to `radius`: what of a disk there is inside it
+    const section = (shape: any, z: number, radius: number): any[] => {
+        const axes = new oc.gp_Ax2_3(new oc.gp_Pnt_3(0, 0, z), new oc.gp_Dir_4(0, 0, 1));
+        const wire = new oc.BRepBuilderAPI_MakeWire_2(new oc.BRepBuilderAPI_MakeEdge_8(new oc.gp_Circ_2(axes, radius)).Edge()).Wire();
+        const disk = new oc.BRepBuilderAPI_MakeFace_16(new oc.gp_Pln_3(new oc.gp_Pnt_3(0, 0, z), new oc.gp_Dir_4(0, 0, 1)), wire, true).Face();
+        return geometry.subshapes(new oc.BRepAlgoAPI_Common_3(shape, disk, progress()).Shape(), "FACE");
+    };
+
+    for (const listing of listings) {
+        oc.FS.writeFile("/gear.step", nodeFs.readFileSync(join(stepFolder, `${listing.partNumber}.step`)));
+        const reader = new oc.STEPControl_Reader_1();
+        reader.ReadFile("/gear.step");
+        reader.TransferRoots(progress());
+        let shape = geometry.compound(geometry.subshapes(reader.OneShape(), "SOLID"));
+
+        // Turn its axis to Z, and center it there: the axis most of its round faces turn about. Its bounds won't do:
+        // a gear of odd teeth isn't centered in them
+        const votes = [0, 0, 0];
+        const places = new Map<string, { axis: number; at: number[]; count: number }>();
+        for (const face of geometry.subshapes(shape, "FACE")) {
+            const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+            const type = surface.GetType();
+            const axis =
+                type === oc.GeomAbs_SurfaceType.GeomAbs_Cylinder
+                    ? surface.Cylinder().Axis()
+                    : type === oc.GeomAbs_SurfaceType.GeomAbs_Torus
+                      ? surface.Torus().Axis()
+                      : type === oc.GeomAbs_SurfaceType.GeomAbs_Cone
+                        ? surface.Cone().Axis()
+                        : undefined;
+            if (axis === undefined) continue;
+            const direction = [axis.Direction().X(), axis.Direction().Y(), axis.Direction().Z()];
+            const along = direction.findIndex((value) => Math.abs(Math.abs(value) - 1) < 1e-6);
+            if (along < 0) continue;
+            votes[along]!++;
+            const location = axis.Location();
+            // Where it crosses the plane across it, in the turned gear's X and Y
+            const at = [[location.Y(), location.Z()], [location.Z(), location.X()], [location.X(), location.Y()]][along]!;
+            const key = `${along} ${at.map((value) => value.toFixed(3)).join()}`;
+            const place = places.get(key) ?? { axis: along, at, count: 0 };
+            place.count++;
+            places.set(key, place);
+        }
+        const axis = votes.indexOf(Math.max(...votes));
+        const center = [...places.values()].filter((place) => place.axis === axis).reduce((a, b) => (b.count > a.count ? b : a)).at;
+        // A turn taking `axis` to Z: X, Y, Z go round
+        const turn = new oc.gp_Trsf_1();
+        if (axis === 0) turn.SetValues(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0);
+        if (axis === 1) turn.SetValues(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0);
+        shape = new oc.BRepBuilderAPI_Transform_2(shape, turn, true).Shape();
+        const centered = new oc.gp_Trsf_1();
+        centered.SetTranslation_1(new oc.gp_Vec_4(-center[0]!, -center[1]!, 0));
+        shape = new oc.BRepBuilderAPI_Transform_2(shape, centered, true).Shape();
+        const [lo, hi] = geometry.shapeBounds([shape]);
+
+        // Its faces across the axis: their heights, and how far out each reaches
+        const heights: number[] = [];
+        const ends: { z: number; reach: number }[] = [];
+        for (const face of geometry.subshapes(shape, "FACE")) {
+            const z = planeHeight(face);
+            if (z === undefined) continue;
+            if (!heights.some((each) => Math.abs(each - z) < 1e-4)) heights.push(z);
+            const reach = Math.max(
+                ...geometry.subshapes(face, "VERTEX").map((vertex: any) => {
+                    const p = oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex));
+                    return Math.hypot(p.X(), p.Y());
+                })
+            );
+            ends.push({ z, reach });
+        }
+        // Its cones about the axis: where each ends becomes a layer's end too
+        const cones: Cone[] = [];
+        for (const face of geometry.subshapes(shape, "FACE")) {
+            const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+            if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Cone) continue;
+            const cone = surface.Cone();
+            const axis = cone.Axis();
+            if (Math.abs(Math.abs(axis.Direction().Z()) - 1) > 1e-6 || Math.hypot(axis.Location().X(), axis.Location().Y()) > 1e-3) continue;
+            const [faceLo, faceHi] = geometry.shapeBounds([face]);
+            // Its radius grows along its axis by the tangent of its half angle
+            const radius = (z: number): number =>
+                cone.RefRadius() + Math.tan(cone.SemiAngle()) * (z - axis.Location().Z()) * axis.Direction().Z();
+            // A cone's face normal points away from its axis: reversed, its material is outside it
+            cones.push({
+                bottom: faceLo[2],
+                top: faceHi[2],
+                bottomRadius: radius(faceLo[2]),
+                topRadius: radius(faceHi[2]),
+                hole: face.Orientation_1() === oc.TopAbs_Orientation.TopAbs_REVERSED
+            });
+            for (const z of [faceLo[2], faceHi[2]]) if (!heights.some((each) => Math.abs(each - z) < 1e-4)) heights.push(z);
+        }
+        heights.sort((a, b) => a - b);
+        const outerRadius = Math.max(hi[0] - lo[0], hi[1] - lo[1]);
+        // Where to cut a layer: by its middle, or by a cone in it, at the cone's fuller end. A countersink's layer is
+        // cut just past its narrow end, in the bore beyond: a bore's splines meet it there, and the next layer's section
+        // is alike, so the two join. Its own side of the teeth's faces, as a layer across them is cut to the core
+        const cutAt = (bottom: number, top: number): number => {
+            // A countersink first: a chamfer on the teeth is cut from them, not from the core
+            const inLayer = cones.filter((each) => each.bottom < top - 1e-6 && each.top > bottom + 1e-6);
+            const cone = inLayer.find((each) => each.hole) ?? inLayer[0];
+            if (cone === undefined) return (bottom + top) / 2;
+            const smallerAtBottom = cone.bottomRadius < cone.topRadius;
+            const atBottom = cone.hole ? smallerAtBottom : !smallerAtBottom;
+            const inside = atBottom ? bottom + Math.min(0.01, (top - bottom) / 4) : top - Math.min(0.01, (top - bottom) / 4);
+            if (!cone.hole) return inside;
+            const beyond = atBottom ? cone.bottom - 0.01 : cone.top + 0.01;
+            const inTeeth = (z: number): boolean => z >= faceBottom - 1e-6 && z <= faceTop + 1e-6;
+            return beyond > heights[0]! && beyond < heights.at(-1)! && inTeeth(beyond) === inTeeth((bottom + top) / 2) ? beyond : inside;
+        };
+
+        // Its teeth: between the faces reaching out to their tips, their ends, and the cones chamfering their tips. Failing
+        // those, between the layers whose sections reach furthest out
+        const bound = Math.max(hi[0], hi[1], -lo[0], -lo[1]);
+        let teethEnds = [
+            ...ends.filter((end) => end.reach > bound - 0.1).map((end) => end.z),
+            ...cones.filter((cone) => Math.max(cone.bottomRadius, cone.topRadius) > bound - 0.1).flatMap((cone) => [cone.bottom, cone.top])
+        ];
+        if (teethEnds.length < 2) {
+            const reaches = heights.slice(0, -1).map((bottom, i) => {
+                const faces = section(shape, (bottom + heights[i + 1]!) / 2, outerRadius);
+                const points = faces.flatMap((face: any) => edges(wires(face)[0]).flatMap(([edge]) => geometry.edgePolyline(edge, 0.01)));
+                return { bottom, top: heights[i + 1]!, reach: Math.max(0, ...points.map((p) => Math.hypot(p[0], p[1]))) };
+            });
+            const tip = Math.max(...reaches.map((layer) => layer.reach));
+            teethEnds = reaches.filter((layer) => layer.reach > tip - 0.1).flatMap((layer) => [layer.bottom, layer.top]);
+        }
+        const [faceBottom, faceTop] = [Math.min(...teethEnds), Math.max(...teethEnds)];
+        const middle = (faceBottom + faceTop) / 2;
+        const across = heights
+            .slice(0, -1)
+            .map((bottom, i) => ({ bottom, top: heights[i + 1]! }))
+            .filter((layer) => layer.bottom >= faceBottom - 1e-6 && layer.top <= faceTop + 1e-6);
+        // The teeth's outline: the outer loop of the outermost face (a pocket parts a hub from its teeth), from the
+        // thickest layer across them whose section reaches their tips: OpenCascade's section of one sometimes leaves
+        // the teeth out
+        const reach = (points: [number, number][]): number => Math.max(...points.map(([x, y]) => Math.hypot(x, y)));
+        let outline: [number, number][] = [];
+        for (const layer of [...across].sort((a, b) => b.top - b.bottom - (a.top - a.bottom))) {
+            const outlines = section(shape, (layer.bottom + layer.top) / 2, outerRadius).map((face: any) =>
+                edges(wires(face)[0])
+                    .flatMap(([edge, reversed]) => {
+                        const points = geometry.edgePolyline(edge, 0.002);
+                        return reversed ? points.reverse() : points;
+                    })
+                    .map((p): [number, number] => [p[0] / MM_PER_INCH, p[1] / MM_PER_INCH])
+            );
+            outline = outlines.reduce((a: [number, number][], b: [number, number][]) => (reach(b) > reach(a) ? b : a), []);
+            if (outline.length && reach(outline) > (bound - 0.1) / MM_PER_INCH) break;
+        }
+        const teeth = measureTeeth(outline, listing.teeth, listing.diametralPitch);
+        if (Object.values(teeth).some((value) => Number.isNaN(value))) throw new Error(`${listing.partNumber}'s teeth didn't measure: ${JSON.stringify(teeth)}`);
+
+        // Its core: across its teeth, inside their roots; beyond them, all of it
+        const coreRadius = teeth.rootRadius * MM_PER_INCH - CORE_INSET;
+        const layers: SectionLayer[] = [];
+        for (let i = 0; i + 1 < heights.length; i++) {
+            const [bottom, top] = [heights[i]! - middle, heights[i + 1]! - middle];
+            if (top - bottom < THIN_LAYER) {
+                const previous = layers.at(-1);
+                if (previous !== undefined) previous.top = round(top);
+                continue;
+            }
+            const across = heights[i]! >= faceBottom - 1e-6 && heights[i + 1]! <= faceTop + 1e-6;
+            // A gear is solid at every height: OpenCascade's section sometimes comes back empty, so try a little higher
+            const at = cutAt(heights[i]!, heights[i + 1]!);
+            let faces: SectionEntity[][][] = [];
+            for (let attempt = 0; attempt < 4 && !faces.length; attempt++) {
+                faces = section(shape, at + attempt * 0.002, across ? coreRadius : outerRadius).map(loops);
+            }
+            if (!faces.length) throw new Error(`${listing.partNumber}'s section at ${at} mm is empty`);
+            // Alike to 0.01 mm, a layer joins the one below: sections cut a little apart differ in their splines' last
+            // places, and joining their near alike faces leaves slivers
+            const alike = (a: unknown): string => JSON.stringify(a, (_, value) => (typeof value === "number" ? Math.round(value * 100) : value));
+            const previous = layers.at(-1);
+            if (previous !== undefined && alike(previous.faces) === alike(faces)) previous.top = round(top);
+            else layers.push({ bottom: round(bottom), top: round(top), faces });
+        }
+        // A thin first layer joins the one above it
+        if (layers.length && layers[0]!.bottom > heights[0]! - middle + 1e-6) layers[0]!.bottom = round(heights[0]! - middle);
+
+        save(listing.partNumber, {
+            ...teeth,
+            faceWidth: round((faceTop - faceBottom) / MM_PER_INCH),
+            bottom: round((heights[0]! - middle) / MM_PER_INCH),
+            top: round((heights.at(-1)! - middle) / MM_PER_INCH),
+            coreRadius: round(coreRadius / MM_PER_INCH),
+            // One of each: a cone is often in pieces, as each tooth's chamfered tip
+            cones: [
+                ...new Map(
+                    cones.map((cone) => {
+                        const each = {
+                            bottom: round(cone.bottom - middle),
+                            top: round(cone.top - middle),
+                            bottomRadius: round(cone.bottomRadius),
+                            topRadius: round(cone.topRadius),
+                            hole: cone.hole
+                        };
+                        return [JSON.stringify(each), each];
+                    })
+                ).values()
+            ],
+            volume: round(meshVolume(geometry, shape) / MM_PER_INCH ** 3),
+            layers
+        }, middle / MM_PER_INCH);
+    }
+}
+
+/**
+ * A shape's volume, from its mesh: OpenCascade's integral of WCP's STEP files' is 11% to 15% short (WCP-0901's
+ * 0.1263 cubic inches, where its section times its length is 0.1416).
+ */
+export function meshVolume(geometry: typeof import("../../fs/src/eval/geometry.ts"), shape: unknown): number {
+    geometry.meshShape(shape as never, 0.005);
+    let volume = 0;
+    for (const face of geometry.subshapes(shape as never, "FACE")) {
+        const { points, triangles } = geometry.faceMesh(face);
+        for (const [a, b, c] of triangles) {
+            const [p, q, r] = [points[a]!, points[b]!, points[c]!];
+            volume += (p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0])) / 6;
+        }
+    }
+    return Math.abs(volume);
+}
+
+const involute = (angle: number): number => Math.tan(angle) - angle;
+
+/**
+ * A gear's teeth, from its outline across them (inches, closed, in order): its tips and roots, the pressure angle whose
+ * involutes its flanks fit best, its flanks' offset from a standard tooth's, and where its first tooth is.
+ */
+export function measureTeeth(outline: readonly [number, number][], teeth: number, diametralPitch: number): Omit<TeethForm, "faceWidth"> {
+    const radius = ([x, y]: readonly [number, number]): number => Math.hypot(x, y);
+    const tipRadius = Math.max(...outline.map(radius));
+    const rootRadius = Math.min(...outline.map(radius));
+    const pitchRadius = teeth / diametralPitch / 2;
+    const segments = outline.map((p, i): [[number, number], [number, number]] => [p, outline[(i + 1) % outline.length]!]);
+    const tips = outline.filter((p) => radius(p) > tipRadius - 0.001).map(([x, y]) => Math.atan2(y, x));
+
+    // Each tooth's angular span at `r`: from one crossing of the circle to the next, about a tip
+    const spans = (r: number): [number, number][] => {
+        const crossings: number[] = [];
+        for (const [a, b] of segments) {
+            const [ra, rb] = [radius(a), radius(b)];
+            if ((ra - r) * (rb - r) < 0) {
+                const t = (r - ra) / (rb - ra);
+                crossings.push(Math.atan2(a[1] + t * (b[1] - a[1]), a[0] + t * (b[0] - a[0])));
+            }
+        }
+        crossings.sort((a, b) => a - b);
+        const found: [number, number][] = [];
+        crossings.forEach((start, i) => {
+            const stop = i + 1 < crossings.length ? crossings[i + 1]! : crossings[0]! + 2 * Math.PI;
+            if (tips.some((tip) => { while (tip < start) tip += 2 * Math.PI; return tip < stop; })) found.push([start, stop]);
+        });
+        return found;
+    };
+    const thickness = (r: number): number => {
+        const found = spans(r);
+        return found.reduce((sum, [a, b]) => sum + (b - a), 0) / found.length;
+    };
+
+    // An involute flank's half angle less its involute function is the same at every radius: the base circle where it's
+    // most nearly so is the flanks'
+    // Above the base circle of any standard angle, where small gears' flanks are still involute
+    const low = Math.max(rootRadius + 0.35 * (tipRadius - rootRadius), 0.985 * pitchRadius);
+    const high = tipRadius - 0.15 * (tipRadius - rootRadius);
+    const radii = Array.from({ length: 9 }, (_, i) => low + ((high - low) * i) / 8);
+    const half = radii.map((r) => thickness(r) / 2);
+    const spread = (base: number): number => {
+        const values = radii.map((r, i) => half[i]! + involute(Math.acos(Math.min(1, base / r))));
+        const mean = values.reduce((a, b) => a + b, 0) / values.length;
+        return values.reduce((sum, value) => sum + (value - mean) ** 2, 0);
+    };
+    let best = 0.8 * pitchRadius;
+    for (let base = 0.8 * pitchRadius; base < Math.min(0.995 * pitchRadius, low); base += pitchRadius / 4000) if (spread(base) < spread(best)) best = base;
+    const fitted = (Math.acos(best / pitchRadius) * 180) / Math.PI;
+    // FRC gears are cut at 14.5 or 20 degrees: the nearer. A large gear's flanks are nearly straight, so its fit is loose
+    const pressureAngle = Math.abs(fitted - 14.5) < Math.abs(fitted - 20) ? 14.5 : 20;
+
+    const alpha = (pressureAngle * Math.PI) / 180;
+    const flankOffset = ((thickness(pitchRadius) * pitchRadius - Math.PI / (2 * diametralPitch)) / 2) * Math.cos(alpha);
+    const centers = spans(pitchRadius)
+        .map(([a, b]) => ((((((a + b) / 2) * 180) / Math.PI) % 360) + 360) % 360 % (360 / teeth))
+        .sort((a, b) => a - b);
+    return {
+        teeth,
+        diametralPitch,
+        pressureAngle,
+        tipRadius: pyRound(tipRadius, 4),
+        rootRadius: pyRound(rootRadius, 4),
+        flankOffset: pyRound(flankOffset, 4),
+        toothAngle: pyRound(centers[Math.floor(centers.length / 2)]!, 2)
+    };
+}
+
+/** WCP's 20 DP gears on its SplineXS, hex and HXL pages, which `measure` reads; every other gear is sectioned. */
+export function isMeasured(listing: Listing): boolean {
+    return listing.vendor === "WCP" && listing.diametralPitch === 20 && ["SPLINE_XS", "HEX_3_8", "HEX_1_2", "HXL"].includes(listing.bore);
+}
+
 const command = scriptArguments(import.meta.url);
 if (command?.[0] === "measure") {
     const files = definitionFiles();
     const measured: Record<string, Measured> = {};
-    for (const listing of LISTINGS) {
+    for (const listing of LISTINGS.filter(isMeasured)) {
         const partNumber = listing.partNumber;
         measured[partNumber] = measure(StepFile.read(files, join(command[1]!, `${partNumber}.step`)), listing.teeth);
         console.log(partNumber);
@@ -588,8 +1244,52 @@ if (command?.[0] === "measure") {
     writeFileSync(MEASUREMENTS, jsonDumps(measured, 1) + "\n");
     process.exit();
 }
+if (command?.[0] === "sections") {
+    const nodeFs = await import("node:fs");
+    const tryLock = (path: string): boolean => {
+        try {
+            nodeFs.closeSync(nodeFs.openSync(path, "wx"));
+            return true;
+        } catch {
+            return false;
+        }
+    };
+    const files = definitionFiles();
+    const wanted = LISTINGS.filter((listing) => !isMeasured(listing) && (command.length < 3 || command.slice(2).includes(listing.partNumber)));
+    // WCP's engraving, where `engravingText` reads it: its STEP files are about Z, as `measure` reads them
+    const engraving = (listing: Listing): Measured["text"] => {
+        if (listing.vendor !== "WCP") return [];
+        const runs = measure(StepFile.read(files, join(command[1]!, `${listing.partNumber}.step`)), listing.teeth, listing.diametralPitch).text;
+        try {
+            for (const run of runs) engravingText(listing, run, runs);
+            return runs;
+        } catch (error) {
+            console.log(`${listing.partNumber}: no engraving, ${(error as Error).message}`);
+            return [];
+        }
+    };
+    await measureSectioned(command[1]!, wanted, (partNumber, measured, middle) => {
+        const listing = wanted.find((each) => each.partNumber === partNumber)!;
+        const text = engraving(listing).map((run) => ({ ...run, z: pyRound(run.z - middle, 4) }));
+        // Locked, so several processes can measure at once: each takes seconds a gear
+        const lock = `${SECTIONS_PATH}.lock`;
+        while (!tryLock(lock)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+        try {
+            const saved: Record<string, SectionedGear> = nodeFs.existsSync(SECTIONS_PATH) ? JSON.parse(nodeFs.readFileSync(SECTIONS_PATH, "utf8")) : {};
+            saved[partNumber] = { ...measured, text };
+            const sorted = Object.fromEntries(Object.entries(saved).sort(([a], [b]) => a.localeCompare(b)));
+            nodeFs.writeFileSync(SECTIONS_PATH, jsonDumps(sorted) + "\n");
+        } finally {
+            nodeFs.rmSync(lock);
+        }
+        console.log(`${partNumber}: ${measured.pressureAngle} degrees, ${measured.layers.length} layers, ${text.length} engraved`);
+    });
+    process.exit();
+}
 
 export const MEASURED = JSON.parse(definitionFiles().readText(MEASUREMENTS)) as Record<string, Measured>;
+export const SECTIONED: Record<string, Sectioned> =
+    definitionFiles().stat(SECTIONS_PATH) !== null ? JSON.parse(definitionFiles().readText(SECTIONS_PATH)) : {};
 
 // What WCP engraves
 
@@ -601,20 +1301,21 @@ export const MEASURED = JSON.parse(definitionFiles().readText(MEASUREMENTS)) as 
  */
 export function engravingText(listing: Listing, run: Measured["text"][number], runs: Measured["text"]): string {
     const apart = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 180);
+    const pitch = `${listing.diametralPitch}DP`;
     switch (run.letters) {
         case 3: {
             if (run.logo || run.z < 0 || runs.some((other) => other.letters === 8)) return "WCP";
-            const pitch = runs.find((other) => other.letters === 4 && other.z === run.z);
+            const pitchRun = runs.find((other) => other.letters === 4 && other.z === run.z);
             const rival = runs.find((other) => other !== run && other.letters === 3 && other.z === run.z && !other.logo);
-            if (pitch && rival && apart(rival.angle, pitch.angle) < apart(run.angle, pitch.angle)) return "WCP";
+            if (pitchRun && rival && apart(rival.angle, pitchRun.angle) < apart(run.angle, pitchRun.angle)) return "WCP";
             return `${listing.teeth}T`;
         }
         case 4:
-            return "20DP";
+            return pitch;
         case 6:
             return `${listing.centerDistance ?? listing.teeth}T-CD`;
         case 8:
-            return listing.rounded ? `${listing.teeth}T-20DP` : `${listing.teeth}T - 20DP`;
+            return listing.rounded ? `${listing.teeth}T-${pitch}` : `${listing.teeth}T - ${pitch}`;
     }
     throw new Error(`Can't tell what ${listing.partNumber}'s ${run.letters} letters at ${run.angle} degrees say`);
 }
@@ -624,34 +1325,65 @@ export function engravingText(listing: Listing, run: Measured["text"][number], r
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-/** A gear: what WCP lists, and what its STEP file measures. */
+/** A sectioned gear, as `sections` saves it: its engraving too, about its teeth's middle. */
+export type SectionedGear = Sectioned & { text: Measured["text"] };
+
+/** A gear: what its vendor lists, and what its STEP file measures, by `measure` or in sections. */
 export class Gear {
     constructor(
         readonly listing: Listing,
-        readonly measured: Measured
+        readonly measured: Measured | undefined,
+        readonly sectioned: SectionedGear | undefined
     ) {}
 
     get key(): Key {
-        return ["WCP", this.listing.bore, teethOption(this.listing)[0]];
+        return [this.listing.vendor, `DP_${this.listing.diametralPitch}`, this.listing.bore, teethOption(this.listing)[0]];
     }
 
     get name(): string {
         return this.listing.title;
     }
 
+    get vendorName(): string {
+        return VENDOR_NAMES[this.listing.vendor]!;
+    }
+
+    // WCP's aluminum is 7075; AndyMark doesn't say, so its is 6061, as gears.fs's
     get material(): string {
-        return this.listing.material === "ALUMINUM" ? "Aluminum - 7075" : "Steel";
+        switch (this.listing.material) {
+            case "ALUMINUM":
+                return this.listing.vendor === "WCP" ? "Aluminum - 7075" : "Aluminum - 6061";
+            case "BRASS":
+                return "Brass";
+        }
+        return "Steel";
     }
 
     get pitchDiameter(): number {
-        return this.listing.teeth / DIAMETRAL_PITCH;
+        return this.listing.teeth / this.listing.diametralPitch;
+    }
+
+    get faceWidth(): number {
+        return (this.measured ?? this.sectioned)!.faceWidth;
+    }
+
+    // Its overall width, hub and all
+    get width(): number {
+        return this.measured ? Math.max(this.measured.faceWidth, this.measured.hubLength ?? 0) : this.sectioned!.top - this.sectioned!.bottom;
+    }
+
+    get text(): Measured["text"] {
+        return (this.measured ?? this.sectioned)!.text;
     }
 }
 
 export const GEAR_LIST = LISTINGS.map((listing) => {
-    const measured = MEASURED[listing.partNumber];
-    if (measured === undefined) throw new Error(`${listing.partNumber} isn't measured: run gearTables.ts measure`);
-    return new Gear(listing, measured);
+    const measured = isMeasured(listing) ? MEASURED[listing.partNumber] : undefined;
+    const sectioned = isMeasured(listing) ? undefined : (SECTIONED[listing.partNumber] as SectionedGear | undefined);
+    if (measured === undefined && sectioned === undefined) {
+        throw new Error(`${listing.partNumber} isn't measured: run gearTables.ts ${isMeasured(listing) ? "measure" : "sections"}`);
+    }
+    return new Gear(listing, measured, sectioned);
 });
 
 export const GEARS = new KeyMap<Key, Gear>(keyOf, GEAR_LIST.map((gear): [Key, Gear] => [gear.key, gear]));
@@ -660,14 +1392,14 @@ if (GEARS.size !== GEAR_LIST.length) throw new Error("Two gears have the same op
 /** The MotionX holes each gear has, one profile for those cut alike, named for the first gear with it. */
 export const MOTION_X = new Map<string, { name: string; holes: NonNullable<Measured["holes"]> }>();
 for (const gear of GEAR_LIST) {
-    const holes = gear.measured.holes;
+    const holes = gear.measured?.holes;
     if (holes === undefined) continue;
     const text = JSON.stringify(holes);
     if (!MOTION_X.has(text)) MOTION_X.set(text, { name: gear.listing.partNumber, holes });
 }
 
 function motionXName(gear: Gear): string | undefined {
-    return gear.measured.holes && MOTION_X.get(JSON.stringify(gear.measured.holes))!.name;
+    return gear.measured?.holes && MOTION_X.get(JSON.stringify(gear.measured.holes))!.name;
 }
 
 function holeEntities(holes: NonNullable<Measured["holes"]>): Entity[] {
@@ -692,7 +1424,7 @@ export class Record_ {
         return {
             values: this.values,
             name: this.gear.name,
-            vendor: VENDOR_NAME,
+            vendor: this.gear.vendorName,
             partNumber: this.gear.listing.partNumber,
             material: this.gear.material
         };
@@ -700,14 +1432,15 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const COLUMNS = ["vendor", "bore", "teeth"];
+export const COLUMNS = ["vendor", "pitch", "bore", "teeth"];
 export const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", GearVendor],
+    pitch: ["Pitch", GearPitch],
     bore: ["Bore", GearBore],
     teeth: ["Teeth", GearTeeth]
 };
 // The most used: WCP's 20T steel gear on 1/2 in. hex (WCP-0734)
-export const DEFAULTS = ["WCP", "HEX_1_2", "T20_STEEL"];
+export const DEFAULTS = ["WCP", "DP_20", "HEX_1_2", "T20_STEEL"];
 
 export const TABLE = new LookupTable(COLUMNS, GEARS.keys());
 
@@ -761,15 +1494,52 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 
 const angle = (value: number): string => `${number(value)} * degree`;
 
-/** A gear's sizes and properties, as gears.fs reads them. */
-export function gearFields(gear: Gear): string {
-    const m = gear.measured;
-    const bore: Record<string, string> = { angle: angle(m.bore.angle ?? 0) };
-    if (m.bore.across !== undefined) bore.across = inch(m.bore.across);
-    if (m.bore.roundedDiameter !== undefined) bore.roundedDiameter = inch(m.bore.roundedDiameter);
-    const text = m.text.map((run) =>
+// A section's entities as `sketchSection` (gears.fs) draws them, in millimeters: a line `[0, its ends]`, an arc `[1,
+// its start, middle and end]`, a circle `[2, its center, its radius]`, a spline `[3, its points]`
+function sketchEntity(entity: SectionEntity): string {
+    const numbers = "line" in entity ? [0, ...entity.line] : "arc" in entity ? [1, ...entity.arc] : "circle" in entity ? [2, ...entity.circle] : [3, ...entity.spline.flat()];
+    return "[" + numbers.map(number).join(", ") + "]";
+}
+
+/**
+ * Each layer's sketch, one for layers drawn alike: many gears share a hub, web or bore. Each is named for the first
+ * gear and layer with it.
+ */
+export const LAYER_PROFILES = new Map<string, { name: string; profile: string; points: string }>();
+for (const gear of GEAR_LIST) {
+    gear.sectioned?.layers.forEach((layer, i) => {
+        const text = JSON.stringify(layer.faces);
+        if (LAYER_PROFILES.has(text)) return;
+        const points = layer.faces.map((face, j) => {
+            try {
+                return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
+            } catch (error) {
+                throw new Error(`${gear.listing.partNumber}'s layer ${i}, face ${j}: ${(error as Error).message}`);
+            }
+        });
+        LAYER_PROFILES.set(text, {
+            name: `${gear.listing.partNumber}/${i}`,
+            profile: `[${layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity).join(", ")}]`,
+            points: `[${points.join(", ")}]`
+        });
+    });
+}
+
+/** A sectioned gear's layers: each one's heights, and the name of its sketch in `LAYERS`. */
+function layerFields(sectioned: Sectioned): string {
+    return (
+        "[" +
+        sectioned.layers
+            .map((layer) => fields({ bottom: mm(layer.bottom), top: mm(layer.top), profile: string(LAYER_PROFILES.get(JSON.stringify(layer.faces))!.name) }))
+            .join(", ") +
+        "]"
+    );
+}
+
+function textFields(gear: Gear): string {
+    const text = gear.text.map((run) =>
         fields({
-            text: string(engravingText(gear.listing, run, m.text)),
+            text: string(engravingText(gear.listing, run, gear.text)),
             angle: angle(run.angle),
             radius: inch(run.radius),
             height: inch(run.height),
@@ -777,13 +1547,60 @@ export function gearFields(gear: Gear): string {
             top: String(run.z > 0)
         })
     );
+    return text.length ? `[${text.join(", ")}]` : "[]";
+}
+
+/** A gear's sizes and properties, as gears.fs reads them. */
+export function gearFields(gear: Gear): string {
+    const properties = {
+        name: string(gear.name),
+        vendor: string(gear.vendorName),
+        partNumber: string(gear.listing.partNumber),
+        material: GearMaterial.get(gear.listing.material)
+    };
+    const s = gear.sectioned;
+    if (s !== undefined) {
+        return fields({
+            ...properties,
+            teeth: number(s.teeth),
+            diametralPitch: number(s.diametralPitch),
+            pressureAngle: angle(s.pressureAngle),
+            tipRadius: inch(s.tipRadius),
+            rootRadius: inch(s.rootRadius),
+            flankOffset: inch(s.flankOffset),
+            toothAngle: angle(s.toothAngle),
+            faceWidth: inch(s.faceWidth),
+            bottom: inch(s.bottom),
+            top: inch(s.top),
+            coreRadius: inch(s.coreRadius),
+            layers: layerFields(s),
+            cones:
+                "[" +
+                s.cones
+                    .map((cone) =>
+                        fields({
+                            bottom: mm(cone.bottom),
+                            top: mm(cone.top),
+                            bottomRadius: mm(cone.bottomRadius),
+                            topRadius: mm(cone.topRadius),
+                            hole: String(cone.hole)
+                        })
+                    )
+                    .join(", ") +
+                "]",
+            text: textFields(gear)
+        });
+    }
+    const m = gear.measured!;
+    const bore: Record<string, string> = { angle: angle(m.bore.angle ?? 0) };
+    if (m.bore.across !== undefined) bore.across = inch(m.bore.across);
+    if (m.bore.roundedDiameter !== undefined) bore.roundedDiameter = inch(m.bore.roundedDiameter);
     const motionX = motionXName(gear);
     return fields({
-        name: string(gear.name),
-        vendor: string(VENDOR_NAME),
-        partNumber: string(gear.listing.partNumber),
-        material: GearMaterial.get(gear.listing.material),
+        ...properties,
         teeth: number(m.teeth),
+        diametralPitch: number(gear.listing.diametralPitch),
+        pressureAngle: angle(PRESSURE_ANGLE),
         tipRadius: inch(m.tipRadius),
         rootRadius: inch(m.rootRadius),
         flankOffset: inch(m.flankOffset),
@@ -814,13 +1631,14 @@ export function gearFields(gear: Gear): string {
               }
             : {}),
         ...(motionX ? { motionX: string(motionX) } : {}),
-        text: text.length ? `[${text.join(", ")}]` : "[]"
+        text: textFields(gear)
     });
 }
 
 export const CONTENTS = [
     new Import("core/sketchData.fs"),
     GearVendor,
+    GearPitch,
     GearBore,
     GearTeeth,
     GearMaterial,
@@ -829,11 +1647,17 @@ export const CONTENTS = [
         [...MOTION_X.values()].map(({ name, holes }): [string, Profile] => [string(name), new Profile(holeEntities(holes))])
     ),
     new Code(
-        "/** What WCP makes, by vendor, bore and teeth: each gear's sizes and properties, from its STEP file (see" +
-            " gearTables.ts). */\nexport const GEARS = " +
+        "/** Sectioned gears' layers, by name: each a sketch's entities in millimeters, as `sketchSection` draws them, and a" +
+            " point in each of its faces. */\nexport const LAYERS = {\n" +
+            [...LAYER_PROFILES.values()].map(({ name, profile, points }) => `    ${string(name)} : { "profile" : ${profile}, "points" : ${points} }`).join(",\n") +
+            "\n};"
+    ),
+    new Code(
+        "/** What each vendor makes, by vendor, pitch, bore and teeth: each gear's sizes and properties, from its STEP file" +
+            " (see gearTables.ts). */\nexport const GEARS = " +
             nested(
                 GEARS.items().map(([key, gear]): [Key, string] => [key, gearFields(gear)]),
-                [GearVendor, GearBore, GearTeeth]
+                [GearVendor, GearPitch, GearBore, GearTeeth]
             ) +
             ";"
     )
@@ -857,15 +1681,16 @@ export function manifest(): Record<string, unknown> {
         ),
         vendors: GearVendor.values.map((id) => ({ id, name: GearVendor.names![id] })),
         gears: GEAR_LIST.map((gear) => ({
-            vendor: "WCP",
+            vendor: gear.listing.vendor,
+            pitch: `DP_${gear.listing.diametralPitch}`,
             bore: gear.listing.bore,
             teeth: teethOption(gear.listing)[0],
             material: gear.listing.material,
             toothCount: gear.listing.teeth,
-            diametralPitch: DIAMETRAL_PITCH,
+            diametralPitch: gear.listing.diametralPitch,
             pitchDiameter: pyRound(gear.pitchDiameter * INCH, 9),
             ...(gear.listing.centerDistance !== undefined ? { centerDistanceTeeth: gear.listing.centerDistance } : {}),
-            width: pyRound(Math.max(gear.measured.faceWidth, gear.measured.hubLength ?? 0) * INCH, 9),
+            width: pyRound(gear.width * INCH, 9),
             partNumber: gear.listing.partNumber
         }))
     };

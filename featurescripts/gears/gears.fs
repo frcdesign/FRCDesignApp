@@ -16,12 +16,15 @@ export import(path : "gears/gearTables.gen.fs", version : "");
 import(path : "bearings/bearings.fs", version : "");
 
 /**
- * FRCDesign's library gears, generated for FRCDesignApp: WCP's 20 DP spur gears, in a Part Studio whose configuration
- * sets every parameter and offers only what's made (see gearTables.ts), so this dialog is a flat list of enums.
+ * FRCDesign's library gears, generated for FRCDesignApp: WCP's, AndyMark's and REV's spur gears, in a Part Studio whose
+ * configuration sets every parameter and offers only what's made (see gearTables.ts), so this dialog is a flat list of
+ * enums.
  *
- * Each gear is built as WCP's STEP file has it, centered on the origin along the Z axis: its teeth, hub, bore, pocket,
- * MotionX holes and engraving, each where WCP's model puts it. It has a mate connector at the origin pointing up, and
- * one on each end of its hub, pointing out.
+ * Each gear is built as its vendor's STEP file has it, centered on the origin along the Z axis, its teeth's faces about
+ * the origin. WCP's 20 DP SplineXS, hex and HXL gears are built from what's measured of them: their teeth, hub, bore,
+ * pocket, MotionX holes and engraving, each where WCP's model puts it. Every other gear is its teeth round its vendor's
+ * model, cut into layers (`buildSectionedBody`). It has a mate connector at the origin pointing up, and one on each end,
+ * pointing out.
  */
 annotation { "Feature Type Name" : "Gear",
         "Feature Type Description" : "A gear from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -31,6 +34,9 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.vendor is GearVendor;
 
+        annotation { "Name" : "Pitch", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.pitch is GearPitch;
+
         annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.bore is GearBore;
 
@@ -38,7 +44,11 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
         definition.teeth is GearTeeth;
     }
     {
-        const choices = resolveChoices(GEARS, definition, ["vendor", "bore", "teeth"]);
+        const choices = resolveChoices(GEARS, definition, ["vendor", "pitch", "bore", "teeth"]);
+        if (choices.unmade == "pitch")
+        {
+            throw regenError("Selected vendor does not make this pitch, change the pitch.", ["pitch"]);
+        }
         if (choices.unmade == "bore")
         {
             throw regenError("Selected vendor does not make this bore, change the bore.", ["bore"]);
@@ -48,35 +58,48 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
             throw regenError("Selected vendor does not make this gear with this bore, change the teeth.", ["teeth"]);
         }
         const gear = choices.made;
-        const top = max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2;
+        const ends = gearEnds(gear);
 
-        // 1. Its teeth, and its hub
-        const body = buildGearBody(context, id, gear);
-
-        // 2. Its pocket, MotionX holes, hub notch and engraving
-        if (gear.pocket != undefined)
+        var body;
+        if (gear.layers != undefined)
         {
-            cutPocket(context, id + "pocket", body, gear);
-        }
-        if (gear.motionX != undefined)
-        {
-            cutMotionX(context, id + "motionX", body, gear);
-        }
-        if (gear.notch != undefined)
-        {
-            cutNotch(context, id + "notch", body, gear);
-        }
-        for (var i, engraving in gear.text)
-        {
-            engrave(context, id + ("text" ~ i), body, engraving);
-        }
-
-        // 3. Its bore
-        cutBores(context, id + "bore", gearBore(choices.definition.bore, gear), [rotatedPlane(gear.bore.angle)], [undefined], [body],
-            function(rebuildId is Id)
+            // 1. Its teeth round its vendor's model
+            body = buildSectionedBody(context, id, gear);
+            for (var i, engraving in gear.text)
             {
-                buildGearBody(context, rebuildId, gear);
-            });
+                engrave(context, id + ("text" ~ i), body, engraving);
+            }
+        }
+        else
+        {
+            // 1. Its teeth, and its hub
+            body = buildGearBody(context, id, gear);
+
+            // 2. Its pocket, MotionX holes, hub notch and engraving
+            if (gear.pocket != undefined)
+            {
+                cutPocket(context, id + "pocket", body, gear);
+            }
+            if (gear.motionX != undefined)
+            {
+                cutMotionX(context, id + "motionX", body, gear);
+            }
+            if (gear.notch != undefined)
+            {
+                cutNotch(context, id + "notch", body, gear);
+            }
+            for (var i, engraving in gear.text)
+            {
+                engrave(context, id + ("text" ~ i), body, engraving);
+            }
+
+            // 3. Its bore
+            cutBores(context, id + "bore", gearBore(choices.definition.bore, gear), [rotatedPlane(gear.bore.angle)], [undefined], [body],
+                function(rebuildId is Id)
+                {
+                    buildGearBody(context, rebuildId, gear);
+                });
+        }
 
         // 4. Seat it, and mark its ends, each pointing out
         opMateConnector(context, id + "mateConnector", {
@@ -84,35 +107,75 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
                     "owner" : body
                 });
         opMateConnector(context, id + "topMateConnector", {
-                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, top), X_DIRECTION, Z_DIRECTION),
+                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, ends.top), X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
         opMateConnector(context, id + "bottomMateConnector", {
-                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, -top), X_DIRECTION, -Z_DIRECTION),
+                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, ends.bottom), X_DIRECTION, -Z_DIRECTION),
                     "owner" : body
                 });
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setGearProperties(context, body, gear);
+        setGearProperties(context, body, gear, choices.definition.vendor);
     });
 
-// A fillet's radius, as a fraction of the full round's: WCP's are as full as fits below the involute
+// A fillet's radius, as a fraction of the full round's: vendors' are as full as fits below the involute
 const ROOT_FILLET = 1;
-const DIAMETRAL_PITCH = 20;
-const PRESSURE_ANGLE = 14.5 * degree;
 
 /**
- * A gear's tooth form: Robot gear's involute, with its flanks, tips and roots where WCP's model has them.
+ * Where a gear ends along Z: its hub's or its teeth's ends about the origin, or a sectioned gear's own.
+ *
+ * @returns {{ "top" : ValueWithUnits, "bottom" : ValueWithUnits }}
  */
-export function wcpGearForm(gear is map) returns map
+export function gearEnds(gear is map) returns map
 {
-    var form = getGearForm(inch / DIAMETRAL_PITCH, gear.teeth, PRESSURE_ANGLE, ROOT_FILLET, gear.flankOffset);
+    if (gear.top != undefined)
+    {
+        return { "top" : gear.top, "bottom" : gear.bottom };
+    }
+    const top = max(gear.faceWidth, gear.hubLength ?? 0 * meter) / 2;
+    return { "top" : top, "bottom" : -top };
+}
+
+/**
+ * A gear's tooth form: Robot gear's involute at its pitch and pressure angle, with its flanks, tips and roots where its
+ * vendor's model has them.
+ */
+export function libraryGearForm(gear is map) returns map
+{
+    var form = getGearForm(inch / gear.diametralPitch, gear.teeth, gear.pressureAngle, ROOT_FILLET, gear.flankOffset);
     form.tipRadius = gear.tipRadius;
     form.rootRadius = gear.rootRadius;
-    // WCP's involutes reach down to the base circle (or the root, above it), with the largest fillet below that fits
+    // Vendors' involutes reach down to the base circle (or the root, above it), with the largest fillet below that fits
     form.contactRadius = max(form.baseRadius, form.rootRadius);
+    // A pinion thickened to mesh at a larger center distance is nearly pointed: where its involutes would meet below
+    // its tip, its tip is where they're TIP_LAND apart
+    const land = function(radius is ValueWithUnits) returns ValueWithUnits
+        {
+            return 2 * radius * toothHalfAngle(form, radius) / radian - TIP_LAND;
+        };
+    if (land(form.tipRadius) < 0 * meter)
+    {
+        var low = form.contactRadius;
+        var high = form.tipRadius;
+        for (var i = 0; i < 40; i += 1)
+        {
+            const middle = (low + high) / 2;
+            if (land(middle) > 0 * meter)
+            {
+                low = middle;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+        form.tipRadius = low;
+    }
     return form;
 }
+
+const TIP_LAND = 0.002 * inch;
 
 /**
  * The XY plane, turned `angle` about Z.
@@ -124,7 +187,7 @@ function rotatedPlane(angle is ValueWithUnits) returns Plane
 
 function buildGearBody(context is Context, id is Id, gear is map) returns Query
 {
-    sketchGearProfile(context, id + "profile", rotatedPlane(gear.toothAngle), wcpGearForm(gear), undefined);
+    sketchGearProfile(context, id + "profile", rotatedPlane(gear.toothAngle), libraryGearForm(gear), undefined);
     opExtrude(context, id + "teeth", {
                 "entities" : qCreatedBy(id + "profile", EntityType.FACE),
                 "direction" : Z_DIRECTION,
@@ -154,6 +217,160 @@ function buildGearBody(context is Context, id is Id, gear is map) returns Query
     }
     cleanup(context, id + "deleteProfile", qUnion([qCreatedBy(id + "profile", EntityType.BODY), qCreatedBy(id + "hubSketch", EntityType.BODY)]));
     return body;
+}
+
+/**
+ * A gear from its vendor's model: its teeth, Robot gear's involute out from `coreRadius`, and inside that across its
+ * teeth, and all of it beyond them, the vendor's model in layers. Each layer is a sketch of its section between two
+ * heights (`LAYERS`), its faces found by a point in each, extruded between them.
+ */
+export function buildSectionedBody(context is Context, id is Id, gear is map) returns Query
+{
+    sketchGearProfile(context, id + "profile", rotatedPlane(gear.toothAngle), libraryGearForm(gear), undefined);
+    opExtrude(context, id + "teeth", {
+                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : gear.faceWidth / 2,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : gear.faceWidth / 2
+            });
+    const body = qCreatedBy(id + "teeth", EntityType.BODY);
+    const core = newSketchOnPlane(context, id + "core", { "sketchPlane" : XY_PLANE });
+    // Inside the layers' edge, so they overlap and join
+    skCircle(core, "core", { "center" : vector(0, 0) * meter, "radius" : gear.coreRadius - 0.025 * millimeter });
+    skSolve(core);
+    opExtrude(context, id + "coreCut", {
+                "entities" : qSketchRegion(id + "core"),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.THROUGH_ALL,
+                "startBound" : BoundingType.THROUGH_ALL
+            });
+    opBoolean(context, id + "ring", {
+                "tools" : qCreatedBy(id + "coreCut", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    // Chamfers on its teeth are cut from them alone, where it's simplest: the rest once it's joined
+    const trimsTeeth = function(cone is map) returns boolean
+        {
+            return !cone.hole && max(cone.bottomRadius, cone.topRadius) > gear.coreRadius;
+        };
+    for (var i, cone in gear.cones)
+    {
+        if (trimsTeeth(cone))
+        {
+            cutCone(context, id + ("cone" ~ i), body, cone);
+        }
+    }
+
+    var layers = [];
+    for (var i, layer in gear.layers)
+    {
+        const layerId = id + ("layer" ~ i);
+        const section = LAYERS[layer.profile];
+        const sketch = newSketchOnPlane(context, layerId + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION) });
+        sketchSection(sketch, section.profile);
+        skSolve(sketch);
+        const regions = qSketchRegion(layerId + "sketch");
+        opExtrude(context, layerId + "extrude", {
+                    "entities" : qUnion(mapArray(section.points, function(point)
+                            {
+                                return qContainsPoint(regions, vector(point[0], point[1], layer.bottom));
+                            })),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : layer.top - layer.bottom
+                });
+        layers = append(layers, qCreatedBy(layerId + "extrude", EntityType.BODY));
+    }
+    opBoolean(context, id + "union", {
+                "tools" : qUnion(append(layers, body)),
+                "operationType" : BooleanOperationType.UNION
+            });
+    // The one solid left, whichever of its pieces it's kept as
+    const solid = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
+    for (var i, cone in gear.cones)
+    {
+        if (!trimsTeeth(cone))
+        {
+            cutCone(context, id + ("cone" ~ i), solid, cone);
+        }
+    }
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    return solid;
+}
+
+/**
+ * The ring a cone cuts away (in the plane of the axis: x out from it, y along it): between the radius of its fuller end
+ * and the cone. A countersink widens from its narrow end. A chamfer narrows from its wide end, and its ring reaches
+ * `CHAMFER_CLEARANCE` past it, so it leaves no sliver of what it trims.
+ */
+export function coneSection(cone is map) returns array
+{
+    const narrow = min(cone.bottomRadius, cone.topRadius);
+    const wide = max(cone.bottomRadius, cone.topRadius);
+    const wideAt = cone.bottomRadius > cone.topRadius ? cone.bottom : cone.top;
+    const narrowAt = cone.bottomRadius > cone.topRadius ? cone.top : cone.bottom;
+    // Its fuller end is the narrow one for a hole, the wide one round a hub
+    return cone.hole ? [vector(narrow, narrowAt), vector(wide, wideAt), vector(narrow, wideAt)]
+        : [vector(wide, wideAt), vector(narrow, narrowAt), vector(wide + CHAMFER_CLEARANCE, narrowAt), vector(wide + CHAMFER_CLEARANCE, wideAt)];
+}
+
+const CHAMFER_CLEARANCE = 0.5 * millimeter;
+
+function cutCone(context is Context, id is Id, body is Query, cone is map)
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
+    const section = coneSection(cone);
+    skPolyline(sketch, "ring", { "points" : append(section, section[0]) });
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                "angleForward" : 360 * degree
+            });
+    opBoolean(context, id + "cut", {
+                "tools" : qCreatedBy(id + "revolve", EntityType.BODY),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+}
+
+/**
+ * Adds a layer's section to `sketch`: its entities as gearTables.ts writes them, in millimeters.
+ */
+function sketchSection(sketch is Sketch, entities is array)
+{
+    const at = function(x is number, y is number) returns Vector
+        {
+            return vector(x, y) * millimeter;
+        };
+    for (var i, entity in entities)
+    {
+        const name = "section" ~ i;
+        if (entity[0] == 0)
+        {
+            skLineSegment(sketch, name, { "start" : at(entity[1], entity[2]), "end" : at(entity[3], entity[4]) });
+        }
+        else if (entity[0] == 1)
+        {
+            skArc(sketch, name, { "start" : at(entity[1], entity[2]), "mid" : at(entity[3], entity[4]), "end" : at(entity[5], entity[6]) });
+        }
+        else if (entity[0] == 2)
+        {
+            skCircle(sketch, name, { "center" : at(entity[1], entity[2]), "radius" : entity[3] * millimeter });
+        }
+        else
+        {
+            var points = [];
+            for (var j = 1; j < size(entity); j += 2)
+            {
+                points = append(points, at(entity[j], entity[j + 1]));
+            }
+            skFitSpline(sketch, name, { "points" : points });
+        }
+    }
 }
 
 /**
@@ -349,16 +566,35 @@ export function gearBore(bore is GearBore, gear is map) returns Bore
             } as Bore;
 }
 
-// WCP's aluminum gears' color, #DED3B5
+// Aluminum gears' color, #DED3B5: WCP's
 const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
+const BRASS = material("Brass", 0.307 * pound / inch ^ 3);
 
-function setGearProperties(context is Context, body is Query, gear is map)
+/**
+ * A gear's material and color: WCP's aluminum is 7075-T6, and AndyMark doesn't say, so its is 6061; steel is 4140,
+ * black but for AndyMark's, which is zinc plated.
+ *
+ * @returns {{ "material" : Material, "appearance" : Color }}
+ */
+export function gearMaterial(gear is map, vendor is GearVendor) returns map
+{
+    if (gear.material == GearMaterial.ALUMINUM)
+    {
+        return { "material" : vendor == GearVendor.WCP ? ALUMINUM_7075 : ALUMINUM, "appearance" : ALUMINUM_GEAR_COLOR };
+    }
+    if (gear.material == GearMaterial.BRASS)
+    {
+        return { "material" : BRASS, "appearance" : BRASS_YELLOW };
+    }
+    return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? ZINC_COATED_STEEL : BLACK };
+}
+
+function setGearProperties(context is Context, body is Query, gear is map, vendor is GearVendor)
 {
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : gear.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : gear.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : gear.partNumber });
-    // WCP's aluminum gears are 7075-T6; its steel ones 4140, black
-    const aluminum = gear.material == GearMaterial.ALUMINUM;
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : aluminum ? ALUMINUM_7075 : STEEL });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : aluminum ? ALUMINUM_GEAR_COLOR : BLACK });
+    const made = gearMaterial(gear, vendor);
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : made.material });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : made.appearance });
 }

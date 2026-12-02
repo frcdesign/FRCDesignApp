@@ -100,6 +100,32 @@ it.each([
     expect(Math.abs((hi[2] - lo[2]) / 0.0254 - width)).toBeLessThan(0.0015);
 }, 120_000);
 
+it.each([
+    // Each vendor's: pocketed, hubbed and notched, keyed, splined, 32 DP, and WCP's engraved SplineXL
+    [{ vendor: "AM", pitch: "DP_20", bore: "HEX_1_2", teeth: "T40_STEEL_POCKETED" }, "am-3487"],
+    [{ vendor: "AM", pitch: "DP_32", bore: "HEX_1_2", teeth: "T85_STEEL_POCKETED" }, "am-4335"],
+    [{ vendor: "AM", pitch: "DP_20", bore: "FALCON", teeth: "T12_STEEL" }, "am-4146"],
+    [{ vendor: "REV", pitch: "DP_20", bore: "HEX_1_2", teeth: "T18_STEEL" }, "REV-21-1920"],
+    [{ vendor: "REV", pitch: "DP_20", bore: "HEX_1_2", teeth: "T50_STEEL_POCKETED" }, "REV-21-1936"],
+    [{ vendor: "REV", pitch: "DP_20", bore: "SPLINE_XS", teeth: "T24_STEEL" }, "REV-21-4005"],
+    [{ vendor: "REV", pitch: "DP_20", bore: "KEY_8MM", teeth: "T10_STEEL_CD12" }, "REV-21-1998"],
+    [{ vendor: "WCP", pitch: "DP_20", bore: "KEY_8MM", teeth: "T12_STEEL" }, "WCP-0901"],
+    [{ vendor: "WCP", pitch: "DP_20", bore: "FALCON", teeth: "T12_STEEL" }, "WCP-0493"],
+    [{ vendor: "WCP", pitch: "DP_20", bore: "SPLINE_XL", teeth: "T60_ALUMINUM" }, "WCP-1204"],
+    [{ vendor: "WCP", pitch: "DP_20", bore: "SPLINE_XL", teeth: "T40_STEEL" }, "WCP-1085"],
+    [{ vendor: "WCP", pitch: "DP_32", bore: "HEX_3_8", teeth: "T100_STEEL" }, "WCP-0749"]
+])("gears %j measure its vendor's model, %s", (choices, partNumber) => {
+    const ref = studios.get("gears/gear")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(model.parts()).toHaveLength(1);
+    const volume = volumeProperties(model.parts()[0]!.shape!).volume / 0.0254 ** 3;
+    // What gearTables.ts's `measureSectioned` read of its STEP file, in cubic inches. Within 4%: its teeth's roots are
+    // Robot gear's (WCP's 12T pinions are 2.5% over), and a layer is its middle's section (WCP-0749's filleted
+    // pocket floors are 3.9% under)
+    const sections = JSON.parse(fs.readFileSync(join(config.codeDir, "gears", "vendor", "gear-sections.json"), "utf8")) as Record<string, { volume: number }>;
+    expect(Math.abs(volume / sections[partNumber]!.volume - 1)).toBeLessThan(0.04);
+}, 120_000);
+
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const code = await renderCommand(config, {
