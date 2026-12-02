@@ -24,6 +24,8 @@ import {
 } from "../auto-assembly/run-summary";
 import { ProblemKind, ProblemSeverity } from "../auto-assembly/contract";
 
+import type { TeamCategory } from "../teams/contract";
+
 // Not a D1 table: an event's columns are declared beside the event log.
 export type { LoggedEvent } from "./event-columns";
 
@@ -390,4 +392,28 @@ export const dailyFeatureUsers = sqliteTable(
             .on(t.feature, t.day)
             .where(sql`${t.times} is null`)
     ]
+);
+
+/** A team's count in each category a day: every use, and each feature `featuresOf` gives. */
+export const dailyTeamMetrics = sqliteTable(
+    "daily_team_metrics",
+    {
+        teamId: text("team_id").notNull(),
+        day: text("day").notNull(),
+        category: text("category").$type<TeamCategory>().notNull(),
+        count: integer("count").notNull().default(0)
+    },
+    // Category and day first, so a year's ranking of every team is an index range.
+    (t) => [primaryKey({ columns: [t.category, t.day, t.teamId] })]
+);
+
+/** Who did anything credited to a team on a day: its active members. */
+export const dailyTeamUsers = sqliteTable(
+    "daily_team_users",
+    {
+        teamId: text("team_id").notNull(),
+        day: text("day").notNull(),
+        userId: text("user_id").notNull()
+    },
+    (t) => [primaryKey({ columns: [t.teamId, t.day, t.userId] })]
 );

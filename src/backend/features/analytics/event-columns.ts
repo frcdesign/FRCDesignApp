@@ -85,7 +85,9 @@ export const eventColumns = sqliteTable("events", {
     // An Auto Assembly check that answered problems: each, on its pick; from schema version 5.
     assemblyCheck: text("assembly_check", {
         mode: "json"
-    }).$type<AssemblyCheckSummary | null>()
+    }).$type<AssemblyCheckSummary | null>(),
+    // The team the event is credited to (`resolveTeamContext`); null for none, and before schema version 6.
+    teamId: text("team_id")
 });
 
 /** One row of the log: everything the rollups are derived from. */

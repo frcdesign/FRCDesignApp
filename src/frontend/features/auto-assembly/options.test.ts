@@ -8,8 +8,10 @@ import {
 import {
     FastenerKind,
     GENERIC,
-    isMade
+    isMade,
+    StudioInput
 } from "@backend/features/auto-assembly/studios";
+import { Vendor } from "@backend/features/library/vendors";
 import {
     type Choices,
     defaultChoices,
@@ -17,6 +19,7 @@ import {
     Part,
     settleChoices
 } from "./options";
+import { GenericVendorPolicy } from "@backend/features/teams/contract";
 import { FormInput } from "./parameters";
 
 function choices(extra: Partial<Choices> = {}): Choices {
@@ -124,5 +127,75 @@ describe("settleChoices", () => {
         const manual = sent(StopCondition.MAX_LENGTH, FastenerMode.PRESET);
         expect(manual.stop).toBe(StopCondition.ALL_HOLES);
         expect(manual.maxLength).toBeUndefined();
+    });
+});
+
+describe("the team's vendor preferences", () => {
+    function settledWith(
+        generic: GenericVendorPolicy,
+        extra: Partial<Choices> = {},
+        ranking: Vendor[] = [Vendor.VEX, Vendor.MCM, Vendor.WCP]
+    ) {
+        return settleChoices(FASTENER_SET, choices(extra), {
+            ranking,
+            generic
+        });
+    }
+    const pickedGeneric = { screw: { [StudioInput.VENDOR]: GENERIC } };
+    const pickedWcp = { screw: { [StudioInput.VENDOR]: "WCP" } };
+
+    it("opens on the best-ranked vendor making screws, by code or name", () => {
+        const settled = settledWith(GenericVendorPolicy.ANY);
+        expect(settled.screw.vendor).toBe("MCMASTER");
+        expect(settled.parts[Part.NUT]?.vendor).toBe("MCMASTER");
+        // A ranking naming none of the catalog's leaves the studio's default.
+        expect(
+            settledWith(GenericVendorPolicy.ANY, {}, [Vendor.VEX]).screw.vendor
+        ).toBe(GENERIC);
+    });
+
+    it("keeps a vendor somebody picked, but under Require and Ban", () => {
+        expect(
+            settledWith(GenericVendorPolicy.ANY, pickedWcp).screw.vendor
+        ).toBe("WCP");
+        expect(
+            settledWith(GenericVendorPolicy.AVOID, pickedGeneric).screw.vendor
+        ).toBe(GENERIC);
+        expect(
+            settledWith(GenericVendorPolicy.REQUIRE, pickedWcp).screw.vendor
+        ).toBe(GENERIC);
+        expect(
+            settledWith(GenericVendorPolicy.BAN, pickedGeneric).screw.vendor
+        ).toBe("MCMASTER");
+    });
+
+    it("opens on Generic when preferred, and on the best other vendor when avoided", () => {
+        expect(settledWith(GenericVendorPolicy.PREFER).screw.vendor).toBe(
+            GENERIC
+        );
+        expect(
+            settledWith(GenericVendorPolicy.AVOID, {}, [Vendor.WCP]).screw
+                .vendor
+        ).toBe("WCP");
+        // Nothing ranked: the catalog's first other vendor.
+        expect(
+            settledWith(GenericVendorPolicy.AVOID, {}, []).screw.vendor
+        ).not.toBe(GENERIC);
+    });
+
+    it("keeps Generic out of every part under Ban", () => {
+        for (const vendor of ["WCP", "MCMASTER", "REV", "ANDYMARK"]) {
+            const settled = settledWith(GenericVendorPolicy.BAN, {
+                screw: { [StudioInput.VENDOR]: vendor },
+                parts: {
+                    [Part.SCREW_WASHER]: { [StudioInput.VENDOR]: GENERIC },
+                    [Part.NUT]: { [StudioInput.VENDOR]: GENERIC },
+                    [Part.NUT_WASHER]: {}
+                }
+            });
+            for (const part of Object.values(Part)) {
+                expect(settled.parts[part]?.vendor).not.toBe(GENERIC);
+            }
+        }
     });
 });

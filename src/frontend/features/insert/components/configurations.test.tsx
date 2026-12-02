@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { describe, expect, it } from "vitest";
-import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     type ConfigurationResult,
     type PartialSelection,
     type SearchRecord,
+    ParameterRole,
     VisibilityType
 } from "@backend/features/configurations/contract";
 import {
@@ -19,7 +20,33 @@ import {
     renderWithProviders
 } from "../../../../__test_utils__/render";
 import { configurationQueryKey } from "../../../lib/query-keys";
-import { ConfigurationWrapper, type SelectionReport } from "./configurations";
+import { QuantityType, Unit } from "@backend/features/configurations/enums";
+import {
+    DEFAULT_TEAM_SETTINGS,
+    GenericVendorPolicy,
+    type TeamSettings
+} from "@backend/features/teams/contract";
+import { Vendor } from "@backend/features/library/vendors";
+
+const mocks = vi.hoisted(() => ({
+    teamSettings: undefined as TeamSettings | undefined
+}));
+
+// The team's colors come from its context, which needs a router to resolve.
+vi.mock("../../teams/queries", async () => {
+    const { toVendorPreferences } =
+        await import("@backend/features/teams/contract");
+    return {
+        useCurrentTeamSettings: () => mocks.teamSettings,
+        useVendorPreferences: () => ({
+            preferences: toVendorPreferences(mocks.teamSettings),
+            isSettled: true
+        })
+    };
+});
+
+const { ConfigurationWrapper } = await import("./configurations");
+type SelectionReport = import("./configurations").SelectionReport;
 
 const size = enumParam("size", ["small", "large"]);
 const length = quantityParam("length");
@@ -198,5 +225,83 @@ describe("ConfigurationWrapper", () => {
         expect(input).toHaveProperty("readOnly", true);
         expect((input as HTMLInputElement).value).toMatch(/^[0-9a-f-]{36}$/);
         expect(lastReport().overrides).toEqual({});
+    });
+
+    it("draws three color channels as one Color, offering the team's", async () => {
+        const user = userEvent.setup();
+        mocks.teamSettings = {
+            ...DEFAULT_TEAM_SETTINGS,
+            colors: [{ name: "Poof Orange", hex: "#ff8000" }]
+        };
+        const channel = (name: string) => ({
+            ...quantityParam(name, {
+                quantityType: QuantityType.INTEGER,
+                unit: Unit.UNITLESS,
+                defaultValue: 0,
+                max: 255
+            }),
+            role: ParameterRole.COLOR_CHANNEL
+        });
+        const { lastReport } = renderPanel({
+            parameters: [
+                size,
+                channel("Red"),
+                channel("Green"),
+                channel("Blue")
+            ],
+            records: []
+        });
+
+        await user.click(await screen.findByLabelText("Color"));
+        await user.click(await screen.findByText("Poof Orange"));
+
+        expect(screen.queryByLabelText("Red")).toBeNull();
+        expect(lastReport().selection).toMatchObject({
+            Red: "255",
+            Green: "128",
+            Blue: "0"
+        });
+        mocks.teamSettings = undefined;
+    });
+
+    it("holds a Vendor list to the team's Generic policy", async () => {
+        const user = userEvent.setup();
+        const vendor = {
+            ...enumParam("vendor", []),
+            name: "Vendor",
+            default: "generic",
+            options: [
+                { id: "generic", name: "Generic" },
+                { id: "wcp", name: "West Coast Products" },
+                { id: "rev", name: "REV Robotics" }
+            ],
+            role: ParameterRole.VENDOR
+        };
+        mocks.teamSettings = {
+            ...DEFAULT_TEAM_SETTINGS,
+            vendorRanking: [Vendor.REV],
+            genericVendor: GenericVendorPolicy.BAN
+        };
+        const banned = renderPanel({ parameters: [vendor], records: [] });
+
+        await user.click(await screen.findByLabelText("Vendor"));
+        expect(screen.queryByRole("option", { name: "Generic" })).toBeNull();
+        expect(banned.lastReport().selection).toEqual({ vendor: "rev" });
+        cleanup();
+
+        mocks.teamSettings = {
+            ...DEFAULT_TEAM_SETTINGS,
+            genericVendor: GenericVendorPolicy.REQUIRE
+        };
+        const required = renderPanel(
+            { parameters: [size, vendor], records: [] },
+            { vendor: "wcp" }
+        );
+        await screen.findByLabelText("size");
+        expect(screen.queryByLabelText("Vendor")).toBeNull();
+        expect(required.lastReport().selection).toMatchObject({
+            vendor: "generic"
+        });
+        mocks.teamSettings = undefined;
     });
 });

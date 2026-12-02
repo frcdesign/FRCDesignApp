@@ -214,7 +214,8 @@ const EMPTY_EVENT: Omit<
     reportTeamNumber: null,
     featureType: null,
     assemblyRun: null,
-    assemblyCheck: null
+    assemblyCheck: null,
+    teamId: null
 };
 
 /** Mulberry32: small, and the same sequence for the same seed. */

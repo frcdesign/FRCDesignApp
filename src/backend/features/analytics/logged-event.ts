@@ -29,6 +29,7 @@ export type EventCore = Pick<
     | "libraryId"
     | "userId"
     | "schemaVersion"
+    | "teamId"
 >;
 
 /** What only a version run fills in. */
@@ -202,8 +203,7 @@ function targetOf(event: LoggedEvent): UseTarget | undefined {
         case EventType.INSERT:
             // The two enums share their values.
             return (event.targetElementType ?? undefined) as
-                | UseTarget
-                | undefined;
+                UseTarget | undefined;
         default:
             return undefined;
     }

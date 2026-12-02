@@ -100,6 +100,7 @@ function fakeContext(userId = TEST_USER_ID): AppContext {
 /** An insert of an unconfigurable part. */
 function insertEvent(overrides: Partial<InsertEvent> = {}): InsertEvent {
     return {
+        targetDocumentId: "doc-target",
         libraryId: TEST_LIBRARY_ID,
         path: TEST_PART_STUDIO_PATH,
         insertableId: TEST_PART_STUDIO_ID,
@@ -565,6 +566,7 @@ describe("tracking", () => {
         /** A download from search; it carries none of an insert's own flags. */
         function downloadEvent(overrides: Partial<UseEvent> = {}): UseEvent {
             return {
+                targetDocumentId: undefined,
                 libraryId: TEST_LIBRARY_ID,
                 path: TEST_PART_STUDIO_PATH,
                 insertableId: TEST_PART_STUDIO_ID,
@@ -674,7 +676,7 @@ describe("tracking", () => {
 
     describe("trackAppOpen", () => {
         it("counts an open under no library", async () => {
-            await trackAppOpen(fakeContext());
+            await trackAppOpen(fakeContext(), undefined);
 
             const event = loggedEvents()[0];
             expect(event).toMatchObject({
@@ -692,7 +694,7 @@ describe("tracking", () => {
         });
 
         it("writes none of the library rollups", async () => {
-            await trackAppOpen(fakeContext());
+            await trackAppOpen(fakeContext(), undefined);
 
             expect(await db.select().from(dailyMetrics).all()).toEqual([]);
             expect(await db.select().from(userStats).all()).toEqual([]);
@@ -702,8 +704,8 @@ describe("tracking", () => {
         });
 
         it("adds to the day it is already counted under", async () => {
-            await trackAppOpen(fakeContext());
-            await trackAppOpen(fakeContext());
+            await trackAppOpen(fakeContext(), undefined);
+            await trackAppOpen(fakeContext(), undefined);
 
             const rows = await db.select().from(dailyAppOpens).all();
             expect(rows).toHaveLength(1);
@@ -720,6 +722,7 @@ describe("tracking", () => {
         const pushed = (status: VersionJobStatus) =>
             trackVersionRun(env, {
                 userId: TEST_USER_ID,
+                documentId: "doc-target",
                 kind: VersionJobKind.PUSH,
                 scope: PushScopeKind.CHILDREN,
                 status
@@ -793,10 +796,11 @@ describe("tracking", () => {
         });
 
         it("adds each run to the day's runs, settings, holes and stacks", async () => {
-            await trackAssemblyRun(env, TEST_USER_ID, summary());
+            await trackAssemblyRun(env, TEST_USER_ID, "assembly-doc", summary());
             await trackAssemblyRun(
                 env,
                 TEST_USER_ID,
+                "assembly-doc",
                 summary({
                     flip: FlipKind.HOLES,
                     end: RunEnd.PARTIAL,
@@ -814,6 +818,7 @@ describe("tracking", () => {
             await trackAssemblyRun(
                 env,
                 TEST_USER_ID,
+                "assembly-doc",
                 summary({
                     sizing: AssemblySizing.MANUAL,
                     end: RunEnd.NOTHING_TO_FASTEN,
@@ -881,7 +886,7 @@ describe("tracking", () => {
         });
 
         it("records the run under no library, its summary in the log's data", async () => {
-            await trackAssemblyRun(env, TEST_USER_ID, summary());
+            await trackAssemblyRun(env, TEST_USER_ID, "assembly-doc", summary());
 
             const [event] = loggedEvents();
             expect(event).toMatchObject({
@@ -905,8 +910,8 @@ describe("tracking", () => {
         };
 
         it("counts a pick's problem once per person and day, however many checks found it", async () => {
-            await trackAssemblyCheck(fakeContext(), { problems: [problem] });
-            await trackAssemblyCheck(fakeContext(), {
+            await trackAssemblyCheck(fakeContext(), "assembly-doc", { problems: [problem] });
+            await trackAssemblyCheck(fakeContext(), "assembly-doc", {
                 problems: [
                     problem,
                     {
@@ -916,7 +921,7 @@ describe("tracking", () => {
                     }
                 ]
             });
-            await trackAssemblyCheck(fakeContext("someone-else"), {
+            await trackAssemblyCheck(fakeContext("someone-else"), "assembly-doc", {
                 problems: [problem]
             });
 
@@ -967,14 +972,14 @@ describe("tracking", () => {
         it("sends to the stream bound, and nothing without one", async () => {
             vi.restoreAllMocks();
             const send = vi.fn(() => Promise.resolve());
-            await trackAppOpen(fakeContext());
+            await trackAppOpen(fakeContext(), undefined);
             const opened = loggedEvents();
             expect(opened).toHaveLength(0);
 
             await trackAppOpen({
                 env: { ...env, EVENT_LOG: { send } },
                 var: { getUserId: () => Promise.resolve(TEST_USER_ID) }
-            } as unknown as AppContext);
+            } as unknown as AppContext, undefined);
 
             expect(send).toHaveBeenCalledWith([
                 expect.objectContaining({

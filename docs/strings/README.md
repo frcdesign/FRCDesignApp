@@ -22,6 +22,7 @@ user.
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis's page, its chart and parts without a mass       |
 | [environments.md](./environments.md)       | Staging and Previews: the banner and the picker                |
 | [previews.md](./previews.md)               | FRCDesignApp Companion's navbar button, tip, flips and listing |
+| [teams.md](./teams.md)                     | Team switching, registering, settings, the team page           |
 
 ## Shape of a file
 

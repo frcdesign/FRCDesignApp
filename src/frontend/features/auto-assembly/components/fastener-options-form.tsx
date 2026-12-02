@@ -1,4 +1,5 @@
 import { Text } from "@mantine/core";
+import { offeredVendorParameter } from "@backend/features/teams/vendor-policy";
 import { type ReactNode } from "react";
 import {
     type ConfigurationParameter,
@@ -164,12 +165,19 @@ function ScrewInputs(props: ScrewInputsProps): ReactNode {
                 ) {
                     return sizing;
                 }
+                const shown =
+                    parameter.id === StudioInput.VENDOR
+                        ? offeredVendorParameter(parameter, settled.generic)
+                        : parameter;
+                if (!shown) {
+                    return sizing;
+                }
                 return [
                     sizing,
                     <ParameterInput
                         key={parameter.id}
                         inputId={`screw-${parameter.id}`}
-                        parameter={parameter}
+                        parameter={shown}
                         value={selection[parameter.id]}
                         selection={selection}
                         parameters={parameters}
@@ -217,14 +225,16 @@ function PartGroup(props: PartGroupProps): ReactNode {
             return [];
         }
         const vendors = partVendors(settled.set, kind, settled.screw.size);
-        return [
+        const allowed = offeredVendorParameter(
             {
                 ...parameter,
                 options: parameter.options.filter((option) =>
                     vendors.includes(option.id)
                 )
-            }
-        ];
+            },
+            settled.generic
+        );
+        return allowed ? [allowed] : [];
     });
 
     return (
