@@ -529,6 +529,39 @@
         {
           "values": {
             "vendor": "WCP",
+            "bore": "HEX_3_8",
+            "teeth": "T16_ALUMINUM"
+          },
+          "name": "16T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5833",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_3_8",
+            "teeth": "T18_ALUMINUM"
+          },
+          "name": "18T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5834",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_3_8",
+            "teeth": "T22_ALUMINUM"
+          },
+          "name": "22T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "217-5835",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "bore": "KEY_8MM"
           },
           "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
@@ -1492,347 +1525,6 @@
         },
         {
           "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T12_ALUMINUM_SINGLE_HUB"
-          },
-          "name": "12T Aluminum Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2662",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T12_ALUMINUM_DOUBLE"
-          },
-          "name": "12T Aluminum Hub Double Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2658",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T12_STEEL_SINGLE_HUB"
-          },
-          "name": "12T Steel Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5843",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T12_STEEL_DOUBLE"
-          },
-          "name": "12T Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5845",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T15_ALUMINUM_SINGLE_HUB"
-          },
-          "name": "15T Aluminum Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2660",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T15_ALUMINUM_DOUBLE"
-          },
-          "name": "15T Aluminum Hub Double Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2656",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T15_STEEL_SINGLE_HUB"
-          },
-          "name": "15T Steel Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5844",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T15_STEEL_DOUBLE"
-          },
-          "name": "15T Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5846",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T16_ALUMINUM_SINGLE_HUB"
-          },
-          "name": "16T Aluminum Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2642",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T16_ALUMINUM_DOUBLE"
-          },
-          "name": "16T Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-7371",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T17_ALUMINUM_DOUBLE"
-          },
-          "name": "17T Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-7372",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T18_ALUMINUM_SINGLE_HUB"
-          },
-          "name": "18T Aluminum Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-3488",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T18_ALUMINUM_DOUBLE"
-          },
-          "name": "18T Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-7373",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T22_ALUMINUM_SINGLE_HUB"
-          },
-          "name": "22T Aluminum Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2640",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_1_2",
-            "teeth": "T22_ALUMINUM_DOUBLE"
-          },
-          "name": "22T Aluminum Hub Double Sprocket (#25 Chain, 1/2\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-7374",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_3_8",
-            "teeth": "T16_ALUMINUM"
-          },
-          "name": "16T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5833",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_3_8",
-            "teeth": "T18_ALUMINUM"
-          },
-          "name": "18T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5834",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "HEX_3_8",
-            "teeth": "T22_ALUMINUM"
-          },
-          "name": "22T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-5835",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T32_ALUMINUM"
-          },
-          "name": "32T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2690",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T34_ALUMINUM"
-          },
-          "name": "34T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2664",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T36_ALUMINUM"
-          },
-          "name": "36T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2639",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T38_ALUMINUM"
-          },
-          "name": "38T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2638",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T40_ALUMINUM"
-          },
-          "name": "40T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2637",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T42_ALUMINUM"
-          },
-          "name": "42T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2636",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T44_ALUMINUM"
-          },
-          "name": "44T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2635",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T48_ALUMINUM"
-          },
-          "name": "48T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2634",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T54_ALUMINUM"
-          },
-          "name": "54T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2633",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T58_ALUMINUM"
-          },
-          "name": "58T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2632",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T60_ALUMINUM"
-          },
-          "name": "60T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2631",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T64_ALUMINUM"
-          },
-          "name": "64T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2629",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
-            "vendor": "VEX",
-            "bore": "ROUND_1_125",
-            "teeth": "T72_ALUMINUM"
-          },
-          "name": "72T Aluminum Plate Sprocket (#25 Chain, 1-1/8\" Bearing Bore)",
-          "vendor": "VEX Robotics",
-          "partNumber": "217-2627",
-          "material": "Aluminum - 7075"
-        },
-        {
-          "values": {
             "vendor": "TTB",
             "bore": "HEX_1_2",
             "teeth": "T10_STEEL"
@@ -2148,10 +1840,6 @@
     {
       "id": "REV",
       "name": "REV Robotics"
-    },
-    {
-      "id": "VEX",
-      "name": "VEX Robotics"
     },
     {
       "id": "TTB",
@@ -2608,6 +2296,36 @@
       "toothCount": 12,
       "outsideDiameter": 0.027508523,
       "partNumber": "WCP-0576"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T16_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "outsideDiameter": 0.035733606,
+      "partNumber": "217-5833"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T18_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 18,
+      "outsideDiameter": 0.03982264,
+      "partNumber": "217-5834"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_3_8",
+      "teeth": "T22_ALUMINUM",
+      "chain": "ANSI_25",
+      "material": "ALUMINUM",
+      "toothCount": 22,
+      "outsideDiameter": 0.04797522,
+      "partNumber": "217-5835"
     },
     {
       "vendor": "WCP",
@@ -3468,316 +3186,6 @@
       "toothCount": 80,
       "outsideDiameter": 0.248142438,
       "partNumber": "REV-21-3731"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T12_ALUMINUM_SINGLE_HUB",
-      "chain": "ANSI_35",
-      "material": "ALUMINUM",
-      "toothCount": 12,
-      "outsideDiameter": 0.041262784,
-      "partNumber": "217-2662"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T12_ALUMINUM_DOUBLE",
-      "chain": "ANSI_35",
-      "material": "ALUMINUM",
-      "toothCount": 12,
-      "outsideDiameter": 0.041262784,
-      "partNumber": "217-2658"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T12_STEEL_SINGLE_HUB",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 12,
-      "outsideDiameter": 0.041262784,
-      "partNumber": "217-5843"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T12_STEEL_DOUBLE",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 12,
-      "outsideDiameter": 0.041262784,
-      "partNumber": "217-5845"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T15_ALUMINUM_SINGLE_HUB",
-      "chain": "ANSI_35",
-      "material": "ALUMINUM",
-      "toothCount": 15,
-      "outsideDiameter": 0.050526602,
-      "partNumber": "217-2660"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T15_ALUMINUM_DOUBLE",
-      "chain": "ANSI_35",
-      "material": "ALUMINUM",
-      "toothCount": 15,
-      "outsideDiameter": 0.050526602,
-      "partNumber": "217-2656"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T15_STEEL_SINGLE_HUB",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 15,
-      "outsideDiameter": 0.050526602,
-      "partNumber": "217-5844"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T15_STEEL_DOUBLE",
-      "chain": "ANSI_35",
-      "material": "STEEL",
-      "toothCount": 15,
-      "outsideDiameter": 0.050526602,
-      "partNumber": "217-5846"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T16_ALUMINUM_SINGLE_HUB",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 16,
-      "outsideDiameter": 0.035733606,
-      "partNumber": "217-2642"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T16_ALUMINUM_DOUBLE",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 16,
-      "outsideDiameter": 0.035733606,
-      "partNumber": "217-7371"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T17_ALUMINUM_DOUBLE",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 17,
-      "outsideDiameter": 0.0377795,
-      "partNumber": "217-7372"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T18_ALUMINUM_SINGLE_HUB",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 18,
-      "outsideDiameter": 0.03982264,
-      "partNumber": "217-3488"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T18_ALUMINUM_DOUBLE",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 18,
-      "outsideDiameter": 0.03982264,
-      "partNumber": "217-7373"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T22_ALUMINUM_SINGLE_HUB",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 22,
-      "outsideDiameter": 0.04797522,
-      "partNumber": "217-2640"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_1_2",
-      "teeth": "T22_ALUMINUM_DOUBLE",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 22,
-      "outsideDiameter": 0.04797522,
-      "partNumber": "217-7374"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_3_8",
-      "teeth": "T16_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 16,
-      "outsideDiameter": 0.035733606,
-      "partNumber": "217-5833"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_3_8",
-      "teeth": "T18_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 18,
-      "outsideDiameter": 0.03982264,
-      "partNumber": "217-5834"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "HEX_3_8",
-      "teeth": "T22_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 22,
-      "outsideDiameter": 0.04797522,
-      "partNumber": "217-5835"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T32_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 32,
-      "outsideDiameter": 0.068282632,
-      "partNumber": "217-2690"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T34_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 34,
-      "outsideDiameter": 0.072337413,
-      "partNumber": "217-2664"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T36_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 36,
-      "outsideDiameter": 0.076390832,
-      "partNumber": "217-2639"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T38_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 38,
-      "outsideDiameter": 0.080443104,
-      "partNumber": "217-2638"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T40_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 40,
-      "outsideDiameter": 0.0844944,
-      "partNumber": "217-2637"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T42_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 42,
-      "outsideDiameter": 0.088544861,
-      "partNumber": "217-2636"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T44_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 44,
-      "outsideDiameter": 0.092594601,
-      "partNumber": "217-2635"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T48_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 48,
-      "outsideDiameter": 0.100692278,
-      "partNumber": "217-2634"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T54_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 54,
-      "outsideDiameter": 0.11283529,
-      "partNumber": "217-2633"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T58_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 58,
-      "outsideDiameter": 0.120928859,
-      "partNumber": "217-2632"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T60_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 60,
-      "outsideDiameter": 0.124975218,
-      "partNumber": "217-2631"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T64_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 64,
-      "outsideDiameter": 0.133067219,
-      "partNumber": "217-2629"
-    },
-    {
-      "vendor": "VEX",
-      "bore": "ROUND_1_125",
-      "teeth": "T72_ALUMINUM",
-      "chain": "ANSI_25",
-      "material": "ALUMINUM",
-      "toothCount": 72,
-      "outsideDiameter": 0.149248911,
-      "partNumber": "217-2627"
     },
     {
       "vendor": "TTB",

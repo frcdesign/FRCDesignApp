@@ -7,8 +7,10 @@ Studio whose configuration sets every parameter. It makes:
 
 - WCP's: every #25 and #35 sprocket on WCP's #25 Sprockets, #35 Sprockets and HXL Plate Sprockets pages but the chain
   in tube ones, and WCP's Falcon spline pinion (WCP-0582);
-- AndyMark's, REV's, VEX's and The Thrifty Bot's: every sprocket in FRCDesignLib's Sprockets & Chain Accessories
-  document, but The Thrifty Bot's 22 tooth aluminum hub sprocket (below).
+- AndyMark's, REV's and The Thrifty Bot's: every sprocket in FRCDesignLib's Sprockets & Chain Accessories document, but
+  The Thrifty Bot's 22 tooth aluminum hub sprocket (below).
+
+VEX's sprockets aren't made, but the three 3/8 in hex hub sprockets WCP sells under VEX's part numbers, as WCP's.
 
 Files: `sprockets.fs` (the feature), `sprocketTables.ts` (the catalog, the enums and data in `sprocketTables.gen.fs`,
 the Part Studio's configuration, and FRCDesign's manifest `sprockets.gen.json`). `vendor/` holds WCP's drawings,
@@ -39,15 +41,15 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Sprocket | The vendor's own: `16t Aluminum Double Hub Sprocket (#25 Chain, 1/2" Hex Bore)`, `#25 Billet Sprocket - 48T`, `50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket` |
 
-Each has its vendor (West Coast Products, AndyMark, REV Robotics, VEX Robotics or The Thrifty Bot) and its vendor's
-part number. Steel is `STEEL`. Aluminum is 7075 (`ALUMINUM_7075`) for WCP's, VEX's and REV's MAXSpline #25 hub
+Each has its vendor (West Coast Products, AndyMark, REV Robotics or The Thrifty Bot) and its vendor's part number.
+Steel is `STEEL`. Aluminum is 7075 (`ALUMINUM_7075`) for WCP's and REV's MAXSpline #25 hub
 sprockets, and 6061 (`ALUMINUM`) for the rest, as each vendor lists it. Every one is general black (`BLACK`).
 
 ## How it works
 
 The configuration asks Vendor, Bore, Teeth and Chain, in that order, each laid out by `LookupTable` (see
 docs/featurescripts/fs-cli.md's "Configured Part Studios"): an input shows only where more than one of its options is
-made with the choices before it. Vendor is WCP, AM, REV, VEX or TTB. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded
+made with the choices before it. Vendor is WCP, AM, REV or TTB. Bore is SplineXS, 1/2 in hex, HXL, 1/2 in rounded
 hex, 3/8 in hex, 8 mm keyed (CIM and NEO), SplineXL, MAXSpline, 1.125 in round (a bearing's seat) or Falcon spline.
 
 A Teeth option names the material too, as `16T Aluminum` and `16T Steel`. Where a vendor makes two of a kind on a bore,
@@ -60,7 +62,7 @@ What's made is `CATALOG`. Its sprockets are built one of two ways.
 ### WCP's
 
 WCP's (but WCP-0582) are as before: each belongs to a family (`STYLES`), whose plate, hub and chamfers are the same in
-each of WCP's STEP files. VEX's three 3/8 in hex hub sprockets, which WCP sells, are built this way too.
+each of WCP's STEP files. The three 3/8 in hex hub sprockets WCP sells under VEX's part numbers are built this way too.
 
 | Family | Plate | Hub | Teeth's chamfer (in from the face, down from the tip) | Source |
 | --- | --- | --- | --- | --- |
@@ -98,9 +100,6 @@ The rest are built from what `npx tsx featurescripts/sprockets/sprocketTables.ts
 
 - AndyMark's: its product pages' STEP links, on `documents.andymark.com`.
 - REV's: `https://www.revrobotics.com/content/cad/<part number>.STEP`, from its ION #25 and #35 Sprockets pages.
-- VEX's, which WCP sells now: `https://wcproducts.info/files/frc/cad/<part number>.step`, and those missing there from
-  VEX's #25 Sprockets CAD archive (`vexrobotics.com/cadmodels/archive/download/product_id/2332`, as the Internet
-  Archive keeps it).
 - The Thrifty Bot's: the Google Drive folders its #25 and #35 Small Drive, Flat Plate and Billet Sprockets pages link.
 - WCP's Falcon pinion, WCP-0582: WCP's, as above.
 
@@ -165,15 +164,13 @@ There are no `try`s.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - The Thrifty Bot's 22 tooth aluminum 1/2 in hex hub sprocket (ELEV-DRIVE-003), in FRCDesignLib, isn't made: The
   Thrifty Bot publishes no STEP file for it.
-- FRCDesignLib has no #35 1.125 in round VEX Part Studio, so VEX's #35 plate sprockets (217-2644 to 217-2688) aren't
-  made. Its legacy AndyMark plates (32, 38 and 66 tooth #25; 22 and 24 tooth #35), its 40 tooth #35 black AndyMark
-  plate, and VEX's 66 tooth #25 plate (217-2628) aren't either.
+- FRCDesignLib's legacy AndyMark plates (32, 38 and 66 tooth #25; 22 and 24 tooth #35) and its 40 tooth #35 black
+  AndyMark plate aren't made.
 - A measured sprocket's layers are prismatic but for its bore's countersinks. Its hub's chamfers are square corners. Slopes that aren't coaxial cones are steps,
   each layer cut at its middle: fillets (tori) where a hub meets a plate, and countersinks on pockets and bolt holes.
   Anything across the axis (set screw holes) is left out, and engraving less than 0.012 in deep too. Its teeth are
   ANSI's, not its vendor's.
-- Built offline, every measured sprocket is within 11% of its STEP file's volume: half within 1.5%, 119 of 126
-  within 5%. The furthest are REV's small steel and MAXSpline hub sprockets (REV-21-2014, -2015, -3706, -3707, -3714),
+- Built offline, every measured sprocket is within 11% of its STEP file's volume, and 91 of 98 within 5%. The furthest are REV's small steel and MAXSpline hub sprockets (REV-21-2014, -2015, -3706, -3707, -3714),
   6 to 11% light, whose teeth narrow into their hubs; and REV's #35 billet sprockets of 76 and 80 teeth, 5 to 6% heavy.
 - REV-21-3374 and REV-21-3386 build as three bodies offline: the sprocket and two slivers 0.25 in or more across.
 - Every measured 8 mm keyed bore is WCP's: 8 mm, with a 2 mm key 5 mm from the axis.

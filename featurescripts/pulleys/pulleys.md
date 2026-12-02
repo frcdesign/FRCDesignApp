@@ -154,7 +154,8 @@ offline, so the tests leave them to `fs render`.
   Last Anvil's). WCP's GT2 hex, Falcon GT2 and motor pinions, REV's, The Thrifty Bot's and AndyMark's aluminum
   models have none. AndyMark's 39T kit is measured as before, engraving merged away: measuring it with engraving kept
   crashes OpenCascade every time.
-- The Thrifty Bot's 48T bearing bore pulley's part number isn't on its page: `TTB-48T` stands in.
+- The Thrifty Bot's 48T bearing bore pulley's part number isn't on its page. `TTB-48T` stands in, and is the part
+  number the app shows for it. Replace it once The Thrifty Bot publishes the real one.
 
 - The teeth are Robot pulley's profile, not WCP's. WCP's 12T and 15T grooves are the same shape (1.499 mm arcs with
   0.432 mm fillets) a little deeper, and its other sizes are spline fits of it. So parts are up to 3% heavier.

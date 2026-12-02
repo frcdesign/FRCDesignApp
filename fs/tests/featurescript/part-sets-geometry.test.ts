@@ -82,7 +82,7 @@ it.each([
     // Built from the layers measured from each vendor's STEP file: hubs, doubles, plates and billets
     [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL", chain: "ANSI_25" }, "REV-21-2016"],
     [{ vendor: "REV", bore: "MAX_SPLINE", teeth: "T40_ALUMINUM_BILLET", chain: "ANSI_25" }, "REV-21-3370"],
-    [{ vendor: "VEX", bore: "HEX_1_2", teeth: "T16_ALUMINUM_DOUBLE", chain: "ANSI_25" }, "217-7371"],
+    [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL_DOUBLE", chain: "ANSI_25" }, "REV-21-2012"],
     [{ vendor: "AM", bore: "ROUND_1_125", teeth: "T32_ALUMINUM", chain: "ANSI_25" }, "am-4781"],
     [{ vendor: "TTB", bore: "ROUND_1_125", teeth: "T36_ALUMINUM_BILLET", chain: "ANSI_25" }, "TTB-0248"],
     [{ vendor: "WCP", bore: "FALCON_SPLINE", teeth: "T10_STEEL", chain: "ANSI_25" }, "WCP-0582"]

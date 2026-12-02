@@ -31,12 +31,11 @@ export const INCH = 0.0254;
 
 // Configuration
 
-export const SprocketVendor = new Enum("SprocketVendor", ["WCP", "AM", "REV", "VEX", "TTB"], { WCP: "WCP", AM: "AM", REV: "REV", VEX: "VEX", TTB: "TTB" });
+export const SprocketVendor = new Enum("SprocketVendor", ["WCP", "AM", "REV", "TTB"], { WCP: "WCP", AM: "AM", REV: "REV", TTB: "TTB" });
 export const VENDOR_NAMES: Record<string, string> = {
     WCP: "West Coast Products",
     AM: "AndyMark",
     REV: "REV Robotics",
-    VEX: "VEX Robotics",
     TTB: "The Thrifty Bot"
 };
 export const SprocketBore = new Enum(
@@ -141,7 +140,7 @@ export interface CatalogPart {
     chain: string;
     bore: string;
     material: string;
-    /** Its alloy, where it isn't its vendor's usual: 6061 aluminum where WCP's and VEX's are 7075. */
+    /** Its alloy, where it isn't its vendor's usual: 6061 aluminum where WCP's are 7075. */
     alloy?: "6061" | "7075";
     /** Its family in `STYLES`, or `MEASURED`: built from the layers `measureLayers` reads from its STEP file. */
     style: string;
@@ -164,10 +163,9 @@ const part = (
     style: string,
     name: string,
     weight: number,
-    hub: { diameter?: number; fillet?: boolean } = {},
-    vendor = "WCP"
+    hub: { diameter?: number; fillet?: boolean } = {}
 ): CatalogPart => ({
-    vendor,
+    vendor: "WCP",
     sku,
     name,
     teeth,
@@ -206,8 +204,7 @@ const range = (from: number, to: number, step: number): number[] => Array.from({
 /**
  * Every other vendor's sprocket FRCDesignLib carries, with its vendor's part number and name. Each vendor's STEP files
  * come from its site: AndyMark's product pages, REV's ION #25 and #35 Sprockets pages, The Thrifty Bot's Google Drive
- * folders, and VEX's, which WCP sells now, from `https://wcproducts.info/files/frc/cad/<part number>.step` or VEX's
- * #25 Sprockets archive.
+ * folders.
  */
 const OTHER_VENDORS: CatalogPart[] = [
     // AndyMark's: 25 Series Symmetrical Hub and Bearing Bore Plate Sprockets, and the rest
@@ -253,28 +250,6 @@ const OTHER_VENDORS: CatalogPart[] = [
     ...range(28, 80, 4).map((teeth, i) =>
         measured("REV", `REV-21-${3718 + i}`, teeth, "ANSI_35", "MAX_SPLINE", AL, `#35 Billet Sprocket - ${teeth}T`, { variant: "BILLET", alloy: "6061" })
     ),
-    // VEX's #25 and #35 Sprockets, which FRCDesignLib carries
-    ...([[16, "217-2642"], [18, "217-3488"], [22, "217-2640"]] as const).map(([teeth, sku]) =>
-        measured("VEX", sku, teeth, "ANSI_25", "HEX_1_2", AL, `${teeth}T Aluminum Hub Sprocket (#25 Chain, 1/2" Hex Bore)`, { variant: "SINGLE_HUB" })
-    ),
-    ...([[16, "217-7371"], [17, "217-7372"], [18, "217-7373"], [22, "217-7374"]] as const).map(([teeth, sku]) =>
-        measured("VEX", sku, teeth, "ANSI_25", "HEX_1_2", AL, `${teeth}T Aluminum Hub Double Sprocket (#25 Chain, 1/2" Hex Bore)`, { variant: "DOUBLE" })
-    ),
-    ...([[32, 2690], [34, 2664], [36, 2639], [38, 2638], [40, 2637], [42, 2636], [44, 2635], [48, 2634], [54, 2633], [58, 2632], [60, 2631], [64, 2629], [72, 2627]] as const).map(
-        ([teeth, sku]) => measured("VEX", `217-${sku}`, teeth, "ANSI_25", "ROUND_1_125", AL, `${teeth}T Aluminum Plate Sprocket (#25 Chain, 1-1/8" Bearing Bore)`)
-    ),
-    ...([
-        [12, ST, "SINGLE_HUB", 5843, "Hub"],
-        [12, ST, "DOUBLE", 5845, "Double Hub"],
-        [15, ST, "SINGLE_HUB", 5844, "Hub"],
-        [15, ST, "DOUBLE", 5846, "Double Hub"],
-        [12, AL, "SINGLE_HUB", 2662, "Hub"],
-        [12, AL, "DOUBLE", 2658, "Hub Double"],
-        [15, AL, "SINGLE_HUB", 2660, "Hub"],
-        [15, AL, "DOUBLE", 2656, "Hub Double"]
-    ] as const).map(([teeth, material, variant, sku, kind]) =>
-        measured("VEX", `217-${sku}`, teeth, "ANSI_35", "HEX_1_2", material, `${teeth}T ${material === ST ? "Steel" : "Aluminum"} ${kind} Sprocket (#35 Chain, 1/2" Hex Bore)`, { variant })
-    ),
     // The Thrifty Bot's #25 and #35 Small Drive, Flat Plate and Billet Sprockets
     measured("TTB", "TTB-0250", 9, "ANSI_25", "HEX_3_8", ST, '9T 3/8" Hex #25 Chain Sprocket'),
     measured("TTB", "TTB-0251", 9, "ANSI_25", "KEY_8MM", ST, "9T 8mm Keyed #25 Chain Sprocket"),
@@ -319,9 +294,9 @@ export const CATALOG: CatalogPart[] = [
     hub25("WCP-2104", 32, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.058),
     hub25("WCP-2105", 34, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.066),
     hub25("WCP-2106", 36, "HEX_1_2", "ALUMINUM", '1/2" Hex', 0.073),
-    // VEX's, sold by WCP: "Web-#25 Hub Sprockets.pdf"
+    // VEX's part numbers, sold by WCP: "Web-#25 Hub Sprockets.pdf"
     ...([[16, "217-5833", 0.028], [18, "217-5834", 0.031], [22, "217-5835", 0.041]] as const).map(([teeth, sku, weight]) =>
-        part(sku, teeth, "ANSI_25", "HEX_3_8", "ALUMINUM", "VEX_HUB_25", `${teeth}T Aluminum Hub Sprocket (#25 Chain, 3/8" Hex Bore)`, weight, { diameter: 1 }, "VEX")
+        part(sku, teeth, "ANSI_25", "HEX_3_8", "ALUMINUM", "VEX_HUB_25", `${teeth}T Aluminum Hub Sprocket (#25 Chain, 3/8" Hex Bore)`, weight, { diameter: 1 })
     ),
     // "Web-#25 Plate Sprockets.pdf"
     plate("WCP-0964", 24, "ANSI_25", "SPLINE_XL", 0.02),
