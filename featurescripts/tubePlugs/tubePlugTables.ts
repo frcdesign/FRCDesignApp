@@ -16,22 +16,14 @@ import { jsonDumps } from "../../fs/src/util/text.ts";
 
 export const INCH = 0.0254;
 
-export const TubePlugVendor = new Enum("TubePlugVendor", ["WCP", "REV", "THRIFTYBOT", "SWYFT", "SDS", "LAI"], {
+export const TubePlugVendor = new Enum("TubePlugVendor", ["WCP", "REV", "TTB", "SWYFT", "SDS", "LAI"], {
     WCP: "WCP",
     REV: "REV",
-    THRIFTYBOT: "ThriftyBot",
+    TTB: "ThriftyBot",
     SWYFT: "Swyft",
     SDS: "SDS",
     LAI: "LAI"
 });
-const VENDOR_NAMES: Record<string, string> = {
-    WCP: "West Coast Products",
-    REV: "REV Robotics",
-    THRIFTYBOT: "The Thrifty Bot",
-    SWYFT: "Swyft Robotics",
-    SDS: "Swerve Drive Specialties",
-    LAI: "Last Anvil Innovations"
-};
 
 // Each tube's outside, width by height, in inches
 export const TUBES: Record<string, [string, number, number]> = {
@@ -160,7 +152,7 @@ function thriftyBot(tube: string, wall: string): [Key, Plug] {
         TUBE_2X2: [-0.5, 0, 0.5].flatMap((y) => endRow(2).map(([x]): EndHole => [x, y, true]))
     };
     const sleeve = wall !== "WALL_1_8";
-    return [["THRIFTYBOT", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), true, sleeve)];
+    return [["TTB", tube, wall], new Plug(partNumbers[tube], fits(tube, wall), ends[tube]!, sides(tube), true, sleeve)];
 }
 
 function swyft(tube: string, wall: string, partNumber: string, { sleeve = false, lightened = false } = {}): [Key, Plug] {
@@ -291,7 +283,7 @@ export class Record_ {
         return {
             values: this.values,
             name: plugName(this.key, this.plug),
-            vendor: VENDOR_NAMES[this.key[0]],
+            vendor: TubePlugVendor.names![this.key[0]],
             ...(this.plug.partNumber ? { partNumber: this.plug.partNumber } : {}),
             material: "Aluminum - 6061"
         };
@@ -329,7 +321,7 @@ function plugFields(key: Key, plug: Plug): string {
         sideHoles: list(plug.sideHoles.map(([axis, offset]) => list([string(axis), inch(offset)]))),
         sideHoleDepth: inch(SIDE_HOLE_DEPTH),
         name: string(plugName(key, plug)),
-        vendor: string(VENDOR_NAMES[key[0]]!),
+        vendor: string(TubePlugVendor.names![key[0]]!),
         ...(plug.partNumber ? { partNumber: string(plug.partNumber) } : {}),
         appearance: plug.black ? "BLACK" : "LIGHT_GRAY"
     });

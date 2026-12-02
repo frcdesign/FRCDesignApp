@@ -22,7 +22,7 @@ import(path : "bearings/bearings.fs", version : "");
  * The tube runs along Z below the origin, its width along X. A mate connector at the origin points up out of the tube,
  * and one on the block's bottom points down into it.
  */
-annotation { "Feature Type Name" : "Tube Plug",
+annotation { "Feature Type Name" : "Tube plug",
         "Feature Type Description" : "A tube plug from FRCDesign's library, flush with the tube's end at the origin." ~ CREDIT }
 export const libraryTubePlug = defineFeature(function(context is Context, id is Id, definition is map)
     precondition

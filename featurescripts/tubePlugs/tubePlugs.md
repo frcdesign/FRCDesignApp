@@ -32,7 +32,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | Swyft's lightened | `Lightened Tube Plug (2 x 1 in, 0.035 in Wall)` |
 
 Every plug is 6061 aluminum (`ALUMINUM`). REV's, The Thrifty Bot's and Swyft's are black anodized (`BLACK`); WCP's,
-SDS's and Last Anvil's are light gray (`LIGHT_GRAY`). Each has its vendor's full name as its Vendor, and its part
+SDS's and Last Anvil's are light gray (`LIGHT_GRAY`). Each has its vendor's short name as its Vendor, and its part
 number where the vendor has one.
 
 ## How it works
