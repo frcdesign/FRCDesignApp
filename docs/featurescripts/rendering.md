@@ -20,8 +20,9 @@ OpenCascade is opencascade.js, a WebAssembly build, a devDependency. `loadGeomet
 
 To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<choices>`):
 
-- `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges. It's drawn
-  in software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
+- `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges, its
+  cosmetic threads and its mate connectors (below). `--no-threads` and `--no-mates` leave them out. It's drawn in
+  software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
 - `.json`: what it is: name, vendor, part number, material, density, appearance, volume, mass, center of mass, size,
   threads and mate connectors. Threads come from the hole attributes threading it, as std's External thread and Hole
   set them.
@@ -43,11 +44,12 @@ studios, each takes the `--set` and `--each` inputs it has, and an input none of
 `index.html` (`fs/src/cli/part-page.ts`) shows the configurations rendered in 3D, drawn with three.js from jsDelivr:
 
 - the part, turned, zoomed and panned by mouse or touch, from four views, with its edges;
+- its cosmetic threads, as helices (below);
 - its mate connectors, drawn as Onshape draws them, with the selected one's triad;
 - a list of the configurations, to step through;
 - its spec sheet: name, vendor, part number, material, appearance, mass, size, volume and threads.
 
-Its data is inline, so it opens from disk. With `--artifact`, it's a claude.ai Artifact's page instead: no document
+**Edges**, **Threads** and **Mate connectors** toggle each, and the page remembers them. Its data is inline, so it opens from disk. With `--artifact`, it's a claude.ai Artifact's page instead: no document
 around it, its data in `parts.json` beside it, to publish.
 
 `fs audit` of a part set's Feature Studio shows the same page in a **Parts** section, with each studio's default
@@ -123,6 +125,27 @@ fails.
 What it doesn't model is an error naming the built-in or query (`@opFillet isn't available in the evaluator`,
 `Queries of type ADJACENT aren't supported`), so a part set using something new fails loudly. Add it in
 `geometry.ts`, with a test in `fs/tests/geometry.test.ts`. Threads are cosmetic, as in Onshape.
+
+### Cosmetic threads
+
+A thread is drawn from std's cosmetic thread attribute, which std's Hole and External thread set on the faces they
+thread, as the part sets do (`addCosmeticThreadAttribute` in `fs/std/cosmeticThreadUtils.fs`). `meshPart`
+(`fs/src/cli/part-mesh.ts`) turns each threaded face into a helix (`threadHelix`), in `PartMesh.threads`:
+
+- **Its axis and turns** are the attribute's coordinate system's Z axis and pitch: right-handed, a turn per pitch.
+- **Its length** is the tapped depth from the origin. A depth of 0 is std's tapped through, so the whole face. The
+  axis's sign doesn't say which way the thread runs, so it runs along the face.
+- **Its radius** is the face's, from its mesh, lifted 2% off it on the side it faces: out of a hole's bore, off a
+  screw's shank. So the face's facets don't hide it.
+- **Its angles** are the face's: a face that's part of a cylinder gets that part of the helix.
+
+The page draws them as lines; the PNG strokes them under the edges, thinner and lighter. Onshape's own look for them
+is unverified ([ONSHAPE.md](../ONSHAPE.md#cosmetic-threads)), so this is a stand-in that reads as a thread.
+
+### Mate connectors in the PNG
+
+Drawn as the page draws them, over the part: a white disc in the connector's XY plane, its rim, and a dot at its
+origin, 13 pixels across at 640. FRCDesignApp's thumbnails (`renderPart`) leave them out, as Onshape's do.
 
 opencascade.js's typings give each enum member as `{}`, so `geometry.ts` passes them cast. Its build has no
 `TColgp_HArray1OfPnt`, so a fit spline is approximated through its points (within 1e-9 m) rather than interpolated.

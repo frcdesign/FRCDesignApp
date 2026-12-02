@@ -338,6 +338,8 @@ export function makeParser(): ArgumentParser {
     render.addArgument("-o", "--output", { help: "output folder (default: .fs-render/<target>)" });
     render.addArgument("--artifact", { action: "store_true", help: "write the page as a claude.ai Artifact's, its data in parts.json beside it" });
     render.addArgument("--no-page", { action: "store_true", help: "don't write the 3D page" });
+    render.addArgument("--no-threads", { action: "store_true", help: "leave cosmetic threads out of the PNGs" });
+    render.addArgument("--no-mates", { action: "store_true", help: "leave mate connectors out of the PNGs" });
     render.addArgument("--title", { help: "the page's title" });
 
     const tabs = command(
@@ -1885,7 +1887,9 @@ async function render(config: Config, args: Args): Promise<number> {
         output: args.output as string | undefined,
         artifact: Boolean(args.artifact),
         noPage: Boolean(args.no_page),
-        title: args.title as string | undefined
+        title: args.title as string | undefined,
+        noThreads: Boolean(args.no_threads),
+        noMates: Boolean(args.no_mates)
     });
 }
 

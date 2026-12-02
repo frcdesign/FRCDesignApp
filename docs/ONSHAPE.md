@@ -201,6 +201,18 @@ the app makes of them.
 - **A workspace's own thumbnail** is served only to an OAuth caller, never to a
   browser fetching it directly — _observed_.
 
+## Cosmetic threads
+
+- A Hole or External thread feature's threads are cosmetic: no helical geometry,
+  only an attribute on the threaded faces (`cosmeticThreadAttribute`, holding a
+  coordinate system, a pitch and a tapped depth) — _documented_ in std's
+  `cosmeticThreadUtils.fs`. A tapped depth of 0 means tapped through — std's
+  `hole.fs`.
+- How Onshape draws them on the face is _unverified_. The offline renderer
+  draws a helix at the thread's pitch
+  ([rendering.md](./featurescripts/rendering.md#cosmetic-threads)); compare it
+  with Onshape before matching it more closely.
+
 ## Accounts, companies and teams
 
 - **An owner** (`BTOwnerInfo`) is a user (`type: 0`) or a company (`type: 1`).

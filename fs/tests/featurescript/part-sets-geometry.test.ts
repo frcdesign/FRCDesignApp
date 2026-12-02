@@ -9,6 +9,9 @@ import path from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { meshPart, metadata } from "../../src/cli/part-mesh.ts";
+import { pageMesh } from "../../src/cli/part-page.ts";
+import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { geometryType, occ, shapeBounds, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
@@ -25,7 +28,11 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await Promise.all(["bearings", "tubePlugs"].map((set) => partSetStudios(config, set)))).flat().map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    studios = new Map(
+        (await Promise.all(["bearings", "fasteners", "tubePlugs"].map((set) => partSetStudios(config, set))))
+            .flat()
+            .map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref])
+    );
 }, 60_000);
 
 /** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
@@ -195,5 +202,45 @@ it.each([
     for (const hole of clearance) {
         expect(hole.attribute.holeDiameter).toBeCloseTo(0.201 * 0.0254, 9);
         for (const face of hole.faces) expect(threaded.has(face)).toBe(false);
+    }
+}, 120_000);
+
+it("draws a screw's and a nut's cosmetic threads as helices at their pitch, outside the shank and inside the bore", () => {
+    const pitch = 0.0254 / 20;
+    const major = 0.0254 / 4;
+    for (const [label, choices, external] of [
+        ["fasteners/screw", { size: "QUARTER_20", head: "SOCKET", length: "IN_1_5" }, true],
+        ["fasteners/nut", { size: "QUARTER_20" }, false]
+    ] as const) {
+        const ref = studios.get(label)!;
+        const model = build(evaluator, ref, configuration(ref.studio, choices));
+        const mesh = meshPart(model);
+        expect(mesh.threads.length).toBeGreaterThan(0);
+        const points = mesh.threads.flat();
+        // Both fasteners' threads run along Z, about the origin
+        const radii = points.map(([x, y]) => Math.hypot(x, y));
+        for (const radius of radii) {
+            if (external) expect(radius).toBeGreaterThan(major / 2);
+            else expect(radius).toBeLessThan(major / 2);
+            expect(Math.abs(radius - major / 2)).toBeLessThan(major * 0.15);
+        }
+        // A turn a pitch: right-handed, so the angle grows with Z
+        const line = mesh.threads[0]!;
+        const turn = (Math.atan2(line[1]![1], line[1]![0]) - Math.atan2(line[0]![1], line[0]![0]) + 2 * Math.PI) % (2 * Math.PI);
+        expect((turn / (2 * Math.PI)) * pitch).toBeCloseTo(line[1]![2] - line[0]![2], 9);
+        // As long as the thread its hole attribute says, or the nut is tall
+        const zs = points.map((p) => p[2]);
+        const span = Math.max(...zs) - Math.min(...zs);
+        const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+        const thread = ((metadata(model).parts as { threads: { depth?: number }[] }[])[0]!.threads[0] ?? {}) as { depth?: number };
+        if (external) expect(span).toBeCloseTo(thread.depth!, 3);
+        else expect(span).toBeGreaterThan((hi[2] - lo[2]) * 0.5);
+        // The page carries them as line segments
+        expect(Buffer.from(pageMesh(mesh).threads, "base64").length).toBeGreaterThan(0);
+        // And the PNG draws them, and mate connectors, only when asked
+        const pixels = (options: Parameters<typeof render>[5]) => render(mesh, "iso", 96, 96, 2, options).pixels;
+        const plain = pixels({ threads: false });
+        expect(pixels({ threads: true })).not.toEqual(plain);
+        expect(pixels({ threads: false, mateConnectors: true })).not.toEqual(plain);
     }
 }, 120_000);
