@@ -99,8 +99,9 @@ Every other pulley is centered too, and built from its vendor's own model (`laye
    axis is Z, centered along it.
 3. Its teeth are where most faces between their roots and lands, neither planes across Z nor turned about it, reach.
 4. Layers are cut between every height where a face lies across Z, the teeth's ends, and steps (at most 0.25 mm) up
-   cones, tori and other curved faces. A layer thinner than 0.08 mm, an engraving's or an edge's, takes the one below's
-   section, but not across the teeth's ends. Layers with the same section are joined.
+   cones, tori and other curved faces. A layer thinner than 0.08 mm, an edge's sliver, takes the one below's section,
+   but not across the teeth's ends; a vendor's engraving, 0.001 in. deep, is a layer of its own. Layers with the same
+   section are joined.
 5. It records the model's volume and size, which `pulleys.test.ts` checks the built pulley against.
 
 A molded (HXL) pulley is built the same way, from WCP's model (`layeredBody`):
@@ -133,8 +134,13 @@ offline, so the tests leave them to `fs render`.
 - FRCDesignLib's Width options for AndyMark's plastic pulleys (single and double) aren't AndyMark's: here each is the
   kit AndyMark sells.
 - WCP sells its Falcon spline HTD 12T 15 mm wide (WCP-0319), not 9 mm as FRCDesignLib lists it.
-- A layered pulley's curved faces outside its teeth (flanges' flares, chamfers) are steps up to 0.25 mm tall, and its
-  vendor's engraving is left out.
+- A layered pulley's curved faces outside its teeth (flanges' flares, chamfers, molded drafts) are steps up to 0.25 mm
+  tall: AndyMark's 24T aluminum pulley's countersunk bore shows them plainly. The offline evaluator has no loft or
+  draft to make them smooth.
+- Engraving is the vendor's where its model has it (WCP's keyed, Falcon HTD and GT2 SplineXS pulleys, AndyMark's 14T,
+  Last Anvil's). WCP's GT2 hex, Falcon GT2 and motor pinions, REV's, The Thrifty Bot's and AndyMark's aluminum
+  models have none. AndyMark's 39T kit is measured as before, engraving merged away: measuring it with engraving kept
+  crashes OpenCascade every time.
 - The Thrifty Bot's 48T bearing bore pulley's part number isn't on its page: `TTB-48T` stands in.
 
 - The teeth are Robot pulley's profile, not WCP's. WCP's 12T and 15T grooves are the same shape (1.499 mm arcs with

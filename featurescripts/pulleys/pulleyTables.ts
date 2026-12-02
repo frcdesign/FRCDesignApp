@@ -660,8 +660,9 @@ type Oc = any;
 type OcShape = any;
 
 const round4 = (value: number): number => pyRound(value, 4);
-// Layers thinner than this are an engraving's or a chamfer's edge: they take the layer below's (or above's) section
+// Layers thinner than this are an edge's sliver: they take the layer below's section. Engraving, 0.001 in. deep, is kept
 const THIN_LAYER = 0.08;
+const ENGRAVED_LAYER = 0.0254;
 // The most a cone, torus or other curved face is stepped by
 const CURVED_STEP = 0.25;
 
@@ -894,8 +895,9 @@ export async function measurePulley(stepFolder: string, target: MeasureTarget): 
         const inTeeth = middle > teeth[0] && middle < teeth[1];
         const previous = layers.at(-1);
         const atTeethEnd = teeth.some((end) => Math.abs(bottom - end) < 1e-6);
-        // A thin layer takes the one below's section, but not across the teeth's ends
-        if (top - bottom < THIN_LAYER && previous !== undefined && previous.top === round4(bottom) && !atTeethEnd) {
+        // A thin layer takes the one below's section, but not across the teeth's ends, nor an engraving's
+        const engraved = Math.abs(top - bottom - ENGRAVED_LAYER) < 0.003;
+        if (top - bottom < THIN_LAYER && !engraved && previous !== undefined && previous.top === round4(bottom) && !atTeethEnd) {
             previous.top = round4(top);
             continue;
         }
