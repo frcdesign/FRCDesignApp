@@ -6,6 +6,8 @@ FRCDesign's library gears, generated for FRCDesignApp: `libraryGear`, WCP's, And
 in one Part Studio whose configuration sets every parameter. Files:
 
 - `gears.fs`: the feature.
+- `turnedGear.fs`: builds every gear but WCP's measured ones, from its kind's dimensions.
+- `lib/turned.ts` and `lib/kinds.ts`: measure those dimensions from a gear's layers, and list each kind's gears.
 - `gearTables.ts`: the catalog. It holds each vendor's listings, the enums and data in `gearTables.gen.fs`, the Part
   Studio's configuration, and FRCDesign's manifest `gears.gen.json`.
 - `vendor/`: WCP's drawings, and what's measured of every gear's STEP file (`wcp-gears.json`, `gear-sections.json`).
@@ -94,7 +96,8 @@ The feature looks its gear up in `GEARS` (`resolveChoices`, from bearings.fs), t
    the origin, then extrudes and joins the hub, if it has one.
 2. `cutPocket` revolves each side's cross section (`pocketSections`: between the pocket's walls, down to the web, its
    corners filleted) and subtracts it. A one-sided pocket opens up, or down for an HXL gear, its web on the other face.
-3. `cutMotionX` sketches the gear's MotionX holes (`MOTION_X_HOLES`) and cuts them through.
+3. `cutMotionX` cuts the gear's MotionX holes (`MOTION_X_HOLES`) through, as `cutHoles` does a turned gear's. Each
+   is a #10 circle, or the hull of two circles. `fitHull` reads them from WCP's outlines, within 3% of each's area.
 4. `cutNotch` cuts the 1/16 in. notch out from the bore: down the hub's end to the teeth's face, or 1/32 in. into an
    HXL gear's face.
 5. `engrave` lays each run of text round the circle (core/text.fs's `arcTextFacing`) on its floor (0.001 in. into its
@@ -104,10 +107,10 @@ The feature looks its gear up in `GEARS` (`resolveChoices`, from bearings.fs), t
    WCP's is, or a SplineXS spline at a close fit.
 7. Mate connectors at the origin, pointing up, and on each end, pointing out; then its properties.
 
-### Sectioned gears
+### Turned gears
 
-Every other gear is its teeth round its vendor's own model. `gearTables.ts sections` measures each STEP file
-(`measureSectioned`):
+Every other gear is turned about its axis, from a few dimensions measured once of its vendor's model.
+`gearTables.ts sections` cuts each STEP file into layers (`measureSectioned`):
 
 1. It turns the gear's axis to Z: the axis most of its round faces turn about. It centers the gear on that axis, and
    its teeth's faces about the origin.
@@ -117,21 +120,36 @@ Every other gear is its teeth round its vendor's own model. `gearTables.ts secti
 
    Most 20 DP gears are 14.5 degrees, but AndyMark's am-2357, am-4880, am-3538 and am-3718 are 20 degrees: their flanks
    fit 20 degrees a hundred times closer than 14.5. 10 DP and 32 DP gears are 20 degrees.
-3. It finds its cones about the axis (`Cone`): bore countersinks, hub chamfers and chamfered teeth. Where each ends
-   is a height too.
-4. It cuts the gear into layers between the heights of its faces across the axis and its cones' ends, as the
-   pulleys' molded cores are (pulleyTables.ts). A layer is cut at its middle, or where a cone is in it, at the
-   cone's fuller end (`cutAt`): just inside a chamfer's wide end, and just past a countersink's narrow one. Past it
-   is the bore beyond, which a bore's splines may meet the countersink short of, so the two layers are alike and
-   join. A layer alike to the one below to 0.01 mm joins it. Across the teeth, a layer reaches out to `coreRadius`, 0.25 mm inside the roots; beyond them, all
-   the way out. A layer under 0.05 mm thick joins the one below it: WCP's engraving, made by `engrave` instead.
+3. It finds its cones about the axis (`Cone`): bore countersinks, hub chamfers and chamfered teeth.
+4. It cuts the gear into layers between the heights of its faces across the axis and its cones' ends. Across the
+   teeth, a layer reaches out to `coreRadius`, 0.25 mm inside the roots; beyond them, all the way out.
 
-`buildSectionedBody` extrudes the teeth (`libraryGearForm`) and cuts away all inside `coreRadius`. It extrudes each
-layer's sketch (`LAYERS`: shared by layers drawn alike, as many gears share a hub, web or bore) and joins them. Its
-hub, web, pockets, holes, notch and bore are its vendor's, as are its ends (`gearEnds`). Then `cutCone` revolves
-each cone's ring (`coneSection`: between its fuller end's radius and the cone) and subtracts it, so a chamfer is
-smooth, not a layer's step. A chamfer's ring reaches 0.5 mm past its wide end, so it leaves no sliver of a tooth's
-tip. A chamfer on the teeth is cut from them before the layers join them, the rest after.
+`gearTables.ts` reads each gear's dimensions off those layers when it generates (`measureTurned`, in
+`lib/turned.ts`), all in millimeters:
+
+- each side's hub, its diameter and 45 degree chamfer;
+- each side's pocket, its inner and outer radius and its floor;
+- each side's chamfer on the teeth's tips, along the axis and in from the tips;
+- each side's 45 degree countersink;
+- the bore: round (with a counterbore and its drill point), hex (rounded for REV's), keyed, Falcon, SplineXS or
+  SplineXL, and its turn;
+- the notches in its ends, and the holes through its web, each a circle or the hull of two.
+
+A gear's kind (`lib/kinds.ts`) lists its gears, checks each has what the kind's builder expects, and sets how far a
+built gear's volume may stray from its vendor's model's:
+
+| Kind | Gears | What they have | Volume within |
+| --- | --- | --- | --- |
+| `plate` | 88: AndyMark's 20 and 32 DP hex gears, WCP's 10 and 32 DP | A hub each side, a hex, AndyMark's pocketed both sides | 3% |
+| `splineXl` | 52: WCP-1082 to WCP-1107 and WCP-1191 to WCP-1216 | A SplineXL bore and its notches; steel ones from 46T pocketed, from 52T holed | 2% |
+| `revHubbed` | 32: REV's 1/2 in. hex and SplineXS gears | A 45 degree hub each side, the bottom one notched; from 30T a pocket, 72T and 80T holes | 3.5% |
+| `revRounded` | 3: REV-21-3361, REV-21-3362 and REV-21-2196 | A rounded hex, no hub, the tips chamfered deep | 2% |
+| `pinion` | 48: WCP's, AndyMark's and REV's motor pinions | A keyed, Falcon, round or SplineXS bore, hubbed on one side or neither | 3% |
+
+`buildTurnedGear` (turnedGear.fs) revolves the gear's section through its axis (`turnedSection`): its hubs,
+pockets, countersinks, round bore and the tips' chamfers, out past the tips. It cuts the notches, the holes
+(`cutHoles`) and a bore that isn't round (`cutBores`) from that. Last, it extrudes the teeth (`libraryGearForm`)
+end to end and keeps where they meet it. Its ends are its vendor's (`gearEnds`).
 
 Nothing is tried and caught: a failed operation fails the feature.
 
@@ -139,18 +157,16 @@ Nothing is tried and caught: a failed operation fails the feature.
 
 - WCP's SplineXS bores are a little larger than core/bore.fs's close fit: their teeth's tips are 0.140 in. out, where
   core's are 0.135 in. The bore is core's, and isn't clocked as WCP's.
-- A sectioned gear's bore is its vendor's model, not core/bore.fs's: it has no fit or chamfer to choose.
-- A layer is a section, straight through: a slope between two heights that isn't a cone about the axis is a step.
-  In the vendors' STEP files, these are:
-  - the pockets' fillets, tori about the axis: REV's pocketed 1/2 in. hex gears (30T to 80T), and WCP's steel
-    SplineXL gears from 46T;
-  - cones off the axis: WCP-0489, WCP-0904, WCP-1150, WCP-1151, am-0034 and am-4147;
-  - sloped spline faces: WCP's 32 DP 60T to 100T gears (WCP-0747 to WCP-0749).
-- Built offline, every configuration is one solid. A sectioned gear's volume is within 0.5% of its vendor's
-  model's for half of them, and within 3.5% for nine in ten. Those over 4% are the stepped slopes above: WCP-0747
-  and WCP-0748 (5.4% and 4.4% under), WCP's steel SplineXL gears from 48T to 72T (4% to 5% under), and WCP-0489
-  (4% over). Robot gear's roots aren't the vendors': WCP's 12T pinions are 2.5% over. part-sets-geometry.test.ts
-  checks a sample to 4%.
+- A turned gear's bore is core/bore.fs's at the measured size and turn, with no chamfer.
+- What a turned gear leaves out of its vendor's model:
+  - the pockets' fillets: REV's pocketed 1/2 in. hex gears (30T to 80T), and WCP's steel SplineXL gears from 46T;
+  - REV's raised lettering on its SplineXS hubs;
+  - the sloped pocket walls of WCP's 32 DP 60T to 100T gears (WCP-0747 to WCP-0749): its pockets are straight.
+- Robot gear's roots aren't the vendors': WCP's 12T pinions are 2.5% over.
+- Built offline, every turned gear is one solid, its vendor's model's diameter and width to 0.05 mm, and its volume
+  within its kind's tolerance (part-sets-geometry.test.ts). WORST_PLACEHOLDER
+- Every turned gear is built in part-sets-geometry.test.ts, which takes about TIME_PLACEHOLDER: an 85T profile's
+  intersection alone is 6 s.
 - OpenCascade's volume of WCP's STEP files is 11% to 15% short, so a model's volume (`volume`) is its mesh's
   (`meshVolume`).
 - WCP-0902, WCP-0903, WCP-0904, WCP-0905, WCP-1234 and WCP-1235 have no engraving: `engravingText` can't tell what

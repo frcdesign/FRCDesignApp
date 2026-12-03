@@ -8,9 +8,9 @@ import(path : "core/robotProperties.fs", version : "");
 import(path : "core/bore.fs", version : "");
 // SPLINE_XS_BORE_CLEARANCES, its close fit
 import(path : "core/boreProfiles.gen.fs", version : "");
-import(path : "core/sketchData.fs", version : "");
 import(path : "core/text.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
+import(path : "gears/turnedGear.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "gears/gearTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
@@ -22,9 +22,9 @@ import(path : "core/choices.fs", version : "");
  *
  * Each gear is built as its vendor's STEP file has it, centered on the origin along the Z axis, its teeth's faces about
  * the origin. WCP's 20 DP SplineXS, hex and HXL gears are built from what's measured of them: their teeth, hub, bore,
- * pocket, MotionX holes and engraving, each where WCP's model puts it. Every other gear is its teeth round its vendor's
- * model, cut into layers (`buildSectionedBody`). It has a mate connector at the origin pointing up, and one on each end,
- * pointing out.
+ * pocket, MotionX holes and engraving, each where WCP's model puts it. Every other gear is turned about its axis from
+ * the dimensions measured of its kind (`buildTurnedGear`). It has a mate connector at the origin pointing up, and one on
+ * each end, pointing out.
  */
 annotation { "Feature Type Name" : "Gear",
         "Feature Type Description" : "A gear from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -61,10 +61,10 @@ export const libraryGear = defineFeature(function(context is Context, id is Id, 
         const ends = gearEnds(gear);
 
         var body;
-        if (gear.layers != undefined)
+        if (gear.kind != undefined)
         {
-            // 1. Its teeth round its vendor's model
-            body = buildSectionedBody(context, id, gear);
+            // 1. Turned about its axis, its bore, notches and holes cut through
+            body = buildTurnedGear(context, id, gear, libraryGearForm(gear));
             for (var i, engraving in gear.text)
             {
                 engrave(context, id + ("text" ~ i), body, engraving);
@@ -221,160 +221,6 @@ function buildGearBody(context is Context, id is Id, gear is map) returns Query
 }
 
 /**
- * A gear from its vendor's model: its teeth, Robot gear's involute out from `coreRadius`, and inside that across its
- * teeth, and all of it beyond them, the vendor's model in layers. Each layer is a sketch of its section between two
- * heights (`LAYERS`), its faces found by a point in each, extruded between them.
- */
-export function buildSectionedBody(context is Context, id is Id, gear is map) returns Query
-{
-    sketchGearProfile(context, id + "profile", rotatedPlane(gear.toothAngle), libraryGearForm(gear), undefined);
-    opExtrude(context, id + "teeth", {
-                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : gear.faceWidth / 2,
-                "startBound" : BoundingType.BLIND,
-                "startDepth" : gear.faceWidth / 2
-            });
-    const body = qCreatedBy(id + "teeth", EntityType.BODY);
-    const core = newSketchOnPlane(context, id + "core", { "sketchPlane" : XY_PLANE });
-    // Inside the layers' edge, so they overlap and join
-    skCircle(core, "core", { "center" : vector(0, 0) * meter, "radius" : gear.coreRadius - 0.025 * millimeter });
-    skSolve(core);
-    opExtrude(context, id + "coreCut", {
-                "entities" : qSketchRegion(id + "core"),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.THROUGH_ALL,
-                "startBound" : BoundingType.THROUGH_ALL
-            });
-    opBoolean(context, id + "ring", {
-                "tools" : qCreatedBy(id + "coreCut", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-    // Chamfers on its teeth are cut from them alone, where it's simplest: the rest once it's joined
-    const trimsTeeth = function(cone is map) returns boolean
-        {
-            return !cone.hole && max(cone.bottomRadius, cone.topRadius) > gear.coreRadius;
-        };
-    for (var i, cone in gear.cones)
-    {
-        if (trimsTeeth(cone))
-        {
-            cutCone(context, id + ("cone" ~ i), body, cone);
-        }
-    }
-
-    var layers = [];
-    for (var i, layer in gear.layers)
-    {
-        const layerId = id + ("layer" ~ i);
-        const section = LAYERS[layer.profile];
-        const sketch = newSketchOnPlane(context, layerId + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION) });
-        sketchSection(sketch, section.profile);
-        skSolve(sketch);
-        const regions = qSketchRegion(layerId + "sketch");
-        opExtrude(context, layerId + "extrude", {
-                    "entities" : qUnion(mapArray(section.points, function(point)
-                            {
-                                return qContainsPoint(regions, vector(point[0], point[1], layer.bottom));
-                            })),
-                    "direction" : Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : layer.top - layer.bottom
-                });
-        layers = append(layers, qCreatedBy(layerId + "extrude", EntityType.BODY));
-    }
-    opBoolean(context, id + "union", {
-                "tools" : qUnion(append(layers, body)),
-                "operationType" : BooleanOperationType.UNION
-            });
-    // The one solid left, whichever of its pieces it's kept as
-    const solid = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-    for (var i, cone in gear.cones)
-    {
-        if (!trimsTeeth(cone))
-        {
-            cutCone(context, id + ("cone" ~ i), solid, cone);
-        }
-    }
-    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-    return solid;
-}
-
-/**
- * The ring a cone cuts away (in the plane of the axis: x out from it, y along it): between the radius of its fuller end
- * and the cone. A countersink widens from its narrow end. A chamfer narrows from its wide end, and its ring reaches
- * `CHAMFER_CLEARANCE` past it, so it leaves no sliver of what it trims.
- */
-export function coneSection(cone is map) returns array
-{
-    const narrow = min(cone.bottomRadius, cone.topRadius);
-    const wide = max(cone.bottomRadius, cone.topRadius);
-    const wideAt = cone.bottomRadius > cone.topRadius ? cone.bottom : cone.top;
-    const narrowAt = cone.bottomRadius > cone.topRadius ? cone.top : cone.bottom;
-    // Its fuller end is the narrow one for a hole, the wide one round a hub
-    return cone.hole ? [vector(narrow, narrowAt), vector(wide, wideAt), vector(narrow, wideAt)]
-        : [vector(wide, wideAt), vector(narrow, narrowAt), vector(wide + CHAMFER_CLEARANCE, narrowAt), vector(wide + CHAMFER_CLEARANCE, wideAt)];
-}
-
-const CHAMFER_CLEARANCE = 0.5 * millimeter;
-
-function cutCone(context is Context, id is Id, body is Query, cone is map)
-{
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
-    const section = coneSection(cone);
-    skPolyline(sketch, "ring", { "points" : append(section, section[0]) });
-    skSolve(sketch);
-    opRevolve(context, id + "revolve", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
-                "angleForward" : 360 * degree
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "revolve", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-}
-
-/**
- * Adds a layer's section to `sketch`: its entities as gearTables.ts writes them, in millimeters.
- */
-function sketchSection(sketch is Sketch, entities is array)
-{
-    const at = function(x is number, y is number) returns Vector
-        {
-            return vector(x, y) * millimeter;
-        };
-    for (var i, entity in entities)
-    {
-        const name = "section" ~ i;
-        if (entity[0] == 0)
-        {
-            skLineSegment(sketch, name, { "start" : at(entity[1], entity[2]), "end" : at(entity[3], entity[4]) });
-        }
-        else if (entity[0] == 1)
-        {
-            skArc(sketch, name, { "start" : at(entity[1], entity[2]), "mid" : at(entity[3], entity[4]), "end" : at(entity[5], entity[6]) });
-        }
-        else if (entity[0] == 2)
-        {
-            skCircle(sketch, name, { "center" : at(entity[1], entity[2]), "radius" : entity[3] * millimeter });
-        }
-        else
-        {
-            var points = [];
-            for (var j = 1; j < size(entity); j += 2)
-            {
-                points = append(points, at(entity[j], entity[j + 1]));
-            }
-            skFitSpline(sketch, name, { "points" : points });
-        }
-    }
-}
-
-/**
  * The pocket's cross section, in the plane of the axis (x out from it, y along it): between its walls, down from a face
  * to the web, its inner and outer corners filleted. A one sided pocket opens up or down, its web on the other face; a two
  * sided one is open both ways, about a web in the middle.
@@ -448,10 +294,8 @@ function cutPocket(context is Context, id is Id, body is Query, gear is map)
 
 function cutMotionX(context is Context, id is Id, body is Query, gear is map)
 {
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
-    skDataArray(sketch, "holes", { "sketchDataArray" : MOTION_X_HOLES[gear.motionX] });
-    skSolve(sketch);
-    throughCut(context, id, body, qCreatedBy(id + "sketch", EntityType.FACE), gear);
+    const depth = max(gear.faceWidth, gear.hubLength ?? 0 * meter);
+    cutHoles(context, id, body, { "bottom" : -depth, "top" : depth, "shapes" : MOTION_X_HOLES[gear.motionX] });
 }
 
 /**
@@ -515,24 +359,6 @@ function engrave(context is Context, id is Id, body is Query, engraving is map)
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
     cleanup(context, id + "deleteText", qCreatedBy(id + "text", EntityType.BODY));
-}
-
-function throughCut(context is Context, id is Id, body is Query, faces is Query, gear is map)
-{
-    const depth = max(gear.faceWidth, gear.hubLength ?? 0 * meter);
-    opExtrude(context, id + "tool", {
-                "entities" : faces,
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : depth,
-                "startBound" : BoundingType.BLIND,
-                "startDepth" : depth
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "tool", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
 }
 
 /**
