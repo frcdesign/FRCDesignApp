@@ -1639,6 +1639,71 @@
             "vendor": "AM",
             "wheelType": "STEALTH",
             "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4718_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_3_8",
             "size": "D4_W1",
             "durometer": "A35"
           },
@@ -1697,6 +1762,175 @@
           "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
           "vendor": "AndyMark",
           "partNumber": "am-3435_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A35"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A40"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A50"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A60"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D2_W1",
+            "durometer": "A80"
+          },
+          "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3664_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A35"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A40"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A50"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A60"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D3_W1",
+            "durometer": "A80"
+          },
+          "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4719_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A40"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A50"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": "D4_W1",
+            "durometer": "A80"
+          },
+          "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3665_gray",
           "material": "TPU"
         },
         {
@@ -3621,6 +3855,56 @@
       "vendor": "AM",
       "bore": "HEX_3_8",
       "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4718_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STEALTH",
       "size": "D4_W1",
       "durometer": "A35",
       "diameter": 0.1016,
@@ -3666,6 +3950,136 @@
       "diameter": 0.1016,
       "width": 0.0254,
       "partNumber": "am-3435_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A40",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D2_W1",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "am-3664_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D3_W1",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0254,
+      "partNumber": "am-4719_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A40",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A50",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_5MM",
+      "wheelType": "STEALTH",
+      "size": "D4_W1",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "am-3665_gray"
     },
     {
       "vendor": "AM",

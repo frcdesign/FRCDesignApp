@@ -68,3 +68,11 @@ export function nubBoreField(measured: ModelMeasurements): string {
     const circles: SectionEntity[] = [{ circle: [0, 0, round(innerRadius(measured))] }, ...holes.map((circle) => ({ circle: circle.map(round) as [number, number, number] }))];
     return fsFields({ shape: string("outline"), outline: "[" + circles.map(sectionEntity).join(", ") + "]" });
 }
+
+/**
+ * The `bore` field of a wheel on AndyMark's 8 mm nub: round, its size the narrowest of its slight taper. The nub's
+ * screw holes are the wheel's own.
+ */
+export function roundNubBoreField(measured: ModelMeasurements): string {
+    return fsFields({ shape: string("round"), across: mm(round(2 * innerRadius(measured))) });
+}
