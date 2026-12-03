@@ -1,13 +1,12 @@
 /**
  * A stand-in for an Onshape launch, so standalone shows the pages and controls
- * that need one. On staging and in a pull request's Preview it's the demo
- * document, read for real; the Worker refuses every write to it. Elsewhere an
- * admin's stand-in uses placeholder ids that fail at Onshape.
+ * that need one. The panel opens in the emulated document, which the Worker
+ * answers for outside production (`lib/onshape/emulated/` in the backend).
  */
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { type DemoDocument } from "@backend/features/environments/contract";
+import { EMULATED_DOCUMENT } from "@backend/lib/onshape/emulated/ids";
 import { type OnshapeLaunch } from "./onshape-launch";
 
 interface OnshapeEmulation {
@@ -15,8 +14,10 @@ interface OnshapeEmulation {
     elementType?: ElementType;
 }
 
-/** Set from `/api/environment`, so the launch hooks read it without a query. */
-export const useDeploymentDemo = create<{ demo?: DemoDocument }>(() => ({}));
+/** Set from `/api/environment`, so settings read it without a query. */
+export const useEmulationOffered = create<{ offered: boolean }>(() => ({
+    offered: false
+}));
 
 /** Per tab, like the launch it stands in for. */
 export const useOnshapeEmulation = create<OnshapeEmulation>()(
@@ -32,35 +33,15 @@ export function setEmulatedElementType(
     useOnshapeEmulation.setState({ elementType });
 }
 
-/** Shaped like Onshape's 24-character ids, so validation upstream lets them through. */
-const PLACEHOLDER_ID = "0".repeat(24);
-
-export function toEmulatedLaunch(
-    elementType: ElementType,
-    demo?: DemoDocument
-): OnshapeLaunch {
-    if (demo) {
-        return {
-            documentId: demo.documentId,
-            instanceType: "w",
-            instanceId: demo.workspaceId,
-            elementId:
-                elementType === ElementType.ASSEMBLY
-                    ? demo.assemblyId
-                    : demo.partStudioId,
-            elementType
-        };
-    }
+export function toEmulatedLaunch(elementType: ElementType): OnshapeLaunch {
     return {
-        documentId: PLACEHOLDER_ID,
+        documentId: EMULATED_DOCUMENT.documentId,
         instanceType: "w",
-        instanceId: PLACEHOLDER_ID,
-        elementId: PLACEHOLDER_ID,
+        instanceId: EMULATED_DOCUMENT.workspaceId,
+        elementId:
+            elementType === ElementType.ASSEMBLY
+                ? EMULATED_DOCUMENT.assemblyId
+                : EMULATED_DOCUMENT.partStudioId,
         elementType
     };
-}
-
-/** The demo document, where this deployment offers one. */
-export function useDemoDocument(): DemoDocument | undefined {
-    return useDeploymentDemo((state) => state.demo);
 }

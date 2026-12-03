@@ -54,12 +54,11 @@ staging and the Previews. Messages are keyed `environment…` in
 | "Build seed" / "Finish and archive"               | Buttons        | Under the status     | The owner               | **⚑** New |
 | "Loading the seed..." / "Failed to load the seed" | Loading, error | In place of the page | Loading, failed         | **⚑** New |
 
-## Demo mode
+## Emulate Onshape
 
-Messages are keyed `demo…`.
+Messages are keyed `settingsEmulateOnshape…`.
 
-| String                             | Kind         | Where                   | When                                                                      | Review    |
-| ---------------------------------- | ------------ | ----------------------- | ------------------------------------------------------------------------- | --------- |
-| "Demo document"                    | Select label | Settings                | Staging or a pull request's Preview with a demo document, outside Onshape | **⚑** New |
-| "Off" / "Part Studio" / "Assembly" | Options      | The select              | With it                                                                   | **⚑** New |
-| "The demo document is read-only"   | Tooltip      | A disabled write action | The panel is in the demo document                                         | **⚑** New |
+| String                             | Kind         | Where      | When                                                       | Review    |
+| ---------------------------------- | ------------ | ---------- | ---------------------------------------------------------- | --------- |
+| "Emulate Onshape"                  | Select label | Settings   | Signed in outside Onshape, on staging, a Preview or in dev | **⚑** New |
+| "Off" / "Part Studio" / "Assembly" | Options      | The select | With it                                                    | **⚑** New |

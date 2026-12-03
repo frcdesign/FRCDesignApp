@@ -1344,10 +1344,5 @@
     "pushFeatureScriptsCancel": "Cancel",
     "pushFeatureScriptsNoAccessTitle": "Can't edit your FeatureScript document",
     "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit in Preview settings, under Staging on staging.",
-    "pushFeatureScriptsBackToStaging": "Back to staging",
-    "demoReadOnly": "The demo document is read-only",
-    "demoDocument": "Demo document",
-    "demoDocumentOff": "Off",
-    "demoDocumentPartStudio": "Part Studio",
-    "demoDocumentAssembly": "Assembly"
+    "pushFeatureScriptsBackToStaging": "Back to staging"
 }

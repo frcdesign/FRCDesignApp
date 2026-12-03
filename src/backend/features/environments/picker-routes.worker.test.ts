@@ -2,8 +2,7 @@ import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
-import { demoDocumentIdOf, resolveDemoDocument } from "./demo";
-import { LibraryId } from "../library/library-id";
+import type { EnvironmentInfo } from "./contract";
 import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
 import { BACKEND_DOCUMENT_ID } from "./settings";
@@ -191,66 +190,23 @@ describe("staging's picker", () => {
     });
 });
 
-describe("demo mode's document", () => {
-    const WORKSPACE = "b".repeat(24);
-    const STUDIO = "c".repeat(24);
-    const ASSEMBLY = "d".repeat(24);
-    const GROUPS = [
-        { libraryId: LibraryId.FRC_DESIGN_LIB, documentId: DOCUMENT },
-        { libraryId: LibraryId.CONFIG_LIB, documentId: "e".repeat(24) }
-    ];
-    afterEach(() => vi.restoreAllMocks());
-
-    it("is the seed's first document, offered on staging and pull requests' Previews alone", () => {
-        expect(demoDocumentIdOf(STAGING, GROUPS)).toBe(DOCUMENT);
-        expect(
-            demoDocumentIdOf(
-                { ENVIRONMENT: "preview", PREVIEW_NAME: "pr-3" },
-                GROUPS
-            )
-        ).toBe(DOCUMENT);
-        for (const env of [
-            { ENVIRONMENT: "production" },
-            { ENVIRONMENT: undefined },
-            { ENVIRONMENT: "preview", PREVIEW_NAME: "seed" }
-        ]) {
-            expect(demoDocumentIdOf(env, GROUPS)).toBeUndefined();
+describe("GET /api/environment", () => {
+    it.each([
+        ["staging", true],
+        ["preview", true],
+        ["development", true],
+        ["production", false]
+    ])(
+        "on %s, emulating Onshape is offered: %s",
+        async (environment, offered) => {
+            const res = await createTestApp().request(
+                "/api/environment",
+                {},
+                { ...env, ENVIRONMENT: environment }
+            );
+            expect((await res.json<EnvironmentInfo>()).emulatesOnshape).toBe(
+                offered
+            );
         }
-    });
-
-    it("finds its workspace and first Part Studio and Assembly without credentials, and keeps them", async () => {
-        const fetchMock = vi
-            .spyOn(globalThis, "fetch")
-            .mockImplementation((input, init) => {
-                expect(new Headers(init?.headers).has("Authorization")).toBe(
-                    false
-                );
-                const url = input instanceof Request ? input.url : input;
-                return Promise.resolve(
-                    new URL(url).pathname.endsWith("/elements")
-                        ? Response.json([
-                              { id: "f".repeat(24), elementType: "BLOB" },
-                              { id: ASSEMBLY, elementType: "ASSEMBLY" },
-                              { id: STUDIO, elementType: "PARTSTUDIO" }
-                          ])
-                        : Response.json({ defaultWorkspace: { id: WORKSPACE } })
-                );
-            });
-        const demo = {
-            documentId: DOCUMENT,
-            workspaceId: WORKSPACE,
-            partStudioId: STUDIO,
-            assemblyId: ASSEMBLY
-        };
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
-        expect(fetchMock).toHaveBeenCalledTimes(2);
-    });
-
-    it("offers none when Onshape won't show the document", async () => {
-        vi.spyOn(globalThis, "fetch").mockResolvedValue(
-            new Response("", { status: 403 })
-        );
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toBeUndefined();
-    });
+    );
 });

@@ -1,6 +1,10 @@
 # Releases
 
-**Status: proposed.** Nothing here is built. Once it is,
+**Status: proposed.** Only step 6 of [Building it](#building-it) is built:
+Emulate Onshape, now described in
+[environments.md](./environments.md#emulating-onshape). The library document
+stays until step 7, since `fs release --to library` still needs it. Once the
+rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -433,9 +437,11 @@ Each step is a pull request, and leaves every environment working.
    records and the contributor document's group. `fs` on a branch pushes to
    `FS_DOCUMENT`.
 6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
-   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode and the
-   library document go. Independent of the steps before it.
+   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
+   goes. Independent of the steps before it.
 7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
    `insertables.is_generated`, the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
-   releases to a library go.
+   releases to a library go, and the library document with them: its
+   `fs.toml` entry and role, its `seed.toml` group, staging's test group and
+   the runbook's test-release steps.

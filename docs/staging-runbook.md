@@ -233,14 +233,15 @@ nothing.
 `scripts/environments/match-staging-groups.ts` says how, in its comment.
 Then **Reload all** on staging, as the owner.
 
-## 14. Check demo mode
+## 14. Check Emulate Onshape
 
-Demo mode opens the seed's first document, the FRCDesignLib test document
-(`library` in `fs.toml`). It needs nothing set, but the document must stay
-public or shared by link, with a Part Studio and an Assembly.
+Emulate Onshape opens the panel in a generated document the Worker answers
+for (`lib/onshape/emulated/`). It needs nothing set and calls Onshape for
+nothing.
 
-**It worked** if staging's settings offer **Demo document**, and in it an
-insert is disabled with "The demo document is read-only".
+**It worked** if staging's settings offer **Emulate Onshape** outside
+Onshape, and with **Assembly** chosen, Mass Analysis lists the emulated
+robot's plates, spacers and bracket.
 
 ## 15. Build the first seed
 

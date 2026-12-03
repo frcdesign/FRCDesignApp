@@ -58,7 +58,7 @@ GET /api/environment
 `src/backend/features/environments/contract.ts`
 
 ```ts
-/** GET /api/environment: which deployment this is, for the build menu and demo mode. */
+/** GET /api/environment: which deployment this is, for the build menu and Emulate Onshape. */
 interface EnvironmentInfo {
     kind: EnvironmentKind;
     /** A Preview's pull request; undefined for the seed's Preview. */
@@ -66,47 +66,44 @@ interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** On staging and in a pull request's Preview: the seed's test document (`environments/demo.ts`). */
-    demo?: DemoDocument;
-}
-
-/** A real document the panel can open in outside Onshape; the Worker refuses every write to it (`lib/onshape/read-only.ts`). */
-interface DemoDocument {
-    documentId: string;
-    workspaceId: string;
-    partStudioId: string;
-    assemblyId: string;
+    /** Whether the Worker answers for the emulated document. */
+    emulatesOnshape: boolean;
 }
 ```
 
-`src/frontend/lib/onshape-emulation.ts` holds `useDeploymentDemo`, which
-`useEnvironmentInfo` keeps current. `toEmulatedLaunch` opens the demo
-document's tabs when there is one.
-
-`src/frontend/lib/onshape-params.ts`
+`src/backend/features/environments/environment.ts`
 
 ```ts
-/** Why an action that writes is off: the panel is in the demo document. */
-function useDemoReadOnly(): string | undefined;
+/** Everywhere but production, which is for people's own documents. */
+function emulatesOnshape(kind: EnvironmentKind): boolean;
 ```
 
-`src/backend/features/environments/demo.ts`
+`src/frontend/lib/onshape-emulation.ts` holds `useEmulationOffered`, which
+`useEnvironmentInfo` keeps current. `toEmulatedLaunch` opens the emulated
+document's Part Studio or Assembly.
+
+`src/backend/lib/onshape/client.ts`
 
 ```ts
-/** The seed's first document, where demo mode is offered: the document no call may change. */
-function demoDocumentIdOf(env: AppBindings): string | undefined;
-/** The demo document with a Part Studio and an Assembly, read without credentials and kept a day. */
-function resolveDemoDocument(
-    env: AppBindings
-): Promise<DemoDocument | undefined>;
+/** Answers calls in Onshape's place: `EmulatedOnshape`. */
+interface OnshapeEmulator {
+    /** Undefined for a call it leaves to Onshape. */
+    answer(call: OnshapeCall): Response | undefined;
+}
+/** Set once, by the Worker's entry, outside production; unset, every call goes to Onshape. */
+function setOnshapeEmulator(value: OnshapeEmulator | undefined): void;
 ```
 
-`src/backend/lib/onshape/read-only.ts`
+`src/backend/lib/onshape/emulated/`:
 
-```ts
-/** Throws a handled error for a call that would change the read-only document. */
-function refuseReadOnlyWrite(method: string, path: string): void;
-```
+- `ids.ts`: `EMULATED_DOCUMENT`'s ids, which the frontend imports, and
+  `namesEmulatedDocument`.
+- `document.ts`: the model. A Part Studio of three parts configured by
+  length and material, and an Assembly of six instances of them.
+- `endpoints.ts`: one function per Onshape endpoint, building its response
+  from the model, typed by `lib/onshape/types.ts`.
+- `emulated-onshape.ts`: `EmulatedOnshape`, routing each call to its
+  function.
 
 `src/backend/features/preview-auth/routes.ts`
 
@@ -401,7 +398,6 @@ The seed's tooling:
 | `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
 | `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                              | 8 hours                       |
 | `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`              | 30 days                       |
-| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's workspace and tabs                           | A day                         |
 | `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
 | `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
 | A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
@@ -556,21 +552,26 @@ It deletes nothing and commits nothing. After the merge, `onshape.yml` runs
 `fs push` on staging. That pairs each new tab with its file by name, commits
 its element id, and deletes the tabs of deleted files.
 
-### Demo mode
+### Emulating Onshape
 
-1. The demo document is the seed's first group in `seed.toml`, the
-   FRCDesignLib test document.
-2. Staging and a pull request's Preview send `demo` in `/api/environment`.
-   `resolveDemoDocument` reads the document's default workspace and tabs
-   without credentials, and takes its first Part Studio and first Assembly.
-   What it finds is kept in `demo-document` for a day.
-3. Settings' **Demo document** offers it to anyone signed in outside Onshape.
-4. Choosing **Part Studio** or **Assembly** opens the panel as if Onshape had
-   launched it in that tab. Reads reach Onshape for real.
-5. While the panel is in the demo document, each write action is disabled,
-   with "The demo document is read-only" as its reason.
-6. A write that gets past the client is refused by `refuseReadOnlyWrite`,
-   before it's sent, with the same reason.
+1. Settings' **Emulate Onshape** offers Part Studio and Assembly to anyone
+   signed in outside Onshape, where `/api/environment` says
+   `emulatesOnshape`: staging, every Preview and development.
+2. Choosing one opens the panel as if Onshape had launched it in that tab of
+   the emulated document (`toEmulatedLaunch`). A real launch always wins.
+3. Every Onshape call passes `OnshapeApi._call` or `OnshapeApi.send`. Outside
+   production the Worker's entry sets `EmulatedOnshape`, which takes each call
+   whose path, query or body names an emulated id (`EMULATED_ID_PREFIX`).
+4. It routes the call to its function in `endpoints.ts`, which builds
+   Onshape's response from the model. A tab the document lacks answers 404.
+5. A write, such as an insert, a fasten, a version or a webhook, answers as
+   Onshape would and changes nothing.
+6. A call no function covers is a handled error naming the endpoint, "Emulated
+   Onshape has no answer for GET /drawings/d/:id/…", so a gap shows.
+
+In development, `FORCE_SIGNED_IN`'s client sends nothing: it answers 401 to
+everything the emulator doesn't, so the pages run on the emulated document
+with no Onshape session.
 
 ## User-facing strings
 
@@ -585,9 +586,9 @@ its element id, and deletes the tabs of deleted files.
 - No refresh token or OAuth client secret is ever sent to a Preview. It gets
   access tokens alone, from staging, and only while its handle lasts.
   Every non-production sign-in finishes on staging.
-- Demo mode is offered on staging and in a pull request's Preview, never in
-  production or the seed. `refuseReadOnlyWrite` refuses every write to the
-  demo document before it's sent; the client only explains it.
+- Production never offers Emulate Onshape, and never answers a call from the
+  emulated document: its Worker sets no `EmulatedOnshape`. Elsewhere an
+  emulated call never reaches Onshape.
 - Staging mints a code only for the Preview this browser's picker chose.
 - A code is spent once, by the Preview it names.
 
@@ -669,13 +670,13 @@ its element id, and deletes the tabs of deleted files.
   acts as its signed-in user while they use it, as production does. Keeping
   the refresh token and client secret on staging stops it keeping access after.
   Limits on what a Preview may ask of Onshape can be added on staging later.
-- **The demo document's guard is in the Worker** (`refuseReadOnlyWrite`), for
-  every call the app makes. It keeps honest code off the demo document; it
-  isn't a security boundary.
-- **The demo document is the seed's test document,** so there's nothing else
-  to keep up in Onshape or in config. Its tabs are read without credentials,
-  so it has to stay public or shared by link, as `fs` already needs. The app
-  can't write to it on staging or in a Preview; `fs`'s test releases still do.
+- **Emulation over a real demo document.** A document someone keeps in
+  Onshape only shows its reads, and needs recording again when the app asks
+  for something new. A generated one shows writes too, changes with the code,
+  and spends no Onshape calls. A new endpoint is a function in `endpoints.ts`.
+- **The emulator is answered in `OnshapeApi`,** below every route and
+  Workflow, so a page needs no change to run on it. The client holds only the
+  hook; the Worker's entry sets it, so production's never does.
 
 - **Previews are named by pull request number,** not branch. A number needs
   no escaping into a hostname, and survives a branch rename.

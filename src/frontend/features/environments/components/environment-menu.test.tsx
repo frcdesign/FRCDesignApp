@@ -44,7 +44,10 @@ function renderMenu(info: EnvironmentInfo, list?: EnvironmentList) {
 describe("the build menu", () => {
     it("lists staging and the live Previews on staging, marking the one this panel opens", async () => {
         const user = userEvent.setup();
-        renderMenu({ kind: EnvironmentKind.STAGING }, LIST);
+        renderMenu(
+            { kind: EnvironmentKind.STAGING, emulatesOnshape: true },
+            LIST
+        );
 
         await user.click(screen.getByText("Staging"));
 
@@ -60,7 +63,7 @@ describe("the build menu", () => {
     it("offers the seed to whoever staging says may open it", async () => {
         const user = userEvent.setup();
         renderMenu(
-            { kind: EnvironmentKind.STAGING },
+            { kind: EnvironmentKind.STAGING, emulatesOnshape: true },
             { ...LIST, canOpenSeed: true }
         );
 
@@ -72,7 +75,7 @@ describe("the build menu", () => {
     it("asks for sign-in before listing builds", async () => {
         access.signedIn = false;
         const user = userEvent.setup();
-        renderMenu({ kind: EnvironmentKind.STAGING });
+        renderMenu({ kind: EnvironmentKind.STAGING, emulatesOnshape: true });
 
         await user.click(screen.getByText("Staging"));
 
@@ -91,6 +94,7 @@ describe("the build menu", () => {
         const user = userEvent.setup();
         renderMenu({
             kind: EnvironmentKind.PREVIEW,
+            emulatesOnshape: true,
             pr: {
                 number: 12,
                 url: "https://github.com/frcdesign/FRCDesignApp/pull/12"
@@ -109,7 +113,10 @@ describe("the build menu", () => {
     });
 
     it("shows nothing in production", () => {
-        renderMenu({ kind: EnvironmentKind.PRODUCTION });
+        renderMenu({
+            kind: EnvironmentKind.PRODUCTION,
+            emulatesOnshape: false
+        });
         expect(screen.queryByText("Staging")).toBeNull();
     });
 });
