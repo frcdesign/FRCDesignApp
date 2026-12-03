@@ -61,8 +61,8 @@ environment's `RELEASE_TOKEN`. Every record holds:
 
 - `set`: the set's name in `fs.toml` (`fasteners`).
 - `partFiles`: the release's folder in the parts cache, as today.
-- `frontend`: the frontend document's id. A set without one, such as
-  bearings, names the library.
+- `frontend`: the frontend document's id. Every set posted has one, even
+  before its first release, as bearings will.
 - `studios`: by key, each studio's:
     - name, feature, and mate connector ids, as the manifest holds them now;
     - `frontendElementId`: its tab in the frontend;
@@ -111,9 +111,15 @@ seed, stay.
 it, and the frontend's Feature Studio only re-exports that version's, so
 adding from it adds the same feature, at no extra cost.
 
-**A branch build** names a workspace, not a version. Its parts and features
-can only be inserted or added in that same workspace, where a reference needs
-no version. See [Branch workspaces](#branch-workspaces).
+**A branch build** names a workspace, not a version, unless it is asked for
+one. Onshape inserts from another document only at a version, so an
+unversioned build's parts and features can only be inserted or added in that
+same workspace. See [Branch workspaces](#branch-workspaces).
+
+**Builds and drafts get a group of their own.** A released record is placed
+into the groups of its `frontend`. A build or draft is a **branch record**,
+placed into a group made for it in the Preview, beside the released set. That
+group is browsed, configured and inserted from like any other.
 
 ## Branch workspaces
 
@@ -130,11 +136,19 @@ Studio in its own workspace as it is now. So:
 2. `fs build SET` builds the set's Part Studios there, as `<Part> (TEST)`.
 3. `fs build SET --post <preview>` also posts a record whose `source` is that
    workspace.
-4. In Onshape, open an Assembly or Part Studio in the same workspace and
+4. The Preview shows the set in a group of its own,
+   `<Title> (<branch>)`: its thumbnails, configurations and metadata.
+5. In Onshape, open an Assembly or Part Studio in the same workspace and
    launch the Preview there. It inserts the branch's parts, and adds its
-   features, from that workspace.
-5. When the pull request closes, the workspace is deleted, and nothing is
+   features, from that workspace. Anywhere else, insert and add are hidden.
+6. When the pull request closes, the workspace is deleted, and nothing is
    left behind.
+
+Inserting into another document, such as a real robot, needs a version.
+`fs build SET --post <preview> --version` cuts one in the branch's workspace,
+named for the branch and commit, and posts it as `source`. That version
+outlives the workspace and the branch, so it is asked for, never made by
+default.
 
 Push FeatureScripts in a Preview writes the branch's workspace when its target
 is the backend document.
@@ -168,9 +182,9 @@ Preview closed workflow runs it, so a branch's workspace goes with its
 Preview.
 
 The backend holds other Part Studios too: examples, and scratch studios for
-trying FeatureScripts. The app never loads the backend as a group, so it
-knows only the tabs a record names. Adding the backend document as a group is
-refused.
+trying FeatureScripts. A branch record's group holds only the studios the
+record names; it is never loaded from Onshape. Adding the backend document as
+an ordinary group is refused.
 
 ## Previews and the seed
 
@@ -202,8 +216,8 @@ a record comes from the repo but `source` and the ids of tabs in it:
 branch changed since staging. It calls Onshape for nothing. A Preview's deploy
 posts them to that Preview, after the seed's releases are restored.
 
-A draft replaces the release of the same name, as any post does. So the
-Preview shows the branch's parts: thumbnails rendered in the browser,
+A draft is a branch record, placed in a group of its own, beside the released
+set. So the Preview shows the branch's parts: thumbnails rendered in the browser,
 metadata, STEP files and configuration options. It shows the branch's
 FeatureScripts' names, descriptions and icons.
 
@@ -216,14 +230,21 @@ feature, use Push FeatureScripts, as now.
 
 ## Storage
 
-**D1** `releases`, one row per kind and name (a set, or a feature's
-`frontendElementId`): the last record posted to this environment, less its
-studios. Replaced by each post. Auto Assembly reads a set's `catalog` here,
+**D1** `releases`, one row per kind, name (a set, or a feature's
+`frontendElementId`) and track: `released` for a soft or hard release,
+`branch` for a build or draft. Each is the last record of that track posted to
+this environment, less its studios. Replaced by each post of the same track.
+Only a Preview holds `branch` rows. Auto Assembly reads a set's `catalog` here,
 in place of `generated_sets`.
 
 **D1** `release_studios`, one row per set and studio key: the studio as the
 record holds it, configuration and records included. Replaced with its set's
 row. Placement reads it, so a group added later gets the set without a post.
+
+**D1** `groups.branch_set`: the set a branch record's group shows, null for
+every other group. Such a group's `document_id` and `version_id` are its
+record's `source`. The unique document per library holds only where it is
+null.
 
 **D1** `insertables.part_set` and `insertables.studio_key`: the set and studio a
 placed insertable is, null for a hand-made one. They replace
@@ -260,8 +281,10 @@ that brings it.
 3. It posts the record, with the app's `RELEASE_TOKEN`.
 4. The app checks the token and the record, then writes its rows, and the
    render source or icon.
-5. A part set's post starts a placement load of each group whose document is
-   the record's `frontend`, in every library. A FeatureScript's bumps the
+5. A released part set's post starts a placement load of each group whose
+   document is the record's `frontend`, in every library. A branch record's
+   post makes or updates its own group first, in the library of its
+   `frontend`'s group, then places into it. A FeatureScript's bumps the
    FeatureScripts cache version and pushes `featurescripts-changed`.
 
 The Onshape workflow posts to staging after each soft release, and to
@@ -275,8 +298,9 @@ for a post that failed, or an environment that missed one.
 A placement load runs the load workflow for one group, in a mode that only
 places. It calls Onshape for nothing.
 
-1. Read every `release_studios` row whose set's `frontend` is the group's
-   document.
+1. Read the `release_studios` rows the group shows: for an ordinary group,
+   every `released` set whose `frontend` is its document; for a branch
+   record's group, its set's `branch` record.
 2. For each, upsert the insertable by group, set and studio key. Its id stays
    across releases, so favorites, recents and analytics carry over.
 3. Store its configuration, records, vendors, metadata and fasten info, as a
@@ -314,13 +338,15 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
   from its render source, as today.
 - `POST /api/releases` accepts only the environment's `RELEASE_TOKEN`, which
   grants nothing else.
-- A part set appears in every group of its frontend document, and in no other.
+- A released part set appears in every group of its frontend document, and in
+  no other. A branch record appears only in its own group.
 - `fs` never merges a workspace. A branch writes only its own workspace;
   `staging` and `main` write only the main one. Nothing a branch does makes a
   version.
-- What a branch build names is inserted or added only in its own workspace.
-- The backend is never a group. The app knows only the backend tabs a record
-  names.
+- What an unversioned branch build names is inserted or added only in its own
+  workspace.
+- The backend is never loaded as a group. The app knows only the backend tabs
+  a record names.
 - What has no `source` can't be inserted or added. Only a Preview holds a
   draft, and staging and production never do.
 
@@ -375,7 +401,13 @@ branch's workspace is a disposable copy, and git carries the change to
 **A branch is tested in its workspace, not released to the library.**
 Inserting from another document needs a version, and a version outlives the
 workspace it was made in. Testing within the workspace needs none, so a
-closed branch leaves nothing behind. Test releases to a library go.
+closed branch leaves nothing behind. Test releases to a library go. A version
+for inserting elsewhere is opt-in, as it outlives the branch.
+
+**A branch record in a group of its own.** Browsing, configuring and
+inserting all hang off a group. A group of its own keeps the released set
+beside it to compare, and holds only what the record names, never the
+backend's other studios.
 
 **Drafts, so a Preview shows its branch.** Seeing a change to a part set
 shouldn't need an Onshape release. A draft is everything a release holds but
@@ -406,8 +438,9 @@ Each step is a pull request, and leaves every environment working.
    its token.
 5. **Branch workspaces.** `fs` finds or makes the branch's workspace for
    `push` and `build`, and Push FeatureScripts uses it. Push records name the
-   path. `fs build --post`, and the app inserting from a workspace `source`
-   only within it. Adding the backend as a group is refused. `fs prune`, run
+   path. `fs build --post` and `--version`, branch records and their groups,
+   and the app inserting from a workspace `source` only within it. Adding the
+   backend as a group is refused. `fs prune`, run
    by the Preview closed workflow. Test releases to a library go. Needs the
    insert check above first.
 6. **Drafts.** `fs draft`, posting drafts from a Preview's deploy, and the app
