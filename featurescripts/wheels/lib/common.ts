@@ -1,7 +1,7 @@
 /** Measuring what every kind of wheel shares, off what's read of its model (`ModelMeasurements`), in millimeters. */
 
 import type { SectionFace } from "../../../fs/src/cli/reduce-model.ts";
-import type { SectionEntity } from "../../core/lib/sections.ts";
+import { sectionEntity, type SectionEntity } from "../../core/lib/sections.ts";
 import { fsFields } from "../../../fs/src/cli/part-sets.ts";
 import { mm, string } from "../../../fs/src/cli/tables.ts";
 import { pyRound } from "../../../fs/src/util/pyformat.ts";
@@ -53,4 +53,18 @@ export function boreField(measured: ModelMeasurements, wheel: CatalogWheel): str
         default:
             throw new Error(`${wheel.model}: ${wheel.bore} bores aren't measured yet (add them to boreField)`);
     }
+}
+
+/**
+ * An 8 mm nub bore's `bore` field, as `wheelBore` takes an `"outline"`: the round bore, and the holes round it that
+ * a motor's nub drives, as the model's layers hold them (circles off the axis, through every layer).
+ */
+export function nubBoreField(measured: ModelMeasurements): string {
+    const holes = measured.cuts[0]!.faces.flatMap((face) => {
+        const entity = face.length === 1 && face[0]!.length === 1 ? face[0]![0]! : undefined;
+        return entity && "circle" in entity && Math.hypot(entity.circle[0], entity.circle[1]) > 1 ? [entity.circle] : [];
+    });
+    if (!holes.length) throw new Error("A nub bore has holes round it");
+    const circles: SectionEntity[] = [{ circle: [0, 0, round(innerRadius(measured))] }, ...holes.map((circle) => ({ circle: circle.map(round) as [number, number, number] }))];
+    return fsFields({ shape: string("outline"), outline: "[" + circles.map(sectionEntity).join(", ") + "]" });
 }

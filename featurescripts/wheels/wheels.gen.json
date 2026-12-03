@@ -40,6 +40,19 @@
             "vendor": "WCP",
             "wheelType": "FLEX",
             "bore": "HEX_1_2",
+            "size": "D1_625_W0_5",
+            "durometer": "A60"
+          },
+          "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1289",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
             "size": "D1_625_W1",
             "durometer": "A30"
           },
@@ -79,7 +92,73 @@
             "vendor": "WCP",
             "wheelType": "FLEX",
             "bore": "HEX_1_2",
-            "size": "D2_W1"
+            "size": "D2_W0_5",
+            "durometer": "A30"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1290",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A45"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1291",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W0_5",
+            "durometer": "A60"
+          },
+          "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1292",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A30"
+          },
+          "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1296",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A45"
+          },
+          "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1297",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D2_W1",
+            "durometer": "A60"
           },
           "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
           "vendor": "West Coast Products",
@@ -175,6 +254,19 @@
           "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-1302",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1",
+            "durometer": "A45"
+          },
+          "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1303",
           "material": "TPU"
         },
         {
@@ -1758,6 +1850,7 @@
             "vendor": "TTB",
             "wheelType": "FLEX",
             "bore": "HEX_1_2",
+            "size": "D3_W1",
             "durometer": "A30"
           },
           "name": "3 Inch Thrifty Squish Wheel",
@@ -1770,11 +1863,23 @@
             "vendor": "TTB",
             "wheelType": "FLEX",
             "bore": "HEX_1_2",
+            "size": "D3_W1",
             "durometer": "A60"
           },
           "name": "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0376",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "FLEX",
+            "bore": "HEX_1_2",
+            "size": "D4_W1"
+          },
+          "name": "4 Inch Thrifty Squish Wheel",
+          "vendor": "The Thrifty Bot",
           "material": "TPE"
         },
         {
@@ -1918,6 +2023,16 @@
       "vendor": "WCP",
       "bore": "HEX_1_2",
       "wheelType": "FLEX",
+      "size": "D1_625_W0_5",
+      "durometer": "A60",
+      "diameter": 0.041275,
+      "width": 0.0127,
+      "partNumber": "WCP-1289"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
       "size": "D1_625_W1",
       "durometer": "A30",
       "diameter": 0.041275,
@@ -1943,6 +2058,56 @@
       "diameter": 0.041275,
       "width": 0.0254,
       "partNumber": "WCP-1295"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1290"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1291"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0508,
+      "width": 0.0127,
+      "partNumber": "WCP-1292"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A30",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-1296"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D2_W1",
+      "durometer": "A45",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-1297"
     },
     {
       "vendor": "WCP",
@@ -2023,6 +2188,16 @@
       "diameter": 0.1016,
       "width": 0.0254,
       "partNumber": "WCP-1302"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A45",
+      "diameter": 0.1016,
+      "width": 0.0254,
+      "partNumber": "WCP-1303"
     },
     {
       "vendor": "WCP",
@@ -3296,6 +3471,15 @@
       "diameter": 0.0762,
       "width": 0.0254,
       "partNumber": "TTB-0376"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "FLEX",
+      "size": "D4_W1",
+      "durometer": "A30",
+      "diameter": 0.1016,
+      "width": 0.0254
     },
     {
       "vendor": "TTB",
