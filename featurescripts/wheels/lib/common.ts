@@ -1,7 +1,7 @@
 /** Measuring what every kind of wheel shares, off what's read of its model (`ModelMeasurements`), in millimeters. */
 
 import type { SectionFace } from "../../../fs/src/cli/reduce-model.ts";
-import type { SectionEntity } from "../../core/lib/sections.ts";
+import { sectionEntity, type SectionEntity } from "../../core/lib/sections.ts";
 import { fsFields } from "../../../fs/src/cli/part-sets.ts";
 import { mm, string } from "../../../fs/src/cli/tables.ts";
 import { pyRound } from "../../../fs/src/util/pyformat.ts";
@@ -53,4 +53,9 @@ export function boreField(measured: ModelMeasurements, wheel: CatalogWheel): str
         default:
             throw new Error(`${wheel.model}: ${wheel.bore} bores aren't measured yet (add them to boreField)`);
     }
+}
+
+/** A bore the shape of one of the model's loops, for a bore its catalog's shapes don't draw: an `"outline"` bore. */
+export function outlineBoreField(loop: SectionEntity[]): string {
+    return fsFields({ shape: string("outline"), outline: "[" + loop.map(sectionEntity).join(", ") + "]" });
 }
