@@ -54,3 +54,11 @@ export function boreField(measured: ModelMeasurements, wheel: CatalogWheel): str
             throw new Error(`${wheel.model}: ${wheel.bore} bores aren't measured yet (add them to boreField)`);
     }
 }
+
+/**
+ * The `bore` field of a wheel on AndyMark's 8 mm nub: round, its size the narrowest of its slight taper. The nub's
+ * screw holes are the wheel's own.
+ */
+export function nubBoreField(measured: ModelMeasurements): string {
+    return fsFields({ shape: string("round"), across: mm(round(2 * innerRadius(measured))) });
+}

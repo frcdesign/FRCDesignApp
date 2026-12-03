@@ -30,7 +30,7 @@ Wheels folder:
 
 From the Hard Rubber Wheels folder:
 
-- AndyMark's Stealth wheels, less those on 5 mm hex and the 3 in on 3/8 in hex, and its Sushi rollers.
+- AndyMark's Stealth wheels and its Sushi rollers.
 - REV's 2 in ION grip wheels on hex.
 - The Thrifty Bot's 2 in and 3 in solid urethane wheels.
 
@@ -98,16 +98,17 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `revolved` | `buildRevolvedWheel` | A solid disc or roller, crowned, with its bore |
 | `flex` | `buildFlexWheel` | Windows between straight or curved spokes; notches round the rim |
 | `star` | `buildStarWheel` | Tapered teeth round a hub |
-| `stealth` | `buildStealthWheel` | A crowned tread over a grooved, pocketed hub |
+| `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows and nut pockets |
 | `molded` | `buildMoldedWheel` | AndyMark's molded wheels: a bearing hub, a windowed web, a grooved rim |
 | `omni` | `buildOmniWheel` | Hub plates and two rows of barrel rollers |
 | `mecanum` | `buildMecanumWheel` | One row of rollers at 45° |
 
-Only `revolved` builds wheels so far. The other builders throw, and list no models.
+Only `revolved` and `stealth` build wheels so far. The other builders throw, and list no models.
 
 A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
-bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `wheelGeometry.fs`
+bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`; `nubBoreField` for AndyMark's
+8 mm nub). `wheelGeometry.fs`
 holds what builders share:
 
 - `cutWheelBore` cuts a bore through `cutBores` (`core/bore.fs`).
@@ -223,9 +224,9 @@ operation fails the feature.
 - None of the geometry has run in Onshape, and how fast Onshape regenerates a wheel with many layers is untried.
 - Left out of the Hard Rubber Wheels folder:
   - Wheels measured within 0.2% of their models' volumes, which don't build offline as one part near them:
-    - "The subtraction failed": AndyMark's am-3664 and am-4719, and REV's 3 and 5 in MAXSpline grip wheels.
-    - OpenCascade crashes building AndyMark's am-3665 and REV's 2 in MAXSpline grip wheel.
-    - Too many parts: WCP's Colson Performas WCP-1532 (3 parts) and WCP-1535 (4), AndyMark's am-4718 (7), REV's 4 and
+    - "The subtraction failed": REV's 3 and 5 in MAXSpline grip wheels.
+    - OpenCascade crashes building REV's 2 in MAXSpline grip wheel.
+    - Too many parts: WCP's Colson Performas WCP-1532 (3 parts) and WCP-1535 (4), REV's 4 and
       6 in MAXSpline grip wheels (4 and 68, nearly empty), and The Thrifty Bot's 1 in solid wheel (2, 99% short).
     - The Thrifty Bot's 4 in solid wheel builds nearly empty.
     - Under volume: WCP's WCP-1536 builds 3.5% under, and REV's 1 in ION grip wheels on hex (REV-21-2048, -2047,
