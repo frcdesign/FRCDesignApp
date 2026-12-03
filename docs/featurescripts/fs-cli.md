@@ -307,14 +307,9 @@ Failed calls (like a 400) don't count. Commands that only read the repo (`fs che
 
 ## Branches
 
-Every git branch works in the backend's main workspace: `fs push` from any of them writes it, so what's there is
-whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
-fine, as releases don't take what's there: each pushes what it releases first.
-
-A branch's push sends only the files it changed since its merge-base with the main branch, and each push record names
-the branch (see [How conflicts are detected](#how-conflicts-are-detected)). So a branch overwrites its own pushes freely,
-and another branch's only once asked. On the main and publish branches a push sends everything, as the Onshape
-workflow's `fs push --force` does.
+Only the main and publish branches write the backend's main workspace, as the Onshape workflow's `fs push --force`
+does, sending everything. Every other branch writes its contributor's own document ([Your own document](#your-own-document)).
+fs tells which branch it's on from git, or from `FS_BRANCH`.
 
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
   (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also
@@ -333,11 +328,13 @@ A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
 
 ### Your own document
 
-On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id, rather than
-the backend. Set it in the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create
-document** there makes one). It's where a Preview's Push FeatureScripts writes too, so either finds the other's pushes as
-this branch's. `FS_DOCUMENT` is ignored on the main and publish branches, and unset it leaves a branch writing the
-backend's main workspace.
+On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id. Set it in
+the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create document** there makes one), so
+a Preview's Push FeatureScripts writes the same one. `fs push` sends the FeatureScripts the branch changed since its
+merge-base with the main branch, or those named, with what they import, overwriting Onshape's copies as `--to` does.
+
+With `FS_DOCUMENT` unset, a branch's `fs push` and `fs build` refuse, as does `--to` the backend. `--to` another
+backend still works. `FS_DOCUMENT` is ignored on the main and publish branches, and where no git branch is checked out.
 
 ### Release files
 

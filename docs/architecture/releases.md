@@ -511,7 +511,8 @@ For contributor documents:
 - A failed build stores nothing, and the group keeps its last push's studios.
 - An ordinary reload of a contributor group only places it.
 - `fs push` on a branch pushes the FeatureScripts it changed. With
-  `FS_DOCUMENT` unset, it still writes the backend.
+  `FS_DOCUMENT` unset, `fs push` and `fs build` refuse, as does `--to` the
+  backend. fs knows the branch from git, or `FS_BRANCH` in CI.
 
 For FeatureScripts ([featurescripts.md](./featurescripts.md)):
 

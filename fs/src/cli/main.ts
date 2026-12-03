@@ -15,7 +15,7 @@ import {
     BranchError,
     DOCUMENT_VARIABLE,
     baseline,
-    branchDocument,
+    branchDocument, checkBackendBranch,
     checkHard,
     checkMainBranch,
     checkPublishBranch,
@@ -624,7 +624,11 @@ export async function main(argv: string[] = process.argv.slice(2), remote: Remot
         if (command in OFFLINE_COMMANDS && !STATE_COMMANDS.has(command) && !online(args)) {
             return await OFFLINE_COMMANDS[command]!(config, args);
         }
-        const toBranchDocument = (command === "push" || command === "build") && (args.to === null || args.to === undefined);
+        const writesDocument = command === "push" || command === "build";
+        const toBranchDocument = writesDocument && (args.to === null || args.to === undefined);
+        if (writesDocument && !toBranchDocument && config.findDocument(args.to, Role.BACKEND).equals(config.backendDocument)) {
+            checkBackendBranch(config);
+        }
         const contributed = toBranchDocument ? contributorDocument(config) : null;
         if (contributed !== null && command === "push") {
             if (!args.targets.length) args.targets = changedStudios(config);

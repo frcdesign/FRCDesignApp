@@ -180,52 +180,12 @@ describe("syncing", () => {
         expect(onshape.code("new.fs")).toBe("new");
     });
 
-    it("a branch's push leaves onshape changes alone", async () => {
-        const elementId = onshape.add("frame.fs", "a");
-        expect(await run(onshape, "pull")).toBe(0);
-        branched();
-        onshape.edit(elementId, "edited in onshape");
-
-        // Unchanged on the branch, so it isn't downloaded to see what changed
-        const pulls = onshape.pulls;
-        expect(await run(onshape, "push")).toBe(0);
-        expect(onshape.pulls).toBe(pulls);
-        expect(onshape.code("frame.fs")).toBe("edited in onshape");
-
-        capsys.readouterr();
-        await run(onshape, "status");
-        expect(capsys.readouterr().out).toContain(Status.REMOTE_CHANGES);
-        expect(await run(onshape, "pull")).toBe(0);
-        expect(read(local("frame.fs"))).toBe("edited in onshape");
-    });
-
     it("push force overwrites onshape changes", async () => {
         const elementId = onshape.add("frame.fs", "a");
         await run(onshape, "pull");
         onshape.edit(elementId, "edited in onshape");
         expect(await run(onshape, "push", "--force")).toBe(0);
         expect(onshape.code("frame.fs")).toBe("a");
-    });
-
-    it("a branch's push doesn't download studios whose imports onshape updated", async () => {
-        const utils = onshape.add("utils.fs", "utils");
-        const frame = onshape.add("frame.fs", `import(path : "${utils}", version : "${OLD}");\nframe\n`);
-        expect(await run(onshape, "pull")).toBe(0);
-        branched();
-        // Onshape updates the versions of imports between pushes, changing the microversions of the studios importing them
-        onshape.edit(frame, `import(path : "${utils}", version : "${NEW}");\nframe\n`);
-        writeText(local("utils.fs"), "utils2");
-
-        onshape.calls.clear();
-        expect(await run(onshape, "push")).toBe(0);
-        expect(onshape.calls.has("pull")).toBe(false);
-        expect(onshape.code("utils.fs")).toBe("utils2");
-
-        // Imports are compared by path, ignoring versions
-        expect(read(local("frame.fs"))).toBe('import(path : "utils.fs", version : "");\nframe\n');
-        capsys.readouterr();
-        await run(onshape, "status");
-        expect(capsys.readouterr().out).toContain("everything in sync");
     });
 
     it("conflicts require force", async () => {
@@ -2117,46 +2077,17 @@ function commitAll(message: string): void {
 }
 
 describe("branches", () => {
-    it("every branch pushes to the main workspace, recording the branch", async () => {
+    it("a branch refuses to write the backend", async () => {
         onshape.add("frame.fs", "1");
         expect(await run(onshape, "pull")).toBe(0);
         branched();
         writeText(local("frame.fs"), "2");
-        expect(await run(onshape, "push")).toBe(0);
-        expect(onshape.code("frame.fs")).toBe("2");
-        expect(onshape.raw("frame.fs")).toMatch(/\n\/\/ Pushed by fs from feature: [0-9a-f]{64}$/);
-
-        // Its own last push is overwritten without asking
-        writeText(local("frame.fs"), "3");
-        expect(await run(onshape, "push")).toBe(0);
-        expect(onshape.code("frame.fs")).toBe("3");
-
-        // Another branch finds it last pushed from this one
-        git(repo, "checkout", "-q", "main");
-        git(repo, "checkout", "-qb", "other");
-        writeText(local("frame.fs"), "4");
-        capsys.readouterr();
-        expect(await run(onshape, "push")).toBe(1);
-        expect(capsys.readouterr().out).toContain("frame.fs (last pushed from branch feature)");
-        expect(onshape.code("frame.fs")).toBe("3");
-    });
-
-    it("a branch pushes only what it changed", async () => {
-        onshape.add("frame.fs", "f");
-        const plate = onshape.add("plate.fs", "p");
-        expect(await run(onshape, "pull")).toBe(0);
-        branched();
-        onshape.edit(plate, "edited in onshape");
-        writeText(local("frame.fs"), "f2");
-        onshape.calls.clear();
-        capsys.readouterr();
-        expect(await run(onshape, "push")).toBe(0);
-        // plate.fs isn't the branch's, so it isn't downloaded or overwritten
-        expect(onshape.calls.get("pull")).toBe(0);
-        expect(onshape.code("plate.fs")).toBe("edited in onshape");
-        expect(onshape.code("frame.fs")).toBe("f2");
-        await run(onshape, "status");
-        expect(capsys.readouterr().out).toMatch(/plate\.fs\s+changed in Onshape/);
+        for (const command of [["push"], ["push", "--to", "backend"], ["build", "fasteners"]]) {
+            capsys.readouterr();
+            expect(await run(onshape, ...command)).toBe(2);
+            expect(capsys.readouterr().err).toContain("Only main write the backend, and this is feature");
+        }
+        expect(onshape.code("frame.fs")).toBe("1");
     });
 
     it("a branch pushes what it changed to FS_DOCUMENT, leaving the backend", async () => {

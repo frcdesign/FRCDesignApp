@@ -73,8 +73,8 @@ npm run fs -- push featurescripts/fasteners
 npm run fs -- build fasteners
 ```
 
-They're built in the backend's main workspace, which every branch pushes to (see [Branches](fs-cli.md#branches)), so
-the last build, from whichever branch, is what's there. Each Part Studio is built as `<tab> (TEST)`, e.g.
+On the main branch they're built in the backend's main workspace, and on any other in the contributor's own
+document (see [Branches](fs-cli.md#branches)), so the last build is what's there. Each Part Studio is built as `<tab> (TEST)`, e.g.
 `Screw (TEST)`, from the Feature Studio as pushed: its tab found by
 name or created, the feature a build inserted before deleted, its configuration written, and its feature inserted from
 the Feature Studio as it is now and configured. Before any of it, the set's configurations are checked offline against
