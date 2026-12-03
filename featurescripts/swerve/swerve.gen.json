@@ -10,34 +10,146 @@
       "records": [
         {
           "values": {
+            "layout": "A",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "KRAKEN_X44"
           },
-          "name": "MK5i Swerve Module",
+          "name": "MK5n Swerve Module (A)",
           "vendor": "Swerve Drive Specialties"
         },
         {
           "values": {
+            "layout": "A",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "NONE"
           },
-          "name": "MK5i Swerve Module",
+          "name": "MK5n Swerve Module (A)",
           "vendor": "Swerve Drive Specialties"
         },
         {
           "values": {
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (A)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (A)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "A",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (A)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "A",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (A)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "A",
             "driveMotor": "NONE",
             "steeringMotor": "KRAKEN_X44"
           },
-          "name": "MK5i Swerve Module",
+          "name": "MK5n Swerve Module (A)",
           "vendor": "Swerve Drive Specialties"
         },
         {
           "values": {
+            "layout": "A",
             "driveMotor": "NONE",
             "steeringMotor": "NONE"
           },
-          "name": "MK5i Swerve Module",
+          "name": "MK5n Swerve Module (A)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5n Swerve Module (B)",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "layout": "B",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5n Swerve Module (B)",
           "vendor": "Swerve Drive Specialties"
         }
       ]
@@ -52,8 +164,8 @@
   "models": [
     {
       "vendor": "SDS",
-      "model": "SDS_MK5I",
-      "name": "MK5i Swerve Module"
+      "model": "SDS_MK5N",
+      "name": "MK5n Swerve Module"
     }
   ]
 }
