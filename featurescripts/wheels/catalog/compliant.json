@@ -87,6 +87,62 @@
             "bore": "HEX_1_2",
             "size": {
                 "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1289",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1289",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1290",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1290",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1291",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1291",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1292",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1292",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
                 "width": 1
             },
             "durometer": "A30",
@@ -121,6 +177,34 @@
             "partNumber": "WCP-1295",
             "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1295",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1296",
+            "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1296",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1297",
+            "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1297",
             "material": "TPU"
         },
         {
@@ -191,6 +275,20 @@
             "partNumber": "WCP-1302",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1302",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1303",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1303",
             "material": "TPU"
         },
         {
@@ -1228,6 +1326,19 @@
             "partNumber": "TTB-0376",
             "name": "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels",
             "model": "ttb/squish-3in",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "name": "4 Inch Thrifty Squish Wheel",
+            "model": "ttb/squish-4in",
             "material": "TPE"
         }
     ]
