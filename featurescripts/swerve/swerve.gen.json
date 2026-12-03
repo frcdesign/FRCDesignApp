@@ -1,0 +1,59 @@
+{
+  "source": "featurescripts/swerve/swerveTables.ts",
+  "studios": {
+    "swerveModule": {
+      "name": "Swerve Module",
+      "feature": "librarySwerveModule",
+      "mateConnector": "mateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5i Swerve Module",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5i Swerve Module",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44"
+          },
+          "name": "MK5i Swerve Module",
+          "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE"
+          },
+          "name": "MK5i Swerve Module",
+          "vendor": "Swerve Drive Specialties"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "SDS",
+      "name": "Swerve Drive Specialties"
+    }
+  ],
+  "models": [
+    {
+      "vendor": "SDS",
+      "model": "SDS_MK5I",
+      "name": "MK5i Swerve Module"
+    }
+  ]
+}

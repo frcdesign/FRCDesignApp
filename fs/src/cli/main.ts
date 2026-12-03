@@ -640,7 +640,7 @@ function online(args: Args): boolean {
 const MAIN_COMMANDS = new Set(["deprecate", "releases"]);
 
 /** The nearest `.env` at or above the working directory, as python-dotenv's `find_dotenv(usecwd=True)` finds it. */
-function findDotenv(): string | null {
+export function findDotenv(): string | null {
     let directory = cwd();
     for (;;) {
         const candidate = join(directory, ".env");

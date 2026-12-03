@@ -80,8 +80,8 @@ const ADDED_AREA = 0.1;
 const ADDED_THICKNESS = 0.02;
 
 // opencascade.js's typings give its enums and overloads poorly
-type Oc = any;
-type Shape = any;
+export type Oc = any;
+export type Shape = any;
 
 const round = (value: number): number => {
     const rounded = pyRound(value, 3);
@@ -101,7 +101,7 @@ function listOf(oc: Oc, shapes: Shape[]): Shape {
     return list;
 }
 
-function explore(oc: Oc, shape: Shape, kind: string): Shape[] {
+export function explore(oc: Oc, shape: Shape, kind: string): Shape[] {
     const found: Shape[] = [];
     const explorer = new oc.TopExp_Explorer_2(shape, oc.TopAbs_ShapeEnum[kind], oc.TopAbs_ShapeEnum.TopAbs_SHAPE);
     for (; explorer.More(); explorer.Next()) found.push(explorer.Current());
@@ -109,7 +109,7 @@ function explore(oc: Oc, shape: Shape, kind: string): Shape[] {
     return found;
 }
 
-function boolean(oc: Oc, kind: "Fuse" | "Cut" | "Common", args: Shape[], tools: Shape[]): Shape {
+export function boolean(oc: Oc, kind: "Fuse" | "Cut" | "Common", args: Shape[], tools: Shape[]): Shape {
     const algorithm = new oc[`BRepAlgoAPI_${kind}_1`]();
     algorithm.SetArguments(listOf(oc, args));
     algorithm.SetTools(listOf(oc, tools));
@@ -121,7 +121,7 @@ function boolean(oc: Oc, kind: "Fuse" | "Cut" | "Common", args: Shape[], tools: 
     return shape;
 }
 
-function compoundOf(oc: Oc, shapes: Shape[]): Shape {
+export function compoundOf(oc: Oc, shapes: Shape[]): Shape {
     const builder = new oc.BRep_Builder();
     const compound = new oc.TopoDS_Compound();
     builder.MakeCompound(compound);
@@ -129,13 +129,13 @@ function compoundOf(oc: Oc, shapes: Shape[]): Shape {
     return compound;
 }
 
-function unified(oc: Oc, shape: Shape): Shape {
+export function unified(oc: Oc, shape: Shape): Shape {
     const unify = new oc.ShapeUpgrade_UnifySameDomain_2(shape, true, true, false);
     unify.Build();
     return unify.Shape();
 }
 
-function transformed(oc: Oc, shape: Shape, set: (trsf: Shape) => void): Shape {
+export function transformed(oc: Oc, shape: Shape, set: (trsf: Shape) => void): Shape {
     const trsf = new oc.gp_Trsf_1();
     set(trsf);
     return new oc.BRepBuilderAPI_Transform_2(shape, trsf, true).Shape();
@@ -147,7 +147,7 @@ export function volume(oc: Oc, shape: Shape): number {
     return props.Mass();
 }
 
-function area(oc: Oc, face: Shape): number {
+export function area(oc: Oc, face: Shape): number {
     const props = new oc.GProp_GProps_1();
     oc.BRepGProp.SurfaceProperties_1(face, props, false, false);
     return props.Mass();
@@ -171,7 +171,7 @@ export function bounds(oc: Oc, shape: Shape): [number[], number[]] {
 }
 
 /** A face's loops as sketch entities, mapping each point of its plane to the sketch's (x, y). */
-function loops(oc: Oc, face: Shape, map: (x: number, y: number, z: number) => [number, number]): SectionFace {
+export function loops(oc: Oc, face: Shape, map: (x: number, y: number, z: number) => [number, number]): SectionFace {
     const point = (p: Shape): [number, number] => {
         const [x, y] = map(p.X(), p.Y(), p.Z());
         return [round(x), round(y)];
@@ -206,7 +206,7 @@ function loops(oc: Oc, face: Shape, map: (x: number, y: number, z: number) => [n
     });
 }
 
-function planeOf(oc: Oc, face: Shape): { origin: number[]; normal: number[] } | undefined {
+export function planeOf(oc: Oc, face: Shape): { origin: number[]; normal: number[] } | undefined {
     const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
     if (surface.GetType() !== oc.GeomAbs_SurfaceType.GeomAbs_Plane) return undefined;
     const plane = surface.Plane();

@@ -138,6 +138,13 @@ title = "Tube Plugs"
 folder = "tubePlugs"
 definition = "tubePlugTables.ts"
 
+# Swerve modules, each one part built from measured plates, cylinders, and the library's wheels and motors. Not
+# released yet: give it its FRCDesignLib document as its frontend.
+[parts.swerve]
+title = "Swerve Modules"
+folder = "swerve"
+definition = "swerveTables.ts"
+
 # WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.sprockets]

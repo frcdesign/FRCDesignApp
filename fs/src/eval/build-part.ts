@@ -25,7 +25,8 @@ export function buildFeature(evaluator: Evaluator, module: string, feature: stri
     } catch (caught) {
         if (caught instanceof FSError) {
             const errors = geometryModel(context)?.errors ?? [];
-            throw new BuildError(errors.length ? `${caught.message} (${errors.at(-1)})` : caught.message);
+            // Its trace says which operation failed, where its message is only REGEN_ERROR
+            throw new BuildError(errors.length ? `${caught.toString()} (${errors.at(-1)})` : caught.toString());
         }
         throw caught;
     }
