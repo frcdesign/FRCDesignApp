@@ -16,7 +16,9 @@ import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig
 import { commitAll, commitPaths, fetch, fileAt, hasRef, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
-import { OnshapeRemote, type Remote, fileNameFor, isLocal } from "./remote.ts";
+import { App, RECORDS_FOLDER, parseApp, writeRecord, writeRecords } from "./records.ts";
+import type { ReleaseRecord } from "./release-record.ts";
+import { OnshapeRemote, type Remote, type Version, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
 import { State, StudioState, countIdImports, loadImageFiles, loadStudioFiles, stateLock, toPathImports } from "./state.ts";
 import { StdMetadata, pullFromMirror, pullFromOnshape } from "./std.ts";
@@ -510,6 +512,20 @@ export function makeParser(): ArgumentParser {
     });
     publish.addArgument("-y", "--yes", { action: "store_true", help: "don't ask to confirm" });
     dryRun(publish);
+
+    const post = command(
+        "post",
+        "make a FeatureScript's or part set's release record again, from its latest release's version, and write it to " +
+            ".fs-releases/ (a few API calls, and 1 per Part Studio)",
+        false
+    );
+    post.addArgument("name", {
+        help: "a FeatureScript, by name or file (robotFrame), or a part set in [parts] in fs.toml (fasteners)"
+    });
+    post.addArgument("--to", {
+        metavar: "APP",
+        help: "staging, whose records point at the backend's versions, or production, at the frontends'"
+    });
 
     const build = command(
         "build",
@@ -1415,7 +1431,7 @@ async function release(workspace: Workspace, args: Args): Promise<number> {
 }
 
 async function releasePartSet(workspace: Workspace, partSet: PartSet, document: Document, args: Args): Promise<number> {
-    const { planPartRelease, runPartRelease } = await import("./parts.ts");
+    const { backendStudios, planPartRelease, runPartRelease } = await import("./parts.ts");
     const plan = await planPartRelease(workspace, partSet, args.bump ?? undefined, document);
     const kind = releaseKind(plan.released, args.hard);
     if (plan.released) {
@@ -1423,11 +1439,18 @@ async function releasePartSet(workspace: Workspace, partSet: PartSet, document: 
         print(`${kind} of the ${partSet.name} part set to ${document.name} as ${plan.versionName} (previous release: ${previous})`);
     } else print(`${kind} of the ${partSet.name} part set to ${document.name} as ${plan.versionName}`);
     const tabs = plan.definitions.flatMap(([, studios]) => studios.map((studio) => studio.tabName)).join(", ");
-    const steps = [
+    const steps: string[] = [];
+    if (plan.released) {
+        const built = plan.definitions
+            .flatMap(([, studios]) => backendStudios(partSet, studios).map((studio) => studio.tabName))
+            .join(", ");
+        steps.push(`Build ${built} in the backend document`);
+    }
+    steps.push(
         `Create version ${plan.versionName} in the backend document`,
         `Point ${plan.studio.name} in the ${plan.label} at that version`,
         `Build ${tabs} in the ${plan.label}, and write its manifest there`
-    ];
+    );
     if (plan.released) {
         steps.push(
             "Record where its Part Studios are beside " +
@@ -1436,6 +1459,7 @@ async function releasePartSet(workspace: Workspace, partSet: PartSet, document: 
         );
     }
     if (args.hard || !plan.released) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
+    if (plan.released) steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);
     steps.forEach((step, index) => print(`  ${index + 1}. ${step}`));
     if (args.dry_run) return 0;
     if (!args.yes) await confirm("Versions can't be deleted.");
@@ -1523,7 +1547,70 @@ async function publish(workspace: Workspace, args: Args): Promise<number> {
         await workspace.remoteFor(each.document).createVersion(target, each.version.name, each.version.description);
     }
     print(`Created ${plural(releases.length, "version")}.`);
+    for (const each of releases) {
+        let found;
+        try {
+            found = await recordBuilder(workspace, each.partSet, each.version);
+        } catch (error) {
+            console.error(`Failed to write production's release record of ${each.version.name}: ${error instanceof Error ? error.message : String(error)}`);
+            continue;
+        }
+        await writeRecords(config, found[0], [App.PRODUCTION], found[1], print);
+    }
     return unmodeled.length ? 1 : 0;
+}
+
+/** The name a release's record is kept under, and how to make the record of a backend version for each app. */
+async function recordBuilder(
+    workspace: Workspace,
+    partSet: PartSet | undefined,
+    backendVersion: Version
+): Promise<[string, (app: App) => Promise<ReleaseRecord | undefined>]> {
+    if (partSet !== undefined) {
+        const { partSetRecordAt } = await import("./parts.ts");
+        return [partSet.name, (app) => partSetRecordAt(workspace, partSet, app, backendVersion)];
+    }
+    const { atVersion, featureScriptRecordAt, versionedFeature } = await import("./release.ts");
+    const feature = versionedFeature(backendVersion.name);
+    // The version still holds a deprecated feature's tab
+    const studio = (await workspace.remote.listStudios(atVersion(workspace.instance, backendVersion))).find(
+        (each) => featureNameFor(each.name) === feature
+    );
+    if (studio === undefined) throw new UsageError(`The backend's ${backendVersion.name} has no studio of ${feature}.`);
+    const studioName = studio.name;
+    return [
+        removeSuffix(studioName, ".fs"),
+        (app) => featureScriptRecordAt(workspace, app, backendVersion, studioName)
+    ];
+}
+
+/** `fs post NAME --to APP`: a release's record again, from its latest release's version. */
+async function post(workspace: Workspace, args: Args): Promise<number> {
+    const { featureScriptRecordAt, frontendDocument, latestVersionOf } = await import("./release.ts");
+    const { frontendOf, partSetRecordAt } = await import("./parts.ts");
+    const config = workspace.config;
+    const app = parseApp(args.to ?? "");
+    const partSet = config.partSet(args.name) ?? undefined;
+    const studioName = fileNameFor(basename(args.name));
+    const feature = partSet?.title ?? featureNameFor(studioName);
+    const document = partSet !== undefined ? frontendOf(partSet) : frontendDocument(workspace);
+    const backendVersions = await workspace.remote.versions(workspace.instance);
+    // Production's latest is the latest its frontend has
+    const latest = latestVersionOf(
+        feature,
+        app === App.STAGING ? backendVersions : await workspace.remoteFor(document).versions(await workspace.instanceOf(document))
+    );
+    const backendVersion = latest && backendVersions.findLast((each) => each.name === latest.name);
+    if (backendVersion === undefined) throw new UsageError(`${args.name} has no release for ${app} to post.`);
+    print(`Making ${app}'s record of ${backendVersion.name}...`);
+    const name = partSet?.name ?? removeSuffix(studioName, ".fs");
+    const record =
+        partSet !== undefined
+            ? await partSetRecordAt(workspace, partSet, app, backendVersion)
+            : await featureScriptRecordAt(workspace, app, backendVersion, studioName);
+    if (record === undefined) throw new UsageError(`${studioName} exports no defineFeature, so the app can't add it.`);
+    print(`Wrote ${writeRecord(config, app, record, name)}.`);
+    return 0;
 }
 
 async function pullStd(workspace: Workspace, args: Args): Promise<number> {
@@ -2215,6 +2302,7 @@ const COMMANDS: Record<string, Command<Workspace>> = {
     release,
     deprecate,
     publish,
+    post,
     releases: runReleases,
     tabs: tabsCommand,
     link,

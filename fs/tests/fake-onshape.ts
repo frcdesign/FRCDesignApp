@@ -74,6 +74,10 @@ export class FakeOnshape implements Remote {
     partStudios = new Map<string, Map<string, string>>();
     /** Part Studio element id -> the folders holding it */
     partStudioFolders = new Map<string, string[]>();
+    /** Part Studio element id -> its microversion, bumped by each build */
+    partStudioMvs = new Map<string, string>();
+    /** Part Studio element id -> its configuration, as the last build wrote it */
+    configurations = new Map<string, Record<string, unknown>>();
     /** (document id, studio name, Feature Studio element id, its microversion) of each build */
     builds: [string, string, string, string][] = [];
     /** (document id, studio name, the tab it's built in) of each diagnosis */
@@ -146,6 +150,18 @@ export class FakeOnshape implements Remote {
         return [...this.studios(instance.documentId, instance.instanceId)].map(
             ([id, studio]) => new RemoteStudio(id, studio.name, studio.mv)
         );
+    }
+
+    async listPartStudios(instance: InstancePath): Promise<RemoteStudio[]> {
+        this.calls.add("list_part_studios");
+        return [...this.partStudiosOf(instance.documentId, instance.instanceId)].map(
+            ([name, id]) => new RemoteStudio(id, name, this.partStudioMvs.get(id) ?? "m" + id)
+        );
+    }
+
+    async configuration(_instance: InstancePath, elementId: string): Promise<Record<string, unknown>> {
+        this.calls.add("configuration");
+        return clone(this.configurations.get(elementId) ?? {});
     }
 
     async studioFolders(instance: InstancePath): Promise<Map<string, string[]>> {
@@ -228,6 +244,7 @@ export class FakeOnshape implements Remote {
         this.versionsByDocument.get(instance.documentId)!.push(version);
         this.instances.set(key(instance.documentId, version.id), clone(this.studios(instance.documentId, instance.instanceId)));
         this.imageTabs.set(key(instance.documentId, version.id), clone(this.images(instance.documentId, instance.instanceId)));
+        this.partStudios.set(key(instance.documentId, version.id), clone(this.partStudiosOf(instance.documentId, instance.instanceId)));
         return version;
     }
 
@@ -294,7 +311,10 @@ export class FakeOnshape implements Remote {
             tabs.set(found, this.id("p"));
         }
         this.builds.push([instance.documentId, studio.name, featureStudioId, microversionId]);
-        return { elementId: tabs.get(found)!, created, status: this.buildStatus, tabName: found };
+        const built = tabs.get(found)!;
+        this.partStudioMvs.set(built, this.id("m"));
+        this.configurations.set(built, studio.configurationBody() as Record<string, unknown>);
+        return { elementId: built, created, status: this.buildStatus, tabName: found };
     }
 
     async diagnoseStudio(instance: InstancePath, studio: ConfiguredStudio, builtTab: string): Promise<Diagnosis> {

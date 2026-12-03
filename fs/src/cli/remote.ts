@@ -9,6 +9,7 @@ import {
     createVersion,
     deleteElement,
     downloadFile,
+    getConfiguration,
     getContents,
     getDefaultWorkspace,
     getDocument,
@@ -108,6 +109,10 @@ export class RemoteDocument {
 export interface Remote {
     /** Lists the Feature Studios in a document, with their microversions (but not folders). */
     listStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** Lists the Part Studios in a document, with their microversions (anonymous). */
+    listPartStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** A Part Studio's configuration as Onshape stores it. */
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>>;
     /** Maps element ids to the folders containing them, outermost first. */
     studioFolders(instance: InstancePath): Promise<Map<string, string[]>>;
     pull(instance: InstancePath, elementId: string): Promise<string>;
@@ -163,6 +168,15 @@ export class OnshapeRemote implements Remote {
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
         const elements = await getDocumentElements(this.api, instance, ElementType.FEATURE_STUDIO);
         return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    async listPartStudios(instance: InstancePath): Promise<RemoteStudio[]> {
+        const elements = await getDocumentElements(this.api, instance, ElementType.PART_STUDIO);
+        return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>> {
+        return getConfiguration(this.api, ElementPath.fromInstance(instance, elementId));
     }
 
     async studioFolders(instance: InstancePath): Promise<Map<string, string[]>> {

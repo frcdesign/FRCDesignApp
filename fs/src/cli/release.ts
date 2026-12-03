@@ -10,7 +10,8 @@
  *        example Part Studio named for the feature if it has none, writes its icon, and its entry in
  *        featurescripts.json.
  *     4. A hard release (`--hard`) also creates the version in the frontend document, which is what people's documents
- *        update to. A soft release stops at 3: `fs publish` versions the frontend for it later.
+ *        update to. A soft release skips it: `fs publish` versions the frontend for it later.
+ *     5. Writes the app's release records (see records.ts): staging's, and a hard release's production's too.
  *
  * A test release, to a library document (`fs release NAME --to DOC`), does the same there, from any branch, but isn't
  * numbered: its versions are named for the branch and commit (see `testVersionName`), the library is always versioned
@@ -29,6 +30,8 @@ import { type Document, type PartSet, Role } from "./config.ts";
 import * as frontend from "./frontend.ts";
 import type { FrontendTab } from "./frontend.ts";
 import { headCommit } from "./git.ts";
+import { App, APPS, writeRecords } from "./records.ts";
+import { parseReleaseRecord, type ReleaseRecord } from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
 import {
     featureNameFor,
@@ -43,7 +46,7 @@ import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts"
 import { ElementPath, InstancePath, InstanceType, pathToUrl } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { extname, join, relativeTo } from "../util/path.ts";
-import { strip } from "../util/text.ts";
+import { removeSuffix, strip } from "../util/text.ts";
 
 export type Log = (message: string) => void;
 const print: Log = (message) => console.log(message);
@@ -187,10 +190,10 @@ export async function runRelease(
 ): Promise<void> {
     const remote = workspace.remoteFor(plan.document);
     const studioName = plan.studio.remote!.name;
-    const code = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
+    const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, studioName, plan.label, log);
     log(`Updating ${studioName} in the ${plan.label}...`);
-    await remote.push(plan.target, targetStudio.elementId, code);
+    await remote.push(plan.target, targetStudio.elementId, backend.code);
     await writeForApp(workspace, plan, targetStudio.elementId, log);
 
     // A library is always versioned, for FRCDesignApp to load
@@ -198,10 +201,11 @@ export async function runRelease(
         log(`Creating version ${plan.versionName} in the ${plan.label}...`);
         await remote.createVersion(plan.target, plan.versionName, description);
     }
-    if (plan.released !== undefined) {
-        // Its tab has to stay put from now on (see `loadReleased`)
-        workspace.state.released.add(plan.studio.remote!.elementId);
-    }
+    // A library's release is a test, which no app is told of
+    if (plan.released === undefined) return;
+    // Its tab has to stay put from now on (see `loadReleased`)
+    workspace.state.released.add(plan.studio.remote!.elementId);
+    await writeFeatureScriptRecords(workspace, backend.version, studioName, plan.studio.localCode ?? "", hard, log);
 }
 
 /**
@@ -236,9 +240,7 @@ export async function writeForApp(
         await remote.createPartStudio(target, name);
     }
     let iconId: string | undefined;
-    const images = filesById(workspace.state.images);
-    const studios = filesById(workspace.state.studios);
-    const icon = frontend.iconFile(nodeFiles, code, workspace.config.codeDir, images, studios) ?? defaultIcon(workspace);
+    const icon = iconOf(workspace, code);
     if (icon !== undefined) {
         log(`Writing ${frontend.iconTabName(name)} in the ${plan.label}...`);
         iconId = await remote.putFile(target, frontend.iconTabName(name), new Uint8Array(fs.readFileSync(icon)), "image/svg+xml");
@@ -410,9 +412,9 @@ export async function runDeprecate(
         studio.localCode = plan.code;
         await workspace.pushStudios([studio]);
     }
-    const code = await versionBackend(workspace, studio, plan.versionName, description, log);
+    const backend = await versionBackend(workspace, studio, plan.versionName, description, log);
     log(`Updating ${plan.frontendStudio.name} in the frontend document...`);
-    await remote.push(plan.target, plan.frontendStudio.elementId, code);
+    await remote.push(plan.target, plan.frontendStudio.elementId, backend.code);
     await unwriteForApp(workspace, plan, name, log);
     log(`Renaming it ${plan.frontendName}...`);
     await remote.rename(plan.target, plan.frontendStudio.elementId, plan.frontendName);
@@ -431,6 +433,7 @@ export async function runDeprecate(
         await workspace.deleteStudios([studio]);
         fs.unlinkSync(studio.file);
     }
+    await writeFeatureScriptRecords(workspace, backend.version, remoteStudio.name, plan.code, hard, log);
 }
 
 // Helpers
@@ -480,35 +483,163 @@ export async function findOrCreateFrontendStudio(
     return remote.create(target, name);
 }
 
-/**
- * Creates a version of the backend document. Returns the code of a studio re-exporting studio from it, for a frontend
- * or library document.
- */
+/** A version of the backend document a release made. */
+export interface BackendVersion {
+    version: Version;
+    /** The code of a studio re-exporting the released studio from it, for a frontend or library document. */
+    code: string;
+}
+
+/** Creates a version of the backend document, releasing `studio`. */
 export async function versionBackend(
     workspace: Workspace,
     studio: Studio,
     name: string,
     description: string,
     log: Log
-): Promise<string> {
+): Promise<BackendVersion> {
     const remote = workspace.remote;
     const backend = workspace.instance;
     const remoteStudio = studio.remote!;
     log(`Creating version ${name} in the backend document...`);
     const version = await remote.createVersion(backend, name, description);
-    const versionInstance = InstancePath.fromPath(backend, version.id, InstanceType.VERSION);
+    const versionInstance = atVersion(backend, version);
     const released = (await remote.listStudios(versionInstance)).find(
         (versioned) => versioned.elementId === remoteStudio.elementId
     );
     if (released === undefined) {
         throw new Error(`${remoteStudio.name} is unexpectedly missing from the new backend version; nothing was released.`);
     }
-    return releaseStudioCode(
+    const code = releaseStudioCode(
         name,
         await remote.latestStdVersion(),
         ElementPath.fromInstance(versionInstance, released.elementId),
         released.microversionId,
         workspace.config.github
+    );
+    return { version, code };
+}
+
+export function atVersion(instance: InstancePath, version: Version): InstancePath {
+    return InstancePath.fromPath(instance, version.id, InstanceType.VERSION);
+}
+
+/** The newest of `versions` releasing or deprecating `feature` (a feature name or part set title). */
+export function latestVersionOf(feature: string, versions: readonly Version[]): Version | undefined {
+    return [...versions].reverse().find((version) => versionedFeature(version.name) === feature);
+}
+
+/**
+ * The version of a frontend document named as a backend version, which `fs publish` (or a hard release) made of it.
+ */
+export async function frontendVersionOf(
+    workspace: Workspace,
+    document: Document,
+    backendVersion: Version
+): Promise<Version> {
+    const versions = await workspace.remoteFor(document).versions(await workspace.instanceOf(document));
+    const found = [...versions].reverse().find((version) => version.name === backendVersion.name);
+    if (found === undefined) {
+        throw new UsageError(`${document.name} has no version ${backendVersion.name}: it's a soft release, not yet published.`);
+    }
+    return found;
+}
+
+// Release records
+
+/**
+ * A FeatureScript's record of a backend version releasing or deprecating it, for `app`: staging's points at that
+ * version, production's at the frontend's of the same name. `code` is the studio's in that version, read from it unless
+ * given. Undefined for a studio exporting no `defineFeature`, which the app can't add.
+ */
+export async function featureScriptRecordAt(
+    workspace: Workspace,
+    app: App,
+    backendVersion: Version,
+    studioName: string,
+    code?: string
+): Promise<ReleaseRecord | undefined> {
+    const backendInstance = atVersion(workspace.instance, backendVersion);
+    const backendStudio = (await workspace.remote.listStudios(backendInstance)).find((studio) => studio.name === studioName);
+    if (backendStudio === undefined) throw new UsageError(`The backend's ${backendVersion.name} has no ${studioName}.`);
+    code ??= await workspace.remote.pull(backendInstance, backendStudio.elementId);
+
+    const document = frontendDocument(workspace);
+    const remote = workspace.remoteFor(document);
+    const named = (studio: RemoteStudio): boolean => studio.name === studioName || studio.name === deprecatedName(studioName);
+    let source: InstancePath;
+    let sourceStudio: RemoteStudio | undefined;
+    let frontendStudio: RemoteStudio | undefined;
+    if (app === App.STAGING) {
+        source = backendInstance;
+        sourceStudio = backendStudio;
+        frontendStudio = (await remote.listStudios(await workspace.instanceOf(document))).find(named);
+    } else {
+        source = atVersion(await workspace.instanceOf(document), await frontendVersionOf(workspace, document, backendVersion));
+        frontendStudio = sourceStudio = (await remote.listStudios(source)).find(named);
+    }
+    if (frontendStudio === undefined || sourceStudio === undefined) {
+        throw new UsageError(`The ${document.name} document has no ${studioName}.`);
+    }
+
+    const featureName = featureNameFor(studioName);
+    const deprecated = backendVersion.name.startsWith(DEPRECATED);
+    const released = deprecated
+        ? latestRelease(featureName, await workspace.remote.versions(workspace.instance))
+        : parseVersionName(backendVersion.name);
+    if (released === null) throw new UsageError(`${featureName} has no release for ${backendVersion.name} to follow.`);
+    const file = deprecated ? undefined : filesById(workspace.state.studios)[backendStudio.elementId];
+    const entry = frontend.manifestEntry({
+        code,
+        studioElementId: frontendStudio.elementId,
+        fallbackName: featureName,
+        version: formatVersion(released.version),
+        iconElementId: undefined,
+        sourceUrl: file !== undefined ? sourceUrl(workspace, file) : undefined
+    });
+    if (entry === undefined) return undefined;
+    const icon = iconOf(workspace, code);
+    return parseReleaseRecord({
+        kind: "featurescript",
+        track: "released",
+        version: entry.version,
+        source: { documentId: source.documentId, versionId: source.instanceId },
+        featureType: entry.featureType,
+        name: entry.name,
+        description: entry.description,
+        sourceUrl: entry.sourceUrl,
+        autoAssembly: entry.autoAssembly,
+        simplification: entry.simplification,
+        frontendElementId: frontendStudio.elementId,
+        elementId: sourceStudio.elementId,
+        microversionId: sourceStudio.microversionId,
+        icon: icon !== undefined ? nodeFiles.readText(icon) : undefined,
+        deprecated: deprecated || undefined
+    });
+}
+
+/** The `.svg` a feature's code shows as its icon: its own, or the default. */
+function iconOf(workspace: Workspace, code: string): string | undefined {
+    const images = filesById(workspace.state.images);
+    const studios = filesById(workspace.state.studios);
+    return frontend.iconFile(nodeFiles, code, workspace.config.codeDir, images, studios) ?? defaultIcon(workspace);
+}
+
+/** Writes a FeatureScript's release records: staging's, and with a frontend version, production's. */
+async function writeFeatureScriptRecords(
+    workspace: Workspace,
+    backendVersion: Version,
+    studioName: string,
+    code: string,
+    hard: boolean,
+    log: Log
+): Promise<void> {
+    await writeRecords(
+        workspace.config,
+        removeSuffix(studioName, ".fs"),
+        hard ? APPS : [App.STAGING],
+        (app) => featureScriptRecordAt(workspace, app, backendVersion, studioName, code),
+        log
     );
 }
 

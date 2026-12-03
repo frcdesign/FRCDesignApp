@@ -296,7 +296,10 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   one to read its metadata).
 - `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
   tabs, an example, its icon, and `featurescripts.json`); 1 more to look up a document's workspace when its url names
-  none. A part set's: 4 to 5 per Part Studio built, and 1 to write its render source. `fs deprecate`: about 12.
+  none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend, and 1 to write its render source.
+  `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
+  production's, and for a part set's, 1 per Part Studio to read its configuration.
+- `fs post`: as a release record, plus 1 or 2 to list versions, and 1 to read a FeatureScript's code.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -719,6 +722,42 @@ app's next load. A release keeps that side of the frontend document (`fs/src/cli
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
 by hand. `fs deprecate` takes a feature back out: its entry goes, and its icon and its example (unless another
 feature's example is it too) are renamed `DEPRECATED ...`.
+
+### Release records
+
+A release to a frontend also makes the **release record** the app is to be sent of it, in place of reading these tabs
+back (see [releases.md](../architecture/releases.md)). `fs/src/cli/release-record.ts` defines it, and the app checks
+one with its `parseReleaseRecord`. Until `fs` posts them, each is written to a git-ignored file,
+`.fs-releases/<app>/<kind>/<name>.json` (`parts/fasteners.json`, `featurescripts/robotFrame.json`), replacing the last.
+Each app's records point at a different version:
+
+- **staging**'s at the backend's version. `fs release` and `fs deprecate` write them.
+- **production**'s at the frontend's. `fs publish` writes them, and a hard release writes both.
+
+A test release, to a library, writes none.
+
+A part set's record holds, for each studio:
+
+- its tab in the frontend, and in the version it points at;
+- its configuration as Onshape stores it, read back from that version;
+- its name, feature, mate connectors and records, from the manifest.
+
+It also holds the manifest's catalog and the render source. For staging to insert from the backend's version, a release
+first builds the set's Part Studios in the backend's main workspace (see [parts.md](parts.md#releasing)).
+
+A FeatureScript's record holds what its entry in `featurescripts.json` does, its Feature Studio in the frontend and in
+the version, and its icon's SVG. A deprecation's says `deprecated: true`.
+
+The release is done in Onshape before its record is made, so a record that fails is reported, and the command still
+succeeds. `fs post` makes it again, from NAME's latest release (production's: the latest its frontend has):
+
+```
+npm run fs -- post fasteners --to staging
+npm run fs -- post robotFrame --to production
+```
+
+It reads from Onshape and writes only the file. A FeatureScript's code is read from its version. A part set's catalog,
+records and render source come from the repo, so post a part set from the commit it was released from.
 
 ### Released FeatureScripts
 

@@ -1,6 +1,7 @@
 # Releases
 
-**Status: proposed.** Nothing here is built. Once it is,
+**Status: proposed.** Only step 1 of [Building it](#building-it) is built:
+`fs` writes records to files ([fs-cli.md](../featurescripts/fs-cli.md#release-records)). Once the rest is,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -58,7 +59,7 @@ Each is JSON, built by `fs`. Every record holds:
   contributor's push.
 - `version`: `1.2.0`, or a branch push's branch and commit.
 - `source`: the document and version a part is inserted from, or a feature
-  added from. See [Where a release points](#where-a-release-points).
+  added from, as `documentId` and `versionId`. See [Where a release points](#where-a-release-points).
 
 ### A part set's
 
@@ -81,8 +82,8 @@ parameter is the same whichever path made it.
 
 ### A FeatureScript's
 
-- `featureType`, `name`, `description`, `sourceUrl`: as `featurescripts.json`
-  holds them now.
+- `featureType`, `name`, `description`, `sourceUrl`, `autoAssembly`,
+  `simplification`: as `featurescripts.json` holds them now.
 - `frontendElementId`: its Feature Studio in the frontend, which keys it.
 - `elementId` and `microversionId`: its Feature Studio in `source`.
 - `icon`: its SVG, inline, or none.
