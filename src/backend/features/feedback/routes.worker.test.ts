@@ -454,12 +454,14 @@ describe("POST /api/feedback about a FeatureScript", () => {
         post = vi.spyOn(Discord, "postToDiscord").mockResolvedValue();
         await db.insert(featureScriptsDocument).values({
             documentId: "frontend",
-            versionId: "v-1",
             cacheVersion: 1
         });
         await db.insert(featureScripts).values({
             id: "frame",
             elementId: "e-frame",
+            sourceDocumentId: "frontend",
+            sourceVersionId: "v-1",
+            sourceElementId: "e-frame",
             microversionId: "mv",
             featureType: "robotFrame",
             name: "Robot frame",

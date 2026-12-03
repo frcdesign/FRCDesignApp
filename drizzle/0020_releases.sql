@@ -33,4 +33,16 @@ UPDATE `insertables` SET
 			AND json_extract(`f`.`value`, '$.elementId') = `insertables`.`element_id`
 	)
 WHERE `is_generated` = 1;--> statement-breakpoint
-ALTER TABLE `insertables` DROP COLUMN `is_generated`;
+ALTER TABLE `insertables` DROP COLUMN `is_generated`;--> statement-breakpoint
+ALTER TABLE `featurescripts` ADD `source_document_id` text NOT NULL DEFAULT '';--> statement-breakpoint
+ALTER TABLE `featurescripts` ADD `source_version_id` text NOT NULL DEFAULT '';--> statement-breakpoint
+ALTER TABLE `featurescripts` ADD `source_element_id` text NOT NULL DEFAULT '';--> statement-breakpoint
+ALTER TABLE `featurescripts` ADD `icon_hash` text;--> statement-breakpoint
+-- Every loaded feature is added from the frontend version it was loaded from. Icons are fetched again by the next load, under their hash
+UPDATE `featurescripts` SET
+	`source_document_id` = COALESCE((SELECT `document_id` FROM `featurescripts_document`), ''),
+	`source_version_id` = COALESCE((SELECT `version_id` FROM `featurescripts_document`), ''),
+	`source_element_id` = `element_id`;--> statement-breakpoint
+ALTER TABLE `featurescripts` DROP COLUMN `icon_element_id`;--> statement-breakpoint
+ALTER TABLE `featurescripts` DROP COLUMN `icon_microversion_id`;--> statement-breakpoint
+ALTER TABLE `featurescripts_document` DROP COLUMN `version_id`;

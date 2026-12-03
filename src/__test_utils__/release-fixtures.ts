@@ -4,6 +4,7 @@
  * from the backend's version for the test group's document.
  */
 import type {
+    FeatureScriptRecord,
     PartSetRecord,
     StudioRecord
 } from "../../fs/src/cli/release-record.ts";
@@ -63,4 +64,37 @@ export function partSetRecord(
         renderSource: { release: RELEASE_PART_FILES, files: {}, studios: {} },
         ...overrides
     } as PartSetRecord;
+}
+
+export const FEATURE_ICON =
+    "<svg xmlns='http://www.w3.org/2000/svg'><path d='M0 0h1'/></svg>";
+
+/**
+ * Multi extrude's release record, as `fs release` would post it for staging:
+ * from the backend's version, placed on the frontend tab `extrude`.
+ */
+export function featureScriptRecord(
+    overrides: Partial<FeatureScriptRecord> = {}
+): FeatureScriptRecord {
+    return {
+        schemaVersion: 1,
+        commit: "abc123",
+        releasedAt: RELEASED_AT,
+        kind: "featurescript",
+        track: "released",
+        version: "2.0.0",
+        source: RELEASE_SOURCE,
+        featureType: "multiExtrude",
+        name: "Multi extrude",
+        description: "Extrudes many.",
+        sourceUrl:
+            "https://github.com/frcdesign/FRCDesignApp/blob/main/featurescripts/released/multiExtrude.fs",
+        autoAssembly: false,
+        simplification: false,
+        frontendElementId: "extrude",
+        elementId: "backend-extrude",
+        microversionId: "bmv-extrude",
+        icon: FEATURE_ICON,
+        ...overrides
+    } as FeatureScriptRecord;
 }

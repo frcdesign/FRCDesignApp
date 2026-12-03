@@ -61,27 +61,39 @@ function toCalloutStatus(status: FeatureScriptsLoadStatus): Status {
     }
 }
 
+/** A load of released features alone reads no version, so says none. */
 function calloutText(status: FeatureScriptsLoadStatus): string {
     const when = formatTimeAgo(status.finishedAt ?? status.startedAt);
-    const version = status.versionName ?? "";
+    const version = status.versionName;
     const count = status.featureCount ?? 0;
     const failed = status.failedCount ?? 0;
     switch (status.state) {
         case FeatureScriptsLoadState.RUNNING:
             return m.featureScriptsLastLoadRunning();
         case FeatureScriptsLoadState.LOADED:
-            return failed > 0
-                ? m.featureScriptsLastLoadLoadedWithFailures({
-                      version,
-                      when,
-                      failed,
-                      count
-                  })
-                : m.featureScriptsLastLoadLoaded({ version, when, count });
+            if (failed > 0) {
+                return version
+                    ? m.featureScriptsLastLoadLoadedWithFailures({
+                          version,
+                          when,
+                          failed,
+                          count
+                      })
+                    : m.featureScriptsLastLoadReleasedLoadedWithFailures({
+                          when,
+                          failed,
+                          count
+                      });
+            }
+            return version
+                ? m.featureScriptsLastLoadLoaded({ version, when, count })
+                : m.featureScriptsLastLoadReleasedLoaded({ when, count });
         case FeatureScriptsLoadState.UP_TO_DATE:
-            return m.featureScriptsLastLoadUpToDate({ version, when });
+            return version
+                ? m.featureScriptsLastLoadUpToDate({ version, when })
+                : m.featureScriptsLastLoadReleasedUpToDate({ when });
         case FeatureScriptsLoadState.FAILED:
-            return status.versionName
+            return version
                 ? m.featureScriptsLastLoadFailed({ version, when })
                 : m.featureScriptsLastLoadFailedEarly({ when });
     }

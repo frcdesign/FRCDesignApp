@@ -9,22 +9,31 @@ export enum FeatureScriptProblem {
     LOAD_FAILED = "load-failed"
 }
 
+/** A Feature Studio in a version. */
+export interface VersionedStudio {
+    documentId: string;
+    versionId: string;
+    elementId: string;
+}
+
 export interface FeatureScriptOut {
     id: string;
-    /** The frontend Feature Studio's tab, which **Get FeatureScript** opens. */
+    /** Its Feature Studio in the frontend document. */
     elementId: string;
+    /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`, or the frontend's latest version. */
+    addedFrom: VersionedStudio;
     name: string;
     description: string;
     /** The frontend document's folder it is in; absent at the top level. */
     category?: string;
     /** Shown to everyone; the owner sees a hidden one too, marked. */
     isVisible: boolean;
-    /** Absent without an icon tab. */
+    /** Absent without an icon. */
     iconUrl?: string;
     exampleElementId?: string;
     /** Absent without an example. */
     thumbnailUrls?: ThumbnailUrls;
-    /** e.g. "1.3.0", from the manifest; shown to the owner alone. */
+    /** e.g. "1.3.0"; shown to the owner alone. */
     releaseVersion?: string;
     /** The released file on GitHub, at its release's tag. */
     sourceUrl?: string;
@@ -33,10 +42,8 @@ export interface FeatureScriptOut {
 }
 
 export interface FeatureScriptsOut {
-    /** Absent before the first load. */
+    /** Absent before the first load or record. */
     documentId?: string;
-    /** The frontend version features are added from, which **Get FeatureScript** opens. */
-    versionId?: string;
     /** The frontend workspace examples are read from, which **Open example** opens. */
     workspaceId?: string;
     /** In the frontend document's tab order. */

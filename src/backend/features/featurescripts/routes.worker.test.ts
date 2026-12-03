@@ -35,10 +35,11 @@ const targetPath = {
     elementId: "target-element"
 };
 
+const ICON_HASH = "a".repeat(64);
+
 async function seed() {
     await db.insert(featureScriptsDocument).values({
         documentId: "frontend",
-        versionId: "v-1",
         workspaceId: "w-1",
         cacheVersion: 3
     });
@@ -46,14 +47,16 @@ async function seed() {
         {
             id: "frame",
             elementId: "e-frame",
+            sourceDocumentId: "backend",
+            sourceVersionId: "bv-1",
+            sourceElementId: "b-frame",
             microversionId: "mv-frame",
             featureType: "robotFrame",
             name: "Robot frame",
             description: "Add tube along an edge.",
             exampleElementId: "e-frame-example",
             exampleMicroversionId: "mv-frame-example",
-            iconElementId: "e-frame-icon",
-            iconMicroversionId: "mv-frame-icon",
+            iconHash: ICON_HASH,
             category: "Parts",
             releaseVersion: "1.3.0",
             sourceUrl:
@@ -63,6 +66,9 @@ async function seed() {
         {
             id: "belt",
             elementId: "e-belt",
+            sourceDocumentId: "frontend",
+            sourceVersionId: "v-1",
+            sourceElementId: "e-belt",
             microversionId: "mv-belt",
             featureType: "robotBelt",
             name: "Robot belt",
@@ -103,7 +109,6 @@ describe("featurescripts routes", () => {
         const body: FeatureScriptsOut = await res.json();
 
         expect(body.documentId).toBe("frontend");
-        expect(body.versionId).toBe("v-1");
         expect(body.workspaceId).toBe("w-1");
         expect(body.features.map((feature) => feature.id)).toEqual([
             "belt",
@@ -112,29 +117,39 @@ describe("featurescripts routes", () => {
         expect(body.features[0]).toEqual({
             id: "belt",
             elementId: "e-belt",
+            addedFrom: {
+                documentId: "frontend",
+                versionId: "v-1",
+                elementId: "e-belt"
+            },
             name: "Robot belt",
             description: "Add a belt.",
             isVisible: true,
             problems: [FeatureScriptProblem.NO_EXAMPLE]
         });
         expect(body.features[1]).toMatchObject({
+            addedFrom: {
+                documentId: "backend",
+                versionId: "bv-1",
+                elementId: "b-frame"
+            },
             category: "Parts",
             releaseVersion: "1.3.0",
             sourceUrl:
                 "https://github.com/robot-education/robot-code/blob/robotFrame/v1.3.0/featurescripts/released/frame/robotFrame.fs",
             exampleElementId: "e-frame-example",
-            iconUrl: "/api/featurescripts/icon/e-frame-icon?v=mv-frame-icon",
+            iconUrl: `/api/featurescripts/icons/${ICON_HASH}`,
             problems: []
         });
     });
 
-    it("GET /featurescripts/icon serves the stored SVG sandboxed, and 404s a missing one", async () => {
+    it("GET /featurescripts/icons serves the stored SVG sandboxed, and 404s a missing one", async () => {
         const svg = "<svg xmlns='http://www.w3.org/2000/svg'/>";
-        await env.BLOB.put(iconKey("e-icon", "mv-1"), svg);
+        await env.BLOB.put(iconKey(ICON_HASH), svg);
         const app = createTestApp();
 
         const res = await app.request(
-            "/api/featurescripts/icon/e-icon?v=mv-1",
+            `/api/featurescripts/icons/${ICON_HASH}`,
             {},
             env
         );
@@ -145,15 +160,22 @@ describe("featurescripts routes", () => {
         expect(await res.text()).toBe(svg);
 
         const missing = await app.request(
-            "/api/featurescripts/icon/e-icon?v=mv-2",
+            `/api/featurescripts/icons/${"b".repeat(64)}`,
             {},
             env
         );
         expect(missing.status).toBe(404);
         expect(missing.headers.get("Cache-Control")).toContain("no-store");
+
+        const malformed = await app.request(
+            "/api/featurescripts/icons/..%2Fthumbnails",
+            {},
+            env
+        );
+        expect(malformed.status).toBe(400);
     });
 
-    it("POST /featurescripts/:id/add adds the feature from the loaded version", async () => {
+    it("POST /featurescripts/:id/add adds the feature from its release's version", async () => {
         await seed();
         const spy = vi
             .spyOn(PartStudioEndpoints, "addPartStudioFeature")
@@ -176,7 +198,7 @@ describe("featurescripts routes", () => {
                 btType: "BTMFeature-134",
                 featureType: "robotFrame",
                 name: "Robot frame",
-                namespace: "dfrontend::vv-1::ee-frame::mmv-frame",
+                namespace: "dbackend::vbv-1::eb-frame::mmv-frame",
                 parameters: []
             },
             INSERT_RETRY.timeoutMs
@@ -366,9 +388,9 @@ describe("featurescripts routes", () => {
             type: EventType.FEATURE_ADD,
             libraryId: null,
             featureType: "robotFrame",
-            documentId: "frontend",
-            instanceId: "v-1",
-            elementId: "e-frame"
+            documentId: "backend",
+            instanceId: "bv-1",
+            elementId: "b-frame"
         });
 
         const res = await createTestApp({

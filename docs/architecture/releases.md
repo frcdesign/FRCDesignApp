@@ -1,8 +1,8 @@
 # Releases
 
-**Status: proposed.** Steps 1 and 2 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 3 of [Building it](#building-it) are built.
 `fs` writes records to files ([fs-cli.md](../featurescripts/fs-cli.md#release-records)). The app takes a part set's
-record and places it ([What's built](#whats-built)). Once the rest is,
+record and places it, and lists a FeatureScript's ([What's built](#whats-built)). Once the rest is,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -418,21 +418,24 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 ## What's built
 
-Step 2's code:
+Steps 2 and 3's code:
 
-| Path                                      | Role                                                                      |
-| ----------------------------------------- | ------------------------------------------------------------------------- |
-| `src/backend/features/releases/routes.ts` | `POST /api/releases`: the token, the record, the placement loads          |
-| `src/backend/features/releases/store.ts`  | `storePartSet`, `releasedStudiosOf`, `releasedTabsOf`, `releasedFeatures` |
-| `src/backend/features/releases/place.ts`  | `placeReleasedSets`, `planPlacement`: placing a group's released sets     |
-| `src/backend/features/load/workflows.ts`  | `placeOnly`: a placement load                                             |
-| `src/backend/features/load/load-group.ts` | `isPlaced`: the rows a load leaves to placement                           |
-| `src/__test_utils__/release-fixtures.ts`  | `partSetRecord`: a fasteners record, for tests                            |
+| Path                                              | Role                                                                                                |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/backend/features/releases/routes.ts`         | `POST /api/releases`: the token, the record, the placement loads                                    |
+| `src/backend/features/releases/store.ts`          | `storePartSet`, `releasedStudiosOf`, `releasedTabsOf`, `releasedFeatures`, `releasedFeatureScripts` |
+| `src/backend/features/releases/place.ts`          | `placeReleasedSets`, `planPlacement`: placing a group's released sets                               |
+| `src/backend/features/load/workflows.ts`          | `placeOnly`: a placement load                                                                       |
+| `src/backend/features/load/load-group.ts`         | `isPlaced`: the rows a load leaves to placement                                                     |
+| `src/backend/features/featurescripts/release.ts`  | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                         |
+| `src/backend/features/featurescripts/workflow.ts` | The FeatureScripts load: records first, the manifest for the rest                                   |
+| `src/__test_utils__/release-fixtures.ts`          | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                      |
 
 What it does beyond the design above:
 
-- The endpoint takes only `released` part set records. It answers 400 to a
-  FeatureScript's or a `branch` one, and 503 where `RELEASE_TOKEN` is unset.
+- The endpoint takes only `released` records. It answers 400 to a `branch`
+  one, and 503 where `RELEASE_TOKEN` is unset. A FeatureScript's answers 503
+  where `FEATURESCRIPTS_DOCUMENT_ID` is unset.
 - It checks each studio's records as a load reads them, and answers 400 to
   ones it can't read.
 - A placement load places every studio again, since a record posted again can
@@ -450,6 +453,25 @@ What it does beyond the design above:
   detection reads released studios' features beside it (`generatedFeatures`).
 - `insertables.is_generated` is gone already. Its migration filled `part_set`
   and `studio_key` from `generated_sets`.
+
+For FeatureScripts ([featurescripts.md](./featurescripts.md)):
+
+- A record writes the feature's `featurescripts` row whole, but for its id,
+  the owner's `is_visible`, and what the last load read of the workspace.
+- A feature new to the list goes last, at the top level, with no example,
+  until the owner's **Reload**. Posting calls Onshape for nothing.
+- Each row holds the version it is added from (`source_*`), so
+  `featurescripts_document` holds only the workspace and the cache version.
+  A feature with no record is added from the frontend's latest version, as
+  before.
+- A load drops every manifest entry a record names, deprecated or not. It
+  reads the latest version only for the entries left, and fails for want of a
+  manifest only when no record is stored.
+- A load's save reads the records again, so a record posted during the load
+  is kept.
+- Icons are stored under their SVG's hash, for a record's and an icon tab's
+  alike. The migration leaves existing rows with no icon, so the next load
+  reads their icon tabs again.
 
 ## Building it
 

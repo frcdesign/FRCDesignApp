@@ -22,23 +22,29 @@ import type { LibraryId } from "../library/library-id";
 import { requestReload } from "../load/jobs";
 import type { PostReleaseOut } from "./contract";
 import { storePartSet } from "./store";
+import { storeFeatureScript } from "../featurescripts/release";
 
 export const releaseRoutes = getApp();
 
 releaseRoutes.post("/releases", async (c) => {
     await checkReleaseToken(c);
     const record = await readRecord(c);
-    if (record.kind !== "parts") {
-        throw handledError(
-            "FeatureScript records aren't taken yet",
-            HttpStatus.BAD_REQUEST
-        );
-    }
     if (record.track !== "released") {
         throw handledError(
             "Branch records come from a Preview's push",
             HttpStatus.BAD_REQUEST
         );
+    }
+    if (record.kind === "featurescript") {
+        const documentId = c.env.FEATURESCRIPTS_DOCUMENT_ID;
+        if (!documentId) {
+            throw handledError(
+                "FeatureScripts aren't set up",
+                HttpStatus.SERVICE_UNAVAILABLE
+            );
+        }
+        await storeFeatureScript(c.env, documentId, record);
+        return c.json({ placing: 0 } satisfies PostReleaseOut);
     }
     const db = getDb(c.env.DB);
     await storePartSet(db, c.env.PARTS, record);

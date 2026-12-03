@@ -3,7 +3,7 @@
 What [featurescripts.md](../architecture/featurescripts.md) shows a person.
 Each is a message in `src/frontend/messages/en.json`, keyed `featureScripts…`;
 the section marked proposed isn't built yet. A feature's name and
-description come from the manifest `fs release` writes and are parameters, not
+description come from its release record, or the manifest, and are parameters, not
 messages.
 
 ## The tab and its cards
@@ -48,7 +48,7 @@ card with a part's admin card's sections. The owner's alone.
 | "No example"                                                         | Callout         | In it                        | `NO_EXAMPLE`                               | **⚑** New                        |
 | "Name a Part Studio \"{name}\", or put one after it in its folder."  | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
 | "No icon"                                                            | Callout         | In it                        | `NO_ICON`                                  | **⚑** New                        |
-| "Release it again to write \"{name} icon.svg\"."                     | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
+| "Give it an \"Icon\", then release it again."                        | Callout tooltip | On it                        | Same                                       | **⚑** Reworded                   |
 | "Failed to load"                                                     | Callout         | In it                        | `LOAD_FAILED`                              | **⚑** New                        |
 | "The last load of this feature failed. Reload to try again."         | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
 | "Settings"                                                           | Section title   | The card                     | Always                                     | **⚑** New                        |
@@ -66,14 +66,18 @@ card with a part's admin card's sections. The owner's alone.
 
 The owner's callout above **Reload** in the admin settings, under
 FRCDesignApp. `{version}` is the frontend version's name and `{when}` the
-time it ended, "5 minutes ago".
+time it ended, "5 minutes ago". A load reads a version only for a feature
+with no release.
 
 | String                                                                                                                 | Kind            | Where            | When                                          | Review    |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------- | --------------------------------------------- | --------- |
 | "Loading FeatureScripts..."                                                                                            | Callout         | Above **Reload** | A load is running                             | **⚑** New |
 | "Loaded {version} {when}: 1 feature." / "...: {count} features."                                                       | Callout         | Same             | The last load wrote                           | **⚑** New |
 | "Loaded {version} {when}, but its 1 feature failed to load." / "..., but {failed} of {count} features failed to load." | Warning callout | Same             | It wrote, and some features are `LOAD_FAILED` | **⚑** New |
+| "Loaded {when}: 1 feature." / "...: {count} features."                                                                 | Callout         | Same             | The last load wrote, and read no version      | **⚑** New |
+| "Loaded {when}, but its 1 feature failed to load." / "..., but {failed} of {count} features failed to load."           | Warning callout | Same             | Same, and some features are `LOAD_FAILED`     | **⚑** New |
 | "{version} is loaded; checked {when}."                                                                                 | Callout         | Same             | Nothing changed since the last load           | **⚑** New |
+| "Up to date; checked {when}."                                                                                          | Callout         | Same             | Same, and it read no version                  | **⚑** New |
 | "The load of {version} failed {when}."                                                                                 | Error callout   | Same             | It failed after reading the version           | **⚑** New |
 | "The last load failed {when}, before it read a version."                                                               | Error callout   | Same             | It failed before                              | **⚑** New |
 | "No load on record. Reload to start one."                                                                              | Callout         | Same             | None in the last 30 days                      | **⚑** New |

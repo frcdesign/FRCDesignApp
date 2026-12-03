@@ -19,6 +19,8 @@ import {
     TEST_PART_STUDIO_ID
 } from "../../../__test_utils__";
 import {
+    FEATURE_ICON,
+    featureScriptRecord,
     partSetRecord,
     RELEASE_FRONTEND,
     RELEASE_PART_FILES,
@@ -35,6 +37,16 @@ import type { LoadContext } from "../load/context";
 import * as Jobs from "../load/jobs";
 import type { ReloadParams } from "../load/jobs";
 import { placeReleasedSets } from "./place";
+import {
+    FeatureScriptProblem,
+    type FeatureScriptsOut
+} from "../featurescripts/contract";
+import { iconHash } from "../featurescripts/release";
+import {
+    featureScripts,
+    featureScriptsDocument
+} from "../featurescripts/schema";
+import * as Notify from "../push/notify";
 
 const db = getDb(env.DB);
 const TOKEN = "test-release-token";
@@ -154,7 +166,9 @@ describe("POST /api/releases", () => {
         });
         expect(row.record).not.toHaveProperty("studios");
         expect(row.record).not.toHaveProperty("renderSource");
-        expect(row.record.catalog).toEqual({ sizes: [{ id: "NO_10_32" }] });
+        expect(row.record).toMatchObject({
+            catalog: { sizes: [{ id: "NO_10_32" }] }
+        });
         const studios = await db.select().from(releaseStudios).all();
         expect(studios.map((studio) => studio.studioKey).sort()).toEqual([
             "locknut",
@@ -296,6 +310,142 @@ describe("POST /api/releases", () => {
         expect(
             (await placedRows()).find((row) => row.id === TEST_PART_STUDIO_ID)
         ).toMatchObject({ partSet: null, studioKey: null });
+    });
+});
+
+describe("POST /api/releases for a FeatureScript", () => {
+    const listed = async (): Promise<FeatureScriptsOut> => {
+        const res = await createTestApp().request(
+            "/api/featurescripts?v=0",
+            {},
+            env
+        );
+        return res.json();
+    };
+
+    beforeEach(() => {
+        vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
+    });
+
+    it("lists the feature with its icon, adding from its source", async () => {
+        const res = await post(featureScriptRecord());
+        expect(res.status).toBe(200);
+
+        const { features } = await listed();
+        expect(features).toEqual([
+            expect.objectContaining({
+                elementId: "extrude",
+                addedFrom: {
+                    documentId: "backend",
+                    versionId: "bv-1",
+                    elementId: "backend-extrude"
+                },
+                name: "Multi extrude",
+                description: "Extrudes many.",
+                releaseVersion: "2.0.0",
+                isVisible: true,
+                problems: [FeatureScriptProblem.NO_EXAMPLE]
+            })
+        ]);
+        const hash = await iconHash(FEATURE_ICON);
+        expect(features[0].iconUrl).toBe(`/api/featurescripts/icons/${hash}`);
+        const icon = await createTestApp().request(
+            features[0].iconUrl ?? "",
+            {},
+            env
+        );
+        expect(await icon.text()).toBe(FEATURE_ICON);
+
+        const [row] = await db.select().from(releases).all();
+        expect(row).toMatchObject({
+            kind: "featurescript",
+            name: "extrude",
+            track: "released"
+        });
+        expect(row.record).toMatchObject({ iconHash: hash });
+        expect(row.record).not.toHaveProperty("icon");
+        expect(await db.select().from(featureScriptsDocument).get()).toEqual({
+            documentId: env.FEATURESCRIPTS_DOCUMENT_ID,
+            workspaceId: null,
+            cacheVersion: 1
+        });
+        expect(Notify.pushFeatureScriptsChanged).toHaveBeenCalledOnce();
+    });
+
+    it("keeps what a load read of the workspace, and the owner's choice, across releases", async () => {
+        await post(featureScriptRecord());
+        const [before] = await db.select().from(featureScripts).all();
+        await db.update(featureScripts).set({
+            exampleElementId: "multi",
+            exampleMicroversionId: "mv-multi",
+            thumbnailUrls: { small: "s", large: "l" },
+            category: "Basic operations",
+            sortOrder: 4,
+            isVisible: false
+        });
+
+        await post(
+            featureScriptRecord({
+                version: "2.1.0",
+                microversionId: "bmv-extrude-2",
+                icon: undefined
+            })
+        );
+
+        const [after] = await db.select().from(featureScripts).all();
+        expect(after).toMatchObject({
+            id: before.id,
+            microversionId: "bmv-extrude-2",
+            releaseVersion: "2.1.0",
+            exampleElementId: "multi",
+            category: "Basic operations",
+            sortOrder: 4,
+            isVisible: false,
+            iconHash: null,
+            problems: [FeatureScriptProblem.NO_ICON]
+        });
+        expect(
+            (await db.select().from(featureScriptsDocument).get())?.cacheVersion
+        ).toBe(2);
+    });
+
+    it("puts a new feature after the rest", async () => {
+        await post(featureScriptRecord());
+        await post(
+            featureScriptRecord({
+                frontendElementId: "revolve",
+                featureType: "multiRevolve",
+                name: "Multi revolve"
+            })
+        );
+
+        expect((await listed()).features.map((f) => f.elementId)).toEqual([
+            "extrude",
+            "revolve"
+        ]);
+    });
+
+    it("takes a deprecated feature out of the list", async () => {
+        await post(featureScriptRecord());
+
+        const res = await post(featureScriptRecord({ deprecated: true }));
+
+        expect(res.status).toBe(200);
+        expect((await listed()).features).toEqual([]);
+        const [row] = await db.select().from(releases).all();
+        expect(row.record).toMatchObject({ deprecated: true });
+    });
+
+    it("refuses a branch's record", async () => {
+        const res = await post(
+            featureScriptRecord({
+                track: "branch",
+                version: { branch: "b", commit: "c" }
+            } as never)
+        );
+
+        expect(res.status).toBe(400);
+        expect(await db.select().from(featureScripts).all()).toEqual([]);
     });
 });
 

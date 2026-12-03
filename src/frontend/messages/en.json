@@ -1057,7 +1057,7 @@
     "featureScriptsProblemNoExample": "No example",
     "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder.",
     "featureScriptsProblemNoIcon": "No icon",
-    "featureScriptsProblemNoIconTip": "Release it again to write \"{name} icon.svg\".",
+    "featureScriptsProblemNoIconTip": "Give it an \"Icon\", then release it again.",
     "featureScriptsProblemLoadFailed": "Failed to load",
     "featureScriptsProblemLoadFailedTip": "The last load of this feature failed. Reload to try again.",
     "featureScriptsFavorites": "Favorites",
@@ -1135,7 +1135,40 @@
             }
         }
     ],
+    "featureScriptsLastLoadReleasedLoaded": [
+        {
+            "declarations": [
+                "input when",
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loaded {when}: 1 feature.",
+                "countPlural=other": "Loaded {when}: {formatted} features."
+            }
+        }
+    ],
+    "featureScriptsLastLoadReleasedLoadedWithFailures": [
+        {
+            "declarations": [
+                "input when",
+                "input failed",
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number",
+                "local failedFormatted = failed: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loaded {when}, but its 1 feature failed to load.",
+                "countPlural=other": "Loaded {when}, but {failedFormatted} of {formatted} features failed to load."
+            }
+        }
+    ],
     "featureScriptsLastLoadUpToDate": "{version} is loaded; checked {when}.",
+    "featureScriptsLastLoadReleasedUpToDate": "Up to date; checked {when}.",
     "featureScriptsLastLoadFailed": "The load of {version} failed {when}.",
     "featureScriptsLastLoadFailedEarly": "The last load failed {when}, before it read a version.",
     "featureScriptsLastLoadNone": "No load on record. Reload to start one.",

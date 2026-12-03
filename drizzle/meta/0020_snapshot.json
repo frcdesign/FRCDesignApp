@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "21ece884-7d69-4e07-be9a-dfce9e4db626",
+    "id": "d0c0b48c-4994-4dec-95f3-c2cff3569adb",
     "prevId": "48f2f1aa-0d2e-4fd4-8d8e-4dca10d64540",
     "tables": {
         "configurations": {
@@ -2144,6 +2144,27 @@
                     "notNull": true,
                     "autoincrement": false
                 },
+                "source_document_id": {
+                    "name": "source_document_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "source_version_id": {
+                    "name": "source_version_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "source_element_id": {
+                    "name": "source_element_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
                 "microversion_id": {
                     "name": "microversion_id",
                     "type": "text",
@@ -2215,15 +2236,8 @@
                     "notNull": false,
                     "autoincrement": false
                 },
-                "icon_element_id": {
-                    "name": "icon_element_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "icon_microversion_id": {
-                    "name": "icon_microversion_id",
+                "icon_hash": {
+                    "name": "icon_hash",
                     "type": "text",
                     "primaryKey": false,
                     "notNull": false,
@@ -2272,13 +2286,6 @@
                     "name": "document_id",
                     "type": "text",
                     "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "version_id": {
-                    "name": "version_id",
-                    "type": "text",
-                    "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
                 },

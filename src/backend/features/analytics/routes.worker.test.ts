@@ -958,6 +958,9 @@ describe("analytics routes", () => {
             await db.insert(featureScripts).values(
                 ["robotFrame", "robotBelt"].map((featureType) => ({
                     elementId: `e-${featureType}`,
+                    sourceDocumentId: "frontend",
+                    sourceVersionId: "v-1",
+                    sourceElementId: `e-${featureType}`,
                     microversionId: "mv-1",
                     featureType,
                     name: featureType === "robotFrame" ? "Frame" : "Belt",

@@ -9,7 +9,17 @@ import type {
     PartSetRecord,
     StudioRecord
 } from "../../../../fs/src/cli/release-record.ts";
-import type { StoredRelease } from "./record";
+import type {
+    StoredFeatureScript,
+    StoredPartSet,
+    StoredRelease
+} from "./record";
+
+/** The record column as one kind; the column holds either, so a caller filters on `kind`. */
+const recordOf = <T extends StoredRelease>() =>
+    sql<T>`${releases.record}`.mapWith((value: string) => JSON.parse(value) as T);
+
+const partSetRecord = recordOf<StoredPartSet>();
 
 /**
  * Writes the render source, then replaces the set's row and studios of the
@@ -32,7 +42,7 @@ export async function storePartSet(
         name: record.set,
         track: record.track,
         frontend: record.frontend,
-        record: stored as StoredRelease,
+        record: stored as StoredPartSet,
         storedAt: new Date()
     };
     const writes: BatchItem<"sqlite">[] = [
@@ -67,9 +77,9 @@ export async function storePartSet(
 export async function releasedPartSet(
     db: Db,
     set: string
-): Promise<StoredRelease | undefined> {
+): Promise<StoredPartSet | undefined> {
     const row = await db
-        .select({ record: releases.record })
+        .select({ record: partSetRecord })
         .from(releases)
         .where(
             and(
@@ -87,7 +97,7 @@ export interface ReleasedStudio {
     set: string;
     studioKey: string;
     studio: StudioRecord;
-    release: StoredRelease;
+    release: StoredPartSet;
 }
 
 /** Every studio of every released set whose frontend is the document: what its groups show. */
@@ -100,7 +110,7 @@ export async function releasedStudiosOf(
             set: releaseStudios.set,
             studioKey: releaseStudios.studioKey,
             studio: releaseStudios.studio,
-            release: releases.record
+            release: partSetRecord
         })
         .from(releases)
         .innerJoin(
@@ -130,7 +140,7 @@ export async function releasedStudio(
             set: releaseStudios.set,
             studioKey: releaseStudios.studioKey,
             studio: releaseStudios.studio,
-            release: releases.record
+            release: partSetRecord
         })
         .from(releases)
         .innerJoin(
@@ -241,4 +251,22 @@ export async function releasedTabsOf(
             )
         ]
     };
+}
+
+/** Every FeatureScript's released record, deprecated ones too. */
+export async function releasedFeatureScripts(
+    db: Db
+): Promise<StoredFeatureScript[]> {
+    const rows = await db
+        .select({
+            record: recordOf<StoredFeatureScript>()
+        })
+        .from(releases)
+        .where(
+            and(
+                eq(releases.kind, "featurescript"),
+                eq(releases.track, "released")
+            )
+        );
+    return rows.map((row) => row.record);
 }
