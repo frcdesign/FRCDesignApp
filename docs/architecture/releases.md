@@ -1,8 +1,10 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 3 of [Building it](#building-it) are built.
-`fs` writes records to files ([fs-cli.md](../featurescripts/fs-cli.md#release-records)). The app takes a part set's
-record and places it, and lists a FeatureScript's ([What's built](#whats-built)). Once the rest is,
+**Status: proposed.** Steps 1 to 4 of [Building it](#building-it) are built.
+`fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
+The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed
+([What's built](#whats-built)). The one-time rollout is in
+[staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -171,8 +173,10 @@ started from the seed.
 
 - **The seed** copies production's releases when it is built: each record, and
   each part set's render source. It reads them from production's
-  `GET /api/releases`, which needs no Onshape call and no token. A pull
-  request's Preview starts with them, as it starts with the seed's groups.
+  `GET /api/releases`, which needs no Onshape call and no token. The records
+  are in the seed's D1. The render sources go to the seed archive under
+  `parts/`, and into each new Preview's parts cache. A pull request's Preview
+  starts with them, as it starts with the seed's groups.
 - **A branch's own changes** reach its Preview through Push FeatureScripts,
   which runs in that Preview. It needs no token.
 
@@ -270,7 +274,8 @@ record that brings it.
    studios in the backend's main workspace before versioning it.
 2. For a part set, it reads each studio's configuration back from `source`.
 3. It posts the record to `POST /api/releases`, with the app's
-   `RELEASE_TOKEN`.
+   `RELEASE_TOKEN`. `[apps]` in `fs.toml` names each app's origin, and
+   `RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION` holds its token.
 4. The app checks the token and the record, then writes its rows, and the
    render source or icon.
 5. A part set's post starts a placement load of each group whose document is
@@ -281,7 +286,8 @@ The Onshape workflow posts to staging after each soft release, and to
 production after `fs publish`. It holds both tokens.
 
 `fs post NAME --to <app>` posts a release again, rebuilt from its version:
-for a post that failed, or an environment that missed one.
+for a post that failed, or an environment that missed one. `fs post --all
+--to <app>` posts every release the app has, as the first posts did.
 
 ### Pushing from a Preview
 
@@ -418,12 +424,14 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 ## What's built
 
-Steps 2 and 3's code:
+Steps 2 to 4's code:
 
 | Path                                              | Role                                                                                                |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `src/backend/features/releases/routes.ts`         | `POST /api/releases`: the token, the record, the placement loads                                    |
+| `fs/src/cli/records.ts`                           | `writeRecords`, `postRecord`: a release's records, written and posted                               |
+| `src/backend/features/releases/routes.ts`         | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record      |
 | `src/backend/features/releases/store.ts`          | `storePartSet`, `releasedStudiosOf`, `releasedTabsOf`, `releasedFeatures`, `releasedFeatureScripts` |
+| `src/backend/features/releases/copy.ts`           | `copyReleases`: another environment's records, for the seed                                         |
 | `src/backend/features/releases/place.ts`          | `placeReleasedSets`, `planPlacement`: placing a group's released sets                               |
 | `src/backend/features/load/workflows.ts`          | `placeOnly`: a placement load                                                                       |
 | `src/backend/features/load/load-group.ts`         | `isPlaced`: the rows a load leaves to placement                                                     |
@@ -432,6 +440,18 @@ Steps 2 and 3's code:
 | `src/__test_utils__/release-fixtures.ts`          | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                      |
 
 What it does beyond the design above:
+
+- `GET /api/releases` answers every `released` record as it was posted, its
+  studios, render source and icon put back, deprecated features too. It leaves
+  out a part set whose render source is gone. It needs no token.
+- `fs` posts after writing the file. A failed post, or an unset token, prints
+  the `fs post` that sends it again, and the release still succeeds.
+  `fs post` itself fails without one.
+- `fs post --all` reads the backend's versions for staging, and each frontend's
+  for production. It posts each feature's latest release, and goes on past one
+  that fails.
+- The seed archive holds the released sets' render sources, and a Preview's
+  restore copies them in before the thumbnails.
 
 - The endpoint takes only `released` records. It answers 400 to a `branch`
   one, and 503 where `RELEASE_TOKEN` is unset. A FeatureScript's answers 503

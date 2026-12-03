@@ -16,7 +16,7 @@ import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
-import { App, RECORDS_FOLDER, parseApp, writeRecord, writeRecords } from "./records.ts";
+import { App, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
 import type { ReleaseRecord } from "./release-record.ts";
 import { OnshapeRemote, type Remote, type Version, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
@@ -515,12 +515,17 @@ export function makeParser(): ArgumentParser {
 
     const post = command(
         "post",
-        "make a FeatureScript's or part set's release record again, from its latest release's version, and write it to " +
-            ".fs-releases/ (a few API calls, and 1 per Part Studio)",
+        "make a FeatureScript's or part set's release record again, from its latest release's version, write it to " +
+            ".fs-releases/, and post it to the app with RELEASE_TOKEN_<APP> (a few API calls, and 2 per Part Studio)",
         false
     );
     post.addArgument("name", {
+        nargs: "?",
         help: "a FeatureScript, by name or file (robotFrame), or a part set in [parts] in fs.toml (fasteners)"
+    });
+    post.addArgument("--all", {
+        action: "store_true",
+        help: "every FeatureScript and part set the app has a release of, deprecated ones too"
     });
     post.addArgument("--to", {
         metavar: "APP",
@@ -1552,7 +1557,9 @@ async function publish(workspace: Workspace, args: Args): Promise<number> {
         try {
             found = await recordBuilder(workspace, each.partSet, each.version);
         } catch (error) {
-            console.error(`Failed to write production's release record of ${each.version.name}: ${error instanceof Error ? error.message : String(error)}`);
+            const name = each.partSet?.name ?? `"${versionedFeature(each.version.name)}"`;
+            console.error(`Failed to send production the release record of ${each.version.name}: ${error instanceof Error ? error.message : String(error)}`);
+            console.error(`Run \`fs post ${name} --to production\` to send it again.`);
             continue;
         }
         await writeRecords(config, found[0], [App.PRODUCTION], found[1], print);
@@ -1584,24 +1591,98 @@ async function recordBuilder(
     ];
 }
 
-/** `fs post NAME --to APP`: a release's record again, from its latest release's version. */
+/** A release to post: the backend version it was made as, and its part set, if it's one. */
+interface Postable {
+    backendVersion: Version;
+    partSet: PartSet | undefined;
+}
+
+/** `fs post NAME --to APP`: a release's record again, from its latest release's version, written and posted. */
 async function post(workspace: Workspace, args: Args): Promise<number> {
-    const { commitOf, featureScriptRecordAt, frontendDocument, latestVersionOf } = await import("./release.ts");
-    const { frontendOf, partSetRecordAt } = await import("./parts.ts");
-    const config = workspace.config;
     const app = parseApp(args.to ?? "");
-    const partSet = config.partSet(args.name) ?? undefined;
-    const studioName = fileNameFor(basename(args.name));
-    const feature = partSet?.title ?? featureNameFor(studioName);
-    const document = partSet !== undefined ? frontendOf(partSet) : frontendDocument(workspace);
+    if (args.all === Boolean(args.name)) throw new UsageError("Name a FeatureScript or part set to post, or pass --all.");
     const backendVersions = await workspace.remote.versions(workspace.instance);
+    if (!args.all) {
+        const release = await latestReleaseOf(workspace, app, args.name, backendVersions);
+        try {
+            await postRelease(workspace, app, release);
+        } catch (error) {
+            if (!(error instanceof PostError)) throw error;
+            printError(`fs: ${error.message}`);
+            return 1;
+        }
+        return 0;
+    }
+    const releases = await everyLatestRelease(workspace, app, backendVersions);
+    let failed = 0;
+    for (const release of releases) {
+        try {
+            await postRelease(workspace, app, release);
+        } catch (error) {
+            failed++;
+            printError(`Failed to post ${release.backendVersion.name}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+    }
+    print(`Posted ${plural(releases.length - failed, "release")} to ${app}${failed ? `; ${failed} failed` : ""}.`);
+    return failed ? 1 : 0;
+}
+
+/** The latest release of a FeatureScript, by name or file, or of a part set, that the app has. */
+async function latestReleaseOf(workspace: Workspace, app: App, name: string, backendVersions: Version[]): Promise<Postable> {
+    const { frontendDocument, latestVersionOf } = await import("./release.ts");
+    const { frontendOf } = await import("./parts.ts");
+    const partSet = workspace.config.partSet(name) ?? undefined;
+    const feature = partSet?.title ?? featureNameFor(fileNameFor(basename(name)));
+    const document = partSet !== undefined ? frontendOf(partSet) : frontendDocument(workspace);
     // Production's latest is the latest its frontend has
     const latest = latestVersionOf(
         feature,
         app === App.STAGING ? backendVersions : await workspace.remoteFor(document).versions(await workspace.instanceOf(document))
     );
     const backendVersion = latest && backendVersions.findLast((each) => each.name === latest.name);
-    if (backendVersion === undefined) throw new UsageError(`${args.name} has no release for ${app} to post.`);
+    if (backendVersion === undefined) throw new UsageError(`${name} has no release for ${app} to post.`);
+    return { backendVersion, partSet };
+}
+
+/** The latest release of every FeatureScript and part set the app has, deprecations too. */
+async function everyLatestRelease(workspace: Workspace, app: App, backendVersions: Version[]): Promise<Postable[]> {
+    const { frontendDocument, versionedFeature } = await import("./release.ts");
+    const { frontendOf } = await import("./parts.ts");
+    const config = workspace.config;
+    const lists: Version[][] = [];
+    if (app === App.STAGING) lists.push(backendVersions);
+    else {
+        const documents = [
+            ...(config.frontend !== null ? [frontendDocument(workspace)] : []),
+            ...config.parts.filter((partSet) => partSet.frontend).map(frontendOf)
+        ];
+        for (const document of documents) {
+            lists.push(await workspace.remoteFor(document).versions(await workspace.instanceOf(document)));
+        }
+    }
+    const latest = new Map<string, Version>();
+    for (const versions of lists) {
+        for (const version of versions) {
+            const feature = versionedFeature(version.name);
+            if (feature !== undefined) latest.set(feature, version);
+        }
+    }
+    const releases: Postable[] = [];
+    for (const [feature, version] of latest) {
+        const backendVersion = backendVersions.findLast((each) => each.name === version.name);
+        if (backendVersion === undefined) {
+            printError(`Skipped ${version.name}: the backend has no version of that name.`);
+            continue;
+        }
+        releases.push({ backendVersion, partSet: config.parts.find((partSet) => partSet.title === feature) });
+    }
+    return releases;
+}
+
+/** Makes the release's record, writes it, and posts it. */
+async function postRelease(workspace: Workspace, app: App, { backendVersion, partSet }: Postable): Promise<void> {
+    const { commitOf } = await import("./release.ts");
+    const config = workspace.config;
     const commit = commitOf(backendVersion);
     const head = headCommit(config.root);
     // A part set's catalog, records and render source come from the checkout
@@ -1612,14 +1693,11 @@ async function post(workspace: Workspace, args: Args): Promise<number> {
         );
     }
     print(`Making ${app}'s record of ${backendVersion.name}...`);
-    const name = partSet?.name ?? removeSuffix(studioName, ".fs");
-    const record =
-        partSet !== undefined
-            ? await partSetRecordAt(workspace, partSet, app, backendVersion)
-            : await featureScriptRecordAt(workspace, app, backendVersion, studioName);
-    if (record === undefined) throw new UsageError(`${studioName} exports no defineFeature, so the app can't add it.`);
+    const [name, build] = await recordBuilder(workspace, partSet, backendVersion);
+    const record = await build(app);
+    if (record === undefined) throw new UsageError(`${name} exports no defineFeature, so the app can't add it.`);
     print(`Wrote ${writeRecord(config, app, record, name)}.`);
-    return 0;
+    print(`Posted it to ${await postRecord(config, app, record)}.`);
 }
 
 async function pullStd(workspace: Workspace, args: Args): Promise<number> {

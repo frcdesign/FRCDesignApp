@@ -1,7 +1,8 @@
 # Releases FeatureScripts (see docs/featurescripts/fs-cli.md#the-onshape-workflow). On staging, makes the soft releases
 # releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
 # them hard. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
-# ONSHAPE_SECRET_KEY secrets.
+# ONSHAPE_SECRET_KEY secrets. Each release's record is posted to staging, and each publish's to production, with
+# RELEASE_TOKEN_STAGING and RELEASE_TOKEN_PRODUCTION.
 name: Onshape
 
 on:
@@ -65,8 +66,11 @@ jobs:
           npm run fs -- push --force --yes
           git add fs-studios.json
           git diff --cached --quiet || git commit -m "Record the FeatureScripts' new tabs"
-      - name: Make the releases asked for
+      # Only here, so no test can post
+      - name: Make the releases asked for, and post them to staging
         run: npm run fs -- releases --run
+        env:
+          RELEASE_TOKEN_STAGING: ${{ secrets.RELEASE_TOKEN_STAGING }}
       - name: Push what releasing committed
         run: git push origin HEAD:staging
 
@@ -86,5 +90,7 @@ jobs:
           cache: npm
       - run: npm ci
       # Fails, once the rest are published, if an example is still empty; run it again once it's modeled
-      - name: Publish the soft releases
+      - name: Publish the soft releases, and post them to production
         run: npm run fs -- publish --yes
+        env:
+          RELEASE_TOKEN_PRODUCTION: ${{ secrets.RELEASE_TOKEN_PRODUCTION }}

@@ -1,7 +1,7 @@
 /**
  * POST /api/releases: a release record from `fs` or CI, with the
- * environment's `RELEASE_TOKEN`, which grants nothing else. See
- * docs/architecture/releases.md.
+ * environment's `RELEASE_TOKEN`, which grants nothing else. GET: every
+ * released record, for the seed. See docs/architecture/releases.md.
  */
 import { HttpStatus } from "http-status-ts";
 import { eq } from "drizzle-orm";
@@ -20,8 +20,8 @@ import {
 } from "../generated-parts/manifest";
 import type { LibraryId } from "../library/library-id";
 import { requestReload } from "../load/jobs";
-import type { PostReleaseOut } from "./contract";
-import { storePartSet } from "./store";
+import type { PostReleaseOut, ReleasesOut } from "./contract";
+import { releasedRecords, storePartSet } from "./store";
 import { storeFeatureScript } from "../featurescripts/release";
 
 export const releaseRoutes = getApp();
@@ -66,6 +66,16 @@ releaseRoutes.post("/releases", async (c) => {
         });
     }
     return c.json({ placing: rows.length } satisfies PostReleaseOut);
+});
+
+/** Public: a record holds nothing more than the documents it names show anyone. */
+releaseRoutes.get("/releases", async (c) => {
+    const records = await releasedRecords(
+        getDb(c.env.DB),
+        c.env.PARTS,
+        c.env.BLOB
+    );
+    return c.json({ records } satisfies ReleasesOut);
 });
 
 /** Unset, the environment takes no records. */

@@ -194,12 +194,12 @@ function withPreviewWorkflows(env: AppBindings): AppBindings;
 `src/backend/features/environments/preview-routes.ts`
 
 ```text
-POST /api/preview/restore-seed?cursor=   a Preview: copies a page of the seed's thumbnails in
+POST /api/preview/restore-seed?cursor=   a Preview: copies a page of the seed's thumbnails in, its render sources first
 POST /api/preview/teardown               a Preview: empties a page of its bucket
 GET  /api/seed/status                    the seed's Preview: how far the build has got
-POST /api/seed/build                     the seed's Preview, the owner: loads seed.toml's groups
+POST /api/seed/build                     the seed's Preview, the owner: copies production's releases, loads seed.toml's groups
 POST /api/seed/finalize                  the seed's Preview, the owner: strips people's data, adds made-up usage
-POST /api/seed/archive?cursor=           the seed's Preview, the owner: copies a page of thumbnails to the archive
+POST /api/seed/archive?cursor=           the seed's Preview, the owner: copies a page of thumbnails to the archive, render sources first
 ```
 
 `src/backend/features/environments/seed.ts`
@@ -396,19 +396,19 @@ The seed's tooling:
 
 ## Storage
 
-| Store                                                      | Where                              | Holds                                                            | Lifetime                      |
-| ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
-| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                         | 60 s, spent once              |
-| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                              | 8 hours                       |
-| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`              | 30 days                       |
-| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's workspace and tabs                           | A day                         |
-| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                       | Until the next build          |
-| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status   | The Preview's life            |
-| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                | Until the pull request closes |
-| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, and thumbnails under `blob/`                           | Until the next Rebuild seed   |
-| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document; none is the backend document | Until changed                 |
-| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                       | 60 s                          |
-| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                           | 30 days                       |
+| Store                                                      | Where                              | Holds                                                             | Lifetime                      |
+| ---------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------- | ----------------------------- |
+| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                          | 60 s, spent once              |
+| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                               | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`               | 30 days                       |
+| `demo-document` (`kvStore`)                                | Each deployment's KV               | The demo document's workspace and tabs                            | A day                         |
+| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                        | Until the next build          |
+| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status    | The Preview's life            |
+| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                 | Until the pull request closes |
+| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, thumbnails under `blob/`, render sources under `parts/` | Until the next Rebuild seed   |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document; none is the backend document  | Until changed                 |
+| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                        | 60 s                          |
+| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                            | 30 days                       |
 
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
@@ -471,8 +471,8 @@ Cloudflare token can be read.
    applied; they reach only this Preview's D1.
 8. `wrangler preview` deploys the bundle as `pr-<number>`, and the job posts
    its url on the pull request.
-9. A new Preview given the seed copies the seed's thumbnails in, a page per
-   call.
+9. A new Preview given the seed copies the seed's released sets' render
+   sources into its parts cache, then its thumbnails, a page per call.
 
 `preview-closed.yml` is trusted the same way: on `workflow_run` of the build's
 close event, from the default branch. It empties the bucket, deletes the
@@ -498,10 +498,12 @@ A Preview's Workflow binding would run the base Worker's code, so
 2. The owner picks **Seed** in staging's build menu, offered while the seed's
    Preview answers. Staging signs the seed Preview in as the owner, and as no
    one else.
-3. On the seed Preview's `/seed` page, **Build seed** loads `seed.toml`'s
-   groups, forced, as the owner.
-4. **Finish and archive** finalizes the seed and copies its thumbnails to the
-   archive. That marks it `archived`.
+3. On the seed Preview's `/seed` page, **Build seed** copies production's
+   releases from its `GET /api/releases` (`releases/copy.ts`), then loads
+   `seed.toml`'s groups, forced, as the owner. The loads place the released
+   sets. Production not answering fails the build.
+4. **Finish and archive** finalizes the seed, and copies each released set's
+   render source and its thumbnails to the archive. That marks it `archived`.
 5. Rebuild seed sees `archived`, exports the D1 and puts it in the archive as
    `d1.sql`.
 

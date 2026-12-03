@@ -1,6 +1,6 @@
 /**
- * Where `fs` keeps the release records it makes for FRCDesignApp (see release-record.ts): one file per app and release,
- * the last made, at `.fs-releases/<app>/<kind>/<name>.json`.
+ * The release records `fs` makes for FRCDesignApp (see release-record.ts): written to one file per app and release, the
+ * last made, at `.fs-releases/<app>/<kind>/<name>.json`, and posted to the app's `POST /api/releases`.
  */
 
 import * as fs from "node:fs";
@@ -34,9 +34,51 @@ export function writeRecord(config: Config, app: App, record: ReleaseRecord, nam
     return relativeTo(path, config.root);
 }
 
+/** The variable holding the app's `RELEASE_TOKEN`. */
+export function tokenVariable(app: App): string {
+    return `RELEASE_TOKEN_${app.toUpperCase()}`;
+}
+
+export class PostError extends Error {}
+
+/** Posts the record to the app, as `[apps]` in fs.toml names it; the url it was posted to. */
+export async function postRecord(
+    config: Config,
+    app: App,
+    record: ReleaseRecord,
+    env: Readonly<Record<string, string | undefined>> = process.env
+): Promise<string> {
+    const origin = config.apps[app];
+    if (origin === undefined) throw new PostError(`[apps] in fs.toml has no origin for ${app}.`);
+    const token = env[tokenVariable(app)];
+    if (!token) throw new PostError(`${tokenVariable(app)} is unset.`);
+    const url = `${origin}/api/releases`;
+    let response: Response;
+    try {
+        response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify(record)
+        });
+    } catch (error) {
+        throw new PostError(`Couldn't reach ${url}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    if (!response.ok) {
+        const text = await response.text();
+        let message = text;
+        try {
+            message = (JSON.parse(text) as { message?: string }).message ?? text;
+        } catch {
+            // Not the app's JSON error: its text says what went wrong
+        }
+        throw new PostError(`${url} answered ${response.status}: ${message}`);
+    }
+    return url;
+}
+
 /**
- * Writes the record each app gets of a release. The release is done by then, so a record that fails is reported with
- * how to make it again, and the rest are still written.
+ * Writes the record each app gets of a release, and posts it where fs.toml names the app. The release is done by then,
+ * so a record that fails is reported with how to make it again, and the rest still go.
  */
 export async function writeRecords(
     config: Config,
@@ -48,11 +90,13 @@ export async function writeRecords(
     for (const app of apps) {
         try {
             const record = await build(app);
-            if (record !== undefined) log(`Wrote ${app}'s release record, ${writeRecord(config, app, record, name)}`);
+            if (record === undefined) continue;
+            log(`Wrote ${app}'s release record, ${writeRecord(config, app, record, name)}`);
+            if (config.apps[app] !== undefined) log(`Posted it to ${await postRecord(config, app, record)}`);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
-            console.error(`Failed to write ${app}'s release record of ${name}: ${message}`);
-            console.error(`Run \`fs post ${name} --to ${app}\` to make it again.`);
+            console.error(`Failed to send ${app} the release record of ${name}: ${message}`);
+            console.error(`Run \`fs post ${name} --to ${app}\` to send it again.`);
         }
     }
 }

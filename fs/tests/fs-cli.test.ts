@@ -2457,6 +2457,29 @@ describe("frcdesignapp's side of a release", () => {
 });
 
 describe("release records", () => {
+    /** Each post the apps were sent: its url, token and record. */
+    let posts: { url: string; token: string; record: Record<string, unknown> }[];
+    /** What the next post answers. */
+    let answer: () => Response;
+
+    beforeEach(() => {
+        appendConfig('apps.staging = "https://staging.test"\napps.production = "https://app.test"\n');
+        vi.stubEnv("RELEASE_TOKEN_STAGING", "staging-token");
+        vi.stubEnv("RELEASE_TOKEN_PRODUCTION", "production-token");
+        posts = [];
+        answer = () => Response.json({ placing: 0 });
+        vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
+            posts.push({
+                url: String(url),
+                token: new Headers(init?.headers).get("Authorization") ?? "",
+                record: JSON.parse(String(init?.body))
+            });
+            return answer();
+        });
+    });
+
+    const postedTo = (url: string) => posts.filter((each) => each.url === url).map((each) => each.record);
+
     it("a featurescript's release writes staging's record, publishing production's, and post makes them again", async () => {
         gitRepo();
         const elementId = await appFrame();
@@ -2489,6 +2512,7 @@ describe("release records", () => {
             microversionId: onshape.studios("back", backendVersion!.id).get(elementId)!.mv
         });
         expect(fs.existsSync(`${repo}/.fs-releases/production`)).toBe(false);
+        expect(posts).toEqual([{ url: "https://staging.test/api/releases", token: "Bearer staging-token", record: staging }]);
 
         onshape.model();
         expect(await run(onshape, "publish", "-y")).toBe(0);
@@ -2500,13 +2524,53 @@ describe("release records", () => {
             elementId: frontendStudio,
             microversionId: onshape.studios("front", frontendVersion!.id).get(frontendStudio)!.mv
         });
+        expect(posts.slice(1)).toEqual([
+            { url: "https://app.test/api/releases", token: "Bearer production-token", record: production }
+        ]);
 
         // From the versions alone
         fs.rmSync(`${repo}/.fs-releases`, { recursive: true });
+        posts = [];
         expect(await run(onshape, "post", "robotFrame", "--to", "staging")).toBe(0);
         expect(await run(onshape, "post", "featurescripts/released/frame/robotFrame.fs", "--to", "production")).toBe(0);
         expect(record("staging", "featurescripts", "robotFrame")).toEqual(staging);
         expect(record("production", "featurescripts", "robotFrame")).toEqual(production);
+        expect(postedTo("https://staging.test/api/releases")).toEqual([staging]);
+        expect(postedTo("https://app.test/api/releases")).toEqual([production]);
+
+        posts = [];
+        expect(await run(onshape, "post", "--all", "--to", "production")).toBe(0);
+        expect(postedTo("https://app.test/api/releases")).toEqual([production]);
+    });
+
+    it("a failed post leaves the release done, and says how to send it again", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        answer = () => Response.json({ message: "Unrecognized release token" }, { status: 403 });
+        capsys.readouterr();
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        const { err } = capsys.readouterr();
+        expect(err).toContain("https://staging.test/api/releases answered 403: Unrecognized release token");
+        expect(err).toContain("Run `fs post robotFrame --to staging` to send it again.");
+        expect(record("staging", "featurescripts", "robotFrame")).toMatchObject({ version: "0.1.0" });
+
+        expect(await run(onshape, "post", "robotFrame", "--to", "staging")).toBe(1);
+        expect(capsys.readouterr().err).toContain("answered 403");
+
+        vi.stubEnv("RELEASE_TOKEN_STAGING", "");
+        answer = () => Response.json({ placing: 0 });
+        expect(await run(onshape, "post", "robotFrame", "--to", "staging")).toBe(1);
+        expect(capsys.readouterr().err).toContain("RELEASE_TOKEN_STAGING is unset.");
+        expect(posts).toHaveLength(2);
+    });
+
+    it("post names one release, or --all", async () => {
+        await releasedFrame();
+        capsys.readouterr();
+        expect(await run(onshape, "post", "--to", "staging")).toBe(2);
+        expect(capsys.readouterr().err).toContain("Name a FeatureScript or part set to post, or pass --all.");
+        expect(await run(onshape, "post", "robotFrame", "--all", "--to", "staging")).toBe(2);
     });
 
     it("a hard release writes both apps' records", async () => {
@@ -2569,11 +2633,20 @@ describe("release records", () => {
             }
         });
 
+        expect(postedTo("https://staging.test/api/releases")).toEqual([staging]);
+        expect(postedTo("https://app.test/api/releases")).toEqual([production]);
+
         fs.rmSync(`${repo}/.fs-releases`, { recursive: true });
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(0);
         expect(await run(onshape, "post", "parts", "--to", "production")).toBe(0);
         expect(record("staging", "parts", "parts")).toEqual(staging);
         expect(record("production", "parts", "parts")).toEqual(production);
+
+        posts = [];
+        expect(await run(onshape, "post", "--all", "--to", "staging")).toBe(0);
+        expect(await run(onshape, "post", "--all", "--to", "production")).toBe(0);
+        expect(postedTo("https://staging.test/api/releases")).toEqual([staging]);
+        expect(postedTo("https://app.test/api/releases")).toEqual([production]);
 
         // Built from the checkout, so only at the commit it was released at
         const released = (staging as { commit: string }).commit;
@@ -2581,6 +2654,8 @@ describe("release records", () => {
         capsys.readouterr();
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(2);
         expect(capsys.readouterr().err).toContain(`Parts - v0.1.0 was released at ${released}, but HEAD is `);
+        expect(await run(onshape, "post", "--all", "--to", "staging")).toBe(1);
+        expect(capsys.readouterr().err).toContain(`Failed to post Parts - v0.1.0: Parts - v0.1.0 was released at ${released}`);
         git(repo, "checkout", "-q", released);
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(0);
         expect(record("staging", "parts", "parts")).toEqual(staging);

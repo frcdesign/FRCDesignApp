@@ -182,13 +182,8 @@ openssl rand -hex 32 | npx wrangler secret put RENDER_TICKET_SECRET --env produc
 
 For `npm run dev`, put a `RENDER_TICKET_SECRET` of your own in `.dev.vars`.
 
-Each environment takes release records from `fs` and CI with its own token
-(see [architecture/releases.md](./architecture/releases.md)):
-
-```sh
-openssl rand -hex 32 | npx wrangler secret put RELEASE_TOKEN --env staging
-openssl rand -hex 32 | npx wrangler secret put RELEASE_TOKEN --env production
-```
+Each environment takes release records from `fs` and CI with its own
+`RELEASE_TOKEN`, set in [step 18](#18-post-releases-to-the-apps).
 
 The renderer Container needs the account on the Workers Paid plan, with
 Containers available. Each deploy builds its image with Docker, which GitHub's
@@ -303,3 +298,60 @@ Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 - how long a first render in the browser takes, OpenCascade's download
   included, and whether Containers run in Worker Previews (Cloudflare documents
   partial support; Previews bind none for now).
+
+## 18. Post releases to the apps
+
+`fs` and the Onshape workflow post each release's record to the app (see
+[architecture/releases.md](./architecture/releases.md)). This turns that on,
+and gives each app the releases made before it. Do it in this order, once the
+branch that posts is merged to `staging`.
+
+1. Make each environment's token, and give it to Cloudflare, to GitHub's
+   `onshape` environment, and to your `.env` for the posts below. Setting
+   it again replaces one set before:
+
+    ```sh
+    token=$(openssl rand -hex 32)
+    echo "$token" | npx wrangler secret put RELEASE_TOKEN --env staging
+    echo "$token" | gh secret set RELEASE_TOKEN_STAGING --env onshape
+    echo "RELEASE_TOKEN_STAGING=$token" >> .env
+    token=$(openssl rand -hex 32)
+    echo "$token" | npx wrangler secret put RELEASE_TOKEN --env production
+    echo "$token" | gh secret set RELEASE_TOKEN_PRODUCTION --env onshape
+    echo "RELEASE_TOKEN_PRODUCTION=$token" >> .env
+    ```
+
+2. Check staging serves its releases. Until the posts below, it answers none:
+   `curl -s https://staging.frcdesign.org/api/releases`.
+3. Post every release staging has, from `staging`'s commit. It spends a few
+   Onshape calls a release, and two a Part Studio:
+
+    ```sh
+    git fetch && git checkout origin/staging
+    npm run fs -- post --all --to staging
+    ```
+
+    A part set released before releases built its studios in the backend
+    fails here. It keeps loading from its manifest, as before. Its next
+    release, from a `releases/` file, posts it.
+
+4. On staging, as the owner, **Reload** the FeatureScripts tab once. An icon
+   stays blank until a load reads its icon tab again.
+5. Push `staging` to `main`, as [AGENTS.md](../AGENTS.md) says, and wait for
+   the production deploy.
+6. Post every release production has, from `main`'s commit:
+
+    ```sh
+    git fetch && git checkout origin/main
+    npm run fs -- post --all --to production
+    ```
+
+7. On production, **Reload** the FeatureScripts tab once.
+8. Rebuild the seed, as in [step 15](#15-build-the-first-seed), so Previews
+   start with production's releases.
+
+**It worked** if `curl -s https://app.frcdesign.org/api/releases | jq
+'.records | length'` counts every released FeatureScript and part set, and
+production's fasteners still insert. From then on, the Onshape workflow's
+release step says "Posted it to https://staging.frcdesign.org/api/releases",
+and its publish step the same of production.

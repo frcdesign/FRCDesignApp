@@ -299,7 +299,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend, and 1 to write its render source.
   `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
   production's, and for a part set's, 1 per Part Studio to read its configuration.
-- `fs post`: as a release record, plus 1 or 2 to list versions, and 1 to read a FeatureScript's code.
+- `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
+  code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -385,6 +386,9 @@ alone, so no other branch's workflow can read them. It needs:
   releases are made, and only its push fails (GH013), leaving their files on staging; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
+- `RELEASE_TOKEN_STAGING` and `RELEASE_TOKEN_PRODUCTION`: each app's `RELEASE_TOKEN`, which the release step and the
+  publish step post records with (see [Release records](#release-records)). Only those steps see them, so no test can
+  post.
 
 ## Checking and navigating
 
@@ -728,9 +732,11 @@ feature's example is it too) are renamed `DEPRECATED ...`.
 
 A release to a frontend also makes the **release record** the app is to be sent of it, in place of reading these tabs
 back (see [releases.md](../architecture/releases.md)). `fs/src/cli/release-record.ts` defines it, and the app checks
-one with its `parseReleaseRecord`. Until `fs` posts them, each is written to a git-ignored file,
+one with its `parseReleaseRecord`. Each is written to a git-ignored file,
 `.fs-releases/<app>/<kind>/<name>.json` (`parts/fasteners.json`, `featurescripts/robotFrame.json`), replacing the last.
-Each app's records point at a different version:
+Then it's posted to the app's `POST /api/releases`. `[apps]` in `fs.toml` names each app's origin, and
+`RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION` (in `.env`, or the workflow's secrets) its token. A project
+with no `[apps]` only writes the file. Each app's records point at a different version:
 
 - **staging**'s at the backend's version. `fs release` and `fs deprecate` write them.
 - **production**'s at the frontend's. `fs publish` writes them, and a hard release writes both.
@@ -758,15 +764,20 @@ first builds the set's Part Studios in the backend's main workspace (see [parts.
 A FeatureScript's record holds what its entry in `featurescripts.json` does, its Feature Studio in the frontend and in
 the version, and its icon's SVG. A deprecation's says `deprecated: true`.
 
-The release is done in Onshape before its record is made, so a record that fails is reported, and the command still
-succeeds. `fs post` makes it again, from NAME's latest release (production's: the latest its frontend has):
+The release is done in Onshape before its record is made, so a record that fails to be made or posted is reported,
+with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
+from NAME's latest release (production's: the latest its frontend has), writes it, and posts it. `--all` does that for
+every FeatureScript and part set the app has a release of, deprecated ones too, going on past one that fails; it's
+how the apps were given the releases made before posting:
 
 ```
 npm run fs -- post fasteners --to staging
 npm run fs -- post robotFrame --to production
+npm run fs -- post --all --to production
 ```
 
-It reads from Onshape and writes only the file. A FeatureScript's code is read from its version. A part set's catalog,
+It reads from Onshape, and writes only the file and the app. Without the app's token, or when the app refuses the
+record, it fails, having written the file. A FeatureScript's code is read from its version. A part set's catalog,
 records and render source come from the checkout, so `fs post` refuses a part set unless HEAD is the commit its version
 names, and says which to check out. `fs publish` builds a part set's record from the checkout too, without checking.
 
