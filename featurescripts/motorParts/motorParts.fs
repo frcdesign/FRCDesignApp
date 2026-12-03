@@ -111,72 +111,82 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
         }
     }
     {
-        const motor = MOTORS[definition.motor];
-        // Each operation is built this far up the Z axis, to put the mounting face at the origin
-        var shift = 0 * meter;
-        for (var origin in motor.origins)
-        {
-            if (meetsChoices(definition, origin.when))
-            {
-                shift = -origin.z;
-                break;
-            }
-        }
-        // Consecutive operations that all add, or all cut, are combined with one boolean
-        var tools = [];
-        var cutting = false;
-        var combined = 0;
-        var built = [];
-        for (var i = 0; i < size(motor.operations); i += 1)
-        {
-            const operation = motor.operations[i];
-            if (!meetsChoices(definition, operation.when))
-            {
-                continue;
-            }
-            if (tools != [] && operation.cut != cutting)
-            {
-                combine(context, id + ("combine" ~ combined), id, tools, cutting);
-                combined += 1;
-                tools = [];
-            }
-            cutting = operation.cut;
-            const operationId = id + ("operation" ~ i);
-            tools = append(tools, buildOperation(context, operationId, operation, shift));
-            built = append(built, [operationId, operation]);
-        }
-        combine(context, id + ("combine" ~ combined), id, tools, cutting);
-        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        const body = solidsCreatedBy(id);
-
-        setMotorProperties(context, body, motor, definition);
-        // Later operations' faces take their colors over earlier ones'
-        const faces = qOwnedByBody(body, EntityType.FACE);
-        for (var each in built)
-        {
-            const made = qIntersection([faces, qCreatedBy(each[0], EntityType.FACE)]);
-            if (!isQueryEmpty(context, made))
-            {
-                setProperty(context, { "entities" : made, "propertyType" : PropertyType.APPEARANCE, "value" : each[1].color });
-            }
-            if (each[1].hole != undefined)
-            {
-                markHoles(context, each[0], each[1], shift, made);
-            }
-        }
-        for (var i, decal in motor.decals)
-        {
-            if (meetsChoices(definition, decal.when))
-            {
-                placeDecal(context, id + ("decal" ~ i), decal, shift, faces);
-            }
-        }
+        const body = buildMotor(context, id, definition);
+        setMotorProperties(context, body, MOTORS[definition.motor], definition);
 
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
     });
+
+/**
+ * Builds the motor `choices.motor` names, with `choices` holding its options as the feature's parameters do, its faces
+ * colored, its mounting face at the origin and its shaft up the Z axis. Swerve modules place these too.
+ */
+export function buildMotor(context is Context, id is Id, choices is map) returns Query
+{
+    const motor = MOTORS[choices.motor];
+    // Each operation is built this far up the Z axis, to put the mounting face at the origin
+    var shift = 0 * meter;
+    for (var origin in motor.origins)
+    {
+        if (meetsChoices(choices, origin.when))
+        {
+            shift = -origin.z;
+            break;
+        }
+    }
+    // Consecutive operations that all add, or all cut, are combined with one boolean
+    var tools = [];
+    var cutting = false;
+    var combined = 0;
+    var built = [];
+    for (var i = 0; i < size(motor.operations); i += 1)
+    {
+        const operation = motor.operations[i];
+        if (!meetsChoices(choices, operation.when))
+        {
+            continue;
+        }
+        if (tools != [] && operation.cut != cutting)
+        {
+            combine(context, id + ("combine" ~ combined), id, tools, cutting);
+            combined += 1;
+            tools = [];
+        }
+        cutting = operation.cut;
+        const operationId = id + ("operation" ~ i);
+        tools = append(tools, buildOperation(context, operationId, operation, shift));
+        built = append(built, [operationId, operation]);
+    }
+    combine(context, id + ("combine" ~ combined), id, tools, cutting);
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    const body = solidsCreatedBy(id);
+
+    // Later operations' faces take their colors over earlier ones'
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    for (var each in built)
+    {
+        const made = qIntersection([faces, qCreatedBy(each[0], EntityType.FACE)]);
+        if (!isQueryEmpty(context, made))
+        {
+            setProperty(context, { "entities" : made, "propertyType" : PropertyType.APPEARANCE, "value" : each[1].color });
+        }
+        if (each[1].hole != undefined)
+        {
+            markHoles(context, each[0], each[1], shift, made);
+        }
+    }
+    for (var i, decal in motor.decals)
+    {
+        if (meetsChoices(choices, decal.when))
+        {
+            placeDecal(context, id + ("decal" ~ i), decal, shift, faces);
+        }
+    }
+    return body;
+}
 
 function solidsCreatedBy(id is Id) returns Query
 {
