@@ -19,6 +19,8 @@ import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
+import { BODIES } from "./lib/bodies.ts";
+import { teethEnds } from "./lib/teeth.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "bevel-gears.json");
@@ -1012,46 +1014,15 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 const angle = (value: number): string => `${number(value)} * degree`;
 const numbers = (values: readonly number[]): string => "[" + values.map(number).join(", ") + "]";
 
-/**
- * A sketch entity as bevelGears.fs's `sketchLoop` draws it, numbers in inches: a line `[0, its ends]`, an arc `[1, its
- * start, middle and end]`, a circle `[2, its center, its radius]`, a spline `[3, its points]`.
- */
-function sketchEntity(entity: SectionEntity): string {
-    return numbers(
-        "line" in entity
-            ? [0, ...entity.line]
-            : "arc" in entity
-              ? [1, ...entity.arc]
-              : "circle" in entity
-                ? [2, ...entity.circle]
-                : [3, ...entity.spline.flat()]
-    );
-}
-
-/**
- * A gear's layers, end to end from its back to its top: a cut too thin to measure (engraved text's) leaves a gap
- * between two, filled by the one below, and its bore runs through it.
- */
-export function throughLayers(gear: BevelGear): Layer[] {
-    const layers = gear.measured.layers.map((layer) => ({ ...layer }));
-    layers.forEach((layer, i) => {
-        if (i === 0) layer.bottom = 0;
-        if (i + 1 < layers.length) layer.top = layers[i + 1]!.bottom;
-        else layer.top = gear.height;
-    });
-    return layers;
-}
-
 /** A gear's sizes and properties, as bevelGears.fs reads them. */
 export function bevelGearFields(gear: BevelGear): string {
     const m = gear.measured;
-    const layers = throughLayers(gear).map((layer) =>
-        fields({
-            bottom: inch(layer.bottom),
-            top: inch(layer.top),
-            loops: "[" + layer.loops.map((loop) => "[" + loop.map(sketchEntity).join(", ") + "]").join(", ") + "]"
-        })
-    );
+    const body = BODIES[gear.listing.partNumber];
+    if (body === undefined) throw new Error(`${gear.listing.partNumber} has no body in lib/bodies.ts`);
+    const ends = teethEnds(m, pitchAngle(gear.listing));
+    const pair = (values: readonly number[]): string => "[" + values.map(inch).join(", ") + "]";
+    const bore = body.bore;
+    const optional = (key: string, value: string | undefined): Record<string, string> => (value === undefined ? {} : { [key]: value });
     return fields({
         name: string(gear.name),
         vendor: string(gear.vendorName),
@@ -1068,9 +1039,36 @@ export function bevelGearFields(gear: BevelGear): string {
         tipAngle: angle(m.tipAngle),
         gapReach: numbers(m.gapReach),
         apex: inch(m.apex),
-        outline: "[" + m.outline.map(numbers).join(", ") + "]",
-        gapOutline: "[" + m.gapOutline.map(numbers).join(", ") + "]",
-        layers: "[" + layers.join(", ") + "]",
+        tipApex: inch(ends.tipApex),
+        tipConeAngle: angle(ends.tipConeAngle),
+        back: inch(ends.back),
+        top: inch(ends.top),
+        heel: inch(ends.heel),
+        ...optional("toe", ends.toe === undefined ? undefined : inch(ends.toe)),
+        ...optional("heelChamfer", ends.heelChamfer === undefined ? undefined : pair(ends.heelChamfer)),
+        ...optional("toeChamfer", ends.toeChamfer === undefined ? undefined : pair(ends.toeChamfer)),
+        hubs: "[" + body.hubs.map((hub) => fields({ radius: inch(hub.radius), bottom: inch(hub.bottom), top: inch(hub.top) })).join(", ") + "]",
+        recesses: "[" + (body.recesses ?? []).map((recess) => fields({ radius: inch(recess.radius), bottom: inch(recess.bottom), ...optional("chamfer", recess.chamfer === undefined ? undefined : inch(recess.chamfer)) })).join(", ") + "]",
+        bore: fields({
+            ...optional("across", bore.across === undefined ? undefined : inch(bore.across)),
+            ...optional("diameter", bore.diameter === undefined ? undefined : inch(bore.diameter)),
+            ...optional("rounded", bore.rounded ? "true" : undefined),
+            angle: angle(bore.angle),
+            ...optional("key", bore.key === undefined ? undefined : fields({ width: inch(bore.key.width), reach: inch(bore.key.reach) })),
+            ...optional(
+                "notch",
+                bore.notch === undefined ? undefined : fields({ width: inch(bore.notch.width), reach: inch(bore.notch.reach), bottom: inch(bore.notch.bottom) })
+            )
+        }),
+        counterbores: "[" + (body.counterbores ?? []).map((c) => fields({ diameter: inch(c.diameter), bottom: inch(c.bottom) })).join(", ") + "]",
+        holes:
+            "[" +
+            (body.holes ?? [])
+                .map((h) =>
+                    fields({ radius: inch(pyRound(h.radius, 5)), count: number(h.count), angle: angle(pyRound(h.angle, 4)), diameter: inch(h.diameter), bottom: inch(h.bottom) })
+                )
+                .join(", ") +
+            "]",
         chamfers: "[" + m.chamfers.map((ends) => "[" + ends.map(numbers).join(", ") + "]").join(", ") + "]"
     });
 }

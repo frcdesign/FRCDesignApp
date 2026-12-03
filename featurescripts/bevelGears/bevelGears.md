@@ -3,9 +3,10 @@
 ## Summary
 
 FRCDesign's library bevel gears, generated for FRCDesignApp: `libraryBevelGear`, each vendor's straight bevel gears,
-built in one Part Studio whose configuration sets every parameter. Files: `bevelGears.fs` (the feature) and
+built in one Part Studio whose configuration sets every parameter. Files: `bevelGears.fs` (the feature),
 `bevelGearTables.ts` (the catalog, the measuring of each gear's STEP file into `vendor/bevel-gears.json`, the enums and
-data in `bevelGearTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bevelGears.gen.json`).
+data in `bevelGearTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `bevelGears.gen.json`), and
+`lib/` (the dimensions each gear is built from: `teeth.ts`, `bodies.ts`, and the kinds in `kinds.ts`).
 
 Unreleased. It's a part set (`[parts.bevelGears]`, see docs/featurescripts/parts.md) with no frontend document yet: build
 it, or release it to a library, to try it. Its Part Studio, Bevel Gear, is built from its definition's `STUDIOS`, never
@@ -72,7 +73,8 @@ back, its axis up the Z axis toward its apex, then:
    Its roots' angle is where its outline through a gap's middle runs straight toward its apex: the bottom of a
    filleted root, which the cuts can't find. Without such a run, it's where the cuts find its teeth apart.
 4. Cuts through its axis, at a tooth's middle and at a gap's, give its turned outlines (`outline`, `gapOutline`): `[r,
-   z]` points, its bore and its bore's chamfers filled in. Engraved text, 0.001 in. deep, is smoothed away.
+   z]` points, its bore and its bore's chamfers filled in. Engraved text, 0.001 in. deep, is smoothed away. They, and
+   the layers below, are what its dimensions are read off: neither is built from.
 5. Cuts across its axis, between the heights of its flat faces, give its bore and holes (`layers`, as lines, arcs,
    circles and splines): what a disk as wide as the cut has that the gear doesn't (`voidsAt`). Its bore is the void
    round the axis, notch and all: a notch running from the bore out through a hub's wall leaves the bore no hole of
@@ -81,18 +83,52 @@ back, its axis up the Z axis toward its apex, then:
 6. Its bore's chamfers and countersinks (`chamfers`): cones about its axis at its bore, with air inside them and the gear
    outside, each as the `[r, z]` ends of a line along it. A layer whose middle is in one takes the bore beside it.
 
+Each gear is built from a few dimensions read off what's measured. Its teeth's form is as measured. Where its teeth end
+(`teethEnds`, lib/teeth.ts) is read off its outline through a tooth's middle:
+
+- its heel and toe: its back and front cones, square to its pitch cone, as distances from its apex along it (`heel`,
+  `toe`). A gear with no front cone ends at its top's flat.
+- the cone its tips are on (`tipApex`, `tipConeAngle`): its apex and tips' angle, but for WCP's 12 DP gears, whose tips
+  lean up to a degree in from them.
+- the chamfers on its tips' corners (`heelChamfer`, `toeChamfer`): how far each runs from the corner along the cone,
+  and along its tips. AndyMark's miter gears' heel "chamfer" is a band round their tips.
+- the heights its teeth stand on (`back`) and reach (`top`).
+
+Its body round them is in `BODIES` (lib/bodies.ts), measured by hand off its outlines and layers, in inches:
+
+- `hubs`: cylinders about its axis added to its teeth: a pinion's hub, a ring gear's web and the boss on its back.
+- `recesses`: cylinders cut from its teeth before its hubs are added: the pocket inside a ring gear's rim.
+- `bore`: a hex across its flats, a circle, or both: what either encloses (am-2620's hex and 10 mm round), or what both
+  do (The Thrifty Bot's rounded hex). It may have a square key (AndyMark's 8 mm keyed bores), or WCP's notch, a
+  1/16 in. slot beside the bore in a 12 DP gear's front.
+- `counterbores` in its front, and `holes`: circles of holes, each a radius, a count, its first hole's angle and a
+  diameter. WCP-2441 and WCP-2442's pockets are four such circles overlapping: 12 holes and 6 smaller on a 2 in.
+  circle, and 4 more in a 2 in. by 1 in. rectangle.
+
+They're of two kinds (lib/kinds.ts), each tested to build as one part its STEP file's size, and its volume within the
+kind's tolerance:
+
+| Kind | Gears | Tolerance | Worst volume error |
+| --- | --- | --- | --- |
+| `hub`: pinions and miter gears on a hub | WCP-0751, WCP-2140, WCP-2141, WCP-2437, WCP-2440, WCP-0276, am-4869, am-2621, am-3772, am-3776, TTB-S-015, TTB-S-08 | HUB_TOL | HUB_WORST |
+| `ring`: flat ring gears on a web, a hole circle through it | WCP-2438, WCP-2439, WCP-2441, WCP-2442, WCP-0233, WCP-0453, am-2620, TTB-S-016, TTB-S-07 | RING_TOL | RING_WORST |
+
+Left out, each under 0.1% of a gear's volume: chamfers under 0.02 in. on hubs' back edges, counterbores' and recesses'
+edges, and am-4869's bore. Only the bore chamfers measured as `chamfers` are cut.
+
 The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.fs), then:
 
-1. `revolveOutline` revolves its outlines through a tooth's middle (its blank) and through a gap's.
+1. `turnedBody` revolves its teeth's section (`teethSection`: between its back, top, heel and toe, under its tips' cone,
+   chamfered) less its recesses, with its hubs added: its blank. It does the same through a gap's middle, under its
+   roots' cone, through its apex.
 2. `cutTeeth` cuts its gaps, as Robot gear cuts a bevel gear's: `sketchToothGap` sketches a gap of `bevelGearForm`
    (gearCommon.fs's `sphericalBevelForm`, with its vendor's pressure angle and thickness, and its roots and tips a little
    past its vendor's), on the plane square to its pitch cone at its back. It's lofted to the same gap scaled toward its
    apex, past both ends of its vendor's gaps, and patterned once per tooth.
-3. The gaps, less its outline through a gap's middle, are cut from the blank: they leave its roots, hub, back and front
+3. The gaps, less its body through a gap's middle, are cut from the blank: they leave its roots, hub, back and front
    as its vendor's are where they reach past them.
-4. `cutLayer` cuts each layer's loops through it, from its bottom to its top: its bore and holes. The layers run end
-   to end from its back to its top (`throughLayers`): one too thin to measure, under engraved text, is filled by the
-   one below it.
+4. `cutBore` cuts its bore through it, and its notch. `cutUp` cuts each counterbore and circle of holes, from its
+   bottom up through its top.
 5. `cutChamfer` cuts away what's inside each chamfer's cone, revolved about its axis.
 6. A mate connector at its apex pointing up its axis, as Robot gear's bevel gears have; one on its top, pointing up; and
    one on its back, pointing down. Then its properties.
