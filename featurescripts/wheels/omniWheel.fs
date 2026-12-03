@@ -1,12 +1,13 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+import(path : "wheels/rollerWheel.fs", version : "");
+
 /**
- * Omni wheels: hub plates with two rows of barrel rollers, the second turned half a pitch.
- *
- * Not built yet: `lib/omni.ts` lists no models, so its wheels are built by `buildSlicedWheel`.
+ * Omni wheels (`lib/omni.ts`): a hub with rows of barrel rollers across it, each row turned from the last, as
+ * `buildRollerWheel` builds them.
  */
 export function buildOmniWheel(context is Context, id is Id, model is map) returns Query
 {
-    throw regenError("This kind of wheel isn't built yet.");
+    return buildRollerWheel(context, id, model);
 }

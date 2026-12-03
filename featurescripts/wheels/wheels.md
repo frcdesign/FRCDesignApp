@@ -17,9 +17,8 @@ Unreleased. It's a part set (`[parts.wheels]`, see docs/featurescripts/parts.md)
 it, or release it to a library, to try it. Its Part Studio, Wheel, is built from its definition's `STUDIOS`, never by
 hand.
 
-So far it holds these wheels from FRCDesign's Wheels document, less VEX's. Issues found lists the rest, among
-them every omni and mecanum wheel: they're measured, in `vendor/models/`, but none builds yet. From the Compliant
-Wheels folder:
+So far it holds these wheels from FRCDesign's Wheels document, less VEX's. Issues found lists the rest. From the
+Compliant Wheels folder:
 
 - WCP's straight flex wheels (solid core on 1/2 in. hex, 1/2 in. hex stretch and 1-1/4 in. round stretch cores, and
   6 spoke ones), its 6 and 9 tooth star flex wheels and its 2 tooth flex wheels.
@@ -40,6 +39,12 @@ From the Flywheels and Polybelt folders:
   rubber wheel, and Swyft's 72 mm, 96 mm and 4 in. steel ones. Those that mount to a wheel have that wheel's hub as
   their bore.
 - AndyMark's polybelt rollers, and The Thrifty Bot's crowned roller pulley on 1-1/4 in. tube.
+
+From the Omni/Mecanum folder:
+
+- REV's 4 and 6 in ION omni wheels on MAXSpline.
+- AndyMark's 4 in HD mecanum wheels (left on 1/2 in. hex, right on 3/8 in. hex), its 6 in SR mecanum wheels, and its
+  2.25 in vectored intake wheels.
 
 From the Tread Pattern Wheels folder, AndyMark's:
 
@@ -103,6 +108,9 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
 | `omni` | `buildOmniWheel` | Hub plates and two rows of barrel rollers |
 | `mecanum` | `buildMecanumWheel` | One row of rollers at 45° |
+| `molded` | `buildMoldedWheel` | AndyMark's molded wheels: a bearing hub, a windowed web, a grooved rim |
+| `omni` | `buildOmniWheel` | Two rows of barrel rollers across a hub, one turned from the other |
+| `mecanum` | `buildMecanumWheel` | One row of barrel rollers at 45°, left or right handed |
 
 `revolved` and `flex` build wheels so far. The other builders throw, and list no models.
 
@@ -140,6 +148,26 @@ holds what builders share:
 
 The geometry tests build one configuration of every model a kind lists. Each must be one part, its model's diameter and
 width to 0.05 mm, and its model's volume to the kind's `tolerance`.
+
+### Roller wheels
+
+Omni and mecanum wheels are both built by `buildRollerWheel` (`rollerWheel.fs`), measured by `lib/rollers.ts`:
+
+1. The roller is the reduction's first kind of roller. Its barrel is an arc through its middle and its ends, fitted to
+   the outline between them. Each end is where the outline first falls below half its radius, short of any nuts. Its
+   axle is the narrowest the outline gets past each end. A roller with no axle of its own, as the vectored intake
+   wheels' are, gets one of its bore's radius, reaching 3 mm into the hub past its pocket.
+2. Its rows are the reduction's placements: their radius, height, count, and the roller's tilt from its tangent
+   towards Z (0 for an omni wheel, ±45° for a mecanum one). They're turned so a roller sits on X.
+3. The hub is the outline's layers, from the middle out, run together into bands while the outline's radius stays
+   within 2 mm. Each band is a disc of its largest radius, the last reaching the wheel's face where rollers don't.
+4. Each band gets a ring of windows, as many as a row's rollers, leaving it the model's area there less its rollers.
+   Its area is sampled every 0.3 mm, less the bore and the pockets. The windows reach from the bore out to where the
+   axles meet the hub. Their spokes are solved for; where even 2 mm spokes leave too much, a band holding no axle
+   ends is narrowed to a solid disc of that area instead.
+5. The FeatureScript revolves the bands, cuts the windows, a pocket 0.5 mm round each roller's barrel, and the bore.
+   It builds a roller at the origin, patterns it to every place, and unites hub and rollers. The axles' ends lie in
+   the hub, so the union is one part.
 
 ### Models no kind lists
 
@@ -274,25 +302,30 @@ operation fails the feature.
     it measures 9% over its model's volume.
   - WCP's Colson Wheel Hub, a hub; the tab named Solid Rubber Wheel (WCP), whose product isn't identified; and the
     Fairlane and MCM Fairlane-style solid rubber wheels, which have no STEP file to download.
-- Every omni and mecanum wheel is left out. Roller wheels fail across the board offline: rollers don't join the hub,
-  unions fail, and volume collapses. Each model's offline build (one configuration, against its model's volume):
+- Omni and mecanum wheels are a simplified hub, with rollers like their models'. The hub's bands are discs with
+  windows, not the models' plates and tabs, so they match its volume, not its shape. Each builds as one part. Against
+  its model's volume:
 
-  | Model | Result |
+  | Model | Volume |
   | --- | --- |
-  | am-3951 (2 in. dualie) | 169 parts, −90% |
-  | am-3952 (2 in. dualie) | 1 part, −100% |
-  | am-3479L (6 in. SR mecanum) | OpenCascade aborted at the cut |
-  | am-3479R (6 in. SR mecanum) | 22 parts, +16% |
-  | am-3340L (8 in. MK mecanum) | The union failed |
-  | am-4418L (vectored intake) | 6 parts, −61% |
-  | am-4418R (vectored intake) | 36 parts, −89% |
-  | REV-21-2475 | Crashed |
-  | REV-21-2476 | The union failed |
-  | TTB-0010-LH | 1 part, −100% |
-  | TTB-0010-RH | 4 parts, −99% |
-  | am-3918L, am-4763R, am-3902, REV-21-2473, REV-21-2474, WCP-0353, WCP-0354 | Not built |
+  | REV-21-2474 (4 in. ION omni) | −1.65% |
+  | REV-21-2476 (6 in. ION omni) | −0.55% |
+  | am-3918L (4 in. HD mecanum) | −0.90% |
+  | am-4763R (4 in. HD mecanum) | 0.00% |
+  | am-3479L (6 in. SR mecanum) | +4.04% |
+  | am-3479R (6 in. SR mecanum) | +5.01% |
+  | am-4418L (vectored intake) | +0.72% |
+  | am-4418R (vectored intake) | +0.19% |
 
-  Reduced, those models are each within 1.2% of their volume, so the reduction holds; the build doesn't.
+  The SR wheels are heaviest: their bands holding axle ends keep their full radius, and 2 mm spokes leave them over.
+
+- Left out of the Omni/Mecanum folder:
+  - Measured models whose rollers `reduceWithRollers` didn't find, so the reduction holds rollers and hub together:
+    AndyMark's 2 in. dualie omni wheels (am-3951, am-3952, am-3902, the last on 14 mm hex), and The Thrifty Bot's
+    (TTB-0010-LH, -RH) and WCP's (WCP-0353, WCP-0354) 2 in. vectored intake wheels. Their rollers' size and count
+    would have to come from drawings.
+  - Measured models the catalog doesn't list: REV's 2, 3 and 5 in ION omni wheels (REV-21-2472, -2473, -2475) and
+    AndyMark's 8 in MK mecanum wheel (am-3340L).
 - Some omni and mecanum models aren't measured:
   - am-3047 and am-3154 (DuraOmni): their hubs' layers ran over 90 minutes, or crashed.
   - am-4967 and am-4967a, am-3918R and am-3340R: OpenCascade crashed.

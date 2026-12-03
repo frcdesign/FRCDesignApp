@@ -1,7 +1,149 @@
 {
-    "vendors": {},
-    "types": {},
-    "bores": {},
-    "materials": {},
-    "wheels": []
+    "vendors": {
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "REV": {
+            "name": "REV",
+            "fullName": "REV Robotics"
+        }
+    },
+    "types": {
+        "OMNI": "Omni Wheel",
+        "MECANUM": "Mecanum Wheel",
+        "VECTORED_INTAKE": "Vectored Intake Wheel"
+    },
+    "bores": {
+        "HEX_1_2": "1/2 in hex",
+        "HEX_3_8": "3/8 in hex",
+        "BEARING_1_125": "1-1/8 in bearing",
+        "MAX_SPLINE": "MAXSpline"
+    },
+    "variants": {
+        "LEFT": "left",
+        "RIGHT": "right"
+    },
+    "materials": {
+        "POLYCARBONATE": {
+            "name": "Polycarbonate",
+            "density": 1.2
+        },
+        "NYLON_GF": {
+            "name": "Glass-filled nylon",
+            "density": 1.36
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-3918L",
+            "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
+            "model": "am/am-3918L",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-4763R",
+            "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
+            "model": "am/am-4763R",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2.0625,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-3479L",
+            "name": "6 in. SR Mecanum Wheel, Left",
+            "model": "am/am-3479L",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2.0625,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-3479R",
+            "name": "6 in. SR Mecanum Wheel, Right",
+            "model": "am/am-3479R",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1.75,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-4418L",
+            "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Left",
+            "model": "am/am-4418L",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1.75,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-4418R",
+            "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Right",
+            "model": "am/am-4418R",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2474",
+            "name": "ION Omni Wheel - 4in - MAXSpline",
+            "model": "rev/REV-21-2474",
+            "material": "NYLON_GF"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2476",
+            "name": "ION Omni Wheel - 6in - MAXSpline",
+            "model": "rev/REV-21-2476",
+            "material": "NYLON_GF"
+        }
+    ]
 }

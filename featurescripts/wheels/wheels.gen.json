@@ -2212,6 +2212,74 @@
         {
           "values": {
             "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_1_2"
+          },
+          "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3918L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_3_8"
+          },
+          "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-4763R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2_0625_LEFT"
+          },
+          "name": "6 in. SR Mecanum Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3479L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2_0625_RIGHT"
+          },
+          "name": "6 in. SR Mecanum Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3479R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_25_W1_75_LEFT"
+          },
+          "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-4418L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_25_W1_75_RIGHT"
+          },
+          "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-4418R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
             "wheelType": "POLYBELT_PULLEY",
             "bore": "HEX_1_2"
           },
@@ -2375,6 +2443,28 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2026-PK4",
           "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "size": "D4_W1_5"
+          },
+          "name": "ION Omni Wheel - 4in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2474",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "size": "D6_W1_5"
+          },
+          "name": "ION Omni Wheel - 6in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2476",
+          "material": "Glass-filled nylon"
         },
         {
           "values": {
@@ -4304,6 +4394,66 @@
     {
       "vendor": "AM",
       "bore": "HEX_1_2",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-3918L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-4763R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D6_W2_0625_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0523875,
+      "partNumber": "am-3479L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D6_W2_0625_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0523875,
+      "partNumber": "am-3479R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_25_W1_75_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.05715,
+      "width": 0.04445,
+      "partNumber": "am-4418L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_25_W1_75_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.05715,
+      "width": 0.04445,
+      "partNumber": "am-4418R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
       "wheelType": "POLYBELT_PULLEY",
       "size": "D0_97_W2",
       "durometer": "NONE",
@@ -4450,6 +4600,26 @@
       "diameter": 0.0508,
       "width": 0.0127,
       "partNumber": "REV-21-2026-PK4"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D4_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0381,
+      "partNumber": "REV-21-2474"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D6_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "REV-21-2476"
     },
     {
       "vendor": "SWYFT",
