@@ -79,11 +79,10 @@ team, plus one owner set by configuration.
 1. Onshape opens `/init?documentId=…&instanceType=…&elementId=…&sessionCompanyId=…&companyId=…`.
    `companyId` is the company that owns the document (`cad` for a personal
    one), which Onshape adds to every launch (`getDocumentCompanyId`).
-   `sessionCompanyId` is the company the caller's Onshape session is in, the
-   extension's `{$sessionCompanyId}` (`getSessionCompanyId`): an enterprise's,
-   and `cad` everywhere else, an educator plan's classroom included. Onshape
-   sends it only when the action URL names it. A version or microversion goes
-   to `/version-error`.
+   `sessionCompanyId` is the company the caller's Onshape session is in
+   (`getSessionCompanyId`): an enterprise's, and `cad` everywhere else, an
+   educator plan's classroom included. Onshape adds it too; the action URL
+   doesn't name it. A version or microversion goes to `/version-error`.
 2. With no session, one whose grant is for neither the session company nor
    the document's company, or one for another user than the launch's `userId`,
    `/init` sends the caller through sign-in and back, marked

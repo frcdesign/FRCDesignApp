@@ -211,10 +211,9 @@ the app makes of them.
   account and a classroom alike — _observed_.
 - **A launch** carries `companyId`, the company that owns the document (`cad`
   for a personal one), and `sessionCompanyId`, the company the caller's session
-  is in: an enterprise's id, and `cad` everywhere else. Onshape sends
-  `sessionCompanyId` only when the extension's action url names
-  `{$sessionCompanyId}` — _observed_. [auth.md](./architecture/auth.md) covers
-  sign-in.
+  is in: an enterprise's id, and `cad` everywhere else. Onshape adds both on
+  its own, so the extension's action url names neither — _unverified_.
+  [auth.md](./architecture/auth.md) covers sign-in.
 - **OAuth's `company_id`** takes an enterprise's id and nothing else: a
   classroom's id is refused as "Invalid company ID", and `cad` is rejected.
   Without one, Onshape asks the caller which account to use — _observed_.
