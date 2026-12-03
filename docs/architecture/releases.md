@@ -34,10 +34,14 @@ The released tabs stay in Onshape. Inserting a part and adding a feature need
 a version to derive from, and people use ConfigLib's and the FeatureScripts
 frontend documents directly.
 
+Alongside, each git branch gets its own Onshape workspace in the backend and
+the library, so Onshape mirrors GitHub. See
+[Branch workspaces](#branch-workspaces).
+
 It is not:
 
-- a change to how FeatureScripts and part sets are written, built or released
-  into Onshape;
+- a change to how FeatureScripts and part sets are written or built, or to
+  soft and hard releases into the frontends;
 - a change to rendering, the parts cache or Auto Assembly's sizing, beyond
   where they read a release from;
 - a way to edit a release from the app.
@@ -89,12 +93,12 @@ Inserting and adding need an Onshape version. A soft release doesn't version
 the frontend, since people using it directly would get it. So each environment
 points at a different document:
 
-| Release               | Posts to   | A part set's `source`  | A FeatureScript's `source` |
-| --------------------- | ---------- | ---------------------- | -------------------------- |
-| Soft, on `staging`    | staging    | the library's version  | the backend's version      |
-| Hard, `fs publish`    | production | the frontend's version | the frontend's version     |
-| Test, from any branch | named app  | the library's version  | the backend's version      |
-| Draft, a Preview      | it         | none                   | none                       |
+| Release             | Posts to   | A part set's `source`  | A FeatureScript's `source` |
+| ------------------- | ---------- | ---------------------- | -------------------------- |
+| Soft, on `staging`  | staging    | the library's version  | the backend's version      |
+| Hard, `fs publish`  | production | the frontend's version | the frontend's version     |
+| Test, from a branch | named app  | the library's version  | the backend's version      |
+| Draft, a Preview    | it         | none                   | none                       |
 
 **Part sets on staging** use the library, `library` in `fs.toml`. A soft
 release builds the studios there too, and versions it. Every set, FRC's and
@@ -106,6 +110,51 @@ seed, stay.
 **FeatureScripts on staging** use the backend. Every release already versions
 it, and the frontend's Feature Studio only re-exports that version's, so
 adding from it adds the same feature, at no extra cost.
+
+**A test release** makes its versions in the branch's own workspaces, in the
+backend and the library. See [Branch workspaces](#branch-workspaces).
+
+## Branch workspaces
+
+Every git branch but `staging` and `main` works in a workspace of its own, in
+the backend and in the library. `fs` makes it the first time the branch needs
+it, named for the branch, from the main workspace as it is then. `staging` and
+`main` keep the main workspaces, as now.
+
+- `fs push` and `fs build` on a branch write the branch's backend workspace.
+- A test release builds in the branch's library workspace, and versions both
+  workspaces there.
+- Push FeatureScripts in a Preview writes the branch's backend workspace when
+  its target is the backend document.
+
+Nothing is ever merged in Onshape. Git is the source of truth, and a branch's
+workspace is a copy of the branch, thrown away when it's done. What reaches
+`staging` reaches the main workspaces as now: the Onshape workflow pushes it
+from git.
+
+A branch's workspace is its own, so a push makes it match the branch. It sends
+every file that differs, not only those the branch changed since its
+merge-base, so files `staging` changed and the branch merged in arrive too.
+The one conflict left is a studio edited by hand in that workspace, which
+`fs push` asks about, as now.
+
+What a branch's push writes into the repo stays out of git:
+
+- A tab the branch created exists only in its workspace. Its id isn't written
+  to `fs-studios.json`. `fs` finds it by its push record, which names the
+  file's path as well as the branch.
+- Import versions a branch push writes are the workspace's. The Onshape
+  workflow's push on `staging` replaces them, as it does today.
+
+`fs prune` deletes the workspaces of branches with no open pull request. The
+Preview closed workflow runs it, so a branch's workspaces go with its
+Preview.
+
+The versions a branch's test releases made stay, since Onshape can't delete a
+version. Whether a version outlives the workspace it was made in is
+_unverified_; check it from the testbench, and record it in
+[ONSHAPE.md](../ONSHAPE.md), before building this. Nothing but a Preview
+inserts from such a version, and the Preview goes with the branch.
 
 ## Previews and the seed
 
@@ -225,7 +274,7 @@ Every ordinary load of a group ends with these steps too.
 
 As today, but its tab list leaves out every tab a stored release names, as
 `frontendElementId` or `elementId`. That covers a frontend's released tabs, and
-the library's tabs that staging and test releases built.
+the library's tabs that staging's releases built.
 
 ### Loading the FeatureScripts tab
 
@@ -249,6 +298,8 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 - `POST /api/releases` accepts only the environment's `RELEASE_TOKEN`, which
   grants nothing else.
 - A part set appears in every group of its frontend document, and in no other.
+- `fs` never merges a workspace. A branch writes only its own workspaces;
+  `staging` and `main` write only the main ones.
 - What has no `source` can't be inserted or added. Only a Preview holds a
   draft, and staging and production never do.
 
@@ -261,6 +312,7 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 | Invalid record                    | The post answers 400, and stores nothing | Fix `fs`, then `fs post`   |
 | A placement load fails            | That group keeps its previous studios    | Reload the group           |
 | An example edited in Onshape      | The old thumbnail shows                  | The owner's **Reload**     |
+| A branch's workspace outlives it  | An extra workspace in the document       | `fs prune`                 |
 
 ## Decisions
 
@@ -293,6 +345,12 @@ environment is enough.
 **The seed copies production.** The seed stands for production. Copying its
 records through its API spends no Onshape calls, and needs no token.
 
+**Workspaces per branch, never merged.** Branches pushing to one workspace
+overwrite each other, and several run at once. A merge in Onshape would
+restore what was deleted on purpose, and tangle the version graph. So a
+branch's workspace is a disposable copy, and git carries the change to
+`staging`.
+
 **Drafts, so a Preview shows its branch.** Seeing a change to a part set
 shouldn't need an Onshape release. A draft is everything a release holds but
 its tabs, which only inserting and adding need.
@@ -320,9 +378,13 @@ Each step is a pull request, and leaves every environment working.
    publish. Run `fs post` for every released set and feature, against staging
    and production. The seed copies production's releases, and a Preview gets
    its token.
-5. **Drafts.** `fs draft`, posting drafts from a Preview's deploy, and the app
+5. **Branch workspaces.** `fs` finds or makes the branch's workspace for
+   `push`, `build` and test releases, and Push FeatureScripts uses it. Push
+   records name the path. `fs prune`, run by the Preview closed workflow.
+   Needs the version check above first. Independent of the steps before it.
+6. **Drafts.** `fs draft`, posting drafts from a Preview's deploy, and the app
    hiding insert and add for what has no `source`.
-6. **Removing the old path.** The loads' manifest branches, `generated_sets`,
+7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
    `insertables.is_generated`, the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release.
    [generated-parts.md](./generated-parts.md) and
