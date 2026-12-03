@@ -187,9 +187,15 @@ function addLocation(sketchData is map, location is Vector, keys is array, needO
  */
 export function skSection(sketch is Sketch, name is string, entities is array)
 {
+    skTurnedSection(sketch, name, entities, 0 * degree);
+}
+
+/** Adds a section to `sketch` as `skSection` does, turned `angle` about the sketch's origin. */
+export function skTurnedSection(sketch is Sketch, name is string, entities is array, angle is ValueWithUnits)
+{
     const at = function(x is number, y is number) returns Vector
         {
-            return vector(x, y) * millimeter;
+            return vector(x * cos(angle) - y * sin(angle), x * sin(angle) + y * cos(angle)) * millimeter;
         };
     for (var i, entity in entities)
     {

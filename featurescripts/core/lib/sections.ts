@@ -1,5 +1,5 @@
 /**
- * Sections of parts measured from their vendors' models (pulleys, gears, sprockets, bevel gears), in mm: their entities,
+ * Sections of parts measured from their vendors' models (pulleys, gears, sprockets, bevel gears, wheels), in mm: their entities,
  * how `skSection` (core/sketchData.fs) is given them, and the cleanup that keeps building them fast.
  */
 
@@ -295,4 +295,111 @@ export function throughBore(layers: SectionLayer[]): { bore: SectionEntity[]; la
             return { ...layer, faces: without(layer.faces, bottom), topFaces: without(layer.topFaces, top) };
         })
     };
+}
+
+// Faces as wheels measure them: where a sketch splits them, their areas, and those repeated round the axis
+
+// Loops closer than this, in mm, touch: a sketch splits their face there
+const TOUCHING = 0.01;
+// A pinched face's points are at least this far apart, in mm: none of its pieces is narrower
+const PIECE_SPACING = 1;
+
+/**
+ * Points inside a face that find every region a sketch of it makes. Where its loops touch, as a hex bore's flats touch
+ * the circle inside them, the sketch splits it into pieces: a point beside each of its edges, at least `PIECE_SPACING`
+ * apart. Otherwise its `interiorPoint`.
+ */
+export function regionPoints(face: SectionEntity[][]): [number, number][] {
+    const [outside, ...holes] = face.map((loop) => polygon(joined(loop)));
+    const loops = [outside!, ...holes];
+    const touching = loops.some((a, i) => loops.some((b, j) => j !== i && a.some((point) => distanceToSegments(point, b) < TOUCHING)));
+    if (!touching) {
+        try {
+            return [interiorPoint(face)];
+        } catch {
+            // A loop that touches itself pinches its face too: find its pieces as a touching face's
+        }
+    }
+    const found: [number, number][] = [];
+    for (const loop of loops) {
+        for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
+            const [ax, ay] = loop[j]!;
+            const [bx, by] = loop[i]!;
+            const length = Math.hypot(bx - ax, by - ay);
+            for (const offset of [0.2, 0.1, 0.05]) {
+                if (length < 2 * offset) continue;
+                const candidate = [-1, 1]
+                    .map((side): [number, number] => [(ax + bx) / 2 - (side * offset * (by - ay)) / length, (ay + by) / 2 + (side * offset * (bx - ax)) / length])
+                    .find((point) => inside(point, outside!) && !holes.some((hole) => inside(point, hole)) && loops.every((each) => distanceToSegments(point, each) > offset / 2));
+                if (candidate === undefined) continue;
+                if (found.every((point) => Math.hypot(point[0] - candidate[0], point[1] - candidate[1]) >= PIECE_SPACING)) {
+                    found.push([pyRound(candidate[0], 4), pyRound(candidate[1], 4)]);
+                }
+                break;
+            }
+        }
+    }
+    if (!found.length) throw new Error("No point inside a section's face");
+    return found;
+}
+
+/** A face's area, in mm²: its outside loop's less its holes'. */
+export function faceArea(face: SectionEntity[][]): number {
+    const [outside, ...holes] = face.map((loop) => area(polygon(joined(loop))));
+    return outside! - holes.reduce((sum, hole) => sum + hole, 0);
+}
+
+/** A face's centroid, in mm: its outside loop's less its holes'. */
+export function faceCentroid(face: SectionEntity[][]): [number, number] {
+    let [sum, x, y] = [0, 0, 0];
+    face.forEach((loop, index) => {
+        const points = polygon(joined(loop));
+        let [twice, cx, cy] = [0, 0, 0];
+        for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+            const cross = points[j]![0] * points[i]![1] - points[i]![0] * points[j]![1];
+            twice += cross;
+            cx += (points[j]![0] + points[i]![0]) * cross;
+            cy += (points[j]![1] + points[i]![1]) * cross;
+        }
+        const sign = (index === 0 ? 1 : -1) * Math.sign(twice);
+        sum += (sign * twice) / 2;
+        x += (sign * cx) / 6;
+        y += (sign * cy) / 6;
+    });
+    return [x / sum, y / sum];
+}
+
+/** A section's faces, those repeated round the origin given once: `sector`'s, `count` times a turn. */
+export interface PatternedFaces {
+    faces: SectionEntity[][][];
+    sector?: SectionEntity[][][];
+    count?: number;
+}
+
+// Faces whose centroids, in mm, and areas, as a fraction, are this near are taken as a pattern's copies
+const PATTERN_TOLERANCE = 0.02;
+
+/**
+ * `faces`, with those repeated round the origin, as a wheel's spokes are, given once: the most copies a turn every face
+ * off the origin repeats in. Faces round the origin, like a bore, aren't repeated.
+ */
+export function patterned(faces: SectionEntity[][][]): PatternedFaces {
+    const measured = faces.map((face) => ({ face, centroid: faceCentroid(face), area: faceArea(face) }));
+    const central = measured.filter(({ centroid }) => Math.hypot(...centroid) < 0.5);
+    const around = measured.filter((each) => !central.includes(each));
+    if (around.length < 2) return { faces };
+    const angleOf = ([x, y]: [number, number]): number => Math.atan2(y, x);
+    const matches = (count: number): boolean =>
+        around.every(({ centroid, area }) => {
+            const [cos, sin] = [Math.cos((2 * Math.PI) / count), Math.sin((2 * Math.PI) / count)];
+            const turned: [number, number] = [centroid[0] * cos - centroid[1] * sin, centroid[0] * sin + centroid[1] * cos];
+            return around.some((other) => Math.hypot(other.centroid[0] - turned[0], other.centroid[1] - turned[1]) < PATTERN_TOLERANCE && Math.abs(other.area - area) < PATTERN_TOLERANCE * area);
+        });
+    const count = [...Array(around.length).keys()].map((i) => around.length - i).find((n) => n > 1 && around.length % n === 0 && matches(n));
+    if (count === undefined) return { faces };
+    // Rounded centroids put the first face's next copy a little short of a turn on: the margin leaves it out
+    const start = Math.min(...around.map(({ centroid }) => angleOf(centroid))) - 1e-3;
+    const sector = around.filter(({ centroid }) => angleOf(centroid) - start < (2 * Math.PI) / count);
+    if (sector.length * count !== around.length) return { faces };
+    return { faces: central.map(({ face }) => face), sector: sector.map(({ face }) => face), count };
 }

@@ -171,3 +171,10 @@ definition = "bevelGearTables.ts"
 title = "Elevator Blocks"
 folder = "elevatorBlocks"
 definition = "blockTables.ts"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot and Swyft, each built from its vendor's model. Not released yet: give
+# it its FRCDesignLib document as its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"

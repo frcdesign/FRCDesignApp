@@ -171,6 +171,30 @@ export const slot = defineFeature(function(context is Context, id is Id, definit
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
     });
 
+annotation { "Feature Type Name" : "Patterned" }
+export const patterned = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "block", { "firstCorner" : vector(10, -1) * millimeter, "secondCorner" : vector(12, 1) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "block", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 3 * millimeter
+                });
+        // A quarter turn about Z, and a shift up
+        opPattern(context, id + "pattern", {
+                    "entities" : qCreatedBy(id + "block", EntityType.BODY),
+                    "transforms" : [rotationAround(Z_AXIS, 90 * degree), transform(vector(0, 0, 5) * millimeter)],
+                    "instanceNames" : ["turned", "raised"]
+                });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+    });
+
 annotation { "Feature Type Name" : "Broken" }
 export const broken = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -356,6 +380,24 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
         expect(Math.abs(at(width >> 1, height >> 1) - at(0, 0))).toBeGreaterThan(0.1);
         expect(at(width - 1, height - 1)).toBeCloseTo(at(0, 0), 5);
     }
+});
+
+it("patterns a body to each transform", () => {
+    const parts = buildFeature(evaluator, "parts.fs", "patterned", {}).parts();
+    expect(parts.map((part) => part.createdBy)).toEqual([
+        ["patterned", "block"],
+        ["patterned", "pattern"],
+        ["patterned", "pattern"]
+    ]);
+    const bounds = parts.map((part) => shapeBounds([part.shape!]).map((corner) => corner.map((value) => Math.round(value * 1e6) / 1e3)));
+    expect(bounds[1]).toEqual([
+        [-1, 10, 0],
+        [1, 12, 3]
+    ]);
+    expect(bounds[2]).toEqual([
+        [10, -1, 5],
+        [12, 1, 8]
+    ]);
 });
 
 it("reports a failing feature's error", () => {

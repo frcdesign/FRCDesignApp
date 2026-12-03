@@ -31,7 +31,7 @@ beforeAll(async () => {
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
     studios = new Map(
-        (await Promise.all(["bearings", "fasteners", "tubePlugs", "gears", "sprockets", "bevelGears"].map((set) => partSetStudios(config, set))))
+        (await Promise.all(["bearings", "fasteners", "tubePlugs", "gears", "sprockets", "bevelGears", "wheels"].map((set) => partSetStudios(config, set))))
             .flat()
             .map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref])
     );
@@ -122,6 +122,22 @@ it("a measured sprocket's countersinks are cones, not steps", () => {
     // Each one face or more
     expect(cones.length).toBeGreaterThanOrEqual(2);
 }, 120_000);
+
+it.each([
+    // Spokes past a solid core with a drafted bore, a solid core alone, and two teeth
+    [{ vendor: "WCP", wheelType: "FLEX", bore: "HEX_1_2", size: "D3_W1_SPOKES_6", durometer: "A30" }, "wcp-WCP-1073", 0.03],
+    [{ vendor: "AM", wheelType: "FLEX", bore: "HEX_3_8", size: "D3_W1", durometer: "A35" }, "am-am-3946", 0.03],
+    [{ vendor: "SWYFT", size: "D3_5_W0_5" }, "doc-swyft-3.5in", 0.005],
+    [{ vendor: "WCP", wheelType: "STAR", bore: "HEX_1_2", size: "D5_W0_5_TEETH_2", durometer: "A30" }, "wcp-WCP-1811", 0.03]
+])("wheels %j measure their vendor's model, %s", (choices, model, tolerance) => {
+    const ref = studios.get("wheels/wheel")!;
+    const built = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(built.parts()).toHaveLength(1);
+    const volume = built.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
+    // What wheelTables.ts's `measure` read of the vendor's STEP file, in cubic millimeters
+    const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model}.json`), "utf8")) as { volume: number };
+    expect(Math.abs((volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+}, 300_000);
 
 it.each([
     // Each drawing's outside diameter, and its overall width: its hub's, or its teeth's

@@ -1,7 +1,8 @@
-/** Tests for reading profiles out of STEP files. */
+/** Tests for reading profiles out of STEP files, and for the sections of vendors' models they're reduced to. */
 
 import { describe, expect, it } from "vitest";
 import { Arc, FitSpline, Line } from "../src/cli/sketches.ts";
+import { faceArea, patterned, regionPoints, type SectionEntity } from "../../featurescripts/core/lib/sections.ts";
 import { StepError, StepFile } from "../src/cli/step.ts";
 
 // A planar face at z = 1mm bounded by a quarter circle, a cubic Bezier, and a line, in millimeters
@@ -99,5 +100,45 @@ describe("STEP files", () => {
         expect(kept.entities.has(55)).toBe(true);
         expect(kept.inchesPerUnit).toBeCloseTo(MM, 12);
         expect(kept.profile({ tolerance: 1e-6 })).toEqual(step().profile({ tolerance: 1e-6 }));
+    });
+});
+
+describe("sections", () => {
+    const polygonLoop = (points: [number, number][]): SectionEntity[] =>
+        points.map((point, i) => ({ line: [...point, ...points[(i + 1) % points.length]!] as [number, number, number, number] }));
+    const hexagon = (across: number, center: [number, number] = [0, 0]): SectionEntity[] =>
+        polygonLoop(
+            [...Array(6).keys()].map((i): [number, number] => {
+                const angle = (i * Math.PI) / 3;
+                const corner = across / 2 / Math.cos(Math.PI / 6);
+                return [center[0] + corner * Math.cos(angle), center[1] + corner * Math.sin(angle)];
+            })
+        );
+
+    it("measures a face's area less its holes'", () => {
+        const square = polygonLoop([[-5, -5], [5, -5], [5, 5], [-5, 5]]);
+        expect(faceArea([square, [{ circle: [0, 0, 2] }]])).toBeCloseTo(100 - Math.PI * 4, 1);
+    });
+
+    it("finds each piece of a face whose loops touch, as a hex bore's flats touch the circle inside them", () => {
+        // A hex 1/2 in across its flats, less the circle its flats touch: six corners
+        const points = regionPoints([hexagon(12.7), [{ circle: [0, 0, 6.35] }]]);
+        for (const [x, y] of points) expect(Math.hypot(x, y)).toBeGreaterThan(6.35);
+        // Each corner, every 60 degrees from +X, holds one
+        const corners = new Set(points.map(([x, y]) => Math.round(Math.atan2(y, x) / (Math.PI / 3) + 6) % 6));
+        expect(corners.size).toBe(6);
+    });
+
+    it("gives faces repeated round the origin once, and leaves a bore out of the pattern", () => {
+        const spokes = [...Array(5).keys()].map((i) => {
+            const angle = (2 * Math.PI * i) / 5;
+            return [hexagon(4, [20 * Math.cos(angle), 20 * Math.sin(angle)])];
+        });
+        const bore = [hexagon(12.7)];
+        const found = patterned([bore, ...spokes]);
+        expect(found.count).toBe(5);
+        expect(found.sector).toHaveLength(1);
+        expect(found.faces).toEqual([bore]);
+        expect(patterned([bore, ...spokes.slice(1)]).count).toBeUndefined();
     });
 });

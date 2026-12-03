@@ -96,6 +96,22 @@ A cut can mark its holes (`hole`): tapped, with cosmetic threads, or clearance, 
 motor's `decals` place its vendor's artwork on its faces. `fs/tests/featurescript/motor-parts.test.ts` checks each
 motor's face against Robot motor's (`motor/motorTables.ts`): its tapped holes' screws, bolt circles and angles, and its
 pilot.
+## Parts built from vendors' models
+
+Most sets model each part from its dimensions. Where a family's parts differ in ways no table holds, as wheels' spokes
+do, `fs/src/cli/reduce-model.ts` reduces each vendor's STEP file to data a FeatureScript builds from:
+
+- its outline, revolved about its axis;
+- layers along the axis of what to cut from that, and what to add beyond it;
+- faces repeated round the axis, given once with how many times a turn they repeat;
+- rollers, where its rollers are solids of their own, as an omni or mecanum wheel's are: each kind reduced the same way
+  about its own axis, with its frame in the model and how many copies are spaced round the model's axis
+  (`reduceWithRollers`).
+
+`core/lib/sections.ts` writes the sections as sketch data and finds the points that pick each face's sketch
+regions, and core/sketchData.fs's `skSection` draws them. The wheels (`wheels/`) are built this way: their
+definition's `measure` script runs each model in a process of its own, since OpenCascade's WebAssembly crashes now and
+then after many booleans, and writes what it reads to `vendor/models/`.
 
 ## Trying a change
 
