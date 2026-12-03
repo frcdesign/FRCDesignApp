@@ -10,7 +10,7 @@
  * docs/featurescripts/fs-cli.md#branches.
  */
 
-import type { Config } from "./config.ts";
+import { type Config, Document, Role } from "./config.ts";
 import { bytesAt, changedPaths, changedSince, currentBranch, fetch, fileAt, headCommit, isRepository, mergeBase, remoteCommit } from "./git.ts";
 import { relativeTo } from "../util/path.ts";
 
@@ -119,4 +119,25 @@ export function baseline(config: Config): Baseline {
         code: (path) => fileAt(root, base, inFolder(path)),
         bytes: (path) => bytesAt(root, base, inFolder(path))
     };
+}
+
+/** Names a contributor's own document, in `.env`, which a push or build from a branch writes in place of the backend. */
+export const DOCUMENT_VARIABLE = "FS_DOCUMENT";
+
+const DOCUMENT_URL = /^(https?:\/\/[^/]+)\/documents\/([0-9a-f]{24})(?:\/w\/([0-9a-f]{24}))?/;
+const DOCUMENT_ID = /^[0-9a-f]{24}$/;
+
+/**
+ * The document `FS_DOCUMENT` names, by url or id, when on a branch other than the main or publish branch; null on
+ * those, or when it's unset.
+ */
+export function branchDocument(config: Config, env: Record<string, string | undefined> = process.env): Document | null {
+    const value = env[DOCUMENT_VARIABLE]?.trim();
+    if (!value || config.mainBranch === null) return null;
+    const branch = branchName(config);
+    if (branch === null || branch === config.mainBranch || branch === config.publishBranch) return null;
+    const url = DOCUMENT_URL.exec(value);
+    if (url !== null) return new Document(DOCUMENT_VARIABLE, Role.BACKEND, url[1]!, url[2]!, url[3] ?? null);
+    if (DOCUMENT_ID.test(value)) return new Document(DOCUMENT_VARIABLE, Role.BACKEND, "https://cad.onshape.com", value);
+    throw new BranchError(`${DOCUMENT_VARIABLE} isn't an Onshape document's url or id: ${value}`);
 }

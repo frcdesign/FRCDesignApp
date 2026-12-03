@@ -331,6 +331,14 @@ workflow's `fs push --force` does.
 
 A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
 
+### Your own document
+
+On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id, rather than
+the backend. Set it in the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create
+document** there makes one). It's where a Preview's Push FeatureScripts writes too, so either finds the other's pushes as
+this branch's. `FS_DOCUMENT` is ignored on the main and publish branches, and unset it leaves a branch writing the
+backend's main workspace.
+
 ### Release files
 
 A branch asks for a release by adding a file to `releases/`, reviewed with its code; `fs releases --run` makes it once

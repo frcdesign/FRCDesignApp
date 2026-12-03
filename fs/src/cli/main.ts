@@ -11,7 +11,16 @@ import * as fs from "node:fs";
 import * as readline from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import { config as loadDotenv } from "dotenv";
-import { BranchError, checkHard, checkMainBranch, checkPublishBranch, checkSyncedWithOrigin } from "./branches.ts";
+import {
+    BranchError,
+    DOCUMENT_VARIABLE,
+    baseline,
+    branchDocument,
+    checkHard,
+    checkMainBranch,
+    checkPublishBranch,
+    checkSyncedWithOrigin
+} from "./branches.ts";
 import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
@@ -615,6 +624,17 @@ export async function main(argv: string[] = process.argv.slice(2), remote: Remot
         if (command in OFFLINE_COMMANDS && !STATE_COMMANDS.has(command) && !online(args)) {
             return await OFFLINE_COMMANDS[command]!(config, args);
         }
+        const toBranchDocument = (command === "push" || command === "build") && (args.to === null || args.to === undefined);
+        const contributed = toBranchDocument ? contributorDocument(config) : null;
+        if (contributed !== null && command === "push") {
+            if (!args.targets.length) args.targets = changedStudios(config);
+            if (!args.targets.length) {
+                print("This branch changed no FeatureScripts.");
+                return 0;
+            }
+            return await pushTo(config, args, remote ?? onshapeRemote(args.log, contributed), contributed);
+        }
+        if (contributed !== null) args.branch_document = contributed;
         if (command === "push" && args.to !== null && args.to !== undefined) {
             const document = config.findDocument(args.to, Role.BACKEND);
             if (!document.equals(config.backendDocument)) {
@@ -668,6 +688,24 @@ function findDotenv(): string | null {
         if (parent === directory) return null;
         directory = parent;
     }
+}
+
+/** `FS_DOCUMENT` from `.env`, which a push or build on a branch writes in place of the backend. */
+function contributorDocument(config: Config): Document | null {
+    const dotenv = findDotenv();
+    if (dotenv !== null) loadDotenv({ path: dotenv, quiet: true });
+    const document = branchDocument(config);
+    if (document !== null) print(`Writing ${DOCUMENT_VARIABLE} (${document.url}), as this is a branch.`);
+    return document;
+}
+
+/** The FeatureScripts this branch changed since its merge-base with the main branch, as push targets. */
+function changedStudios(config: Config): string[] {
+    return [...baseline(config).changed]
+        .filter((path) => path.endsWith(".fs") && !isLocal(basename(path)))
+        .map((path) => join(config.codeDir, path))
+        .filter((path) => isFile(path))
+        .sort();
 }
 
 /** Onshape, reaching a document: on its domain, with its own keys (every request signed) or the usual ones. */
@@ -2321,7 +2359,9 @@ async function buildCommand(workspace: Workspace, args: Args): Promise<number> {
     const { partSetScript, runBuild, runDiagnose } = await import("./parts.ts");
     const config = workspace.config;
     const partSet = config.findPartSet(args.part_set);
-    const document = args.to ? config.findDocument(args.to, Role.BACKEND) : config.backendDocument;
+    const document = args.to
+        ? config.findDocument(args.to, Role.BACKEND)
+        : ((args.branch_document as Document | undefined) ?? config.backendDocument);
     const remote = workspace.remoteFor(document);
     const instance = await workspace.instanceOf(document);
     const where = document.equals(config.backendDocument) ? "the backend document" : document.name;

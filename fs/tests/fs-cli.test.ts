@@ -2159,6 +2159,26 @@ describe("branches", () => {
         expect(capsys.readouterr().out).toMatch(/plate\.fs\s+changed in Onshape/);
     });
 
+    it("a branch pushes what it changed to FS_DOCUMENT, leaving the backend", async () => {
+        onshape.add("frame.fs", "f");
+        onshape.add("plate.fs", "p");
+        expect(await run(onshape, "pull")).toBe(0);
+        branched();
+        writeText(local("frame.fs"), "f2");
+        vi.stubEnv("FS_DOCUMENT", `https://cad.onshape.com/documents/${OTHER_BACKEND}/w/${"1".repeat(24)}`);
+        capsys.readouterr();
+        expect(await run(onshape, "push")).toBe(0);
+        expect(capsys.readouterr().out).toContain("Writing FS_DOCUMENT");
+        expect(onshape.code("frame.fs", OTHER_BACKEND, "1".repeat(24))).toBe("f2");
+        expect(onshape.code("frame.fs")).toBe("f");
+        const names = [...onshape.studios(OTHER_BACKEND, "1".repeat(24)).values()].map((studio) => studio.name);
+        expect(names).toEqual(["frame.fs"]);
+
+        vi.stubEnv("FS_DOCUMENT", "not a document");
+        expect(await run(onshape, "push")).toBe(2);
+        expect(capsys.readouterr().err).toContain("isn't an Onshape document's url or id");
+    });
+
     it("releasing to a frontend runs only on main", async () => {
         await appFrame();
         branched("feature", true);
