@@ -54,7 +54,9 @@ It is not:
 
 Each is JSON, built by `fs`. Every record holds:
 
+- `schemaVersion`: `1`. The app refuses a version it doesn't know.
 - `kind`: `parts` or `featurescript`.
+- `commit`: the git commit the release was made at.
 - `track`: `released` for a soft or hard release, or `branch` for a
   contributor's push.
 - `version`: `1.2.0`, or a branch push's branch and commit.

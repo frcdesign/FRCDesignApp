@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 import { config as loadDotenv } from "dotenv";
 import { BranchError, checkHard, checkMainBranch, checkPublishBranch, checkSyncedWithOrigin } from "./branches.ts";
 import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
-import { commitAll, commitPaths, fetch, fileAt, hasRef, isClean } from "./git.ts";
+import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
 import { App, RECORDS_FOLDER, parseApp, writeRecord, writeRecords } from "./records.ts";
@@ -1586,7 +1586,7 @@ async function recordBuilder(
 
 /** `fs post NAME --to APP`: a release's record again, from its latest release's version. */
 async function post(workspace: Workspace, args: Args): Promise<number> {
-    const { featureScriptRecordAt, frontendDocument, latestVersionOf } = await import("./release.ts");
+    const { commitOf, featureScriptRecordAt, frontendDocument, latestVersionOf } = await import("./release.ts");
     const { frontendOf, partSetRecordAt } = await import("./parts.ts");
     const config = workspace.config;
     const app = parseApp(args.to ?? "");
@@ -1602,6 +1602,15 @@ async function post(workspace: Workspace, args: Args): Promise<number> {
     );
     const backendVersion = latest && backendVersions.findLast((each) => each.name === latest.name);
     if (backendVersion === undefined) throw new UsageError(`${args.name} has no release for ${app} to post.`);
+    const commit = commitOf(backendVersion);
+    const head = headCommit(config.root);
+    // A part set's catalog, records and render source come from the checkout
+    if (partSet !== undefined && commit !== undefined && head !== commit) {
+        throw new UsageError(
+            `${backendVersion.name} was released at ${commit}, but HEAD is ${head ?? "none"}: a part set's record is ` +
+                `built from the checkout, so check out ${commit} and post again.`
+        );
+    }
     print(`Making ${app}'s record of ${backendVersion.name}...`);
     const name = partSet?.name ?? removeSuffix(studioName, ".fs");
     const record =

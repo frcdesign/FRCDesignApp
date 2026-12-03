@@ -8,6 +8,15 @@ import * as z from "zod";
 
 const text = z.string().min(1);
 
+/** Bumped when a field's meaning changes; the app refuses a record of a version it doesn't know. */
+export const RELEASE_RECORD_SCHEMA_VERSION = 1;
+
+const baseSchema = z.object({
+    schemaVersion: z.literal(RELEASE_RECORD_SCHEMA_VERSION),
+    /** The git commit the release was made at. */
+    commit: text
+});
+
 /** The document and version a part is inserted from, or a feature added from. */
 const sourceSchema = z.object({ documentId: text, versionId: text });
 
@@ -68,19 +77,29 @@ const featureScriptSchema = z.object({
     deprecated: z.literal(true).optional()
 });
 
-export const releaseRecordSchema = z.discriminatedUnion("kind", [partSetSchema, featureScriptSchema]).and(trackSchema);
+export const releaseRecordSchema = z
+    .discriminatedUnion("kind", [partSetSchema, featureScriptSchema])
+    .and(trackSchema)
+    .and(baseSchema);
 
 export type ReleaseSource = z.infer<typeof sourceSchema>;
 export type ReleaseTrack = z.infer<typeof trackSchema>;
+type ReleaseBase = z.infer<typeof baseSchema>;
 export type StudioRecord = z.infer<typeof studioSchema>;
-export type PartSetRecord = z.infer<typeof partSetSchema> & ReleaseTrack;
-export type FeatureScriptRecord = z.infer<typeof featureScriptSchema> & ReleaseTrack;
+export type PartSetRecord = z.infer<typeof partSetSchema> & ReleaseTrack & ReleaseBase;
+export type FeatureScriptRecord = z.infer<typeof featureScriptSchema> & ReleaseTrack & ReleaseBase;
 export type ReleaseRecord = z.infer<typeof releaseRecordSchema>;
 
 export class InvalidRecordError extends Error {}
 
 /** The record, or an `InvalidRecordError` naming every field that's wrong. */
 export function parseReleaseRecord(value: unknown): ReleaseRecord {
+    const version = typeof value === "object" && value !== null ? (value as { schemaVersion?: unknown }).schemaVersion : undefined;
+    if (version !== RELEASE_RECORD_SCHEMA_VERSION) {
+        throw new InvalidRecordError(
+            `Release record schema version ${String(version)}; this app reads version ${RELEASE_RECORD_SCHEMA_VERSION}.`
+        );
+    }
     const parsed = releaseRecordSchema.safeParse(value);
     if (parsed.success) return parsed.data;
     throw new InvalidRecordError(`Invalid release record:\n${z.prettifyError(parsed.error)}`);

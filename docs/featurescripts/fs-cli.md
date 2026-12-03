@@ -351,6 +351,7 @@ asking for what it can't do.
 They run in name order. Each runs as `fs release NAME` would, to its frontend document, then its file is deleted and
 what the release recorded (`fs-studios.json`, a part set's locations and exports) is committed. Every version a release
 makes ends its description with the file's name and the commit that added it (`[releases/frame-hubs.toml 1a2b3c4d5e6f]`),
+after the commit it was released at (see [Release records](#release-records)),
 so a file whose release Onshape already has, whole or partway, stops `fs releases --run` rather than releasing twice:
 check what it made, finish it by hand, and delete the file. A file added again later, under the same name, is a new
 release. `fs releases` lists and checks the pending files without calling Onshape.
@@ -734,6 +735,11 @@ Each app's records point at a different version:
 - **staging**'s at the backend's version. `fs release` and `fs deprecate` write them.
 - **production**'s at the frontend's. `fs publish` writes them, and a hard release writes both.
 
+Every record has a `schemaVersion`, bumped when a field's meaning changes, and the app refuses one it doesn't know. It
+names the git `commit` the release was made at. A release writes that into its backend version's description too
+(`Adds hubs [commit 3f2a…]`), and `fs publish` copies it to the frontend's. So a record made later, by publishing or
+posting, names the release's commit, not HEAD. A version whose description names none gets HEAD, with a warning.
+
 A test release, to a library, writes none.
 
 A part set's record holds, for each studio:
@@ -757,7 +763,8 @@ npm run fs -- post robotFrame --to production
 ```
 
 It reads from Onshape and writes only the file. A FeatureScript's code is read from its version. A part set's catalog,
-records and render source come from the repo, so post a part set from the commit it was released from.
+records and render source come from the checkout, so `fs post` refuses a part set unless HEAD is the commit its version
+names, and says which to check out. `fs publish` builds a part set's record from the checkout too, without checking.
 
 ### Released FeatureScripts
 

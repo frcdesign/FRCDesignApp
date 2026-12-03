@@ -31,7 +31,7 @@ import * as frontend from "./frontend.ts";
 import type { FrontendTab } from "./frontend.ts";
 import { headCommit } from "./git.ts";
 import { App, APPS, writeRecords } from "./records.ts";
-import { parseReleaseRecord, type ReleaseRecord } from "./release-record.ts";
+import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
 import {
     featureNameFor,
@@ -502,7 +502,8 @@ export async function versionBackend(
     const backend = workspace.instance;
     const remoteStudio = studio.remote!;
     log(`Creating version ${name} in the backend document...`);
-    const version = await remote.createVersion(backend, name, description);
+    const commit = headCommit(workspace.config.root);
+    const version = await remote.createVersion(backend, name, commit ? withCommit(description, commit) : description);
     const versionInstance = atVersion(backend, version);
     const released = (await remote.listStudios(versionInstance)).find(
         (versioned) => versioned.elementId === remoteStudio.elementId
@@ -518,6 +519,36 @@ export async function versionBackend(
         workspace.config.github
     );
     return { version, code };
+}
+
+const COMMIT_TAG = /\[commit ([0-9a-f]{7,40})\]/;
+
+/**
+ * A version's description naming the commit it was released at, before a release file's marker, which ends it (see
+ * release-files.ts).
+ */
+export function withCommit(description: string, commit: string): string {
+    const marker = /\s*\[[^\]]*\]$/.exec(description);
+    const head = marker ? description.slice(0, marker.index) : description;
+    return [head, `[commit ${commit}]`, marker ? marker[0].trim() : ""].filter(Boolean).join(" ");
+}
+
+/** The commit a version's description says it was released at. */
+export function commitOf(version: Version): string | undefined {
+    return COMMIT_TAG.exec(version.description)?.[1];
+}
+
+/**
+ * The commit a release record names: the one its backend version was released at, or for a version from before
+ * versions named theirs, HEAD.
+ */
+export function releaseCommit(workspace: Workspace, backendVersion: Version): string {
+    const commit = commitOf(backendVersion);
+    if (commit !== undefined) return commit;
+    const head = headCommit(workspace.config.root);
+    if (head === null) throw new UsageError(`${backendVersion.name} names no commit, and there's no git HEAD to take.`);
+    console.log(`${backendVersion.name} names no commit it was released at; its record names HEAD, ${head}.`);
+    return head;
 }
 
 export function atVersion(instance: InstancePath, version: Version): InstancePath {
@@ -600,6 +631,8 @@ export async function featureScriptRecordAt(
     if (entry === undefined) return undefined;
     const icon = iconOf(workspace, code);
     return parseReleaseRecord({
+        schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
+        commit: releaseCommit(workspace, backendVersion),
         kind: "featurescript",
         track: "released",
         version: entry.version,

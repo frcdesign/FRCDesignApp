@@ -40,10 +40,11 @@ import {
     findOrCreateFrontendStudio,
     frontendVersionOf,
     type Log,
+    releaseCommit,
     testVersionName,
     versionBackend
 } from "./release.ts";
-import { parseReleaseRecord, type ReleaseRecord } from "./release-record.ts";
+import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
 import { renderSource, renderSourceTab } from "./render-source.ts";
 import {
@@ -618,6 +619,8 @@ export async function partSetRecordAt(
     }
     const partFiles = partFilesFolder(partSet, released.version);
     return parseReleaseRecord({
+        schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
+        commit: releaseCommit(workspace, backendVersion),
         kind: "parts",
         track: "released",
         version: released.version.format(),

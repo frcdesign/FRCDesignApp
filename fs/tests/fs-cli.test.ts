@@ -1249,7 +1249,10 @@ describe("part sets", () => {
     });
 
     it("a part set is released into its frontend document", async () => {
+        gitRepo();
         const elementId = await partSet();
+        commitAll("Parts");
+        const head = gitOutput(repo, "rev-parse", "HEAD").trim();
 
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
 
@@ -1296,6 +1299,8 @@ describe("part sets", () => {
         });
         // Staging's record, inserting from the backend's version
         expect(record("staging", "parts", "parts")).toEqual({
+            schemaVersion: 1,
+            commit: head,
             kind: "parts",
             track: "released",
             version: "0.1.0",
@@ -2271,7 +2276,9 @@ describe("release files", () => {
 
         expect(await run(onshape, "releases", "--run")).toBe(0);
         const released = onshape.versionsByDocument.get("back")!.at(-1)!;
-        expect([released.name, released.description]).toEqual(["Robot frame - v0.1.0", `First [releases/frame.toml ${asked}]`]);
+        expect(released.name).toBe("Robot frame - v0.1.0");
+        // Naming the commit it was released at, before the marker that ends it
+        expect(released.description).toMatch(new RegExp(`^First \\[commit [0-9a-f]{40}\\] \\[releases/frame\\.toml ${asked}\\]$`));
         expect(onshape.studios("back", released.id).has(elementId)).toBe(true);
         expect(fs.existsSync(`${repo}/releases/frame.toml`)).toBe(false);
         expect(gitOutput(repo, "log", "-1", "--format=%s")).toBe("Release robotFrame (releases/frame.toml)\n");
@@ -2449,11 +2456,16 @@ describe("frcdesignapp's side of a release", () => {
 
 describe("release records", () => {
     it("a featurescript's release writes staging's record, publishing production's, and post makes them again", async () => {
+        gitRepo();
         const elementId = await appFrame();
+        commitAll("Frame");
+        const head = gitOutput(repo, "rev-parse", "HEAD").trim();
         expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
         const [backendVersion] = onshape.versionsByDocument.get("back")!;
         const frontendStudio = [...onshape.studios("front", "fw").keys()][0]!;
         const described = {
+            schemaVersion: 1,
+            commit: head,
             kind: "featurescript",
             track: "released",
             version: "0.1.0",
@@ -2495,7 +2507,9 @@ describe("release records", () => {
     });
 
     it("a hard release writes both apps' records", async () => {
+        gitRepo();
         await appFrame();
+        commitAll("Frame");
         expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
         expect(await run(onshape, "release", "robotFrame", "--patch", "-y", "--hard")).toBe(0);
         const [frontendVersion] = onshape.versionsByDocument.get("front")!;
@@ -2507,7 +2521,9 @@ describe("release records", () => {
     });
 
     it("deprecating writes a record taking the feature out", async () => {
+        gitRepo();
         const elementId = await deprecatableFrame();
+        commitAll("Frame");
         expect(await run(onshape, "deprecate", "robotFrame", "-y")).toBe(0);
         const version = onshape.versionsByDocument.get("back")!.at(-1)!;
         const taken = { name: "DEPRECATED Robot frame", version: "0.1.0", deprecated: true };
@@ -2554,6 +2570,16 @@ describe("release records", () => {
         expect(await run(onshape, "post", "parts", "--to", "production")).toBe(0);
         expect(record("staging", "parts", "parts")).toEqual(staging);
         expect(record("production", "parts", "parts")).toEqual(production);
+
+        // Built from the checkout, so only at the commit it was released at
+        const released = (staging as { commit: string }).commit;
+        commitAll("Later");
+        capsys.readouterr();
+        expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(2);
+        expect(capsys.readouterr().err).toContain(`Parts - v0.1.0 was released at ${released}, but HEAD is `);
+        git(repo, "checkout", "-q", released);
+        expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(0);
+        expect(record("staging", "parts", "parts")).toEqual(staging);
     });
 
     it("a test release builds nothing in the backend and writes no record", async () => {
@@ -2576,6 +2602,8 @@ describe("release records", () => {
 
     it("the app parses records as fs writes them, and refuses others", () => {
         const branch = {
+            schemaVersion: 1,
+            commit: "1a2b3c4",
             kind: "featurescript",
             track: "branch",
             version: { branch: "my-branch", commit: "1a2b3c4" },
@@ -2593,5 +2621,9 @@ describe("release records", () => {
         expect(() => parseReleaseRecord({ ...branch, version: "1.0.0" })).toThrow(InvalidRecordError);
         expect(() => parseReleaseRecord({ ...branch, deprecated: false })).toThrow(InvalidRecordError);
         expect(() => parseReleaseRecord({ ...branch, kind: "parts" })).toThrow(/set/);
+        expect(() => parseReleaseRecord({ ...branch, commit: undefined })).toThrow(/commit/);
+        expect(() => parseReleaseRecord({ ...branch, schemaVersion: 2 })).toThrow(
+            "Release record schema version 2; this app reads version 1."
+        );
     });
 });
