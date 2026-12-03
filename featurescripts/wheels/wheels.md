@@ -22,7 +22,7 @@ them every omni and mecanum wheel: they're measured, in `vendor/models/`, but no
 Wheels folder:
 
 - WCP's straight flex wheels (solid core on 1/2 in. hex, 1/2 in. hex stretch and 1-1/4 in. round stretch cores, and
-  6 spoke ones), star flex wheels and its 2 tooth flex wheel.
+  6 spoke ones), its 6 and 9 tooth star flex wheels and its 2 tooth flex wheels.
 - AndyMark's compliant wheels and compliant stars, and its Entrapption Star.
 - REV's ION compliant and flap wheels.
 - The Thrifty Bot's squish wheels.
@@ -104,7 +104,18 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `omni` | `buildOmniWheel` | Hub plates and two rows of barrel rollers |
 | `mecanum` | `buildMecanumWheel` | One row of rollers at 45° |
 
-Only `revolved` builds wheels so far. The other builders throw, and list no models.
+Only `revolved` and `star` build wheels so far. The other builders throw, and list no models.
+
+A star's teeth are measured off its model's thickest layer of cuts, by sampling the section there:
+
+- The teeth's count and angle, from the material round a circle.
+- The flanks' straight middle, fitted as a line, and the root, along the gap's axis.
+- Its fillets: the longest arcs at each end of the teeth.
+
+Its thickness along the axis comes from the outline. The teeth's is fitted beyond the hub. The hub radius holds the
+hub's volume, less pockets and lettering cut from it. A taper under 0.3 mm is built flat: OpenCascade fails
+intersecting a cone so nearly flat. With an even count a tooth points along X; with an odd one, two teeth straddle X,
+as the vendors' models have them.
 
 A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
 bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `wheelGeometry.fs`
@@ -170,7 +181,12 @@ operation fails the feature.
   The Thrifty Bot's roller pulley's does. So are added faces thinner than 0.2 mm: a skin where the outline was
   simplified just inside a curved face.
 - Some Compliant wheels measure 2.6–3.9% over their models' volumes, where drafts and rounds become steps: WCP's
-  1.625 in flex wheels and WCP-2204 to WCP-2206, and REV's REV-21-6555.
+  1.625 in flex wheels and REV's REV-21-6555.
+- Star wheels build within 2.6% of their models' volumes; REV's flap wheels are 2.5% over, the rest under 2%. What
+  they leave out:
+  - WCP's 9 and 2 tooth stars thin toward their tips in 0.3 mm terraces, built as a taper.
+  - AndyMark's stars' flanks step 0.06 mm near r25, and its 5 in stars have 0.46 mm ribs across their flanks.
+  - REV's flap wheels' tips are crowned, and their hubs stand 0.1 mm proud.
 - Left out of the Compliant Wheels folder:
   - WCP's 6 spoke 4 in wheels on 1/2 in hex (WCP-1076 to WCP-1078) and its 3 and 4 in round stretch 6 spoke wheels
     (WCP-1412 to WCP-1417): their STEP files are flat plates 3 mm thick, and the Wheels document lacks them.
@@ -178,12 +194,8 @@ operation fails the feature.
     MAXSpline flap wheel (REV-21-6559), which measures 44.8 mm across.
   - Measured wheels that don't build offline as one part:
     - "The subtraction failed": WCP's 2 in flex wheels (WCP-1290 to WCP-1292, WCP-1296, WCP-1297), its 4 in 45A
-      (WCP-1303), 9 tooth star wheels on hex (WCP-2088 to WCP-2090) and 60A 2 tooth wheel (WCP-1813); REV's 3 in
-      MAXSpline compliant wheels and 6 in Soft and Medium flap wheels (REV-21-6567, REV-21-6568).
-    - "Maximum call stack size exceeded": AndyMark's 5 in compliant star on 3/8 in hex (am-5124).
-    - Too many parts: WCP's 1.625 in 60A flex wheel (WCP-1289) and 9 tooth stars on round stretch (WCP-1356,
-      WCP-0406); AndyMark's 2 in compliant wheel (am-3462), its 3 in stars (am-5740, am-5709, 11 parts) and its 5 in
-      star on 1/2 in hex (am-5123); REV's 4 in MAXSpline compliant wheels (26 parts); The Thrifty Bot's 4 in squish
+      (WCP-1303); REV's 3 in MAXSpline compliant wheels.
+    - Too many parts: WCP's 1.625 in 60A flex wheel (WCP-1289); AndyMark's 2 in compliant wheel (am-3462); REV's 4 in MAXSpline compliant wheels (26 parts); The Thrifty Bot's 4 in squish
       wheels; and Swyft's 2.5 in wheel.
   - Their models stay in `vendor/models/`, for when they build.
 - The flywheels' models are exported from the Wheels document.

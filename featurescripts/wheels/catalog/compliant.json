@@ -472,6 +472,51 @@
             "size": {
                 "diameter": 5,
                 "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-2088",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-2088",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-2089",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-2089",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-2090",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-2090",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
                 "variant": "TEETH_2"
             },
             "durometer": "A30",
@@ -493,6 +538,51 @@
             "partNumber": "WCP-1812",
             "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1812",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_2"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1813",
+            "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1813",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1356",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)",
+            "model": "wcp/WCP-1356",
+            "material": "TPU"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-0406",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)",
+            "model": "wcp/WCP-0406",
             "material": "TPU"
         },
         {
@@ -1067,6 +1157,306 @@
         },
         {
             "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5740_green",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5740_orange",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5740_blue",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5740_black",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5740_gray",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5123_green",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5123_orange",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5123_blue",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5123_black",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5123_gray",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5709_green",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5709_orange",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5709_blue",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5709_black",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5709_gray",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5124_green",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5124_orange",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5124_blue",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5124_black",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5124_gray",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
             "type": "ENTRAPPTION_STAR",
             "bore": "HEX_1_2",
             "size": {
@@ -1133,6 +1523,34 @@
             "partNumber": "REV-21-6555",
             "name": "ION Compliant Wheel - 2in - MAXSpline - Medium",
             "model": "rev/REV-21-6555",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-6567",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Soft",
+            "model": "rev/REV-21-6567",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-6568",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Medium",
+            "model": "rev/REV-21-6568",
             "material": "TPE"
         },
         {

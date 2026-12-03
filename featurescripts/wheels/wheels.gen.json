@@ -415,7 +415,84 @@
           "values": {
             "vendor": "WCP",
             "wheelType": "STAR",
-            "bore": "ROUND_1_25_STRETCH"
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_2",
+            "durometer": "A60"
+          },
+          "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1813",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A30"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2088",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A45"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2089",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5_TEETH_9",
+            "durometer": "A60"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2090",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A30"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1356",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A45"
+          },
+          "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0406",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "durometer": "A60"
           },
           "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)",
           "vendor": "West Coast Products",
@@ -899,6 +976,266 @@
           "name": "4 in. Compliant Wheel, Nub Bore, 60A Durometer",
           "vendor": "AndyMark",
           "partNumber": "am-3563_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D3_W0_5",
+            "durometer": "A80"
+          },
+          "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5740_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A35"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A40"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A50"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A60"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_1_2",
+            "size": "D5_W0_5",
+            "durometer": "A80"
+          },
+          "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5123_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A35"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A40"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A50"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A60"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_5",
+            "durometer": "A80"
+          },
+          "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5709_gray",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A35"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_green",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A40"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_orange",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A50"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_blue",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A60"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_black",
+          "material": "TPU"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "STAR",
+            "bore": "HEX_3_8",
+            "size": "D5_W0_5",
+            "durometer": "A80"
+          },
+          "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+          "vendor": "AndyMark",
+          "partNumber": "am-5124_gray",
           "material": "TPU"
         },
         {
@@ -1661,6 +1998,28 @@
         {
           "values": {
             "vendor": "REV",
+            "wheelType": "FLAP",
+            "durometer": "A30"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Soft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6567",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "FLAP",
+            "durometer": "A40"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Medium",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6568",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
             "wheelType": "GRIP",
             "durometer": "A30"
           },
@@ -2206,6 +2565,66 @@
     },
     {
       "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_2",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1813"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A30",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2088"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A45",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2089"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-2090"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A30",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-1356"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND_1_25_STRETCH",
+      "wheelType": "STAR",
+      "size": "D5_W0_5_TEETH_9",
+      "durometer": "A45",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "WCP-0406"
+    },
+    {
+      "vendor": "WCP",
       "bore": "ROUND_1_25_STRETCH",
       "wheelType": "STAR",
       "size": "D5_W0_5_TEETH_9",
@@ -2583,6 +3002,206 @@
       "diameter": 0.1016,
       "width": 0.0254,
       "partNumber": "am-3563_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5740_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A35",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A40",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A50",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A80",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5123_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A35",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A40",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A50",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A60",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D3_W0_5",
+      "durometer": "A80",
+      "diameter": 0.0762,
+      "width": 0.0127,
+      "partNumber": "am-5709_gray"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A35",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_green"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A40",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_orange"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A50",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_blue"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A60",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_black"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "STAR",
+      "size": "D5_W0_5",
+      "durometer": "A80",
+      "diameter": 0.127,
+      "width": 0.0127,
+      "partNumber": "am-5124_gray"
     },
     {
       "vendor": "AM",
@@ -3192,6 +3811,26 @@
       "diameter": 0.0508,
       "width": 0.0254,
       "partNumber": "REV-21-6555"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A30",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6567"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A40",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6568"
     },
     {
       "vendor": "REV",
