@@ -100,7 +100,7 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `star` | `buildStarWheel` | Tapered teeth round a hub |
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows and nut pockets |
-| `molded` | `buildMoldedWheel` | AndyMark's molded wheels: a bearing hub, a windowed web, a grooved rim |
+| `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
 | `omni` | `buildOmniWheel` | Hub plates and two rows of barrel rollers |
 | `mecanum` | `buildMecanumWheel` | One row of rollers at 45° |
 
