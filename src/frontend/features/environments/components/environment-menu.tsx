@@ -1,4 +1,4 @@
-import { Button, Group, Menu, Stack, Text, TextInput } from "@mantine/core";
+import { Button, Menu, Stack, Text, TextInput } from "@mantine/core";
 import {
     ArrowUUpLeftIcon,
     CaretDownIcon,
@@ -18,8 +18,13 @@ import {
     STAGING_URL
 } from "@backend/features/environments/names";
 import { type PreviewSettings } from "@backend/features/environments/picker-contract";
-import { AppModal } from "../../../components/app-modal";
+import {
+    AppModal,
+    AppModalBody,
+    AppModalFooter
+} from "../../../components/app-modal";
 import { MenuSection } from "../../../components/app-menu";
+import { SectionLoading, SectionNotice } from "../../../components/app-notice";
 import { AppError } from "../../../lib/errors";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { useIsSignedIn } from "../../auth/access-level";
@@ -268,8 +273,21 @@ function PreviewMenu(props: PreviewMenuProps): ReactNode {
 
 /** What staging grants a Preview: the document Push FeatureScripts writes to. */
 function PreviewSettingsForm(): ReactNode {
-    const { data } = useEnvironmentList();
-    if (!data) return null;
+    const { data, error } = useEnvironmentList();
+    if (error) {
+        return (
+            <AppModalBody>
+                <SectionNotice title={m.environmentMenuSettingsFailed()} />
+            </AppModalBody>
+        );
+    }
+    if (!data) {
+        return (
+            <AppModalBody>
+                <SectionLoading title={m.environmentMenuSettingsLoading()} />
+            </AppModalBody>
+        );
+    }
     return <FeatureScriptDocumentInput settings={data.settings} />;
 }
 
@@ -301,24 +319,19 @@ function FeatureScriptDocumentInput(
     };
 
     return (
-        <Stack gap="xs">
-            <TextInput
-                label={m.environmentMenuFeatureScriptDocument()}
-                description={m.environmentMenuFeatureScriptDocumentDescription()}
-                placeholder={m.environmentMenuBackendDocument()}
-                value={value}
-                error={error}
-                onChange={(event) => setValue(event.currentTarget.value)}
-            />
-            <Group gap="xs">
+        <>
+            <AppModalBody>
+                <TextInput
+                    label={m.environmentMenuFeatureScriptDocument()}
+                    description={m.environmentMenuFeatureScriptDocumentDescription()}
+                    placeholder={m.environmentMenuBackendDocument()}
+                    value={value}
+                    error={error}
+                    onChange={(event) => setValue(event.currentTarget.value)}
+                />
+            </AppModalBody>
+            <AppModalFooter>
                 <Button
-                    size="xs"
-                    onClick={() => void save(value.trim() || null)}
-                >
-                    {m.environmentMenuSave()}
-                </Button>
-                <Button
-                    size="xs"
                     variant="default"
                     onClick={() => {
                         setValue("");
@@ -327,7 +340,13 @@ function FeatureScriptDocumentInput(
                 >
                     {m.environmentMenuUseBackend()}
                 </Button>
-            </Group>
-        </Stack>
+                <Button
+                    ml="auto"
+                    onClick={() => void save(value.trim() || null)}
+                >
+                    {m.environmentMenuSave()}
+                </Button>
+            </AppModalFooter>
+        </>
     );
 }
