@@ -88,8 +88,6 @@ export interface ReleasedStudio {
     studioKey: string;
     studio: StudioRecord;
     release: StoredRelease;
-    /** When the record was stored. */
-    storedAt: Date;
 }
 
 /** Every studio of every released set whose frontend is the document: what its groups show. */
@@ -102,8 +100,7 @@ export async function releasedStudiosOf(
             set: releaseStudios.set,
             studioKey: releaseStudios.studioKey,
             studio: releaseStudios.studio,
-            release: releases.record,
-            storedAt: releases.storedAt
+            release: releases.record
         })
         .from(releases)
         .innerJoin(
@@ -133,8 +130,7 @@ export async function releasedStudio(
             set: releaseStudios.set,
             studioKey: releaseStudios.studioKey,
             studio: releaseStudios.studio,
-            release: releases.record,
-            storedAt: releases.storedAt
+            release: releases.record
         })
         .from(releases)
         .innerJoin(

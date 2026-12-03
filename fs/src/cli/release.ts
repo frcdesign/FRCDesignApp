@@ -551,6 +551,12 @@ export function releaseCommit(workspace: Workspace, backendVersion: Version): st
     return head;
 }
 
+/** When the version a record points at was made, for the app to date its release by. */
+export function releasedAt(version: Version): string {
+    if (version.createdAt === undefined) throw new UsageError(`Onshape gave no creation time for ${version.name}.`);
+    return version.createdAt;
+}
+
 export function atVersion(instance: InstancePath, version: Version): InstancePath {
     return InstancePath.fromPath(instance, version.id, InstanceType.VERSION);
 }
@@ -599,6 +605,7 @@ export async function featureScriptRecordAt(
     const remote = workspace.remoteFor(document);
     const named = (studio: RemoteStudio): boolean => studio.name === studioName || studio.name === deprecatedName(studioName);
     let source: InstancePath;
+    let sourceVersion = backendVersion;
     let sourceStudio: RemoteStudio | undefined;
     let frontendStudio: RemoteStudio | undefined;
     if (app === App.STAGING) {
@@ -606,7 +613,8 @@ export async function featureScriptRecordAt(
         sourceStudio = backendStudio;
         frontendStudio = (await remote.listStudios(await workspace.instanceOf(document))).find(named);
     } else {
-        source = atVersion(await workspace.instanceOf(document), await frontendVersionOf(workspace, document, backendVersion));
+        sourceVersion = await frontendVersionOf(workspace, document, backendVersion);
+        source = atVersion(await workspace.instanceOf(document), sourceVersion);
         frontendStudio = sourceStudio = (await remote.listStudios(source)).find(named);
     }
     if (frontendStudio === undefined || sourceStudio === undefined) {
@@ -633,6 +641,7 @@ export async function featureScriptRecordAt(
     return parseReleaseRecord({
         schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
         commit: releaseCommit(workspace, backendVersion),
+        releasedAt: releasedAt(sourceVersion),
         kind: "featurescript",
         track: "released",
         version: entry.version,

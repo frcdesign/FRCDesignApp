@@ -90,7 +90,9 @@ export class Version {
     constructor(
         public id: string,
         public name: string,
-        public description = ""
+        public description = "",
+        /** When Onshape made it, ISO 8601. */
+        public createdAt?: string
     ) {}
 }
 
@@ -216,13 +218,13 @@ export class OnshapeRemote implements Remote {
 
     async versions(instance: InstancePath): Promise<Version[]> {
         return (await getVersions(this.api, instance)).map(
-            (version) => new Version(version.id, version.name, version.description || "")
+            (version) => new Version(version.id, version.name, version.description || "", version.createdAt)
         );
     }
 
     async createVersion(instance: InstancePath, name: string, description: string): Promise<Version> {
         const response = await createVersion(this.api, instance, name, description);
-        return new Version(response.id, response.name, description);
+        return new Version(response.id, response.name, description, response.createdAt);
     }
 
     latestStdVersion(): Promise<string> {

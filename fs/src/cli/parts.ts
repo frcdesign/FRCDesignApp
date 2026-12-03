@@ -41,6 +41,7 @@ import {
     frontendVersionOf,
     type Log,
     releaseCommit,
+    releasedAt,
     testVersionName,
     versionBackend
 } from "./release.ts";
@@ -578,10 +579,11 @@ export async function partSetRecordAt(
     const frontendRemote = workspace.remoteFor(frontend);
     const frontendWorkspace = await workspace.instanceOf(frontend);
     const definitions = await partSetDefinitions(workspace, partSet);
+    const sourceVersion = app === App.STAGING ? backendVersion : await frontendVersionOf(workspace, frontend, backendVersion);
     const [remote, source] =
         app === App.STAGING
-            ? [workspace.remote, atVersion(workspace.instance, backendVersion)]
-            : [frontendRemote, atVersion(frontendWorkspace, await frontendVersionOf(workspace, frontend, backendVersion))];
+            ? [workspace.remote, atVersion(workspace.instance, sourceVersion)]
+            : [frontendRemote, atVersion(frontendWorkspace, sourceVersion)];
 
     const frontendTabs: Record<string, string> = {};
     const sourceTabs: Record<string, string> = {};
@@ -622,6 +624,7 @@ export async function partSetRecordAt(
     return parseReleaseRecord({
         schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
         commit: releaseCommit(workspace, backendVersion),
+        releasedAt: releasedAt(sourceVersion),
         kind: "parts",
         track: "released",
         version: released.version.format(),

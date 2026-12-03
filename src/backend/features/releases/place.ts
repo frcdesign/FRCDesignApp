@@ -262,8 +262,7 @@ function placedRelease({
     set,
     studioKey,
     studio,
-    release,
-    storedAt
+    release
 }: ReleasedStudio): PlacedRelease {
     const parameters = parseOnshapeConfiguration(
         studio.configuration as unknown as OnshapeConfigurationResponse
@@ -281,8 +280,7 @@ function placedRelease({
             elementId: studio.elementId
         },
         microversionId: studio.microversionId,
-        // A record carries no version date: it's stored just after its version is cut
-        versionCreatedAt: storedAt.getTime(),
+        versionCreatedAt: new Date(release.releasedAt).getTime(),
         partFiles: release.partFiles,
         configuration: { parameters, records: generated.records },
         partMetadata: generated.partMetadata,

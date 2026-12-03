@@ -14,6 +14,7 @@ import { TEST_GROUP_ID } from "./seed";
 export const RELEASE_FRONTEND = `doc-${TEST_GROUP_ID}`;
 export const RELEASE_SOURCE = { documentId: "backend", versionId: "bv-1" };
 export const RELEASE_PART_FILES = "fasteners/v1.0.0";
+export const RELEASED_AT = "2026-11-30T12:00:00.000+00:00";
 
 export function releasedStudio(
     overrides: Partial<StudioRecord> = {}
@@ -40,6 +41,7 @@ export function partSetRecord(
     return {
         schemaVersion: 1,
         commit: "abc123",
+        releasedAt: RELEASED_AT,
         kind: "parts",
         track: "released",
         version: "1.0.0",

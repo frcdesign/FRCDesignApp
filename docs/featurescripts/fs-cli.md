@@ -740,6 +740,9 @@ names the git `commit` the release was made at. A release writes that into its b
 (`Adds hubs [commit 3f2a…]`), and `fs publish` copies it to the frontend's. So a record made later, by publishing or
 posting, names the release's commit, not HEAD. A version whose description names none gets HEAD, with a warning.
 
+Its `releasedAt` is when Onshape made the version it points at, from the response that version came in: creating
+it, or listing the document's versions. So posting a release again gives the same date.
+
 A test release, to a library, writes none.
 
 A part set's record holds, for each studio:

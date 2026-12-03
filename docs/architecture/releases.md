@@ -58,6 +58,7 @@ Each is JSON, built by `fs`. Every record holds:
 - `schemaVersion`: `1`. The app refuses a version it doesn't know.
 - `kind`: `parts` or `featurescript`.
 - `commit`: the git commit the release was made at.
+- `releasedAt`: when Onshape made the version `source` names, ISO 8601.
 - `track`: `released` for a soft or hard release, or `branch` for a
   contributor's push.
 - `version`: `1.2.0`, or a branch push's branch and commit.
@@ -438,8 +439,7 @@ What it does beyond the design above:
   change one at the same version. An ordinary load places only a studio whose
   row differs from its release: its version, tab or microversion, or a failed
   load.
-- A placed studio's `version_created_at` is when its record was stored. A
-  record carries no version date.
+- A placed studio's `version_created_at` is its record's `releasedAt`.
 - Adoption takes the group's row of the studio's set and key, which a load of
   its manifest wrote. Failing that, it takes the row on its
   `frontendElementId` that has no set. A row of a released set that no

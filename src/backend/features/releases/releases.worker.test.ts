@@ -22,6 +22,7 @@ import {
     partSetRecord,
     RELEASE_FRONTEND,
     RELEASE_PART_FILES,
+    RELEASED_AT,
     releasedStudio
 } from "../../../__test_utils__/release-fixtures";
 import { NUT_TAB } from "../../../__test_utils__/generated-fixtures";
@@ -213,7 +214,9 @@ describe("POST /api/releases", () => {
                 path: []
             },
             fastenDisabled: false,
-            isVisible: false
+            isVisible: false,
+            // When its version was made, as the record says
+            versionCreatedAt: new Date(RELEASED_AT)
         });
         expect(nut?.partMetadata?.name).toBe("#10-32 Nylock Nut");
         expect(nut?.vendors).toContain(Vendor.MCM);

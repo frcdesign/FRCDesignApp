@@ -21,7 +21,7 @@ import { KeyApi } from "../src/onshape-api/api.ts";
 import { InstancePath, STD_PATH, urlToInstancePath } from "../src/onshape-api/paths.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { Captured, tempRepo } from "./cli-helpers.ts";
-import { FakeOnshape } from "./fake-onshape.ts";
+import { FakeOnshape, VERSION_CREATED_AT } from "./fake-onshape.ts";
 
 const regenerated: string[] = [];
 vi.mock("../src/lsp/tools/update-stdlib.ts", async (importOriginal) => ({
@@ -1301,6 +1301,7 @@ describe("part sets", () => {
         expect(record("staging", "parts", "parts")).toEqual({
             schemaVersion: 1,
             commit: head,
+            releasedAt: VERSION_CREATED_AT,
             kind: "parts",
             track: "released",
             version: "0.1.0",
@@ -2467,6 +2468,7 @@ describe("release records", () => {
         const described = {
             schemaVersion: 1,
             commit: head,
+            releasedAt: VERSION_CREATED_AT,
             kind: "featurescript",
             track: "released",
             version: "0.1.0",
@@ -2606,6 +2608,7 @@ describe("release records", () => {
         const branch = {
             schemaVersion: 1,
             commit: "1a2b3c4",
+            releasedAt: "2026-11-30T12:00:00Z",
             kind: "featurescript",
             track: "branch",
             version: { branch: "my-branch", commit: "1a2b3c4" },
@@ -2624,6 +2627,7 @@ describe("release records", () => {
         expect(() => parseReleaseRecord({ ...branch, deprecated: false })).toThrow(InvalidRecordError);
         expect(() => parseReleaseRecord({ ...branch, kind: "parts" })).toThrow(/set/);
         expect(() => parseReleaseRecord({ ...branch, commit: undefined })).toThrow(/commit/);
+        expect(() => parseReleaseRecord({ ...branch, releasedAt: "yesterday" })).toThrow(/releasedAt/);
         expect(() => parseReleaseRecord({ ...branch, schemaVersion: 2 })).toThrow(
             "Release record schema version 2; this app reads version 1."
         );

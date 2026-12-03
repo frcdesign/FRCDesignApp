@@ -14,7 +14,9 @@ export const RELEASE_RECORD_SCHEMA_VERSION = 1;
 const baseSchema = z.object({
     schemaVersion: z.literal(RELEASE_RECORD_SCHEMA_VERSION),
     /** The git commit the release was made at. */
-    commit: text
+    commit: text,
+    /** When the version `source` names was made, ISO 8601. */
+    releasedAt: z.iso.datetime({ offset: true })
 });
 
 /** The document and version a part is inserted from, or a feature added from. */
