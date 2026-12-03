@@ -92,6 +92,21 @@ describe("building the seed in its Preview", () => {
         expect(reload).not.toHaveBeenCalled();
     });
 
+    it("copies no releases from a production that doesn't serve them yet", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("", { status: 404 })
+        );
+        const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
+        vi.spyOn(
+            FeatureScriptsLoad,
+            "requestFeatureScriptsLoad"
+        ).mockResolvedValue();
+
+        expect((await post("/seed/build", SEED_ENV)).status).toBe(200);
+        expect(reload).toHaveBeenCalled();
+        expect(await db.select().from(releases)).toEqual([]);
+    });
+
     it("is the owner's alone, and the seed Preview's alone", async () => {
         expect((await post("/seed/build", SEED_ENV, "someone")).status).toBe(
             403

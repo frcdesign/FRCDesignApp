@@ -779,7 +779,8 @@ npm run fs -- post --all --to production
 It reads from Onshape, and writes only the file and the app. Without the app's token, or when the app refuses the
 record, it fails, having written the file. A FeatureScript's code is read from its version. A part set's catalog,
 records and render source come from the checkout, so `fs post` refuses a part set unless HEAD is the commit its version
-names, and says which to check out. `fs publish` builds a part set's record from the checkout too, without checking.
+names, and says which to check out. `--all` posts none of those, and ends by listing each one's `git checkout` and
+`fs post`, by commit. A version naming no commit, from before records, is built from HEAD. `fs publish` builds a part set's record from the checkout too, without checking.
 
 ### Released FeatureScripts
 

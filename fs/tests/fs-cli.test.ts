@@ -2654,8 +2654,15 @@ describe("release records", () => {
         capsys.readouterr();
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(2);
         expect(capsys.readouterr().err).toContain(`Parts - v0.1.0 was released at ${released}, but HEAD is `);
+        posts = [];
         expect(await run(onshape, "post", "--all", "--to", "staging")).toBe(1);
-        expect(capsys.readouterr().err).toContain(`Failed to post Parts - v0.1.0: Parts - v0.1.0 was released at ${released}`);
+        expect(capsys.readouterr().out).toContain(
+            "Posted 0 releases to staging; 1 left to post from the commit each was released at.\n" +
+                "Post those from their commits, then check this one out again:\n" +
+                `  git checkout ${released}\n` +
+                "  npm run fs -- post parts --to staging\n"
+        );
+        expect(posts).toEqual([]);
         git(repo, "checkout", "-q", released);
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(0);
         expect(record("staging", "parts", "parts")).toEqual(staging);

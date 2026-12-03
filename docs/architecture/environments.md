@@ -501,7 +501,8 @@ A Preview's Workflow binding would run the base Worker's code, so
 3. On the seed Preview's `/seed` page, **Build seed** copies production's
    releases from its `GET /api/releases` (`releases/copy.ts`), then loads
    `seed.toml`'s groups, forced, as the owner. The loads place the released
-   sets. Production not answering fails the build.
+   sets. A production that answers 404 has none to copy; any other failure
+   fails the build.
 4. **Finish and archive** finalizes the seed, and copies each released set's
    render source and its thumbnails to the archive. That marks it `archived`.
 5. Rebuild seed sees `archived`, exports the D1 and puts it in the archive as

@@ -450,8 +450,14 @@ What it does beyond the design above:
 - `fs post --all` reads the backend's versions for staging, and each frontend's
   for production. It posts each feature's latest release, and goes on past one
   that fails.
+- A part set's record is built from the checkout. A release whose version names
+  another commit than HEAD isn't posted: `--all` prints the `git checkout` and
+  `fs post` for each, by commit. A release from before records names none, and
+  is built from HEAD.
 - The seed archive holds the released sets' render sources, and a Preview's
   restore copies them in before the thumbnails.
+- Building the seed copies no records when production answers 404, from a
+  deploy before it served them. Any other failure fails the build.
 
 - The endpoint takes only `released` records. It answers 400 to a `branch`
   one, and 503 where `RELEASE_TOKEN` is unset. A FeatureScript's answers 503

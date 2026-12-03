@@ -1,4 +1,5 @@
 /** Copying another environment's releases, for the seed. See docs/architecture/releases.md. */
+import { HttpStatus } from "http-status-ts";
 import { getDb } from "../../db/client";
 import type { AppBindings } from "../../lib/context";
 import { parseReleaseRecord } from "../../../../fs/src/cli/release-record.ts";
@@ -16,6 +17,8 @@ export async function copyReleases(
 ): Promise<number> {
     const url = `${origin}/api/releases`;
     const response = await fetch(url);
+    // Deployed before it served releases, it has none to copy
+    if (response.status === HttpStatus.NOT_FOUND) return 0;
     if (!response.ok) {
         throw new Error(`${url} answered ${response.status}`);
     }

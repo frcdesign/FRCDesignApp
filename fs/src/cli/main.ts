@@ -1615,16 +1615,46 @@ async function post(workspace: Workspace, args: Args): Promise<number> {
     }
     const releases = await everyLatestRelease(workspace, app, backendVersions);
     let failed = 0;
+    // Part sets released at another commit than HEAD, by that commit
+    const elsewhere = new Map<string, string[]>();
     for (const release of releases) {
         try {
             await postRelease(workspace, app, release);
         } catch (error) {
+            if (error instanceof OtherCommitError) {
+                elsewhere.set(error.commit, [...(elsewhere.get(error.commit) ?? []), release.partSet!.name]);
+                continue;
+            }
             failed++;
             printError(`Failed to post ${release.backendVersion.name}: ${error instanceof Error ? error.message : String(error)}`);
         }
     }
-    print(`Posted ${plural(releases.length - failed, "release")} to ${app}${failed ? `; ${failed} failed` : ""}.`);
-    return failed ? 1 : 0;
+    const left = [...elsewhere.values()].flat().length;
+    const posted = releases.length - failed - left;
+    print(
+        `Posted ${plural(posted, "release")} to ${app}` +
+            (failed ? `; ${failed} failed` : "") +
+            (left ? `; ${left} left to post from the commit each was released at` : "") +
+            "."
+    );
+    if (left) {
+        print("Post those from their commits, then check this one out again:");
+        for (const [commit, names] of elsewhere) {
+            print(`  git checkout ${commit}`);
+            for (const name of names) print(`  npm run fs -- post ${name} --to ${app}`);
+        }
+    }
+    return failed || left ? 1 : 0;
+}
+
+/** A part set's record is built from the checkout, so only at the commit it was released at. */
+class OtherCommitError extends UsageError {
+    constructor(
+        public commit: string,
+        message: string
+    ) {
+        super(message);
+    }
 }
 
 /** The latest release of a FeatureScript, by name or file, or of a part set, that the app has. */
@@ -1687,7 +1717,8 @@ async function postRelease(workspace: Workspace, app: App, { backendVersion, par
     const head = headCommit(config.root);
     // A part set's catalog, records and render source come from the checkout
     if (partSet !== undefined && commit !== undefined && head !== commit) {
-        throw new UsageError(
+        throw new OtherCommitError(
+            commit,
             `${backendVersion.name} was released at ${commit}, but HEAD is ${head ?? "none"}: a part set's record is ` +
                 `built from the checkout, so check out ${commit} and post again.`
         );

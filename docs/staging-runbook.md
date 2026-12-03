@@ -304,32 +304,52 @@ Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 `fs` and the Onshape workflow post each release's record to the app (see
 [architecture/releases.md](./architecture/releases.md)). This turns that on,
 and gives each app the releases made before it. Do it in this order, once the
-branch that posts is merged to `staging`.
+branch that posts is merged to `staging`. Each command is given for PowerShell
+and for a POSIX shell.
 
 1. Make each environment's token, and give it to Cloudflare, to GitHub's
    `onshape` environment, and to your `.env` for the posts below. Setting
-   it again replaces one set before:
+   it again replaces one set before. In PowerShell:
+
+    ```powershell
+    foreach ($app in "staging", "production") {
+        $bytes = New-Object byte[] 32
+        [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+        $token = -join ($bytes | ForEach-Object { $_.ToString("x2") })
+        $token | npx wrangler secret put RELEASE_TOKEN --env $app
+        $token | gh secret set "RELEASE_TOKEN_$($app.ToUpper())" --env onshape
+        Add-Content .env "RELEASE_TOKEN_$($app.ToUpper())=$token"
+    }
+    ```
+
+    In a POSIX shell:
 
     ```sh
-    token=$(openssl rand -hex 32)
-    echo "$token" | npx wrangler secret put RELEASE_TOKEN --env staging
-    echo "$token" | gh secret set RELEASE_TOKEN_STAGING --env onshape
-    echo "RELEASE_TOKEN_STAGING=$token" >> .env
-    token=$(openssl rand -hex 32)
-    echo "$token" | npx wrangler secret put RELEASE_TOKEN --env production
-    echo "$token" | gh secret set RELEASE_TOKEN_PRODUCTION --env onshape
-    echo "RELEASE_TOKEN_PRODUCTION=$token" >> .env
+    for app in staging production; do
+        token=$(openssl rand -hex 32)
+        echo "$token" | npx wrangler secret put RELEASE_TOKEN --env $app
+        echo "$token" | gh secret set "RELEASE_TOKEN_$(echo $app | tr a-z A-Z)" --env onshape
+        echo "RELEASE_TOKEN_$(echo $app | tr a-z A-Z)=$token" >> .env
+    done
     ```
 
 2. Check staging serves its releases. Until the posts below, it answers none:
-   `curl -s https://staging.frcdesign.org/api/releases`.
+   `curl -s https://staging.frcdesign.org/api/releases` (in PowerShell,
+   `curl.exe`).
 3. Post every release staging has, from `staging`'s commit. It spends a few
-   Onshape calls a release, and two a Part Studio:
+   Onshape calls a release, and two a Part Studio. The same in either shell:
 
     ```sh
-    git fetch && git checkout origin/staging
+    git fetch
+    git checkout origin/staging
     npm run fs -- post --all --to staging
     ```
+
+    A part set's record is built from the checkout. A release from before
+    records names no commit, and is built from this one. A release that names
+    another is left: the command ends by listing a `git checkout <commit>` and
+    the `npm run fs -- post <set> --to staging` to run there, for each. Run
+    those as listed, then `git checkout origin/staging` again.
 
     A part set released before releases built its studios in the backend
     fails here. It keeps loading from its manifest, as before. Its next
@@ -339,10 +359,12 @@ branch that posts is merged to `staging`.
    stays blank until a load reads its icon tab again.
 5. Push `staging` to `main`, as [AGENTS.md](../AGENTS.md) says, and wait for
    the production deploy.
-6. Post every release production has, from `main`'s commit:
+6. Post every release production has, from `main`'s commit, running whatever
+   it lists as in step 3:
 
     ```sh
-    git fetch && git checkout origin/main
+    git fetch
+    git checkout origin/main
     npm run fs -- post --all --to production
     ```
 
@@ -350,8 +372,12 @@ branch that posts is merged to `staging`.
 8. Rebuild the seed, as in [step 15](#15-build-the-first-seed), so Previews
    start with production's releases.
 
-**It worked** if `curl -s https://app.frcdesign.org/api/releases | jq
-'.records | length'` counts every released FeatureScript and part set, and
-production's fasteners still insert. From then on, the Onshape workflow's
-release step says "Posted it to https://staging.frcdesign.org/api/releases",
-and its publish step the same of production.
+**It worked** if production's `/api/releases` counts every released
+FeatureScript and part set, and production's fasteners still insert. In
+PowerShell:
+`(Invoke-RestMethod https://app.frcdesign.org/api/releases).records.Count`; in
+a POSIX shell:
+`curl -s https://app.frcdesign.org/api/releases | jq '.records | length'`.
+From then on, the Onshape workflow's release step says "Posted it to
+https://staging.frcdesign.org/api/releases", and its publish step the same of
+production.
