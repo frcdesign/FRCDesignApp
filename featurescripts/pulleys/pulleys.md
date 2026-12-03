@@ -7,6 +7,9 @@ WCP, AndyMark, Last Anvil, REV and The Thrifty Bot that FRCDesignLib carries, bu
 every parameter. Files:
 
 - `pulleys.fs`: the feature.
+- `turnedPulley.fs`: `buildTurnedPulley`, which builds every pulley a kind measures.
+- `lib/`: the kinds (`lib/kinds.ts`), each measuring its pulleys' dimensions from their layers: `lib/turned.ts` and
+  `lib/molded.ts`.
 - `pulleyTables.ts`: the catalog and every pulley's dimensions, which make the enums and data in
   `pulleyTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `pulleys.gen.json`. Run as
   `npx tsx featurescripts/pulleys/pulleyTables.ts measure <folder of STEP files> [part number...]`, it measures
@@ -85,25 +88,61 @@ Each aluminum pulley is centered on the origin, along Z:
 7. A `mateConnector` is at the origin, Z along the axis; a `topMateConnector` and `bottomMateConnector` are on its ends,
    pointing out of it.
 
-Every other pulley is centered too, and built from its vendor's own model (`layeredBody`):
+Every other pulley is centered too, and built by its kind (`lib/kinds.ts`) from what's measured of its vendor's model.
+Both kinds are built by `buildTurnedPulley`:
 
 1. Its teeth, Robot pulley's profile for its belt (`sketchPulleyProfile`), from `teethBottom` to `teethTop`: where
-   its vendor's teeth are. Their middle is cut out to 0.025 mm inside its core radius (0.25 mm inside their roots), so
-   the layers overlap them.
-2. The rest, in layers: each is its vendor's model cut between two heights, within the core radius between the teeth's
-   ends and whole beyond them, extruded between those heights (`extrudeLayers`, each section drawn by `skSection`). Its
-   hub, flanges, pockets and holes are in them. A layer whose section slopes between its ends is lofted from its
-   bottom's section to its top's instead (`loftLayer`), each loop on its own and its holes cut from its outline: a loop
-   alike at both ends is extruded. The bodies are united eight at a time (`uniteBodies`).
-3. Its bore, cut once through the layers (`cutBores`, with its measured outline), where `pulleyTables.ts`
-   (`throughBore`) could take it out of them: the narrowest hole about the axis, inside every other. A layer with a
-   wider hole there (a counterbore, a bearing's seat) keeps its own.
-4. Its cones about its axis (countersinks, chamfers, flanges' flares) cut smooth: each layer across one is its section
-   at the cone's fuller end, and what's between the cone and that end (a hole's whole inside, a rim's to 0.05 mm past
-   it), revolved about the axis, is cut away.
-5. Its mate connectors, as an aluminum one's.
+   its vendor's teeth are. Their middle is cut out to 0.025 mm inside its `coreRadius`, so the rest overlaps them.
+2. Its `profile` revolved about the axis: its hub, flanges and their flares, chamfers, counterbores, pockets turned
+   about the axis, and a round bore. Each loop is revolved on its own, and the bodies united.
+3. Its `posts` added: round bosses parallel to the axis, each its own profile revolved about its own axis.
+4. Its `holes` cut, the same way: screw holes, countersunk and counterbored ones included; its `pockets`, each a
+   sector of an annulus; and its countersinks about the axis (`cones`).
+5. Its bore cut through, where it isn't round: a hex across its flats (an HXL one with its corners filleted), a
+   SplineXS shaft's profile with its tips cut back, or its outline (8 mm keyed, Falcon).
+6. A molded one's engraving, as below; then its mate connectors, as an aluminum one's.
 
-`measurePulley` (in `pulleyTables.ts`) measures each:
+The kinds measure each from its layers (`turnedFields`):
+
+1. Each layer's faces are spans out from the axis: a face round the axis spans from its hole to its outside, its
+   outside taken as a circle as big. A round hole is the profile's; any other (a bore, a recess with lobes) leaves the
+   biggest circle about the axis it holds, and is cut on its own. A face beside the axis spanning most of its annulus
+   (a hub its notch cuts open) spans from the axis; a round one is a post; any other (lettering) is left out.
+2. The profile is these spans' outline, layer on layer, a sloped layer's spans straight from its bottom's to its top's.
+   A stair of layers up to 0.3 mm tall and 1 mm deep, a slope cut in layers, is straightened through each riser's
+   middle.
+3. Round holes and posts off the axis, followed up through the layers, each outlined as the profile is; those alike as
+   far out are one entry, with each one's angle.
+4. Other holes in a face are pockets: each its nearest and farthest from the axis, as wide as gives its area, centered
+   on its centroid, joined up through layers where they're alike. Ones under 1 mm² or 0.1 mm deep are lettering, left
+   out.
+5. Its `coreRadius` is how far its layers reach within its teeth, and its bore is the narrowest hole about the axis that
+   isn't round.
+
+The turned kind (`lib/turned.ts`) is every measured pulley but AndyMark's 39T kit: WCP's GT2, keyed and Falcon
+pulleys, their flanges pressed on; REV's, AndyMark's aluminum ones, Last Anvil's and The Thrifty Bot's, each machined
+from one piece; and AndyMark's 14T plastic pulley, its halves' pins and sockets its posts and holes. The molded kind
+(`lib/molded.ts`) is WCP's HXL pulleys, measured from `hxl-sections.json` the same way:
+
+1. Its teeth across 7/16 in. (WCP-2042's 0.444 in.), or a slice's 5/16 in.
+2. On a 9 mm one, a flat flange each side, 1.5 mm thick, from the core to the drawing's Outer Diameter, chamfered
+   toward the teeth and rounded on its face (`MOLDED_SHAPES`), revolved with its profile.
+3. Its core is WCP's: the recess in each face, the screws' counterbores, clearance and pilot holes, the bosses each half
+   stands in the other's sockets (on a slice, standing out of its faces), and the pockets between its ribs.
+4. WCP's engraving, cut 0.3 mm into each flange's face as above, each reading from its own side (`arcTextFacing`).
+
+AndyMark's 39T kit is still built from its vendor's model in layers (`layeredBody`):
+
+1. Its teeth, as above, their middle cut out to 0.025 mm inside its core radius (0.25 mm inside their roots).
+2. The rest, in layers: each is its vendor's model cut between two heights, within the core radius between the teeth's
+   ends and whole beyond them, extruded between those heights (`extrudeLayers`, each section drawn by `skSection`). A
+   layer whose section slopes between its ends is lofted from its bottom's section to its top's instead (`loftLayer`),
+   each loop on its own and its holes cut from its outline: a loop alike at both ends is extruded. The bodies are united
+   eight at a time (`uniteBodies`).
+3. Its bore, cut once through the layers (`cutBores`, with its measured outline), where `pulleyTables.ts`
+   (`throughBore`) could take it out of them.
+
+`measurePulley` (in `pulleyTables.ts`) measures each pulley but WCP's molded ones:
 
 1. It reads the model's solids but its screws and nuts: those under 3% of its biggest's volume (5% for AndyMark's 39T
    kit, whose screws are bigger). It fuses them into one where OpenCascade can.
@@ -125,29 +164,16 @@ Every other pulley is centered too, and built from its vendor's own model (`laye
    then its top's.
 8. It records the model's volume and size, which `pulleys.test.ts` checks the built pulley against.
 
-A molded (HXL) pulley is built the same way, from WCP's model (`layeredBody`):
-
-1. Its teeth, Robot pulley's profile again, across 7/16 in. (WCP-2042's 0.444 in., or a slice's 5/16 in.), with their
-   middle cut out to its core radius: inside their roots and the engraving.
-2. On a 9 mm one, a flat flange each side, 1.5 mm thick, from the core to the drawing's Outer Diameter, chamfered
-   toward the teeth and rounded on its face.
-3. Its core, in layers: each is WCP's model (its halves, the screws left out) cut between two heights of its faces
-   across the axis, within the core radius, and extruded between them. They hold the pockets inside its bore (molded
-   from where its halves meet, so they're closed inside a 9 mm one), its ribs and screw bosses, and the holes and nut
-   pockets through it. Each layer is a sketch of its section (`skSection`, from numbers in millimeters, which keep the
-   Feature Studio small), its faces found by a point in each. Each loop's pieces are joined end to end, and arcs too
-   short to be arcs drawn as lines, as `joined` does when it's generated. Its HXL bore is WCP's, cut once through them,
-   as a measured pulley's is.
-4. WCP's engraving, cut 0.3 mm into each flange's face as above, each reading from its own side (`arcTextFacing`).
+`measureSections` measures WCP's molded pulleys the same way, between the heights of their faces across the axis,
+within their core radius: inside their teeth's roots and their engraving.
 
 Every dimension is measured from its vendor's STEP file. `pulleys.test.ts` builds WCP's aluminum HTD ones (hex and
 SplineXS, with and without a boss, pocketed, both widths) and checks each is WCP's size and within 3% of its volume
-(`WCP_MODELS`, as OpenCascade read their STEP files); two molded slices against WCP's volumes, screws left out; and
-one measured pulley of each vendor and belt, and each kind of bore but AndyMark's 3/8 in. hex, against its model's
-width (exactly), size across (within 0.5 mm) and volume (within 4%; 8% for The Thrifty Bot's 11T, whose teeth are
-fuller than Robot pulley's). It checks AndyMark's 24T aluminum pulley's countersunk bore is cones, not steps, and within
-1% of its model's volume. The slowest pulleys to build offline (9 mm molded ones, AndyMark's 14T) are left to
-`fs render`.
+(`WCP_MODELS`, as OpenCascade read their STEP files). It builds every pulley a kind lists, and checks it's one part,
+its model's width and size across within 0.05 mm (a molded one's across its flanges, the drawing's; a slice's no wider
+than its teeth's lands), and its volume within its kind's tolerance: 4% for both, 8% for The Thrifty Bot's 11T, whose
+teeth are fuller than Robot pulley's. It checks AndyMark's 24T aluminum pulley's countersunk bore is cones, not steps,
+and within 1% of its model's volume. AndyMark's 39T kit, slow to build offline, is left to `fs render`.
 
 ## Issues found
 
@@ -158,15 +184,14 @@ fuller than Robot pulley's). It checks AndyMark's 24T aluminum pulley's counters
 - FRCDesignLib's Width options for AndyMark's plastic pulleys (single and double) aren't AndyMark's: here each is the
   kit AndyMark sells.
 - WCP sells its Falcon spline HTD 12T 15 mm wide (WCP-0319), not 9 mm as FRCDesignLib lists it.
-- A layered pulley's sloped faces are straight from one layer's end to the other's: a fillet is its chord. Where a
-  layer's ends don't match loop for loop (a draft running into a rib), it's steps at most 0.25 mm tall. A sloped layer
-  thinner than 0.3 mm, or whose ends don't match edge for edge, is a step at its middle.
-- Lofts are ruled, from each loop to its match: Onshape's opLoft may line the loops' vertices up differently than
-  OpenCascade's, which is untried.
-- Engraving is the vendor's where its model has it (WCP's keyed, Falcon HTD and GT2 SplineXS pulleys, AndyMark's 14T,
-  Last Anvil's). WCP's GT2 hex, Falcon GT2 and motor pinions, REV's, The Thrifty Bot's and AndyMark's aluminum
-  models have none. AndyMark's 39T kit is measured as before, engraving merged away: measuring it with engraving kept
-  crashes OpenCascade every time.
+- A kind's pulley is its model approximated, from the sections the model was measured in:
+  - its outline is straightened where steps between sections stand in for a slope: a draft or fillet is its chord;
+  - a pocket is a ring sector, as long round as it is wide where the model's is a kidney or a triangle;
+  - engraving, and a notch in a hub's end, are left out: pockets under 1 mm² are taken for lettering;
+  - a boss and the socket it sits in are revolved alike, so a gap between them closes.
+- AndyMark's 39T kit (am-2361a) alone is still layered. Its halves are each 15 mm, with drafted kidney windows, and
+  sections with nothing between its core and teeth, so its outline doesn't close. Its layers are most of
+  `pulleyTables.gen.fs` (0.4 MB of 0.56 MB). How fast Onshape regenerates them is untried.
 - The Thrifty Bot's 48T bearing bore pulley's part number isn't on its page. `TTB-48T` stands in, and is the part
   number the app shows for it. Replace it once The Thrifty Bot publishes the real one.
 
@@ -177,16 +202,13 @@ fuller than Robot pulley's). It checks AndyMark's 24T aluminum pulley's counters
   is one part, and WCP-2576 and WCP-2577 match the rest of the family.
 - WCP-1634 (18T, 9 mm, SplineXS) also has a notch on its -Z end; only the +Z one is cut.
 - Letter widths, and so the engraving's spacing, are Onshape's Open Sans, not WCP's font.
-- WCP's molded pulleys' sections are measured between the heights of their flat faces, never lofted, so their molds'
-  drafts are steps.
-- Layers are most of `pulleyTables.gen.fs` (about 2.8 MB: WCP's molded pulleys most of it, AndyMark's 39T kit 0.4 MB):
-  whether Onshape takes a Feature Studio that big, and how fast it regenerates 20 to 90 layers, is untried.
-- Offline, a 9 mm molded pulley took 2½ to 8 minutes to build (the 72T longest) and up to 750 MB of OpenCascade's
-  memory, which it doesn't give back: `fs render` building several in one process (`--check-all`, `--all`, or a page of
-  them all) crashes, and so do several such processes at once. Build them a few to a process, a process at a time.
-  These times are from before bores were cut once and splines drawn as arcs, which isn't yet timed.
-- A molded pulley's bore is WCP's, from its sections, not `core/bore.fs`'s `hxlBore` (from WCP's HXL sprockets).
-- Their material, Nylon 6/6, is a guess: WCP calls them plastic. Check it against a weight WCP publishes.
+- The Thrifty Bot's 11T pulleys (TTB-0061, TTB-0062, TTB-0125) are 7% lighter than their models, the most
+  of any kind's pulley; the rest are within 2.5%.
+- Robot pulley's grooves are shallower than WCP's HXL pulleys': they are up to 3.5% heavy.
+- Offline, a 9 mm molded pulley takes 15 to 30 seconds to build, as do WCP-1178, WCP-1179 and TTB-0125; the rest
+  take under 6. OpenCascade doesn't give its
+  memory back: every kind's pulley in one process runs it out, so each kind's tests are their own file.
+- WCP's molded pulleys' material, Nylon 6/6, is a guess: WCP calls them plastic. Check it against a weight WCP publishes.
 - WCP's models of its molded pulleys include thread-forming screws, three (six on the 60T and 72T), which hold
   a 9 mm one's halves together: Torx pan heads 4.06 mm across, threads about 2 mm across and 9.7 mm long. They aren't
   modeled: the fasteners set has only machine screws.
