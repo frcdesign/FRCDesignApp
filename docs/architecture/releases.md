@@ -193,15 +193,18 @@ whose reads and writes are answered from recorded data.
    naming the emulated document is answered by `EmulatedOnshape` there, and
    never sent. A production Worker sets no `EmulatedOnshape`, so nothing is
    answered.
-4. `EmulatedOnshape` answers from fixtures: Onshape's responses for a Part
-   Studio and an Assembly, recorded once from a real document and committed,
-   with its ids replaced by the emulated document's. A call they don't cover
-   is a handled error naming the endpoint, so a gap shows.
+4. `EmulatedOnshape` answers from a model of the emulated document, written in
+   TypeScript: a Part Studio of a few configured parts, and an Assembly of
+   instances of them. Each endpoint the app calls has a function building
+   Onshape's response from that model, typed by the app's own Onshape
+   response types. A call none covers is a handled error naming the
+   endpoint, so a gap shows.
 5. A write, such as an insert or a fasten, answers as Onshape would and
    changes nothing.
 
-Recording the fixtures calls Onshape once, with the owner's yes. A script does
-it, in the shape tests already mock Onshape in, so tests can use them too.
+Nothing is recorded from Onshape. A new page that calls a new endpoint adds a
+function for it, and the model grows with what the pages need. Tests can
+answer from the same model.
 
 `refuseReadOnlyWrite`, the `demo-document` store, `DemoDocument` and the demo
 strings go. The library document's `fs.toml` entry, its role, its `seed.toml`
@@ -341,7 +344,7 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 - The backend, and a contributor's document, are never loaded as a group. The
   app knows only the tabs a record names.
 - Production never offers Emulate Onshape, and never answers a call from
-  fixtures. An emulated call never reaches Onshape.
+  the emulated document. An emulated call never reaches Onshape.
 
 ## Failure and recovery
 
@@ -398,8 +401,9 @@ environment is enough. A Preview needs none: its pushes run inside it.
 records through its API spends no Onshape calls, and needs no token.
 
 **Emulation over demo mode.** Demo mode depends on a public document someone
-keeps, and only shows its reads. Fixtures need no document, show writes too,
-and are what tests can mock with. Production is for people's own documents,
+keeps, and only shows its reads. A generated document needs no document in
+Onshape, shows writes too, and changes with the code: a new endpoint or field
+is a function, not a recording to make again with the owner's calls. Production is for people's own documents,
 so it emulates nothing.
 
 **No analytics event.** Posting a release isn't something a person does in the
@@ -428,8 +432,8 @@ Each step is a pull request, and leaves every environment working.
    records, `fs`'s build running in the Worker, the push's Workflow, `branch`
    records and the contributor document's group. `fs` on a branch pushes to
    `FS_DOCUMENT`.
-6. **Emulating Onshape.** `EmulatedOnshape`, its fixtures and the script
-   recording them. Emulate Onshape outside production only. Demo mode and the
+6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
+   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode and the
    library document go. Independent of the steps before it.
 7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
    `insertables.is_generated`, the FeatureScripts webhook and the adoption go.
