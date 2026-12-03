@@ -76,3 +76,8 @@ export function nubBoreField(measured: ModelMeasurements): string {
 export function roundNubBoreField(measured: ModelMeasurements): string {
     return fsFields({ shape: string("round"), across: mm(round(2 * innerRadius(measured))) });
 }
+
+/** A bore the shape of one of the model's loops, for a bore its catalog's shapes don't draw: an `"outline"` bore. */
+export function outlineBoreField(loop: SectionEntity[]): string {
+    return fsFields({ shape: string("outline"), outline: "[" + loop.map(sectionEntity).join(", ") + "]" });
+}
