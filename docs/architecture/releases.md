@@ -48,9 +48,10 @@ Each is JSON, built by `fs` and posted to `POST /api/releases` with the
 environment's `RELEASE_TOKEN`. Every record holds:
 
 - `kind`: `parts` or `featurescript`.
-- `version`: `1.2.0`, or a test release's name.
+- `version`: `1.2.0`, a test release's name, or a draft's commit.
 - `source`: the document and version a part is inserted from, or a feature
-  added from. See [Where a release points](#where-a-release-points).
+  added from. See [Where a release points](#where-a-release-points). A
+  [draft](#drafts) has none.
 
 ### A part set's
 
@@ -93,6 +94,7 @@ points at a different document:
 | Soft, on `staging`    | staging    | the library's version  | the backend's version      |
 | Hard, `fs publish`    | production | the frontend's version | the frontend's version     |
 | Test, from any branch | named app  | the library's version  | the backend's version      |
+| Draft, a Preview      | it         | none                   | none                       |
 
 **Part sets on staging** use the library, `library` in `fs.toml`. A soft
 release builds the studios there too, and versions it. Every set, FRC's and
@@ -116,8 +118,36 @@ started from the seed. Nothing posts to it unless someone does so on purpose.
   request's Preview starts with them, as it starts with the seed's groups.
 - **A Preview's token** is made for it at deploy, as its
   `RENDER_TICKET_SECRET` is, and shown in its run's summary. With it, the
-  owner can post a test release to that Preview, to try a change that isn't
-  merged.
+  owner can post a test release to that Preview, to insert a change that
+  isn't merged.
+- **A pull request's own changes** reach its Preview as drafts, posted by its
+  deploy. See [Drafts](#drafts).
+
+### Drafts
+
+A draft is a record `fs` builds offline, from the branch alone. Everything in
+a record comes from the repo but `source` and the ids of tabs in it:
+
+- a part set's records and catalog, from its definition;
+- its configuration, from `ConfiguredStudio.configurationBody`;
+- its render source, from the branch's FeatureScript and `fs/std`;
+- a FeatureScript's name, description and icon.
+
+`fs draft --changed` writes a draft of every part set and FeatureScript the
+branch changed since staging. It calls Onshape for nothing. A Preview's deploy
+posts them to that Preview, after the seed's releases are restored.
+
+A draft replaces the release of the same name, as any post does. So the
+Preview shows the branch's parts: thumbnails rendered in the browser,
+metadata, STEP files and configuration options. It shows the branch's
+FeatureScripts' names, descriptions and icons.
+
+With no `source`, nothing in a draft can be inserted or added: the app hides
+both, as standalone mode does. A draft's studios have no tab, so their files
+are named by set, studio key and commit in place of a tab and microversion.
+
+To insert a part from the branch, post a test release over the draft. To add a
+feature, use Push FeatureScripts, as now.
 
 ## Storage
 
@@ -219,6 +249,8 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 - `POST /api/releases` accepts only the environment's `RELEASE_TOKEN`, which
   grants nothing else.
 - A part set appears in every group of its frontend document, and in no other.
+- What has no `source` can't be inserted or added. Only a Preview holds a
+  draft, and staging and production never do.
 
 ## Failure and recovery
 
@@ -261,6 +293,10 @@ environment is enough.
 **The seed copies production.** The seed stands for production. Copying its
 records through its API spends no Onshape calls, and needs no token.
 
+**Drafts, so a Preview shows its branch.** Seeing a change to a part set
+shouldn't need an Onshape release. A draft is everything a release holds but
+its tabs, which only inserting and adding need.
+
 **No analytics event.** Posting a release isn't something a person does in the
 app. Uses of placed parts, and adds of features, are recorded as now.
 
@@ -284,7 +320,9 @@ Each step is a pull request, and leaves every environment working.
    publish. Run `fs post` for every released set and feature, against staging
    and production. The seed copies production's releases, and a Preview gets
    its token.
-5. **Removing the old path.** The loads' manifest branches, `generated_sets`,
+5. **Drafts.** `fs draft`, posting drafts from a Preview's deploy, and the app
+   hiding insert and add for what has no `source`.
+6. **Removing the old path.** The loads' manifest branches, `generated_sets`,
    `insertables.is_generated`, the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release.
    [generated-parts.md](./generated-parts.md) and
