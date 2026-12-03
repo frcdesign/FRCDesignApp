@@ -16,6 +16,8 @@ import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
+import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
+import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -138,6 +140,26 @@ it.each([
     const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model}.json`), "utf8")) as { volume: number };
     expect(Math.abs((volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
 }, 300_000);
+
+it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
+    "%s wheel %s is one part, its model's size",
+    (_kind, model, tolerance) => {
+        const ref = studios.get("wheels/wheel")!;
+        const [key] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
+        const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
+        expect(built.parts()).toHaveLength(1);
+        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model.replace("/", "-")}.json`), "utf8")) as {
+            diameter: number;
+            width: number;
+            volume: number;
+        };
+        const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));
+        expect(Math.abs((hi[0] - lo[0]) * 1000 - measured.diameter)).toBeLessThan(0.05);
+        expect(Math.abs((hi[2] - lo[2]) * 1000 - measured.width)).toBeLessThan(0.05);
+        expect(Math.abs((volumeProperties(built.parts()[0]!.shape!).volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+    },
+    120_000
+);
 
 it.each([
     // Each drawing's outside diameter, and its overall width: its hub's, or its teeth's

@@ -109,9 +109,12 @@ do, `fs/src/cli/reduce-model.ts` reduces each vendor's STEP file to data a Featu
   (`reduceWithRollers`).
 
 `core/lib/sections.ts` writes the sections as sketch data and finds the points that pick each face's sketch
-regions, and core/sketchData.fs's `skSection` draws them. The wheels (`wheels/`) are built this way: their
-definition's `measure` script runs each model in a process of its own, since OpenCascade's WebAssembly crashes now and
-then after many booleans, and writes what it reads to `vendor/models/`.
+regions, and core/sketchData.fs's `skSection` draws them. The wheels' definition's `measure` script runs each model in
+a process of its own, since OpenCascade's WebAssembly crashes now and then after many booleans, and writes what it
+reads to `vendor/models/`.
+
+A wheel is built from its reduction only until its kind has a builder of its own, which takes a few dimensions
+measured off its model (see `featurescripts/wheels/wheels.md`, "Kinds").
 
 ## Trying a change
 

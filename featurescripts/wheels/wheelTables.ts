@@ -1,7 +1,7 @@
 /**
- * FRCDesign's library wheels, generated for FRCDesignApp: each vendor's wheels, each built from its vendor's STEP file as
- * `fs/src/cli/reduce-model.ts` reduces it: its outline revolved, less what's cut along its axis and with what's added
- * beyond it.
+ * FRCDesign's library wheels, generated for FRCDesignApp: each vendor's wheels, each built by its kind (`lib/kinds.ts`) from
+ * dimensions measured off its vendor's STEP file. A model no kind lists yet is built from `fs/src/cli/reduce-model.ts`'s
+ * reduction: its outline revolved, less what's cut along its axis and with what's added beyond it.
  *
  * The catalog is `catalog/<folder>.json`, one per folder of FRCDesign's Wheels document (`CatalogFile`), so each folder's
  * wheels are added on their own. The studio asks Vendor, Type, Bore, Size and Durometer, each offering only what's made
@@ -23,6 +23,7 @@ import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import type { CutLayer, Reduced, Roller, SectionFace } from "../../fs/src/cli/reduce-model.ts";
+import { KINDS, kindOf } from "./lib/kinds.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MODELS_FOLDER = join(FOLDER, "vendor", "models");
@@ -416,12 +417,28 @@ function rollersField(rollers: Roller[], model: string): string {
     return "[" + kinds.join(", ") + "]";
 }
 
-/** A model's outline and cuts, and its rollers, as FeatureScript, numbers in millimeters. */
+for (const kind of KINDS) {
+    for (const model of kind.models) {
+        if (MEASURED[model] === undefined) throw new Error(`${kind.id} lists ${model}, which isn't measured`);
+    }
+}
+
+/**
+ * A model as its kind's builder takes it: its dimensions, or, where no kind lists it, its outline and cuts and its
+ * rollers, numbers in millimeters.
+ */
 function modelFields(model: string): string {
     const measured = MEASURED[model];
     if (measured === undefined) throw new Error(`${model} isn't measured: run measure (see wheelTables.ts)`);
     const halfWidth = pyRound(measured.width / 2, 4);
+    const kind = kindOf(model);
+    if (kind !== undefined) {
+        const wheels = CATALOG.filter((wheel) => wheel.model === model);
+        if (new Set(wheels.map((wheel) => wheel.bore)).size > 1) throw new Error(`${model} is sold with several bores, and is built with one`);
+        return fields({ kind: string(kind.id), ...kind.fields(measured, wheels[0]!), halfWidth: mm(halfWidth) });
+    }
     return fields({
+        kind: string("sliced"),
         outline: facesFields(measured.outline, `${model}'s outline`),
         cuts: cutsField(measured.cuts, model),
         ...(measured.rollers ? { rollers: rollersField(measured.rollers, model) } : {}),
@@ -462,7 +479,7 @@ export const CONTENTS = [
             "\n};"
     ),
     new Code(
-        "/** Each model's outline, revolved about Z, and its cuts along Z, numbers in millimeters (see wheelTables.ts). */\n" +
+        "/** Each model, as its kind's builder takes it (see wheelTables.ts's `modelFields`). */\n" +
             "export const WHEEL_MODELS = {\n" +
             Object.keys(MEASURED)
                 .sort()

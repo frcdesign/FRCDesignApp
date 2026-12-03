@@ -3,10 +3,15 @@
 ## Summary
 
 FRCDesign's library wheels, generated for FRCDesignApp: `libraryWheel`, each vendor's wheels built from its own model,
-in one Part Studio whose configuration sets every parameter. Files: `wheels.fs` (the feature), `wheelTables.ts` (the
-catalog: each wheel, its configuration and properties, the enums and data in `wheelTables.gen.fs`, the Part Studio's
-configuration, and FRCDesign's manifest `wheels.gen.json`), and `vendor/models/` (what's read of each vendor's STEP
-file, by `fs/src/cli/reduce-model.ts`).
+in one Part Studio whose configuration sets every parameter. Files:
+
+- `wheels.fs`: the feature.
+- `wheelTables.ts`: the catalog. It holds each wheel, its configuration and properties, the enums and data in
+  `wheelTables.gen.fs`, the Part Studio's configuration, and FRCDesign's manifest `wheels.gen.json`.
+- A builder per kind of wheel (`revolvedWheel.fs`, `flexWheel.fs` and the rest), with what they share in
+  `wheelGeometry.fs`.
+- `lib/`: each kind's models, and how its dimensions are measured (`lib/kinds.ts`).
+- `vendor/models/`: what's read of each vendor's STEP file, by `fs/src/cli/reduce-model.ts`.
 
 Unreleased. It's a part set (`[parts.wheels]`, see docs/featurescripts/parts.md) with no frontend document yet: build
 it, or release it to a library, to try it. Its Part Studio, Wheel, is built from its definition's `STUDIOS`, never by
@@ -83,8 +88,38 @@ a Type, whatever the vendor calls them: AndyMark's compliant wheels and Swyft's 
 A Size names the diameter and width, and what tells wheels that size apart (`3 in x 1 in, 6 spoke`, `5 in x 1/2 in, 9
 teeth`). The default is WCP's 4 in x 1 in, 30A flex wheel on 1/2 in. hex.
 
-Each wheel is its vendor's model, as `reduce-model.ts` reduces it (`npx tsx featurescripts/wheels/wheelTables.ts measure
-<folder>`):
+### Kinds
+
+Each wheel is built by its model's kind: a FeatureScript builder for one shape of wheel, from a few dimensions.
+`lib/kinds.ts` lists the kinds, and each kind's file in `lib/` lists its models and measures them:
+
+| Kind | Builder | Shape |
+| --- | --- | --- |
+| `revolved` | `buildRevolvedWheel` | A solid disc or roller, crowned, with its bore |
+| `flex` | `buildFlexWheel` | Windows between straight or curved spokes; notches round the rim |
+| `star` | `buildStarWheel` | Tapered teeth round a hub |
+| `stealth` | `buildStealthWheel` | A crowned tread over a grooved, pocketed hub |
+| `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows and nut pockets |
+| `molded` | `buildMoldedWheel` | AndyMark's molded wheels: a bearing hub, a windowed web, a grooved rim |
+| `omni` | `buildOmniWheel` | Hub plates and two rows of barrel rollers |
+| `mecanum` | `buildMecanumWheel` | One row of rollers at 45° |
+
+Only `revolved` builds wheels so far. The other builders throw, and list no models.
+
+A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
+bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `wheelGeometry.fs`
+holds what builders share:
+
+- `cutWheelBore` cuts a bore through `cutBores` (`core/bore.fs`).
+- `cutWindows` cuts a ring of windows between spokes of one width, their corners filleted (`windowSection`).
+
+The geometry tests build one configuration of every model a kind lists. Each must be one part, its model's diameter and
+width to 0.05 mm, and its model's volume to the kind's `tolerance`.
+
+### Models no kind lists
+
+A model no kind lists yet is built by `buildSlicedWheel` (`slicedWheel.fs`), from its vendor's model as
+`reduce-model.ts` reduces it (`npx tsx featurescripts/wheels/wheelTables.ts measure <folder>`):
 
 1. Its solids are moved onto the Z axis: the axis is the one whose two crossing extents match, through the center of
    mass, centered along it.
@@ -110,7 +145,7 @@ model's rollers are solids of their own `reduceWithRollers` reduces them apart:
 
 A surface model's faces, as WCP's are, are sewn into solids first.
 
-The feature looks its wheel up in `WHEELS` (`resolveChoices`, from bearings.fs), then `buildWheel`:
+`buildSlicedWheel` builds the reduction:
 
 1. Sketches the outline in the XZ plane and revolves it about Z.
 2. Extrudes each layer's added faces up from its bottom, and unites them with it.
@@ -120,7 +155,10 @@ The feature looks its wheel up in `WHEELS` (`resolveChoices`, from bearings.fs),
 5. Builds each kind of roller the same way at the origin, patterns it to every placement's frame, turned round Z for
    each copy, and unites the copies with the wheel.
 
-Then mate connectors: at the origin, pointing up, and on each face, pointing out. Nothing is tried and caught: a failed
+### The feature
+
+The feature looks its wheel up in `WHEELS` (`resolveChoices`, from `core/choices.fs`), then builds it with
+`buildWheel`, which picks its kind's builder. Then mate connectors: at the origin, pointing up, and on each face, pointing out. Nothing is tried and caught: a failed
 operation fails the feature.
 
 ## Issues found
