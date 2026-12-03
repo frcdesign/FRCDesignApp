@@ -4,6 +4,7 @@ import { type Db } from "../../db/client";
 import { generatedSets } from "../../db/schema";
 import { type LibraryId } from "../library/library-id";
 import { type GeneratedFeature, type ReleasedCatalog } from "./manifest";
+import { releasedFeatures } from "../releases/store";
 
 export interface GeneratedSetRow extends ReleasedCatalog {
     libraryId: LibraryId;
@@ -46,15 +47,16 @@ export async function getGeneratedSet(
     return row && { ...row, catalog: row.catalog as Record<string, unknown> };
 }
 
-/** Every loaded set's studio features, each once. */
+/** Every loaded or released set's studio features, each once. */
 export async function generatedFeatures(db: Db): Promise<GeneratedFeature[]> {
     const rows = await db
         .select({ features: generatedSets.features })
         .from(generatedSets);
     const byType = new Map(
-        rows
-            .flatMap((row) => Object.values(row.features))
-            .map((feature) => [feature.type, feature])
+        [
+            ...rows.flatMap((row) => Object.values(row.features)),
+            ...(await releasedFeatures(db)).map(({ feature }) => feature)
+        ].map((feature) => [feature.type, feature])
     );
     return [...byType.values()];
 }

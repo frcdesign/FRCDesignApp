@@ -1,8 +1,10 @@
 import { eq } from "drizzle-orm";
 import { type Db } from "../../db/client";
-import { configurations, generatedSets, insertables } from "../../db/schema";
+import { configurations, insertables } from "../../db/schema";
 import { type ConfigurationParameter } from "../configurations/contract";
 import { type ThumbnailSubject } from "../thumbnails/keys";
+import { releasedPartSet } from "../releases/store";
+import { getGeneratedSet } from "./store";
 
 /** A generated insertable, as the parts cache knows it: its release's folder and its studio there. */
 export interface GeneratedPart {
@@ -24,43 +26,34 @@ export async function generatedPartOf(
             libraryId: insertables.libraryId,
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
-            isGenerated: insertables.isGenerated
+            partSet: insertables.partSet,
+            studioKey: insertables.studioKey
         })
         .from(insertables)
         .where(eq(insertables.id, insertableId))
         .get();
-    if (!row?.isGenerated) return undefined;
-    const sets = await db
-        .select({
-            features: generatedSets.features,
-            catalog: generatedSets.catalog
-        })
-        .from(generatedSets)
-        .where(eq(generatedSets.libraryId, row.libraryId));
-    for (const set of sets) {
-        const studio = Object.entries(set.features).find(
-            ([, feature]) => feature.elementId === row.elementId
-        )?.[0];
-        const release = (set.catalog as Record<string, unknown>).partFiles;
-        if (studio === undefined || typeof release !== "string") continue;
-        const parameters =
-            (
-                await db
-                    .select({ parameters: configurations.parameters })
-                    .from(configurations)
-                    .where(eq(configurations.insertableId, insertableId))
-                    .get()
-            )?.parameters ?? [];
-        return {
-            libraryId: row.libraryId,
-            release,
-            studio,
-            subject: {
-                elementId: row.elementId,
-                microversionId: row.microversionId
-            },
-            parameters
-        };
-    }
-    return undefined;
+    if (!row?.partSet || !row.studioKey) return undefined;
+    const release =
+        (await releasedPartSet(db, row.partSet))?.partFiles ??
+        (await getGeneratedSet(db, row.libraryId, row.partSet))?.catalog
+            .partFiles;
+    if (typeof release !== "string") return undefined;
+    const parameters =
+        (
+            await db
+                .select({ parameters: configurations.parameters })
+                .from(configurations)
+                .where(eq(configurations.insertableId, insertableId))
+                .get()
+        )?.parameters ?? [];
+    return {
+        libraryId: row.libraryId,
+        release,
+        studio: row.studioKey,
+        subject: {
+            elementId: row.elementId,
+            microversionId: row.microversionId
+        },
+        parameters
+    };
 }

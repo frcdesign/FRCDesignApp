@@ -38,6 +38,8 @@ const studioSchema = z.object({
     /** Its tab in `source`. */
     elementId: text,
     microversionId: text,
+    /** The id of its `feature` in that tab: a fasten mate names its mate connector `<featureId>.<mateConnector>`. */
+    featureId: text,
     /** As Onshape stores it (`GET /elements/.../configuration`). */
     configuration: json,
     records: z.array(json)

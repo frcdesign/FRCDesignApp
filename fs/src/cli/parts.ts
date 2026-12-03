@@ -612,6 +612,7 @@ export async function partSetRecordAt(
             frontendElementId: frontendTabs[key],
             elementId,
             microversionId: microversions.get(elementId),
+            featureId: await remote.featureIdOf(source, elementId, String(entry.feature)),
             configuration: await remote.configuration(source, elementId)
         };
         delete studio.location;

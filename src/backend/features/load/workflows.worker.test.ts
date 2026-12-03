@@ -6,7 +6,14 @@ import {
 import { asc, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../../db/client";
-import { groups, libraries, PLACEHOLDER_VERSION_ID } from "../../db/schema";
+import {
+    groups,
+    insertables,
+    libraries,
+    PLACEHOLDER_VERSION_ID
+} from "../../db/schema";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import {
     TEST_GROUP_ID,
     TEST_LIBRARY_ID,
@@ -204,6 +211,38 @@ describe("ReloadLibraryWorkflow", () => {
         // So the build status, cached under the version, drops the hold.
         expect(rebuild).toHaveBeenCalledOnce();
         expect(await readVersion()).toBeGreaterThan(startVersion ?? 0);
+    });
+
+    it("places a group's released sets without asking Onshape, when only placing", async () => {
+        await storePartSet(db, env.PARTS, partSetRecord({ frontend: "doc-a" }));
+        const getDocument = vi.spyOn(DocumentEndpoints, "getDocument");
+        const rebuild = vi.spyOn(LibraryDb, "rebuildSearchDb");
+
+        await runReload("placing", { ...RELOAD, placeOnly: true });
+
+        expect(loaded).toEqual([]);
+        expect(getDocument).not.toHaveBeenCalled();
+        expect(Registration.ensureWebhook).not.toHaveBeenCalled();
+        const placed = await db
+            .select({ groupId: insertables.groupId })
+            .from(insertables)
+            .all();
+        expect(placed.map((row) => row.groupId)).toEqual(["a", "a"]);
+        expect(rebuild).toHaveBeenCalledOnce();
+    });
+
+    it("places a group's released sets when its version is unchanged", async () => {
+        await storePartSet(db, env.PARTS, partSetRecord({ frontend: "doc-a" }));
+        vi.spyOn(VersionEndpoints, "getLatestVersion").mockResolvedValue({
+            id: "inst-1",
+            name: "V1",
+            createdAt: new Date().toISOString()
+        });
+
+        await runReload("unchanged-placing", RELOAD);
+
+        expect(loaded).toEqual([]);
+        expect(await db.select().from(insertables).all()).toHaveLength(2);
     });
 
     it("leaves the library alone when nothing changed", async () => {

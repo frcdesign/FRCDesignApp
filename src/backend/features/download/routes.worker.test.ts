@@ -132,7 +132,7 @@ describe("step export routes", () => {
         async function generated(): Promise<string> {
             await db
                 .update(insertables)
-                .set({ isGenerated: true })
+                .set({ partSet: "fasteners", studioKey: "screw" })
                 .where(eq(insertables.id, TEST_PART_STUDIO_ID));
             const row = await db
                 .select({ microversionId: insertables.microversionId })

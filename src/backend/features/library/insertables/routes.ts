@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { handledError, internalError } from "../../../lib/api-error";
 import { getFastenerSet } from "../../auto-assembly/fastener-set";
 import { generatedFeatures } from "../../generated-parts/store";
@@ -122,7 +122,7 @@ insertableRoutes.post(
                 elementId: insertables.elementId,
                 elementType: insertables.elementType,
                 buildIssues: insertables.buildIssues,
-                isGenerated: insertables.isGenerated
+                isGenerated: isNotNull(insertables.partSet).mapWith(Boolean)
             })
             .from(insertables)
             .where(inLibrary(libraryId, insertableId))
@@ -198,7 +198,7 @@ async function reindex(
             elementType: insertables.elementType,
             isOpenComposite: insertables.isOpenComposite,
             buildIssues: insertables.buildIssues,
-            isGenerated: insertables.isGenerated,
+            isGenerated: isNotNull(insertables.partSet).mapWith(Boolean),
             parameters: configurations.parameters
         })
         .from(insertables)

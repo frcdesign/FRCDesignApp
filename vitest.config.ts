@@ -106,7 +106,8 @@ export default defineConfig({
                                 bindings: {
                                     TEST_MIGRATIONS: migrations,
                                     RENDER_TICKET_SECRET:
-                                        "test-render-ticket-secret"
+                                        "test-render-ticket-secret",
+                                    RELEASE_TOKEN: "test-release-token"
                                 },
                                 // Bound in Previews alone, which wrangler.jsonc doesn't declare.
                                 r2Buckets: ["SEED"]

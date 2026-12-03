@@ -1,0 +1,248 @@
+/** The release records this environment was sent, and the part sets they place. */
+import { and, eq, sql } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
+import { type Db } from "../../db/client";
+import { releases, releaseStudios } from "../../db/schema";
+import { renderSourceKey } from "../generated-parts/render-contract";
+import type { GeneratedFeature } from "../generated-parts/manifest";
+import type {
+    PartSetRecord,
+    StudioRecord
+} from "../../../../fs/src/cli/release-record.ts";
+import type { StoredRelease } from "./record";
+
+/**
+ * Writes the render source, then replaces the set's row and studios of the
+ * record's track in one batch, so a load never reads half a release.
+ */
+export async function storePartSet(
+    db: Db,
+    parts: R2Bucket,
+    record: PartSetRecord
+): Promise<void> {
+    const { studios, renderSource, ...stored } = record;
+    const key = renderSourceKey(record.partFiles);
+    if (!(await parts.head(key))) {
+        await parts.put(key, JSON.stringify(renderSource), {
+            httpMetadata: { contentType: "application/json" }
+        });
+    }
+    const row = {
+        kind: record.kind,
+        name: record.set,
+        track: record.track,
+        frontend: record.frontend,
+        record: stored as StoredRelease,
+        storedAt: new Date()
+    };
+    const writes: BatchItem<"sqlite">[] = [
+        db
+            .insert(releases)
+            .values(row)
+            .onConflictDoUpdate({
+                target: [releases.kind, releases.name, releases.track],
+                set: row
+            }),
+        db
+            .delete(releaseStudios)
+            .where(
+                and(
+                    eq(releaseStudios.set, record.set),
+                    eq(releaseStudios.track, record.track)
+                )
+            ),
+        ...Object.entries(studios).map(([studioKey, studio]) =>
+            db.insert(releaseStudios).values({
+                set: record.set,
+                track: record.track,
+                studioKey,
+                studio
+            })
+        )
+    ];
+    await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+}
+
+/** A released set's stored record, less its studios. */
+export async function releasedPartSet(
+    db: Db,
+    set: string
+): Promise<StoredRelease | undefined> {
+    const row = await db
+        .select({ record: releases.record })
+        .from(releases)
+        .where(
+            and(
+                eq(releases.kind, "parts"),
+                eq(releases.name, set),
+                eq(releases.track, "released")
+            )
+        )
+        .get();
+    return row?.record;
+}
+
+/** A studio of a released set, with what its set's record says of them all. */
+export interface ReleasedStudio {
+    set: string;
+    studioKey: string;
+    studio: StudioRecord;
+    release: StoredRelease;
+    /** When the record was stored. */
+    storedAt: Date;
+}
+
+/** Every studio of every released set whose frontend is the document: what its groups show. */
+export async function releasedStudiosOf(
+    db: Db,
+    frontend: string
+): Promise<ReleasedStudio[]> {
+    return db
+        .select({
+            set: releaseStudios.set,
+            studioKey: releaseStudios.studioKey,
+            studio: releaseStudios.studio,
+            release: releases.record,
+            storedAt: releases.storedAt
+        })
+        .from(releases)
+        .innerJoin(
+            releaseStudios,
+            and(
+                eq(releaseStudios.set, releases.name),
+                eq(releaseStudios.track, releases.track)
+            )
+        )
+        .where(
+            and(
+                eq(releases.kind, "parts"),
+                eq(releases.track, "released"),
+                eq(releases.frontend, frontend)
+            )
+        );
+}
+
+/** One studio of a released set. */
+export async function releasedStudio(
+    db: Db,
+    set: string,
+    studioKey: string
+): Promise<ReleasedStudio | undefined> {
+    const [row] = await db
+        .select({
+            set: releaseStudios.set,
+            studioKey: releaseStudios.studioKey,
+            studio: releaseStudios.studio,
+            release: releases.record,
+            storedAt: releases.storedAt
+        })
+        .from(releases)
+        .innerJoin(
+            releaseStudios,
+            and(
+                eq(releaseStudios.set, releases.name),
+                eq(releaseStudios.track, releases.track)
+            )
+        )
+        .where(
+            and(
+                eq(releases.kind, "parts"),
+                eq(releases.track, "released"),
+                eq(releases.name, set),
+                eq(releaseStudios.studioKey, studioKey)
+            )
+        );
+    return row;
+}
+
+/** Reads one field of a studio, leaving its records in D1. */
+const studioField = (path: string) =>
+    sql<string | null>`json_extract(${releaseStudios.studio}, ${path})`;
+
+/** A released studio: its set and key, and its tab in its source, feature and mate connectors. */
+export interface ReleasedFeature {
+    set: string;
+    studioKey: string;
+    feature: GeneratedFeature;
+}
+
+/** Each released studio's feature, of one set or all. */
+export async function releasedFeatures(
+    db: Db,
+    set?: string
+): Promise<ReleasedFeature[]> {
+    const rows = await db
+        .select({
+            set: releaseStudios.set,
+            studioKey: releaseStudios.studioKey,
+            elementId: studioField("$.elementId"),
+            type: studioField("$.feature"),
+            mateConnector: studioField("$.mateConnector"),
+            topMateConnector: studioField("$.topMateConnector")
+        })
+        .from(releaseStudios)
+        .where(
+            and(
+                eq(releaseStudios.track, "released"),
+                set === undefined ? undefined : eq(releaseStudios.set, set)
+            )
+        );
+    return rows.map((row) => ({
+        set: row.set,
+        studioKey: row.studioKey,
+        feature: {
+            elementId: row.elementId ?? "",
+            type: row.type ?? "",
+            mateConnector: row.mateConnector ?? undefined,
+            ...(row.topMateConnector !== null && {
+                topMateConnector: row.topMateConnector
+            })
+        }
+    }));
+}
+
+/** The sets released for a document, and every tab their studios name there or in their source. */
+export interface ReleasedTabs {
+    sets: string[];
+    /** Each studio's `frontendElementId` and `elementId`. */
+    tabs: string[];
+}
+
+export async function releasedTabsOf(
+    db: Db,
+    frontend: string
+): Promise<ReleasedTabs> {
+    const rows = await db
+        .select({
+            set: releaseStudios.set,
+            frontendElementId: studioField("$.frontendElementId"),
+            elementId: studioField("$.elementId")
+        })
+        .from(releases)
+        .innerJoin(
+            releaseStudios,
+            and(
+                eq(releaseStudios.set, releases.name),
+                eq(releaseStudios.track, releases.track)
+            )
+        )
+        .where(
+            and(
+                eq(releases.kind, "parts"),
+                eq(releases.track, "released"),
+                eq(releases.frontend, frontend)
+            )
+        );
+    return {
+        sets: [...new Set(rows.map((row) => row.set))],
+        tabs: [
+            ...new Set(
+                rows.flatMap((row) =>
+                    [row.frontendElementId, row.elementId].filter(
+                        (tab): tab is string => tab !== null
+                    )
+                )
+            )
+        ]
+    };
+}

@@ -1,7 +1,8 @@
 # Releases
 
-**Status: proposed.** Only step 1 of [Building it](#building-it) is built:
-`fs` writes records to files ([fs-cli.md](../featurescripts/fs-cli.md#release-records)). Once the rest is,
+**Status: proposed.** Steps 1 and 2 of [Building it](#building-it) are built.
+`fs` writes records to files ([fs-cli.md](../featurescripts/fs-cli.md#release-records)). The app takes a part set's
+record and places it ([What's built](#whats-built)). Once the rest is,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -73,6 +74,8 @@ Each is JSON, built by `fs`. Every record holds:
     - name, feature, and mate connector ids, as the manifest holds them now;
     - `frontendElementId`: its tab in the frontend;
     - `elementId` and `microversionId`: its tab in `source`;
+    - `featureId`: its feature's id there, which a fasten mate names its mate
+      connector by (`<featureId>.<mateConnector>`);
     - its configuration, as Onshape stores it;
     - its records.
 - `catalog`: the manifest less its studios, as today.
@@ -412,6 +415,42 @@ so it emulates nothing.
 **No analytics event.** Posting a release isn't something a person does in the
 app. Uses of placed parts, and adds of features, are recorded as now.
 
+## What's built
+
+Step 2's code:
+
+| Path                                      | Role                                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| `src/backend/features/releases/routes.ts` | `POST /api/releases`: the token, the record, the placement loads          |
+| `src/backend/features/releases/store.ts`  | `storePartSet`, `releasedStudiosOf`, `releasedTabsOf`, `releasedFeatures` |
+| `src/backend/features/releases/place.ts`  | `placeReleasedSets`, `planPlacement`: placing a group's released sets     |
+| `src/backend/features/load/workflows.ts`  | `placeOnly`: a placement load                                             |
+| `src/backend/features/load/load-group.ts` | `isPlaced`: the rows a load leaves to placement                           |
+| `src/__test_utils__/release-fixtures.ts`  | `partSetRecord`: a fasteners record, for tests                            |
+
+What it does beyond the design above:
+
+- The endpoint takes only `released` part set records. It answers 400 to a
+  FeatureScript's or a `branch` one, and 503 where `RELEASE_TOKEN` is unset.
+- It checks each studio's records as a load reads them, and answers 400 to
+  ones it can't read.
+- A placement load places every studio again, since a record posted again can
+  change one at the same version. An ordinary load places only a studio whose
+  row differs from its release: its version, tab or microversion, or a failed
+  load.
+- A placed studio's `version_created_at` is when its record was stored. A
+  record carries no version date.
+- Adoption takes the group's row of the studio's set and key, which a load of
+  its manifest wrote. Failing that, it takes the row on its
+  `frontendElementId` that has no set. A row of a released set that no
+  release names is deleted, as is any other row on a released frontend tab.
+- A new placed studio takes its frontend tab's place when a load read the
+  document's tabs. A placement load puts it after the rest.
+- `generated_sets` still serves every set with no stored release. Fasten
+  detection reads released studios' features beside it (`generatedFeatures`).
+- `insertables.is_generated` is gone already. Its migration filled `part_set`
+  and `studio_key` from `generated_sets`.
+
 ## Building it
 
 Each step is a pull request, and leaves every environment working.
@@ -439,6 +478,6 @@ Each step is a pull request, and leaves every environment working.
    each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode and the
    library document go. Independent of the steps before it.
 7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
-   `insertables.is_generated`, the FeatureScripts webhook and the adoption go.
+   the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
    releases to a library go.

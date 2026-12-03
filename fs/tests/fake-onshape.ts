@@ -368,6 +368,11 @@ export class FakeOnshape implements Remote {
         return this.modeled.has(elementId);
     }
 
+    async featureIdOf(_instance: InstancePath, elementId: string, _featureType: string): Promise<string | undefined> {
+        this.calls.add("feature_id");
+        return "F" + elementId;
+    }
+
     async createPartStudio(instance: InstancePath, name: string): Promise<string> {
         this.calls.add("create_part_studio");
         return this.addPartStudio(name, [], instance.documentId, instance.instanceId);

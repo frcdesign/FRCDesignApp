@@ -105,7 +105,7 @@ export async function getLibraryOut(
             largeThumbnailUrl: ins.largeThumbnailUrl ?? undefined,
             isConfigurable: configurableIds.has(ins.id),
             vendors: ins.vendors,
-            isGenerated: ins.isGenerated
+            isGenerated: ins.partSet !== null
         } satisfies InsertableOut;
     }
 

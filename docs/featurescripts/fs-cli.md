@@ -746,6 +746,7 @@ A part set's record holds, for each studio:
 
 - its tab in the frontend, and in the version it points at;
 - its configuration as Onshape stores it, read back from that version;
+- the id of its feature there, which a fasten mate names its mate connector by;
 - its name, feature, mate connectors and records, from the manifest.
 
 It also holds the manifest's catalog and the render source. For staging to insert from the backend's version, a release

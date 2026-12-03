@@ -145,6 +145,8 @@ export interface Remote {
     frontendTabs(instance: InstancePath): Promise<FrontendTab[]>;
     /** Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open). */
     hasFeatures(instance: InstancePath, elementId: string): Promise<boolean>;
+    /** The id of a Part Studio's one feature of a type, or undefined without one. */
+    featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined>;
     /** Creates an empty Part Studio at the top level; returns its element id. */
     createPartStudio(instance: InstancePath, name: string): Promise<string>;
     /** The file in the blob tab named `name`, or null without one. */
@@ -301,6 +303,12 @@ export class OnshapeRemote implements Remote {
     async hasFeatures(instance: InstancePath, elementId: string): Promise<boolean> {
         const features = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
         return Boolean(features.features?.length);
+    }
+
+    async featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined> {
+        const list = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
+        const features: { featureId: string; featureType: string }[] = list.features ?? [];
+        return features.find((feature) => feature.featureType === featureType)?.featureId;
     }
 
     async createPartStudio(instance: InstancePath, name: string): Promise<string> {

@@ -1,5 +1,5 @@
 import { NonRetryableError } from "cloudflare:workflows";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull, notInArray, or } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db, getDb } from "../../db/client";
 import { chunkForInArray } from "../../db/chunk";
@@ -46,6 +46,8 @@ import {
 import { releaseHold } from "./holds";
 import { ONSHAPE_STEP_RETRIES, uploadThumbnailsStep } from "./steps";
 import { deleteStaleThumbnails } from "../thumbnails/reconcile";
+import { releasedTabsOf, type ReleasedTabs } from "../releases/store";
+import { placeReleasedSets } from "../releases/place";
 
 interface GroupLoadResult {
     loadedElements: number;
@@ -87,8 +89,21 @@ export async function loadGroup(
         `stored-insertables-${groupId}`,
         () => fetchStoredInsertables(ctx, groupId)
     );
+    // Placement writes what a release names; the load leaves those tabs and rows alone
+    const released = await ctx.step.do(`released-tabs-${groupId}`, () =>
+        releasedTabsOf(getDb(ctx.env.DB), versionPath.documentId)
+    );
+    const releasedTabs = new Set(released.tabs);
+    const handMade = storedInsertables.filter(
+        (row) => !isPlaced(row, released)
+    );
 
-    const generatedTabs = await readGeneratedTabsStep(ctx, target, contents);
+    const generatedTabs = await readGeneratedTabsStep(
+        ctx,
+        target,
+        contents,
+        released.sets
+    );
 
     // Wrap in a step so new UUIDs are deterministic
     const insertablesToLoad = await ctx.step.do(
@@ -98,21 +113,19 @@ export async function loadGroup(
                 selectInsertablesToLoad(
                     target,
                     insertableTabs,
-                    storedInsertables,
+                    handMade,
                     forceReload,
-                    generatedTabs
+                    generatedTabs,
+                    releasedTabs
                 )
             )
     );
     // Removal and reorder detection are both pure, so neither needs a step.
     const removedInsertableIds = findRemovedInsertables(
         insertableTabs,
-        storedInsertables
+        handMade
     );
-    const movedInsertables = findMovedInsertables(
-        insertableTabs,
-        storedInsertables
-    );
+    const movedInsertables = findMovedInsertables(insertableTabs, handMade);
 
     const failed = await loadInsertables(ctx, insertablesToLoad);
 
@@ -123,8 +136,24 @@ export async function loadGroup(
             thumbnailUrls,
             removedInsertableIds,
             movedInsertables,
-            failed
+            failed,
+            placedSets: released.sets
         })
+    );
+
+    await placeReleasedSets(
+        ctx,
+        {
+            libraryId: target.libraryId,
+            groupId,
+            documentId: versionPath.documentId
+        },
+        {
+            force: forceReload,
+            tabOrder: Object.fromEntries(
+                insertableTabs.map((tab, sortOrder) => [tab.id, sortOrder])
+            )
+        }
     );
 
     // After the save, so the rows name what this load stored.
@@ -232,6 +261,8 @@ interface SaveGroupInput {
     /** Stored insertables the document's tab order moved, and where to. */
     movedInsertables: InsertableOrder[];
     failed: FailedInsertable[];
+    /** The sets placed in the group, whose rows point at their release's version. */
+    placedSets: string[];
 }
 
 async function saveGroup(
@@ -286,7 +317,15 @@ async function saveGroup(
                     versionId: target.versionPath.instanceId,
                     versionCreatedAt: target.versionCreatedAt
                 })
-                .where(eq(insertables.groupId, target.groupId)),
+                .where(
+                    and(
+                        eq(insertables.groupId, target.groupId),
+                        or(
+                            isNull(insertables.partSet),
+                            notInArray(insertables.partSet, input.placedSets)
+                        )
+                    )
+                ),
             releaseHold(db, target.groupId, target.readAt)
         );
     }
@@ -374,6 +413,18 @@ export interface StoredInsertable {
     buildIssues: BuildIssue[];
     /** Where the row sits now, which is what the tab order is compared against. */
     sortOrder: number;
+    partSet: string | null;
+}
+
+/**
+ * A row placement owns: a studio of a released set, or the row a load made of
+ * a tab a release names, which placement adopts.
+ */
+function isPlaced(row: StoredInsertable, released: ReleasedTabs): boolean {
+    return (
+        (row.partSet !== null && released.sets.includes(row.partSet)) ||
+        released.tabs.includes(row.elementId)
+    );
 }
 
 async function fetchStoredInsertables(
@@ -386,26 +437,27 @@ async function fetchStoredInsertables(
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
             buildIssues: insertables.buildIssues,
-            sortOrder: insertables.sortOrder
+            sortOrder: insertables.sortOrder,
+            partSet: insertables.partSet
         })
         .from(insertables)
         .where(eq(insertables.groupId, groupId));
 }
 
 /**
- * New tabs, changed ones, and ones the last load failed on: a failure writes no
- * microversion, so the tab would otherwise look unchanged.
- */
-/**
  * Which tabs the version's released manifests name, by element id: read once
- * for the group, as each generated tab reads its own part of its manifest.
+ * for the group, as each generated tab reads its own part of its manifest. A
+ * set with a stored release is placed instead, so its manifest isn't read.
  */
 async function readGeneratedTabsStep(
     ctx: LoadContext,
     target: GroupTarget,
-    contents: OnshapeDocumentContents
+    contents: OnshapeDocumentContents,
+    releasedSets: string[]
 ): Promise<Record<string, GeneratedTab>> {
-    const manifestTabs = findManifestTabs(contents.elements);
+    const manifestTabs = findManifestTabs(contents.elements).filter(
+        (tab) => !releasedSets.includes(setOf(tab))
+    );
     if (manifestTabs.length === 0) {
         return {};
     }
@@ -476,12 +528,18 @@ async function cacheRenderSource(
     });
 }
 
+/**
+ * New tabs, changed ones, and ones the last load failed on: a failure writes no
+ * microversion, so the tab would otherwise look unchanged. `skipped`: the tabs
+ * a release names, which placement writes.
+ */
 export function selectInsertablesToLoad(
     target: GroupTarget,
     insertableTabs: OnshapeElement[],
     stored: StoredInsertable[],
     forceReload: boolean,
-    generated: Record<string, GeneratedTab> = {}
+    generated: Record<string, GeneratedTab> = {},
+    skipped: ReadonlySet<string> = new Set()
 ): InsertableTarget[] {
     const storedByElementId = new Map(
         stored.map((row) => [row.elementId, row])
@@ -490,6 +548,9 @@ export function selectInsertablesToLoad(
     const insertableTargets: InsertableTarget[] = [];
     insertableTabs.forEach((tab, sortOrder) => {
         const storedRow = storedByElementId.get(tab.id);
+        if (skipped.has(tab.id)) {
+            return;
+        }
         if (
             storedRow &&
             !forceReload &&

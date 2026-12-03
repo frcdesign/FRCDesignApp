@@ -53,6 +53,8 @@ export interface AppBindings {
     GITHUB_TOKEN?: string;
     /** Signs render tickets (`generated-parts/render-ticket.ts`); unset, the browser can't upload renders. */
     RENDER_TICKET_SECRET?: string;
+    /** What `POST /api/releases` takes a record with (`features/releases/routes.ts`); unset, it takes none. */
+    RELEASE_TOKEN?: string;
     /** The Onshape user id granted `AccessLevel.OWNER`; unset grants nobody. */
     OWNER_USER_ID?: string;
     /** Dev-only: the access level granted, bypassing Onshape. */

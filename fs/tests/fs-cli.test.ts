@@ -1316,6 +1316,7 @@ describe("part sets", () => {
                     frontendElementId: screw,
                     elementId: backendScrew,
                     microversionId: onshape.partStudioMvs.get(backendScrew),
+                    featureId: "F" + backendScrew,
                     configuration: onshape.configurations.get(backendScrew),
                     records
                 }
@@ -2560,6 +2561,7 @@ describe("release records", () => {
                     frontendElementId: screw,
                     elementId: screw,
                     microversionId: onshape.partStudioMvs.get(screw),
+                    featureId: "F" + screw,
                     configuration: onshape.configurations.get(screw)
                 }
             }

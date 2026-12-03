@@ -182,6 +182,14 @@ openssl rand -hex 32 | npx wrangler secret put RENDER_TICKET_SECRET --env produc
 
 For `npm run dev`, put a `RENDER_TICKET_SECRET` of your own in `.dev.vars`.
 
+Each environment takes release records from `fs` and CI with its own token
+(see [architecture/releases.md](./architecture/releases.md)):
+
+```sh
+openssl rand -hex 32 | npx wrangler secret put RELEASE_TOKEN --env staging
+openssl rand -hex 32 | npx wrangler secret put RELEASE_TOKEN --env production
+```
+
 The renderer Container needs the account on the Workers Paid plan, with
 Containers available. Each deploy builds its image with Docker, which GitHub's
 runners have, and uploads OpenCascade's WebAssembly to the parts cache.
