@@ -27,6 +27,7 @@ import { startSignIn } from "../../auth/sign-in";
 import {
     chooseEnvironment,
     ENVIRONMENTS_QUERY_KEY,
+    createFeatureScriptDocument,
     saveFeatureScriptDocument,
     useEnvironmentList,
     useLaunchQuery
@@ -287,6 +288,7 @@ function FeatureScriptDocumentInput(
             : props.settings.featureScriptDocumentId
     );
     const [error, setError] = useState<string>();
+    const [creating, setCreating] = useState(false);
 
     const save = async (document: string | null) => {
         setError(undefined);
@@ -297,6 +299,23 @@ function FeatureScriptDocumentInput(
             });
         } catch {
             setError(m.environmentMenuSettingsInvalid());
+        }
+    };
+
+    const create = async () => {
+        setError(undefined);
+        setCreating(true);
+        try {
+            const settings = await createFeatureScriptDocument();
+            setValue(settings.featureScriptDocumentId);
+            await queryClient.invalidateQueries({
+                queryKey: ENVIRONMENTS_QUERY_KEY
+            });
+        } catch (failure) {
+            console.error("Create document failed", failure);
+            setError(m.environmentMenuCreateDocumentFailed());
+        } finally {
+            setCreating(false);
         }
     };
 
@@ -326,6 +345,14 @@ function FeatureScriptDocumentInput(
                     }}
                 >
                     {m.environmentMenuUseBackend()}
+                </Button>
+                <Button
+                    size="xs"
+                    variant="default"
+                    loading={creating}
+                    onClick={() => void create()}
+                >
+                    {m.environmentMenuCreateDocument()}
                 </Button>
             </Group>
         </Stack>

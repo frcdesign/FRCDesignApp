@@ -243,6 +243,7 @@ function previewMigrationsConfig(
 GET  /api/environments              staging: the live Previews, this browser's choice, the settings
 POST /api/environments/choice       staging: which build this browser's panel opens
 PUT  /api/environments/settings     staging: the FeatureScript document
+POST /api/environments/document     staging: Create document, chosen as the FeatureScript document
 GET  /api/environments/back         staging: Back to staging, then `/init`
 ```
 
@@ -268,6 +269,7 @@ function saveFeatureScriptDocument(
     userId: string,
     documentId: string | undefined
 ): Promise<void>;
+function contributorDocumentName(userName: string | undefined): string;
 ```
 
 `src/backend/features/environments/picker-contract.ts`
@@ -307,6 +309,7 @@ interface EnvironmentList {
 ```text
 GET  /api/featurescripts/push-target   a Preview: the FeatureScript document, and whether the user can edit it
 POST /api/featurescripts/push-branch   a Preview: Push FeatureScripts
+GET  /api/featurescripts/push-branch/:id  a Preview: the push's build
 ```
 
 `src/backend/features/featurescript-push/push.ts`
@@ -366,13 +369,39 @@ interface PushResult {
     created: string[];
     updated: string[];
     unchanged: number;
+    /** The Workflow building the branch's part sets and FeatureScripts' records. */
+    building?: PushBuild;
+}
+
+interface PushBuild {
+    id: string;
+    partSets: string[];
+    features: number;
+}
+
+enum PushBuildState {
+    RUNNING = "running",
+    COMPLETE = "complete",
+    FAILED = "failed"
+}
+
+interface PushBuildStatus {
+    state: PushBuildState;
+    error?: string;
 }
 ```
+
+`src/backend/features/featurescript-push/workflow.ts` is the push's second
+half, `PushBranchWorkflow` ([releases.md](./releases.md#pushing-from-a-preview)).
+`bundle.ts` holds the bundle's types, and `fs-api.ts` runs `fs`'s build
+code on the app's Onshape client.
 
 `scripts/featurescripts-bundle.ts` serves `virtual:featurescripts-bundle` to the
 build: the branch's name, from `FS_BRANCH` in CI, and the FeatureScripts it
 changed since its merge-base with staging. Each carries its `contentHash` at the
-merge-base. On staging and main it carries every FeatureScript.
+merge-base. On staging and main it carries every FeatureScript. It also
+carries the commit, and the records of the part sets and FeatureScripts the
+branch changed, from `scripts/branch-records.ts`.
 
 `src/frontend/features/environments/components/environment-menu.tsx` is the
 navbar's build menu, and the picker on staging.
@@ -481,7 +510,8 @@ Preview, then its D1, KV and R2.
 ### A Preview's Workflows
 
 A Preview's Workflow binding would run the base Worker's code, so
-`withPreviewWorkflows` swaps each of the five for `previewWorkflowBinding`.
+`withPreviewWorkflows` swaps each for `previewWorkflowBinding`. It also binds
+`PUSH_BRANCH_WORKFLOW`, which only a Preview has.
 
 1. `create` starts a `PreviewWorkflowRunner` named for the instance, which
    sets an alarm.
@@ -525,7 +555,9 @@ A Preview's Workflow binding would run the base Worker's code, so
    answering, it drops the choice and opens staging.
 
 Staging's menu has **Preview settings**, a dialog holding the **FeatureScript
-document**, by url or id.
+document**, by url or id. Its **Create document** makes an empty private
+document in the user's account, named "FRCDesign FeatureScripts (<name>)",
+and chooses it.
 Staging keeps it in `preview_settings` and puts it in each grant, so the
 Preview knows where Push FeatureScripts writes.
 
@@ -555,7 +587,12 @@ Preview knows where Push FeatureScripts writes.
    before included. Each write ends with the push record: this branch and the
    file's hash.
 
-It deletes nothing and commits nothing. After the merge, `onshape.yml` runs
+6. When the document isn't the backend and the branch changed a part set or
+   a FeatureScript, it starts `PushBranchWorkflow`. The button follows it
+   in a toast until it builds the sets, stores their records and places them
+   ([releases.md](./releases.md#pushing-from-a-preview)).
+
+It deletes nothing. After the merge, `onshape.yml` runs
 `fs push` on staging. That pairs each new tab with its file by name, commits
 its element id, and deletes the tabs of deleted files.
 
@@ -613,7 +650,8 @@ its element id, and deletes the tabs of deleted files.
 - It overwrites a studio only when Onshape's copy is this branch's last push or
   what the branch started from, or the user says so.
 - Every studio it writes ends with a push record in the same call.
-- It never deletes a tab and never commits.
+- It never deletes a tab. It versions only the user's own document, never the
+  backend.
 - The picker's choice is per person and per browser; a closed pull request's
   choice, or a seed that doesn't answer, is dropped at the next `/init`. No
   choice leaves the panel on a build that isn't there.
@@ -647,9 +685,10 @@ its element id, and deletes the tabs of deleted files.
   one.
 - **Push FeatureScripts records no analytics.** It's a contributor's tool in
   Previews, which have no event log.
-- **Push FeatureScripts runs in a request, not a Workflow.** A pull request
-  changes a few studios; a first push to an empty document creates every tab
-  and may need several presses.
+- **Push FeatureScripts writes in a request, and builds in a Workflow.** A
+  pull request changes a few studios; a first push to an empty document
+  creates every tab and may need several presses. Building a part set takes
+  many calls, so it runs in a Workflow after the write.
 - **One Cloudflare account, with CI split in two.** The pull request's code
   is built where no secret is readable. Only a `workflow_run` job from the
   default branch holds the token, and it runs nothing from the build. A second

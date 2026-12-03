@@ -18,6 +18,13 @@ export function backendDocumentId(toml: string): string {
     return id;
 }
 
+/** What Create document names a contributor's document, in their account. */
+export function contributorDocumentName(userName: string | undefined): string {
+    return userName
+        ? `FRCDesign FeatureScripts (${userName})`
+        : "FRCDesign FeatureScripts";
+}
+
 export async function getPreviewSettings(
     db: D1Database,
     userId: string

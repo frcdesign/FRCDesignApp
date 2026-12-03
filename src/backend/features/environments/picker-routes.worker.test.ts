@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
+import { MockOnshapeApi } from "../../../__test_utils__/mock-onshape-api";
 import { getDb } from "../../db/client";
 import { demoDocumentIdOf, resolveDemoDocument } from "./demo";
 import { LibraryId } from "../library/library-id";
@@ -149,6 +150,48 @@ describe("staging's picker", () => {
         expect(await (await save(null)).json()).toMatchObject({
             isBackendDocument: true
         });
+    });
+
+    it("creates a document named for the user, and chooses it", async () => {
+        const calls: { method: string; url: string; body?: unknown }[] = [];
+        class FakeOnshape extends MockOnshapeApi {
+            protected override _request(
+                method: string,
+                url: string,
+                init?: RequestInit
+            ): Promise<Response> {
+                const body =
+                    typeof init?.body === "string"
+                        ? (JSON.parse(init.body) as unknown)
+                        : undefined;
+                calls.push({ method, url, body });
+                if (url.includes("/users/sessioninfo")) {
+                    return Promise.resolve(
+                        Response.json({ id: "user", name: "Ada Lovelace" })
+                    );
+                }
+                return Promise.resolve(
+                    Response.json({ id: DOCUMENT, name: "created" })
+                );
+            }
+        }
+        const res = await createTestApp({
+            userId: "user",
+            onshapeApi: new FakeOnshape()
+        }).request("/api/environments/document", { method: "POST" }, STAGING);
+
+        expect(await res.json()).toEqual({
+            featureScriptDocumentId: DOCUMENT,
+            isBackendDocument: false
+        });
+        expect(calls.at(-1)).toMatchObject({
+            method: "POST",
+            body: {
+                name: "FRCDesign FeatureScripts (Ada Lovelace)",
+                isPublic: false
+            }
+        });
+        expect(calls.at(-1)?.url).toMatch(/\/documents\?/);
     });
 
     it("goes back to staging, keeping the launch", async () => {

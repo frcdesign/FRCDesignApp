@@ -2,6 +2,8 @@ import { OAuthApi } from "../client";
 
 interface SessionInfo {
     id: string;
+    /** The user's full name. */
+    name?: string;
     /** The company the current access token is scoped to; null/absent for a personal context. */
     company?: { id: string } | null;
 }

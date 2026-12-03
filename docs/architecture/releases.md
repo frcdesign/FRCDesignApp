@@ -1,8 +1,9 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 4 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 5 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
-The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed
+The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
+A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). The one-time rollout is in
 [staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
@@ -424,20 +425,26 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 ## What's built
 
-Steps 2 to 4's code:
+Steps 2 to 5's code:
 
-| Path                                              | Role                                                                                                |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `fs/src/cli/records.ts`                           | `writeRecords`, `postRecord`: a release's records, written and posted                               |
-| `src/backend/features/releases/routes.ts`         | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record      |
-| `src/backend/features/releases/store.ts`          | `storePartSet`, `releasedStudiosOf`, `releasedTabsOf`, `releasedFeatures`, `releasedFeatureScripts` |
-| `src/backend/features/releases/copy.ts`           | `copyReleases`: another environment's records, for the seed                                         |
-| `src/backend/features/releases/place.ts`          | `placeReleasedSets`, `planPlacement`: placing a group's released sets                               |
-| `src/backend/features/load/workflows.ts`          | `placeOnly`: a placement load                                                                       |
-| `src/backend/features/load/load-group.ts`         | `isPlaced`: the rows a load leaves to placement                                                     |
-| `src/backend/features/featurescripts/release.ts`  | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                         |
-| `src/backend/features/featurescripts/workflow.ts` | The FeatureScripts load: records first, the manifest for the rest                                   |
-| `src/__test_utils__/release-fixtures.ts`          | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                      |
+| Path                                                  | Role                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `fs/src/cli/records.ts`                               | `writeRecords`, `postRecord`: a release's records, written and posted                            |
+| `src/backend/features/releases/routes.ts`             | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record   |
+| `src/backend/features/releases/store.ts`              | `storePartSet`, `releasedStudiosOf`, `branchStudiosOf`, `releasedTabsOf`, `listedFeatureScripts` |
+| `src/backend/features/releases/copy.ts`               | `copyReleases`: another environment's records, for the seed                                      |
+| `src/backend/features/releases/place.ts`              | `placeReleasedSets`, `planPlacement`: placing a group's released sets                            |
+| `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                    |
+| `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                  |
+| `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                      |
+| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: records first, the manifest for the rest                                |
+| `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                     |
+| `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                               |
+| `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                             |
+| `src/backend/features/featurescript-push/fs-api.ts`   | `FsApi`: the app's Onshape client as `fs`'s `Api`                                                |
+| `src/backend/features/releases/contributor.ts`        | `ensureContributorGroups`: the contributor document's group in each library                      |
+| `fs/src/cli/branches.ts`                              | `branchDocument`: `FS_DOCUMENT` on a branch                                                      |
+| `src/__test_utils__/release-fixtures.ts`              | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                   |
 
 What it does beyond the design above:
 
@@ -479,6 +486,32 @@ What it does beyond the design above:
   detection reads released studios' features beside it (`generatedFeatures`).
 - `insertables.is_generated` is gone already. Its migration filled `part_set`
   and `studio_key` from `generated_sets`.
+
+For contributor documents:
+
+- `PUSH_BRANCH_WORKFLOW` is bound only in a Preview, by
+  `withPreviewWorkflows`. Staging and production push as before.
+- The push starts the Workflow only when the document isn't the backend, the
+  push wrote with no conflicts, and the bundle holds a set or a feature. Its
+  answer carries the run's id, and `GET /api/featurescripts/push-branch/:id`
+  answers its state. The panel follows it in a toast.
+- The bundle holds no sets or features on `staging` or `main`. A set with no
+  frontend, such as bearings, is left out: no group shows it.
+- Each studio is built in a tab named `<tab> (<set's title>)`, as sets share
+  the document. A tab is reused on the next push.
+- The version is named `<branch> <commit>`, with ` (2)` and on added when the
+  name is taken. Its description holds the run's id, so a retried step finds
+  it rather than cutting another.
+- A studio's `frontendElementId` is its released studio's, or its own tab when
+  the set has no release. A FeatureScript's is the released feature's of the
+  same type, or its tab.
+- One contributor group is made in each library holding a group of a changed
+  set's frontend, placed after that group. It is named and pinned to the
+  document and its latest pushed version.
+- A failed build stores nothing, and the group keeps its last push's studios.
+- An ordinary reload of a contributor group only places it.
+- `fs push` on a branch pushes the FeatureScripts it changed. With
+  `FS_DOCUMENT` unset, it still writes the backend.
 
 For FeatureScripts ([featurescripts.md](./featurescripts.md)):
 

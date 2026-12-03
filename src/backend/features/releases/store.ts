@@ -1,8 +1,8 @@
 /** The release records this environment was sent, and the part sets they place. */
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db } from "../../db/client";
-import { releases, releaseStudios } from "../../db/schema";
+import { groups, releases, releaseStudios } from "../../db/schema";
 import { renderSourceKey } from "../generated-parts/render-contract";
 import type { GeneratedFeature } from "../generated-parts/manifest";
 import type {
@@ -13,10 +13,12 @@ import type {
 } from "../../../../fs/src/cli/release-record.ts";
 import { iconKey } from "../featurescripts/store";
 import type {
+    ReleaseTrackName,
     StoredFeatureScript,
     StoredPartSet,
     StoredRelease
 } from "./record";
+import type { LibraryId } from "../library/library-id";
 
 /** The record column as one kind; the column holds either, so a caller filters on `kind`. */
 const recordOf = <T extends StoredRelease>() =>
@@ -76,10 +78,11 @@ export async function storePartSet(
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
 }
 
-/** A released set's stored record, less its studios. */
+/** A set's stored record of a track, less its studios. */
 export async function releasedPartSet(
     db: Db,
-    set: string
+    set: string,
+    track: ReleaseTrackName = "released"
 ): Promise<StoredPartSet | undefined> {
     const row = await db
         .select({ record: partSetRecord })
@@ -88,20 +91,29 @@ export async function releasedPartSet(
             and(
                 eq(releases.kind, "parts"),
                 eq(releases.name, set),
-                eq(releases.track, "released")
+                eq(releases.track, track)
             )
         )
         .get();
     return row?.record;
 }
 
-/** A studio of a released set, with what its set's record says of them all. */
+/** A studio of a stored set, with what its set's record says of them all. */
 export interface ReleasedStudio {
     set: string;
+    track: ReleaseTrackName;
     studioKey: string;
     studio: StudioRecord;
     release: StoredPartSet;
 }
+
+const studioColumns = {
+    set: releaseStudios.set,
+    track: releaseStudios.track,
+    studioKey: releaseStudios.studioKey,
+    studio: releaseStudios.studio,
+    release: partSetRecord
+};
 
 /** Every studio of every released set whose frontend is the document: what its groups show. */
 export async function releasedStudiosOf(
@@ -109,12 +121,7 @@ export async function releasedStudiosOf(
     frontend: string
 ): Promise<ReleasedStudio[]> {
     return db
-        .select({
-            set: releaseStudios.set,
-            studioKey: releaseStudios.studioKey,
-            studio: releaseStudios.studio,
-            release: partSetRecord
-        })
+        .select(studioColumns)
         .from(releases)
         .innerJoin(
             releaseStudios,
@@ -132,19 +139,23 @@ export async function releasedStudiosOf(
         );
 }
 
-/** One studio of a released set. */
-export async function releasedStudio(
+/**
+ * Every studio a contributor document's group shows: each `branch` set pushed
+ * to that document whose frontend is a group's in the same library.
+ */
+export async function branchStudiosOf(
     db: Db,
-    set: string,
-    studioKey: string
-): Promise<ReleasedStudio | undefined> {
-    const [row] = await db
-        .select({
-            set: releaseStudios.set,
-            studioKey: releaseStudios.studioKey,
-            studio: releaseStudios.studio,
-            release: partSetRecord
-        })
+    libraryId: LibraryId,
+    documentId: string
+): Promise<ReleasedStudio[]> {
+    const frontends = db
+        .select({ documentId: groups.documentId })
+        .from(groups)
+        .where(
+            and(eq(groups.libraryId, libraryId), eq(groups.isContributor, false))
+        );
+    return db
+        .select(studioColumns)
         .from(releases)
         .innerJoin(
             releaseStudios,
@@ -156,7 +167,37 @@ export async function releasedStudio(
         .where(
             and(
                 eq(releases.kind, "parts"),
-                eq(releases.track, "released"),
+                eq(releases.track, "branch"),
+                inArray(releases.frontend, frontends),
+                eq(
+                    sql`json_extract(${releases.record}, '$.source.documentId')`,
+                    documentId
+                )
+            )
+        );
+}
+
+/** One studio of a stored set. */
+export async function releasedStudio(
+    db: Db,
+    set: string,
+    studioKey: string,
+    track: ReleaseTrackName = "released"
+): Promise<ReleasedStudio | undefined> {
+    const [row] = await db
+        .select(studioColumns)
+        .from(releases)
+        .innerJoin(
+            releaseStudios,
+            and(
+                eq(releaseStudios.set, releases.name),
+                eq(releaseStudios.track, releases.track)
+            )
+        )
+        .where(
+            and(
+                eq(releases.kind, "parts"),
+                eq(releases.track, track),
                 eq(releases.name, set),
                 eq(releaseStudios.studioKey, studioKey)
             )
@@ -256,22 +297,54 @@ export async function releasedTabsOf(
     };
 }
 
-/** Every FeatureScript's released record, deprecated ones too. */
-export async function releasedFeatureScripts(
+/**
+ * Every FeatureScript's record the list shows, deprecated ones too: its
+ * `branch` record in place of its released one, which only a Preview holds.
+ */
+export async function listedFeatureScripts(
     db: Db
 ): Promise<StoredFeatureScript[]> {
     const rows = await db
         .select({
+            name: releases.name,
+            track: releases.track,
             record: recordOf<StoredFeatureScript>()
         })
         .from(releases)
+        .where(eq(releases.kind, "featurescript"));
+    const byName = new Map<string, StoredFeatureScript>();
+    for (const row of rows) {
+        if (row.track === "branch" || !byName.has(row.name)) {
+            byName.set(row.name, row.record);
+        }
+    }
+    return [...byName.values()];
+}
+
+/** Each studio key of a released set, by the tab it is in the set's frontend. */
+export async function releasedFrontendTabs(
+    db: Db,
+    set: string
+): Promise<Record<string, string>> {
+    const rows = await db
+        .select({
+            studioKey: releaseStudios.studioKey,
+            frontendElementId: studioField("$.frontendElementId")
+        })
+        .from(releaseStudios)
         .where(
             and(
-                eq(releases.kind, "featurescript"),
-                eq(releases.track, "released")
+                eq(releaseStudios.set, set),
+                eq(releaseStudios.track, "released")
             )
         );
-    return rows.map((row) => row.record);
+    return Object.fromEntries(
+        rows.flatMap((row) =>
+            row.frontendElementId === null
+                ? []
+                : [[row.studioKey, row.frontendElementId]]
+        )
+    );
 }
 
 /**

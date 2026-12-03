@@ -5,6 +5,7 @@ import type { ClientRelay } from "../features/push/client-relay";
 import type { VersionJobParams } from "../features/version-manager/workflow";
 import type { AssemblyJobParams } from "../features/auto-assembly/workflow";
 import type { LoadFeatureScriptsParams } from "../features/featurescripts/load-claim";
+import type { PushBranchParams } from "../features/featurescript-push/workflow";
 import { type AccessLevel } from "../features/auth/access-level";
 import type { LibraryId } from "../features/library/library-id";
 import { type OAuthApi } from "./onshape/client";
@@ -33,6 +34,8 @@ export interface AppBindings {
     /** Auto Assembly's inserts, which are chains of Onshape writes; see the workflow. */
     AUTO_ASSEMBLY_WORKFLOW: Workflow<AssemblyJobParams>;
     LOAD_FEATURESCRIPTS_WORKFLOW: Workflow<LoadFeatureScriptsParams>;
+    /** Push FeatureScripts' build of part sets; bound only in a Preview, by `withPreviewWorkflows`. */
+    PUSH_BRANCH_WORKFLOW?: Workflow<PushBranchParams>;
     /** The event log's Pipelines stream; unbound in local dev and tests. See `event-log.ts`. */
     EVENT_LOG?: EventLog;
     /** The frontend document the FeatureScripts tab loads; unset loads nothing. */

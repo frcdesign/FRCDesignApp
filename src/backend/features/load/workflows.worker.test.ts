@@ -231,6 +231,38 @@ describe("ReloadLibraryWorkflow", () => {
         expect(rebuild).toHaveBeenCalledOnce();
     });
 
+    it("places a contributor group's branch sets, never asking Onshape for it", async () => {
+        await db
+            .update(groups)
+            .set({ isContributor: true })
+            .where(eq(groups.id, "a"));
+        await storePartSet(
+            db,
+            env.PARTS,
+            partSetRecord({
+                track: "branch",
+                version: { branch: "wheels", commit: "abc123" },
+                source: { documentId: "doc-a", versionId: "cv-1" },
+                frontend: "doc-b"
+            })
+        );
+        const getDocument = vi.spyOn(DocumentEndpoints, "getDocument");
+
+        await runReload("contributor", RELOAD);
+
+        expect(loaded).toEqual(["b"]);
+        expect(getDocument).not.toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ documentId: "doc-a" })
+        );
+        const placed = await db
+            .select({ groupId: insertables.groupId })
+            .from(insertables)
+            .where(eq(insertables.groupId, "a"))
+            .all();
+        expect(placed).toHaveLength(2);
+    });
+
     it("places a group's released sets when its version is unchanged", async () => {
         await storePartSet(db, env.PARTS, partSetRecord({ frontend: "doc-a" }));
         vi.spyOn(VersionEndpoints, "getLatestVersion").mockResolvedValue({

@@ -56,6 +56,13 @@ them and the urls they become.
   in the body as well as the document in the path, and needs write on the
   document — _documented_. Onshape's own dialog suggests `V<n>`, one past the
   highest such name — _observed_.
+  Whether two versions of a document may share a name is _unverified_: a
+  Preview's push adds " (2)" to a name already taken
+  ([releases.md](./architecture/releases.md#whats-built)).
+- **A new document** is made by `POST /documents` with its `name` and
+  `isPublic`, owned by the signed-in user, and answers it with its `id` —
+  _unverified_: the trimmed spec in `fs/src/onshape-api/reference/` leaves it out. Create document uses it with `isPublic: false`
+  ([environments.md](./architecture/environments.md)).
 - **Contents** (`GET /documents/d/{did}/{wvm}/{wvmid}/contents`) answers a
   folder tree in tab-bar order and a flat list of elements. Some tabs are in
   the flat list and missing from the tree — _observed_.

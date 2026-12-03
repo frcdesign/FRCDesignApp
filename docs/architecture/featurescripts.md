@@ -533,7 +533,7 @@ icon tabs and the latest version is for features with no stored release.
    while a live run holds it, as a library reload does.
 2. `document`: the document, for its default workspace.
 3. `read-stored`: the workspace loaded, the rows, and every stored
-   FeatureScript record (`releasedFeatureScripts`).
+   FeatureScript record (`listedFeatureScripts`).
 4. `workspace-contents`: its tabs, for each tab's microversion, folder and
    place.
 5. `manifest`: `findManifestTab` in the workspace, then

@@ -17,7 +17,7 @@
  */
 
 import * as fs from "node:fs";
-import { type Document, type PartSet, Role } from "./config.ts";
+import { type Config, type Document, type PartSet, Role } from "./config.ts";
 import {
     type Built,
     ConfiguredStudio,
@@ -47,6 +47,7 @@ import {
 } from "./release.ts";
 import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
+import type { RenderSource } from "./render-part.ts";
 import { renderSource, renderSourceTab } from "./render-source.ts";
 import {
     latestRelease,
@@ -87,7 +88,7 @@ function exportsOf(definition: Definition): Record<string, string> {
  * the configuration rules before anything is sent to Onshape.
  */
 export async function partSetDefinitions(
-    workspace: Workspace,
+    workspace: Pick<Workspace, "config">,
     partSet: PartSet
 ): Promise<[string, ConfiguredStudio[]][]> {
     const folder = join(workspace.config.codeDir, partSet.folder);
@@ -561,6 +562,22 @@ async function manifestOf(definitions: readonly string[]): Promise<[Record<strin
     const studios = (catalog.studios ?? {}) as Record<string, Record<string, unknown>>;
     delete catalog.studios;
     return [studios, catalog];
+}
+
+/** What of a part set's record is built offline, from the checkout: everything but what Onshape gives its studios. */
+export interface OfflinePartSet {
+    /** Each studio's manifest entry by key: its name, feature, mate connectors and records. */
+    studios: Record<string, Record<string, unknown>>;
+    catalog: Record<string, unknown>;
+    renderSource: RenderSource;
+}
+
+/** A part set's studios, catalog and render source, as a record at `partFiles` holds them. */
+export async function offlinePartSet(config: Config, partSet: PartSet, partFiles: string): Promise<OfflinePartSet> {
+    const definitions = await partSetDefinitions({ config }, partSet);
+    const [studios, catalog] = await manifestOf(definitions.map(([definition]) => definition));
+    for (const studio of Object.values(studios)) delete studio.location;
+    return { studios, catalog, renderSource: await releaseSources.renderSource(config, partSet, partFiles) };
 }
 
 /**

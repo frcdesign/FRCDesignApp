@@ -94,7 +94,10 @@ function bundle(
         branch: BRANCH,
         files,
         paths: [...files.map((each) => each.path), ...unchanged],
-        backendElementIds: {}
+        backendElementIds: {},
+        commit: "c0ffee",
+        partSets: [],
+        features: []
     };
 }
 

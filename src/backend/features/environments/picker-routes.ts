@@ -18,7 +18,13 @@ import {
     SettingsUpdate
 } from "./picker-contract";
 import { answersAsPreview, listLivePreviews } from "./previews";
-import { getPreviewSettings, saveFeatureScriptDocument } from "./settings";
+import { createDocument } from "../../lib/onshape/endpoints/documents";
+import { getSessionInfo } from "../../lib/onshape/endpoints/users";
+import {
+    contributorDocumentName,
+    getPreviewSettings,
+    saveFeatureScriptDocument
+} from "./settings";
 
 /** Staging's picker, mounted at /api. */
 export const pickerRoutes = getApp();
@@ -124,6 +130,24 @@ pickerRoutes.put(
         }
         const userId = await c.var.getUserId();
         await saveFeatureScriptDocument(c.env.DB, userId, documentId);
+        return c.json(await getPreviewSettings(c.env.DB, userId));
+    }
+);
+
+/** POST /api/environments/document: Create document, which becomes the FeatureScript document. */
+pickerRoutes.post(
+    "/environments/document",
+    requireSignInMiddleware,
+    async (c) => {
+        requireStaging(c);
+        const api = await c.var.getOnshapeApi();
+        const { name } = await getSessionInfo(api);
+        const document = await createDocument(
+            api,
+            contributorDocumentName(name)
+        );
+        const userId = await c.var.getUserId();
+        await saveFeatureScriptDocument(c.env.DB, userId, document.id);
         return c.json(await getPreviewSettings(c.env.DB, userId));
     }
 );

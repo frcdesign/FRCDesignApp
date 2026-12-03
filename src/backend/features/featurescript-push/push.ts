@@ -7,6 +7,7 @@
  * tabs, and deletes and commits nothing.
  */
 import type { PostOptions, QueryOptions } from "../../lib/query-params";
+import type { BundledFile, FeatureScriptBundle } from "./bundle";
 import type { PushConflict, PushResult } from "./contract";
 import {
     contentHash,
@@ -17,25 +18,7 @@ import {
     withRecord
 } from "./imports";
 
-/** A FeatureScript the branch changed, as the build bundled it. */
-export interface BundledFile {
-    /** Relative to the code folder, using /. */
-    path: string;
-    code: string;
-    /** `contentHash` of the file at the merge-base; undefined if it wasn't there. */
-    base?: string;
-}
-
-export interface FeatureScriptBundle {
-    /** The branch named in push records. */
-    branch: string;
-    /** What the branch changed since its merge-base with staging, or every file on staging and main. */
-    files: BundledFile[];
-    /** Every FeatureScript and image in the code folder, which imports name; images are pushed by `fs`, never here. */
-    paths: string[];
-    /** The backend document's tab of each path, from fs-studios.json. */
-    backendElementIds: Record<string, string>;
-}
+export type { BundledFile, FeatureScriptBundle };
 
 /** What the push asks of Onshape; `OnshapeApi` has it. */
 export interface PushApi {

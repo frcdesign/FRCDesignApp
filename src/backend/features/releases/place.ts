@@ -1,7 +1,8 @@
 /**
  * Placing a part set: each studio of each set released for a group's
- * document, upserted as the group's insertable from its stored record. Calls
- * Onshape for nothing. See docs/architecture/releases.md.
+ * document, or pushed to a contributor document's group, upserted as the
+ * group's insertable from its stored record. Calls Onshape for nothing. See
+ * docs/architecture/releases.md.
  */
 import { NonRetryableError } from "cloudflare:workflows";
 import { eq, inArray } from "drizzle-orm";
@@ -33,17 +34,21 @@ import {
     saveInsertable
 } from "../load/load-insertable";
 import { parseOnshapeConfiguration } from "../load/parse-configuration";
+import type { ReleaseTrackName } from "./record";
 import {
+    branchStudiosOf,
     type ReleasedStudio,
     releasedStudio,
     releasedStudiosOf
 } from "./store";
 
-/** The group placed into, and the document whose released sets it shows. */
+/** The group placed into, and the document whose sets it shows. */
 export interface PlacementGroup {
     libraryId: LibraryId;
     groupId: string;
     documentId: string;
+    /** A contributor document's group, which shows the `branch` sets pushed to it. */
+    isContributor: boolean;
 }
 
 export interface PlacementOptions {
@@ -57,6 +62,7 @@ export interface PlacementOptions {
 interface PlacementTarget {
     insertableId: string;
     set: string;
+    track: ReleaseTrackName;
     studioKey: string;
     sortOrder: number;
 }
@@ -103,7 +109,10 @@ export async function planPlacement(
     group: PlacementGroup,
     { force, tabOrder }: PlacementOptions
 ): Promise<PlacementPlan> {
-    const studios = (await releasedStudiosOf(db, group.documentId)).sort(
+    const shown = group.isContributor
+        ? await branchStudiosOf(db, group.libraryId, group.documentId)
+        : await releasedStudiosOf(db, group.documentId);
+    const studios = shown.sort(
         (a, b) =>
             a.set.localeCompare(b.set) ||
             a.studioKey.localeCompare(b.studioKey)
@@ -137,7 +146,7 @@ export async function planPlacement(
 
     const kept = new Set<string>();
     const plan: PlacementPlan = { targets: [], moved: [], removed: [] };
-    for (const { set, studioKey, studio, release } of studios) {
+    for (const { set, track, studioKey, studio, release } of studios) {
         const adoptable = byElement.get(studio.frontendElementId);
         // A row with a set is matched by its key, so only one without is adopted
         const row =
@@ -159,7 +168,13 @@ export async function planPlacement(
             row.microversionId === studio.microversionId &&
             !hasBuildIssue(row.buildIssues, BuildIssueType.LOAD_FAILED);
         if (!matches || force) {
-            plan.targets.push({ insertableId, set, studioKey, sortOrder });
+            plan.targets.push({
+                insertableId,
+                set,
+                track,
+                studioKey,
+                sortOrder
+            });
         } else if (row.sortOrder !== sortOrder) {
             plan.moved.push({ insertableId, sortOrder });
         }
@@ -194,12 +209,13 @@ async function placeStudio(
     group: PlacementGroup,
     target: PlacementTarget
 ): Promise<void> {
-    const { insertableId, set, studioKey } = target;
+    const { insertableId, set, track, studioKey } = target;
     const placed = await ctx.step.do(`place-${insertableId}`, async () => {
         const found = await releasedStudio(
             getDb(ctx.env.DB),
             set,
-            studioKey
+            studioKey,
+            track
         );
         if (!found) {
             throw new NonRetryableError(`Missing release: ${set}/${studioKey}`);

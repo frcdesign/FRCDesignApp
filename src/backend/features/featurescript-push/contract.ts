@@ -19,6 +19,28 @@ export interface PushResult {
     created: string[];
     updated: string[];
     unchanged: number;
+    /** The run building the changed part sets; undefined when the branch changed none, or the document is the backend. */
+    building?: PushBuild;
+}
+
+/** The run that builds a push's part sets, versions the document, and stores its records. */
+export interface PushBuild {
+    id: string;
+    partSets: string[];
+    features: number;
+}
+
+export enum PushBuildState {
+    RUNNING = "running",
+    COMPLETE = "complete",
+    FAILED = "failed"
+}
+
+/** GET /api/featurescripts/push-branch/:id */
+export interface PushBuildStatus {
+    state: PushBuildState;
+    /** Why it failed, as the run says. */
+    error?: string;
 }
 
 /** GET /api/featurescripts/push-target */

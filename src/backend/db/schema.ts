@@ -111,7 +111,11 @@ export const groups = sqliteTable(
         buildIssues: buildIssues(),
         lastLoadedAt: lastLoadedAt(),
         // When a webhook last reported a version not yet loaded; null when none is held.
-        heldAt: integer("held_at", { mode: "timestamp_ms" })
+        heldAt: integer("held_at", { mode: "timestamp_ms" }),
+        // A Preview's group of a contributor's document: it shows their pushed part sets, and is never loaded.
+        isContributor: integer("is_contributor", { mode: "boolean" })
+            .notNull()
+            .default(false)
     },
     (t) => [unique().on(t.documentId, t.libraryId)]
 );

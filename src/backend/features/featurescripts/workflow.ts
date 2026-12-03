@@ -32,7 +32,7 @@ import { withoutDeprecated } from "../load/parse-document-contents";
 import { ONSHAPE_STEP_RETRIES, uploadThumbnailsStep } from "../load/steps";
 import { pushFeatureScriptsChanged } from "../push/notify";
 import type { StoredFeatureScript } from "../releases/record";
-import { releasedFeatureScripts } from "../releases/store";
+import { listedFeatureScripts } from "../releases/store";
 import type { ThumbnailUrls } from "../thumbnails/contract";
 import { deleteStaleThumbnails } from "../thumbnails/reconcile";
 import { uploadThumbnails } from "../thumbnails/store";
@@ -259,7 +259,7 @@ async function loadFeatureScripts(
         return {
             workspaceId: loadedDocument?.workspaceId ?? undefined,
             rows: await db.select().from(featureScripts),
-            released: await releasedFeatureScripts(db)
+            released: await listedFeatureScripts(db)
         };
     });
 
@@ -637,7 +637,7 @@ async function saveLoad(
     { documentId, workspaceId, manifestValues, handMade }: SavedLoad
 ): Promise<FeatureScriptValues[]> {
     const db = getDb(env.DB);
-    const released = await releasedFeatureScripts(db);
+    const released = await listedFeatureScripts(db);
     const releasedTabs = new Set(
         released.map((record) => record.frontendElementId)
     );

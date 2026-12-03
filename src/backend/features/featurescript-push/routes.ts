@@ -10,7 +10,12 @@ import { getSession, getSessionId } from "../auth/session";
 import { isPreview } from "../environments/choice";
 import { STAGING_URL } from "../environments/names";
 import { BACKEND_DOCUMENT_ID } from "../environments/settings";
-import type { PushTarget } from "./contract";
+import {
+    type PushBuildStatus,
+    PushBuildState,
+    type PushResult,
+    type PushTarget
+} from "./contract";
 import { pushFeatureScripts } from "./push";
 
 /** Push FeatureScripts, in a Preview alone; mounted at /api. */
@@ -67,16 +72,64 @@ featureScriptPushRoutes.post(
             );
         }
         const { overwrite } = c.req.valid("json");
-        return c.json(
-            await pushFeatureScripts(
-                await c.var.getOnshapeApi(),
-                bundle,
-                documentId,
-                new Set(overwrite),
-                documentId === BACKEND_DOCUMENT_ID
-                    ? bundle.backendElementIds
-                    : {}
-            )
+        const isBackend = documentId === BACKEND_DOCUMENT_ID;
+        const result: PushResult = await pushFeatureScripts(
+            await c.var.getOnshapeApi(),
+            bundle,
+            documentId,
+            new Set(overwrite),
+            isBackend ? bundle.backendElementIds : {}
         );
+        const workflow = c.env.PUSH_BRANCH_WORKFLOW;
+        // Only the Onshape workflow writes the backend's studios and versions
+        const builds =
+            !isBackend &&
+            (bundle.partSets.length > 0 || bundle.features.length > 0);
+        if (result.conflicts.length === 0 && builds && workflow) {
+            const instance = await workflow.create({
+                params: { sessionId: getSessionId(c), documentId }
+            });
+            result.building = {
+                id: instance.id,
+                partSets: bundle.partSets.map((partSet) => partSet.set),
+                features: bundle.features.length
+            };
+        }
+        return c.json(result);
     }
 );
+
+/** GET /api/featurescripts/push-branch/:id: how a push's build is going. */
+featureScriptPushRoutes.get(
+    "/featurescripts/push-branch/:id",
+    requireSignInMiddleware,
+    async (c) => {
+        requirePreview(c);
+        const workflow = c.env.PUSH_BRANCH_WORKFLOW;
+        if (!workflow) {
+            throw internalError("Not found", HttpStatus.NOT_FOUND);
+        }
+        let status: InstanceStatus;
+        try {
+            status = await (await workflow.get(c.req.param("id"))).status();
+        } catch {
+            throw handledError("No such push", HttpStatus.NOT_FOUND);
+        }
+        return c.json(buildStatus(status));
+    }
+);
+
+function buildStatus(status: InstanceStatus): PushBuildStatus {
+    switch (status.status) {
+        case "complete":
+            return { state: PushBuildState.COMPLETE };
+        case "errored":
+        case "terminated":
+            return {
+                state: PushBuildState.FAILED,
+                error: status.error?.message
+            };
+        default:
+            return { state: PushBuildState.RUNNING };
+    }
+}

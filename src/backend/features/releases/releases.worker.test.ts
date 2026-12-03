@@ -92,7 +92,12 @@ async function postAndPlace(
         for (const groupId of groupIds) {
             await placeReleasedSets(
                 { ...CTX, libraryId },
-                { libraryId, groupId, documentId: RELEASE_FRONTEND },
+                {
+                    libraryId,
+                    groupId,
+                    documentId: RELEASE_FRONTEND,
+                    isContributor: false
+                },
                 { force: true }
             );
         }
@@ -455,7 +460,8 @@ describe("placeReleasedSets", () => {
     const group = {
         libraryId: TEST_LIBRARY_ID,
         groupId: TEST_GROUP_ID,
-        documentId: RELEASE_FRONTEND
+        documentId: RELEASE_FRONTEND,
+        isContributor: false
     };
 
     it("writes nothing when every row already matches its release", async () => {

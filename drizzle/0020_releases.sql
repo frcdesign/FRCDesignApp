@@ -45,4 +45,5 @@ UPDATE `featurescripts` SET
 	`source_element_id` = `element_id`;--> statement-breakpoint
 ALTER TABLE `featurescripts` DROP COLUMN `icon_element_id`;--> statement-breakpoint
 ALTER TABLE `featurescripts` DROP COLUMN `icon_microversion_id`;--> statement-breakpoint
-ALTER TABLE `featurescripts_document` DROP COLUMN `version_id`;
+ALTER TABLE `featurescripts_document` DROP COLUMN `version_id`;--> statement-breakpoint
+ALTER TABLE `groups` ADD `is_contributor` integer DEFAULT false NOT NULL;

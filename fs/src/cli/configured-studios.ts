@@ -387,6 +387,16 @@ export class ConfiguredStudio {
     }
 }
 
+/** A studio's fields as JSON gave them back, as a `ConfiguredStudio`. */
+export function reviveStudio(fields: ConfiguredStudioFields): ConfiguredStudio {
+    return new ConfiguredStudio({
+        ...fields,
+        inputs: fields.inputs.map(
+            (input: InputFields) => new Input({ ...input, options: (input.options ?? []).map((option) => new Option(option)) })
+        )
+    });
+}
+
 const keyOf = (value: unknown): string => JSON.stringify(value);
 
 /**

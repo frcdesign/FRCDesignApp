@@ -198,7 +198,7 @@ function encodeQuery(query: RequestOptions["query"]): string {
     if (typeof query === "string") return query;
     // As Python's urlencode writes booleans: True and False
     return new URLSearchParams(
-        Object.entries(query).map(([name, value]) => [
+        Object.entries(query).map(([name, value]): [string, string] => [
             name,
             typeof value === "boolean" ? (value ? "True" : "False") : String(value)
         ])
@@ -273,7 +273,7 @@ export class KeyApi extends Api {
         const response = await fetch(url, {
             method,
             headers,
-            body: method === "GET" || payload === "" ? undefined : (payload as BodyInit),
+            body: method === "GET" || payload === "" ? undefined : (payload as RequestInit["body"]),
             redirect: "manual"
         });
         if (!response.ok) {

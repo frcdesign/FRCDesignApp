@@ -146,7 +146,8 @@ export async function loadGroup(
         {
             libraryId: target.libraryId,
             groupId,
-            documentId: versionPath.documentId
+            documentId: versionPath.documentId,
+            isContributor: false
         },
         {
             force: forceReload,

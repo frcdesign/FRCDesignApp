@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import {
+    type PushBuildStatus,
     type PushResult,
     type PushTarget
 } from "@backend/features/featurescript-push/contract";
@@ -37,6 +38,11 @@ export async function saveFeatureScriptDocument(
     return (await response.json()) as PreviewSettings;
 }
 
+/** Create document: a new document in the user's account, chosen as their FeatureScript document. */
+export function createFeatureScriptDocument(): Promise<PreviewSettings> {
+    return apiPost<PreviewSettings>("/environments/document");
+}
+
 /** The launch as `/init` takes it, so the picker can reopen the panel where it was. */
 export function useLaunchQuery(): string {
     const launch = useOnshapeLaunch();
@@ -50,6 +56,12 @@ export function useLaunchQuery(): string {
 
 export function getPushTarget(): Promise<PushTarget> {
     return apiGet<PushTarget>("/featurescripts/push-target");
+}
+
+export function getPushBuild(id: string): Promise<PushBuildStatus> {
+    return apiGet<PushBuildStatus>(
+        `/featurescripts/push-branch/${encodeURIComponent(id)}`
+    );
 }
 
 export function pushFeatureScripts(overwrite: string[]): Promise<PushResult> {
