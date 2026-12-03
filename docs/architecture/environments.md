@@ -623,6 +623,7 @@ its element id, and deletes the tabs of deleted files.
 | The staging session can't refresh       | Staging's token route fails with a 401                                        | Sign in on staging again                       |
 | Staging is down                         | A Preview can't sign in, or refresh once its token expires                    | Wait for staging                               |
 | GitHub rate-limits the picker's listing | The menu says "GitHub rate limit reached"; `/init` keeps the choice           | Set `GITHUB_TOKEN` on staging                  |
+| GitHub refuses `GITHUB_TOKEN`           | The listing asks again without it, and logs GitHub's reason                   | Replace the token                              |
 | A file imports a tab its document lacks | The push fails naming it                                                      | Push it with `fs push NAME --to` that document |
 | A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                           | Fix the step; start another                    |
 | Rebuild seed waits forever              | The job times out after four hours                                            | Build and finish the seed, then run it again   |

@@ -35,6 +35,36 @@ function rateLimitedFor(res: Response): number | undefined {
     return reset > 0 ? Math.max(1, Math.ceil(reset - Date.now() / 1000)) : 60;
 }
 
+function fetchOpenPulls(
+    fetcher: typeof fetch,
+    token: string | undefined
+): Promise<Response> {
+    const headers: Record<string, string> = {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "frc-design-app-staging"
+    };
+    if (token !== undefined) headers.Authorization = `Bearer ${token}`;
+    return fetcher(
+        `https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100`,
+        { headers }
+    );
+}
+
+/** A bad or expired token is a 401; an organization's token policy, or a token without this repository, a 403 or 404. */
+function isTokenRefused(res: Response): boolean {
+    if (res.status === 401 || res.status === 404) return true;
+    return res.status === 403 && rateLimitedFor(res) === undefined;
+}
+
+async function githubMessage(res: Response): Promise<string> {
+    const text = await res.text().catch(() => "");
+    try {
+        return (JSON.parse(text) as { message?: string }).message ?? text;
+    } catch {
+        return text;
+    }
+}
+
 /** Whether the Worker at `origin` is up and deployed as a Preview. */
 export async function answersAsPreview(
     origin: string,
@@ -70,24 +100,27 @@ export async function listLivePreviews(
     if (subdomain === undefined) return [];
     const cached = await livePreviews.get(kv, CACHE_ID);
     if (cached) return cached;
-    const headers: Record<string, string> = {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "frc-design-app-staging"
-    };
-    if (githubToken) headers.Authorization = `Bearer ${githubToken}`;
-    const res = await fetcher(
-        `https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100`,
-        { headers }
-    );
+    const token = githubToken?.trim() || undefined;
+    let res = await fetchOpenPulls(fetcher, token);
+    if (token !== undefined && isTokenRefused(res)) {
+        console.warn(
+            `GitHub refused GITHUB_TOKEN (${res.status}: ${await githubMessage(res)}); listing without it`
+        );
+        res = await fetchOpenPulls(fetcher, undefined);
+    }
     const retryAfter = rateLimitedFor(res);
     if (retryAfter !== undefined) {
         console.warn("GitHub rate-limited the picker", {
-            withToken: githubToken !== undefined,
+            withToken: token !== undefined,
             retryAfterSeconds: retryAfter
         });
         throw rateLimitedError(GITHUB_RATE_LIMITED, retryAfter);
     }
-    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+    if (!res.ok) {
+        throw new Error(
+            `GitHub answered ${res.status}: ${await githubMessage(res)}`
+        );
+    }
     const pulls = (await res.json<PullRequest[]>()).filter(
         // A fork's pull request gets no Preview.
         (pull) => pull.head.repo?.full_name === GITHUB_REPOSITORY

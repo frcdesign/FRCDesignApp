@@ -85,6 +85,37 @@ describe("staging's picker", () => {
         });
     });
 
+    it("lists without GITHUB_TOKEN when GitHub refuses it", async () => {
+        const answer = fakeGitHub([5], [5]);
+        const github = answer.getMockImplementation()!;
+        answer.mockImplementation((input, init) => {
+            const auth = new Headers(init?.headers).get("Authorization");
+            return auth !== null
+                ? Promise.resolve(
+                      Response.json(
+                          { message: "Bad credentials" },
+                          { status: 401 }
+                      )
+                  )
+                : github(input, init);
+        });
+        const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
+        const res = await createTestApp({ userId: "user" }).request(
+            "/api/environments",
+            {},
+            { ...STAGING, GITHUB_TOKEN: "expired" }
+        );
+        expect(res.status).toBe(200);
+        expect(
+            (await res.json<EnvironmentList>()).previews.map(
+                (preview) => preview.name
+            )
+        ).toEqual(["pr-5"]);
+        expect(warn).toHaveBeenCalledWith(
+            expect.stringContaining("Bad credentials")
+        );
+    });
+
     it("lists this repository's open pull requests with a live Preview", async () => {
         fakeGitHub([3, 5, 7], [5, 7], [9]);
         const res = await request("/api/environments");

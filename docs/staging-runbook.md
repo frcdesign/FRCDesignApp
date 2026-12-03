@@ -164,7 +164,8 @@ npx wrangler secret put OAUTH_CLIENT_SECRET --env staging  # production's OAuth 
 
 Optionally, `GITHUB_TOKEN`: a fine-grained token with read-only access to this
 public repository's pull requests. The picker lists pull requests with it;
-without one, GitHub's limit for callers without a token applies.
+without one, GitHub's limit for callers without a token applies. A token
+GitHub refuses is logged and skipped.
 
 Keep the Discord webhooks the `cert` Worker had.
 
