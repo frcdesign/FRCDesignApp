@@ -19,6 +19,12 @@ import { KINDS, kindOf } from "./kinds.ts";
 
 const INCH = 0.0254;
 
+/**
+ * How far a gear's diameter may stray from its model's, in mm. REV-21-3361's thickened teeth meet below its tips, so
+ * `libraryGearForm` ends them at a land 0.03 mm lower.
+ */
+export const diameterTolerance = (partNumber: string): number => (partNumber === "REV-21-3361" ? 0.1 : 0.05);
+
 /** A built gear against its vendor's model: its parts, and how far its diameter and width (mm) and volume stray. */
 export interface GearCheck {
     partNumber: string;
@@ -92,7 +98,7 @@ async function main(args: string[]): Promise<void> {
         for (const check of mine) {
             const problems = [
                 check.parts !== 1 && `${check.parts} parts`,
-                Math.abs(check.diameterError) >= 0.05 && `diameter ${check.diameterError.toFixed(3)} mm off`,
+                Math.abs(check.diameterError) >= diameterTolerance(check.partNumber) && `diameter ${check.diameterError.toFixed(3)} mm off`,
                 Math.abs(check.widthError) >= 0.05 && `width ${check.widthError.toFixed(3)} mm off`,
                 Math.abs(check.volumeError) >= kind.tolerance && `volume ${(check.volumeError * 100).toFixed(2)}% off`
             ].filter(Boolean);

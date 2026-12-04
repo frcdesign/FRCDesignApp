@@ -16,7 +16,7 @@ import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
-import { checkGear } from "../../../featurescripts/gears/lib/check.ts";
+import { checkGear, diameterTolerance } from "../../../featurescripts/gears/lib/check.ts";
 import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
@@ -200,7 +200,7 @@ it.each([
 ])("gear %s is one part, its vendor's model's size", (partNumber) => {
     const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
     expect(check.parts).toBe(1);
-    expect(Math.abs(check.diameterError)).toBeLessThan(0.05);
+    expect(Math.abs(check.diameterError)).toBeLessThan(diameterTolerance(partNumber));
     expect(Math.abs(check.widthError)).toBeLessThan(0.05);
     if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);
     expect(Math.abs(check.volumeError)).toBeLessThan(GEAR_KINDS.find((kind) => kind.id === check.kind)!.tolerance);

@@ -128,23 +128,32 @@ Every other gear is turned about its axis, from a few dimensions measured once o
 `lib/turned.ts`), all in millimeters:
 
 - each side's hub, its diameter and 45 degree chamfer;
-- each side's pocket, its inner and outer radius and its floor;
+- each side's pocket, its inner and outer radius and its floor, and its floor's fillets (`pocketFillet`, below);
 - each side's chamfer on the teeth's tips, along the axis and in from the tips;
 - each side's 45 degree countersink;
 - the bore: round (with a counterbore and its drill point), hex (rounded for REV's), keyed, Falcon, SplineXS or
   SplineXL, and its turn;
 - the notches in its ends, and the holes through its web, each a circle or the hull of two.
 
-A gear's kind (`lib/kinds.ts`) lists its gears, checks each has what the kind's builder expects, and sets how far a
-built gear's volume may stray from its vendor's model's:
+A gear's kind (`lib/kinds.ts`) lists its gears and checks each has what the kind's builder expects. It sets how far a
+built gear's volume may stray from its vendor's model's. The worst is what `lib/check.ts` measured:
 
-| Kind | Gears | What they have | Volume within |
-| --- | --- | --- | --- |
-| `plate` | 88: AndyMark's 20 and 32 DP hex gears, WCP's 10 and 32 DP | A hub each side, a hex, AndyMark's pocketed both sides | 3% |
-| `splineXl` | 52: WCP-1082 to WCP-1107 and WCP-1191 to WCP-1216 | A SplineXL bore and its notches; steel ones from 46T pocketed, from 52T holed | 2% |
-| `revHubbed` | 32: REV's 1/2 in. hex and SplineXS gears | A 45 degree hub each side, the bottom one notched; from 30T a pocket, 72T and 80T holes | 3.5% |
-| `revRounded` | 3: REV-21-3361, REV-21-3362 and REV-21-2196 | A rounded hex, no hub, the tips chamfered deep | 2% |
-| `pinion` | 48: WCP's, AndyMark's and REV's motor pinions | A keyed, Falcon, round or SplineXS bore, hubbed on one side or neither | 3% |
+| Kind | Gears | What they have | Volume within | Worst |
+| --- | --- | --- | --- | --- |
+| `plate` | 88: AndyMark's 20 and 32 DP hex gears, WCP's 10 and 32 DP | A hub each side, a hex, AndyMark's pocketed both sides | 2% | +1.27% (am-3484) |
+| `splineXl` | 52: WCP-1082 to WCP-1107 and WCP-1191 to WCP-1216 | A SplineXL bore and its notches; steel ones from 46T pocketed, from 52T holed | 2% | +1.23% (WCP-1098) |
+| `revHubbed` | 32: REV's 1/2 in. hex and SplineXS gears | A 45 degree hub each side, the bottom one notched; from 30T a pocket, 72T and 80T holes | 2.5% | −1.82% (REV-21-1926) |
+| `revRounded` | 3: REV-21-3361, REV-21-3362 and REV-21-2196 | A rounded hex, no hub, the tips chamfered deep | 1.5% | −0.77% (REV-21-3361) |
+| `pinion` | 48: WCP's, AndyMark's and REV's motor pinions | A keyed, Falcon, round or SplineXS bore, hubbed on one side or neither | 3% | +2.47% (WCP-0901) |
+
+A section across the axis doesn't show a pocket's floor's fillets, so a kind gives them (`pocketFillet`):
+
+- WCP's SplineXL gears: 1/8 in., as `Web-Pocketed Gears.PDF` gives; WCP-1088's narrow pocket, 0.1 in.
+- WCP's 32 DP 60T to 100T gears (WCP-0747 to WCP-0749): 0.1 in., as its HXL gears'.
+
+WCP-1088's and the 32 DP gears' are fitted to their models' volumes, 2.48 mm to 2.62 mm.
+
+Every turned gear is stored as named dimensions. None is an outline or a stack of layers.
 
 `buildTurnedGear` (turnedGear.fs) revolves the gear's section through its axis (`turnedSection`): its hubs,
 pockets, countersinks, round bore and the tips' chamfers, out past the tips. It cuts the notches, the holes
@@ -159,14 +168,16 @@ Nothing is tried and caught: a failed operation fails the feature.
   core's are 0.135 in. The bore is core's, and isn't clocked as WCP's.
 - A turned gear's bore is core/bore.fs's at the measured size and turn, with no chamfer.
 - What a turned gear leaves out of its vendor's model:
-  - the pockets' fillets: REV's pocketed 1/2 in. hex gears (30T to 80T), and WCP's steel SplineXL gears from 46T;
+  - the pockets' fillets on REV's pocketed 1/2 in. hex gears (30T to 80T): up to 1.8% under;
   - REV's raised lettering on its SplineXS hubs;
-  - the sloped pocket walls of WCP's 32 DP 60T to 100T gears (WCP-0747 to WCP-0749): its pockets are straight.
+  - the slope of WCP-0747 to WCP-0749's pocket walls: they're straight, at the slope's middle.
 - Robot gear's roots aren't the vendors': WCP's 12T pinions are 2.5% over.
+- REV-21-3361's thickened teeth meet below its tips, so `libraryGearForm` ends them at a land 0.06 mm short of its
+  diameter.
 - Built offline, every turned gear is one solid, its vendor's model's diameter and width to 0.05 mm, and its volume
-  within its kind's tolerance (part-sets-geometry.test.ts). WORST_PLACEHOLDER
-- Every turned gear is built in part-sets-geometry.test.ts, which takes about TIME_PLACEHOLDER: an 85T profile's
-  intersection alone is 6 s.
+  within its kind's tolerance. `npx tsx featurescripts/gears/lib/check.ts` checks all 223 in about 40 minutes.
+  part-sets-geometry.test.ts checks 11: OpenCascade's memory isn't freed between builds, and an 85T gear's teeth take
+  6 s to intersect.
 - OpenCascade's volume of WCP's STEP files is 11% to 15% short, so a model's volume (`volume`) is its mesh's
   (`meshVolume`).
 - WCP-0902, WCP-0903, WCP-0904, WCP-0905, WCP-1234 and WCP-1235 have no engraving: `engravingText` can't tell what
