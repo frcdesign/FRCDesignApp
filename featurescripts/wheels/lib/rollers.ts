@@ -25,6 +25,8 @@ const AXLE_GRIP = 3;
 const BAND_STEP = 2;
 /** How finely a band's area is sampled. */
 const SAMPLE_STEP = 0.3;
+/** Added faces smaller than this, in mm², are skins where the outline was simplified, not plates. */
+const MIN_ADDED_AREA = 5;
 /** MAXSpline's bore reaches out to its splines' roots, 1.375 in across (`splineDiameter`). */
 const MAX_SPLINE_RADIUS = 17.4625;
 
@@ -239,7 +241,11 @@ function bands(measured: ModelMeasurements, top: number): Band[] {
         const [bottom, layerTop] = [Math.max(0, layer.bottom), layer.top];
         if (layerTop <= bottom) continue;
         const middle = (bottom + layerTop) / 2;
-        const radius = Math.max(...crossings(loops, middle));
+        // The outline's sections miss plates between them, as REV's 3 in wheel's upper half, which layers add back
+        const addedReach = loopsOf((layer.added ?? []).filter((face) => faceArea(face) > MIN_ADDED_AREA))
+            .flat()
+            .map(([x, y]) => Math.hypot(x, y));
+        const radius = Math.max(...crossings(loops, middle), ...addedReach);
         const area = ringArea(loops, middle) - layer.faces.reduce((sum, face) => sum + faceArea(face), 0) + (layer.added ?? []).reduce((sum, face) => sum + faceArea(face), 0);
         const last = found.at(-1);
         if (last && Math.abs(radius - last.radius) <= BAND_STEP) {

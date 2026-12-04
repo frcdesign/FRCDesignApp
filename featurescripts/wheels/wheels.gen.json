@@ -2258,6 +2258,18 @@
         {
           "values": {
             "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D8_W3_5_LEFT"
+          },
+          "name": "8 in. MK Mecanum Wheel, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-3340L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
             "wheelType": "VECTORED_INTAKE",
             "size": "D2_25_W1_75_LEFT"
           },
@@ -2448,6 +2460,30 @@
           "values": {
             "vendor": "REV",
             "wheelType": "OMNI",
+            "bore": "HEX_1_2"
+          },
+          "name": "ION Omni Wheel - 2in - 1/2in Hex",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2472",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D3_W1_5"
+          },
+          "name": "ION Omni Wheel - 3in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2473",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
             "size": "D4_W1_5"
           },
           "name": "ION Omni Wheel - 4in - MAXSpline",
@@ -2459,6 +2495,19 @@
           "values": {
             "vendor": "REV",
             "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": "D5_W1_5"
+          },
+          "name": "ION Omni Wheel - 5in - MAXSpline",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2475",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "wheelType": "OMNI",
+            "bore": "MAX_SPLINE",
             "size": "D6_W1_5"
           },
           "name": "ION Omni Wheel - 6in - MAXSpline",
@@ -4433,6 +4482,16 @@
     },
     {
       "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D8_W3_5_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.0889,
+      "partNumber": "am-3340L"
+    },
+    {
+      "vendor": "AM",
       "bore": "HEX_1_2",
       "wheelType": "VECTORED_INTAKE",
       "size": "D2_25_W1_75_LEFT",
@@ -4603,6 +4662,26 @@
     },
     {
       "vendor": "REV",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "REV-21-2472"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D3_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.0381,
+      "partNumber": "REV-21-2473"
+    },
+    {
+      "vendor": "REV",
       "bore": "MAX_SPLINE",
       "wheelType": "OMNI",
       "size": "D4_W1_5",
@@ -4610,6 +4689,16 @@
       "diameter": 0.1016,
       "width": 0.0381,
       "partNumber": "REV-21-2474"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "OMNI",
+      "size": "D5_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.127,
+      "width": 0.0381,
+      "partNumber": "REV-21-2475"
     },
     {
       "vendor": "REV",
