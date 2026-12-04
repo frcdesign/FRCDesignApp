@@ -134,6 +134,9 @@ These aren't from a vendor's dimensions:
 
 - The NEO Vortex's pilot and the MAXPlanetary's output boss (1.25 in.), and the PlanetaryX's output (1.5 in.), are
   measured from REV's drawings and WCP's picture.
+- The NEO Vortex has no boss: REV's drawing (REV-21-1652 and REV-11-2159) shows the SPARK Flex's face flat, as
+  FRCDesignLib models it, with a 32.5 mm recess 1.6 mm deep. Its 1.25 in. pilot is the hole that clears its shafts
+  and the MAXPlanetary coupler (1 in.).
 - The VersaPlanetary's pilot (0.75 in.), and the RS-775's bolt circle and pilot (29 mm, 17.5 mm), are the previous
   version of this feature's.
 - goBILDA's pilot is their plates' 14 mm hole for it, which it fits in; its height (2 mm, in our Yellow Jacket's

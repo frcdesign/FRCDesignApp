@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/choices.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
+import(path : "motorParts/motorParts.fs", version : "");
 import(path : "swerve/swerveParts.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "swerve/swerveTables.gen.fs", version : "");
@@ -120,7 +121,39 @@ export const librarySwerveModule = defineFeature(function(context is Context, id
 
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : module.names[definition.layout] });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : module.vendor });
+        const partNumber = firstMet(definition, module.partNumbers);
+        if (partNumber != undefined)
+        {
+            setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : partNumber.partNumber });
+        }
+        // A module's published weight leaves out its motors
+        const weight = firstMet(definition, module.weights);
+        if (weight != undefined)
+        {
+            var mass = weight.mass;
+            for (var _, motor in motors)
+            {
+                if (motor != undefined)
+                {
+                    mass += motorMass(MOTORS[motor.motor], motor);
+                }
+            }
+            setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : mass });
+        }
     });
+
+/** The first of `entries` whose `when` the options meet. */
+function firstMet(definition is map, entries is array)
+{
+    for (var entry in entries)
+    {
+        if (meetsOptions(definition, entry.when))
+        {
+            return entry;
+        }
+    }
+    return undefined;
+}
 
 /**
  * The model chosen, or the vendor's only model: the configuration hides Model for a vendor of one, leaving it at
