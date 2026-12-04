@@ -174,6 +174,8 @@ export interface KitPart {
     name: string;
     vendor: string;
     partNumber?: string;
+    // Its vendor's published weight, in kilograms
+    mass?: number;
 }
 
 /** Writes kits, and the steps and pieces they share. */
@@ -189,6 +191,7 @@ export class KitWriter {
                 ["name", string(part.name)],
                 ["vendor", string(part.vendor)],
                 ["partNumber", part.partNumber && string(part.partNumber)],
+                ["mass", part.mass === undefined ? undefined : `${part.mass} * kilogram`],
                 ["material", string(built[0]!.material)],
                 ["color", colorCode(built[0]!.color)],
                 ["bodies", wrapped(built.map((piece) => `BODIES[${this.body(piece)}]`), "    ")],

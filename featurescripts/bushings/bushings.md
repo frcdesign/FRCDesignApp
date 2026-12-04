@@ -85,6 +85,7 @@ There are no `try`s.
 
 ## Issues found
 
+- No bushing carries a published weight yet, so none has a mass override. Generic bushings have no part number.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - FRCDesign names ThriftyBot's 3/8 in rounded hex bushing 0.333 in wide in its record, and 0.375 in in its option;
   TTB-0266's model is 0.375 in, as built.

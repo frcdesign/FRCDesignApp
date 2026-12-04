@@ -4,10 +4,10 @@
  */
 
 import { beforeAll, expect, it } from "vitest";
-import { MANIFEST_RECORDS, PUBLISHED_WEIGHTS } from "../../../featurescripts/elevatorBlocks/blockTables.ts";
+import { MANIFEST_RECORDS, PUBLISHED_WEIGHTS, SOLD_AS } from "../../../featurescripts/elevatorBlocks/blockTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { build, partSetStudios } from "../../src/cli/render.ts";
-import { shapeBounds, toPlain, volumeProperties, type Body, type GeometryModel } from "../../src/eval/geometry.ts";
+import { shapeBounds, toPlain, type Body, type GeometryModel } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -42,7 +42,7 @@ const built = (name: string): Built => {
 };
 const part = (name: string): Body => built(name).parts[0]!;
 const property = (body: Body, key: string) => toPlain(body.properties.get(key)!);
-const kilograms = (body: Body) => (property(body, "MATERIAL") as { density: number }).density * volumeProperties(body.shape!).volume;
+const kilograms = (body: Body) => property(body, "MASS_OVERRIDE") as number;
 
 it("builds every configuration as one part, named, numbered and made of its kit's", () => {
     expect(BUILT.size).toBe(MANIFEST_RECORDS.length);
@@ -56,33 +56,24 @@ it("builds every configuration as one part, named, numbered and made of its kit'
     }
 });
 
-it.each([
-    // What the vendor sells, or the configuration nearest it. A block weighs its own parts, each at its material's
-    // density: unmodeled hardware (WCP-2113's alignment pins, REV-21-2634's nuts), plated or plastic parts and bearings'
-    // cages make up the rest
-    ["Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)", "WCP-2113", 0.3],
-    ["Elevator Bearing Block - Inline (3/4 in Bearings)", "WCP-0199", 0.15],
-    ["Elevator Bearing Block - Inline Clamping (WCP)", "WCP-0897", 0.15],
-    ["Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)", "WCP-1810", 0.15],
-    ["Elevator Bearing Block (REV)", "REV-20-2051", 0.15],
-    ["Elevator Bearing Block - MAXLift Face-Mount (REV)", "REV-21-2634", 0.15]
-])("%s weighs about %s's published weight", (name, partNumber, tolerance) => {
-    expect(Math.abs(kilograms(part(name)) / PUBLISHED_WEIGHTS[partNumber]! - 1)).toBeLessThan(tolerance);
+it("weighs its vendor's published weight, or else what its parts weigh", () => {
+    for (const record of MANIFEST_RECORDS) {
+        const sold = SOLD_AS[record.name];
+        if (sold !== undefined) expect(kilograms(part(record.name)), record.name).toBe(PUBLISHED_WEIGHTS[sold]);
+        else expect(kilograms(part(record.name)), record.name).toBeGreaterThan(0);
+    }
 });
 
-it("weighs what its configuration holds", () => {
+it("weighs what its configuration holds, where no weight is published", () => {
     const smooth = kilograms(part("Elevator Belt-in-Tube Block (Smooth Pulley, Custom Hardstops)"));
-    const none = kilograms(part("Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)"));
-    const bare = kilograms(part("Elevator Belt-in-Tube Block (No Pulley, No Hardstops or Fasteners)"));
-    const hardstops = kilograms(part("Elevator Belt-in-Tube Block (No Pulley, WCP Hardstops)"));
-    expect(smooth).toBeGreaterThan(none);
-    expect(none).toBeGreaterThan(bare);
-    expect(hardstops).toBeGreaterThan(none);
-    const inline = ["1/2", "5/8", "3/4"].map((size) => kilograms(part(`Elevator Bearing Block - Inline (${size} in Bearings)`)));
-    expect(new Set(inline).size).toBe(3);
-    expect(kilograms(part("Elevator Bearing Block - MAXLift Face-Mount with Mounting Hardware (REV)"))).toBeGreaterThan(
-        kilograms(part("Elevator Bearing Block - MAXLift Face-Mount (REV)"))
-    );
+    const bare = kilograms(part("Elevator Belt-in-Tube Block (Smooth Pulley, No Hardstops or Fasteners)"));
+    const hardstops = kilograms(part("Elevator Belt-in-Tube Block (Smooth Pulley, WCP Hardstops)"));
+    const toothed = kilograms(part("Elevator Belt-in-Tube Block (Toothed Pulley, Custom Hardstops)"));
+    expect(smooth).toBeGreaterThan(bare);
+    expect(hardstops).toBeGreaterThan(smooth);
+    expect(toothed).not.toBe(smooth);
+    const inline = ["1/2", "5/8"].map((size) => kilograms(part(`Elevator Bearing Block - Inline (${size} in Bearings)`)));
+    expect(inline[0]).not.toBe(inline[1]);
 });
 
 it("is its vendor's size", () => {

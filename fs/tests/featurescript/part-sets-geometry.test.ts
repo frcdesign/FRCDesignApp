@@ -1,6 +1,6 @@
 /**
  * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors'
- * STEP files do, each motor option is one part, as dense as a motor, its holes marked, and a catalog's files
+ * STEP files do, each motor option is one part, its published weight its mass override, its holes marked, and a catalog's files
  * are what FRCDesignApp's loads read.
  */
 
@@ -213,22 +213,19 @@ function expectedHoles(motor: MotorShape, choices: Record<string, string>): { ta
     return holes;
 }
 
-// Weighed against its volume, each part's density is a motor's: more than aluminum's, less than copper's
-const MOTOR_DENSITY = [2000, 6000];
-
-it("builds each option of each motor as one part, as dense as a motor, its holes marked and tapped", async () => {
+it("builds each option of each motor as one part, its published weight its mass override, its holes marked and tapped", async () => {
     const [ref] = await partSetStudios(config, "motorParts");
     for (const motor of MOTORS) {
         for (const choices of motorChoices(motor)) {
             const label = `${motor.id} ${JSON.stringify(choices)}`;
             const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id, ...choices }));
-            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; density: number }[]; bounds: { min: Vec3; max: Vec3 } };
+            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; mass: number; massOverridden?: boolean }[]; bounds: { min: Vec3; max: Vec3 } };
             const part = partFor(motor, choices);
             expect(info.parts.map(({ name, vendor, partNumber }) => ({ name, vendor, partNumber })), label).toEqual([
                 { name: part.name, vendor: part.vendor, partNumber: part.partNumber }
             ]);
-            expect(info.parts[0]!.density, label).toBeGreaterThan(MOTOR_DENSITY[0]!);
-            expect(info.parts[0]!.density, label).toBeLessThan(MOTOR_DENSITY[1]!);
+            expect(info.parts[0]!.massOverridden, label).toBe(true);
+            expect(info.parts[0]!.mass, label).toBeCloseTo(part.mass, 9);
             // Its mounting face at the origin: the motor behind it, its pilot or shaft in front. A NEO Vortex's front mount
             // is flat (REV-21-1652 and REV-11-2159's drawing), so without a shaft its face is its front
             expect(info.bounds.min[2], label).toBeLessThan(0);

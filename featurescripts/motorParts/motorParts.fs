@@ -4,6 +4,8 @@ import(path : "onshape/std/decalUtils.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 import(path : "core/sketchData.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 // Also exports the enums used as parameter types
@@ -442,7 +444,7 @@ export function motorMass(motor is map, choices is map) returns ValueWithUnits
     return mass;
 }
 
-/** Names the part for the choices, and gives it a material whose density makes FRCDesignLib's mass. */
+/** Names the part for the choices, and gives it its vendor's published weight, with its accessories', as its mass override. */
 function setMotorProperties(context is Context, body is Query, motor is map, definition is map)
 {
     var part = { "name" : motor.name, "vendor" : motor.vendor, "partNumber" : motor.partNumber };
@@ -454,17 +456,7 @@ function setMotorProperties(context is Context, body is Query, motor is map, def
             break;
         }
     }
-    const mass = motorMass(motor, definition);
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : part.name });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : part.vendor });
-    if (part.partNumber != undefined)
-    {
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : part.partNumber });
-    }
-    setProperty(context, {
-                "entities" : body,
-                "propertyType" : PropertyType.MATERIAL,
-                "value" : material("Motor", mass / evVolume(context, { "entities" : body }))
-            });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : motor.operations[0].color });
+    part.mass = motorMass(motor, definition);
+    // Its housing's
+    setPartProperties(context, body, part, ALUMINUM, motor.operations[0].color);
 }

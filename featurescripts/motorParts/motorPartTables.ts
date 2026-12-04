@@ -338,7 +338,8 @@ export function partFor(motor: MotorShape, choices: Readonly<Record<string, stri
     return { ...part, mass };
 }
 
-export const MATERIAL = "Motor";
+// Its housing's, as robotProperties.fs names it
+export const MATERIAL = "Aluminum - 6061";
 
 /** Every configuration the studio shows, with the part it makes. */
 export function records(): { values: Record<string, string>; name: string; vendor: string; partNumber?: string; material: string }[] {
