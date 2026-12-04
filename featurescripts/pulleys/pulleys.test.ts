@@ -2,7 +2,7 @@
  * Pulleys, built offline as `fs render` builds them (on OpenCascade), measured against what was measured of their
  * vendors' STEP files, which aren't kept: the same size, and within a few percent of their volume (Robot pulley's
  * grooves are a little shallower than most vendors'). Molded and measured ones' screws are left out. The turned kind's
- * pulleys are checked here, the molded ones in molded.test.ts.
+ * pulleys are checked here, the molded ones and AndyMark's 39T kit in molded.test.ts.
  */
 
 import { beforeAll, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef
 import { occ, shapeBounds, subshapes, volumeProperties, type Vec3 } from "../../fs/src/eval/geometry.ts";
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
-import { itBuildsKind } from "./lib/kindTests.ts";
+import { itBuildsKinds } from "./lib/kindTests.ts";
 import { TURNED } from "./lib/turned.ts";
 import { MEASURED } from "./pulleyTables.ts";
 
@@ -55,9 +55,7 @@ it.each([
     expect(Math.abs(volume / wcp.volume - 1)).toBeLessThan(0.03);
 }, 120_000);
 
-itBuildsKind(TURNED);
-
-// AndyMark's 39T kit, which no kind builds, is left to `fs render`: from its layers, it takes minutes to build here
+itBuildsKinds(TURNED);
 
 it("cuts a countersunk bore's cone smooth, not in steps", () => {
     // AndyMark's 24T aluminum pulley's 1/2 in. hex bore is countersunk 45° each side, from 6.35 mm to 7.747 mm

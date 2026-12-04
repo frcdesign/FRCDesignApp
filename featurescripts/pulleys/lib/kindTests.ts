@@ -41,7 +41,7 @@ function expected(pulley: Pulley): { size: [number, number, number]; volume: num
     return { size: [across, across, 2 * Math.max(...layers.flatMap((layer) => [-layer.bottom, layer.top]))], volume: MOLDED_VOLUMES[pulley.partNumber]! };
 }
 
-export function itBuildsKind(kind: PulleyKind): void {
+export function itBuildsKinds(...kinds: PulleyKind[]): void {
     const config = loadConfig(nodeFiles, process.cwd());
     let evaluator: Evaluator;
     let studio: StudioRef;
@@ -51,7 +51,7 @@ export function itBuildsKind(kind: PulleyKind): void {
         [studio] = (await partSetStudios(config, "pulleys")) as [StudioRef];
     }, 60_000);
 
-    it.each(kind.models.map((model) => [kind.id, model, kind.tolerances?.[model] ?? kind.tolerance] as const))(
+    it.each(kinds.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerances?.[model] ?? kind.tolerance] as const)))(
         "%s pulley %s is one part, its model's size",
         (_kind, partNumber, tolerance) => {
             const [key, pulley] = PULLEYS.items().find(([, each]) => each.partNumber === partNumber)!;
