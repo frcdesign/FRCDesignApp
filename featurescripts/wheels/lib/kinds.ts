@@ -1,7 +1,4 @@
-/**
- * Every kind of wheel, each built by its own FeatureScript (see kind.ts). A model no kind lists is built by
- * `buildSlicedWheel` (slicedWheel.fs), from its reduction.
- */
+/** Every kind of wheel, each built by its own FeatureScript (see kind.ts). Every model the catalog lists is in one. */
 
 import { FLEX } from "./flex.ts";
 import { FLYWHEEL } from "./flywheel.ts";
@@ -24,5 +21,5 @@ for (const kind of KINDS) {
     }
 }
 
-/** The kind building `model`, or none for one still built from its reduction. */
+/** The kind building `model`, if any lists it. */
 export const kindOf = (model: string): WheelKind | undefined => BY_MODEL.get(model);

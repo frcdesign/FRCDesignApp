@@ -106,7 +106,7 @@ function measureWindow(face: SectionFace, angle: number, rim: number): Window {
         return Math.abs(cross(direction(a, a.end), direction(b, b.start))) < 0.05;
     };
 
-    const pieces: Piece[] = steps.map((step, i): Piece => {
+    const split: Piece[] = steps.map((step, i): Piece => {
         const before = steps.at(i - 1)!;
         const after = steps[(i + 1) % steps.length]!;
         if ("line" in step.entity) return { curve: lineThrough(step.start, step.end), from: step };
@@ -121,6 +121,15 @@ function measureWindow(face: SectionFace, angle: number, rim: number): Window {
         if (radius < 3.2 || (tangent(before, step) && tangent(step, after) && radius < extent / 2)) return { fillet: step };
         return { curve: { kind: "circle", center, radius, inside: step.left! }, from: step };
     });
+    // A short arc running on from the side before it is that side, as REV-21-6555's are; and one side drawn as two
+    // arcs round the axis is one circle: concentric circles never meet
+    const pieces = mergeAxisArcs(
+        split.filter((piece, i) => {
+            const before = split.at(i - 1)!;
+            if (!("curve" in piece) || piece.curve.kind !== "circle" || !("curve" in before)) return true;
+            return length(sub(piece.from.end, piece.from.start)) > 1 || !tangent(before.from, piece.from);
+        })
+    );
 
     // Start on a curve; two fillets in a row meet past the line they're both tangent to, which the face doesn't hold
     const first = pieces.findIndex((piece) => "curve" in piece);
@@ -153,7 +162,60 @@ function measureWindow(face: SectionFace, angle: number, rim: number): Window {
     // A rim's corners are rounded about centers a fillet in from it, or less where, as on Swyft's 1.5 in wheel, the
     // rounds meet the rim at an angle
     const reach = reaches.reduce((sum, value) => sum + value, 0) / reaches.length;
+    touchTangentCircles(curves, fillets);
     return { curves: curves.map((curve) => (curve.kind === "rim" && reaches.length ? { kind: "rim", radius: Math.max(curve.radius, reach) } : curve)), fillets };
+}
+
+// How far apart, in mm, two circles meeting at a corner with no fillet may lie and still be tangent
+const TANGENT_GAP = 0.3;
+// How far, in mm, they then overlap, so they still cross once rounded to the tables' precision
+const OVERLAP = 0.002;
+
+/**
+ * Circles meeting tangent at an unfilleted corner, as REV-21-6555's end rounds meet its rim side, which their measured
+ * radii leave a hair apart: the smaller is sized to touch the other.
+ */
+function touchTangentCircles(curves: Curve[], fillets: number[]): void {
+    curves.forEach((curve, i) => {
+        const next = curves[(i + 1) % curves.length]!;
+        if (fillets[i] !== 0 || curve.kind !== "circle" || next.kind !== "circle") return;
+        const between = length(sub(curve.center, next.center));
+        const [small, large] = curve.radius < next.radius ? [curve, next] : [next, curve];
+        const inner = large.radius - between;
+        const outer = between - large.radius;
+        if (small.radius < inner && inner - small.radius < TANGENT_GAP) small.radius = inner + OVERLAP;
+        else if (small.radius + large.radius < between && between - large.radius - small.radius < TANGENT_GAP) small.radius = outer + OVERLAP;
+    });
+}
+
+const isAxisCircle =(piece: Piece | undefined): piece is { curve: Curve & { kind: "circle" }; from: Walked } =>
+    piece !== undefined && "curve" in piece && piece.curve.kind === "circle" && length(piece.curve.center) === 0;
+
+/** Pieces with each run of circles round the axis on one side merged into one, its radius their mean by length. */
+function mergeAxisArcs(pieces: Piece[]): Piece[] {
+    const merged: Piece[] = [];
+    const spans: number[] = [];
+    for (const piece of pieces) {
+        const last = merged.at(-1);
+        const span = "curve" in piece ? length(sub(piece.from.end, piece.from.start)) : 0;
+        if (isAxisCircle(piece) && isAxisCircle(last) && last.curve.inside === piece.curve.inside) {
+            const total = spans.at(-1)! + span;
+            last.curve = { ...last.curve, radius: (last.curve.radius * spans.at(-1)! + piece.curve.radius * span) / total };
+            last.from = { ...last.from, end: piece.from.end };
+            spans[spans.length - 1] = total;
+            continue;
+        }
+        merged.push("curve" in piece ? { ...piece } : piece);
+        spans.push(span);
+    }
+    const [first, last] = [merged[0], merged.at(-1)];
+    if (merged.length > 1 && isAxisCircle(first) && isAxisCircle(last) && first.curve.inside === last.curve.inside) {
+        const total = spans[0]! + spans.at(-1)!;
+        first.curve = { ...first.curve, radius: (first.curve.radius * spans[0]! + last.curve.radius * spans.at(-1)!) / total };
+        first.from = { ...first.from, start: last.from.start };
+        merged.pop();
+    }
+    return merged;
 }
 
 /**
@@ -278,22 +340,24 @@ const curveNumbers = (curve: Curve): number[] =>
     curve.kind === "line" ? [curve.normal, curve.offset] : curve.kind === "rim" ? [curve.radius] : [...curve.center, curve.radius];
 
 /**
- * A ring's window, its layers' averaged by their heights where they're alike, as AndyMark's drafted ones are; else its
- * middle layer's.
+ * A ring's window: its middle layer's, drafted, where it's narrowest there (`waistDraft`), or given `molded`, a draft
+ * for a ring in one layer; its layers' averaged by their heights where they're alike otherwise, as AndyMark's drafted
+ * ones are; else its middle layer's.
  */
-function ringWindow(ring: Ring, rim: number): { window: Window; angle: number } {
+function ringWindow(ring: Ring, rim: number, molded?: number): RingWindow {
     const first = ring.layers[0]!.angle;
-    const layers = ring.layers.map((layer) => {
+    const measuredLayers = ring.layers.map((layer) => {
         const angle = first + remainder(layer.angle - first);
-        return { height: layer.top - layer.bottom, angle, window: measureWindow(layer.face, angle, rim) };
+        return { ...layer, height: layer.top - layer.bottom, angle, window: measureWindow(layer.face, angle, rim) };
     });
-    const shape = (window: Window) => window.curves.map((curve) => curve.kind + ("inside" in curve ? String(curve.inside) : "")).join() + window.fillets.map(Math.sign).join();
+    const layers = measuredLayers.map((layer) => ({ ...layer, window: aligned(layer.window, measuredLayers[0]!.window) }));
+    const shape = (window: Window) => window.curves.map(curveKind).join() + window.fillets.map(Math.sign).join();
     const alike = layers.every((layer) => shape(layer.window) === shape(layers[0]!.window));
-    if (!alike) {
-        const middle = (ring.layers[0]!.bottom + ring.layers.at(-1)!.top) / 2;
-        const index = ring.layers.findIndex((layer) => layer.bottom <= middle && middle <= layer.top);
-        return { window: layers[index]!.window, angle: layers[index]!.angle };
-    }
+    const middle = (ring.layers[0]!.bottom + ring.layers.at(-1)!.top) / 2;
+    const index = ring.layers.findIndex((layer) => layer.bottom <= middle && middle <= layer.top);
+    if (!alike) return { window: layers[index]!.window, angle: layers[index]!.angle };
+    const draft = layers.length === 1 ? molded : waistDraft(layers, index, middle);
+    if (draft !== undefined) return { window: layers[index]!.window, angle: layers[index]!.angle, draft, waist: middle };
     const total = layers.reduce((sum, layer) => sum + layer.height, 0);
     const mean = (pick: (layer: (typeof layers)[number]) => number) => layers.reduce((sum, layer) => sum + pick(layer) * layer.height, 0) / total;
     const base = layers[0]!.window;
@@ -305,6 +369,66 @@ function ringWindow(ring: Ring, rim: number): { window: Window; angle: number } 
     });
     const fillets = base.fillets.map((_, i) => mean((layer) => layer.window.fillets[i]!));
     return { window: { curves, fillets }, angle: mean((layer) => layer.angle) };
+}
+
+/** A ring's window, and where its windows are drafted, how far its sides move out a millimeter off its waist. */
+interface RingWindow {
+    window: Window;
+    angle: number;
+    draft?: number;
+    waist?: number;
+}
+
+const curveKind = (curve: Curve): string => curve.kind + ("inside" in curve ? String(curve.inside) : "");
+
+/** A window's curves and fillets, its loop started where they best match `reference`'s. */
+function aligned(window: Window, reference: Window): Window {
+    const count = window.curves.length;
+    if (count !== reference.curves.length) return window;
+    const cost = (start: number): number =>
+        reference.curves.reduce((sum, curve, i) => {
+            const other = window.curves[(i + start) % count]!;
+            if (curveKind(other) !== curveKind(curve)) return Infinity;
+            const values = curveNumbers(curve);
+            return sum + curveNumbers(other).reduce((total, value, j) => total + Math.abs(value - values[j]!), 0);
+        }, 0);
+    const start = Array.from({ length: count }, (_, i) => i).reduce((best, i) => (cost(i) < cost(best) ? i : best), 0);
+    const turn = <T>(values: T[]): T[] => [...values.slice(start), ...values.slice(0, start)];
+    return { curves: turn(window.curves), fillets: turn(window.fillets) };
+}
+
+/** How far a curve lies out from `reference`, away from the window; none for the rim, which the window runs past. */
+function outward(curve: Curve, reference: Curve): number | undefined {
+    if (curve.kind === "line" && reference.kind === "line") return reference.offset - curve.offset;
+    if (curve.kind === "circle" && reference.kind === "circle") return (curve.radius - reference.radius) * (curve.inside ? 1 : -1);
+    return undefined;
+}
+
+const median = (values: number[]): number => {
+    const sorted = [...values].sort((a, b) => a - b);
+    return (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.ceil((sorted.length - 1) / 2)]!) / 2;
+};
+
+// A draft under this, in mm a mm, is a window's sides measured a hair apart
+const LEAST_DRAFT = 0.02;
+
+/**
+ * The draft of windows narrowest at the middle layer, `waist`, and wider in every layer either side of it, as REV's
+ * molded wheels' are: their sides' offset from the middle layer's, fitted against height off the waist. A middle layer
+ * whose ends are alike isn't split, so its one section is the window at its narrowest.
+ */
+function waistDraft(layers: { bottom: number; top: number; height: number; window: Window }[], index: number, waist: number): number | undefined {
+    const middle = layers[index]!.window;
+    const others = layers.filter((_, i) => i !== index);
+    if (!layers.slice(0, index).length || !layers.slice(index + 1).length) return undefined;
+    const fitted = others.map((layer) => ({
+        height: layer.height,
+        off: Math.abs((layer.bottom + layer.top) / 2 - waist),
+        offset: median(layer.window.curves.flatMap((curve, i) => outward(curve, middle.curves[i]!) ?? []))
+    }));
+    if (fitted.some((layer) => !(layer.offset > 0))) return undefined;
+    const draft = fitted.reduce((sum, layer) => sum + layer.height * layer.off * layer.offset, 0) / fitted.reduce((sum, layer) => sum + layer.height * layer.off ** 2, 0);
+    return draft > LEAST_DRAFT ? draft : undefined;
 }
 
 const list = (values: string[]): string => "[" + values.join(", ") + "]";
@@ -320,8 +444,8 @@ function curveField(curve: Curve): string {
 const pyRound6 = (value: number): number => Math.round(value * 1e6) / 1e6 || 0;
 
 /** A ring of windows, as `cutFlexWindows` (flexWheel.fs) takes it. */
-function ringField(ring: Ring, rim: number, measured: ModelMeasurements): string {
-    const { window, angle } = ringWindow(ring, rim);
+function ringField(ring: Ring, rim: number, measured: ModelMeasurements, molded?: number): string {
+    const { window, angle, draft, waist } = ringWindow(ring, rim, molded);
     const [bottom, top] = ringReach(ring, measured);
     const [x, y] = faceCentroid(ring.layers[0]!.face);
     return fsFields({
@@ -329,6 +453,7 @@ function ringField(ring: Ring, rim: number, measured: ModelMeasurements): string
         angle: `${number(round((angle * 180) / Math.PI))} * degree`,
         bottom: mm(bottom),
         top: mm(top),
+        ...(draft === undefined ? {} : { draft: number(Math.round(draft * 1e4) / 1e4), waist: mm(round(waist!)) }),
         curves: list(window.curves.map(curveField)),
         fillets: list(window.fillets.map((fillet) => number(round(fillet)))),
         center: list([number(round(Math.hypot(x, y))), "0"])
@@ -357,7 +482,7 @@ function grooves(measured: ModelMeasurements, rim: number): string[] {
             } else found.push({ inner, outer, bottom: layer.bottom, top: layer.top, height });
         }
     }
-    return [...found, ...recesses(measured)].map((g) => fsFields({ inner: mm(round(g.inner)), outer: mm(round(g.outer)), bottom: mm(g.bottom), top: mm(g.top) }));
+    return [...found, ...recesses(measured)].map(bandField);
 }
 
 /**
@@ -403,13 +528,23 @@ function simplify(chain: Point[], tolerance: number): Point[] {
     return [...simplify(chain.slice(0, index + 1), tolerance).slice(0, -1), ...simplify(chain.slice(index), tolerance)];
 }
 
-/** The outline's points, (radius, height), simplified, those near a face on it: OpenCascade's cuts through a face sloped a few hundredths leave windows uncut. */
-function profile(outline: SectionFace[]): Point[] {
+/** The outline's points, (radius, height). */
+function outlineLoop(outline: SectionFace[]): Point[] {
     if (outline.length !== 1 || outline[0]!.length !== 1) throw new Error("A flex wheel's outline is one loop");
-    const points = outline[0]![0]!.map((entity) => {
+    return outline[0]![0]!.map((entity) => {
         if (!("line" in entity)) throw new Error("A flex wheel's outline is lines");
         return [entity.line[0], entity.line[1]] as Point;
     });
+}
+
+/**
+ * The outline's points between heights `bottom` and `top`, simplified, those near a face on it: OpenCascade's cuts
+ * through a face sloped a few hundredths leave windows uncut.
+ */
+function profile(outline: SectionFace[], [bottom, top]: [number, number] = [-Infinity, Infinity]): Point[] {
+    const points = outlineLoop(outline)
+        .map(([x, z]): Point => [x, Math.min(Math.max(z, bottom), top)])
+        .filter((point, i, all) => length(sub(point, all.at(i - 1)!)) > 1e-9);
     // Split at the rim's widest point and the bore's: both stay
     const outer = points.findIndex(([x]) => x === Math.max(...points.map(([r]) => r)));
     const inner = points.findIndex(([x]) => x === Math.min(...points.map(([r]) => r)));
@@ -420,8 +555,69 @@ function profile(outline: SectionFace[]): Point[] {
     return [...simplify(loop.slice(a, b + 1), PROFILE_TOLERANCE).slice(0, -1), ...simplify([...loop.slice(b), ...loop.slice(1, a + 1)], PROFILE_TOLERANCE).slice(0, -1)].map(flat);
 }
 
+// A face's layer thinner than this, in mm, holds lettering raised off the face, as REV's wheels' do
+const LETTERING = 0.3;
+
+type Band = { inner: number; outer: number; bottom: number; top: number };
+
+/** The layers of lettering raised off the faces. */
+function letteringLayers(measured: ModelMeasurements): ModelMeasurements["cuts"] {
+    const ends = [measured.cuts[0]!, measured.cuts.at(-1)!];
+    return ends.filter((layer, i) => layer.top - layer.bottom < LETTERING && (i === 0 || layer !== ends[0]));
+}
+
+/** The heights between the layers of lettering. */
+function bodyReach(measured: ModelMeasurements): [number, number] {
+    const lettering = letteringLayers(measured);
+    const [first, last] = [measured.cuts[0]!, measured.cuts.at(-1)!];
+    return [lettering.includes(first) ? first.top : first.bottom, lettering.includes(last) ? last.bottom : last.top];
+}
+
+/** The radii where the outline crosses height `z`, in pairs: each band of material's inside and outside. */
+function bands(outline: SectionFace[], z: number): [number, number][] {
+    const loop = outlineLoop(outline);
+    const crossings = loop
+        .flatMap(([x0, z0], i) => {
+            const [x1, z1] = loop[(i + 1) % loop.length]!;
+            return (z0 - z) * (z1 - z) < 0 ? [x0 + ((x1 - x0) * (z - z0)) / (z1 - z0)] : [];
+        })
+        .sort((a, b) => a - b);
+    return Array.from({ length: crossings.length / 2 }, (_, i): [number, number] => [crossings[2 * i]!, crossings[2 * i + 1]!]);
+}
+
+/**
+ * The lettering raised off each face, as an annulus of its area out from its innermost point, as thick as its layer:
+ * the outline's material there, less what's cut, with what's added.
+ */
+function lettering(measured: ModelMeasurements): Band[] {
+    return letteringLayers(measured).flatMap((layer) => {
+        const held = bands(measured.outline, (layer.bottom + layer.top) / 2);
+        const added = layer.added ?? [];
+        const area =
+            held.reduce((sum, [inner, outer]) => sum + Math.PI * (outer ** 2 - inner ** 2), 0) -
+            layer.faces.reduce((sum, face) => sum + faceArea(face), 0) +
+            added.reduce((sum, face) => sum + faceArea(face), 0);
+        if (area < 1) return [];
+        const inner = Math.min(...held.map(([radius]) => radius), ...added.map((face) => faceRadii(face)[0]));
+        return [{ inner, outer: Math.sqrt(inner ** 2 + area / Math.PI), bottom: layer.bottom, top: layer.top }];
+    });
+}
+
+const bandField = (band: Band): string => fsFields({ inner: mm(round(band.inner)), outer: mm(round(band.outer)), bottom: mm(band.bottom), top: mm(band.top) });
+
 /** The rim's radius: the outline's farthest point. */
 const rimRadius = (measured: ModelMeasurements): number => Math.max(...profile(measured.outline).map(([x]) => x));
+
+/**
+ * The draft of windows the model's layers can't show, each in one layer narrowest at its middle: REV's 2 in ION
+ * compliant wheels, molded as its 3 and 4 in ones are, whose windows measure 0.088 mm a mm.
+ */
+const MOLDED_DRAFTS: Record<string, number> = {
+    "rev/REV-21-2029": 0.088,
+    "rev/REV-21-2030": 0.088,
+    "rev/REV-21-2031": 0.088,
+    "rev/REV-21-6555": 0.088
+};
 
 export const FLEX: WheelKind = {
     id: "flex",
@@ -474,16 +670,27 @@ export const FLEX: WheelKind = {
         "ttb/squish-4in",
         "doc/swyft-1.5in",
         "doc/swyft-3.5in",
-        "doc/swyft-4.5in"
+        "doc/swyft-4.5in",
+        "rev/REV-21-2029",
+        "rev/REV-21-2030",
+        "rev/REV-21-2031",
+        "rev/REV-21-6555",
+        "rev/Compliant-Wheel-3in-MAXSpline",
+        "rev/Compliant-Wheel-4in-MAXSpline",
+        "doc/swyft-2.5in",
+        "am/am-3462"
     ],
-    fields(measured, wheel) {
-        const rim = rimRadius(measured);
+    fields(model, wheel) {
+        const rim = rimRadius(model);
+        // Lettering's layers hold no windows or grooves
+        const measured = { ...model, cuts: model.cuts.filter((layer) => !letteringLayers(model).includes(layer)) };
         return {
-            diameter: mm(measured.diameter),
-            width: mm(measured.width),
-            profile: list(profile(measured.outline).map((point) => list(point.map((value) => number(round(value)))))),
-            windows: list(rings(measured).map((ring) => ringField(ring, rim, measured))),
+            diameter: mm(model.diameter),
+            width: mm(model.width),
+            profile: list(profile(model.outline, bodyReach(model)).map((point) => list(point.map((value) => number(round(value)))))),
+            windows: list(rings(measured).map((ring) => ringField(ring, rim, measured, MOLDED_DRAFTS[wheel.model]))),
             grooves: list(grooves(measured, rim)),
+            lettering: list(lettering(model).map(bandField)),
             bore: wheel.bore === "NUB_8MM" ? nubBoreField(measured) : boreField(measured, wheel)
         };
     },

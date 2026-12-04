@@ -1,5 +1,9 @@
 {
     "vendors": {
+        "WCP": {
+            "name": "WCP",
+            "fullName": "West Coast Products"
+        },
         "AM": {
             "name": "AndyMark",
             "fullName": "AndyMark"
@@ -31,9 +35,26 @@
         "STEEL": {
             "name": "Steel",
             "density": 7.85
+        },
+        "STAINLESS_STEEL": {
+            "name": "Stainless steel",
+            "density": 8
         }
     },
     "wheels": [
+        {
+            "vendor": "WCP",
+            "type": "FLYWHEEL",
+            "bore": "TRIANGLE_1_2",
+            "size": {
+                "diameter": 3.99,
+                "width": 0.5
+            },
+            "partNumber": "WCP-2818",
+            "name": "4\" Stainless Flywheel (1/2\" Hex)",
+            "model": "wcp/WCP-2818",
+            "material": "STAINLESS_STEEL"
+        },
         {
             "vendor": "AM",
             "type": "FLYWHEEL",
@@ -81,6 +102,7 @@
                 "diameter": 2.37,
                 "width": 0.25
             },
+            "partNumber": "TTB-0336",
             "name": "3\" Solid Rubber Wheel Flywheel",
             "model": "doc/ttb-solid-rubber-flywheel-3in",
             "material": "STEEL"
@@ -93,6 +115,7 @@
                 "diameter": 2.83,
                 "width": 0.244
             },
+            "partNumber": "SR-FLYWHEEL-72mm",
             "name": "72mm Flywheel (14mm Bore)",
             "model": "doc/swyft-steel-flywheel-72mm",
             "material": "STEEL"
@@ -105,6 +128,7 @@
                 "diameter": 3.78,
                 "width": 0.244
             },
+            "partNumber": "SR-FLYWHEEL-96mm",
             "name": "96mm Flywheel (14mm Bore)",
             "model": "doc/swyft-steel-flywheel-96mm",
             "material": "STEEL"
@@ -117,6 +141,7 @@
                 "diameter": 4,
                 "width": 0.25
             },
+            "partNumber": "SR-FLYWHEEL-4in",
             "name": "4\" Steel Flywheel",
             "model": "doc/swyft-steel-flywheel-4in",
             "material": "STEEL"

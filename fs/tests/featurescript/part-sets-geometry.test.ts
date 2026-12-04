@@ -135,7 +135,8 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
             volume: number;
         };
         const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));
-        expect(Math.abs((hi[0] - lo[0]) * 1000 - measured.diameter)).toBeLessThan(0.05);
+        // A model's diameter is its widest across X or Y: Swyft's 2.5 in wheel's notches leave it 1 mm narrower across X
+        expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 1000 - measured.diameter)).toBeLessThan(0.05);
         expect(Math.abs((hi[2] - lo[2]) * 1000 - measured.width)).toBeLessThan(0.05);
         expect(Math.abs((volumeProperties(built.parts()[0]!.shape!).volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
     },

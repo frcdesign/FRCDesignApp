@@ -1,7 +1,6 @@
 /**
  * FRCDesign's library wheels, generated for FRCDesignApp: each vendor's wheels, each built by its kind (`lib/kinds.ts`) from
- * dimensions measured off its vendor's STEP file. A model no kind lists yet is built from `fs/src/cli/reduce-model.ts`'s
- * reduction: its outline revolved, less what's cut along its axis and with what's added beyond it.
+ * dimensions measured off what `fs/src/cli/reduce-model.ts` reads of its vendor's STEP file.
  *
  * The catalog is `catalog/<folder>.json`, one per folder of FRCDesign's Wheels document (`CatalogFile`), so each folder's
  * wheels are added on their own. The studio asks Vendor, Type, Bore, Size and Durometer, each offering only what's made
@@ -17,13 +16,13 @@
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
-import { faceArea, joined, patterned, polygon, regionPoints, sectionEntity } from "../core/lib/sections.ts";
 import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import type { CutLayer, Reduced, Roller, SectionFace } from "../../fs/src/cli/reduce-model.ts";
+import type { Reduced } from "../../fs/src/cli/reduce-model.ts";
 import { KINDS, kindOf } from "./lib/kinds.ts";
+import { publishedMass } from "./lib/weights.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MODELS_FOLDER = join(FOLDER, "vendor", "models");
@@ -325,125 +324,21 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
     return "{\n" + entries.join(",\n") + `\n${pad}}`;
 }
 
-const point = ([x, y]: [number, number]): string => `[${x}, ${y}]`;
-
-// A section's slivers, left where faces were united, are smaller than this, in mm², or thinner, in mm, as twice their
-// area over their perimeter: a ring a few microns wide, where the outline's simplification meets a section, is both
-const SLIVER_AREA = 0.01;
-const SLIVER_THICKNESS = 0.02;
-// An added face thinner than this on average, in mm, is a skin where the outline was simplified inside a curve
-const SKIN_THICKNESS = 0.2;
-// A face this small, in mm², or this thin, in mm, too thin anywhere to find a point in, is left out: as the ring round
-// AndyMark's dualies' bores, where a section's loops nearly meet
-const SPECK_AREA = 1;
-const SPECK_THICKNESS = 0.05;
-
-const perimeter = (face: SectionFace): number =>
-    face
-        .map((loop) => polygon(loop))
-        .reduce((sum, points) => sum + points.reduce((length, [x, y], i) => length + Math.hypot(x - points.at(i - 1)![0], y - points.at(i - 1)![1]), 0), 0);
-
-// Twice its area over its perimeter
-const thickness = (face: SectionFace): number => (2 * faceArea(face)) / perimeter(face);
-
-const kept = (face: SectionFace, least = SLIVER_THICKNESS): boolean => faceArea(face) > SLIVER_AREA && thickness(face) > least;
-
-/** Each face's entities and the points finding its regions, leaving out specks too thin to find a point in. */
-function sketched(found: SectionFace[], where: string): [SectionFace, [number, number][]][] {
-    return found
-        .filter((face) => kept(face))
-        .flatMap((face, i): [SectionFace, [number, number][]][] => {
-            try {
-                return [[face, regionPoints(face)]];
-            } catch (error) {
-                if (faceArea(face) < SPECK_AREA || thickness(face) < SPECK_THICKNESS) return [];
-                throw new Error(`${where}, face ${i}: ${(error as Error).message}`);
-            }
-        });
-}
-
-const profileOf = (faces: [SectionFace, [number, number][]][]): string => "[" + faces.flatMap(([face]) => face.flatMap(joined)).map(sectionEntity).join(", ") + "]";
-const pointsOf = (faces: [SectionFace, [number, number][]][]): string => "[" + faces.flatMap(([, points]) => points.map(point)).join(", ") + "]";
-
-/**
- * A sketch's faces, as `sketchFaces` (wheels.fs) draws them: every loop's entities, and the points finding each face.
- * Faces repeated round the axis, as spokes are, are given once, as a `sector` drawn `count` times a turn.
- */
-function facesFields(found: SectionFace[], where: string, least = SLIVER_THICKNESS): string {
-    const pattern = patterned(found.filter((face) => kept(face, least)));
-    const faces = sketched(pattern.faces, where);
-    const sector = pattern.sector ? sketched(pattern.sector, `${where}, repeated`) : [];
-    return fields({
-        profile: profileOf(faces),
-        points: pointsOf(faces),
-        ...(pattern.count ? { sector: fields({ profile: profileOf(sector), points: pointsOf(sector) }), count: String(pattern.count) } : {})
-    });
-}
-
-/** A reduction's layers of cuts, as FeatureScript; `where` names its model, or roller, in errors. */
-function cutsField(cuts: CutLayer[], where: string): string {
-    const layers = cuts.map((layer) => {
-        const layerWhere = `${where}'s layer from ${layer.bottom} to ${layer.top} mm`;
-        return fields({
-            bottom: String(layer.bottom),
-            top: String(layer.top),
-            faces: facesFields(layer.faces, layerWhere),
-            ...(layer.added?.some((face) => kept(face, SKIN_THICKNESS)) ? { added: facesFields(layer.added, `${layerWhere}, added`, SKIN_THICKNESS) } : {})
-        });
-    });
-    return "[" + layers.join(", ") + "]";
-}
-
-const vectorField = (values: number[]): string => "[" + values.map(number).join(", ") + "]";
-
-/** Each kind of roller, its outline and cuts about its own axis, and where its copies go (see `reduceWithRollers`). */
-function rollersField(rollers: Roller[], model: string): string {
-    const kinds = rollers.map((roller, i) => {
-        const where = `${model}'s roller ${i}`;
-        const placements = roller.placements.map((placement) =>
-            fields({
-                origin: vectorField(placement.origin),
-                zAxis: vectorField(placement.zAxis),
-                xAxis: vectorField(placement.xAxis),
-                count: String(placement.count)
-            })
-        );
-        return fields({
-            outline: facesFields(roller.outline, `${where}'s outline`),
-            cuts: cutsField(roller.cuts, where),
-            placements: "[" + placements.join(", ") + "]"
-        });
-    });
-    return "[" + kinds.join(", ") + "]";
-}
-
 for (const kind of KINDS) {
     for (const model of kind.models) {
         if (MEASURED[model] === undefined) throw new Error(`${kind.id} lists ${model}, which isn't measured`);
     }
 }
 
-/**
- * A model as its kind's builder takes it: its dimensions, or, where no kind lists it, its outline and cuts and its
- * rollers, numbers in millimeters.
- */
+/** A model as its kind's builder takes it: its dimensions, numbers in millimeters. */
 function modelFields(model: string): string {
     const measured = MEASURED[model];
     if (measured === undefined) throw new Error(`${model} isn't measured: run measure (see wheelTables.ts)`);
-    const halfWidth = pyRound(measured.width / 2, 4);
     const kind = kindOf(model);
-    if (kind !== undefined) {
-        const wheels = CATALOG.filter((wheel) => wheel.model === model);
-        if (new Set(wheels.map((wheel) => wheel.bore)).size > 1) throw new Error(`${model} is sold with several bores, and is built with one`);
-        return fields({ kind: string(kind.id), ...kind.fields(measured, wheels[0]!), halfWidth: mm(halfWidth) });
-    }
-    return fields({
-        kind: string("sliced"),
-        outline: facesFields(measured.outline, `${model}'s outline`),
-        cuts: cutsField(measured.cuts, model),
-        ...(measured.rollers ? { rollers: rollersField(measured.rollers, model) } : {}),
-        halfWidth: mm(halfWidth)
-    });
+    if (kind === undefined) throw new Error(`${model} is in the catalog, but no kind builds it (add it to one in lib/kinds.ts)`);
+    const wheels = CATALOG.filter((wheel) => wheel.model === model);
+    if (new Set(wheels.map((wheel) => wheel.bore)).size > 1) throw new Error(`${model} is sold with several bores, and is built with one`);
+    return fields({ kind: string(kind.id), ...kind.fields(measured, wheels[0]!), halfWidth: mm(pyRound(measured.width / 2, 4)) });
 }
 
 const hexColor = (hex: string): string => {
@@ -453,13 +348,15 @@ const hexColor = (hex: string): string => {
 
 function wheelFields(wheel: CatalogWheel): string {
     const color = wheel.color ?? MEASURED[wheel.model]?.color ?? "#373737";
+    const mass = wheel.partNumber === undefined ? undefined : publishedMass(wheel.partNumber);
     return fields({
         model: string(wheel.model),
         name: string(wheel.name),
         vendor: string(VENDORS[wheel.vendor]!.fullName),
         ...(wheel.partNumber ? { partNumber: string(wheel.partNumber) } : {}),
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
-        appearance: hexColor(color)
+        appearance: hexColor(color),
+        ...(mass === undefined ? {} : { mass })
     });
 }
 

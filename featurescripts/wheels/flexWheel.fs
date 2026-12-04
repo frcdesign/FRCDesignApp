@@ -10,7 +10,8 @@ import(path : "wheels/wheelGeometry.fs", version : "");
  * spokes; REV's ION compliant wheels, with curved spokes; and Swyft's, with notches round the rim.
  *
  * Its `profile` revolved, less each ring of `windows` (`flexWindowSection`) and each of its `grooves`, an annulus
- * `inner` to `outer` between heights `bottom` and `top`, and its bore.
+ * `inner` to `outer` between heights `bottom` and `top`, and its bore; with each of its `lettering`'s annuli, the
+ * lettering raised off a face.
  */
 export function buildFlexWheel(context is Context, id is Id, model is map) returns Query
 {
@@ -21,7 +22,11 @@ export function buildFlexWheel(context is Context, id is Id, model is map) retur
     }
     for (var i, groove in model.grooves)
     {
-        cutGroove(context, id + ("groove" ~ i), body, groove);
+        addBand(context, id + ("groove" ~ i), body, groove, BooleanOperationType.SUBTRACTION);
+    }
+    for (var i, band in model.lettering)
+    {
+        addBand(context, id + ("lettering" ~ i), body, band, BooleanOperationType.UNION);
     }
     cutWheelBore(context, id + "bore", body, model.bore, function(errorId is Id)
         {
@@ -53,20 +58,36 @@ function flexBody(context is Context, id is Id, model is map) returns Query
 
 /**
  * Cuts `ring.count` windows (`flexWindowSection`) from `body`, the first turned `ring.angle`, from `ring.bottom` to
- * `ring.top`. One is sketched, and patterned: notches sketched together meet past the rim, closing a ring.
+ * `ring.top`. One is built, and patterned: notches sketched together meet past the rim, closing a ring. A drafted
+ * ring's window is narrowest at height `ring.waist`, its sides `ring.draft` farther out a millimeter off it: lofted
+ * from there to each face.
  */
 function cutFlexWindows(context is Context, id is Id, body is Query, ring is map)
 {
-    const sketchPlane = plane(vector(0 * meter, 0 * meter, ring.bottom), Z_DIRECTION, X_DIRECTION);
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
-    skTurnedSection(sketch, "window", flexWindowSection(ring), ring.angle);
-    skSolve(sketch);
-    opExtrude(context, id + "extrude", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : ring.top - ring.bottom
-            });
+    const heights = ring.draft == undefined ? [ring.bottom] : [ring.bottom, ring.waist, ring.top];
+    for (var i, height in heights)
+    {
+        windowSketch(context, id + "sketch" + ("s" ~ i), ring, height, ring.draft == undefined ? 0 : ring.draft * abs(height - ring.waist) / millimeter);
+    }
+    if (ring.draft == undefined)
+    {
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch" + "s0"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : ring.top - ring.bottom
+                });
+    }
+    else
+    {
+        for (var i in [0, 1])
+        {
+            opLoft(context, id + "extrude" + ("loft" ~ i), {
+                        "profileSubqueries" : [qSketchRegion(id + "sketch" + ("s" ~ i)), qSketchRegion(id + "sketch" + ("s" ~ (i + 1)))],
+                        "bodyType" : ToolBodyType.SOLID
+                    });
+        }
+    }
     var transforms = [];
     var names = [];
     for (var k = 1; k < ring.count; k += 1)
@@ -87,21 +108,63 @@ function cutFlexWindows(context is Context, id is Id, body is Query, ring is map
     cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
 }
 
-function cutGroove(context is Context, id is Id, body is Query, groove is map)
+/** Sketches a ring's window at `height`, its sides moved `offset` out (`offsetWindow`). */
+function windowSketch(context is Context, id is Id, ring is map, height is ValueWithUnits, offset is number)
+{
+    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : plane(vector(0 * meter, 0 * meter, height), Z_DIRECTION, X_DIRECTION) });
+    skTurnedSection(sketch, "window", flexWindowSection(offset == 0 ? ring : offsetWindow(ring, offset)), ring.angle);
+    skSolve(sketch);
+}
+
+/** A window with its sides moved `offset` out, its own corners' fillets grown as much and the part's shrunk; the rim stays. */
+function offsetWindow(window is map, offset is number) returns map
+{
+    var curves = [];
+    for (var curve in window.curves)
+    {
+        if (curve.line != undefined)
+        {
+            // Its direction's right, away from the window
+            const away = vector(curve.line[3], -curve.line[2]) * offset / norm(vector(curve.line[2], curve.line[3]));
+            curves = append(curves, { "line" : [curve.line[0] + away[0], curve.line[1] + away[1], curve.line[2], curve.line[3]] });
+        }
+        else if (curve.circle != undefined)
+        {
+            curves = append(curves, mergeMaps(curve, { "circle" : [curve.circle[0], curve.circle[1], curve.circle[2] + (curve.inside ? offset : -offset)] }));
+        }
+        else
+        {
+            curves = append(curves, curve);
+        }
+    }
+    const fillets = mapArray(window.fillets, function(fillet)
+        {
+            return fillet > 0 ? fillet + offset : (fillet < 0 ? min(fillet + offset, 0) : 0);
+        });
+    return mergeMaps(window, { "curves" : curves, "fillets" : fillets });
+}
+
+/** Cuts an annulus from `body`, or unites one with it: `annulus.inner` to `annulus.outer`, between `annulus.bottom` and `annulus.top`. */
+function addBand(context is Context, id is Id, body is Query, annulus is map, operationType is BooleanOperationType)
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    skRectangle(sketch, "groove", { "firstCorner" : vector(groove.inner, groove.bottom), "secondCorner" : vector(groove.outer, groove.top) });
+    skRectangle(sketch, "band", { "firstCorner" : vector(annulus.inner, annulus.bottom), "secondCorner" : vector(annulus.outer, annulus.top) });
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
                 "entities" : qSketchRegion(id + "sketch"),
                 "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
                 "angleForward" : 2 * PI * radian
             });
-    opBoolean(context, id + "cut", {
-                "tools" : qCreatedBy(id + "revolve", EntityType.BODY),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
+    const band = qCreatedBy(id + "revolve", EntityType.BODY);
+    if (operationType == BooleanOperationType.UNION)
+    {
+        // The body goes first, so the union keeps it as the result
+        opBoolean(context, id + "boolean", { "tools" : qUnion([body, band]), "operationType" : operationType });
+    }
+    else
+    {
+        opBoolean(context, id + "boolean", { "tools" : band, "targets" : body, "operationType" : operationType });
+    }
     cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
 }
 
