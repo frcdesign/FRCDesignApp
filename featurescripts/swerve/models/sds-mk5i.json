@@ -4,6 +4,11 @@
     "vendorName": "Swerve Drive Specialties",
     "model": "SDS_MK5I",
     "modelName": "MK5i",
+    "weights": [
+        {
+            "pounds": 4.1
+        }
+    ],
     "name": "MK5i Swerve Module",
     "optionNames": {
         "KRAKEN_X60": "Kraken X60",
@@ -1905,25 +1910,53 @@
             }
         },
         {
-            "part": "cylinder-8.96-12.28",
+            "part": "cylinder-4.79-10.53",
             "transform": [
                 [
                     -1,
                     0,
                     0,
-                    2.625
+                    3.18752
                 ],
                 [
                     0,
                     -1,
                     0,
-                    1.2
+                    4.15
                 ],
                 [
                     0,
                     0,
                     1,
-                    -0.526299
+                    -0.644685
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4.79-10.53",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    2.06248
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    4.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.644685
                 ]
             ],
             "when": {
@@ -1952,6 +1985,34 @@
                     0,
                     1,
                     -0.635354
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-8.96-12.28",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    1.2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.526299
                 ]
             ],
             "when": {
@@ -2213,34 +2274,6 @@
             }
         },
         {
-            "part": "cylinder-8.96-37.68",
-            "transform": [
-                [
-                    0.707107,
-                    0.707107,
-                    0,
-                    2.625
-                ],
-                [
-                    -0.707107,
-                    0.707107,
-                    0,
-                    1.199985
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    -1.526299
-                ]
-            ],
-            "when": {
-                "liftKit": [
-                    "true"
-                ]
-            }
-        },
-        {
             "part": "cylinder-16.46-3.77",
             "transform": [
                 [
@@ -2260,6 +2293,34 @@
                     0,
                     1,
                     -1.635354
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-8.96-37.68",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    2.625
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    1.199985
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.526299
                 ]
             ],
             "when": {
@@ -2417,6 +2478,10 @@
             "when": {
                 "lPlate": [
                     "BELOW_FRAME"
+                ],
+                "cornerBlocks": [
+                    "NONE",
+                    "ABOVE_FRAME"
                 ]
             }
         },
@@ -2473,6 +2538,10 @@
             "when": {
                 "lPlate": [
                     "LOWERING_BLOCKS"
+                ],
+                "cornerBlocks": [
+                    "NONE",
+                    "ABOVE_FRAME"
                 ]
             }
         },
@@ -2501,6 +2570,38 @@
             "when": {
                 "lPlate": [
                     "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "part": "spacer-0.875in",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2.875
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ],
+                "cornerBlocks": [
+                    "BELOW_FRAME",
+                    "BOTH"
                 ]
             }
         },
@@ -2585,6 +2686,10 @@
             "when": {
                 "lPlate": [
                     "ABOVE_FRAME"
+                ],
+                "cornerBlocks": [
+                    "NONE",
+                    "BELOW_FRAME"
                 ]
             }
         },
