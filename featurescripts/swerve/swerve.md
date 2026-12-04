@@ -11,13 +11,12 @@ Part Studio whose configuration sets every parameter. Files:
 - `lib/parts.ts`: the kinds of part.
 - `models/<vendor>-<model>.json`: each model's options and placements.
 - `parts/<vendor>.json`: each vendor's parts.
-- `vendor/`: the STEP exports they're measured from.
 
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
 It holds:
 
-- A pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
+- SDS's MK5n and MK5i, in the table below.
 - REV's MAXSwerve, in all 48 of the configurations FRCDesign's studio offers: layout A or B, a NEO Vortex, Kraken X60,
   NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket
   or not.
@@ -25,6 +24,11 @@ It holds:
 - WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its corner mount, with
   either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't offered: Onshape
   fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside geometry.
+
+| Model | Options |
+| --- | --- |
+| MK5n | Layout A or B; drive motor Kraken X60, NEO Vortex, NEO or none; steering motor Kraken X44 or none; molded spike grip or billet with neoprene wheel; lift kit; L plate below the frame, below with lowering blocks, above or none; corner blocks below, above, both or none |
+| MK5i | As the MK5n, with one layout, and a steering motor of Kraken X60, Kraken X44, NEO Vortex, NEO or none |
 
 ## Strings
 
@@ -63,6 +67,23 @@ Each part but a wheel or motor has its color, set on its faces so it survives th
 
 Gears, pulleys and belts are simplified to cylinders and bands. Plates and blocks keep their outline, pockets and holes.
 
+SDS's modules simplify more:
+
+- Each plate, housing or block is one `layers` part of at most 3 layers. A housing taller than that is split at its
+  flat faces into parts stacked on each other.
+- The turret's fork is its sections across Z: its legs are each a `layers` part, its rounded edges stepped.
+- Wheels are revolves of their measured profile, spokes filled. The wheel part set has none of SDS's wheels.
+- Screw heads and the MK5's bevel pinion shaft are left out: they touch nothing else firmly enough to unite.
+- The MK5 bearing's outer race is its own part, placed with and without the lift kit. The lift kit's turret has none.
+
+Offline, OpenCascade's union can lose bodies where faces coincide, so the measured parts are nudged apart:
+
+- Each cylinder is 0.02 mm thinner, and 0.5 mm longer at each end.
+- A ring standing on a plate whose hole matches its bore has its bore filled.
+- A boss whose outline runs within 0.1 mm of a plate's hole is 0.15 mm smaller.
+- The MK5's lifted turret disc is 0.05 mm inside the MK5i housing's bore.
+- A model lists its parts so each touches one before it, motors last: the feature unites them one at a time.
+
 A model places its vendor's parts, each with a rigid transform: rows of `[R | t]`, `t` in inches, from the part's frame
 into the feature's. That frame has the frame's outer corner at the origin, the frame's top at z = 0 and the module in
 +X +Y. A placement with `when` is built only with the options it names, as the motor part set's operations are. So a
@@ -83,12 +104,24 @@ then:
 Nothing here reads a STEP file. A vendor's parts are measured once, while writing `parts/<vendor>.json`:
 
 1. `npx tsx fs/src/cli/export-step.ts list <documentId> <versionId>` lists a version's Part Studios and Assemblies.
-2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> vendor/<name>.step [configuration]` exports
+2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> <name>.step [configuration]` exports
    one. Both call Onshape: ask before running them.
-3. `npx tsx fs/src/cli/measure-solids.ts vendor/<name>.step` lists its solids. Give it solid indices to measure
+3. `npx tsx fs/src/cli/measure-solids.ts <name>.step` lists its solids. Give it solid indices to measure
    them: each solid's axis, its exact section layers between its flat faces, and its envelope cylinder.
 
-FRCDesignLib's SDS modules are each one united solid, so a plate is read from the layer at its heights.
+The exports aren't kept: each model's `source` names the document and version they came from.
+
+SDS's MK5 parts are FRCDesignLib's Part Studios, each one united solid, so a plate is read from the layer at its
+heights. They're placed as FRCDesign's Swerve assembly places them, its 45 degree steering undone.
+
+Built, each default has the measured module's box to within 5 mm. Its volume, without motors:
+
+| Model | Measured (cm³) | Built (cm³) |
+| --- | --- | --- |
+| MK5n | 1280 | 1265 |
+| MK5i | 1436 | 1448 |
+
+`fs/tests/featurescript/swerve-geometry.test.ts` checks these, and that a few variants make one part.
 
 An index may name the axis to measure along, `<index>@x,y,z`. A plate standing on edge, such as a fork's side, is
 measured across its face this way: along Z its section splits at its slots.
@@ -174,6 +207,9 @@ option that brings them.
 
 ## Issues found
 
+- The MK4 and MK4i are left out. Their models (measured from FRCDesign's Swerve assembly, a solid per part) build
+  offline only when the union treats faces within 0.01 mm as coincident, and that breaks the elevator blocks. They're
+  in this branch's history, at commit ccfb3b27.
 - The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
   Offline, uniting it with the plate above loses the plate, whatever the overlap.
 - The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
@@ -181,8 +217,9 @@ option that brings them.
   flange, are parts of their own for this.
 - None of it has run in Onshape.
 - The MAXSwerve's bracket is about a quarter heavier than REV's: its folded layers keep its largest sections.
-- Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
-  and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized WebAssembly is what crashes.
+- Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
+  unreachable code"), and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized
+  WebAssembly is what crashes.
 - Which of the X2i's and X2t's hanging motors steers is a guess: the one beside the steering idler.
 - WCP's X2c, X2S, X, X Flipped and XS aren't built. Onshape fails to export the X2c. The X2S export holds two drive
   motors in one place, so its options need more exports to read.
