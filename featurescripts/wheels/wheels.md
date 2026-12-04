@@ -90,6 +90,11 @@ Its material is its own, at that material's usual density, since no vendor publi
 Its appearance is its model's main colour, or its durometer's where one model serves every durometer: AndyMark's (35A
 green, 40A orange, 50A blue, 60A black, 80A gray).
 
+AndyMark's Stealth wheels and Sushi rollers are a TPU tread, in the durometer's colour, over a black polycarbonate hub.
+The part is the hub's colour, and the tread's faces are the durometer's: its crown, and the ring on each face.
+`lib/treads.ts` gives each model's hub diameter and colour, both read off the hub solid in AndyMark's STEP file. Each
+face then has an edge where tread meets hub (`treadDiameter`).
+
 ## How it works
 
 The configuration asks Vendor, Type, Bore, Size and Durometer, laid out by `LookupTable` as the bearings' are: each input

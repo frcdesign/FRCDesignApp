@@ -22,6 +22,7 @@ import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import type { Reduced } from "../../fs/src/cli/reduce-model.ts";
 import { KINDS, kindOf } from "./lib/kinds.ts";
+import { TREADS } from "./lib/treads.ts";
 import { publishedMass } from "./lib/weights.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
@@ -338,7 +339,13 @@ function modelFields(model: string): string {
     if (kind === undefined) throw new Error(`${model} is in the catalog, but no kind builds it (add it to one in lib/kinds.ts)`);
     const wheels = CATALOG.filter((wheel) => wheel.model === model);
     if (new Set(wheels.map((wheel) => wheel.bore)).size > 1) throw new Error(`${model} is sold with several bores, and is built with one`);
-    return fields({ kind: string(kind.id), ...kind.fields(measured, wheels[0]!), halfWidth: mm(pyRound(measured.width / 2, 4)) });
+    const tread = TREADS[model];
+    return fields({
+        kind: string(kind.id),
+        ...kind.fields(measured, wheels[0]!),
+        ...(tread === undefined ? {} : { treadDiameter: mm(tread.diameter) }),
+        halfWidth: mm(pyRound(measured.width / 2, 4))
+    });
 }
 
 const hexColor = (hex: string): string => {
@@ -349,6 +356,7 @@ const hexColor = (hex: string): string => {
 function wheelFields(wheel: CatalogWheel): string {
     const color = wheel.color ?? MEASURED[wheel.model]?.color ?? "#373737";
     const mass = wheel.partNumber === undefined ? undefined : publishedMass(wheel.partNumber);
+    const hubColor = TREADS[wheel.model]?.hubColor;
     return fields({
         model: string(wheel.model),
         name: string(wheel.name),
@@ -356,6 +364,7 @@ function wheelFields(wheel: CatalogWheel): string {
         ...(wheel.partNumber ? { partNumber: string(wheel.partNumber) } : {}),
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
         appearance: hexColor(color),
+        ...(hubColor === undefined ? {} : { hubAppearance: hexColor(hubColor) }),
         ...(mass === undefined ? {} : { mass })
     });
 }
