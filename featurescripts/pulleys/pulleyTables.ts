@@ -310,7 +310,7 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
         ] as const
     ).map(([teeth, partNumber]) => ({
         vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
-        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, variant: "REINFORCED"
+        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, variant: "REINFORCED" as const
     }))
 ];
 

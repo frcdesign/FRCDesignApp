@@ -353,8 +353,6 @@ export function pocketSets(layers: SectionLayer[]): Pockets[] {
             }
             const radii = points.map(([x, y]) => Math.hypot(x, y));
             const [inner, outer] = [Math.min(...radii), Math.max(...radii)];
-    // A flange face's groove, not a fillet where the hub meets it
-    if (!inside.length && outer - inner < 1) return undefined;
             const sweep = ((Math.abs(twice) / (outer * outer - inner * inner)) * 180) / Math.PI;
             const angle = (Math.atan2(cy / (3 * twice), cx / (3 * twice)) * 180) / Math.PI;
             const thickness = layer.top - layer.bottom;
@@ -585,6 +583,22 @@ function flangeOf(loops: Point[][], edge: number): Flange {
     };
 }
 
+/** A flat flange, flared where a rim's cone widens from the teeth's end `edge`: the layers it was measured from lose a flare. */
+function flaredBy(flange: Flange, cones: [number, number][][], sign: number, edge: number): Flange {
+    if (flange.flatDiameter !== undefined) return flange;
+    for (const sliver of cones) {
+        const outside = Math.max(...sliver.map(([r]) => r));
+        const [low, high] = sliver
+            .filter(([r]) => r < outside - 1e-6)
+            .map(([r, z]): Point => [r, sign * z])
+            .sort((a, b) => a[1] - b[1]);
+        if (low === undefined || high === undefined || Math.abs(low[1] - edge) > 0.05 || high[0] <= low[0] + 0.1) continue;
+        const face = edge + flange.thickness;
+        return { ...flange, flatDiameter: round(2 * low[0]), rise: round(high[1] - edge), rimThickness: round(face - high[1]) };
+    }
+    return flange;
+}
+
 /**
  * A side's rings: each upright edge beyond the flange's face with the part inside it, out to its top, and its end face
  * out to its edge; those within 0.2 mm of each other one, and those a wider one hides left out.
@@ -623,6 +637,8 @@ function recessOf(loops: Point[][], edge: number, bore: number, core: number, fa
     if (!points.length) return undefined;
     const radii = points.map(([r]) => r);
     const [inner, outer] = [Math.min(...radii), Math.max(...radii)];
+    // A flange face's groove, not a fillet where the hub meets it
+    if (!inside.length && outer - inner < 1) return undefined;
     const floor = Math.min(...points.map(([, z]) => z));
     const wall = Math.max(...points.filter(([r]) => r < inner + 0.01).map(([, z]) => z));
     return { inner: round(inner), outer: round(outer), floor: round(floor), fillet: round(wall - floor) };
@@ -676,9 +692,10 @@ export function sidesOf(model: PulleyModel, molded: boolean, flange?: Flange): S
             const rings = end > edge + 1e-3 ? [{ diameter: round(2 * core), end: round(end) }] : [];
             return { ...(flange ? { flange } : {}), rings, ...opening };
         }
-        const found = flangeOf(side, edge);
+        const measured = flangeOf(side, edge);
+        const found = flaredBy(measured, model.cones ?? [], sign, edge);
         const face = edge + found.thickness;
-        const within = (found.flatDiameter ?? found.diameter) / 2 - 0.3;
+        const within = (measured.flatDiameter ?? measured.diameter) / 2 - 0.3;
         const recess = recessOf(side, edge, bore, core, face, within);
         return { flange: found, rings: ringsOf(side, face, within), ...(recess ? { recess } : {}), ...opening };
     });
