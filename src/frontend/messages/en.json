@@ -1292,9 +1292,7 @@
     "environmentMenuPreviewSettings": "Preview settings",
     "environmentMenuFeatureScriptDocument": "FeatureScript document",
     "environmentMenuFeatureScriptDocumentDescription": "Where Push FeatureScripts writes.",
-    "environmentMenuBackendDocument": "The backend document",
     "environmentMenuSave": "Save",
-    "environmentMenuUseBackend": "Use the backend document",
     "environmentMenuSettingsInvalid": "Not an Onshape document",
     "environmentMenuCreateDocument": "Create document",
     "environmentMenuCreateDocumentFailed": "Failed to create a document",
@@ -1342,6 +1340,8 @@
     "pushFeatureScriptsCancel": "Cancel",
     "pushFeatureScriptsNoAccessTitle": "Can't edit your FeatureScript document",
     "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit in Preview settings, under Staging on staging.",
+    "pushFeatureScriptsNoDocumentTitle": "No FeatureScript document",
+    "pushFeatureScriptsNoDocumentDescription": "Create or choose one in Preview settings, under Staging on staging.",
     "pushFeatureScriptsBackToStaging": "Back to staging",
     "pushFeatureScriptsBuilding": [
         {

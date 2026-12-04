@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../../db/client";
 import { groups, insertables, releases } from "../../db/schema";
 import {
+    createTestApp,
     FAKE_STEP,
+    jsonRequest,
     resetDb,
     seedGroup,
     TEST_GROUP_ID,
@@ -16,6 +18,8 @@ import {
     RELEASE_FRONTEND
 } from "../../../__test_utils__/release-fixtures";
 import { createLimiter } from "../../lib/limiter";
+import { saveSession } from "../auth/session";
+import { BACKEND_DOCUMENT_ID } from "../environments/settings";
 import { OAuthApi } from "../../lib/onshape/client";
 import type { ConfiguredStudioFields } from "../../../../fs/src/cli/configured-studios.ts";
 import { storeFeatureScript } from "../featurescripts/release";
@@ -97,7 +101,6 @@ function pushBundle(
         commit: COMMIT,
         files: [],
         paths: ["fasteners/fasteners.fs", "released/multiExtrude.fs"],
-        backendElementIds: {},
         partSets: [PART_SET],
         features: [],
         ...overrides
@@ -475,5 +478,57 @@ describe("Push FeatureScripts' build", () => {
             }
         ]);
         expect(reloads).toEqual([]);
+    });
+});
+
+describe("Push FeatureScripts' routes", () => {
+    const PREVIEW = { ...env, ENVIRONMENT: "preview", PREVIEW_NAME: "pr-4" };
+    const SESSION_ID = "preview-session";
+
+    const request = async (
+        featureScriptDocumentId: string | undefined,
+        path: string,
+        init: RequestInit = {}
+    ) => {
+        await saveSession(env.KV, SESSION_ID, {
+            accessToken: "token",
+            refreshToken: "",
+            expiresAt: Date.now() + 60_000,
+            featureScriptDocumentId
+        });
+        const get = vi.fn();
+        const res = await createTestApp({
+            onshapeApi: { get } as never
+        }).request(
+            `http://localhost/api/featurescripts/${path}`,
+            {
+                ...init,
+                headers: {
+                    ...init.headers,
+                    Cookie: `__Host-frc-design-app-session=${SESSION_ID}`
+                }
+            },
+            PREVIEW
+        );
+        return { res, get };
+    };
+
+    it.each([
+        ["no document is chosen", undefined],
+        ["the document is the backend", BACKEND_DOCUMENT_ID]
+    ])("refuses to push when %s, asking Onshape nothing", async (_, id) => {
+        const target = await request(id, "push-target");
+        expect(await target.res.json()).toEqual({
+            canEdit: false,
+            settingsUrl: expect.any(String) as string
+        });
+
+        const { res, get } = await request(
+            id,
+            "push-branch",
+            jsonRequest("POST", { overwrite: [] })
+        );
+        expect(res.status).toBe(403);
+        expect(get).not.toHaveBeenCalled();
     });
 });

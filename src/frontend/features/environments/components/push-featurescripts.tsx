@@ -125,10 +125,17 @@ export async function startPushFeatureScripts(
         await push([]);
         return;
     }
+    const chosen = target.documentId !== undefined;
     modals.openConfirmModal({
-        title: m.pushFeatureScriptsNoAccessTitle(),
+        title: chosen
+            ? m.pushFeatureScriptsNoAccessTitle()
+            : m.pushFeatureScriptsNoDocumentTitle(),
         children: (
-            <Text size="sm">{m.pushFeatureScriptsNoAccessDescription()}</Text>
+            <Text size="sm">
+                {chosen
+                    ? m.pushFeatureScriptsNoAccessDescription()
+                    : m.pushFeatureScriptsNoDocumentDescription()}
+            </Text>
         ),
         labels: {
             confirm: m.pushFeatureScriptsBackToStaging(),

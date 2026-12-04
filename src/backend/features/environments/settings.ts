@@ -6,7 +6,7 @@ import { previewSettings } from "./schema";
 
 const DOCUMENT_URL = /\/documents\/([0-9a-f]{24})/;
 
-/** fs.toml's backend document: everyone's FeatureScript document until they choose their own. */
+/** fs.toml's backend document, which a Preview never pushes to. */
 export const BACKEND_DOCUMENT_ID = backendDocumentId(fsToml);
 
 export function backendDocumentId(toml: string): string {
@@ -34,13 +34,11 @@ export async function getPreviewSettings(
         .from(previewSettings)
         .where(eq(previewSettings.userId, userId));
     return {
-        featureScriptDocumentId:
-            row?.featureScriptDocumentId ?? BACKEND_DOCUMENT_ID,
-        isBackendDocument: !row?.featureScriptDocumentId
+        featureScriptDocumentId: row?.featureScriptDocumentId ?? undefined
     };
 }
 
-/** undefined goes back to the backend document. */
+/** undefined clears it. */
 export async function saveFeatureScriptDocument(
     db: D1Database,
     userId: string,

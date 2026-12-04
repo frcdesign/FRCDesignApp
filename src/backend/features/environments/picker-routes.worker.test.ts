@@ -6,7 +6,6 @@ import { getDb } from "../../db/client";
 import type { EnvironmentInfo } from "./contract";
 import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
-import { BACKEND_DOCUMENT_ID } from "./settings";
 
 const SUBDOMAIN = "frcdesign";
 const STAGING = {
@@ -95,10 +94,7 @@ describe("staging's picker", () => {
         ]);
         expect(list.previews[0].url).toBe(previewOrigin("pr-7", SUBDOMAIN));
         expect(list.canOpenSeed).toBe(false);
-        expect(list.settings).toEqual({
-            featureScriptDocumentId: BACKEND_DOCUMENT_ID,
-            isBackendDocument: true
-        });
+        expect(list.settings).toEqual({});
     });
 
     const choose = (preview: string | null, userId = "user") =>
@@ -142,13 +138,10 @@ describe("staging's picker", () => {
             `https://cad.onshape.com/documents/${DOCUMENT}/w/${"b".repeat(24)}`
         );
         expect(await saved.json()).toEqual({
-            featureScriptDocumentId: DOCUMENT,
-            isBackendDocument: false
+            featureScriptDocumentId: DOCUMENT
         });
         expect((await save("not a document")).status).toBe(400);
-        expect(await (await save(null)).json()).toMatchObject({
-            isBackendDocument: true
-        });
+        expect(await (await save(null)).json()).toEqual({});
     });
 
     it("creates a document named for the user, and chooses it", async () => {
@@ -180,8 +173,7 @@ describe("staging's picker", () => {
         }).request("/api/environments/document", { method: "POST" }, STAGING);
 
         expect(await res.json()).toEqual({
-            featureScriptDocumentId: DOCUMENT,
-            isBackendDocument: false
+            featureScriptDocumentId: DOCUMENT
         });
         expect(calls.at(-1)).toMatchObject({
             method: "POST",

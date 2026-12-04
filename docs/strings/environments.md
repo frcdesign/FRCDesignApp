@@ -27,8 +27,8 @@ staging and the Previews. Messages are keyed `environment…` in
 | "GitHub rate limit reached"                                    | Disabled item            | In place of the list | GitHub refuses the listing for its rate limit                         | **⚑** New |
 | "Sign in to choose a build"                                    | Menu item                | In place of the list | Signed out                                                            | **⚑** New |
 | "Preview settings"                                             | Menu item, dialog title  | The menu's foot      | Always on staging                                                     | **⚑** New |
-| "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | The dialog           | "The backend document" is its placeholder                             | **⚑** New |
-| "Save" / "Use the backend document"                            | Buttons                  | The dialog           | Always                                                                | **⚑** New |
+| "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | The dialog           | Always                                                                | **⚑** New |
+| "Save"                                                         | Button                   | The dialog           | Always; saving it empty clears it                                     | **⚑** New |
 | "Not an Onshape document"                                      | Error                    | Under the input      | It names no document                                                  | **⚑** New |
 | "Create document"                                              | Button                   | The dialog           | Always                                                                | **⚑** New |
 | "Failed to create a document"                                  | Error                    | Under the input      | Onshape refused the new document                                      | **⚑** New |
@@ -47,6 +47,7 @@ staging and the Previews. Messages are keyed `environment…` in
 | "Failed to build: {error}"                                                                                                                     | Toast                      | Bottom of the panel | The build failed; the error names the studio                                                  | **⚑** New |
 | "Overwrite" / "Cancel"                                                                                                                         | Buttons                    | The dialog          | With it                                                                                       | **⚑** New |
 | "Can't edit your FeatureScript document" / "Choose a document you can edit in Preview settings, under Staging on staging." / "Back to staging" | Dialog title, text, button | Over the panel      | The user can't edit the document                                                              | **⚑** New |
+| "No FeatureScript document" / "Create or choose one in Preview settings, under Staging on staging." / "Back to staging"                        | Dialog title, text, button | Over the panel      | The user chose no document                                                                    | **⚑** New |
 
 ## The seed page
 

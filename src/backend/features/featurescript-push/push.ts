@@ -39,16 +39,11 @@ function basename(path: string): string {
     return path.slice(path.lastIndexOf("/") + 1);
 }
 
-/**
- * Each path's tab: by element id where fs-studios.json names one that's there,
- * else by file name, as a new tab is paired with its file.
- */
+/** Each path's tab, by file name, as a new tab is paired with its file. */
 export function pairTabs(
     elements: ElementInfo[],
-    paths: string[],
-    elementIds: Readonly<Record<string, string>>
+    paths: string[]
 ): Map<string, ElementInfo> {
-    const byId = new Map(elements.map((element) => [element.id, element]));
     const byName = new Map<string, ElementInfo>();
     for (const element of elements) {
         const name = fileNameOfTab(
@@ -59,10 +54,7 @@ export function pairTabs(
     }
     const tabs = new Map<string, ElementInfo>();
     for (const path of paths) {
-        const id = elementIds[path];
-        const tab =
-            (id === undefined ? undefined : byId.get(id)) ??
-            byName.get(basename(path));
+        const tab = byName.get(basename(path));
         if (tab !== undefined) tabs.set(path, tab);
     }
     return tabs;
@@ -90,13 +82,11 @@ export function importWaves(files: BundledFile[]): BundledFile[][] {
     return waves;
 }
 
-/** @param elementIds Each path's tab, when the document is the backend's. */
 export async function pushFeatureScripts(
     api: PushApi,
     bundle: FeatureScriptBundle,
     documentId: string,
-    overwrite: ReadonlySet<string>,
-    elementIds: Readonly<Record<string, string>> = {}
+    overwrite: ReadonlySet<string>
 ): Promise<PushResult> {
     const document = await api.get<{ defaultWorkspace: { id: string } }>(
         `/documents/${documentId}`
@@ -108,8 +98,7 @@ export async function pushFeatureScripts(
     const listTabs = async () =>
         pairTabs(
             await api.get<ElementInfo[]>(`/documents${workspace}/elements`),
-            paths,
-            elementIds
+            paths
         );
 
     let tabs = await listTabs();

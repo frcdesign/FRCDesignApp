@@ -283,9 +283,7 @@ function FeatureScriptDocumentInput(
 ): ReactNode {
     const queryClient = useQueryClient();
     const [value, setValue] = useState(
-        props.settings.isBackendDocument
-            ? ""
-            : props.settings.featureScriptDocumentId
+        props.settings.featureScriptDocumentId ?? ""
     );
     const [error, setError] = useState<string>();
     const [creating, setCreating] = useState(false);
@@ -307,7 +305,7 @@ function FeatureScriptDocumentInput(
         setCreating(true);
         try {
             const settings = await createFeatureScriptDocument();
-            setValue(settings.featureScriptDocumentId);
+            setValue(settings.featureScriptDocumentId ?? "");
             await queryClient.invalidateQueries({
                 queryKey: ENVIRONMENTS_QUERY_KEY
             });
@@ -324,7 +322,6 @@ function FeatureScriptDocumentInput(
             <TextInput
                 label={m.environmentMenuFeatureScriptDocument()}
                 description={m.environmentMenuFeatureScriptDocumentDescription()}
-                placeholder={m.environmentMenuBackendDocument()}
                 value={value}
                 error={error}
                 onChange={(event) => setValue(event.currentTarget.value)}
@@ -335,16 +332,6 @@ function FeatureScriptDocumentInput(
                     onClick={() => void save(value.trim() || null)}
                 >
                     {m.environmentMenuSave()}
-                </Button>
-                <Button
-                    size="xs"
-                    variant="default"
-                    onClick={() => {
-                        setValue("");
-                        void save(null);
-                    }}
-                >
-                    {m.environmentMenuUseBackend()}
                 </Button>
                 <Button
                     size="xs"
