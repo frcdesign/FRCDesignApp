@@ -95,40 +95,81 @@ export function testGapsRunFromBehindTheirBacksToInFrontOfTheirApexes()
     }
 }
 
-export function testOutlinesStandOnTheirBacksAroundTheAxis()
+/** How far its bore reaches out from its axis: a hex's corners, a circle, both or, if rounded, what both enclose, and a key. */
+function boreReach(bore is map) returns ValueWithUnits
+{
+    var reach = 0 * inch;
+    if (bore.rounded == true)
+    {
+        reach = min(bore.across / sqrt(3), bore.diameter / 2);
+    }
+    else
+    {
+        if (bore.across != undefined)
+        {
+            reach = max(reach, bore.across / sqrt(3));
+        }
+        if (bore.diameter != undefined)
+        {
+            reach = max(reach, bore.diameter / 2);
+        }
+    }
+    if (bore.key != undefined)
+    {
+        reach = max(reach, bore.key.reach);
+    }
+    return reach;
+}
+
+export function testTeethStandOnTheirBacksBelowTheirApex()
 {
     for (var each in eachGear())
     {
-        for (var outline in [each.outline, each.gapOutline])
+        expectTrue(each.back >= 0 * inch && each.back < each.top && each.top < each.apex, each.partNumber ~ "'s back, top and apex are in order");
+        // Its tips' cone is through its apex, or WCP's, a little below it and steeper
+        expectTrue(each.tipApex > each.apex - 0.05 * inch && each.tipApex < each.apex + 1e-3 * inch, each.partNumber ~ "'s tips' apex");
+        expectTrue(abs(each.tipConeAngle - each.tipAngle) < 1.1 * degree, each.partNumber ~ "'s tips' cone");
+        expectTrue(each.heel > 0 * inch && (each.toe == undefined || (each.toe > 0 * inch && each.toe < each.heel)),
+            each.partNumber ~ "'s teeth run from its toe to its heel");
+        for (var chamfer in [each.heelChamfer, each.toeChamfer])
         {
-            const rs = mapArray(outline, point => point[0]);
-            const zs = mapArray(outline, point => point[1]);
-            expectTolerantEquals(min(zs), 0);
-            expectTolerantEquals(min(rs), 0);
-            // Its apex is above it
-            expectTrue(max(zs) * inch < each.apex, each.partNumber ~ "'s apex is above it");
+            if (chamfer != undefined)
+            {
+                expectTrue(chamfer[0] > 0 * inch && chamfer[1] > 0 * inch && chamfer[0] < 0.05 * inch && chamfer[1] < 0.05 * inch,
+                    each.partNumber ~ "'s teeth's ends are chamfered");
+            }
         }
-        // Its gaps are cut into it: through a gap, it's no wider than through a tooth
-        expectTrue(max(mapArray(each.gapOutline, point => point[0])) <= max(mapArray(each.outline, point => point[0])) + 1e-4,
-            each.partNumber ~ "'s gaps are inside its teeth");
     }
 }
 
-export function testLayersAreInsideTheGear()
+export function testHubsBoresAndHolesAreInsideTheGear()
 {
     for (var each in eachGear())
     {
-        const top = max(mapArray(each.outline, point => point[1])) * inch;
-        var below = 0 * inch;
-        for (var layer in each.layers)
+        const bore = boreReach(each.bore);
+        expectTrue(bore > 0 * inch, each.partNumber ~ " has a bore");
+        for (var hub in each.hubs)
         {
-            expectTrue(layer.bottom >= below - 1e-5 * inch && layer.top > layer.bottom, each.partNumber ~ "'s layers are in order");
-            expectTrue(layer.top <= top + 1e-5 * inch, each.partNumber ~ "'s layers are inside it");
-            expectTrue(size(layer.loops) > 0, each.partNumber ~ "'s layers cut something");
-            below = layer.top;
+            expectTrue(hub.bottom >= 0 * inch && hub.bottom < hub.top && hub.top <= each.top, each.partNumber ~ "'s hubs are inside it");
+            expectTrue(hub.radius > bore, each.partNumber ~ "'s hubs are round its bore");
         }
-        // Everything has a bore
-        expectTrue(size(each.layers) > 0, each.partNumber ~ " has a bore");
+        for (var recess in each.recesses)
+        {
+            expectTrue(recess.bottom > each.back && recess.bottom < each.top && recess.radius > bore, each.partNumber ~ "'s recesses are inside it");
+        }
+        for (var counterbore in each.counterbores)
+        {
+            expectTrue(counterbore.bottom > 0 * inch && counterbore.bottom < each.top && counterbore.diameter / 2 > bore,
+                each.partNumber ~ "'s counterbores are round its bore");
+        }
+        if (each.holes != undefined)
+        {
+            expectTrue(each.holes.bottom >= 0 * inch && each.holes.bottom < each.top, each.partNumber ~ "'s holes are inside it");
+            for (var circle in each.holes.circles)
+            {
+                expectTrue(circle.count > 0 && circle.radius - circle.diameter / 2 > bore, each.partNumber ~ "'s holes are clear of its bore");
+            }
+        }
     }
 }
 
@@ -137,7 +178,7 @@ export function testChamfersAreConesAboutTheBore()
     var found = 0;
     for (var each in eachGear())
     {
-        const top = max(mapArray(each.outline, point => point[1]));
+        const top = each.top / inch;
         for (var ends in each.chamfers)
         {
             expectTrue(ends[0][1] < ends[1][1] && ends[0][1] > -1e-4 && ends[1][1] < top + 1e-4, each.partNumber ~ "'s chamfers run up it");
