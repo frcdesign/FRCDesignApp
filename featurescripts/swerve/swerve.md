@@ -225,17 +225,35 @@ degrees about the steering axis, so the wheel rolls along X.
 
 What each part is built as:
 
-- Plates and blocks, as `layers`: the main plate (TTB-S-01), the top plate (TTB-S-02), the bottom L plate (TTB-S-03),
+- Plates and blocks, as `layers`: the main plate (TTB-S-01) and its 1/16 in. lip, the top plate (TTB-S-02), the bottom L plate (TTB-S-03),
   the turret plate (TTB-S-15), the fork's sides (TTB-S-04 and TTB-S-05) and the motor spacers (TTB-S-21, and TTB-S-21B
   under a Kraken X44). The corner block is its L outline and five holes.
-- Cylinders: the standoffs and spacers, the shafts, the axle, every gear (the 12T azimuth pinion, the azimuth ring, the
-  idler gears, the turret's drive gear and bevels) and the turret's X-contact bearing.
+- Cylinders: the standoffs and spacers, the shafts, the axle, the other gears (the 12T azimuth pinion, the azimuth ring, the
+  idler gears and bevels) and the turret's X-contact bearing.
 - Wheels, as `revolve`s with the measured tread and hub: no library wheel is the Thrifty Swerve's. Billet is the billet
   hub with its 4 in. by 1.25 in. tread; Colson is the 4 in. by 1.5 in. Colson with its hub; Griplock is the two hubs
-  with a 4 in. by 1.25 in. tread.
+  with a 4 in. by 1.5 in. tread. The hubs take VEX's Grip Lock wheel, sold for 1.5 in. wide forks such as SDS's MK4.
   Each wheel's hub reaches the bevel gear bolted to it: offline, uniting faces that lie on each other fails.
 - Motors stand on the top plate, shaft down: the drive motor at (5.846, 2.25) in., the steering motor at (2.25, 5.846)
   in. The steering motor turns the azimuth pinion through its idler gear; the drive motor turns the turret's drive gear.
+- The turret's compound drive gear is one `revolve`: its two gears, the neck between them with its 1 mm fillet into
+  each, and the upper gear's recess round its hub. Its bore is filled to inside the shaft. The idler gears are single
+  gears, cylinders like the rest.
+- The main plate's lip is a part of its own: the plate already has three layers. It reaches 0.76 mm up into the plate
+  to unite. It's placed last: united with the plate before the corner block, the block's union loses the plate. Its
+  sides continue the plate's pocket walls and corner. Where they share a circle, its outline uses the plate's own arcs:
+  arcs through different rounded points miss by microns, and the exact union then loses the plate.
+
+The part number is TTB's SKU for the motor pinions chosen, from
+[its product page](https://www.thethriftybot.com/products/thrifty-swerve): Kraken X60 and X44
+`TTB-KRAKENX60-KRAKENX44`, Kraken X60 driving and 8 mm keyed (NEO or NEO Vortex) steering
+`TTB-SWERVE-KRAKEN-DRIVE-8MM-ROTATION`, 8 mm keyed both `TTB-SWERVE-8MM-8MM`, and otherwise
+`TTB-SWERVE-KRAKENX60-KRAKENX60`. The wheels don't change it: the Colson and Griplock hubs are kits of their own
+(`TTB-SWERVE-COLSON-HUB-KIT`, `TTB-SWERVE-GRIP-LOCK-HUB-KIT`).
+
+TTB publishes the weight only with motors: NEO and NEO 5.6 lb, NEO and Kraken 6.04 lb, Kraken and Kraken 6.28 lb.
+Each weight here is that less the motor part set's masses for those motors: 3.7239 lb, 3.902 lb and 3.88 lb. Other
+motors take the Krakens' 3.88 lb. TTB doesn't say which wheel or tread its weights include.
 
 Left out: the bearings but the X-contact (inside the plates and wheel), the 16T alternative to the 18T drive pinion,
 and the plates' thinnest pocket steps, each joined into the layer below.
@@ -269,7 +287,9 @@ option that brings them.
   touch.
 - The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
   Offline, uniting it with the plate above loses the plate, whatever the overlap.
-- The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
+- The Part Studio has no Griplock tread: its width is unverified.
+- A `layers` part whose layers don't make one body leaves the rest unplaced. A fork side's strips, joined only by its
+  flange, are parts of their own for this.
 - None of it has run in Onshape.
 - Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
   unreachable code"), and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized

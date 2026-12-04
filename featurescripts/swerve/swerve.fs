@@ -155,10 +155,6 @@ function firstMet(definition is map, entries is array)
     return undefined;
 }
 
-/**
- * The model chosen, or the vendor's only model: the configuration hides Model for a vendor of one, leaving it at
- * another vendor's.
- */
 /** Whether the options chosen meet `when`: each option it names, one of its values. */
 function meetsOptions(definition is map, when) returns boolean
 {

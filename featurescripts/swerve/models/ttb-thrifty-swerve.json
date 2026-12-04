@@ -48,6 +48,87 @@
             "BELOW_FRAME"
         ]
     },
+    "partNumbers": [
+        {
+            "partNumber": "TTB-KRAKENX60-KRAKENX44",
+            "when": {
+                "driveMotor": [
+                    "KRAKEN_X60"
+                ],
+                "steeringMotor": [
+                    "KRAKEN_X44"
+                ]
+            }
+        },
+        {
+            "partNumber": "TTB-SWERVE-KRAKEN-DRIVE-8MM-ROTATION",
+            "when": {
+                "driveMotor": [
+                    "KRAKEN_X60"
+                ],
+                "steeringMotor": [
+                    "NEO_VORTEX",
+                    "NEO"
+                ]
+            }
+        },
+        {
+            "partNumber": "TTB-SWERVE-8MM-8MM",
+            "when": {
+                "driveMotor": [
+                    "NEO_VORTEX",
+                    "NEO"
+                ],
+                "steeringMotor": [
+                    "NEO_VORTEX",
+                    "NEO"
+                ]
+            }
+        },
+        {
+            "partNumber": "TTB-SWERVE-KRAKENX60-KRAKENX60"
+        }
+    ],
+    "weights": [
+        {
+            "pounds": 3.88,
+            "when": {
+                "driveMotor": [
+                    "KRAKEN_X60"
+                ],
+                "steeringMotor": [
+                    "KRAKEN_X60"
+                ]
+            }
+        },
+        {
+            "pounds": 3.7239,
+            "when": {
+                "driveMotor": [
+                    "NEO"
+                ],
+                "steeringMotor": [
+                    "NEO"
+                ]
+            }
+        },
+        {
+            "pounds": 3.902,
+            "when": {
+                "driveMotor": [
+                    "KRAKEN_X60",
+                    "NEO"
+                ],
+                "steeringMotor": [
+                    "KRAKEN_X60",
+                    "NEO"
+                ]
+            }
+        },
+        {
+            "pounds": 3.88
+        }
+    ],
     "steeringAxis": [
         2.5,
         2.5
@@ -847,53 +928,7 @@
             ]
         },
         {
-            "part": "drive-gear-lower",
-            "transform": [
-                [
-                    -0.70710678,
-                    0.70710678,
-                    0,
-                    2.5
-                ],
-                [
-                    -0.70710678,
-                    -0.70710678,
-                    0,
-                    2.5
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    -2.31248031
-                ]
-            ]
-        },
-        {
-            "part": "drive-gear-neck",
-            "transform": [
-                [
-                    -0.70710678,
-                    0.70710678,
-                    0,
-                    2.5
-                ],
-                [
-                    -0.70710678,
-                    -0.70710678,
-                    0,
-                    2.5
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    -2.31248031
-                ]
-            ]
-        },
-        {
-            "part": "drive-gear-upper",
+            "part": "turret-drive-gear",
             "transform": [
                 [
                     -0.70710678,
@@ -1159,6 +1194,29 @@
                     "GRIPLOCK"
                 ]
             }
+        },
+        {
+            "part": "main-plate-lip",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0.01968504
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0.01968504
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2.31248031
+                ]
+            ]
         }
     ]
 }
