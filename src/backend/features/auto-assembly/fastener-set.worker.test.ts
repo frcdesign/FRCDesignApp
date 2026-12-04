@@ -42,8 +42,7 @@ async function storeCatalog() {
                             feature: studio.feature,
                             mateConnector: studio.mateConnector,
                             ...("topMateConnector" in studio && {
-                                topMateConnector:
-                                    studio.topMateConnector as string
+                                topMateConnector: studio.topMateConnector
                             }),
                             records: []
                         })
