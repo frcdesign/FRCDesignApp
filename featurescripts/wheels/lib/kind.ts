@@ -10,6 +10,8 @@ export interface WheelKind {
     id: string;
     /** The models it builds, as the catalog names them (`am/am-4541`). */
     models: readonly string[];
+    /** Models built from another's measurements, each by the model it's built from: as its mirror. */
+    mirrors?: Readonly<Record<string, string>>;
     /** A model's dimensions, as FeatureScript fields: `wheel` is one of the catalog's wheels of that model. */
     fields(measured: ModelMeasurements, wheel: CatalogWheel): Record<string, string>;
     /** How far a built wheel's volume may stray from its model's, as a fraction. */

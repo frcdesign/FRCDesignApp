@@ -593,6 +593,28 @@
         },
         {
           "values": {
+            "vendor": "WCP",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W1_LEFT"
+          },
+          "name": "2\" Vector Intake Wheel (Left Hand, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0353",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W1_RIGHT"
+          },
+          "name": "2\" Vector Intake Wheel (Right Hand, 1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0354",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
             "vendor": "AM",
             "wheelType": "FLEX",
             "bore": "HEX_1_2",
@@ -2212,8 +2234,117 @@
         {
           "values": {
             "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_1_2",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3951",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3952",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A35"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 35A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A50"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 50A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_14MM",
+            "durometer": "A80"
+          },
+          "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 80A",
+          "vendor": "AndyMark",
+          "partNumber": "am-3902",
+          "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
             "wheelType": "MECANUM",
-            "bore": "HEX_1_2"
+            "bore": "HEX_1_2",
+            "size": "D4_W1_9375_LEFT"
           },
           "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
           "vendor": "AndyMark",
@@ -2224,7 +2355,32 @@
           "values": {
             "vendor": "AM",
             "wheelType": "MECANUM",
-            "bore": "HEX_3_8"
+            "bore": "HEX_1_2",
+            "size": "D4_W1_9375_RIGHT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3918R",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": "D4_W1_9375_LEFT"
+          },
+          "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Left",
+          "vendor": "AndyMark",
+          "partNumber": "am-4763L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": "D4_W1_9375_RIGHT"
           },
           "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
           "vendor": "AndyMark",
@@ -2265,6 +2421,18 @@
           "name": "8 in. MK Mecanum Wheel, Left",
           "vendor": "AndyMark",
           "partNumber": "am-3340L",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": "D8_W3_5_RIGHT"
+          },
+          "name": "8 in. MK Mecanum Wheel, Right",
+          "vendor": "AndyMark",
+          "partNumber": "am-3340R",
           "material": "Polycarbonate"
         },
         {
@@ -2694,6 +2862,28 @@
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0367",
           "material": "Urethane"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W0_875_LEFT"
+          },
+          "name": "2 Inch Vectored Intake Wheel, Left Hand",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0010",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "wheelType": "VECTORED_INTAKE",
+            "size": "D2_W0_875_RIGHT"
+          },
+          "name": "2 Inch Vectored Intake Wheel, Right Hand",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0010",
+          "material": "Onyx"
         },
         {
           "values": {
@@ -3180,6 +3370,26 @@
       "diameter": 0.127,
       "width": 0.0127,
       "partNumber": "WCP-1357"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W1_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-0353"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W1_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.0254,
+      "partNumber": "WCP-0354"
     },
     {
       "vendor": "AM",
@@ -4443,12 +4653,122 @@
     {
       "vendor": "AM",
       "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3951"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3952"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A35",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A50",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_14MM",
+      "wheelType": "OMNI",
+      "size": "D2_W1_08",
+      "durometer": "A80",
+      "diameter": 0.0508,
+      "width": 0.027432,
+      "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
       "wheelType": "MECANUM",
       "size": "D4_W1_9375_LEFT",
       "durometer": "NONE",
       "diameter": 0.1016,
       "width": 0.0492125,
       "partNumber": "am-3918L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-3918R"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "MECANUM",
+      "size": "D4_W1_9375_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0492125,
+      "partNumber": "am-4763L"
     },
     {
       "vendor": "AM",
@@ -4489,6 +4809,16 @@
       "diameter": 0.2032,
       "width": 0.0889,
       "partNumber": "am-3340L"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "MECANUM",
+      "size": "D8_W3_5_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.0889,
+      "partNumber": "am-3340R"
     },
     {
       "vendor": "AM",
@@ -4861,6 +5191,26 @@
       "diameter": 0.0762,
       "width": 0.0254,
       "partNumber": "TTB-0367"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W0_875_LEFT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.022225,
+      "partNumber": "TTB-0010"
+    },
+    {
+      "vendor": "TTB",
+      "bore": "HEX_1_2",
+      "wheelType": "VECTORED_INTAKE",
+      "size": "D2_W0_875_RIGHT",
+      "durometer": "NONE",
+      "diameter": 0.0508,
+      "width": 0.022225,
+      "partNumber": "TTB-0010"
     },
     {
       "vendor": "TTB",

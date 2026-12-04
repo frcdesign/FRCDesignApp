@@ -39,6 +39,7 @@ export function boreField(measured: ModelMeasurements, wheel: CatalogWheel): str
         case "HEX_1_2_STRETCH":
         case "HEX_3_8":
         case "HEX_5MM":
+        case "HEX_14MM":
             return fsFields({ shape: string("hex"), across });
         case "ROUND_1":
         case "ROUND_1_2":

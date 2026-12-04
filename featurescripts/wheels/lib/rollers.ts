@@ -4,7 +4,7 @@
  * of windows leaving the band's measured area.
  */
 
-import type { Roller, SectionFace } from "../../../fs/src/cli/reduce-model.ts";
+import type { CutLayer, Roller, SectionFace } from "../../../fs/src/cli/reduce-model.ts";
 import { fsFields } from "../../../fs/src/cli/part-sets.ts";
 import { mm, number } from "../../../fs/src/cli/tables.ts";
 import { faceArea, joined, polygon } from "../../core/lib/sections.ts";
@@ -26,7 +26,7 @@ const BAND_STEP = 2;
 /** How finely a band's area is sampled. */
 const SAMPLE_STEP = 0.3;
 /** Added faces smaller than this, in mm², are skins where the outline was simplified, not plates. */
-const MIN_ADDED_AREA = 5;
+const MIN_ADDED_AREA = 20;
 /** MAXSpline's bore reaches out to its splines' roots, 1.375 in across (`splineDiameter`). */
 const MAX_SPLINE_RADIUS = 17.4625;
 
@@ -129,20 +129,20 @@ function rollerAxes(row: Row): { center: number[]; axis: number[] }[] {
     });
 }
 
-/** The radius of a roller's pocket at `s` along its axis, or none past its ends. */
-function pocketRadius(shape: RollerShape, s: number): number | undefined {
-    const half = shape.half + GAP;
+/** The radius of a roller's pocket, `gap` round it, at `s` along its axis, or none past its ends. */
+function pocketRadius(shape: RollerShape, s: number, gap = GAP): number | undefined {
+    const half = shape.half + gap;
     if (Math.abs(s) > half) return undefined;
     const sag = shape.radius - shape.endRadius;
     const arc = arcRadius(half, sag);
-    return shape.radius + GAP - (arc - Math.sqrt(arc ** 2 - s ** 2));
+    return shape.radius + gap - (arc - Math.sqrt(arc ** 2 - s ** 2));
 }
 
 /**
  * What of a band's disc, at `z`, is hub: points every `step` within `radius` of the axis, outside the bore (a circle
  * `bore` round, of its area) and the rollers' pockets, as their distance from the axis and their angle.
  */
-function hubPoints(shape: RollerShape, all: Row[], z: number, radius: number, bore: number, step: number): Point[] {
+function hubPoints(shape: RollerShape, all: Row[], z: number, radius: number, bore: number, step: number, gap = GAP): Point[] {
     const axes = all.flatMap(rollerAxes).filter(({ center }) => Math.abs(center[2]! - z) < shape.radius + shape.half + GAP);
     const found: Point[] = [];
     for (let x = -radius + step / 2; x < radius; x += step) {
@@ -152,7 +152,7 @@ function hubPoints(shape: RollerShape, all: Row[], z: number, radius: number, bo
             const pocketed = axes.some(({ center, axis }) => {
                 const d = [x - center[0]!, y - center[1]!, z - center[2]!];
                 const s = d[0]! * axis[0]! + d[1]! * axis[1]! + d[2]! * axis[2]!;
-                const r = pocketRadius(shape, s);
+                const r = pocketRadius(shape, s, gap);
                 return r !== undefined && d[0]! ** 2 + d[1]! ** 2 + d[2]! ** 2 - s * s <= r * r;
             });
             if (!pocketed) found.push([Math.sqrt(r2), Math.atan2(y, x)]);
@@ -233,6 +233,10 @@ interface Band {
     volume: number;
 }
 
+/** A layer's area at `middle`: the outline's, less its cuts, with what's added beyond it. */
+const layerArea = (loops: Point[][], layer: CutLayer, middle: number): number =>
+    ringArea(loops, middle) - layer.faces.reduce((sum, face) => sum + faceArea(face), 0) + (layer.added ?? []).reduce((sum, face) => sum + faceArea(face), 0);
+
 /** The outline's bands above the middle: the layers, run together while the outline's radius stays within `BAND_STEP`. */
 function bands(measured: ModelMeasurements, top: number): Band[] {
     const loops = loopsOf(measured.outline);
@@ -246,7 +250,7 @@ function bands(measured: ModelMeasurements, top: number): Band[] {
             .flat()
             .map(([x, y]) => Math.hypot(x, y));
         const radius = Math.max(...crossings(loops, middle), ...addedReach);
-        const area = ringArea(loops, middle) - layer.faces.reduce((sum, face) => sum + faceArea(face), 0) + (layer.added ?? []).reduce((sum, face) => sum + faceArea(face), 0);
+        const area = layerArea(loops, layer, middle);
         const last = found.at(-1);
         if (last && Math.abs(radius - last.radius) <= BAND_STEP) {
             last.top = layerTop;
@@ -258,6 +262,26 @@ function bands(measured: ModelMeasurements, top: number): Band[] {
     // The hub reaches the wheel's faces where its rollers don't
     found.at(-1)!.top = Math.max(found.at(-1)!.top, top);
     return found;
+}
+
+/**
+ * A layout's hub bands, each holding the model's volume between its heights less what of it is rollers: its model's
+ * reduction holds them together.
+ */
+function layoutBands(measured: ModelMeasurements, hub: RollerLayout["hub"], shape: RollerShape, all: Row[]): Band[] {
+    const loops = loopsOf(measured.outline);
+    const reach = Math.max(...loops.flat().map(([x]) => x));
+    const rollerArea = (z: number): number =>
+        (hubPoints(shape, [], z, reach, 0, SAMPLE_STEP).length - hubPoints(shape, all, z, reach, 0, SAMPLE_STEP, 0).length) * SAMPLE_STEP ** 2;
+    return hub.map(({ radius, top }, i) => {
+        const bottom = i === 0 ? 0 : hub[i - 1]!.top;
+        let volume = 0;
+        for (const layer of measured.cuts) {
+            const [lo, hi] = [Math.max(bottom, layer.bottom), Math.min(top, layer.top)];
+            if (hi > lo) volume += (layerArea(loops, layer, (lo + hi) / 2) - rollerArea((lo + hi) / 2)) * (hi - lo);
+        }
+        return { radius, bottom, top, volume };
+    });
 }
 
 /** Whether a band holds the rollers' axles' ends: their heights, past their pockets, overlap it. */
@@ -303,18 +327,37 @@ const closed = (points: Point[]): string =>
 
 const fsArray = (items: string[]): string => "[" + items.join(", ") + "]";
 
+/**
+ * A wheel whose model's reduction holds its rollers and hub together: its rollers and hub, as read off the model's
+ * sections, in millimeters.
+ */
+export interface RollerLayout {
+    roller: RollerShape;
+    rows: Row[];
+    /** The hub's discs above its middle, from the middle out, each up to `top`. */
+    hub: { radius: number; top: number }[];
+}
+
+export interface RollerWheelOptions {
+    /** Built as `measured`'s mirror across XZ: a right handed mecanum wheel from its left handed one. */
+    mirrored?: boolean;
+    /** Its rollers and hub, where its reduction holds them together. */
+    layout?: RollerLayout;
+}
+
 /** A roller wheel's fields: its rollers, its hub's profile and windows, and its bore. */
-export function rollerWheelFields(measured: ModelMeasurements, wheel: CatalogWheel): Record<string, string> {
+export function rollerWheelFields(measured: ModelMeasurements, wheel: CatalogWheel, { mirrored = false, layout }: RollerWheelOptions = {}): Record<string, string> {
     const roller = measured.rollers?.[0];
-    if (roller === undefined) throw new Error(`${wheel.model} has no rollers measured`);
-    const shape = rollerShape(roller);
+    if (roller === undefined && layout === undefined) throw new Error(`${wheel.model} has no rollers measured`);
+    const shape = layout?.roller ?? rollerShape(roller!);
     // Turned so a roller is on X: its diameter is across X, which a row of an even count spans
-    const measuredRows = rows(roller);
-    const all = measuredRows.map((row) => ({ ...row, angle: round(row.angle - measuredRows[0]!.angle) }));
+    const measuredRows = layout?.rows ?? rows(roller!);
+    const turned = measuredRows.map((row) => ({ ...row, angle: round(row.angle - measuredRows[0]!.angle) }));
+    const all = mirrored ? turned.map((row) => ({ ...row, angle: 0 - row.angle, tilt: 0 - row.tilt })) : turned;
     const halfWidth = measured.width / 2;
     const hubTop = all.some((row) => rollerTop(shape, row) >= halfWidth - 0.01) ? 0 : halfWidth;
     const bore = boreArea(measured, wheel);
-    const found = bands(measured, hubTop).map((band) => narrowed(band, shape, all, bore));
+    const found = (layout ? layoutBands(measured, layout.hub, shape, all) : bands(measured, hubTop)).map((band) => narrowed(band, shape, all, bore));
     const windows: string[] = [];
     for (const band of found) {
         const ring = bandWindows(band, shape, all, bore, SAMPLE_STEP);

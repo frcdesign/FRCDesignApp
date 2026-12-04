@@ -208,7 +208,7 @@ if (script !== null) {
 
 const MEASURED: Record<string, ModelMeasurements> = Object.fromEntries(
     [...new Set(CATALOG.map((wheel) => wheel.model))].flatMap((model) => {
-        const path = modelPath(model);
+        const path = modelPath(kindOf(model)?.mirrors?.[model] ?? model);
         return files.stat(path) === null ? [] : [[model, JSON.parse(files.readText(path)) as ModelMeasurements]];
     })
 );

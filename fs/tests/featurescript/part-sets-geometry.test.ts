@@ -124,12 +124,14 @@ it.each([
 
 it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
     "%s wheel %s is one part, its model's size",
-    (_kind, model, tolerance) => {
+    (kind, model, tolerance) => {
         const ref = studios.get("wheels/wheel")!;
         const [key] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
         const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(built.parts()).toHaveLength(1);
-        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model.replace("/", "-")}.json`), "utf8")) as {
+        // A mirror is its other hand's size
+        const source = KINDS.find((each) => each.id === kind)!.mirrors?.[model] ?? model;
+        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${source.replace("/", "-")}.json`), "utf8")) as {
             diameter: number;
             width: number;
             volume: number;
