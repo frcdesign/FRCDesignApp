@@ -6,8 +6,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/cli/config.ts";
 import { GenerateError, Import, generate, render } from "../src/cli/gen.ts";
 import { runGen } from "../src/cli/gen-main.ts";
+import { fsFields, fsMap, listInput, nested, partManifest } from "../src/cli/part-sets.ts";
 import { Arc, Circle, FitSpline, Line, Point, Profile, Sketch, SketchMap, polar } from "../src/cli/sketches.ts";
 import { Enum, Node, Table, Value, inch, number, string } from "../src/cli/tables.ts";
+import { VENDORS, vendorEnum } from "../src/cli/vendors.ts";
 import { pyFloatRepr, pyFormatG, pyRound } from "../src/util/pyformat.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { toPosix } from "../src/util/path.ts";
@@ -293,4 +295,49 @@ it("a table's vendor is its first level", () => {
     expect(
         () => new Table("t", new Node("size", [new Value("1/2 in", {}, new Node("vendor", [new Value("WCP", { x: "1" })]))]))
     ).toThrow(/vendor goes first/);
+});
+
+describe("part sets", () => {
+    const Vendor = new Enum("Vendor", ["WCP", "REV"], { WCP: "WCP", REV: "REV" });
+    const Size = new Enum("Size", ["A", "B"], { A: "a", B: "b" });
+
+    it("nests a table by its enums", () => {
+        const table: [string[], number][] = [
+            [["WCP", "A"], 1],
+            [["WCP", "B"], 2],
+            [["REV", "A"], 3]
+        ];
+        expect(nested(table, [Vendor, Size], (value) => fsFields({ x: String(value) }))).toBe(
+            [
+                "{",
+                "    Vendor.WCP : {",
+                '        Size.A : { "x" : 1 },',
+                '        Size.B : { "x" : 2 }',
+                "    },",
+                "    Vendor.REV : {",
+                '        Size.A : { "x" : 3 }',
+                "    }",
+                "}"
+            ].join("\n")
+        );
+        expect(fsMap([["a", "1"]], 4)).toBe(["{", "        a : 1", "    }"].join("\n"));
+        expect(fsFields({})).toBe("{}");
+    });
+
+    it("offers an input's ordered values first", () => {
+        const input = listInput({ id: "vendor", name: "Vendor", enumeration: Vendor, default: "WCP", order: ["REV"] });
+        expect(input.options.map((option) => option.id)).toEqual(["REV", "WCP"]);
+        expect(input.parameter).toBe("vendor");
+    });
+
+    it("leaves a record's missing properties out of its manifest", () => {
+        expect(partManifest({ size: "A" }, { name: "Part", partNumber: undefined })).toEqual({ values: { size: "A" }, name: "Part" });
+    });
+
+    it("names vendors as featurescript-style.md's table does", () => {
+        const style = fs.readFileSync(new URL("../../docs/featurescripts/featurescript-style.md", import.meta.url), "utf8");
+        const rows = [...style.matchAll(/^\| ([^|]+?) \| `([A-Z]+)` \| ([^|]+?) \|$/gm)].map(([, company, id, name]) => ({ id, name, company }));
+        expect(rows).toEqual(Object.values(VENDORS));
+        expect(vendorEnum("PartVendor", ["WCP", "TTB"]).names).toEqual({ WCP: "WCP", TTB: "ThriftyBot" });
+    });
 });

@@ -3,15 +3,18 @@
  * rollback, on FeatureScript written here, so they don't depend on what's in the features.
  */
 
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildFeature, BuildError } from "../src/eval/build-part.ts";
 import { meshPart } from "../src/cli/part-mesh.ts";
 import { stepFile } from "../src/cli/part-step.ts";
 import { png, render } from "../src/cli/raster.ts";
-import { geometryType, occ, shapeBounds, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
+import { geometryType, occ, shapeBounds, toPlain, volumeProperties, type GeometryModel } from "../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
+import { fontsModule } from "../src/cli/gen-fonts.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
+import { fontFor } from "../src/eval/text.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
 
@@ -47,6 +50,25 @@ export const ring = defineFeature(function(context is Context, id is Id, definit
                 });
         opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
         setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Ring" });
+    });
+
+annotation { "Feature Type Name" : "Label" }
+export const label = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skText(sketch, "text", { "text" : "TOP", "fontName" : "OpenSans-Bold.ttf", "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(100, 10) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch", true),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 1 * millimeter
+                });
+        const top = qCreatedBy(id + "sketch", EntityType.EDGE)->qConstructionFilter(ConstructionObject.YES)->qNthElement(1);
+        setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "" ~ evLength(context, { "entities" : top }) / millimeter });
     });
 
 annotation { "Feature Type Name" : "Drilled block" }
@@ -86,8 +108,28 @@ export const drilledBlock = defineFeature(function(context is Context, id is Id,
         const cylinder = evSurfaceDefinition(context, { "face" : hole });
         if (abs(cylinder.radius - 3 * millimeter) > 1e-9 * meter)
             throw regenError("Expected a 3 mm radius");
+        if (abs(evVolume(context, { "entities" : block }) - (2000 - 45 * PI) * millimeter ^ 3) > 1e-12 * meter ^ 3)
+            throw regenError("Expected the drilled block's volume");
         setAttribute(context, { "entities" : hole, "name" : "hole", "attribute" : { "diameter" : 6 * millimeter } });
         opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : block });
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+    });
+
+annotation { "Feature Type Name" : "Frustum" }
+export const frustum = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        // A 10 mm square, lofted 5 mm up to a 6 mm one drawn clockwise
+        const bottom = newSketchOnPlane(context, id + "bottom", { "sketchPlane" : XY_PLANE });
+        skRectangle(bottom, "square", { "firstCorner" : vector(-5, -5) * millimeter, "secondCorner" : vector(5, 5) * millimeter });
+        skSolve(bottom);
+        const top = newSketchOnPlane(context, id + "top", { "sketchPlane" : plane(vector(0, 0, 5) * millimeter, Z_DIRECTION, X_DIRECTION) });
+        skPolyline(top, "square", { "points" : [vector(-3, -3) * millimeter, vector(-3, 3) * millimeter, vector(3, 3) * millimeter,
+                    vector(3, -3) * millimeter, vector(-3, -3) * millimeter] });
+        skSolve(top);
+        opLoft(context, id + "loft", { "profileSubqueries" : [qSketchRegion(id + "bottom"), qSketchRegion(id + "top")], "bodyType" : ToolBodyType.SOLID });
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
     });
 
@@ -129,6 +171,30 @@ export const slot = defineFeature(function(context is Context, id is Id, definit
         opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
     });
 
+annotation { "Feature Type Name" : "Patterned" }
+export const patterned = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "block", { "firstCorner" : vector(10, -1) * millimeter, "secondCorner" : vector(12, 1) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "block", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 3 * millimeter
+                });
+        // A quarter turn about Z, and a shift up
+        opPattern(context, id + "pattern", {
+                    "entities" : qCreatedBy(id + "block", EntityType.BODY),
+                    "transforms" : [rotationAround(Z_AXIS, 90 * degree), transform(vector(0, 0, 5) * millimeter)],
+                    "instanceNames" : ["turned", "raised"]
+                });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+    });
+
 annotation { "Feature Type Name" : "Broken" }
 export const broken = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -145,6 +211,40 @@ export const broken = defineFeature(function(context is Context, id is Id, defin
                     "endDepth" : 1 * millimeter
                 });
         throw regenError("On purpose");
+    });
+
+annotation { "Feature Type Name" : "Moved" }
+export const moved = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRectangle(sketch, "r", { "firstCorner" : vector(0, 0) * millimeter, "secondCorner" : vector(2, 3) * millimeter });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : 4 * millimeter
+                });
+        const body = qCreatedBy(id + "extrude", EntityType.BODY);
+        opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+        // Its Z onto X, and 10 mm along Y
+        opTransform(context, id + "transform", {
+                    "bodies" : body,
+                    "transform" : toWorld(coordSystem(vector(0, 10, 0) * millimeter, Y_DIRECTION, X_DIRECTION))
+                });
+    });
+
+annotation { "Feature Type Name" : "Unmodeled" }
+export const unmodeled = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        opFitSpline(context, id + "spline", { "points" : [vector(0, 0, 0) * meter, vector(1, 1, 0) * millimeter] });
     });
 `;
 
@@ -177,6 +277,30 @@ it.each([
     expect(part.properties.get("NAME")).toBe("Ring");
 });
 
+it("draws text in its font, with its counters, as wide as its box's top", () => {
+    const font = fontFor("OpenSans-Bold.ttf");
+    const scale = 10 / (font.ascender - font.descender);
+    const parts = buildFeature(evaluator, "parts.fs", "label", {}).parts();
+    // T, O with its counter, and P with its
+    expect(parts).toHaveLength(3);
+    const advances = [..."TOP"].reduce((sum, character) => sum + font.glyphs[character]!.advance, 0);
+    expect(Number(parts[0]!.properties.get("NAME"))).toBeCloseTo(advances * scale, 9);
+    const [lo, hi] = shapeBounds(parts.map((part) => part.shape!));
+    expect(hi[1] * 1000).toBeLessThan(10);
+    // The T sits on the baseline, the descender above the box's bottom
+    const t = parts.reduce((a, b) => (volumeProperties(a.shape!).center[0] < volumeProperties(b.shape!).center[0] ? a : b));
+    expect(shapeBounds([t.shape!])[0][1] * 1000).toBeCloseTo(-font.descender * scale, 6);
+    const o = parts.find((part) => volumeProperties(part.shape!).center[0] * 1000 > 0.3 * advances * scale && volumeProperties(part.shape!).center[0] * 1000 < 0.6 * advances * scale)!;
+    // Its counter is a hole: the middle of the O is empty
+    expect(volumeProperties(o.shape!).volume).toBeLessThan(((hi[1] - lo[1]) * (font.glyphs.O!.advance * scale) / 1000) * 1e-3 * 0.6);
+});
+
+it("fonts.ts is generated from the fonts it embeds", () => {
+    // As checked out, which may have Windows line endings
+    const generated = readFileSync(fileURLToPath(new URL("../src/eval/fonts.ts", import.meta.url)), "utf-8").replace(/\r\n/g, "\n");
+    expect(generated, "run npx tsx fs/src/cli/gen-fonts.ts").toBe(fontsModule());
+});
+
 it("cuts with a revolved tool, keeping the target's identity, and finds and measures the hole", () => {
     const model = buildFeature(evaluator, "parts.fs", "drilledBlock", {});
     const part = onlyPart(model);
@@ -189,6 +313,14 @@ it("cuts with a revolved tool, keeping the target's identity, and finds and meas
     expect(geometryType(model, hole[0]!.entity)).toBe("CYLINDER");
 });
 
+it("lofts straight between profiles, whichever way round they're drawn", () => {
+    const frustum = onlyPart(buildFeature(evaluator, "parts.fs", "frustum", {}));
+    // A square frustum's volume: h / 3 (A1 + A2 + sqrt(A1 A2))
+    expect(volumeProperties(frustum.shape!).volume).toBeCloseTo(((5 / 3) * (100 + 36 + 60)) * 1e-9, 15);
+    const [lo, hi] = shapeBounds([frustum.shape!]);
+    expect(hi[2] - lo[2]).toBeCloseTo(5e-3, 6);
+});
+
 it("builds arcs as arcs, and intersects bodies", () => {
     const slot = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "false" }));
     // A 10 x 4 mm rectangle and a 2 mm radius circle's halves, 1 mm deep
@@ -199,6 +331,23 @@ it("builds arcs as arcs, and intersects bodies", () => {
     const common = onlyPart(buildFeature(evaluator, "parts.fs", "slot", { intersect: "true" }));
     expect(volumeProperties(common.shape!).volume).toBeCloseTo(4 * 4 * 1 * 1e-9, 15);
     expect(common.createdBy).toEqual(["slot", "common"]);
+});
+
+it("transforms a body and the mate connectors it owns, keeping its identity", () => {
+    const model = buildFeature(evaluator, "parts.fs", "moved", {});
+    const part = onlyPart(model);
+    const [lo, hi] = shapeBounds([part.shape!]);
+    // Its 2 x 3 x 4 mm box: X onto Y, Y onto Z, Z onto X, then 10 mm along Y
+    expect(lo.map((v) => v * 1e3)).toEqual([expect.closeTo(0, 6), expect.closeTo(10, 6), expect.closeTo(0, 6)]);
+    expect(hi.map((v) => v * 1e3)).toEqual([expect.closeTo(4, 6), expect.closeTo(12, 6), expect.closeTo(3, 6)]);
+    expect(part.createdBy).toEqual(["moved", "extrude"]);
+    const [mate] = model.mateConnectors();
+    expect(mate?.owner).toBe(part.tid);
+    expect(mate?.coordSystem?.map((v) => v.map((x) => Math.round(x * 1e6) / 1e6 + 0))).toEqual([
+        [0, 0.01, 0],
+        [0, 1, 0],
+        [1, 0, 0]
+    ]);
 });
 
 it("writes a part as STEP, in millimeters, named as it is", () => {
@@ -233,9 +382,51 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
     }
 });
 
+it("patterns a body to each transform", () => {
+    const parts = buildFeature(evaluator, "parts.fs", "patterned", {}).parts();
+    expect(parts.map((part) => part.createdBy)).toEqual([
+        ["patterned", "block"],
+        ["patterned", "pattern"],
+        ["patterned", "pattern"]
+    ]);
+    const bounds = parts.map((part) => shapeBounds([part.shape!]).map((corner) => corner.map((value) => Math.round(value * 1e6) / 1e3)));
+    expect(bounds[1]).toEqual([
+        [-1, 10, 0],
+        [1, 12, 3]
+    ]);
+    expect(bounds[2]).toEqual([
+        [10, -1, 5],
+        [12, 1, 8]
+    ]);
+});
+
 it("reports a failing feature's error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(BuildError);
     expect(() => buildFeature(evaluator, "parts.fs", "broken", {})).toThrow(/On purpose/);
+});
+
+it("names a built-in the evaluator doesn't have, which a feature reports only as a regen error", () => {
+    expect(() => buildFeature(evaluator, "parts.fs", "unmodeled", {})).toThrow(/@opFitSpline isn't available in the evaluator/);
+});
+
+it("bounds entities, in a coordinate system of their own too", () => {
+    const context = evaluator.eval("newContextWithDefaults()");
+    evaluator.eval('drilledBlock(context, makeId("block"), {})', "parts.fs", { context });
+    const corners = (cSys: string) => {
+        const box = `evBox3d(context, { "topology" : qCreatedBy(makeId("block"), EntityType.BODY)${cSys} })`;
+        return [toPlain(evaluator.eval(`${box}.minCorner / millimeter`, "parts.fs", { context })), toPlain(evaluator.eval(`${box}.maxCorner / millimeter`, "parts.fs", { context }))].map(
+            (corner) => (corner as number[]).map((value) => Math.round(value * 1e6) / 1e6)
+        );
+    };
+    expect(corners("")).toEqual([
+        [-10, -10, 0],
+        [10, 10, 5]
+    ]);
+    // Seen from a system 10 mm along X, turned a quarter about Z
+    expect(corners(', "cSys" : coordSystem(vector(10, 0, 0) * millimeter, Y_DIRECTION, Z_DIRECTION)')).toEqual([
+        [-10, 0, 0],
+        [10, 20, 5]
+    ]);
 });
 
 it("rolls a failing feature's geometry back", () => {

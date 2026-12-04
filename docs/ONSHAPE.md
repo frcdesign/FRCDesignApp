@@ -113,6 +113,20 @@ The testbench's **Copy tab** tries both
   `isTappedHole` with its `majorDiameter`. Its edges carry none, but in sheet
   metal. Std's source (`hole.fs`, `holeAttribute.fs`) says so; std's types are
   internal, so this can change — _documented_.
+- **A decal is a `"decals"` attribute** on a planar or cylindrical face: an
+  array of `DecalData`, each an image, a planar or cylindrical projection and
+  a UV transform. Std's `decalUtils.fs` exports `createPlanarDecal`,
+  `createCylindricalDecal`, `createUvTransform` and `associateDecalAttribute`
+  (which appends to the face's array), not marked internal, so any feature can
+  place one. A planar decal's image has its lower-left corner at its plane's
+  origin, and the UV transform scales it to its width and height; std's Decal
+  feature centers it by translating the UV by (0.5, 0.5). A cylindrical one is
+  centered on its coordinate system's X axis, which lies on the cylinder's
+  axis — _documented_ (std's source).
+- An image's `ImageData` is the `BLOB_DATA` of an imported image tab: its
+  `imageWidth`, `imageHeight` and `mediaType`. Std's Decal feature takes the
+  same type from its Image parameter. That a decal made from an imported
+  `BLOB_DATA`, rather than a parameter, renders is _unverified_.
 
 ## Configurations
 
@@ -182,6 +196,16 @@ the app makes of them.
     - a row's `relatedOccurrences` are its item's instances, each a path of
       instance ids from the top assembly down, joined by `/` or as an array.
 
+## Sketch text
+
+- **`skText` fits a font to its box** by making the font's line, from its
+  ascender to its descender, the box's height, its baseline the ascender below
+  the box's top — _unverified_. The evaluator draws text so
+  (`fs/src/eval/text.ts`); measuring text Onshape draws would tell.
+- **Its construction box** is as wide as the text, its top the second
+  construction edge `qCreatedBy` finds, as `core/text.fs`'s `opText` measures
+  it — _unverified_, beyond that `opText` works.
+
 ## Thumbnails
 
 [thumbnails.md](./architecture/thumbnails.md) covers how the app uses these.
@@ -200,6 +224,18 @@ the app makes of them.
   time — _observed_.
 - **A workspace's own thumbnail** is served only to an OAuth caller, never to a
   browser fetching it directly — _observed_.
+
+## Cosmetic threads
+
+- A Hole or External thread feature's threads are cosmetic: no helical geometry,
+  only an attribute on the threaded faces (`cosmeticThreadAttribute`, holding a
+  coordinate system, a pitch and a tapped depth) — _documented_ in std's
+  `cosmeticThreadUtils.fs`. A tapped depth of 0 means tapped through — std's
+  `hole.fs`.
+- How Onshape draws them on the face is _unverified_. The offline renderer
+  draws a helix at the thread's pitch
+  ([rendering.md](./featurescripts/rendering.md#cosmetic-threads)); compare it
+  with Onshape before matching it more closely.
 
 ## Accounts, companies and teams
 

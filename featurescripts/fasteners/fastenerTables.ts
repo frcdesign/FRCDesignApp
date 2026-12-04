@@ -40,6 +40,7 @@
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Constant, Import } from "../../fs/src/cli/gen.ts";
+import { fsFields, fsMap, type Key, keyOf, listInput, nested, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { Fraction, KeyMap, pyFormatG, pyIntOrFloat, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -51,8 +52,6 @@ export const STORES_SNAPSHOT = join(FOLDER, "vendor", "stores.json");
 
 export const INCH = 0.0254;
 
-type Key = readonly string[];
-const keyOf = (key: readonly unknown[]): string => key.map(String).join("\u0000");
 const indexOf = (values: readonly string[], value: string): number => values.indexOf(value);
 const readJson = (path: string): any => JSON.parse(definitionFiles().readText(path));
 
@@ -1294,12 +1293,8 @@ export { Record_ as Record };
 // made with the choices before them, and are hidden where that's one thing. Each part set's studios offer its own sizes
 // (`Catalog`): FRC's imperial ones here, FTC's metric ones in ftcFastenerTables.ts.
 
-/** An input offering every value of `enumeration`, those in `order` first, for its table to narrow to what's made. */
-function list(id: string, name: string, enumeration: Enum, parameter: string, defaultValue: string, order: string[] | null = null): Input {
-    const first = order ?? [];
-    const values = [...first, ...enumeration.values.filter((value) => !first.includes(value))];
-    const options = values.map((value) => new Option({ id: value, name: enumeration.names![value]!, value }));
-    return new Input({ id, name, parameter, options, enumName: enumeration.name, default: defaultValue });
+function list(id: string, name: string, enumeration: Enum, parameter: string, defaultValue: string, order?: string[] | null): Input {
+    return listInput({ id, name, enumeration, parameter, default: defaultValue, order: order ?? undefined });
 }
 
 /** Each studio's inputs' defaults, by its table's columns. */
@@ -1578,34 +1573,8 @@ function inches(value: Measure): string {
     return inch(pyRound(toNumber(value), 6));
 }
 
-function map(entries: [string, string][], indent: number): string {
-    const pad = " ".repeat(indent);
-    return "{\n" + entries.map(([key, value]) => `${pad}    ${key} : ${value}`).join(",\n") + `\n${pad}}`;
-}
-
-function fields(values: Record<string, string>): string {
-    const entries = Object.entries(values);
-    if (!entries.length) return "{}";
-    return "{ " + entries.map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }";
-}
-
 function stockFields(stock: Stock): Record<string, string> {
     return Object.fromEntries(Object.entries(stockJson(stock)).map(([key, value]) => [key, string(value)]));
-}
-
-/** A map of maps, keyed by each level's enum, from a table keyed by tuples of their values. */
-function nested<T>(table: [readonly unknown[], T][], enums: Enum[], render: (value: T) => string, indent = 8): string {
-    const groups = new Map<string, [readonly unknown[], T][]>();
-    for (const [key, value] of table) {
-        const first = String(key[0]);
-        if (!groups.has(first)) groups.set(first, []);
-        groups.get(first)!.push([key.slice(1), value]);
-    }
-    const entries = [...groups].map(([first, rest]): [string, string] => [
-        enums[0]!.get(first),
-        enums.length === 1 ? render(rest.find(([key]) => key.length === 0)![1]) : nested(rest, enums.slice(1), render, indent + 4)
-    ]);
-    return map(entries, indent);
 }
 
 function length(value: Measure | string, unit: string): string {
@@ -1617,7 +1586,7 @@ function sizeFields(size: Size | MetricSize): string {
         size instanceof Size
             ? { pitch: string(`${size.threadsPerInch} tpi`), threadPitch: `inch / ${size.threadsPerInch}` }
             : { pitch: string(`${pyFormatG(size.pitch)} mm`), threadPitch: mm(size.pitch) };
-    return fields({
+    return fsFields({
         name: string(size.name),
         size: string(size.holeTableSize),
         ...pitch,
@@ -1636,7 +1605,7 @@ function headFields(head: Head): string {
     if (head.socket !== null) result.socketSize = length(head.socket, head.unit);
     if (head.countersunk) result.countersinkAngle = `${head.countersinkAngle} * degree`;
     if (head.acrossFlats !== null) result.acrossFlats = length(head.acrossFlats, head.unit);
-    return fields(result);
+    return fsFields(result);
 }
 
 /** Each screw's records, by vendor, size, head, finish, and length: partly threaded (false) and fully (true). */
@@ -1650,8 +1619,8 @@ export function screwTable(): [Key, Map<boolean, Record_>][] {
 }
 
 function screwFields(threads: Map<boolean, Record_>): string {
-    const entries: [string, string][] = [[string("standard"), fields(threads.get(false)!.fields())]];
-    if (threads.has(true)) entries.push([string("fullThread"), fields(threads.get(true)!.fields())]);
+    const entries: [string, string][] = [[string("standard"), fsFields(threads.get(false)!.fields())]];
+    if (threads.has(true)) entries.push([string("fullThread"), fsFields(threads.get(true)!.fields())]);
     return "{ " + entries.map(([key, value]) => `${key} : ${value}`).join(", ") + " }";
 }
 
@@ -1662,7 +1631,7 @@ function nutFields([key, record]: [RecordKey, Record_]): string {
         nut.hexHeight !== null && nut.insertDiameter !== null
             ? { hexHeight: length(nut.hexHeight, nut.unit), insertDiameter: length(nut.insertDiameter, nut.unit) }
             : {};
-    return fields({
+    return fsFields({
         acrossFlats: length(nut.acrossFlats, nut.unit),
         height: length(nut.height, nut.unit),
         ...nylock,
@@ -1671,7 +1640,7 @@ function nutFields([key, record]: [RecordKey, Record_]): string {
 }
 
 function washerFields([washer, record]: [Washer, Record_]): string {
-    return fields({
+    return fsFields({
         innerDiameter: length(washer.innerDiameter, washer.unit),
         outerDiameter: length(washer.outerDiameter, washer.unit),
         thickness: length(washer.thickness, washer.unit),
@@ -1683,7 +1652,7 @@ function retainerFields([key, record]: [RecordKey, Record_]): string {
     const [vendor, type, size] = key as string[];
     if (type === "RETAINING_RING") {
         const ring = RETAINING_RINGS[size!]!;
-        return fields({
+        return fsFields({
             innerDiameter: inches(ring.innerDiameter),
             outerDiameter: inches(ring.outerDiameter),
             rimOffset: inches(ring.rimOffset),
@@ -1711,7 +1680,7 @@ function retainerFields([key, record]: [RecordKey, Record_]): string {
         pocketAngle: `${pyIntOrFloat(clip.pocketAngle)} * degree`
     };
     if (clip.endFillet !== null) result.endFilletRadius = length(clip.endFillet, clip.unit);
-    return fields({ ...result, ...record.fields() });
+    return fsFields({ ...result, ...record.fields() });
 }
 
 function documented(doc: string, name: string, expression: string): Code {
@@ -1732,21 +1701,22 @@ export const CONTENTS = [
     RetainerType,
     RetainerVendor,
     RetainerSize,
-    new Constant("FASTENER_SIZES", map(ALL_SIZES.map((size) => [FastenerSize.get(size.id), sizeFields(size)]), 8)),
+    new Constant("FASTENER_SIZES", fsMap(ALL_SIZES.map((size) => [FastenerSize.get(size.id), sizeFields(size)]), 8)),
     new Constant(
         "SCREW_HEADS",
         nested(
             Object.entries(HEADS).flatMap(([size, heads]) => Object.entries(heads).map(([head, value]): [Key, Head] => [[size, head], value])),
             [FastenerSize, ScrewHead],
-            headFields
+            headFields,
+            8
         )
     ),
     new Constant(
         "SCREW_LENGTHS",
-        map(
+        fsMap(
             LENGTHS.map((each) => [
                 ScrewLength.get(lengthId(each)),
-                fields({
+                fsFields({
                     length: each instanceof Millimeters ? mm(each.value) : inches(each),
                     name: string(lengthName(each))
                 })
@@ -1765,7 +1735,8 @@ export const CONTENTS = [
         nested(
             ALL_RECORDS.nut!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
             [FastenerVendor, FastenerSize, NutType, NutFinish],
-            nutFields
+            nutFields,
+            8
         )
     ),
     new Constant(
@@ -1773,13 +1744,14 @@ export const CONTENTS = [
         nested(
             ALL_RECORDS.washer!.items().map(([key, record]): [RecordKey, [Washer, Record_]] => [key, [WASHERS.get(key as Key)!, record]]),
             [FastenerVendor, FastenerSize, WasherType, WasherFinish],
-            washerFields
+            washerFields,
+            8
         )
     ),
     documented(
         "Which part set each retainer size is in, as FASTENER_SIZES says of its sizes.",
         "RETAINER_SIZES",
-        map(RetainerSize.values.map((id) => [RetainerSize.get(id), fields({ metric: String(METRIC_E_CLIP_SIZES.has(id)) })]), 8)
+        fsMap(RetainerSize.values.map((id) => [RetainerSize.get(id), fsFields({ metric: String(METRIC_E_CLIP_SIZES.has(id)) })]), 8)
     ),
     new Constant("CARBON_STEEL", 'material("Carbon Steel", 0.284 * pound / inch ^ 3)'),
     new Constant(
@@ -1787,7 +1759,8 @@ export const CONTENTS = [
         nested(
             ALL_RECORDS.retainer!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
             [RetainerVendor, RetainerType, RetainerSize],
-            retainerFields
+            retainerFields,
+            8
         )
     )
 ];
@@ -1806,16 +1779,7 @@ function stockJson(stock: Stock): Record<string, string> {
 }
 
 function studioManifests(catalog: Catalog, kinds: string[], locations: Record<string, Location>): Record<string, unknown> {
-    return Object.fromEntries(
-        kinds.map((kind) => [
-            kind,
-            {
-                ...catalog.studios[kind]!.manifest(),
-                location: locations[kind] ?? null,
-                records: catalog.records[kind]!.values().map((record) => record.manifest())
-            }
-        ])
-    );
+    return studiosManifest(Object.fromEntries(kinds.map((kind) => [kind, catalog.studios[kind]!])), catalog.records, locations);
 }
 
 /** A retainer part set's manifest, for FRCDesign: its studio and records. */
@@ -1838,7 +1802,10 @@ export function manifest(
     return {
         source: `featurescripts/fasteners/${source}`,
         studios: studioManifests(catalog, FASTENER_KINDS, locations),
-        vendors: FastenerVendor.values.filter((id) => vendors.has(id)).map((id) => ({ id, name: FastenerVendor.names![id] })),
+        vendors: vendorsManifest(
+            FastenerVendor,
+            FastenerVendor.values.filter((id) => vendors.has(id))
+        ),
         sizes: sizes.map((size) => ({
             id: size.id,
             name: size.name,

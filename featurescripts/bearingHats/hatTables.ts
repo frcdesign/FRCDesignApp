@@ -10,14 +10,16 @@
  * bearing's standard hat's outline, as thick as WCP-0328's listed 0.012 lb of 6061 makes it.
  */
 
-import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import * as library from "../../fs/src/cli/library.ts";
+import { fsFields, type Key, keyOf, listInput, nested, partManifest, type PartRecord, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const SNAPSHOT = join(FOLDER, "vendor", "frcdesign-hats.json");
@@ -30,8 +32,7 @@ if (scriptArguments(import.meta.url)?.join(" ") === "fetch") {
 
 export const INCH = 0.0254;
 
-export const BearingHatVendor = new Enum("BearingHatVendor", ["WCP"], { WCP: "WCP" });
-const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products" };
+export const BearingHatVendor = vendorEnum("BearingHatVendor", ["WCP"]);
 // By the bearing's outer diameter it retains
 export const BearingHatSize = new Enum("BearingHatSize", ["OD_1_125", "OD_0_875"], { OD_1_125: "1.125 in", OD_0_875: "0.875 in" });
 export const SIZES: Record<string, number> = { OD_1_125: 1.125, OD_0_875: 0.875 };
@@ -76,8 +77,6 @@ export class Hat {
     }
 }
 
-export type Key = readonly string[];
-const keyOf = (key: Key): string => key.join("\u0000");
 
 /** Every plate FRCDesign's records name, by (vendor, size, centers). */
 function catalog(): KeyMap<Key, Hat> {
@@ -99,20 +98,23 @@ function catalog(): KeyMap<Key, Hat> {
 export const HATS = catalog();
 
 /** One configuration of the studio: its inputs' options, and the part it makes. */
-export class Record_ {
+export class Record_ implements PartRecord {
     constructor(
         readonly values: Record<string, string>,
         readonly hat: Hat
     ) {}
 
+    get name(): string {
+        return this.hat.name;
+    }
+
     manifest(): Record<string, unknown> {
-        return {
-            values: this.values,
+        return partManifest(this.values, {
             name: this.hat.name,
-            vendor: VENDOR_NAMES.WCP,
-            ...(this.hat.partNumber ? { partNumber: this.hat.partNumber } : {}),
+            vendor: VENDORS.WCP.company,
+            partNumber: this.hat.partNumber || undefined,
             material: "Aluminum - 6061"
-        };
+        });
     }
 }
 export { Record_ as Record };
@@ -129,17 +131,14 @@ export const DEFAULTS = ["WCP", "OD_1_125", "IN_2"];
 
 export const TABLE = new LookupTable(COLUMNS, HATS.keys());
 
-function listInput(id: string, defaultValue: string): Input {
-    const [name, enumeration] = ENUMS[id]!;
-    const options = enumeration.values.map((value) => new Option({ id: value, name: enumeration.names![value]!, value }));
-    return TABLE.input(new Input({ id, name, parameter: id, options, enumName: enumeration.name, default: defaultValue }));
-}
-
 export const STUDIOS = {
     bearingHat: new ConfiguredStudio({
         name: "bearingHat",
         feature: "libraryBearingHat",
-        inputs: COLUMNS.map((id, index) => listInput(id, DEFAULTS[index]!)),
+        inputs: COLUMNS.map((id, index) => {
+            const [name, enumeration] = ENUMS[id]!;
+            return TABLE.input(listInput({ id, name, enumeration, default: DEFAULTS[index]! }));
+        }),
         tab: "Bearing Hat",
         mateConnector: SEAT_MATE_CONNECTOR,
         topMateConnector: "topMateConnector"
@@ -157,27 +156,8 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 // FeatureScript
 
-function fields(values: Record<string, string>): string {
-    return "{ " + Object.entries(values).map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }";
-}
-
-function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
-    const groups = new Map<string, [Key, string][]>();
-    for (const [key, value] of table) {
-        if (!groups.has(key[0]!)) groups.set(key[0]!, []);
-        groups.get(key[0]!)!.push([key.slice(1), value]);
-    }
-    const pad = " ".repeat(indent);
-    const entries = [...groups].map(
-        ([first, rest]) =>
-            `${pad}    ${enums[0]!.get(first)} : ` +
-            (enums.length === 1 ? rest.find(([key]) => key.length === 0)![1] : nested(rest, enums.slice(1), indent + 4))
-    );
-    return "{\n" + entries.join(",\n") + `\n${pad}}`;
-}
-
 function hatFields(hat: Hat): string {
-    return fields({
+    return fsFields({
         outerDiameter: inch(hat.outerDiameter),
         centers: inch(CENTERS[hat.centers]!),
         thickness: inch(SHAPE.thickness),
@@ -186,7 +166,7 @@ function hatFields(hat: Hat): string {
         holeDiameter: inch(SHAPE.holeDiameter),
         innerDiameter: inch(hat.outerDiameter - 2 * SHAPE.overlap),
         name: string(hat.name),
-        vendor: string(VENDOR_NAMES.WCP!),
+        vendor: string(VENDORS.WCP.company),
         ...(hat.partNumber ? { partNumber: string(hat.partNumber) } : {})
     });
 }
@@ -212,17 +192,8 @@ export const CONTENTS = [
 export function manifest(): Record<string, unknown> {
     return {
         source: "featurescripts/bearingHats/hatTables.ts",
-        studios: Object.fromEntries(
-            Object.entries(STUDIOS).map(([name, studio]) => [
-                name,
-                {
-                    ...studio.manifest(),
-                    location: LOCATIONS[name] ?? null,
-                    records: RECORDS[name]!.values().map((record) => record.manifest())
-                }
-            ])
-        ),
-        vendors: BearingHatVendor.values.map((id) => ({ id, name: BearingHatVendor.names![id] })),
+        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        vendors: vendorsManifest(BearingHatVendor),
         hats: HATS.items().map(([[vendor, size, centers], hat]) => ({
             vendor,
             size,

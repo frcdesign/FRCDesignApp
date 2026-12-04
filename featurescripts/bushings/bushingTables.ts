@@ -9,10 +9,11 @@
  * bearings' are. Every vendor makes both bores and several sizes of each, so the bore and size always show.
  */
 
-import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
 import * as library from "../../fs/src/cli/library.ts";
+import { fsFields, type Key, keyOf, listInput, nested, partManifest, type PartRecord, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyFormatG, pyRound, sortedByKey } from "../../fs/src/util/pyformat.ts";
@@ -39,7 +40,7 @@ export const VENDORS: Record<string, string> = { Generic: "GENERIC", "West Coast
 const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", THRIFTYBOT: "The Thrifty Bot" };
 
 export const BushingMaterial = new Enum("BushingMaterial", ["BRONZE", "NYLON"], { BRONZE: "Bronze", NYLON: "Nylon" });
-const MATERIALS: Record<string, [string, string]> = { BRONZE: ["BRONZE", "BRASS_YELLOW"], NYLON: ["NYLON", "BLACK"] };
+const MATERIALS: Record<string, [string, string]> = { BRONZE: ["BRONZE", "BRONZE_BUSHING"], NYLON: ["NYLON", "BLACK"] };
 
 export const BushingBore = new Enum("BushingBore", ["ROUNDED_HEX", "ROUND"], { ROUNDED_HEX: "Rounded hex", ROUND: "Round" });
 
@@ -145,8 +146,6 @@ export function parse(option: string, recordName: string): Made | null {
     return [material, bore, size, Number(groups.od), Number(groups.width)];
 }
 
-export type Key = readonly string[];
-const keyOf = (key: Key): string => key.join("\u0000");
 
 export class Stock {
     constructor(readonly partNumber: string | null) {}
@@ -215,7 +214,7 @@ export function bushingName(bushing: Bushing): string {
 }
 
 /** One configuration of the studio: its inputs' options, and the part it makes. */
-export class Record_ {
+export class Record_ implements PartRecord {
     constructor(
         readonly values: Record<string, string>,
         readonly name: string,
@@ -225,14 +224,12 @@ export class Record_ {
     ) {}
 
     manifest(): Record<string, unknown> {
-        const vendor = VENDOR_NAMES[this.vendor];
-        return {
-            values: this.values,
+        return partManifest(this.values, {
             name: this.name,
-            ...(vendor ? { vendor } : {}),
-            ...(this.stock.partNumber ? { partNumber: this.stock.partNumber } : {}),
+            vendor: VENDOR_NAMES[this.vendor],
+            partNumber: this.stock.partNumber || undefined,
             material: this.bushing.material === "NYLON" ? "Nylon 6/6" : "Bronze - SAE 841"
-        };
+        });
     }
 }
 export { Record_ as Record };
@@ -252,17 +249,14 @@ export const DEFAULTS = ["GENERIC", "ROUNDED_HEX", "IN_1_2", "BRONZE", "OD_0_75_
 
 export const TABLE = new LookupTable(COLUMNS, BUSHINGS.keys());
 
-function listInput(id: string, defaultValue: string): Input {
-    const [name, enumeration, parameter] = ENUMS[id]!;
-    const options = enumeration.values.map((value) => new Option({ id: value, name: enumeration.names![value]!, value }));
-    return TABLE.input(new Input({ id, name, parameter, options, enumName: enumeration.name, default: defaultValue }));
-}
-
 export const STUDIOS = {
     bushing: new ConfiguredStudio({
         name: "bushing",
         feature: "libraryBushing",
-        inputs: COLUMNS.map((id, index) => listInput(id, DEFAULTS[index]!)),
+        inputs: COLUMNS.map((id, index) => {
+            const [name, enumeration, parameter] = ENUMS[id]!;
+            return TABLE.input(listInput({ id, name, enumeration, parameter, default: DEFAULTS[index]! }));
+        }),
         tab: "Bushing",
         mateConnector: SEAT_MATE_CONNECTOR,
         topMateConnector: "topMateConnector",
@@ -284,30 +278,11 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 // FeatureScript
 
-function fields(values: Record<string, string>): string {
-    return "{ " + Object.entries(values).map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }";
-}
-
-function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
-    const groups = new Map<string, [Key, string][]>();
-    for (const [key, value] of table) {
-        if (!groups.has(key[0]!)) groups.set(key[0]!, []);
-        groups.get(key[0]!)!.push([key.slice(1), value]);
-    }
-    const pad = " ".repeat(indent);
-    const entries = [...groups].map(
-        ([first, rest]) =>
-            `${pad}    ${enums[0]!.get(first)} : ` +
-            (enums.length === 1 ? rest.find(([key]) => key.length === 0)![1] : nested(rest, enums.slice(1), indent + 4))
-    );
-    return "{\n" + entries.join(",\n") + `\n${pad}}`;
-}
-
 function bushingFields(key: Key, bushing: Bushing, stock: Stock): string {
     const flange = bushing.flange;
     const [material, appearance] = MATERIALS[bushing.material]!;
     const vendor = VENDOR_NAMES[key[0]!];
-    return fields({
+    return fsFields({
         outerDiameter: inch(bushing.outerDiameter),
         width: inch(bushing.width),
         flangeDiameter: inch(flange.diameter),
@@ -322,8 +297,8 @@ function bushingFields(key: Key, bushing: Bushing, stock: Stock): string {
 
 function boreFields(bore: string, size: string): string {
     const value = inch(SIZES[size]![1]);
-    if (bore === "ROUND") return fields({ diameter: value });
-    return fields({ acrossFlats: value, diameter: ROUNDED_DIAMETERS[size]! });
+    if (bore === "ROUND") return fsFields({ diameter: value });
+    return fsFields({ acrossFlats: value, diameter: ROUNDED_DIAMETERS[size]! });
 }
 
 const BORE_SIZES: Key[] = sortedByKey(
@@ -367,17 +342,8 @@ export const CONTENTS = [
 export function manifest(): Record<string, unknown> {
     return {
         source: "featurescripts/bushings/bushingTables.ts",
-        studios: Object.fromEntries(
-            Object.entries(STUDIOS).map(([name, studio]) => [
-                name,
-                {
-                    ...studio.manifest(),
-                    location: LOCATIONS[name] ?? null,
-                    records: RECORDS[name]!.values().map((record) => record.manifest())
-                }
-            ])
-        ),
-        vendors: BushingVendor.values.map((id) => ({ id, name: BushingVendor.names![id] })),
+        studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+        vendors: vendorsManifest(BushingVendor),
         bushings: BUSHINGS.items().map(([[vendor, bore, size, material, dimensions], [bushing, stock]]) => ({
             vendor,
             material,

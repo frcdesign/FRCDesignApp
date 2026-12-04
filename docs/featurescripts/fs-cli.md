@@ -551,11 +551,13 @@ A `LookupTable` lays a table out by these rules, from what's made, each thing a 
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):
 
 - An input shows where more than one of its options is made with the choices shown before it, offering those, and is
-  hidden where only one is. An input never shown is fixed, as the nut's Vendor is (McMaster-Carr makes every nut).
+  hidden where only one is. An input never shown is fixed, as the nut's Vendor is (McMaster-Carr makes every nut). An
+  input the table is told to always show (`alwaysShown`) shows its one option too, as the tensioners' Tensioner does for
+  The Thrifty Bot, and the studio's check for an input showing one option passes it.
 - A condition names an input only where it shows: where it's hidden, Onshape and FRCDesign read its value
   differently, so the options after it show by the choices before it alone. The studio checks this.
 - The feature resolves a hidden input to the one option made there, whatever value its parameter holds, and builds
-  from what it resolved to (the fasteners' `resolveChoices`).
+  from what it resolved to (`resolveChoices`, in `core/choices.fs`).
 - A configuration is the choices it shows (`LookupTable.shown`), and what reads the studio outside Onshape lists one
   record per configuration, holding those choices alone.
 - Its default is shown wherever its input shows at the other inputs' defaults, and every option is controlled by a
@@ -603,7 +605,7 @@ npm run fs -- gen                # rewrite every .gen.fs file whose definition c
 npm run fs -- push               # push them
 ```
 
-Every `.ts` file in `featurescripts/` is a definition, except tests (`*.test.ts`). `fs gen` loads each with `import()`. One
+Every `.ts` file in `featurescripts/` is a definition, except tests (`*.test.ts`) and modules in a `lib/` folder, which definitions share (`elevatorBlocks/lib/`). `fs gen` loads each with `import()`. One
 configuring Part Studios from another definition's tables exports `STUDIOS` (and `EXPORTS`) without `CONTENTS`, and writes no `.gen.fs` file (`fasteners/ftcFastenerTables.ts`). Generated files keep their `FeatureScript` version
 (`fs update-std` changes it); new ones use the std version in `fs/std/`. Tests fail if a checked-in `.gen.fs` file is
 out of date, or a profile isn't a closed loop.

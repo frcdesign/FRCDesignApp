@@ -61,6 +61,7 @@ interface NodeFs {
         | { mtimeNs: bigint; size: bigint; isFile(): boolean; isDirectory(): boolean }
         | undefined;
     readFileSync(path: string): Uint8Array;
+    readdirSync(path: string, options: { recursive: true }): string[];
 }
 
 /** Files on Node's file system, without importing `node:*` statically, so this module loads anywhere. */
@@ -77,8 +78,10 @@ function processFiles(): Files {
             return { key: `${stat.mtimeNs}:${stat.size}`, isFile: stat.isFile(), isDirectory: stat.isDirectory() };
         },
         readText: (path) => new TextDecoder().decode(fs.readFileSync(path)),
-        walk() {
-            throw new Error("Definitions don't walk folders.");
-        }
+        walk: (dir, suffix) =>
+            fs
+                .readdirSync(dir, { recursive: true })
+                .filter((name) => name.endsWith(suffix))
+                .map((name) => normalize(`${dir}/${name}`))
     };
 }

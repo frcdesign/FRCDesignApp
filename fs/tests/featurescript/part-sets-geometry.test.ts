@@ -1,17 +1,29 @@
 /**
- * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors' STEP
- * files do, and a catalog's files are what FRCDesignApp's loads read.
+ * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors'
+ * STEP files do, each motor option is one part, its published weight its mass override, its holes marked, and a catalog's files
+ * are what FRCDesignApp's loads read.
  */
 
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { meshPart, metadata } from "../../src/cli/part-mesh.ts";
+import { pageMesh } from "../../src/cli/part-page.ts";
+import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
+import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
+import { checkGear, diameterTolerance } from "../../../featurescripts/gears/lib/check.ts";
+import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
+import { publishedKilograms } from "../../../featurescripts/gears/lib/weights.ts";
+import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
+import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
+import { TREADS } from "../../../featurescripts/wheels/lib/treads.ts";
+import { publishedKilograms as wheelKilograms } from "../../../featurescripts/wheels/lib/weights.ts";
+import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -25,7 +37,11 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    studios = new Map(
+        (await Promise.all(["bearings", "fasteners", "tubePlugs", "gears", "sprockets", "wheels"].map((set) => partSetStudios(config, set))))
+            .flat()
+            .map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref])
+    );
 }, 60_000);
 
 /** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
@@ -59,6 +75,234 @@ it.each([
     const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(join(config.codeDir, "bearings", "vendor", step))));
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
+}, 60_000);
+
+it.each([
+    // A hub sprocket, and pocketed plate sprockets of each chain
+    [{ bore: "HEX_1_2", teeth: "T24_ALUMINUM", chain: "ANSI_25" }, "WCP-0581"],
+    [{ bore: "HXL", teeth: "T60_ALUMINUM", chain: "ANSI_25" }, "WCP-1996"],
+    [{ bore: "SPLINE_XL", teeth: "T42_ALUMINUM", chain: "ANSI_35" }, "WCP-0984"]
+])("sprockets %j measure WCP's model of %s", (choices, sku) => {
+    const ref = studios.get("sprockets/sprocket")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const volume = model.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
+    // What sprocketTables.ts's `measure` read of WCP's STEP file, in cubic inches
+    const measurements = JSON.parse(fs.readFileSync(join(config.codeDir, "sprockets", "vendor", "wcp-sprockets.json"), "utf8")) as {
+        parts: Record<string, { volume: number }>;
+    };
+    expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.01);
+}, 120_000);
+
+it("a measured sprocket's countersinks are cones, not steps", () => {
+    // am-4773: its bore's countersink at each end
+    const ref = studios.get("sprockets/sprocket")!;
+    const model = build(evaluator, ref, configuration(ref.studio, { vendor: "AM", bore: "HEX_1_2", teeth: "T14_ALUMINUM" }));
+    const oc = occ();
+    const faces = model.parts().flatMap((body) => subshapes(body.shape!, "FACE"));
+    // Within its countersinks, 0.305 in round: not its teeth's chamfers
+    const cones = faces.filter((face) => {
+        const [lo, hi] = shapeBounds([face]);
+        const reach = Math.max(...[lo[0], lo[1], hi[0], hi[1]].map(Math.abs)) / 0.0254;
+        return new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true).GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Cone && reach < 0.31;
+    });
+    // Each one face or more
+    expect(cones.length).toBeGreaterThanOrEqual(2);
+}, 120_000);
+
+it.each([
+    // Spokes past a solid core with a drafted bore, a solid core alone, and two teeth
+    [{ vendor: "WCP", wheelType: "FLEX", bore: "HEX_1_2", size: "D3_W1_SPOKES_6", durometer: "A30" }, "wcp-WCP-1073", 0.03],
+    [{ vendor: "AM", wheelType: "FLEX", bore: "HEX_3_8", size: "D3_W1", durometer: "A35" }, "am-am-3946", 0.03],
+    [{ vendor: "SWYFT", size: "D3_5_W0_5" }, "doc-swyft-3.5in", 0.005],
+    [{ vendor: "WCP", wheelType: "STAR", bore: "HEX_1_2", size: "D5_W0_5_TEETH_2", durometer: "A30" }, "wcp-WCP-1811", 0.03]
+])("wheels %j measure their vendor's model, %s", (choices, model, tolerance) => {
+    const ref = studios.get("wheels/wheel")!;
+    const built = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(built.parts()).toHaveLength(1);
+    const volume = built.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
+    // What wheelTables.ts's `measure` read of the vendor's STEP file, in cubic millimeters
+    const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model}.json`), "utf8")) as { volume: number };
+    expect(Math.abs((volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+}, 300_000);
+
+it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
+    "%s wheel %s is one part, its model's size, at its published weight",
+    (kind, model, tolerance) => {
+        const ref = studios.get("wheels/wheel")!;
+        const [key, wheel] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
+        const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
+        expect(built.parts()).toHaveLength(1);
+        // A mirror is its other hand's size
+        const source = KINDS.find((each) => each.id === kind)!.mirrors?.[model] ?? model;
+        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${source.replace("/", "-")}.json`), "utf8")) as {
+            diameter: number;
+            width: number;
+            volume: number;
+        };
+        const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));
+        // A model's diameter is its widest across X or Y: Swyft's 2.5 in wheel's notches leave it 1 mm narrower across X
+        expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 1000 - measured.diameter)).toBeLessThan(0.05);
+        expect(Math.abs((hi[2] - lo[2]) * 1000 - measured.width)).toBeLessThan(0.05);
+        expect(Math.abs((volumeProperties(built.parts()[0]!.shape!).volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+        const property = (name: string): unknown => {
+            const value = built.parts()[0]!.properties.get(name);
+            return value === undefined ? undefined : toPlain(value);
+        };
+        expect(property("PART_NUMBER")).toBe(wheel.partNumber);
+        const published = wheel.partNumber === undefined ? undefined : wheelKilograms(wheel.partNumber);
+        if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
+        else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
+
+        // A tread over a hub of another color: its faces are the tread's color, and lie past where it meets the hub
+        const tread = TREADS[model];
+        const faces = built.parts()[0]!.faces;
+        const colored = faces.filter((tid) => built.faceProperties.get(tid)?.has("APPEARANCE"));
+        // Rollers over a hub of another color: their faces are theirs
+        if (kind === "omni" || kind === "mecanum") {
+            expect(colored.length).toBeGreaterThan(0);
+            expect(colored.length).toBeLessThan(faces.length);
+            return;
+        }
+        if (tread === undefined) {
+            expect(colored).toEqual([]);
+            return;
+        }
+        const oc = occ();
+        const nearest = (tid: string): number =>
+            Math.min(
+                ...subshapes(built.shape(tid)!, "VERTEX").map((vertex) => {
+                    const point = oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex));
+                    return Math.hypot(point.X(), point.Y()) * 1000;
+                })
+            );
+        expect(colored.length).toBeGreaterThanOrEqual(3);
+        for (const tid of faces) expect(nearest(tid) > tread.diameter / 2 - 0.01).toBe(colored.includes(tid));
+    },
+    // AndyMark's 8 in MK mecanum wheels take two minutes
+    240_000
+);
+
+it.each([
+    // Each drawing's outside diameter, and its overall width: its hub's, or its teeth's
+    [{ bore: "HEX_1_2", teeth: "T40_ALUMINUM" }, 2.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T60_STEEL_POCKETED_MOTION_X" }, 3.1, 0.498],
+    [{ bore: "HEX_1_2", teeth: "T14_STEEL_CD16_ROUNDED" }, 0.902, 0.498],
+    [{ bore: "HEX_3_8", teeth: "T26_STEEL_POCKETED" }, 1.4, 0.498],
+    [{ bore: "SPLINE_XS", teeth: "T10_STEEL_CD12" }, 0.687, 0.75],
+    [{ bore: "SPLINE_XS", teeth: "T8_STEEL_CD10_WIDE" }, 0.578, 0.498],
+    [{ bore: "HXL", teeth: "T60_STEEL" }, 3.1, 0.375]
+])("gears/gear %j is its drawing's size", (choices, diameter, width) => {
+    const ref = studios.get("gears/gear")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    expect(model.parts()).toHaveLength(1);
+    const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+    // Drawings give 3 places, in inches. Its tips are round, but needn't be on an axis: across X or Y, it's short of
+    // its diameter by up to how far a tip's corner falls from the circle
+    const across = Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 0.0254;
+    expect(across).toBeLessThan(diameter + 0.0015);
+    expect(across).toBeGreaterThan(diameter * Math.cos(Math.PI / Number(/\d+/.exec(choices.teeth)![0])) - 0.0015);
+    expect(Math.abs((hi[2] - lo[2]) / 0.0254 - width)).toBeLessThan(0.0015);
+}, 120_000);
+
+/** Each gear kind's worst volume error, as a fraction of its vendor's model's. */
+const worstGearVolume = new Map<string, number>();
+
+afterAll(() => {
+    if (worstGearVolume.size) console.log("Each gear kind's worst volume error:", Object.fromEntries([...worstGearVolume].map(([kind, error]) => [kind, `${(error * 100).toFixed(2)}%`])));
+});
+
+// A few of each kind, as gears/lib/check.ts checks every one: its smallest, and what's hardest to build of it
+it.each([
+    ...GEAR_KINDS.map((kind) => kind.parts[0]!),
+    // Pocketed both sides, and filleted; a SplineXL gear filleted and holed; REV's widest pocket; a keyed pinion
+    ...["am-4335", "WCP-0747", "WCP-1096", "WCP-1204", "REV-21-1926", "WCP-0901"]
+])("gear %s is one part, its vendor's model's size, at its published weight", (partNumber) => {
+    const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
+    expect(check.parts).toBe(1);
+    expect(check.partNumberProperty).toBe(partNumber);
+    const published = publishedKilograms(partNumber);
+    if (published === undefined) expect(check.massOverride).toBeUndefined();
+    else expect(check.massOverride).toBeCloseTo(published, 6);
+    expect(Math.abs(check.diameterError)).toBeLessThan(diameterTolerance(partNumber));
+    expect(Math.abs(check.widthError)).toBeLessThan(0.05);
+    if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);
+    expect(Math.abs(check.volumeError)).toBeLessThan(GEAR_KINDS.find((kind) => kind.id === check.kind)!.tolerance);
+}, 120_000);
+
+/** A motor's defaults, then each other option of each of its inputs, with what shows that input. */
+function motorChoices(motor: MotorShape): Record<string, string>[] {
+    const found: Record<string, string>[] = [{}];
+    for (const input of motor.inputs ?? []) {
+        const options = input.kind === "boolean" ? ["true", "false"] : input.options!.map((option) => option.id);
+        const shownWith = Object.fromEntries(Object.entries(input.shownWhen ?? {}).map(([id, values]) => [id, values[0]!]));
+        for (const option of options) if (option !== input.default) found.push({ ...shownWith, [input.id]: option });
+    }
+    return found;
+}
+
+/** The holes a motor's cuts mark with these choices, tapped and clearance. */
+function expectedHoles(motor: MotorShape, choices: Record<string, string>): { tapped: number; clearance: number } {
+    const all = { ...Object.fromEntries((motor.inputs ?? []).map((input) => [input.id, input.default])), ...choices };
+    const holes = { tapped: 0, clearance: 0 };
+    for (const op of motor.operations) {
+        if (op.hole === undefined || !meets(op.when, all)) continue;
+        const count = op.op === "revolve" ? 1 : op.shapes.length * (op.pattern?.count ?? 1);
+        holes[op.hole.thread === undefined ? "clearance" : "tapped"] += count;
+    }
+    return holes;
+}
+
+it("builds each option of each motor as one part, its published weight its mass override, its holes marked and tapped", async () => {
+    const [ref] = await partSetStudios(config, "motorParts");
+    for (const motor of MOTORS) {
+        for (const choices of motorChoices(motor)) {
+            const label = `${motor.id} ${JSON.stringify(choices)}`;
+            const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id, ...choices }));
+            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; mass: number; massOverridden?: boolean }[]; bounds: { min: Vec3; max: Vec3 } };
+            const part = partFor(motor, choices);
+            expect(info.parts.map(({ name, vendor, partNumber }) => ({ name, vendor, partNumber })), label).toEqual([
+                { name: part.name, vendor: part.vendor, partNumber: part.partNumber }
+            ]);
+            expect(info.parts[0]!.massOverridden, label).toBe(true);
+            expect(info.parts[0]!.mass, label).toBeCloseTo(part.mass, 9);
+            // Its mounting face at the origin: the motor behind it, its pilot or shaft in front. A NEO Vortex's front mount
+            // is flat (REV-21-1652 and REV-11-2159's drawing), so without a shaft its face is its front
+            expect(info.bounds.min[2], label).toBeLessThan(0);
+            if (motor.id === "NEO_VORTEX" && choices.vortexShaft === "NONE") expect(info.bounds.max[2], label).toBeCloseTo(0, 9);
+            else expect(info.bounds.max[2], label).toBeGreaterThan(0);
+
+            const faces = new Set(model.parts().flatMap((body) => body.faces));
+            const holes = new Map<string, Record<string, unknown>>();
+            for (const each of model.attributes) {
+                const attribute = toPlain(each.value) as Record<string, unknown>;
+                if (each.name !== undefined || !faces.has(each.entity) || typeof attribute?.attributeId !== "string") continue;
+                holes.set(attribute.attributeId, attribute);
+                if (attribute.isTappedHole) {
+                    const thread = model.attributes.find((other) => other.entity === each.entity && other.name === "cosmeticThreadAttribute");
+                    expect(thread, `${label} ${attribute.attributeId}`).toBeDefined();
+                    expect(attribute.majorDiameter, label).toBeGreaterThan(0);
+                }
+            }
+            const tapped = [...holes.values()].filter((hole) => hole.isTappedHole).length;
+            expect({ tapped, clearance: holes.size - tapped }, label).toEqual(expectedHoles(motor, choices));
+        }
+    }
+}, 600_000);
+
+it("taps the Kraken X60's face for #10-32 on its 2 in. bolt circle, 8.06 mm deep", async () => {
+    const [ref] = await partSetStudios(config, "motorParts");
+    const model = build(evaluator, ref!, configuration(ref!.studio, { motor: "KRAKEN_X60" }));
+    const face = new Map<string, Record<string, unknown>>();
+    for (const each of model.attributes) {
+        const attribute = toPlain(each.value) as Record<string, unknown>;
+        if (typeof attribute?.attributeId === "string" && attribute.attributeId.includes("operation16")) face.set(attribute.attributeId, attribute);
+    }
+    expect(face.size).toBe(11);
+    for (const hole of face.values()) {
+        expect(hole).toMatchObject({ isTappedHole: true, tapSize: "#10-32", endType: "BLIND" });
+        expect(hole.majorDiameter as number).toBeCloseTo(0.19 * 0.0254, 9);
+        expect(hole.holeDepth as number).toBeCloseTo(8.06e-3, 9);
+    }
 }, 60_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
@@ -141,4 +385,99 @@ it("a release's render source renders alone what the repo renders", async () => 
     for (const kind of PART_FILE_KINDS) expect(alone.files[kind]).toEqual(direct.files[kind]);
     expect(Object.keys(source.files).some((file) => file.startsWith("fs/std/"))).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(source)).length).toBeLessThan(8 * 1024 * 1024);
+}, 120_000);
+
+it("tube plugs are their section and length, less their holes", async () => {
+    const { PLUGS, LENGTH, TABLE } = await import("../../../featurescripts/tubePlugs/tubePlugTables.ts");
+    const ref = studios.get("tubePlugs/tubePlug")!;
+    for (const [key, plug] of PLUGS.items()) {
+        const model = build(evaluator, ref, configuration(ref.studio, TABLE.shown(key)));
+        const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+        const inches = [0, 1, 2].map((i) => (hi[i]! - lo[i]!) / 0.0254);
+        expect(inches[0]).toBeCloseTo(plug.section[0], 4);
+        expect(inches[1]).toBeCloseTo(plug.section[1], 4);
+        expect(inches[2]).toBeCloseTo(LENGTH, 4);
+        const volume = volumeProperties(model.parts()[0]!.shape!).volume / 0.0254 ** 3;
+        // Each hole takes something out of the block
+        expect(volume).toBeLessThan(plug.section[0] * plug.section[1] * LENGTH - 0.01 * (plug.endHoles.length + plug.sideHoles.length));
+    }
+}, 300_000);
+
+it.each([
+    // Its center end hole and both side holes cross, and two of its end holes are clearance holes
+    [{ vendor: "TTB", dimensions: "TUBE_1X1", wall: "WALL_1_8" }, 5, 2],
+    [{ vendor: "TTB", dimensions: "TUBE_2X2", wall: "WALL_1_8" }, 15, 0]
+])("tube plug %j marks its holes tapped #10-32 or #10 clearance", (choices, tappedCount, clearanceCount) => {
+    const ref = studios.get("tubePlugs/tubePlug")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const holes = new Map<string, { attribute: Record<string, unknown>; faces: string[] }>();
+    for (const each of model.attributes) {
+        if (each.name !== undefined) continue;
+        const attribute = toPlain(each.value) as Record<string, unknown>;
+        const hole = holes.get(attribute.attributeId as string) ?? { attribute, faces: [] };
+        hole.faces.push(each.entity);
+        holes.set(attribute.attributeId as string, hole);
+    }
+    const threaded = new Set(model.attributes.filter((each) => each.name === "cosmeticThreadAttribute").map((each) => each.entity));
+    const tapped = [...holes.values()].filter((hole) => hole.attribute.isTappedHole === true);
+    const clearance = [...holes.values()].filter((hole) => hole.attribute.isTappedHole === false);
+    expect([tapped.length, clearance.length]).toEqual([tappedCount, clearanceCount]);
+    const faces = [...holes.values()].flatMap((hole) => hole.faces);
+    // No face is two holes'
+    expect(new Set(faces).size).toBe(faces.length);
+    for (const hole of holes.values()) {
+        expect(hole.faces.length).toBeGreaterThan(0);
+        for (const face of hole.faces) expect(geometryType(model, face)).toBe("CYLINDER");
+        expect(hole.attribute.endType).toBe("THROUGH");
+        expect(hole.attribute.standardComponentSizeDesignation).toBe("#10");
+    }
+    for (const hole of tapped) {
+        expect(hole.attribute.holeDiameter).toBeCloseTo(0.159 * 0.0254, 9);
+        expect(hole.attribute.tapSize).toContain("#10");
+        for (const face of hole.faces) expect(threaded.has(face)).toBe(true);
+    }
+    for (const hole of clearance) {
+        expect(hole.attribute.holeDiameter).toBeCloseTo(0.201 * 0.0254, 9);
+        for (const face of hole.faces) expect(threaded.has(face)).toBe(false);
+    }
+}, 120_000);
+
+it("draws a screw's and a nut's cosmetic threads as helices at their pitch, outside the shank and inside the bore", () => {
+    const pitch = 0.0254 / 20;
+    const major = 0.0254 / 4;
+    for (const [label, choices, external] of [
+        ["fasteners/screw", { size: "QUARTER_20", head: "SOCKET", length: "IN_1_5" }, true],
+        ["fasteners/nut", { size: "QUARTER_20" }, false]
+    ] as const) {
+        const ref = studios.get(label)!;
+        const model = build(evaluator, ref, configuration(ref.studio, choices));
+        const mesh = meshPart(model);
+        expect(mesh.threads.length).toBeGreaterThan(0);
+        const points = mesh.threads.flat();
+        // Both fasteners' threads run along Z, about the origin
+        const radii = points.map(([x, y]) => Math.hypot(x, y));
+        for (const radius of radii) {
+            if (external) expect(radius).toBeGreaterThan(major / 2);
+            else expect(radius).toBeLessThan(major / 2);
+            expect(Math.abs(radius - major / 2)).toBeLessThan(major * 0.15);
+        }
+        // A turn a pitch: right-handed, so the angle grows with Z
+        const line = mesh.threads[0]!;
+        const turn = (Math.atan2(line[1]![1], line[1]![0]) - Math.atan2(line[0]![1], line[0]![0]) + 2 * Math.PI) % (2 * Math.PI);
+        expect((turn / (2 * Math.PI)) * pitch).toBeCloseTo(line[1]![2] - line[0]![2], 9);
+        // As long as the thread its hole attribute says, or the nut is tall
+        const zs = points.map((p) => p[2]);
+        const span = Math.max(...zs) - Math.min(...zs);
+        const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+        const thread = ((metadata(model).parts as { threads: { depth?: number }[] }[])[0]!.threads[0] ?? {}) as { depth?: number };
+        if (external) expect(span).toBeCloseTo(thread.depth!, 3);
+        else expect(span).toBeGreaterThan((hi[2] - lo[2]) * 0.5);
+        // The page carries them as line segments
+        expect(Buffer.from(pageMesh(mesh).threads, "base64").length).toBeGreaterThan(0);
+        // And the PNG draws them, and mate connectors, only when asked
+        const pixels = (options: Parameters<typeof render>[5]) => render(mesh, "iso", 96, 96, 2, options).pixels;
+        const plain = pixels({ threads: false });
+        expect(pixels({ threads: true })).not.toEqual(plain);
+        expect(pixels({ threads: false, mateConnectors: true })).not.toEqual(plain);
+    }
 }, 120_000);
