@@ -333,7 +333,8 @@ const ENUMS: Record<string, [string, Enum]> = {
 };
 export const DEFAULTS = ["WCP", "TURNBUCKLE_25"];
 
-export const TABLE = new LookupTable(COLUMNS, TENSIONERS.keys());
+// Tensioner shows even for The Thrifty Bot's one, so it's plain which it is
+export const TABLE = new LookupTable(COLUMNS, TENSIONERS.keys(), { alwaysShown: ["tensioner"] });
 
 export const STUDIOS = {
     tensioner: new ConfiguredStudio({

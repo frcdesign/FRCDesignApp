@@ -85,7 +85,8 @@
         },
         {
           "values": {
-            "vendor": "TTB"
+            "vendor": "TTB",
+            "tensioner": "TURNBUCKLE_25"
           },
           "name": "#25 Chain Tensioner",
           "vendor": "The Thrifty Bot",
