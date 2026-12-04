@@ -457,6 +457,25 @@ describe("configured studios", () => {
         expect(table.shown(["M", "S2"])).toEqual({ size: "S2" });
     });
 
+    it("a lookup table shows an input it's told to always show, even with one option", () => {
+        const table = new LookupTable(
+            ["vendor", "size"],
+            [
+                ["A", "S1"],
+                ["A", "S2"],
+                ["B", "S1"]
+            ],
+            { alwaysShown: ["size"] }
+        );
+        expect(table.shown(["B", "S1"])).toEqual({ vendor: "B", size: "S1" });
+        const size = table.input(enumInput("size", "S1 S2", "S1"));
+        expect(size.options.map((option) => [option.id, option.shownWhen])).toEqual([
+            ["S1", undefined],
+            ["S2", [{ vendor: "A" }]]
+        ]);
+        expect(size.oneOptionShown).toBe(true);
+    });
+
     it("a lookup table needs an option for everything made", () => {
         expect(() => TABLE.input(enumInput("vendor", "A"))).toThrow(/no option for \['B'\]/);
         expect(() => TABLE.input(enumInput("size", "S1 S2 S3", "S3"))).toThrow(/default 'S3'/);

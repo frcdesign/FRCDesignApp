@@ -49,7 +49,7 @@ parts outweigh. So it weighs what its pieces do: its body aluminum, its rods and
 ## How it works
 
 The configuration asks Vendor, then Tensioner, which lists what that vendor sells (`LookupTable`). The Thrifty Bot sells
-only its #25 turnbuckle, so its Tensioner isn't shown.
+only its #25 turnbuckle, and its Tensioner shows that one option (`alwaysShown`).
 
 The chain runs along X in the XY plane, its pins along Z. A `mateConnector` at the origin points up, with X along the
 chain.
