@@ -11,11 +11,20 @@ Part Studio whose configuration sets every parameter. Files:
 - `lib/parts.ts`: the kinds of part.
 - `models/<vendor>-<model>.json`: each model's options and placements.
 - `parts/<vendor>.json`: each vendor's parts.
-- `vendor/`: the STEP exports they're measured from.
 
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
-So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
+It holds SDS's MK5n, MK5i, MK4 and MK4i:
+
+| Model | Options |
+| --- | --- |
+| MK5n | Layout A or B; drive motor Kraken X60, NEO Vortex, NEO or none; steering motor Kraken X44 or none; molded spike grip or billet with neoprene wheel; lift kit; L plate below the frame, below with lowering blocks, above or none; corner blocks below, above, both or none |
+| MK5i | As the MK5n, with one layout, and a steering motor of Kraken X60, Kraken X44, NEO Vortex, NEO or none |
+| MK4 | Drive and steering motors Kraken X60, NEO Vortex, NEO, Falcon 500 (V1/2), Falcon 500 (V3) or none; billet with nitrile or Colson wheel |
+| MK4i | As the MK4, with an L plate below the frame, lowered, above or none, and corner blocks below the frame or none |
+
+The MK4's Griplock wheel and the NEO V1.0 are left out. The Griplock's STEP didn't measure. The NEO V1.0 is the same
+motor part set option as the NEO.
 
 ## Strings
 
@@ -54,6 +63,15 @@ Each part but a wheel or motor has its color, set on its faces so it survives th
 
 Gears, pulleys and belts are simplified to cylinders and bands. Plates and blocks keep their outline, pockets and holes.
 
+SDS's modules simplify more:
+
+- Each plate, housing or block is one `layers` part of at most 3 layers. A housing taller than that is split at its
+  flat faces into parts stacked on each other.
+- The turret's fork is its sections across Z: its legs are each a `layers` part, its rounded edges stepped.
+- Wheels are revolves of their measured profile, spokes filled. The wheel part set has none of SDS's wheels.
+- Screw heads and the MK5's bevel pinion shaft are left out: they touch nothing else firmly enough to unite.
+- The MK5 bearing's outer race is its own part, placed with and without the lift kit. The lift kit's turret has none.
+
 A model places its vendor's parts, each with a rigid transform: rows of `[R | t]`, `t` in inches, from the part's frame
 into the feature's. That frame has the frame's outer corner at the origin, the frame's top at z = 0 and the module in
 +X +Y. A placement with `when` is built only with the options it names, as the motor part set's operations are. So a
@@ -72,15 +90,28 @@ The feature resolves each hidden option to the one the model offers (`resolveOpt
 Nothing here reads a STEP file. A vendor's parts are measured once, while writing `parts/<vendor>.json`:
 
 1. `npx tsx fs/src/cli/export-step.ts list <documentId> <versionId>` lists a version's Part Studios and Assemblies.
-2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> vendor/<name>.step [configuration]` exports
+2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> <name>.step [configuration]` exports
    one. Both call Onshape: ask before running them.
-3. `npx tsx fs/src/cli/measure-solids.ts vendor/<name>.step` lists its solids. Give it solid indices to measure
+3. `npx tsx fs/src/cli/measure-solids.ts <name>.step` lists its solids. Give it solid indices to measure
    them: each solid's axis, its exact section layers between its flat faces, and its envelope cylinder.
 
-FRCDesignLib's SDS modules are each one united solid, so a plate is read from the layer at its heights.
+The exports aren't kept: each model's `source` names the document and version they came from.
+
+SDS's MK5 parts are FRCDesignLib's Part Studios, each one united solid, so a plate is read from the layer at its
+heights. They're placed as FRCDesign's Swerve assembly places them, its 45 degree steering undone. The MK4 and MK4i are
+that assembly's, exported with a solid per part, so each solid's flat runs are a `layers` part and its round faces
+cylinders.
+
+Built, each default has the measured module's box to within 5 mm. Its volume, without motors:
+
+| Model | Measured (cm³) | Built (cm³) |
+| --- | --- | --- |
+VOLUMES
+
+`fs/tests/featurescript/swerve-geometry.test.ts` checks these, and that a few variants make one part.
 
 ## Issues found
 
 - None of it has run in Onshape.
-- Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
-  and passes when run again.
+- Offline, building a module can crash Node (a segmentation fault, or "Fatal error: unreachable code"): a V8
+  optimizer bug. Running Node with `--max-opt=2` avoids it.
