@@ -259,10 +259,11 @@ function appendPoint(points is array, point is Vector) returns array
     return points != [] && samePoint(points[size(points) - 1], point) ? points : append(points, point);
 }
 
-// Closer than this, two corners are one: a plane through a chamfer's end, as its top often is, leaves no edge
+// Two corners of a section closer than booleans tell apart are one. A plane through a chamfer's end, as its top often
+// is, leaves an edge microns long otherwise, which the gaps' cut splits its teeth from
 function samePoint(a is Vector, b is Vector) returns boolean
 {
-    return norm(a - b) < 1e-4 * inch;
+    return norm(a - b) < TOLERANCE.booleanDefaultTolerance * meter;
 }
 
 /**
