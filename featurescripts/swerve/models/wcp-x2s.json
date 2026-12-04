@@ -1,0 +1,1550 @@
+{
+    "source": "FRCDesign's Swerve document (698e922b5304f1d6a2b06339, version e2be45d7a7b04de7af674d87): its WCP Swerve X2S assembly (3ebc6fdcf50cf5876ec4e12a), exported as STEP as the X2S Left and as the X2St Left with its lower support and billet wheel, and measured with fs/src/cli/measure-solids.ts. Its origin is the steering axis on the frame's face, the frame's outer corner at (2, -2) in",
+    "vendor": "WCP",
+    "vendorName": "West Coast Products",
+    "model": "WCP_X2S",
+    "modelName": "X2S",
+    "name": "Swerve X2S",
+    "optionNames": {
+        "LEFT": "Left",
+        "RIGHT": "Right",
+        "KRAKEN_X60": "Kraken X60",
+        "KRAKEN_X44": "Kraken X44",
+        "NONE": "None",
+        "MOLDED": "Molded",
+        "BILLET": "Billet",
+        "NEO_VORTEX": "NEO Vortex",
+        "NEO": "NEO",
+        "FALCON_500": "Falcon 500",
+        "CORNER": "Corner",
+        "CORNER_BOTTOM_PLATE": "Corner, bottom support plate"
+    },
+    "options": {
+        "layout": [
+            "LEFT",
+            "RIGHT"
+        ],
+        "driveMotor": [
+            "KRAKEN_X60",
+            "NEO_VORTEX",
+            "FALCON_500",
+            "NEO",
+            "NONE"
+        ],
+        "steeringMotor": [
+            "KRAKEN_X44",
+            "NONE"
+        ],
+        "wheel": [
+            "MOLDED",
+            "BILLET"
+        ],
+        "mount": [
+            "CORNER",
+            "CORNER_BOTTOM_PLATE"
+        ]
+    },
+    "steeringAxis": [
+        2,
+        2
+    ],
+    "frameFace": [
+        {
+            "z": 0
+        }
+    ],
+    "floor": [
+        {
+            "z": -3.125
+        }
+    ],
+    "parts": [
+        {
+            "part": "x2s-axle",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    -0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.375
+                ]
+            ]
+        },
+        {
+            "part": "x2s-wheel-molded",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    -0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.375
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "MOLDED"
+                ]
+            }
+        },
+        {
+            "part": "x2s-wheel-billet",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    -0.707107,
+                    0,
+                    -0.707107,
+                    2
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.375
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "BILLET"
+                ]
+            }
+        },
+        {
+            "part": "x2s-turret-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "x2s-turret-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "x2s-fork-leg",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-fork-leg-geared",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-lower-support-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s-lower",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s-lower",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.844252
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.31248
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.830827
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.830827
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.832283
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.832283
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.832264
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.832264
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-steering-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.122087
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.035118
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-steering-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.122087
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.035118
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-idler-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.524154
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.085118
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-top-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-motor-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.50374
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.002559
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.002559
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.11628
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.11628
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-hub",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.240157
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    3.63189
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.63189
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.240157
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-fork-leg-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-fork-leg-geared-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-main-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-lower-support-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s-lower",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s-lower",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.31248
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.844252
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ],
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.830827
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.830827
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.832283
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.832283
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-bevel-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.832264
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.832264
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-steering-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.035118
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.122087
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-steering-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.035118
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.122087
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-idler-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.085118
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.524154
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-top-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-motor-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-x2s",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.50374
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.002559
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.002559
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.11628
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.11628
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2s-center-hub",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    2
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.240157
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    3.63189
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.63189
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.240157
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        }
+    ]
+}
