@@ -29,6 +29,7 @@ staging and the Previews. Messages are keyed `environment…` in
 | "Preview settings"                                             | Menu item, dialog title  | The menu's foot      | Always on staging                                                     | **⚑** New |
 | "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | The dialog           | Always                                                                | **⚑** New |
 | "Save"                                                         | Button                   | The dialog           | Always; saving it empty clears it                                     | **⚑** New |
+| "Loading settings..." / "Failed to load settings"              | Dialog body              | The dialog           | Loading, failed                                                       | **⚑** New |
 | "Not an Onshape document"                                      | Error                    | Under the input      | It names no document                                                  | **⚑** New |
 | "Create document"                                              | Button                   | The dialog           | Always                                                                | **⚑** New |
 | "Failed to create a document"                                  | Error                    | Under the input      | Onshape refused the new document                                      | **⚑** New |
