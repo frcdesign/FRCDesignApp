@@ -57,6 +57,8 @@ export interface CatalogWheel {
     material: string;
     /** Its colour, as hex, where its model's main colour isn't it. */
     color?: string;
+    /** Its weight as its vendor publishes it, in the unit it gives first: its mass override. */
+    weight?: { pounds: number } | { grams: number };
 }
 
 /**
@@ -459,6 +461,7 @@ function wheelFields(wheel: CatalogWheel): string {
         vendor: string(VENDORS[wheel.vendor]!.fullName),
         ...(wheel.partNumber ? { partNumber: string(wheel.partNumber) } : {}),
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
+        ...(wheel.weight ? { mass: "pounds" in wheel.weight ? `${number(wheel.weight.pounds)} * pound` : `${number(wheel.weight.grams)} * gram` } : {}),
         appearance: hexColor(color)
     });
 }

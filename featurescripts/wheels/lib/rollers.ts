@@ -23,6 +23,8 @@ const MIN_SPOKE = 2;
 const AXLE_GRIP = 3;
 /** A layer starts a new band where its outline's radius strays this far from the band's. */
 const BAND_STEP = 2;
+/** How far apart a band's samples are along the axis. */
+const SAMPLE_HEIGHT = 0.5;
 /** How finely a band's area is sampled. */
 const SAMPLE_STEP = 0.3;
 /** Added faces smaller than this, in mm², are skins where the outline was simplified, not plates. */
@@ -193,7 +195,11 @@ function bandWindows(band: Band, shape: RollerShape, all: Row[], bore: { area: n
     const inner = Math.max(bore.reach + MARGIN, (MIN_SPOKE + 2 * FILLET + 1) / (2 * Math.sin(Math.PI / count)));
     if (outer - inner < 2 * FILLET + MARGIN) return undefined;
     const widest = 2 * inner * Math.sin(Math.PI / count) - 2 * FILLET - 1;
-    const samples = [0.1, 0.3, 0.5, 0.7, 0.9].map((f) => hubPoints(shape, all, band.bottom + f * (band.top - band.bottom), band.radius, Math.sqrt(bore.area / Math.PI), step));
+    // Pockets change quickly with height: a sample every `SAMPLE_HEIGHT`, five at least
+    const heights = Math.max(5, Math.ceil((band.top - band.bottom) / SAMPLE_HEIGHT));
+    const samples = Array.from({ length: heights }, (_, i) =>
+        hubPoints(shape, all, band.bottom + ((i + 0.5) / heights) * (band.top - band.bottom), band.radius, Math.sqrt(bore.area / Math.PI), step)
+    );
     const windows = (spoke: number, reach = outer): Windows => ({ inner, outer: reach, spoke, count, angle: ((all[0]!.angle + 180 / count) * Math.PI) / 180 });
     const area = (ring: Windows): number => (samples.reduce((sum, points) => sum + points.filter((point) => !inWindow(point, ring)).length, 0) / samples.length) * step * step;
     // Narrower spokes leave less; where the widest leave too little, shorter windows
@@ -313,6 +319,20 @@ function narrowed(band: Band, shape: RollerShape, all: Row[], bore: { area: numb
     return { ...band, radius: (lo + hi) / 2 };
 }
 
+/** A hand-read band too light for its measured area even solid, widened to the radius that holds it. */
+function widened(band: Band, shape: RollerShape, all: Row[], bore: { area: number; reach: number }, reach: number): Band {
+    const area = (radius: number): number => hubPoints(shape, all, (band.bottom + band.top) / 2, radius, Math.sqrt(bore.area / Math.PI), SAMPLE_STEP).length * SAMPLE_STEP ** 2;
+    const target = band.volume / (band.top - band.bottom);
+    if (area(band.radius) >= target) return band;
+    let [lo, hi] = [band.radius, reach];
+    for (let i = 0; i < 20; i++) {
+        const middle = (lo + hi) / 2;
+        if (area(middle) < target) lo = middle;
+        else hi = middle;
+    }
+    return { ...band, radius: hi };
+}
+
 /** The area of the bore's hole: a hex's across its flats, a round one's, a spline's to its splines' middles. */
 function boreArea(measured: ModelMeasurements, wheel: CatalogWheel): { area: number; reach: number } {
     const inner = innerRadius(measured);
@@ -357,7 +377,10 @@ export function rollerWheelFields(measured: ModelMeasurements, wheel: CatalogWhe
     const halfWidth = measured.width / 2;
     const hubTop = all.some((row) => rollerTop(shape, row) >= halfWidth - 0.01) ? 0 : halfWidth;
     const bore = boreArea(measured, wheel);
-    const found = (layout ? layoutBands(measured, layout.hub, shape, all) : bands(measured, hubTop)).map((band) => narrowed(band, shape, all, bore));
+    const outerRadius = Math.max(...loopsOf(measured.outline).flat().map(([x]) => x));
+    const found = (layout ? layoutBands(measured, layout.hub, shape, all).map((band) => widened(band, shape, all, bore, outerRadius)) : bands(measured, hubTop)).map((band) =>
+        narrowed(band, shape, all, bore)
+    );
     const windows: string[] = [];
     for (const band of found) {
         const ring = bandWindows(band, shape, all, bore, SAMPLE_STEP);

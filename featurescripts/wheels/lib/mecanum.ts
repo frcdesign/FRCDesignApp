@@ -26,17 +26,17 @@ const LAYOUTS: Record<string, RollerLayout> = {
     // 6 rollers between a hub and side plates reaching past their pins
     "ttb/TTB-0010-LH": {
         roller: { radius: 6.5, endRadius: 5.75, half: 10, axleRadius: 1.5, axleHalf: 13.5 },
-        rows: [{ radius: 19, z: 0, count: 6, angle: 30, tilt: -45 }],
+        rows: [{ radius: 19.305, z: 0, count: 6, angle: 30, tilt: -45 }],
         hub: [
             { radius: 22, top: 7.94 },
             { radius: 25.6, top: 8.33 },
-            { radius: 14.9, top: 11.11 }
+            { radius: 14.9, top: 11.225 }
         ]
     },
     // 6 rollers round a core, on pins through two side plates each side
     "wcp/WCP-0353": {
         roller: { radius: 6.5, endRadius: 6.25, half: 11, axleRadius: 1.5, axleHalf: 14.5 },
-        rows: [{ radius: 19, z: 0, count: 6, angle: 33, tilt: 45 }],
+        rows: [{ radius: 19.87, z: 0, count: 6, angle: 33, tilt: 45 }],
         hub: [
             { radius: 9.5, top: 5.25 },
             { radius: 26.35, top: 5.8 },

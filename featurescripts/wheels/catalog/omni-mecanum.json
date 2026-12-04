@@ -61,7 +61,10 @@
             "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 35A",
             "model": "am/am-3952",
             "material": "NYLON_GF",
-            "color": "#3C8A3C"
+            "color": "#3C8A3C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -76,7 +79,10 @@
             "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 50A",
             "model": "am/am-3952",
             "material": "NYLON_GF",
-            "color": "#2F5DA8"
+            "color": "#2F5DA8",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -91,7 +97,10 @@
             "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 80A",
             "model": "am/am-3952",
             "material": "NYLON_GF",
-            "color": "#8C8C8C"
+            "color": "#8C8C8C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -106,7 +115,10 @@
             "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 35A",
             "model": "am/am-3951",
             "material": "NYLON_GF",
-            "color": "#3C8A3C"
+            "color": "#3C8A3C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -121,7 +133,10 @@
             "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 50A",
             "model": "am/am-3951",
             "material": "NYLON_GF",
-            "color": "#2F5DA8"
+            "color": "#2F5DA8",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -136,7 +151,10 @@
             "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 80A",
             "model": "am/am-3951",
             "material": "NYLON_GF",
-            "color": "#8C8C8C"
+            "color": "#8C8C8C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -151,7 +169,10 @@
             "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 35A",
             "model": "am/am-3902",
             "material": "NYLON_GF",
-            "color": "#3C8A3C"
+            "color": "#3C8A3C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -166,7 +187,10 @@
             "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 50A",
             "model": "am/am-3902",
             "material": "NYLON_GF",
-            "color": "#2F5DA8"
+            "color": "#2F5DA8",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -181,7 +205,10 @@
             "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 80A",
             "model": "am/am-3902",
             "material": "NYLON_GF",
-            "color": "#8C8C8C"
+            "color": "#8C8C8C",
+            "weight": {
+                "pounds": 0.076
+            }
         },
         {
             "vendor": "AM",
@@ -195,7 +222,10 @@
             "partNumber": "am-3918L",
             "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
             "model": "am/am-3918L",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.9
+            }
         },
         {
             "vendor": "AM",
@@ -209,7 +239,10 @@
             "partNumber": "am-3918R",
             "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Right",
             "model": "am/am-3918R",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.9
+            }
         },
         {
             "vendor": "AM",
@@ -223,7 +256,10 @@
             "partNumber": "am-4763L",
             "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Left",
             "model": "am/am-4763L",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.9
+            }
         },
         {
             "vendor": "AM",
@@ -237,7 +273,10 @@
             "partNumber": "am-4763R",
             "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
             "model": "am/am-4763R",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.9
+            }
         },
         {
             "vendor": "AM",
@@ -251,7 +290,10 @@
             "partNumber": "am-3479L",
             "name": "6 in. SR Mecanum Wheel, Left",
             "model": "am/am-3479L",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 2.2
+            }
         },
         {
             "vendor": "AM",
@@ -265,7 +307,10 @@
             "partNumber": "am-3479R",
             "name": "6 in. SR Mecanum Wheel, Right",
             "model": "am/am-3479R",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 2.2
+            }
         },
         {
             "vendor": "AM",
@@ -279,7 +324,10 @@
             "partNumber": "am-4418L",
             "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Left",
             "model": "am/am-4418L",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.22
+            }
         },
         {
             "vendor": "AM",
@@ -293,7 +341,10 @@
             "partNumber": "am-4418R",
             "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Right",
             "model": "am/am-4418R",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 0.22
+            }
         },
         {
             "vendor": "AM",
@@ -307,7 +358,10 @@
             "partNumber": "am-3340L",
             "name": "8 in. MK Mecanum Wheel, Left",
             "model": "am/am-3340L",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 4.58
+            }
         },
         {
             "vendor": "AM",
@@ -321,7 +375,10 @@
             "partNumber": "am-3340R",
             "name": "8 in. MK Mecanum Wheel, Right",
             "model": "am/am-3340R",
-            "material": "POLYCARBONATE"
+            "material": "POLYCARBONATE",
+            "weight": {
+                "pounds": 4.58
+            }
         },
         {
             "vendor": "REV",
@@ -334,7 +391,10 @@
             "partNumber": "REV-21-2472",
             "name": "ION Omni Wheel - 2in - 1/2in Hex",
             "model": "rev/REV-21-2472",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "weight": {
+                "grams": 39
+            }
         },
         {
             "vendor": "REV",
@@ -347,7 +407,10 @@
             "partNumber": "REV-21-2473",
             "name": "ION Omni Wheel - 3in - MAXSpline",
             "model": "rev/REV-21-2473",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "weight": {
+                "grams": 157
+            }
         },
         {
             "vendor": "REV",
@@ -360,7 +423,10 @@
             "partNumber": "REV-21-2474",
             "name": "ION Omni Wheel - 4in - MAXSpline",
             "model": "rev/REV-21-2474",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "weight": {
+                "grams": 267
+            }
         },
         {
             "vendor": "REV",
@@ -373,7 +439,10 @@
             "partNumber": "REV-21-2475",
             "name": "ION Omni Wheel - 5in - MAXSpline",
             "model": "rev/REV-21-2475",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "weight": {
+                "grams": 384
+            }
         },
         {
             "vendor": "REV",
@@ -386,7 +455,10 @@
             "partNumber": "REV-21-2476",
             "name": "ION Omni Wheel - 6in - MAXSpline",
             "model": "rev/REV-21-2476",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "weight": {
+                "grams": 490
+            }
         },
         {
             "vendor": "TTB",
@@ -400,7 +472,10 @@
             "partNumber": "TTB-0010",
             "name": "2 Inch Vectored Intake Wheel, Left Hand",
             "model": "ttb/TTB-0010-LH",
-            "material": "ONYX"
+            "material": "ONYX",
+            "weight": {
+                "pounds": 0.07
+            }
         },
         {
             "vendor": "TTB",
@@ -414,7 +489,10 @@
             "partNumber": "TTB-0010",
             "name": "2 Inch Vectored Intake Wheel, Right Hand",
             "model": "ttb/TTB-0010-RH",
-            "material": "ONYX"
+            "material": "ONYX",
+            "weight": {
+                "pounds": 0.07
+            }
         },
         {
             "vendor": "WCP",
