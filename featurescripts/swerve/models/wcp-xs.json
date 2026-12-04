@@ -1,0 +1,630 @@
+{
+    "source": "FRCDesign's Swerve document (698e922b5304f1d6a2b06339, version e2be45d7a7b04de7af674d87): its WCP Swerve XS assembly (b30c1ab03c59a0154b3c7c7e), exported as STEP in its default configuration, and measured with fs/src/cli/measure-solids.ts. Its origin is the steering axis on the frame's face, the frame's outer corner at (1.75, -1.75) in",
+    "vendor": "WCP",
+    "vendorName": "West Coast Products",
+    "model": "WCP_XS",
+    "modelName": "XS",
+    "name": "Swerve XS",
+    "optionNames": {
+        "CENTER": "Center",
+        "KRAKEN_X60": "Kraken X60",
+        "NONE": "None",
+        "BILLET": "Billet",
+        "NEO_VORTEX": "NEO Vortex",
+        "NEO": "NEO",
+        "FALCON_500": "Falcon 500",
+        "RS_775": "775pro",
+        "CORNER": "Corner"
+    },
+    "options": {
+        "layout": [
+            "CENTER"
+        ],
+        "driveMotor": [
+            "KRAKEN_X60",
+            "NEO_VORTEX",
+            "FALCON_500",
+            "NEO"
+        ],
+        "steeringMotor": [
+            "RS_775"
+        ],
+        "wheel": [
+            "BILLET"
+        ],
+        "mount": [
+            "CORNER"
+        ]
+    },
+    "steeringAxis": [
+        1.75,
+        1.75
+    ],
+    "frameFace": [
+        {
+            "z": 0
+        }
+    ],
+    "floor": [
+        {
+            "z": -2.78125
+        }
+    ],
+    "parts": [
+        {
+            "part": "xs-fork-leg",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-fork-leg",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-axle",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0.707107,
+                    0,
+                    -0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.28126
+                ]
+            ]
+        },
+        {
+            "part": "xs-wheel",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0.707107,
+                    0,
+                    -0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.28126
+                ]
+            ]
+        },
+        {
+            "part": "xs-turret-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.74998
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-turret-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.74998
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-top-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "standoff-xs",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "standoff-xs",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "standoff-xs",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "standoff-xs-corner",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-center-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.628366
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.871634
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-bevel-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.076811
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.423189
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-bevel-pulley",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.078248
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.421752
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-bevel-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.078268
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.421732
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-idler-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.993386
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.481693
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-idler-gear-low",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.993386
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.481693
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-idler-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.993386
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.481693
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-idler-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.993406
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.481673
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-steering-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.691713
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.679705
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-steering-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.691713
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.679705
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "xs-steering-idler",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    3.691713
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.929705
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    1.75
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    1.740157
+                ]
+            ]
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    3.344488
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    3.344488
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    1.865157
+                ]
+            ]
+        }
+    ]
+}

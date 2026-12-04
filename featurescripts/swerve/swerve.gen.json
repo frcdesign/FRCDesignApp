@@ -43775,6 +43775,42 @@
           },
           "name": "Swerve X2t (Right)",
           "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_XS",
+            "driveMotor": "KRAKEN_X60"
+          },
+          "name": "Swerve XS",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_XS",
+            "driveMotor": "NEO_VORTEX"
+          },
+          "name": "Swerve XS",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_XS",
+            "driveMotor": "FALCON_500"
+          },
+          "name": "Swerve XS",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_XS",
+            "driveMotor": "NEO"
+          },
+          "name": "Swerve XS",
+          "vendor": "West Coast Products"
         }
       ]
     }
@@ -43842,6 +43878,11 @@
       "vendor": "WCP",
       "model": "WCP_X2T",
       "name": "Swerve X2t"
+    },
+    {
+      "vendor": "WCP",
+      "model": "WCP_XS",
+      "name": "Swerve XS"
     }
   ]
 }
