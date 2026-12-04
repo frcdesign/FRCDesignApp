@@ -1,0 +1,1134 @@
+{
+    "source": "WCP's Swerve X2 assembly (c630f70f1ed9a9d0fc5c0e86, version ac08c155221f00a615015f2d, element a3a0cfe2f38d466d94d58de5), which FRCDesign's WCP Swerve X2 assembly places, exported as STEP as the X2c Left, and measured with fs/src/cli/measure-solids.ts; with the X2's own parts as measured from FRCDesign's assembly. Its frame is turned a quarter about Z from the X2's, whose origin is the steering axis on the floor, the frame's outer corner at (2.5, -2.5) in",
+    "vendor": "WCP",
+    "vendorName": "West Coast Products",
+    "model": "WCP_X2C",
+    "modelName": "X2c",
+    "name": "Swerve X2c",
+    "optionNames": {
+        "LEFT": "Left",
+        "RIGHT": "Right",
+        "KRAKEN_X60": "Kraken X60",
+        "KRAKEN_X44": "Kraken X44",
+        "NONE": "None",
+        "MOLDED": "Molded",
+        "TREADED": "Treaded",
+        "COLSON": "Colson",
+        "CORNER": "Corner",
+        "CORNER_TOP_PLATE": "Corner, top support plate",
+        "CORNER_BOTTOM_PLATE": "Corner, bottom support plate",
+        "TUBE": "Tube"
+    },
+    "options": {
+        "layout": [
+            "LEFT",
+            "RIGHT"
+        ],
+        "driveMotor": [
+            "KRAKEN_X60",
+            "NONE"
+        ],
+        "steeringMotor": [
+            "KRAKEN_X60",
+            "KRAKEN_X44",
+            "NONE"
+        ],
+        "wheel": [
+            "MOLDED",
+            "TREADED",
+            "COLSON"
+        ],
+        "mount": [
+            "CORNER",
+            "CORNER_TOP_PLATE",
+            "CORNER_BOTTOM_PLATE",
+            "TUBE"
+        ]
+    },
+    "steeringAxis": [
+        2.5,
+        2.5
+    ],
+    "frameFace": [
+        {
+            "z": 0
+        }
+    ],
+    "floor": [
+        {
+            "z": -3.75
+        }
+    ],
+    "parts": [
+        {
+            "part": "x2-fork-arm-bosses",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-fork-arm",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-fork-arm-geared",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "axle",
+            "transform": [
+                [
+                    0.697158,
+                    0,
+                    -0.716918,
+                    2.5
+                ],
+                [
+                    -0.716918,
+                    0,
+                    -0.697158,
+                    2.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-turret-hub",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.50002
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-rotation-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.49998
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.50002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-idler-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.373858
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.373819
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-idler-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.373819
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.373819
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-idler-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.373819
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.373819
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-block",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-drive-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.496693
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.520354
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-drive-gear",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.494311
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.521752
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-shaft",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.503307
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.49563
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-steering-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-encoder-mount",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "standoff-1-75",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.49998
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.50002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ]
+        },
+        {
+            "part": "x2-wheel-molded",
+            "transform": [
+                [
+                    0.697158,
+                    0,
+                    -0.716918,
+                    2.5
+                ],
+                [
+                    -0.716918,
+                    0,
+                    -0.697158,
+                    2.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "MOLDED"
+                ]
+            }
+        },
+        {
+            "part": "x2-wheel-treaded",
+            "transform": [
+                [
+                    0.697158,
+                    0,
+                    -0.716918,
+                    2.5
+                ],
+                [
+                    -0.716918,
+                    0,
+                    -0.697158,
+                    2.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "TREADED"
+                ]
+            }
+        },
+        {
+            "part": "x2-wheel-colson",
+            "transform": [
+                [
+                    0.697158,
+                    0,
+                    -0.716918,
+                    2.5
+                ],
+                [
+                    -0.716918,
+                    0,
+                    -0.697158,
+                    2.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    -1.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "COLSON"
+                ]
+            }
+        },
+        {
+            "part": "x2-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER",
+                    "CORNER_TOP_PLATE",
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "x2-tube-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "TUBE"
+                ]
+            }
+        },
+        {
+            "part": "x2-top-support-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER_TOP_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "x2-bottom-support-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-2",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.8125
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.8125
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "standoff-2",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.50002
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.49998
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER_BOTTOM_PLATE"
+                ]
+            }
+        },
+        {
+            "part": "x2c-top-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-motor-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-1-75",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.8125
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    1.25002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.611535
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.800295
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.611555
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.800295
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler-small",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.065866
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    5.333583
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.312598
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    6.031496
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    1.259843
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.25
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    6
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    1.259843
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "LEFT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-top-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-motor-plate-right",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "standoff-1-75",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    1.25002
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.8125
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.800295
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.611535
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler-bearing",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    4.800295
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.611555
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "x2c-idler-small",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    5.333583
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.065866
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    6.031496
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    4.312598
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    1.259843
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    6
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    1.259843
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "RIGHT"
+                ]
+            }
+        }
+    ]
+}
