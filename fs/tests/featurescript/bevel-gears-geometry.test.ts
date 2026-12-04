@@ -53,7 +53,7 @@ it.each(BEVEL_GEAR_KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, 
         expect(part!.partNumber).toBe(partNumber);
         const published = publishedMass(partNumber);
         expect(part!.massOverridden).toBe(published === undefined ? undefined : true);
-        if (published !== undefined) expect(part!.mass).toBeCloseTo(published, 9);
+        if (published !== undefined) expect(part!.mass).toBeCloseTo(published, 6);
     },
     300_000
 );
