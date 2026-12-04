@@ -1,0 +1,163 @@
+{
+  "source": "featurescripts/tensioners/tensionerTables.ts",
+  "studios": {
+    "tensioner": {
+      "name": "Tensioner",
+      "feature": "libraryTensioner",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "tensioner": "SPARTAN_25"
+          },
+          "name": "#25 Spartan Chain Tensioner",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0051",
+          "material": "Aluminum - 6061",
+          "mass": 0.018
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "tensioner": "SPARTAN_35"
+          },
+          "name": "#35 Spartan Chain Tensioner",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0052",
+          "material": "Aluminum - 6061",
+          "mass": 0.038
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "tensioner": "TURNBUCKLE_25"
+          },
+          "name": "#25 Chain Turnbuckle",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0247",
+          "material": "Aluminum - 6061",
+          "mass": 0.015
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "tensioner": "MINI_TURNBUCKLE_25"
+          },
+          "name": "#25 Chain Mini Turnbuckle",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2027",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "tensioner": "TURNBUCKLE_35"
+          },
+          "name": "#35 Chain Turnbuckle V2",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0963",
+          "material": "Aluminum - 6061",
+          "mass": 0.029
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "tensioner": "TURNBUCKLE_25"
+          },
+          "name": "#25 Chain Turnbuckle",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2617",
+          "material": "Aluminum - 6061",
+          "mass": 0.014
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "tensioner": "TURNBUCKLE_35"
+          },
+          "name": "#35 Chain Turnbuckle",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3705",
+          "material": "Steel",
+          "mass": 0.033
+        },
+        {
+          "values": {
+            "vendor": "TTB"
+          },
+          "name": "#25 Chain Tensioner",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "ELEV-DRIVE-007",
+          "material": "Steel",
+          "mass": 0.045
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "TTB",
+      "name": "ThriftyBot"
+    }
+  ],
+  "tensioners": [
+    {
+      "vendor": "WCP",
+      "tensioner": "SPARTAN_25",
+      "kind": "spartan",
+      "partNumber": "WCP-0051"
+    },
+    {
+      "vendor": "WCP",
+      "tensioner": "SPARTAN_35",
+      "kind": "spartan",
+      "partNumber": "WCP-0052"
+    },
+    {
+      "vendor": "WCP",
+      "tensioner": "TURNBUCKLE_25",
+      "kind": "turnbuckle",
+      "partNumber": "WCP-0247"
+    },
+    {
+      "vendor": "WCP",
+      "tensioner": "MINI_TURNBUCKLE_25",
+      "kind": "turnbuckle",
+      "partNumber": "WCP-2027"
+    },
+    {
+      "vendor": "WCP",
+      "tensioner": "TURNBUCKLE_35",
+      "kind": "turnbuckle",
+      "partNumber": "WCP-0963"
+    },
+    {
+      "vendor": "REV",
+      "tensioner": "TURNBUCKLE_25",
+      "kind": "turnbuckle",
+      "partNumber": "REV-21-2617"
+    },
+    {
+      "vendor": "REV",
+      "tensioner": "TURNBUCKLE_35",
+      "kind": "turnbuckle",
+      "partNumber": "REV-21-3705"
+    },
+    {
+      "vendor": "TTB",
+      "tensioner": "TURNBUCKLE_25",
+      "kind": "turnbuckle",
+      "partNumber": "ELEV-DRIVE-007"
+    }
+  ]
+}

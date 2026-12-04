@@ -81,6 +81,9 @@ const MATERIALS = {
         "ACETAL" : ACETAL
     };
 
+// A ball bearing weighs 0.74 of the solid steel ring libraryBearing builds: WCP-0212 (1/4 x 3/4 x 0.282 in) is 0.022 lb
+const BALL_BEARING = material("Steel", 0.74 * STEEL.density);
+
 /**
  * Builds a kit's parts, each its colour on every face so it keeps it when they're united: its pieces (see
  * lib/kitCode.ts), then its bearings, screws, nuts and pulleys, each built once at the origin and copied to where the
@@ -99,7 +102,7 @@ export function buildKit(context is Context, id is Id, kit is map) returns map
     }
     for (var i, bearing in kit.bearings)
     {
-        mass += placePart(context, id + ("bearing" ~ i), bearing, STEEL, function(partId is Id)
+        mass += placePart(context, id + ("bearing" ~ i), bearing, BALL_BEARING, function(partId is Id)
             {
                 libraryBearing(context, partId, mergeMaps({ "catalog" : BearingCatalog.FRC }, bearing.choices));
             });

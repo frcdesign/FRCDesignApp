@@ -1256,23 +1256,209 @@
             ]
         },
         {
-            "part": "controller-bracket",
+            "part": "bracket-flange",
             "transform": [
                 [
                     0,
-                    -1,
-                    0,
-                    0
-                ],
-                [
-                    0,
-                    0,
-                    -1,
-                    0
-                ],
-                [
                     1,
                     0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-fin",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-fin-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-2",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-2-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-webs",
+            "transform": [
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
                     0,
                     0
                 ]
@@ -1287,23 +1473,23 @@
             }
         },
         {
-            "part": "controller-bracket-b",
+            "part": "bracket-webs-b",
             "transform": [
                 [
-                    0,
-                    0,
                     -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
                     0
                 ],
                 [
                     0,
                     1,
-                    0,
-                    0
-                ],
-                [
-                    1,
-                    0,
                     0,
                     0
                 ]

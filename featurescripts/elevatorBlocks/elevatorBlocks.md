@@ -42,10 +42,11 @@ It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot), the ki
 colour. Its faces keep each component's colour.
 
 Its mass is what its components weigh, each at its material's density: the vendor's parts at theirs (aluminum,
-steel, Onyx for printed spacers), bearings, screws and nuts at steel's, pulleys at aluminum's. So a configuration that
-leaves out the pulley, the hardstops or the mounting screws weighs that much less. Its material is named for its main
-body's (`Aluminum - 6061`), at the density that gives that mass. `PUBLISHED_WEIGHTS` holds each vendor's published
-weight, which `elevator-blocks-geometry.test.ts` checks the configuration sold against.
+steel, Onyx for printed spacers), screws and nuts at steel's, pulleys at aluminum's. Bearings are built as solid rings,
+so they're weighed at 0.74 of steel's density (`BALL_BEARING`): WCP-0212's published 0.022 lb over its ring's volume.
+So a configuration that leaves out the pulley, the hardstops or the mounting screws weighs that much less. Its material
+is named for its main body's (`Aluminum - 6061`), at the density that gives that mass. `PUBLISHED_WEIGHTS` holds each
+vendor's published weight, which `elevator-blocks-geometry.test.ts` checks the configuration sold against.
 
 ## How it works
 
@@ -79,6 +80,9 @@ along +Z.
 ## Issues found
 
 - A block's mass leaves out what isn't modeled: WCP-2113's alignment pins, bearings' plastic cages and seals.
+- WCP-0897's weight is its store listing's, 88 g. WCP's Elevator Components table gives 0.157 lb (71 g), less than its
+  dowel pin, bearings and shoulder bolts (53 g, by WCP's own weights) and its 34 g block together.
+- WCP-1810 weighs 14.5% over WCP's 0.273 lb, near the test's 15%. Its store listing gives 135 g, 5% under it.
 - WCP sells one Inline kit, WCP-0199, with 3/4 in bearings, and REV one MAXLift face-mount kit, REV-21-2634, without
   its mounting screws. Their other configurations share that part number, named for what they change.
 - None of the geometry has run in Onshape. The kits were built offline with `fs render` and checked against each

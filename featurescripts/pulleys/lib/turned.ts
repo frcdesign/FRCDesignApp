@@ -583,6 +583,22 @@ function flangeOf(loops: Point[][], edge: number): Flange {
     };
 }
 
+/** A flat flange, flared where a rim's cone widens from the teeth's end `edge`: the layers it was measured from lose a flare. */
+function flaredBy(flange: Flange, cones: [number, number][][], sign: number, edge: number): Flange {
+    if (flange.flatDiameter !== undefined) return flange;
+    for (const sliver of cones) {
+        const outside = Math.max(...sliver.map(([r]) => r));
+        const [low, high] = sliver
+            .filter(([r]) => r < outside - 1e-6)
+            .map(([r, z]): Point => [r, sign * z])
+            .sort((a, b) => a[1] - b[1]);
+        if (low === undefined || high === undefined || Math.abs(low[1] - edge) > 0.05 || high[0] <= low[0] + 0.1) continue;
+        const face = edge + flange.thickness;
+        return { ...flange, flatDiameter: round(2 * low[0]), rise: round(high[1] - edge), rimThickness: round(face - high[1]) };
+    }
+    return flange;
+}
+
 /**
  * A side's rings: each upright edge beyond the flange's face with the part inside it, out to its top, and its end face
  * out to its edge; those within 0.2 mm of each other one, and those a wider one hides left out.
@@ -611,12 +627,18 @@ function ringsOf(loops: Point[][], face: number, within: number): Ring[] {
     return rings.map((ring) => ({ diameter: round(ring.diameter), end: round(ring.end) }));
 }
 
-/** A groove turned into a side's face, inside its teeth, between its bore `bore` and core `core`. */
-function recessOf(loops: Point[][], edge: number, bore: number, core: number): Recess | undefined {
-    const points = loops.flat().filter(([r, z]) => z > 0 && z < edge - 1e-3 && r > bore + 0.05 && r < core - 0.05);
+/**
+ * A groove turned into a side's face: inside its teeth, between its bore `bore` and core `core`, or else into its
+ * flange's face, below `face`, inside `within` and at least 1 mm wide.
+ */
+function recessOf(loops: Point[][], edge: number, bore: number, core: number, face: number, within: number): Recess | undefined {
+    const inside = loops.flat().filter(([r, z]) => z > 0 && z < edge - 1e-3 && r > bore + 0.05 && r < core - 0.05);
+    const points = inside.length ? inside : loops.flat().filter(([r, z]) => z > edge + 1e-3 && z < face - 1e-3 && r > bore + 0.05 && r < within);
     if (!points.length) return undefined;
     const radii = points.map(([r]) => r);
     const [inner, outer] = [Math.min(...radii), Math.max(...radii)];
+    // A flange face's groove, not a fillet where the hub meets it
+    if (!inside.length && outer - inner < 1) return undefined;
     const floor = Math.min(...points.map(([, z]) => z));
     const wall = Math.max(...points.filter(([r]) => r < inner + 0.01).map(([, z]) => z));
     return { inner: round(inner), outer: round(outer), floor: round(floor), fillet: round(wall - floor) };
@@ -663,16 +685,19 @@ export function sidesOf(model: PulleyModel, molded: boolean, flange?: Flange): S
         const side = loops.map((loop) => loop.map(([r, z]): Point => [r, sign * z]));
         const edge = sign * model.teethSpan[sign < 0 ? 0 : 1];
         const end = Math.max(...side.flat().map(([, z]) => z));
-        const cone = model.cones?.find((sliver) => sliver.some(([, z]) => sign * z > 0));
+        // A bore's cone is filled to the axis; a rim's, outward
+        const cone = model.cones?.find((sliver) => sliver.some(([r]) => r === 0) && sliver.some(([, z]) => sign * z > 0));
         const opening = cone ? { countersink: countersinkOf(cone, end) } : boreEndOf(side, end, bore);
         if (molded) {
             const rings = end > edge + 1e-3 ? [{ diameter: round(2 * core), end: round(end) }] : [];
             return { ...(flange ? { flange } : {}), rings, ...opening };
         }
-        const found = flangeOf(side, edge);
+        const measured = flangeOf(side, edge);
+        const found = flaredBy(measured, model.cones ?? [], sign, edge);
         const face = edge + found.thickness;
-        const recess = recessOf(side, edge, bore, core);
-        return { flange: found, rings: ringsOf(side, face, (found.flatDiameter ?? found.diameter) / 2 - 0.3), ...(recess ? { recess } : {}), ...opening };
+        const within = (measured.flatDiameter ?? measured.diameter) / 2 - 0.3;
+        const recess = recessOf(side, edge, bore, core, face, within);
+        return { flange: found, rings: ringsOf(side, face, within), ...(recess ? { recess } : {}), ...opening };
     });
 }
 
@@ -722,6 +747,8 @@ export const TURNED: PulleyKind = {
         "WCP-0076",
         "WCP-0077",
         "WCP-1659",
+        "WCP-1017",
+        "WCP-1018",
         "WCP-0319",
         "REV-21-1908",
         "REV-21-1909",
@@ -730,7 +757,7 @@ export const TURNED: PulleyKind = {
         "TTB-0061",
         "TTB-0062",
         "TTB-0125",
-        "TTB-48T",
+        "TTB-0128",
         "240107",
         "240108",
         "240109",

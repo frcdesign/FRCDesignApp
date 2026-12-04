@@ -35,7 +35,9 @@ const POUND = 0.45359237;
 export const PUBLISHED_WEIGHTS: Record<string, number> = {
     "WCP-2113": 0.248 * POUND,
     "WCP-0199": 0.31 * POUND,
-    "WCP-0897": 0.157 * POUND,
+    // Its store listing's 88 g. The Elevator Components table's 0.157 lb (71 g) can't hold its parts: its dowel pin and
+    // WCP's published weights for its bearings and shoulder bolts are 53 g, leaving 18 g for a block of 34 g
+    "WCP-0897": 0.088,
     "WCP-0323": 0.092 * POUND,
     "WCP-1810": 0.273 * POUND,
     "WCP-2072": 0.237 * POUND,

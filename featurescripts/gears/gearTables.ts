@@ -30,6 +30,7 @@ import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
 import { kindOf } from "./lib/kinds.ts";
 import { fitHull, list, measureTurned, type Turned, turnedFields } from "./lib/turned.ts";
+import { publishedMass } from "./lib/weights.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-gears.json");
@@ -1557,12 +1558,14 @@ function textFields(gear: Gear): string {
 
 /** A gear's sizes and properties, as gears.fs reads them. */
 export function gearFields(gear: Gear): string {
+    const mass = publishedMass(gear.listing.partNumber);
     const properties = {
         name: string(gear.name),
         vendor: string(gear.vendorName),
         partNumber: string(gear.listing.partNumber),
         url: string(gearUrl(gear.listing)),
-        material: GearMaterial.get(gear.listing.material)
+        material: GearMaterial.get(gear.listing.material),
+        ...(mass === undefined ? {} : { mass })
     };
     const s = gear.sectioned;
     const turned = gear.turned;
