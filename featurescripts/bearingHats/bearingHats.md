@@ -53,6 +53,8 @@ Each plate lies on the XY plane, above it:
 
 ## Issues found
 
+- WCP publishes no weight for the hats: their product pages are for reference only. They weigh what their aluminum
+  does, with no mass override.
 - Every dimension is an estimate: WCP publishes none. The thickness is the one that gives WCP-0328's listed 0.012 lb
   of 6061 with this outline. Confirm each against FRCDesignLib's model, and fix `SHAPE` in `hatTables.ts`.
 - None of the geometry has run in Onshape.

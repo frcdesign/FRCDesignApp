@@ -1,0 +1,698 @@
+{
+  "source": "featurescripts/elevatorBlocks/blockTables.ts",
+  "studios": {
+    "elevatorBlock": {
+      "name": "Elevator Block",
+      "feature": "libraryElevatorBlock",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, WCP Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, Custom Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "SMOOTH",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Smooth Pulley, No Hardstops or Fasteners)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, WCP Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, Custom Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "TOOTHED",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (Toothed Pulley, No Hardstops or Fasteners)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "WCP"
+          },
+          "name": "Elevator Belt-in-Tube Block (No Pulley, WCP Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "CUSTOM"
+          },
+          "name": "Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "BELT_IN_TUBE",
+            "pulleyType": "NONE_PULLEY",
+            "hardstop": "NO_HARDSTOP"
+          },
+          "name": "Elevator Belt-in-Tube Block (No Pulley, No Hardstops or Fasteners)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2113",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "ALIGNMENT_PIN"
+          },
+          "name": "#10-32 x .156\" L Alignment Pin (Steel, Black Oxide)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2115",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "PLATE"
+          },
+          "name": "Plate Bearing Block",
+          "vendor": "WCP",
+          "partNumber": "WCP-1458",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_1_2"
+          },
+          "name": "Elevator Bearing Block - Inline (1/2 in Bearings)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0199",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_5_8"
+          },
+          "name": "Elevator Bearing Block - Inline (5/8 in Bearings)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0199",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE",
+            "bearingSize": "IN_3_4"
+          },
+          "name": "Elevator Bearing Block - Inline (3/4 in Bearings)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0199",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "INLINE_CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Inline Clamping (WCP)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0897",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Clamping (WCP)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0323",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "LONG",
+            "tubePlug": "YES"
+          },
+          "name": "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1810",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "LONG",
+            "tubePlug": "NO"
+          },
+          "name": "Elevator Corner Bearing Block (Long Spacers)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2072",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "SHORT",
+            "tubePlug": "YES"
+          },
+          "name": "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1810",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "blockType": "CORNER",
+            "spacerLength": "SHORT",
+            "tubePlug": "NO"
+          },
+          "name": "Elevator Corner Bearing Block (Short Spacers)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2072",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "spacerLength": "LONG"
+          },
+          "name": "Elevator Bearing Block (Long Spacers)",
+          "vendor": "SDS",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "spacerLength": "SHORT"
+          },
+          "name": "Elevator Bearing Block (Short Spacers)",
+          "vendor": "SDS",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "version": "V2"
+          },
+          "name": "Sliding Elevator Bearing Block V2",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-ELEV-SLIDE",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "version": "V1"
+          },
+          "name": "Sliding Elevator Bearing Block V1",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-ELEV-SLIDE",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "BEARING"
+          },
+          "name": "Elevator Bearing Block (REV)",
+          "vendor": "REV",
+          "partNumber": "REV-20-2051",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "CLAMPING"
+          },
+          "name": "Elevator Bearing Block - Clamping (REV)",
+          "vendor": "REV",
+          "partNumber": "REV-21-2636",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_FACE",
+            "mountingHardware": "NO"
+          },
+          "name": "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+          "vendor": "REV",
+          "partNumber": "REV-21-2634",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_FACE",
+            "mountingHardware": "YES"
+          },
+          "name": "Elevator Bearing Block - MAXLift Face-Mount with Mounting Hardware (REV)",
+          "vendor": "REV",
+          "partNumber": "REV-21-2634",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "blockType": "MAXLIFT_END"
+          },
+          "name": "Elevator Bearing Block - MAXLift End-Mount (REV)",
+          "vendor": "REV",
+          "partNumber": "REV-21-2618",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "SDS",
+      "name": "SDS"
+    },
+    {
+      "id": "TTB",
+      "name": "ThriftyBot"
+    }
+  ],
+  "elevatorBlocks": [
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "SMOOTH",
+      "hardstop": "WCP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "SMOOTH",
+      "hardstop": "CUSTOM",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "SMOOTH",
+      "hardstop": "NO_HARDSTOP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "TOOTHED",
+      "hardstop": "WCP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "TOOTHED",
+      "hardstop": "CUSTOM",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "TOOTHED",
+      "hardstop": "NO_HARDSTOP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "NONE_PULLEY",
+      "hardstop": "WCP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "NONE_PULLEY",
+      "hardstop": "CUSTOM",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "BELT_IN_TUBE",
+      "pulleyType": "NONE_PULLEY",
+      "hardstop": "NO_HARDSTOP",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2113"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "ALIGNMENT_PIN",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2115"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "PLATE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-1458"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "INLINE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "IN_1_2",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-0199"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "INLINE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "IN_5_8",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-0199"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "INLINE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "IN_3_4",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-0199"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "INLINE_CLAMPING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-0897"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "CLAMPING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-0323"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "CORNER",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "LONG",
+      "tubePlug": "YES",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-1810"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "CORNER",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "LONG",
+      "tubePlug": "NO",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2072"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "CORNER",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "SHORT",
+      "tubePlug": "YES",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-1810"
+    },
+    {
+      "vendor": "WCP",
+      "blockType": "CORNER",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "SHORT",
+      "tubePlug": "NO",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "WCP-2072"
+    },
+    {
+      "vendor": "SDS",
+      "blockType": "BEARING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "LONG",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE"
+    },
+    {
+      "vendor": "SDS",
+      "blockType": "BEARING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "SHORT",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE"
+    },
+    {
+      "vendor": "TTB",
+      "blockType": "BEARING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "V2",
+      "mountingHardware": "NONE",
+      "partNumber": "TTB-ELEV-SLIDE"
+    },
+    {
+      "vendor": "TTB",
+      "blockType": "BEARING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "V1",
+      "mountingHardware": "NONE",
+      "partNumber": "TTB-ELEV-SLIDE"
+    },
+    {
+      "vendor": "REV",
+      "blockType": "BEARING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "REV-20-2051"
+    },
+    {
+      "vendor": "REV",
+      "blockType": "CLAMPING",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "REV-21-2636"
+    },
+    {
+      "vendor": "REV",
+      "blockType": "MAXLIFT_FACE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NO",
+      "partNumber": "REV-21-2634"
+    },
+    {
+      "vendor": "REV",
+      "blockType": "MAXLIFT_FACE",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "YES",
+      "partNumber": "REV-21-2634"
+    },
+    {
+      "vendor": "REV",
+      "blockType": "MAXLIFT_END",
+      "pulleyType": "NONE",
+      "hardstop": "NONE",
+      "bearingSize": "NONE",
+      "spacerLength": "NONE",
+      "tubePlug": "NONE",
+      "version": "NONE",
+      "mountingHardware": "NONE",
+      "partNumber": "REV-21-2618"
+    }
+  ]
+}

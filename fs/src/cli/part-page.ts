@@ -1,7 +1,7 @@
 /**
  * The parts viewer `fs render` writes: the configurations it built in 3D (turn, zoom and pan by mouse or touch), a list
  * of them, and the one shown's spec sheet: what it is, what it's made of, how big and heavy it is, its threads, and its
- * mate connectors, drawn as Onshape draws them. three.js loads from jsDelivr.
+ * mate connectors, drawn as Onshape draws them. Cosmetic threads are drawn as helices. three.js loads from jsDelivr.
  *
  * Written two ways: a standalone page, its data inline, to open from disk or show in `fs audit` and VS Code's preview;
  * or a claude.ai Artifact's, its data in `parts.json` beside it, to publish.
@@ -28,6 +28,8 @@ const ICONS = {
 export interface PageMesh {
     primitives: { color: number[]; positions: string; normals: string; indices: string }[];
     edges: string;
+    /** Cosmetic threads' helices, as line segments */
+    threads: string;
     mateConnectors: PartMesh["mateConnectors"];
     bounds: PartMesh["bounds"];
     metallic: number;
@@ -60,11 +62,15 @@ function base64(bytes: Uint8Array): string {
 const floats = (values: readonly number[], step: number): string =>
     base64(new Uint8Array(Float32Array.from(values, (value) => Math.round(value / step) * step).buffer));
 
-export function pageMesh(mesh: PartMesh): PageMesh {
-    const edges: number[] = [];
-    for (const line of mesh.edges) {
-        for (let i = 0; i + 1 < line.length; i++) edges.push(...line[i]!, ...line[i + 1]!);
+function segments(polylines: readonly PartMesh["edges"][number][]): number[] {
+    const out: number[] = [];
+    for (const line of polylines) {
+        for (let i = 0; i + 1 < line.length; i++) out.push(...line[i]!, ...line[i + 1]!);
     }
+    return out;
+}
+
+export function pageMesh(mesh: PartMesh): PageMesh {
     return {
         primitives: mesh.primitives.map((primitive) => ({
             color: [...primitive.color],
@@ -72,7 +78,8 @@ export function pageMesh(mesh: PartMesh): PageMesh {
             normals: floats(primitive.normals, 1e-4),
             indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer))
         })),
-        edges: floats(edges, 1e-6),
+        edges: floats(segments(mesh.edges), 1e-6),
+        threads: floats(segments(mesh.threads), 1e-6),
         mateConnectors: mesh.mateConnectors,
         bounds: mesh.bounds,
         metallic: mesh.metallic
@@ -108,6 +115,7 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
     <div class="bar top">
       <div class="group-btns">
         <button class="btn toggle" id="edges" type="button" aria-pressed="true"><span class="switch"></span><span class="label">Edges</span></button>
+        <button class="btn toggle" id="threads" type="button" aria-pressed="true"><span class="switch"></span><span class="label">Threads</span></button>
         <button class="btn toggle" id="mates" type="button" aria-pressed="true"><span class="switch"></span><span class="label">Mate connectors</span></button>
       </div>
       <div class="group-btns">

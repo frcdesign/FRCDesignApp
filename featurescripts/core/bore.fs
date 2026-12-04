@@ -198,6 +198,13 @@ export predicate mateBorePredicate(definition is map)
  *      @field clearance {ValueWithUnits} : How much bigger than the shaft it is, across.
  *      @field fit {Fit} : @optional The fit its clearance is for: a SplineXS bore at a standard fit is sketched with it
  *              (`SPLINE_XS_BORES`), rather than offset.
+ *      @field roundedDiameter {ValueWithUnits} : @optional A hex's corners rounded to this diameter, as a rounded hex
+ *              shaft's bore's are: the bore is what both the hex and this circle enclose.
+ *      @field cornerRadius {ValueWithUnits} : @optional A hex's corners filleted to this radius.
+ *      @field tipDiameter {ValueWithUnits} : @optional A spline's teeth's tips cut back to this circle: the bore is what
+ *              either encloses.
+ *      @field outline {array} : @optional Its outline as measured from its vendor's model, as `skSection` draws it, in
+ *              place of its shape's.
  *      @field chamfer {ValueWithUnits} : @optional Its entrance chamfer's distance, if it has one.
  *      @field parameters {array} : The parameters which set it, for errors: its shape's, size's, and fit's.
  *      @field chamferParameters {array} : Its entrance chamfer's.
@@ -213,6 +220,10 @@ export predicate canBeBore(value)
     value.shape != BoreShape.SPLINE || value.splineType is SplineType;
     isLength(value.clearance);
     value.fit == undefined || value.fit is Fit;
+    value.roundedDiameter == undefined || isLength(value.roundedDiameter);
+    value.cornerRadius == undefined || isLength(value.cornerRadius);
+    value.tipDiameter == undefined || isLength(value.tipDiameter);
+    value.outline == undefined || value.outline is array;
     value.chamfer == undefined || isLength(value.chamfer);
     value.parameters is array;
     value.chamferParameters is array;
@@ -242,6 +253,30 @@ export function definitionBore(definition is map)
                 "chamfer" : definition.entranceChamfer ? definition.chamferDistance : undefined,
                 "parameters" : BORE_PARAMETERS,
                 "chamferParameters" : ["chamferDistance"]
+            } as Bore;
+}
+
+/**
+ * WCP's HXL bore, for its 1-1/8 in. hex tube: a hex 1.1245 in. across its flats with its corners filleted to 0.08 in.
+ * (WCP-1990's STEP file), sized as WCP makes it rather than by a fit.
+ *
+ * @param chamfer {ValueWithUnits} : @optional Its entrance chamfer's distance, if it has one.
+ * @param parameters {array} : The parameters which set it, for errors.
+ */
+export function hxlBore(chamfer, parameters is array) returns Bore
+precondition
+{
+    chamfer == undefined || isLength(chamfer);
+}
+{
+    return {
+                "shape" : BoreShape.HEX,
+                "across" : 1.1245 * inch,
+                "clearance" : 0 * meter,
+                "cornerRadius" : 0.08 * inch,
+                "chamfer" : chamfer,
+                "parameters" : parameters,
+                "chamferParameters" : parameters
             } as Bore;
 }
 
@@ -286,8 +321,9 @@ export function definitionMateBore(definition is map)
 export function cutBores(context is Context, id is Id, bore is Bore, planes is array, identities is array, targets is array, reconstructOp is function)
 {
     const tools = boreTools(context, id, bore, planes, identities);
-    // The bore's edges inside the parts, to tell its entrance edges from
-    const insideEdges = startTracking(context, qNonCapEntity(id, EntityType.EDGE));
+    // The bore's edges inside the parts, to tell its entrance edges from: only for a chamfer, as the evaluator (which
+    // `fs render` builds part sets with) can't track
+    const insideEdges = bore.chamfer == undefined ? undefined : startTracking(context, qNonCapEntity(id, EntityType.EDGE));
     try
     {
         opBoolean(context, id + "cut", {
@@ -353,12 +389,21 @@ function boreTools(context is Context, id is Id, bore is Bore, planes is array, 
 }
 
 /**
- * A bore's tool body, through everything both ways from `plane`.
+ * A bore's tool body, through everything both ways from `plane`: what `cutBores` cuts, for a part that cuts it itself.
  */
-function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
+export function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
-    if (bore.shape == BoreShape.HEX)
+    var region = qCreatedBy(id + "sketch", EntityType.FACE);
+    if (bore.outline != undefined)
+    {
+        skSection(sketch, "outline", bore.outline);
+    }
+    else if (bore.shape == BoreShape.HEX && bore.cornerRadius != undefined)
+    {
+        skFilletedHex(sketch, bore.across + bore.clearance, bore.cornerRadius);
+    }
+    else if (bore.shape == BoreShape.HEX)
     {
         const width = bore.across + bore.clearance;
         skRegularPolygon(sketch, "hex", {
@@ -366,6 +411,11 @@ function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) re
                     "firstVertex" : vector(width / 2 / cos(30 * degree), 0 * meter),
                     "sides" : 6
                 });
+        if (bore.roundedDiameter != undefined)
+        {
+            skCircle(sketch, "rounded", { "center" : vector(0, 0) * meter, "radius" : bore.roundedDiameter / 2 });
+            region = qSketchRegion(id + "sketch")->qContainsPoint(plane.origin);
+        }
     }
     else if (bore.shape == BoreShape.ROUND)
     {
@@ -388,14 +438,18 @@ function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) re
                     "location" : vector(0, 0) * meter
                 });
     }
+    if (bore.tipDiameter != undefined)
+    {
+        skCircle(sketch, "tips", { "center" : vector(0, 0) * meter, "radius" : bore.tipDiameter / 2 });
+    }
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
-                "entities" : qCreatedBy(id + "sketch", EntityType.FACE),
+                "entities" : region,
                 "direction" : plane.normal,
                 "endBound" : BoundingType.THROUGH_ALL,
                 "startBound" : BoundingType.THROUGH_ALL
             });
-    if (bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
+    if (bore.outline == undefined && bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
     {
         // A spline's sketched at its nominal size, so its fit is added here (half on each side)
         opOffsetFace(context, id + "offsetFace", {
@@ -404,6 +458,34 @@ function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) re
                 });
     }
     return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/**
+ * A hex `width` across its flats, centered on the sketch's origin with a corner on its X axis, its corners filleted to
+ * `radius`.
+ */
+export function skFilletedHex(sketch is Sketch, width is ValueWithUnits, radius is ValueWithUnits)
+{
+    // Each fillet's center is on the line to its corner, `radius` in from both flats
+    const centerDistance = (width / 2 - radius) / cos(30 * degree);
+    const at = function(distance is ValueWithUnits, angle is ValueWithUnits) returns Vector
+        {
+            return vector(cos(angle), sin(angle)) * distance;
+        };
+    for (var corner = 0; corner < 6; corner += 1)
+    {
+        const angle = corner * 60 * degree;
+        const center = at(centerDistance, angle);
+        skArc(sketch, "corner" ~ corner, {
+                    "start" : center + at(radius, angle - 30 * degree),
+                    "mid" : center + at(radius, angle),
+                    "end" : center + at(radius, angle + 30 * degree)
+                });
+        skLineSegment(sketch, "flat" ~ corner, {
+                    "start" : center + at(radius, angle + 30 * degree),
+                    "end" : at(centerDistance, angle + 60 * degree) + at(radius, angle + 30 * degree)
+                });
+    }
 }
 
 /**

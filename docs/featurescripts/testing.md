@@ -84,7 +84,8 @@ feature in a new Part Studio and returns its model, whose parts' shapes a test c
 `shapeBounds`). `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
 thumbnails `fs render` writes. `fs/tests/featurescript/part-sets-geometry.test.ts` builds the part sets' bearings and
 checks them against vendors' STEP files, checks a catalog's `index.json` and files, and renders from a release's
-render source alone what the repo renders.
+render source alone what the repo renders. `fs/tests/featurescript/bevel-gears-geometry.test.ts` builds every
+bevel gear a kind lists, in its own file so its own OpenCascade.
 
 The evaluator follows Onshape's semantics where std shows them (maps iterate in key order, enums by ordinal; assigning
 undefined to a key removes it; overloads are chosen by their parameters' types), but it's not Onshape: number

@@ -1,12 +1,13 @@
 /**
  * Drawing a part's mesh (`PartMesh`) to a PNG, in software: an orthographic view, shaded with two lights and a
- * highlight, its edges drawn over it, antialiased by drawing it larger and scaling down. No browser or GPU, so it
+ * highlight, its edges and cosmetic threads drawn over it, and its mate connectors over those, as the 3D page draws
+ * them. Antialiased by drawing it larger and scaling down. No browser or GPU, so it
  * draws the same anywhere, a cloud session's container included.
  */
 
 import { zlibSync } from "fflate";
 import { add, cross, dot, norm, scale, sub, unit, type Vec3 } from "../eval/geometry.ts";
-import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
+import { EDGE_COLOR, THREAD_COLOR, type Color, type PartMesh } from "./part-mesh.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
 export const VIEWS: Record<string, Vec3> = {
@@ -20,6 +21,17 @@ export const VIEWS: Record<string, Vec3> = {
     under: [1, -1, -0.8]
 };
 const BACKGROUND: Vec3 = [0.965, 0.969, 0.976];
+const MATE_FILL: Vec3 = [1, 1, 1];
+const MATE_INK: Vec3 = [0.224, 0.255, 0.298];
+/** A mate connector's radius, in pixels of a 640 pixel image (the 3D page's 13 CSS pixels) */
+const MATE_RADIUS = 13;
+
+export interface RenderOptions {
+    /** Cosmetic threads, as helices (default true) */
+    threads?: boolean;
+    /** Mate connectors (default false) */
+    mateConnectors?: boolean;
+}
 
 export interface Image {
     width: number;
@@ -37,7 +49,7 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 }
 
 /** The part drawn from `view`, `width` by `height`, fitted and centered. */
-export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3): Image {
+export function render(mesh: PartMesh, view = "iso", width = 640, height = width, supersample = 3, options: RenderOptions = {}): Image {
     const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
     const nx = width * supersample;
     const ny = height * supersample;
@@ -117,16 +129,19 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         }
     }
 
-    if (mesh.edges.length) {
-        let deepest = 0;
-        for (const depth of depths) if (Number.isFinite(depth)) deepest = Math.max(deepest, Math.abs(depth));
-        const bias = (deepest || 1) * 0.004 + 2 / fit;
-        const radius = Math.max(1, ((supersample * Math.min(width, height)) / 640) * 1.1) / 2;
+    let deepest = 0;
+    for (const depth of depths) if (Number.isFinite(depth)) deepest = Math.max(deepest, Math.abs(depth));
+    const bias = (deepest || 1) * 0.004 + 2 / fit;
+    const scaled = (supersample * Math.min(width, height)) / 640;
+    const pen = (radius: number): [number, number][] => {
         const reach = Math.ceil(radius);
         const offsets: [number, number][] = [];
         for (let dx = -reach; dx <= reach; dx++) for (let dy = -reach; dy <= reach; dy++) if (dx * dx + dy * dy <= radius * radius + 0.25) offsets.push([dx, dy]);
-        for (const polyline of mesh.edges) {
-            const points = polyline.map(toScreen);
+        return offsets;
+    };
+    /** Draws polylines given on screen, hidden where the part is in front of them unless `hidden` is false. */
+    const stroke = (polylines: readonly Vec3[][], color: Color, offsets: [number, number][], hidden = true) => {
+        for (const points of polylines) {
             for (let i = 0; i + 1 < points.length; i++) {
                 const [p, q] = [points[i]!, points[i + 1]!];
                 const steps = Math.max(Math.trunc(Math.hypot(q[0] - p[0], q[1] - p[1]) * 2), 1);
@@ -137,11 +152,43 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
                         const cx = Math.floor(x + dx);
                         const cy = Math.floor(y + dy);
                         if (cx < 0 || cx >= nx || cy < 0 || cy >= ny) continue;
-                        if (z + bias < depths[cy * nx + cx]!) continue;
-                        image.set(EDGE_COLOR.slice(0, 3), (cy * nx + cx) * 3);
+                        if (hidden && z + bias < depths[cy * nx + cx]!) continue;
+                        image.set(color.slice(0, 3), (cy * nx + cx) * 3);
                     }
                 }
             }
+        }
+    };
+    const onScreen = (polylines: readonly Vec3[][]) => polylines.map((polyline) => polyline.map(toScreen));
+    if (options.threads ?? true) stroke(onScreen(mesh.threads), THREAD_COLOR, pen(Math.max(0.5, scaled * 0.4)));
+    stroke(onScreen(mesh.edges), EDGE_COLOR, pen(Math.max(1, scaled * 1.1) / 2));
+
+    if (options.mateConnectors) {
+        // As the 3D page draws them: a disc in the connector's XY plane, its rim, and a dot at its origin, over the part
+        const radius = (MATE_RADIUS * scaled) / fit;
+        const ring = (mc: PartMesh["mateConnectors"][number], r: number): Vec3[] => {
+            const y = cross(mc.zAxis, mc.xAxis);
+            return Array.from({ length: 49 }, (_, i) => {
+                const angle = (i / 48) * 2 * Math.PI;
+                return toScreen(add(mc.origin, add(scale(mc.xAxis, r * Math.cos(angle)), scale(y, r * Math.sin(angle)))));
+            });
+        };
+        const fill = (polygon: readonly Vec3[], color: Vec3, opacity: number) => {
+            const xs = polygon.map((p) => p[0]);
+            const ys = polygon.map((p) => p[1]);
+            for (let y = Math.max(Math.floor(Math.min(...ys)), 0); y <= Math.min(Math.ceil(Math.max(...ys)), ny - 1); y++) {
+                for (let x = Math.max(Math.floor(Math.min(...xs)), 0); x <= Math.min(Math.ceil(Math.max(...xs)), nx - 1); x++) {
+                    if (!inside(polygon, x + 0.5, y + 0.5)) continue;
+                    for (let k = 0; k < 3; k++) image[(y * nx + x) * 3 + k] = image[(y * nx + x) * 3 + k]! * (1 - opacity) + color[k]! * opacity;
+                }
+            }
+        };
+        const rim = pen(Math.max(1, radius * fit * 0.1));
+        for (const mc of mesh.mateConnectors) {
+            const outer = ring(mc, radius);
+            fill(outer, MATE_FILL, 0.82);
+            stroke([outer], [...MATE_INK, 1], rim, false);
+            fill(ring(mc, radius * 0.26), MATE_INK, 1);
         }
     }
 
@@ -160,6 +207,17 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         }
     }
     return { width, height, pixels };
+}
+
+/** Whether a point is inside a polygon (even-odd). */
+function inside(polygon: readonly Vec3[], x: number, y: number): boolean {
+    let within = false;
+    for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const [xi, yi] = polygon[i]!;
+        const [xj, yj] = polygon[j]!;
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) within = !within;
+    }
+    return within;
 }
 
 function clamp(value: number): number {

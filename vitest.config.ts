@@ -96,7 +96,8 @@ export default defineConfig({
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
-                    featureScriptsBundle(),
+                    // No test pushes FeatureScripts.
+                    featureScriptsBundle({ empty: true }),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {
