@@ -21,6 +21,7 @@ import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts"
 import { publishedKilograms } from "../../../featurescripts/gears/lib/weights.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
+import { TREADS } from "../../../featurescripts/wheels/lib/treads.ts";
 import { publishedKilograms as wheelKilograms } from "../../../featurescripts/wheels/lib/weights.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -149,6 +150,25 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
         const published = wheel.partNumber === undefined ? undefined : wheelKilograms(wheel.partNumber);
         if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
         else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
+
+        // A tread over a hub of another color: its faces are the tread's color, and lie past where it meets the hub
+        const tread = TREADS[model];
+        const faces = built.parts()[0]!.faces;
+        const colored = faces.filter((tid) => built.faceProperties.get(tid)?.has("APPEARANCE"));
+        if (tread === undefined) {
+            expect(colored).toEqual([]);
+            return;
+        }
+        const oc = occ();
+        const nearest = (tid: string): number =>
+            Math.min(
+                ...subshapes(built.shape(tid)!, "VERTEX").map((vertex) => {
+                    const point = oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex));
+                    return Math.hypot(point.X(), point.Y()) * 1000;
+                })
+            );
+        expect(colored.length).toBeGreaterThanOrEqual(3);
+        for (const tid of faces) expect(nearest(tid) > tread.diameter / 2 - 0.01).toBe(colored.includes(tid));
     },
     120_000
 );

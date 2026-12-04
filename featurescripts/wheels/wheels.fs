@@ -79,6 +79,10 @@ export const libraryWheel = defineFeature(function(context is Context, id is Id,
                 });
 
         setWheelProperties(context, body, wheel);
+        if (model.treadDiameter != undefined)
+        {
+            setTreadAppearance(context, body, model, wheel);
+        }
     });
 
 /** Builds a model by its kind's builder (see lib/kinds.ts): one solid body, centered on the origin along Z. */
@@ -132,5 +136,25 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : wheel.mass });
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
+    setProperty(context, {
+                "entities" : body,
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : wheel.hubAppearance != undefined ? wheel.hubAppearance : wheel.appearance
+            });
+}
+
+/** Colors a tread over a hub of another color: its faces past `treadDiameter`, the ring on each face and its crown. */
+function setTreadAppearance(context is Context, body is Query, model is map, wheel is map)
+{
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    const ring = model.treadDiameter / 2 + 0.5 * millimeter;
+    setProperty(context, {
+                "entities" : qUnion([
+                        faces->qContainsPoint(vector(ring, 0 * meter, -model.halfWidth)),
+                        faces->qContainsPoint(vector(ring, 0 * meter, model.halfWidth)),
+                        faces->qContainsPoint(vector(model.diameter / 2, 0 * meter, 0 * meter))
+                    ]),
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : wheel.appearance
+            });
 }

@@ -23,7 +23,14 @@ function revolvedBody(context is Context, id is Id, model is map) returns Query
     const half = model.width / 2;
     const edge = model.edgeDiameter / 2;
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    skLineSegment(sketch, "bottom", { "start" : vector(0 * meter, -half), "end" : vector(edge, -half) });
+    // With a tread, each face has an edge where the tread meets the hub
+    const faceEdge = model.treadDiameter == undefined ? edge : model.treadDiameter / 2;
+    skLineSegment(sketch, "bottom", { "start" : vector(0 * meter, -half), "end" : vector(faceEdge, -half) });
+    if (model.treadDiameter != undefined)
+    {
+        skLineSegment(sketch, "bottomTread", { "start" : vector(faceEdge, -half), "end" : vector(edge, -half) });
+        skLineSegment(sketch, "topTread", { "start" : vector(edge, half), "end" : vector(faceEdge, half) });
+    }
     if (model.edgeDiameter < model.diameter)
     {
         skArc(sketch, "crown", { "start" : vector(edge, -half), "mid" : vector(model.diameter / 2, 0 * meter), "end" : vector(edge, half) });
@@ -32,7 +39,7 @@ function revolvedBody(context is Context, id is Id, model is map) returns Query
     {
         skLineSegment(sketch, "crown", { "start" : vector(edge, -half), "end" : vector(edge, half) });
     }
-    skLineSegment(sketch, "top", { "start" : vector(edge, half), "end" : vector(0 * meter, half) });
+    skLineSegment(sketch, "top", { "start" : vector(faceEdge, half), "end" : vector(0 * meter, half) });
     skLineSegment(sketch, "axis", { "start" : vector(0 * meter, half), "end" : vector(0 * meter, -half) });
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
