@@ -175,7 +175,7 @@ within their core radius: inside their teeth's roots and their engraving.
 
 Every dimension is measured from its vendor's STEP file. `pulleys.test.ts` builds WCP's aluminum HTD ones (hex and
 SplineXS, with and without a boss, pocketed, both widths) and checks each is WCP's size and within 3% of its volume
-(`WCP_MODELS`, as OpenCascade read their STEP files). It and `molded.test.ts` build every pulley a kind lists
+(`WCP_MODELS`, as OpenCascade read their STEP files). It, `molded.test.ts` and `slices.test.ts` build every pulley a kind lists
 (`lib/kindTests.ts`), and check it's one part, its model's width and size across within 0.05 mm (a molded one's
 across its flanges, the drawing's; a slice's no wider than its teeth's lands), and its volume within its kind's
 tolerance: 4% for each, 8% for The Thrifty Bot's 11T, whose teeth are fuller than Robot pulley's. It checks
