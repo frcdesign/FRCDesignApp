@@ -12,6 +12,13 @@ Studio whose configuration sets every parameter. It makes:
 
 VEX's sprockets aren't made, but the three 3/8 in hex hub sprockets WCP sells under VEX's part numbers, as WCP's.
 
+Each has its vendor's part number. Where its vendor publishes its weight, that is its mass override, exactly as
+published; its material stays its own, at its density:
+
+- WCP's: from WCP's drawings, in pounds, in the catalog (`sprocketTables.ts`).
+- REV's: every one, in grams, from REV's ION #25 Sprockets and ION #35 Sprockets pages (`lib/weights.ts`).
+- AndyMark's: am-0505 and am-3630, in pounds, from their product pages (`lib/weights.ts`).
+
 Files: `sprockets.fs` (the feature), `sprocketPockets.fs` (pockets), `lib/` (the kinds, below), `sprocketTables.ts` (the catalog, the enums and data in `sprocketTables.gen.fs`,
 the Part Studio's configuration, and FRCDesign's manifest `sprockets.gen.json`). `vendor/` holds WCP's drawings,
 `wcp-sprockets.json`, what's read from WCP's STEP files, and `measured-sprockets.json`, what's read from the other
@@ -176,7 +183,7 @@ inner edge and fillets are the others' in its ring.
 Every measured sprocket has a kind: none is built from its layers.
 
 The geometry tests (`fs/tests/featurescript/sprockets-*.test.ts`) build every sprocket a kind lists, a few kinds to a
-file. Each must be one part, a turned one its STEP file's width to
+file; REV's #35 billets, the slowest to build, have one of their own. Each must be one part with its part number and published weight, a turned one its STEP file's width to
 0.002 in, and its STEP file's volume to the kind's tolerance.
 
 ### The feature
@@ -191,7 +198,9 @@ file. Each must be one part, a turned one its STEP file's width to
    WCP's sprockets have this form: their seats, working and topping curves' centers, and tips measure it. A measured
    sprocket has a row of these for each of its rows, and its section or layers (above).
 3. Revolves a WCP hub's half section (`SPROCKET_HUBS`), and unions it and the plate.
-4. Cuts its teeth's chamfers: a wedge revolved past each face of each row (`chamferSections`).
+4. Cuts its teeth's chamfers: a wedge revolved past each face of each row (`chamferSections`). A chamfer whose edge
+   on the face would be within 0.002 in of a corner of the tooth form is made smaller, at its angle, so its edge is
+   0.002 in out past the corner (`clearOfCorners`).
 5. Cuts its bore with core/bore.fs's `boreTool`, turned as its vendor's is, and a keyway where it has one; or a
    measured bore's outline.
 6. Cuts the slot across a WCP hub's top, its pockets (`cutPockets`), and its engraving 0.001 in deep into its face.
@@ -230,6 +239,11 @@ There are no `try`s.
     bounded by a chord beside the bore, and bands notched by a step in their inner edge. Each has its own angles and
     fillets, so no one shape fits a ring of them.
   - The Thrifty Bot's #35 billets (TTB-0245, TTB-0249, TTB-0285): windows whose sides are arcs.
+- Published weights: the rest of AndyMark's sprockets, The Thrifty Bot's and WCP-0582 have none, so they weigh what
+  their material does. AndyMark's and The Thrifty Bot's stores list shipping weights only.
+- Just inside a corner of the tooth form, a chamfer's edge takes OpenCascade minutes to cut: TTB-0247's and TTB-0283's
+  (84 tooth #35) was 0.0007 in inside the working curve's end, and took 113 s. `clearOfCorners` moves such an edge
+  out past the corner, making their chamfers 0.0027 in narrower than measured.
 - The offline evaluator's OpenCascade (wasm) fails or crashes now and then after building many sprockets in one
   process: "memory access out of bounds", or Node dying while compiling it. Each such sprocket builds alone.
 - Every measured 8 mm keyed bore is WCP's: 8 mm, with a 2 mm key 5 mm from the axis.
