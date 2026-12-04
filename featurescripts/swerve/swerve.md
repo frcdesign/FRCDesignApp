@@ -113,6 +113,11 @@ that assembly places them, its 45 degree steering undone.
 
 - Each plate, housing or block is one `layers` part of at most 3 layers. A housing taller than that is split at its
   flat faces into parts stacked on each other.
+- Each layer is a run of the measured layers, its section the fullest of theirs. So a pocket that stops short is
+  filled, never cut through. The runs are chosen to fill the least, which keeps a pocket's floor as a layer of its own.
+- Gears, hubs and standoffs end at the faces of what holds them, but for the union's sink below.
+- The MK5's L plate clamps the frame through a spacer in its corner. A corner block on the same side stands in its
+  place. With lowering blocks and a corner block below, a 0.875 in spacer joins the L plate to the block.
 - The turret's fork is its sections across Z: its legs are each a `layers` part, its rounded edges stepped.
 - Wheels are revolves of their measured profile, spokes filled. The wheel part set has none of SDS's wheels.
 - Screw heads and the MK5's bevel pinion shaft are left out: they touch nothing else firmly enough to unite.
