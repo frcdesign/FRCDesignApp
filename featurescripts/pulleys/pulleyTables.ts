@@ -247,7 +247,7 @@ export interface MeasuredSpec {
     // Solids under this share of its biggest's volume are screws and nuts, left out: 3%, but where they're bigger
     screws?: number;
     // Where a vendor makes two of the same teeth, bore and width: the other, as Last Anvil's reinforced pulleys
-    reinforced?: boolean;
+    variant?: keyof typeof VARIANT_NAMES;
 }
 
 const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
@@ -278,6 +278,8 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0076", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0077", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 18, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1659", name: "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1017", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-1018", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
     { vendor: "WCP", belt: "HTD_5MM", bore: "FALCON", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0319", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)", url: WCP_HTD },
     { vendor: "REV", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "REV-21-1908", name: "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", url: "https://www.revrobotics.com/550-motor-pinions/" },
     { vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "REV-21-1909", name: "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T", url: "https://www.revrobotics.com/neo-pinions/" },
@@ -308,7 +310,7 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
         ] as const
     ).map(([teeth, partNumber]) => ({
         vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
-        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, reinforced: true
+        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, variant: "REINFORCED"
     }))
 ];
 
@@ -460,13 +462,15 @@ const HXL_PART_NUMBERS: [number, string, string][] = [
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`, and `_REINFORCED` if it is. */
+const VARIANT_NAMES = { REINFORCED: "Reinforced", LONG: "Long" };
+
+/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`, and its variant: `_REINFORCED`. */
 function teethOption(pulley: Pulley): string {
-    return `T${pulley.teeth}_${pulley.material}${pulley.spec?.reinforced ? "_REINFORCED" : ""}`;
+    return `T${pulley.teeth}_${pulley.material}${pulley.spec?.variant ? `_${pulley.spec.variant}` : ""}`;
 }
 
 function teethName(pulley: Pulley): string {
-    return `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}${pulley.spec?.reinforced ? " (Reinforced)" : ""}`;
+    return `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}${pulley.spec?.variant ? ` (${VARIANT_NAMES[pulley.spec.variant]})` : ""}`;
 }
 
 const ALL_PULLEYS: Pulley[] = [
@@ -483,7 +487,7 @@ const ALL_PULLEYS: Pulley[] = [
 ];
 
 const teethSorted = [...ALL_PULLEYS].sort(
-    (a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) || Number(!!a.spec?.reinforced) - Number(!!b.spec?.reinforced)
+    (a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) || Number(!!a.spec?.variant) - Number(!!b.spec?.variant)
 );
 export const PulleyTeeth = new Enum(
     "PulleyTeeth",
