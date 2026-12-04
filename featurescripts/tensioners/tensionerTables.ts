@@ -302,15 +302,31 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
 /** A Spartan's blocks: aluminum, as WCP's listed weights make them. */
 export const SPARTAN_MATERIAL: Material = "ALUMINUM";
 
-/** A turnbuckle's length, in mm, from one tab's end to the other's. */
-export function turnbuckleLength(turnbuckle: Turnbuckle): number {
-    const reach = turnbuckle.bodyLength / 2 + turnbuckle.standoff + turnbuckle.tabLength;
-    return 2 * reach + turnbuckle.nuts * turnbuckle.nutThickness;
-}
+/**
+ * Each tensioner's weight as its vendor publishes it, in grams, by part number: WCP's and The Thrifty Bot's store
+ * listings, and REV's product pages' specifications. WCP-2027's listing gives 5 g, its store's placeholder: its parts
+ * weigh more, so it has none.
+ */
+export const PUBLISHED_GRAMS: Record<string, number> = {
+    "WCP-0051": 18,
+    "WCP-0052": 38,
+    "WCP-0247": 15,
+    "WCP-0963": 29,
+    "REV-21-2617": 14,
+    "REV-21-3705": 33,
+    "ELEV-DRIVE-007": 45
+};
 
-/** A Spartan's height, in mm, across both blocks' teeth. */
-export function spartanHeight(spartan: Spartan): number {
-    return spartan.gap + 2 * (spartan.base + spartan.toothHeight + spartan.tipHeight);
+/** A tensioner's product page. */
+export function productUrl([vendor]: Key, { partNumber }: Tensioner): string {
+    switch (vendor) {
+        case "WCP":
+            return `https://wcproducts.com/products/${partNumber.toLowerCase()}`;
+        case "REV":
+            return `https://www.revrobotics.com/${partNumber.toLowerCase()}/`;
+        default:
+            return "https://www.thethriftybot.com/products/qty-1-25-chain-tensioner";
+    }
 }
 
 export const COLUMNS = ["vendor", "tensioner"];
@@ -353,7 +369,8 @@ export class Record_ {
             name: this.name,
             vendor: VENDORS[this.key[0] as keyof typeof VENDORS].company,
             partNumber: this.tensioner.partNumber,
-            material: material === "ALUMINUM" ? "Aluminum - 6061" : "Steel"
+            material: material === "ALUMINUM" ? "Aluminum - 6061" : "Steel",
+            mass: PUBLISHED_GRAMS[this.tensioner.partNumber] === undefined ? undefined : PUBLISHED_GRAMS[this.tensioner.partNumber]! / 1000
         });
     }
 }
@@ -375,8 +392,12 @@ function color(rgb: Rgb): string {
     return "[" + rgb.map(number).join(", ") + "]";
 }
 
-function tensionerFields([vendor]: Key, tensioner: Tensioner): string {
+function tensionerFields(key: Key, tensioner: Tensioner): string {
+    const [vendor] = key;
+    const grams = PUBLISHED_GRAMS[tensioner.partNumber];
     const common = {
+        url: string(productUrl(key, tensioner)),
+        ...(grams === undefined ? {} : { mass: `${number(grams)} * gram` }),
         name: string(tensioner.name),
         vendor: string(VENDORS[vendor as keyof typeof VENDORS].company),
         partNumber: string(tensioner.partNumber)

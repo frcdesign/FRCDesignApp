@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/choices.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
@@ -48,16 +49,9 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
                 });
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : tensioner.name });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : tensioner.vendor });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : tensioner.partNumber });
-        // Named for its main part's material, at the density that gives every piece's mass
-        setProperty(context, {
-                    "entities" : body,
-                    "propertyType" : PropertyType.MATERIAL,
-                    "value" : material(MATERIALS[tensioner.material].name, mass / evVolume(context, { "entities" : body }))
-                });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : toColor(tensioner.color) });
+        // Its main part's material; its weight as its vendor publishes it, or else what its pieces weigh
+        const weighed = tensioner.mass == undefined ? mergeMaps(tensioner, { "mass" : mass }) : tensioner;
+        setPartProperties(context, body, weighed, MATERIALS[tensioner.material], toColor(tensioner.color));
     });
 
 const MATERIALS = { "ALUMINUM" : ALUMINUM, "STEEL" : STEEL };
