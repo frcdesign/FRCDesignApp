@@ -75,6 +75,14 @@ and `8T Steel (10T CD, 1/2 in Wide)` (a SplineXS gear with a hub, 1/2 in. wide i
 its vendor's listing names it: WCP's steel HXL gears are pocketed from 46T and have MotionX holes from 52T, but are
 listed as plain gears, so they're `46T Steel` to `84T Steel`.
 
+Each gear's part number is its vendor's. Its mass is overridden to the weight its vendor publishes, as published
+(`lib/weights.ts`); its material keeps its own density. Published in pounds:
+
+- WCP's, from each product page's CAD table.
+- AndyMark's, from the Weight (lbs) column of its Standard 20 DP, 20 DP Pinion and 32 DP Pinion Gears pages.
+
+REV's are published in grams, on its 20DP Gears - 15T Spline and NEO Pinions pages.
+
 ### Measured gears
 
 WCP's 20 DP SplineXS, hex and HXL gears are built from what's measured of them (`isMeasured`). `gearTables.ts measure`
@@ -182,4 +190,13 @@ Nothing is tried and caught: a failed operation fails the feature.
   (`meshVolume`).
 - WCP-0902, WCP-0903, WCP-0904, WCP-0905, WCP-1234 and WCP-1235 have no engraving: `engravingText` can't tell what
   their letters say (single letters, or runs of 13 and 14).
+- 57 gears have no published weight, so their mass is their material's:
+  - WCP's aluminum SplineXL gears: WCP-1191 to WCP-1193, WCP-1195 to WCP-1198, WCP-1200 to WCP-1203 and WCP-1216.
+    Their CAD tables list no weight.
+  - AndyMark's Standard 32 DP Gears: am-4324 to am-4328, am-4330 to am-4335, am-3694 and am-3533. The page has
+    no weight column.
+  - REV's 1/2 in. hex and rounded hex gears: REV-21-1920 to REV-21-1945, REV-21-1947, REV-21-1951, REV-21-3361,
+    REV-21-3362 and REV-21-2196. Their page lists none.
+  - REV-41-1660, REV's 550 motor pinion. Its page lists none.
+- AndyMark publishes its weights to 0.01 lb: am-5156 is 0.01 lb, am-4733 0.02 lb.
 - None of the geometry has run in Onshape.
