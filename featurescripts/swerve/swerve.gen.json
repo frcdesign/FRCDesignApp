@@ -36699,6 +36699,774 @@
         {
           "values": {
             "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "FALCON_500",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "FALCON_500",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "FALCON_500",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X_FLIPPED",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X Flipped",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "model": "WCP_X",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "KRAKEN_X60",
@@ -43049,6 +43817,11 @@
       "vendor": "TTB",
       "model": "TTB_THRIFTY_SWERVE",
       "name": "Thrifty Swerve"
+    },
+    {
+      "vendor": "WCP",
+      "model": "WCP_X_FLIPPED",
+      "name": "Swerve X Flipped"
     },
     {
       "vendor": "WCP",

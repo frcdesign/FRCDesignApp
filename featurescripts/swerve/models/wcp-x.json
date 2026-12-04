@@ -229,62 +229,6 @@
             ]
         },
         {
-            "part": "x-main-plate",
-            "transform": [
-                [
-                    0,
-                    1,
-                    0,
-                    2.375
-                ],
-                [
-                    -1,
-                    0,
-                    0,
-                    2.375
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    0
-                ]
-            ],
-            "when": {
-                "mount": [
-                    "CORNER"
-                ]
-            }
-        },
-        {
-            "part": "x-tube-main-plate",
-            "transform": [
-                [
-                    0,
-                    1,
-                    0,
-                    2.375
-                ],
-                [
-                    -1,
-                    0,
-                    0,
-                    2.375
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    0
-                ]
-            ],
-            "when": {
-                "mount": [
-                    "TUBE"
-                ]
-            }
-        },
-        {
             "part": "x-bevel-shaft",
             "transform": [
                 [
@@ -398,6 +342,62 @@
                     0
                 ]
             ]
+        },
+        {
+            "part": "x-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.375
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.375
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "CORNER"
+                ]
+            }
+        },
+        {
+            "part": "x-tube-main-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    2.375
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    2.375
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "mount": [
+                    "TUBE"
+                ]
+            }
         },
         {
             "part": "x-top-plate",
