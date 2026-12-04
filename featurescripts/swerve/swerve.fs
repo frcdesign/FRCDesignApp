@@ -122,10 +122,6 @@ export const librarySwerveModule = defineFeature(function(context is Context, id
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : module.vendor });
     });
 
-/**
- * The model chosen, or the vendor's only model: the configuration hides Model for a vendor of one, leaving it at
- * another vendor's.
- */
 /** Whether the options chosen meet `when`: each option it names, one of its values. */
 function meetsOptions(definition is map, when) returns boolean
 {

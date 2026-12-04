@@ -168,17 +168,20 @@ degrees about the steering axis, so the wheel rolls along X.
 
 What each part is built as:
 
-- Plates and blocks, as `layers`: the main plate (TTB-S-01), the top plate (TTB-S-02), the bottom L plate (TTB-S-03),
+- Plates and blocks, as `layers`: the main plate (TTB-S-01) and its 1/16 in. lip, the top plate (TTB-S-02), the bottom L plate (TTB-S-03),
   the turret plate (TTB-S-15), the fork's sides (TTB-S-04 and TTB-S-05) and the motor spacers (TTB-S-21, and TTB-S-21B
   under a Kraken X44). The corner block is its L outline and five holes.
 - Cylinders: the standoffs and spacers, the shafts, the axle, every gear (the 12T azimuth pinion, the azimuth ring, the
   idler gears, the turret's drive gear and bevels) and the turret's X-contact bearing.
 - Wheels, as `revolve`s with the measured tread and hub: no library wheel is the Thrifty Swerve's. Billet is the billet
   hub with its 4 in. by 1.25 in. tread; Colson is the 4 in. by 1.5 in. Colson with its hub; Griplock is the two hubs
-  with a 4 in. by 1.25 in. tread.
+  with a 4 in. by 1.5 in. tread. The hubs take VEX's Grip Lock wheel, sold for 1.5 in. wide forks such as SDS's MK4.
   Each wheel's hub reaches the bevel gear bolted to it: offline, uniting faces that lie on each other fails.
 - Motors stand on the top plate, shaft down: the drive motor at (5.846, 2.25) in., the steering motor at (2.25, 5.846)
   in. The steering motor turns the azimuth pinion through its idler gear; the drive motor turns the turret's drive gear.
+- The main plate's lip is a part of its own: the plate already has three layers. It reaches 0.76 mm up into the plate
+  to unite. Its sides continue the plate's pocket walls and corner, so where they share a circle, its outline uses the
+  plate's own arcs. Arcs through different rounded points miss by microns, and the exact union then loses the plate.
 
 Left out: the bearings but the X-contact (inside the plates and wheel), the 16T alternative to the 18T drive pinion,
 and the plates' thinnest pocket steps, each joined into the layer below.
@@ -210,9 +213,8 @@ option that brings them.
 - The MK4 and MK4i are left out. Their models (measured from FRCDesign's Swerve assembly, a solid per part) build
   offline only when the union treats faces within 0.01 mm as coincident, and that breaks the elevator blocks. They're
   in this branch's history, at commit ccfb3b27.
-- The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
-  Offline, uniting it with the plate above loses the plate, whatever the overlap.
-- The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
+- The Part Studio has no Griplock tread. Its 1.5 in. width is inferred: VEX's pages give no width, but sell the
+  wheel for SDS's MK4 and WCP's SwerveX, whose wheels are 1.5 in. wide.
 - A `layers` part whose layers don't make one body leaves the rest unplaced. A fork side's strips, joined only by its
   flange, are parts of their own for this.
 - None of it has run in Onshape.
