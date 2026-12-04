@@ -172,9 +172,9 @@ Nothing is tried and caught: a failed operation fails the feature.
   - REV's raised lettering on its SplineXS hubs;
   - the slope of WCP-0747 to WCP-0749's pocket walls: they're straight, at the slope's middle.
 - Robot gear's roots aren't the vendors': WCP's 12T pinions are 2.5% over.
-- REV-21-3361's thickened teeth meet below its tips, so `libraryGearForm` ends them at a land 0.06 mm short of its
-  diameter.
-- Built offline, every turned gear is one solid, its vendor's model's diameter and width to 0.05 mm, and its volume
+- REV-21-3361's and REV-21-1998's thickened teeth meet below their tips, so `libraryGearForm` ends them at a land:
+  0.06 mm and 0.09 mm short of their diameters.
+- Built offline, every turned gear is one solid, its vendor's model's diameter (but those two) and width to 0.05 mm, and its volume
   within its kind's tolerance. `npx tsx featurescripts/gears/lib/check.ts` checks all 223 in about 40 minutes.
   part-sets-geometry.test.ts checks 11: OpenCascade's memory isn't freed between builds, and an 85T gear's teeth take
   6 s to intersect.
