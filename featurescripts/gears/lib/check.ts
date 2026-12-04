@@ -10,7 +10,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "../../../fs/src/cli/config.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../../fs/src/cli/render.ts";
-import { occ, shapeBounds, subshapes, volumeProperties } from "../../../fs/src/eval/geometry.ts";
+import { occ, shapeBounds, subshapes, toPlain, volumeProperties } from "../../../fs/src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Evaluator } from "../../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../../fs/src/util/node-files.ts";
@@ -34,6 +34,9 @@ export interface GearCheck {
     widthError: number;
     /** As a fraction of the model's. */
     volumeError: number;
+    /** Its Part Number property, and its mass override in kilograms. */
+    partNumberProperty: unknown;
+    massOverride: unknown;
 }
 
 /** Builds a turned gear and measures it against what `measureSectioned` read of its vendor's model. */
@@ -52,13 +55,19 @@ export function checkGear(evaluator: Evaluator, ref: StudioRef, partNumber: stri
         })
     );
     const [lo, hi] = shapeBounds([shape]);
+    const property = (name: string): unknown => {
+        const value = parts[0]!.properties.get(name);
+        return value === undefined ? undefined : toPlain(value);
+    };
     return {
         partNumber,
         kind: kind.id,
         parts: parts.length,
         diameterError: (radius - measured.tipRadius * INCH) * 2000,
         widthError: (hi[2] - lo[2] - (measured.top - measured.bottom) * INCH) * 1000,
-        volumeError: volumeProperties(shape).volume / INCH ** 3 / measured.volume - 1
+        volumeError: volumeProperties(shape).volume / INCH ** 3 / measured.volume - 1,
+        partNumberProperty: property("PART_NUMBER"),
+        massOverride: property("MASS_OVERRIDE")
     };
 }
 
