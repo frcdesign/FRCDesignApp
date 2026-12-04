@@ -145,6 +145,11 @@ the bracket.
   21,772 mm³.
 - Standoffs, gears, bearings and the steering gearbox are cylinders, with a bore where every layer has one round the
   axis.
+- Two turned parts are `revolve`s of their measured radii, with the fillet where a gear meets its narrower neck:
+  - the drive's bevel pinion on its shaft, under the spur gear, with a 1 mm fillet;
+  - the steering gear between its hubs, with 0.38 mm fillets.
+
+  A scan of every solid's toroidal faces finds no other such fillet on a turned part.
 - The wheel is a 3 in cylinder on the hub, as wide as each wheel's tread, read from the Swerve document's REV MAXSwerve
   (Simplified) Part Studio: the library has no MAXSwerve wheel. Its axle runs along the module's diagonal, as the
   assembly has it.
@@ -155,7 +160,7 @@ the bracket.
 
 Screws, nuts and what's hidden inside the fork and wheel (bearings, the bevel gears, the drive shaft) are left out.
 
-Built, layout A with a NEO Vortex, the spiky wheel and the bracket is 783 cm³ against the export's 635 cm³: the gears
+Built, layout A with a NEO Vortex, the spiky wheel and the bracket is 781 cm³ against the export's 635 cm³: the gears
 and the gearbox are solid cylinders. `fs/tests/featurescript/swerve-rev-geometry.test.ts` checks its bounds and
 volume, and that a few variants make one part.
 
