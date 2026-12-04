@@ -17,6 +17,11 @@ Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md)
 
 So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
 
+It also holds WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its
+corner mount, with either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't
+offered: Onshape fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside
+geometry.
+
 ## Strings
 
 | Feature | Name | Description |
@@ -79,8 +84,26 @@ Nothing here reads a STEP file. A vendor's parts are measured once, while writin
 
 FRCDesignLib's SDS modules are each one united solid, so a plate is read from the layer at its heights.
 
+### WCP
+
+FRCDesign's WCP Swerve X2 assembly, not simplified, is exported in five configurations that between them hold every
+style group, mount and wheel: X2 Center, X2 Left with the top support plate and treaded wheel, X2 Right with the tube
+mount, X2i with the bottom support plate and Colson wheel, and X2t Left with the tube mount. Its parts are separate
+solids, so each plate is measured on its own. A part in every export is in every model; the rest are placed by the
+option that brings them.
+
+- Plates are `layers`. Where a plate measures more than 3 layers (chamfers and countersinks), neighbors within 15% of
+  each other's area merge into the thickest one's section, and the largest that touch are kept.
+- The turret hub, rotation gear, shafts, idlers, motor rings and standoffs are cylinders, from their bounds.
+- The wheel is a cylinder on the axle, with a hidden axle through the fork arms that joins it to the module. WCP's 4 in
+  swerve wheels aren't in the wheel part set.
+- Screws, nuts, bearings inside the wheel and the CANcoder are left out.
+- Right hand parts are the Left's mirrored across the module's diagonal, as the X2's Right is its Left's. The X2t's
+  Right is built so: it wasn't exported.
+
 ## Issues found
 
 - None of it has run in Onshape.
 - Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
   and passes when run again.
+- Which of the X2i's and X2t's hanging motors steers is a guess: the one beside the steering idler.
