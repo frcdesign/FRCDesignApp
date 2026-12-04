@@ -7,6 +7,9 @@
  *     npx tsx fs/src/cli/measure-solids.ts <file.step>             lists its solids
  *     npx tsx fs/src/cli/measure-solids.ts <file.step> <index>...  prints those solids' measurements as JSON
  *
+ * An index may name the axis to measure along, `<index>@x,y,z`, such as a plate standing on edge whose faces are less
+ * area than its edges.
+ *
  * Lengths are millimeters. A solid's `frame` is the rows of `[R | 0]`, from its measured frame (its axis on Z) into the
  * file's: the frame shares the file's origin, so a placement of the file places the solid with it.
  */
@@ -174,9 +177,9 @@ function sectionAt(oc: Oc, solid: Shape, z: number, reach: number): SectionEntit
 }
 
 /** Measures one solid about the axis that leaves the least of it unprismatic. */
-export function measureSolid(oc: Oc, solid: Shape, index: number, color?: string): MeasuredSolid {
+export function measureSolid(oc: Oc, solid: Shape, index: number, color?: string, along?: Vec): MeasuredSolid {
     let best: { axis: Vec; share: number } | undefined;
-    for (const axis of candidateAxes(oc, solid).slice(0, 6)) {
+    for (const axis of along ? [unit(along)] : candidateAxes(oc, solid).slice(0, 6)) {
         const share = unprismatic(oc, solid, axis);
         if (best === undefined || share < best.share - 1e-6) best = { axis, share };
         if (share === 0) break;
@@ -238,7 +241,10 @@ if (script !== null) {
     }
     const oc = await loadKernel();
     const solids = readSolids(oc, readFileSync(script[0]!));
-    const chosen = script.slice(1).map(Number);
+    const chosen = script.slice(1).map((each) => {
+        const [index, axis] = each.split("@");
+        return { index: Number(index), axis: axis?.split(",").map(Number) as Vec | undefined };
+    });
     if (!chosen.length) {
         for (const [index, { shape, color }] of solids.entries()) {
             const [lo, hi] = bounds(oc, shape);
@@ -246,10 +252,10 @@ if (script !== null) {
             console.log(`${index}\t${color ?? "-"}\tvolume ${round(volume(oc, shape))}\tsize ${size.join(" x ")}\tat ${lo.map(round).join(", ")}`);
         }
     } else {
-        const measured = chosen.map((index) => {
+        const measured = chosen.map(({ index, axis }) => {
             const solid = solids[index];
             if (solid === undefined) throw new Error(`The file has no solid ${index}`);
-            return measureSolid(oc, solid.shape, index, solid.color);
+            return measureSolid(oc, solid.shape, index, solid.color, axis);
         });
         console.log(JSON.stringify(measured, undefined, 2));
     }

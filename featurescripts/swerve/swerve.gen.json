@@ -571,6 +571,2886 @@
           },
           "name": "MK5i Swerve Module",
           "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO_VORTEX",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NEO",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO_VORTEX",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NEO",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "BILLET",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "BELOW_FRAME",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "NONE"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
+        },
+        {
+          "values": {
+            "vendor": "TTB",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "GRIPLOCK",
+            "lPlate": "NONE",
+            "cornerBlocks": "BELOW_FRAME"
+          },
+          "name": "Thrifty Swerve",
+          "vendor": "The Thrifty Bot"
         }
       ]
     }
@@ -583,6 +3463,10 @@
     {
       "id": "SDS",
       "name": "Swerve Drive Specialties"
+    },
+    {
+      "id": "TTB",
+      "name": "The Thrifty Bot"
     }
   ],
   "models": [
@@ -595,6 +3479,11 @@
       "vendor": "SDS",
       "model": "SDS_MK5I",
       "name": "MK5i Swerve Module"
+    },
+    {
+      "vendor": "TTB",
+      "model": "TTB_THRIFTY_SWERVE",
+      "name": "Thrifty Swerve"
     }
   ]
 }
