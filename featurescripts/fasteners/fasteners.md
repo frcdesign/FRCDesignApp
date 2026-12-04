@@ -157,6 +157,7 @@ There are no `try`s.
 
 ## Issues found
 
+- No fastener carries a published weight yet, so none has a mass override. Generic fasteners have no part number.
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.
 - AndyMark's, WCP's, and FRC's Generic retainers are modeled as McMaster-Carr's, as FRCDesign's are. AndyMark's and WCP's

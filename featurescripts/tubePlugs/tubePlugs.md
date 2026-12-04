@@ -31,9 +31,9 @@ The configuration only offers what's made, so these show only in the feature's o
 | Sleeved | `Tube Plug with Sleeve (2 x 1 in, VersaTube 0.08 in)` |
 | Swyft's lightened | `Lightened Tube Plug (2 x 1 in, 0.035 in Wall)` |
 
-Every plug is 6061 aluminum. REV's weigh what REV publishes (`publishedMass`): their material is `Aluminum - 6061` at
-the density that gives that weight, since the block leaves out their pockets. No other vendor publishes a weight, so
-the rest take `ALUMINUM`'s density. A sleeved plug is `Aluminum - 6061 and PLA`, at the density of a 1/8 in wall plug
+Every plug is 6061 aluminum, at `ALUMINUM`'s density. REV's have REV's published weight (`publishedMass`) as their
+mass override, since the block leaves out their pockets. No other vendor publishes a weight, so the rest weigh what
+their aluminum does. A sleeved plug is `Aluminum - 6061 and PLA`, at the density of a 1/8 in wall plug
 in a PLA sleeve (`plugMaterial`).
 
 REV's, The Thrifty Bot's and Swyft's are black anodized (sRGB 55, 55, 55); WCP's, SDS's and Last Anvil's are clear

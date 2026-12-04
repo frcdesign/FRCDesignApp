@@ -32,8 +32,8 @@ Vendor options are left out: the part is already simple, and Vendor only names w
 | Motor | FRCDesignLib's part name for the motor (`Kraken X60 Brushless Motor`), or a variant's for some choices (`NEO Brushless Motor V1.0`, `CIM Motor (Shaft Cut to 3/8")`, `775 RedLine Motor`) |
 
 Each has its vendor's short name (WCP, REV, VEX, CTRE, AndyMark, ThriftyBot) and its part number. Its material is
-Motor, with a density that gives it its vendor's published weight, plus what each accessory chosen adds (the shape
-file's `masses`). Each face is colored as FRCDesignLib's model colors it. Its tapped holes carry hole attributes and
+its housing's, Aluminum - 6061. Its mass override is its vendor's published weight, plus what each accessory chosen
+adds (the shape file's `masses`, `motorMass`). Each face is colored as FRCDesignLib's model colors it. Its tapped holes carry hole attributes and
 cosmetic threads, and its clearance holes hole attributes, as std's Hole feature gives them.
 
 ## How it works

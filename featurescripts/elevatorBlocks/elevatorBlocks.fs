@@ -56,12 +56,9 @@ export const libraryElevatorBlock = defineFeature(function(context is Context, i
         {
             setProperty(context, { "entities" : block, "propertyType" : PropertyType.PART_NUMBER, "value" : kit.partNumber });
         }
-        // Named for its main part's material, at the density that gives the kit's mass
-        setProperty(context, {
-                    "entities" : block,
-                    "propertyType" : PropertyType.MATERIAL,
-                    "value" : material(MATERIALS[kit.material].name, built.mass / evVolume(context, { "entities" : block }))
-                });
+        setProperty(context, { "entities" : block, "propertyType" : PropertyType.MATERIAL, "value" : MATERIALS[kit.material] });
+        // Its vendor's published weight, or else what its parts weigh
+        setProperty(context, { "entities" : block, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : kit.mass ?? built.mass });
         setProperty(context, { "entities" : block, "propertyType" : PropertyType.APPEARANCE, "value" : toColor(kit.color) });
         markHoles(context, id + "holes", built.holes);
 

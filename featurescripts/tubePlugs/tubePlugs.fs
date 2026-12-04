@@ -220,6 +220,10 @@ function setTubePlugProperties(context is Context, body is Query, plug is map)
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : plug.partNumber });
     }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : plugMaterial(context, body, plug) });
+    if (plug.mass != undefined)
+    {
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : plug.mass });
+    }
     setProperty(context, {
                 "entities" : body,
                 "propertyType" : PropertyType.APPEARANCE,
@@ -230,19 +234,12 @@ function setTubePlugProperties(context is Context, body is Query, plug is map)
 /** What a sleeve is printed in. */
 const PLA = material("PLA", 1.24 * gram / centimeter ^ 3);
 
-/**
- * Aluminum, at the density giving the vendor's published weight where it has one, as the block leaves out its pockets.
- * A sleeved plug is an aluminum plug in a PLA sleeve, at their combined density.
- */
+/** Aluminum. A sleeved plug is an aluminum plug in a PLA sleeve, at their combined density. */
 function plugMaterial(context is Context, body is Query, plug is map) returns Material
 {
-    const volume = evVolume(context, { "entities" : body });
-    if (plug.mass != undefined)
-    {
-        return material(ALUMINUM.name, plug.mass / volume);
-    }
     if (plug.core != undefined)
     {
+        const volume = evVolume(context, { "entities" : body });
         // Their corners are rounded alike, so the sleeve's section is the difference of the rectangles'
         const sleeve = (plug.width * plug.height - plug.core[0] * plug.core[1]) * plug.length;
         return material("Aluminum - 6061 and PLA", (ALUMINUM.density * (volume - sleeve) + PLA.density * sleeve) / volume);

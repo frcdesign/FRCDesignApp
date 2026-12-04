@@ -137,6 +137,9 @@ There are no `try`s.
 
 ## Issues found
 
+- No bearing carries a published weight yet, so none has a mass override: each weighs its solid steel ring, more than
+  the real bearing (WCP-0212 builds at 13.5 g; WCP publishes 0.022 lb). WCP's Imperial Bearings page lists a weight
+  for each of its bearings. Generic bearings have no part number but their designation, where FRCDesign gives one.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - AndyMark's FR82RS model (am-4465) is 0.375 in wide; AndyMark lists it, and FRCDesign has it, 0.313 in, as built.
 - goBILDA's 12 x 32 x 10 mm flanged bearing (1601-1032-0012) narrows between its body and its 2.3 mm flange in its STEP
