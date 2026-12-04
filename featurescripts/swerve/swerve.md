@@ -249,7 +249,9 @@ option that brings them.
 
 ## Issues found
 
-ISSUES_SDS
+- SDS's modules aren't checked in every configuration offline: each would take a minute. A set covering every pair of
+  options (153 configurations, every MK4's) is built one at a time, and every configuration's parts are checked to
+  touch.
 - The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
   Offline, uniting it with the plate above loses the plate, whatever the overlap.
 - The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
