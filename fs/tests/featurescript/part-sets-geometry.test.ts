@@ -21,6 +21,7 @@ import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts"
 import { publishedKilograms } from "../../../featurescripts/gears/lib/weights.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
+import { publishedKilograms as wheelKilograms } from "../../../featurescripts/wheels/lib/weights.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -124,10 +125,10 @@ it.each([
 }, 300_000);
 
 it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
-    "%s wheel %s is one part, its model's size",
+    "%s wheel %s is one part, its model's size, at its published weight",
     (_kind, model, tolerance) => {
         const ref = studios.get("wheels/wheel")!;
-        const [key] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
+        const [key, wheel] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
         const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(built.parts()).toHaveLength(1);
         const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model.replace("/", "-")}.json`), "utf8")) as {
@@ -136,9 +137,18 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
             volume: number;
         };
         const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));
-        expect(Math.abs((hi[0] - lo[0]) * 1000 - measured.diameter)).toBeLessThan(0.05);
+        // A model's diameter is its widest across X or Y: Swyft's 2.5 in wheel's notches leave it 1 mm narrower across X
+        expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 1000 - measured.diameter)).toBeLessThan(0.05);
         expect(Math.abs((hi[2] - lo[2]) * 1000 - measured.width)).toBeLessThan(0.05);
         expect(Math.abs((volumeProperties(built.parts()[0]!.shape!).volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+        const property = (name: string): unknown => {
+            const value = built.parts()[0]!.properties.get(name);
+            return value === undefined ? undefined : toPlain(value);
+        };
+        expect(property("PART_NUMBER")).toBe(wheel.partNumber);
+        const published = wheel.partNumber === undefined ? undefined : wheelKilograms(wheel.partNumber);
+        if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
+        else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
     },
     120_000
 );

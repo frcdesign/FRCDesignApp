@@ -23,9 +23,11 @@ Compliant Wheels folder:
 - WCP's straight flex wheels (solid core on 1/2 in. hex, 1/2 in. hex stretch and 1-1/4 in. round stretch cores, and
   6 spoke ones), its 6 and 9 tooth star flex wheels and its 2 tooth flex wheels.
 - AndyMark's compliant wheels and compliant stars, and its Entrapption Star.
-- REV's ION compliant and flap wheels.
+- REV's ION compliant wheels, on 1/2 in. hex and MAXSpline, its 4 in. flap wheels on hex, and its 6 in. MAXSpline
+  flap wheels.
 - The Thrifty Bot's squish wheels.
 - Swyft's compliant intake wheels.
+- AndyMark's 2 in. compliant wheel (am-3462), whose bore is its model's 10.8 mm hex, as the Entrapption Star's is.
 
 From the Hard Rubber Wheels folder:
 
@@ -35,7 +37,7 @@ From the Hard Rubber Wheels folder:
 
 From the Flywheels and Polybelt folders:
 
-- SDS's 4 in. brass flywheel, AndyMark's for its 3 in. and 4 in. Stealth wheels, The Thrifty Bot's for its 3 in. solid
+- WCP's 4 in. stainless flywheel, SDS's 4 in. brass flywheel, AndyMark's for its 3 in. and 4 in. Stealth wheels, The Thrifty Bot's for its 3 in. solid
   rubber wheel, and Swyft's 72 mm, 96 mm and 4 in. steel ones. Those that mount to a wheel have that wheel's hub as
   their bore.
 - AndyMark's polybelt rollers, and The Thrifty Bot's crowned roller pulley on 1-1/4 in. tube.
@@ -72,11 +74,14 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Wheel | The vendor's listing: `4" OD x 1" Wide Straight Flex Wheel (1/2" Hex, 30A)`, `3 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer`, `ION Compliant Wheel - 2in - 1/2in Hex - Hard` |
 
-Each has its vendor's name as its Vendor and its part number, where the vendor gives one; the Entrapption Star,
-Swyft's wheels and The Thrifty Bot's flywheel have none. Each is at its material's usual density, since no vendor
-publishes one:
+Each has its vendor's name as its Vendor and its vendor's part number; the Entrapption Star, sold by no vendor, has
+none. A wheel sold in packs has the pack's part number. Where its vendor publishes its weight, that weight is its mass
+override, exactly as published (`lib/weights.ts`). Issues found lists the wheels whose vendor publishes none.
 
-- TPU for WCP's flex wheels and AndyMark's.
+Its material is its own, at that material's usual density, since no vendor publishes one:
+
+- Silicone rubber for WCP's flex wheels, as WCP's CAD tables name it.
+- TPU for AndyMark's.
 - TPE for REV's and The Thrifty Bot's squish wheels.
 - Urethane for The Thrifty Bot's solid wheels.
 - Polycarbonate, its hub's, for a tread wheel, and for a polybelt pulley.
@@ -104,24 +109,38 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `flex` | `buildFlexWheel` | Windows between straight or curved spokes; notches round the rim |
 | `star` | `buildStarWheel` | Tapered teeth round a hub |
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
-| `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows and nut pockets |
+| `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows, nut pockets and recesses round the hub |
 | `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
 | `omni` | `buildOmniWheel` | Two rows of barrel rollers across a hub, one turned from the other |
 | `mecanum` | `buildMecanumWheel` | One row of barrel rollers at 45°, left or right handed |
 
-Every model but four is built by its kind. REV's 2 in ION compliant wheels (REV-21-2029 to REV-21-2031) and REV-21-6555
-are still built by `buildSlicedWheel` (Issues found says why).
+Every model the catalog lists is built by its kind: `fs gen` fails on one no kind lists.
 
-`flex` lists WCP's straight flex wheels, AndyMark's compliant wheels, The Thrifty Bot's squish wheels, and Swyft's
-1.5, 3.5 and 4.5 in wheels. `buildFlexWheel` revolves the model's outline, simplified to 0.05 mm. Then it cuts:
+`flex` lists WCP's straight flex wheels, AndyMark's compliant wheels, The Thrifty Bot's squish wheels, Swyft's wheels
+and REV's ION compliant wheels. `buildFlexWheel` revolves the model's outline, simplified to 0.05 mm, short of any
+lettering. Then it:
 
-- each ring of windows: one window, a loop of lines and arcs with its corners filleted (`flexWindowSection`),
+- cuts each ring of windows: one window, a loop of lines and arcs with its corners filleted (`flexWindowSection`),
   patterned round the axis;
-- each groove round the axis in a face, and the recess round WCP's 4 in wheels' windows, as an annulus of its area;
-- the bore.
+- cuts each groove round the axis in a face, and the recess round WCP's 4 in wheels' windows, as an annulus of its area;
+- adds the lettering raised off each face, as an annulus of its area, as thick as its layer;
+- cuts the bore.
 
-`lib/flex.ts` measures a ring's window off the layers it runs through. Where those layers' windows are alike, as
-AndyMark's drafted ones are, it averages them. Each wheel builds within 1.7% of its model's volume.
+`lib/flex.ts` measures a ring's window off the layers it runs through, each layer's loop started where it matches the
+first layer's:
+
+- Where the window is narrowest in a middle layer and wider in every layer either side, as REV's molded wheels' are,
+  the window is drafted: the middle layer's, its sides moved out `draft` mm a mm off the middle. It's lofted from there
+  to each face. A middle layer whose ends match isn't split, so its one section is the window at its narrowest.
+- Where the windows are otherwise alike, as AndyMark's drafted ones are, it averages them.
+
+REV's 3 and 4 in windows both measure a draft of 0.088 mm a mm (5.0°). Its 2 in wheels' windows lie in one layer,
+which shows no draft, so they're given that one (`MOLDED_DRAFTS`): it brings REV-21-2029 from 3.95% over its model's
+volume to 0.24%.
+
+A window's side drawn as two arcs round the axis is one circle. A short arc running on from the side before it is
+part of that side. Circles meeting at a corner with no fillet, which measure a hair apart, are sized to touch. Each
+wheel builds within 1.7% of its model's volume.
 
 `star` lists WCP's, AndyMark's and the Entrapption star wheels, and REV's flap wheels. A star's teeth are measured
 off its model's thickest layer of cuts, by sampling the section there:
@@ -130,10 +149,18 @@ off its model's thickest layer of cuts, by sampling the section there:
 - The flanks' straight middle, fitted as a line, and the root, along the gap's axis.
 - Its fillets: the longest arcs at each end of the teeth.
 
-Its thickness along the axis comes from the outline. The teeth's is fitted beyond the hub. The hub radius holds the
-hub's volume, less pockets and lettering cut from it. A taper under 0.3 mm is built flat: OpenCascade fails
-intersecting a cone so nearly flat. With an even count a tooth points along X; with an odd one, two teeth straddle X,
-as the vendors' models have them.
+The teeth's thickness along the axis is measured through the layers. It's sampled at five places across a tooth, so
+a rib or groove on its faces counts by its share of the tooth's width, as REV's 4 in flap wheels' ribs do. Samples
+under 80% of the thickest, where a rounded tip falls away, are left out, and a line is fitted to the rest. The hub's
+thickness comes from the outline. The hub radius holds the hub's volume, less pockets and lettering cut from it. A
+taper under 0.3 mm is built flat: OpenCascade fails intersecting a cone so nearly flat. With an even count a tooth
+points along X; with an odd one, two teeth straddle X, as the vendors' models have them.
+
+`flywheel` lists the flywheels. `lib/flywheel.ts` reads a bolt circle, rings and windows off the layers, and each
+face's chamfer off the outline. A run of three or more layers from a face, each holding a ring round the hub, is a
+recess, as WCP's 4 in stainless flywheel has in each face. Each of its walls is fitted to the rings' radii as a
+straight draft with a fillet at the floor, by a grid search refined three times (`fitWall`). `cutRecess` revolves that
+profile and cuts it.
 
 A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
 bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `lib/common.ts` also
@@ -171,45 +198,6 @@ Omni and mecanum wheels are both built by `buildRollerWheel` (`rollerWheel.fs`),
    It builds a roller at the origin, patterns it to every place, and unites hub and rollers. The axles' ends lie in
    the hub, so the union is one part.
 
-### Models no kind lists
-
-A model no kind lists yet is built by `buildSlicedWheel` (`slicedWheel.fs`), from its vendor's model as
-`reduce-model.ts` reduces it (`npx tsx featurescripts/wheels/wheelTables.ts measure <folder>`):
-
-1. Its solids are moved onto the Z axis: the axis is the one whose two crossing extents match, through the center of
-   mass, centered along it.
-2. Its outline is the union of its sections through the axis at every tenth of a turn, each solid sectioned on its own.
-   Where one face of the outline lies beyond another, across heights both reach, the gap between them is filled.
-3. Its layers lie between the heights of its planar faces across the axis. A layer whose section's area differs at its
-   ends by more than 1% is split in half, twice at most.
-4. In each layer, the section at its middle is compared with the outline's: what lies inside the outline but outside
-   the model is cut, and what lies outside the outline is added. The model's section is each solid's, united; the
-   outline's is found from its polygons, as rings.
-
-Rollers are round about their own tilted axes, which layers along the wheel's axis would follow poorly, so where a
-model's rollers are solids of their own `reduceWithRollers` reduces them apart:
-
-1. A solid is round where two of its moments of inertia match and the third differs; its axis is the third's.
-2. Off the wheel's axis, each round solid, largest first, starts a roller unless it lies on one's axis already. Every
-   other solid on a roller's axis is part of it: its core, axle and screws.
-3. Rollers alike, as far out and along the axis, are a ring. A ring evenly spaced round the axis is one placement: the
-   first roller's frame, and the count. Rings of rollers alike share one reduction.
-4. Each kind is reduced about its own axis, as a wheel is about its own, its solids fused first. A kind under 1% of the
-   model's volume is left with the rest, which is reduced as any wheel is, its solids not fused: fusing a hub's plates
-   and screws pairwise takes hours, and each section fuses its faces anyway. Solids whose fuse fails stay apart.
-
-A surface model's faces, as WCP's are, are sewn into solids first.
-
-`buildSlicedWheel` builds the reduction:
-
-1. Sketches the outline in the XZ plane and revolves it about Z.
-2. Extrudes each layer's added faces up from its bottom, and unites them with it.
-3. Extrudes each layer's cut faces the same way, and subtracts them.
-4. Each sketch's regions are found by points inside its faces (`regionPoints`, in `core/lib/sections.ts`): one per
-   face, or one per piece where a face's loops touch, as a hex bore's flats touch the circle inside them.
-5. Builds each kind of roller the same way at the origin, patterns it to every placement's frame, turned round Z for
-   each copy, and unites the copies with the wheel.
-
 ### The feature
 
 The feature looks its wheel up in `WHEELS` (`resolveChoices`, from `core/choices.fs`), then builds it with
@@ -219,47 +207,43 @@ operation fails the feature.
 ## Issues found
 
 - Every wheel is one part: a wheel and its core, or a tire and its hub, are united, and its material is its tread's.
-- A model's sections are flat layers, so a draft or a round across its faces is steps. REV's 2 in compliant wheel is
-  3.9% over its model's volume.
-- A section's faces thinner than 0.05 mm on average are left out: a crescent where a bore sits a hair off the axis, as
-  The Thrifty Bot's roller pulley's does. So are added faces thinner than 0.2 mm: a skin where the outline was
-  simplified just inside a curved face.
-- REV's 2 in compliant wheels (REV-21-2029 to REV-21-2031) and REV-21-6555 are sliced. `buildFlexWheel` builds the 2 in
-  ones 3.95% over, since their models are 3.9% under their sections. REV's catalog says they're 1 in wide; their
-  models measure 12.7 mm.
-- Star wheels build within 2.6% of their models' volumes; REV's flap wheels are 2.5% over, the rest under 2%. What
-  they leave out:
+- REV's catalog says its 2 in compliant wheels on hex are 1 in wide; their models measure 12.7 mm.
+- REV-21-6555's spline bore measures r 12.6 to 16.0 mm, smaller than the MAXSpline bore it's built with, which REV's 3
+  and 4 in wheels match. It builds 1.0% under its model's volume.
+- Star wheels build within 2.6% of their models' volumes; REV's 6 in flap wheels are 2.5% over, its 4 in ones 1.7%
+  over, the rest under 2%. What they leave out:
   - WCP's 9 and 2 tooth stars thin toward their tips in 0.3 mm terraces, built as a taper.
   - AndyMark's stars' flanks step 0.06 mm near r25, and its 5 in stars have 0.46 mm ribs across their flanks.
   - REV's flap wheels' tips are crowned, and their hubs stand 0.1 mm proud.
+  - REV's 4 in flap wheels' hubs hold a seam 0.02 mm wide round the bore, and six slots as thin. Their rows of ribs
+    0.25 mm proud of each flap are built as the flap's thickness.
 - Left out of the Compliant Wheels folder:
   - WCP's 6 spoke 4 in wheels on 1/2 in hex (WCP-1076 to WCP-1078) and its 3 and 4 in round stretch 6 spoke wheels
-    (WCP-1412 to WCP-1417): their STEP files are flat plates 3 mm thick, and the Wheels document lacks them.
-  - REV's 4 in ION Flap wheels on hex (REV-21-2704 to REV-21-2706), whose cuts fail when measured, and its 6 in Hard
-    MAXSpline flap wheel (REV-21-6559), which measures 44.8 mm across.
-  - Measured wheels that don't build offline:
-    - REV's 3 and 4 in MAXSpline compliant wheels: their cuts fail when sliced, and `buildFlexWheel` doesn't list them.
-    - Swyft's 2.5 in wheel: `buildFlexWheel` builds it as one part, but 1 mm narrow across X, since its model is 1 mm
-      wider across X than across Y.
-    - AndyMark's 2 in compliant wheel (am-3462): its bore measures 10.8 mm across flats, matching no catalog bore.
-  - Their models stay in `vendor/models/`, for when they build.
-- The flywheels' models are exported from the Wheels document.
-- A section of a layer's middle can fail its cut, or lose a face, as WCP's stainless flywheel's rim is lost. One that is
-  smaller than the sections on both sides of it has lost a face. Either way, a section off the middle that another agrees
-  with is taken, or the largest.
-- Left to do: WCP's 4 in. stainless flywheel (WCP-2818, `doc/wcp-stainless-flywheel` in the Wheels document's export).
-  It measures right, but builds offline at 32 g, not 451 g. Its drafted pockets are four layers each, and adjacent
-  layers' tools meet where their edges nearly coincide. OpenCascade's cut of them, all at once or united first, returns
-  broken solids. A fuzzy value of 1e-6 m gives the right body, among debris. Building a layer at a time, or
-  overlapping the layers by 1 µm, fails too. Whether Onshape builds it is untried.
+    (WCP-1412 to WCP-1417): their STEP files are flat plates 3 mm thick, the Wheels document lacks them, and WCP
+    publishes only their diameter, width and bore.
+- REV's STEP file for its 6 in Hard MAXSpline flap wheel (REV-21-6559) measures 44.8 mm across. The soft and medium
+  wheels' models are the same mold, so the hard one is built from the soft one's (`rev/REV-21-6567`).
+- REV's 4 in flap wheels on hex (REV-21-2704 to REV-21-2706) and WCP's stainless flywheel are measured from STEP files
+  off their vendors' sites.
+- The flywheels' models are exported from the Wheels document, but WCP's 4 in stainless flywheel's, which is WCP's
+  STEP file. It builds 0.13% over its model's volume.
+- Wheels whose vendor publishes no weight, so they have no mass override:
+  - AndyMark's 4 in compliant wheels (am-3480, am-3562, am-3563): AndyMark gives a range, 0.228 to 0.269 lb.
+  - AndyMark's compliant stars (am-5740, am-5123, am-5709, am-5124): AndyMark gives one weight, 0.085 lb, for its 3
+    and 5 in stars.
+  - AndyMark's Plaction wheels and polybelt rollers.
+  - The Thrifty Bot's 3 in flywheel (TTB-0336): its kit holds two discs, and The Thrifty Bot gives only the wheel's
+    weight with and without them.
+  - The Thrifty Bot's crowned roller pulley (TTB-0096).
+  - The Entrapption Star, which no vendor sells.
+- REV gives its 4 in flap wheels' weight as 9.07 g (0.03 lb); the grams are used.
+- AndyMark's Stealth and Sushi Wheels list one weight per diameter, in the diameters' order (1, 2, 3 and 4 in); each
+  is read as that diameter's.
 - The steel flywheels' material is assumed: AndyMark, The Thrifty Bot and Swyft don't publish it.
 - The Thrifty Bot's roller pulley's material isn't published; it's taken as polycarbonate, as AndyMark's rollers are.
 - The Tread Pattern Wheels folder's models are exported from FRCDesign's Wheels document, with their hardware stripped
   (solids under 1% of the largest, 5% for the 4 in Plaction wheel). The Plaction wheels' solids are fused into one
   before measuring: unfused, OpenCascade's cuts failed on their overlapping solids.
-- Model faces too thin to hold a point inside them (`regionPoints`) are dropped from the tread wheels' models, under
-  0.1% of each wheel's volume.
-- The tread wheels add about 370 KB to `wheelTables.gen.fs`.
 - Left to do from the Tread Pattern Wheels folder:
   - REV's ION Traction wheels: their treads are thousands of B-spline faces, which `reduce-model.ts` can't section,
     and models reduced from a mesh of them have edges OpenCascade's booleans can't cut.
@@ -277,7 +261,8 @@ operation fails the feature.
     - No faces to extrude: the 6 in plastic hub pneumatic wheel.
 - Building the tread wheels offline segfaults at random, about one run in two. A wheel counts as building once a run
   writes it.
-- None of the geometry has run in Onshape, and how fast Onshape regenerates a wheel with many layers is untried.
+- None of the geometry has run in Onshape. Whether Onshape's loft of two profiles is ruled, as the drafted windows
+  need, is untried; the evaluator's is.
 - Left out of the Hard Rubber Wheels folder:
   - Wheels measured within 0.2% of their models' volumes, which don't build offline as one part near them:
     - "The subtraction failed": REV's 3 and 5 in MAXSpline grip wheels.

@@ -11,7 +11,6 @@ import(path : "wheels/mecanumWheel.fs", version : "");
 import(path : "wheels/moldedWheel.fs", version : "");
 import(path : "wheels/omniWheel.fs", version : "");
 import(path : "wheels/revolvedWheel.fs", version : "");
-import(path : "wheels/slicedWheel.fs", version : "");
 import(path : "wheels/starWheel.fs", version : "");
 import(path : "wheels/stealthWheel.fs", version : "");
 
@@ -117,7 +116,7 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     {
         return buildMecanumWheel(context, id, model);
     }
-    return buildSlicedWheel(context, id, model);
+    throw regenError("Wheel has no builder.");
 }
 
 function setWheelProperties(context is Context, body is Query, wheel is map)
@@ -129,5 +128,9 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : wheel.partNumber });
     }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : wheel.material });
+    if (wheel.mass != undefined)
+    {
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : wheel.mass });
+    }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
 }
