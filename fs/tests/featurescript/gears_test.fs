@@ -256,10 +256,14 @@ export function testTurnedGearsSectionsSpanTheirEnds()
             continue;
         }
         // From its axis or bore out past its teeth, and from its bottom to its top
-        const section = turnedSection(each);
-        var low = section[0][1];
-        var high = section[0][1];
-        for (var point in section)
+        var points = [];
+        for (var entry in turnedSection(each))
+        {
+            points = concatenateArrays([points, entry is map ? [entry.start, entry.mid, entry.end] : [entry]]);
+        }
+        var low = points[0][1];
+        var high = points[0][1];
+        for (var point in points)
         {
             expectTrue(point[0] >= 0 * meter && point[0] <= each.tipRadius + 1.01 * millimeter, each.partNumber ~ "'s section at " ~ toString(point));
             low = min(low, point[1]);

@@ -58,8 +58,21 @@ function rotatedPlane(angle is ValueWithUnits) returns Plane
 function revolvedBody(context is Context, id is Id, gear is map) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "section", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
-    const points = turnedSection(gear);
-    skPolyline(sketch, "section", { "points" : append(points, points[0]) });
+    const section = turnedSection(gear);
+    var at = sectionEnd(section[size(section) - 1]);
+    for (var i, entry in section)
+    {
+        if (entry is map)
+        {
+            skLineSegment(sketch, "line" ~ i, { "start" : at, "end" : entry.start });
+            skArc(sketch, "arc" ~ i, entry);
+        }
+        else
+        {
+            skLineSegment(sketch, "line" ~ i, { "start" : at, "end" : entry });
+        }
+        at = sectionEnd(entry);
+    }
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
                 "entities" : qSketchRegion(id + "section"),
@@ -94,8 +107,8 @@ function addTeeth(context is Context, id is Id, body is Query, gear is map, form
 
 /**
  * The section through the axis a gear is revolved from (x out from the axis, y along it): up from its bottom end's bore,
- * out along that side to past its tips, and back along its top side to its bore. Each point differs from the one
- * before it.
+ * out along that side to past its tips, and back along its top side to its bore. Each entry is a corner, or an arc
+ * (`{ "start", "mid", "end" }`) the line from the entry before it reaches; no two corners in a row are alike.
  */
 export function turnedSection(gear is map) returns array
 {
@@ -103,25 +116,35 @@ export function turnedSection(gear is map) returns array
     const counterbore = gear.counterbore;
     var points = concatenateArrays([
             sideSection(gear, "bottom", counterbore == undefined ? bore : counterbore.diameter / 2),
-            reverse(sideSection(gear, "top", bore))
+            mapArray(reverse(sideSection(gear, "top", bore)), function(entry)
+                {
+                    return entry is map ? { "start" : entry.end, "mid" : entry.mid, "end" : entry.start } : entry;
+                })
         ]);
     if (counterbore != undefined)
     {
         points = concatenateArrays([points, [vector(bore, counterbore.point), vector(counterbore.diameter / 2, counterbore.top)]]);
     }
     var distinct = [];
-    for (var point in points)
+    for (var entry in points)
     {
-        if (size(distinct) == 0 || !tolerantEquals(point, distinct[size(distinct) - 1]))
+        if (size(distinct) == 0 || entry is map || !tolerantEquals(entry, sectionEnd(distinct[size(distinct) - 1])))
         {
-            distinct = append(distinct, point);
+            distinct = append(distinct, entry);
         }
     }
-    if (tolerantEquals(distinct[0], distinct[size(distinct) - 1]))
+    const last = distinct[size(distinct) - 1];
+    if (!(last is map) && !(distinct[0] is map) && tolerantEquals(distinct[0], last))
     {
         distinct = resize(distinct, size(distinct) - 1);
     }
     return distinct;
+}
+
+/** Where a section's entry ends: a corner, or an arc's end. */
+export function sectionEnd(entry) returns Vector
+{
+    return entry is map ? entry.end : entry;
 }
 
 /** One side's section, from `inner` at its end out to past the tips, its points' y along the axis. */
@@ -150,7 +173,22 @@ function sideSection(gear is map, side is string, inner is ValueWithUnits) retur
     if (pocket != undefined)
     {
         const floor = sign * pocket.floor;
-        points = concatenateArrays([points, [vector(pocket.inner, face), vector(pocket.inner, floor), vector(pocket.outer, floor), vector(pocket.outer, face)]]);
+        const fillet = pocket.fillet;
+        if (fillet == undefined)
+        {
+            points = concatenateArrays([points, [vector(pocket.inner, face), vector(pocket.inner, floor), vector(pocket.outer, floor), vector(pocket.outer, face)]]);
+        }
+        else
+        {
+            // Each corner's arc, a quarter round its center a fillet in from the wall and up from the floor
+            const bend = fillet * (1 - sqrt(0.5));
+            points = concatenateArrays([points, [
+                        vector(pocket.inner, face),
+                        { "start" : vector(pocket.inner, floor + fillet), "mid" : vector(pocket.inner + bend, floor + bend), "end" : vector(pocket.inner + fillet, floor) },
+                        { "start" : vector(pocket.outer - fillet, floor), "mid" : vector(pocket.outer - bend, floor + bend), "end" : vector(pocket.outer, floor + fillet) },
+                        vector(pocket.outer, face)
+                    ]]);
+        }
     }
     const beyond = gear.tipRadius + TIP_CLEARANCE;
     const chamfer = gear.tipChamfers[side];
@@ -164,9 +202,13 @@ function sideSection(gear is map, side is string, inner is ValueWithUnits) retur
         const slope = chamfer.axial / chamfer.radial;
         points = concatenateArrays([points, [vector(gear.tipRadius - chamfer.radial, face), vector(beyond, face - chamfer.axial - TIP_CLEARANCE * slope)]]);
     }
-    return mapArray(points, function(point)
+    const flip = function(point is Vector) returns Vector
         {
             return vector(point[0], sign * point[1]);
+        };
+    return mapArray(points, function(entry)
+        {
+            return entry is map ? { "start" : flip(entry.start), "mid" : flip(entry.mid), "end" : flip(entry.end) } : flip(entry);
         });
 }
 

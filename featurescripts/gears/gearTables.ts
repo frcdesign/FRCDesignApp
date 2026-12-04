@@ -1395,6 +1395,7 @@ export class Gear {
         if (kind === undefined || this.sectioned === undefined) return undefined;
         const turned = measureTurned(this.sectioned, this.listing.partNumber);
         kind.check(turned, this.listing.partNumber);
+        for (const pocket of Object.values(turned.pockets)) if (kind.pocketFillet !== undefined) pocket.fillet = kind.pocketFillet;
         return turned;
     }
 }

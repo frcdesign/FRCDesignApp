@@ -14,6 +14,8 @@ export interface GearKind {
     check(turned: Turned, partNumber: string): void;
     /** How far a built gear's volume may stray from its vendor's model's, as a fraction. */
     tolerance: number;
+    /** Its pockets' floors' fillets, in mm, from its vendor's drawing: a section across the axis doesn't show them. */
+    pocketFillet?: number;
 }
 
 const range = (prefix: string, from: number, to: number, digits = 4): string[] =>
@@ -61,7 +63,9 @@ export const SPLINE_XL: GearKind = {
         expect(partNumber, Object.keys(turned.hubs).length === 0, "it has a hub");
         expect(partNumber, turned.pockets.top === undefined || turned.pockets.bottom === undefined, "it's pocketed both sides");
     },
-    tolerance: 0.02
+    tolerance: 0.02,
+    // Web-Pocketed Gears.PDF: 0.125 in.
+    pocketFillet: 3.175
 };
 
 /**

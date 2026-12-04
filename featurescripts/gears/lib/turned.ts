@@ -35,7 +35,8 @@ export interface Turned {
     // A hub past a face of the teeth, out to its end, its edge chamfered
     hubs: Partial<Record<Side, { diameter: number; chamfer: number }>>;
     // An annular pocket in from a face of the teeth to `floor`
-    pockets: Partial<Record<Side, { inner: number; outer: number; floor: number }>>;
+    /** A pocket's walls and floor; its floor's corners filleted `fillet`, if they are. */
+    pockets: Partial<Record<Side, { inner: number; outer: number; floor: number; fillet?: number }>>;
     // The chamfer on the teeth's tips at each face: how far it reaches along the axis, and in from their tips
     tipChamfers: Partial<Record<Side, { axial: number; radial: number }>>;
     // A 45 degree countersink at the bore's end
@@ -502,7 +503,9 @@ export function turnedFields(turned: Turned): Record<string, string> {
         bottom: mm(turned.bottom),
         top: mm(turned.top),
         hubs: sides(turned.hubs, (hub) => fields({ diameter: mm(hub.diameter), chamfer: mm(hub.chamfer) })),
-        pockets: sides(turned.pockets, (pocket) => fields({ inner: mm(pocket.inner), outer: mm(pocket.outer), floor: mm(pocket.floor) })),
+        pockets: sides(turned.pockets, (pocket) =>
+            fields({ inner: mm(pocket.inner), outer: mm(pocket.outer), floor: mm(pocket.floor), ...(pocket.fillet === undefined ? {} : { fillet: mm(pocket.fillet) }) })
+        ),
         tipChamfers: sides(turned.tipChamfers, (chamfer) => fields({ axial: mm(chamfer.axial), radial: mm(chamfer.radial) })),
         countersinks: sides(turned.countersinks, (countersink) => fields({ diameter: mm(countersink.diameter), depth: mm(countersink.depth) })),
         bore: boreFields(turned.bore),
