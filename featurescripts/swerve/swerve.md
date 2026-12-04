@@ -14,17 +14,12 @@ Part Studio whose configuration sets every parameter. Files:
 
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
-It holds SDS's MK5n, MK5i, MK4 and MK4i:
+It holds SDS's MK5n and MK5i:
 
 | Model | Options |
 | --- | --- |
 | MK5n | Layout A or B; drive motor Kraken X60, NEO Vortex, NEO or none; steering motor Kraken X44 or none; molded spike grip or billet with neoprene wheel; lift kit; L plate below the frame, below with lowering blocks, above or none; corner blocks below, above, both or none |
 | MK5i | As the MK5n, with one layout, and a steering motor of Kraken X60, Kraken X44, NEO Vortex, NEO or none |
-| MK4 | Drive and steering motors Kraken X60, NEO Vortex, NEO, Falcon 500 (V1/2), Falcon 500 (V3) or none; billet with nitrile or Colson wheel |
-| MK4i | As the MK4, with an L plate below the frame, lowered, above or none, and corner blocks below the frame or none |
-
-The MK4's Griplock wheel and the NEO V1.0 are left out. The Griplock's STEP didn't measure. The NEO V1.0 is the same
-motor part set option as the NEO.
 
 ## Strings
 
@@ -71,16 +66,12 @@ SDS's modules simplify more:
 - Wheels are revolves of their measured profile, spokes filled. The wheel part set has none of SDS's wheels.
 - Screw heads and the MK5's bevel pinion shaft are left out: they touch nothing else firmly enough to unite.
 - The MK5 bearing's outer race is its own part, placed with and without the lift kit. The lift kit's turret has none.
-- The MK4i's encoder bracket legs are 1 mm longer at each end, and its above-frame L plate's standoff reaches the
-  bottom plate. Their exports leave out what joins them.
 
-Offline, OpenCascade's union can lose bodies where faces coincide. The evaluator's union treats faces within 0.01 mm
-as coincident, and the measured parts are nudged apart:
+Offline, OpenCascade's union can lose bodies where faces coincide, so the measured parts are nudged apart:
 
 - Each cylinder is 0.02 mm thinner, and 0.5 mm longer at each end.
 - A ring standing on a plate whose hole matches its bore has its bore filled.
 - A boss whose outline runs within 0.1 mm of a plate's hole is 0.15 mm smaller.
-- The MK4's motor plates start at its top plate's top, which they sink into.
 - The MK5's lifted turret disc is 0.05 mm inside the MK5i housing's bore.
 - A model lists its parts so each touches one before it, motors last: the feature unites them one at a time.
 
@@ -110,19 +101,22 @@ Nothing here reads a STEP file. A vendor's parts are measured once, while writin
 The exports aren't kept: each model's `source` names the document and version they came from.
 
 SDS's MK5 parts are FRCDesignLib's Part Studios, each one united solid, so a plate is read from the layer at its
-heights. They're placed as FRCDesign's Swerve assembly places them, its 45 degree steering undone. The MK4 and MK4i are
-that assembly's, exported with a solid per part, so each solid's flat runs are a `layers` part and its round faces
-cylinders.
+heights. They're placed as FRCDesign's Swerve assembly places them, its 45 degree steering undone.
 
 Built, each default has the measured module's box to within 5 mm. Its volume, without motors:
 
 | Model | Measured (cm³) | Built (cm³) |
 | --- | --- | --- |
-VOLUMES
+| MK5n | 1280 | 1265 |
+| MK5i | 1436 | 1448 |
 
 `fs/tests/featurescript/swerve-geometry.test.ts` checks these, and that a few variants make one part.
 
 ## Issues found
+
+- The MK4 and MK4i are left out. Their models (measured from FRCDesign's Swerve assembly, a solid per part) build
+  offline only when the union treats faces within 0.01 mm as coincident, and that breaks the elevator blocks. They're
+  in this branch's history, at commit ccfb3b27.
 
 - None of it has run in Onshape.
 - Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
