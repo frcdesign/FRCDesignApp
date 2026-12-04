@@ -11,8 +11,6 @@ and releases features. Every command takes `--help`. For tests and the evaluator
   synced with `featurescripts/` (`fs push`, `fs pull`), and holds every release's version. Another, like FRCDesign's
   Enterprise document, holds copies of what's pushed to it (`fs push NAME --to DOC`, see
   [Pushing to another backend](#pushing-to-another-backend)) and part sets built there (`fs build SET --to DOC`).
-- **library**: for loading into a test FRCDesignApp. `fs release NAME --to DOC` releases a FeatureScript or a part set
-  there, from any branch, unnumbered (see [Releasing](#releasing)).
 - **frontend**: user facing. Releases go there, numbered, from the main branch: FeatureScripts' to `frontend` in `fs.toml`, and each
   part set's to its own (`[parts.<set>] frontend`): FRCDesignLib's and ConfigLib's documents, one per part set.
 

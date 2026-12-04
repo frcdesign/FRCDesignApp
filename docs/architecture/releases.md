@@ -1,13 +1,13 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 6 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 7 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
 A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). Emulate Onshape is described in
-[environments.md](./environments.md#emulating-onshape). The library document
-stays until step 7, since `fs release --to library` still needs it. The one-time rollout is in
-[staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps). Once the rest is built,
+[environments.md](./environments.md#emulating-onshape). The one-time rollout is in
+[staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps), and step 7's in
+[step 19](../staging-runbook.md#19-remove-the-old-path). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -498,8 +498,15 @@ For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onsha
   the document, and a function for each endpoint the guarded pages call.
 - Every Onshape call passes through `OnshapeApi`, which hands one naming an
   emulated id to the emulator. Production sets none.
-- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings. The
-  library document stays until step 7.
+- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings.
+
+For removing the old path, step 7:
+
+- The library document is gone: its `fs.toml` entry, the `library` role and
+  its `seed.toml` group. The seed's other groups cover the part sets; no
+  production document replaces the hand-made parts it covered.
+- Staging's group of it is deleted by hand, in
+  [step 19](../staging-runbook.md#19-remove-the-old-path).
 
 For contributor documents:
 

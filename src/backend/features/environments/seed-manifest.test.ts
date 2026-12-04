@@ -39,8 +39,8 @@ describe("the seed manifest", () => {
     it("refuses a name fs.toml doesn't have, and a document twice", () => {
         const manifest = readManifest(
             '[[groups]]\nlibrary = "mkcad"\ndocument = "nowhere"\n' +
-                '[[groups]]\nlibrary = "mkcad"\ndocument = "library"\n' +
-                '[[groups]]\nlibrary = "mkcad"\ndocument = "library"\n',
+                '[[groups]]\nlibrary = "mkcad"\ndocument = "frontend"\n' +
+                '[[groups]]\nlibrary = "mkcad"\ndocument = "frontend"\n',
             FS_TOML
         );
         expect(manifest.problems).toContain(

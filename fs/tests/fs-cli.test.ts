@@ -808,7 +808,6 @@ function releasedFrame(): Promise<string> {
 
 const PART_FRONTEND = "abcdef0123456789abcdef01";
 const OTHER_FRONTEND = "bcdef0123456789abcdef012";
-const LIBRARY = "fedcba9876543210fedcba98";
 const OTHER_BACKEND = "0123456789abcdef01234567";
 const ENTERPRISE_DOCUMENT = "89abcdef0123456789abcdef";
 
@@ -829,10 +828,6 @@ function oldPartFiles(): void {
     for (const name of ["parts.render.json", "parts.parts.json"]) {
         void onshape.putFile(new InstancePath(PART_FRONTEND, "lw"), name, bytes("{}"), "application/json");
     }
-}
-
-function withLibrary(): void {
-    appendConfig(`\n[documents.library]\nrole = "library"\nurl = "https://cad.onshape.com/documents/${LIBRARY}"\n`);
 }
 
 function writes(): number {
@@ -1000,7 +995,6 @@ describe("pushing to another backend", () => {
         // A document reached as the backend is shares its remote; one with keys of its own, or on another domain, gets
         // its own, made once
         withOtherBackends();
-        withLibrary();
         const loaded = loadConfig(nodeFiles, process.cwd());
         const made: string[] = [];
         const connect = (document: { name: string }): Remote => {
@@ -1009,7 +1003,7 @@ describe("pushing to another backend", () => {
         };
         const backendRemote = {} as Remote;
         const workspace = new Workspace(loaded, State.load(loaded.statePath, loaded.studiosPath), backendRemote, true, connect);
-        expect(workspace.remoteFor(loaded.findDocument("library", Role.LIBRARY))).toBe(backendRemote);
+        expect(workspace.remoteFor(loaded.findDocument("frontend", Role.FRONTEND))).toBe(backendRemote);
         const enterprise = loaded.findDocument("enterprise", Role.BACKEND);
         expect(workspace.remoteFor(enterprise)).toBe(workspace.remoteFor(enterprise));
         expect(workspace.remoteFor(enterprise)).not.toBe(backendRemote);
@@ -1039,19 +1033,18 @@ describe("pushing to another backend", () => {
         expect(await run(onshape, "push", "robotFrame", "--to", "public")).toBe(2);
         expect(capsys.readouterr().err).toContain("No document named public");
         withOtherBackends();
-        withLibrary();
         expect(await run(onshape, "push", "--to", "public")).toBe(2);
         expect(capsys.readouterr().err).toContain("Name the FeatureScripts");
-        expect(await run(onshape, "push", "robotFrame", "--to", "library")).toBe(2);
-        expect(capsys.readouterr().err).toContain("library is a library document, not a backend document");
+        expect(await run(onshape, "push", "robotFrame", "--to", "frontend")).toBe(2);
+        expect(capsys.readouterr().err).toContain("frontend is a frontend document, not a backend document");
         expect(writes()).toBe(0);
     });
 
     it.each([
         ['documents.other = { role = "backend", url = "https://cad.onshape.com/documents/back/w/xw" }\n', "the same document"],
         ['documents.other = { role = "branch", url = "https://cad.onshape.com/documents/o" }\n', "role must be"],
-        ['documents.other = { role = "library", url = "https://cad.onshape.com/documents/o/v/v" }\n', "url must be its url"],
-        ['documents.other = { role = "library", url = "https://cad.onshape.com/documents/o", key = "K" }\n', "unknown keys: key"],
+        ['documents.other = { role = "frontend", url = "https://cad.onshape.com/documents/o/v/v" }\n', "url must be its url"],
+        ['documents.other = { role = "frontend", url = "https://cad.onshape.com/documents/o", key = "K" }\n', "unknown keys: key"],
         ['frontend = "backend"\n', "backend is a backend document, not a frontend document"],
         ['backend = "nowhere"\n', "backend must name a backend document"]
     ])("documents are checked (%s)", async (documents, error) => {
@@ -1151,8 +1144,7 @@ describe("part sets", () => {
         expect([...onshape.partStudiosOf(...target).keys()]).toEqual(["Screw (TEST)"]);
         expect(capsys.readouterr().out).toContain(`https://frcdesign.onshape.com/documents/${ENTERPRISE_DOCUMENT}/w/${"2".repeat(24)}/e/`);
         expect(onshape.studios()).toEqual(backend);
-        withLibrary();
-        expect(await run(onshape, "build", "parts", "--to", "library", "-y")).toBe(2);
+        expect(await run(onshape, "build", "parts", "--to", "parts-frontend", "-y")).toBe(2);
         expect(capsys.readouterr().err).toContain("not a backend document");
     });
 
