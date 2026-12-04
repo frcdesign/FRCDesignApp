@@ -5,6 +5,7 @@
 
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { shapeBounds, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -30,15 +31,18 @@ const MEASURED: [Vec3, Vec3] = [
 ];
 const FOOTPRINT = 133.096;
 const TOLERANCE = 3;
+const KRAKEN_X60 = 0.5443;
+const NEO_550 = 0.142;
 
-/** One configuration's part, its bounds in mm, and its volume in mm³. */
-function module(choices: Record<string, string>): { bounds: [Vec3, Vec3]; volume: number } {
+/** One configuration's part: its bounds in mm, its volume in mm³, and its part number and mass in kg. */
+function module(choices: Record<string, string>): { bounds: [Vec3, Vec3]; volume: number; partNumber?: string; mass?: number } {
     const model = build(evaluator, studio, configuration(studio.studio, { vendor: "REV", ...choices }));
     const parts = model.parts();
     expect(parts).toHaveLength(1);
     const [lo, hi] = shapeBounds([parts[0]!.shape!]);
     const mm = (point: Vec3): Vec3 => point.map((value) => value * 1000) as Vec3;
-    return { bounds: [mm(lo), mm(hi)], volume: volumeProperties(parts[0]!.shape!).volume * 1e9 };
+    const { partNumber, mass } = (metadata(model).parts as { partNumber?: string; mass?: number }[])[0]!;
+    return { bounds: [mm(lo), mm(hi)], volume: volumeProperties(parts[0]!.shape!).volume * 1e9, partNumber, mass };
 }
 
 const expectNear = (actual: Vec3, expected: Vec3): void => {
@@ -60,10 +64,15 @@ it.each([
 it.each<Record<string, string>>([{}, { driveMotor: "FALCON_500", wheel: "MOLDED" }, { layout: "B", driveMotor: "NEO", wheel: "TREADED" }])(
     "the MAXSwerve %j is one part in the frame's corner, on the floor",
     (choices) => {
-        const { bounds } = module(choices);
+        const { bounds, partNumber, mass } = module(choices);
         expectNear(bounds[0], [0, 0, MEASURED[0][2]]);
         expect(Math.abs(bounds[1][0] - FOOTPRINT)).toBeLessThan(TOLERANCE);
         expect(Math.abs(bounds[1][1] - FOOTPRINT)).toBeLessThan(TOLERANCE);
+        expect(partNumber).toBe("REV-21-3005");
+        if (Object.keys(choices).length === 0) {
+            // REV's published weight without motors, then the default's Kraken X60 and NEO 550 as published
+            expect(mass).toBeCloseTo(2.853884 * 0.45359237 + KRAKEN_X60 + NEO_550, 6);
+        }
     },
     600_000
 );

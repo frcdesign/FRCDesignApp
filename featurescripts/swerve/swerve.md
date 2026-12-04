@@ -50,7 +50,9 @@ The configuration only offers what each model has, so the first two show only in
 | --- | --- |
 | Module | The model's name, and its layout where it has more than one: `MK5n Swerve Module (A)` |
 
-Its vendor is the module's vendor's full name. It has no material: its parts are of several.
+Its vendor is the module's vendor's full name. It has no material: its parts are of several. Its part number is the
+model's `partNumbers`, and its mass is overridden to the model's `weights`, the vendor's published weight without
+motors, plus each chosen motor's published mass.
 
 ## How it works
 
@@ -145,6 +147,11 @@ the bracket.
   21,772 mm³.
 - Standoffs, gears, bearings and the steering gearbox are cylinders, with a bore where every layer has one round the
   axis.
+- Two turned parts are `revolve`s of their measured radii, with the fillet where a gear meets its narrower neck:
+  - the drive's bevel pinion on its shaft, under the spur gear, with a 1 mm fillet;
+  - the steering gear between its hubs, with 0.38 mm fillets.
+
+  A scan of every solid's toroidal faces finds no other such fillet on a turned part.
 - The wheel is a 3 in cylinder on the hub, as wide as each wheel's tread, read from the Swerve document's REV MAXSwerve
   (Simplified) Part Studio: the library has no MAXSwerve wheel. Its axle runs along the module's diagonal, as the
   assembly has it.
@@ -155,7 +162,12 @@ the bracket.
 
 Screws, nuts and what's hidden inside the fork and wheel (bearings, the bevel gears, the drive shaft) are left out.
 
-Built, layout A with a NEO Vortex, the spiky wheel and the bracket is 783 cm³ against the export's 635 cm³: the gears
+Its part number is REV-21-3005 for every option: REV sells the wheels and motors apart, and the kit holds the bracket.
+REV publishes its weight only with a motor: 1720 g (3.80 lb) with a NEO. Its weight is that less the NEO's published
+425.5 g, 2.853884 lb. REV doesn't say whether it counts the NEO 550, the wheel or the bracket, so it's the same for
+every option.
+
+Built, layout A with a NEO Vortex, the spiky wheel and the bracket is 781 cm³ against the export's 635 cm³: the gears
 and the gearbox are solid cylinders. `fs/tests/featurescript/swerve-rev-geometry.test.ts` checks its bounds and
 volume, and that a few variants make one part.
 
