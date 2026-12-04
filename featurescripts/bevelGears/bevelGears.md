@@ -111,8 +111,8 @@ kind's tolerance:
 
 | Kind | Gears | Tolerance | Worst volume error |
 | --- | --- | --- | --- |
-| `hub`: pinions and miter gears on a hub | WCP-0751, WCP-2140, WCP-2141, WCP-2437, WCP-2440, WCP-0276, am-4869, am-2621, am-3772, am-3776, TTB-S-015, TTB-S-08 | HUB_TOL | HUB_WORST |
-| `ring`: flat ring gears on a web, a hole circle through it | WCP-2438, WCP-2439, WCP-2441, WCP-2442, WCP-0233, WCP-0453, am-2620, TTB-S-016, TTB-S-07 | RING_TOL | RING_WORST |
+| `hub`: pinions and miter gears on a hub | WCP-0751, WCP-2140, WCP-2141, WCP-2437, WCP-2440, WCP-0276, am-4869, am-2621, am-3772, am-3776, TTB-S-015, TTB-S-08 | 2% | +1.6% (WCP-0276) |
+| `ring`: flat ring gears on a web, a hole circle through it | WCP-2438, WCP-2439, WCP-2441, WCP-2442, WCP-0233, WCP-0453, am-2620, TTB-S-016, TTB-S-07 | 1% | -0.39% (WCP-2441, WCP-2442) |
 
 Left out, each under 0.1% of a gear's volume: chamfers under 0.02 in. on hubs' back edges, counterbores' and recesses'
 edges, and am-4869's bore. WCP-0233 and WCP-0453's web stops 0.007 in. short of its recess's wall, and their hubs

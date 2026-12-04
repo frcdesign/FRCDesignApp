@@ -15,6 +15,7 @@ export interface BevelGearKind {
 export const HUB: BevelGearKind = {
     id: "hub",
     models: ["WCP-0751", "WCP-2140", "WCP-2141", "WCP-2437", "WCP-2440", "WCP-0276", "am-4869", "am-2621", "am-3772", "am-3776", "TTB-S-015", "TTB-S-08"],
+    // WCP-0276 is 1.6% over
     tolerance: 0.02
 };
 
@@ -22,7 +23,7 @@ export const HUB: BevelGearKind = {
 export const RING: BevelGearKind = {
     id: "ring",
     models: ["WCP-2438", "WCP-2439", "WCP-2441", "WCP-2442", "WCP-0233", "WCP-0453", "am-2620", "TTB-S-016", "TTB-S-07"],
-    tolerance: 0.02
+    tolerance: 0.01
 };
 
 export const KINDS: readonly BevelGearKind[] = [HUB, RING];
