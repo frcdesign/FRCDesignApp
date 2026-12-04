@@ -42,6 +42,34 @@
             "vendor": "WCP",
             "belt": "HTD_5MM",
             "bore": "SPLINE_XS",
+            "teeth": "T12_ALUMINUM_LONG",
+            "width": "MM_9"
+          },
+          "name": "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1017",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
+            "teeth": "T12_ALUMINUM_LONG",
+            "width": "MM_15"
+          },
+          "name": "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1018",
+          "url": "https://wcproducts.com/products/htd-timing-pulleys",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "belt": "HTD_5MM",
+            "bore": "SPLINE_XS",
             "teeth": "T14_ALUMINUM",
             "width": "MM_9"
           },
@@ -941,7 +969,7 @@
           },
           "name": "48 Tooth HTD Pulley - Bearing / Hub Bore",
           "vendor": "ThriftyBot",
-          "partNumber": "TTB-48T",
+          "partNumber": "TTB-0128",
           "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore",
           "material": "Aluminum - 6061"
         },
@@ -1020,6 +1048,32 @@
       "overallWidth": 0.022225,
       "partNumber": "WCP-2577",
       "url": "https://wcproducts.com/products/splinexs-htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T12_ALUMINUM_LONG",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_9",
+      "pitchDiameter": 0.019098593,
+      "overallWidth": 0.01905,
+      "partNumber": "WCP-1017",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
+    },
+    {
+      "vendor": "WCP",
+      "belt": "HTD_5MM",
+      "bore": "SPLINE_XS",
+      "teeth": "T12_ALUMINUM_LONG",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "MM_15",
+      "pitchDiameter": 0.019098593,
+      "overallWidth": 0.0317373,
+      "partNumber": "WCP-1018",
+      "url": "https://wcproducts.com/products/htd-timing-pulleys"
     },
     {
       "vendor": "WCP",
@@ -1949,7 +2003,7 @@
       "width": "MM_18_5",
       "pitchDiameter": 0.076394373,
       "overallWidth": 0.022691,
-      "partNumber": "TTB-48T",
+      "partNumber": "TTB-0128",
       "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore"
     },
     {
