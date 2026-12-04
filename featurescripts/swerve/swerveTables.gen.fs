@@ -875,6 +875,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2.375, 2.375],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.8125 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "x-fork-leg", "transform" : [[0, 1, 0, 2.375], [-1, 0, 0, 2.375], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "x-fork-leg", "transform" : [[0, 1, 0, 2.375], [-1, 0, 0, 2.375], [0, 0, 1, 0]], "when" : undefined },
@@ -940,6 +942,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2.375, 2.375],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.8125 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "x-fork-leg", "transform" : [[0, 1, 0, 2.375], [-1, 0, 0, 2.375], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "x-fork-leg", "transform" : [[0, 1, 0, 2.375], [-1, 0, 0, 2.375], [0, 0, 1, 0]], "when" : undefined },
@@ -1062,6 +1066,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2.5, 2.5],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.75 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "x2-fork-arm-bosses", "transform" : [[0, 1, 0, 2.5], [-1, 0, 0, 2.5], [0, 0, 1, -3.75]], "when" : undefined },
             { "part" : "x2-fork-arm", "transform" : [[0, 1, 0, 2.5], [-1, 0, 0, 2.5], [0, 0, 1, -3.75]], "when" : undefined },
@@ -1195,6 +1201,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2, 2],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.125 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "x2s-axle", "transform" : [[0.707107, 0, -0.707107, 2], [-0.707107, 0, -0.707107, 2], [0, 1, 0, -1.375]], "when" : undefined },
             { "part" : "x2s-wheel-molded", "transform" : [[0.707107, 0, -0.707107, 2], [-0.707107, 0, -0.707107, 2], [0, 1, 0, -1.375]], "when" : { "wheel" : [SwerveWheel.MOLDED] } },
@@ -1276,6 +1284,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2, 2],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.125 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "x2s-axle", "transform" : [[0.707107, 0, -0.707107, 2], [-0.707107, 0, -0.707107, 2], [0, 1, 0, -1.375]], "when" : undefined },
             { "part" : "x2s-wheel-molded", "transform" : [[0.707107, 0, -0.707107, 2], [-0.707107, 0, -0.707107, 2], [0, 1, 0, -1.375]], "when" : { "wheel" : [SwerveWheel.MOLDED] } },
@@ -1447,6 +1457,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [1.75, 1.75],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -2.78125 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [],
         "parts" : [
             { "part" : "xs-fork-leg", "transform" : [[0, 1, 0, 1.75], [-1, 0, 0, 1.75], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "xs-fork-leg", "transform" : [[0, 1, 0, 1.75], [-1, 0, 0, 1.75], [0, 0, 1, 0]], "when" : undefined },
