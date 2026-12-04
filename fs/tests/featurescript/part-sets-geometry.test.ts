@@ -88,27 +88,6 @@ it.each([
     expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.01);
 }, 120_000);
 
-it.each([
-    // Built from the layers measured from each vendor's STEP file: hubs, doubles, plates and billets
-    [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL", chain: "ANSI_25" }, "REV-21-2016"],
-    [{ vendor: "REV", bore: "MAX_SPLINE", teeth: "T40_ALUMINUM_BILLET", chain: "ANSI_25" }, "REV-21-3370"],
-    [{ vendor: "REV", bore: "HEX_1_2", teeth: "T16_STEEL_DOUBLE", chain: "ANSI_25" }, "REV-21-2012"],
-    [{ vendor: "AM", bore: "BEARING", teeth: "T32_ALUMINUM", chain: "ANSI_25" }, "am-4781"],
-    [{ vendor: "TTB", bore: "BEARING", teeth: "T36_ALUMINUM_BILLET", chain: "ANSI_25" }, "TTB-0248"],
-    [{ vendor: "WCP", bore: "FALCON", teeth: "T10_STEEL", chain: "ANSI_25" }, "WCP-0582"]
-])("sprockets %j measure the vendor's model of %s", (choices, sku) => {
-    const ref = studios.get("sprockets/sprocket")!;
-    const model = build(evaluator, ref, configuration(ref.studio, choices));
-    expect(model.parts()).toHaveLength(1);
-    const volume = model.parts().reduce((sum, body) => sum + volumeProperties(body.shape!).volume, 0);
-    // What sprocketTables.ts's `measureLayers` read of the vendor's STEP file, in cubic inches
-    const measurements = JSON.parse(fs.readFileSync(join(config.codeDir, "sprockets", "vendor", "measured-sprockets.json"), "utf8")) as {
-        parts: Record<string, { volume: number }>;
-    };
-    // Layers miss a little: hubs' chamfers and fillets, and what's beside a row past its core
-    expect(Math.abs(volume / 0.0254 ** 3 / measurements.parts[sku]!.volume - 1)).toBeLessThan(0.05);
-}, 120_000);
-
 it("a measured sprocket's countersinks are cones, not steps", () => {
     // am-4773: its bore's countersink at each end
     const ref = studios.get("sprockets/sprocket")!;

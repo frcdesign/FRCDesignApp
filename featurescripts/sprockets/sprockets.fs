@@ -10,6 +10,7 @@ import(path : "chain/chainCommon.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "sprockets/sprocketTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
+import(path : "sprockets/sprocketPockets.fs", version : "");
 
 /**
  * Every vendor's sprockets FRCDesignLib carries, generated for FRCDesignApp, in a Part Studio whose configuration sets
@@ -17,7 +18,7 @@ import(path : "core/choices.fs", version : "");
  * enums, with no conditions.
  *
  * Each sprocket is built along the Z axis, centered on its teeth, with ANSI teeth. WCP's have WCP's hubs, bores, pockets
- * and engraving; the rest, and WCP's Falcon pinion, the layers measured from their vendors' STEP files. It has a mate
+ * and engraving; the rest, and WCP's Falcon pinion, are turned from dimensions measured off their vendors' STEP files. It has a mate
  * connector at the origin pointing up, one on its top pointing up, and one on its bottom pointing down.
  */
 
@@ -25,7 +26,7 @@ import(path : "core/choices.fs", version : "");
 // fs check: ignore small-constant: a depth WCP models, not a tolerance
 const ENGRAVING_DEPTH = 0.001 * inch;
 
-// How far a measured sprocket's rows of teeth reach into its layers
+// How far a turned sprocket's rows of teeth reach into its section
 // fs check: ignore small-constant: an overlap, so the bodies unite
 const CORE_OVERLAP = 0.002 * inch;
 
@@ -66,10 +67,10 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         const sprocket = choices.made;
         const tipRadius = ansiOutsideDiameter(sprocket.chainType, sprocket.teeth) / 2;
 
-        // 1. Its plate, toothed, and its hub through it; or its rows of teeth and the layers measured inside them
-        if (sprocket.layers != undefined)
+        // 1. Its plate, toothed, and its hub through it; or its rows of teeth and the section measured inside them
+        if (sprocket.builder == "turned")
         {
-            buildLayers(context, id, sprocket);
+            buildTurned(context, id, sprocket);
         }
         else
         {
@@ -167,16 +168,7 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         }
         if (sprocket.pockets != undefined)
         {
-            subtract(context, id + "pockets", sprocketBody, extrudeSketch(context, id + "pocketTool", XY_PLANE, function(sketch is Sketch)
-                    {
-                        for (var i, pocket in sprocket.pockets)
-                        {
-                            for (var j, angle in pocket.angles)
-                            {
-                                skDataArray(sketch, "pocket" ~ i ~ "_" ~ j, { "sketchDataArray" : transformSketchData(pocket.outline, rotation2d(angle)) });
-                            }
-                        }
-                    }, undefined));
+            cutPockets(context, id + "pocketTool", sprocketBody, sprocket.pockets);
         }
         if (sprocket.text != undefined)
         {
@@ -191,8 +183,8 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
                     }, ENGRAVING_DEPTH));
         }
 
-        // OpenCascade can leave specks of a measured sprocket where its teeth's chamfers meet its layers
-        if (sprocket.layers != undefined)
+        // OpenCascade can leave specks of a turned sprocket where its teeth's chamfers meet its section
+        if (sprocket.builder == "turned")
         {
             var specks = [];
             for (var body in evaluateQuery(context, sprocketBody))
@@ -482,15 +474,15 @@ export function chamferSections(bottom is ValueWithUnits, top is ValueWithUnits,
 }
 
 /**
- * A sprocket measured from its vendor's STEP file: each row of its teeth, inside out to its `core`, and each of its
- * layers (see sprocketTables.ts's `measureLayers`), united.
+ * A turned sprocket (sprockets/lib/turned.ts): each row of its teeth, inside out to its `core`, and its `section`
+ * (points in the profile plane, its outer edge then down the axis) revolved, united.
  */
-function buildLayers(context is Context, id is Id, sprocket is map)
+function buildTurned(context is Context, id is Id, sprocket is map)
 {
     for (var i, row in sprocket.rows)
     {
         const bottom = plane(vector(0 * meter, 0 * meter, row.bottom), Z_DIRECTION, X_DIRECTION);
-        // Into its layers a little, so they unite
+        // Into the section a little, so they unite
         const profile = sketchAnsiSprocketProfile(context, id + ("row" ~ i), bottom, sprocket.chainType, sprocket.teeth, sprocket.clocking,
             sprocket.core - CORE_OVERLAP);
         opExtrude(context, id + ("rows" ~ i), {
@@ -500,39 +492,18 @@ function buildLayers(context is Context, id is Id, sprocket is map)
                     "endDepth" : row.top - row.bottom
                 });
     }
-    for (var i, layer in sprocket.layers)
+    var section = [];
+    for (var i, point in sprocket.section)
     {
-        if (layer.points == [])
-        {
-            continue;
-        }
-        const bottom = plane(vector(0 * meter, 0 * meter, layer.bottom), Z_DIRECTION, X_DIRECTION);
-        const sketchId = id + ("layer" ~ i);
-        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : bottom });
-        sketchSection(sketch, "section", layer.profile);
-        skSolve(sketch);
-        var regions = [];
-        for (var point in layer.points)
-        {
-            regions = append(regions, qSketchRegion(sketchId)->qContainsPoint(planeToWorld(bottom, point)));
-        }
-        opExtrude(context, id + ("layers" ~ i), {
-                    "entities" : qUnion(regions),
-                    "direction" : Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : layer.top - layer.bottom
-                });
+        section = append(section, { "operation" : SketchOperation.LINE, "start" : point, "end" : sprocket.section[(i + 1) % size(sprocket.section)] });
     }
-    var bodies = [];
+    const body = revolveSections(context, id + "section", [section as SketchDataArray]);
+    var bodies = [body];
     for (var i = 0; i < size(sprocket.rows); i += 1)
     {
         bodies = append(bodies, qCreatedBy(id + ("rows" ~ i), EntityType.BODY));
     }
-    for (var i = 0; i < size(sprocket.layers); i += 1)
-    {
-        bodies = append(bodies, qCreatedBy(id + ("layers" ~ i), EntityType.BODY));
-    }
-    opBoolean(context, id + "layersUnion", {
+    opBoolean(context, id + "turnedUnion", {
                 "tools" : qUnion(bodies),
                 "operationType" : BooleanOperationType.UNION
             });

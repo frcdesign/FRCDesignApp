@@ -12,7 +12,7 @@ Studio whose configuration sets every parameter. It makes:
 
 VEX's sprockets aren't made, but the three 3/8 in hex hub sprockets WCP sells under VEX's part numbers, as WCP's.
 
-Files: `sprockets.fs` (the feature), `sprocketTables.ts` (the catalog, the enums and data in `sprocketTables.gen.fs`,
+Files: `sprockets.fs` (the feature), `sprocketPockets.fs` (pockets), `lib/` (the kinds, below), `sprocketTables.ts` (the catalog, the enums and data in `sprocketTables.gen.fs`,
 the Part Studio's configuration, and FRCDesign's manifest `sprockets.gen.json`). `vendor/` holds WCP's drawings,
 `wcp-sprockets.json`, what's read from WCP's STEP files, and `measured-sprockets.json`, what's read from the other
 vendors' (below).
@@ -92,9 +92,10 @@ each, so they aren't kept):
   the sprocket engraving it largest (`SPROCKET_GLYPHS`); every face of the engraving is checked against the letter it's
   read as by its holes.
 - A plate sprocket's pockets: every hole in its plate's bottom face but the bore, each outline kept once, turned so its
-  centroid is on +X (`SPROCKET_POCKETS`), with the angles each is turned to.
+  centroid is on +X, with the angles each is turned to. The `wcpPlate` kind (below) reads them as shapes; no outline
+  is kept in the tables.
 
-### Measured in layers
+### Measured
 
 The rest are built from what `npx tsx featurescripts/sprockets/sprocketTables.ts layers <folder> [part numbers]`
 (`measureLayers`) reads from each vendor's STEP file, `<part number>.step` in the folder, into
@@ -127,14 +128,56 @@ The rest are built from what `npx tsx featurescripts/sprockets/sprocketTables.ts
    measured (its nearest and furthest from the axis, and the angle of the furthest). Slices whose sections are the
    same are one layer.
 
-`librarySprocket` builds it as its rows of ANSI teeth, each out from a little inside its core
-(`sketchAnsiSprocketProfile` with a `core`), and each layer extruded from its section (`sketchSection`), united.
-It cuts its bore, then revolves away its rows' chamfers and what's past each of its bore's countersinks
-(`coneTriangle`), one by one, so a countersink is smooth. A hub's chamfers (cones facing out) are left square: the
-offline evaluator fails cutting some (REV-21-2019's and REV-21-3706's). The bore is its `BoreSpec`: hexes turned to the vendor's corner, 1.125 in round 1.126 in, MAXSpline at no fit,
-and the Falcon spline WCP-0582's own outline (`SPROCKET_BORES`).
-
 The measurements run one STEP file to a process: OpenCascade runs out of memory, or crashes, over many in one.
+
+### Kinds
+
+A measured sprocket, and a WCP plate's pockets, are built by its kind: a builder from a few dimensions, measured off
+what's read of its STEP file when `fs gen` writes the tables. `lib/kinds.ts` lists the kinds, and each kind's file in
+`lib/` lists its sprockets:
+
+| Kind | Sprockets | Built as | Tolerance |
+| --- | --- | --- | --- |
+| `wcpPlate` | WCP's #25 and #35 plates | Its family's plate, cut by hole rings, slots and windows clipped round bosses | 0.5% |
+| `hub` | AndyMark's, REV's and The Thrifty Bot's hub sprockets, and WCP-0582 | Turned | 11% |
+| `double` | The doubles: two rows of teeth and a spacer | Turned | 3% |
+| `plate` | AndyMark's, REV's and The Thrifty Bot's plates | Turned, cut by hole rings, slots, windows and bands | 3% |
+| `billet` | REV's and The Thrifty Bot's billets, pocketed from both faces | Turned, cut by its pockets: hexes, windows, bands, holes and outlines | 7% |
+
+A turned sprocket (`lib/turned.ts`, `buildTurned`) is its rows of ANSI teeth, each out from a little inside its core
+(`sketchAnsiSprocketProfile` with a `core`), and a section revolved about the axis, united. The section is each
+layer's outer radius, from bottom to top, sloped down each cone on it that isn't a countersink. A cone reaching into
+the teeth stops at its layer's radius: the teeth are the rows'.
+
+Its pockets are read off each layer's holes (`lib/pockets.ts`'s `readLoop`), each as the first shape it fits. Arcs
+of one circle are joined first, as a measured loop splits a circle where it crosses an axis.
+
+- a hole: a circle;
+- a slot: the hull of two circles, where holes overlap;
+- a hex: a hexagon, its corners filleted, as The Thrifty Bot's hub pockets;
+- a window: one of a ring between spokes of one width, its corners filleted (`windowSection`, `core/windows.fs`);
+- a band: a window with parallel sides, between circles about the axis, its corners filleted;
+- an outline: any other loop, kept as its entities.
+
+Pockets at one angle in touching layers are one pocket, cut between the lowest and highest. Pockets cut the same
+heights are one group, each shape drawn at every angle it's at (`cutPockets`, `sprocketPockets.fs`). A pocket reaching
+a face is cut from past it. A hub's marking groove, where a layer's edge reaches in to its bore, is a slot from the
+axis out past the hub.
+
+Then it cuts the bore, and revolves away its rows' chamfers and what's past each of its bore's countersinks
+(`coneTriangle`), one by one, so a countersink is smooth. The bore is its `BoreSpec`: hexes turned to the vendor's
+corner, 1.125 in round 1.126 in, MAXSpline at no fit, and the Falcon spline WCP-0582's own outline (`SPROCKET_BORES`).
+
+A WCP plate (`lib/wcp.ts`) is its family's plate, cut by the pockets read off WCP's outlines: 0.196 in hole rings,
+slots where two overlap, and windows. A window clipped round the 0.25 in bosses on the holes 1.118 in out is
+`clippedWindowSection` (`core/windows.fs`): the boss's arc stands in for the window's edge, filleted into the rest. Its
+inner edge and fillets are the others' in its ring.
+
+Every measured sprocket has a kind: none is built from its layers.
+
+The geometry tests (`fs/tests/featurescript/sprockets-*.test.ts`) build every sprocket a kind lists, a few kinds to a
+file. Each must be one part, a turned one its STEP file's width to
+0.002 in, and its STEP file's volume to the kind's tolerance.
 
 ### The feature
 
@@ -146,12 +189,12 @@ The measurements run one STEP file to a process: OpenCascade runs out of memory,
    the vendor's are, and extrudes it through the plate. Per gap: a seating curve, then each side's working curve, a line
    tangent to it and to the topping curve, and the topping curve out to the outside diameter, `P (0.6 + cot(180°/N))`.
    WCP's sprockets have this form: their seats, working and topping curves' centers, and tips measure it. A measured
-   sprocket has a row of these for each of its rows, and its layers (above).
+   sprocket has a row of these for each of its rows, and its section or layers (above).
 3. Revolves a WCP hub's half section (`SPROCKET_HUBS`), and unions it and the plate.
 4. Cuts its teeth's chamfers: a wedge revolved past each face of each row (`chamferSections`).
 5. Cuts its bore with core/bore.fs's `boreTool`, turned as its vendor's is, and a keyway where it has one; or a
    measured bore's outline.
-6. Cuts the slot across a WCP hub's top, its pockets through it, and its engraving 0.001 in deep into its face.
+6. Cuts the slot across a WCP hub's top, its pockets (`cutPockets`), and its engraving 0.001 in deep into its face.
 7. Adds its mate connectors on the axis: at the origin pointing up (`mateConnector`); its top, pointing up
    (`topMateConnector`); and its bottom, pointing down (`bottomMateConnector`). Then it deletes the sketches and sets
    the part's properties (`setPartProperties`, in `core/libraryPart.fs`).
@@ -168,13 +211,27 @@ There are no `try`s.
   Thrifty Bot publishes no STEP file for it.
 - FRCDesignLib's legacy AndyMark plates (32, 38 and 66 tooth #25; 22 and 24 tooth #35) and its 40 tooth #35 black
   AndyMark plate aren't made.
-- A measured sprocket's layers are prismatic but for its bore's countersinks. Its hub's chamfers are square corners. Slopes that aren't coaxial cones are steps,
-  each layer cut at its middle: fillets (tori) where a hub meets a plate, and countersinks on pockets and bolt holes.
-  Anything across the axis (set screw holes) is left out, and engraving less than 0.012 in deep too. Its teeth are
-  ANSI's, not its vendor's.
-- Built offline, every measured sprocket is within 11% of its STEP file's volume, and 91 of 98 within 5%. The furthest are REV's small steel and MAXSpline hub sprockets (REV-21-2014, -2015, -3706, -3707, -3714),
-  6 to 11% light, whose teeth narrow into their hubs; and REV's #35 billet sprockets of 76 and 80 teeth, 5 to 6% heavy.
-- REV-21-3374 and REV-21-3386 build as three bodies offline: the sprocket and two slivers 0.25 in or more across.
+- A turned sprocket is a revolved section, its rows of teeth, and pockets cut straight through between two heights.
+  Its hub's chamfers are cones; fillets (tori) where a hub meets a plate are steps, as are countersinks on pockets and
+  bolt holes. Anything across the axis (set screw holes) is left out, and engraving less than 0.012 in deep too. Its
+  teeth are ANSI's, not its vendor's.
+- Built offline, each kind's sprockets are within its tolerance of their STEP files' volumes. The furthest:
+  - `wcpPlate`: WCP-2002, 0.36% heavy.
+  - `hub`: REV-21-3706 and REV-21-3707, 11 tooth #35, 10.8% and 10.5% light; REV-21-2015 and REV-21-3714, 6% light.
+    Their teeth flare into their hubs past their rows, which the measurements don't reach. The rest are within 5%.
+  - `double`: TTB-0258, 2.6% light.
+  - `plate`: am-4792, 2.6% light.
+  - `billet`: REV-21-3731, the 80 tooth #35, 6.2% heavy; REV's other #35 billets up to 5.5% heavy.
+- Pockets that fit none of the shapes are kept as outlines: each one loop of lines and arcs, its exact edge in one
+  layer, cut between two heights.
+  - REV-21-1972: its six windows. Two have a straight inner edge, and four wrap round a boss with straight runs
+    where WCP's have fillets.
+  - REV's billets (REV-21-3370 to REV-21-3386, REV-21-3718 to REV-21-3731): truss pockets between slanted spokes, pockets
+    bounded by a chord beside the bore, and bands notched by a step in their inner edge. Each has its own angles and
+    fillets, so no one shape fits a ring of them.
+  - The Thrifty Bot's #35 billets (TTB-0245, TTB-0249, TTB-0285): windows whose sides are arcs.
+- The offline evaluator's OpenCascade (wasm) fails or crashes now and then after building many sprockets in one
+  process: "memory access out of bounds", or Node dying while compiling it. Each such sprocket builds alone.
 - Every measured 8 mm keyed bore is WCP's: 8 mm, with a 2 mm key 5 mm from the axis.
 - WCP's 16 to 18 tooth #25 hub sprockets' older models place their seats a few thousandths off ANSI's; they're built
   to ANSI.
@@ -182,4 +239,5 @@ There are no `try`s.
   close fit, the nearest.
 - WCP's working curves measure 0.0003 in smaller in radius than ANSI's.
 - The letters are WCP's outlines, each placed rigidly at its angle, so a letter's baseline is straight where WCP's
-  follows the arc.
+  follows the arc. They stay outlines (`SPROCKET_GLYPHS`): a letter is a font's shape, with no dimensions to measure,
+  and the offline evaluator doesn't draw sketch text.
