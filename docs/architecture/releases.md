@@ -373,6 +373,7 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 | An example edited in Onshape       | The old thumbnail shows                     | The owner's **Reload**     |
 | A push's build fails part way      | The group keeps the last push's studios     | Push FeatureScripts again  |
 | The contributor can't edit the doc | Push FeatureScripts offers Preview settings | Choose or create another   |
+| No document is chosen              | Push FeatureScripts offers Preview settings | Create or choose one       |
 
 ## Decisions
 

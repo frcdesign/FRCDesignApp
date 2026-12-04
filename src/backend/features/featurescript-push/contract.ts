@@ -19,7 +19,7 @@ export interface PushResult {
     created: string[];
     updated: string[];
     unchanged: number;
-    /** The run building the changed part sets; undefined when the branch changed none, or the document is the backend. */
+    /** The run building the changed part sets; undefined when the branch changed none. */
     building?: PushBuild;
 }
 
@@ -45,7 +45,7 @@ export interface PushBuildStatus {
 
 /** GET /api/featurescripts/push-target */
 export interface PushTarget {
-    /** The user's FeatureScript document; undefined before staging grants one. */
+    /** The user's FeatureScript document; undefined until they choose one. */
     documentId?: string;
     canEdit: boolean;
     /** Back to staging, whose build menu holds the FeatureScript document's setting. */

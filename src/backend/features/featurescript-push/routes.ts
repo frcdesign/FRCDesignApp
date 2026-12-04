@@ -25,10 +25,11 @@ function requirePreview(c: AppContext): void {
     if (!isPreview(c)) throw internalError("Not found", HttpStatus.NOT_FOUND);
 }
 
-/** The FeatureScript document staging granted this session. */
+/** The contributor document staging granted this session; undefined for none, or the backend. */
 async function grantedDocument(c: AppContext): Promise<string | undefined> {
     const session = await getSession(c.env.KV, getSessionId(c));
-    return session.featureScriptDocumentId;
+    const documentId = session.featureScriptDocumentId;
+    return documentId === BACKEND_DOCUMENT_ID ? undefined : documentId;
 }
 
 async function canEdit(c: AppContext, documentId: string): Promise<boolean> {
@@ -72,19 +73,14 @@ featureScriptPushRoutes.post(
             );
         }
         const { overwrite } = c.req.valid("json");
-        const isBackend = documentId === BACKEND_DOCUMENT_ID;
         const result: PushResult = await pushFeatureScripts(
             await c.var.getOnshapeApi(),
             bundle,
             documentId,
-            new Set(overwrite),
-            isBackend ? bundle.backendElementIds : {}
+            new Set(overwrite)
         );
         const workflow = c.env.PUSH_BRANCH_WORKFLOW;
-        // Only the Onshape workflow writes the backend's studios and versions
-        const builds =
-            !isBackend &&
-            (bundle.partSets.length > 0 || bundle.features.length > 0);
+        const builds = bundle.partSets.length > 0 || bundle.features.length > 0;
         if (result.conflicts.length === 0 && builds && workflow) {
             const instance = await workflow.create({
                 params: { sessionId: getSessionId(c), documentId }

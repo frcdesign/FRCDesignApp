@@ -14,10 +14,8 @@ export interface LivePreview {
 }
 
 export interface PreviewSettings {
-    /** The document Push FeatureScripts writes to. */
-    featureScriptDocumentId: string;
-    /** It's fs.toml's backend document, chosen by nobody. */
-    isBackendDocument: boolean;
+    /** The document Push FeatureScripts writes to; undefined until one is chosen. */
+    featureScriptDocumentId?: string;
 }
 
 /** GET /api/environments */
@@ -36,6 +34,6 @@ export const EnvironmentChoice = z.object({
 });
 
 export const SettingsUpdate = z.object({
-    /** A document's url or id; null for the backend document. */
+    /** A document's url or id; null clears it. */
     featureScriptDocument: z.string().max(500).nullable()
 });

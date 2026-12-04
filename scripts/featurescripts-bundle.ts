@@ -258,10 +258,7 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
         files,
         partSets: records.partSets,
         features: records.features,
-        paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort(),
-        backendElementIds: Object.fromEntries(
-            [...pathOf].map(([elementId, path]) => [path, elementId])
-        )
+        paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort()
     };
 }
 

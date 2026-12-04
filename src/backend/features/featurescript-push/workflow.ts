@@ -161,7 +161,7 @@ export async function runPushBranch(
         const modules = Object.values(studios).map((each) =>
             inCodeFolder(partSet, each.featureModule)
         );
-        const featureTabs = pairTabs(tabs, modules, {});
+        const featureTabs = pairTabs(tabs, modules);
         built[partSet.set] = {};
         for (const key of Object.keys(partSet.studios).sort()) {
             const entry = studios[key];
@@ -338,8 +338,7 @@ export async function runPushBranch(
         );
         const studios = pairTabs(
             versionTabs,
-            bundle.features.map((feature) => feature.path),
-            {}
+            bundle.features.map((feature) => feature.path)
         );
         for (const { path, ...feature } of bundle.features) {
             const tab = studios.get(path);

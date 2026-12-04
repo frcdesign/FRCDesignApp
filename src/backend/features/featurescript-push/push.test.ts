@@ -94,7 +94,6 @@ function bundle(
         branch: BRANCH,
         files,
         paths: [...files.map((each) => each.path), ...unchanged],
-        backendElementIds: {},
         commit: "c0ffee",
         partSets: [],
         features: []
@@ -329,28 +328,6 @@ describe("Push FeatureScripts", () => {
         });
         const main = onshape.tabs.find((tab) => tab.id === id(3))!;
         expect(main.contents).toContain(`import(path : "${id(1)}"`);
-    });
-
-    it("pairs a renamed tab by the element id fs-studios.json gives it", async () => {
-        const onshape = fakeOnshape([
-            {
-                id: id(1),
-                name: "Utilities",
-                contents: UTILS.replace("1", "0"),
-                microversionId: id(2)
-            }
-        ]);
-        const result = await pushFeatureScripts(
-            onshape.api,
-            bundle([
-                await file("core/utils.fs", UTILS, UTILS.replace("1", "0"))
-            ]),
-            DOC,
-            new Set(),
-            { "core/utils.fs": id(1) }
-        );
-        expect(result.updated).toEqual(["core/utils.fs"]);
-        expect(onshape.tabs).toHaveLength(1);
     });
 
     it("refuses studios that import each other", async () => {

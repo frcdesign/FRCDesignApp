@@ -284,10 +284,8 @@ interface LivePreview {
 }
 
 interface PreviewSettings {
-    /** The document Push FeatureScripts writes to. */
-    featureScriptDocumentId: string;
-    /** It's fs.toml's backend document, chosen by nobody. */
-    isBackendDocument: boolean;
+    /** The document Push FeatureScripts writes to; undefined until one is chosen. */
+    featureScriptDocumentId?: string;
 }
 
 /** GET /api/environments */
@@ -431,7 +429,7 @@ The seed's tooling:
 | `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status    | The Preview's life            |
 | A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                 | Until the pull request closes |
 | The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, thumbnails under `blob/`, render sources under `parts/` | Until the next Rebuild seed   |
-| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document; none is the backend document  | Until changed                 |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document                                | Until changed                 |
 | `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                        | 60 s                          |
 | `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                            | 30 days                       |
 
@@ -561,11 +559,11 @@ Preview knows where Push FeatureScripts writes.
 
 1. In a pull request's Preview, the build menu's **Push FeatureScripts** first
    asks `push-target` whether the user can edit their FeatureScript document.
-   If not, it offers **Back to staging**, whose menu has **Preview settings**.
+   If they chose none, or can't edit it, it offers **Back to staging**, whose
+   menu has **Preview settings**. The backend counts as none.
 2. `pushFeatureScripts` lists the main workspace's tabs, and pairs every
-   FeatureScript and image in the code folder with one (`pairTabs`). In the
-   backend document a path takes the tab `fs-studios.json` names; otherwise,
-   or when that tab is gone, the tab of its file name.
+   FeatureScript and image in the code folder with the tab of its file name
+   (`pairTabs`).
 3. For each file the branch changed, it compares Onshape's copy (O), without
    its push record, with the file (L) and the file at the merge-base (B), as
    [`fs push` does](../featurescripts/fs-cli.md#how-conflicts-are-detected):
@@ -583,8 +581,7 @@ Preview knows where Push FeatureScripts writes.
    before included. Each write ends with the push record: this branch and the
    file's hash.
 
-6. When the document isn't the backend and the branch changed a part set or
-   a FeatureScript, it starts `PushBranchWorkflow`. The button follows it
+6. When the branch changed a part set or a FeatureScript, it starts `PushBranchWorkflow`. The button follows it
    in a toast until it builds the sets, stores their records and places them
    ([releases.md](./releases.md#pushing-from-a-preview)).
 
@@ -645,14 +642,14 @@ with no Onshape session.
 - Only the owner signs the seed's Preview in.
 
 - Push FeatureScripts writes only to the main workspace of the user's
-  FeatureScript document.
+  FeatureScript document. With none chosen, it writes nothing, and never
+  the backend.
 - It resolves every import, of studios the branch changed or not, to the tab
   `pairTabs` pairs it with.
 - It overwrites a studio only when Onshape's copy is this branch's last push or
   what the branch started from, or the user says so.
 - Every studio it writes ends with a push record in the same call.
-- It never deletes a tab. It versions only the user's own document, never the
-  backend.
+- It never deletes a tab. It versions only the user's own document.
 - The picker's choice is per person and per browser; a closed pull request's
   choice, or a seed that doesn't answer, is dropped at the next `/init`. No
   choice leaves the panel on a build that isn't there.

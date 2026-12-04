@@ -63,8 +63,6 @@ export interface FeatureScriptBundle {
     files: BundledFile[];
     /** Every FeatureScript and image in the code folder, which imports name; images are pushed by `fs`, never here. */
     paths: string[];
-    /** The backend document's tab of each path, from fs-studios.json. */
-    backendElementIds: Record<string, string>;
     /** The part sets the branch changed; none on staging and main. */
     partSets: BundledPartSet[];
     /** The features the branch changed; none on staging and main. */
