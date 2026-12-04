@@ -330,8 +330,8 @@ operation fails the feature.
   | am-4418R (vectored intake) | +0.19% |
   | TTB-0010-LH (vectored intake) | +3.82% |
   | TTB-0010-RH (vectored intake, mirrored) | +3.84% |
-  | WCP-0353 (vectored intake) | +2.14% |
-  | WCP-0354 (vectored intake, mirrored) | +2.11% |
+  | WCP-0353 (vectored intake) | −0.36% |
+  | WCP-0354 (vectored intake, mirrored) | −0.34% |
 
   The SR wheels are heaviest: their bands holding axle ends keep their full radius, and 2 mm spokes leave them over.
   The hand-read layouts are lightest: their hubs build lighter than their windows are solved for.

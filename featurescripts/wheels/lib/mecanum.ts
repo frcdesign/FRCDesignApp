@@ -35,7 +35,7 @@ const LAYOUTS: Record<string, RollerLayout> = {
     },
     // 6 rollers round a core, on pins through two side plates each side
     "wcp/WCP-0353": {
-        roller: { radius: 6.5, endRadius: 6.25, half: 11, axleRadius: 1.5, axleHalf: 14.5 },
+        roller: { radius: 6.5, endRadius: 5.25, half: 11, axleRadius: 1.5, axleHalf: 14.5 },
         rows: [{ radius: 19.87, z: 0, count: 6, angle: 33, tilt: 45 }],
         hub: [
             { radius: 9.5, top: 5.25 },

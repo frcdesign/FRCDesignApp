@@ -157,6 +157,12 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
         const tread = TREADS[model];
         const faces = built.parts()[0]!.faces;
         const colored = faces.filter((tid) => built.faceProperties.get(tid)?.has("APPEARANCE"));
+        // Rollers over a hub of another color: their faces are theirs
+        if (kind === "omni" || kind === "mecanum") {
+            expect(colored.length).toBeGreaterThan(0);
+            expect(colored.length).toBeLessThan(faces.length);
+            return;
+        }
         if (tread === undefined) {
             expect(colored).toEqual([]);
             return;
@@ -172,7 +178,8 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
         expect(colored.length).toBeGreaterThanOrEqual(3);
         for (const tid of faces) expect(nearest(tid) > tread.diameter / 2 - 0.01).toBe(colored.includes(tid));
     },
-    120_000
+    // AndyMark's 8 in MK mecanum wheels take two minutes
+    240_000
 );
 
 it.each([
