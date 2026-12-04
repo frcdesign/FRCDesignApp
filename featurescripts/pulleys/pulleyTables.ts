@@ -18,9 +18,11 @@
  * which is WCP's simplest (12T's and 15T's: a 1.499 mm groove with 0.432 mm fillets, to Robot pulley's 1.49 mm and
  * 0.42 mm).
  *
- * The rest are layered: Robot pulley's teeth for their belt, round their vendor's own model cut into layers. WCP's HXL
- * pulleys are molded plastic (`MOLDED_SHAPES`, `SECTIONS`): a 9 mm one is two halves screwed together, each with its
- * flange, and a 5/16 in. slice has no flanges. Every other vendor's is `MEASURED_PULLEYS`, measured by `measurePulley`.
+ * The rest are measured from their vendors' models in layers, and each is built by its kind (lib/kinds.ts) from what's
+ * measured of them: Robot pulley's teeth for their belt, round a profile turned about the axis, with its holes, posts,
+ * pockets and bore. WCP's HXL pulleys are molded plastic (`MOLDED_SHAPES`, `SECTIONS`): a 9 mm one is two halves
+ * screwed together, each with its flange, and a 5/16 in. slice has no flanges. Every other vendor's is
+ * `MEASURED_PULLEYS`, measured by `measurePulley`. A measured one no kind builds is built from its layers.
  */
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -33,18 +35,13 @@ import { jsonDumps } from "../../fs/src/util/text.ts";
 import * as geometry from "../../fs/src/eval/geometry.ts";
 import { boreEnum } from "../core/lib/bores.ts";
 import {
-    interiorPoint,
     joined,
-    matchesEdgeForEdge,
     polygon,
-    sameFaces,
-    sameLoop,
-    sectionEntity,
     type SectionEntity,
     type SectionLayer,
-    simplified,
-    throughBore
 } from "../core/lib/sections.ts";
+import type { PulleyModel } from "./lib/kind.ts";
+import { kindOf } from "./lib/kinds.ts";
 
 export type { SectionEntity, SectionLayer };
 
@@ -337,9 +334,24 @@ export class Pulley {
         return this.spec?.material ?? (this.molded ? "PLASTIC" : "ALUMINUM");
     }
 
-    // Built from layers of its vendor's model: HXL ones, and every measured one
-    get layered(): boolean {
-        return this.molded || this.spec !== undefined;
+    /** What a kind measures it from (see lib/kind.ts). */
+    get model(): PulleyModel {
+        const layers = this.spec !== undefined ? this.measured.layers : SECTIONS[this.partNumber];
+        if (layers === undefined) throw new Error(`No sections for ${this.partNumber}: run pulleyTables.ts sections`);
+        const width = this.width_;
+        return {
+            partNumber: this.partNumber,
+            belt: this.belt,
+            bore: this.bore,
+            teeth: this.teeth,
+            layers,
+            teethSpan: this.spec !== undefined ? this.measured.teeth : [-width.teethWidth / 2, width.teethWidth / 2],
+            rootRadius: this.radii.root,
+            ...(this.spec !== undefined && this.measured.cones ? { cones: this.measured.cones } : {}),
+            ...(this.molded && width.overallWidth > width.teethWidth
+                ? { flange: { diameter: this.moldedShape.flangeDiameter, thickness: MOLDED_FLANGE_THICKNESS, chamfer: MOLDED_RIM_CHAMFER, round: MOLDED_RIM_ROUND } }
+                : {})
+        };
     }
 
     get measured(): Measured {
@@ -1147,111 +1159,6 @@ if (script !== null) {
 }
 
 
-// How thin a sloped layer is extruded rather than lofted, in two halves: its bottom's section, then its top's
-const THIN_LOFT = 0.3;
-
-/**
- * A layered pulley's layers as it's built, and its bore where it's cut once through them all (`throughBore`): splines
- * drawn as lines and arcs; a sloped layer lofted only where it's thicker than `THIN_LOFT` and its ends match edge for
- * edge, else in two halves; and alike layers joined.
- */
-export function builtLayers(measured: SectionLayer[]): { layers: SectionLayer[]; bore?: SectionEntity[] } {
-    const cut = throughBore(measured);
-    // A face too small to find a point in once simplified (an engraved letter's) keeps its splines
-    const tidy = (faces: SectionEntity[][][]): SectionEntity[][][] =>
-        faces.map((face) => {
-            const simple = face.map((loop) => simplified(joined(loop)));
-            try {
-                interiorPoint(simple);
-                return simple;
-            } catch {
-                return face.map(joined);
-            }
-        });
-    const raw = (faces: SectionEntity[][][]): SectionEntity[][][] => faces.map((face) => face.map(joined));
-    const matched = (bottom: SectionEntity[][][], top: SectionEntity[][][]): boolean =>
-        bottom.every((face, f) => face.every((loop, l) => matchesEdgeForEdge(loop, top[f]![l]!)));
-    const layers: SectionLayer[] = [];
-    const push = (layer: SectionLayer): void => {
-        const previous = layers.at(-1);
-        if (previous !== undefined && previous.topFaces === undefined && layer.topFaces === undefined && sameFaces(previous.faces, layer.faces)) {
-            previous.top = layer.top;
-        } else {
-            layers.push(layer);
-        }
-    };
-    for (const { bottom, top, faces: bottomFaces, topFaces: topEnd } of cut?.layers ?? measured) {
-        const faces = tidy(bottomFaces);
-        if (topEnd === undefined) {
-            push({ bottom, top, faces });
-            continue;
-        }
-        const topFaces = tidy(topEnd);
-        if (top - bottom >= THIN_LOFT && sameFaces(faces, topFaces)) {
-            push({ bottom, top, faces });
-        } else if (top - bottom >= THIN_LOFT && matched(faces, topFaces)) {
-            push({ bottom, top, faces, topFaces });
-        } else if (top - bottom >= THIN_LOFT && matched(raw(bottomFaces), raw(topEnd))) {
-            push({ bottom, top, faces: raw(bottomFaces), topFaces: raw(topEnd) });
-        } else {
-            const middle = pyRound((bottom + top) / 2, 4);
-            push({ bottom, top: middle, faces });
-            push({ bottom: middle, top, faces: topFaces });
-        }
-    }
-    return { layers, ...(cut ? { bore: simplified(cut.bore) } : {}) };
-}
-
-const BUILT = new Map<string, ReturnType<typeof builtLayers>>();
-
-function layersOf(pulley: Pulley): ReturnType<typeof builtLayers> {
-    const layers = pulley.spec !== undefined ? pulley.measured.layers : SECTIONS[pulley.partNumber];
-    if (layers === undefined) throw new Error(`No sections for ${pulley.partNumber}: run pulleyTables.ts sections`);
-    if (!BUILT.has(pulley.partNumber)) BUILT.set(pulley.partNumber, builtLayers(layers));
-    return BUILT.get(pulley.partNumber)!;
-}
-
-const loopCode = (loop: SectionEntity[]): string => `[${loop.map(sectionEntity).join(", ")}]`;
-
-/**
- * A layered pulley's layers, as FeatureScript: each one's heights, and its sketch and a point in each of its faces; or
- * a sloped one's loops, each its two ends, or one where it's straight.
- */
-function layerFields(pulley: Pulley): string {
-    const { layers } = layersOf(pulley);
-    return (
-        "[" +
-        layers
-            .map((layer) => {
-                const heights = `"bottom" : ${mm(layer.bottom)}, "top" : ${mm(layer.top)}`;
-                const topFaces = layer.topFaces;
-                if (topFaces !== undefined) {
-                    const lofts = layer.faces.map(
-                        (face, f) =>
-                            "[" + face.map((loop, l) => (sameLoop(loop, topFaces[f]![l]!) ? `[${loopCode(loop)}]` : `[${loopCode(loop)}, ${loopCode(topFaces[f]![l]!)}]`)).join(", ") + "]"
-                    );
-                    return `{ ${heights}, "lofts" : [${lofts.join(", ")}] }`;
-                }
-                const points = layer.faces.map((face, i) => {
-                    try {
-                        return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
-                    } catch (error) {
-                        throw new Error(`${pulley.partNumber}'s layer from ${layer.bottom} to ${layer.top} mm, face ${i}: ${(error as Error).message} (${JSON.stringify(face).slice(0, 300)})`);
-                    }
-                });
-                return `{ ${heights}, "profile" : [${layer.faces.flat(2).map(sectionEntity).join(", ")}], "points" : [${points.join(", ")}] }`;
-            })
-            .join(", ") +
-        "]"
-    );
-}
-
-/** A layered pulley's bore, cut once through its layers, as `skSection` draws it; or none, where its layers keep theirs. */
-function boreFields(pulley: Pulley): Record<string, string> {
-    const { bore } = layersOf(pulley);
-    return bore === undefined ? {} : { boreOutline: loopCode(bore) };
-}
-
 /** One configuration of the studio: its inputs' options, and the pulley it makes. */
 export class Record_ {
     constructor(
@@ -1347,66 +1254,48 @@ function properties(pulley: Pulley): Record<string, string> {
     };
 }
 
-/** A measured pulley's fields: where its teeth are, how far it reaches each way, and its layers. */
-function measuredFields(pulley: Pulley): string {
-    const { teeth } = pulley.measured;
+/** How far a kind's pulley reaches from its center: its sections' ends, its teeth's, or a molded one's flanges' faces. */
+function halfWidthOf(model: PulleyModel): number {
+    const ends = [...model.teethSpan, ...model.layers.flatMap((layer) => [layer.bottom, layer.top])].map(Math.abs);
+    return Math.max(...ends, model.flange ? model.teethSpan[1] + model.flange.thickness : 0);
+}
+
+/** A pulley a kind builds: its kind, teeth and width, what its kind measures of it, and its properties. */
+function kindFields(pulley: Pulley): string {
+    const kind = kindOf(pulley.partNumber)!;
     return fields({
+        kind: string(kind.id),
         teeth: number(pulley.teeth),
         belt: PulleyBelt.get(pulley.belt),
-        layered: "true",
-        teethBottom: mm(teeth[0]),
-        teethTop: mm(teeth[1]),
-        halfWidth: mm(pulley.width_.overallWidth / 2),
-        coreRadius: mm(pyRound(pulley.radii.core, 4)),
-        layers: layerFields(pulley),
-        ...boreFields(pulley),
-        ...(pulley.measured.cones
-            ? { coneSlivers: "[" + pulley.measured.cones.map((sliver) => "[" + sliver.flat().map(number).join(", ") + "]").join(", ") + "]" }
-            : {}),
+        halfWidth: mm(pyRound(halfWidthOf(pulley.model), 4)),
+        ...kind.fields(pulley.model),
+        ...(pulley.molded ? moldedText(pulley) : {}),
         ...properties(pulley)
     });
 }
 
-/** A molded pulley's fields: its widths, and a 9 mm one's flanges, recesses and engraving. */
-function moldedFields(pulley: Pulley): string {
+/** A molded pulley's engraving, on a 9 mm one's flanges. */
+function moldedText(pulley: Pulley): Record<string, string> {
     const width = pulley.width_;
     const shape = pulley.moldedShape;
-    const flanged = width.overallWidth > width.teethWidth;
-    return fields({
-        teeth: number(pulley.teeth),
-        belt: PulleyBelt.get(pulley.belt),
-        layered: "true",
+    if (width.overallWidth === width.teethWidth) return { molded: "true" };
+    return {
         molded: "true",
-        teethBottom: mm(-width.teethWidth / 2),
-        teethTop: mm(width.teethWidth / 2),
-        halfWidth: mm(width.overallWidth / 2),
-        coreRadius: mm(pyRound(coreRadius(pulley), 4)),
-        layers: layerFields(pulley),
-        ...boreFields(pulley),
-        ...(flanged
-            ? {
-                  flangeDiameter: mm(shape.flangeDiameter),
-                  rimChamfer: mm(MOLDED_RIM_CHAMFER),
-                  rimRound: mm(MOLDED_RIM_ROUND),
-                  textDiameter: mm(pyRound((shape.textInnerDiameter + shape.textOuterDiameter) / 2, 4)),
-                  textHeight: mm(pyRound((shape.textOuterDiameter - shape.textInnerDiameter) / 2, 4)),
-                  engravingDepth: mm(MOLDED_TEXT_DEPTH)
-              }
-            : {}),
-        ...properties(pulley)
-    });
+        textDiameter: mm(pyRound((shape.textInnerDiameter + shape.textOuterDiameter) / 2, 4)),
+        textHeight: mm(pyRound((shape.textOuterDiameter - shape.textInnerDiameter) / 2, 4)),
+        engravingDepth: mm(MOLDED_TEXT_DEPTH)
+    };
 }
 
 function pulleyFields(pulley: Pulley): string {
-    if (pulley.spec !== undefined) return measuredFields(pulley);
-    if (pulley.molded) return moldedFields(pulley);
+    if (kindOf(pulley.partNumber) !== undefined) return kindFields(pulley);
+    if (pulley.spec !== undefined || pulley.molded) throw new Error(`${pulley.partNumber}: a measured or molded pulley is a kind's (lib/kinds.ts)`);
     const shape = pulley.shape;
     const extents = pulley.extents;
     const optional = (key: string, value: number | undefined): Record<string, string> => (value === undefined ? {} : { [key]: mm(value) });
     return fields({
         teeth: number(pulley.teeth),
         belt: PulleyBelt.get(pulley.belt),
-        layered: "false",
         molded: "false",
         hexBore: String(pulley.bore === "HEX_1_2"),
         teethHalfWidth: mm(extents.teeth),

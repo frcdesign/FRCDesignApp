@@ -45,9 +45,9 @@ export function testEveryPulleyFits()
                 {
                     for (var width, pulley in widths)
                     {
-                        if (pulley.layered)
+                        if (pulley.kind != undefined)
                         {
-                            expectLayeredPulleyFits(pulley);
+                            expectKindPulleyFits(pulley);
                             continue;
                         }
                         const hub = hubProfile(pulley);
@@ -79,30 +79,37 @@ export function testEveryPulleyFits()
 }
 
 /**
- * A layered pulley's core is inside its teeth's roots, its layers stack, and a molded one's engraving is on its
- * flanges.
+ * A kind's pulley's core is inside its teeth's roots, each side's flange reaches past its teeth and its rings are inside
+ * it, and a molded one's engraving is on its flanges.
  */
-function expectLayeredPulleyFits(pulley is map)
+function expectKindPulleyFits(pulley is map)
 {
     const beltType = pulley.belt == PulleyBelt.GT2_3MM ? BeltType._3_MM_GT2 : BeltType._5_MM_HTD;
     const belt = getBeltModelInfo(beltType);
-    const root = getPulleyRadius(getBeltPitch(beltType), pulley.teeth) - belt.toothOffset - belt.toothRadius;
+    const pitch = getPulleyRadius(getBeltPitch(beltType), pulley.teeth);
+    const root = pitch - belt.toothOffset - belt.toothRadius;
     expectTrue(pulley.teethBottom < pulley.teethTop, "No teeth: " ~ pulley.partNumber);
     expectTrue(pulley.coreRadius < root, "Core past the teeth's roots: " ~ pulley.partNumber);
-    var bottom = undefined;
-    for (var layer in pulley.layers)
+    expectEqual(size(pulley.sides), 2);
+    for (var side in pulley.sides)
     {
-        expectTrue(layer.bottom < layer.top, "Empty layer: " ~ pulley.partNumber);
-        expectTrue(bottom == undefined || tolerantEquals(layer.bottom, bottom) || layer.bottom > bottom, "Layers out of order: " ~ pulley.partNumber);
-        expectTrue(layer.lofts != undefined ? size(layer.lofts) > 0 : size(layer.points) > 0 && size(layer.profile) > 0, "Layer without faces: " ~ pulley.partNumber);
-        bottom = layer.top;
-    }
-    if (pulley.flangeDiameter != undefined)
-    {
-        expectEqual(measured(pulley.layers[0].bottom), measured(-pulley.halfWidth));
-        expectEqual(measured(pulley.layers[size(pulley.layers) - 1].top), measured(pulley.halfWidth));
-        expectTrue(pulley.textDiameter / 2 - pulley.textHeight / 2 >= pulley.coreRadius, "Text on the core: " ~ pulley.partNumber);
-        expectTrue(pulley.textDiameter / 2 + pulley.textHeight / 2 <= pulley.flangeDiameter / 2 - pulley.rimChamfer, "Text past the flange: " ~ pulley.partNumber);
+        if (side.flange != undefined)
+        {
+            expectTrue(side.flange.diameter / 2 > pitch - belt.toothOffset, "Flange inside the teeth: " ~ pulley.partNumber);
+            for (var ring in side.rings)
+            {
+                expectTrue(ring.diameter < side.flange.diameter, "Ring past the flange: " ~ pulley.partNumber);
+            }
+        }
+        for (var ring in side.rings)
+        {
+            expectTrue(ring.end <= pulley.halfWidth + 0.001 * millimeter, "Ring past the end: " ~ pulley.partNumber);
+        }
+        if (pulley.textDiameter != undefined)
+        {
+            expectTrue(pulley.textDiameter / 2 - pulley.textHeight / 2 >= pulley.coreRadius, "Text on the core: " ~ pulley.partNumber);
+            expectTrue(pulley.textDiameter / 2 + pulley.textHeight / 2 <= side.flange.diameter / 2 - side.flange.chamfer, "Text past the flange: " ~ pulley.partNumber);
+        }
     }
 }
 

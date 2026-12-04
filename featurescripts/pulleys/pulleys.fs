@@ -7,6 +7,7 @@ import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/text.fs", version : "");
+import(path : "pulleys/turnedPulley.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 // Also exports the enums used as parameter types
@@ -20,9 +21,9 @@ import(path : "core/choices.fs", version : "");
  *
  * Each pulley is centered on the origin, along the Z axis. A WCP aluminum HTD one is its teeth, a flange on each side of
  * them, and its hub, with WCP's engraving on its +Z flange and the notch in its hub's +Z end toward +Y. The rest are
- * layered (`layeredBody`): their teeth round their vendor's model, cut in layers; a molded (HXL) one has flat flanges,
- * engraved on both. Its mate connector is at the origin,
- * with Z along the axis and X toward +X, and ones on its +Z and -Z ends point out of it.
+ * built by their kind (`buildPulley`) from dimensions measured off their vendor's model; a molded (HXL) one is engraved
+ * on both flanges. Its mate connector is at the origin, with Z along the axis and X toward +X, and ones on its +Z and -Z
+ * ends point out of it.
  */
 annotation { "Feature Type Name" : "Pulley",
         "Feature Type Description" : "A pulley from FRCDesign's library, centered on the origin." ~ CREDIT }
@@ -64,27 +65,16 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         }
         const pulley = choices.made;
 
-        // 1. Its teeth, hub and flanges, with its pockets cut
-        const body = pulley.layered ? layeredBody(context, id + "body", pulley) : pulleyBody(context, id + "body", pulley);
+        // 1. Its teeth, hub and flanges, with its pockets cut; or its kind's, bore and all
+        const body = pulley.kind != undefined ? buildPulley(context, id + "body", pulley) : pulleyBody(context, id + "body", pulley);
 
-        // 2. Its bore (a layered one's, where its layers don't keep it), its notch, and WCP's engraving
-        const bore = pulleyBore(pulley);
-        if (bore != undefined)
+        // 2. Its bore and notch, where its kind hasn't cut them, and WCP's engraving
+        if (pulley.kind == undefined)
         {
-            cutBores(context, id + "bore", bore, [XY_PLANE], [undefined], [body], function(errorId is Id)
+            cutBores(context, id + "bore", pulleyBore(pulley), [XY_PLANE], [undefined], [body], function(errorId is Id)
                 {
-                    if (pulley.layered)
-                    {
-                        layeredBody(context, errorId, pulley);
-                    }
-                    else
-                    {
-                        pulleyBody(context, errorId, pulley);
-                    }
+                    pulleyBody(context, errorId, pulley);
                 });
-        }
-        if (!pulley.layered)
-        {
             cutNotch(context, id + "notch", pulley, body);
         }
         if (pulley.textDiameter != undefined)
@@ -102,9 +92,6 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
 // WCP-2255's SplineXS bore's teeth's tips, measured from its STEP file
 const SPLINE_XS_TIP_DIAMETER = 7.134 * millimeter;
 
-// How far a layered pulley's layers reach into its teeth's ring, so they unite
-// fs check: ignore small-constant: an overlap, so the bodies unite
-const CORE_OVERLAP = 0.025 * millimeter;
 
 /**
  * The pulley before its bore: its teeth, its hub (and boss) beyond them, and a flange each side, all revolved about Z
@@ -156,136 +143,14 @@ const BELT_TYPES = {
         PulleyBelt.GT2_3MM : BeltType._3_MM_GT2
     };
 
-/**
- * A pulley built from its vendor's model: Robot pulley's teeth for its belt, from `teethBottom` to `teethTop`, round
- * its core, and the model's own shape in layers (`layers`): each a sketch of the model's section between two heights,
- * its faces found by a point in each, extruded between them. Within its teeth, a layer reaches only its core radius.
- * A molded (HXL) one adds a flat flange each side, chamfered toward the teeth and rounded on its face, beyond its core.
- */
-export function layeredBody(context is Context, id is Id, pulley is map) returns Query
+/** Builds a pulley by its kind's builder (see lib/kinds.ts): one solid body, centered on the origin along Z. */
+export function buildPulley(context is Context, id is Id, pulley is map) returns Query
 {
-    var bodies = [];
-    sketchPulleyProfile(context, id + "profile", plane(vector(0 * meter, 0 * meter, pulley.teethBottom), Z_DIRECTION, X_DIRECTION),
-        BELT_TYPES[pulley.belt], pulley.teeth, 0 * meter);
-    opExtrude(context, id + "teeth", {
-                "entities" : qCreatedBy(id + "profile", EntityType.FACE),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.BLIND,
-                "endDepth" : pulley.teethTop - pulley.teethBottom
-            });
-    const body = qCreatedBy(id + "teeth", EntityType.BODY);
-    const core = newSketchOnPlane(context, id + "core", { "sketchPlane" : XY_PLANE });
-    skCircle(core, "core", { "center" : vector(0, 0) * meter, "radius" : pulley.coreRadius - CORE_OVERLAP });
-    skSolve(core);
-    opExtrude(context, id + "coreCut", {
-                "entities" : qSketchRegion(id + "core"),
-                "direction" : Z_DIRECTION,
-                "endBound" : BoundingType.THROUGH_ALL,
-                "startBound" : BoundingType.THROUGH_ALL
-            });
-    subtract(context, id + "ring", body, qCreatedBy(id + "coreCut", EntityType.BODY));
-    bodies = append(bodies, body);
-
-    if (pulley.flangeDiameter != undefined)
+    if (pulley.kind == "turned" || pulley.kind == "molded" || pulley.kind == "kit")
     {
-        const rim = pulley.flangeDiameter / 2;
-        const inner = pulley.teethTop;
-        const face = pulley.halfWidth;
-        const round = pulley.rimRound;
-        bodies = append(bodies, revolveAboutZ(context, id + "flanges", function(sketch is Sketch)
-                {
-                    for (var side in [-1, 1])
-                    {
-                        const at = function(r is ValueWithUnits, z is ValueWithUnits) returns Vector
-                            {
-                                return vector(r, z * side);
-                            };
-                        const name = "side" ~ (side + 1);
-                        skPolyline(sketch, name ~ "outline", { "points" : [at(rim - round, face), at(pulley.coreRadius - CORE_OVERLAP, face), at(pulley.coreRadius - CORE_OVERLAP, inner),
-                                        at(rim - pulley.rimChamfer, inner), at(rim, inner + pulley.rimChamfer), at(rim, face - round)] });
-                        skArc(sketch, name ~ "round", {
-                                    "start" : at(rim, face - round),
-                                    "mid" : at(rim - round * (1 - cos(45 * degree)), face - round * (1 - sin(45 * degree))),
-                                    "end" : at(rim - round, face)
-                                });
-                    }
-                }));
+        return buildTurnedPulley(context, id, pulley, BELT_TYPES[pulley.belt]);
     }
-
-    var flat = [];
-    for (var i, layer in pulley.layers)
-    {
-        if (layer.lofts != undefined)
-        {
-            bodies = append(bodies, loftLayer(context, id + ("loft" ~ i), layer));
-        }
-        else
-        {
-            flat = append(flat, layer);
-        }
-    }
-    bodies = concatenateArrays([bodies, extrudeLayers(context, id + "layers", flat)]);
-    uniteBodies(context, id + "union", bodies);
-    const solid = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID)->qSubtraction(qCreatedBy(id + "coneTools", EntityType.BODY));
-    if (pulley.coneSlivers != undefined)
-    {
-        subtract(context, id + "cones", solid, revolvePolygons(context, id + "coneTools", mapArray(pulley.coneSlivers, function(sliver)
-                    {
-                        var points = [];
-                        for (var j = 0; j < size(sliver); j += 2)
-                        {
-                            points = append(points, vector(sliver[j], sliver[j + 1]) * millimeter);
-                        }
-                        return points;
-                    })));
-    }
-    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-    return qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
-}
-
-/**
- * A layer whose faces slope between its ends (molded drafts, fillets): each face's loops lofted from its bottom's
- * section to its top's, or extruded where a loop's the same at both, and its holes cut from its outline.
- *
- * @returns {Query} : Its bodies.
- */
-function loftLayer(context is Context, id is Id, layer is map) returns Query
-{
-    var faces = [];
-    for (var f, face in layer.lofts)
-    {
-        var loops = [];
-        for (var l, loop in face)
-        {
-            const loopId = id + ("face" ~ f ~ "loop" ~ l);
-            var ends = [];
-            for (var end, entities in loop)
-            {
-                const height = end == 0 ? layer.bottom : layer.top;
-                const sketch = newSketchOnPlane(context, loopId + ("end" ~ end), { "sketchPlane" : plane(vector(0 * meter, 0 * meter, height), Z_DIRECTION, X_DIRECTION) });
-                skSection(sketch, "section", entities);
-                skSolve(sketch);
-                ends = append(ends, qSketchRegion(loopId + ("end" ~ end)));
-            }
-            if (size(ends) == 2)
-            {
-                opLoft(context, loopId + "body", { "profileSubqueries" : ends, "bodyType" : ToolBodyType.SOLID });
-            }
-            else
-            {
-                opExtrude(context, loopId + "body", {
-                            "entities" : ends[0],
-                            "direction" : Z_DIRECTION,
-                            "endBound" : BoundingType.BLIND,
-                            "endDepth" : layer.top - layer.bottom
-                        });
-            }
-            loops = append(loops, qCreatedBy(loopId + "body", EntityType.BODY));
-        }
-        subtract(context, id + ("face" ~ f ~ "holes"), loops[0], qUnion(subArray(loops, 1, size(loops))));
-        faces = append(faces, loops[0]);
-    }
-    return qUnion(faces);
+    throw regenError("Unknown pulley kind: " ~ pulley.kind);
 }
 
 /**
@@ -365,26 +230,10 @@ function cutPockets(context is Context, id is Id, pulley is map, body is Query)
 
 /**
  * Its bore, as `cutBores` takes it: WCP's 1/2 in. hex, 0.002 in. over across its flats, or a SplineXS shaft's profile
- * (WCP-2255's flanks are within 0.0005 in. of it) with its teeth's tips cut back to `SPLINE_XS_TIP_DIAMETER`; or a
- * layered one's own outline, or none, where its layers keep it.
+ * (WCP-2255's flanks are within 0.0005 in. of it) with its teeth's tips cut back to `SPLINE_XS_TIP_DIAMETER`.
  */
 export function pulleyBore(pulley is map)
 {
-    if (pulley.layered)
-    {
-        if (pulley.boreOutline == undefined)
-        {
-            return undefined;
-        }
-        return {
-                    "shape" : BoreShape.ROUND,
-                    "across" : 0 * meter,
-                    "clearance" : 0 * meter,
-                    "outline" : pulley.boreOutline,
-                    "parameters" : ["bore"],
-                    "chamferParameters" : []
-                } as Bore;
-    }
     if (pulley.hexBore)
     {
         return {
@@ -434,7 +283,7 @@ function cutNotch(context is Context, id is Id, pulley is map, body is Query)
  */
 function engraveText(context is Context, id is Id, pulley is map, body is Query)
 {
-    const face = pulley.layered ? pulley.halfWidth : pulley.flangeHalfWidth;
+    const face = pulley.molded ? pulley.halfWidth : pulley.flangeHalfWidth;
     const sizeText = arcTextLayout(context, id + "sizeWidths", pulley.teeth ~ "T - " ~ BELT_LABELS[pulley.belt], pulley.textHeight);
     const vendor = arcTextLayout(context, id + "vendorWidths", pulley.vendor, pulley.textHeight);
     for (var side in (pulley.molded ? [1, -1] : [1]))
@@ -461,4 +310,3 @@ const BELT_LABELS = {
         PulleyBelt.HTD_5MM : "HTD 5mm",
         PulleyBelt.GT2_3MM : "GT2 3mm"
     };
-
