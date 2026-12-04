@@ -1110,18 +1110,32 @@ function transformOf(value: Value | undefined): { rows: number[][]; translation:
     return { rows, translation: vec3(field(value, "translation")) };
 }
 
-/** Copies solids once per transform, each a new body. */
-function pattern(model: GeometryModel, op: FeatureId, bodyIds: string[], transforms: { rows: number[][]; translation: Vec3 }[]): void {
+/** A `Transform` as OpenCascade's; the caller deletes it. */
+function trsfOf({ rows, translation }: { rows: number[][]; translation: Vec3 }): InstanceType<OpenCascadeInstance["gp_Trsf_1"]> {
+    const trsf = new (occ().gp_Trsf_1)();
+    const [a, b, c] = rows as [number[], number[], number[]];
+    trsf.SetValues(a[0]!, a[1]!, a[2]!, translation[0], b[0]!, b[1]!, b[2]!, translation[1], c[0]!, c[1]!, c[2]!, translation[2]);
+    return trsf;
+}
+
+/**
+ * Copies solids once per transform, each a new body. With `copyProperties`, as std's default, each copy has its
+ * source's properties, and its faces their sources'.
+ */
+function pattern(model: GeometryModel, op: FeatureId, bodyIds: string[], transforms: { rows: number[][]; translation: Vec3 }[], copyProperties: boolean): void {
+    const oc = occ();
     const sources = [...new Set(bodyIds.map((tid) => model.owner(tid)).filter((body) => body?.bodyType === "SOLID") as Body[])];
     if (!sources.length) throw new OperationError("Select solids to pattern");
-    for (const { rows, translation } of transforms) {
+    for (const transform of transforms) {
+        const trsf = trsfOf(transform);
         for (const source of sources) {
-            const [a, b, c] = rows as [number[], number[], number[]];
-            const shape = transformed(source.shape!, (trsf) =>
-                trsf.SetValues(a[0]!, a[1]!, a[2]!, translation[0], b[0]!, b[1]!, b[2]!, translation[1], c[0]!, c[1]!, c[2]!, translation[2])
-            );
-            model.addBody("SOLID", shape, op);
+            const algorithm = new oc.BRepBuilderAPI_Transform_2(source.shape!, trsf, true);
+            const shape = algorithm.Shape();
+            model.addBody("SOLID", shape, op, copyProperties ? { properties: new Map(source.properties) } : {});
+            if (copyProperties) carryFaceProperties(model, algorithm, [source.shape!], shape);
+            algorithm.delete();
         }
+        trsf.delete();
     }
 }
 
@@ -1250,14 +1264,13 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
     }
 }
 
-/** Moves bodies, and the mate connectors they own, keeping their ids and their entities' creators. */
-function transformBodies(model: GeometryModel, tids: string[], { rows, translation }: { rows: number[][]; translation: Vec3 }): void {
+/** Moves bodies, and the mate connectors they own, keeping their ids, their properties and their entities' creators. */
+function transformBodies(model: GeometryModel, tids: string[], transform: { rows: number[][]; translation: Vec3 }): void {
     const oc = occ();
+    const { rows, translation } = transform;
     const apply = (p: Vec3): Vec3 => [0, 1, 2].map((i) => rows[i]![0]! * p[0] + rows[i]![1]! * p[1] + rows[i]![2]! * p[2] + translation[i]!) as Vec3;
     const turn = (v: Vec3): Vec3 => unit([0, 1, 2].map((i) => rows[i]![0]! * v[0] + rows[i]![1]! * v[1] + rows[i]![2]! * v[2]) as Vec3);
-    const trsf = new oc.gp_Trsf_1();
-    const [r0, r1, r2] = rows as [number[], number[], number[]];
-    trsf.SetValues(r0[0]!, r0[1]!, r0[2]!, translation[0], r1[0]!, r1[1]!, r1[2]!, translation[1], r2[0]!, r2[1]!, r2[2]!, translation[2]);
+    const trsf = trsfOf(transform);
     for (const tid of tids) {
         const body = model.owner(tid);
         if (body === undefined || body.tid !== tid) continue;
@@ -1276,6 +1289,7 @@ function transformBodies(model: GeometryModel, tids: string[], { rows, translati
             construction: body.construction,
             creators
         });
+        carryFaceProperties(model, algorithm, [body.shape], algorithm.Shape());
         algorithm.delete();
         for (const mate of mates) {
             const [origin, x, z] = mate.coordSystem!;
@@ -1485,7 +1499,7 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
             const d = definitionOf(args);
             const transforms = untag(d.getStr("transforms"));
             if (!(transforms instanceof FSArray)) throw new OperationError("A pattern's transforms are an array");
-            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), transforms.items.map(transformOf));
+            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), transforms.items.map(transformOf), d.getStr("copyPropertiesAndAttributes") !== false);
             return undefined;
         })
     );

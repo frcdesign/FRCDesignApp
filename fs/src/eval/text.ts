@@ -4,7 +4,8 @@
  * cut planar faces many times faster than splines', and an engraving's curves are too small to tell apart.
  *
  * The first line fills the box's height: from the font's ascender down to its descender, its baseline that far below
- * the box's top. Characters follow one another by their advances, without kerning. A font `fonts.ts` doesn't have is
+ * the box's top. Characters follow one another by their advances, without kerning, and one the font has no glyph for
+ * takes no room. A font `fonts.ts` doesn't have is
  * drawn in Open Sans, bold where its name says so. How Onshape fits a font to the box is unverified (docs/ONSHAPE.md).
  */
 
@@ -103,14 +104,15 @@ export function layOutText(options: TextOptions): TextLayout {
     const lineHeight = (font.ascender - font.descender + font.lineGap) * scale;
 
     const lines = options.text.split("\n");
-    const missing = font.glyphs["?"]!;
     let width = 0;
     const placed: Outline[] = [];
     lines.forEach((line, row) => {
         const baseline = top - font.ascender * scale - row * lineHeight;
         let x = left;
         for (const character of line) {
-            const glyph = font.glyphs[character] ?? missing;
+            // Drawn as nothing, as `arcTextLayout` (core/text.fs) takes Onshape to draw it
+            const glyph = font.glyphs[character];
+            if (glyph === undefined) continue;
             for (const contour of glyph.contours) {
                 for (const outline of contourOutlines(contour)) {
                     placed.push(outline.map(([u, v]): Point => [x + u * scale, baseline + v * scale]) as Outline);

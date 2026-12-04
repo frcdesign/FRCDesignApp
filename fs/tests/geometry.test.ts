@@ -14,7 +14,7 @@ import { geometryType, occ, shapeBounds, toPlain, volumeProperties, type Geometr
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
 import { fontsModule } from "../src/cli/gen-fonts.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
-import { fontFor } from "../src/eval/text.ts";
+import { fontFor, layOutText, type TextOptions } from "../src/eval/text.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
 
@@ -186,6 +186,8 @@ export const patterned = defineFeature(function(context is Context, id is Id, de
                     "endBound" : BoundingType.BLIND,
                     "endDepth" : 3 * millimeter
                 });
+        setProperty(context, { "entities" : qCreatedBy(id + "block", EntityType.BODY), "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 0, 0) });
+        setProperty(context, { "entities" : qCreatedBy(id + "block", EntityType.FACE)->qNthElement(0), "propertyType" : PropertyType.APPEARANCE, "value" : color(0, 0, 1) });
         // A quarter turn about Z, and a shift up
         opPattern(context, id + "pattern", {
                     "entities" : qCreatedBy(id + "block", EntityType.BODY),
@@ -229,6 +231,7 @@ export const moved = defineFeature(function(context is Context, id is Id, defini
                     "endDepth" : 4 * millimeter
                 });
         const body = qCreatedBy(id + "extrude", EntityType.BODY);
+        setProperty(context, { "entities" : qCreatedBy(id + "extrude", EntityType.FACE)->qNthElement(0), "propertyType" : PropertyType.APPEARANCE, "value" : color(0, 0, 1) });
         opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : body });
         opDeleteBodies(context, id + "delete", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
         // Its Z onto X, and 10 mm along Y
@@ -245,6 +248,19 @@ export const unmodeled = defineFeature(function(context is Context, id is Id, de
     }
     {
         opFitSpline(context, id + "spline", { "points" : [vector(0, 0, 0) * meter, vector(1, 1, 0) * millimeter] });
+    });
+
+annotation { "Feature Type Name" : "Recovered" }
+export const recovered = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        try silent
+        {
+            opFitSpline(context, id + "spline", { "points" : [vector(0, 0, 0) * meter, vector(1, 1, 0) * millimeter] });
+        }
+        throw regenError("Later");
     });
 `;
 
@@ -295,6 +311,14 @@ it("draws text in its font, with its counters, as wide as its box's top", () => 
     expect(volumeProperties(o.shape!).volume).toBeLessThan(((hi[1] - lo[1]) * (font.glyphs.O!.advance * scale) / 1000) * 1e-3 * 0.6);
 });
 
+it("lays a character the font has no glyph for out as nothing", () => {
+    const options: Omit<TextOptions, "text"> = { fontName: "OpenSans-Regular.ttf", firstCorner: [0, 0], secondCorner: [1, 0.01], mirrorHorizontal: false, mirrorVertical: false };
+    const plain = layOutText({ ...options, text: "TT" });
+    const gapped = layOutText({ ...options, text: "T☃T" });
+    expect(gapped.outlines).toHaveLength(plain.outlines.length);
+    expect(gapped.box).toEqual(plain.box);
+});
+
 it("fonts.ts is generated from the fonts it embeds", () => {
     // As checked out, which may have Windows line endings
     const generated = readFileSync(fileURLToPath(new URL("../src/eval/fonts.ts", import.meta.url)), "utf-8").replace(/\r\n/g, "\n");
@@ -333,9 +357,10 @@ it("builds arcs as arcs, and intersects bodies", () => {
     expect(common.createdBy).toEqual(["slot", "common"]);
 });
 
-it("transforms a body and the mate connectors it owns, keeping its identity", () => {
+it("transforms a body and the mate connectors it owns, keeping its identity and its faces' properties", () => {
     const model = buildFeature(evaluator, "parts.fs", "moved", {});
     const part = onlyPart(model);
+    expect(part.faces.filter((face) => model.faceProperties.get(face)?.has("APPEARANCE"))).toHaveLength(1);
     const [lo, hi] = shapeBounds([part.shape!]);
     // Its 2 x 3 x 4 mm box: X onto Y, Y onto Z, Z onto X, then 10 mm along Y
     expect(lo.map((v) => v * 1e3)).toEqual([expect.closeTo(0, 6), expect.closeTo(10, 6), expect.closeTo(0, 6)]);
@@ -382,8 +407,13 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
     }
 });
 
-it("patterns a body to each transform", () => {
-    const parts = buildFeature(evaluator, "parts.fs", "patterned", {}).parts();
+it("patterns a body to each transform, each copy with its properties and its faces'", () => {
+    const model = buildFeature(evaluator, "parts.fs", "patterned", {});
+    const parts = model.parts();
+    for (const part of parts) {
+        expect(toPlain(part.properties.get("APPEARANCE"))).toMatchObject({ red: 1, green: 0, blue: 0 });
+        expect(part.faces.filter((face) => model.faceProperties.get(face)?.has("APPEARANCE"))).toHaveLength(1);
+    }
     expect(parts.map((part) => part.createdBy)).toEqual([
         ["patterned", "block"],
         ["patterned", "pattern"],
@@ -407,6 +437,11 @@ it("reports a failing feature's error", () => {
 
 it("names a built-in the evaluator doesn't have, which a feature reports only as a regen error", () => {
     expect(() => buildFeature(evaluator, "parts.fs", "unmodeled", {})).toThrow(/@opFitSpline isn't available in the evaluator/);
+});
+
+it("doesn't blame a missing built-in whose error a try caught", () => {
+    expect(() => buildFeature(evaluator, "parts.fs", "recovered", {})).toThrow(/Later/);
+    expect(() => buildFeature(evaluator, "parts.fs", "recovered", {})).not.toThrow(/isn't available/);
 });
 
 it("bounds entities, in a coordinate system of their own too", () => {
