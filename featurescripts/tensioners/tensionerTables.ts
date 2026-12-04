@@ -25,8 +25,9 @@ export const TensionerType = new Enum("TensionerType", ["SPARTAN_25", "SPARTAN_3
 
 /** sRGB, 0 to 1 */
 export type Rgb = readonly [number, number, number];
-// Every block, body, rod and tab is black, as the vendors' photos show them; the nuts are zinc
+// Every block, body, rod and tab is black, as the vendors' photos show them; WCP's and The Thrifty Bot's nuts are zinc
 const BLACK: Rgb = [0.2157, 0.2157, 0.2157];
+const ZINC: Rgb = [0.8824, 0.9059, 0.9255];
 
 export type Material = "ALUMINUM" | "STEEL";
 
@@ -77,6 +78,8 @@ export interface Turnbuckle {
     nuts: 1 | 2;
     nutFlats: number;
     nutThickness: number;
+    // Black where the vendor blackens its nuts, as REV does; else zinc
+    blackNuts?: true;
     // From the body or its nut to the tab
     standoff: number;
     neckDiameter: number;
@@ -223,6 +226,7 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
         {
             kind: "turnbuckle",
             partNumber: "REV-21-2617",
+            blackNuts: true,
             name: "#25 Chain Turnbuckle",
             material: "ALUMINUM",
             bodyLength: 31.75,
@@ -247,6 +251,7 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
         {
             kind: "turnbuckle",
             partNumber: "REV-21-3705",
+            blackNuts: true,
             name: "#35 Chain Turnbuckle",
             material: "STEEL",
             bodyLength: 38.1,
@@ -427,6 +432,7 @@ function tensionerFields(key: Key, tensioner: Tensioner): string {
         nuts: String(tensioner.nuts),
         material: string(tensioner.material),
         color: color(BLACK),
+        nutColor: color(tensioner.blackNuts ? BLACK : ZINC),
         ...common
     });
 }

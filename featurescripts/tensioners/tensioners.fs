@@ -78,7 +78,7 @@ function buildSpartan(context is Context, id is Id, spartan is map) returns Valu
             {
                 fastenerScrew(context, partId, mergeMaps({ "fullyThreaded" : false }, spartan.screw));
             });
-        mass += placeFastener(context, id + ("nut" ~ i), coordSystem(vector(x, -face, 0 * meter), X_DIRECTION, -Y_DIRECTION), ZINC_COATED_STEEL,
+        mass += placeFastener(context, id + ("nut" ~ i), coordSystem(vector(x, -face, 0 * meter), Z_DIRECTION, -Y_DIRECTION), ZINC_COATED_STEEL,
             function(partId is Id)
             {
                 fastenerNut(context, partId, spartan.nut);
@@ -190,7 +190,7 @@ function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) return
     }
     const rest = qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), body);
     colorFaces(context, qSubtraction(rest, qUnion(nuts)), turnbuckle.color);
-    setProperty(context, { "entities" : qOwnedByBody(qUnion(nuts), EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : ZINC_COATED_STEEL });
+    colorFaces(context, qUnion(nuts), turnbuckle.nutColor);
     mass += evVolume(context, { "entities" : rest }) * STEEL.density;
 
     // Its pin holes, through both tabs once the rods and tabs are one
