@@ -1,7 +1,7 @@
 /**
- * Every sprocket a kind lists (featurescripts/sprockets/lib/kinds.ts), built offline: one part, its STEP file's width
- * where it's turned, and its STEP file's volume to its kind's tolerance. OpenCascade's heap doesn't last through every
- * sprocket in one process, so each file tests a few kinds.
+ * Every sprocket a kind lists (featurescripts/sprockets/lib/kinds.ts), built offline: one part, its part number and
+ * published weight, its STEP file's width where it's turned, and its STEP file's volume to its kind's tolerance.
+ * OpenCascade's heap doesn't last through every sprocket in one process, so each file tests a few kinds.
  */
 
 import fs from "node:fs";
@@ -10,8 +10,8 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { KINDS } from "../../../featurescripts/sprockets/lib/kinds.ts";
 import { sprocketEnds } from "../../../featurescripts/sprockets/lib/turned.ts";
-import { COLUMNS, SPROCKETS, type MeasuredSprocket } from "../../../featurescripts/sprockets/sprocketTables.ts";
-import { shapeBounds, volumeProperties } from "../../src/eval/geometry.ts";
+import { COLUMNS, publishedMass, SPROCKETS, type MeasuredSprocket } from "../../../featurescripts/sprockets/sprocketTables.ts";
+import { shapeBounds, toPlain, volumeProperties } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -35,11 +35,19 @@ export function testSprocketKinds(ids: readonly string[]): void {
 
     const kinds = ids.map((id) => KINDS.find((kind) => kind.id === id)!);
     it.each(kinds.flatMap((kind) => kind.parts.map((part) => [kind.id, part, kind.tolerance] as const)))(
-        "%s sprocket %s is one part, its model's width and volume",
+        "%s sprocket %s is one part, at its published weight, its model's width and volume",
         (_kind, part, tolerance) => {
-            const [key] = SPROCKETS.items().find(([, sprocket]) => sprocket.sku === part)!;
+            const [key, sprocket] = SPROCKETS.items().find(([, each]) => each.sku === part)!;
             const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(COLUMNS.map((column, i) => [column, key[i]!]))));
             expect(built.parts()).toHaveLength(1);
+            const property = (name: string): unknown => {
+                const value = built.parts()[0]!.properties.get(name);
+                return value === undefined ? undefined : toPlain(value);
+            };
+            expect(property("PART_NUMBER")).toBe(part);
+            const published = publishedMass(sprocket);
+            if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
+            else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
             const model = measured[part]!;
             if (model.layers) {
                 const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));

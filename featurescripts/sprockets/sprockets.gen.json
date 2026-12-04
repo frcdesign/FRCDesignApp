@@ -939,7 +939,7 @@
           "vendor": "AndyMark",
           "partNumber": "am-3630",
           "material": "Aluminum - 6061",
-          "mass": null
+          "mass": 0.0272155422
         },
         {
           "values": {
@@ -1082,7 +1082,7 @@
           "vendor": "AndyMark",
           "partNumber": "am-0505",
           "material": "Aluminum - 6061",
-          "mass": null
+          "mass": 0.00498951607
         },
         {
           "values": {
