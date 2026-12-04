@@ -112,3 +112,6 @@ option that brings them.
 - Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
   and passes when run again.
 - Which of the X2i's and X2t's hanging motors steers is a guess: the one beside the steering idler.
+- WCP's X2c, X2S, X, X Flipped and XS aren't built. Onshape fails to export the X2c. The X2S export holds two drive
+  motors in one place, so its options need more exports to read.
+- WCP's bounds are within 0.2 in of the exports: the hanging motors' shaft collars and the CANcoder are left out.
