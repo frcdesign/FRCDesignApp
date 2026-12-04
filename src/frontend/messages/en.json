@@ -1296,6 +1296,8 @@
     "environmentMenuSettingsInvalid": "Not an Onshape document",
     "environmentMenuCreateDocument": "Create document",
     "environmentMenuCreateDocumentFailed": "Failed to create a document",
+    "environmentMenuSettingsLoading": "Loading settings...",
+    "environmentMenuSettingsFailed": "Failed to load settings",
     "seedTitle": "Seed",
     "seedLoading": "Loading the seed...",
     "seedFailed": "Failed to load the seed",
