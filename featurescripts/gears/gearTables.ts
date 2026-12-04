@@ -7,7 +7,8 @@
  * measured into `vendor/wcp-gears.json` (`measure`): `npx tsx featurescripts/gears/gearTables.ts measure <folder of STEP
  * files>` measures them again. Every other gear's teeth are fitted, and the rest of it cut into layers, into
  * `vendor/gear-sections.json` (`measureSectioned`): `npx tsx featurescripts/gears/gearTables.ts sections <folder of STEP
- * files> [part number...]`. The STEP files are WCP's `https://wcproducts.info/files/frc/cad/<part number>.step`,
+ * files> [part number...]`. Each of those is built turned about its axis, from the dimensions its kind reads off its
+ * layers (`lib/kinds.ts`, `lib/turned.ts`). The STEP files are WCP's `https://wcproducts.info/files/frc/cad/<part number>.step`,
  * AndyMark's from documents.andymark.com, and REV's `https://www.revrobotics.com/content/cad/<part number>.STEP`.
  * WCP's drawings, for the numbers they give, are in `vendor/`.
  *
@@ -17,16 +18,18 @@
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
-import { Code, Import } from "../../fs/src/cli/gen.ts";
-import { Arc, type Entity, FitSpline, Line, Point, Profile, SketchMap } from "../../fs/src/cli/sketches.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { Arc, type Entity, FitSpline, Line, Point } from "../../fs/src/cli/sketches.ts";
 import { type Instance, type Ref, StepFile } from "../../fs/src/cli/step.ts";
-import { Enum, inch, mm, number, string } from "../../fs/src/cli/tables.ts";
+import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import { interiorPoint, joined, type SectionEntity, type SectionLayer } from "../core/lib/sections.ts";
+import { type SectionEntity, type SectionLayer } from "../core/lib/sections.ts";
 import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
+import { kindOf } from "./lib/kinds.ts";
+import { fitHull, list, measureTurned, type Turned, turnedFields } from "./lib/turned.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-gears.json");
@@ -1385,6 +1388,17 @@ export class Gear {
     get text(): Measured["text"] {
         return (this.measured ?? this.sectioned)!.text;
     }
+
+    /** Its turned shape, where a kind (lib/kinds.ts) builds it. */
+    get turned(): Turned | undefined {
+        const kind = kindOf(this.listing.partNumber);
+        if (kind === undefined || this.sectioned === undefined) return undefined;
+        const turned = measureTurned(this.sectioned, this.listing.partNumber);
+        kind.check(turned, this.listing.partNumber);
+        const fillet = kind.pocketFillet?.(this.listing.partNumber);
+        for (const pocket of Object.values(turned.pockets)) if (fillet !== undefined) pocket.fillet = fillet;
+        return turned;
+    }
 }
 
 export const GEAR_LIST = LISTINGS.map((listing) => {
@@ -1399,28 +1413,51 @@ export const GEAR_LIST = LISTINGS.map((listing) => {
 export const GEARS = new KeyMap<Key, Gear>(keyOf, GEAR_LIST.map((gear): [Key, Gear] => [gear.key, gear]));
 if (GEARS.size !== GEAR_LIST.length) throw new Error("Two gears have the same options");
 
-/** The MotionX holes each gear has, one profile for those cut alike, named for the first gear with it. */
-export const MOTION_X = new Map<string, { name: string; holes: NonNullable<Measured["holes"]> }>();
+/**
+ * The MotionX holes each gear has, one pattern for those cut alike, named for the first gear with it: each hole a #10
+ * circle, the hull of two circles (turned.ts's `fitHull`), or where it meets another cut, its outline, in mm.
+ */
+export const MOTION_X = new Map<string, { name: string; shapes: number[][][] }>();
 for (const gear of GEAR_LIST) {
     const holes = gear.measured?.holes;
     if (holes === undefined) continue;
     const text = JSON.stringify(holes);
-    if (!MOTION_X.has(text)) MOTION_X.set(text, { name: gear.listing.partNumber, holes });
+    if (!MOTION_X.has(text)) MOTION_X.set(text, { name: gear.listing.partNumber, shapes: holes.map(motionXShape) });
+}
+
+/** A measured MotionX hole's shape, in mm: its circles, or its lines' ends and arcs' start, middle and end. */
+function motionXShape(loop: NonNullable<Measured["holes"]>[number]): number[][] {
+    const mm = (points: number[][]): number[] => points.flat().map((value) => pyRound(value * INCH * 1000, 3));
+    const entities = loop.map((entity): SectionEntity => {
+        if (entity.line) return { line: mm(entity.line) as [number, number, number, number] };
+        if (entity.arc) return { arc: mm(entity.arc) as [number, number, number, number, number, number] };
+        throw new Error("A MotionX hole has a spline");
+    });
+    return fitHull(chained(entities)) ?? entities.map((entity) => ("line" in entity ? entity.line : (entity as { arc: number[] }).arc));
+}
+
+/** A loop of lines and arcs in order, each turned to start where the one before it ends. */
+function chained(loop: SectionEntity[]): SectionEntity[] {
+    const ends = (entity: SectionEntity): number[] => ("line" in entity ? entity.line : (entity as { arc: number[] }).arc);
+    const reversed = (entity: SectionEntity): SectionEntity =>
+        "line" in entity
+            ? { line: [entity.line[2], entity.line[3], entity.line[0], entity.line[1]] }
+            : { arc: [...(entity as { arc: number[] }).arc.slice(4), (entity as { arc: number[] }).arc[2]!, (entity as { arc: number[] }).arc[3]!, ...(entity as { arc: number[] }).arc.slice(0, 2)] as [number, number, number, number, number, number] };
+    const rest = loop.slice(1);
+    const ordered = [loop[0]!];
+    while (rest.length) {
+        const end = ends(ordered.at(-1)!).slice(-2);
+        const near = (x: number, y: number): boolean => Math.hypot(x - end[0]!, y - end[1]!) < 0.01;
+        const next = rest.findIndex((entity) => near(ends(entity)[0]!, ends(entity)[1]!) || near(...(ends(entity).slice(-2) as [number, number])));
+        if (next < 0) throw new Error("A MotionX hole's loop isn't closed");
+        const [entity] = rest.splice(next, 1);
+        ordered.push(near(ends(entity!)[0]!, ends(entity!)[1]!) ? entity! : reversed(entity!));
+    }
+    return ordered;
 }
 
 function motionXName(gear: Gear): string | undefined {
     return gear.measured?.holes && MOTION_X.get(JSON.stringify(gear.measured.holes))!.name;
-}
-
-function holeEntities(holes: NonNullable<Measured["holes"]>): Entity[] {
-    const point = ([x, y]: number[]): Point => new Point(x!, y!);
-    return holes.flat().map((entity) =>
-        entity.line
-            ? new Line(point(entity.line[0]!), point(entity.line[1]!))
-            : entity.arc
-              ? new Arc(point(entity.arc[0]!), point(entity.arc[1]!), point(entity.arc[2]!))
-              : new FitSpline(entity.spline!.map(point))
-    );
 }
 
 /** One configuration of the studio: its inputs' options, and the gear it makes. */
@@ -1504,48 +1541,6 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
 
 const angle = (value: number): string => `${number(value)} * degree`;
 
-// A section's entities as `sketchSection` (gears.fs) draws them, in millimeters: a line `[0, its ends]`, an arc `[1,
-// its start, middle and end]`, a circle `[2, its center, its radius]`, a spline `[3, its points]`
-function sketchEntity(entity: SectionEntity): string {
-    const numbers = "line" in entity ? [0, ...entity.line] : "arc" in entity ? [1, ...entity.arc] : "circle" in entity ? [2, ...entity.circle] : [3, ...entity.spline.flat()];
-    return "[" + numbers.map(number).join(", ") + "]";
-}
-
-/**
- * Each layer's sketch, one for layers drawn alike: many gears share a hub, web or bore. Each is named for the first
- * gear and layer with it.
- */
-export const LAYER_PROFILES = new Map<string, { name: string; profile: string; points: string }>();
-for (const gear of GEAR_LIST) {
-    gear.sectioned?.layers.forEach((layer, i) => {
-        const text = JSON.stringify(layer.faces);
-        if (LAYER_PROFILES.has(text)) return;
-        const points = layer.faces.map((face, j) => {
-            try {
-                return `vector(${interiorPoint(face).map(number).join(", ")}) * millimeter`;
-            } catch (error) {
-                throw new Error(`${gear.listing.partNumber}'s layer ${i}, face ${j}: ${(error as Error).message}`);
-            }
-        });
-        LAYER_PROFILES.set(text, {
-            name: `${gear.listing.partNumber}/${i}`,
-            profile: `[${layer.faces.flatMap((face) => face.flatMap(joined)).map(sketchEntity).join(", ")}]`,
-            points: `[${points.join(", ")}]`
-        });
-    });
-}
-
-/** A sectioned gear's layers: each one's heights, and the name of its sketch in `LAYERS`. */
-function layerFields(sectioned: Sectioned): string {
-    return (
-        "[" +
-        sectioned.layers
-            .map((layer) => fields({ bottom: mm(layer.bottom), top: mm(layer.top), profile: string(LAYER_PROFILES.get(JSON.stringify(layer.faces))!.name) }))
-            .join(", ") +
-        "]"
-    );
-}
-
 function textFields(gear: Gear): string {
     const text = gear.text.map((run) =>
         fields({
@@ -1570,9 +1565,11 @@ export function gearFields(gear: Gear): string {
         material: GearMaterial.get(gear.listing.material)
     };
     const s = gear.sectioned;
-    if (s !== undefined) {
+    const turned = gear.turned;
+    if (s !== undefined && turned !== undefined) {
         return fields({
             ...properties,
+            kind: string(kindOf(gear.listing.partNumber)!.id),
             teeth: number(s.teeth),
             diametralPitch: number(s.diametralPitch),
             pressureAngle: angle(s.pressureAngle),
@@ -1580,28 +1577,11 @@ export function gearFields(gear: Gear): string {
             rootRadius: inch(s.rootRadius),
             flankOffset: inch(s.flankOffset),
             toothAngle: angle(s.toothAngle),
-            faceWidth: inch(s.faceWidth),
-            bottom: inch(s.bottom),
-            top: inch(s.top),
-            coreRadius: inch(s.coreRadius),
-            layers: layerFields(s),
-            cones:
-                "[" +
-                s.cones
-                    .map((cone) =>
-                        fields({
-                            bottom: mm(cone.bottom),
-                            top: mm(cone.top),
-                            bottomRadius: mm(cone.bottomRadius),
-                            topRadius: mm(cone.topRadius),
-                            hole: String(cone.hole)
-                        })
-                    )
-                    .join(", ") +
-                "]",
+            ...turnedFields(turned),
             text: textFields(gear)
         });
     }
+    if (s !== undefined) throw new Error(`${gear.listing.partNumber} is sectioned, but no kind builds it`);
     const m = gear.measured!;
     const bore: Record<string, string> = { angle: angle(m.bore.angle ?? 0) };
     if (m.bore.across !== undefined) bore.across = inch(m.bore.across);
@@ -1647,20 +1627,17 @@ export function gearFields(gear: Gear): string {
 }
 
 export const CONTENTS = [
-    new Import("core/sketchData.fs"),
     GearVendor,
     GearPitch,
     GearBore,
     GearTeeth,
     GearMaterial,
-    new SketchMap(
-        "MOTION_X_HOLES",
-        [...MOTION_X.values()].map(({ name, holes }): [string, Profile] => [string(name), new Profile(holeEntities(holes))])
-    ),
     new Code(
-        "/** Sectioned gears' layers, by name: each a sketch's entities in millimeters, as `sketchSection` draws them, and a" +
-            " point in each of its faces. */\nexport const LAYERS = {\n" +
-            [...LAYER_PROFILES.values()].map(({ name, profile, points }) => `    ${string(name)} : { "profile" : ${profile}, "points" : ${points} }`).join(",\n") +
+        "/** Each MotionX pattern, by name: its holes in millimeters, each its circles `[x, y, radius]` or its outline's lines and arcs. */\n" +
+            "export const MOTION_X_HOLES = {\n" +
+            [...MOTION_X.values()]
+                .map(({ name, shapes }) => `    ${string(name)} : ${list(shapes.map((shape) => list(shape.map((circle) => list(circle.map(number))))))}`)
+                .join(",\n") +
             "\n};"
     ),
     new Code(

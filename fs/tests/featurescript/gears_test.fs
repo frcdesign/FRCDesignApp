@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "gears/gears.fs", version : "");
+import(path : "gears/turnedGear.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
 import(path : "core/bore.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
@@ -35,7 +36,7 @@ export function testStandardGearsOutsideDiametersAreTheirDrawings()
     // WCP's drawings: a standard 20 DP gear's outside diameter is (N + 2) / 20 in., to 3 places
     for (var each in eachGear())
     {
-        if (each.layers != undefined || match(each.name, ".*(Center Distance|CD).*").hasMatch)
+        if (each.kind != undefined || match(each.name, ".*(Center Distance|CD).*").hasMatch)
         {
             continue;
         }
@@ -72,7 +73,7 @@ export function testHubsAndBoresFitInsideTheGear()
     for (var each in eachGear())
     {
         expectTrue(each.faceWidth > 0 * inch, each.partNumber);
-        if (each.layers != undefined)
+        if (each.kind != undefined)
         {
             continue;
         }
@@ -139,14 +140,17 @@ export function testMotionXHolesAreBetweenTheBoreAndTheTeeth()
         }
         // Clear of the bore, and the hub or pocket's inner wall around it
         const inside = max(each.bore.across / cos(30 * degree), each.pocket == undefined ? 0 * inch : each.pocket.innerDiameter) / 2;
-        for (var entity in MOTION_X_HOLES[each.motionX])
+        for (var shape in MOTION_X_HOLES[each.motionX])
         {
-            for (var point in [entity.start, entity.mid, entity.end])
+            for (var entity in shape)
             {
-                if (point != undefined)
+                // A circle's center and radius, or a line's or arc's points
+                const radius = size(entity) == 3 ? entity[2] * millimeter : 0 * millimeter;
+                for (var i = 0; i + 1 < size(entity); i += 2)
                 {
-                    expectTrue(norm(point) > inside, each.partNumber ~ "'s hole cuts its bore or hub");
-                    expectTrue(norm(point) < each.rootRadius, each.partNumber ~ "'s hole cuts its teeth");
+                    const out = norm(vector(entity[i], entity[i + 1]) * millimeter);
+                    expectTrue(out - radius > inside, each.partNumber ~ "'s hole cuts its bore or hub");
+                    expectTrue(out + radius < each.rootRadius, each.partNumber ~ "'s hole cuts its teeth");
                 }
             }
         }
@@ -220,13 +224,13 @@ export function testSplineXSBoreIsCoresCloseFit()
     expectTolerantEquals(rounded.roundedDiameter, 0.543 * inch);
 }
 
-export function testSectionedGearsAreTheirPitchsStandardSize()
+export function testTurnedGearsAreTheirPitchsStandardSize()
 {
     // A standard gear's outside diameter is (N + 2) / P; one thickened to mesh at another's center distance is larger
     for (var each in eachGear())
     {
         // REV's brass 550 pinion has a long addendum: 0.0035 in. over
-        if (each.layers == undefined || match(each.name, ".*(Center Distance|C-C).*").hasMatch || each.partNumber == "REV-41-1660")
+        if (each.kind == undefined || match(each.name, ".*(Center Distance|C-C).*").hasMatch || each.partNumber == "REV-41-1660")
         {
             continue;
         }
@@ -243,27 +247,31 @@ export function testGearsAreCutAtAStandardPressureAngle()
     }
 }
 
-export function testSectionedGearsLayersStackFromEndToEnd()
+export function testTurnedGearsSectionsSpanTheirEnds()
 {
     for (var each in eachGear())
     {
-        if (each.layers == undefined)
+        if (each.kind == undefined)
         {
             continue;
         }
-        // Each layer starts where the one below ends, from the gear's bottom to its top
-        var at = each.bottom;
-        for (var layer in each.layers)
+        // From its axis or bore out past its teeth, and from its bottom to its top
+        var points = [];
+        for (var entry in turnedSection(each))
         {
-            expectTrue(abs(layer.bottom - at) < 0.01 * millimeter, each.partNumber ~ "'s layer at " ~ toString(layer.bottom));
-            expectTrue(layer.top > layer.bottom, each.partNumber);
-            expectTrue(LAYERS[layer.profile] != undefined, each.partNumber ~ "'s layer " ~ layer.profile);
-            at = layer.top;
+            points = concatenateArrays([points, entry is map ? [entry.start, entry.mid, entry.end] : [entry]]);
         }
-        expectTrue(abs(at - each.top) < 0.01 * millimeter, each.partNumber ~ "'s top layer");
-        // Its core is inside its roots, and its teeth inside its ends
-        expectTrue(each.coreRadius < each.rootRadius, each.partNumber ~ "'s core");
-        // To the 0.0001 in. they're measured to
+        var low = points[0][1];
+        var high = points[0][1];
+        for (var point in points)
+        {
+            expectTrue(point[0] >= 0 * meter && point[0] <= each.tipRadius + 1.01 * millimeter, each.partNumber ~ "'s section at " ~ toString(point));
+            low = min(low, point[1]);
+            high = max(high, point[1]);
+        }
+        expectTrue(abs(low - each.bottom) < 0.01 * millimeter, each.partNumber ~ "'s bottom");
+        expectTrue(abs(high - each.top) < 0.01 * millimeter, each.partNumber ~ "'s top");
+        // Its teeth are inside its ends, to the 0.0001 in. they are measured to
         expectTrue(each.bottom <= -each.faceWidth / 2 + 1e-4 * inch && each.top >= each.faceWidth / 2 - 1e-4 * inch, each.partNumber ~ "'s teeth");
     }
 }
@@ -288,38 +296,14 @@ export function testGearsAreTheirVendorsMaterialAndColor()
     expectEqual(gearMaterial(brass, GearVendor.REV).appearance, BRASS_YELLOW);
 }
 
-export function testConesAreCutFromTheirFullerEnds()
-{
-    for (var each in eachGear())
-    {
-        for (var cone in each.cones ?? [])
-        {
-            // To the 0.0001 in. its ends are measured to
-            expectTrue(cone.bottom < cone.top && cone.bottom >= each.bottom - 1e-4 * inch && cone.top <= each.top + 1e-4 * inch, each.partNumber ~ "'s cone is inside it");
-            const section = coneSection(cone);
-            // From the fuller end along the cone, and back across at the other end: to the fuller end's radius for a
-            // hole, past it for a chamfer
-            expectTolerantEquals(section[1][1], section[2][1]);
-            expectTrue(cone.hole ? tolerantEquals(section[0][0], section[2][0]) : section[2][0] > section[0][0], each.partNumber ~ "'s cone");
-            expectTrue(abs(section[1][0] - section[0][0]) > 0 * meter, each.partNumber ~ "'s cone is a cone");
-            // A hole widens out from its fuller end, and a chamfer narrows in from its
-            expectEqual(section[1][0] > section[0][0], cone.hole);
-        }
-    }
-}
-
 export function testAndyMarksHexBoresAreCountersunk()
 {
     const gear = GEARS[GearVendor.AM][GearPitch.DP_20][GearBore.HEX_3_8][GearTeeth.T14_STEEL];
-    const holes = filter(gear.cones, function(cone)
-        {
-            return cone.hole;
-        });
-    // Both ends, from 0.376 in. to 0.45 in. across
-    expectEqual(size(holes), 2);
-    for (var hole in holes)
+    // Both ends, at 45 degrees from 0.376 in. to 0.45 in. across
+    expectEqual(size(gear.countersinks), 2);
+    for (var side, countersink in gear.countersinks)
     {
-        expectTolerantEquals(roundToPrecision(2 * min(hole.bottomRadius, hole.topRadius) / inch, 3), 0.376);
-        expectTolerantEquals(roundToPrecision(2 * max(hole.bottomRadius, hole.topRadius) / inch, 3), 0.45);
+        expectTolerantEquals(roundToPrecision(countersink.diameter / inch, 3), 0.45);
+        expectTolerantEquals(roundToPrecision((countersink.diameter - 2 * countersink.depth) / inch, 3), 0.376);
     }
 }

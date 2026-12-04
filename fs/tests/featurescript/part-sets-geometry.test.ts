@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { meshPart, metadata } from "../../src/cli/part-mesh.ts";
@@ -16,6 +16,8 @@ import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
+import { checkGear, diameterTolerance } from "../../../featurescripts/gears/lib/check.ts";
+import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
@@ -162,30 +164,25 @@ it.each([
     expect(Math.abs((hi[2] - lo[2]) / 0.0254 - width)).toBeLessThan(0.0015);
 }, 120_000);
 
+/** Each gear kind's worst volume error, as a fraction of its vendor's model's. */
+const worstGearVolume = new Map<string, number>();
+
+afterAll(() => {
+    if (worstGearVolume.size) console.log("Each gear kind's worst volume error:", Object.fromEntries([...worstGearVolume].map(([kind, error]) => [kind, `${(error * 100).toFixed(2)}%`])));
+});
+
+// A few of each kind, as gears/lib/check.ts checks every one: its smallest, and what's hardest to build of it
 it.each([
-    // Each vendor's: pocketed, hubbed and notched, keyed, splined, 32 DP, and WCP's engraved SplineXL
-    [{ vendor: "AM", pitch: "DP_20", bore: "HEX_1_2", teeth: "T40_STEEL_POCKETED" }, "am-3487"],
-    [{ vendor: "AM", pitch: "DP_32", bore: "HEX_1_2", teeth: "T85_STEEL_POCKETED" }, "am-4335"],
-    [{ vendor: "AM", pitch: "DP_20", bore: "FALCON", teeth: "T12_STEEL" }, "am-4146"],
-    [{ vendor: "REV", pitch: "DP_20", bore: "HEX_1_2", teeth: "T18_STEEL" }, "REV-21-1920"],
-    [{ vendor: "REV", pitch: "DP_20", bore: "HEX_1_2", teeth: "T50_STEEL_POCKETED" }, "REV-21-1936"],
-    [{ vendor: "REV", pitch: "DP_20", bore: "SPLINE_XS", teeth: "T24_STEEL" }, "REV-21-4005"],
-    [{ vendor: "REV", pitch: "DP_20", bore: "KEY_8MM", teeth: "T10_STEEL_CD12" }, "REV-21-1998"],
-    [{ vendor: "WCP", pitch: "DP_20", bore: "KEY_8MM", teeth: "T12_STEEL" }, "WCP-0901"],
-    [{ vendor: "WCP", pitch: "DP_20", bore: "FALCON", teeth: "T12_STEEL" }, "WCP-0493"],
-    [{ vendor: "WCP", pitch: "DP_20", bore: "SPLINE_XL", teeth: "T60_ALUMINUM" }, "WCP-1204"],
-    [{ vendor: "WCP", pitch: "DP_20", bore: "SPLINE_XL", teeth: "T40_STEEL" }, "WCP-1085"],
-    [{ vendor: "WCP", pitch: "DP_32", bore: "HEX_3_8", teeth: "T100_STEEL" }, "WCP-0749"]
-])("gears %j measure its vendor's model, %s", (choices, partNumber) => {
-    const ref = studios.get("gears/gear")!;
-    const model = build(evaluator, ref, configuration(ref.studio, choices));
-    expect(model.parts()).toHaveLength(1);
-    const volume = volumeProperties(model.parts()[0]!.shape!).volume / 0.0254 ** 3;
-    // What gearTables.ts's `measureSectioned` read of its STEP file, in cubic inches. Within 4%: its teeth's roots are
-    // Robot gear's (WCP's 12T pinions are 2.5% over), and a layer is its middle's section (WCP-0749's filleted
-    // pocket floors are 3.9% under)
-    const sections = JSON.parse(fs.readFileSync(join(config.codeDir, "gears", "vendor", "gear-sections.json"), "utf8")) as Record<string, { volume: number }>;
-    expect(Math.abs(volume / sections[partNumber]!.volume - 1)).toBeLessThan(0.04);
+    ...GEAR_KINDS.map((kind) => kind.parts[0]!),
+    // Pocketed both sides, and filleted; a SplineXL gear filleted and holed; REV's widest pocket; a keyed pinion
+    ...["am-4335", "WCP-0747", "WCP-1096", "WCP-1204", "REV-21-1926", "WCP-0901"]
+])("gear %s is one part, its vendor's model's size", (partNumber) => {
+    const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
+    expect(check.parts).toBe(1);
+    expect(Math.abs(check.diameterError)).toBeLessThan(diameterTolerance(partNumber));
+    expect(Math.abs(check.widthError)).toBeLessThan(0.05);
+    if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);
+    expect(Math.abs(check.volumeError)).toBeLessThan(GEAR_KINDS.find((kind) => kind.id === check.kind)!.tolerance);
 }, 120_000);
 
 /** A motor's defaults, then each other option of each of its inputs, with what shows that input. */
