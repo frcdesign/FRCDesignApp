@@ -97,12 +97,13 @@ Each gear is built from a few dimensions read off what's measured. Its teeth's f
 Its body round them is in `BODIES` (lib/bodies.ts), measured by hand off its outlines and layers, in inches:
 
 - `hubs`: cylinders about its axis added to its teeth: a pinion's hub, a ring gear's web and the boss on its back.
-- `recesses`: cylinders cut from its teeth before its hubs are added: the pocket inside a ring gear's rim.
+- `recesses`: cylinders cut from its teeth before its hubs are added: the pocket inside a ring gear's rim, its top
+  edge chamfered where WCP chamfers it.
 - `bore`: a hex across its flats, a circle, or both: what either encloses (am-2620's hex and 10 mm round), or what both
   do (The Thrifty Bot's rounded hex). It may have a square key (AndyMark's 8 mm keyed bores), or WCP's notch, a
   1/16 in. slot beside the bore in a 12 DP gear's front.
-- `counterbores` in its front, and `holes`: circles of holes, each a radius, a count, its first hole's angle and a
-  diameter. WCP-2441 and WCP-2442's pockets are four such circles overlapping: 12 holes and 6 smaller on a 2 in.
+- `counterbores` in its front, and `holes`: circles of holes from one height up, each a radius, a count, its first
+  hole's angle and a diameter. WCP-2441 and WCP-2442's pockets are four such circles overlapping: 12 holes and 6 smaller on a 2 in.
   circle, and 4 more in a 2 in. by 1 in. rectangle.
 
 They're of two kinds (lib/kinds.ts), each tested to build as one part its STEP file's size, and its volume within the
@@ -114,7 +115,8 @@ kind's tolerance:
 | `ring`: flat ring gears on a web, a hole circle through it | WCP-2438, WCP-2439, WCP-2441, WCP-2442, WCP-0233, WCP-0453, am-2620, TTB-S-016, TTB-S-07 | RING_TOL | RING_WORST |
 
 Left out, each under 0.1% of a gear's volume: chamfers under 0.02 in. on hubs' back edges, counterbores' and recesses'
-edges, and am-4869's bore. Only the bore chamfers measured as `chamfers` are cut.
+edges, and am-4869's bore. WCP-0233 and WCP-0453's web stops 0.007 in. short of its recess's wall, and their hubs
+overlap: OpenCascade faults on their edges meeting. Only the bore chamfers measured as `chamfers` are cut.
 
 The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.fs), then:
 
@@ -127,8 +129,8 @@ The feature looks its gear up in `BEVEL_GEARS` (`resolveChoices`, from bearings.
    apex, past both ends of its vendor's gaps, and patterned once per tooth.
 3. The gaps, less its body through a gap's middle, are cut from the blank: they leave its roots, hub, back and front
    as its vendor's are where they reach past them.
-4. `cutBore` cuts its bore through it, and its notch. `cutUp` cuts each counterbore and circle of holes, from its
-   bottom up through its top.
+4. `cutBore` cuts its bore through it, and its notch. `cutUp` cuts each counterbore from its bottom up through its
+   top, and its holes, every circle in one cut: OpenCascade faults on cutting one hole over another.
 5. `cutChamfer` cuts away what's inside each chamfer's cone, revolved about its axis.
 6. A mate connector at its apex pointing up its axis, as Robot gear's bevel gears have; one on its top, pointing up; and
    one on its back, pointing down. Then its properties.
