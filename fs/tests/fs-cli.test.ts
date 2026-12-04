@@ -824,6 +824,13 @@ function withOtherBackends(): void {
     );
 }
 
+/** The files a release before release records wrote, which the next deletes. */
+function oldPartFiles(): void {
+    for (const name of ["parts.render.json", "parts.parts.json"]) {
+        void onshape.putFile(new InstancePath(PART_FRONTEND, "lw"), name, bytes("{}"), "application/json");
+    }
+}
+
 function withLibrary(): void {
     appendConfig(`\n[documents.library]\nrole = "library"\nurl = "https://cad.onshape.com/documents/${LIBRARY}"\n`);
 }
@@ -1213,6 +1220,7 @@ describe("part sets", () => {
         const elementId = await partSet();
         commitAll("Parts");
         const head = gitOutput(repo, "rev-parse", "HEAD").trim();
+        oldPartFiles();
 
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
 
@@ -1240,23 +1248,15 @@ describe("part sets", () => {
         });
         const out = capsys.readouterr().out;
         expect(out).toContain("  1. Build Screw (Parts) in the backend document");
-        expect(out).toContain("  4. Build Screw in the frontend document (parts-frontend), and write its manifest there");
+        expect(out).toContain(
+            "  4. Build Screw in the frontend document (parts-frontend), and delete its old manifest and render source there"
+        );
         expect(out).toContain("  6. Write its release record to .fs-releases/");
         expect(out).not.toContain("Create version Parts - v0.1.0 in the frontend document");
         expect(onshape.versionsByDocument.has("front")).toBe(false);
-        // Its render source, then its manifest beside its Part Studios, naming each by its tab there, its folder in the
-        // parts cache and its source
-        const files = [...onshape.filesOf(PART_FRONTEND, "lw").values()];
-        expect(files.map(([each]) => each)).toEqual(["parts.render.json", "parts.parts.json"]);
-        expect(JSON.parse(text(files[0]![1])).release).toBe("parts/v0.1.0");
-        const [, data] = files[1]!;
+        // The app reads the record alone, so the files it read before are deleted
+        expect([...onshape.filesOf(PART_FRONTEND, "lw").values()]).toEqual([]);
         const records = [{ values: { size: "A" }, name: "A" }];
-        expect(JSON.parse(text(data))).toEqual({
-            studios: { screw: { name: "Screw", feature: "partScrew", mateConnector: "mc", records, elementId: screw } },
-            sizes: [{ id: "A" }],
-            partFiles: "parts/v0.1.0",
-            renderSource: "parts.render.json"
-        });
         // Staging's record, inserting from the backend's version
         expect(record("staging", "parts", "parts")).toEqual({
             schemaVersion: 1,
@@ -1286,8 +1286,6 @@ describe("part sets", () => {
             renderSource: { release: "parts/v0.1.0", codeDir: "featurescripts", stdDir: "fs/std", files: {}, studios: {} }
         });
         expect(fs.existsSync(`${repo}/.fs-releases/production`)).toBe(false);
-        // Indented, to read in Onshape
-        expect(text(data).startsWith('{\n    "studios": {\n')).toBe(true);
 
         // The next is numbered from the backend's versions
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
@@ -1305,12 +1303,6 @@ describe("part sets", () => {
         expect(await run(onshape, "release", "parts", "--patch", "-y")).toBe(0);
         expect(Object.fromEntries(onshape.partStudiosOf(PART_FRONTEND, "lw"))).toEqual({ Screw: screw });
         expect(capsys.readouterr().out).toContain("Bolt is built in the tab named Screw: FRCDesignApp shows Bolt");
-
-        // Found through the manifest released there, where nothing is recorded
-        fs.unlinkSync(local("Parts/partTables.studios.json"));
-        expect(await run(onshape, "release", "parts", "--patch", "-y")).toBe(0);
-        expect(Object.fromEntries(onshape.partStudiosOf(PART_FRONTEND, "lw"))).toEqual({ Screw: screw });
-        expect(JSON.parse(read(local("Parts/partTables.studios.json"))).elements).toEqual({ screw });
     });
 
     it("a hard part set release versions its frontend", async () => {
@@ -1342,36 +1334,11 @@ describe("part sets", () => {
         expect(versionNames(OTHER_FRONTEND)).toEqual(["Others - v0.1.0"]);
     });
 
-    it("a part set is released to a library to try it", async () => {
-        await partSet();
-        withLibrary();
-
-        expect(await run(onshape, "release", "parts", "--to", "library", "-y")).toBe(0);
-        // Versioned, but not as a release
-        expect(versionNames("back")).toEqual(["Parts test - no branch"]);
-        expect(versionNames(LIBRARY)).toEqual(["Parts test - no branch"]);
-        expect([...onshape.partStudiosOf(LIBRARY, "lw").keys()]).toEqual(["Screw"]);
-        const files = [...onshape.filesOf(LIBRARY, "lw").values()];
-        expect(files.map(([name]) => name)).toEqual(["parts.render.json", "parts.parts.json"]);
-        expect(JSON.parse(text(files[1]![1])).partFiles).toBe("test/parts/Parts-test-no-branch");
-        // Nothing recorded, released, or in the frontend
-        expect(fs.existsSync(local("Parts/partTables.studios.json"))).toBe(false);
-        expect(onshape.versionsByDocument.has(PART_FRONTEND)).toBe(false);
-        expect(capsys.readouterr().out).not.toContain("Record where");
-
-        expect(await run(onshape, "release", "parts", "--to", "library", "--minor", "-y")).toBe(2);
-        expect(capsys.readouterr().err).toContain("takes no --major, --minor, or --patch");
-        expect(await run(onshape, "release", "parts", "--to", "parts-frontend", "-y")).toBe(2);
-        expect(capsys.readouterr().err).toContain("parts-frontend is a frontend document, not a library document");
-    });
-
-    it("a part set without a frontend is released only to a library", async () => {
+    it("a part set without a frontend isn't released", async () => {
         await partSet(false);
-        withLibrary();
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(2);
         expect(capsys.readouterr().err).toContain("has no frontend document yet");
         expect(onshape.versionsByDocument.size).toBe(0);
-        expect(await run(onshape, "release", "parts", "--to", "library", "-y")).toBe(0);
     });
 
     it("a part set release stops at a part studio that fails to regenerate", async () => {
@@ -1393,31 +1360,6 @@ describe("part sets", () => {
         expect(writes()).toBe(0);
     });
 
-    it("a featurescript is released to a library to try it", async () => {
-        const elementId = await appFrame();
-        withLibrary();
-        onshape.versionsByDocument.set("back", [new Version("1", "Robot frame - v1.2.0")]);
-
-        expect(await run(onshape, "release", "robotFrame", "--to", "library", "-y")).toBe(0);
-        // Not numbered: named for the branch, which `fs release` doesn't take for a release
-        expect(versionNames("back")).toEqual(["Robot frame - v1.2.0", "Robot frame test - no branch"]);
-        expect(versionNames(LIBRARY)).toEqual(["Robot frame test - no branch"]);
-        expect(onshape.code("robotFrame.fs", LIBRARY, "lw")).toContain("Robot frame test - no branch");
-        // FRCDesignApp's side, as the frontend's, with the last release's version
-        expect([...onshape.partStudiosOf(LIBRARY, "lw").keys()]).toEqual(["Robot frame"]);
-        const files = new Map([...onshape.filesOf(LIBRARY, "lw").values()]);
-        expect(files.get("Robot frame icon.svg")).toEqual(ICON_SVG);
-        const entries = JSON.parse(text(files.get("featurescripts.json")!)).features;
-        expect(entries.length).toBe(1);
-        expect(entries[0].version).toBe("1.2.0+test");
-        // Nothing in the frontend, marked released, or numbered
-        expect(onshape.versionsByDocument.has("front")).toBe(false);
-        expect(onshape.names("front", "fw")).toEqual([]);
-        expect(releasedIds()).not.toContain(elementId);
-        // Always versioned, so --hard changes nothing
-        expect(await run(onshape, "release", "robotFrame", "--to", "library", "--hard", "-y")).toBe(0);
-        expect(versionNames(LIBRARY).length).toBe(2);
-    });
 });
 
 describe("publishing", () => {
@@ -2113,16 +2055,11 @@ describe("branches", () => {
     it("releasing to a frontend runs only on main", async () => {
         await appFrame();
         branched("feature", true);
-        withLibrary();
         for (const command of [["publish"], ["releases", "--run"], ["deprecate", "robotFrame"], ["release", "robotFrame", "--minor"]]) {
             expect(await run(onshape, ...command, command[0] !== "releases" ? "-y" : "--dry-run")).toBe(2);
             expect(capsys.readouterr().err).toContain("runs only on main");
         }
         expect(onshape.versionsByDocument.size).toBe(0);
-        // A library's release runs on any branch, named for it
-        expect(await run(onshape, "release", "robotFrame", "--to", "library", "-y")).toBe(0);
-        const commit = gitOutput(repo, "rev-parse", "HEAD").trim().slice(0, 7);
-        expect(versionNames(LIBRARY)).toEqual([`Robot frame test - feature ${commit}`]);
     });
 
     it("with a publish branch releases are soft and only it publishes", async () => {
@@ -2272,46 +2209,32 @@ async function appFrame(): Promise<string> {
     return elementId;
 }
 
-async function manifest(): Promise<Record<string, any>> {
-    const data = await onshape.readFile(new InstancePath("front", "fw"), "featurescripts.json");
-    return data ? JSON.parse(text(data)) : {};
+/** What the frontend's files are named. */
+function frontendFiles(): string[] {
+    return [...onshape.filesOf("front", "fw").values()].map(([name]) => name);
+}
+
+/** The files a release before release records wrote, which the next deletes. */
+function oldFeatureFiles(...names: string[]): void {
+    for (const name of names) void onshape.putFile(new InstancePath("front", "fw"), name, bytes("{}"), "application/json");
 }
 
 describe("frcdesignapp's side of a release", () => {
-    it("release writes the app its entry, icon and an empty example", async () => {
+    it("release makes an empty example and deletes the files the app read before records", async () => {
         await appFrame();
+        oldFeatureFiles("featurescripts.json", "Robot frame icon.svg", "Robot grid icon.svg");
         expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
 
         expect(capsys.readouterr().out).toContain(
             "Create an empty example Part Studio, Robot frame, in the frontend document (frontend)"
         );
         expect([...onshape.partStudiosOf("front", "fw").keys()]).toEqual(["Robot frame"]);
-        const studios = [...onshape.studios("front", "fw").keys()];
-        expect(studios.length).toBe(1);
-        const files = onshape.filesOf("front", "fw");
-        const iconId = [...files].find(([, [name]]) => name === "Robot frame icon.svg")![0];
-        expect(files.get(iconId)![1]).toEqual(ICON_SVG);
-        expect(await manifest()).toEqual({
-            schemaVersion: 1,
-            features: [
-                {
-                    studioElementId: studios[0],
-                    featureType: "robotFrame",
-                    name: "Robot frame",
-                    description: "Add tube.\nOr channel.",
-                    version: "0.1.0",
-                    iconElementId: iconId,
-                    autoAssembly: false,
-                    simplification: false,
-                    sourceUrl: "https://github.com/robot-education/robot-code/blob/main/featurescripts/released/frame/robotFrame.fs"
-                }
-            ]
-        });
+        // Another feature's icon waits for its own release
+        expect(frontendFiles()).toEqual(["Robot grid icon.svg"]);
 
-        // The next release keeps the example it made, and replaces its entry
+        // The next release keeps the example it made
         expect(await run(onshape, "release", "robotFrame", "--patch", "-y", "--hard")).toBe(0);
         expect([...onshape.partStudiosOf("front", "fw").keys()]).toEqual(["Robot frame"]);
-        expect((await manifest()).features.map((feature: { version: string }) => feature.version)).toEqual(["0.1.1"]);
         expect(versionNames("front")).toEqual(["Robot frame - v0.1.1"]);
     });
 
@@ -2325,6 +2248,7 @@ describe("frcdesignapp's side of a release", () => {
     });
 
     it("an icon another studio exports is found", async () => {
+        gitRepo();
         // Like RobotIcon, which robotFeature.fs exports for features without an icon of their own
         const icon = onshape.addImage("robotIcon.svg", ICON_SVG);
         const core = onshape.add(
@@ -2337,14 +2261,13 @@ describe("frcdesignapp's side of a release", () => {
             "export const robotGrid = defineFeature();\n";
         onshape.add("robotGrid.fs", code, { features: ["Robot grid"] });
         await run(onshape, "pull");
+        commitAll("Grid");
         expect(await run(onshape, "release", "robotGrid", "--minor", "-y")).toBe(0);
-        const files = onshape.filesOf("front", "fw");
-        const entries = (await manifest()).features;
-        expect(entries.length).toBe(1);
-        expect(files.get(entries[0].iconElementId)).toEqual(["Robot grid icon.svg", ICON_SVG]);
+        expect(record("staging", "featurescripts", "robotGrid")).toMatchObject({ icon: text(ICON_SVG) });
     });
 
     it("a feature without an icon gets the default icon", async () => {
+        gitRepo();
         appendConfig('default_icon = "core/robotIcon.svg"\n');
         write("core/robotIcon.svg", text(ICON_SVG));
         onshape.add(
@@ -2353,28 +2276,33 @@ describe("frcdesignapp's side of a release", () => {
             { features: ["Robot grid"] }
         );
         await run(onshape, "pull");
+        commitAll("Grid");
         expect(await run(onshape, "release", "robotGrid", "--minor", "-y")).toBe(0);
-        const entries = (await manifest()).features;
-        expect(entries.length).toBe(1);
-        expect(onshape.filesOf("front", "fw").get(entries[0].iconElementId)).toEqual(["Robot grid icon.svg", ICON_SVG]);
+        expect(record("staging", "featurescripts", "robotGrid")).toMatchObject({ icon: text(ICON_SVG) });
     });
 
-    it("deprecate takes the feature out of the app", async () => {
+    it("deprecate takes the feature's tabs out of the app's way", async () => {
         await appFrame();
         expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
         // In a folder of its own, so the frame's example isn't its too
-        const other = onshape.add("robotTube.fs", "", { folders: ["Tubes"], document: "front", instance: "fw" });
-        const files = onshape.filesOf("front", "fw");
-        const entries = (await manifest()).features;
-        entries.push({ ...entries[0], studioElementId: other, name: "Robot tube" });
-        const manifestId = [...files].find(([, [name]]) => name === "featurescripts.json")![0];
-        files.set(manifestId, ["featurescripts.json", bytes(JSON.stringify({ schemaVersion: 1, features: entries }))]);
+        onshape.add("robotTube.fs", "", { folders: ["Tubes"], document: "front", instance: "fw" });
+        oldFeatureFiles("Robot frame icon.svg");
 
         expect(await run(onshape, "deprecate", "robotFrame", "-y", "--keep-backend")).toBe(0);
 
-        expect((await manifest()).features.map((feature: { name: string }) => feature.name)).toEqual(["Robot tube"]);
         expect([...onshape.partStudiosOf("front", "fw").keys()]).toEqual(["DEPRECATED Robot frame"]);
-        expect([...files.values()].map(([name]) => name)).toContain("DEPRECATED Robot frame icon.svg");
+        expect(frontendFiles()).toEqual([]);
+    });
+
+    it("deprecate keeps an example another feature shares", async () => {
+        await appFrame();
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        // At the top level beside the frame, before its example, so the example is its too
+        onshape.add("robotTube.fs", "", { document: "front", instance: "fw" });
+
+        expect(await run(onshape, "deprecate", "robotFrame", "-y", "--keep-backend")).toBe(0);
+
+        expect([...onshape.partStudiosOf("front", "fw").keys()]).toEqual(["Robot frame"]);
     });
 
     it("held features are refused by release and release files and skipped by publish", async () => {
@@ -2617,14 +2545,6 @@ describe("release records", () => {
         git(repo, "checkout", "-q", released);
         expect(await run(onshape, "post", "parts", "--to", "staging")).toBe(0);
         expect(record("staging", "parts", "parts")).toEqual(staging);
-    });
-
-    it("a test release builds nothing in the backend and writes no record", async () => {
-        await partSet();
-        withLibrary();
-        expect(await run(onshape, "release", "parts", "--to", "library", "-y")).toBe(0);
-        expect(onshape.builds.map(([document]) => document)).toEqual([LIBRARY]);
-        expect(fs.existsSync(`${repo}/.fs-releases`)).toBe(false);
     });
 
     it("post names an app, and a release it has", async () => {

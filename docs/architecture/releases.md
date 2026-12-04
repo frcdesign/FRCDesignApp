@@ -488,6 +488,9 @@ What it does beyond the design above:
 - `insertables.is_generated` and `generated_sets` are gone. A load reads no
   `*.parts.json` manifest: a set with no stored release isn't placed, and its
   tabs load as hand-made ones.
+- `fs release` writes no `*.parts.json`, `*.render.json`, `featurescripts.json`
+  or icon tab. It deletes them where the frontend has them, as `fs deprecate`
+  does a feature's. The fs `Remote` reads and writes no file tab.
 
 For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
 

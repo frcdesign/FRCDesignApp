@@ -383,8 +383,8 @@ them, and they hold no foreign key into the rest; added to
 
 ### Releasing (`fs release`)
 
-`fs release` keeps the manifest whole, so the app pairs nothing by name and
-reads one file for every feature:
+`fs release` posts the feature's record ([Storing a release](#storing-a-release--post-apireleases)),
+and keeps only its example in the frontend document:
 
 1. `fs check` requires a released feature's Feature Type Name to be the name
    `featureNameFor` makes of its tab (`robotFrame.fs` → `Robot frame`), so
@@ -397,22 +397,12 @@ reads one file for every feature:
 3. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version.
-4. It writes the feature's icon, the `.svg` its `"Icon"` imports (`fs gen`'s
-   output, e.g. `robotFrameIcon.svg`), to an image tab named
-   `<Feature Type Name> icon.svg`, creating it on the first release and
-   replacing its contents when the icon changed (`uploadImage`). A feature
-   with no `"Icon"` gets none.
-5. It reads `featurescripts.json` from the frontend workspace, puts the
-   feature's entry in it — replacing the one with the same `studioElementId`,
-   or adding one — and writes it back, creating the tab on the first release.
-   The entry's icon is the tab step 4 found or made, and its version the one
-   this release is cutting, so the frontend version holds the manifest that
-   describes it. The example isn't in it: the app finds it by name and place,
-   so a Part Studio renamed or moved by hand is found where it now is.
-6. `fs deprecate` renames the example `DEPRECATED <Feature Type Name>` when it
+4. It deletes `featurescripts.json` and the feature's
+   `<Feature Type Name> icon.svg` where the frontend has them. The app reads
+   neither: the record holds the feature's text and icon.
+5. `fs deprecate` renames the example `DEPRECATED <Feature Type Name>` when it
    is named for the feature and no other released feature's example is it,
-   and the icon `DEPRECATED <Feature Type Name> icon.svg` alongside its
-   studio, and removes its entry from the manifest.
+   and deletes the same files.
 
 The API can't make or move folders, so a first release lands its studio at the
 top level, under **Other**, until the owner files it into its category's

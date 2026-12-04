@@ -139,7 +139,7 @@ FRCDesignApp never asks Onshape for a generated part's thumbnails or STEP files:
 Worker and the renderer Container run it, as `fs render` does (see
 [generated-parts.md](../architecture/generated-parts.md#rendering-and-the-parts-cache)).
 
-- **The render source.** `fs release` writes `<set>.render.json` beside a part set's manifests (`renderSource` in
+- **The render source.** A part set's release record holds it (`renderSource` in
   `fs/src/cli/render-source.ts`). It holds every file building each studio's default reads, std's included, and each
   studio's inputs. `sourceEvaluator` evaluates from those files alone, so a render anywhere builds what the release
   built.
