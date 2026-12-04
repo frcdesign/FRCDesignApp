@@ -23,7 +23,7 @@ It holds:
 - The Thrifty Bot's Thrifty Swerve, below.
 - WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its corner mount, with
   either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't offered: Onshape
-  fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside geometry.
+  rejects its configuration. Nor are its gear ratios, gear material or encoder, which change no outside geometry.
 
 | Model | Options |
 | --- | --- |
@@ -204,6 +204,7 @@ option that brings them.
 - Screws, nuts, bearings inside the wheel and the CANcoder are left out.
 - Right hand parts are the Left's mirrored across the module's diagonal, as the X2's Right is its Left's. The X2t's
   Right is built so: it wasn't exported.
+- Which hanging motor steers is read from the assembly's mates, named for the motor they hold.
 
 ## Issues found
 
@@ -220,7 +221,6 @@ option that brings them.
 - Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
   unreachable code"), and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized
   WebAssembly is what crashes.
-- Which of the X2i's and X2t's hanging motors steers is a guess: the one beside the steering idler.
-- WCP's X2c, X2S, X, X Flipped and XS aren't built. Onshape fails to export the X2c. The X2S export holds two drive
-  motors in one place, so its options need more exports to read.
+- WCP's X2c isn't built: Onshape rejects the X2 assembly's X2c configuration ("Invalid configuration input for
+  visibility conditions"), for its definition as for its export.
 - WCP's bounds are within 0.2 in of the exports: the hanging motors' shaft collars and the CANcoder are left out.

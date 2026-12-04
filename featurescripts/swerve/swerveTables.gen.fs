@@ -824,8 +824,8 @@ export const SWERVE_MODELS = {
             { "part" : "standoff-0-5", "transform" : [[0, 1, 0, 4.092894], [-1, 0, 0, 5.571319], [0, 0, 1, -3.75]], "when" : undefined },
             { "part" : "x2-idler-large", "transform" : [[0, 1, 0, 2.611535], [-1, 0, 0, 4.800295], [0, 0, 1, -3.75]], "when" : undefined },
             { "part" : "x2-idler-large", "transform" : [[0, 1, 0, 5.012756], [-1, 0, 0, 3.016713], [0, 0, 1, -3.75]], "when" : undefined },
-            { "part" : "steering-motor", "transform" : [[0, 1, 0, 2.25], [-1, 0, 0, 6], [0, 0, 1, 1.259843]], "when" : undefined },
-            { "part" : "drive-motor", "transform" : [[0, 1, 0, 6], [-1, 0, 0, 2.25], [0, 0, 1, 1.259843]], "when" : undefined }
+            { "part" : "steering-motor", "transform" : [[0, 1, 0, 6], [-1, 0, 0, 2.25], [0, 0, 1, 1.259843]], "when" : undefined },
+            { "part" : "drive-motor", "transform" : [[0, 1, 0, 2.25], [-1, 0, 0, 6], [0, 0, 1, 1.259843]], "when" : undefined }
         ]
     },
     SwerveModel.WCP_X2T : {
@@ -888,8 +888,8 @@ export const SWERVE_MODELS = {
             { "part" : "x2-idler-large", "transform" : [[0, 1, 0, 2.611535], [-1, 0, 0, 4.800295], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.LEFT] } },
             { "part" : "x2-idler-small", "transform" : [[0, 1, 0, 4.253445], [-1, 0, 0, 5.591594], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.LEFT] } },
             { "part" : "x2-idler-small", "transform" : [[0, 1, 0, 4.253445], [-1, 0, 0, 6.941594], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.LEFT] } },
-            { "part" : "steering-motor", "transform" : [[0, 1, 0, 2.25], [-1, 0, 0, 6], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.LEFT] } },
-            { "part" : "drive-motor", "transform" : [[0, 1, 0, 3.812598], [-1, 0, 0, 7.812598], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.LEFT] } },
+            { "part" : "steering-motor", "transform" : [[0, 1, 0, 3.812598], [-1, 0, 0, 7.812598], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.LEFT] } },
+            { "part" : "drive-motor", "transform" : [[0, 1, 0, 2.25], [-1, 0, 0, 6], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.LEFT] } },
             { "part" : "x2t-top-plate-right", "transform" : [[0, 1, 0, 2.5], [-1, 0, 0, 2.5], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
             { "part" : "x2t-motor-plate-right", "transform" : [[0, 1, 0, 2.5], [-1, 0, 0, 2.5], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
             { "part" : "x2t-motor-support-plate-right", "transform" : [[0, 1, 0, 2.5], [-1, 0, 0, 2.5], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
@@ -902,8 +902,8 @@ export const SWERVE_MODELS = {
             { "part" : "x2-idler-large", "transform" : [[0, 1, 0, 4.800295], [-1, 0, 0, 2.611535], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
             { "part" : "x2-idler-small", "transform" : [[0, 1, 0, 5.591594], [-1, 0, 0, 4.253445], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
             { "part" : "x2-idler-small", "transform" : [[0, 1, 0, 6.941594], [-1, 0, 0, 4.253445], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
-            { "part" : "steering-motor", "transform" : [[0, 1, 0, 6], [-1, 0, 0, 2.25], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
-            { "part" : "drive-motor", "transform" : [[0, 1, 0, 7.812598], [-1, 0, 0, 3.812598], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.RIGHT] } }
+            { "part" : "steering-motor", "transform" : [[0, 1, 0, 7.812598], [-1, 0, 0, 3.812598], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.RIGHT] } },
+            { "part" : "drive-motor", "transform" : [[0, 1, 0, 6], [-1, 0, 0, 2.25], [0, 0, 1, 1.259843]], "when" : { "layout" : [SwerveLayout.RIGHT] } }
         ]
     }
 };
