@@ -428,6 +428,20 @@ function sketchPath(sketch is Sketch, prefix is string, path is array)
     }
 }
 
+/** A motor's published mass with the accessories `choices` add. */
+export function motorMass(motor is map, choices is map) returns ValueWithUnits
+{
+    var mass = motor.mass;
+    for (var each in motor.masses)
+    {
+        if (meetsChoices(choices, each.when))
+        {
+            mass += each.mass;
+        }
+    }
+    return mass;
+}
+
 /** Names the part for the choices, and gives it a material whose density makes FRCDesignLib's mass. */
 function setMotorProperties(context is Context, body is Query, motor is map, definition is map)
 {
@@ -440,14 +454,7 @@ function setMotorProperties(context is Context, body is Query, motor is map, def
             break;
         }
     }
-    var mass = motor.mass;
-    for (var each in motor.masses)
-    {
-        if (meetsChoices(definition, each.when))
-        {
-            mass += each.mass;
-        }
-    }
+    const mass = motorMass(motor, definition);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : part.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : part.vendor });
     if (part.partNumber != undefined)
