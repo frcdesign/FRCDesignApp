@@ -48,7 +48,7 @@ export const PLATE: GearKind = {
         expect(partNumber, turned.holes.length === 0, "it has holes");
         expect(partNumber, (turned.pockets.bottom === undefined) === (turned.pockets.top === undefined), "it's pocketed one side");
     },
-    tolerance: 0.03,
+    tolerance: 0.02,
     // WCP's 32 DP gears' are 0.1 in., as its HXL gears' are: fitted to their models' volumes, 2.59 mm to 2.62 mm
     pocketFillet: (partNumber) => (["WCP-0747", "WCP-0748", "WCP-0749"].includes(partNumber) ? 2.54 : undefined)
 };
@@ -66,8 +66,8 @@ export const SPLINE_XL: GearKind = {
         expect(partNumber, turned.pockets.top === undefined || turned.pockets.bottom === undefined, "it's pocketed both sides");
     },
     tolerance: 0.02,
-    // Web-Pocketed Gears.PDF: 0.125 in.
-    pocketFillet: () => 3.175
+    // Web-Pocketed Gears.PDF: 0.125 in. The 46T's narrow pocket's are 0.1 in.: fitted to its model's volume, 2.48 mm
+    pocketFillet: (partNumber) => (partNumber === "WCP-1088" ? 2.54 : 3.175)
 };
 
 /**
@@ -82,7 +82,7 @@ export const REV_HUBBED: GearKind = {
         expect(partNumber, turned.hubs.bottom !== undefined && turned.hubs.top !== undefined, "it hasn't a hub each side");
         expect(partNumber, turned.notches.length === 1 && !turned.notches[0]!.top, "it isn't notched below");
     },
-    tolerance: 0.035
+    tolerance: 0.025
 };
 
 /** REV's 14T to 16T rounded hex gears: no hub, the teeth chamfered deep, notched. */
@@ -93,7 +93,7 @@ export const REV_ROUNDED: GearKind = {
         expect(partNumber, turned.bore.shape === "hex" && turned.bore.roundedDiameter !== undefined, "its bore isn't a rounded hex");
         expect(partNumber, Object.keys(turned.hubs).length === 0, "it has a hub");
     },
-    tolerance: 0.02
+    tolerance: 0.015
 };
 
 /**

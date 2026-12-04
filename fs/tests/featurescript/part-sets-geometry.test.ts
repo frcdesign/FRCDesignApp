@@ -16,7 +16,7 @@ import { render } from "../../src/cli/raster.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
-import { COLUMNS as GEAR_COLUMNS, GEAR_LIST } from "../../../featurescripts/gears/gearTables.ts";
+import { checkGear } from "../../../featurescripts/gears/lib/check.ts";
 import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
@@ -192,32 +192,19 @@ afterAll(() => {
     if (worstGearVolume.size) console.log("Each gear kind's worst volume error:", Object.fromEntries([...worstGearVolume].map(([kind, error]) => [kind, `${(error * 100).toFixed(2)}%`])));
 });
 
-it.each(GEAR_KINDS.flatMap((kind) => kind.parts.map((part) => [kind.id, part, kind.tolerance] as const)))(
-    "%s gear %s is one part, its vendor's model's size",
-    (kind, partNumber, tolerance) => {
-        const ref = studios.get("gears/gear")!;
-        const gear = GEAR_LIST.find((each) => each.listing.partNumber === partNumber)!;
-        const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(GEAR_COLUMNS.map((column, i) => [column, gear.key[i]!]))));
-        expect(built.parts()).toHaveLength(1);
-        const shape = built.parts()[0]!.shape!;
-        // What gearTables.ts's `measureSectioned` read of its STEP file, in inches. Its tips' corners are at its tips' radius.
-        const measured = gear.sectioned!;
-        const oc = occ();
-        const radius = Math.max(
-            ...subshapes(shape, "VERTEX").map((vertex) => {
-                const point = oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex));
-                return Math.hypot(point.X(), point.Y());
-            })
-        );
-        const [lo, hi] = shapeBounds([shape]);
-        expect(Math.abs(radius - measured.tipRadius * 0.0254) * 2000).toBeLessThan(0.05);
-        expect(Math.abs(hi[2] - lo[2] - (measured.top - measured.bottom) * 0.0254) * 1000).toBeLessThan(0.05);
-        const error = volumeProperties(shape).volume / 0.0254 ** 3 / measured.volume - 1;
-        if (Math.abs(error) > Math.abs(worstGearVolume.get(kind) ?? 0)) worstGearVolume.set(kind, error);
-        expect(Math.abs(error)).toBeLessThan(tolerance);
-    },
-    120_000
-);
+// A few of each kind, as gears/lib/check.ts checks every one: its smallest, and what's hardest to build of it
+it.each([
+    ...GEAR_KINDS.map((kind) => kind.parts[0]!),
+    // Pocketed both sides, and filleted; a SplineXL gear filleted and holed; REV's widest pocket; a keyed pinion
+    ...["am-4335", "WCP-0747", "WCP-1096", "WCP-1204", "REV-21-1926", "WCP-0901"]
+])("gear %s is one part, its vendor's model's size", (partNumber) => {
+    const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
+    expect(check.parts).toBe(1);
+    expect(Math.abs(check.diameterError)).toBeLessThan(0.05);
+    expect(Math.abs(check.widthError)).toBeLessThan(0.05);
+    if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);
+    expect(Math.abs(check.volumeError)).toBeLessThan(GEAR_KINDS.find((kind) => kind.id === check.kind)!.tolerance);
+}, 120_000);
 
 it.each([
     // A pinion, one on a long hub, a flat gear with holes, a miter gear, and a module gear with a round bore
