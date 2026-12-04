@@ -969,7 +969,7 @@
           },
           "name": "48 Tooth HTD Pulley - Bearing / Hub Bore",
           "vendor": "ThriftyBot",
-          "partNumber": "TTB-48T",
+          "partNumber": "TTB-0128",
           "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore",
           "material": "Aluminum - 6061"
         },
@@ -2003,7 +2003,7 @@
       "width": "MM_18_5",
       "pitchDiameter": 0.076394373,
       "overallWidth": 0.022691,
-      "partNumber": "TTB-48T",
+      "partNumber": "TTB-0128",
       "url": "https://www.thethriftybot.com/products/qty-1-48-tooth-htd-pulley-bearing-hub-bore"
     },
     {

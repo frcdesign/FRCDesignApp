@@ -757,7 +757,7 @@ export const TURNED: PulleyKind = {
         "TTB-0061",
         "TTB-0062",
         "TTB-0125",
-        "TTB-48T",
+        "TTB-0128",
         "240107",
         "240108",
         "240109",
