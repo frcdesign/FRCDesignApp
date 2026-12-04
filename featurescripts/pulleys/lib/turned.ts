@@ -1,9 +1,9 @@
 /**
- * Turned pulleys, built by `buildTurnedPulley` (turnedPulley.fs): Robot pulley's teeth, a half section revolved about
- * the axis (hub, flanges, flares, chamfers, counterbores and round bores), round holes and posts parallel to the axis,
- * pockets as sectors of an annulus, and a bore cut through. WCP's GT2, keyed and Falcon pulleys, with their pressed
- * flanges; REV's, AndyMark's aluminum ones, Last Anvil's and The Thrifty Bot's, machined from one piece; and AndyMark's
- * 14T plastic one. Each is measured from its layers (`measurePulley`), what was read of its vendor's STEP file.
+ * Turned pulleys, built by `buildTurnedPulley` (turnedPulley.fs) from named dimensions: Robot pulley's teeth, a core,
+ * each side's flange, rings, recess and counterbore or countersink, round holes and posts parallel to the axis, pockets
+ * as sectors of an annulus, and a bore. WCP's GT2, keyed and Falcon pulleys, with their pressed flanges; REV's, AndyMark's
+ * aluminum ones, Last Anvil's and The Thrifty Bot's, machined from one piece; and AndyMark's 14T plastic one. Each is
+ * measured from its layers (`measurePulley`), what was read of its vendor's STEP file.
  */
 
 import { mm, number, string } from "../../../fs/src/cli/tables.ts";
