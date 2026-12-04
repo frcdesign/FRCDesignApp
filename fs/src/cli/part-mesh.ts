@@ -316,7 +316,8 @@ export function metadata(model: GeometryModel): Record<string, unknown> {
             density,
             appearance: typeof appearance === "object" && appearance !== null ? hex(appearance as Record<string, unknown>) : undefined,
             volume,
-            mass: typeof density === "number" ? volume * density : undefined,
+            mass: typeof properties.MASS_OVERRIDE === "number" ? properties.MASS_OVERRIDE : typeof density === "number" ? volume * density : undefined,
+            massOverridden: typeof properties.MASS_OVERRIDE === "number" || undefined,
             centerOfMass: center,
             faceAppearances: [...faceAppearances].sort(),
             threads: threads(model, body)
