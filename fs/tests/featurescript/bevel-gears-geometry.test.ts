@@ -9,6 +9,8 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { BEVEL_GEARS } from "../../../featurescripts/bevelGears/bevelGearTables.ts";
 import { KINDS as BEVEL_GEAR_KINDS } from "../../../featurescripts/bevelGears/lib/kinds.ts";
+import { publishedMass } from "../../../featurescripts/bevelGears/lib/weights.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
 import { shapeBounds, volumeProperties } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -27,7 +29,7 @@ beforeAll(async () => {
 }, 60_000);
 
 it.each(BEVEL_GEAR_KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
-    "%s bevel gear %s is one part, its model's size",
+    "%s bevel gear %s is one part, its model's size, its part number and published weight",
     (_kind, partNumber, tolerance) => {
         const ref = studios.get("bevelGears/bevelGear")!;
         const [key] = BEVEL_GEARS.items().find(([, gear]) => gear.listing.partNumber === partNumber)!;
@@ -46,6 +48,12 @@ it.each(BEVEL_GEAR_KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, 
         expect(Math.abs((hi[2] - lo[2]) / 0.0254 - measured.height)).toBeLessThan(0.002);
         const volume = volumeProperties(model.parts()[0]!.shape!).volume / 0.0254 ** 3;
         expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(tolerance);
+        // Its mass is what its vendor publishes, where it does, and its material's otherwise
+        const [part] = (metadata(model) as { parts: { partNumber?: string; mass?: number; massOverridden?: boolean }[] }).parts;
+        expect(part!.partNumber).toBe(partNumber);
+        const published = publishedMass(partNumber);
+        expect(part!.massOverridden).toBe(published === undefined ? undefined : true);
+        if (published !== undefined) expect(part!.mass).toBeCloseTo(published, 9);
     },
     300_000
 );

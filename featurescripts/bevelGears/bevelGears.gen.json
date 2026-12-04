@@ -150,7 +150,8 @@
           "name": "20 Tooth 1.5 Module 3/8 in. Hex Bore Steel Bevel Gear",
           "vendor": "AndyMark",
           "partNumber": "am-4869",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.02948350405
         },
         {
           "values": {
@@ -161,7 +162,8 @@
           "name": "40 Tooth 1.25 Module 0.375 in. Hex Bore Steel Bevel Gear",
           "vendor": "AndyMark",
           "partNumber": "am-2620",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.18143694800000001
         },
         {
           "values": {
@@ -172,7 +174,8 @@
           "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Bevel Gear",
           "vendor": "AndyMark",
           "partNumber": "am-2621",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.136077711
         },
         {
           "values": {
@@ -182,7 +185,8 @@
           "name": "20 Tooth 1.25 Module 0.5 in. Hex Bore Steel Miter Gear",
           "vendor": "AndyMark",
           "partNumber": "am-3772",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.0272155422
         },
         {
           "values": {
@@ -193,7 +197,8 @@
           "name": "20 Tooth 1.25 Module 8 mm Round Bore Steel Miter Gear",
           "vendor": "AndyMark",
           "partNumber": "am-3776",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.040823313300000004
         },
         {
           "values": {
@@ -204,7 +209,8 @@
           "name": "15t v1 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-S-015",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.0136077711
         },
         {
           "values": {
@@ -215,7 +221,8 @@
           "name": "45t v1 Steel Bevel Gear (1.25 Module, 1\" Round Bore)",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-S-016",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.06350293180000001
         },
         {
           "values": {
