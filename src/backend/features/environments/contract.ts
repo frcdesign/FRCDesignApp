@@ -1,15 +1,7 @@
 /** What the environment routes send and take. A leaf the frontend imports. */
 import { EnvironmentKind } from "./environment";
 
-/** A real document the panel can open in outside Onshape; the Worker refuses every write to it (`lib/onshape/read-only.ts`). */
-export interface DemoDocument {
-    documentId: string;
-    workspaceId: string;
-    partStudioId: string;
-    assemblyId: string;
-}
-
-/** GET /api/environment: which deployment this is, for the banner and demo mode. */
+/** GET /api/environment: which deployment this is, for the banner and Emulate Onshape. */
 export interface EnvironmentInfo {
     kind: EnvironmentKind;
     /** A Preview's pull request; undefined for the seed's Preview. */
@@ -17,6 +9,6 @@ export interface EnvironmentInfo {
         number: number;
         url: string;
     };
-    /** On staging and in a pull request's Preview: the seed's test document (`environments/demo.ts`). */
-    demo?: DemoDocument;
+    /** Whether the Worker answers for the emulated document (`lib/onshape/emulated/`). */
+    emulatesOnshape: boolean;
 }

@@ -7,10 +7,7 @@ import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { updateUiState } from "../../../lib/ui-state";
-import {
-    setEmulatedElementType,
-    useDeploymentDemo
-} from "../../../lib/onshape-emulation";
+import { setEmulatedElementType } from "../../../lib/onshape-emulation";
 
 const mutate = vi.hoisted(() => vi.fn());
 vi.mock("../queries", () => ({
@@ -118,25 +115,11 @@ describe("QuickInsertButton", () => {
         ).toBeTruthy();
     });
 
-    it("holds an insert back from the demo document, saying why", async () => {
-        const id = "a".repeat(24);
-        useDeploymentDemo.setState({
-            demo: {
-                documentId: id,
-                workspaceId: id,
-                partStudioId: id,
-                assemblyId: id
-            }
-        });
+    it("inserts into the emulated document", async () => {
         setEmulatedElementType(ElementType.ASSEMBLY);
         renderButton();
 
-        const insert = screen.getByRole("button", { name: "Insert" });
-        await userEvent.click(insert);
-        expect(mutate).not.toHaveBeenCalled();
-        await userEvent.hover(insert);
-        expect(
-            await screen.findByText("The demo document is read-only")
-        ).toBeTruthy();
+        await userEvent.click(screen.getByRole("button", { name: "Insert" }));
+        expect(mutate).toHaveBeenCalled();
     });
 });

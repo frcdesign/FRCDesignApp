@@ -1,10 +1,12 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 5 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 6 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
 A Preview's push builds a branch's sets in the contributor's document and places them
-([What's built](#whats-built)). The one-time rollout is in
+([What's built](#whats-built)). Emulate Onshape is described in
+[environments.md](./environments.md#emulating-onshape). The library document
+stays until step 7, since `fs release --to library` still needs it. The one-time rollout is in
 [staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
@@ -425,7 +427,7 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 ## What's built
 
-Steps 2 to 5's code:
+Steps 2 to 5's code (step 6's is listed below):
 
 | Path                                                  | Role                                                                                             |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -486,6 +488,15 @@ What it does beyond the design above:
   detection reads released studios' features beside it (`generatedFeatures`).
 - `insertables.is_generated` is gone already. Its migration filled `part_set`
   and `studio_key` from `generated_sets`.
+
+For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
+
+- `src/backend/lib/onshape/emulated/` holds `EmulatedOnshape`, its model of
+  the document, and a function for each endpoint the guarded pages call.
+- Every Onshape call passes through `OnshapeApi`, which hands one naming an
+  emulated id to the emulator. Production sets none.
+- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings. The
+  library document stays until step 7.
 
 For contributor documents:
 
@@ -557,9 +568,11 @@ Each step is a pull request, and leaves every environment working.
    records and the contributor document's group. `fs` on a branch pushes to
    `FS_DOCUMENT`.
 6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
-   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode and the
-   library document go. Independent of the steps before it.
+   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
+   goes. Independent of the steps before it.
 7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
    the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
-   releases to a library go.
+   releases to a library go, and the library document with them: its
+   `fs.toml` entry and role, its `seed.toml` group, staging's test group and
+   the runbook's test-release steps.

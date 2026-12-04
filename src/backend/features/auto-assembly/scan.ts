@@ -115,7 +115,7 @@ function scanId(source: StudioSource): string {
 /** Deterministic ids are letters, digits and a few marks; anything else can't reach the script. */
 export const DETERMINISTIC_ID = /^[A-Za-z0-9_.+/-]+$/;
 
-const HOLE_SCAN = HOLE_SCAN_SOURCE.trim();
+export const HOLE_SCAN = HOLE_SCAN_SOURCE.trim();
 
 /** The scan, called with the picked entities as queries. */
 export function scanScript(selection: StudioSelection): string {

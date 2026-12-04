@@ -1396,10 +1396,5 @@
     ],
     "pushFeatureScriptsRecording": "Versioning your document...",
     "pushFeatureScriptsBuilt": "Pushed to your document's group",
-    "pushFeatureScriptsBuildFailed": "Failed to build: {error}",
-    "demoReadOnly": "The demo document is read-only",
-    "demoDocument": "Demo document",
-    "demoDocumentOff": "Off",
-    "demoDocumentPartStudio": "Part Studio",
-    "demoDocumentAssembly": "Assembly"
+    "pushFeatureScriptsBuildFailed": "Failed to build: {error}"
 }
