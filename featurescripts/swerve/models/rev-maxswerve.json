@@ -1,0 +1,1569 @@
+{
+    "source": "FRCDesign's Swerve document (698e922b5304f1d6a2b06339, version e2be45d7a7b04de7af674d87): its REV MAXSwerve (Full Detail) assembly (4dcccc6d387b373282509c0c), exported as STEP and measured with fs/src/cli/measure-solids.ts; its wheels' widths from its REV MAXSwerve (Simplified) Part Studio. Layout A is the assembly's, B its mirror across the module's diagonal",
+    "vendor": "REV",
+    "vendorName": "REV Robotics",
+    "model": "REV_MAXSWERVE",
+    "modelName": "MAXSwerve",
+    "name": "MAXSwerve Module",
+    "optionNames": {
+        "A": "A",
+        "B": "B",
+        "NEO_VORTEX": "NEO Vortex",
+        "KRAKEN_X60": "Kraken X60",
+        "NEO": "NEO",
+        "FALCON_500": "Falcon 500",
+        "NEO_550": "NEO 550",
+        "SPIKY": "Spiky",
+        "TREADED": "Treaded",
+        "MOLDED": "Molded",
+        "NONE": "None"
+    },
+    "options": {
+        "layout": [
+            "A",
+            "B"
+        ],
+        "driveMotor": [
+            "NEO_VORTEX",
+            "KRAKEN_X60",
+            "NEO",
+            "FALCON_500"
+        ],
+        "steeringMotor": [
+            "NEO_550"
+        ],
+        "wheel": [
+            "SPIKY",
+            "TREADED",
+            "MOLDED"
+        ],
+        "controllerBracket": [
+            "false",
+            "true"
+        ]
+    },
+    "motorChoices": {
+        "NEO_VORTEX": {
+            "vortexShaft": "MAXSWERVE"
+        }
+    },
+    "steeringAxis": [
+        1.75,
+        1.75
+    ],
+    "frameFace": [
+        {
+            "z": 0
+        }
+    ],
+    "floor": [
+        {
+            "z": -2.578937
+        }
+    ],
+    "parts": [
+        {
+            "part": "bottom-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "top-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "top-plate-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "fork-side",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "fork-side-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "fork-side-2",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "top-cover",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "top-cover-b",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-1",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-1",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.125
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-1",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.125
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-1",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.125
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-1",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.375
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.125
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-2",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.12502
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.37498
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-2",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.37498
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.12502
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-2",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.37502
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.12498
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-2",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.12498
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.37502
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-2",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.37502
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.37498
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.520177
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.721161
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.721161
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.520177
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    2.778839
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.979823
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.979823
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    2.778839
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    0.721161
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.520177
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.520177
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.721161
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.979823
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    2.778839
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-3",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    2.778839
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.979823
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-5",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.75002
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.74998
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-6",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-7",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.74998
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.75002
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-8",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-9",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.113602
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.113622
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-10",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.112165
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.115039
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-10",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.115039
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.112165
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-11",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.113622
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    1.113622
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-12",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.128839
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.128878
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-13",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-14",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "cylinder-15",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.128878
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    3.128839
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ]
+        },
+        {
+            "part": "wheel-hub",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    -0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.078937
+                ]
+            ]
+        },
+        {
+            "part": "wheel-spiky",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    -0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.078937
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "SPIKY"
+                ]
+            }
+        },
+        {
+            "part": "wheel-treaded",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    -0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.078937
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "TREADED"
+                ]
+            }
+        },
+        {
+            "part": "wheel-molded",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    -0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.078937
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "MOLDED"
+                ]
+            }
+        },
+        {
+            "part": "axle",
+            "transform": [
+                [
+                    0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    -0.707107,
+                    0,
+                    0.707107,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.078937
+                ]
+            ]
+        },
+        {
+            "part": "drive-motor",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    1.75
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    1.875433
+                ]
+            ]
+        },
+        {
+            "part": "steering-motor",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    3.128858
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.377402
+                ]
+            ]
+        },
+        {
+            "part": "bracket-flange",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-fin",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-fin-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-2",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-flange-2-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "bracket-webs",
+            "transform": [
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "bracket-webs-b",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        },
+        {
+            "part": "spark-max",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    0
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "A"
+                ]
+            }
+        },
+        {
+            "part": "spark-max-b",
+            "transform": [
+                [
+                    0,
+                    0,
+                    -1,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "when": {
+                "controllerBracket": [
+                    "true"
+                ],
+                "layout": [
+                    "B"
+                ]
+            }
+        }
+    ]
+}
