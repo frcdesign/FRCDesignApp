@@ -14,8 +14,8 @@ export interface GearKind {
     check(turned: Turned, partNumber: string): void;
     /** How far a built gear's volume may stray from its vendor's model's, as a fraction. */
     tolerance: number;
-    /** Its pockets' floors' fillets, in mm, from its vendor's drawing: a section across the axis doesn't show them. */
-    pocketFillet?: number;
+    /** A part's pockets' floors' fillets, in mm, if they have them: a section across the axis doesn't show them. */
+    pocketFillet?(partNumber: string): number | undefined;
 }
 
 const range = (prefix: string, from: number, to: number, digits = 4): string[] =>
@@ -48,7 +48,9 @@ export const PLATE: GearKind = {
         expect(partNumber, turned.holes.length === 0, "it has holes");
         expect(partNumber, (turned.pockets.bottom === undefined) === (turned.pockets.top === undefined), "it's pocketed one side");
     },
-    tolerance: 0.03
+    tolerance: 0.03,
+    // WCP's 32 DP gears' are 0.1 in., as its HXL gears' are: fitted to their models' volumes, 2.59 mm to 2.62 mm
+    pocketFillet: (partNumber) => (["WCP-0747", "WCP-0748", "WCP-0749"].includes(partNumber) ? 2.54 : undefined)
 };
 
 /**
@@ -65,7 +67,7 @@ export const SPLINE_XL: GearKind = {
     },
     tolerance: 0.02,
     // Web-Pocketed Gears.PDF: 0.125 in.
-    pocketFillet: 3.175
+    pocketFillet: () => 3.175
 };
 
 /**
