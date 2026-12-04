@@ -21,7 +21,7 @@ export const featureScriptsDocument = sqliteTable("featurescripts_document", {
     cacheVersion: integer("cache_version").notNull().default(0)
 });
 
-/** One per released feature, and per feature with no release that the workspace's manifest lists. */
+/** One per released feature not deprecated. */
 export const featureScripts = sqliteTable("featurescripts", {
     /** Kept across loads for the same element, so urls and analytics stay put. */
     id: text("id")

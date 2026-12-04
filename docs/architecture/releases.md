@@ -439,7 +439,7 @@ Steps 2 to 5's code (step 6's is listed below):
 | `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                    |
 | `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                  |
 | `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                      |
-| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: records first, the manifest for the rest                                |
+| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: each record's example, category and place                               |
 | `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                     |
 | `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                               |
 | `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                             |
@@ -533,16 +533,14 @@ For FeatureScripts ([featurescripts.md](./featurescripts.md)):
   until the owner's **Reload**. Posting calls Onshape for nothing.
 - Each row holds the version it is added from (`source_*`), so
   `featurescripts_document` holds only the workspace and the cache version.
-  A feature with no record is added from the frontend's latest version, as
-  before.
-- A load drops every manifest entry a record names, deprecated or not. It
-  reads the latest version only for the entries left, and fails for want of a
-  manifest only when no record is stored.
+- A load lists only records. It reads no `featurescripts.json`, no icon tab
+  and no version, and a feature with no record isn't listed.
+- The FeatureScripts webhook is gone. `0021_remove_old_path` deletes its
+  `onshape_webhooks` row, so Onshape deactivates it at its next delivery.
+  The load status names no version.
 - A load's save reads the records again, so a record posted during the load
   is kept.
-- Icons are stored under their SVG's hash, for a record's and an icon tab's
-  alike. The migration leaves existing rows with no icon, so the next load
-  reads their icon tabs again.
+- Icons are stored under their SVG's hash, from the record.
 
 ## Building it
 

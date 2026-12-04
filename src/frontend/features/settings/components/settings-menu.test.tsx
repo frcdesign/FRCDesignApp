@@ -153,16 +153,13 @@ describe("the admin settings", () => {
                         state: FeatureScriptsLoadState.FAILED,
                         startedAt: Date.now(),
                         finishedAt: Date.now(),
-                        versionName: "V3",
-                        error: "Version V3 of the frontend document has no featurescripts.json"
+                        error: "Document doc-1 reports no default workspace"
                     }
                 }
             )
         );
 
-        expect(
-            screen.getByText("The load of V3 failed just now.")
-        ).toBeTruthy();
+        expect(screen.getByText("The last load failed just now.")).toBeTruthy();
         expect(screen.getByRole("button", { name: "Details" })).toBeTruthy();
     });
 

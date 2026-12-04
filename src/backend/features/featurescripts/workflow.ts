@@ -3,28 +3,19 @@ import {
     type WorkflowEvent,
     type WorkflowStep
 } from "cloudflare:workers";
-import { NonRetryableError } from "cloudflare:workflows";
 import { notInArray } from "drizzle-orm";
 import type { AppBindings } from "../../lib/context";
 import { getDb } from "../../db/client";
-import { WebhookSubject } from "../../db/schema";
 import { createLimiter, type Limiter } from "../../lib/limiter";
 import type { OAuthApi } from "../../lib/onshape/client";
-import { downloadBlob } from "../../lib/onshape/endpoints/blobs";
 import {
     getContents,
     getDocument
 } from "../../lib/onshape/endpoints/documents";
-import { getLatestVersion } from "../../lib/onshape/endpoints/versions";
-import {
-    type ElementPath,
-    type InstancePath,
-    toDefaultWorkspacePath
-} from "../../lib/onshape/path";
+import { type ElementPath, toDefaultWorkspacePath } from "../../lib/onshape/path";
 import type {
     OnshapeDocumentContents,
-    OnshapeElement,
-    OnshapeVersionInfo
+    OnshapeElement
 } from "../../lib/onshape/types";
 import { getBackgroundOnshapeApi } from "../auth/background-sessions";
 import { getOnshapeApiFromSessionId } from "../auth/request-auth";
@@ -36,7 +27,6 @@ import { listedFeatureScripts } from "../releases/store";
 import type { ThumbnailUrls } from "../thumbnails/contract";
 import { deleteStaleThumbnails } from "../thumbnails/reconcile";
 import { uploadThumbnails } from "../thumbnails/store";
-import { ensureWebhook } from "../webhooks/registration";
 import { failFastOnLongLimits } from "../../lib/workflow-steps";
 import {
     FeatureScriptProblem,
@@ -50,15 +40,7 @@ import {
     type LoadFeatureScriptsParams,
     releaseLoad
 } from "./load-claim";
-import {
-    categoryOf,
-    findExample,
-    findManifestTab,
-    type ManifestFeature,
-    parseManifest,
-    tabOrder
-} from "./manifest";
-import { type HandMade, iconHash, releasedValues } from "./release";
+import { type HandMade, releasedValues } from "./release";
 import {
     type FeatureScriptRow,
     type FeatureScriptValues,
@@ -66,6 +48,7 @@ import {
     featureScriptsDocument
 } from "./schema";
 import { ICON_PREFIX, iconKey } from "./store";
+import { categoryOf, findExample, tabOrder } from "./workspace";
 
 /** Onshape calls in flight at once; the frontend document has tens of features. */
 const LOAD_CONCURRENCY = 10;
@@ -80,14 +63,12 @@ interface FeatureScriptsLoadContext {
     limit: Limiter;
     thumbnailLimit: Limiter;
     api?: Promise<OAuthApi>;
-    /** Set once read, so a failure after it can name the version. */
-    versionName?: string;
 }
 
 /** How a load that didn't throw ended. */
 type LoadOutcome = Pick<
     FeatureScriptsLoadStatus,
-    "state" | "versionName" | "featureCount" | "failedCount"
+    "state" | "featureCount" | "failedCount"
 >;
 
 function describeError(error: unknown): string {
@@ -116,11 +97,7 @@ async function getApi(ctx: FeatureScriptsLoadContext): Promise<OAuthApi> {
     });
 }
 
-/**
- * Reads the frontend workspace for what is made by hand: each feature's
- * example, category and place. A feature with no stored release is also read
- * from its manifest entry, its icon tab and its studio in the latest version.
- */
+/** Reads the frontend workspace for what is made by hand: each released feature's example, category and place. */
 export class LoadFeatureScriptsWorkflow extends WorkflowEntrypoint<
     AppBindings,
     LoadFeatureScriptsParams
@@ -192,7 +169,6 @@ export class LoadFeatureScriptsWorkflow extends WorkflowEntrypoint<
                     state: FeatureScriptsLoadState.FAILED,
                     startedAt,
                     finishedAt: Date.now(),
-                    versionName: ctx.versionName,
                     error: describeError(error)
                 })
             );
@@ -208,17 +184,6 @@ interface Placement {
     example?: OnshapeElement;
     category?: string;
     sortOrder: number;
-}
-
-/** A feature the manifest lists with no stored release, paired with its studio in the version and its icon tab. */
-interface ManifestEntry extends Placement {
-    feature: ManifestFeature;
-    /** The frontend's latest version, and the studio in it a Part Studio adds. */
-    versionId: string;
-    studio: OnshapeElement;
-    icon?: OnshapeElement;
-    /** The manifest names an icon tab the workspace doesn't have. */
-    missingIcon: boolean;
 }
 
 /** A released feature, with what the workspace holds of it. */
@@ -268,43 +233,7 @@ async function loadFeatureScripts(
         { retries: ONSHAPE_STEP_RETRIES },
         async () => getContents(await getApi(ctx), workspacePath)
     );
-    const releasedTabs = new Set(
-        stored.released.map((record) => record.frontendElementId)
-    );
-    const unreleased = (
-        await readManifest(ctx, workspaceContents, workspacePath, stored)
-    ).filter((feature) => !releasedTabs.has(feature.studioElementId));
-
-    // The latest version is what a feature with no release is added from.
-    let version: OnshapeVersionInfo | undefined;
-    let manifestEntries: ManifestEntry[] = [];
     const placementOf = placements(workspaceContents);
-    if (unreleased.length > 0) {
-        const latest = await step.do(
-            "version",
-            { retries: ONSHAPE_STEP_RETRIES },
-            async () => getLatestVersion(await getApi(ctx), { documentId })
-        );
-        version = latest;
-        ctx.versionName = latest.name;
-        const versionContents = await step.do(
-            "version-contents",
-            { retries: ONSHAPE_STEP_RETRIES },
-            async () =>
-                getContents(await getApi(ctx), {
-                    documentId,
-                    instanceType: "v",
-                    instanceId: latest.id
-                })
-        );
-        manifestEntries = pairEntries(
-            versionContents,
-            workspaceContents,
-            unreleased,
-            placementOf
-        ).map((entry) => ({ ...entry, versionId: latest.id }));
-    }
-
     const released: ReleasedEntry[] = stored.released
         .filter((record) => !record.deprecated)
         .map((record) => ({
@@ -340,48 +269,16 @@ async function loadFeatureScripts(
         }
         return upload;
     };
-    /** The icon tab's SVG, stored under its hash; undefined when it failed. */
-    const storeIcon = async (
-        icon: OnshapeElement
-    ): Promise<string | undefined> => {
-        try {
-            return await ctx.limit(() =>
-                step.do(
-                    `icon-${icon.id}-${icon.microversionId}`,
-                    { retries: ONSHAPE_STEP_RETRIES },
-                    async () => {
-                        const response = await downloadBlob(
-                            await getApi(ctx),
-                            elementPath(icon)
-                        );
-                        const svg = await response.text();
-                        const hash = await iconHash(svg);
-                        if (force || !(await env.BLOB.head(iconKey(hash)))) {
-                            await env.BLOB.put(iconKey(hash), svg, {
-                                httpMetadata: { contentType: "image/svg+xml" }
-                            });
-                        }
-                        return hash;
-                    }
-                )
-            );
-        } catch (error) {
-            console.error(`Failed to store the icon ${icon.id}`, error);
-            return undefined;
-        }
-    };
     /** The example's thumbnail, rendered again only when it changed or failed. */
     const thumbnailFor = async (
         entry: Placement,
-        previous: FeatureScriptRow | undefined,
-        changed: boolean
+        previous: FeatureScriptRow | undefined
     ): Promise<ThumbnailUrls | null> => {
         if (!entry.example) {
             return null;
         }
         const reload =
             force ||
-            changed ||
             !previous ||
             previous.problems.includes(FeatureScriptProblem.LOAD_FAILED) ||
             previous.exampleElementId !== entry.example.id ||
@@ -392,16 +289,14 @@ async function loadFeatureScripts(
     const handMade = new Map<string, HandMade>();
     const handMadeOf = async (
         elementId: string,
-        entry: Placement,
-        changed = false
+        entry: Placement
     ): Promise<HandMade> => {
         const value: HandMade = {
             exampleElementId: entry.example?.id ?? null,
             exampleMicroversionId: entry.example?.microversionId ?? null,
             thumbnailUrls: await thumbnailFor(
                 entry,
-                storedByElement.get(elementId),
-                changed
+                storedByElement.get(elementId)
             ),
             category: entry.category ?? null,
             sortOrder: entry.sortOrder
@@ -410,7 +305,7 @@ async function loadFeatureScripts(
         return value;
     };
 
-    const releasedValuesList = await Promise.all(
+    const values = await Promise.all(
         released.map(async (entry) =>
             releasedValues(
                 entry.record,
@@ -418,50 +313,6 @@ async function loadFeatureScripts(
             )
         )
     );
-    const manifestValues = await Promise.all(
-        manifestEntries.map(async (entry): Promise<FeatureScriptValues> => {
-            const previous = storedByElement.get(entry.studio.id);
-            const studioChanged =
-                previous?.microversionId !== entry.studio.microversionId;
-            const [made, iconHashOrNone] = await Promise.all([
-                handMadeOf(entry.studio.id, entry, studioChanged),
-                entry.icon &&
-                (force || studioChanged || !previous?.iconHash)
-                    ? storeIcon(entry.icon)
-                    : (previous?.iconHash ?? undefined)
-            ]);
-            const problems: FeatureScriptProblem[] = [];
-            if (!entry.example) {
-                problems.push(FeatureScriptProblem.NO_EXAMPLE);
-            }
-            if (!entry.icon && !entry.missingIcon) {
-                problems.push(FeatureScriptProblem.NO_ICON);
-            }
-            const failed =
-                entry.missingIcon ||
-                (entry.icon && !iconHashOrNone) ||
-                (entry.example && !made.thumbnailUrls);
-            if (failed) {
-                problems.push(FeatureScriptProblem.LOAD_FAILED);
-            }
-            return {
-                elementId: entry.studio.id,
-                sourceDocumentId: documentId,
-                sourceVersionId: entry.versionId,
-                sourceElementId: entry.studio.id,
-                microversionId: entry.studio.microversionId,
-                featureType: entry.feature.featureType,
-                name: entry.feature.name,
-                description: entry.feature.description,
-                releaseVersion: entry.feature.version ?? null,
-                sourceUrl: entry.feature.sourceUrl ?? null,
-                iconHash: entry.icon ? (iconHashOrNone ?? null) : null,
-                problems,
-                ...made
-            };
-        })
-    );
-    const values = [...releasedValuesList, ...manifestValues];
 
     const failedCount = values.filter((value) =>
         value.problems?.includes(FeatureScriptProblem.LOAD_FAILED)
@@ -471,10 +322,8 @@ async function loadFeatureScripts(
         stored.workspaceId === workspacePath.instanceId &&
         isUnchanged(stored.rows, values)
     ) {
-        await registerWebhook(ctx, documentId);
         return {
             state: FeatureScriptsLoadState.UP_TO_DATE,
-            versionName: version?.name,
             featureCount: values.length,
             failedCount
         };
@@ -484,7 +333,6 @@ async function loadFeatureScripts(
         saveLoad(env, {
             documentId,
             workspaceId: workspacePath.instanceId,
-            manifestValues,
             handMade: Object.fromEntries(handMade)
         })
     );
@@ -498,53 +346,11 @@ async function loadFeatureScripts(
     } catch (error) {
         console.error("Failed to delete stale FeatureScripts files", error);
     }
-    await registerWebhook(ctx, documentId);
     return {
         state: FeatureScriptsLoadState.LOADED,
-        versionName: version?.name,
         featureCount: saved.length,
         failedCount
     };
-}
-
-/**
- * The workspace's manifest, read only for the features it lists with no
- * stored release. A workspace without one fails the load only when there is
- * no release either.
- */
-async function readManifest(
-    ctx: FeatureScriptsLoadContext,
-    workspaceContents: OnshapeDocumentContents,
-    workspacePath: InstancePath,
-    stored: ReadStored
-): Promise<ManifestFeature[]> {
-    const manifestTab = findManifestTab(workspaceContents);
-    if (!manifestTab) {
-        if (stored.released.length > 0) {
-            return [];
-        }
-        throw new Error(
-            "The frontend document's workspace has no featurescripts.json"
-        );
-    }
-    const manifestText = await ctx.step.do(
-        "manifest",
-        { retries: ONSHAPE_STEP_RETRIES },
-        async () => {
-            const response = await downloadBlob(await getApi(ctx), {
-                ...workspacePath,
-                elementId: manifestTab.id
-            });
-            return response.text();
-        }
-    );
-    try {
-        return parseManifest(JSON.parse(manifestText)).features;
-    } catch (error) {
-        throw new NonRetryableError(
-            `featurescripts.json in the frontend workspace doesn't parse: ${String(error)}`
-        );
-    }
 }
 
 /** Finds a Feature Studio's example, category and place in the workspace. */
@@ -557,42 +363,6 @@ function placements(
         example: findExample(current, elementId, name),
         category: categoryOf(workspaceContents, elementId),
         sortOrder: order.get(elementId) ?? order.size
-    });
-}
-
-/** Each manifest entry whose Feature Studio is in the version, with that studio and its icon tab. */
-function pairEntries(
-    versionContents: OnshapeDocumentContents,
-    workspaceContents: OnshapeDocumentContents,
-    features: ManifestFeature[],
-    placementOf: (elementId: string, name: string) => Placement
-): Omit<ManifestEntry, "versionId">[] {
-    const studios = new Map(
-        versionContents.elements.map((tab) => [tab.id, tab])
-    );
-    const tabs = new Map(
-        workspaceContents.elements.map((tab) => [tab.id, tab])
-    );
-    return features.flatMap((feature): Omit<ManifestEntry, "versionId">[] => {
-        const studio = studios.get(feature.studioElementId);
-        if (!studio) {
-            console.warn(
-                `The manifest names ${feature.name}'s studio ${feature.studioElementId}, which the latest version doesn't have`
-            );
-            return [];
-        }
-        const icon = feature.iconElementId
-            ? tabs.get(feature.iconElementId)
-            : undefined;
-        return [
-            {
-                feature,
-                studio,
-                icon,
-                missingIcon: !!feature.iconElementId && !icon,
-                ...placementOf(studio.id, feature.name)
-            }
-        ];
     });
 }
 
@@ -621,8 +391,6 @@ function isUnchanged(
 interface SavedLoad {
     documentId: string;
     workspaceId: string;
-    /** The rows of features with no release. */
-    manifestValues: FeatureScriptValues[];
     /** What the workspace holds of each feature it placed, by its Feature Studio. */
     handMade: Record<string, HandMade>;
 }
@@ -634,21 +402,16 @@ interface SavedLoad {
  */
 async function saveLoad(
     env: AppBindings,
-    { documentId, workspaceId, manifestValues, handMade }: SavedLoad
+    { documentId, workspaceId, handMade }: SavedLoad
 ): Promise<FeatureScriptValues[]> {
     const db = getDb(env.DB);
-    const released = await listedFeatureScripts(db);
-    const releasedTabs = new Set(
-        released.map((record) => record.frontendElementId)
+    const live = (await listedFeatureScripts(db)).filter(
+        (record) => !record.deprecated
     );
-    const live = released.filter((record) => !record.deprecated);
-    const values = [
-        ...live.flatMap((record) => {
-            const made = handMade[record.frontendElementId];
-            return made ? [releasedValues(record, made)] : [];
-        }),
-        ...manifestValues.filter((value) => !releasedTabs.has(value.elementId))
-    ];
+    const values = live.flatMap((record) => {
+        const made = handMade[record.frontendElementId];
+        return made ? [releasedValues(record, made)] : [];
+    });
     // A feature released during the load keeps the row its record wrote.
     const kept = [
         ...new Set([
@@ -726,26 +489,4 @@ async function deleteStale(
         }
         cursor = listed.truncated ? listed.cursor : undefined;
     } while (cursor);
-}
-
-/** After the load, so an unreadable document gets no webhook. Not fatal: the next load retries. */
-async function registerWebhook(
-    ctx: FeatureScriptsLoadContext,
-    documentId: string
-): Promise<void> {
-    try {
-        await ctx.step.do(
-            "register-webhook",
-            { retries: ONSHAPE_STEP_RETRIES },
-            async () =>
-                ensureWebhook(
-                    ctx.env,
-                    await getApi(ctx),
-                    WebhookSubject.FEATURESCRIPTS,
-                    documentId
-                )
-        );
-    } catch (error) {
-        console.error("Failed to register the FeatureScripts webhook", error);
-    }
 }

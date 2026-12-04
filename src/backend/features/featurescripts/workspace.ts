@@ -1,8 +1,4 @@
-/**
- * Reads the frontend document: its manifest, and what the manifest leaves to
- * the document's own layout, each feature's example and category.
- */
-import * as z from "zod";
+/** Reads what the frontend workspace holds of each feature by hand: its example, category and place. */
 import {
     type OnshapeDocumentContents,
     type OnshapeElement,
@@ -10,54 +6,6 @@ import {
     type OnshapeFolderEntry,
     OnshapeFolderEntryType
 } from "../../lib/onshape/types";
-
-export const MANIFEST_TAB_NAME = "featurescripts.json";
-export const MANIFEST_SCHEMA_VERSION = 1;
-
-const manifestFeature = z.object({
-    studioElementId: z.string().min(1),
-    featureType: z.string().min(1),
-    name: z.string().min(1),
-    description: z.string(),
-    version: z.string().optional(),
-    iconElementId: z.string().min(1).nullish(),
-    sourceUrl: z.url().optional()
-});
-
-const manifestSchema = z.object({
-    schemaVersion: z.literal(MANIFEST_SCHEMA_VERSION),
-    features: z.array(manifestFeature)
-});
-
-export type FeatureScriptsManifest = z.infer<typeof manifestSchema>;
-export type ManifestFeature = z.infer<typeof manifestFeature>;
-
-/**
- * The manifest tab, in any folder. One at the top level wins, so a copy filed
- * away in a folder can't shadow it; otherwise the first in tab-bar order.
- */
-export function findManifestTab(
-    contents: OnshapeDocumentContents
-): OnshapeElement | undefined {
-    const topLevel = new Set(
-        contents.folders.groups.flatMap((entry) =>
-            entry.btType === OnshapeFolderEntryType.ELEMENT
-                ? [entry.elementId]
-                : []
-        )
-    );
-    const manifests = inTabOrder(contents).filter(
-        (element) =>
-            element.elementType === OnshapeElementType.BLOB &&
-            element.name === MANIFEST_TAB_NAME
-    );
-    return manifests.find((tab) => topLevel.has(tab.id)) ?? manifests[0];
-}
-
-/** Refuses a file of another schema version, or one that doesn't parse. */
-export function parseManifest(json: unknown): FeatureScriptsManifest {
-    return manifestSchema.parse(json);
-}
 
 /** Where a tab sits: the folders holding it, outermost first, and its siblings in tab order. */
 interface TabPlace {
