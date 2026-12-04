@@ -54,7 +54,7 @@ export const librarySwerveModule = defineFeature(function(context is Context, id
         definition.mount is SwerveMount;
     }
     {
-        const module = SWERVE_MODELS[definition.model];
+        const module = vendorModel(definition);
         if (module.vendorId != definition.vendor)
         {
             throw regenError("Selected vendor does not make this model, change the model.", ["model"]);
@@ -112,6 +112,28 @@ export const librarySwerveModule = defineFeature(function(context is Context, id
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : module.names[definition.layout] });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : module.vendor });
     });
+
+/**
+ * The model chosen, or the vendor's only model: the configuration hides Model for a vendor of one, leaving it at
+ * another vendor's.
+ */
+function vendorModel(definition is map) returns map
+{
+    const chosen = SWERVE_MODELS[definition.model];
+    if (chosen.vendorId == definition.vendor)
+    {
+        return chosen;
+    }
+    var made = [];
+    for (var _, module in SWERVE_MODELS)
+    {
+        if (module.vendorId == definition.vendor)
+        {
+            made = append(made, module);
+        }
+    }
+    return size(made) == 1 ? made[0] : chosen;
+}
 
 /** Whether the options chosen meet `when`: each option it names, one of its values. */
 function meetsOptions(definition is map, when) returns boolean

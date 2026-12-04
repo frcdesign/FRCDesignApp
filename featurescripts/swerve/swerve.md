@@ -16,6 +16,7 @@ Part Studio whose configuration sets every parameter. Files:
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
 So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
+It also holds The Thrifty Bot's Thrifty Swerve, below.
 
 ## Strings
 
@@ -60,7 +61,8 @@ into the feature's. That frame has the frame's outer corner at the origin, the f
 layout, a lift kit or an L plate is a set of placements, not code. The frame's face and the floor are heights with
 `when` too: the first that meets the options holds.
 
-The feature resolves each hidden option to the one the model offers (`resolveOption`), then:
+The feature takes a vendor's only model where Model is hidden (`vendorModel`), since the configuration leaves it at
+another vendor's. It resolves each hidden option to the one the model offers (`resolveOption`), then:
 
 1. Builds each placement its options meet, places it, and unites it with all built before it.
 2. Fails unless that makes one part.
@@ -79,8 +81,51 @@ Nothing here reads a STEP file. A vendor's parts are measured once, while writin
 
 FRCDesignLib's SDS modules are each one united solid, so a plate is read from the layer at its heights.
 
+An index may name the axis to measure along, `<index>@x,y,z`. A plate standing on edge, such as a fork's side, is
+measured across its face this way: along Z its section splits at its slots.
+
+## The Thrifty Swerve
+
+`models/ttb-thrifty-swerve.json` and `parts/ttb.json`, measured from FRCDesignLib's Thrifty Swerve Parts Part Studio
+(version `d524f8760c41d6625026a6ec`), each of whose parts is its own solid. Its STEP export (14.5 MB) isn't kept in
+`vendor/`.
+
+The Part Studio has the frame's outer corner at (0.5, 0.5) mm, the module in -X -Y and the frame's top at
+z = 58.737 mm. Its fixed parts turn 180 degrees about Z into the feature's frame. The turret and wheel turn 225
+degrees about the steering axis, so the wheel rolls along X.
+
+| Option | Offers |
+| --- | --- |
+| Drive motor | Kraken X60, NEO Vortex, NEO, None |
+| Steering motor | Kraken X60, Kraken X44, NEO Vortex, NEO, None |
+| Wheel | Billet, Colson, Griplock |
+| L plate | Below frame (TTB-S-03 and its three 2 in. spacers), None |
+| Corner blocks | None, Below frame (the corner billet block, in place of the spacers) |
+
+What each part is built as:
+
+- Plates and blocks, as `layers`: the main plate (TTB-S-01), the top plate (TTB-S-02), the bottom L plate (TTB-S-03),
+  the turret plate (TTB-S-15), the fork's sides (TTB-S-04 and TTB-S-05) and the motor spacers (TTB-S-21, and TTB-S-21B
+  under a Kraken X44). The corner block is its L outline and five holes.
+- Cylinders: the standoffs and spacers, the shafts, the axle, every gear (the 12T azimuth pinion, the azimuth ring, the
+  idler gears, the turret's drive gear and bevels) and the turret's X-contact bearing.
+- Wheels, as `revolve`s with the measured tread and hub: no library wheel is the Thrifty Swerve's. Billet is the billet
+  hub with its 4 in. by 1.25 in. tread; Colson is the 4 in. by 1.5 in. Colson with its hub; Griplock is the two hubs
+  with a 4 in. by 1.25 in. tread.
+  Each wheel's hub reaches the bevel gear bolted to it: offline, uniting faces that lie on each other fails.
+- Motors stand on the top plate, shaft down: the drive motor at (5.846, 2.25) in., the steering motor at (2.25, 5.846)
+  in. The steering motor turns the azimuth pinion through its idler gear; the drive motor turns the turret's drive gear.
+
+Left out: the bearings but the X-contact (inside the plates and wheel), the 16T alternative to the 18T drive pinion,
+and the plates' thinnest pocket steps, each joined into the layer below.
+
 ## Issues found
 
+- The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
+  Offline, uniting it with the plate above loses the plate, whatever the overlap.
+- The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
+- A `layers` part whose layers don't make one body leaves the rest unplaced. A fork side's strips, joined only by its
+  flange, are parts of their own for this.
 - None of it has run in Onshape.
 - Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
   and passes when run again.
