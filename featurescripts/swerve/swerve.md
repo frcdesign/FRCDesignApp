@@ -15,13 +15,16 @@ Part Studio whose configuration sets every parameter. Files:
 
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
-So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
-And REV's MAXSwerve, in all 48 of the configurations FRCDesign's studio offers: layout A or B, a NEO Vortex, Kraken X60,
-NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket or
-not. It also holds The Thrifty Bot's Thrifty Swerve, below, and WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its
-corner mount, with either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't
-offered: Onshape fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside
-geometry.
+It holds:
+
+- A pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
+- REV's MAXSwerve, in all 48 of the configurations FRCDesign's studio offers: layout A or B, a NEO Vortex, Kraken X60,
+  NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket
+  or not.
+- The Thrifty Bot's Thrifty Swerve, below.
+- WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its corner mount, with
+  either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't offered: Onshape
+  fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside geometry.
 
 ## Strings
 
