@@ -39,8 +39,8 @@ at its real density: aluminum (Aluminum - 6061) for the Spartans' blocks and the
 REV's #35 and The Thrifty Bot's.
 
 Its colors are on its faces, so they survive the union, as the vendors' photos show them. A turnbuckle's body, rods and
-tabs are black (anodized and black oxide), its jam nuts zinc. A Spartan's blocks and screws are black, its nylock nuts
-zinc.
+tabs are black (anodized and black oxide); its jam nuts are zinc, but REV's, which are black. A Spartan's blocks and screws are black, its nylock nuts
+zinc. Each nut has a flat toward each end of the block, as in WCP's model.
 
 Its mass override is its weight as its vendor publishes it (`PUBLISHED_GRAMS`): WCP's and The Thrifty Bot's store
 listings, and REV's product pages' specifications. WCP-2027's listing gives 5 g, the store's placeholder, which its
