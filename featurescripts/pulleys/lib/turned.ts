@@ -84,7 +84,7 @@ const SMALLEST_POCKET = 1;
  * beside the axis that's round is a post; one spanning most of the annulus it's in is a hub its notch cuts open; others
  * (lettering) are left out.
  */
-function sectionOf(faces: SectionEntity[][][]): Section {
+export function sectionOf(faces: SectionEntity[][][]): Section {
     const section: Section = { intervals: [], holes: [], posts: [], pockets: [], bores: [] };
     for (const face of faces) {
         const [outside, ...inner] = face;
@@ -330,10 +330,18 @@ interface Pockets {
 
 /**
  * The pockets through the layers: each a sector between its nearest and farthest points from the axis, its sweep
- * giving its area, centered on its centroid; those alike in layers one above another joined.
+ * giving its area, centered on its centroid. Those in layers one above another, each near the last, are joined into
+ * one of their mean size: a drafted pocket is straight.
  */
 export function pocketSets(layers: SectionLayer[]): Pockets[] {
-    const runs: (Omit<Pockets, "angles"> & { angle: number })[] = [];
+    interface Run {
+        last: { inner: number; outer: number; sweep: number; angle: number };
+        bottom: number;
+        top: number;
+        // Each measure times its layer's thickness, summed
+        sums: { inner: number; outer: number; sweep: number; angle: number };
+    }
+    const runs: Run[] = [];
     for (const layer of layers) {
         for (const points of sectionOf(layer.faces).pockets) {
             const twice = 2 * area(points);
@@ -344,22 +352,35 @@ export function pocketSets(layers: SectionLayer[]): Pockets[] {
                 cy += (points[j]![1] + points[i]![1]) * cross;
             }
             const radii = points.map(([x, y]) => Math.hypot(x, y));
-            const [inner, outer] = [round(Math.min(...radii)), round(Math.max(...radii))];
-            const sweep = round(((Math.abs(twice) / (outer * outer - inner * inner)) * 180) / Math.PI);
-            const angle = round((Math.atan2(cy / (3 * twice), cx / (3 * twice)) * 180) / Math.PI);
+            const [inner, outer] = [Math.min(...radii), Math.max(...radii)];
+            const sweep = ((Math.abs(twice) / (outer * outer - inner * inner)) * 180) / Math.PI;
+            const angle = (Math.atan2(cy / (3 * twice), cx / (3 * twice)) * 180) / Math.PI;
+            const thickness = layer.top - layer.bottom;
             const run = runs.find(
                 (each) =>
-                    each.top === layer.bottom && Math.abs(each.inner - inner) < 0.02 && Math.abs(each.outer - outer) < 0.02 && Math.abs(each.sweep - sweep) < 0.2 && Math.abs(each.angle - angle) < 0.5
+                    Math.abs(each.top - layer.bottom) < 1e-6 &&
+                    Math.abs(each.last.inner - inner) < 0.1 &&
+                    Math.abs(each.last.outer - outer) < 0.1 &&
+                    Math.abs(each.last.sweep - sweep) < 1 &&
+                    Math.abs(each.last.angle - angle) < 1
             );
-            if (run) run.top = layer.top;
-            else runs.push({ inner, outer, sweep, bottom: layer.bottom, top: layer.top, angle });
+            const measures = { inner, outer, sweep, angle };
+            if (run) {
+                run.top = layer.top;
+                run.last = measures;
+                for (const field of ["inner", "outer", "sweep", "angle"] as const) run.sums[field] += measures[field] * thickness;
+            } else {
+                runs.push({ last: measures, bottom: layer.bottom, top: layer.top, sums: { inner: inner * thickness, outer: outer * thickness, sweep: sweep * thickness, angle: angle * thickness } });
+            }
         }
     }
     const sets: Pockets[] = [];
-    for (const { angle, ...run } of runs) {
+    for (const { bottom, top, sums } of runs) {
+        const mean = (field: keyof Run["sums"]) => round(sums[field] / (top - bottom));
+        const run = { inner: mean("inner"), outer: mean("outer"), sweep: mean("sweep"), bottom: round(bottom), top: round(top) };
         const set = sets.find((each) => (["inner", "outer", "sweep", "bottom", "top"] as const).every((field) => Math.abs(each[field] - run[field]) < 0.02));
-        if (set) set.angles.push(angle);
-        else sets.push({ ...run, angles: [angle] });
+        if (set) set.angles.push(mean("angle"));
+        else sets.push({ ...run, angles: [mean("angle")] });
     }
     // Thinner ones are lettering
     return sets.filter((set) => set.top - set.bottom >= 0.1);
@@ -524,15 +545,22 @@ interface Recess {
     fillet: number;
 }
 
+/** A recess round the bore, in the end face `end` from the center. */
+interface Opening {
+    diameter: number;
+    depth: number;
+    end: number;
+}
+
 /** What's beyond one end of the teeth, each height from the center. */
 interface Side {
     flange?: Flange;
     rings: Ring[];
     recess?: Recess;
-    /** A round recess in its end round the bore. */
-    counterbore?: { diameter: number; depth: number };
-    /** A 45° countersink round the bore, `diameter` across at its end. */
-    countersink?: { diameter: number; depth: number };
+    /** A round recess round the bore, in its end face `end` from the center. */
+    counterbore?: Opening;
+    /** A 45° countersink round the bore, `diameter` across at its end face, `end` from the center. */
+    countersink?: Opening;
 }
 
 /** A side's flange, from its half section (heights from the center): its rim's the farthest out beyond the teeth's end `edge`. */
@@ -556,8 +584,8 @@ function flangeOf(loops: Point[][], edge: number): Flange {
 }
 
 /**
- * A side's rings: each upright edge beyond the flange's face with the part inside it, out to its top; those within
- * 0.1 mm of each other one, and those a wider one hides left out.
+ * A side's rings: each upright edge beyond the flange's face with the part inside it, out to its top, and its end face
+ * out to its edge; those within 0.2 mm of each other one, and those a wider one hides left out.
  */
 function ringsOf(loops: Point[][], face: number, within: number): Ring[] {
     const solid = (point: Point) => loops.some((loop) => inside(point, loop));
@@ -571,6 +599,8 @@ function ringsOf(loops: Point[][], face: number, within: number): Ring[] {
             if (solid([ax - 0.005, middle]) && !solid([ax + 0.005, middle])) walls.push({ diameter: 2 * ax, end: top });
         }
     }
+    const end = Math.max(...loops.flat().map(([, z]) => z));
+    if (end > face + 0.01) walls.push({ diameter: 2 * Math.max(...loops.flat().filter(([, z]) => Math.abs(z - end) < 1e-3).map(([r]) => r)), end });
     walls.sort((a, b) => b.diameter - a.diameter);
     const rings: Ring[] = [];
     for (const wall of walls) {
@@ -600,15 +630,15 @@ function boreEndOf(loops: Point[][], end: number, bore: number): Pick<Side, "cou
     let z = end - 0.002;
     while (z > 0 && innerAt(z) > bore + 0.02) z -= 0.005;
     const depth = round(end - z);
-    const opening = { diameter: round(2 * top), depth };
+    const opening = { diameter: round(2 * top), depth, end: round(end) };
     return top - innerAt(end - depth / 2) < 0.25 * (top - bore) ? { counterbore: opening } : { countersink: opening };
 }
 
 /** A side's countersink, from the cone measured of it: its sliver's widest radius, and how deep it reaches. */
-function countersinkOf(cone: [number, number][]): Side["countersink"] {
+function countersinkOf(cone: [number, number][], end: number): Opening {
     const rim = cone.filter(([r]) => r > 0);
     const heights = rim.map(([, z]) => z);
-    return { diameter: round(2 * Math.max(...rim.map(([r]) => r))), depth: round(Math.max(...heights) - Math.min(...heights)) };
+    return { diameter: round(2 * Math.max(...rim.map(([r]) => r))), depth: round(Math.max(...heights) - Math.min(...heights)), end: round(end) };
 }
 
 /** Field values, in millimeters but counts. */
@@ -634,9 +664,10 @@ export function sidesOf(model: PulleyModel, molded: boolean, flange?: Flange): S
         const edge = sign * model.teethSpan[sign < 0 ? 0 : 1];
         const end = Math.max(...side.flat().map(([, z]) => z));
         const cone = model.cones?.find((sliver) => sliver.some(([, z]) => sign * z > 0));
-        const opening = cone ? { countersink: countersinkOf(cone) } : boreEndOf(side, end, bore);
+        const opening = cone ? { countersink: countersinkOf(cone, end) } : boreEndOf(side, end, bore);
         if (molded) {
-            return { ...(flange ? { flange } : {}), rings: [{ diameter: round(2 * core), end: round(end) }], ...opening };
+            const rings = end > edge + 1e-3 ? [{ diameter: round(2 * core), end: round(end) }] : [];
+            return { ...(flange ? { flange } : {}), rings, ...opening };
         }
         const found = flangeOf(side, edge);
         const face = edge + found.thickness;

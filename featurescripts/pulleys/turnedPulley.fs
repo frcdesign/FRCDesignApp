@@ -48,8 +48,9 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
             });
     subtract(context, id + "ring", body, qCreatedBy(id + "coreCut", EntityType.BODY));
 
-    var bodies = [revolvePolygons(context, id + "turnedCore", [[vector(0 * meter, pulley.teethBottom), vector(pulley.coreRadius, pulley.teethBottom),
-                            vector(pulley.coreRadius, pulley.teethTop), vector(0 * meter, pulley.teethTop)]])];
+    const coreBottom = pulley.coreBottom ?? pulley.teethBottom;
+    const coreTop = pulley.coreTop ?? pulley.teethTop;
+    var bodies = [revolvePolygons(context, id + "turnedCore", [[vector(0 * meter, coreBottom), vector(pulley.coreRadius, coreBottom), vector(pulley.coreRadius, coreTop), vector(0 * meter, coreTop)]])];
     var cuts = [];
     for (var i, side in pulley.sides)
     {
@@ -92,7 +93,7 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
         if (side.counterbore != undefined)
         {
             const radius = side.counterbore.diameter / 2;
-            const floor = end - side.counterbore.depth;
+            const floor = side.counterbore.end - side.counterbore.depth;
             cuts = append(cuts, revolvePolygons(context, sideId + "counterbore", [[at(0 * meter, floor), at(radius, floor), at(radius, past), at(0 * meter, past)]]));
         }
         if (side.countersink != undefined)
@@ -100,7 +101,8 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
             // 45°: as deep as it narrows
             const radius = side.countersink.diameter / 2;
             const depth = side.countersink.depth;
-            cuts = append(cuts, revolvePolygons(context, sideId + "countersink", [[at(0 * meter, end - depth), at(radius - depth, end - depth), at(radius + past - end, past), at(0 * meter, past)]]));
+            const face = side.countersink.end;
+            cuts = append(cuts, revolvePolygons(context, sideId + "countersink", [[at(0 * meter, face - depth), at(radius - depth, face - depth), at(radius + 1 * millimeter, face + 1 * millimeter), at(0 * meter, face + 1 * millimeter)]]));
         }
     }
     for (var i, ring in pulley.posts ?? [])
@@ -145,13 +147,14 @@ function sketchFlange(sketch is Sketch, flange is map, edge is ValueWithUnits, c
 {
     const rim = flange.diameter / 2;
     const face = edge + flange.thickness;
-    const into = [at(0 * meter, edge - CORE_OVERLAP), at(core, edge - CORE_OVERLAP), at(core, edge)];
+    const inner = flange.innerDiameter == undefined ? 0 * meter : flange.innerDiameter / 2;
+    const into = flange.innerDiameter == undefined ? [at(0 * meter, edge - CORE_OVERLAP), at(core, edge - CORE_OVERLAP), at(core, edge)] : [at(inner, edge)];
     if (flange.chamfer != undefined)
     {
         const round = flange.round;
         const corner = round * (1 - sqrt(0.5));
-        skPolyline(sketch, "outline", { "points" : [at(rim - round, face), at(0 * meter, face), into[0], into[1], into[2], at(rim - flange.chamfer, edge),
-                            at(rim, edge + flange.chamfer), at(rim, face - round)] });
+        const outline = concatenateArrays([[at(rim - round, face), at(inner, face)], into, [at(rim - flange.chamfer, edge), at(rim, edge + flange.chamfer), at(rim, face - round)]]);
+        skPolyline(sketch, "outline", { "points" : outline });
         skArc(sketch, "round", { "start" : at(rim, face - round), "mid" : at(rim - corner, face - corner), "end" : at(rim - round, face) });
         return;
     }
@@ -165,7 +168,7 @@ function sketchFlange(sketch is Sketch, flange is map, edge is ValueWithUnits, c
     {
         points = concatenateArrays([points, [at(rim, edge), at(rim, face)]]);
     }
-    points = append(points, at(0 * meter, face));
+    points = append(points, at(inner, face));
     skPolyline(sketch, "outline", { "points" : append(points, points[0]) });
 }
 
@@ -220,7 +223,12 @@ function revolveHole(context is Context, id is Id, ring is map, angle is ValueWi
             runs = append(runs, points);
             points = [];
         }
-        points = concatenateArrays([points, [at(segment.diameter / 2, segment.bottom), at((segment.topDiameter ?? segment.diameter) / 2, segment.top)]]);
+        const bottom = at(segment.diameter / 2, segment.bottom);
+        if (points == [] || !tolerantEquals(points[size(points) - 1], bottom))
+        {
+            points = append(points, bottom);
+        }
+        points = append(points, at((segment.topDiameter ?? segment.diameter) / 2, segment.top));
     }
     runs = append(runs, points);
     for (var i, run in runs)

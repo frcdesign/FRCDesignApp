@@ -1,13 +1,13 @@
 /**
  * Every kind of pulley built from what's measured of its vendor's model, each by its own FeatureScript (see kind.ts).
- * A measured or molded pulley no kind lists is built by `layeredBody` (pulleys.fs), from its layers.
  */
 
 import type { PulleyKind } from "./kind.ts";
+import { KIT } from "./kit.ts";
 import { MOLDED } from "./molded.ts";
 import { TURNED } from "./turned.ts";
 
-export const KINDS: readonly PulleyKind[] = [TURNED, MOLDED];
+export const KINDS: readonly PulleyKind[] = [TURNED, MOLDED, KIT];
 
 const BY_MODEL = new Map<string, PulleyKind>();
 for (const kind of KINDS) {

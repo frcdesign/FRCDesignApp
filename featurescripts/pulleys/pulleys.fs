@@ -161,7 +161,7 @@ const BELT_TYPES = {
 /** Builds a pulley by its kind's builder (see lib/kinds.ts): one solid body, centered on the origin along Z. */
 export function buildPulley(context is Context, id is Id, pulley is map) returns Query
 {
-    if (pulley.kind == "turned" || pulley.kind == "molded")
+    if (pulley.kind == "turned" || pulley.kind == "molded" || pulley.kind == "kit")
     {
         return buildTurnedPulley(context, id, pulley, BELT_TYPES[pulley.belt]);
     }
