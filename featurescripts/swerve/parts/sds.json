@@ -1874,12 +1874,26 @@
             }
         ]
     },
-    "cylinder-7.94-2.41": {
+    "cylinder-7.9-3.41": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 3.97,
+        "radius": 3.95,
         "bottom": 0,
-        "top": 2.41
+        "top": 3.41
+    },
+    "cylinder-16.46-3.77": {
+        "kind": "cylinder",
+        "color": "#B3B3B3",
+        "radius": 8.23,
+        "bottom": 0,
+        "top": 3.77
+    },
+    "cylinder-8.96-12.28": {
+        "kind": "cylinder",
+        "color": "#B3B3B3",
+        "radius": 4.48,
+        "bottom": 0,
+        "top": 12.28
     },
     "mk5-fork-lifted-inner": {
         "kind": "layers",
@@ -3815,19 +3829,26 @@
             }
         ]
     },
-    "cylinder-7.92-2.41": {
+    "cylinder-7.88-3.41": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 3.96,
+        "radius": 3.94,
         "bottom": 0,
-        "top": 2.41
+        "top": 3.41
     },
-    "cylinder-4.83-9.53": {
+    "cylinder-4.79-10.53": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 2.41,
+        "radius": 2.39,
         "bottom": 0,
-        "top": 9.53
+        "top": 10.53
+    },
+    "cylinder-8.96-37.68": {
+        "kind": "cylinder",
+        "color": "#B3B3B3",
+        "radius": 4.48,
+        "bottom": 0,
+        "top": 37.68
     },
     "mk5-wheel-molded": {
         "kind": "revolve",
@@ -10542,49 +10563,49 @@
             }
         ]
     },
-    "cylinder-4.83-5.92": {
+    "cylinder-4.79-6.92": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 2.41,
+        "radius": 2.39,
         "bottom": 0,
-        "top": 5.92
+        "top": 6.92
     },
-    "cylinder-4.83-4.25": {
+    "cylinder-4.79-5.25": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 2.41,
+        "radius": 2.39,
         "bottom": 0,
-        "top": 4.25
+        "top": 5.25
     },
-    "cylinder-7.92-1.85": {
+    "cylinder-7.88-2.85": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 3.96,
+        "radius": 3.94,
         "bottom": 0,
-        "top": 1.85
+        "top": 2.85
     },
-    "cylinder-4.83-12.7": {
+    "cylinder-4.79-13.7": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 2.41,
+        "radius": 2.39,
         "bottom": 0,
-        "top": 12.7
+        "top": 13.7
     },
-    "cylinder-23.81-bore-8-6.35": {
+    "cylinder-23.77-bore-8.04-7.35": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 11.91,
-        "bore": 8,
+        "radius": 11.89,
+        "bore": 8.04,
         "bottom": 0,
-        "top": 6.35
+        "top": 7.35
     },
-    "cylinder-11.11-bore-8-6.35": {
+    "cylinder-11.07-bore-8.04-7.35": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 5.56,
-        "bore": 8,
+        "radius": 5.54,
+        "bore": 8.04,
         "bottom": 0,
-        "top": 6.35
+        "top": 7.35
     },
     "mk5n-b-bottom-plate": {
         "kind": "layers",
@@ -19168,19 +19189,19 @@
             }
         ]
     },
-    "cylinder-23.81-6.36": {
+    "cylinder-23.77-7.36": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 11.91,
+        "radius": 11.89,
         "bottom": 0,
-        "top": 6.36
+        "top": 7.36
     },
-    "cylinder-11.11-6.36": {
+    "cylinder-11.07-7.36": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 5.56,
+        "radius": 5.54,
         "bottom": 0,
-        "top": 6.36
+        "top": 7.36
     },
     "mk5i-x44-bottom-plate": {
         "kind": "layers",
@@ -23337,12 +23358,12 @@
             }
         ]
     },
-    "cylinder-7.92-2.54": {
+    "cylinder-7.88-3.54": {
         "kind": "cylinder",
         "color": "#B3B3B3",
-        "radius": 3.96,
+        "radius": 3.94,
         "bottom": 0,
-        "top": 2.54
+        "top": 3.54
     },
     "mk4-top-0": {
         "kind": "layers",
@@ -27490,21 +27511,21 @@
                         [
                             {
                                 "arc": [
-                                    -14.286,
+                                    -14.236,
                                     0,
                                     0,
-                                    14.286,
-                                    14.286,
+                                    14.236,
+                                    14.236,
                                     0
                                 ]
                             },
                             {
                                 "arc": [
-                                    14.286,
+                                    14.236,
                                     0,
                                     0,
-                                    -14.286,
-                                    -14.286,
+                                    -14.236,
+                                    -14.236,
                                     0
                                 ]
                             }
@@ -31624,20 +31645,20 @@
             }
         ]
     },
-    "cylinder-17.27-7.18": {
+    "cylinder-17.23-8.18": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 8.64,
+        "radius": 8.62,
         "bottom": 0,
-        "top": 7.18
+        "top": 8.18
     },
-    "cylinder-94.35-bore-86.36-7.18": {
+    "cylinder-94.31-bore-86.4-8.18": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 47.18,
-        "bore": 86.36,
+        "radius": 47.15,
+        "bore": 86.4,
         "bottom": 0,
-        "top": 7.18
+        "top": 8.18
     },
     "mk4-turret-11": {
         "kind": "layers",
@@ -32563,19 +32584,19 @@
             }
         ]
     },
-    "cylinder-6.35-15.49": {
+    "cylinder-6.31-16.49": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 3.18,
+        "radius": 3.16,
         "bottom": 0,
-        "top": 15.49
+        "top": 16.49
     },
-    "cylinder-7.92-4.21": {
+    "cylinder-7.88-5.21": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 3.96,
+        "radius": 3.94,
         "bottom": 0,
-        "top": 4.21
+        "top": 5.21
     },
     "mk4i-top-3": {
         "kind": "layers",
@@ -34765,42 +34786,42 @@
                         [
                             {
                                 "arc": [
-                                    13.357,
-                                    -7.813,
-                                    12.976,
-                                    -12.987,
-                                    7.802,
-                                    -13.363
+                                    13.307,
+                                    -7.786,
+                                    12.928,
+                                    -12.939,
+                                    7.775,
+                                    -13.313
                                 ]
                             },
                             {
                                 "arc": [
-                                    7.802,
-                                    -13.363,
-                                    6.336,
-                                    -12.765,
-                                    4.763,
-                                    -12.948
+                                    7.775,
+                                    -13.313,
+                                    6.315,
+                                    -12.718,
+                                    4.749,
+                                    -12.9
                                 ]
                             },
                             {
                                 "arc": [
-                                    4.763,
-                                    -12.948,
-                                    -10.48,
-                                    10.488,
-                                    12.944,
-                                    -4.774
+                                    4.749,
+                                    -12.9,
+                                    -10.43,
+                                    10.438,
+                                    12.896,
+                                    -4.76
                                 ]
                             },
                             {
                                 "arc": [
-                                    12.944,
-                                    -4.774,
-                                    12.759,
-                                    -6.346,
-                                    13.357,
-                                    -7.813
+                                    12.896,
+                                    -4.76,
+                                    12.712,
+                                    -6.325,
+                                    13.307,
+                                    -7.786
                                 ]
                             }
                         ],
@@ -39401,26 +39422,26 @@
             }
         ]
     },
-    "cylinder-7.94-47.63": {
+    "cylinder-7.9-48.63": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 3.97,
+        "radius": 3.95,
         "bottom": 0,
-        "top": 47.63
+        "top": 48.63
     },
-    "cylinder-7.94-28.58": {
+    "cylinder-7.9-29.58": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 3.97,
+        "radius": 3.95,
         "bottom": 0,
-        "top": 28.58
+        "top": 29.58
     },
-    "cylinder-21.08-1.32": {
+    "cylinder-21.04-2.32": {
         "kind": "cylinder",
         "color": "#E6E6E6",
-        "radius": 10.54,
+        "radius": 10.52,
         "bottom": 0,
-        "top": 1.32
+        "top": 2.32
     },
     "mk4i-top-9": {
         "kind": "layers",

@@ -43,7 +43,7 @@ it.each([
     expect(built / volume).toBeLessThan(1.35);
 }, 180_000);
 
-it.each([
+it.each<Record<string, string>>([
     { model: "SDS_MK5N" },
     { model: "SDS_MK5I", steeringMotor: "KRAKEN_X60", liftKit: "true", lPlate: "LOWERING_BLOCKS", cornerBlocks: "BOTH" },
     { model: "SDS_MK5N", layout: "B", lPlate: "ABOVE_FRAME", wheel: "BILLET_NEOPRENE", driveMotor: "NEO_VORTEX" },
