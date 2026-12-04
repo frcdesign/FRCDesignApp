@@ -6,7 +6,7 @@ import type { Loop, P2, P3, Segment, Step } from "../blockGeometry.ts";
 import { circle, cut, hole, mirrored, prism, revolved, rounded, roundedRect } from "../blockGeometry.ts";
 
 const ALUMINUM: [number, number, number] = [230, 230, 230];
-const BLACK_OXIDE: [number, number, number] = [25, 25, 25];
+const BLACK_OXIDE: [number, number, number] = [55, 55, 55];
 const DOWEL: [number, number, number] = [166, 158, 150];
 
 /** A point on the circle about `center` halfway round the shorter arc from `from` to `to`. */

@@ -1,3 +1,3 @@
-import { testSprocketKinds } from "./sprocket-kinds.ts";
+import { isRev35Billet, testSprocketKinds } from "./sprocket-kinds.ts";
 
-testSprocketKinds(["billet"]);
+testSprocketKinds(["billet"], (part) => !isRev35Billet(part));

@@ -22,7 +22,7 @@ const DUALIE: RollerLayout = {
     ]
 };
 
-const LAYOUTS: Record<string, RollerLayout> = { "am/am-3951": DUALIE, "am/am-3952": DUALIE, "am/am-3902": DUALIE };
+const LAYOUTS: Record<string, RollerLayout> = { "am/am-3951": DUALIE, "am/am-3952": DUALIE, "am/am-3902": DUALIE, "am/am-4044": DUALIE };
 
 export const OMNI: WheelKind = {
     id: "omni",

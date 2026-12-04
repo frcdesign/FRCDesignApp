@@ -138,7 +138,10 @@ const ENUMS = {
 } as const;
 
 const STEEL: Rgb = [179, 179, 179];
-const FINISHES: Record<string, Rgb> = { BLACK: [55, 55, 55], ZINC_PLATED: [225, 231, 236], ALUMINUM: [230, 230, 230], STAINLESS: [179, 179, 179] };
+// Each finish's colour, as the fasteners set gives it: zinc-plated nuts zinc-coated steel, zinc-plated screws medium grey
+const SCREW_FINISHES: Record<string, Rgb> = { BLACK: [55, 55, 55], ZINC_PLATED: [198, 198, 198], ALUMINUM: [198, 198, 198], STAINLESS: [179, 179, 179] };
+const NUT_FINISHES: Record<string, Rgb> = { ...SCREW_FINISHES, ZINC_PLATED: [225, 231, 236] };
+const ALUMINUM: Rgb = [230, 230, 230];
 
 interface Use {
     choices: Record<string, string | undefined>;
@@ -174,6 +177,8 @@ export interface KitPart {
     name: string;
     vendor: string;
     partNumber?: string;
+    // Its vendor's published weight, in kilograms
+    mass?: number;
 }
 
 /** Writes kits, and the steps and pieces they share. */
@@ -189,13 +194,14 @@ export class KitWriter {
                 ["name", string(part.name)],
                 ["vendor", string(part.vendor)],
                 ["partNumber", part.partNumber && string(part.partNumber)],
+                ["mass", part.mass === undefined ? undefined : `${part.mass} * kilogram`],
                 ["material", string(built[0]!.material)],
                 ["color", colorCode(built[0]!.color)],
                 ["bodies", wrapped(built.map((piece) => `BODIES[${this.body(piece)}]`), "    ")],
                 ["bearings", usesCode(kit.bearings, ENUMS.bearing, () => STEEL)],
-                ["screws", usesCode(kit.screws, ENUMS.screw, (use) => FINISHES[use.choices.finish!] ?? STEEL)],
-                ["nuts", usesCode(kit.nuts ?? [], ENUMS.nut, (use) => FINISHES[use.choices.finish!] ?? STEEL)],
-                ["pulleys", usesCode(kit.pulleys ?? [], ENUMS.pulley, (use) => use.color ?? FINISHES.ALUMINUM!)]
+                ["screws", usesCode(kit.screws, ENUMS.screw, (use) => SCREW_FINISHES[use.choices.finish!] ?? STEEL)],
+                ["nuts", usesCode(kit.nuts ?? [], ENUMS.nut, (use) => NUT_FINISHES[use.choices.finish!] ?? STEEL)],
+                ["pulleys", usesCode(kit.pulleys ?? [], ENUMS.pulley, (use) => use.color ?? ALUMINUM)]
             ]
                 .filter(([, value]) => value !== undefined)
                 .map(([key, value]) => `    ${string(key!)} : ${value}`)

@@ -405,11 +405,11 @@ export function gearMaterial(gear is map, vendor is GearVendor) returns map
 {
     if (gear.material == GearMaterial.ALUMINUM)
     {
-        return { "material" : vendor == GearVendor.WCP ? ALUMINUM_7075 : ALUMINUM, "appearance" : ALUMINUM_GEAR_COLOR };
+        return { "material" : vendor == GearVendor.WCP ? ALUMINUM_7075 : ALUMINUM, "appearance" : vendor == GearVendor.AM ? ANDYMARK_ALUMINUM_GEAR : WCP_ALUMINUM_GEAR };
     }
     if (gear.material == GearMaterial.BRASS)
     {
         return { "material" : BRASS, "appearance" : BRASS_YELLOW };
     }
-    return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? ZINC_COATED_STEEL : BLACK };
+    return { "material" : STEEL, "appearance" : vendor == GearVendor.AM ? MEDIUM_GRAY : BLACK };
 }

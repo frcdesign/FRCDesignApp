@@ -11,7 +11,6 @@ import(path : "wheels/mecanumWheel.fs", version : "");
 import(path : "wheels/moldedWheel.fs", version : "");
 import(path : "wheels/omniWheel.fs", version : "");
 import(path : "wheels/revolvedWheel.fs", version : "");
-import(path : "wheels/slicedWheel.fs", version : "");
 import(path : "wheels/starWheel.fs", version : "");
 import(path : "wheels/stealthWheel.fs", version : "");
 
@@ -80,6 +79,14 @@ export const libraryWheel = defineFeature(function(context is Context, id is Id,
                 });
 
         setWheelProperties(context, body, wheel);
+        if (model.treadDiameter != undefined)
+        {
+            setTreadAppearance(context, body, model, wheel);
+        }
+        if (model.rollers != undefined)
+        {
+            setRollerAppearance(context, id + "wheel", wheel);
+        }
     });
 
 /** Builds a model by its kind's builder (see lib/kinds.ts): one solid body, centered on the origin along Z. */
@@ -117,7 +124,7 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     {
         return buildMecanumWheel(context, id, model);
     }
-    return buildSlicedWheel(context, id, model);
+    throw regenError("Wheel has no builder.");
 }
 
 function setWheelProperties(context is Context, body is Query, wheel is map)
@@ -129,5 +136,35 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : wheel.partNumber });
     }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : wheel.material });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
+    if (wheel.mass != undefined)
+    {
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : wheel.mass });
+    }
+    setProperty(context, {
+                "entities" : body,
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : wheel.hubAppearance != undefined ? wheel.hubAppearance : wheel.appearance
+            });
+}
+
+/** Colors a roller wheel's rollers, built by `buildRollerWheel` under `id`, over a hub of another color. */
+function setRollerAppearance(context is Context, id is Id, wheel is map)
+{
+    setProperty(context, { "entities" : qCreatedBy(id + "rollers", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
+}
+
+/** Colors a tread over a hub of another color: its faces past `treadDiameter`, the ring on each face and its crown. */
+function setTreadAppearance(context is Context, body is Query, model is map, wheel is map)
+{
+    const faces = qOwnedByBody(body, EntityType.FACE);
+    const ring = model.treadDiameter / 2 + 0.5 * millimeter;
+    setProperty(context, {
+                "entities" : qUnion([
+                        faces->qContainsPoint(vector(ring, 0 * meter, -model.halfWidth)),
+                        faces->qContainsPoint(vector(ring, 0 * meter, model.halfWidth)),
+                        faces->qContainsPoint(vector(model.diameter / 2, 0 * meter, 0 * meter))
+                    ]),
+                "propertyType" : PropertyType.APPEARANCE,
+                "value" : wheel.appearance
+            });
 }

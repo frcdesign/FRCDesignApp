@@ -43,6 +43,10 @@
         "TEETH_9": "9 teeth"
     },
     "materials": {
+        "SILICONE": {
+            "name": "Silicone rubber",
+            "density": 1.15
+        },
         "TPU": {
             "name": "TPU",
             "density": 1.21
@@ -65,7 +69,7 @@
             "partNumber": "WCP-1287",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1287",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -79,7 +83,7 @@
             "partNumber": "WCP-1288",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1288",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -93,7 +97,7 @@
             "partNumber": "WCP-1289",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1289",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -107,7 +111,7 @@
             "partNumber": "WCP-1290",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1290",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -121,7 +125,7 @@
             "partNumber": "WCP-1291",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1291",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -135,7 +139,7 @@
             "partNumber": "WCP-1292",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1292",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -149,7 +153,7 @@
             "partNumber": "WCP-1293",
             "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1293",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -163,7 +167,7 @@
             "partNumber": "WCP-1294",
             "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1294",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -177,7 +181,7 @@
             "partNumber": "WCP-1295",
             "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1295",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -191,7 +195,7 @@
             "partNumber": "WCP-1296",
             "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1296",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -205,7 +209,7 @@
             "partNumber": "WCP-1297",
             "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1297",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -219,7 +223,7 @@
             "partNumber": "WCP-1298",
             "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1298",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -233,7 +237,7 @@
             "partNumber": "WCP-1299",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1299",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -247,7 +251,7 @@
             "partNumber": "WCP-1300",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1300",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -261,7 +265,7 @@
             "partNumber": "WCP-1301",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1301",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -275,7 +279,7 @@
             "partNumber": "WCP-1302",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1302",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -289,7 +293,7 @@
             "partNumber": "WCP-1303",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1303",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -303,7 +307,7 @@
             "partNumber": "WCP-1304",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1304",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -318,7 +322,7 @@
             "partNumber": "WCP-1073",
             "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1073",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -333,7 +337,7 @@
             "partNumber": "WCP-1074",
             "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1074",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -348,7 +352,7 @@
             "partNumber": "WCP-1075",
             "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1075",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -362,7 +366,7 @@
             "partNumber": "WCP-1281",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
             "model": "wcp/WCP-1281",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -376,7 +380,7 @@
             "partNumber": "WCP-1282",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
             "model": "wcp/WCP-1282",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -390,7 +394,7 @@
             "partNumber": "WCP-1283",
             "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
             "model": "wcp/WCP-1283",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -404,7 +408,7 @@
             "partNumber": "WCP-1284",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
             "model": "wcp/WCP-1284",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -418,7 +422,7 @@
             "partNumber": "WCP-1285",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
             "model": "wcp/WCP-1285",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -432,7 +436,7 @@
             "partNumber": "WCP-1286",
             "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
             "model": "wcp/WCP-1286",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -446,7 +450,7 @@
             "partNumber": "WCP-1358",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
             "model": "wcp/WCP-1358",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -460,7 +464,7 @@
             "partNumber": "WCP-1359",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
             "model": "wcp/WCP-1359",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -474,7 +478,7 @@
             "partNumber": "WCP-1360",
             "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
             "model": "wcp/WCP-1360",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -488,7 +492,7 @@
             "partNumber": "WCP-1361",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
             "model": "wcp/WCP-1361",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -502,7 +506,7 @@
             "partNumber": "WCP-1362",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
             "model": "wcp/WCP-1362",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -516,7 +520,7 @@
             "partNumber": "WCP-1363",
             "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
             "model": "wcp/WCP-1363",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -531,7 +535,7 @@
             "partNumber": "WCP-2204",
             "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-2204",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -546,7 +550,7 @@
             "partNumber": "WCP-2205",
             "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-2205",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -561,7 +565,7 @@
             "partNumber": "WCP-2206",
             "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-2206",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -576,7 +580,7 @@
             "partNumber": "WCP-2088",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-2088",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -591,7 +595,7 @@
             "partNumber": "WCP-2089",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-2089",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -606,7 +610,7 @@
             "partNumber": "WCP-2090",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-2090",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -621,7 +625,7 @@
             "partNumber": "WCP-1811",
             "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 30A)",
             "model": "wcp/WCP-1811",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -636,7 +640,7 @@
             "partNumber": "WCP-1812",
             "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)",
             "model": "wcp/WCP-1812",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -651,7 +655,7 @@
             "partNumber": "WCP-1813",
             "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)",
             "model": "wcp/WCP-1813",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -666,7 +670,7 @@
             "partNumber": "WCP-1356",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)",
             "model": "wcp/WCP-1356",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -681,7 +685,7 @@
             "partNumber": "WCP-0406",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)",
             "model": "wcp/WCP-0406",
-            "material": "TPU"
+            "material": "SILICONE"
         },
         {
             "vendor": "WCP",
@@ -696,7 +700,67 @@
             "partNumber": "WCP-1357",
             "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)",
             "model": "wcp/WCP-1357",
-            "material": "TPU"
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-3462_green",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-3462_orange",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-3462_blue",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-3462_black",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#373737"
         },
         {
             "vendor": "AM",
@@ -1625,6 +1689,104 @@
         },
         {
             "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2452",
+            "name": "ION Compliant Wheel - 3in - MAXSpline - Soft",
+            "model": "rev/Compliant-Wheel-3in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2456",
+            "name": "ION Compliant Wheel - 3in - MAXSpline - Medium",
+            "model": "rev/Compliant-Wheel-3in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2453",
+            "name": "ION Compliant Wheel - 4in - MAXSpline - Soft",
+            "model": "rev/Compliant-Wheel-4in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2457",
+            "name": "ION Compliant Wheel - 4in - MAXSpline - Medium",
+            "model": "rev/Compliant-Wheel-4in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2704-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Soft",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2705-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Medium",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2706-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Hard",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
             "type": "FLAP",
             "bore": "MAX_SPLINE",
             "size": {
@@ -1649,6 +1811,20 @@
             "partNumber": "REV-21-6568",
             "name": "ION Flap Wheel - 6in - MAXSpline - Medium",
             "model": "rev/REV-21-6568",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-6559",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Hard",
+            "model": "rev/REV-21-6567",
             "material": "TPE"
         },
         {
@@ -1688,8 +1864,23 @@
                 "width": 0.5
             },
             "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-1.5in-0.5inHEX-02",
             "name": "1.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
             "model": "doc/swyft-1.5in",
+            "material": "TPU"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.5,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-2.5in-0.5inHEX-02",
+            "name": "2.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+            "model": "doc/swyft-2.5in",
             "material": "TPU"
         },
         {
@@ -1701,6 +1892,7 @@
                 "width": 0.5
             },
             "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-3.5in-0.5inHEX-02",
             "name": "3.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
             "model": "doc/swyft-3.5in",
             "material": "TPU"
@@ -1714,6 +1906,7 @@
                 "width": 0.5
             },
             "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-4.5in-0.5inHEX-02",
             "name": "4.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
             "model": "doc/swyft-4.5in",
             "material": "TPU"
@@ -1755,6 +1948,7 @@
                 "width": 1
             },
             "durometer": "A30",
+            "partNumber": "TTB-0057",
             "name": "4 Inch Thrifty Squish Wheel",
             "model": "ttb/squish-4in",
             "material": "TPE"

@@ -32,8 +32,10 @@ Vendor options are left out: the part is already simple, and Vendor only names w
 | Motor | FRCDesignLib's part name for the motor (`Kraken X60 Brushless Motor`), or a variant's for some choices (`NEO Brushless Motor V1.0`, `CIM Motor (Shaft Cut to 3/8")`, `775 RedLine Motor`) |
 
 Each has its vendor's short name (WCP, REV, VEX, CTRE, AndyMark, ThriftyBot) and its part number. Its material is
-Motor, with a density that gives it its vendor's published weight, plus what each accessory chosen adds (the shape
-file's `masses`). Each face is colored as FRCDesignLib's model colors it. Its tapped holes carry hole attributes and
+its housing's, Aluminum - 6061. Its mass override is its vendor's published weight, plus what each accessory chosen
+adds (the shape file's `masses`, `motorMass`). Each face is colored as FRCDesignLib's model colors it, in the nearest of FRCDesignLib's color standards (shafts medium grey,
+black wires and Powerpoles dark black, RedLine bodies their own). The RS-775's light blue back plates and the Minion's
+lime green are their own colors, which the standards don't have. Its tapped holes carry hole attributes and
 cosmetic threads, and its clearance holes hole attributes, as std's Hole feature gives them.
 
 ## How it works
@@ -81,6 +83,8 @@ checks each shape file as it loads (every `when` names the motor's inputs and op
 - The Falcon 500 V1/2 and V3 share VEX's part number, 217-6515: VEX sells the V3 as the same product (its user guide,
   "217-6515 Falcon 500 User Guide", lists only new spare shafts, 217-8907 to 217-8909).
 - The NEO Vortex's own M3 holes are cut only without a front mount, which covers them.
+- The NEO Vortex's SPARK Flex and Solo Adapter are flat in front, as REV's drawing (REV-21-1652 and REV-11-2159) shows,
+  with a 32.5 mm recess round the shaft. So with no shaft, nothing stands in front of the mounting face.
 - Only the NEO Vortex's SplineXS shaft is drawn as a spline. Its Falcon spline shaft and the Falcons', Krakens' and
   Minion's shafts are round, as FRCDesignLib models them: no Falcon spline profile is in core.
 - Some accessories' masses are estimates, as FRCDesignLib gives none: the Kraken X60's standard back cap, the

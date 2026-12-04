@@ -1,6 +1,6 @@
 /**
  * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors'
- * STEP files do, each motor option is one part, as dense as a motor, its holes marked, and a catalog's files
+ * STEP files do, each motor option is one part, its published weight its mass override, its holes marked, and a catalog's files
  * are what FRCDesignApp's loads read.
  */
 
@@ -18,8 +18,11 @@ import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
 import { checkGear, diameterTolerance } from "../../../featurescripts/gears/lib/check.ts";
 import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
+import { publishedKilograms } from "../../../featurescripts/gears/lib/weights.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
+import { TREADS } from "../../../featurescripts/wheels/lib/treads.ts";
+import { publishedKilograms as wheelKilograms } from "../../../featurescripts/wheels/lib/weights.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -123,10 +126,10 @@ it.each([
 }, 300_000);
 
 it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
-    "%s wheel %s is one part, its model's size",
+    "%s wheel %s is one part, its model's size, at its published weight",
     (kind, model, tolerance) => {
         const ref = studios.get("wheels/wheel")!;
-        const [key] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
+        const [key, wheel] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
         const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(built.parts()).toHaveLength(1);
         // A mirror is its other hand's size
@@ -137,9 +140,37 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
             volume: number;
         };
         const [lo, hi] = shapeBounds(built.parts().map((body) => body.shape!));
-        expect(Math.abs((hi[0] - lo[0]) * 1000 - measured.diameter)).toBeLessThan(0.05);
+        // A model's diameter is its widest across X or Y: Swyft's 2.5 in wheel's notches leave it 1 mm narrower across X
+        expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 1000 - measured.diameter)).toBeLessThan(0.05);
         expect(Math.abs((hi[2] - lo[2]) * 1000 - measured.width)).toBeLessThan(0.05);
         expect(Math.abs((volumeProperties(built.parts()[0]!.shape!).volume * 1e9) / measured.volume - 1)).toBeLessThan(tolerance);
+        const property = (name: string): unknown => {
+            const value = built.parts()[0]!.properties.get(name);
+            return value === undefined ? undefined : toPlain(value);
+        };
+        expect(property("PART_NUMBER")).toBe(wheel.partNumber);
+        const published = wheel.partNumber === undefined ? undefined : wheelKilograms(wheel.partNumber);
+        if (published === undefined) expect(property("MASS_OVERRIDE")).toBeUndefined();
+        else expect(property("MASS_OVERRIDE")).toBeCloseTo(published, 6);
+
+        // A tread over a hub of another color: its faces are the tread's color, and lie past where it meets the hub
+        const tread = TREADS[model];
+        const faces = built.parts()[0]!.faces;
+        const colored = faces.filter((tid) => built.faceProperties.get(tid)?.has("APPEARANCE"));
+        if (tread === undefined) {
+            expect(colored).toEqual([]);
+            return;
+        }
+        const oc = occ();
+        const nearest = (tid: string): number =>
+            Math.min(
+                ...subshapes(built.shape(tid)!, "VERTEX").map((vertex) => {
+                    const point = oc.BRep_Tool.Pnt(oc.TopoDS.Vertex_1(vertex));
+                    return Math.hypot(point.X(), point.Y()) * 1000;
+                })
+            );
+        expect(colored.length).toBeGreaterThanOrEqual(3);
+        for (const tid of faces) expect(nearest(tid) > tread.diameter / 2 - 0.01).toBe(colored.includes(tid));
     },
     120_000
 );
@@ -178,9 +209,13 @@ it.each([
     ...GEAR_KINDS.map((kind) => kind.parts[0]!),
     // Pocketed both sides, and filleted; a SplineXL gear filleted and holed; REV's widest pocket; a keyed pinion
     ...["am-4335", "WCP-0747", "WCP-1096", "WCP-1204", "REV-21-1926", "WCP-0901"]
-])("gear %s is one part, its vendor's model's size", (partNumber) => {
+])("gear %s is one part, its vendor's model's size, at its published weight", (partNumber) => {
     const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
     expect(check.parts).toBe(1);
+    expect(check.partNumberProperty).toBe(partNumber);
+    const published = publishedKilograms(partNumber);
+    if (published === undefined) expect(check.massOverride).toBeUndefined();
+    else expect(check.massOverride).toBeCloseTo(published, 6);
     expect(Math.abs(check.diameterError)).toBeLessThan(diameterTolerance(partNumber));
     expect(Math.abs(check.widthError)).toBeLessThan(0.05);
     if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);
@@ -210,25 +245,24 @@ function expectedHoles(motor: MotorShape, choices: Record<string, string>): { ta
     return holes;
 }
 
-// Weighed against its volume, each part's density is a motor's: more than aluminum's, less than copper's
-const MOTOR_DENSITY = [2000, 6000];
-
-it("builds each option of each motor as one part, as dense as a motor, its holes marked and tapped", async () => {
+it("builds each option of each motor as one part, its published weight its mass override, its holes marked and tapped", async () => {
     const [ref] = await partSetStudios(config, "motorParts");
     for (const motor of MOTORS) {
         for (const choices of motorChoices(motor)) {
             const label = `${motor.id} ${JSON.stringify(choices)}`;
             const model = build(evaluator, ref!, configuration(ref!.studio, { motor: motor.id, ...choices }));
-            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; density: number }[]; bounds: { min: Vec3; max: Vec3 } };
+            const info = metadata(model) as { parts: { name: string; vendor: string; partNumber?: string; mass: number; massOverridden?: boolean }[]; bounds: { min: Vec3; max: Vec3 } };
             const part = partFor(motor, choices);
             expect(info.parts.map(({ name, vendor, partNumber }) => ({ name, vendor, partNumber })), label).toEqual([
                 { name: part.name, vendor: part.vendor, partNumber: part.partNumber }
             ]);
-            expect(info.parts[0]!.density, label).toBeGreaterThan(MOTOR_DENSITY[0]!);
-            expect(info.parts[0]!.density, label).toBeLessThan(MOTOR_DENSITY[1]!);
-            // Its mounting face at the origin: the motor behind it, its shaft in front
+            expect(info.parts[0]!.massOverridden, label).toBe(true);
+            expect(info.parts[0]!.mass, label).toBeCloseTo(part.mass, 9);
+            // Its mounting face at the origin: the motor behind it, its pilot or shaft in front. A NEO Vortex's front mount
+            // is flat (REV-21-1652 and REV-11-2159's drawing), so without a shaft its face is its front
             expect(info.bounds.min[2], label).toBeLessThan(0);
-            expect(info.bounds.max[2], label).toBeGreaterThan(0);
+            if (motor.id === "NEO_VORTEX" && choices.vortexShaft === "NONE") expect(info.bounds.max[2], label).toBeCloseTo(0, 9);
+            else expect(info.bounds.max[2], label).toBeGreaterThan(0);
 
             const faces = new Set(model.parts().flatMap((body) => body.faces));
             const holes = new Map<string, Record<string, unknown>>();

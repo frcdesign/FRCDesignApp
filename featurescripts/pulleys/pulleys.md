@@ -44,7 +44,10 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Pulley | Its vendor's name for it: WCP's `24t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2" Hex Bore)`, REV's `GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T`, AndyMark's `24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley` |
 
-An aluminum one is Aluminum - 6061 (`ALUMINUM`), a plastic one Nylon 6/6 (`NYLON`). Each is black (`BLACK`) but
+An aluminum one is Aluminum - 6061 (`ALUMINUM`). AndyMark's plastic ones are Polycarbonate (`POLYCARBONATE`), as its
+pages say, and WCP's HXL ones Nylon 12 (`NYLON_12`): WCP lists them as 3D printed (SLS). Where its vendor publishes
+its weight, that is its mass override (`PUBLISHED_WEIGHTS`), exactly as published: WCP's and AndyMark's in pounds,
+Last Anvil's in ounces. Each is black (`BLACK`) but
 AndyMark's aluminum ones, which are clear anodized (`MEDIUM_GRAY`). Its Vendor is its vendor's short name (WCP,
 AndyMark, LAI, REV, ThriftyBot), with its part number, and its product page as its Description, set by
 `setPartProperties`. Bores are labeled and ordered as every part set's are (`core/lib/bores.ts`).
@@ -53,11 +56,13 @@ AndyMark, LAI, REV, ThriftyBot), with its part number, and its product page as i
 
 The configuration asks Vendor, Belt, Bore, Teeth and Width, laid out by `LookupTable` as the bearings' are, so each
 offers only what's made with the choices before it, and is shown only where more than one is. Teeth names the
-material, as `24T Aluminum`, as the gears' and sprockets' do, and Last Anvil's reinforced ones say so, as
-`24T Aluminum (Reinforced)`. The default is FRCDesign's most used, WCP's 24T, 9 mm wide, hex pulley (WCP-0564).
+material, as `24T Aluminum`, as the gears' and sprockets' do. Where a vendor makes two alike, the other says how it
+differs (`VARIANT_NAMES`): Last Anvil's reinforced ones, as `24T Aluminum (Reinforced)`, and WCP's older 12T SplineXS
+pinions, with longer teeth, as `12T Aluminum (Long)`. The default is FRCDesign's most used, WCP's 24T, 9 mm wide, hex pulley (WCP-0564).
 What each vendor makes:
 
-- WCP, HTD 5mm: SplineXS 12T to 36T and 1/2 in hex 15T to 36T, each 9 mm or 15 mm wide; HXL 30T to 72T, 9 mm wide or a
+- WCP, HTD 5mm: SplineXS 12T to 36T and 1/2 in hex 15T to 36T, each 9 mm or 15 mm wide, and the 12T SplineXS Long
+  (WCP-1017 and WCP-1018), its teeth 14.9 mm and 27.5 mm long; HXL 30T to 72T, 9 mm wide or a
   5/16 in slice; 8 mm keyed 12T (9 and 15 mm) and 18T (9 mm); Falcon spline 12T, 15 mm.
 - WCP, GT2 3mm: 1/2 in hex 24T, 36T, 48T and 60T, 9 mm; SplineXS and Falcon spline 16T, 9 and 15 mm; 550 and 775
   motor 12T, 9 mm.
@@ -113,11 +118,12 @@ The kinds measure these from the model's layers, only in TypeScript (`lib/turned
 section (`turnedProfile`) is what the sides are read off:
 
 1. A flange is the side's widest reach beyond its teeth. It's flat where its rim is no wider than where it meets the
-   hub, or starts at the teeth's end; else flared, its rise and rim thickness read where it's widest.
+   hub, or starts at the teeth's end; else flared, its rise and rim thickness read where it's widest. A flat one is
+   flared where a measured cone at its rim widens from the teeth's end (`flaredBy`): the layers lose a flare.
 2. Rings are the hub's upright edges outside the bore and inside the flange, each as far as its solid reaches, those
    within 0.2 mm alike merged and those a bigger one hides dropped. The hub's end face is a ring too.
-3. A recess is a groove in the face between the bore and the hub's outside; a counterbore or countersink a step or
-   cone at the bore's end.
+3. A recess is a groove in the face between the bore and the hub's outside, or else one at least 1 mm wide in the
+   flange's face; a counterbore or countersink a step or cone at the bore's end, a cone filled to the axis.
 4. Round holes and posts off the axis are followed up through the layers. Each side of one is a run of points, those
    within 0.05 mm of the line through their neighbors left out, so a drafted pin is one cone.
 5. Other holes in a face are pockets: each its nearest and farthest from the axis, as wide as gives its area, centered
@@ -128,7 +134,7 @@ section (`turnedProfile`) is what the sides are read off:
 There are three kinds:
 
 - The turned kind (`lib/turned.ts`) is every measured pulley but AndyMark's 39T kit: WCP's GT2, keyed and Falcon
-  pulleys, their flanges pressed on; REV's, AndyMark's aluminum ones, Last Anvil's and The Thrifty Bot's, each machined
+  pulleys and long 12T SplineXS pinions, their flanges pressed on; REV's, AndyMark's aluminum ones, Last Anvil's and The Thrifty Bot's, each machined
   from one piece; and AndyMark's 14T plastic pulley, its halves' pins and sockets its posts and holes.
 - The molded kind (`lib/molded.ts`) is WCP's HXL pulleys, measured from `hxl-sections.json` the same way:
   1. Its teeth across 7/16 in. (WCP-2042's 0.444 in.), or a slice's 5/16 in.
@@ -169,7 +175,7 @@ within their core radius: inside their teeth's roots and their engraving.
 
 Every dimension is measured from its vendor's STEP file. `pulleys.test.ts` builds WCP's aluminum HTD ones (hex and
 SplineXS, with and without a boss, pocketed, both widths) and checks each is WCP's size and within 3% of its volume
-(`WCP_MODELS`, as OpenCascade read their STEP files). It and `molded.test.ts` build every pulley a kind lists
+(`WCP_MODELS`, as OpenCascade read their STEP files). It, `molded.test.ts` and `slices.test.ts` build every pulley a kind lists
 (`lib/kindTests.ts`), and check it's one part, its model's width and size across within 0.05 mm (a molded one's
 across its flanges, the drawing's; a slice's no wider than its teeth's lands), and its volume within its kind's
 tolerance: 4% for each, 8% for The Thrifty Bot's 11T, whose teeth are fuller than Robot pulley's. It checks
@@ -190,14 +196,19 @@ AndyMark's 24T aluminum pulley's countersunk bore is cones, not steps, and withi
     one is straight-sided at its mean size;
   - engraving, and a notch in a hub's end, are left out: pockets under 1 mm² are taken for lettering;
   - a boss and the socket it sits in are revolved alike, so a gap between them closes.
-- The Thrifty Bot's 48T bearing bore pulley's part number isn't on its page. `TTB-48T` stands in, and is the part
-  number the app shows for it. Replace it once The Thrifty Bot publishes the real one.
+- These publish no weight, so their mass is their material's: REV's (REV-21-1908, REV-21-1909), The Thrifty Bot's
+  (TTB-0061, TTB-0062, TTB-0125, TTB-0128), and AndyMark's 14T (am-4960).
+- AndyMark's 39T kit's weight, 0.32 lb, is the kit's as sold, its screws included.
+- AndyMark's aluminum pulleys have steel flanges formed onto a 2024 aluminum body; here they're one part of 6061, and
+  their published weight is what they weigh.
+- Some of WCP's published weights don't follow their sizes: its 24T GT2 hex pulley (WCP-0662) weighs 0.016 lb, a
+  third of its 36T, and its 30T SplineXS ones less than its 24T (pocketed, so maybe so). They're used as published.
 
 - The teeth are Robot pulley's profile, not WCP's. WCP's 12T and 15T grooves are the same shape (1.499 mm arcs with
   0.432 mm fillets) a little deeper, and its other sizes are spline fits of it. So parts are up to 3% heavier.
-- WCP-2576's flange rims are cut square to their 15° flare; here they're cylinders.
-- WCP-1017 and WCP-1018, WCP's older 12T SplineXS motor pinions with longer teeth, are left out: each configuration
-  is one part, and WCP-2576 and WCP-2577 match the rest of the family.
+- WCP-2576's flange rims are cut square to their 15° flare, as are WCP-1017's and WCP-1018's; here they're cylinders.
+- WCP-1017's and WCP-1018's names follow WCP's pattern: its page couldn't be read when they were added. Check them
+  against it.
 - WCP-1634 (18T, 9 mm, SplineXS) also has a notch on its -Z end; only the +Z one is cut.
 - Letter widths, and so the engraving's spacing, are Onshape's Open Sans, not WCP's font.
 - The Thrifty Bot's 11T pulleys (TTB-0061, TTB-0062, TTB-0125) are 7% lighter than their models, the most
@@ -206,7 +217,6 @@ AndyMark's 24T aluminum pulley's countersunk bore is cones, not steps, and withi
 - Offline, a 9 mm molded pulley takes 15 to 30 seconds to build, as do WCP-1178, WCP-1179 and TTB-0125; the rest
   take under 6. OpenCascade doesn't give its memory back, so each kind's tests are their own file. Its WASM
   sometimes crashes Node under V8's optimizing tier; `node --liftoff-only` runs it reliably.
-- WCP's molded pulleys' material, Nylon 6/6, is a guess: WCP calls them plastic. Check it against a weight WCP publishes.
 - WCP's models of its molded pulleys include thread-forming screws, three (six on the 60T and 72T), which hold
   a 9 mm one's halves together: Torx pan heads 4.06 mm across, threads about 2 mm across and 9.7 mm long. They aren't
   modeled: the fasteners set has only machine screws.

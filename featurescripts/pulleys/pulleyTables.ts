@@ -247,7 +247,7 @@ export interface MeasuredSpec {
     // Solids under this share of its biggest's volume are screws and nuts, left out: 3%, but where they're bigger
     screws?: number;
     // Where a vendor makes two of the same teeth, bore and width: the other, as Last Anvil's reinforced pulleys
-    reinforced?: boolean;
+    variant?: keyof typeof VARIANT_NAMES;
 }
 
 const WCP_GT2 = "https://wcproducts.com/products/gt2-timing-pulleys-belts";
@@ -278,6 +278,8 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-0076", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0077", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
     { vendor: "WCP", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 18, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1659", name: "18t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm Key Bore)", url: WCP_HTD },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "WCP-1017", name: "12t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
+    { vendor: "WCP", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-1018", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)", url: WCP_HTD, variant: "LONG" },
     { vendor: "WCP", belt: "HTD_5MM", bore: "FALCON", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0319", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)", url: WCP_HTD },
     { vendor: "REV", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "REV-21-1908", name: "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", url: "https://www.revrobotics.com/550-motor-pinions/" },
     { vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "REV-21-1909", name: "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T", url: "https://www.revrobotics.com/neo-pinions/" },
@@ -288,7 +290,7 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
     { vendor: "TTB", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0061", name: "11 Tooth HTD 8mm Keyed Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley` },
     { vendor: "TTB", belt: "HTD_5MM", bore: "FALCON", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0062", name: "11 Tooth HTD Falcon Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-falcon-motor-output-pulley` },
     { vendor: "TTB", belt: "HTD_5MM", bore: "SPLINE_XS", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0125", name: "18.5mm Wide 11 Tooth Spline XS Pulley", url: `${TTB}kraken-spline-pulleys` },
-    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-48T", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` },
+    { vendor: "TTB", belt: "HTD_5MM", bore: "BEARING", teeth: 48, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0128", name: "48 Tooth HTD Pulley - Bearing / Hub Bore", url: `${TTB}qty-1-48-tooth-htd-pulley-bearing-hub-bore` },
     ...(
         [
             [18, "240107"],
@@ -308,7 +310,7 @@ export const MEASURED_PULLEYS: MeasuredSpec[] = [
         ] as const
     ).map(([teeth, partNumber]) => ({
         vendor: "LAI", belt: "HTD_5MM", bore: "HEX_1_2", teeth, material: "ALUMINUM", width: "MM_9", partNumber,
-        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, reinforced: true
+        name: `${teeth}T Pulley RHTD 5mm`, url: `${LAI}reinforced-htd-pulley-5mm`, variant: "REINFORCED" as const
     }))
 ];
 
@@ -426,8 +428,7 @@ export class Pulley {
     }
 }
 
-// Each page's pulleys, as it lists them: WCP's 12T SplineXS WCP-1017 and WCP-1018 are its older motor pinions, with
-// longer teeth and no boss, so each configuration builds WCP-2576 and WCP-2577
+// Each page's pulleys, as it lists them (WCP's older 12T SplineXS pinions, with longer teeth, are measured)
 const SPLINE_XS_PART_NUMBERS: [number, string, string][] = [
     [12, "WCP-2576", "WCP-2577"],
     [14, "WCP-1801", "WCP-1803"],
@@ -460,13 +461,15 @@ const HXL_PART_NUMBERS: [number, string, string][] = [
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`, and `_REINFORCED` if it is. */
+const VARIANT_NAMES = { REINFORCED: "Reinforced", LONG: "Long" };
+
+/** A pulley's Teeth option: its teeth and material, as `T24_ALUMINUM` and `24T Aluminum`, and its variant: `_REINFORCED`. */
 function teethOption(pulley: Pulley): string {
-    return `T${pulley.teeth}_${pulley.material}${pulley.spec?.reinforced ? "_REINFORCED" : ""}`;
+    return `T${pulley.teeth}_${pulley.material}${pulley.spec?.variant ? `_${pulley.spec.variant}` : ""}`;
 }
 
 function teethName(pulley: Pulley): string {
-    return `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}${pulley.spec?.reinforced ? " (Reinforced)" : ""}`;
+    return `${pulley.teeth}T ${PulleyMaterial.names![pulley.material]}${pulley.spec?.variant ? ` (${VARIANT_NAMES[pulley.spec.variant]})` : ""}`;
 }
 
 const ALL_PULLEYS: Pulley[] = [
@@ -483,7 +486,7 @@ const ALL_PULLEYS: Pulley[] = [
 ];
 
 const teethSorted = [...ALL_PULLEYS].sort(
-    (a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) || Number(!!a.spec?.reinforced) - Number(!!b.spec?.reinforced)
+    (a, b) => a.teeth - b.teeth || PulleyMaterial.values.indexOf(a.material) - PulleyMaterial.values.indexOf(b.material) || Number(!!a.spec?.variant) - Number(!!b.spec?.variant)
 );
 export const PulleyTeeth = new Enum(
     "PulleyTeeth",
@@ -1242,13 +1245,96 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
     return "{\n" + entries.join(",\n") + `\n${pad}}`;
 }
 
+/**
+ * Each pulley's weight as its vendor's page gives it, by part number: WCP's and AndyMark's in pounds, Last Anvil's in
+ * ounces. REV, The Thrifty Bot and AndyMark's 14T (am-4960) publish none.
+ */
+const PUBLISHED_WEIGHTS: Record<string, string> = {
+    "240107": "0.54 * ounce",
+    "240108": "1.18 * ounce",
+    "240109": "2.00 * ounce",
+    "240110": "3.05 * ounce",
+    "240328": "1.37 * ounce",
+    "240329": "2.29 * ounce",
+    "240330": "3.34 * ounce",
+    "am-2361a": "0.32 * pound",
+    "am-4625": "0.074 * pound",
+    "am-4626": "0.119 * pound",
+    "WCP-0076": "0.010 * pound",
+    "WCP-0077": "0.019 * pound",
+    "WCP-0318": "0.023 * pound",
+    "WCP-0319": "0.028 * pound",
+    "WCP-0562": "0.038 * pound",
+    "WCP-0563": "0.038 * pound",
+    "WCP-0564": "0.070 * pound",
+    "WCP-0565": "0.094 * pound",
+    "WCP-0603": "0.010 * pound",
+    "WCP-0614": "0.010 * pound",
+    "WCP-0616": "0.009 * pound",
+    "WCP-0662": "0.016 * pound",
+    "WCP-0663": "0.051 * pound",
+    "WCP-0664": "0.080 * pound",
+    "WCP-0665": "0.120 * pound",
+    "WCP-0990": "0.113 * pound",
+    "WCP-0991": "0.050 * pound",
+    "WCP-0992": "0.100 * pound",
+    "WCP-0993": "0.119 * pound",
+    "WCP-0994": "0.163 * pound",
+    "WCP-1017": "0.018 * pound",
+    "WCP-1018": "0.029 * pound",
+    "WCP-1178": "0.011 * pound",
+    "WCP-1179": "0.018 * pound",
+    "WCP-1420": "0.020 * pound",
+    "WCP-1634": "0.039 * pound",
+    "WCP-1659": "0.039 * pound",
+    "WCP-1754": "0.044 * pound",
+    "WCP-1755": "0.067 * pound",
+    "WCP-1801": "0.021 * pound",
+    "WCP-1802": "0.030 * pound",
+    "WCP-1803": "0.032 * pound",
+    "WCP-1804": "0.046 * pound",
+    "WCP-1805": "0.061 * pound",
+    "WCP-2036": "0.030 * pound",
+    "WCP-2037": "0.017 * pound",
+    "WCP-2038": "0.047 * pound",
+    "WCP-2039": "0.025 * pound",
+    "WCP-2040": "0.069 * pound",
+    "WCP-2041": "0.037 * pound",
+    "WCP-2042": "0.093 * pound",
+    "WCP-2043": "0.049 * pound",
+    "WCP-2044": "0.150 * pound",
+    "WCP-2045": "0.083 * pound",
+    "WCP-2046": "0.212 * pound",
+    "WCP-2047": "0.114 * pound",
+    "WCP-2253": "0.026 * pound",
+    "WCP-2254": "0.050 * pound",
+    "WCP-2255": "0.077 * pound",
+    "WCP-2256": "0.074 * pound",
+    "WCP-2257": "0.103 * pound",
+    "WCP-2258": "0.039 * pound",
+    "WCP-2259": "0.077 * pound",
+    "WCP-2260": "0.119 * pound",
+    "WCP-2261": "0.105 * pound",
+    "WCP-2262": "0.147 * pound",
+    "WCP-2576": "0.014 * pound",
+    "WCP-2577": "0.021 * pound"
+};
+
+/** What it's made of: aluminum, AndyMark's black polycarbonate, or WCP's laser sintered nylon. */
+function materialOf(pulley: Pulley): string {
+    if (pulley.material !== "PLASTIC") return "aluminum";
+    return pulley.vendor === "AM" ? "polycarbonate" : "nylon12";
+}
+
 function properties(pulley: Pulley): Record<string, string> {
+    const mass = PUBLISHED_WEIGHTS[pulley.partNumber];
     return {
         name: string(pulley.name),
         vendor: string(PulleyVendor.names![pulley.vendor]!),
         partNumber: string(pulley.partNumber),
         url: string(pulley.url),
-        plastic: String(pulley.material === "PLASTIC"),
+        ...(mass !== undefined ? { mass } : {}),
+        material: string(materialOf(pulley)),
         // AndyMark's aluminum pulleys are clear anodized; the rest black
         clear: String(pulley.vendor === "AM" && pulley.material === "ALUMINUM")
     };

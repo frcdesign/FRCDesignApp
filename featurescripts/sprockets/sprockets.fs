@@ -30,6 +30,10 @@ const ENGRAVING_DEPTH = 0.001 * inch;
 // fs check: ignore small-constant: an overlap, so the bodies unite
 const CORE_OVERLAP = 0.002 * inch;
 
+// How far a chamfer's edge stays out past a corner of the tooth form: OpenCascade takes minutes to cut one just inside
+// fs check: ignore small-constant: a clearance between edges, not a tolerance
+const CORNER_CLEARANCE = 0.002 * inch;
+
 // A body smaller than this across is a speck, not a sprocket
 const SPECK_SIZE = 0.25 * inch;
 
@@ -128,16 +132,17 @@ export const librarySprocket = defineFeature(function(context is Context, id is 
         }
 
         // 3. Its teeth's chamfers
+        const form = ansiToothForm(sprocket.chainType, sprocket.teeth);
         var chamfers = [];
         if (sprocket.chamfer != undefined)
         {
-            chamfers = chamferSections(-sprocket.thickness / 2, sprocket.thickness / 2, sprocket.chamfer, tipRadius);
+            chamfers = chamferSections(-sprocket.thickness / 2, sprocket.thickness / 2, clearOfCorners(sprocket.chamfer, tipRadius, form), tipRadius);
         }
         for (var row in sprocket.rows == undefined ? [] : sprocket.rows)
         {
             if (row.chamfer != undefined)
             {
-                chamfers = concatenateArrays([chamfers, chamferSections(row.bottom, row.top, row.chamfer, tipRadius)]);
+                chamfers = concatenateArrays([chamfers, chamferSections(row.bottom, row.top, clearOfCorners(row.chamfer, tipRadius, form), tipRadius)]);
             }
         }
         if (chamfers != [])
@@ -471,6 +476,24 @@ export function chamferSections(bottom is ValueWithUnits, top is ValueWithUnits,
         sections = append(sections, section as SketchDataArray);
     }
     return sections;
+}
+
+/**
+ * A chamfer at its angle whose edge on the face is `CORNER_CLEARANCE` or more out past each corner of the tooth form
+ * (`ansiToothForm`), where it would cross one's side close by.
+ */
+function clearOfCorners(chamfer is map, tipRadius is ValueWithUnits, form is map) returns map
+{
+    var radial = chamfer.radial;
+    for (var corner in [form.seatEnd, form.working.end, form.topping.start])
+    {
+        const edge = tipRadius - radial;
+        if (abs(edge - norm(corner)) < CORNER_CLEARANCE)
+        {
+            radial = tipRadius - norm(corner) - CORNER_CLEARANCE;
+        }
+    }
+    return { "radial" : radial, "axial" : chamfer.axial * radial / chamfer.radial };
 }
 
 /**

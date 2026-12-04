@@ -25,6 +25,7 @@ import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
 import { kindOf } from "./lib/kinds.ts";
+import { ANDYMARK_POUNDS, REV_GRAMS } from "./lib/weights.ts";
 import { isCountersink, sprocketEnds } from "./lib/turned.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
@@ -140,6 +141,23 @@ export interface CatalogPart {
     hubFillet?: boolean;
     /** Its weight, in pounds, as WCP lists it. */
     weight?: number;
+}
+
+/** A sprocket's published weight, in kilograms, or none where its vendor publishes none (lib/weights.ts). */
+export function publishedMass(sprocket: CatalogPart): number | undefined {
+    if (sprocket.weight !== undefined) return sprocket.weight * 0.45359237;
+    const pounds = ANDYMARK_POUNDS[sprocket.sku];
+    if (pounds !== undefined) return pounds * 0.45359237;
+    const grams = REV_GRAMS[sprocket.sku];
+    return grams === undefined ? undefined : grams / 1000;
+}
+
+/** A sprocket's published weight as FeatureScript, in the unit its vendor publishes it in. */
+function publishedMassField(sprocket: CatalogPart): Record<string, string> {
+    const pounds = sprocket.weight ?? ANDYMARK_POUNDS[sprocket.sku];
+    if (pounds !== undefined) return { mass: `${number(pounds)} * pound` };
+    const grams = REV_GRAMS[sprocket.sku];
+    return grams === undefined ? {} : { mass: `${number(grams)} * gram` };
 }
 
 const part = (
@@ -1131,7 +1149,8 @@ export class Record_ {
             name: this.sprocket.name,
             vendor: SprocketVendor.names![this.sprocket.vendor],
             partNumber: this.sprocket.sku,
-            material: materialOf(this.sprocket).name
+            material: materialOf(this.sprocket).name,
+            mass: publishedMass(this.sprocket)
         };
     }
 }
@@ -1315,6 +1334,7 @@ function sprocketFields(sprocket: CatalogPart): string {
         partNumber: string(sprocket.sku),
         url: string(searchUrl(sprocket.vendor, sprocket.sku)),
         material: materialOf(sprocket).constant,
+        ...publishedMassField(sprocket),
         appearance: "BLACK",
         chainType: `ChainType.${sprocket.chain}`,
         teeth: String(sprocket.teeth)

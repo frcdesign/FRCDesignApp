@@ -19,7 +19,8 @@
           "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1019",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.011339809250000001
         },
         {
           "values": {
@@ -31,7 +32,8 @@
           "name": "12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1020",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.014514955840000001
         },
         {
           "values": {
@@ -43,7 +45,8 @@
           "name": "14t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0577",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.01769010243
         },
         {
           "values": {
@@ -55,7 +58,8 @@
           "name": "16t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0558",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.007711070290000001
         },
         {
           "values": {
@@ -67,7 +71,8 @@
           "name": "16t Steel Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0578",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.02177243376
         },
         {
           "values": {
@@ -79,7 +84,8 @@
           "name": "17t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0579",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.00861825503
         },
         {
           "values": {
@@ -91,7 +97,8 @@
           "name": "18t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0559",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.009525439770000001
         },
         {
           "values": {
@@ -103,7 +110,8 @@
           "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0580",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.011339809250000001
         },
         {
           "values": {
@@ -115,7 +123,8 @@
           "name": "22t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0560",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.013154178730000002
         },
         {
           "values": {
@@ -127,7 +136,8 @@
           "name": "24t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0581",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.015875732950000002
         },
         {
           "values": {
@@ -139,7 +149,8 @@
           "name": "26t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2101",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.018143694800000002
         },
         {
           "values": {
@@ -151,7 +162,8 @@
           "name": "28t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2102",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.020411656650000002
         },
         {
           "values": {
@@ -163,7 +175,8 @@
           "name": "30t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2103",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.02358680324
         },
         {
           "values": {
@@ -175,7 +188,8 @@
           "name": "32t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2104",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.026308357460000004
         },
         {
           "values": {
@@ -187,7 +201,8 @@
           "name": "34t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2105",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.029937096420000003
         },
         {
           "values": {
@@ -199,7 +214,8 @@
           "name": "36t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2106",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.03311224301
         },
         {
           "values": {
@@ -210,7 +226,8 @@
           "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0576",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.01179340162
         },
         {
           "values": {
@@ -222,7 +239,8 @@
           "name": "24t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1990",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.00861825503
         },
         {
           "values": {
@@ -234,7 +252,8 @@
           "name": "30t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1991",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01678291769
         },
         {
           "values": {
@@ -246,7 +265,8 @@
           "name": "36t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1992",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.02449398798
         },
         {
           "values": {
@@ -258,7 +278,8 @@
           "name": "42t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1993",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.036287389600000004
         },
         {
           "values": {
@@ -270,7 +291,8 @@
           "name": "48t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1994",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.05080234544
         },
         {
           "values": {
@@ -282,7 +304,8 @@
           "name": "54t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1995",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.06667807839
         },
         {
           "values": {
@@ -294,7 +317,8 @@
           "name": "60t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1996",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.07121400209
         },
         {
           "values": {
@@ -306,7 +330,8 @@
           "name": "66t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1997",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.07892507238
         },
         {
           "values": {
@@ -318,7 +343,8 @@
           "name": "72t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1998",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.09253284348
         },
         {
           "values": {
@@ -330,7 +356,8 @@
           "name": "84t Aluminum Plate Sprocket (#25 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1999",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.1133980925
         },
         {
           "values": {
@@ -342,7 +369,8 @@
           "name": "16T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "217-5833",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01270058636
         },
         {
           "values": {
@@ -354,7 +382,8 @@
           "name": "18T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "217-5834",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.014061363470000001
         },
         {
           "values": {
@@ -366,7 +395,8 @@
           "name": "22T Aluminum Hub Sprocket (#25 Chain, 3/8\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "217-5835",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01859728717
         },
         {
           "values": {
@@ -378,7 +408,8 @@
           "name": "24t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0964",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.009071847400000001
         },
         {
           "values": {
@@ -390,7 +421,8 @@
           "name": "30t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0965",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01678291769
         },
         {
           "values": {
@@ -402,7 +434,8 @@
           "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0969",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.06849244787
         },
         {
           "values": {
@@ -414,7 +447,8 @@
           "name": "66t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0971",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.08436818082
         },
         {
           "values": {
@@ -426,7 +460,8 @@
           "name": "72t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0972",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.09480080533
         },
         {
           "values": {
@@ -437,7 +472,8 @@
           "name": "10t Steel Double Hub Sprocket (#25 Chain, Falcon Spline Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0582",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -448,7 +484,8 @@
           "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm Key Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1419",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.01088621688
         },
         {
           "values": {
@@ -460,7 +497,8 @@
           "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0973",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.014061363470000001
         },
         {
           "values": {
@@ -472,7 +510,8 @@
           "name": "12t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0977",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.038555351450000004
         },
         {
           "values": {
@@ -484,7 +523,8 @@
           "name": "15t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0974",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.02086524902
         },
         {
           "values": {
@@ -496,7 +536,8 @@
           "name": "15t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0978",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.05760623099000001
         },
         {
           "values": {
@@ -508,7 +549,8 @@
           "name": "18t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0975",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.029029911680000003
         },
         {
           "values": {
@@ -520,7 +562,8 @@
           "name": "18t Steel Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0979",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.08028584949
         },
         {
           "values": {
@@ -531,7 +574,8 @@
           "name": "9t Steel Double Hub Sprocket (#35 Chain, 1/2\" Rounded Hex Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0976",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.020411656650000002
         },
         {
           "values": {
@@ -543,7 +587,8 @@
           "name": "18t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2000",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01723651006
         },
         {
           "values": {
@@ -555,7 +600,8 @@
           "name": "24t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2001",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.03401942775
         },
         {
           "values": {
@@ -567,7 +613,8 @@
           "name": "30t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2002",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.0589670081
         },
         {
           "values": {
@@ -579,7 +626,8 @@
           "name": "36t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2003",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.09071847400000001
         },
         {
           "values": {
@@ -591,7 +639,8 @@
           "name": "42t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2004",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.10568702221000001
         },
         {
           "values": {
@@ -603,7 +652,8 @@
           "name": "48t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2005",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.12745945597000002
         },
         {
           "values": {
@@ -615,7 +665,8 @@
           "name": "54t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2006",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.14923188973
         },
         {
           "values": {
@@ -627,7 +678,8 @@
           "name": "60t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2007",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.16964354638
         },
         {
           "values": {
@@ -639,7 +691,8 @@
           "name": "66t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2008",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.19186957251
         },
         {
           "values": {
@@ -651,7 +704,8 @@
           "name": "72t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2009",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.21364200627
         },
         {
           "values": {
@@ -663,7 +717,8 @@
           "name": "84t Aluminum Plate Sprocket (#35 Chain, HXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-2010",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.25582609668
         },
         {
           "values": {
@@ -675,7 +730,8 @@
           "name": "18t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0980",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.01859728717
         },
         {
           "values": {
@@ -687,7 +743,8 @@
           "name": "42t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0984",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.11158372302
         },
         {
           "values": {
@@ -699,7 +756,8 @@
           "name": "48t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0985",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.13562411863
         },
         {
           "values": {
@@ -711,7 +769,8 @@
           "name": "54t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0986",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.15785014476
         },
         {
           "values": {
@@ -723,7 +782,8 @@
           "name": "60t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0987",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.17962257852000002
         },
         {
           "values": {
@@ -735,7 +795,8 @@
           "name": "66t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0988",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.20683812072000002
         },
         {
           "values": {
@@ -747,7 +808,8 @@
           "name": "72t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-0989",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.23042492396000003
         },
         {
           "values": {
@@ -759,7 +821,8 @@
           "name": "84t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)",
           "vendor": "WCP",
           "partNumber": "WCP-1377",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.23450725529000002
         },
         {
           "values": {
@@ -771,7 +834,8 @@
           "name": "14T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4773",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -783,7 +847,8 @@
           "name": "25 Series 17 Tooth 0.5 in. Hex Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-3999",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -795,7 +860,8 @@
           "name": "18T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4775",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -807,7 +873,8 @@
           "name": "22T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4777",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -819,7 +886,8 @@
           "name": "26T 25 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4779",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -831,7 +899,8 @@
           "name": "14T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4774",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -843,7 +912,8 @@
           "name": "18T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4776",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -855,7 +925,8 @@
           "name": "22T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4778",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -867,7 +938,8 @@
           "name": "25 Series 24 Tooth 0.375 in. Hex Bore Aluminum Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-3630",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.0272155422
         },
         {
           "values": {
@@ -879,7 +951,8 @@
           "name": "26T 25 Chain 0.375 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4780",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -891,7 +964,8 @@
           "name": "32T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4781",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -903,7 +977,8 @@
           "name": "38T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4782",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -915,7 +990,8 @@
           "name": "44T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4783",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -927,7 +1003,8 @@
           "name": "50T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4784",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -939,7 +1016,8 @@
           "name": "56T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4785",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -951,7 +1029,8 @@
           "name": "62T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4786",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -963,7 +1042,8 @@
           "name": "68T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4787",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -975,7 +1055,8 @@
           "name": "74T 25 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4788",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -987,7 +1068,8 @@
           "name": "10T 25 Chain 8 mm Key Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4772",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -999,7 +1081,8 @@
           "name": "25 Series 10 Tooth 8 mm Bore Aluminum Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-0505",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.00498951607
         },
         {
           "values": {
@@ -1011,7 +1094,8 @@
           "name": "10T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4789",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1023,7 +1107,8 @@
           "name": "14T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4790",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1035,7 +1120,8 @@
           "name": "18T 35 Chain 0.5 in. Hex Symmetrical Hub Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4791",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1047,7 +1133,8 @@
           "name": "22T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4792",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1059,7 +1146,8 @@
           "name": "28T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4793",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1071,7 +1159,8 @@
           "name": "34T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4794",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1083,7 +1172,8 @@
           "name": "40T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4795",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1095,7 +1185,8 @@
           "name": "46T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4796",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1107,7 +1198,8 @@
           "name": "52T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4797",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1119,7 +1211,8 @@
           "name": "58T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4798",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1131,7 +1224,8 @@
           "name": "64T 35 Chain 1.125 in. Bearing Bore Plate Sprocket",
           "vendor": "AndyMark",
           "partNumber": "am-4799",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1143,7 +1237,8 @@
           "name": "#25 Hub Sprocket - 1/2in Hex - 16T",
           "vendor": "REV",
           "partNumber": "REV-21-2016",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.021
         },
         {
           "values": {
@@ -1155,7 +1250,8 @@
           "name": "#25 Hub Sprocket - 1/2in Hex - 16T - Double",
           "vendor": "REV",
           "partNumber": "REV-21-2012",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.015
         },
         {
           "values": {
@@ -1167,7 +1263,8 @@
           "name": "#25 Hub Sprocket - 1/2in Hex - 24T",
           "vendor": "REV",
           "partNumber": "REV-21-2017",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.015
         },
         {
           "values": {
@@ -1179,7 +1276,8 @@
           "name": "#25 Hub Sprocket - 1/2in Hex - 32T",
           "vendor": "REV",
           "partNumber": "REV-21-2018",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.027
         },
         {
           "values": {
@@ -1190,7 +1288,8 @@
           "name": "#25 Hub Sprocket - 1/2in Hex - 12T",
           "vendor": "REV",
           "partNumber": "REV-21-2014",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.012
         },
         {
           "values": {
@@ -1202,7 +1301,8 @@
           "name": "#25 Hub Sprocket - MAXSpline - 24T",
           "vendor": "REV",
           "partNumber": "REV-21-2015",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.017
         },
         {
           "values": {
@@ -1214,7 +1314,8 @@
           "name": "#25 Hub Sprocket - MAXSpline - 32T",
           "vendor": "REV",
           "partNumber": "REV-21-2019",
-          "material": "Aluminum - 7075"
+          "material": "Aluminum - 7075",
+          "mass": 0.027
         },
         {
           "values": {
@@ -1226,7 +1327,8 @@
           "name": "#25 Billet Sprocket - 40T",
           "vendor": "REV",
           "partNumber": "REV-21-3370",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.072
         },
         {
           "values": {
@@ -1238,7 +1340,8 @@
           "name": "#25 Plate Sprocket - MAXSpline - 48T",
           "vendor": "REV",
           "partNumber": "REV-21-1964",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.05
         },
         {
           "values": {
@@ -1250,7 +1353,8 @@
           "name": "#25 Billet Sprocket - 48T",
           "vendor": "REV",
           "partNumber": "REV-21-3374",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.095
         },
         {
           "values": {
@@ -1262,7 +1366,8 @@
           "name": "#25 Billet Sprocket - 56T",
           "vendor": "REV",
           "partNumber": "REV-21-3378",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.113
         },
         {
           "values": {
@@ -1274,7 +1379,8 @@
           "name": "#25 Plate Sprocket - MAXSpline - 64T",
           "vendor": "REV",
           "partNumber": "REV-21-1972",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.064
         },
         {
           "values": {
@@ -1286,7 +1392,8 @@
           "name": "#25 Billet Sprocket - 64T",
           "vendor": "REV",
           "partNumber": "REV-21-3382",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.127
         },
         {
           "values": {
@@ -1298,7 +1405,8 @@
           "name": "#25 Billet Sprocket - 72T",
           "vendor": "REV",
           "partNumber": "REV-21-3386",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.145
         },
         {
           "values": {
@@ -1310,7 +1418,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 10T",
           "vendor": "REV",
           "partNumber": "REV-21-3707",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.02613
         },
         {
           "values": {
@@ -1322,7 +1431,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 11T",
           "vendor": "REV",
           "partNumber": "REV-21-3708",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.03128
         },
         {
           "values": {
@@ -1334,7 +1444,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 12T",
           "vendor": "REV",
           "partNumber": "REV-21-3709",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.03691
         },
         {
           "values": {
@@ -1346,7 +1457,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 16T",
           "vendor": "REV",
           "partNumber": "REV-21-3710",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.0223
         },
         {
           "values": {
@@ -1358,7 +1470,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 18T",
           "vendor": "REV",
           "partNumber": "REV-21-3711",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.02822
         },
         {
           "values": {
@@ -1370,7 +1483,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 20T",
           "vendor": "REV",
           "partNumber": "REV-21-3712",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.03488
         },
         {
           "values": {
@@ -1382,7 +1496,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 24T",
           "vendor": "REV",
           "partNumber": "REV-21-3713",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.05043
         },
         {
           "values": {
@@ -1393,7 +1508,8 @@
           "name": "#35 Hub Sprocket - 1/2in Hex - 9T",
           "vendor": "REV",
           "partNumber": "REV-21-3706",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.019219999999999998
         },
         {
           "values": {
@@ -1405,7 +1521,8 @@
           "name": "#35 Hub Sprocket - MAXSpline - 16T",
           "vendor": "REV",
           "partNumber": "REV-21-3714",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.01787
         },
         {
           "values": {
@@ -1417,7 +1534,8 @@
           "name": "#35 Hub Sprocket - MAXSpline - 18T",
           "vendor": "REV",
           "partNumber": "REV-21-3715",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.023870000000000002
         },
         {
           "values": {
@@ -1429,7 +1547,8 @@
           "name": "#35 Hub Sprocket - MAXSpline - 20T",
           "vendor": "REV",
           "partNumber": "REV-21-3716",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.03053
         },
         {
           "values": {
@@ -1441,7 +1560,8 @@
           "name": "#35 Hub Sprocket - MAXSpline - 24T",
           "vendor": "REV",
           "partNumber": "REV-21-3717",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.046090000000000006
         },
         {
           "values": {
@@ -1453,7 +1573,8 @@
           "name": "#35 Billet Sprocket - 28T",
           "vendor": "REV",
           "partNumber": "REV-21-3718",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.082
         },
         {
           "values": {
@@ -1465,7 +1586,8 @@
           "name": "#35 Billet Sprocket - 32T",
           "vendor": "REV",
           "partNumber": "REV-21-3719",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.099
         },
         {
           "values": {
@@ -1477,7 +1599,8 @@
           "name": "#35 Billet Sprocket - 36T",
           "vendor": "REV",
           "partNumber": "REV-21-3720",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.116
         },
         {
           "values": {
@@ -1489,7 +1612,8 @@
           "name": "#35 Billet Sprocket - 40T",
           "vendor": "REV",
           "partNumber": "REV-21-3721",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.135
         },
         {
           "values": {
@@ -1501,7 +1625,8 @@
           "name": "#35 Billet Sprocket - 44T",
           "vendor": "REV",
           "partNumber": "REV-21-3722",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.139
         },
         {
           "values": {
@@ -1513,7 +1638,8 @@
           "name": "#35 Billet Sprocket - 48T",
           "vendor": "REV",
           "partNumber": "REV-21-3723",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.152
         },
         {
           "values": {
@@ -1525,7 +1651,8 @@
           "name": "#35 Billet Sprocket - 52T",
           "vendor": "REV",
           "partNumber": "REV-21-3724",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.165
         },
         {
           "values": {
@@ -1537,7 +1664,8 @@
           "name": "#35 Billet Sprocket - 56T",
           "vendor": "REV",
           "partNumber": "REV-21-3725",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.179
         },
         {
           "values": {
@@ -1549,7 +1677,8 @@
           "name": "#35 Billet Sprocket - 60T",
           "vendor": "REV",
           "partNumber": "REV-21-3726",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.192
         },
         {
           "values": {
@@ -1561,7 +1690,8 @@
           "name": "#35 Billet Sprocket - 64T",
           "vendor": "REV",
           "partNumber": "REV-21-3727",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.206
         },
         {
           "values": {
@@ -1573,7 +1703,8 @@
           "name": "#35 Billet Sprocket - 68T",
           "vendor": "REV",
           "partNumber": "REV-21-3728",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.219
         },
         {
           "values": {
@@ -1585,7 +1716,8 @@
           "name": "#35 Billet Sprocket - 72T",
           "vendor": "REV",
           "partNumber": "REV-21-3729",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.233
         },
         {
           "values": {
@@ -1597,7 +1729,8 @@
           "name": "#35 Billet Sprocket - 76T",
           "vendor": "REV",
           "partNumber": "REV-21-3730",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.247
         },
         {
           "values": {
@@ -1609,7 +1742,8 @@
           "name": "#35 Billet Sprocket - 80T",
           "vendor": "REV",
           "partNumber": "REV-21-3731",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.259
         },
         {
           "values": {
@@ -1621,7 +1755,8 @@
           "name": "14T 1/2\" Hex #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0253",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1633,7 +1768,8 @@
           "name": "17T 1/2\" Hex Bore #25 Double Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0254",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1645,7 +1781,8 @@
           "name": "9T 3/8\" Hex #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0250",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1657,7 +1794,8 @@
           "name": "12T 3/8\" Hex #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0252",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1669,7 +1807,8 @@
           "name": "36T Plate Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0274",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1681,7 +1820,8 @@
           "name": "36T Billet Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0248",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1693,7 +1833,8 @@
           "name": "48T Plate Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0275",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1705,7 +1846,8 @@
           "name": "60T Plate Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0276",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1717,7 +1859,8 @@
           "name": "60T Billet Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0249",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1729,7 +1872,8 @@
           "name": "72T Plate Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0277",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1741,7 +1885,8 @@
           "name": "84T Plate Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0278",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1753,7 +1898,8 @@
           "name": "84T Billet Bearing Hole #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0285",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1764,7 +1910,8 @@
           "name": "9T 8mm Keyed #25 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0251",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1776,7 +1923,8 @@
           "name": "10T 1/2\" Hex #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0257",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1788,7 +1936,8 @@
           "name": "12T 1/2\" Hex Bore #35 Chain Steel Double Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0258",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1799,7 +1948,8 @@
           "name": "7T 3/8\" Hex Bore #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0255",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         },
         {
           "values": {
@@ -1811,7 +1961,8 @@
           "name": "24T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0279",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1823,7 +1974,8 @@
           "name": "36T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0280",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1835,7 +1987,8 @@
           "name": "36T Billet Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0245",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1847,7 +2000,8 @@
           "name": "48T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0281",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1859,7 +2013,8 @@
           "name": "60T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0284",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1871,7 +2026,8 @@
           "name": "60T Billet Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0246",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1883,7 +2039,8 @@
           "name": "72T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0282",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1895,7 +2052,8 @@
           "name": "84T Plate Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0283",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1907,7 +2065,8 @@
           "name": "84T Billet Bearing Hole #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0247",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": null
         },
         {
           "values": {
@@ -1918,7 +2077,8 @@
           "name": "7T 8mm Keyed #35 Chain Sprocket",
           "vendor": "ThriftyBot",
           "partNumber": "TTB-0256",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": null
         }
       ]
     }

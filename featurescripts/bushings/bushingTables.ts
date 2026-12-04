@@ -40,7 +40,7 @@ export const VENDORS: Record<string, string> = { Generic: "GENERIC", "West Coast
 const VENDOR_NAMES: Record<string, string> = { WCP: "West Coast Products", THRIFTYBOT: "The Thrifty Bot" };
 
 export const BushingMaterial = new Enum("BushingMaterial", ["BRONZE", "NYLON"], { BRONZE: "Bronze", NYLON: "Nylon" });
-const MATERIALS: Record<string, [string, string]> = { BRONZE: ["BRONZE", "BRASS_YELLOW"], NYLON: ["NYLON", "BLACK"] };
+const MATERIALS: Record<string, [string, string]> = { BRONZE: ["BRONZE", "BRONZE_BUSHING"], NYLON: ["NYLON", "BLACK"] };
 
 export const BushingBore = new Enum("BushingBore", ["ROUNDED_HEX", "ROUND"], { ROUNDED_HEX: "Rounded hex", ROUND: "Round" });
 

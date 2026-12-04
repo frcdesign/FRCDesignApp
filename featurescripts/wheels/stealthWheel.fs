@@ -96,7 +96,10 @@ export function stealthProfile(model is map) returns array
     return entities;
 }
 
-/** A face's points from the axis out to the rim, in millimeters: down into its recess, or out along its hub. */
+/**
+ * A face's points from the axis out to the rim, in millimeters: down into its recess, or out along its hub, and to where its
+ * tread meets its hub.
+ */
 function faceProfile(model is map, side is number) returns array
 {
     const half = model.width / millimeter / 2;
@@ -120,6 +123,10 @@ function faceProfile(model is map, side is number) returns array
     {
         points = append(points, vector(model.hubDiameter / millimeter / 2, side * half));
         points = append(points, vector(model.hubBaseDiameter / millimeter / 2, side * rim));
+    }
+    if (model.treadDiameter != undefined)
+    {
+        points = append(points, vector(model.treadDiameter / millimeter / 2, side * rim));
     }
     return append(points, vector(face, side * rim));
 }

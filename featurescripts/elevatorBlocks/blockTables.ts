@@ -29,13 +29,16 @@ const POUND = 0.45359237;
 /**
  * Each kit's weight as its vendor publishes it, in kilograms, for the configuration it's sold as: WCP's Elevator
  * Components page (wcproducts.ca), REV's product pages, The Thrifty Bot's Sliding Elevator Bearing Block Kit page (one
- * block of the kit, with its hardware), and SDS's Billet Elevator Bearing Block page. A block weighs what its own parts
- * do (`buildKit`); these check that against the vendor (`elevator-blocks.test.ts`).
+ * block of the kit, with its hardware), and SDS's Billet Elevator Bearing Block page. Each is its configuration's mass
+ * override (`SOLD_AS`); a configuration without one weighs what its own parts do (`buildKit`).
  */
 export const PUBLISHED_WEIGHTS: Record<string, number> = {
     "WCP-2113": 0.248 * POUND,
+    "WCP-2115": 0.002 * POUND,
     "WCP-0199": 0.31 * POUND,
-    "WCP-0897": 0.157 * POUND,
+    // Its store listing's 88 g. The Elevator Components table's 0.157 lb (71 g) can't hold its parts: its dowel pin and
+    // WCP's published weights for its bearings and shoulder bolts are 53 g, leaving 18 g for a block of 34 g
+    "WCP-0897": 0.088,
     "WCP-0323": 0.092 * POUND,
     "WCP-1810": 0.273 * POUND,
     "WCP-2072": 0.237 * POUND,
@@ -50,6 +53,27 @@ export const PUBLISHED_WEIGHTS: Record<string, number> = {
 };
 
 // Each material's name, as robotProperties.fs's
+/** The configuration each published weight is for, by its name: the kit as it's sold. */
+export const SOLD_AS: Record<string, string> = {
+    "Elevator Belt-in-Tube Block (No Pulley, Custom Hardstops)": "WCP-2113",
+    '#10-32 x .156" L Alignment Pin (Steel, Black Oxide)': "WCP-2115",
+    "Elevator Bearing Block - Inline (3/4 in Bearings)": "WCP-0199",
+    "Elevator Bearing Block - Inline Clamping (WCP)": "WCP-0897",
+    "Elevator Bearing Block - Clamping (WCP)": "WCP-0323",
+    // Each kit has both spacers' lengths
+    "Elevator Corner Bearing Block (Built-in Tube Plug, Long Spacers)": "WCP-1810",
+    "Elevator Corner Bearing Block (Built-in Tube Plug, Short Spacers)": "WCP-1810",
+    "Elevator Corner Bearing Block (Long Spacers)": "WCP-2072",
+    "Elevator Corner Bearing Block (Short Spacers)": "WCP-2072",
+    "Elevator Bearing Block (Short Spacers)": "SDS",
+    "Elevator Bearing Block (Long Spacers)": "SDS-LONG",
+    "Sliding Elevator Bearing Block V2": "TTB-ELEV-SLIDE",
+    "Elevator Bearing Block (REV)": "REV-20-2051",
+    "Elevator Bearing Block - Clamping (REV)": "REV-21-2636",
+    "Elevator Bearing Block - MAXLift Face-Mount (REV)": "REV-21-2634",
+    "Elevator Bearing Block - MAXLift End-Mount (REV)": "REV-21-2618"
+};
+
 const MATERIAL_NAMES: Record<Material, string> = {
     ALUMINUM: "Aluminum - 6061",
     STEEL: "Steel",
@@ -109,6 +133,10 @@ const CATALOG = new KeyMap<Key, Block>(keyOf);
 for (const block of BLOCKS) {
     if (CATALOG.has(blockKey(block))) throw new Error(`Two blocks are ${blockKey(block).join(", ")}`);
     CATALOG.set(blockKey(block), block);
+}
+for (const [name, key] of Object.entries(SOLD_AS)) {
+    if (!BLOCKS.some((block) => block.name === name)) throw new Error(`No block is ${name}`);
+    if (PUBLISHED_WEIGHTS[key] === undefined) throw new Error(`${name}'s published weight, ${key}, isn't listed`);
 }
 export const TABLE = new LookupTable(COLUMNS, CATALOG.keys());
 
@@ -193,7 +221,12 @@ const KITS = CATALOG.size
     ? nested(
           CATALOG.items().map(([key, block]): [Key, string] => [
               key,
-              WRITER.kit(block.kit, { name: block.name, vendor: ElevatorBlockVendor.names![block.vendor]!, ...(block.partNumber ? { partNumber: block.partNumber } : {}) })
+              WRITER.kit(block.kit, {
+                  name: block.name,
+                  vendor: ElevatorBlockVendor.names![block.vendor]!,
+                  ...(block.partNumber ? { partNumber: block.partNumber } : {}),
+                  ...(SOLD_AS[block.name] ? { mass: PUBLISHED_WEIGHTS[SOLD_AS[block.name]!] } : {})
+              })
           ]),
           COLUMNS.map((id) => ENUMS[id]![1])
       )

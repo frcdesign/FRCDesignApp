@@ -41,11 +41,16 @@ The configuration only offers what's made, so these show only in the feature's o
 It has its vendor's short name as its Vendor (WCP, REV, SDS, ThriftyBot), the kit's part number, and the block body's
 colour. Its faces keep each component's colour.
 
-Its mass is what its components weigh, each at its material's density: the vendor's parts at theirs (aluminum,
-steel, Onyx for printed spacers), bearings, screws and nuts at steel's, pulleys at aluminum's. So a configuration that
-leaves out the pulley, the hardstops or the mounting screws weighs that much less. Its material is named for its main
-body's (`Aluminum - 6061`), at the density that gives that mass. `PUBLISHED_WEIGHTS` holds each vendor's published
-weight, which `elevator-blocks-geometry.test.ts` checks the configuration sold against.
+Its material is its main body's (`Aluminum - 6061`). Its mass override is its vendor's published weight
+(`PUBLISHED_WEIGHTS`), for the configuration sold (`SOLD_AS`). Any other configuration's is what its components weigh,
+each at its material's density:
+
+- the vendor's parts at theirs (aluminum, steel, Onyx for printed spacers);
+- screws and nuts at steel's, pulleys at aluminum's;
+- bearings, built as solid rings, at 0.74 of steel's (`BALL_BEARING`): WCP-0212's published 0.022 lb over its ring.
+
+So a configuration that leaves out the pulley, the hardstops or the mounting screws weighs that much less. Before
+published weights became overrides, each sold kit's components weighed within 15% of its published weight.
 
 ## How it works
 
@@ -70,7 +75,7 @@ along +Z.
    `opTransform`), and its faces coloured its use's colour: its kind's or finish's usual one, unless the kit gives
    another. `getProperty` can't read a part's colour in the feature's own context, so the kit carries it.
 4. Every part is united into one, unless there's just one. It takes the kit's name, vendor, part number and colour,
-   and the material that gives it its mass. Every part touches another, with no running clearances, so the union
+   its main body's material, and its mass override. Every part touches another, with no running clearances, so the union
    leaves one solid: `fs render --check-all` fails a configuration that makes more.
 5. Each open tapped hole (a `hole` with a `thread`) gets the Hole feature's attributes and a cosmetic thread
    (`setHoleAttributes`), on the sides its step cut. A hole a screw in the kit fills has none.
@@ -78,7 +83,14 @@ along +Z.
 
 ## Issues found
 
-- A block's mass leaves out what isn't modeled: WCP-2113's alignment pins, bearings' plastic cages and seals.
+- A configuration without a published weight leaves out what isn't modeled: WCP-2113's alignment pins, bearings'
+  plastic cages and seals.
+- No weight is published for WCP-1458 (the plate block), the TTB V1 block (TTB sells only V2), or either option a kit
+  isn't sold as (the Belt-in-Tube's pulleys and hardstops, Inline's smaller bearings, the MAXLift face mount's screws).
+  SDS publishes no part number for its block: its store's codes, like 1 BB, name the pack.
+- WCP-0897's weight is its store listing's, 88 g. WCP's Elevator Components table gives 0.157 lb (71 g), less than its
+  dowel pin, bearings and shoulder bolts (53 g, by WCP's own weights) and its 34 g block together.
+- WCP-1810's components weigh 14.5% over WCP's 0.273 lb. Its store listing gives 135 g, 5% under them.
 - WCP sells one Inline kit, WCP-0199, with 3/4 in bearings, and REV one MAXLift face-mount kit, REV-21-2634, without
   its mounting screws. Their other configurations share that part number, named for what they change.
 - None of the geometry has run in Onshape. The kits were built offline with `fs render` and checked against each

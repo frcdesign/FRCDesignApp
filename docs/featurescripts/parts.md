@@ -74,6 +74,13 @@ Its vendor enum comes from `vendorEnum` in `fs/src/cli/vendors.ts` (see
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
 calls, so it's the first place to look at a change.
 
+## Part number and weight
+
+Every part a set builds has its vendor's part number (`PropertyType.PART_NUMBER`). Its material is its real one, at
+its real density. Where its vendor publishes its weight, that weight is its mass override
+(`PropertyType.MASS_OVERRIDE`), exactly as published. `setPartProperties` (`core/libraryPart.fs`) sets both from a
+table entry's `partNumber` and `mass`.
+
 ## Kits as one part
 
 A product sold as a kit, like an elevator block, is still one part per configuration. The elevator blocks
@@ -83,15 +90,16 @@ everything into one part, each component keeping its colour on its faces. So eve
 shared face: pins at their bores' nominal size, with no running clearance. A kit that leaves two solids fails
 `fs render --check-all`.
 
-The part weighs what its components do, each at its own material's density. Its material carries that mass as a
-density, so each configuration weighs what it holds. Its open tapped holes get hole attributes and cosmetic threads
+Where the vendor publishes the kit's weight, that is its mass override. Where it doesn't, the part weighs what its
+components do, each at its own material's density, as a mass override. Its open tapped holes get hole attributes and cosmetic threads
 (`core/tappedHole.fs`), as the Hole feature's do.
 
 ## Parts measured from FRCDesignLib's models
 
 The motors (`motorParts/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored,
 and built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
-FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is.
+FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is,
+in the nearest of its color standards.
 A cut can mark its holes (`hole`): tapped, with cosmetic threads, or clearance, as std's Hole feature marks them. A
 motor's `decals` place its vendor's artwork on its faces. `fs/tests/featurescript/motor-parts.test.ts` checks each
 motor's face against Robot motor's (`motor/motorTables.ts`): its tapped holes' screws, bolt circles and angles, and its
@@ -115,6 +123,19 @@ reads to `vendor/models/`.
 
 A wheel is built from its reduction only until its kind has a builder of its own, which takes a few dimensions
 measured off its model (see `featurescripts/wheels/wheels.md`, "Kinds").
+
+## Measuring a vendor's model
+
+A part built from named dimensions is measured once, from its vendor's STEP file, and nothing in the app reads it:
+
+1. `npx tsx fs/src/cli/export-step.ts list <documentId> <versionId>` lists a version's Part Studios and Assemblies.
+2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> <name>.step [configuration]` exports
+   one. Both call Onshape: ask before running them. A vendor's own STEP file, from its site, needs no export.
+3. `npx tsx fs/src/cli/measure-solids.ts <name>.step` lists its solids. Give it solid indices to measure them: each
+   solid's axis, its exact section layers between its flat faces, and its envelope cylinder. An index may name the
+   axis to measure along, `<index>@x,y,z`.
+
+The STEP files aren't kept: the part set's writeup names where each came from.
 
 ## Trying a change
 

@@ -14,11 +14,6 @@ export import(path : "core/sketchData.fs", version : "");
 export const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 
 /**
- * Aluminum gears' color, #DED3B5: WCP's.
- */
-export const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
-
-/**
  * Sketches on `PROFILE_PLANE` with `draw` (a function of the sketch), and revolves its regions all the way about the
  * Z axis.
  *
@@ -148,8 +143,8 @@ export function addEndConnectors(context is Context, id is Id, body is Query, or
 
 /**
  * A library part's properties, from its table's entry: its `name`, `vendor`, `partNumber`, and its product page
- * (`url`) as its Description; `material` and `appearance`. Where its vendor publishes its weight (`mass`), its
- * material is as dense as that makes it.
+ * (`url`) as its Description; `material` and `appearance`. Where its vendor publishes its weight (`mass`), that is
+ * its mass override.
  */
 export function setPartProperties(context is Context, body is Query, entry is map, partMaterial is Material, appearance is Color)
 {
@@ -160,10 +155,10 @@ export function setPartProperties(context is Context, body is Query, entry is ma
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
     }
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : partMaterial });
     if (entry.mass != undefined)
     {
-        partMaterial = material(partMaterial.name, entry.mass / evVolume(context, { "entities" : body }));
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : entry.mass });
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : partMaterial });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : appearance });
 }

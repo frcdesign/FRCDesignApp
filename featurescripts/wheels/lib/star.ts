@@ -3,7 +3,7 @@
  * 2 tooth flex wheels, AndyMark's compliant stars, REV's flap wheels and the Entrapption star.
  *
  * Each is measured off its model's thickest layer of cuts: the teeth's shape from the section there, sampled, and their
- * thickness along the axis from its outline.
+ * thickness along the axis through its layers.
  */
 
 import type { SectionFace } from "../../../fs/src/cli/reduce-model.ts";
@@ -113,6 +113,7 @@ function measureTeeth(measured: ModelMeasurements) {
     const middle = (rootRadius + outer) / 2;
     return {
         count,
+        angle,
         rootRadius,
         /** The flank's distance from the tooth's axis at `x` */
         flank: (x: number) => offset + slope * x,
@@ -136,33 +137,55 @@ function thicknessAt(loops: Point[][], x: number): number {
     return length;
 }
 
+/**
+ * How thick the model is along the axis through a point seen along it: the outline's thickness at its radius, less the
+ * layers cutting it, plus those adding to it.
+ */
+function layeredThickness(measured: ModelMeasurements): (point: Point) => number {
+    const loops = measured.outline.flatMap((face) => face.map((loop) => polygon(loop)));
+    const inOutline = (point: Point) => loops.filter((loop) => inside(point, loop)).length % 2 === 1;
+    const polygons = (faces: SectionFace[]) => faces.map((face) => face.map((loop) => polygon(loop)));
+    const layers = measured.cuts.map((layer) => ({ ...layer, cut: polygons(layer.faces), added: polygons(layer.added ?? []) }));
+    const within = (point: Point, faces: Point[][][]) => faces.some(([outside, ...holes]) => inside(point, outside!) && !holes.some((hole) => inside(point, hole)));
+    const half = measured.width / 2;
+    const step = 0.01;
+    return (point) => {
+        const radius = Math.hypot(...point);
+        const layered = layers.filter((layer) => within(point, layer.cut) || within(point, layer.added));
+        let thickness = 0;
+        for (let z = -half + step / 2; z < half; z += step) {
+            const layer = layered.find(({ bottom, top }) => bottom <= z && z < top);
+            const material = layer === undefined ? inOutline([radius, z]) : within(point, layer.added) || (inOutline([radius, z]) && !within(point, layer.cut));
+            if (material) thickness += step;
+        }
+        return thickness;
+    };
+}
+
 // A taper this slight, in mm, is built flat: OpenCascade fails intersecting a cone so nearly flat
 const LEAST_TAPER = 0.3;
 
 /**
  * The thickness along the axis, from the outline: a recess round the bore in each face, if there is one, the hub's full
  * width out to `hubRadius`, then the teeth's, tapering from `toothThickness` there to `tipThickness` at the tip. The
- * teeth's is fitted to the outline beyond the hub and their roots; `hubRadius` holds the hub's volume, steps and all,
- * but reaches at least as far as its full width.
+ * teeth's is fitted to their thickness through the layers beyond the hub and their roots; `hubRadius` holds the hub's
+ * volume, steps and all, but reaches at least as far as its full width.
  */
-function measureThickness(measured: ModelMeasurements, rootRadius: number, tipRadius: number) {
+function measureThickness(measured: ModelMeasurements, rootRadius: number, tipRadius: number, toothThickness: (x: number) => number) {
     const width = measured.width;
     const points = outlinePoints(measured.outline);
     const fullRadius = Math.max(...points.filter(([, z]) => Math.abs(z) > width / 2 - 0.02).map(([x]) => x));
     const teethFrom = Math.max(fullRadius, rootRadius);
-    // The outline's faces across the axis there, weighted by the volume they bound
-    const faces: [number, number, number][] = [];
-    for (const entity of measured.outline.flat(2)) {
-        if (!("line" in entity)) continue;
-        const [x0, z0, x1, z1] = entity.line;
-        if (Math.abs(z1 - z0) > 0.2 * Math.abs(x1 - x0)) continue;
-        // Its part beyond `teethFrom`
-        const [from, to] = [Math.max(Math.min(x0, x1), teethFrom), Math.max(x0, x1)];
-        if (to - from < 0.01) continue;
-        const z = (x: number) => Math.abs(z0 + ((x - x0) * (z1 - z0)) / (x1 - x0));
-        faces.push([(from + to) / 2, (z(from) + z(to)) / 2, ((from + to) / 2) * (to - from)]);
-    }
-    if (!faces.length || fullRadius >= tipRadius) return { hubRadius: tipRadius, toothThickness: width, tipThickness: width };
+    // The teeth's half thickness along their straight middle, weighted by the volume it bounds
+    const span = tipRadius - teethFrom;
+    const sampled = Array.from({ length: 25 }, (_, i): [number, number, number] => {
+        const x = teethFrom + span * (0.1 + (0.8 * i) / 24);
+        return [x, toothThickness(x) / 2, x];
+    });
+    // Less where a rounded tip falls away
+    const thickest = Math.max(...sampled.map(([, z]) => z));
+    const faces = sampled.filter(([, z]) => z > 0.8 * thickest);
+    if (fullRadius >= tipRadius) return { hubRadius: tipRadius, toothThickness: width, tipThickness: width };
     const loops = measured.outline.flatMap((face) => face.map((loop) => polygon(loop)));
     const inner = Math.min(...points.map(([x]) => x));
     const step = 0.01;
@@ -222,14 +245,22 @@ export const STAR: WheelKind = {
         "am/am-5123",
         "am/am-5124",
         "rev/REV-21-6567",
-        "rev/REV-21-6568"
+        "rev/REV-21-6568",
+        "rev/REV-21-2704"
     ],
     fields(measured, wheel) {
         const teeth = measureTeeth(measured);
         // With an even count, a tooth on X reaches across the model; with an odd one, two teeth either side of X do
         const even = teeth.count % 2 === 0;
         const tipRadius = even ? measured.diameter / 2 : Math.max(...outlinePoints(measured.outline).map(([x]) => x));
-        const thickness = measureThickness(measured, teeth.rootRadius, tipRadius);
+        const through = layeredThickness(measured);
+        // Across the tooth, clear of its flanks: ribs and grooves on its faces count by their share of its width
+        const toothThickness = (x: number) => {
+            const across = [-0.8, -0.4, 0, 0.4, 0.8].map((share) => share * teeth.flank(x));
+            const turn = ([u, v]: Point): Point => [u * Math.cos(teeth.angle) - v * Math.sin(teeth.angle), u * Math.sin(teeth.angle) + v * Math.cos(teeth.angle)];
+            return across.reduce((sum, y) => sum + through(turn([x, y])), 0) / across.length;
+        };
+        const thickness = measureThickness(measured, teeth.rootRadius, tipRadius, toothThickness);
         return {
             count: number(teeth.count),
             angle: even ? "0 * degree" : "90 * degree",

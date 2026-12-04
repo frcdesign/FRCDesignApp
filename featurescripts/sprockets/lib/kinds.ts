@@ -1,6 +1,6 @@
 /**
- * Every kind of sprocket (see kind.ts). WCP's hub sprockets are built from their family (`STYLES`), and a sprocket no
- * kind lists from its layers (`buildLayers` in sprockets.fs).
+ * Every kind of sprocket (see kind.ts). WCP's hub sprockets are built from their family (`STYLES`); every other
+ * measured sprocket is in exactly one kind.
  */
 
 import type { SprocketKind } from "./kind.ts";
@@ -18,5 +18,5 @@ for (const kind of KINDS) {
     }
 }
 
-/** The kind building a sprocket, by its part number, or none for one still built from its layers. */
+/** The kind building a sprocket, by its part number. */
 export const kindOf = (part: string): SprocketKind | undefined => BY_PART.get(part);

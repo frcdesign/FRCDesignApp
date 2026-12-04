@@ -21,7 +21,7 @@
             "color": "#373737",
             "profile": [[0, -82.15], [21.5, -82.15], [23, -80.65], [23, -64.25], [30, -59.28], [30, 0], [9.5, 0], [9.47, 3.57], [9.03, 4], [6.5, 4], [6, 3.5], [6, -1], [0, -1]]
         },
-        { "op": "revolve", "color": "#cccccc", "profile": [[0, -1], [6, -1], [6, 3.5], [0, 3.5]] },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, -1], [6, -1], [6, 3.5], [0, 3.5]] },
         { "op": "revolve", "color": "#373737", "profile": [[0, 3.4], [4.98, 3.4], [4.98, 4.5], [4.48, 5], [0, 5]] },
         {
             "op": "extrude",
@@ -234,13 +234,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "when": { "falconV3Shaft": ["LONG"] },
             "profile": [[0, 4.9], [3.98, 4.9], [3.98, 34.46], [3.25, 35.19], [0, 35.19]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconV3Shaft": ["LONG"] },
             "profile": [[0, 20.11], [1.73, 20.11], [1.73, 35.3], [0, 35.3]],
@@ -248,13 +248,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "when": { "falconV3Shaft": ["SHORT"] },
             "profile": [[0, 4.9], [3.98, 4.9], [3.98, 13.17], [3.25, 13.9], [0, 13.9]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconV3Shaft": ["SHORT"] },
             "profile": [[0, -1.18], [1.73, -1.18], [1.73, 14], [0, 14]],
