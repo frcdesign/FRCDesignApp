@@ -375,7 +375,7 @@ function color(rgb: Rgb): string {
     return "[" + rgb.map(number).join(", ") + "]";
 }
 
-function tensionerFields([vendor], tensioner: Tensioner): string {
+function tensionerFields([vendor]: Key, tensioner: Tensioner): string {
     const common = {
         name: string(tensioner.name),
         vendor: string(VENDORS[vendor as keyof typeof VENDORS].company),
