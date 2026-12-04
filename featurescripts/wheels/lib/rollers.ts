@@ -142,22 +142,35 @@ function pocketRadius(shape: RollerShape, s: number, gap = GAP): number | undefi
 
 /**
  * What of a band's disc, at `z`, is hub: points every `step` within `radius` of the axis, outside the bore (a circle
- * `bore` round, of its area) and the rollers' pockets, as their distance from the axis and their angle.
+ * `bore` round, of its area) and the rollers' pockets: how many, each `visit`ed with its distance from the axis and its
+ * angle.
  */
-function hubPoints(shape: RollerShape, all: Row[], z: number, radius: number, bore: number, step: number, gap = GAP): Point[] {
+function hubPoints(shape: RollerShape, all: Row[], z: number, radius: number, bore: number, step: number, gap = GAP, visit?: (r: number, angle: number) => void): number {
     const axes = all.flatMap(rollerAxes).filter(({ center }) => Math.abs(center[2]! - z) < shape.radius + shape.half + GAP);
-    const found: Point[] = [];
+    // Flat, as the loop below runs for every point
+    const flat = new Float64Array(axes.flatMap(({ center, axis }) => [...center, ...axis]));
+    // No pocket reaches further from its roller's middle than this
+    const reach = (shape.half + gap) ** 2 + (shape.radius + gap) ** 2;
+    const half = shape.half + gap;
+    const arc = arcRadius(half, shape.radius - shape.endRadius);
+    let found = 0;
     for (let x = -radius + step / 2; x < radius; x += step) {
         for (let y = -radius + step / 2; y < radius; y += step) {
             const r2 = x * x + y * y;
             if (r2 > radius * radius || r2 < bore * bore) continue;
-            const pocketed = axes.some(({ center, axis }) => {
-                const d = [x - center[0]!, y - center[1]!, z - center[2]!];
-                const s = d[0]! * axis[0]! + d[1]! * axis[1]! + d[2]! * axis[2]!;
-                const r = pocketRadius(shape, s, gap);
-                return r !== undefined && d[0]! ** 2 + d[1]! ** 2 + d[2]! ** 2 - s * s <= r * r;
-            });
-            if (!pocketed) found.push([Math.sqrt(r2), Math.atan2(y, x)]);
+            let pocketed = false;
+            for (let i = 0; i < flat.length && !pocketed; i += 6) {
+                const [dx, dy, dz] = [x - flat[i]!, y - flat[i + 1]!, z - flat[i + 2]!];
+                const length = dx ** 2 + dy ** 2 + dz ** 2;
+                if (length > reach) continue;
+                const along = dx * flat[i + 3]! + dy * flat[i + 4]! + dz * flat[i + 5]!;
+                if (Math.abs(along) > half) continue;
+                const r = shape.radius + gap - (arc - Math.sqrt(arc ** 2 - along ** 2));
+                pocketed = length - along * along <= r * r;
+            }
+            if (pocketed) continue;
+            found++;
+            visit?.(Math.sqrt(r2), Math.atan2(y, x));
         }
     }
     return found;
@@ -187,6 +200,14 @@ function inWindow([r, angle]: Point, windows: Windows): boolean {
  * from the bore out to where the rollers' axles meet the hub, past their pockets, and are as many as a row's rollers.
  */
 function bandWindows(band: Band, shape: RollerShape, all: Row[], bore: { area: number; reach: number }, step: number): Windows | undefined {
+    if (!SOLVED.has(band)) SOLVED.set(band, solveWindows(band, shape, all, bore, step));
+    return SOLVED.get(band);
+}
+
+/** Each band's windows, as solved for the wheel it's of. */
+const SOLVED = new WeakMap<Band, Windows | undefined>();
+
+function solveWindows(band: Band, shape: RollerShape, all: Row[], bore: { area: number; reach: number }, step: number): Windows | undefined {
     const count = all[0]!.count;
     const target = band.volume / (band.top - band.bottom);
     const gripped = Math.min(...all.map((row) => Math.hypot(row.radius, (shape.half + GAP) * Math.cos((row.tilt * Math.PI) / 180)))) - shape.axleRadius;
@@ -197,11 +218,38 @@ function bandWindows(band: Band, shape: RollerShape, all: Row[], bore: { area: n
     const widest = 2 * inner * Math.sin(Math.PI / count) - 2 * FILLET - 1;
     // Pockets change quickly with height: a sample every `SAMPLE_HEIGHT`, five at least
     const heights = Math.max(5, Math.ceil((band.top - band.bottom) / SAMPLE_HEIGHT));
-    const samples = Array.from({ length: heights }, (_, i) =>
-        hubPoints(shape, all, band.bottom + ((i + 0.5) / heights) * (band.top - band.bottom), band.radius, Math.sqrt(bore.area / Math.PI), step)
-    );
     const windows = (spoke: number, reach = outer): Windows => ({ inner, outer: reach, spoke, count, angle: ((all[0]!.angle + 180 / count) * Math.PI) / 180 });
-    const area = (ring: Windows): number => (samples.reduce((sum, points) => sum + points.filter((point) => !inWindow(point, ring)).length, 0) / samples.length) * step * step;
+    // Only points between `inner` and `outer` can be in a window: each with how far it is across from its nearest
+    // spoke's middle. They're counted by binary search: sorted by how far across, and for one spoke, by how far out
+    const pitch = (2 * Math.PI) / count;
+    const first = windows(MIN_SPOKE).angle;
+    const radii: number[] = [];
+    const acrosses: number[] = [];
+    let total = 0;
+    for (let i = 0; i < heights; i++) {
+        total += hubPoints(shape, all, band.bottom + ((i + 0.5) / heights) * (band.top - band.bottom), band.radius, Math.sqrt(bore.area / Math.PI), step, GAP, (r, angle) => {
+            if (r < inner || r > outer) return;
+            radii.push(r);
+            acrosses.push(r * Math.sin(Math.min(Math.abs(((((angle - first - pitch / 2) % pitch) + pitch * 1.5) % pitch) - pitch / 2), Math.PI / 2)));
+        });
+    }
+    const across = Float64Array.from(acrosses).sort();
+    const reaching = new Map<number, Float64Array>();
+    const outside = (values: Float64Array, limit: number): number => {
+        let [lo, hi] = [0, values.length];
+        while (lo < hi) {
+            const middle = (lo + hi) >> 1;
+            if (values[middle]! <= limit) lo = middle + 1;
+            else hi = middle;
+        }
+        return lo;
+    };
+    const windowed = (ring: Windows): number => {
+        if (ring.outer >= outer) return across.length - outside(across, ring.spoke / 2);
+        if (!reaching.has(ring.spoke)) reaching.set(ring.spoke, Float64Array.from(radii.filter((_, i) => acrosses[i]! > ring.spoke / 2)).sort());
+        return outside(reaching.get(ring.spoke)!, ring.outer);
+    };
+    const area = (ring: Windows): number => ((total - windowed(ring)) / heights) * step * step;
     // Narrower spokes leave less; where the widest leave too little, shorter windows
     const solve = (make: (value: number) => Windows, lo: number, hi: number): Windows => {
         for (let i = 0; i < 20; i++) {
@@ -278,9 +326,10 @@ function layoutBands(measured: ModelMeasurements, hub: RollerLayout["hub"], shap
     const loops = loopsOf(measured.outline);
     const reach = Math.max(...loops.flat().map(([x]) => x));
     const rollerArea = (z: number): number =>
-        (hubPoints(shape, [], z, reach, 0, SAMPLE_STEP).length - hubPoints(shape, all, z, reach, 0, SAMPLE_STEP, 0).length) * SAMPLE_STEP ** 2;
-    return hub.map(({ radius, top }, i) => {
+        (hubPoints(shape, [], z, reach, 0, SAMPLE_STEP) - hubPoints(shape, all, z, reach, 0, SAMPLE_STEP, 0)) * SAMPLE_STEP ** 2;
+    return hub.map(({ radius, top, volume: solids }, i) => {
         const bottom = i === 0 ? 0 : hub[i - 1]!.top;
+        if (solids !== undefined) return { radius, bottom, top, volume: solids };
         let volume = 0;
         for (const layer of measured.cuts) {
             const [lo, hi] = [Math.max(bottom, layer.bottom), Math.min(top, layer.top)];
@@ -307,7 +356,7 @@ function narrowed(band: Band, shape: RollerShape, all: Row[], bore: { area: numb
     if (gripping(band, shape, all)) return band;
     const windows = bandWindows(band, shape, all, bore, SAMPLE_STEP);
     if (windows === undefined || windows.spoke > MIN_SPOKE) return band;
-    const area = (radius: number): number => hubPoints(shape, all, (band.bottom + band.top) / 2, radius, Math.sqrt(bore.area / Math.PI), SAMPLE_STEP).length * SAMPLE_STEP ** 2;
+    const area = (radius: number): number => hubPoints(shape, all, (band.bottom + band.top) / 2, radius, Math.sqrt(bore.area / Math.PI), SAMPLE_STEP) * SAMPLE_STEP ** 2;
     const target = band.volume / (band.top - band.bottom);
     let [lo, hi] = [bore.reach + MIN_SPOKE, band.radius];
     if (area(lo) >= target) return { ...band, radius: lo };
@@ -321,7 +370,7 @@ function narrowed(band: Band, shape: RollerShape, all: Row[], bore: { area: numb
 
 /** A hand-read band too light for its measured area even solid, widened to the radius that holds it. */
 function widened(band: Band, shape: RollerShape, all: Row[], bore: { area: number; reach: number }, reach: number): Band {
-    const area = (radius: number): number => hubPoints(shape, all, (band.bottom + band.top) / 2, radius, Math.sqrt(bore.area / Math.PI), SAMPLE_STEP).length * SAMPLE_STEP ** 2;
+    const area = (radius: number): number => hubPoints(shape, all, (band.bottom + band.top) / 2, radius, Math.sqrt(bore.area / Math.PI), SAMPLE_STEP) * SAMPLE_STEP ** 2;
     const target = band.volume / (band.top - band.bottom);
     if (area(band.radius) >= target) return band;
     let [lo, hi] = [band.radius, reach];
@@ -354,8 +403,11 @@ const fsArray = (items: string[]): string => "[" + items.join(", ") + "]";
 export interface RollerLayout {
     roller: RollerShape;
     rows: Row[];
-    /** The hub's discs above its middle, from the middle out, each up to `top`. */
-    hub: { radius: number; top: number }[];
+    /**
+     * The hub's discs above its middle, from the middle out, each up to `top`. A disc's `volume` is its solids', where
+     * they're measured one at a time: its model's layers are read otherwise.
+     */
+    hub: { radius: number; top: number; volume?: number }[];
 }
 
 export interface RollerWheelOptions {

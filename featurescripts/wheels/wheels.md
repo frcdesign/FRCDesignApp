@@ -44,9 +44,12 @@ From the Flywheels and Polybelt folders:
 
 From the Omni/Mecanum folder:
 
-- REV's 4 and 6 in ION omni wheels on MAXSpline.
-- AndyMark's 4 in HD mecanum wheels (left on 1/2 in. hex, right on 3/8 in. hex), its 6 in SR mecanum wheels, and its
-  2.25 in vectored intake wheels.
+- REV's 2, 3, 4, 5 and 6 in ION omni wheels, the 2 in on 1/2 in. hex and the rest on MAXSpline.
+- AndyMark's 2 in dualie omni wheels, on 5 mm, 3/8 in., 1/2 in. and 14 mm hex, each in 35A, 50A and 80A; its 3 in
+  omni wheels, aluminum and plastic, on 3/8 in. hex; and its 4 and 6 in DuraOmni wheels.
+- AndyMark's 4 in HD mecanum wheels, each hand on 1/2 in. and 3/8 in. hex, and its 6 in SR and 8 in MK mecanum
+  wheels.
+- The 2 in vectored intake wheels: AndyMark's 2.25 in, The Thrifty Bot's and WCP's, each hand.
 
 From the Tread Pattern Wheels folder, AndyMark's:
 
@@ -197,12 +200,24 @@ Omni and mecanum wheels are both built by `buildRollerWheel` (`rollerWheel.fs`),
 3. The hub is the outline's layers, from the middle out, run together into bands while the outline's radius stays
    within 2 mm. Each band is a disc of its largest radius, the last reaching the wheel's face where rollers don't.
 4. Each band gets a ring of windows, as many as a row's rollers, leaving it the model's area there less its rollers.
-   Its area is sampled every 0.3 mm, less the bore and the pockets. The windows reach from the bore out to where the
+   Its area is sampled on a 0.3 mm grid at heights 0.5 mm apart, less the bore and the pockets. The windows reach from the bore out to where the
    axles meet the hub. Their spokes are solved for; where even 2 mm spokes leave too much, a band holding no axle
    ends is narrowed to a solid disc of that area instead.
 5. The FeatureScript revolves the bands, cuts the windows, a pocket 0.5 mm round each roller's barrel, and the bore.
    It builds a roller at the origin, patterns it to every place, and unites hub and rollers. The axles' ends lie in
    the hub, so the union is one part.
+6. The rollers' faces are the wheel's color, and the rest is its hub's (`hubColor` in the catalog).
+
+A model whose reduction holds rollers and hub together, as the dualies' and the 2 in vectored intake wheels' do, has a
+`RollerLayout` in its kind's file: its roller, rows and hub discs, read off its sections. Its windows are still solved
+to its layers' area less the rollers. A hub disc too small to hold that area even solid is widened until it does.
+
+A right hand whose left is measured, or the other way round, is built as its mirror (`WheelKind.mirrors`): its rows'
+angles and tilts are negated.
+
+AndyMark's 3 in omni wheels and DuraOmni wheels are too slow to reduce whole, so their solids are measured one at a
+time (`fs/src/cli/measure-solids.ts`). Their layouts give each hub disc its solids' volume, and their model files hold
+only their size, bore and volume.
 
 ### The feature
 
@@ -290,27 +305,37 @@ operation fails the feature.
 
   | Model | Volume |
   | --- | --- |
-  | REV-21-2474 (4 in. ION omni) | −1.65% |
-  | REV-21-2476 (6 in. ION omni) | −0.55% |
-  | am-3918L (4 in. HD mecanum) | −0.90% |
-  | am-4763R (4 in. HD mecanum) | 0.00% |
+  | REV-21-2472 (2 in. ION omni) | −1.62% |
+  | REV-21-2473 (3 in. ION omni) | +2.57% |
+  | REV-21-2474 (4 in. ION omni) | −2.06% |
+  | REV-21-2475 (5 in. ION omni) | −0.84% |
+  | REV-21-2476 (6 in. ION omni) | −0.73% |
+  | am-3951 (2 in. dualie, 1/2 in. hex) | −2.37% |
+  | am-3952 (2 in. dualie, 3/8 in. hex) | −4.10% |
+  | am-3902 (2 in. dualie, 14 mm hex) | −2.58% |
+  | am-4044 (2 in. dualie, 5 mm hex) | −2.14% |
+  | am-4967 (3 in. aluminum omni) | −3.28% |
+  | am-4967a (3 in. plastic omni) | −3.92% |
+  | am-3047 (4 in. DuraOmni) | −4.79% |
+  | am-3154 (6 in. DuraOmni) | −3.99% |
+  | am-3918L (4 in. HD mecanum) | −0.58% |
+  | am-3918R (4 in. HD mecanum, mirrored) | −0.90% |
+  | am-4763R (4 in. HD mecanum) | +0.05% |
+  | am-4763L (4 in. HD mecanum, mirrored) | −0.64% |
   | am-3479L (6 in. SR mecanum) | +4.04% |
   | am-3479R (6 in. SR mecanum) | +5.01% |
+  | am-3340L (8 in. MK mecanum) | −0.59% |
+  | am-3340R (8 in. MK mecanum, mirrored) | −0.58% |
   | am-4418L (vectored intake) | +0.72% |
   | am-4418R (vectored intake) | +0.19% |
+  | TTB-0010-LH (vectored intake) | +3.82% |
+  | TTB-0010-RH (vectored intake, mirrored) | +3.84% |
+  | WCP-0353 (vectored intake) | +2.14% |
+  | WCP-0354 (vectored intake, mirrored) | +2.11% |
 
   The SR wheels are heaviest: their bands holding axle ends keep their full radius, and 2 mm spokes leave them over.
+  The hand-read layouts are lightest: their hubs build lighter than their windows are solved for.
+- WCP publishes no weight for its vectored intake wheels (WCP-0353, WCP-0354), so they have no mass override.
 
-- Left out of the Omni/Mecanum folder:
-  - Measured models whose rollers `reduceWithRollers` didn't find, so the reduction holds rollers and hub together:
-    AndyMark's 2 in. dualie omni wheels (am-3951, am-3952, am-3902, the last on 14 mm hex), and The Thrifty Bot's
-    (TTB-0010-LH, -RH) and WCP's (WCP-0353, WCP-0354) 2 in. vectored intake wheels. Their rollers' size and count
-    would have to come from drawings.
-  - Measured models the catalog doesn't list: REV's 2, 3 and 5 in ION omni wheels (REV-21-2472, -2473, -2475) and
-    AndyMark's 8 in MK mecanum wheel (am-3340L).
-- Some omni and mecanum models aren't measured:
-  - am-3047 and am-3154 (DuraOmni): their hubs' layers ran over 90 minutes, or crashed.
-  - am-4967 and am-4967a, am-3918R and am-3340R: OpenCascade crashed.
-  - am-4763L and WCP-0355: "A cut failed" at every height tried.
-  - am-4044: its outline ran over 85 minutes.
-  - REV-21-2472 is measured, but reduces to 3.4% under its model.
+- Left out of the Omni/Mecanum folder: WCP's 2 in omni-directional intake wheel (WCP-0355). WCP publishes no CAD and no
+  drawing for it.

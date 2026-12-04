@@ -32,7 +32,9 @@
     },
     "variants": {
         "LEFT": "left",
-        "RIGHT": "right"
+        "RIGHT": "right",
+        "ALUMINUM": "aluminum",
+        "PLASTIC": "plastic"
     },
     "materials": {
         "POLYCARBONATE": {
@@ -46,6 +48,10 @@
         "ONYX": {
             "name": "Onyx",
             "density": 1.2
+        },
+        "ALUMINUM": {
+            "name": "Aluminum",
+            "density": 2.7
         }
     },
     "wheels": [
@@ -239,6 +245,68 @@
             "model": "am/am-3902",
             "material": "NYLON_GF",
             "color": "#8C8C8C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.94,
+                "variant": "ALUMINUM"
+            },
+            "partNumber": "am-4967",
+            "name": "3 in. Aluminum Omni Wheel With 3/8 Hex Bore",
+            "model": "am/am-4967",
+            "material": "ALUMINUM",
+            "color": "#373737",
+            "hubColor": "#E6E6E6"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.94,
+                "variant": "PLASTIC"
+            },
+            "partNumber": "am-4967a",
+            "name": "3 in. Plastic Omni Wheel With 3/8 Hex Bore",
+            "model": "am/am-4967a",
+            "material": "POLYCARBONATE",
+            "color": "#373737",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 2
+            },
+            "partNumber": "am-3047",
+            "name": "4 in. DuraOmni Wheel",
+            "model": "am/am-3047",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2
+            },
+            "partNumber": "am-3154",
+            "name": "6 in. DuraOmni Wheel",
+            "model": "am/am-3154",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
             "hubColor": "#373737"
         },
         {

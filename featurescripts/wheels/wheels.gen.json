@@ -2334,6 +2334,7 @@
             "vendor": "AM",
             "wheelType": "OMNI",
             "bore": "HEX_3_8",
+            "size": "D2_W1_08",
             "durometer": "A35"
           },
           "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 35A",
@@ -2346,6 +2347,7 @@
             "vendor": "AM",
             "wheelType": "OMNI",
             "bore": "HEX_3_8",
+            "size": "D2_W1_08",
             "durometer": "A50"
           },
           "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 50A",
@@ -2358,12 +2360,37 @@
             "vendor": "AM",
             "wheelType": "OMNI",
             "bore": "HEX_3_8",
+            "size": "D2_W1_08",
             "durometer": "A80"
           },
           "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 80A",
           "vendor": "AndyMark",
           "partNumber": "am-3952",
           "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_94_ALUMINUM"
+          },
+          "name": "3 in. Aluminum Omni Wheel With 3/8 Hex Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-4967",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "HEX_3_8",
+            "size": "D3_W0_94_PLASTIC"
+          },
+          "name": "3 in. Plastic Omni Wheel With 3/8 Hex Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-4967a",
+          "material": "Polycarbonate"
         },
         {
           "values": {
@@ -2436,6 +2463,30 @@
           "vendor": "AndyMark",
           "partNumber": "am-3902",
           "material": "Glass-filled nylon"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": "D4_W2"
+          },
+          "name": "4 in. DuraOmni Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-3047",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": "D6_W2"
+          },
+          "name": "6 in. DuraOmni Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-3154",
+          "material": "Polycarbonate"
         },
         {
           "values": {
@@ -4982,6 +5033,26 @@
     },
     {
       "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D3_W0_94_ALUMINUM",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.023876,
+      "partNumber": "am-4967"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_3_8",
+      "wheelType": "OMNI",
+      "size": "D3_W0_94_PLASTIC",
+      "durometer": "NONE",
+      "diameter": 0.0762,
+      "width": 0.023876,
+      "partNumber": "am-4967a"
+    },
+    {
+      "vendor": "AM",
       "bore": "HEX_5MM",
       "wheelType": "OMNI",
       "size": "D2_W1_08",
@@ -5039,6 +5110,26 @@
       "diameter": 0.0508,
       "width": 0.027432,
       "partNumber": "am-3902"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "OMNI",
+      "size": "D4_W2",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.0508,
+      "partNumber": "am-3047"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "OMNI",
+      "size": "D6_W2",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0508,
+      "partNumber": "am-3154"
     },
     {
       "vendor": "AM",
