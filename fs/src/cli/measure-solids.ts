@@ -1,5 +1,5 @@
 /**
- * Measures a STEP file's solids for parametric builders: each solid's axis, and the
+ * Measures a STEP file's solids for parametric builders (swerve modules' plates and blocks): each solid's axis, and the
  * exact sections of it between the heights of its flat faces across that axis, as lines, arcs and circles. A solid
  * whose every face is flat across the axis or runs along it is a prism, and these layers are it exactly; any other is
  * reported with how much of its area isn't, and the cylinder about its axis that holds it.

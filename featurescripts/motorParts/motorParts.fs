@@ -124,7 +124,7 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
 
 /**
  * Builds the motor `choices.motor` names, with `choices` holding its options as the feature's parameters do, its faces
- * colored, its mounting face at the origin and its shaft up the Z axis.
+ * colored, its mounting face at the origin and its shaft up the Z axis. Swerve modules place these too.
  */
 export function buildMotor(context is Context, id is Id, choices is map) returns Query
 {
