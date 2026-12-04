@@ -81,6 +81,8 @@ checks each shape file as it loads (every `when` names the motor's inputs and op
 - The Falcon 500 V1/2 and V3 share VEX's part number, 217-6515: VEX sells the V3 as the same product (its user guide,
   "217-6515 Falcon 500 User Guide", lists only new spare shafts, 217-8907 to 217-8909).
 - The NEO Vortex's own M3 holes are cut only without a front mount, which covers them.
+- The NEO Vortex's SPARK Flex and Solo Adapter are flat in front, as REV's drawing (REV-21-1652 and REV-11-2159) shows,
+  with a 32.5 mm recess round the shaft. So with no shaft, nothing stands in front of the mounting face.
 - Only the NEO Vortex's SplineXS shaft is drawn as a spline. Its Falcon spline shaft and the Falcons', Krakens' and
   Minion's shafts are round, as FRCDesignLib models them: no Falcon spline profile is in core.
 - Some accessories' masses are estimates, as FRCDesignLib gives none: the Kraken X60's standard back cap, the

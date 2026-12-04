@@ -148,9 +148,16 @@ Measured from FRCDesign's Swerve document's REV MAXSwerve (Full Detail) assembly
 frame turns -90° about Z into the feature's. Its default configuration is layout A, a NEO Vortex, the spiky wheel and
 the bracket.
 
-- Its two L plates, its fork's two sides, the cover under the top plate, the bracket and its SPARK MAX are `layers`.
-  Each solid's measured layers are folded into at most three, each run taking one of its sections: the one nearest the
-  run's area, or for the fork's sides and the bracket the largest, so their pieces stay joined.
+- Its two L plates, its fork's two sides, the cover under the top plate and the SPARK MAX are `layers`. Each solid's
+  measured layers are folded into at most three, each run taking one of its sections. That's the one nearest the run's
+  area, or for the fork's sides the largest, so their pieces stay joined.
+- The motor controller bracket is a bent sheet, built as its flat legs, each a `layers` part in its own plane:
+  - its two flanges, one layer each;
+  - its fin's two sheets and the hem between them, three layers;
+  - its two webs, one layer.
+
+  Each leg is its exact section, holes included, and the bends are left square. It builds to 21,979 mm³ against REV's
+  21,772 mm³.
 - Standoffs, gears, bearings and the steering gearbox are cylinders, with a bore where every layer has one round the
   axis.
 - The wheel is a 3 in cylinder on the hub, as wide as each wheel's tread, read from the Swerve document's REV MAXSwerve
@@ -162,6 +169,10 @@ the bracket.
   `<part>-b`, placed in B.
 
 Screws, nuts and what's hidden inside the fork and wheel (bearings, the bevel gears, the drive shaft) are left out.
+
+Built, layout A with a NEO Vortex, the spiky wheel and the bracket is 783 cm³ against the export's 635 cm³: the gears
+and the gearbox are solid cylinders. `fs/tests/featurescript/swerve-rev-geometry.test.ts` checks its bounds and
+volume, and that a few variants make one part.
 
 ### The Thrifty Swerve
 
@@ -226,10 +237,7 @@ ISSUES_SDS
 - The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
   Offline, uniting it with the plate above loses the plate, whatever the overlap.
 - The Part Studio has no Griplock tread: its tread is 1.25 in. wide, an unverified width.
-- A `layers` part whose layers don't make one body leaves the rest unplaced. A fork side's strips, joined only by its
-  flange, are parts of their own for this.
 - None of it has run in Onshape.
-- The MAXSwerve's bracket is about a quarter heavier than REV's: its folded layers keep its largest sections.
 - Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
   unreachable code"), and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized
   WebAssembly is what crashes.
