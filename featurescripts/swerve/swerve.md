@@ -16,6 +16,9 @@ Part Studio whose configuration sets every parameter. Files:
 Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md) with no frontend document yet.
 
 So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
+And REV's MAXSwerve, in all 48 of the configurations FRCDesign's studio offers: layout A or B, a NEO Vortex, Kraken X60,
+NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket or
+not.
 
 ## Strings
 
@@ -28,7 +31,7 @@ The description ends with the credit.
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
 | Selected vendor does not make this model, change the model. (error) | The vendor makes no such model | Model | none |
-| Selected model does not offer this option, change it. (error) | The model has no such layout, motor, wheel, lift kit, L plate, corner blocks or mount | That option | none |
+| Selected model does not offer this option, change it. (error) | The model has no such layout, motor, wheel, lift kit, L plate, corner blocks, mount or motor controller bracket | That option | none |
 | Module's parts don't make one part. (error) | A model's parts for these options don't all touch | none | none |
 
 The configuration only offers what each model has, so the first two show only in the feature's own dialog.
@@ -60,7 +63,9 @@ into the feature's. That frame has the frame's outer corner at the origin, the f
 layout, a lift kit or an L plate is a set of placements, not code. The frame's face and the floor are heights with
 `when` too: the first that meets the options holds.
 
-The feature resolves each hidden option to the one the model offers (`resolveOption`), then:
+Where the vendor makes one model, the feature takes it, whatever Model holds: the configuration hides Model there, and
+can only fix a hidden input to one value. It resolves each hidden option to the one the model offers (`resolveOption`),
+then:
 
 1. Builds each placement its options meet, places it, and unites it with all built before it.
 2. Fails unless that makes one part.
@@ -79,8 +84,31 @@ Nothing here reads a STEP file. A vendor's parts are measured once, while writin
 
 FRCDesignLib's SDS modules are each one united solid, so a plate is read from the layer at its heights.
 
+### REV's MAXSwerve
+
+Measured from FRCDesign's Swerve document's REV MAXSwerve (Full Detail) assembly (`698e922b5304f1d6a2b06339`, version
+`e2be45d7a7b04de7af674d87`, element `4dcccc6d387b373282509c0c`), whose STEP export has each part as its own solid. Its
+frame turns -90° about Z into the feature's. Its default configuration is layout A, a NEO Vortex, the spiky wheel and
+the bracket.
+
+- Its two L plates, its fork's two sides, the cover under the top plate, the bracket and its SPARK MAX are `layers`.
+  Each solid's measured layers are folded into at most three, each run taking one of its sections: the one nearest the
+  run's area, or for the fork's sides and the bracket the largest, so their pieces stay joined.
+- Standoffs, gears, bearings and the steering gearbox are cylinders, with a bore where every layer has one round the
+  axis.
+- The wheel is a 3 in cylinder on the hub, as wide as each wheel's tread, read from the Swerve document's REV MAXSwerve
+  (Simplified) Part Studio: the library has no MAXSwerve wheel. Its axle runs along the module's diagonal, as the
+  assembly has it.
+- The drive motor stands on the top plate over the steering axis, the NEO Vortex with its MAXSwerve shaft. The NEO 550
+  stands on its gearbox. Both are the motor part set's, their bodies up.
+- Layout B is layout A mirrored across the module's diagonal. A part that isn't symmetric across it has a mirrored copy,
+  `<part>-b`, placed in B.
+
+Screws, nuts and what's hidden inside the fork and wheel (bearings, the bevel gears, the drive shaft) are left out.
+
 ## Issues found
 
 - None of it has run in Onshape.
+- The MAXSwerve's bracket is about a quarter heavier than REV's: its folded layers keep its largest sections.
 - Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
-  and passes when run again.
+  and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized WebAssembly is what crashes.

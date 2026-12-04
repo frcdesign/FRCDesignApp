@@ -52,14 +52,23 @@ export const librarySwerveModule = defineFeature(function(context is Context, id
 
         annotation { "Name" : "Mount", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.mount is SwerveMount;
+
+        annotation { "Name" : "Motor controller bracket", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.controllerBracket is boolean;
     }
     {
+        // A configuration can't set a hidden Model by vendor: where the vendor makes one model, it's that one
+        const vendorModels = SWERVE_VENDOR_MODELS[definition.vendor];
+        if (size(vendorModels) == 1)
+        {
+            definition.model = vendorModels[0];
+        }
         const module = SWERVE_MODELS[definition.model];
         if (module.vendorId != definition.vendor)
         {
             throw regenError("Selected vendor does not make this model, change the model.", ["model"]);
         }
-        for (var parameter in ["layout", "driveMotor", "steeringMotor", "wheel", "liftKit", "lPlate", "cornerBlocks", "mount"])
+        for (var parameter in ["layout", "driveMotor", "steeringMotor", "wheel", "liftKit", "lPlate", "cornerBlocks", "mount", "controllerBracket"])
         {
             const option = resolveOption(module.options[parameter], definition[parameter]);
             if (option == undefined)

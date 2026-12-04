@@ -28,7 +28,8 @@ export function buildSwervePart(context is Context, id is Id, part is map, motor
         const layers = extrudeLayers(context, id + "layers", part.layers);
         uniteBodies(context, id + "unite", layers);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        body = qUnion(layers);
+        // Every solid the layers leave, joined or not: a piece that doesn't touch the rest is placed with them
+        body = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
     }
     else if (part.kind == "cylinder")
     {
