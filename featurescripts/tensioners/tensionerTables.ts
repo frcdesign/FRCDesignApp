@@ -25,9 +25,8 @@ export const TensionerType = new Enum("TensionerType", ["SPARTAN_25", "SPARTAN_3
 
 /** sRGB, 0 to 1 */
 export type Rgb = readonly [number, number, number];
-const CLEAR: Rgb = [0.902, 0.902, 0.902];
+// Every block, body, rod and tab is black, as the vendors' photos show them; the nuts are zinc
 const BLACK: Rgb = [0.2157, 0.2157, 0.2157];
-const STEEL: Rgb = [0.702, 0.702, 0.702];
 
 export type Material = "ALUMINUM" | "STEEL";
 
@@ -70,7 +69,6 @@ export interface Turnbuckle {
     partNumber: string;
     name: string;
     material: Material;
-    color: Rgb;
     bodyLength: number;
     bodyFlats: number;
     turnedDiameter?: number;
@@ -173,7 +171,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "WCP-0247",
             name: "#25 Chain Turnbuckle",
             material: "ALUMINUM",
-            color: CLEAR,
             bodyLength: 30.163,
             bodyFlats: 9.525,
             turnedDiameter: 10.236,
@@ -189,7 +186,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "WCP-2027",
             name: "#25 Chain Mini Turnbuckle",
             material: "ALUMINUM",
-            color: CLEAR,
             bodyLength: 15.875,
             bodyFlats: 9.525,
             turnedDiameter: 10.236,
@@ -205,7 +201,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "WCP-0963",
             name: "#35 Chain Turnbuckle V2",
             material: "ALUMINUM",
-            color: CLEAR,
             bodyLength: 30.163,
             bodyFlats: 12.7,
             turnedDiameter: 13.716,
@@ -230,7 +225,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "REV-21-2617",
             name: "#25 Chain Turnbuckle",
             material: "ALUMINUM",
-            color: BLACK,
             bodyLength: 31.75,
             bodyFlats: 9.525,
             turnedDiameter: 10.25,
@@ -255,7 +249,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "REV-21-3705",
             name: "#35 Chain Turnbuckle",
             material: "STEEL",
-            color: BLACK,
             bodyLength: 38.1,
             bodyFlats: 9.525,
             turnedDiameter: 10.25,
@@ -280,7 +273,6 @@ export const TENSIONERS = new KeyMap<Key, Tensioner>(keyOf, [
             partNumber: "ELEV-DRIVE-007",
             name: "#25 Chain Tensioner",
             material: "STEEL",
-            color: STEEL,
             bodyLength: 25.4,
             bodyFlats: 9.525,
             rodDiameter: 6.35,
@@ -417,7 +409,7 @@ function tensionerFields(key: Key, tensioner: Tensioner): string {
             screw: `{ "vendor" : FastenerVendor.WCP, "size" : FastenerSize.${screw.size}, "head" : ScrewHead.SOCKET, "finish" : ScrewFinish.BLACK, "length" : ScrewLength.${screw.length} }`,
             nut: `{ "vendor" : FastenerVendor.MCMASTER, "size" : FastenerSize.${screw.size}, "nutType" : NutType.NYLOCK, "finish" : NutFinish.ZINC_PLATED }`,
             material: string(SPARTAN_MATERIAL),
-            color: color(CLEAR),
+            color: color(BLACK),
             ...common
         });
     }
@@ -434,7 +426,7 @@ function tensionerFields(key: Key, tensioner: Tensioner): string {
         ...(tensioner.turnedDiameter === undefined ? {} : { turnedDiameter: mm(tensioner.turnedDiameter) }),
         nuts: String(tensioner.nuts),
         material: string(tensioner.material),
-        color: color(tensioner.color),
+        color: color(BLACK),
         ...common
     });
 }

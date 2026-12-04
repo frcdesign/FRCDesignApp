@@ -38,6 +38,10 @@ Each part's Vendor is its company's full name, and its Description its product p
 at its real density: aluminum (Aluminum - 6061) for the Spartans' blocks and the aluminum-bodied turnbuckles, steel for
 REV's #35 and The Thrifty Bot's.
 
+Its colors are on its faces, so they survive the union, as the vendors' photos show them. A turnbuckle's body, rods and
+tabs are black (anodized and black oxide), its jam nuts zinc. A Spartan's blocks and screws are black, its nylock nuts
+zinc.
+
 Its mass override is its weight as its vendor publishes it (`PUBLISHED_GRAMS`): WCP's and The Thrifty Bot's store
 listings, and REV's product pages' specifications. WCP-2027's listing gives 5 g, the store's placeholder, which its
 parts outweigh. So it weighs what its pieces do: its body aluminum, its rods and nuts steel.
