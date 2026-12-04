@@ -1208,6 +1208,8 @@ function booleanOperation(model: GeometryModel, op: FeatureId, operation: string
         const algorithm = new oc.BRepAlgoAPI_Fuse_1();
         algorithm.SetArguments(listOf(shapes.slice(0, 1)));
         algorithm.SetTools(listOf(shapes.slice(1)));
+        // Faces within 0.01 mm coincide: measured parts' rounding leaves such gaps, and an exact union can lose both bodies
+        algorithm.SetFuzzyValue(1e-5);
         algorithm.Build(progress());
         if (!algorithm.IsDone()) throw new OperationError("The union failed");
         replace(model, op, algorithm.Shape(), historyCreators(model, algorithm, shapes, op), group, group[0]!);

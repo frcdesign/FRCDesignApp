@@ -71,6 +71,18 @@ SDS's modules simplify more:
 - Wheels are revolves of their measured profile, spokes filled. The wheel part set has none of SDS's wheels.
 - Screw heads and the MK5's bevel pinion shaft are left out: they touch nothing else firmly enough to unite.
 - The MK5 bearing's outer race is its own part, placed with and without the lift kit. The lift kit's turret has none.
+- The MK4i's encoder bracket legs are 1 mm longer at each end, and its above-frame L plate's standoff reaches the
+  bottom plate. Their exports leave out what joins them.
+
+Offline, OpenCascade's union can lose bodies where faces coincide. The evaluator's union treats faces within 0.01 mm
+as coincident, and the measured parts are nudged apart:
+
+- Each cylinder is 0.02 mm thinner, and 0.5 mm longer at each end.
+- A ring standing on a plate whose hole matches its bore has its bore filled.
+- A boss whose outline runs within 0.1 mm of a plate's hole is 0.15 mm smaller.
+- The MK4's motor plates start at its top plate's top, which they sink into.
+- The MK5's lifted turret disc is 0.05 mm inside the MK5i housing's bore.
+- A model lists its parts so each touches one before it, motors last: the feature unites them one at a time.
 
 A model places its vendor's parts, each with a rigid transform: rows of `[R | t]`, `t` in inches, from the part's frame
 into the feature's. That frame has the frame's outer corner at the origin, the frame's top at z = 0 and the module in
@@ -113,5 +125,5 @@ VOLUMES
 ## Issues found
 
 - None of it has run in Onshape.
-- Offline, building a module can crash Node (a segmentation fault, or "Fatal error: unreachable code"): a V8
-  optimizer bug. Running Node with `--max-opt=2` avoids it.
+- Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
+  unreachable code"), and passes when run again. Running Node with `--max-opt=1` makes it rarer.
