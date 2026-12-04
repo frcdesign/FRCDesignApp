@@ -12,7 +12,7 @@ FeatureScript here (including selections, editing logic, and manipulator change 
 Ask before anything that calls Onshape, and run it only once the user says yes, every time: the Onshape FeatureScript
 MCP's tools, and every `fs` command that talks to Onshape (`push`, `pull`, `sync`, `status`, `release`, `build`,
 `publish`, `deprecate`, `post`, `releases --run`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
-spends the user's Onshape API allocation, and a write to a released or library document can't be undone. Offline work needs no
+spends the user's Onshape API allocation, and a write to a released document can't be undone. Offline work needs no
 asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and the tests, which run against fakes. Nor does regenerating the API reference (`npx tsx fs/src/onshape-api/reference/generate.ts`): it downloads Onshape's
 OpenAPI definition unsigned, which spends no allocation. When the
 user runs a command themselves, say exactly what to run.
@@ -52,7 +52,7 @@ For FeatureScript names, `fs doc NAME` shows a std or project symbol's signature
 where it's used, and `fs rename NAME NEW` renames it everywhere; `fs check --fix` fixes problems with one right answer.
 
 fs works with the documents named in `fs.toml`'s `[documents.<name>]` tables, each a backend (FeatureScripts' and part sets' source, to
-try them in), a library (for loading into a test FRCDesignApp), or a frontend (user facing: what releases go to); see
+try them in) or a frontend (user facing: what releases go to); see
 `docs/featurescripts/fs-cli.md#documents`. Commands name them with `--to DOC`; don't write to documents not listed there.
 
 FeatureScript-backed parts (FRCDesign's fasteners) are part sets, built by `fs build SET` and released by
@@ -63,12 +63,13 @@ below. To try just some FeatureScripts elsewhere, push them (they bring what the
 `fs push NAME --to enterprise` (FRCDesign's Enterprise document, with its own keys); see
 `docs/featurescripts/fs-cli.md#pushing-to-another-backend`. Either needs the user's yes like any push. A backend reached with the usual
 keys must be public or link-shared (link sharing is enough), as fs refuses others: it lists tabs anonymously, which only
-works for documents anyone with the link can open. To try a release in a test FRCDesignApp, `fs release NAME --to
-library` releases it to the library, from any branch.
+works for documents anyone with the link can open. To try a change in FRCDesignApp, use its pull request's Preview:
+Push FeatureScripts writes the branch to the contributor's document, builds its part sets there, and places them in
+that document's group (see `docs/architecture/releases.md#pushing-from-a-preview`).
 
 Releases to a frontend are soft or hard (see `docs/featurescripts/fs-cli.md#soft-and-hard-releases`): a soft release
 updates the frontend's workspace but doesn't version it; a hard release versions it too, which is what people's
-documents update to. A release to a library is a test release. Use these terms, not "publish a release" or "finalize".
+documents update to. Use these terms, not "publish a release" or "finalize".
 
 A git branch pushes to its contributor's document, which `FS_DOCUMENT` in the git-ignored `.env` names: the one their
 Preview settings chose, which a Preview's Push FeatureScripts also writes. With it unset, a branch's `fs push` and

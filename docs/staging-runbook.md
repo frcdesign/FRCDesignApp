@@ -280,7 +280,8 @@ thumbnails.
 
 ## 16a. Try a generated part
 
-1. Release a part set to a library (`npm run fs -- release fasteners --to library`), and load that group on staging.
+1. On staging, open a group a part set's release placed. Or in a Preview, push a change to a part set to your own
+   document (step 16), and open the contributor group it makes.
 2. Open a configuration nobody has rendered: its preview renders in the browser, then shows.
 3. Download its STEP file: it renders if need be, then saves.
 4. Load the group again: the configurations the Container rendered meanwhile show at once.
@@ -382,3 +383,22 @@ a POSIX shell:
 From then on, the Onshape workflow's release step says "Posted it to
 https://staging.frcdesign.org/api/releases", and its publish step the same of
 production.
+
+## 19. Remove the old path
+
+Step 7 of [architecture/releases.md](./architecture/releases.md#building-it)
+stops reading the tabs releases wrote before records. Merge it only once
+step 18 has given every part set and FeatureScript a record, on staging and
+production.
+
+1. Release again each part set that step 18 couldn't post, from a
+   `releases/` file. It isn't placed until its record is posted.
+2. On staging, as the owner, delete the FRCDesignLib Test Document's group
+   (`b82fec8aded5d7a705a3d658`). No release places it, and `fs` no longer
+   names it.
+3. Merge step 7. Its migration deletes the FeatureScripts webhook's row, so
+   Onshape deactivates the webhook at its next delivery.
+
+**It worked** if staging's and production's fasteners still insert and
+fasten, and the FeatureScripts tab lists every released feature with its
+icon.

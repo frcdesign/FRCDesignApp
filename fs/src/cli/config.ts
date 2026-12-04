@@ -22,13 +22,11 @@ export class ConfigError extends Error {}
 export const Role = {
     /** The source of FeatureScripts and part sets, to try them out in. */
     BACKEND: "backend",
-    /** For loading into a test FRCDesignApp: releases to it aren't numbered, and are made from any branch. */
-    LIBRARY: "library",
     /** User facing: numbered releases, made on the main branch, are what people use. */
     FRONTEND: "frontend"
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
-const ROLES: Role[] = ["backend", "library", "frontend"];
+const ROLES: Role[] = ["backend", "frontend"];
 
 /** An Onshape document fs reads or writes: `[documents.<name>]`. */
 export class Document {

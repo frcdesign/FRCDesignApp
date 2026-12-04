@@ -1,7 +1,7 @@
 import { and, eq, isNotNull } from "drizzle-orm";
 import { handledError, internalError } from "../../../lib/api-error";
 import { getFastenerSet } from "../../auto-assembly/fastener-set";
-import { generatedFeatures } from "../../generated-parts/store";
+import { releasedStudioFeatures } from "../../releases/store";
 import { validate } from "../../../lib/validate";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
@@ -137,7 +137,7 @@ insertableRoutes.post(
                   await c.var.getOnshapeApi(),
                   toElementPath(row),
                   row.elementType,
-                  await generatedFeatures(db)
+                  await releasedStudioFeatures(db)
               )
             : undefined;
         if (supportsFasten && !found) {

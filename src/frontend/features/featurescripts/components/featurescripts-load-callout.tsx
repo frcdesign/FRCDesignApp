@@ -61,41 +61,25 @@ function toCalloutStatus(status: FeatureScriptsLoadStatus): Status {
     }
 }
 
-/** A load of released features alone reads no version, so says none. */
 function calloutText(status: FeatureScriptsLoadStatus): string {
     const when = formatTimeAgo(status.finishedAt ?? status.startedAt);
-    const version = status.versionName;
     const count = status.featureCount ?? 0;
     const failed = status.failedCount ?? 0;
     switch (status.state) {
         case FeatureScriptsLoadState.RUNNING:
             return m.featureScriptsLastLoadRunning();
         case FeatureScriptsLoadState.LOADED:
-            if (failed > 0) {
-                return version
-                    ? m.featureScriptsLastLoadLoadedWithFailures({
-                          version,
-                          when,
-                          failed,
-                          count
-                      })
-                    : m.featureScriptsLastLoadReleasedLoadedWithFailures({
-                          when,
-                          failed,
-                          count
-                      });
-            }
-            return version
-                ? m.featureScriptsLastLoadLoaded({ version, when, count })
-                : m.featureScriptsLastLoadReleasedLoaded({ when, count });
+            return failed > 0
+                ? m.featureScriptsLastLoadLoadedWithFailures({
+                      when,
+                      failed,
+                      count
+                  })
+                : m.featureScriptsLastLoadLoaded({ when, count });
         case FeatureScriptsLoadState.UP_TO_DATE:
-            return version
-                ? m.featureScriptsLastLoadUpToDate({ version, when })
-                : m.featureScriptsLastLoadReleasedUpToDate({ when });
+            return m.featureScriptsLastLoadUpToDate({ when });
         case FeatureScriptsLoadState.FAILED:
-            return version
-                ? m.featureScriptsLastLoadFailed({ version, when })
-                : m.featureScriptsLastLoadFailedEarly({ when });
+            return m.featureScriptsLastLoadFailed({ when });
     }
 }
 
@@ -123,11 +107,6 @@ function LoadDetails(props: LoadDetailsProps): ReactNode {
     const { status } = props;
     return (
         <Stack gap="sm">
-            {status.versionName && (
-                <InputRow label={m.featureScriptsLastLoadDetailsVersion()}>
-                    <Text c={StatusColor.DIMMED}>{status.versionName}</Text>
-                </InputRow>
-            )}
             <InputRow label={m.featureScriptsLastLoadDetailsStarted()}>
                 <Text c={StatusColor.DIMMED}>
                     {formatTime(status.startedAt)}

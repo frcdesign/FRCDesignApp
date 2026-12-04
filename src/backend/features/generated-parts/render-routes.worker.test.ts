@@ -1,8 +1,6 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
-    TEST_GROUP_ID,
-    TEST_LIBRARY_ID,
     TEST_PART_STUDIO_ID,
     TEST_PART_STUDIO_PATH,
     createTestApp,
@@ -18,11 +16,13 @@ import {
     partFileCacheKey,
     PartFileKind,
     RENDER_TICKET_HEADER,
-    type RenderTicketOut
+    type RenderTicketOut,
+    renderSourceKey
 } from "./render-contract";
 import { isPartFile } from "./render-routes";
 import { signTicket, verifyTicket } from "./render-ticket";
-import { saveGeneratedSet } from "./store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 
 const RELEASE = "fasteners/v1.0.0";
 const MICROVERSION = "mv-1";
@@ -86,18 +86,7 @@ beforeEach(async () => {
         studioKey: "nut",
         microversionId: MICROVERSION
     });
-    await saveGeneratedSet(db, {
-        libraryId: TEST_LIBRARY_ID,
-        set: "fasteners",
-        groupId: TEST_GROUP_ID,
-        features: {
-            nut: {
-                elementId: TEST_PART_STUDIO_PATH.elementId,
-                type: "fastenerNut"
-            }
-        },
-        catalog: { partFiles: RELEASE }
-    });
+    await storePartSet(db, env.PARTS, partSetRecord({ partFiles: RELEASE }));
 });
 
 describe("render tickets and uploads", () => {
@@ -179,7 +168,10 @@ describe("render tickets and uploads", () => {
         expect(
             (await upload(PartFileKind.SMALL, png(300, 300), ticket)).status
         ).toBe(400);
-        expect(await env.PARTS.list()).toMatchObject({ objects: [] });
+        // Only the release's render source, stored with its record
+        expect(
+            (await env.PARTS.list()).objects.map((object) => object.key)
+        ).toEqual([renderSourceKey(RELEASE)]);
     });
 
     it("gives no ticket for a part that isn't generated", async () => {

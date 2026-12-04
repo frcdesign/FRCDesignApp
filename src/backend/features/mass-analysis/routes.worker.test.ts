@@ -5,14 +5,13 @@ import {
     createTestApp,
     MockOnshapeApi,
     seedGroup,
-    seedPartStudio,
-    TEST_GROUP_ID,
-    TEST_LIBRARY_ID
+    seedPartStudio
 } from "../../../__test_utils__";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { putPartFile } from "../generated-parts/parts-cache";
 import { PartFileKind } from "../generated-parts/render-contract";
-import { saveGeneratedSet } from "../generated-parts/store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import { getDb } from "../../db/client";
 import { EventType } from "../analytics/usage";
 import type { OnshapeBom } from "../../lib/onshape/types";
@@ -122,13 +121,7 @@ describe("GET /api/mass-analysis", () => {
             elementId: "nut-studio",
             versionId: "v1"
         });
-        await saveGeneratedSet(db, {
-            libraryId: TEST_LIBRARY_ID,
-            set: "fasteners",
-            groupId: TEST_GROUP_ID,
-            features: { nut: { elementId: "nut-studio", type: "fastenerNut" } },
-            catalog: { partFiles: "fasteners/v1.0.0" }
-        });
+        await storePartSet(db, env.PARTS, partSetRecord());
         const metadata = { parts: [{ name: "Nut", mass: 0.002 }] };
         await putPartFile(
             env.PARTS,

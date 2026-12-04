@@ -1,7 +1,6 @@
 /**
- * A part set's render source (`RenderSource`), which `fs release` writes beside its manifests as `<set>.render.json`:
- * every file building its studios reads, recorded while building each one's default, so a render from it anywhere
- * builds what this release built.
+ * A part set's render source (`RenderSource`), which its release record holds: every file building its studios reads,
+ * recorded while building each one's default, so a render from it anywhere builds what this release built.
  */
 
 import { loadGeometryKernel } from "../eval/geometry-node.ts";
@@ -12,11 +11,6 @@ import { relativeTo } from "../util/path.ts";
 import type { Config, PartSet } from "./config.ts";
 import { partSetStudios } from "./render.ts";
 import { buildStudio, configuration, type RenderSource } from "./render-part.ts";
-
-/** The tab a part set's render source is released to. */
-export function renderSourceTab(partSet: PartSet): string {
-    return `${partSet.name}.render.json`;
-}
 
 /** Node's files, noting every file read. */
 class RecordingFiles implements Files {

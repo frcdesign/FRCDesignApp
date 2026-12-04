@@ -40,8 +40,8 @@ a simplified feature builds too.
     among others.
 
   None of them has a mate connector yet (`supportsFasten` is false for every one).
-- **The FeatureScripts tab** reads `featurescripts.json`, the manifest `fs release` writes into the
-  frontend document (FRCDesignApp's `docs/architecture/featurescripts.md`).
+- **The FeatureScripts tab** reads each feature's release record, which `fs release` posts to the app
+  (FRCDesignApp's `docs/architecture/featurescripts.md`).
 - **Robot motor** (`featurescripts/motor/`, unreleased) cuts a motor's or gearbox's mounting face into plates, and
   with Block motor brings in FRCDesign's Block Motor, derived from its document, or an envelope of its own for motors
   Block Motor doesn't have (the Minion and Yellow Jackets), with a mate connector on its face.
@@ -161,9 +161,8 @@ part's connector of the same name.
 
 ### Keeping referenced parts stable
 
-`fs release` writes, in `featurescripts.json`, every library product its features' tables reference: each
-studio's document and element, and the parameter and option ids used. The app reads it with the rest of the manifest,
-and then:
+`fs release` writes, in a feature's release record, every library product its tables reference: each studio's
+document and element, and the parameter and option ids used. The app reads it with the rest of the record, and then:
 
 - An insertable a released FeatureScript references shows a **Used by Auto Assembly** badge on the admin card, saying
   which features reference it, and that its configuration's ids must not change.

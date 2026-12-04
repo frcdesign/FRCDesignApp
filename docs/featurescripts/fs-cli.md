@@ -11,8 +11,6 @@ and releases features. Every command takes `--help`. For tests and the evaluator
   synced with `featurescripts/` (`fs push`, `fs pull`), and holds every release's version. Another, like FRCDesign's
   Enterprise document, holds copies of what's pushed to it (`fs push NAME --to DOC`, see
   [Pushing to another backend](#pushing-to-another-backend)) and part sets built there (`fs build SET --to DOC`).
-- **library**: for loading into a test FRCDesignApp. `fs release NAME --to DOC` releases a FeatureScript or a part set
-  there, from any branch, unnumbered (see [Releasing](#releasing)).
 - **frontend**: user facing. Releases go there, numbered, from the main branch: FeatureScripts' to `frontend` in `fs.toml`, and each
   part set's to its own (`[parts.<set>] frontend`): FRCDesignLib's and ConfigLib's documents, one per part set.
 
@@ -294,9 +292,9 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   with a document's own keys, its calls count against their account instead.
 - `fs tabs` and `fs link`: just the anonymous listing. `fs tabs --rename`: 1 more per tab renamed (plus an anonymous
   one to read its metadata).
-- `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
-  tabs, an example, its icon, and `featurescripts.json`); 1 more to look up a document's workspace when its url names
-  none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend, and 1 to write its render source.
+- `fs release`: what it pushes, then at most 6 to 8 calls, and up to 4 more for FRCDesignApp's side (the document's
+  tabs, an example, and deleting the files the app read before release records); 1 more to look up a document's
+  workspace when its url names none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend.
   `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
   production's, and for a part set's, 1 per Part Studio to read its configuration.
 - `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
@@ -314,8 +312,8 @@ fs tells which branch it's on from git, or from `FS_BRANCH`.
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
   (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also
   run only once it's what GitHub has: they fetch origin, and refuse unless HEAD is origin's main branch and what's
-  released has no changes but what's committed. A release to a library (`release NAME --to DOC`), to try it out, runs
-  from any branch.
+  released has no changes but what's committed. A branch tries a change in its own document instead
+  ([Your own document](#your-own-document)).
 - Releases on the main branch are soft, and `fs publish` runs only on the publish branch (`publish_branch`, here
   `main`): a release becomes hard once it reaches `main`. So `--hard` and a release file's `hard` are refused. Without
   a `publish_branch`, `fs publish`, `--hard` and `hard` all run on the main branch.
@@ -628,15 +626,13 @@ takes an `order` to keep the order a profile was released with.
 ## Releasing
 
 `fs release NAME` releases a FeatureScript, or a part set with its Part Studios (see [docs/featurescripts/parts.md](parts.md)), to its
-frontend document, as a soft release (see [Soft and hard releases](#soft-and-hard-releases)); with
-`--to DOC`, a test release, to a library instead. NAME is a part set's name in `[parts]`, or
+frontend document, as a soft release (see [Soft and hard releases](#soft-and-hard-releases)). NAME is a part set's name in `[parts]`, or
 else a FeatureScript, by name or file (a part set's own FeatureScript is released with its part set, so naming it is
 refused).
 
 ```
 npm run fs -- release robotFrame --minor -d "Added a thing"   # 1.2.3 -> 1.3.0
 npm run fs -- release robotFrame --minor --dry-run            # show the plan without changing anything
-npm run fs -- release robotFrame --to library                 # release it to the library, for a test FRCDesignApp
 npm run fs -- release fasteners --minor                       # a part set, to its own frontend document
 ```
 
@@ -653,7 +649,7 @@ skips the prompt).
 A release to a frontend is soft or hard, the same for FeatureScripts and part sets:
 
 - A **soft release**, every release on `staging`, stops short of versioning the frontend: it updates the frontend's
-  workspace (its studio, a part set's Part Studios and manifest, FRCDesignApp's entry), but people's documents update
+  workspace (its studio, a part set's Part Studios, a new feature's example), but people's documents update
   only to the frontend's versions, so they don't get it yet. Check it in the frontend (and model a new feature's
   example).
 - A **hard release** also creates the version in the frontend document (named as the backend's, `Robot frame -
@@ -689,17 +685,7 @@ robotBearingRetention = "Robot bearing hat's rework hasn't been tried in Onshape
 ```
 
 `fs release` refuses it, and a release file naming it fails `fs releases`, the pull request check. `fs publish` leaves
-out a soft release of it, made before it was held, so main doesn't make it hard. A test release to a library still
-runs, to try it. Delete its line to release it.
-
-### Test releases
-
-A test release, to a library (`--to DOC`, a library document), does the same there, from any branch, but isn't
-numbered: the versions it makes, in the backend and the library, are named for the branch and commit (`Robot frame
-test - my-branch 1a2b3c4`), which aren't taken for releases, so the next release's number is untouched. The library is
-always versioned, so FRCDesignApp can load it (`--hard` changes nothing), and the entry it writes for the app (below)
-has the last release's version with the commit as its build (`1.3.0+test.1a2b3c4`). Nothing is marked released,
-and it takes no `--major`, `--minor`, or `--patch`.
+out a soft release of it, made before it was held, so main doesn't make it hard. Delete its line to release it.
 
 The frontend studio's header links its source: the backend document, and with `github` set in `fs.toml`, the
 repo on GitHub (the repo, not the file, so the link doesn't break when files move). It's written when the studio's
@@ -707,36 +693,37 @@ released, so each FeatureScript gets the GitHub link at its next release.
 
 ### FRCDesignApp
 
-FRCDesignApp's FeatureScripts tab lists what `featurescripts.json`, a file tab in the frontend document (or for a test
-FRCDesignApp, a library), names, and takes the rest from the document's layout: a feature's category is the folder its frontend studio is in, and its
-example is a Part Studio. It reads all of that from the frontend workspace, and adds each feature from the latest
-frontend version, so the manifest, examples, and icons can be edited by hand there without a version, and show on the
-app's next load. A release keeps that side of the frontend document (`fs/src/cli/frontend.ts`):
+FRCDesignApp's FeatureScripts tab lists each feature from its [release record](#release-records), and takes the rest
+from the frontend workspace's layout: a feature's category is the folder its frontend studio is in, and its example is a
+Part Studio. Examples and folders can be edited by hand there without a version, and show on the owner's next
+**Reload**. A release keeps that side of the frontend document (`fs/src/cli/frontend.ts`):
 
 - **The example**: a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
   sharing an example sit before it in one folder. Deprecated tabs and folders are skipped, and the app finds examples
   the same way. A feature with none gets an empty one, named for it, at the top level, and `fs publish` holds it back until
   the example has features, so an empty example is never in a frontend version.
-- **The icon**: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as `core/robotFeature.fs`
-  exports `RobotIcon`, the robot icon of features without their own), written to `<Feature Type Name> icon.svg`.
-  A feature with none gets `default_icon` in `fs.toml` (here `core/robotIcon.svg`, the robot icon); only with
-  neither is its entry's `iconElementId` null, which the app shows as a generic icon.
-- **Its entry in `featurescripts.json`**, replacing the one for the same frontend studio: the exported constant, the
-  name, the description (the `"Feature Type Description"` literal, so `~ CREDIT` is cut, with each `<br>` a line break),
-  the version, the icon tab, whether it declares parts for Auto Assembly and allows simplification (`autoAssembly`
-  and `simplification`, from its `"Auto Assembly"` and `"Simplification"` annotation keys; see
-  [auto-assembly.md](auto-assembly.md)), and with `github` set, the file on GitHub's `main` (the latest code
-  people have). A studio exporting no `defineFeature` gets none.
+- **The icon**, which its record holds: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as
+  `core/robotFeature.fs` exports `RobotIcon`, the robot icon of features without their own). A feature with none
+  gets `default_icon` in `fs.toml` (here `core/robotIcon.svg`, the robot icon); only with neither has it none,
+  which the app shows as a generic icon.
+- **What the app shows of it**, which its record holds too: the exported constant, the name, the description (the
+  `"Feature Type Description"` literal, so `~ CREDIT` is cut, with each `<br>` a line break), the version, whether it
+  declares parts for Auto Assembly and allows simplification (`autoAssembly` and `simplification`, from its
+  `"Auto Assembly"` and `"Simplification"` annotation keys; see [auto-assembly.md](auto-assembly.md)), and with
+  `github` set, the file on GitHub's `main` (the latest code people have). A studio exporting no `defineFeature` gets
+  no record.
+- **No file tab.** A release deletes `featurescripts.json` and the feature's `<Feature Type Name> icon.svg` where
+  the document has them: the app reads neither.
 
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
-by hand. `fs deprecate` takes a feature back out: its entry goes, and its icon and its example (unless another
-feature's example is it too) are renamed `DEPRECATED ...`.
+by hand. `fs deprecate` renames its example `DEPRECATED ...` (unless another feature's example is it too), and deletes
+its icon tab and `featurescripts.json` where they're left.
 
 ### Release records
 
-A release to a frontend also makes the **release record** the app is to be sent of it, in place of reading these tabs
-back (see [releases.md](../architecture/releases.md)). `fs/src/cli/release-record.ts` defines it, and the app checks
+A release also makes the **release record** the app is to be sent of it, which is all the app reads of a release
+(see [releases.md](../architecture/releases.md)). `fs/src/cli/release-record.ts` defines it, and the app checks
 one with its `parseReleaseRecord`. Each is written to a git-ignored file,
 `.fs-releases/<app>/<kind>/<name>.json` (`parts/fasteners.json`, `featurescripts/robotFrame.json`), replacing the last.
 Then it's posted to the app's `POST /api/releases`. `[apps]` in `fs.toml` names each app's origin, and
@@ -754,8 +741,6 @@ posting, names the release's commit, not HEAD. A version whose description names
 Its `releasedAt` is when Onshape made the version it points at, from the response that version came in: creating
 it, or listing the document's versions. So posting a release again gives the same date.
 
-A test release, to a library, writes none.
-
 A part set's record holds, for each studio:
 
 - its tab in the frontend, and in the version it points at;
@@ -766,8 +751,8 @@ A part set's record holds, for each studio:
 It also holds the manifest's catalog and the render source. For staging to insert from the backend's version, a release
 first builds the set's Part Studios in the backend's main workspace (see [parts.md](parts.md#releasing)).
 
-A FeatureScript's record holds what its entry in `featurescripts.json` does, its Feature Studio in the frontend and in
-the version, and its icon's SVG. A deprecation's says `deprecated: true`.
+A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
+version, and its icon's SVG. A deprecation's says `deprecated: true`.
 
 The release is done in Onshape before its record is made, so a record that fails to be made or posted is reported,
 with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
@@ -795,7 +780,7 @@ update to newer versions of it from the same tab, and `fs release` finds its fro
 deleting the tab of a released file you deleted, and won't recreate a released tab deleted in Onshape (restore it
 from the document's history). Other tabs can be deleted and recreated freely.
 
-`fs release` marks what it releases (to a frontend; a library's release marks nothing). Otherwise:
+`fs release` marks what it releases. Otherwise:
 
 ```
 npm run fs -- mark-released                  # list released FeatureScripts

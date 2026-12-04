@@ -280,34 +280,45 @@ describe("POST /api/releases", () => {
         });
     });
 
-    it.each([
-        ["its set and studio", { partSet: "fasteners", studioKey: "nut" }],
-        // A row whose migration found no set for it
-        ["only its frontend tab", {}]
-    ])(
-        "adopts the row a load made, known by %s, keeping its id",
-        async (_, studio) => {
-            await seedInsertable(db, {
-                id: "loaded-nut",
-                elementId: NUT_TAB,
-                documentId: RELEASE_FRONTEND,
-                isVisible: true,
-                ...studio
-            });
+    it("keeps the id of a row of the same set and studio", async () => {
+        await seedInsertable(db, {
+            id: "loaded-nut",
+            elementId: NUT_TAB,
+            documentId: RELEASE_FRONTEND,
+            isVisible: true,
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
 
-            await postAndPlace();
+        await postAndPlace();
 
-            const rows = await placedRows();
-            expect(rows).toHaveLength(2);
-            expect(rows.find((row) => row.studioKey === "nut")).toMatchObject({
-                id: "loaded-nut",
-                elementId: "backend-nut",
-                documentId: "backend",
-                // An editor's choice, which placement keeps
-                isVisible: true
-            });
-        }
-    );
+        const rows = await placedRows();
+        expect(rows).toHaveLength(2);
+        expect(rows.find((row) => row.studioKey === "nut")).toMatchObject({
+            id: "loaded-nut",
+            elementId: "backend-nut",
+            documentId: "backend",
+            // An editor's choice, which placement keeps
+            isVisible: true
+        });
+    });
+
+    it("deletes a row on a released frontend tab that names no set", async () => {
+        await seedInsertable(db, {
+            id: "loaded-nut",
+            elementId: NUT_TAB,
+            documentId: RELEASE_FRONTEND
+        });
+
+        await postAndPlace();
+
+        const rows = await placedRows();
+        expect(rows.map((row) => row.id)).not.toContain("loaded-nut");
+        expect(rows.map((row) => row.studioKey).sort()).toEqual([
+            "locknut",
+            "nut"
+        ]);
+    });
 
     it("leaves hand-made insertables alone", async () => {
         await seedInsertable(db);
