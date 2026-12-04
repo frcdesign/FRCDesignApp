@@ -61,6 +61,16 @@
             "z": -2.578937
         }
     ],
+    "partNumbers": [
+        {
+            "partNumber": "REV-21-3005"
+        }
+    ],
+    "weights": [
+        {
+            "pounds": 2.853884
+        }
+    ],
     "parts": [
         {
             "part": "bottom-plate",

@@ -348,8 +348,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [1.75, 1.75],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -2.578937 * inch, "when" : undefined }],
-        "partNumbers" : [],
-        "weights" : [],
+        "partNumbers" : [{ "partNumber" : "REV-21-3005", "when" : undefined }],
+        "weights" : [{ "mass" : 2.853884 * pound, "when" : undefined }],
         "parts" : [
             { "part" : "bottom-plate", "transform" : [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "top-plate", "transform" : [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0]], "when" : { "layout" : [SwerveLayout.A] } },
