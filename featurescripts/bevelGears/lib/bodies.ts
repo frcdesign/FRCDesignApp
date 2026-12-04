@@ -44,13 +44,18 @@ export interface Counterbore {
     bottom: number;
 }
 
-/** `count` holes of `diameter` round a circle of `radius`, the first `angle` from X, from `bottom` up through its top. */
+/** `count` holes of `diameter` round a circle of `radius`, the first `angle` from X. */
 export interface HoleCircle {
     radius: number;
     count: number;
     angle: number;
     diameter: number;
+}
+
+/** Its holes, from `bottom` up through its top: circles of them, which may overlap. */
+export interface Holes {
     bottom: number;
+    circles: HoleCircle[];
 }
 
 export interface Body {
@@ -58,7 +63,7 @@ export interface Body {
     recesses?: Recess[];
     bore: Bore;
     counterbores?: Counterbore[];
-    holes?: HoleCircle[];
+    holes?: Holes;
 }
 
 const hub = (radius: number, bottom: number, top: number): Hub => ({ radius, bottom, top });
@@ -67,13 +72,16 @@ const wcpHex = (notch?: Bore["notch"]): Bore => ({ across: 0.502, angle: 90, ...
 const WCP_NOTCH = { width: 0.0625, reach: 0.38358 };
 
 // WCP's 12 DP gears' hole circles: 6 #10 holes, and the 45T's 12 bolt holes beside 6 smaller, and its 2 in. by 1 in. rectangle
-const holes = (radius: number, count: number, angle: number, diameter: number, bottom: number): HoleCircle => ({ radius, count, angle, diameter, bottom });
-const WCP_45T_HOLES = [
-    holes(1, 12, 0, 0.196, 0.0625),
-    holes(0.9375, 6, 0, 0.17, 0.0625),
-    holes(Math.hypot(1, 0.5), 2, (Math.atan2(0.5, 1) * 180) / Math.PI, 0.196, 0.0625),
-    holes(Math.hypot(1, 0.5), 2, 180 - (Math.atan2(0.5, 1) * 180) / Math.PI, 0.196, 0.0625)
-];
+const holes = (radius: number, count: number, angle: number, diameter: number): HoleCircle => ({ radius, count, angle, diameter });
+const WCP_45T_HOLES: Holes = {
+    bottom: 0.0625,
+    circles: [
+        holes(1, 12, 0, 0.196),
+        holes(0.9375, 6, 0, 0.17),
+        holes(Math.hypot(1, 0.5), 2, (Math.atan2(0.5, 1) * 180) / Math.PI, 0.196),
+        holes(Math.hypot(1, 0.5), 2, 180 - (Math.atan2(0.5, 1) * 180) / Math.PI, 0.196)
+    ]
+};
 
 /** Each gear's body, by part number. */
 export const BODIES: Record<string, Body> = {
@@ -111,13 +119,13 @@ export const BODIES: Record<string, Body> = {
         hubs: [hub(0.375, 0, 0.0625)],
         recesses: [{ radius: 0.88112, bottom: 0.3125, chamfer: 0.00985 }],
         bore: wcpHex({ ...WCP_NOTCH, bottom: 0.28125 }),
-        holes: [holes(0.5, 6, 0, 0.159, 0.0625)]
+        holes: { bottom: 0.0625, circles: [holes(0.5, 6, 0, 0.159)] }
     },
     "WCP-2439": {
         hubs: [hub(0.375, 0, 0.0625)],
         recesses: [{ radius: 0.88112, bottom: 0.3125, chamfer: 0.00985 }],
         bore: wcpHex({ ...WCP_NOTCH, bottom: 0.28125 }),
-        holes: [holes(0.5, 6, 0, 0.159, 0.0625)]
+        holes: { bottom: 0.0625, circles: [holes(0.5, 6, 0, 0.159)] }
     },
     "WCP-2441": { hubs: [hub(0.375, 0, 0.0625)], recesses: [{ radius: 1.49089, bottom: 0.25, chamfer: 0.00984 }], bore: wcpHex({ ...WCP_NOTCH, bottom: 0.21875 }), holes: WCP_45T_HOLES },
     "WCP-2442": { hubs: [hub(0.375, 0, 0.0625)], recesses: [{ radius: 1.49089, bottom: 0.25, chamfer: 0.00984 }], bore: wcpHex({ ...WCP_NOTCH, bottom: 0.21875 }), holes: WCP_45T_HOLES },
@@ -126,16 +134,16 @@ export const BODIES: Record<string, Body> = {
         recesses: [{ radius: 0.91701, bottom: 0.44685 }],
         bore: { diameter: 1, angle: 0 },
         counterbores: [{ diameter: 1.125, bottom: 0.3125 }],
-        holes: [holes(0.8125, 6, 30, 0.159, 0.25)]
+        holes: { bottom: 0.25, circles: [holes(0.8125, 6, 30, 0.159)] }
     },
     "WCP-0453": {
         hubs: [hub(0.5625, 0, 0.3125), hub(0.91, 0.25, 0.44685), hub(0.6125, 0.3125, 0.56285)],
         recesses: [{ radius: 0.91701, bottom: 0.44685 }],
         bore: { diameter: 1, angle: 0 },
         counterbores: [{ diameter: 1.125, bottom: 0.3125 }],
-        holes: [holes(0.8125, 6, 30, 0.159, 0.25)]
+        holes: { bottom: 0.25, circles: [holes(0.8125, 6, 30, 0.159)] }
     },
     "am-2620": { hubs: [hub(0.28, 0, 0.26), hub(0.66166, 0.26, 0.49622)], bore: { across: 0.376, diameter: 0.3937, angle: 90 } },
-    "TTB-S-016": { hubs: [hub(0.78687, 0, 0.15444)], bore: { diameter: 1, angle: 0 }, holes: [holes(0.625, 6, 30, 0.144, 0)] },
-    "TTB-S-07": { hubs: [hub(0.78687, 0, 0.15444)], bore: { diameter: 1, angle: 0 }, holes: [holes(0.625, 6, 22.3525, 0.136, 0)] }
+    "TTB-S-016": { hubs: [hub(0.78687, 0, 0.15444)], bore: { diameter: 1, angle: 0 }, holes: { bottom: 0, circles: [holes(0.625, 6, 30, 0.144)] } },
+    "TTB-S-07": { hubs: [hub(0.78687, 0, 0.15444)], bore: { diameter: 1, angle: 0 }, holes: { bottom: 0, circles: [holes(0.625, 6, 22.3525, 0.136)] } }
 };

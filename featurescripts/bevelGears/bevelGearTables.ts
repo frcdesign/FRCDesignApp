@@ -1061,14 +1061,20 @@ export function bevelGearFields(gear: BevelGear): string {
             )
         }),
         counterbores: "[" + (body.counterbores ?? []).map((c) => fields({ diameter: inch(c.diameter), bottom: inch(c.bottom) })).join(", ") + "]",
-        holes:
-            "[" +
-            (body.holes ?? [])
-                .map((h) =>
-                    fields({ radius: inch(pyRound(h.radius, 5)), count: number(h.count), angle: angle(pyRound(h.angle, 4)), diameter: inch(h.diameter), bottom: inch(h.bottom) })
-                )
-                .join(", ") +
-            "]",
+        ...optional(
+            "holes",
+            body.holes === undefined
+                ? undefined
+                : fields({
+                      bottom: inch(body.holes.bottom),
+                      circles:
+                          "[" +
+                          body.holes.circles
+                              .map((h) => fields({ radius: inch(pyRound(h.radius, 5)), count: number(h.count), angle: angle(pyRound(h.angle, 4)), diameter: inch(h.diameter) }))
+                              .join(", ") +
+                          "]"
+                  })
+        ),
         chamfers: "[" + m.chamfers.map((ends) => "[" + ends.map(numbers).join(", ") + "]").join(", ") + "]"
     });
 }

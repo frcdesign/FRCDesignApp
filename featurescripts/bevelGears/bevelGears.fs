@@ -59,14 +59,18 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
                     skCircle(sketch, "circle", { "center" : vector(0, 0) * inch, "radius" : counterbore.diameter / 2 });
                 });
         }
-        for (var i, circle in gear.holes)
+        // Its holes in one cut: OpenCascade faults on cutting one hole over another
+        if (gear.holes != undefined)
         {
-            cutUp(context, id + ("holes" ~ i), body, gear, circle.bottom, function(sketch is Sketch)
+            cutUp(context, id + "holes", body, gear, gear.holes.bottom, function(sketch is Sketch)
                 {
-                    for (var k = 0; k < circle.count; k += 1)
+                    for (var i, circle in gear.holes.circles)
                     {
-                        const angle = circle.angle + k * 360 * degree / circle.count;
-                        skCircle(sketch, "hole" ~ k, { "center" : vector(cos(angle), sin(angle)) * circle.radius, "radius" : circle.diameter / 2 });
+                        for (var k = 0; k < circle.count; k += 1)
+                        {
+                            const angle = circle.angle + k * 360 * degree / circle.count;
+                            skCircle(sketch, "hole" ~ i ~ "_" ~ k, { "center" : vector(cos(angle), sin(angle)) * circle.radius, "radius" : circle.diameter / 2 });
+                        }
                     }
                 });
         }
