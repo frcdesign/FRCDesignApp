@@ -148,8 +148,8 @@ export function addEndConnectors(context is Context, id is Id, body is Query, or
 
 /**
  * A library part's properties, from its table's entry: its `name`, `vendor`, `partNumber`, and its product page
- * (`url`) as its Description; `material` and `appearance`. Where its vendor publishes its weight (`mass`), its
- * material is as dense as that makes it.
+ * (`url`) as its Description; `material` and `appearance`. Where its vendor publishes its weight (`mass`), that is
+ * its mass override.
  */
 export function setPartProperties(context is Context, body is Query, entry is map, partMaterial is Material, appearance is Color)
 {
@@ -160,10 +160,10 @@ export function setPartProperties(context is Context, body is Query, entry is ma
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.DESCRIPTION, "value" : entry.url });
     }
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : partMaterial });
     if (entry.mass != undefined)
     {
-        partMaterial = material(partMaterial.name, entry.mass / evVolume(context, { "entities" : body }));
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : entry.mass });
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : partMaterial });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : appearance });
 }

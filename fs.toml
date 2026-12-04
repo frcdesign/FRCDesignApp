@@ -185,3 +185,10 @@ definition = "blockTables.ts"
 title = "Wheels"
 folder = "wheels"
 definition = "wheelTables.ts"
+
+# WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles, each built from dimensions
+# measured off its vendor's model. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.tensioners]
+title = "Tensioners"
+folder = "tensioners"
+definition = "tensionerTables.ts"
