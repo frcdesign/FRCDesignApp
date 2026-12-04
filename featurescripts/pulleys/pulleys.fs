@@ -86,7 +86,7 @@ export const libraryPulley = defineFeature(function(context is Context, id is Id
         addEndConnectors(context, id, body, 0 * meter, -pulley.halfWidth, pulley.halfWidth);
 
         // Aluminum ones are 6061-T6, black anodized but AndyMark's, which are clear; plastic ones black
-        setPartProperties(context, body, pulley, pulley.plastic ? NYLON : ALUMINUM, pulley.clear ? MEDIUM_GRAY : BLACK);
+        setPartProperties(context, body, pulley, { "aluminum" : ALUMINUM, "polycarbonate" : POLYCARBONATE, "nylon12" : NYLON_12 }[pulley.material], pulley.clear ? MEDIUM_GRAY : BLACK);
     });
 
 // WCP-2255's SplineXS bore's teeth's tips, measured from its STEP file

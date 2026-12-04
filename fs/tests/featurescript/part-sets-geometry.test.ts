@@ -18,6 +18,7 @@ import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
 import { checkGear, diameterTolerance } from "../../../featurescripts/gears/lib/check.ts";
 import { KINDS as GEAR_KINDS } from "../../../featurescripts/gears/lib/kinds.ts";
+import { publishedKilograms } from "../../../featurescripts/gears/lib/weights.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
@@ -176,9 +177,13 @@ it.each([
     ...GEAR_KINDS.map((kind) => kind.parts[0]!),
     // Pocketed both sides, and filleted; a SplineXL gear filleted and holed; REV's widest pocket; a keyed pinion
     ...["am-4335", "WCP-0747", "WCP-1096", "WCP-1204", "REV-21-1926", "WCP-0901"]
-])("gear %s is one part, its vendor's model's size", (partNumber) => {
+])("gear %s is one part, its vendor's model's size, at its published weight", (partNumber) => {
     const check = checkGear(evaluator, studios.get("gears/gear")!, partNumber);
     expect(check.parts).toBe(1);
+    expect(check.partNumberProperty).toBe(partNumber);
+    const published = publishedKilograms(partNumber);
+    if (published === undefined) expect(check.massOverride).toBeUndefined();
+    else expect(check.massOverride).toBeCloseTo(published, 6);
     expect(Math.abs(check.diameterError)).toBeLessThan(diameterTolerance(partNumber));
     expect(Math.abs(check.widthError)).toBeLessThan(0.05);
     if (Math.abs(check.volumeError) > Math.abs(worstGearVolume.get(check.kind) ?? 0)) worstGearVolume.set(check.kind, check.volumeError);

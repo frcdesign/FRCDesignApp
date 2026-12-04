@@ -21,6 +21,7 @@ import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
 import { BODIES } from "./lib/bodies.ts";
 import { teethEnds } from "./lib/teeth.ts";
+import { PUBLISHED_POUNDS, publishedMass } from "./lib/weights.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "bevel-gears.json");
@@ -946,7 +947,8 @@ export class Record_ {
             name: this.gear.name,
             vendor: this.gear.vendorName,
             partNumber: this.gear.listing.partNumber,
-            material: this.gear.material
+            material: this.gear.material,
+            ...(publishedMass(this.gear.listing.partNumber) === undefined ? {} : { mass: publishedMass(this.gear.listing.partNumber) })
         };
     }
 }
@@ -1029,6 +1031,7 @@ export function bevelGearFields(gear: BevelGear): string {
         partNumber: string(gear.listing.partNumber),
         url: string(gear.listing.vendor === "WCP" ? "https://wcproducts.com/products/bevel-gears" : searchUrl(gear.listing.vendor, gear.listing.partNumber)),
         material: BevelGearMaterial.get(gear.listing.material),
+        ...optional("mass", PUBLISHED_POUNDS[gear.listing.partNumber] === undefined ? undefined : `${number(PUBLISHED_POUNDS[gear.listing.partNumber]!)} * pound`),
         teeth: number(gear.listing.teeth),
         mateTeeth: number(gear.listing.mateTeeth),
         module: inch(pyRound(moduleInches(gear.listing), 9)),
