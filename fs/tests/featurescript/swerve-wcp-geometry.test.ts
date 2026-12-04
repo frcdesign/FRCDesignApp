@@ -29,7 +29,17 @@ it.each([
     [{ model: "WCP_X2", layout: "LEFT", wheel: "TREADED", mount: "CORNER_TOP_PLATE" }, [[0, 6.75], [0, 6.75], [-3.75, 5.814]]],
     [{ model: "WCP_X2", layout: "RIGHT", wheel: "MOLDED", mount: "TUBE" }, [[-0.75, 5], [-0.75, 5], [-3.75, 5.814]]],
     [{ model: "WCP_X2I", layout: "CENTER", wheel: "COLSON", mount: "CORNER_BOTTOM_PLATE" }, [[0, 7.187], [0, 7.188], [-3.75, 2.839]]],
-    [{ model: "WCP_X2T", layout: "LEFT", wheel: "MOLDED", mount: "TUBE" }, [[-0.75, 5], [-0.75, 9.16], [-3.75, 2.839]]]
+    [{ model: "WCP_X2T", layout: "LEFT", wheel: "MOLDED", mount: "TUBE" }, [[-0.75, 5], [-0.75, 9.16], [-3.75, 2.839]]],
+    // WCP's X2 assembly's X2c Left
+    [{ model: "WCP_X2C", layout: "LEFT", wheel: "MOLDED", mount: "CORNER", steeringMotor: "KRAKEN_X44" }, [[0, 6.75], [0, 7.315], [-3.75, 2.839]]],
+    // The X2S assembly's X2S Left, and X2St Left with its lower support and billet wheel
+    [{ model: "WCP_X2S", layout: "LEFT", wheel: "MOLDED", mount: "CORNER", steeringMotor: "KRAKEN_X44" }, [[0, 5.75], [0, 5.75], [-3.125, 5.188]]],
+    [{ model: "WCP_X2ST", layout: "LEFT", wheel: "BILLET", mount: "CORNER_BOTTOM_PLATE", steeringMotor: "KRAKEN_X44" }, [[0, 7.18], [0, 5.75], [-3.125, 2.875]]],
+    // The X's and X Flipped's corner mount and Colson wheel, the X's tube mount and billet wheel, and the XS
+    [{ model: "WCP_X", layout: "CENTER", wheel: "BILLET", mount: "TUBE" }, [[-0.75, 4.5], [-0.75, 4.5], [-3.813, 5.315]]],
+    [{ model: "WCP_X", layout: "CENTER", wheel: "COLSON", mount: "CORNER" }, [[0, 6.75], [0, 6.75], [-3.813, 5.315]]],
+    [{ model: "WCP_X_FLIPPED", layout: "CENTER", wheel: "COLSON", mount: "CORNER" }, [[0, 6.982], [0, 6.982], [-3.813, 2.944]]],
+    [{ model: "WCP_XS", layout: "CENTER", wheel: "BILLET", mount: "CORNER", steeringMotor: "RS_775" }, [[0, 6.25], [0, 6.25], [-2.781, 4.826]]]
 ])("swerve %j is one part, its export's size", (choices, measured) => {
     const model = build(evaluator, ref, configuration(ref.studio, { vendor: "WCP", ...KRAKENS, ...choices }));
     expect(model.parts()).toHaveLength(1);

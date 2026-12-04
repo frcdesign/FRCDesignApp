@@ -21,9 +21,13 @@ It holds:
   NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket
   or not.
 - The Thrifty Bot's Thrifty Swerve, below.
-- WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its corner mount, with
-  either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't offered: Onshape
-  rejects its configuration. Nor are its gear ratios, gear material or encoder, which change no outside geometry.
+- WCP's X2 family: the X2 (Center, Left, Right), the X2i, and the X2t and X2c (Left, Right). Each offers its corner
+  mount, with either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. Their gear ratios,
+  gear material and encoder aren't offered: they change no outside geometry.
+- WCP's X2S and X2St (Left, Right), with the standard or lower support mount and the Molded or Billet wheel; the X and
+  X Flipped, with the tube or corner mount and the Billet or Colson wheel; and the XS. Each drives with a Kraken X60,
+  NEO Vortex, Falcon 500 or NEO, as WCP's assemblies offer. The X2S family steers with a Kraken X44, the X and X Flipped
+  with any of the four, and the XS with a 775pro.
 
 | Model | Options |
 | --- | --- |
@@ -191,6 +195,15 @@ mount, X2i with the bottom support plate and Colson wheel, and X2t Left with the
 solids, so each plate is measured on its own. A part in every export is in every model; the rest are placed by the
 option that brings them.
 
+The other models come from their own assemblies in the same document:
+
+- The X2c from WCP's X2 assembly, which FRCDesign's places: Onshape rejects that assembly's X2c configuration ("Invalid
+  configuration input for visibility conditions"). WCP's frame is FRCDesign's turned a quarter about Z and 98.425 mm
+  lower, and the X2c's own parts are turned into the X2's frame. Its fork and wheel are the X2's.
+- The X2S assembly as the X2S Left, and as the X2St Left with its lower support and billet wheel.
+- The X and X Flipped assemblies with their tube mount and billet wheel, and with their corner mount and Colson wheel.
+- The XS assembly as it opens.
+
 - Plates and blocks are `layers`. Where one measures more than 3 layers (chamfers and countersinks), the neighbors
   whose merging changes its volume least merge until 3 are left, covering its full height. Each merge keeps the
   section of the thicker. The tube mount's main plate is one layer.
@@ -199,12 +212,16 @@ option that brings them.
   Standoffs are 0.05 mm thinner and their ends sink 0.25 mm into the plates, motors sink 0.25 mm into their plates, and
   the rotation gear sits 0.25 mm higher: OpenCascade drops bodies that only touch.
 - The bearing plate is left out: its bore is the main plate's.
-- The wheel is a cylinder on the axle, with a hidden axle through the fork arms that joins it to the module. WCP's 4 in
-  swerve wheels aren't in the wheel part set.
+- The wheel is a cylinder on the axle, with a hidden axle through the fork arms that joins it to the module. WCP's 4,
+  3.5 and 3 in swerve wheels aren't in the wheel part set. A wheel's hub and the bevel gears inside the fork are left
+  out.
 - Screws, nuts, bearings inside the wheel and the CANcoder are left out.
-- Right hand parts are the Left's mirrored across the module's diagonal, as the X2's Right is its Left's. The X2t's
-  Right is built so: it wasn't exported.
-- Which hanging motor steers is read from the assembly's mates, named for the motor they hold.
+- Right hand parts are the Left's mirrored across the module's diagonal, as the X2's Right is its Left's. The X2t's,
+  X2c's, X2S's and X2St's Right are built so: they weren't exported.
+- Which of the X2i's and X2t's hanging motors steers is read from the assembly's mates, named for the motor they hold.
+  The X2c's steering motor is its Kraken X44. The X's, X Flipped's and XS's is the one whose gears reach the turret.
+- The X2S assembly holds two drive motors where one goes, one of them 4.8 mm too low. The motor part set's motor takes
+  their place, its face on the motor plate.
 
 ## Issues found
 
@@ -221,6 +238,4 @@ option that brings them.
 - Offline, building a module can crash Node (a segmentation fault, an illegal instruction, or "Fatal error:
   unreachable code"), and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized
   WebAssembly is what crashes.
-- WCP's X2c isn't built: Onshape rejects the X2 assembly's X2c configuration ("Invalid configuration input for
-  visibility conditions"), for its definition as for its export.
 - WCP's bounds are within 0.2 in of the exports: the hanging motors' shaft collars and the CANcoder are left out.
