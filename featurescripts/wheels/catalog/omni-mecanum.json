@@ -64,7 +64,8 @@
             "color": "#3C8A3C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -82,7 +83,8 @@
             "color": "#2F5DA8",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -100,7 +102,8 @@
             "color": "#8C8C8C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -118,7 +121,8 @@
             "color": "#3C8A3C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -136,7 +140,8 @@
             "color": "#2F5DA8",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -154,7 +159,8 @@
             "color": "#8C8C8C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -172,7 +178,8 @@
             "color": "#3C8A3C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -190,7 +197,8 @@
             "color": "#2F5DA8",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -208,7 +216,8 @@
             "color": "#8C8C8C",
             "weight": {
                 "pounds": 0.076
-            }
+            },
+            "hubColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -225,7 +234,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.9
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -242,7 +253,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.9
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -259,7 +272,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.9
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -276,7 +291,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.9
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -293,7 +310,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 2.2
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -310,7 +329,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 2.2
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -327,7 +348,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.22
-            }
+            },
+            "color": "#373737",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -344,7 +367,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 0.22
-            }
+            },
+            "color": "#373737",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -361,7 +386,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 4.58
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "AM",
@@ -378,7 +405,9 @@
             "material": "POLYCARBONATE",
             "weight": {
                 "pounds": 4.58
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
         },
         {
             "vendor": "REV",
@@ -394,7 +423,9 @@
             "material": "NYLON_GF",
             "weight": {
                 "grams": 39
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
         },
         {
             "vendor": "REV",
@@ -410,7 +441,9 @@
             "material": "NYLON_GF",
             "weight": {
                 "grams": 157
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
         },
         {
             "vendor": "REV",
@@ -426,7 +459,9 @@
             "material": "NYLON_GF",
             "weight": {
                 "grams": 267
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
         },
         {
             "vendor": "REV",
@@ -442,7 +477,9 @@
             "material": "NYLON_GF",
             "weight": {
                 "grams": 384
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
         },
         {
             "vendor": "REV",
@@ -458,7 +495,9 @@
             "material": "NYLON_GF",
             "weight": {
                 "grams": 490
-            }
+            },
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
         },
         {
             "vendor": "TTB",
@@ -475,7 +514,9 @@
             "material": "ONYX",
             "weight": {
                 "pounds": 0.07
-            }
+            },
+            "color": "#373737",
+            "hubColor": "#373737"
         },
         {
             "vendor": "TTB",
@@ -492,7 +533,9 @@
             "material": "ONYX",
             "weight": {
                 "pounds": 0.07
-            }
+            },
+            "color": "#373737",
+            "hubColor": "#373737"
         },
         {
             "vendor": "WCP",
@@ -506,7 +549,9 @@
             "partNumber": "WCP-0353",
             "name": "2\" Vector Intake Wheel (Left Hand, 1/2\" Hex Bore)",
             "model": "wcp/WCP-0353",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "color": "#373737",
+            "hubColor": "#373737"
         },
         {
             "vendor": "WCP",
@@ -520,7 +565,9 @@
             "partNumber": "WCP-0354",
             "name": "2\" Vector Intake Wheel (Right Hand, 1/2\" Hex Bore)",
             "model": "wcp/WCP-0354",
-            "material": "NYLON_GF"
+            "material": "NYLON_GF",
+            "color": "#373737",
+            "hubColor": "#373737"
         }
     ]
 }

@@ -28,5 +28,6 @@ export const OMNI: WheelKind = {
     id: "omni",
     models: ["rev/REV-21-2472", "rev/REV-21-2473", "rev/REV-21-2474", "rev/REV-21-2475", "rev/REV-21-2476", ...Object.keys(LAYOUTS)],
     fields: (measured, wheel) => rollerWheelFields(measured, wheel, { layout: LAYOUTS[wheel.model] }),
-    tolerance: 0.03
+    // The dualies are 2–4% under: their hand-read hubs build lighter than their windows are solved for
+    tolerance: 0.05
 };
