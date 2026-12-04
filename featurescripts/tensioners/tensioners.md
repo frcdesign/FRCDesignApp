@@ -79,7 +79,7 @@ it uses `try`.
 ## Measuring
 
 Each tensioner's dimensions were read once from its vendor's STEP file with `fs/src/cli/measure-solids.ts` (see
-`featurescripts/swerve/swerve.md`, "Measuring"). The files aren't kept:
+`docs/featurescripts/parts.md`, "Measuring a vendor's model"). The files aren't kept:
 
 - WCP: `https://wcproducts.info/files/frc/cad/<part number>.step` (`WCP-2027.STEP` for the mini turnbuckle).
 - REV: `https://www.revrobotics.com/content/cad/<part number>.STEP`.

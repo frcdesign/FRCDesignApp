@@ -81,9 +81,6 @@ its real density. Where its vendor publishes its weight, that weight is its mass
 (`PropertyType.MASS_OVERRIDE`), exactly as published. `setPartProperties` (`core/libraryPart.fs`) sets both from a
 table entry's `partNumber` and `mass`.
 
-A swerve module's published weight leaves out its motors. Its override is that weight plus each chosen motor's
-published weight.
-
 ## Kits as one part
 
 A product sold as a kit, like an elevator block, is still one part per configuration. The elevator blocks
@@ -125,6 +122,19 @@ reads to `vendor/models/`.
 
 A wheel is built from its reduction only until its kind has a builder of its own, which takes a few dimensions
 measured off its model (see `featurescripts/wheels/wheels.md`, "Kinds").
+
+## Measuring a vendor's model
+
+A part built from named dimensions is measured once, from its vendor's STEP file, and nothing in the app reads it:
+
+1. `npx tsx fs/src/cli/export-step.ts list <documentId> <versionId>` lists a version's Part Studios and Assemblies.
+2. `npx tsx fs/src/cli/export-step.ts <documentId> <versionId> <elementId> <name>.step [configuration]` exports
+   one. Both call Onshape: ask before running them. A vendor's own STEP file, from its site, needs no export.
+3. `npx tsx fs/src/cli/measure-solids.ts <name>.step` lists its solids. Give it solid indices to measure them: each
+   solid's axis, its exact section layers between its flat faces, and its envelope cylinder. An index may name the
+   axis to measure along, `<index>@x,y,z`.
+
+The STEP files aren't kept: the part set's writeup names where each came from.
 
 ## Trying a change
 
