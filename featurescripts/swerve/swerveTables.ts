@@ -68,7 +68,7 @@ export interface Model {
     parts: Placement[];
 }
 
-export const COLUMNS = ["vendor", "model", "layout", "driveMotor", "steeringMotor", "wheel", "liftKit", "lPlate", "cornerBlocks", "mount"];
+export const COLUMNS = ["vendor", "model", "layout", "driveMotor", "steeringMotor", "wheel", "liftKit", "lPlate", "cornerBlocks", "mount", "controllerBracket"];
 const OPTION_COLUMNS = COLUMNS.slice(2);
 
 const files = definitionFiles();
@@ -84,7 +84,10 @@ export const PARTS: Record<string, Record<string, SwervePart>> = Object.fromEntr
         .map((vendor) => [vendor, JSON.parse(files.readText(join(PARTS_FOLDER, `${vendor.toLowerCase()}.json`))) as Record<string, SwervePart>])
 );
 
-const offered = (model: Model, column: string): string[] => model.options[column] ?? (column === "liftKit" ? ["false"] : ["NONE"]);
+/** The columns that are switches, by their names: their options are "false" and "true". */
+const SWITCHES: Record<string, string> = { liftKit: "Lift kit", controllerBracket: "Motor controller bracket" };
+
+const offered = (model: Model, column: string): string[] => model.options[column] ?? (column in SWITCHES ? ["false"] : ["NONE"]);
 
 for (const model of MODELS) {
     for (const column of Object.keys(model.options)) {
@@ -132,7 +135,7 @@ export const SwerveWheel = enumeration("SwerveWheel", "wheel", ["NONE"]);
 export const SwerveLPlate = enumeration("SwerveLPlate", "lPlate", ["NONE"]);
 export const SwerveCornerBlocks = enumeration("SwerveCornerBlocks", "cornerBlocks", ["NONE"]);
 export const SwerveMount = enumeration("SwerveMount", "mount", ["NONE"]);
-const LIFT_KIT_NAMES: Record<string, string> = { false: "No", true: "Yes" };
+const SWITCH_NAMES: Record<string, string> = { false: "No", true: "Yes" };
 
 const ENUMS: Record<string, [string, Enum]> = {
     vendor: ["Vendor", SwerveVendor],
@@ -161,16 +164,16 @@ export const MODULES = new KeyMap<Key, Model>(
 );
 
 // The first model's first options, unless it's SDS's MK5n, as it ships for Krakens, on 2 in tall tube with its L plate under it
-const PREFERRED = ["SDS", "SDS_MK5N", "A", "KRAKEN_X60", "KRAKEN_X44", "MOLDED_SPIKE_GRIP", "false", "BELOW_FRAME", "NONE", "NONE"];
+const PREFERRED = ["SDS", "SDS_MK5N", "A", "KRAKEN_X60", "KRAKEN_X44", "MOLDED_SPIKE_GRIP", "false", "BELOW_FRAME", "NONE", "NONE", "false"];
 
 export const TABLE = new LookupTable(COLUMNS, MODULES.keys());
 
 /** An input, defaulting to `preferred` where it shows that, and otherwise to its first option shown. */
 function input(id: string, preferred: string): Input {
     let spec: Input;
-    if (id === "liftKit") {
-        const options = ["false", "true"].map((value) => new Option({ id: value, name: LIFT_KIT_NAMES[value]!, value }));
-        spec = new Input({ id, name: "Lift kit", parameter: id, options, kind: "switch" });
+    if (id in SWITCHES) {
+        const options = ["false", "true"].map((value) => new Option({ id: value, name: SWITCH_NAMES[value]!, value }));
+        spec = new Input({ id, name: SWITCHES[id]!, parameter: id, options, kind: "switch" });
     } else {
         const [name, values] = ENUMS[id]!;
         const options = values.values.map((value) => new Option({ id: value, name: values.names![value]!, value }));
@@ -227,11 +230,11 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 const column = (name: string): Enum => ENUMS[name]![1];
 
-/** `when` as FeatureScript: each column it names, to its values as enum values, or booleans for the lift kit. */
+/** `when` as FeatureScript: each column it names, to its values as enum values, or booleans for a switch. */
 function whenCode(when: When | undefined): string {
     if (when === undefined) return "undefined";
     const entries = Object.entries(when).map(([name, values]) => {
-        const items = values.map((value) => (name === "liftKit" ? value : column(name).get(value)));
+        const items = values.map((value) => (name in SWITCHES ? value : column(name).get(value)));
         return `${string(name)} : [${items.join(", ")}]`;
     });
     return `{ ${entries.join(", ")} }`;
@@ -245,7 +248,7 @@ const rowsCode = (rows: Rows): string => `[${rows.map((row) => `[${row.map(numbe
 /** A model's options, its placements and its heights, as `swerve.fs` reads them. */
 function modelCode(model: Model): string {
     const options = OPTION_COLUMNS.map((name) => {
-        const values = offered(model, name).map((value) => (name === "liftKit" ? `(${value})` : column(name).get(value)));
+        const values = offered(model, name).map((value) => (name in SWITCHES ? `(${value})` : column(name).get(value)));
         return `            ${string(name)} : { ${values.map((value) => `${value} : true`).join(", ")} }`;
     });
     const motors = [...new Set(["driveMotor", "steeringMotor"].flatMap((name) => offered(model, name)).filter((motor) => motor !== "NONE"))];
@@ -301,6 +304,16 @@ export const CONTENTS = [
     new Code(
         "/** Each model, by model: its options, the motors they choose, and its parts placed (see swerveTables.ts). */\nexport const SWERVE_MODELS = {\n" +
             MODELS.map((model) => `    ${column("model").get(model.model)} : ${modelCode(model)}`).join(",\n") +
+            "\n};"
+    ),
+    new Code(
+        "/** Each vendor's models. */\nexport const SWERVE_VENDOR_MODELS = {\n" +
+            SwerveVendor.values
+                .map((vendor) => {
+                    const models = MODELS.filter((model) => model.vendor === vendor).map((model) => column("model").get(model.model));
+                    return `    ${column("vendor").get(vendor)} : [${models.join(", ")}]`;
+                })
+                .join(",\n") +
             "\n};"
     )
 ];

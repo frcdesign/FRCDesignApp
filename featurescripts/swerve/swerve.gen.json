@@ -10,6 +10,535 @@
       "records": [
         {
           "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "NEO",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "A",
+            "driveMotor": "FALCON_500",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (A)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO_VORTEX",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "NEO",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "SPIKY",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "SPIKY",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "TREADED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "TREADED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "MOLDED",
+            "controllerBracket": "false"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "layout": "B",
+            "driveMotor": "FALCON_500",
+            "wheel": "MOLDED",
+            "controllerBracket": "true"
+          },
+          "name": "MAXSwerve Module (B)",
+          "vendor": "REV Robotics"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "KRAKEN_X44"
           },
@@ -18,6 +547,7 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "NONE"
           },
@@ -26,6 +556,7 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "NONE",
             "steeringMotor": "KRAKEN_X44"
           },
@@ -34,6 +565,7 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "NONE",
             "steeringMotor": "NONE"
           },
@@ -45,11 +577,20 @@
   },
   "vendors": [
     {
+      "id": "REV",
+      "name": "REV Robotics"
+    },
+    {
       "id": "SDS",
       "name": "Swerve Drive Specialties"
     }
   ],
   "models": [
+    {
+      "vendor": "REV",
+      "model": "REV_MAXSWERVE",
+      "name": "MAXSwerve Module"
+    },
     {
       "vendor": "SDS",
       "model": "SDS_MK5I",
