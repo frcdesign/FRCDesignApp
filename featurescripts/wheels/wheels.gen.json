@@ -2567,6 +2567,18 @@
         {
           "values": {
             "vendor": "REV",
+            "wheelType": "FLAP",
+            "bore": "MAX_SPLINE",
+            "durometer": "A60"
+          },
+          "name": "ION Flap Wheel - 6in - MAXSpline - Hard",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-6559",
+          "material": "TPE"
+        },
+        {
+          "values": {
+            "vendor": "REV",
             "wheelType": "GRIP",
             "durometer": "A30"
           },
@@ -4862,6 +4874,16 @@
       "diameter": 0.1524,
       "width": 0.0127,
       "partNumber": "REV-21-6568"
+    },
+    {
+      "vendor": "REV",
+      "bore": "MAX_SPLINE",
+      "wheelType": "FLAP",
+      "size": "D6_W0_5",
+      "durometer": "A60",
+      "diameter": 0.1524,
+      "width": 0.0127,
+      "partNumber": "REV-21-6559"
     },
     {
       "vendor": "REV",

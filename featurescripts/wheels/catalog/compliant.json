@@ -1814,6 +1814,20 @@
             "material": "TPE"
         },
         {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-6559",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Hard",
+            "model": "rev/REV-21-6567",
+            "material": "TPE"
+        },
+        {
             "vendor": "TTB",
             "type": "FLEX",
             "bore": "HEX_1_2_STRETCH",

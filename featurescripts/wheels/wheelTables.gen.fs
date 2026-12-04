@@ -761,7 +761,8 @@ export const WHEELS = {
             WheelBore.MAX_SPLINE : {
                 WheelSize.D6_W0_5 : {
                     WheelDurometer.A30 : { "model" : "rev/REV-21-6567", "name" : "ION Flap Wheel - 6in - MAXSpline - Soft", "vendor" : "REV Robotics", "partNumber" : "REV-21-6567", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 126 * gram },
-                    WheelDurometer.A40 : { "model" : "rev/REV-21-6568", "name" : "ION Flap Wheel - 6in - MAXSpline - Medium", "vendor" : "REV Robotics", "partNumber" : "REV-21-6568", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 126 * gram }
+                    WheelDurometer.A40 : { "model" : "rev/REV-21-6568", "name" : "ION Flap Wheel - 6in - MAXSpline - Medium", "vendor" : "REV Robotics", "partNumber" : "REV-21-6568", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 126 * gram },
+                    WheelDurometer.A60 : { "model" : "rev/REV-21-6567", "name" : "ION Flap Wheel - 6in - MAXSpline - Hard", "vendor" : "REV Robotics", "partNumber" : "REV-21-6559", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 126 * gram }
                 }
             }
         },
