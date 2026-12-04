@@ -18,7 +18,10 @@ Unreleased. It's a part set (`[parts.swerve]`, see docs/featurescripts/parts.md)
 So far it holds a pilot of SDS's MK5i: its main plate as measured, a turret, its wheel as a cylinder, and its motors.
 And REV's MAXSwerve, in all 48 of the configurations FRCDesign's studio offers: layout A or B, a NEO Vortex, Kraken X60,
 NEO or Falcon 500 driving, a NEO 550 steering, the spiky, treaded or molded wheel, and the motor controller bracket or
-not. It also holds The Thrifty Bot's Thrifty Swerve, below.
+not. It also holds The Thrifty Bot's Thrifty Swerve, below, and WCP's X2 family: the X2 (Center, Left, Right), the X2i and the X2t (Left, Right). Each offers its
+corner mount, with either support plate, and its tube mount, and its Molded, Treaded and Colson wheels. The X2c isn't
+offered: Onshape fails to export it. Nor are its gear ratios, gear material or encoder, which change no outside
+geometry.
 
 ## Strings
 
@@ -144,6 +147,28 @@ What each part is built as:
 Left out: the bearings but the X-contact (inside the plates and wheel), the 16T alternative to the 18T drive pinion,
 and the plates' thinnest pocket steps, each joined into the layer below.
 
+### WCP
+
+FRCDesign's WCP Swerve X2 assembly, not simplified, is exported in five configurations that between them hold every
+style group, mount and wheel: X2 Center, X2 Left with the top support plate and treaded wheel, X2 Right with the tube
+mount, X2i with the bottom support plate and Colson wheel, and X2t Left with the tube mount. Its parts are separate
+solids, so each plate is measured on its own. A part in every export is in every model; the rest are placed by the
+option that brings them.
+
+- Plates and blocks are `layers`. Where one measures more than 3 layers (chamfers and countersinks), the neighbors
+  whose merging changes its volume least merge until 3 are left, covering its full height. Each merge keeps the
+  section of the thicker. The tube mount's main plate is one layer.
+- The fork arm with the axle bosses is two parts: the bosses, and the arm above them, since its layers don't overlap.
+- The turret hub, rotation gear, shafts, idlers, motor rings and standoffs are cylinders, from their bounds.
+  Standoffs are 0.05 mm thinner and their ends sink 0.25 mm into the plates, motors sink 0.25 mm into their plates, and
+  the rotation gear sits 0.25 mm higher: OpenCascade drops bodies that only touch.
+- The bearing plate is left out: its bore is the main plate's.
+- The wheel is a cylinder on the axle, with a hidden axle through the fork arms that joins it to the module. WCP's 4 in
+  swerve wheels aren't in the wheel part set.
+- Screws, nuts, bearings inside the wheel and the CANcoder are left out.
+- Right hand parts are the Left's mirrored across the module's diagonal, as the X2's Right is its Left's. The X2t's
+  Right is built so: it wasn't exported.
+
 ## Issues found
 
 - The Thrifty Swerve's main plate leaves out its 1/16 in. lip below the frame's top, inside the plate's outline.
@@ -155,3 +180,7 @@ and the plates' thinnest pocket steps, each joined into the layer below.
 - The MAXSwerve's bracket is about a quarter heavier than REV's: its folded layers keep its largest sections.
 - Offline, OpenCascade sometimes crashes the process building a module (a segmentation fault or illegal instruction),
   and passes when run again. Node's `--liftoff-only` makes it far rarer: V8's optimized WebAssembly is what crashes.
+- Which of the X2i's and X2t's hanging motors steers is a guess: the one beside the steering idler.
+- WCP's X2c, X2S, X, X Flipped and XS aren't built. Onshape fails to export the X2c. The X2S export holds two drive
+  motors in one place, so its options need more exports to read.
+- WCP's bounds are within 0.2 in of the exports: the hanging motors' shaft collars and the CANcoder are left out.
