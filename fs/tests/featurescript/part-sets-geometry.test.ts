@@ -224,9 +224,11 @@ it("builds each option of each motor as one part, as dense as a motor, its holes
             ]);
             expect(info.parts[0]!.density, label).toBeGreaterThan(MOTOR_DENSITY[0]!);
             expect(info.parts[0]!.density, label).toBeLessThan(MOTOR_DENSITY[1]!);
-            // Its mounting face at the origin: the motor behind it, its shaft in front
+            // Its mounting face at the origin: the motor behind it, its pilot or shaft in front. A NEO Vortex's front mount
+            // is flat (REV-21-1652 and REV-11-2159's drawing), so without a shaft its face is its front
             expect(info.bounds.min[2], label).toBeLessThan(0);
-            expect(info.bounds.max[2], label).toBeGreaterThan(0);
+            if (motor.id === "NEO_VORTEX" && choices.vortexShaft === "NONE") expect(info.bounds.max[2], label).toBeCloseTo(0, 9);
+            else expect(info.bounds.max[2], label).toBeGreaterThan(0);
 
             const faces = new Set(model.parts().flatMap((body) => body.faces));
             const holes = new Map<string, Record<string, unknown>>();
