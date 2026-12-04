@@ -351,7 +351,7 @@ export const SWERVE_MODELS = {
             { "part" : "mk4i-l-plate-above-0", "transform" : [[0, 1, 0, 2.625], [-1, 0, 0, 2.625], [0, 0, 1, 0]], "when" : { "lPlate" : [SwerveLPlate.ABOVE_FRAME] } },
             { "part" : "mk4i-corner-block-0", "transform" : [[0, 1, 0, 2.625], [-1, 0, 0, 2.625], [0, 0, 1, 0]], "when" : { "cornerBlocks" : [SwerveCornerBlocks.BELOW_FRAME] } },
             { "part" : "drive-motor", "transform" : [[1, 0, 0, 2.225], [0, 1, 0, 6.25], [0, 0, 1, 1.0625]], "when" : undefined },
-            { "part" : "steering-motor", "transform" : [[1, 0, 0, 6.25], [0, 1, 0, 2.225], [0, 0, 1, 1.0625]], "when" : undefined }
+            { "part" : "steering-motor", "transform" : [[0, -1, 0, 6.265], [1, 0, 0, 2.24], [0, 0, 1, 1.0625]], "when" : undefined }
         ]
     },
     SwerveModel.SDS_MK5I : {
