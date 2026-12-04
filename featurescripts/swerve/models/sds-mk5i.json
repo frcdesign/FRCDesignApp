@@ -4,6 +4,11 @@
     "vendorName": "Swerve Drive Specialties",
     "model": "SDS_MK5I",
     "modelName": "MK5i",
+    "weights": [
+        {
+            "pounds": 4.1
+        }
+    ],
     "name": "MK5i Swerve Module",
     "optionNames": {
         "KRAKEN_X60": "Kraken X60",

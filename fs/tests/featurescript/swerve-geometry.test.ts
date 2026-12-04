@@ -4,7 +4,10 @@
  */
 
 import { beforeAll, expect, it } from "vitest";
+import { MOTORS, partFor } from "../../../featurescripts/motorParts/motorPartTables.ts";
+import { MODELS } from "../../../featurescripts/swerve/swerveTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { shapeBounds, volumeProperties, type Body } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -52,4 +55,13 @@ it.each<Record<string, string>>([
     { model: "SDS_MK4I", lPlate: "LOWERING_BLOCKS", cornerBlocks: "BELOW_FRAME" },
 ])("builds %j as one part", (choices) => {
     expect(parts(choices)).toHaveLength(1);
+}, 180_000);
+
+it.each(["SDS_MK5N", "SDS_MK4"])("weighs %s's default as SDS's published weight plus its motors", (model) => {
+    const choices = configuration(ref.studio, { model });
+    const info = metadata(build(evaluator, ref, choices)) as { parts: { mass: number; massOverridden?: boolean }[] };
+    const pounds = MODELS.find((each) => each.model === model)!.weights![0]!.pounds;
+    const motors = [choices.driveMotor, choices.steeringMotor].map((id) => partFor(MOTORS.find((motor) => motor.id === id)!, {}).mass);
+    expect(info.parts[0]!.massOverridden).toBe(true);
+    expect(info.parts[0]!.mass).toBeCloseTo(pounds * 0.45359237 + motors[0]! + motors[1]!, 6);
 }, 180_000);

@@ -497,6 +497,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [3.25, 3.25],
         "frameFace" : [{ "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.6272 * inch, "when" : { "wheel" : [SwerveWheel.COLSON] } }, { "z" : -3.6022 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [{ "mass" : 3.024 * pound, "when" : undefined }],
         "parts" : [
             { "part" : "mk4-top-0", "transform" : [[0, 1, 0, 3.25], [-1, 0, 0, 3.25], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "mk4-top-12", "transform" : [[0, 1, 0, 3.25], [-1, 0, 0, 3.25], [0, 0, 1, 0]], "when" : undefined },
@@ -554,6 +556,8 @@ export const SWERVE_MODELS = {
         "steeringAxis" : [2.625, 2.625],
         "frameFace" : [{ "z" : -0.75 * inch, "when" : { "lPlate" : [SwerveLPlate.LOWERING_BLOCKS] } }, { "z" : 0.4375 * inch, "when" : { "lPlate" : [SwerveLPlate.ABOVE_FRAME] } }, { "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -3.6272 * inch, "when" : { "wheel" : [SwerveWheel.COLSON] } }, { "z" : -3.6022 * inch, "when" : undefined }],
+        "partNumbers" : [],
+        "weights" : [{ "mass" : 4.124 * pound, "when" : undefined }],
         "parts" : [
             { "part" : "mk4i-top-0", "transform" : [[1, 0, 0, 2.625], [0, 1, 0, 2.625], [0, 0, 1, 0]], "when" : undefined },
             { "part" : "cylinder-7.9-29.58", "transform" : [[0, 1, 0, 5.765], [-1, 0, 0, 1.373976], [0, 0, 1, 1.042835]], "when" : undefined },
@@ -635,7 +639,7 @@ export const SWERVE_MODELS = {
         "frameFace" : [{ "z" : -0.875 * inch, "when" : { "lPlate" : [SwerveLPlate.LOWERING_BLOCKS] } }, { "z" : 0.1875 * inch, "when" : { "lPlate" : [SwerveLPlate.ABOVE_FRAME] } }, { "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -4.75 * inch, "when" : { "liftKit" : [true] } }, { "z" : -3.75 * inch, "when" : undefined }],
         "partNumbers" : [],
-        "weights" : [],
+        "weights" : [{ "mass" : 4.1 * pound, "when" : undefined }],
         "parts" : [
             { "part" : "mk5i-bottom-plate", "transform" : [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, -3.75]], "when" : { "steeringMotor" : [SwerveSteeringMotor.KRAKEN_X60, SwerveSteeringMotor.NEO_VORTEX, SwerveSteeringMotor.NEO, SwerveSteeringMotor.NONE] } },
             { "part" : "mk5i-main-plate", "transform" : [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, -3.75]], "when" : { "steeringMotor" : [SwerveSteeringMotor.KRAKEN_X60, SwerveSteeringMotor.NEO_VORTEX, SwerveSteeringMotor.NEO, SwerveSteeringMotor.NONE] } },
@@ -755,7 +759,7 @@ export const SWERVE_MODELS = {
         "frameFace" : [{ "z" : -0.875 * inch, "when" : { "lPlate" : [SwerveLPlate.LOWERING_BLOCKS] } }, { "z" : 0.1875 * inch, "when" : { "lPlate" : [SwerveLPlate.ABOVE_FRAME] } }, { "z" : 0 * inch, "when" : undefined }],
         "floor" : [{ "z" : -4.75 * inch, "when" : { "liftKit" : [true] } }, { "z" : -3.75 * inch, "when" : undefined }],
         "partNumbers" : [],
-        "weights" : [],
+        "weights" : [{ "mass" : 3.9 * pound, "when" : undefined }],
         "parts" : [
             { "part" : "mk5n-a-bottom-plate", "transform" : [[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.A] } },
             { "part" : "mk5n-a-main-plate", "transform" : [[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, -3.75]], "when" : { "layout" : [SwerveLayout.A] } },

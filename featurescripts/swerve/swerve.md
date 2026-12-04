@@ -55,7 +55,9 @@ The configuration only offers what each model has, so the first two show only in
 | --- | --- |
 | Module | The model's name, and its layout where it has more than one: `MK5n Swerve Module (A)` |
 
-Its vendor is the module's vendor's full name. It has no material: its parts are of several.
+Its vendor is the module's vendor's full name. It has no material: its parts are of several. Its part number is
+the model's for its options, and its mass is overridden: the model's published weight without motors, plus each chosen
+motor's (`motorMass`).
 
 ## How it works
 
@@ -117,6 +119,20 @@ that assembly places them, its 45 degree steering undone.
 - The MK5 bearing's outer race is its own part, placed with and without the lift kit. The lift kit's turret has none.
 - The MK4i's encoder bracket legs are 1 mm longer at each end, and its above-frame L plate's standoff reaches the
   bottom plate. Their exports leave out what joins them.
+- The MK4's double gear on the steering axis (25T-50T in L1) is its two gears and the neck between them. FRCDesign's
+  model has no fillet where they meet.
+
+SDS publishes no part number for a module: its store's variants have none, and nor do its parts lists. Their weights,
+without motors:
+
+| Model | Weight (lb) | As SDS publishes it |
+| --- | --- | --- |
+| MK5n | 3.9 | Without the encoder and motors |
+| MK5i | 4.1 | Without the encoder and motors |
+| MK4 | 3.024 | 4.9 lb with two NEOs, less two NEOs at the motor part set's 0.4255 kg |
+| MK4i | 4.124 | 6.0 lb with two NEOs, less two NEOs; it includes the encoder, lower mounting plate, hardware and wires |
+
+The MK4's and MK4i's Falcon figures, 5.2 and 6.3 lb, give about the same.
 
 Offline, OpenCascade's union drops bodies that only touch or whose faces coincide, so the measured parts overlap:
 
