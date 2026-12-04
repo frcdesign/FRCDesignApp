@@ -131,15 +131,6 @@ function rollerAxes(row: Row): { center: number[]; axis: number[] }[] {
     });
 }
 
-/** The radius of a roller's pocket, `gap` round it, at `s` along its axis, or none past its ends. */
-function pocketRadius(shape: RollerShape, s: number, gap = GAP): number | undefined {
-    const half = shape.half + gap;
-    if (Math.abs(s) > half) return undefined;
-    const sag = shape.radius - shape.endRadius;
-    const arc = arcRadius(half, sag);
-    return shape.radius + gap - (arc - Math.sqrt(arc ** 2 - s ** 2));
-}
-
 /**
  * What of a band's disc, at `z`, is hub: points every `step` within `radius` of the axis, outside the bore (a circle
  * `bore` round, of its area) and the rollers' pockets: how many, each `visit`ed with its distance from the axis and its
@@ -184,15 +175,6 @@ interface Windows {
     count: number;
     /** The first window's middle, in radians from X. */
     angle: number;
-}
-
-/** Whether a point (its distance from the axis and its angle) is in a window. */
-function inWindow([r, angle]: Point, windows: Windows): boolean {
-    if (r < windows.inner || r > windows.outer) return false;
-    const pitch = (2 * Math.PI) / windows.count;
-    // From the nearest spoke's middle, half a pitch from a window's
-    const off = Math.abs((((angle - windows.angle - pitch / 2) % pitch) + pitch * 1.5) % pitch - pitch / 2);
-    return r * Math.sin(Math.min(off, Math.PI / 2)) > windows.spoke / 2;
 }
 
 /**
