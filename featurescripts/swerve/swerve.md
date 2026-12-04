@@ -183,8 +183,20 @@ What each part is built as:
   each, and the upper gear's recess round its hub. Its bore is filled to inside the shaft. The idler gears are single
   gears, cylinders like the rest.
 - The main plate's lip is a part of its own: the plate already has three layers. It reaches 0.76 mm up into the plate
-  to unite, and is placed last: united with the plate before the corner block, the block's union then loses the plate. Its sides continue the plate's pocket walls and corner, so where they share a circle, its outline uses the
-  plate's own arcs. Arcs through different rounded points miss by microns, and the exact union then loses the plate.
+  to unite. It's placed last: united with the plate before the corner block, the block's union loses the plate. Its
+  sides continue the plate's pocket walls and corner. Where they share a circle, its outline uses the plate's own arcs:
+  arcs through different rounded points miss by microns, and the exact union then loses the plate.
+
+The part number is TTB's SKU for the motor pinions chosen, from
+[its product page](https://www.thethriftybot.com/products/thrifty-swerve): Kraken X60 and X44
+`TTB-KRAKENX60-KRAKENX44`, Kraken X60 driving and 8 mm keyed (NEO or NEO Vortex) steering
+`TTB-SWERVE-KRAKEN-DRIVE-8MM-ROTATION`, 8 mm keyed both `TTB-SWERVE-8MM-8MM`, and otherwise
+`TTB-SWERVE-KRAKENX60-KRAKENX60`. The wheels don't change it: the Colson and Griplock hubs are kits of their own
+(`TTB-SWERVE-COLSON-HUB-KIT`, `TTB-SWERVE-GRIP-LOCK-HUB-KIT`).
+
+TTB publishes the weight only with motors: NEO and NEO 5.6 lb, NEO and Kraken 6.04 lb, Kraken and Kraken 6.28 lb.
+Each weight here is that less the motor part set's masses for those motors: 3.7239 lb, 3.902 lb and 3.88 lb. Other
+motors take the Krakens' 3.88 lb. TTB doesn't say which wheel or tread its weights include.
 
 Left out: the bearings but the X-contact (inside the plates and wheel), the 16T alternative to the 18T drive pinion,
 and the plates' thinnest pocket steps, each joined into the layer below.
