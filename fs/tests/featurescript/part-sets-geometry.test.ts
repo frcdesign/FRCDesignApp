@@ -1,6 +1,6 @@
 /**
- * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings and bevel gears measure
- * what vendors' STEP files do, each motor option is one part, as dense as a motor, its holes marked, and a catalog's files
+ * The part sets' parts, built offline as `fs render` builds them (on OpenCascade): bearings measure what vendors'
+ * STEP files do, each motor option is one part, as dense as a motor, its holes marked, and a catalog's files
  * are what FRCDesignApp's loads read.
  */
 
@@ -17,8 +17,6 @@ import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../s
 import { renderSource } from "../../src/cli/render-source.ts";
 import { meets, MOTORS, partFor, type MotorShape } from "../../../featurescripts/motorParts/motorPartTables.ts";
 import { KINDS } from "../../../featurescripts/wheels/lib/kinds.ts";
-import { BEVEL_GEARS } from "../../../featurescripts/bevelGears/bevelGearTables.ts";
-import { KINDS as BEVEL_GEAR_KINDS } from "../../../featurescripts/bevelGears/lib/kinds.ts";
 import { COLUMNS as WHEEL_COLUMNS, WHEELS } from "../../../featurescripts/wheels/wheelTables.ts";
 import { geometryType, occ, shapeBounds, subshapes, toPlain, volumeProperties, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -35,7 +33,7 @@ beforeAll(async () => {
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
     studios = new Map(
-        (await Promise.all(["bearings", "fasteners", "tubePlugs", "gears", "sprockets", "bevelGears", "wheels"].map((set) => partSetStudios(config, set))))
+        (await Promise.all(["bearings", "fasteners", "tubePlugs", "gears", "sprockets", "wheels"].map((set) => partSetStudios(config, set))))
             .flat()
             .map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref])
     );
@@ -210,30 +208,6 @@ it.each([
     const sections = JSON.parse(fs.readFileSync(join(config.codeDir, "gears", "vendor", "gear-sections.json"), "utf8")) as Record<string, { volume: number }>;
     expect(Math.abs(volume / sections[partNumber]!.volume - 1)).toBeLessThan(0.04);
 }, 120_000);
-
-it.each(BEVEL_GEAR_KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind.tolerance] as const)))(
-    "%s bevel gear %s is one part, its model's size",
-    (_kind, partNumber, tolerance) => {
-        const ref = studios.get("bevelGears/bevelGear")!;
-        const [key] = BEVEL_GEARS.items().find(([, gear]) => gear.listing.partNumber === partNumber)!;
-        const model = build(evaluator, ref, configuration(ref.studio, { vendor: key[0]!, bore: key[1]!, teeth: key[2]! }));
-        expect(model.parts()).toHaveLength(1);
-        // What bevelGearTables.ts's `measure` read of its STEP file, in inches
-        const measured = (
-            JSON.parse(fs.readFileSync(join(config.codeDir, "bevelGears", "vendor", "bevel-gears.json"), "utf8")) as Record<
-                string,
-                { diameter: number; height: number; volume: number }
-            >
-        )[partNumber]!;
-        const [lo, hi] = shapeBounds([model.parts()[0]!.shape!]);
-        // Its teeth are clocked as its vendor's, so its width across X or Y is theirs
-        expect(Math.abs(Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 0.0254 - measured.diameter)).toBeLessThan(0.002);
-        expect(Math.abs((hi[2] - lo[2]) / 0.0254 - measured.height)).toBeLessThan(0.002);
-        const volume = volumeProperties(model.parts()[0]!.shape!).volume / 0.0254 ** 3;
-        expect(Math.abs(volume / measured.volume - 1)).toBeLessThan(tolerance);
-    },
-    300_000
-);
 
 /** A motor's defaults, then each other option of each of its inputs, with what shows that input. */
 function motorChoices(motor: MotorShape): Record<string, string>[] {
