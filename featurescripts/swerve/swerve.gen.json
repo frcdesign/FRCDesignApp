@@ -10,6 +10,7 @@
       "records": [
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "KRAKEN_X44"
           },
@@ -18,6 +19,7 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "KRAKEN_X60",
             "steeringMotor": "NONE"
           },
@@ -26,6 +28,7 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "NONE",
             "steeringMotor": "KRAKEN_X44"
           },
@@ -34,11 +37,5556 @@
         },
         {
           "values": {
+            "vendor": "SDS",
             "driveMotor": "NONE",
             "steeringMotor": "NONE"
           },
           "name": "MK5i Swerve Module",
           "vendor": "Swerve Drive Specialties"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "CENTER",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Center)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2 (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2I",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2i",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "LEFT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Left)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "KRAKEN_X60",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X60",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "KRAKEN_X44",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "MOLDED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "TREADED",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_TOP_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "CORNER_BOTTOM_PLATE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "model": "WCP_X2T",
+            "layout": "RIGHT",
+            "driveMotor": "NONE",
+            "steeringMotor": "NONE",
+            "wheel": "COLSON",
+            "mount": "TUBE"
+          },
+          "name": "Swerve X2t (Right)",
+          "vendor": "West Coast Products"
         }
       ]
     }
@@ -47,6 +5595,10 @@
     {
       "id": "SDS",
       "name": "Swerve Drive Specialties"
+    },
+    {
+      "id": "WCP",
+      "name": "West Coast Products"
     }
   ],
   "models": [
@@ -54,6 +5606,21 @@
       "vendor": "SDS",
       "model": "SDS_MK5I",
       "name": "MK5i Swerve Module"
+    },
+    {
+      "vendor": "WCP",
+      "model": "WCP_X2",
+      "name": "Swerve X2"
+    },
+    {
+      "vendor": "WCP",
+      "model": "WCP_X2I",
+      "name": "Swerve X2i"
+    },
+    {
+      "vendor": "WCP",
+      "model": "WCP_X2T",
+      "name": "Swerve X2t"
     }
   ]
 }
