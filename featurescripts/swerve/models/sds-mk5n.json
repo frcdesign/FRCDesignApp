@@ -9,10 +9,16 @@
         "A": "A",
         "B": "B",
         "KRAKEN_X60": "Kraken X60",
-        "KRAKEN_X44": "Kraken X44",
         "NEO_VORTEX": "NEO Vortex",
         "NEO": "NEO",
-        "NONE": "None"
+        "NONE": "None",
+        "KRAKEN_X44": "Kraken X44",
+        "MOLDED_SPIKE_GRIP": "Molded spike grip",
+        "BILLET_NEOPRENE": "Billet with neoprene",
+        "BELOW_FRAME": "Below frame",
+        "LOWERING_BLOCKS": "Below frame, lowering blocks",
+        "ABOVE_FRAME": "Above frame",
+        "BOTH": "Both"
     },
     "options": {
         "layout": [
@@ -28,6 +34,26 @@
         "steeringMotor": [
             "KRAKEN_X44",
             "NONE"
+        ],
+        "wheel": [
+            "MOLDED_SPIKE_GRIP",
+            "BILLET_NEOPRENE"
+        ],
+        "liftKit": [
+            "false",
+            "true"
+        ],
+        "lPlate": [
+            "BELOW_FRAME",
+            "LOWERING_BLOCKS",
+            "ABOVE_FRAME",
+            "NONE"
+        ],
+        "cornerBlocks": [
+            "NONE",
+            "BELOW_FRAME",
+            "ABOVE_FRAME",
+            "BOTH"
         ]
     },
     "steeringAxis": [
@@ -36,17 +62,41 @@
     ],
     "frameFace": [
         {
+            "z": -0.875,
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "z": 0.1875,
+            "when": {
+                "lPlate": [
+                    "ABOVE_FRAME"
+                ]
+            }
+        },
+        {
             "z": 0
         }
     ],
     "floor": [
+        {
+            "z": -4.75,
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
         {
             "z": -3.75
         }
     ],
     "parts": [
         {
-            "part": "mk5n-bottom-plate-a",
+            "part": "mk5n-a-bottom-plate",
             "transform": [
                 [
                     -1,
@@ -74,7 +124,7 @@
             }
         },
         {
-            "part": "mk5n-main-plate-a",
+            "part": "mk5n-a-main-plate",
             "transform": [
                 [
                     -1,
@@ -102,7 +152,7 @@
             }
         },
         {
-            "part": "mk5n-housing-lower-a",
+            "part": "mk5n-a-housing-lower",
             "transform": [
                 [
                     -1,
@@ -130,7 +180,7 @@
             }
         },
         {
-            "part": "mk5n-housing-upper-a",
+            "part": "mk5n-a-housing-upper",
             "transform": [
                 [
                     -1,
@@ -158,7 +208,7 @@
             }
         },
         {
-            "part": "mk5n-housing-top-a",
+            "part": "mk5n-a-housing-top",
             "transform": [
                 [
                     -1,
@@ -802,63 +852,7 @@
             }
         },
         {
-            "part": "cylinder-5.54-0.41",
-            "transform": [
-                [
-                    -1,
-                    0,
-                    0,
-                    3.46874
-                ],
-                [
-                    0,
-                    -1,
-                    0,
-                    2.625
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    2.20126
-                ]
-            ],
-            "when": {
-                "layout": [
-                    "A"
-                ]
-            }
-        },
-        {
-            "part": "cylinder-5.54-0.41",
-            "transform": [
-                [
-                    -1,
-                    0,
-                    0,
-                    1.78126
-                ],
-                [
-                    0,
-                    -1,
-                    0,
-                    2.625
-                ],
-                [
-                    0,
-                    0,
-                    1,
-                    2.20126
-                ]
-            ],
-            "when": {
-                "layout": [
-                    "A"
-                ]
-            }
-        },
-        {
-            "part": "mk5n-bottom-plate-b",
+            "part": "mk5n-b-bottom-plate",
             "transform": [
                 [
                     -1,
@@ -886,7 +880,7 @@
             }
         },
         {
-            "part": "mk5n-main-plate-b",
+            "part": "mk5n-b-main-plate",
             "transform": [
                 [
                     -1,
@@ -914,7 +908,7 @@
             }
         },
         {
-            "part": "mk5n-housing-lower-b",
+            "part": "mk5n-b-housing-lower",
             "transform": [
                 [
                     -1,
@@ -942,7 +936,7 @@
             }
         },
         {
-            "part": "mk5n-housing-upper-b",
+            "part": "mk5n-b-housing-upper",
             "transform": [
                 [
                     -1,
@@ -970,7 +964,7 @@
             }
         },
         {
-            "part": "mk5n-housing-top-b",
+            "part": "mk5n-b-housing-top",
             "transform": [
                 [
                     -1,
@@ -1614,35 +1608,231 @@
             }
         },
         {
-            "part": "cylinder-5.54-0.41",
+            "part": "mk5-fork",
             "transform": [
                 [
                     -1,
                     0,
                     0,
-                    2.625
+                    0
                 ],
                 [
                     0,
                     -1,
                     0,
-                    3.46874
+                    0
                 ],
                 [
                     0,
                     0,
                     1,
-                    2.20126
+                    -3.75
                 ]
             ],
             "when": {
-                "layout": [
-                    "B"
+                "liftKit": [
+                    "false"
                 ]
             }
         },
         {
-            "part": "cylinder-5.54-0.41",
+            "part": "mk5-turret-disc",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    3.29
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    1.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.38248
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    1.96
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    1.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.38248
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    2.06248
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    4.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.90748
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    3.18752
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    4.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.90748
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4.83-9.53",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    3.18752
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    4.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.625
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4.83-9.53",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    2.06248
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    4.15
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.625
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-16.5-2.77",
             "transform": [
                 [
                     -1,
@@ -1654,18 +1844,732 @@
                     0,
                     -1,
                     0,
-                    1.78126
+                    1.2
                 ],
                 [
                     0,
                     0,
                     1,
-                    2.20126
+                    -0.615669
                 ]
             ],
             "when": {
-                "layout": [
-                    "B"
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-9-11.28",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    1.2
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -0.506614
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "mk5-fork-lifted",
+            "transform": [
+                [
+                    0.70710678,
+                    0.70710678,
+                    0,
+                    2.625
+                ],
+                [
+                    -0.70710678,
+                    0.70710678,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0.125
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "mk5-turret-disc-lifted",
+            "transform": [
+                [
+                    0.70710678,
+                    0.70710678,
+                    0,
+                    2.625
+                ],
+                [
+                    -0.70710678,
+                    0.70710678,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0.125
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.92-2.41",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    3.289987
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    1.150014
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2.38248
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.92-2.41",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    1.960013
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    1.150014
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2.38248
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    2.062488
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    4.150012
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.90748
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-7.94-2.41",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    3.187512
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    4.150012
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.90748
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4.83-9.53",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    3.187512
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    4.150012
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.625
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-4.83-9.53",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    2.062488
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    4.150012
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.625
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-16.5-2.77",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    2.625
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    1.199985
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.615669
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "cylinder-9-36.68",
+            "transform": [
+                [
+                    0.707107,
+                    0.707107,
+                    0,
+                    2.625
+                ],
+                [
+                    -0.707107,
+                    0.707107,
+                    0,
+                    1.199985
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -1.506614
+                ]
+            ],
+            "when": {
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "mk5-wheel-molded",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    0
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    -1.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "MOLDED_SPIKE_GRIP"
+                ],
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "mk5-wheel-molded",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    0
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    -2.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "MOLDED_SPIKE_GRIP"
+                ],
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "mk5-wheel-billet",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    2.625
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -1.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "BILLET_NEOPRENE"
+                ],
+                "liftKit": [
+                    "false"
+                ]
+            }
+        },
+        {
+            "part": "mk5-wheel-billet",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    2.625
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    2.625
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    -2.75
+                ]
+            ],
+            "when": {
+                "wheel": [
+                    "BILLET_NEOPRENE"
+                ],
+                "liftKit": [
+                    "true"
+                ]
+            }
+        },
+        {
+            "part": "mk5-l-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -3.75
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "BELOW_FRAME"
+                ]
+            }
+        },
+        {
+            "part": "spacer-2in",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    -1,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "BELOW_FRAME"
+                ]
+            }
+        },
+        {
+            "part": "mk5-l-plate",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -4.625
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "part": "spacer-2.875in",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    -2.875
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "part": "mk5-lowering-block",
+            "transform": [
+                [
+                    1,
+                    0,
+                    0,
+                    5.25
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "part": "mk5-lowering-block",
+            "transform": [
+                [
+                    0,
+                    -1,
+                    0,
+                    0.5
+                ],
+                [
+                    1,
+                    0,
+                    0,
+                    5.25
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "LOWERING_BLOCKS"
+                ]
+            }
+        },
+        {
+            "part": "mk5-l-plate",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    3.9375
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "ABOVE_FRAME"
+                ]
+            }
+        },
+        {
+            "part": "spacer-2in",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    2.1875
+                ]
+            ],
+            "when": {
+                "lPlate": [
+                    "ABOVE_FRAME"
+                ]
+            }
+        },
+        {
+            "part": "mk5-corner-block",
+            "transform": [
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ]
+            ],
+            "when": {
+                "cornerBlocks": [
+                    "BELOW_FRAME",
+                    "BOTH"
+                ]
+            }
+        },
+        {
+            "part": "mk5-corner-block",
+            "transform": [
+                [
+                    -1,
+                    0,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0.5
+                ],
+                [
+                    0,
+                    0,
+                    -1,
+                    0.1875
+                ]
+            ],
+            "when": {
+                "cornerBlocks": [
+                    "ABOVE_FRAME",
+                    "BOTH"
                 ]
             }
         },
