@@ -8,7 +8,7 @@ import type { Body, Kit, Loop, P2, P3, Segment, Step } from "../blockGeometry.ts
 import { cut, hole, prism, revolved, rounded, roundedRect, tube } from "../blockGeometry.ts";
 
 const ALUMINUM: [number, number, number] = [230, 230, 230];
-const BLACK_OXIDE: [number, number, number] = [40, 40, 40];
+const BLACK_OXIDE: [number, number, number] = [55, 55, 55];
 const WCP = "WCP";
 
 /*

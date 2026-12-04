@@ -380,14 +380,14 @@ export const WHEELS = {
             },
             WheelBore.ROUND_1_25_STRETCH : {
                 WheelSize.D3_W1 : {
-                    WheelDurometer.A30 : { "model" : "wcp/WCP-1358", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1358", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.195 * pound },
-                    WheelDurometer.A45 : { "model" : "wcp/WCP-1359", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1359", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.196 * pound },
-                    WheelDurometer.A60 : { "model" : "wcp/WCP-1360", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1360", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.204 * pound }
+                    WheelDurometer.A30 : { "model" : "wcp/WCP-1358", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1358", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.195 * pound },
+                    WheelDurometer.A45 : { "model" : "wcp/WCP-1359", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1359", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.196 * pound },
+                    WheelDurometer.A60 : { "model" : "wcp/WCP-1360", "name" : "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1360", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.204 * pound }
                 },
                 WheelSize.D4_W1 : {
-                    WheelDurometer.A30 : { "model" : "wcp/WCP-1361", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1361", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.292 * pound },
-                    WheelDurometer.A45 : { "model" : "wcp/WCP-1362", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1362", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.313 * pound },
-                    WheelDurometer.A60 : { "model" : "wcp/WCP-1363", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1363", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.335 * pound }
+                    WheelDurometer.A30 : { "model" : "wcp/WCP-1361", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1361", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.292 * pound },
+                    WheelDurometer.A45 : { "model" : "wcp/WCP-1362", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1362", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.313 * pound },
+                    WheelDurometer.A60 : { "model" : "wcp/WCP-1363", "name" : "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1363", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.335 * pound }
                 }
             }
         },
@@ -400,27 +400,27 @@ export const WHEELS = {
                 },
                 WheelSize.D5_W0_5_TEETH_2 : {
                     WheelDurometer.A30 : { "model" : "wcp/WCP-1811", "name" : "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1811", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.048 * pound },
-                    WheelDurometer.A45 : { "model" : "wcp/WCP-1812", "name" : "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1812", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.045 * pound },
-                    WheelDurometer.A60 : { "model" : "wcp/WCP-1813", "name" : "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1813", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.052 * pound }
+                    WheelDurometer.A45 : { "model" : "wcp/WCP-1812", "name" : "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1812", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.045 * pound },
+                    WheelDurometer.A60 : { "model" : "wcp/WCP-1813", "name" : "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1813", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.052 * pound }
                 },
                 WheelSize.D5_W0_5_TEETH_9 : {
                     WheelDurometer.A30 : { "model" : "wcp/WCP-2088", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-2088", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.123 * pound },
-                    WheelDurometer.A45 : { "model" : "wcp/WCP-2089", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-2089", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.135 * pound },
-                    WheelDurometer.A60 : { "model" : "wcp/WCP-2090", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-2090", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.135 * pound }
+                    WheelDurometer.A45 : { "model" : "wcp/WCP-2089", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-2089", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.135 * pound },
+                    WheelDurometer.A60 : { "model" : "wcp/WCP-2090", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-2090", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.135 * pound }
                 }
             },
             WheelBore.ROUND_1_25_STRETCH : {
                 WheelSize.D5_W0_5_TEETH_9 : {
-                    WheelDurometer.A30 : { "model" : "wcp/WCP-1356", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1356", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.125 * pound },
-                    WheelDurometer.A45 : { "model" : "wcp/WCP-0406", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-0406", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.126 * pound },
-                    WheelDurometer.A60 : { "model" : "wcp/WCP-1357", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1357", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(76 / 255, 76 / 255, 76 / 255), "mass" : 0.133 * pound }
+                    WheelDurometer.A30 : { "model" : "wcp/WCP-1356", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1356", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.125 * pound },
+                    WheelDurometer.A45 : { "model" : "wcp/WCP-0406", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)", "vendor" : "West Coast Products", "partNumber" : "WCP-0406", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.126 * pound },
+                    WheelDurometer.A60 : { "model" : "wcp/WCP-1357", "name" : "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)", "vendor" : "West Coast Products", "partNumber" : "WCP-1357", "material" : WHEEL_MATERIALS["SILICONE"], "appearance" : color(64 / 255, 64 / 255, 64 / 255), "mass" : 0.133 * pound }
                 }
             }
         },
         WheelType.FLYWHEEL : {
             WheelBore.TRIANGLE_1_2 : {
                 WheelSize.D3_99_W0_5 : {
-                    WheelDurometer.NONE : { "model" : "wcp/WCP-2818", "name" : "4\" Stainless Flywheel (1/2\" Hex)", "vendor" : "West Coast Products", "partNumber" : "WCP-2818", "material" : WHEEL_MATERIALS["STAINLESS_STEEL"], "appearance" : color(198 / 255, 193 / 255, 188 / 255), "mass" : 0.998 * pound }
+                    WheelDurometer.NONE : { "model" : "wcp/WCP-2818", "name" : "4\" Stainless Flywheel (1/2\" Hex)", "vendor" : "West Coast Products", "partNumber" : "WCP-2818", "material" : WHEEL_MATERIALS["STAINLESS_STEEL"], "appearance" : color(179 / 255, 179 / 255, 179 / 255), "mass" : 0.998 * pound }
                 }
             }
         }
@@ -709,20 +709,20 @@ export const WHEELS = {
         WheelType.SMOOTHGRIP : {
             WheelBore.BEARING_1_125 : {
                 WheelSize.D6_W1_375 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-0144a", "name" : "6 in. SmoothGrip Wheel", "vendor" : "AndyMark", "partNumber" : "am-0144a", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(43 / 255, 43 / 255, 43 / 255), "mass" : 0.58 * pound }
+                    WheelDurometer.NONE : { "model" : "doc/am-0144a", "name" : "6 in. SmoothGrip Wheel", "vendor" : "AndyMark", "partNumber" : "am-0144a", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.58 * pound }
                 }
             }
         },
         WheelType.PLACTION : {
             WheelBore.BEARING_1_125 : {
                 WheelSize.D4_W1_625 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-0198", "name" : "4 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0198", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(43 / 255, 43 / 255, 43 / 255) }
+                    WheelDurometer.NONE : { "model" : "doc/am-0198", "name" : "4 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0198", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255) }
                 },
                 WheelSize.D6_W1_5 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-0199", "name" : "6 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0199", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(43 / 255, 43 / 255, 43 / 255) }
+                    WheelDurometer.NONE : { "model" : "doc/am-0199", "name" : "6 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0199", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255) }
                 },
                 WheelSize.D8_W1_625 : {
-                    WheelDurometer.NONE : { "model" : "doc/am-0512", "name" : "8 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0512", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(43 / 255, 43 / 255, 43 / 255) }
+                    WheelDurometer.NONE : { "model" : "doc/am-0512", "name" : "8 in. Plaction Wheel", "vendor" : "AndyMark", "partNumber" : "am-0512", "material" : WHEEL_MATERIALS["POLYCARBONATE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255) }
                 }
             }
         }
@@ -733,7 +733,7 @@ export const WHEELS = {
                 WheelSize.D2_W1 : {
                     WheelDurometer.A30 : { "model" : "rev/REV-21-2029", "name" : "ION Compliant Wheel - 2in - 1/2in Hex - Soft", "vendor" : "REV Robotics", "partNumber" : "REV-21-2029-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(200 / 255, 200 / 255, 200 / 255), "mass" : 18 * gram },
                     WheelDurometer.A40 : { "model" : "rev/REV-21-2030", "name" : "ION Compliant Wheel - 2in - 1/2in Hex - Medium", "vendor" : "REV Robotics", "partNumber" : "REV-21-2030-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(200 / 255, 200 / 255, 200 / 255), "mass" : 18 * gram },
-                    WheelDurometer.A60 : { "model" : "rev/REV-21-2031", "name" : "ION Compliant Wheel - 2in - 1/2in Hex - Hard", "vendor" : "REV Robotics", "partNumber" : "REV-21-2031-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(32 / 255, 32 / 255, 32 / 255), "mass" : 18 * gram }
+                    WheelDurometer.A60 : { "model" : "rev/REV-21-2031", "name" : "ION Compliant Wheel - 2in - 1/2in Hex - Hard", "vendor" : "REV Robotics", "partNumber" : "REV-21-2031-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 18 * gram }
                 }
             },
             WheelBore.MAX_SPLINE : {
@@ -770,8 +770,8 @@ export const WHEELS = {
             WheelBore.HEX_1_2 : {
                 WheelSize.D2_W0_5 : {
                     WheelDurometer.A30 : { "model" : "rev/REV-21-2044", "name" : "ION Grip Wheel - 2in - 1/2in Hex - Soft", "vendor" : "REV Robotics", "partNumber" : "REV-21-2044-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(202 / 255, 209 / 255, 238 / 255), "mass" : 23.8 * gram },
-                    WheelDurometer.A45 : { "model" : "rev/REV-21-2043", "name" : "ION Grip Wheel - 2in - 1/2in Hex - Medium", "vendor" : "REV Robotics", "partNumber" : "REV-21-2043-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(32 / 255, 32 / 255, 32 / 255), "mass" : 23.8 * gram },
-                    WheelDurometer.A60 : { "model" : "rev/REV-21-2026", "name" : "ION Grip Wheel - 2in - 1/2in Hex - Hard", "vendor" : "REV Robotics", "partNumber" : "REV-21-2026-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(32 / 255, 32 / 255, 32 / 255), "mass" : 23.8 * gram }
+                    WheelDurometer.A45 : { "model" : "rev/REV-21-2043", "name" : "ION Grip Wheel - 2in - 1/2in Hex - Medium", "vendor" : "REV Robotics", "partNumber" : "REV-21-2043-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 23.8 * gram },
+                    WheelDurometer.A60 : { "model" : "rev/REV-21-2026", "name" : "ION Grip Wheel - 2in - 1/2in Hex - Hard", "vendor" : "REV Robotics", "partNumber" : "REV-21-2026-PK4", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 23.8 * gram }
                 }
             }
         },
@@ -823,11 +823,11 @@ export const WHEELS = {
         WheelType.FLEX : {
             WheelBore.HEX_1_2 : {
                 WheelSize.D3_W1 : {
-                    WheelDurometer.A30 : { "model" : "ttb/squish-3in", "name" : "3 Inch Thrifty Squish Wheel", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0066", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(0 / 255, 0 / 255, 0 / 255), "mass" : 0.106 * pound },
-                    WheelDurometer.A60 : { "model" : "ttb/squish-3in", "name" : "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0376", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(0 / 255, 0 / 255, 0 / 255), "mass" : 0.106 * pound }
+                    WheelDurometer.A30 : { "model" : "ttb/squish-3in", "name" : "3 Inch Thrifty Squish Wheel", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0066", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.106 * pound },
+                    WheelDurometer.A60 : { "model" : "ttb/squish-3in", "name" : "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0376", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.106 * pound }
                 },
                 WheelSize.D4_W1 : {
-                    WheelDurometer.A30 : { "model" : "ttb/squish-4in", "name" : "4 Inch Thrifty Squish Wheel", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0057", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(0 / 255, 0 / 255, 0 / 255), "mass" : 0.21 * pound }
+                    WheelDurometer.A30 : { "model" : "ttb/squish-4in", "name" : "4 Inch Thrifty Squish Wheel", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0057", "material" : WHEEL_MATERIALS["TPE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.21 * pound }
                 }
             },
             WheelBore.HEX_1_2_STRETCH : {
@@ -847,8 +847,8 @@ export const WHEELS = {
         WheelType.SOLID_RUBBER : {
             WheelBore.HEX_1_2 : {
                 WheelSize.D2_W1 : {
-                    WheelDurometer.A45 : { "model" : "ttb/solid-2in", "name" : "2 Inch Solid Urethane Wheel - 45A durometer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0332", "material" : WHEEL_MATERIALS["URETHANE"], "appearance" : color(15 / 255, 15 / 255, 15 / 255), "mass" : 0.11 * pound },
-                    WheelDurometer.A60 : { "model" : "ttb/solid-2in", "name" : "2 Inch Solid Urethane Wheel - 60A durometer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0369", "material" : WHEEL_MATERIALS["URETHANE"], "appearance" : color(15 / 255, 15 / 255, 15 / 255), "mass" : 0.11 * pound }
+                    WheelDurometer.A45 : { "model" : "ttb/solid-2in", "name" : "2 Inch Solid Urethane Wheel - 45A durometer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0332", "material" : WHEEL_MATERIALS["URETHANE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.11 * pound },
+                    WheelDurometer.A60 : { "model" : "ttb/solid-2in", "name" : "2 Inch Solid Urethane Wheel - 60A durometer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0369", "material" : WHEEL_MATERIALS["URETHANE"], "appearance" : color(55 / 255, 55 / 255, 55 / 255), "mass" : 0.11 * pound }
                 },
                 WheelSize.D3_W1 : {
                     WheelDurometer.A45 : { "model" : "ttb/solid-3in", "name" : "3 Inch Solid Urethane Wheel - 45A durometer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0334", "material" : WHEEL_MATERIALS["URETHANE"], "appearance" : color(157 / 255, 207 / 255, 237 / 255), "mass" : 0.13 * pound },

@@ -31,7 +31,7 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "profile": [[0, -1], [6, -1], [6, 2.5], [4.2, 2.5], [4, 2.3], [4, 0], [0, 0]]
         },
         {
@@ -134,13 +134,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "when": { "falconShaft": ["LONG"] },
             "profile": [[0, -0.5], [4, -0.5], [4, 2.3], [3.98, 2.3], [3.98, 34.04], [3.22, 34.8], [0, 34.8]]
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconShaft": ["LONG"] },
             "profile": [[0, 19.72], [1.73, 19.72], [1.73, 35], [0, 35]],
@@ -148,13 +148,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "when": { "falconShaft": ["SHORT"] },
             "profile": [[0, -0.5], [4, -0.5], [4, 2.3], [3.98, 2.3], [3.98, 13.14], [3.22, 13.9], [0, 13.9]]
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconShaft": ["SHORT"] },
             "profile": [[0, -2.2], [1.73, -2.2], [1.73, 14], [0, 14]],
@@ -162,13 +162,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "when": { "falconShaft": ["KEYED_8MM"] },
             "profile": [[0, -0.5], [4, -0.5], [4, 34.55], [3.75, 34.8], [0, 34.8]]
         },
         {
             "op": "extrude",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconShaft": ["KEYED_8MM"] },
             "shapes": [
@@ -183,7 +183,7 @@
         },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "falconShaft": ["KEYED_8MM"] },
             "profile": [[0, 25.28], [2.02, 25.28], [2.02, 35], [0, 35]],

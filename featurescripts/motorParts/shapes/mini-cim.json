@@ -21,32 +21,32 @@
     ],
     "operations": [
         { "op": "revolve", "color": "#373737", "profile": [[0, -76.99], [32, -76.99], [32, -8.23], [0, -8.23]] },
-        { "op": "revolve", "color": "#a5a5a5", "profile": [[0, -1], [4, -1], [4, 13.53], [0, 13.53]] },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, -1], [4, -1], [4, 13.53], [0, 13.53]] },
         {
             "op": "revolve",
-            "color": "#a5a5a5",
+            "color": "#c6c6c6",
             "when": { "miniCimCutShaft": ["false"] },
             "profile": [[0, 13.43], [4, 13.43], [4, 35.1], [3.5, 35.6], [0, 35.6]]
         },
         {
             "op": "revolve",
-            "color": "#a5a5a5",
+            "color": "#c6c6c6",
             "when": { "miniCimEncoder": ["CIMCODER", "CIMCODER_256"], "miniCimCutShaft": ["true"] },
             "profile": [[0, 13.43], [4, 13.43], [4, 21.47], [0, 21.47]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "profile": [[0, -90.22], [14.02, -90.22], [15.04, -89.2], [15.04, -85.22], [31.04, -85.22], [31.88, -84.38], [31.88, -76.99], [0, -76.99]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "profile": [[0, -8.23], [31.88, -8.23], [31.88, -0.84], [31.04, 0], [9.53, 0], [9.53, 2.98], [8.51, 4], [0, 4]]
         },
         {
             "op": "extrude",
-            "color": "#a5a5a5",
+            "color": "#c6c6c6",
             "cut": true,
             "plane": { "origin": [2.8, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
             "shapes": [
@@ -59,7 +59,7 @@
         },
         {
             "op": "extrude",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "shapes": [{ "circle": [25.4, 0, 2.02] }, { "circle": [-25.4, 0, 2.02] }],
             "from": -13.61,
@@ -89,13 +89,13 @@
         },
         {
             "op": "revolve",
-            "color": "#eaeaea",
+            "color": "#e6e6e6",
             "when": { "miniCimEncoder": ["CIMCODER", "CIMCODER_256"] },
             "profile": [[4.76, -0.01], [30.48, -0.01], [30.2, 7.94], [9.53, 7.94], [9.53, 9.52], [4.76, 9.52]]
         },
         {
             "op": "extrude",
-            "color": "#eaeaea",
+            "color": "#e6e6e6",
             "cut": true,
             "when": { "miniCimEncoder": ["CIMCODER", "CIMCODER_256"] },
             "pattern": { "count": 4 },

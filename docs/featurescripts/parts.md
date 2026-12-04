@@ -98,7 +98,8 @@ components do, each at its own material's density, as a mass override. Its open 
 
 The motors (`motorParts/`) are each a shape file of operations: revolves and extrudes, each added or cut, colored,
 and built only with the choices its `when` names (see `motorPartTables.ts`'s `MotorShape`). They're measured from
-FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is.
+FRCDesignLib's simplified models, accessories and all, so each configuration is one part colored as FRCDesignLib's is,
+in the nearest of its color standards.
 A cut can mark its holes (`hole`): tapped, with cosmetic threads, or clearance, as std's Hole feature marks them. A
 motor's `decals` place its vendor's artwork on its faces. `fs/tests/featurescript/motor-parts.test.ts` checks each
 motor's face against Robot motor's (`motor/motorTables.ts`): its tapped holes' screws, bolt circles and angles, and its

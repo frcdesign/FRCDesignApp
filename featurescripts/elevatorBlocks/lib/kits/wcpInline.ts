@@ -11,7 +11,7 @@ import { cut, hole, polygon, prism, revolved, roundedRect, slot, tube } from "..
 
 const ALUMINUM_CLEAR = [230, 230, 230] as const;
 const STEEL_GRAY = [179, 179, 179] as const;
-const PRINTED_BLACK = [40, 40, 40] as const;
+const PRINTED_BLACK = [55, 55, 55] as const;
 
 // The dowel pin's axis, sunk 0.001 into the channel's floor so the kit unites, and the shoulder bolts'
 const PIN: P2 = [0.374, 0.5];

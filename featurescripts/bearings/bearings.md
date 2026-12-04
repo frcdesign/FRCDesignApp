@@ -51,7 +51,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | Bearing | `<size> <bore> <type> Bearing (<OD> OD x <width>)`, with any seal but shields after its dimensions: `1/2 in Rounded Hex Flanged Bearing (1.125 in OD x 0.313 in)`, `3/8 in Round Radial Bearing (0.875 in OD x 0.281 in, Sealed)`, `8 mm Round Flanged Bearing (16 mm OD x 5 mm)`, `8 mm REX Flanged Bearing (14 mm OD x 5 mm)`; R166ZZEE's dimensions are `0.375 in OD x 0.156 in (extended inner race)` |
 
 Every ball bearing has the same colors, whatever its vendor's model has or it's made of: its races in the standards' steel grey
-(#B3B3B3), with shields of #ABA99C or black seals between them, as WCP's models color them (WCP-0785). Each is steel, but some of McMaster-Carr's, which are 440C stainless.
+(#B3B3B3), with shields in the standards' bearing recess (#CAC1A4) or black seals between them. Each is steel, but some of McMaster-Carr's, which are 440C stainless.
 Each has its vendor
 as its Vendor, its part number, and its link as its description, where the vendor has them; Generic has no vendor or
 link, and its part number is the bearing's designation (`FR8ZZ-HexHD`) where FRCDesign gives one.

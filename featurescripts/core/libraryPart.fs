@@ -14,11 +14,6 @@ export import(path : "core/sketchData.fs", version : "");
 export const PROFILE_PLANE = plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION);
 
 /**
- * Aluminum gears' color, #DED3B5: WCP's.
- */
-export const ALUMINUM_GEAR_COLOR = color(222 / 255, 211 / 255, 181 / 255);
-
-/**
  * Sketches on `PROFILE_PLANE` with `draw` (a function of the sketch), and revolves its regions all the way about the
  * Z axis.
  *

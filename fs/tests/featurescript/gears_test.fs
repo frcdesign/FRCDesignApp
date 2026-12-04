@@ -288,10 +288,10 @@ export function testGearsAreTheirVendorsMaterialAndColor()
 {
     const wcp = gearMaterial(gear(GearBore.HEX_1_2, GearTeeth.T40_ALUMINUM), GearVendor.WCP);
     expectEqual(wcp.material, ALUMINUM_7075);
-    expectEqual(wcp.appearance, color(222 / 255, 211 / 255, 181 / 255));
+    expectEqual(wcp.appearance, WCP_ALUMINUM_GEAR);
     const am = GEARS[GearVendor.AM][GearPitch.DP_20][GearBore.HEX_1_2];
-    expectEqual(gearMaterial(am[GearTeeth.T40_ALUMINUM_POCKETED], GearVendor.AM).material, ALUMINUM);
-    expectEqual(gearMaterial(am[GearTeeth.T40_STEEL], GearVendor.AM).appearance, ZINC_COATED_STEEL);
+    expectEqual(gearMaterial(am[GearTeeth.T40_ALUMINUM_POCKETED], GearVendor.AM), { "material" : ALUMINUM, "appearance" : ANDYMARK_ALUMINUM_GEAR });
+    expectEqual(gearMaterial(am[GearTeeth.T40_STEEL], GearVendor.AM).appearance, MEDIUM_GRAY);
     const brass = GEARS[GearVendor.REV][GearPitch.DP_32][GearBore.RS550][GearTeeth.T12_BRASS];
     expectEqual(gearMaterial(brass, GearVendor.REV).appearance, BRASS_YELLOW);
 }

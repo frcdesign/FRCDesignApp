@@ -88,7 +88,8 @@ Its material is its own, at that material's usual density, since no vendor publi
 - Its metal for a flywheel.
 
 Its appearance is its model's main colour, or its durometer's where one model serves every durometer: AndyMark's (35A
-green, 40A orange, 50A blue, 60A black, 80A gray).
+green, 40A orange, 50A blue, 60A black, 80A gray). A model's black is the standards' general black (#373737), WCP's
+#4C4C4C its lighter black (#404040), and WCP's stainless flywheel steel grey (#B3B3B3) (`STANDARD_COLORS`).
 
 AndyMark's Stealth wheels and Sushi rollers are a TPU tread, in the durometer's colour, over a black polycarbonate hub.
 The part is the hub's colour, and the tread's faces are the durometer's: its crown, and the ring on each face.

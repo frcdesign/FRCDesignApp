@@ -353,8 +353,12 @@ const hexColor = (hex: string): string => {
     return `color(${r} / 255, ${g} / 255, ${b} / 255)`;
 };
 
+// Models' colours that stand for one of FRCDesignLib's color standards: black rubber and plastic, and stainless steel
+const STANDARD_COLORS: Record<string, string> = { "#000000": "#373737", "#0F0F0F": "#373737", "#202020": "#373737", "#4C4C4C": "#404040", "#C6C1BC": "#B3B3B3" };
+
 function wheelFields(wheel: CatalogWheel): string {
-    const color = wheel.color ?? MEASURED[wheel.model]?.color ?? "#373737";
+    const measured = MEASURED[wheel.model]?.color;
+    const color = wheel.color ?? (measured === undefined ? "#373737" : (STANDARD_COLORS[measured.toUpperCase()] ?? measured));
     const mass = wheel.partNumber === undefined ? undefined : publishedMass(wheel.partNumber);
     const hubColor = TREADS[wheel.model]?.hubColor;
     return fields({

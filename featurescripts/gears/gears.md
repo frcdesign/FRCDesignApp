@@ -54,8 +54,9 @@ Description (`gearUrl`: WCP's page for it, or a search of AndyMark's or REV's si
 and color (`gearMaterial`), set with the other part sets' `setPartProperties`:
 
 - WCP's aluminum is Aluminum - 7075 (`ALUMINUM_7075`; WCP's drawings say 7075-T6), AndyMark's Aluminum - 6061, as
-  AndyMark doesn't say. Every aluminum gear is #DED3B5.
-- Steel is Steel (4140): black, but AndyMark's, which is zinc plated (`ZINC_COATED_STEEL`).
+  AndyMark doesn't say. WCP's are the standards' WCP aluminum gear color (`WCP_ALUMINUM_GEAR`, #DFD4B6), AndyMark's
+  its AndyMark aluminum gear color (`ANDYMARK_ALUMINUM_GEAR`, #A69E96).
+- Steel is Steel (4140): black, but AndyMark's, which is zinc plated, medium grey (`MEDIUM_GRAY`).
 - REV's 32 DP 550 pinion is Brass, `BRASS_YELLOW`.
 
 Engraved on WCP's, as its STEP files have it: `14T`, `16T-CD`, `20DP`, `24T - 20DP` and `WCP`. AndyMark's and REV's

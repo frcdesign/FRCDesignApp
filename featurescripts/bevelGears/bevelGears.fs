@@ -96,7 +96,7 @@ export const libraryBevelGear = defineFeature(function(context is Context, id is
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         const aluminum = gear.material == BevelGearMaterial.ALUMINUM;
-        setPartProperties(context, body, gear, aluminum ? ALUMINUM_7075 : STEEL, aluminum ? ALUMINUM_GEAR_COLOR : BLACK);
+        setPartProperties(context, body, gear, aluminum ? ALUMINUM_7075 : STEEL, aluminum ? WCP_ALUMINUM_GEAR : BLACK);
     });
 
 // The plane through the axis its sections are sketched on: x out from the axis, y up it

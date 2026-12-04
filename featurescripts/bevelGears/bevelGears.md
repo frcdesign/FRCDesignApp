@@ -46,7 +46,7 @@ The configuration only offers what's made, so these show only in the feature's o
 
 Each has its vendor's short name as its Vendor, its part number, and where it's sold as its Description (WCP's bevel
 gears page, or a search of AndyMark's or ThriftyBot's site for its part number), set by `setPartProperties`. Aluminum gears are Aluminum - 7075 (`ALUMINUM_7075`;
-WCP's are 7075-T6), #DED3B5; steel ones Steel, black.
+WCP's are 7075-T6), in the standards' WCP aluminum gear color (`WCP_ALUMINUM_GEAR`, #DFD4B6); steel ones Steel, black.
 
 Its mass is its vendor's published weight, exactly, as a mass override (`lib/weights.ts`); its material keeps its
 real density. AndyMark publishes each gear's weight, and The Thrifty Bot its v1 pair's (TTB-S-015, TTB-S-016). These

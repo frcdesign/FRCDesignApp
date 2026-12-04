@@ -33,7 +33,9 @@ Vendor options are left out: the part is already simple, and Vendor only names w
 
 Each has its vendor's short name (WCP, REV, VEX, CTRE, AndyMark, ThriftyBot) and its part number. Its material is
 its housing's, Aluminum - 6061. Its mass override is its vendor's published weight, plus what each accessory chosen
-adds (the shape file's `masses`, `motorMass`). Each face is colored as FRCDesignLib's model colors it. Its tapped holes carry hole attributes and
+adds (the shape file's `masses`, `motorMass`). Each face is colored as FRCDesignLib's model colors it, in the nearest of FRCDesignLib's color standards (shafts medium grey,
+black wires and Powerpoles dark black, RedLine bodies their own). The RS-775's light blue back plates and the Minion's
+lime green are their own colors, which the standards don't have. Its tapped holes carry hole attributes and
 cosmetic threads, and its clearance holes hole attributes, as std's Hole feature gives them.
 
 ## How it works

@@ -54,22 +54,22 @@
         }
     ],
     "operations": [
-        { "op": "revolve", "color": "#cbcbcb", "profile": [[0, -60], [5, -60], [5, -10], [0, -10]] },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, -60], [5, -60], [5, -10], [0, -10]] },
         {
             "op": "revolve",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "when": { "rs775Type": ["PRO"] },
             "profile": [[0, 2.6], [4.95, 2.6], [4.95, 4], [7.48, 4], [8.75, 2.73], [8.75, 0], [18.86, 0], [21.15, -2.29], [21.15, -65.51], [20.3, -65.51], [20.3, -64.49], [8.75, -64.49], [8.75, -70.08], [6.6, -70.08], [5.52, -72.11], [4.96, -71.82], [5.88, -70.08], [0, -70.08]]
         },
         {
             "op": "revolve",
-            "color": "#cedae4",
+            "color": "#cfdbe5",
             "when": { "rs775Type": ["REDLINE"] },
             "profile": [[0, 2.6], [4.95, 2.6], [4.95, 4], [7.48, 4], [8.75, 2.73], [8.75, 0], [18.86, 0], [21.15, -2.29], [21.15, -65.51], [20.3, -65.51], [20.3, -64.49], [8.75, -64.49], [8.75, -70.08], [6.6, -70.08], [5.52, -72.11], [4.96, -71.82], [5.88, -70.08], [0, -70.08]]
         },
         {
             "op": "extrude",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "when": { "rs775Type": ["PRO"] },
             "shapes": [
                 {
@@ -81,7 +81,7 @@
         },
         {
             "op": "extrude",
-            "color": "#cedae4",
+            "color": "#cfdbe5",
             "when": { "rs775Type": ["REDLINE"] },
             "shapes": [
                 {
@@ -93,7 +93,7 @@
         },
         {
             "op": "extrude",
-            "color": "#cbcbcb",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "rs775Type": ["PRO"] },
             "shapes": [{ "circle": [14.5, 0, 1.65] }, { "circle": [-14.5, 0, 1.65] }],
@@ -103,7 +103,7 @@
         },
         {
             "op": "extrude",
-            "color": "#cedae4",
+            "color": "#cfdbe5",
             "cut": true,
             "when": { "rs775Type": ["REDLINE"] },
             "shapes": [{ "circle": [14.5, 0, 1.65] }, { "circle": [-14.5, 0, 1.65] }],
@@ -113,7 +113,7 @@
         },
         {
             "op": "extrude",
-            "color": "#b2b2b2",
+            "color": "#b3b3b3",
             "when": { "rs775Type": ["PRO"] },
             "shapes": [
                 {
@@ -125,7 +125,7 @@
         },
         {
             "op": "extrude",
-            "color": "#c80202",
+            "color": "#c90202",
             "when": { "rs775Type": ["REDLINE"] },
             "shapes": [
                 {
@@ -135,7 +135,7 @@
             "from": -41.1,
             "to": -7.1
         },
-        { "op": "revolve", "color": "#cccccc", "profile": [[0, 2.6], [4.95, 2.6], [4.95, 2.73], [0, 2.73]] },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, 2.6], [4.95, 2.6], [4.95, 2.73], [0, 2.73]] },
         { "op": "revolve", "color": "#b3b3b3", "profile": [[0, 2], [2.5, 2], [2.5, 12.55], [2.25, 12.8], [0, 12.8]] },
         {
             "op": "revolve",
@@ -144,7 +144,7 @@
         },
         {
             "op": "extrude",
-            "color": "#2d2d2d",
+            "color": "#191919",
             "cut": true,
             "plane": { "origin": [18.97, 0, -45.99], "normal": [1, 0, 0], "x": [0, 1, 0] },
             "pattern": { "count": 4, "start": 41.1 },
@@ -158,7 +158,7 @@
         },
         {
             "op": "extrude",
-            "color": "#2d2d2d",
+            "color": "#191919",
             "cut": true,
             "shapes": [
                 {
@@ -179,7 +179,7 @@
         },
         {
             "op": "extrude",
-            "color": "#2d2d2d",
+            "color": "#191919",
             "cut": true,
             "shapes": [
                 {
@@ -200,7 +200,7 @@
         },
         {
             "op": "extrude",
-            "color": "#0a0a0a",
+            "color": "#191919",
             "pattern": { "count": 2 },
             "shapes": [
                 { "path": [[14.86, -7.39], [18.91, -7.39], { "through": [20.3, 0] }, [18.91, 7.39], [14.86, 7.39]] }

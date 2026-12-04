@@ -6,6 +6,7 @@ import(path : "onshape/std/externalThread.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/choices.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
@@ -32,7 +33,6 @@ const NUT_CHAMFER_ANGLE = 30 * degree;
 const NYLOCK_CHAMFER_ANGLE = 25 * degree;
 // How far a nylock's nylon insert sits below the top of its dome
 const NYLON_RECESS = 0.009 * inch;
-const NYLON_COLOR = color(1, 1, 1);
 
 annotation { "Feature Type Name" : "Screw",
         "Feature Type Description" : "A standard screw from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -353,7 +353,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
         {
             const nylon = qOwnedByBody(body, EntityType.FACE)->qGeometry(GeometryType.PLANE)
                 ->qContainsPoint(vector((size.tapDrillDiameter + nut.insertDiameter) / 4, 0 * meter, nut.height - NYLON_RECESS));
-            setProperty(context, { "entities" : nylon, "propertyType" : PropertyType.APPEARANCE, "value" : NYLON_COLOR });
+            setProperty(context, { "entities" : nylon, "propertyType" : PropertyType.APPEARANCE, "value" : WHITE });
         }
     });
 

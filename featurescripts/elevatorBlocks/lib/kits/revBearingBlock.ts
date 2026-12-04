@@ -7,7 +7,7 @@ import type { P3, Step } from "../blockGeometry.ts";
 import { circle, cut, hole, prism, rect, revolved } from "../blockGeometry.ts";
 
 const BLACK_ANODIZE: [number, number, number] = [55, 55, 55];
-const BLACK_OXIDE: [number, number, number] = [25, 25, 25];
+const BLACK_OXIDE: [number, number, number] = [55, 55, 55];
 
 // The round bar's axis (kit Y), at x 0, z 0.25
 const AXIS_Z = 0.25;

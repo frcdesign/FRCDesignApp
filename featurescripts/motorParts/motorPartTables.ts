@@ -3,7 +3,7 @@
  * its accessories (back caps, shafts, encoders, controllers) built into it.
  *
  * Each motor is a file in `shapes/` (see `MotorShape`), measured from FRCDesignLib's simplified model of it and colored
- * as that model is, face by face. The studio asks Motor first, then shows only that motor's own options, as
+ * as that model is, face by face, in the color standard nearest each of its colors. The studio asks Motor first, then shows only that motor's own options, as
  * FRCDesignLib's Part Studio or assembly of it does, less its Simplified Model and Vendor: the part is already simple,
  * and Vendor only names who sells it.
  *
@@ -63,7 +63,7 @@ export interface Hole {
 export type When = Record<string, string[]>;
 
 interface Operation {
-    /** `#rrggbb`: the faces it makes, as FRCDesignLib colors them. The motor's first operation's is the part's own. */
+    /** `#rrggbb`: the faces it makes, one of FRCDesignLib's color standards. The motor's first operation's is the part's own. */
     color: string;
     /** Only built with these choices (every input named, one of its options). */
     when?: When;

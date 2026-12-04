@@ -26,19 +26,19 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "when": { "neoCutShaft": ["false"] },
             "profile": [[0, 3.5], [4, 3.5], [4, 34.49], [3.49, 35], [0, 35]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "when": { "neoCutShaft": ["true"] },
             "profile": [[0, 3.5], [4, 3.5], [4, 13.53], [0, 13.53]]
         },
         {
             "op": "extrude",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "neoVersion": ["V1_0"] },
             "plane": { "origin": [0, -2.85, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
@@ -48,7 +48,7 @@
         },
         {
             "op": "extrude",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "neoVersion": ["V1_1"] },
             "plane": { "origin": [0, -2.8, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
@@ -58,7 +58,7 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "when": { "neoVersion": ["V1_1"], "neoCutShaft": ["false"] },
             "profile": [[0, 19.92], [2.02, 19.92], [2.02, 35.5], [0, 35.5]],
@@ -134,7 +134,7 @@
         },
         {
             "op": "extrude",
-            "color": "#4d4d4d",
+            "color": "#404040",
             "plane": { "origin": [0, 0, 0], "normal": [0.707107, -0.707107, 0], "x": [0.707107, 0.707107, 0] },
             "shapes": [{ "circle": [7.03, -5.42, 2] }],
             "from": 34,

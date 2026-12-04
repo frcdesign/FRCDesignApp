@@ -154,21 +154,21 @@
         },
         {
             "op": "extrude",
-            "color": "#e5eaed",
+            "color": "#e1e7ec",
             "shapes": [{ "circle": [16.23, -6.3, 2.78] }, { "circle": [16.23, 6.3, 2.78] }],
             "from": -64.04,
             "to": -63.9
         },
         {
             "op": "extrude",
-            "color": "#e5eaed",
+            "color": "#e1e7ec",
             "shapes": [{ "circle": [10.19, -11.89, 3.57] }, { "circle": [10.19, 11.89, 3.57] }],
             "from": -67.21,
             "to": -67.05
         },
         {
             "op": "extrude",
-            "color": "#e5eaed",
+            "color": "#e1e7ec",
             "cut": true,
             "shapes": [{ "circle": [16.23, -6.3, 1.13] }, { "circle": [16.23, 6.3, 1.13] }],
             "from": -64.1,
@@ -177,7 +177,7 @@
         },
         {
             "op": "extrude",
-            "color": "#e5eaed",
+            "color": "#e1e7ec",
             "cut": true,
             "shapes": [{ "circle": [10.19, -11.89, 1.83] }, { "circle": [10.19, 11.89, 1.83] }],
             "from": -67.3,
@@ -211,13 +211,13 @@
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "cut": true,
             "profile": [[4.34, 4.56], [7.75, 4.56], [8, 4.31], [8, 4.51], [8.25, 4.76], [8.35, 4.86], [4.34, 4.86]]
         },
         {
             "op": "revolve",
-            "color": "#cccccc",
+            "color": "#c6c6c6",
             "profile": [[0, 5.56], [3.97, 5.56], [3.97, 36.39], [3, 37.36], [0, 37.36]]
         },
         {

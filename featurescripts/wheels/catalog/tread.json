@@ -31,7 +31,7 @@
             "name": "6 in. SmoothGrip Wheel",
             "model": "doc/am-0144a",
             "material": "POLYCARBONATE",
-            "color": "#2B2B2B"
+            "color": "#373737"
         },
         {
             "vendor": "AM",
@@ -45,7 +45,7 @@
             "name": "4 in. Plaction Wheel",
             "model": "doc/am-0198",
             "material": "POLYCARBONATE",
-            "color": "#2B2B2B"
+            "color": "#373737"
         },
         {
             "vendor": "AM",
@@ -59,7 +59,7 @@
             "name": "6 in. Plaction Wheel",
             "model": "doc/am-0199",
             "material": "POLYCARBONATE",
-            "color": "#2B2B2B"
+            "color": "#373737"
         },
         {
             "vendor": "AM",
@@ -73,7 +73,7 @@
             "name": "8 in. Plaction Wheel",
             "model": "doc/am-0512",
             "material": "POLYCARBONATE",
-            "color": "#2B2B2B"
+            "color": "#373737"
         }
     ]
 }
