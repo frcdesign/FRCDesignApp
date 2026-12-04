@@ -112,11 +112,6 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
             bodies = append(bodies, revolveHole(context, id + ("post" ~ i ~ "_" ~ k), ring, angle));
         }
     }
-    // The turned bodies first: OpenCascade crashes uniting a flange with the core and the teeth at once (WCP-0662)
-    opBoolean(context, id + "turned", {
-                "tools" : qUnion(bodies),
-                "operationType" : BooleanOperationType.UNION
-            });
     opBoolean(context, id + "union", {
                 "tools" : qUnion(concatenateArrays([[body], bodies])),
                 "operationType" : BooleanOperationType.UNION
@@ -140,15 +135,16 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
 
 /**
  * A flange's half section, from the axis and the teeth's end `edge` out: flat, or flared beyond its flat diameter; or
- * a molded one's, its rim chamfered toward the teeth and rounded on its face. It reaches into the core, inside `core`,
- * so they overlap rather than meet face to face. `at` places a radius and height.
+ * a molded one's, its rim chamfered toward the teeth and rounded on its face; annular where it has an inner diameter.
+ * It reaches into the core, inside `core`, or an annular one into the teeth, so they overlap rather than meet face to
+ * face. `at` places a radius and height.
  */
 function sketchFlange(sketch is Sketch, flange is map, edge is ValueWithUnits, core is ValueWithUnits, at is function)
 {
     const rim = flange.diameter / 2;
     const face = edge + flange.thickness;
     const inner = flange.innerDiameter == undefined ? 0 * meter : flange.innerDiameter / 2;
-    const into = flange.innerDiameter == undefined ? [at(0 * meter, edge - CORE_OVERLAP), at(core, edge - CORE_OVERLAP), at(core, edge)] : [at(inner, edge)];
+    const into = flange.innerDiameter == undefined ? [at(0 * meter, edge - CORE_OVERLAP), at(core, edge - CORE_OVERLAP), at(core, edge)] : [at(inner, edge - CORE_OVERLAP)];
     if (flange.chamfer != undefined)
     {
         const round = flange.round;
