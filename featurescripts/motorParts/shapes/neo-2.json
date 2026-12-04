@@ -1,0 +1,136 @@
+{
+    "id": "NEO_2",
+    "name": "NEO 2.0",
+    "part": { "name": "NEO 2.0 Brushless Motor", "vendor": "REV", "partNumber": "REV-21-1653" },
+    "mass": 0.3638,
+    "source": "FRCDesignLib's NEO 2.0 Brushless Motor, simplified (Motors & Servos, 1a8ba92802371b4fd7dbfef0); checked against REV-21-1653-DR. The 15T spline is its 8 mm outer diameter; the connector's latch, the flange's 1 mm fillets and the pilot's seal groove are left out.",
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, -47.9], [21.75, -47.9], [24.65, -45], [24.65, -10.9], [30, -5.55], [30, 0], [9.5, 0], [9.5, 3.5], [0, 3.5]]
+        },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, -48], [21.65, -48], [21.75, -47.9], [0, -47.9]] },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "path": [[12.9, -5], [26, -5], [26, 5], [12.9, 5], { "through": [7.9, 0] }] },
+                { "path": [[-12.9, 5], [-26, 5], [-26, -5], [-12.9, -5], { "through": [-7.9, 0] }] }
+            ],
+            "from": -48.5,
+            "to": -44
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [-12.76, 25.4, 12.76, 32] }, { "rect": [-12.76, -32, 12.76, -25.4] }],
+            "from": -12,
+            "to": 0.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                {
+                    "path": [[29.44, 9.01], [20.95, 21.14], { "through": [17.38, 24.27] }, [12.76, 25.4], [12.76, 32], [32, 32], [32, 9.01]]
+                },
+                {
+                    "path": [[-32, 9.01], [-32, 32], [-12.76, 32], [-12.76, 25.4], { "through": [-17.38, 24.27] }, [-20.95, 21.14], [-29.44, 9.01]]
+                },
+                {
+                    "path": [[-29.44, -9.01], [-20.95, -21.14], { "through": [-17.38, -24.27] }, [-12.76, -25.4], [-12.76, -32], [-32, -32], [-32, -9.01]]
+                },
+                {
+                    "path": [[32, -9.01], [32, -32], [12.76, -32], [12.76, -25.4], { "through": [17.38, -24.27] }, [20.95, -21.14], [29.44, -9.01]]
+                }
+            ],
+            "from": -12,
+            "to": 0.5
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "circle": [25.4, 0, 2.02] },
+                { "circle": [17.96, 17.96, 2.02] },
+                { "circle": [-17.96, 17.96, 2.02] },
+                { "circle": [-25.4, 0, 2.02] },
+                { "circle": [-17.96, -17.96, 2.02] },
+                { "circle": [17.96, -17.96, 2.02] }
+            ],
+            "from": -11.87,
+            "to": 0.5,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "pattern": { "count": 1, "start": 22.5 },
+            "shapes": [
+                {
+                    "path": [[16.97, -5], [40, -5], [40, 5], [16.97, 5], { "through": [14.85, 4.12] }, [13.97, 2], [13.97, -2], { "through": [14.85, -4.12] }]
+                }
+            ],
+            "from": -11.3,
+            "to": -3
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "pattern": { "count": 1, "start": 22.5 },
+            "shapes": [{ "path": [[20.47, -2], [40, -2], [40, 2], [20.47, 2], { "through": [18.47, 0] }] }],
+            "from": -3,
+            "to": 0.5
+        },
+        {
+            "op": "extrude",
+            "color": "#fdfbe0",
+            "pattern": { "count": 1, "start": 22.5 },
+            "shapes": [{ "rect": [15.5, -4, 25.12, 4] }],
+            "from": -11.3,
+            "to": -4.05
+        },
+        { "op": "revolve", "color": "#373737", "cut": true, "profile": [[0, 2.6], [8, 2.6], [8, 3.6], [0, 3.6]] },
+        { "op": "revolve", "color": "#b3b3b3", "profile": [[0, 2.6], [8, 2.6], [8, 2.7], [0, 2.7]] },
+        { "op": "revolve", "color": "#373737", "profile": [[3.9, 2.6], [4.83, 2.6], [4.83, 3.5], [3.9, 3.5]] },
+        { "op": "revolve", "color": "#c6c6c6", "profile": [[0, 2.6], [4, 2.6], [4, 34.75], [3.75, 35], [0, 35]] },
+        {
+            "op": "revolve",
+            "color": "#c6c6c6",
+            "cut": true,
+            "profile": [[0, 14.74], [2.02, 15.95], [2.02, 35.5], [0, 35.5]],
+            "hole": { "thread": "NO_10_32", "mouth": 35 }
+        },
+        {
+            "op": "extrude",
+            "color": "#ffffff",
+            "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "shapes": [{ "circle": [-4.5, -7.8, 2.22] }],
+            "from": 20,
+            "to": 32.4
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "shapes": [{ "circle": [-9, -7.8, 2.22] }],
+            "from": 20,
+            "to": 32.4
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "plane": { "origin": [0, 0, 0], "normal": [1, 0, 0], "x": [0, 1, 0] },
+            "shapes": [{ "circle": [-13.5, -7.8, 2.22] }],
+            "from": 20,
+            "to": 32.4
+        }
+    ]
+}
