@@ -1,5 +1,6 @@
 /** `createApp` binds `productionAuth` onto every request; routes ask through `c.var`. */
 import { env as processEnv } from "process";
+import { HttpStatus } from "http-status-ts";
 import { OAuthApi } from "../../lib/onshape/client";
 import { tokenFromStaging } from "../preview-auth/staging-token";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
@@ -29,6 +30,21 @@ import { PERSONAL_COMPANY_ID } from "./personal-company";
 
 /** Stable fake user id used for FORCE_SIGNED_IN testing sessions. */
 const FORCE_SIGNED_IN_USER_ID = "force-signed-in-user";
+
+/** FORCE_SIGNED_IN's: it sends nothing, so only a call Emulate Onshape answers succeeds. */
+class SessionlessApi extends OAuthApi {
+    constructor() {
+        super("", () => Promise.reject(new Error("No Onshape session")));
+    }
+
+    protected override _request(): Promise<Response> {
+        return Promise.resolve(
+            new Response("No Onshape session", {
+                status: HttpStatus.UNAUTHORIZED
+            })
+        );
+    }
+}
 
 /** New tokens for a session, saved to it: from Onshape, or for a Preview's, from staging. */
 async function refreshSession(
@@ -243,7 +259,10 @@ async function rememberOverriddenUser(
 
 /** getAccessLevel falls back to USER without a real session. */
 export const productionAuth: AuthResolver = (c) => ({
-    getOnshapeApi: () => getOnshapeApi(c),
+    getOnshapeApi: () =>
+        isForceSignedIn(c)
+            ? Promise.resolve(new SessionlessApi())
+            : getOnshapeApi(c),
     getUserId: () => {
         // FORCE_SIGNED_IN has no real Onshape session; use a stable fake id.
         if (isForceSignedIn(c)) {

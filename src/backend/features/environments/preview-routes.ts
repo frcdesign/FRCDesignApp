@@ -9,11 +9,13 @@ import { getSessionId } from "../auth/session";
 import { isPreview } from "./choice";
 import { SEED_PREVIEW } from "./names";
 import {
+    archiveRenderSources,
     copyObjectsPage,
     deletePage,
     finalizeSeed,
     getSeedStatus,
     markArchived,
+    restoreRenderSources,
     SEED_BLOB_PREFIX,
     startSeedBuild
 } from "./seed";
@@ -54,13 +56,19 @@ function seedArchive(c: AppContext): R2Bucket {
 
 const CursorQuery = z.object({ cursor: z.string().optional() });
 
-/** POST /api/preview/restore-seed?cursor=: copies a page of the seed's thumbnails in. */
+/**
+ * POST /api/preview/restore-seed?cursor=: copies a page of the seed's
+ * thumbnails in, after its render sources on the first.
+ */
 previewRoutes.post(
     "/preview/restore-seed",
     validate("query", CursorQuery),
     async (c) => {
         requirePreview(c);
         const { cursor } = c.req.valid("query");
+        if (cursor === undefined) {
+            await restoreRenderSources(seedArchive(c), c.env.PARTS);
+        }
         return c.json(
             await copyObjectsPage(
                 seedArchive(c),
@@ -102,7 +110,10 @@ previewRoutes.post("/seed/finalize", requireSignInMiddleware, async (c) => {
     return c.json(await finalizeSeed(c.env, SEED_MANIFEST.groups));
 });
 
-/** POST /api/seed/archive?cursor=: copies a page of thumbnails to the archive. */
+/**
+ * POST /api/seed/archive?cursor=: copies a page of thumbnails to the archive,
+ * after the render sources on the first.
+ */
 previewRoutes.post(
     "/seed/archive",
     requireSignInMiddleware,
@@ -116,6 +127,7 @@ previewRoutes.post(
             while (!(await deletePage(archive, SEED_BLOB_PREFIX))) {
                 // The last build's thumbnails go first.
             }
+            await archiveRenderSources(c.env, archive);
         }
         const page = await copyObjectsPage(
             c.env.BLOB,

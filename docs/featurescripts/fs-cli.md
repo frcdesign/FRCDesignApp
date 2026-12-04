@@ -296,21 +296,20 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   one to read its metadata).
 - `fs release`: what it pushes, then at most 6 to 8 calls, and up to 7 more for FRCDesignApp's side (the document's
   tabs, an example, its icon, and `featurescripts.json`); 1 more to look up a document's workspace when its url names
-  none. A part set's: 4 to 5 per Part Studio built, and 1 to write its render source. `fs deprecate`: about 12.
+  none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend, and 1 to write its render source.
+  `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
+  production's, and for a part set's, 1 per Part Studio to read its configuration.
+- `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
+  code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
 
 ## Branches
 
-Every git branch works in the backend's main workspace: `fs push` from any of them writes it, so what's there is
-whatever was pushed last, from wherever, and a studio someone's still working on may be broken there for a while. That's
-fine, as releases don't take what's there: each pushes what it releases first.
-
-A branch's push sends only the files it changed since its merge-base with the main branch, and each push record names
-the branch (see [How conflicts are detected](#how-conflicts-are-detected)). So a branch overwrites its own pushes freely,
-and another branch's only once asked. On the main and publish branches a push sends everything, as the Onshape
-workflow's `fs push --force` does.
+Only the main and publish branches write the backend's main workspace, as the Onshape workflow's `fs push --force`
+does, sending everything. Every other branch writes its contributor's own document ([Your own document](#your-own-document)).
+fs tells which branch it's on from git, or from `FS_BRANCH`.
 
 - Releasing to a frontend document (`release`, `deprecate`, and `releases --run`) runs only on the main branch
   (`main_branch` in `fs.toml`, here `staging`, the branch pull requests merge into). `release` and `releases --run` also
@@ -326,6 +325,16 @@ workflow's `fs push --force` does.
   in the version as they are. Their import versions are committed, as `fs push` commits them.
 
 A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
+
+### Your own document
+
+On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id. Set it in
+the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create document** there makes one), so
+a Preview's Push FeatureScripts writes the same one. `fs push` sends the FeatureScripts the branch changed since its
+merge-base with the main branch, or those named, with what they import, overwriting Onshape's copies as `--to` does.
+
+With `FS_DOCUMENT` unset, a branch's `fs push` and `fs build` refuse, as does `--to` the backend. `--to` another
+backend still works. `FS_DOCUMENT` is ignored on the main and publish branches, and where no git branch is checked out.
 
 ### Release files
 
@@ -348,6 +357,7 @@ asking for what it can't do.
 They run in name order. Each runs as `fs release NAME` would, to its frontend document, then its file is deleted and
 what the release recorded (`fs-studios.json`, a part set's locations and exports) is committed. Every version a release
 makes ends its description with the file's name and the commit that added it (`[releases/frame-hubs.toml 1a2b3c4d5e6f]`),
+after the commit it was released at (see [Release records](#release-records)),
 so a file whose release Onshape already has, whole or partway, stops `fs releases --run` rather than releasing twice:
 check what it made, finish it by hand, and delete the file. A file added again later, under the same name, is a new
 release. `fs releases` lists and checks the pending files without calling Onshape.
@@ -381,6 +391,9 @@ alone, so no other branch's workflow can read them. It needs:
   releases are made, and only its push fails (GH013), leaving their files on staging; delete them in a pull request, and
   the import versions the releases took are taken from Onshape again at the next push. A deploy key's push starts the
   workflow again, so runs skip commits it made.
+- `RELEASE_TOKEN_STAGING` and `RELEASE_TOKEN_PRODUCTION`: each app's `RELEASE_TOKEN`, which the release step and the
+  publish step post records with (see [Release records](#release-records)). Only those steps see them, so no test can
+  post.
 
 ## Checking and navigating
 
@@ -719,6 +732,60 @@ app's next load. A release keeps that side of the frontend document (`fs/src/cli
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
 by hand. `fs deprecate` takes a feature back out: its entry goes, and its icon and its example (unless another
 feature's example is it too) are renamed `DEPRECATED ...`.
+
+### Release records
+
+A release to a frontend also makes the **release record** the app is to be sent of it, in place of reading these tabs
+back (see [releases.md](../architecture/releases.md)). `fs/src/cli/release-record.ts` defines it, and the app checks
+one with its `parseReleaseRecord`. Each is written to a git-ignored file,
+`.fs-releases/<app>/<kind>/<name>.json` (`parts/fasteners.json`, `featurescripts/robotFrame.json`), replacing the last.
+Then it's posted to the app's `POST /api/releases`. `[apps]` in `fs.toml` names each app's origin, and
+`RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION` (in `.env`, or the workflow's secrets) its token. A project
+with no `[apps]` only writes the file. Each app's records point at a different version:
+
+- **staging**'s at the backend's version. `fs release` and `fs deprecate` write them.
+- **production**'s at the frontend's. `fs publish` writes them, and a hard release writes both.
+
+Every record has a `schemaVersion`, bumped when a field's meaning changes, and the app refuses one it doesn't know. It
+names the git `commit` the release was made at. A release writes that into its backend version's description too
+(`Adds hubs [commit 3f2a…]`), and `fs publish` copies it to the frontend's. So a record made later, by publishing or
+posting, names the release's commit, not HEAD. A version whose description names none gets HEAD, with a warning.
+
+Its `releasedAt` is when Onshape made the version it points at, from the response that version came in: creating
+it, or listing the document's versions. So posting a release again gives the same date.
+
+A test release, to a library, writes none.
+
+A part set's record holds, for each studio:
+
+- its tab in the frontend, and in the version it points at;
+- its configuration as Onshape stores it, read back from that version;
+- the id of its feature there, which a fasten mate names its mate connector by;
+- its name, feature, mate connectors and records, from the manifest.
+
+It also holds the manifest's catalog and the render source. For staging to insert from the backend's version, a release
+first builds the set's Part Studios in the backend's main workspace (see [parts.md](parts.md#releasing)).
+
+A FeatureScript's record holds what its entry in `featurescripts.json` does, its Feature Studio in the frontend and in
+the version, and its icon's SVG. A deprecation's says `deprecated: true`.
+
+The release is done in Onshape before its record is made, so a record that fails to be made or posted is reported,
+with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
+from NAME's latest release (production's: the latest its frontend has), writes it, and posts it. `--all` does that for
+every FeatureScript and part set the app has a release of, deprecated ones too, going on past one that fails; it's
+how the apps were given the releases made before posting:
+
+```
+npm run fs -- post fasteners --to staging
+npm run fs -- post robotFrame --to production
+npm run fs -- post --all --to production
+```
+
+It reads from Onshape, and writes only the file and the app. Without the app's token, or when the app refuses the
+record, it fails, having written the file. A FeatureScript's code is read from its version. A part set's catalog,
+records and render source come from the checkout, so `fs post` refuses a part set unless HEAD is the commit its version
+names, and says which to check out. `--all` posts none of those, and ends by listing each one's `git checkout` and
+`fs post`, by commit. A version naming no commit, from before records, is built from HEAD. `fs publish` builds a part set's record from the checkout too, without checking.
 
 ### Released FeatureScripts
 

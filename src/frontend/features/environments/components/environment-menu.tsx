@@ -32,6 +32,7 @@ import { startSignIn } from "../../auth/sign-in";
 import {
     chooseEnvironment,
     ENVIRONMENTS_QUERY_KEY,
+    createFeatureScriptDocument,
     saveFeatureScriptDocument,
     useEnvironmentList,
     useLaunchQuery
@@ -300,11 +301,10 @@ function FeatureScriptDocumentInput(
 ): ReactNode {
     const queryClient = useQueryClient();
     const [value, setValue] = useState(
-        props.settings.isBackendDocument
-            ? ""
-            : props.settings.featureScriptDocumentId
+        props.settings.featureScriptDocumentId ?? ""
     );
     const [error, setError] = useState<string>();
+    const [creating, setCreating] = useState(false);
 
     const save = async (document: string | null) => {
         setError(undefined);
@@ -318,13 +318,29 @@ function FeatureScriptDocumentInput(
         }
     };
 
+    const create = async () => {
+        setError(undefined);
+        setCreating(true);
+        try {
+            const settings = await createFeatureScriptDocument();
+            setValue(settings.featureScriptDocumentId ?? "");
+            await queryClient.invalidateQueries({
+                queryKey: ENVIRONMENTS_QUERY_KEY
+            });
+        } catch (failure) {
+            console.error("Create document failed", failure);
+            setError(m.environmentMenuCreateDocumentFailed());
+        } finally {
+            setCreating(false);
+        }
+    };
+
     return (
         <>
             <AppModalBody>
                 <TextInput
                     label={m.environmentMenuFeatureScriptDocument()}
                     description={m.environmentMenuFeatureScriptDocumentDescription()}
-                    placeholder={m.environmentMenuBackendDocument()}
                     value={value}
                     error={error}
                     onChange={(event) => setValue(event.currentTarget.value)}
@@ -333,12 +349,10 @@ function FeatureScriptDocumentInput(
             <AppModalFooter>
                 <Button
                     variant="default"
-                    onClick={() => {
-                        setValue("");
-                        void save(null);
-                    }}
+                    loading={creating}
+                    onClick={() => void create()}
                 >
-                    {m.environmentMenuUseBackend()}
+                    {m.environmentMenuCreateDocument()}
                 </Button>
                 <Button
                     ml="auto"

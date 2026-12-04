@@ -19,11 +19,33 @@ export interface PushResult {
     created: string[];
     updated: string[];
     unchanged: number;
+    /** The run building the changed part sets; undefined when the branch changed none. */
+    building?: PushBuild;
+}
+
+/** The run that builds a push's part sets, versions the document, and stores its records. */
+export interface PushBuild {
+    id: string;
+    partSets: string[];
+    features: number;
+}
+
+export enum PushBuildState {
+    RUNNING = "running",
+    COMPLETE = "complete",
+    FAILED = "failed"
+}
+
+/** GET /api/featurescripts/push-branch/:id */
+export interface PushBuildStatus {
+    state: PushBuildState;
+    /** Why it failed, as the run says. */
+    error?: string;
 }
 
 /** GET /api/featurescripts/push-target */
 export interface PushTarget {
-    /** The user's FeatureScript document; undefined before staging grants one. */
+    /** The user's FeatureScript document; undefined until they choose one. */
     documentId?: string;
     canEdit: boolean;
     /** Back to staging, whose build menu holds the FeatureScript document's setting. */

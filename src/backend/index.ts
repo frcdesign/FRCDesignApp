@@ -9,13 +9,21 @@ export { PreviewWorkflowRunner } from "./lib/preview-workflows/runner";
 export { PartRenderer } from "./features/generated-parts/renderer-container";
 import { env } from "cloudflare:workers";
 import { createApp } from "./app";
-import { demoDocumentIdOf } from "./features/environments/demo";
 import { productionAuth } from "./features/auth/request-auth";
+import {
+    emulatesOnshape,
+    toEnvironmentKind
+} from "./features/environments/environment";
 import type { AppBindings } from "./lib/context";
-import { setReadOnlyDocument } from "./lib/onshape/read-only";
+import { setOnshapeEmulator } from "./lib/onshape/client";
+import { EmulatedOnshape } from "./lib/onshape/emulated/emulated-onshape";
 import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
 
-setReadOnlyDocument(() => demoDocumentIdOf(env));
+setOnshapeEmulator(
+    emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
+        ? new EmulatedOnshape()
+        : undefined
+);
 
 const app = createApp(productionAuth);
 

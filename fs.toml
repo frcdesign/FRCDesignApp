@@ -22,6 +22,12 @@ publish_branch = "main"
 # The icon (in `path`) FRCDesignApp shows for a released feature with no icon of its own: the robot icon.
 default_icon = "core/robotIcon.svg"
 
+# FRCDesignApp's origins, which release records are posted to (see docs/featurescripts/fs-cli.md#release-records),
+# with the token in RELEASE_TOKEN_STAGING or RELEASE_TOKEN_PRODUCTION.
+[apps]
+staging = "https://staging.frcdesign.org"
+production = "https://app.frcdesign.org"
+
 # The documents fs works with (see docs/featurescripts/fs-cli.md#documents). Each has a role:
 # - backend: FeatureScripts' and part sets' source, to try them out in. `backend` above is synced with `path`; `fs push
 #   NAME --to DOC` pushes copies of FeatureScripts to another, and `fs build SET --to DOC` builds a part set there.

@@ -82,7 +82,8 @@ async function upload(
 
 beforeEach(async () => {
     await seedPartStudio(db, {
-        isGenerated: true,
+        partSet: "fasteners",
+        studioKey: "nut",
         microversionId: MICROVERSION
     });
     await saveGeneratedSet(db, {
@@ -184,8 +185,7 @@ describe("render tickets and uploads", () => {
     it("gives no ticket for a part that isn't generated", async () => {
         await seedPartStudio(db, {
             id: "plain",
-            elementId: "e-plain",
-            isGenerated: false
+            elementId: "e-plain"
         });
         expect((await ticketFor("plain")).status).toBe(404);
     });

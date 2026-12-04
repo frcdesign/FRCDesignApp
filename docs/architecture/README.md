@@ -37,6 +37,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [auto-assembly.md](./auto-assembly.md)     | Auto Assembly: sizing fasteners to holes, scanning and caching, inserting, picking           |
 | [edit-parts.md](./edit-parts.md)           | Editing copies of a library part already in an assembly                                      |
 | [generated-parts.md](./generated-parts.md) | Library parts FeatureScript generates: syncing their records, loading, the badge             |
+| [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app (proposed)                     |
 | [download.md](./download.md)               | STEP downloads from the standalone app, and why they need sign-in                            |
 | [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks              |
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: loading the frontend document, examples, adding a feature (proposed) |

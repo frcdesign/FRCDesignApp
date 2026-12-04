@@ -26,6 +26,21 @@ const recordSchema = z.object({
 
 export type GeneratedRecord = z.infer<typeof recordSchema>;
 
+/** A release record's studio's records, which its parser takes as any JSON. */
+export function parseRecords(
+    records: unknown,
+    studio: string
+): GeneratedRecord[] {
+    const parsed = z.array(recordSchema).safeParse(records);
+    if (!parsed.success) {
+        throw new GeneratedManifestError(
+            `Invalid records: ${studio}
+${z.prettifyError(parsed.error)}`
+        );
+    }
+    return parsed.data;
+}
+
 const studioSchema = z.object({
     /** What the app calls the part, whatever its tab is named. */
     name: z.string().optional(),

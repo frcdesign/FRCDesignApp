@@ -5,15 +5,30 @@
  * as `fs push` does (`baseline` in `fs/src/cli/branches.ts`).
  */
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import {
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    statSync,
+    writeFileSync
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { parse } from "smol-toml";
 import type { Plugin } from "vite";
-import { contentHash } from "../src/backend/features/featurescript-push/imports.ts";
-import type {
-    BundledFile,
-    FeatureScriptBundle
-} from "../src/backend/features/featurescript-push/push.ts";
+import {
+    branchPartFiles,
+    type BranchRecordsRequest,
+    type BundledFeature,
+    type BundledFile,
+    type BundledPartSet,
+    type FeatureScriptBundle
+} from "../src/backend/features/featurescript-push/bundle.ts";
+import {
+    contentHash,
+    pathImports
+} from "../src/backend/features/featurescript-push/imports.ts";
 
 const MODULE_ID = "virtual:featurescripts-bundle";
 const RESOLVED_ID = "\0" + MODULE_ID;
@@ -59,12 +74,67 @@ function mergeBase(root: string, branch: string): string | undefined {
     return undefined;
 }
 
+interface FsToml {
+    path: string;
+    main_branch?: string;
+    publish_branch?: string;
+    parts?: Record<string, { folder: string; frontend?: string }>;
+}
+
+/** The part sets with a frontend whose folder holds a changed file. */
+function changedSets(fsToml: FsToml, changed: ReadonlySet<string>): string[] {
+    const folder = posix(fsToml.path);
+    return Object.entries(fsToml.parts ?? {})
+        .filter(
+            ([, partSet]) =>
+                partSet.frontend !== undefined &&
+                [...changed].some((path) =>
+                    path.startsWith(`${folder}/${partSet.folder}/`)
+                )
+        )
+        .map(([name]) => name);
+}
+
+/** Builds the record parts in their own process: they load definitions and OpenCascade. */
+function branchRecords(request: BranchRecordsRequest): {
+    partSets: BundledPartSet[];
+    features: BundledFeature[];
+} {
+    if (!request.sets.length && !request.features.length) {
+        return { partSets: [], features: [] };
+    }
+    const dir = mkdtempSync(join(tmpdir(), "branch-records-"));
+    try {
+        const requestPath = join(dir, "request.json");
+        const outPath = join(dir, "out.json");
+        writeFileSync(requestPath, JSON.stringify(request));
+        const result = spawnSync(
+            process.execPath,
+            [
+                "--import",
+                "tsx",
+                join(request.root, "scripts/branch-records.ts"),
+                requestPath,
+                outPath
+            ],
+            { cwd: request.root, stdio: ["ignore", "ignore", "inherit"] }
+        );
+        if (result.status !== 0) {
+            throw new Error("Building the branch's release records failed");
+        }
+        return JSON.parse(readFileSync(outPath, "utf-8")) as {
+            partSets: BundledPartSet[];
+            features: BundledFeature[];
+        };
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+}
+
 export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
-    const fsToml = parse(readFileSync(join(root, "fs.toml"), "utf-8")) as {
-        path: string;
-        main_branch?: string;
-        publish_branch?: string;
-    };
+    const fsToml = parse(
+        readFileSync(join(root, "fs.toml"), "utf-8")
+    ) as unknown as FsToml;
     const folder = posix(fsToml.path);
     const codeDir = join(root, fsToml.path);
     const studios = JSON.parse(
@@ -108,36 +178,87 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
               ].filter(Boolean)
     );
 
+    const bundled = async (path: string): Promise<BundledFile> => {
+        const inRepo = `${folder}/${path}`;
+        const atBase =
+            base === undefined
+                ? undefined
+                : git(root, ["show", `${base}:${inRepo}`]);
+        return {
+            path,
+            code: readFileSync(join(codeDir, path), "utf-8").replace(
+                /\r\n?/g,
+                "\n"
+            ),
+            base:
+                atBase === undefined
+                    ? undefined
+                    : await contentHash(atBase, pathOf)
+        };
+    };
+
     const files: BundledFile[] = [];
     const studioPaths: string[] = [];
     for (const path of walk(
         codeDir,
         (name) => name.endsWith(".fs") && !name.endsWith(".local.fs")
     )) {
-        const inRepo = posix(relative(root, path));
-        studioPaths.push(posix(relative(codeDir, path)));
-        if (!everything && !changed.has(inRepo)) continue;
-        const atBase =
-            base === undefined
-                ? undefined
-                : git(root, ["show", `${base}:${inRepo}`]);
-        files.push({
-            path: posix(relative(codeDir, path)),
-            code: readFileSync(path, "utf-8").replace(/\r\n?/g, "\n"),
-            base:
-                atBase === undefined
-                    ? undefined
-                    : await contentHash(atBase, pathOf)
-        });
+        const inFolder = posix(relative(codeDir, path));
+        studioPaths.push(inFolder);
+        if (!everything && !changed.has(`${folder}/${inFolder}`)) continue;
+        files.push(await bundled(inFolder));
+    }
+
+    const commit = git(root, ["rev-parse", "HEAD"])?.trim() ?? "HEAD";
+    const records = branchRecords({
+        root,
+        branch,
+        sets: everything
+            ? []
+            : changedSets(fsToml, changed).map((set) => ({
+                  set,
+                  partFiles: branchPartFiles(set, branch, commit)
+              })),
+        // A part set's FeatureScript is released with its studios, never as a feature
+        features: everything
+            ? []
+            : files
+                  .map((file) => file.path)
+                  .filter(
+                      (path) =>
+                          !Object.values(fsToml.parts ?? {}).some((partSet) =>
+                              path.startsWith(`${partSet.folder}/`)
+                          )
+                  )
+    });
+    // A set's studios are built from its Feature Studio, so it goes with them, with what it imports
+    const prefix = `${folder}/`;
+    const pending = records.partSets.flatMap((partSet) =>
+        Object.values(partSet.renderSource.studios).map((studio) =>
+            studio.featureModule.slice(prefix.length)
+        )
+    );
+    const studioSet = new Set(studioPaths);
+    const visited = new Set<string>();
+    while (pending.length) {
+        const path = pending.pop()!;
+        if (visited.has(path) || !studioSet.has(path)) continue;
+        visited.add(path);
+        let file = files.find((each) => each.path === path);
+        if (file === undefined) {
+            file = await bundled(path);
+            files.push(file);
+        }
+        pending.push(...pathImports(file.code));
     }
     files.sort((a, b) => (a.path < b.path ? -1 : 1));
     return {
         branch,
+        commit,
         files,
-        paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort(),
-        backendElementIds: Object.fromEntries(
-            [...pathOf].map(([elementId, path]) => [path, elementId])
-        )
+        partSets: records.partSets,
+        features: records.features,
+        paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort()
     };
 }
 

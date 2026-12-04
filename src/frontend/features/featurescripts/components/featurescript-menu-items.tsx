@@ -27,19 +27,17 @@ export function FeatureScriptMenuItems(
 ): ReactNode {
     const { feature, inPopup = false } = props;
     const exampleUrl = useExampleUrl(feature.exampleElementId);
-    const studioUrl = useStudioUrl(feature.elementId);
+    const studioUrl = useStudioUrl(feature);
     const { sourceUrl } = feature;
 
     return (
         <>
-            {studioUrl && (
-                <Menu.Item
-                    leftSection={<PuzzlePieceIcon />}
-                    onClick={() => openUrlInNewTab(studioUrl)}
-                >
-                    {m.featureScriptsGet()}
-                </Menu.Item>
-            )}
+            <Menu.Item
+                leftSection={<PuzzlePieceIcon />}
+                onClick={() => openUrlInNewTab(studioUrl)}
+            >
+                {m.featureScriptsGet()}
+            </Menu.Item>
             {!inPopup && exampleUrl && (
                 <Menu.Item
                     leftSection={<ArrowSquareOutIcon />}

@@ -5,6 +5,9 @@
 
 export const STAGING_URL = "https://staging.frcdesign.org";
 
+/** Production, whose releases the seed copies. */
+export const PRODUCTION_URL = "https://app.frcdesign.org";
+
 export const GITHUB_REPOSITORY = "frcdesign/FRCDesignApp";
 
 /** The base Worker every Preview is a Preview of. */

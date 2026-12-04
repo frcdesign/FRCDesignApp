@@ -182,6 +182,9 @@ openssl rand -hex 32 | npx wrangler secret put RENDER_TICKET_SECRET --env produc
 
 For `npm run dev`, put a `RENDER_TICKET_SECRET` of your own in `.dev.vars`.
 
+Each environment takes release records from `fs` and CI with its own
+`RELEASE_TOKEN`, set in [step 18](#18-post-releases-to-the-apps).
+
 The renderer Container needs the account on the Workers Paid plan, with
 Containers available. Each deploy builds its image with Docker, which GitHub's
 runners have, and uploads OpenCascade's WebAssembly to the parts cache.
@@ -233,14 +236,15 @@ nothing.
 `scripts/environments/match-staging-groups.ts` says how, in its comment.
 Then **Reload all** on staging, as the owner.
 
-## 14. Check demo mode
+## 14. Check Emulate Onshape
 
-Demo mode opens the seed's first document, the FRCDesignLib test document
-(`library` in `fs.toml`). It needs nothing set, but the document must stay
-public or shared by link, with a Part Studio and an Assembly.
+Emulate Onshape opens the panel in a generated document the Worker answers
+for (`lib/onshape/emulated/`). It needs nothing set and calls Onshape for
+nothing.
 
-**It worked** if staging's settings offer **Demo document**, and in it an
-insert is disabled with "The demo document is read-only".
+**It worked** if staging's settings offer **Emulate Onshape** outside
+Onshape, and with **Assembly** chosen, Mass Analysis lists the emulated
+robot's plates, spacers and bracket.
 
 ## 15. Build the first seed
 
@@ -295,3 +299,86 @@ Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 - how long a first render in the browser takes, OpenCascade's download
   included, and whether Containers run in Worker Previews (Cloudflare documents
   partial support; Previews bind none for now).
+
+## 18. Post releases to the apps
+
+`fs` and the Onshape workflow post each release's record to the app (see
+[architecture/releases.md](./architecture/releases.md)). This turns that on,
+and gives each app the releases made before it. Do it in this order, once the
+branch that posts is merged to `staging`. Each command is given for PowerShell
+and for a POSIX shell.
+
+1. Make each environment's token, and give it to Cloudflare, to GitHub's
+   `onshape` environment, and to your `.env` for the posts below. Setting
+   it again replaces one set before. In PowerShell:
+
+    ```powershell
+    foreach ($app in "staging", "production") {
+        $bytes = New-Object byte[] 32
+        [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+        $token = -join ($bytes | ForEach-Object { $_.ToString("x2") })
+        $token | npx wrangler secret put RELEASE_TOKEN --env $app
+        $token | gh secret set "RELEASE_TOKEN_$($app.ToUpper())" --env onshape
+        Add-Content .env "RELEASE_TOKEN_$($app.ToUpper())=$token"
+    }
+    ```
+
+    In a POSIX shell:
+
+    ```sh
+    for app in staging production; do
+        token=$(openssl rand -hex 32)
+        echo "$token" | npx wrangler secret put RELEASE_TOKEN --env $app
+        echo "$token" | gh secret set "RELEASE_TOKEN_$(echo $app | tr a-z A-Z)" --env onshape
+        echo "RELEASE_TOKEN_$(echo $app | tr a-z A-Z)=$token" >> .env
+    done
+    ```
+
+2. Check staging serves its releases. Until the posts below, it answers none:
+   `curl -s https://staging.frcdesign.org/api/releases` (in PowerShell,
+   `curl.exe`).
+3. Post every release staging has, from `staging`'s commit. It spends a few
+   Onshape calls a release, and two a Part Studio. The same in either shell:
+
+    ```sh
+    git fetch
+    git checkout origin/staging
+    npm run fs -- post --all --to staging
+    ```
+
+    A part set's record is built from the checkout. A release from before
+    records names no commit, and is built from this one. A release that names
+    another is left: the command ends by listing a `git checkout <commit>` and
+    the `npm run fs -- post <set> --to staging` to run there, for each. Run
+    those as listed, then `git checkout origin/staging` again.
+
+    A part set released before releases built its studios in the backend
+    fails here. It keeps loading from its manifest, as before. Its next
+    release, from a `releases/` file, posts it.
+
+4. On staging, as the owner, **Reload** the FeatureScripts tab once. An icon
+   stays blank until a load reads its icon tab again.
+5. Push `staging` to `main`, as [AGENTS.md](../AGENTS.md) says, and wait for
+   the production deploy.
+6. Post every release production has, from `main`'s commit, running whatever
+   it lists as in step 3:
+
+    ```sh
+    git fetch
+    git checkout origin/main
+    npm run fs -- post --all --to production
+    ```
+
+7. On production, **Reload** the FeatureScripts tab once.
+8. Rebuild the seed, as in [step 15](#15-build-the-first-seed), so Previews
+   start with production's releases.
+
+**It worked** if production's `/api/releases` counts every released
+FeatureScript and part set, and production's fasteners still insert. In
+PowerShell:
+`(Invoke-RestMethod https://app.frcdesign.org/api/releases).records.Count`; in
+a POSIX shell:
+`curl -s https://app.frcdesign.org/api/releases | jq '.records | length'`.
+From then on, the Onshape workflow's release step says "Posted it to
+https://staging.frcdesign.org/api/releases", and its publish step the same of
+production.

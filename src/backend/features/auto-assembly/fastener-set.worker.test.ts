@@ -16,6 +16,11 @@ import { generatedFeatures, saveGeneratedSet } from "../generated-parts/store";
 import { getFastenerSet } from "./fastener-set";
 import { FastenerKind } from "./studios";
 import { MateLocation } from "../library/insertables/fasten";
+import { storePartSet } from "../releases/store";
+import {
+    partSetRecord,
+    releasedStudio
+} from "../../../__test_utils__/release-fixtures";
 
 const db = getDb(env.DB);
 
@@ -47,7 +52,8 @@ async function storeStudios(kinds = Object.values(FastenerKind)) {
             elementId: `${kind}Studio`,
             documentId: "lib",
             versionId: "libv",
-            isGenerated: true,
+            partSet: "fasteners",
+            studioKey: kind,
             fastenInfo: {
                 // As a load names what the studio's feature made
                 mateConnectorId: `${kind}-feature.mateConnector`,
@@ -92,6 +98,37 @@ describe("getFastenerSet", () => {
             ...FASTENER_SET,
             studios
         });
+    });
+
+    it("reads a released set's catalog, in place of the one a load stored", async () => {
+        await storeCatalog();
+        await storeStudios();
+        await storePartSet(
+            db,
+            env.PARTS,
+            partSetRecord({
+                catalog: { ...FASTENER_SET.catalog },
+                studios: Object.fromEntries(
+                    Object.values(FastenerKind).map((kind) => [
+                        kind,
+                        releasedStudio({
+                            feature: `${kind}Feature`,
+                            topMateConnector:
+                                kind === FastenerKind.WASHER
+                                    ? "releasedTop"
+                                    : undefined
+                        })
+                    ])
+                )
+            })
+        );
+
+        const set = await getFastenerSet(db, TEST_LIBRARY_ID);
+
+        expect(set?.catalog).toEqual(FASTENER_SET.catalog);
+        expect(set?.studios[FastenerKind.WASHER].topMateConnectorId).toBe(
+            "washer-feature.releasedTop"
+        );
     });
 
     it("is undefined until a load has stored the catalog and every studio", async () => {

@@ -1,12 +1,11 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
+import { MockOnshapeApi } from "../../../__test_utils__/mock-onshape-api";
 import { getDb } from "../../db/client";
-import { demoDocumentIdOf, resolveDemoDocument } from "./demo";
-import { LibraryId } from "../library/library-id";
+import type { EnvironmentInfo } from "./contract";
 import { previewOrigin } from "./names";
 import type { EnvironmentList } from "./picker-contract";
-import { BACKEND_DOCUMENT_ID } from "./settings";
 
 const SUBDOMAIN = "frcdesign";
 const STAGING = {
@@ -95,10 +94,7 @@ describe("staging's picker", () => {
         ]);
         expect(list.previews[0].url).toBe(previewOrigin("pr-7", SUBDOMAIN));
         expect(list.canOpenSeed).toBe(false);
-        expect(list.settings).toEqual({
-            featureScriptDocumentId: BACKEND_DOCUMENT_ID,
-            isBackendDocument: true
-        });
+        expect(list.settings).toEqual({});
     });
 
     const choose = (preview: string | null, userId = "user") =>
@@ -142,13 +138,51 @@ describe("staging's picker", () => {
             `https://cad.onshape.com/documents/${DOCUMENT}/w/${"b".repeat(24)}`
         );
         expect(await saved.json()).toEqual({
-            featureScriptDocumentId: DOCUMENT,
-            isBackendDocument: false
+            featureScriptDocumentId: DOCUMENT
         });
         expect((await save("not a document")).status).toBe(400);
-        expect(await (await save(null)).json()).toMatchObject({
-            isBackendDocument: true
+        expect(await (await save(null)).json()).toEqual({});
+    });
+
+    it("creates a document named for the user, and chooses it", async () => {
+        const calls: { method: string; url: string; body?: unknown }[] = [];
+        class FakeOnshape extends MockOnshapeApi {
+            protected override _request(
+                method: string,
+                url: string,
+                init?: RequestInit
+            ): Promise<Response> {
+                const body =
+                    typeof init?.body === "string"
+                        ? (JSON.parse(init.body) as unknown)
+                        : undefined;
+                calls.push({ method, url, body });
+                if (url.includes("/users/sessioninfo")) {
+                    return Promise.resolve(
+                        Response.json({ id: "user", name: "Ada Lovelace" })
+                    );
+                }
+                return Promise.resolve(
+                    Response.json({ id: DOCUMENT, name: "created" })
+                );
+            }
+        }
+        const res = await createTestApp({
+            userId: "user",
+            onshapeApi: new FakeOnshape()
+        }).request("/api/environments/document", { method: "POST" }, STAGING);
+
+        expect(await res.json()).toEqual({
+            featureScriptDocumentId: DOCUMENT
         });
+        expect(calls.at(-1)).toMatchObject({
+            method: "POST",
+            body: {
+                name: "FRCDesign FeatureScripts (Ada Lovelace)",
+                isPublic: false
+            }
+        });
+        expect(calls.at(-1)?.url).toMatch(/\/documents\?/);
     });
 
     it("goes back to staging, keeping the launch", async () => {
@@ -191,66 +225,23 @@ describe("staging's picker", () => {
     });
 });
 
-describe("demo mode's document", () => {
-    const WORKSPACE = "b".repeat(24);
-    const STUDIO = "c".repeat(24);
-    const ASSEMBLY = "d".repeat(24);
-    const GROUPS = [
-        { libraryId: LibraryId.FRC_DESIGN_LIB, documentId: DOCUMENT },
-        { libraryId: LibraryId.CONFIG_LIB, documentId: "e".repeat(24) }
-    ];
-    afterEach(() => vi.restoreAllMocks());
-
-    it("is the seed's first document, offered on staging and pull requests' Previews alone", () => {
-        expect(demoDocumentIdOf(STAGING, GROUPS)).toBe(DOCUMENT);
-        expect(
-            demoDocumentIdOf(
-                { ENVIRONMENT: "preview", PREVIEW_NAME: "pr-3" },
-                GROUPS
-            )
-        ).toBe(DOCUMENT);
-        for (const env of [
-            { ENVIRONMENT: "production" },
-            { ENVIRONMENT: undefined },
-            { ENVIRONMENT: "preview", PREVIEW_NAME: "seed" }
-        ]) {
-            expect(demoDocumentIdOf(env, GROUPS)).toBeUndefined();
+describe("GET /api/environment", () => {
+    it.each([
+        ["staging", true],
+        ["preview", true],
+        ["development", true],
+        ["production", false]
+    ])(
+        "on %s, emulating Onshape is offered: %s",
+        async (environment, offered) => {
+            const res = await createTestApp().request(
+                "/api/environment",
+                {},
+                { ...env, ENVIRONMENT: environment }
+            );
+            expect((await res.json<EnvironmentInfo>()).emulatesOnshape).toBe(
+                offered
+            );
         }
-    });
-
-    it("finds its workspace and first Part Studio and Assembly without credentials, and keeps them", async () => {
-        const fetchMock = vi
-            .spyOn(globalThis, "fetch")
-            .mockImplementation((input, init) => {
-                expect(new Headers(init?.headers).has("Authorization")).toBe(
-                    false
-                );
-                const url = input instanceof Request ? input.url : input;
-                return Promise.resolve(
-                    new URL(url).pathname.endsWith("/elements")
-                        ? Response.json([
-                              { id: "f".repeat(24), elementType: "BLOB" },
-                              { id: ASSEMBLY, elementType: "ASSEMBLY" },
-                              { id: STUDIO, elementType: "PARTSTUDIO" }
-                          ])
-                        : Response.json({ defaultWorkspace: { id: WORKSPACE } })
-                );
-            });
-        const demo = {
-            documentId: DOCUMENT,
-            workspaceId: WORKSPACE,
-            partStudioId: STUDIO,
-            assemblyId: ASSEMBLY
-        };
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toEqual(demo);
-        expect(fetchMock).toHaveBeenCalledTimes(2);
-    });
-
-    it("offers none when Onshape won't show the document", async () => {
-        vi.spyOn(globalThis, "fetch").mockResolvedValue(
-            new Response("", { status: 403 })
-        );
-        expect(await resolveDemoDocument(STAGING, GROUPS)).toBeUndefined();
-    });
+    );
 });

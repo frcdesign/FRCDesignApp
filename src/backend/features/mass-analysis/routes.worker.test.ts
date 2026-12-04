@@ -117,7 +117,8 @@ describe("GET /api/mass-analysis", () => {
 
     it("gives a generated part the mass its render measured", async () => {
         await seedPartStudio(db, {
-            isGenerated: true,
+            partSet: "fasteners",
+            studioKey: "nut",
             elementId: "nut-studio",
             versionId: "v1"
         });

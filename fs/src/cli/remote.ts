@@ -9,6 +9,7 @@ import {
     createVersion,
     deleteElement,
     downloadFile,
+    getConfiguration,
     getContents,
     getDefaultWorkspace,
     getDocument,
@@ -89,7 +90,9 @@ export class Version {
     constructor(
         public id: string,
         public name: string,
-        public description = ""
+        public description = "",
+        /** When Onshape made it, ISO 8601. */
+        public createdAt?: string
     ) {}
 }
 
@@ -108,6 +111,10 @@ export class RemoteDocument {
 export interface Remote {
     /** Lists the Feature Studios in a document, with their microversions (but not folders). */
     listStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** Lists the Part Studios in a document, with their microversions (anonymous). */
+    listPartStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** A Part Studio's configuration as Onshape stores it. */
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>>;
     /** Maps element ids to the folders containing them, outermost first. */
     studioFolders(instance: InstancePath): Promise<Map<string, string[]>>;
     pull(instance: InstancePath, elementId: string): Promise<string>;
@@ -140,6 +147,8 @@ export interface Remote {
     frontendTabs(instance: InstancePath): Promise<FrontendTab[]>;
     /** Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open). */
     hasFeatures(instance: InstancePath, elementId: string): Promise<boolean>;
+    /** The id of a Part Studio's one feature of a type, or undefined without one. */
+    featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined>;
     /** Creates an empty Part Studio at the top level; returns its element id. */
     createPartStudio(instance: InstancePath, name: string): Promise<string>;
     /** The file in the blob tab named `name`, or null without one. */
@@ -163,6 +172,15 @@ export class OnshapeRemote implements Remote {
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
         const elements = await getDocumentElements(this.api, instance, ElementType.FEATURE_STUDIO);
         return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    async listPartStudios(instance: InstancePath): Promise<RemoteStudio[]> {
+        const elements = await getDocumentElements(this.api, instance, ElementType.PART_STUDIO);
+        return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>> {
+        return getConfiguration(this.api, ElementPath.fromInstance(instance, elementId));
     }
 
     async studioFolders(instance: InstancePath): Promise<Map<string, string[]>> {
@@ -200,13 +218,13 @@ export class OnshapeRemote implements Remote {
 
     async versions(instance: InstancePath): Promise<Version[]> {
         return (await getVersions(this.api, instance)).map(
-            (version) => new Version(version.id, version.name, version.description || "")
+            (version) => new Version(version.id, version.name, version.description || "", version.createdAt)
         );
     }
 
     async createVersion(instance: InstancePath, name: string, description: string): Promise<Version> {
         const response = await createVersion(this.api, instance, name, description);
-        return new Version(response.id, response.name, description);
+        return new Version(response.id, response.name, description, response.createdAt);
     }
 
     latestStdVersion(): Promise<string> {
@@ -287,6 +305,12 @@ export class OnshapeRemote implements Remote {
     async hasFeatures(instance: InstancePath, elementId: string): Promise<boolean> {
         const features = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
         return Boolean(features.features?.length);
+    }
+
+    async featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined> {
+        const list = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
+        const features: { featureId: string; featureType: string }[] = list.features ?? [];
+        return features.find((feature) => feature.featureType === featureType)?.featureId;
     }
 
     async createPartStudio(instance: InstancePath, name: string): Promise<string> {

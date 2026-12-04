@@ -3,19 +3,19 @@ import { useQuery } from "@tanstack/react-query";
 import { type EnvironmentInfo } from "@backend/features/environments/contract";
 import { type SeedStatus } from "@backend/features/environments/seed-contract";
 import { apiGet, apiPost } from "../../lib/api-client";
-import { useDeploymentDemo } from "../../lib/onshape-emulation";
+import { useEmulationOffered } from "../../lib/onshape-emulation";
 
-/** Fixed for a deploy. The navbar's build menu mounts it with the app, which keeps `useDeploymentDemo` current. */
+/** Fixed for a deploy. The navbar's build menu mounts it with the app, which keeps `useEmulationOffered` current. */
 export function useEnvironmentInfo(): EnvironmentInfo | undefined {
     const { data } = useQuery({
         queryKey: ["environment"],
         queryFn: () => apiGet<EnvironmentInfo>("/environment"),
         staleTime: Infinity
     });
-    const demo = data?.demo;
+    const offered = data?.emulatesOnshape ?? false;
     useEffect(() => {
-        useDeploymentDemo.setState({ demo });
-    }, [demo]);
+        useEmulationOffered.setState({ offered });
+    }, [offered]);
     return data;
 }
 

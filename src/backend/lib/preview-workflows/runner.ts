@@ -235,6 +235,7 @@ export function withPreviewWorkflows(env: AppBindings): AppBindings {
         LOAD_FEATURESCRIPTS_WORKFLOW: previewWorkflowBinding(
             runner,
             "load-featurescripts"
-        )
+        ),
+        PUSH_BRANCH_WORKFLOW: previewWorkflowBinding(runner, "push-branch")
     };
 }

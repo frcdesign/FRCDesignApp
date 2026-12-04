@@ -48,7 +48,7 @@ function problemTip(
         case FeatureScriptProblem.NO_EXAMPLE:
             return m.featureScriptsProblemNoExampleTip({ name: feature.name });
         case FeatureScriptProblem.NO_ICON:
-            return m.featureScriptsProblemNoIconTip({ name: feature.name });
+            return m.featureScriptsProblemNoIconTip();
         case FeatureScriptProblem.LOAD_FAILED:
             return m.featureScriptsProblemLoadFailedTip();
     }
