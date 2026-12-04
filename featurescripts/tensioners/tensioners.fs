@@ -258,7 +258,7 @@ function cylinder(context is Context, id is Id, start is ValueWithUnits, length 
 /**
  * Sketches closed `loops` on `sketchPlane` and extrudes each region along its normal by `depth`. A loop is a circle,
  * `[x, y, radius]`, or a path: its start `[x, y]`, then each point's `[x, y]` for a line to it, `[x, y, mx, my]` for an
- * arc to it through (mx, my), closing back to its start.
+ * arc to it through (mx, my); the last closes to the first, as the first says.
  */
 function extrudeLoops(context is Context, id is Id, sketchPlane is Plane, depth is ValueWithUnits, loops is array) returns Query
 {
@@ -306,15 +306,14 @@ function roundedRectangle(halfLength is ValueWithUnits, halfWidth is ValueWithUn
 {
     const bend = r * (1 - sqrt(0.5));
     return [
-            [-halfLength + r, -halfWidth],
+            [-halfLength + r, -halfWidth, -halfLength + bend, -halfWidth + bend],
             [halfLength - r, -halfWidth],
             [halfLength, -halfWidth + r, halfLength - bend, -halfWidth + bend],
             [halfLength, halfWidth - r],
             [halfLength - r, halfWidth, halfLength - bend, halfWidth - bend],
             [-halfLength + r, halfWidth],
             [-halfLength, halfWidth - r, -halfLength + bend, halfWidth - bend],
-            [-halfLength, -halfWidth + r],
-            [-halfLength + r, -halfWidth, -halfLength + bend, -halfWidth + bend]
+            [-halfLength, -halfWidth + r]
         ];
 }
 
