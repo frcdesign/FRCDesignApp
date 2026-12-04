@@ -142,6 +142,66 @@ export interface CatalogPart {
     weight?: number;
 }
 
+/**
+ * The other vendors' published weights, in grams, by part number: REV's from its ION #25 and #35 Sprockets pages.
+ */
+const PUBLISHED_GRAMS: Record<string, number> = {
+    "REV-21-2014": 12,
+    "REV-21-2012": 15,
+    "REV-21-2016": 21,
+    "REV-21-2017": 15,
+    "REV-21-2018": 27,
+    "REV-21-2015": 17,
+    "REV-21-2019": 27,
+    "REV-21-1964": 50,
+    "REV-21-1972": 64,
+    "REV-21-3370": 72,
+    "REV-21-3374": 95,
+    "REV-21-3378": 113,
+    "REV-21-3382": 127,
+    "REV-21-3386": 145,
+    "REV-21-3706": 19.22,
+    "REV-21-3707": 26.13,
+    "REV-21-3708": 31.28,
+    "REV-21-3709": 36.91,
+    "REV-21-3710": 22.3,
+    "REV-21-3711": 28.22,
+    "REV-21-3712": 34.88,
+    "REV-21-3713": 50.43,
+    "REV-21-3714": 17.87,
+    "REV-21-3715": 23.87,
+    "REV-21-3716": 30.53,
+    "REV-21-3717": 46.09,
+    "REV-21-3718": 82,
+    "REV-21-3719": 99,
+    "REV-21-3720": 116,
+    "REV-21-3721": 135,
+    "REV-21-3722": 139,
+    "REV-21-3723": 152,
+    "REV-21-3724": 165,
+    "REV-21-3725": 179,
+    "REV-21-3726": 192,
+    "REV-21-3727": 206,
+    "REV-21-3728": 219,
+    "REV-21-3729": 233,
+    "REV-21-3730": 247,
+    "REV-21-3731": 259
+};
+
+/** A sprocket's published weight, in kilograms, or none where its vendor publishes none. */
+export function publishedMass(sprocket: CatalogPart): number | undefined {
+    if (sprocket.weight !== undefined) return sprocket.weight * 0.45359237;
+    const grams = PUBLISHED_GRAMS[sprocket.sku];
+    return grams === undefined ? undefined : grams / 1000;
+}
+
+/** A sprocket's published weight as FeatureScript, in the unit its vendor publishes it in. */
+function publishedMassField(sprocket: CatalogPart): Record<string, string> {
+    if (sprocket.weight !== undefined) return { mass: `${number(sprocket.weight)} * pound` };
+    const grams = PUBLISHED_GRAMS[sprocket.sku];
+    return grams === undefined ? {} : { mass: `${number(grams)} * gram` };
+}
+
 const part = (
     sku: string,
     teeth: number,
@@ -1131,7 +1191,8 @@ export class Record_ {
             name: this.sprocket.name,
             vendor: SprocketVendor.names![this.sprocket.vendor],
             partNumber: this.sprocket.sku,
-            material: materialOf(this.sprocket).name
+            material: materialOf(this.sprocket).name,
+            mass: publishedMass(this.sprocket)
         };
     }
 }
@@ -1315,6 +1376,7 @@ function sprocketFields(sprocket: CatalogPart): string {
         partNumber: string(sprocket.sku),
         url: string(searchUrl(sprocket.vendor, sprocket.sku)),
         material: materialOf(sprocket).constant,
+        ...publishedMassField(sprocket),
         appearance: "BLACK",
         chainType: `ChainType.${sprocket.chain}`,
         teeth: String(sprocket.teeth)
