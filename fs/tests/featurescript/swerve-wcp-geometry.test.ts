@@ -34,10 +34,10 @@ it.each([
     const model = build(evaluator, ref, configuration(ref.studio, { vendor: "WCP", ...KRAKENS, ...choices }));
     expect(model.parts()).toHaveLength(1);
     const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
-    // Within 0.1 in: hardware and the encoder left out, and motors as the motor part set draws them
+    // Within 0.2 in: hardware, shaft collars and the encoder left out, and motors as the motor part set draws them
     for (const axis of [0, 1, 2]) {
-        expect(Math.abs(lo[axis]! / 0.0254 - measured[axis]![0]!)).toBeLessThan(0.1);
-        expect(Math.abs(hi[axis]! / 0.0254 - measured[axis]![1]!)).toBeLessThan(0.1);
+        expect(Math.abs(lo[axis]! / 0.0254 - measured[axis]![0]!)).toBeLessThan(0.2);
+        expect(Math.abs(hi[axis]! / 0.0254 - measured[axis]![1]!)).toBeLessThan(0.2);
     }
     expect(volumeProperties(model.parts()[0]!.shape!).volume).toBeGreaterThan(0);
 }, 600_000);

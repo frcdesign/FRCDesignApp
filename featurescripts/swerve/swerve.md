@@ -92,9 +92,14 @@ mount, X2i with the bottom support plate and Colson wheel, and X2t Left with the
 solids, so each plate is measured on its own. A part in every export is in every model; the rest are placed by the
 option that brings them.
 
-- Plates are `layers`. Where a plate measures more than 3 layers (chamfers and countersinks), neighbors within 15% of
-  each other's area merge into the thickest one's section, and the largest that touch are kept.
+- Plates and blocks are `layers`. Where one measures more than 3 layers (chamfers and countersinks), the neighbors
+  whose merging changes its volume least merge until 3 are left, covering its full height. Each merge keeps the
+  section of the thicker. The tube mount's main plate is one layer.
+- The fork arm with the axle bosses is two parts: the bosses, and the arm above them, since its layers don't overlap.
 - The turret hub, rotation gear, shafts, idlers, motor rings and standoffs are cylinders, from their bounds.
+  Standoffs are 0.05 mm thinner and their ends sink 0.25 mm into the plates, motors sink 0.25 mm into their plates, and
+  the rotation gear sits 0.25 mm higher: OpenCascade drops bodies that only touch.
+- The bearing plate is left out: its bore is the main plate's.
 - The wheel is a cylinder on the axle, with a hidden axle through the fork arms that joins it to the module. WCP's 4 in
   swerve wheels aren't in the wheel part set.
 - Screws, nuts, bearings inside the wheel and the CANcoder are left out.
