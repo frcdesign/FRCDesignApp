@@ -24,6 +24,8 @@ import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
 import { searchUrl } from "../core/lib/pages.ts";
+import { kindOf } from "./lib/kinds.ts";
+import { isCountersink, sprocketEnds } from "./lib/turned.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
 export const MEASUREMENTS = join(FOLDER, "vendor", "wcp-sprockets.json");
@@ -645,31 +647,6 @@ function distanceToPolygon([x, y]: readonly [number, number], points: readonly [
 }
 
 /**
- * A point inside a face (its first loop its outside, the rest its holes), to pick its region by: beside the middle of
- * one of its loops' edges, as far in as it's clear of every edge (the first found, from the furthest in).
- */
-export function interiorPoint(face: SectionEntity[][]): [number, number] {
-    const [outside, ...holes] = face.map(sectionPolygon);
-    const loops = [outside!, ...holes];
-    for (const offset of [0.02, 0.01, 0.005, 0.002, 0.0005, 0.0001, 0.00002]) {
-        for (const loop of loops) {
-            for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
-                const [ax, ay] = loop[j]!;
-                const [bx, by] = loop[i]!;
-                const length = Math.hypot(bx - ax, by - ay);
-                if (length < 2 * offset) continue;
-                for (const side of [-1, 1]) {
-                    const candidate: [number, number] = [(ax + bx) / 2 - (side * offset * (by - ay)) / length, (ay + by) / 2 + (side * offset * (bx - ax)) / length];
-                    if (!insidePolygon(candidate, outside!) || holes.some((hole) => insidePolygon(candidate, hole))) continue;
-                    if (loops.every((each) => distanceToPolygon(candidate, each) > offset / 2)) return [round(candidate[0], 5), round(candidate[1], 5)];
-                }
-            }
-        }
-    }
-    throw new Error("No point inside a section's face");
-}
-
-/**
  * A loop whose pieces meet exactly: each starts where the one before it ends. OpenCascade samples each edge's ends on
  * its own curve, a little off its neighbors', which leaves the loop open in a sketch. An arc so short it rounds to a
  * line is a line, and a piece that rounds to nothing is left out.
@@ -1283,7 +1260,7 @@ function boreFields(sprocket: CatalogPart): string {
     });
 }
 
-/** A layer's entities as `sketchSection` (sprockets.fs) draws them, in inches. */
+/** A section's entities as `sketchSection` (sprockets.fs) draws them, in inches. */
 const sectionEntity = (entity: SectionEntity): string => "[" + entity.map(number).join(", ") + "]";
 
 /**
@@ -1309,56 +1286,25 @@ export function sameCone(a: MeasuredSprocket["cones"][number], b: MeasuredSprock
     return a.out === b.out && [a.bottom - b.bottom, a.top - b.top, a.radii[0] - b.radii[0], a.radii[1] - b.radii[1]].every((d) => Math.abs(d) < 0.001);
 }
 
-/** A measured sprocket's cones facing in, each once. */
-const countersinks = (measured: MeasuredSprocket): MeasuredSprocket["cones"] =>
-    measured.cones.filter((cone, i) => !cone.out && !measured.cones.slice(0, i).some((each) => sameCone(each, cone)));
-
 const coneSection = (cone: MeasuredSprocket["cones"][number]): string =>
     "[" + coneTriangle(cone).map(([x, y]) => `vector(${number(x)}, ${number(y)}) * inch`).join(", ") + "]";
 
-/** A sprocket built from layers (`measureLayers`): its rows of teeth, its core and its layers, each with a point in each face. */
-function layeredFields(sprocket: CatalogPart, common: Record<string, string>): string {
+/** A sprocket its kind builds (lib/kinds.ts) from what's read of its STEP file: its kind's geometry, its bore and its countersinks. */
+function turnedSprocketFields(sprocket: CatalogPart, common: Record<string, string>): string {
+    const kind = kindOf(sprocket.sku);
+    if (kind === undefined) throw new Error(`No kind builds ${sprocket.sku}: add it to one (lib/kinds.ts)`);
     const measured = LAYERED.parts[sprocket.sku];
     if (measured === undefined) throw new Error(`${sprocket.sku} isn't measured: run layers (see sprocketTables.ts)`);
-    const rows = measured.rows.map((row) =>
-        fields({
-            bottom: inch(row.bottom),
-            top: inch(row.top),
-            ...(row.chamfer ? { chamfer: fields({ axial: inch(row.chamfer[0]), radial: inch(row.chamfer[1]) }) } : {})
-        })
-    );
-    const layers = measured.layers.filter((layer) => layer.faces.length).map((layer) =>
-        fields({
-            bottom: inch(layer.bottom),
-            top: inch(layer.top),
-            profile: "[" + layer.faces.flatMap((face) => face.flat()).map(sectionEntity).join(", ") + "]",
-            // A sliver too thin to find a point in is left out
-            points:
-                "[" +
-                layer.faces
-                    .flatMap((face) => {
-                        try {
-                            return [`vector(${interiorPoint(face).map(number).join(", ")}) * inch`];
-                        } catch {
-                            return [];
-                        }
-                    })
-                    .join(", ") +
-                "]"
-        })
-    );
+    const sinks = measured.cones.filter((cone, i) => isCountersink(cone, measured) && !measured.cones.slice(0, i).some((each) => sameCone(each, cone)));
+    const [bottom, top] = sprocketEnds(measured);
     return fields({
         ...common,
         clocking: degrees(measured.clocking),
-        core: inch(measured.core),
-        // Its bore's countersinks are cut; a hub's chamfers (facing out) are left square, as the offline evaluator fails
-        // cutting some (REV-21-2019's, REV-21-3706's)
-        ...(countersinks(measured).length ? { cones: "[" + countersinks(measured).map(coneSection).join(", ") + "]" } : {}),
-        rows: "[" + rows.join(", ") + "]",
-        layers: "[" + layers.join(", ") + "]",
+        ...kind.fields(sprocket, { layered: measured }),
+        ...(sinks.length ? { cones: "[" + sinks.map(coneSection).join(", ") + "]" } : {}),
         bore: boreFields(sprocket),
-        top: inch(Math.max(...measured.layers.map((layer) => layer.top), ...measured.rows.map((row) => row.top))),
-        bottom: inch(Math.min(...measured.layers.map((layer) => layer.bottom), ...measured.rows.map((row) => row.bottom)))
+        top: inch(top),
+        bottom: inch(bottom)
     });
 }
 
@@ -1373,7 +1319,7 @@ function sprocketFields(sprocket: CatalogPart): string {
         chainType: `ChainType.${sprocket.chain}`,
         teeth: String(sprocket.teeth)
     };
-    if (sprocket.style === "MEASURED") return layeredFields(sprocket, common);
+    if (sprocket.style === "MEASURED") return turnedSprocketFields(sprocket, common);
     const style = STYLES[sprocket.style]!;
     const measured = MEASURED.parts[sprocket.sku];
     if (measured === undefined) throw new Error(`${sprocket.sku} isn't measured: run measure (see sprocketTables.ts)`);
@@ -1398,16 +1344,7 @@ function sprocketFields(sprocket: CatalogPart): string {
               }
             : {}),
         bore: boreFields(sprocket),
-        ...(measured.pockets?.length
-            ? {
-                  pockets:
-                      "[" +
-                      measured.pockets
-                          .map(([name, angles]) => fields({ outline: `SPROCKET_POCKETS[${string(name)}]`, angles: "[" + angles.map(degrees).join(", ") + "]" }))
-                          .join(", ") +
-                      "]"
-              }
-            : {}),
+        ...(kindOf(sprocket.sku)?.fields(sprocket, { wcp: measured, pocketOutlines: MEASURED.pockets }) ?? {}),
         ...(text
             ? {
                   text: fields({
@@ -1447,7 +1384,6 @@ export const CONTENTS = [
         "Hubs' half sections, revolved about the axis: X along the radius and Y along the axis, through the plate.",
         Object.fromEntries(CATALOG.filter((sprocket) => sprocket.hubDiameter !== undefined).map((sprocket) => [hubName(sprocket), hubSection(sprocket)!.map((entity) => toJson(entity))]))
     ),
-    outlineMap("SPROCKET_POCKETS", "WCP's plate sprockets' pockets, each with its centroid on +X (from its STEP files).", MEASURED.pockets),
     new Code(
         "/** The bores measured from a vendor's STEP file, by `SprocketBore`, as `sketchSection` draws them, in inches. */\n" +
             "export const SPROCKET_BORES = {\n" +
