@@ -106,7 +106,7 @@ Its body round them is in `BODIES` (lib/bodies.ts), measured by hand off its out
   hole's angle and a diameter. WCP-2441 and WCP-2442's pockets are four such circles overlapping: 12 holes and 6 smaller on a 2 in.
   circle, and 4 more in a 2 in. by 1 in. rectangle.
 
-They're of two kinds (lib/kinds.ts), each tested to build as one part its STEP file's size, and its volume within the
+They're of two kinds (lib/kinds.ts), each tested (`fs/tests/featurescript/bevel-gears-geometry.test.ts`) to build as one part its STEP file's size, and its volume within the
 kind's tolerance:
 
 | Kind | Gears | Tolerance | Worst volume error |
