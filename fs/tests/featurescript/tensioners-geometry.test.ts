@@ -1,10 +1,12 @@
 /**
  * The tensioners, built offline as `fs render` builds them (on OpenCascade): each configuration is one part, the length
- * and volume of its vendor's STEP file.
+ * and volume of its vendor's STEP file, of its real material and weighing what its vendor publishes.
  */
 
 import { beforeAll, expect, it } from "vitest";
+import { PUBLISHED_GRAMS, TENSIONERS } from "../../../featurescripts/tensioners/tensionerTables.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { shapeBounds, volumeProperties } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
@@ -40,8 +42,10 @@ const MEASURED: [string, string, number, number | undefined, number][] = [
 // The STEP files' solids overlap where a rod threads into its body, and their nuts and bores are threaded
 const VOLUME_TOLERANCE = 0.1;
 const LENGTH_TOLERANCE = 0.3;
+// kg/m³: Aluminum - 6061 and Steel, as core/robotProperties.fs has them
+const DENSITY: Record<string, number> = { "Aluminum - 6061": 2712.63, Steel: 7861.09 };
 
-it.each(MEASURED)("%s's %s is one part, its STEP file's size and volume", (vendor, tensioner, length, height, volume) => {
+it.each(MEASURED)("%s's %s is one part, its STEP file's size and volume, at its published weight", (vendor, tensioner, length, height, volume) => {
     const model = build(evaluator, studio, configuration(studio.studio, { vendor, tensioner }));
     const parts = model.parts();
     expect(parts).toHaveLength(1);
@@ -50,4 +54,14 @@ it.each(MEASURED)("%s's %s is one part, its STEP file's size and volume", (vendo
     if (height !== undefined) expect(Math.abs((hi[1] - lo[1]) * 1000 - height)).toBeLessThan(LENGTH_TOLERANCE);
     const built = volumeProperties(parts[0]!.shape!).volume * 1e9;
     expect(Math.abs(built / volume - 1)).toBeLessThan(VOLUME_TOLERANCE);
+
+    const [info] = (metadata(model) as { parts: { partNumber: string; material: string; density: number; mass: number; massOverridden?: boolean }[] }).parts;
+    const { partNumber } = TENSIONERS.get([vendor, tensioner])!;
+    expect(info!.partNumber).toBe(partNumber);
+    expect(info!.density).toBeCloseTo(DENSITY[info!.material]!, 1);
+    expect(info!.massOverridden).toBe(true);
+    // WCP-2027 publishes no weight: it weighs what its pieces do
+    const grams = PUBLISHED_GRAMS[partNumber];
+    if (grams === undefined) expect(info!.mass * 1000).toBeGreaterThan(10);
+    else expect(info!.mass).toBeCloseTo(grams / 1000, 9);
 }, 180_000);

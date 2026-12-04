@@ -15,7 +15,8 @@
           "name": "#25 Spartan Chain Tensioner",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0051",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.018
         },
         {
           "values": {
@@ -25,7 +26,8 @@
           "name": "#35 Spartan Chain Tensioner",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0052",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.038
         },
         {
           "values": {
@@ -35,7 +37,8 @@
           "name": "#25 Chain Turnbuckle",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0247",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.015
         },
         {
           "values": {
@@ -55,7 +58,8 @@
           "name": "#35 Chain Turnbuckle V2",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0963",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.029
         },
         {
           "values": {
@@ -65,7 +69,8 @@
           "name": "#25 Chain Turnbuckle",
           "vendor": "REV Robotics",
           "partNumber": "REV-21-2617",
-          "material": "Aluminum - 6061"
+          "material": "Aluminum - 6061",
+          "mass": 0.014
         },
         {
           "values": {
@@ -75,7 +80,8 @@
           "name": "#35 Chain Turnbuckle",
           "vendor": "REV Robotics",
           "partNumber": "REV-21-3705",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.033
         },
         {
           "values": {
@@ -84,7 +90,8 @@
           "name": "#25 Chain Tensioner",
           "vendor": "The Thrifty Bot",
           "partNumber": "ELEV-DRIVE-007",
-          "material": "Steel"
+          "material": "Steel",
+          "mass": 0.045
         }
       ]
     }

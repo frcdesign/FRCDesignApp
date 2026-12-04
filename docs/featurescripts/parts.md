@@ -74,6 +74,16 @@ Its vendor enum comes from `vendorEnum` in `fs/src/cli/vendors.ts` (see
 Onshape will, choices and all, rather than the feature's own dialog (see [fs-cli.md](fs-cli.md)'s `fs audit`): no API
 calls, so it's the first place to look at a change.
 
+## Part number and weight
+
+Every part a set builds has its vendor's part number (`PropertyType.PART_NUMBER`). Its material is its real one, at
+its real density. Where its vendor publishes its weight, that weight is its mass override
+(`PropertyType.MASS_OVERRIDE`), exactly as published. `setPartProperties` (`core/libraryPart.fs`) sets both from a
+table entry's `partNumber` and `mass`.
+
+A swerve module's published weight leaves out its motors. Its override is that weight plus each chosen motor's
+published weight.
+
 ## Kits as one part
 
 A product sold as a kit, like an elevator block, is still one part per configuration. The elevator blocks
@@ -83,8 +93,8 @@ everything into one part, each component keeping its colour on its faces. So eve
 shared face: pins at their bores' nominal size, with no running clearance. A kit that leaves two solids fails
 `fs render --check-all`.
 
-The part weighs what its components do, each at its own material's density. Its material carries that mass as a
-density, so each configuration weighs what it holds. Its open tapped holes get hole attributes and cosmetic threads
+Where the vendor publishes the kit's weight, that is its mass override. Where it doesn't, the part weighs what its
+components do, each at its own material's density, as a mass override. Its open tapped holes get hole attributes and cosmetic threads
 (`core/tappedHole.fs`), as the Hole feature's do.
 
 ## Parts measured from FRCDesignLib's models

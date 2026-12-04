@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/choices.fs", version : "");
+import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // Also exports the enums used as parameter types
@@ -48,16 +49,9 @@ export const libraryTensioner = defineFeature(function(context is Context, id is
                 });
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : tensioner.name });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : tensioner.vendor });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : tensioner.partNumber });
-        // Named for its main part's material, at the density that gives every piece's mass
-        setProperty(context, {
-                    "entities" : body,
-                    "propertyType" : PropertyType.MATERIAL,
-                    "value" : material(MATERIALS[tensioner.material].name, mass / evVolume(context, { "entities" : body }))
-                });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : toColor(tensioner.color) });
+        // Its main part's material; its weight as its vendor publishes it, or else what its pieces weigh
+        const weighed = tensioner.mass == undefined ? mergeMaps(tensioner, { "mass" : mass }) : tensioner;
+        setPartProperties(context, body, weighed, MATERIALS[tensioner.material], toColor(tensioner.color));
     });
 
 const MATERIALS = { "ALUMINUM" : ALUMINUM, "STEEL" : STEEL };
@@ -169,6 +163,7 @@ function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) return
     colorFaces(context, body, turnbuckle.color);
     var mass = evVolume(context, { "entities" : body }) * MATERIALS[turnbuckle.material].density;
 
+    var nuts = [];
     var pins = [];
     for (var side in [1, -1])
     {
@@ -176,7 +171,7 @@ function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) return
         var face = half;
         if (side > 0 || turnbuckle.nuts == 2)
         {
-            hexPrism(context, sideId + "nut", side > 0 ? half : -half - turnbuckle.nutThickness, turnbuckle.nutThickness, turnbuckle.nutFlats, undefined);
+            nuts = append(nuts, hexPrism(context, sideId + "nut", side > 0 ? half : -half - turnbuckle.nutThickness, turnbuckle.nutThickness, turnbuckle.nutFlats, undefined));
             face += turnbuckle.nutThickness;
         }
         const tabStart = face + turnbuckle.standoff;
@@ -194,7 +189,8 @@ function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) return
         pins = append(pins, circle(side * (tabStart + turnbuckle.tabLength - turnbuckle.tabWidth / 2), 0 * meter, turnbuckle.pinDiameter / 2));
     }
     const rest = qSubtraction(qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID), body);
-    colorFaces(context, rest, STEEL_COLOR);
+    colorFaces(context, qSubtraction(rest, qUnion(nuts)), turnbuckle.color);
+    setProperty(context, { "entities" : qOwnedByBody(qUnion(nuts), EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : ZINC_COATED_STEEL });
     mass += evVolume(context, { "entities" : rest }) * STEEL.density;
 
     // Its pin holes, through both tabs once the rods and tabs are one
@@ -208,8 +204,6 @@ function buildTurnbuckle(context is Context, id is Id, turnbuckle is map) return
             });
     return mass;
 }
-
-const STEEL_COLOR = [0.702, 0.702, 0.702];
 
 /** A turnbuckle's tab on `side` of its body, in the XY plane: from `start` out, its end round. */
 function tabOutline(turnbuckle is map, start is ValueWithUnits, side is number) returns array

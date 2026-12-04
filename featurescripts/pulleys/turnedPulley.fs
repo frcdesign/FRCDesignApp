@@ -84,6 +84,11 @@ function turnedBody(context is Context, id is Id, pulley is map, beltType is Bel
             const corner = fillet * (1 - sqrt(0.5));
             cuts = append(cuts, revolveAboutZ(context, sideId + "recess", function(sketch is Sketch)
                     {
+                        if (fillet == 0 * meter)
+                        {
+                            skPolyline(sketch, "walls", { "points" : [at(recess.inner, recess.floor), at(recess.outer, recess.floor), at(recess.outer, past), at(recess.inner, past), at(recess.inner, recess.floor)] });
+                            return;
+                        }
                         skPolyline(sketch, "walls", { "points" : [at(recess.inner + fillet, recess.floor), at(recess.outer - fillet, recess.floor)] });
                         skArc(sketch, "outerFillet", { "start" : at(recess.outer - fillet, recess.floor), "mid" : at(recess.outer - corner, recess.floor + corner), "end" : at(recess.outer, recess.floor + fillet) });
                         skPolyline(sketch, "open", { "points" : [at(recess.outer, recess.floor + fillet), at(recess.outer, past), at(recess.inner, past), at(recess.inner, recess.floor + fillet)] });

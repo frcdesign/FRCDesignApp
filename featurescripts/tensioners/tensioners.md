@@ -23,20 +23,28 @@ The description ends with the credit.
 
 The configuration only offers what's sold, so this shows only in the feature's own dialog.
 
-| Part | Name | Part number |
-| --- | --- | --- |
-| WCP #25 Spartan | #25 Spartan Chain Tensioner | WCP-0051 |
-| WCP #35 Spartan | #35 Spartan Chain Tensioner | WCP-0052 |
-| WCP #25 Turnbuckle | #25 Chain Turnbuckle | WCP-0247 |
-| WCP #25 Mini Turnbuckle | #25 Chain Mini Turnbuckle | WCP-2027 |
-| WCP #35 Turnbuckle | #35 Chain Turnbuckle V2 | WCP-0963 |
-| REV #25 Turnbuckle | #25 Chain Turnbuckle | REV-21-2617 |
-| REV #35 Turnbuckle | #35 Chain Turnbuckle | REV-21-3705 |
-| The Thrifty Bot #25 Turnbuckle | #25 Chain Tensioner | ELEV-DRIVE-007 |
+| Part | Name | Part number | Published weight |
+| --- | --- | --- | --- |
+| WCP #25 Spartan | #25 Spartan Chain Tensioner | WCP-0051 | 18 g |
+| WCP #35 Spartan | #35 Spartan Chain Tensioner | WCP-0052 | 38 g |
+| WCP #25 Turnbuckle | #25 Chain Turnbuckle | WCP-0247 | 15 g |
+| WCP #25 Mini Turnbuckle | #25 Chain Mini Turnbuckle | WCP-2027 | none |
+| WCP #35 Turnbuckle | #35 Chain Turnbuckle V2 | WCP-0963 | 29 g |
+| REV #25 Turnbuckle | #25 Chain Turnbuckle | REV-21-2617 | 14 g |
+| REV #35 Turnbuckle | #35 Chain Turnbuckle | REV-21-3705 | 33 g |
+| The Thrifty Bot #25 Turnbuckle | #25 Chain Tensioner | ELEV-DRIVE-007 | 45 g |
 
-Each part's Vendor is its company's full name. Its material is named for its main part: aluminum for the Spartans' blocks
-and the aluminum-bodied turnbuckles, steel for REV's #35 and The Thrifty Bot's. Its density gives the mass of every
-piece in its own material: the blocks or body as named, the rods, nuts and screws steel.
+Each part's Vendor is its company's full name, and its Description its product page. Its material is its main part's,
+at its real density: aluminum (Aluminum - 6061) for the Spartans' blocks and the aluminum-bodied turnbuckles, steel for
+REV's #35 and The Thrifty Bot's.
+
+Its colors are on its faces, so they survive the union, as the vendors' photos show them. A turnbuckle's body, rods and
+tabs are black (anodized and black oxide), its jam nuts zinc. A Spartan's blocks and screws are black, its nylock nuts
+zinc.
+
+Its mass override is its weight as its vendor publishes it (`PUBLISHED_GRAMS`): WCP's and The Thrifty Bot's store
+listings, and REV's product pages' specifications. WCP-2027's listing gives 5 g, the store's placeholder, which its
+parts outweigh. So it weighs what its pieces do: its body aluminum, its rods and nuts steel.
 
 ## How it works
 
@@ -65,7 +73,8 @@ A turnbuckle (`buildTurnbuckle`) lies along X, centered on the origin:
    #25s), then a tab with a round end, which takes a chain link's place.
 4. Each tab's pin hole, through Z.
 
-Every piece is united into one part. Nothing in it uses `try`.
+Every piece is united into one part, and `setPartProperties` (`core/libraryPart.fs`) sets its properties. Nothing in
+it uses `try`.
 
 ## Measuring
 
@@ -100,6 +109,8 @@ twice, counted once here. `fs/tests/featurescript/tensioners-geometry.test.ts` c
 - A Spartan is built at the gap its STEP file has: 0.375 in for the #25, 0.625 in for the #35. FRCDesignLib's lets you
   set it; this doesn't.
 - A turnbuckle is built at its STEP file's length. FRCDesignLib's offers extended and retracted positions; this doesn't.
+- WCP publishes no weight for its Mini Turnbuckle (WCP-2027), and its #35 Turnbuckle's 29 g is less than its STEP
+  file's parts weigh in aluminum and steel (about 35 g).
 - No vendor publishes the Spartan blocks' material. They're aluminum here, as WCP's listed weights suggest.
 - A turnbuckle's threads, and its body's and nuts' bores, aren't modeled. A tab's round end is assumed on REV's #35 and
   WCP's #35, whose STEP files weren't read across it.

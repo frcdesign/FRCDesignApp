@@ -66,6 +66,10 @@ export interface Model {
     /** The floor, under the wheel. */
     floor: Height[];
     parts: Placement[];
+    /** The vendor's part numbers: the first that meets the options holds. */
+    partNumbers?: { partNumber: string; when?: When }[];
+    /** Its published weight without motors, in pounds: the first that meets the options holds. */
+    weights?: { pounds: number; when?: When }[];
 }
 
 export const COLUMNS = ["vendor", "model", "layout", "driveMotor", "steeringMotor", "wheel", "liftKit", "lPlate", "cornerBlocks", "mount", "controllerBracket"];
@@ -275,6 +279,8 @@ function modelCode(model: Model): string {
         `        "steeringAxis" : [${model.steeringAxis.map(number).join(", ")}],`,
         `        "frameFace" : ${heightsCode(model.frameFace)},`,
         `        "floor" : ${heightsCode(model.floor)},`,
+        `        "partNumbers" : [${(model.partNumbers ?? []).map((each) => `{ "partNumber" : ${string(each.partNumber)}, "when" : ${whenCode(each.when)} }`).join(", ")}],`,
+        `        "weights" : [${(model.weights ?? []).map((each) => `{ "mass" : ${number(each.pounds)} * pound, "when" : ${whenCode(each.when)} }`).join(", ")}],`,
         `        "parts" : [\n${placements.join(",\n")}\n        ]`,
         "    }"
     ].join("\n");
