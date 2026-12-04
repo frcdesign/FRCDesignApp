@@ -156,8 +156,8 @@ insertables.
 `loadInsertable`: probes the tab under the limiter (configuration, parts, mate
 connector, vendors, and a record per indexed combination), fetches its thumbnail
 under the thumbnail limiter, runs the insertable checks, and saves the row. A
-generated tab's vendors and records are its manifest's instead, and a tab
-configured otherwise fails (see [generated-parts.md](./generated-parts.md)).
+load skips the tabs a release names, which placement writes (see
+[generated-parts.md](./generated-parts.md)).
 
 Fastening (`parse-fasten.ts`):
 

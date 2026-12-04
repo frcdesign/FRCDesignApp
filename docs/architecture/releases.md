@@ -478,16 +478,16 @@ What it does beyond the design above:
   row differs from its release: its version, tab or microversion, or a failed
   load.
 - A placed studio's `version_created_at` is its record's `releasedAt`.
-- Adoption takes the group's row of the studio's set and key, which a load of
-  its manifest wrote. Failing that, it takes the row on its
-  `frontendElementId` that has no set. A row of a released set that no
-  release names is deleted, as is any other row on a released frontend tab.
+- Placement keeps the id of the group's row of the studio's set and key. A
+  row of a released set that no release names is deleted, as is any other row
+  on a released frontend tab.
 - A new placed studio takes its frontend tab's place when a load read the
   document's tabs. A placement load puts it after the rest.
-- `generated_sets` still serves every set with no stored release. Fasten
-  detection reads released studios' features beside it (`generatedFeatures`).
-- `insertables.is_generated` is gone already. Its migration filled `part_set`
-  and `studio_key` from `generated_sets`.
+- Fasten detection reads released studios' features
+  (`releasedStudioFeatures`).
+- `insertables.is_generated` and `generated_sets` are gone. A load reads no
+  `*.parts.json` manifest: a set with no stored release isn't placed, and its
+  tabs load as hand-made ones.
 
 For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
 
@@ -570,7 +570,10 @@ Each step is a pull request, and leaves every environment working.
 6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
    each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
    goes. Independent of the steps before it.
-7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
+7. **Removing the old path.** Merge it only once the step 4 rollout's backfill
+   has given every set and feature a record, on staging and production. A set
+   released before soft releases built into the backend has no studios there,
+   so it needs a new release first. The loads' manifest branches, `generated_sets`,
    the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
    releases to a library go, and the library document with them: its

@@ -1,4 +1,3 @@
-import { NonRetryableError } from "cloudflare:workflows";
 import { and, eq, inArray, isNull, notInArray, or } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db, getDb } from "../../db/client";
@@ -24,19 +23,7 @@ import {
     parseInsertableTabs,
     withoutDeprecated
 } from "./parse-document-contents";
-import { loadInsertable, nonRetryable } from "./load-insertable";
-import {
-    findManifestTabs,
-    generatedTabs,
-    type GeneratedTab,
-    parseManifest,
-    releasedCatalog,
-    setOf
-} from "../generated-parts/manifest";
-import { getBlobText } from "../../lib/onshape/endpoints/blob-elements";
-import type { OnshapeApi } from "../../lib/onshape/client";
-import { renderSourceKey } from "../generated-parts/render-contract";
-import { saveGeneratedSet } from "../generated-parts/store";
+import { loadInsertable } from "./load-insertable";
 import {
     type GroupTarget,
     type InsertableTarget,
@@ -98,13 +85,6 @@ export async function loadGroup(
         (row) => !isPlaced(row, released)
     );
 
-    const generatedTabs = await readGeneratedTabsStep(
-        ctx,
-        target,
-        contents,
-        released.sets
-    );
-
     // Wrap in a step so new UUIDs are deterministic
     const insertablesToLoad = await ctx.step.do(
         `select-insertables-${groupId}`,
@@ -115,7 +95,6 @@ export async function loadGroup(
                     insertableTabs,
                     handMade,
                     forceReload,
-                    generatedTabs,
                     releasedTabs
                 )
             )
@@ -417,10 +396,7 @@ export interface StoredInsertable {
     partSet: string | null;
 }
 
-/**
- * A row placement owns: a studio of a released set, or the row a load made of
- * a tab a release names, which placement adopts.
- */
+/** A row placement owns: a studio of a released set, or any row on a tab a release names, which it deletes. */
 function isPlaced(row: StoredInsertable, released: ReleasedTabs): boolean {
     return (
         (row.partSet !== null && released.sets.includes(row.partSet)) ||
@@ -446,90 +422,6 @@ async function fetchStoredInsertables(
 }
 
 /**
- * Which tabs the version's released manifests name, by element id: read once
- * for the group, as each generated tab reads its own part of its manifest. A
- * set with a stored release is placed instead, so its manifest isn't read.
- */
-async function readGeneratedTabsStep(
-    ctx: LoadContext,
-    target: GroupTarget,
-    contents: OnshapeDocumentContents,
-    releasedSets: string[]
-): Promise<Record<string, GeneratedTab>> {
-    const manifestTabs = findManifestTabs(contents.elements).filter(
-        (tab) => !releasedSets.includes(setOf(tab))
-    );
-    if (manifestTabs.length === 0) {
-        return {};
-    }
-    return ctx.step.do(
-        `generated-tabs-${target.groupId}`,
-        { retries: ONSHAPE_STEP_RETRIES },
-        async () => {
-            const api = await getOnshapeApiFromContext(ctx);
-            const tabs: Record<string, GeneratedTab> = {};
-            for (const tab of manifestTabs) {
-                const text = await getBlobText(api, {
-                    ...target.versionPath,
-                    elementId: tab.id
-                });
-                const manifest = nonRetryable(() =>
-                    parseManifest(text, tab.name)
-                );
-                Object.assign(
-                    tabs,
-                    generatedTabs(manifest, setOf(tab), tab.id)
-                );
-                await cacheRenderSource(
-                    ctx.env.PARTS,
-                    api,
-                    target,
-                    contents,
-                    manifest
-                );
-                await saveGeneratedSet(getDb(ctx.env.DB), {
-                    libraryId: target.libraryId,
-                    set: setOf(tab),
-                    groupId: target.groupId,
-                    ...releasedCatalog(manifest)
-                });
-            }
-            return tabs;
-        }
-    );
-}
-
-/**
- * Copies a release's render source from its file tab into the parts cache,
- * once: the browser and the renderer Container render from it.
- */
-async function cacheRenderSource(
-    parts: R2Bucket,
-    api: OnshapeApi,
-    target: GroupTarget,
-    contents: OnshapeDocumentContents,
-    manifest: { partFiles?: string; renderSource?: string }
-): Promise<void> {
-    const { partFiles, renderSource } = manifest;
-    if (partFiles === undefined || renderSource === undefined) return;
-    const key = renderSourceKey(partFiles);
-    if (await parts.head(key)) return;
-    const tab = contents.elements.find(
-        (element) => element.name === renderSource
-    );
-    if (tab === undefined) {
-        throw new NonRetryableError(`Missing render source: ${renderSource}`);
-    }
-    const text = await getBlobText(api, {
-        ...target.versionPath,
-        elementId: tab.id
-    });
-    await parts.put(key, text, {
-        httpMetadata: { contentType: "application/json" }
-    });
-}
-
-/**
  * New tabs, changed ones, and ones the last load failed on: a failure writes no
  * microversion, so the tab would otherwise look unchanged. `skipped`: the tabs
  * a release names, which placement writes.
@@ -539,7 +431,6 @@ export function selectInsertablesToLoad(
     insertableTabs: OnshapeElement[],
     stored: StoredInsertable[],
     forceReload: boolean,
-    generated: Record<string, GeneratedTab> = {},
     skipped: ReadonlySet<string> = new Set()
 ): InsertableTarget[] {
     const storedByElementId = new Map(
@@ -573,10 +464,9 @@ export function selectInsertablesToLoad(
             },
             // OnshapeElementType and the app ElementType share these values.
             elementType: tab.elementType as unknown as ElementType,
-            name: generated[tab.id]?.name ?? tab.name,
+            name: tab.name,
             microversionId: tab.microversionId,
-            sortOrder,
-            generated: generated[tab.id]
+            sortOrder
         });
     });
     return insertableTargets;

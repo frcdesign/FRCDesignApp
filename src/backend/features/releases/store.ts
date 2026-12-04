@@ -251,6 +251,19 @@ export async function releasedFeatures(
     }));
 }
 
+/** Every released studio's feature, each type once, for fasten detection. */
+export async function releasedStudioFeatures(
+    db: Db
+): Promise<GeneratedFeature[]> {
+    const byType = new Map(
+        (await releasedFeatures(db)).map(({ feature }) => [
+            feature.type,
+            feature
+        ])
+    );
+    return [...byType.values()];
+}
+
 /** The sets released for a document, and every tab their studios name there or in their source. */
 export interface ReleasedTabs {
     sets: string[];
