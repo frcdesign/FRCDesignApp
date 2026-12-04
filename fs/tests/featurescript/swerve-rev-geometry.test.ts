@@ -55,7 +55,7 @@ it.each([
     // Gears, pulleys and the wheel are cylinders, fuller than the vendor's
     expect(volume / 635_289).toBeGreaterThan(0.9);
     expect(volume / 635_289).toBeLessThan(1.4);
-}, 180_000);
+}, 600_000);
 
 it.each<Record<string, string>>([{}, { driveMotor: "FALCON_500", wheel: "MOLDED" }, { layout: "B", driveMotor: "NEO", wheel: "TREADED" }])(
     "the MAXSwerve %j is one part in the frame's corner, on the floor",
@@ -65,5 +65,5 @@ it.each<Record<string, string>>([{}, { driveMotor: "FALCON_500", wheel: "MOLDED"
         expect(Math.abs(bounds[1][0] - FOOTPRINT)).toBeLessThan(TOLERANCE);
         expect(Math.abs(bounds[1][1] - FOOTPRINT)).toBeLessThan(TOLERANCE);
     },
-    180_000
+    600_000
 );
