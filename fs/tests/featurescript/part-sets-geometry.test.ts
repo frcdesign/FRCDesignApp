@@ -132,9 +132,7 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
         const [key, wheel] = WHEELS.items().find(([, wheel]) => wheel.model === model)!;
         const built = build(evaluator, ref, configuration(ref.studio, Object.fromEntries(WHEEL_COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(built.parts()).toHaveLength(1);
-        // A mirror is its other hand's size
-        const source = KINDS.find((each) => each.id === kind)!.mirrors?.[model] ?? model;
-        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${source.replace("/", "-")}.json`), "utf8")) as {
+        const measured = JSON.parse(fs.readFileSync(join(config.codeDir, "wheels", "vendor", "models", `${model.replace("/", "-")}.json`), "utf8")) as {
             diameter: number;
             width: number;
             volume: number;
@@ -178,8 +176,8 @@ it.each(KINDS.flatMap((kind) => kind.models.map((model) => [kind.id, model, kind
         expect(colored.length).toBeGreaterThanOrEqual(3);
         for (const tid of faces) expect(nearest(tid) > tread.diameter / 2 - 0.01).toBe(colored.includes(tid));
     },
-    // AndyMark's 8 in MK mecanum wheels take two minutes
-    240_000
+    // AndyMark's 8 in MK mecanum wheels take a quarter of an hour, almost all of it in the union of their solids
+    1_200_000
 );
 
 it.each([

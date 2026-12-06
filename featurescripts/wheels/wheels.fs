@@ -83,7 +83,7 @@ export const libraryWheel = defineFeature(function(context is Context, id is Id,
         {
             setTreadAppearance(context, body, model, wheel);
         }
-        if (model.rollers != undefined)
+        if (model.rollers != undefined || model.kind == "mecanum")
         {
             setRollerAppearance(context, id + "wheel", wheel);
         }
@@ -147,7 +147,7 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
             });
 }
 
-/** Colors a roller wheel's rollers, built by `buildRollerWheel` under `id`, over a hub of another color. */
+/** Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel` or `buildMecanumWheel`, over a hub of another color. */
 function setRollerAppearance(context is Context, id is Id, wheel is map)
 {
     setProperty(context, { "entities" : qCreatedBy(id + "rollers", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });

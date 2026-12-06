@@ -15,7 +15,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { faceArea, sameFaces, type SectionEntity } from "../../../featurescripts/core/lib/sections.ts";
+import { faceArea, faceCentroid, sameFaces, type SectionEntity } from "../../../featurescripts/core/lib/sections.ts";
 import { scriptArguments } from "./definitions.ts";
 import { area, boolean, bounds, explore, loadKernel, loops, type Oc, planeOf, type Shape, unified, volume } from "./reduce-model.ts";
 
@@ -51,7 +51,10 @@ const unit = (a: Vec): Vec => {
 const round = (value: number): number => Math.round(value * 1000) / 1000 || 0;
 const ANGLE = 1e-6;
 
-/** A STEP file's solids, each with its color as hex where the file gives it one (its own, or its root's). */
+/**
+ * A STEP file's solids, each with its color as hex where the file gives it one (its own, or its root's). A file of
+ * shells has them made solids, an open one sewn closed first.
+ */
 export function readSolids(oc: Oc, bytes: Uint8Array): { shape: Shape; color?: string }[] {
     oc.FS.writeFile("/solids.step", bytes);
     const document = new oc.Handle_TDocStd_Document_2(new oc.TDocStd_Document(new oc.TCollection_ExtendedString_1()));
@@ -75,6 +78,32 @@ export function readSolids(oc: Oc, bytes: Uint8Array): { shape: Shape; color?: s
                       .join("")
                       .toUpperCase()
                 : undefined;
+        // Faces of a surface model this near, in mm, are sewn together
+        const SEWING = 1e-3;
+        const sew = (shapes: Shape[]): Shape => {
+            const sewing = new oc.BRepBuilderAPI_Sewing(SEWING, true, true, true, false);
+            for (const shape of shapes) sewing.Add(shape);
+            sewing.Perform(new oc.Message_ProgressRange_1());
+            return sewing.SewedShape();
+        };
+        // An open shell's faces sewn into closed shells, each hole the exporter left (WCP's drop a face where a roller
+        // meets the hub) patched by a surface through its edges
+        const sewn = (shell: Shape): Shape[] => {
+            const once = sew([shell]);
+            const patches = explore(oc, new oc.ShapeAnalysis_FreeBounds_2(once, SEWING, false, false).GetClosedWires(), "TopAbs_WIRE").map((wire) => {
+                const filling = new oc.BRepOffsetAPI_MakeFilling(3, 15, 2, false, 1e-5, 1e-4, 0.01, 0.1, 8, 9);
+                for (const edge of explore(oc, wire, "TopAbs_EDGE")) filling.Add_1(oc.TopoDS.Edge_1(edge), oc.GeomAbs_Shape.GeomAbs_C0, true);
+                filling.Build(new oc.Message_ProgressRange_1());
+                return filling.Shape();
+            });
+            return explore(oc, sew([once, ...patches]), "TopAbs_SHELL").filter((each) => oc.BRep_Tool.IsClosed_1(each));
+        };
+        // ShapeFix_Solid orients the sewn shell outward, so its volume is positive
+        const sewnSolid = (shell: Shape): Shape => {
+            const fix = new oc.ShapeFix_Solid_2(new oc.BRepBuilderAPI_MakeSolid_3(oc.TopoDS.Shell_1(shell)).Solid());
+            fix.Perform(new oc.Message_ProgressRange_1());
+            return explore(oc, fix.Solid(), "TopAbs_SOLID")[0];
+        };
         const found: { shape: Shape; color?: string }[] = [];
         for (let i = 1; i <= roots.Length(); i++) {
             const root = oc.XCAFDoc_ShapeTool.GetShape_2(roots.Value(i));
@@ -82,6 +111,16 @@ export function readSolids(oc: Oc, bytes: Uint8Array): { shape: Shape; color?: s
             for (const solid of explore(oc, root, "TopAbs_SOLID")) {
                 const own = hexOf(solid) ?? rootColor;
                 found.push({ shape: solid, ...(own === undefined ? {} : { color: own }) });
+            }
+            // WCP's files hold shells, not solids: closed ones, or an open surface model
+            if (!explore(oc, root, "TopAbs_SOLID").length) {
+                for (const shell of explore(oc, root, "TopAbs_SHELL")) {
+                    const own = hexOf(shell) ?? rootColor;
+                    const solids = oc.BRep_Tool.IsClosed_1(shell)
+                        ? [new oc.BRepBuilderAPI_MakeSolid_3(oc.TopoDS.Shell_1(shell)).Solid()]
+                        : sewn(shell).map(sewnSolid);
+                    for (const solid of solids) found.push({ shape: solid, ...(own === undefined ? {} : { color: own }) });
+                }
             }
         }
         if (!found.length) throw new Error("The STEP file has no solids");
@@ -233,6 +272,111 @@ export function measureSolid(oc: Oc, solid: Shape, index: number, color?: string
     };
 }
 
+/** A solid turned about an axis: the axis, and its exact section through it on one side, as (radius, along). */
+export interface TurnedSolid {
+    index: number;
+    color?: string;
+    volume: number;
+    /** A point on its axis nearest the file's origin, and the axis's direction. */
+    origin: number[];
+    axis: number[];
+    /** A direction across the axis, towards the side the profile is taken on. */
+    across: number[];
+    profile: SectionEntity[][][];
+    /** The profile's volume revolved, which is the solid's for one turned exactly. */
+    revolvedVolume: number;
+    /** The share of its area whose faces aren't turned about its axis: 0 for a turned solid, which its profile is exactly. */
+    unturned: number;
+}
+
+/** Whether a face is turned about the axis through `origin` along `axis`: its normal, at a grid of points, meets the axis. */
+function turnedAbout(oc: Oc, face: Shape, origin: Vec, axis: Vec): boolean {
+    const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+    const [u0, u1, v0, v1] = [surface.FirstUParameter(), surface.LastUParameter(), surface.FirstVParameter(), surface.LastVParameter()];
+    const point = new oc.gp_Pnt_1();
+    const [du, dv] = [new oc.gp_Vec_1(), new oc.gp_Vec_1()];
+    for (let i = 0; i <= 4; i++) {
+        for (let j = 0; j <= 4; j++) {
+            surface.D1(u0 + ((u1 - u0) * i) / 4, v0 + ((v1 - v0) * j) / 4, point, du, dv);
+            const normal: Vec = [du.Y() * dv.Z() - du.Z() * dv.Y(), du.Z() * dv.X() - du.X() * dv.Z(), du.X() * dv.Y() - du.Y() * dv.X()];
+            const offset: Vec = [point.X() - origin[0], point.Y() - origin[1], point.Z() - origin[2]];
+            const around = cross(axis, offset);
+            const [n, r] = [Math.hypot(...normal), Math.hypot(...around)];
+            if (n < 1e-12 || r < 1e-6) continue;
+            if (Math.abs(dot(normal, around)) / (n * r) > 1e-4) return false;
+        }
+    }
+    return true;
+}
+
+/** The axis of a solid's largest turned face: a cylinder's, cone's, torus' or sphere's, or of revolution. */
+function turnedAxis(oc: Oc, solid: Shape): { origin: Vec; axis: Vec } {
+    let best: { origin: Vec; axis: Vec; area: number } | undefined;
+    const types = oc.GeomAbs_SurfaceType;
+    for (const face of explore(oc, solid, "TopAbs_FACE")) {
+        const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(face), true);
+        const type = surface.GetType();
+        const axisOf =
+            type === types.GeomAbs_Cylinder ? surface.Cylinder().Axis()
+            : type === types.GeomAbs_Cone ? surface.Cone().Axis()
+            : type === types.GeomAbs_Torus ? surface.Torus().Axis()
+            : type === types.GeomAbs_SurfaceOfRevolution ? surface.AxeOfRevolution()
+            : undefined;
+        if (axisOf === undefined) continue;
+        const each = area(oc, face);
+        if (best !== undefined && best.area >= each) continue;
+        const [location, direction] = [axisOf.Location(), axisOf.Direction()];
+        best = { origin: [location.X(), location.Y(), location.Z()], axis: unit([direction.X(), direction.Y(), direction.Z()]), area: each };
+    }
+    if (best === undefined) throw new Error("The solid has no turned face");
+    return best;
+}
+
+/** Measures a turned solid's profile: its section through its axis, on the side `toward` (or any) points. */
+export function measureTurned(oc: Oc, solid: Shape, index: number, color?: string, toward?: Vec): TurnedSolid {
+    const found = turnedAxis(oc, solid);
+    const axis = found.axis;
+    // Its point on the axis nearest the file's origin
+    const t = -dot(found.origin, axis);
+    const origin = found.origin.map((c, i) => c + t * axis[i]!) as Vec;
+    const seed: Vec = toward ?? (Math.abs(axis[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+    const across = unit(seed.map((c, i) => c - dot(seed, axis) * axis[i]!) as Vec);
+    const normal = cross(axis, across);
+    // Frame: X across, Y along the axis, Z its normal, at the axis' point
+    const trsf = new oc.gp_Trsf_1();
+    trsf.SetValues(across[0], across[1], across[2], -dot(across, origin), axis[0], axis[1], axis[2], -dot(axis, origin), normal[0], normal[1], normal[2], -dot(normal, origin));
+    const local = new oc.BRepBuilderAPI_Transform_2(solid, trsf, true).Shape();
+    const [lo, hi] = bounds(oc, local);
+    const reach = 2 * Math.max(...[0, 1, 2].map((i) => Math.max(Math.abs(lo[i]!), Math.abs(hi[i]!)))) + 1;
+    const thin = 1e-4;
+    const slab = new oc.BRepPrimAPI_MakeBox_4(new oc.gp_Pnt_3(0, -reach, 0), new oc.gp_Pnt_3(reach, reach, thin)).Shape();
+    const faces = explore(oc, boolean(oc, "Common", [local], [slab]), "TopAbs_FACE").filter((face) => {
+        const plane = planeOf(oc, face);
+        return plane !== undefined && Math.abs(plane.normal[2]!) > 1 - ANGLE && Math.abs(plane.origin[2]!) < 1e-7;
+    });
+    const merged = faces.length > 1 ? explore(oc, unified(oc, boolean(oc, "Fuse", faces.slice(0, 1), faces.slice(1))), "TopAbs_FACE") : faces;
+    const profile = merged.map((face) => loops(oc, face, (x, y) => [x, y]));
+    // Pappus: each face's area times the distance its centroid travels
+    const revolvedVolume = profile.reduce((sum, face) => sum + 2 * Math.PI * faceCentroid(face)[0] * faceArea(face), 0);
+    let [total, off] = [0, 0];
+    for (const face of explore(oc, solid, "TopAbs_FACE")) {
+        const each = area(oc, face);
+        total += each;
+        if (!turnedAbout(oc, face, origin, axis)) off += each;
+    }
+    return {
+        unturned: round(total ? off / total : 0),
+        index,
+        ...(color === undefined ? {} : { color }),
+        volume: round(volume(oc, solid)),
+        origin: origin.map(round),
+        axis: axis.map((c) => Math.round(c * 1e6) / 1e6),
+        across: across.map((c) => Math.round(c * 1e6) / 1e6),
+        profile,
+        revolvedVolume: round(revolvedVolume)
+    };
+}
+
 const script = scriptArguments(import.meta.url);
 if (script !== null) {
     if (!script.length) {
@@ -242,8 +386,9 @@ if (script !== null) {
     const oc = await loadKernel();
     const solids = readSolids(oc, readFileSync(script[0]!));
     const chosen = script.slice(1).map((each) => {
-        const [index, axis] = each.split("@");
-        return { index: Number(index), axis: axis?.split(",").map(Number) as Vec | undefined };
+        const turned = each.includes("~");
+        const [index, axis] = each.split(turned ? "~" : "@");
+        return { index: Number(index), turned, axis: axis ? (axis.split(",").map(Number) as Vec) : undefined };
     });
     if (!chosen.length) {
         for (const [index, { shape, color }] of solids.entries()) {
@@ -252,10 +397,10 @@ if (script !== null) {
             console.log(`${index}\t${color ?? "-"}\tvolume ${round(volume(oc, shape))}\tsize ${size.join(" x ")}\tat ${lo.map(round).join(", ")}`);
         }
     } else {
-        const measured = chosen.map(({ index, axis }) => {
+        const measured = chosen.map(({ index, turned, axis }) => {
             const solid = solids[index];
             if (solid === undefined) throw new Error(`The file has no solid ${index}`);
-            return measureSolid(oc, solid.shape, index, solid.color, axis);
+            return turned ? measureTurned(oc, solid.shape, index, solid.color, axis) : measureSolid(oc, solid.shape, index, solid.color, axis);
         });
         console.log(JSON.stringify(measured, undefined, 2));
     }

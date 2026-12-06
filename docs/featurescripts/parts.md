@@ -133,7 +133,9 @@ A part built from named dimensions is measured once, from its vendor's STEP file
    one. Both call Onshape: ask before running them. A vendor's own STEP file, from its site, needs no export.
 3. `npx tsx fs/src/cli/measure-solids.ts <name>.step` lists its solids. Give it solid indices to measure them: each
    solid's axis, its exact section layers between its flat faces, and its envelope cylinder. An index may name the
-   axis to measure along, `<index>@x,y,z`.
+   axis to measure along, `<index>@x,y,z`. A turned solid's index with `~`, `<index>~`, gives its exact profile
+   through its axis instead, and the share of its area that isn't turned about it (`unturned`): 0 means the profile,
+   revolved, is the solid.
 
 The STEP files aren't kept: the part set's writeup names where each came from.
 
