@@ -239,7 +239,8 @@ vendor's STEP file, each hand from its own:
    Where a vendor leaves a clearance, as round a roller's axle, the hand-measured solid closes it. Where two lie flush
    over a broad face, as a plate on a hub's flange, one reaches a fraction of a millimeter into the other, hidden.
 5. Turned solids tilted from the axis, as wide as a tenth of the wheel's radius or more, are its rollers: the wheel's
-   color. The rest is its hub's.
+   color. A molded hub held between metal plates, as on AndyMark's HD, MK and 2.25 in wheels, is `molded` in its hand
+   data, and its color is `moldedColor` in the catalog: black, as in AndyMark's photos. The rest is its hub's.
 
 Nothing is sliced: each solid is one revolve or one extrude, less its cuts, and stacked prisms only where the solid is
 one.

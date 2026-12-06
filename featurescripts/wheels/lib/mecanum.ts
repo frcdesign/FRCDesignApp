@@ -62,6 +62,8 @@ export interface MecanumSolid {
     common?: MecanumShape | PlacedShape;
     /** Whether it's a roller, colored as the wheel's rollers. Otherwise, a tilted turned solid as wide as one is. */
     roller?: boolean;
+    /** Whether it's part of a molded hub between metal plates, colored as the wheel's `moldedColor`. */
+    molded?: boolean;
 }
 
 export interface MecanumModel {
@@ -158,7 +160,8 @@ export function mecanumFields(model: string): Record<string, string> {
                 ...frameFields(solid),
                 cuts: "[" + cuts.join(", ") + "]",
                 ...(common.length ? { common: common[0]! } : {}),
-                roller: String(roller)
+                roller: String(roller),
+                molded: String(solid.molded === true)
             })
         );
     });

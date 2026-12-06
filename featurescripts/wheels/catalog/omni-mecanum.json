@@ -323,7 +323,8 @@
             "model": "am/am-3918L",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -339,7 +340,8 @@
             "model": "am/am-3918R",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -355,7 +357,8 @@
             "model": "am/am-4763L",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -371,7 +374,8 @@
             "model": "am/am-4763R",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -419,7 +423,8 @@
             "model": "am/am-4418L",
             "material": "POLYCARBONATE",
             "color": "#373737",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -435,7 +440,8 @@
             "model": "am/am-4418R",
             "material": "POLYCARBONATE",
             "color": "#373737",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -451,7 +457,8 @@
             "model": "am/am-3340L",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "AM",
@@ -467,7 +474,8 @@
             "model": "am/am-3340R",
             "material": "POLYCARBONATE",
             "color": "#B3B3B3",
-            "hubColor": "#E6E6E6"
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
         },
         {
             "vendor": "REV",

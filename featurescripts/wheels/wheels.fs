@@ -147,10 +147,17 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
             });
 }
 
-/** Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel` or `buildMecanumWheel`, over a hub of another color. */
+/**
+ * Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel` or `buildMecanumWheel`, over a hub
+ * of another color, and a mecanum wheel's molded hub, built under `id + "molded"`.
+ */
 function setRollerAppearance(context is Context, id is Id, wheel is map)
 {
     setProperty(context, { "entities" : qCreatedBy(id + "rollers", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
+    if (wheel.moldedAppearance != undefined)
+    {
+        setProperty(context, { "entities" : qCreatedBy(id + "molded", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.moldedAppearance });
+    }
 }
 
 /** Colors a tread over a hub of another color: its faces past `treadDiameter`, the ring on each face and its crown. */

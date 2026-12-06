@@ -12,14 +12,14 @@ import(path : "core/sketchData.fs", version : "");
  * A shape is `"revolve"` (its `section` in its frame's XZ plane, X across its axis, turned about Z, all the way or
  * `angle` degrees from X towards Y) or `"extrude"` (its `section` in its frame's XY plane, from `bottom` to `top` along
  * Z), in its frame (`origin`, `x`, `z`, in the wheel's), with `copies` spaced round the wheel's axis. Each of
- * `model.solids` is one, less its `cuts`, cut down to its optional `common`, and colored as the wheel's rollers where
- * it's a `roller`. A cut or common without a frame of its own is in its solid's, and is one copy.
+ * `model.solids` is one, less its `cuts`, cut down to its optional `common`. A `roller` is built under `id + "rollers"`
+ * and a `molded` hub's solid under `id + "molded"`, for `libraryWheel` to color. A cut or common without a frame of its own is in its solid's, and is one copy.
  */
 export function buildMecanumWheel(context is Context, id is Id, model is map) returns Query
 {
     for (var i, solid in model.solids)
     {
-        mecanumSolid(context, (solid.roller ? id + "rollers" : id + "hub") + ("solid" ~ i), solid);
+        mecanumSolid(context, (solid.roller ? id + "rollers" : solid.molded ? id + "molded" : id + "hub") + ("solid" ~ i), solid);
     }
     const solids = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
     // One union: united in groups, a solid that only reaches another group's through a third is lost
