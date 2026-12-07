@@ -55,22 +55,27 @@ export interface PlacementOptions {
     /** Places every studio, even one whose row already matches its release. */
     force: boolean;
     /** Each tab's place in the document, by element id, when the load read it. */
-    tabOrder?: Record<string, number>;
+    tabPlaces?: Record<string, TabPlace>;
+}
+
+/** Where a tab sits in its document: its index in tab order, and its outermost folder. */
+export interface TabPlace {
+    sortOrder: number;
+    folder: string | null;
 }
 
 /** A studio to place, and the row it goes in. */
-interface PlacementTarget {
+interface PlacementTarget extends TabPlace {
     insertableId: string;
     set: string;
     track: ReleaseTrackName;
     studioKey: string;
-    sortOrder: number;
 }
 
 interface PlacementPlan {
     targets: PlacementTarget[];
     /** Placed rows already matching their release, whose place in the group changed. */
-    moved: { insertableId: string; sortOrder: number }[];
+    moved: ({ insertableId: string } & TabPlace)[];
     /** Placed rows no release names any more. */
     removed: string[];
 }
@@ -107,7 +112,7 @@ export async function placeReleasedSets(
 export async function planPlacement(
     db: Db,
     group: PlacementGroup,
-    { force, tabOrder }: PlacementOptions
+    { force, tabPlaces }: PlacementOptions
 ): Promise<PlacementPlan> {
     const shown = group.isContributor
         ? await branchStudiosOf(db, group.libraryId, group.documentId)
@@ -127,6 +132,7 @@ export async function planPlacement(
             partSet: insertables.partSet,
             studioKey: insertables.studioKey,
             sortOrder: insertables.sortOrder,
+            folder: insertables.folder,
             buildIssues: insertables.buildIssues
         })
         .from(insertables)
@@ -156,8 +162,9 @@ export async function planPlacement(
                 : undefined);
         const insertableId = row?.id ?? crypto.randomUUID();
         kept.add(insertableId);
-        const sortOrder =
-            tabOrder?.[studio.frontendElementId] ?? row?.sortOrder ?? next++;
+        const tab = tabPlaces?.[studio.frontendElementId];
+        const sortOrder = tab?.sortOrder ?? row?.sortOrder ?? next++;
+        const folder = tab ? tab.folder : (row?.folder ?? null);
         const matches =
             row !== undefined &&
             row.partSet === set &&
@@ -173,10 +180,11 @@ export async function planPlacement(
                 set,
                 track,
                 studioKey,
-                sortOrder
+                sortOrder,
+                folder
             });
-        } else if (row.sortOrder !== sortOrder) {
-            plan.moved.push({ insertableId, sortOrder });
+        } else if (row.sortOrder !== sortOrder || row.folder !== folder) {
+            plan.moved.push({ insertableId, sortOrder, folder });
         }
     }
     plan.removed = rows
@@ -247,7 +255,8 @@ async function placeStudio(
         elementType: ElementType.PART_STUDIO,
         name: placed.name,
         microversionId: placed.microversionId,
-        sortOrder: target.sortOrder
+        sortOrder: target.sortOrder,
+        folder: target.folder ?? undefined
     };
     await ctx.step.do(`place-save-${insertableId}`, () =>
         saveInsertable(
@@ -265,7 +274,12 @@ async function placeStudio(
                 partMetadata: placed.partMetadata,
                 configuration: placed.configuration
             },
-            { set, studioKey, sortOrder: target.sortOrder }
+            {
+                set,
+                studioKey,
+                sortOrder: target.sortOrder,
+                folder: target.folder
+            }
         )
     );
 }
@@ -318,10 +332,10 @@ function placedRelease({
 
 async function savePlacedGroup(db: Db, plan: PlacementPlan): Promise<void> {
     const writes: BatchItem<"sqlite">[] = plan.moved.map(
-        ({ insertableId, sortOrder }) =>
+        ({ insertableId, sortOrder, folder }) =>
             db
                 .update(insertables)
-                .set({ sortOrder })
+                .set({ sortOrder, folder })
                 .where(eq(insertables.id, insertableId))
     );
     // Configurations, favorites and recents cascade.

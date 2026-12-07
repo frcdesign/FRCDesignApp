@@ -496,19 +496,26 @@ describe("placeReleasedSets", () => {
         );
     });
 
-    it("orders placed studios by their frontend tabs, when the load read them", async () => {
+    it("places studios as their frontend tabs sit, when the load read them", async () => {
         await postAndPlace();
 
         await placeReleasedSets(CTX, group, {
             force: false,
-            tabOrder: { LOCKNUT_TAB: 0, [NUT_TAB]: 5 }
+            tabPlaces: {
+                LOCKNUT_TAB: { sortOrder: 0, folder: null },
+                [NUT_TAB]: { sortOrder: 5, folder: "Nuts" }
+            }
         });
 
         expect(
-            (await placedRows()).map((row) => [row.studioKey, row.sortOrder])
+            (await placedRows()).map((row) => [
+                row.studioKey,
+                row.sortOrder,
+                row.folder
+            ])
         ).toEqual([
-            ["locknut", 0],
-            ["nut", 5]
+            ["locknut", 0, null],
+            ["nut", 5, "Nuts"]
         ]);
     });
 });

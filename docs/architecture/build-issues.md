@@ -7,7 +7,7 @@ A load checks each group and element it saves, and stores what it finds as
 connector a configuration can suppress. Editors see them in the **admin card**,
 the hover card on the status icon beside every group and element, which is also
 where they change what the issues are about: visibility, insert and fasten,
-indexing, a group's sort order.
+indexing, a group's sort order and folders.
 
 It is not the load ([loading.md](./loading.md)), which decides when checks run,
 nor indexing itself ([configurations.md](./configurations.md)). Users never see
@@ -166,6 +166,7 @@ GET /api/build-status/library/:libraryId?v=:cacheVersion    every group's and el
 ```text
 POST /api/set-insertable-visibility/library/:libraryId                                   then recheckVisibility
 POST /api/sort-group-alphabetically/library/:libraryId
+POST /api/show-group-folders/library/:libraryId                                          loads a group whose folders were never stored
 POST /api/toggle-insert-and-fasten/library/:libraryId/insertable/:insertableId           replaces FASTEN_ISSUE_TYPES
 POST /api/indexing/library/:libraryId/insertable/:insertableId                           reindexes; replaces INDEXING_ISSUE_TYPES
 ```
@@ -181,6 +182,7 @@ interface LibraryBuildStatus {
 interface GroupBuildStatus {
     buildIssues: BuildIssue[];
     sortAlphabetically: boolean;
+    showFolders: boolean;
     insertableOrder: string[];
     /** When Onshape cut the version this group is pinned to (epoch ms). */
     versionCreatedAt?: number;
@@ -223,6 +225,7 @@ function useSetVisibilityMutation(insertableIds: string[], isVisible: boolean);
 function useToggleInsertAndFastenMutation(insertableId: string);
 function useIndexingMutation(insertableId: string);
 function useToggleSortOrderMutation(groupId: string);
+function useToggleShowFoldersMutation(groupId: string);
 // The stored settings with the unsaved draft laid over them.
 function useIndexingView(
     insertableId: string,
@@ -319,8 +322,8 @@ by the writes above. Kept until the next write replaces them.
 
 **D1**, the settings the card edits, kept across reloads:
 `insertables.is_visible`, `insertables.fasten_disabled`,
-`insertables.index_configurations`, `insertables.excluded_parameter_ids`, and
-`groups.sort_alphabetically`.
+`insertables.index_configurations`, `insertables.excluded_parameter_ids`,
+`groups.sort_alphabetically` and `groups.show_folders`.
 
 **HTTP cache** the build status, private to the editor, keyed by the library's
 cache version, which every load and write bumps.

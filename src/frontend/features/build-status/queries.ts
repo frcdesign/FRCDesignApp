@@ -239,3 +239,23 @@ export function useToggleSortOrderMutation(groupId: string) {
         onSettled: settle
     });
 }
+
+export function useToggleShowFoldersMutation(groupId: string) {
+    const libraryId = useLibraryId();
+    const key = useBuildStatusKey();
+    const settle = useSettleBuildStatus();
+    return useMutation({
+        mutationKey: ["show-group-folders", groupId],
+        mutationFn: (showFolders: boolean) =>
+            apiPost("/show-group-folders" + toLibraryPath(libraryId), {
+                body: { groupId, showFolders }
+            }),
+        onMutate: (showFolders) =>
+            patchQuery<LibraryBuildStatus>(key, (status) => {
+                const group = status.groups[groupId];
+                if (group) group.showFolders = showFolders;
+            }),
+        onError: getAppErrorHandler(m.adminCardShowFoldersFailed()),
+        onSettled: settle
+    });
+}

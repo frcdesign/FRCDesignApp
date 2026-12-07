@@ -110,6 +110,7 @@ function storedRow(
         microversionId: "mv-1",
         buildIssues,
         sortOrder,
+        folder: null,
         partSet: null
     };
 }
@@ -251,8 +252,18 @@ describe("findMovedInsertables", () => {
             [storedRow("e1", [], 0), storedRow("e2", [], 1)]
         );
         expect(moved).toEqual([
-            { insertableId: "row-e2", sortOrder: 0 },
-            { insertableId: "row-e1", sortOrder: 1 }
+            { insertableId: "row-e2", sortOrder: 0, folder: null },
+            { insertableId: "row-e1", sortOrder: 1, folder: null }
+        ]);
+    });
+
+    it("returns a row moved into a folder, though its place in tab order held", () => {
+        const moved = findMovedInsertables(
+            [tab("e1"), { ...tab("e2"), folder: "Gears" }],
+            [storedRow("e1", [], 0), storedRow("e2", [], 1)]
+        );
+        expect(moved).toEqual([
+            { insertableId: "row-e2", sortOrder: 1, folder: "Gears" }
         ]);
     });
 
@@ -269,7 +280,9 @@ describe("findMovedInsertables", () => {
             [tab("new"), tab("e1")],
             [storedRow("e1", [], 0), storedRow("gone", [], 1)]
         );
-        expect(moved).toEqual([{ insertableId: "row-e1", sortOrder: 1 }]);
+        expect(moved).toEqual([
+            { insertableId: "row-e1", sortOrder: 1, folder: null }
+        ]);
     });
 });
 
@@ -694,6 +707,70 @@ describe("loadGroup", () => {
             .orderBy(asc(insertables.sortOrder))
             .all();
         expect(rows.map((row) => row.elementId)).toEqual(["e2", "e1"]);
+    });
+
+    it("files each insertable under its tab's outermost folder, reloaded or not", async () => {
+        vi.spyOn(DocumentEndpoints, "getContents").mockResolvedValue({
+            elements: [tab("top"), tab("kept"), tab("new")],
+            folders: {
+                btType: OnshapeFolderEntryType.GROUP,
+                groups: [
+                    {
+                        btType: OnshapeFolderEntryType.ELEMENT,
+                        elementId: "top"
+                    },
+                    {
+                        btType: OnshapeFolderEntryType.GROUP,
+                        groupName: "Gears",
+                        groups: [
+                            {
+                                btType: OnshapeFolderEntryType.ELEMENT,
+                                elementId: "kept"
+                            },
+                            {
+                                btType: OnshapeFolderEntryType.GROUP,
+                                groupName: "Spur",
+                                groups: [
+                                    {
+                                        btType: OnshapeFolderEntryType.ELEMENT,
+                                        elementId: "new"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        });
+        await seedInsertable(db, {
+            id: "ins-top",
+            elementId: "top",
+            microversionId: "mv-1",
+            sortOrder: 0
+        });
+        await seedInsertable(db, {
+            id: "ins-kept",
+            elementId: "kept",
+            microversionId: "mv-1",
+            sortOrder: 1
+        });
+        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
+            NO_CONFIGURATION
+        );
+
+        await loadGroup(CTX, LOADED_TARGET, false);
+
+        const rows = await db
+            .select()
+            .from(insertables)
+            .orderBy(asc(insertables.sortOrder))
+            .all();
+        expect(rows.map((row) => [row.elementId, row.folder])).toEqual([
+            ["top", null],
+            ["kept", "Gears"],
+            ["new", "Gears"]
+        ]);
+        expect((await readGroup())?.foldersLoaded).toBe(true);
     });
 
     // Renaming the tab, not deleting it, is how an author retires a part.

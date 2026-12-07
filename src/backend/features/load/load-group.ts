@@ -14,13 +14,11 @@ import {
 import { groups, insertables } from "../../db/schema";
 import { uploadThumbnails } from "../thumbnails/store";
 import { getContents } from "../../lib/onshape/endpoints/documents";
-import type {
-    OnshapeDocumentContents,
-    OnshapeElement
-} from "../../lib/onshape/types";
+import type { OnshapeDocumentContents } from "../../lib/onshape/types";
 import { checkGroup } from "../build-checker/checks";
 import {
     documentThumbnailElement,
+    type InsertableTab,
     parseInsertableTabs,
     withoutDeprecated
 } from "./parse-document-contents";
@@ -67,6 +65,7 @@ interface ParsedGroup {
     versionId?: string;
     /** Moves with `versionId`, so the row's date is always that version's. */
     versionCreatedAt?: Date;
+    foldersLoaded: boolean;
 }
 
 export async function loadGroup(
@@ -151,8 +150,11 @@ export async function loadGroup(
         },
         {
             force: forceReload,
-            tabOrder: Object.fromEntries(
-                insertableTabs.map((tab, sortOrder) => [tab.id, sortOrder])
+            tabPlaces: Object.fromEntries(
+                insertableTabs.map((tab, sortOrder) => [
+                    tab.id,
+                    { sortOrder, folder: tab.folder ?? null }
+                ])
             )
         }
     );
@@ -259,8 +261,8 @@ interface SaveGroupInput {
     thumbnailUrls: ThumbnailUrls | null;
     /** Stored insertables whose tab left the document. */
     removedInsertableIds: string[];
-    /** Stored insertables the document's tab order moved, and where to. */
-    movedInsertables: InsertableOrder[];
+    /** Stored insertables the document's tab order or folders moved, and where to. */
+    movedInsertables: InsertablePlace[];
     failed: FailedInsertable[];
     /** The sets placed in the group, whose rows point at their release's version. */
     placedSets: string[];
@@ -299,7 +301,8 @@ async function saveGroup(
         largeThumbnailUrl: thumbnailUrls?.large ?? null,
         buildIssues,
         // Failed loads never get here, so they keep the last good time.
-        lastLoadedAt: new Date()
+        lastLoadedAt: new Date(),
+        foldersLoaded: true
     };
     if (!hasFailedInsertables) {
         parsed.versionId = target.versionPath.instanceId;
@@ -330,11 +333,11 @@ async function saveGroup(
             releaseHold(db, target.groupId, target.readAt)
         );
     }
-    for (const { insertableId, sortOrder } of input.movedInsertables) {
+    for (const { insertableId, sortOrder, folder } of input.movedInsertables) {
         writes.push(
             db
                 .update(insertables)
-                .set({ sortOrder })
+                .set({ sortOrder, folder })
                 .where(eq(insertables.id, insertableId))
         );
     }
@@ -400,6 +403,7 @@ async function flagFailedInsertables(
             versionId: target.elementPath.instanceId,
             versionCreatedAt: target.versionCreatedAt,
             sortOrder: target.sortOrder,
+            folder: target.folder ?? null,
             isVisible: false,
             buildIssues: [issue]
         });
@@ -414,6 +418,7 @@ export interface StoredInsertable {
     buildIssues: BuildIssue[];
     /** Where the row sits now, which is what the tab order is compared against. */
     sortOrder: number;
+    folder: string | null;
     partSet: string | null;
 }
 
@@ -439,6 +444,7 @@ async function fetchStoredInsertables(
             microversionId: insertables.microversionId,
             buildIssues: insertables.buildIssues,
             sortOrder: insertables.sortOrder,
+            folder: insertables.folder,
             partSet: insertables.partSet
         })
         .from(insertables)
@@ -536,7 +542,7 @@ async function cacheRenderSource(
  */
 export function selectInsertablesToLoad(
     target: GroupTarget,
-    insertableTabs: OnshapeElement[],
+    insertableTabs: InsertableTab[],
     stored: StoredInsertable[],
     forceReload: boolean,
     generated: Record<string, GeneratedTab> = {},
@@ -576,6 +582,7 @@ export function selectInsertablesToLoad(
             name: generated[tab.id]?.name ?? tab.name,
             microversionId: tab.microversionId,
             sortOrder,
+            folder: tab.folder,
             generated: generated[tab.id]
         });
     });
@@ -583,7 +590,7 @@ export function selectInsertablesToLoad(
 }
 
 export function findRemovedInsertables(
-    insertableTabs: OnshapeElement[],
+    insertableTabs: InsertableTab[],
     storedInsertables: StoredInsertable[]
 ): string[] {
     const tabIds = new Set(insertableTabs.map((tab) => tab.id));
@@ -592,29 +599,35 @@ export function findRemovedInsertables(
         .map((row) => row.id);
 }
 
-/** A stored insertable's new position in the document's tab order. */
-interface InsertableOrder {
+/** A stored insertable's new position in the document's tab order, and its folder. */
+interface InsertablePlace {
     insertableId: string;
     sortOrder: number;
+    folder: string | null;
 }
 
 /**
- * Stored rows the tab order moved. Reordering changes no microversion, so these
- * are usually rows the load skips, and the order is written here instead.
+ * Stored rows the tab order or folders moved. Moving a tab changes no
+ * microversion, so these are usually rows the load skips, and their place is
+ * written here instead.
  */
 export function findMovedInsertables(
-    insertableTabs: OnshapeElement[],
+    insertableTabs: InsertableTab[],
     storedInsertables: StoredInsertable[]
-): InsertableOrder[] {
+): InsertablePlace[] {
     const storedByElementId = new Map(
         storedInsertables.map((row) => [row.elementId, row])
     );
 
-    const moved: InsertableOrder[] = [];
+    const moved: InsertablePlace[] = [];
     insertableTabs.forEach((tab, sortOrder) => {
         const storedRow = storedByElementId.get(tab.id);
-        if (storedRow && storedRow.sortOrder !== sortOrder) {
-            moved.push({ insertableId: storedRow.id, sortOrder });
+        const folder = tab.folder ?? null;
+        if (
+            storedRow &&
+            (storedRow.sortOrder !== sortOrder || storedRow.folder !== folder)
+        ) {
+            moved.push({ insertableId: storedRow.id, sortOrder, folder });
         }
     });
     return moved;

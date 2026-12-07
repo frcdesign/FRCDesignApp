@@ -14,6 +14,7 @@ import {
 import {
     bumpLibraryVersion,
     getLibraryOut,
+    orderGroup,
     placeNewGroup,
     rebuildSearchDb
 } from "./db";
@@ -153,6 +154,25 @@ describe("getLibraryOut", () => {
         expect(shell.path).toEqual({ documentId: `doc-${TEST_GROUP_ID}` });
     });
 
+    it("names an insertable's folder only when its group is shown by folder", async () => {
+        await seedGroup(db, TEST_GROUP_ID, TEST_LIBRARY_ID, {
+            showFolders: true
+        });
+        await seedGroup(db, "flat-group");
+        await seedInsertable(db, { id: "in-folder", folder: "Gears" });
+        await seedInsertable(db, {
+            id: "flat",
+            groupId: "flat-group",
+            elementId: "flat-element",
+            folder: "Gears"
+        });
+
+        const library = await getLibraryOut(db, TEST_LIBRARY_ID);
+
+        expect(library.insertables["in-folder"].folder).toBe("Gears");
+        expect(library.insertables.flat.folder).toBeUndefined();
+    });
+
     it("pins a loaded group's path to its version", async () => {
         await seedGroup(db);
 
@@ -165,5 +185,49 @@ describe("getLibraryOut", () => {
             instanceId: "inst-1",
             instanceType: "v"
         });
+    });
+});
+
+describe("orderGroup", () => {
+    const rows = [
+        { name: "Spur 20T", folder: "Gears" },
+        { name: "Hub", folder: null },
+        { name: "Bolt", folder: "Hardware" },
+        { name: "Spur 12T", folder: "Gears" },
+        { name: "Axle", folder: null }
+    ];
+    const names = (ordered: typeof rows) => ordered.map((row) => row.name);
+
+    it("keeps tab order when folders are not shown", () => {
+        expect(
+            names(
+                orderGroup(rows, {
+                    sortAlphabetically: false,
+                    showFolders: false
+                })
+            )
+        ).toEqual(["Spur 20T", "Hub", "Bolt", "Spur 12T", "Axle"]);
+    });
+
+    it("puts the top level first, then each folder where its first tab is", () => {
+        expect(
+            names(
+                orderGroup(rows, {
+                    sortAlphabetically: false,
+                    showFolders: true
+                })
+            )
+        ).toEqual(["Hub", "Axle", "Spur 20T", "Spur 12T", "Bolt"]);
+    });
+
+    it("sorts by name within each folder", () => {
+        expect(
+            names(
+                orderGroup(rows, {
+                    sortAlphabetically: true,
+                    showFolders: true
+                })
+            )
+        ).toEqual(["Axle", "Hub", "Spur 12T", "Spur 20T", "Bolt"]);
     });
 });

@@ -105,6 +105,8 @@ export interface InsertableTarget {
     name: string;
     microversionId: string;
     sortOrder: number;
+    /** The outermost folder holding its tab; absent at the top level. */
+    folder?: string;
     /** The generated studio a released manifest in its version says it is. */
     generated?: GeneratedTab;
 }

@@ -41,6 +41,11 @@ const sortGroupBody = z.object({
     sortAlphabetically: z.boolean()
 });
 
+const showFoldersBody = z.object({
+    groupId: z.string().min(1),
+    showFolders: z.boolean()
+});
+
 const groupOrderBody = z.object({ groupOrder: z.array(z.string()) });
 
 const addGroupBody = z.object({
@@ -142,6 +147,42 @@ groupRoutes.post(
                     eq(groups.libraryId, libraryId)
                 )
             );
+
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ success: true });
+    }
+);
+
+/** POST /api/show-group-folders/library/:libraryId */
+groupRoutes.post(
+    "/show-group-folders" + libraryRoute(),
+    requireEditorMiddleware,
+    validate("json", showFoldersBody),
+    async (c) => {
+        const libraryId = getLibraryParam(c);
+        const body = c.req.valid("json");
+
+        const db = getDb(c.env.DB);
+        const [group] = await db
+            .update(groups)
+            .set({ showFolders: body.showFolders })
+            .where(
+                and(
+                    eq(groups.id, body.groupId),
+                    eq(groups.libraryId, libraryId)
+                )
+            )
+            .returning({ foldersLoaded: groups.foldersLoaded });
+
+        // Its folders come from a load, which skips nothing else that is unchanged.
+        if (body.showFolders && group && !group.foldersLoaded) {
+            await requestReload(c.env, {
+                libraryId,
+                groupIds: [body.groupId],
+                sessionId: getSessionId(c),
+                forceReload: false
+            });
+        }
 
         await bumpLibraryVersion(db, libraryId);
         return c.json({ success: true });

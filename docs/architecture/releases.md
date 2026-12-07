@@ -495,8 +495,8 @@ What it does beyond the design above:
   its manifest wrote. Failing that, it takes the row on its
   `frontendElementId` that has no set. A row of a released set that no
   release names is deleted, as is any other row on a released frontend tab.
-- A new placed studio takes its frontend tab's place when a load read the
-  document's tabs. A placement load puts it after the rest.
+- A new placed studio takes its frontend tab's place and folder when a load
+  read the document's tabs. A placement load puts it after the rest.
 - `generated_sets` still serves every set with no stored release. Fasten
   detection reads released studios' features beside it (`generatedFeatures`).
 - `insertables.is_generated` is gone already. Its migration filled `part_set`
