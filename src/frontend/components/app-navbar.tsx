@@ -64,6 +64,7 @@ import {
 } from "../features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "../features/featurescripts/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
+import { useIsFrcShaper } from "../features/frcshaper/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import { type AppTab, UtilityTab } from "../lib/app-tab";
@@ -110,11 +111,13 @@ export function AppNavbar(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isFrcShaper = useIsFrcShaper();
     const isLibrary =
         !isVersionManager &&
         !isAutoAssembly &&
         !isFeatureScripts &&
-        !isMassAnalysis;
+        !isMassAnalysis &&
+        !isFrcShaper;
     const workspace = useTargetWorkspace();
 
     return (
@@ -208,7 +211,8 @@ function useAppPages(): AppPage[] {
             badge: isNew ? <NewBadge /> : undefined,
             isNew
         },
-        utility(UtilityTab.MASS_ANALYSIS)
+        utility(UtilityTab.MASS_ANALYSIS),
+        utility(UtilityTab.FRCSHAPER)
     ];
 }
 
@@ -229,6 +233,7 @@ function PagePicker(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isFrcShaper = useIsFrcShaper();
     const navigateToTab = useNavigateToTab();
 
     const current: AppTab = isVersionManager
@@ -239,7 +244,9 @@ function PagePicker(): ReactNode {
             ? UtilityTab.FEATURESCRIPTS
             : isMassAnalysis
               ? UtilityTab.MASS_ANALYSIS
-              : currentLibraryId;
+              : isFrcShaper
+                ? UtilityTab.FRCSHAPER
+                : currentLibraryId;
     const currentPage = pages.find((page) => page.tab === current);
 
     // Warm the versions on hover, so picking one has nothing left to wait for.

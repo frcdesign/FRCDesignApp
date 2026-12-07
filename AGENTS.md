@@ -157,7 +157,8 @@ Every utility tab (`UtilityTab` in `src/frontend/lib/app-tab.ts`) is a topic in
 the feedback form: a new tab adds a `FeedbackTopic` and `FeedbackArea` in
 `src/backend/features/feedback/contract.ts`, and passes its topic to its
 errors' **Send a report**. A utility posts to the app's forum, and gets no
-Discord tag of its own: the post's **Topic** line names it.
+Discord tag of its own: the post's **Topic** line names it. Get FRCShaper, a
+link out to another tool, has no topic.
 `docs/architecture/feedback.md` covers the area.
 
 # User-facing strings

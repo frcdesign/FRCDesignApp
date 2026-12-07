@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark light" />
+        <title>FRCShaper</title>
+        <link rel="stylesheet" href="/frcshaper/site.css" />
+        <!-- The app passes its own theme; theme.js reads it from the site's key. -->
+        <script>
+            try {
+                const theme = new URLSearchParams(location.search).get("theme");
+                if (theme === "dark" || theme === "light") {
+                    localStorage.setItem("frcshaper-site-theme", theme);
+                }
+            } catch {}
+        </script>
+        <script src="/frcshaper/theme.js"></script>
+        <style>
+            html,
+            body {
+                height: 100%;
+                overflow: hidden;
+            }
+            .nx-hero {
+                min-height: 100svh;
+                padding: 24px 0 88px;
+            }
+            .nx-title {
+                font-size: clamp(56px, 17vw, 168px);
+            }
+        </style>
+    </head>
+    <body class="options sx-site sx-home sx-landing">
+        <main id="main" class="nx-main">
+            <section class="nx-hero">
+                <div class="sx-wrap nx-hero-in">
+                    <h1 class="nx-title" data-rise>FRCShaper</h1>
+                    <p class="nx-lead" data-rise>
+                        Select a hole, press <kbd class="gd-kbd">Enter</kbd>,
+                        and the right FRC part goes in, mated.
+                    </p>
+                    <p class="nx-sub" data-rise>
+                        A free extension for Onshape, in Chrome, Edge, Opera GX
+                        and Firefox.
+                    </p>
+                    <div class="sx-ctas nx-ctas" data-rise>
+                        <div class="sx-store sx-btn-lg-store" data-store>
+                            <a
+                                class="k-btn primary sx-store-go sx-btn-lg"
+                                href="https://chromewebstore.google.com/detail/frcshaper/pnaofgdknhccbnmhiljjbhfanjbcnpmd"
+                                target="_blank"
+                                rel="noopener"
+                                data-store-go
+                                ><span data-store-name>Add to Chrome</span></a
+                            ><button
+                                class="k-btn primary sx-store-more"
+                                type="button"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                data-store-more
+                            >
+                                <svg viewBox="0 0 12 12" width="12" height="12">
+                                    <path
+                                        d="M3 4.5 6 7.5 9 4.5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="sx-store-menu" hidden data-store-menu>
+                                <a
+                                    href="https://chromewebstore.google.com/detail/frcshaper/pnaofgdknhccbnmhiljjbhfanjbcnpmd"
+                                    target="_blank"
+                                    rel="noopener"
+                                    data-store-pick="chrome"
+                                    data-store-label="Chrome"
+                                    aria-current="true"
+                                    >Chrome<span class="sx-store-also"
+                                        >Edge, Opera GX</span
+                                    ></a
+                                >
+                                <a
+                                    href="https://addons.mozilla.org/firefox/addon/frcshaper/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    data-store-pick="firefox"
+                                    data-store-label="Firefox"
+                                    >Firefox</a
+                                >
+                            </div>
+                        </div>
+                        <a
+                            class="k-btn nx-btn-ghost"
+                            href="https://www.frcshaper.org/"
+                            target="_blank"
+                            rel="noopener"
+                            >Learn More</a
+                        >
+                    </div>
+                </div>
+                <nav class="nx-tools" data-rise>
+                    <button
+                        type="button"
+                        data-act="assemble"
+                        aria-pressed="false"
+                    >
+                        Assemble <kbd class="gd-kbd">Shift</kbd
+                        ><kbd class="gd-kbd">A</kbd>
+                    </button>
+                    <button type="button" data-act="spawn">
+                        Add part <kbd class="gd-kbd">A</kbd>
+                    </button>
+                    <button
+                        type="button"
+                        data-act="gravity"
+                        aria-pressed="false"
+                    >
+                        Gravity <kbd class="gd-kbd">G</kbd>
+                    </button>
+                </nav>
+            </section>
+        </main>
+        <script src="/frcshaper/nav.js"></script>
+        <script>
+            // The app records the click (features/frcshaper/queries.ts).
+            document
+                .querySelector("[data-store-go]")
+                ?.addEventListener("click", () =>
+                    parent.postMessage("frcshaper-store-click", location.origin)
+                );
+            for (const b of document.querySelectorAll(
+                ".nx-tools button[data-act]"
+            )) {
+                b.addEventListener("click", () => {
+                    window.dispatchEvent(
+                        new CustomEvent("frcshaper-parts", {
+                            detail: { action: b.dataset.act }
+                        })
+                    );
+                    b.blur();
+                });
+            }
+            window.addEventListener("frcshaper-parts-state", (e) => {
+                const s = e.detail ?? {};
+                document
+                    .querySelector('[data-act="assemble"]')
+                    ?.setAttribute("aria-pressed", String(!!s.assembled));
+                document
+                    .querySelector('[data-act="gravity"]')
+                    ?.setAttribute("aria-pressed", String(!!s.gravity));
+            });
+        </script>
+        <script src="/frcshaper/bg-parts.js"></script>
+    </body>
+</html>

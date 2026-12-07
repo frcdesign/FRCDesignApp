@@ -15,6 +15,8 @@ export default defineConfig([
         "onshape-api-reference",
         // Compiled from src/frontend/messages by Paraglide.
         "src/frontend/paraglide",
+        // FRCShaper's site build, copied in (docs/architecture/frcshaper.md).
+        "public/frcshaper",
         // The FeatureScripts' tooling, with the VS Code extension's own config.
         "fs",
         "featurescripts"

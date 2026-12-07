@@ -40,6 +40,8 @@ enum EventType {
     DEFAULT_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
+    /** An Add to … button on the Get FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
+    FRCSHAPER_CLICK = "frcshaper_click",
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
@@ -99,6 +101,8 @@ enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
+    /** Get FRCShaper's store buttons, clicked. */
+    FRCSHAPER = "frcshaper",
     REPORT = "report"
 }
 ```
@@ -122,6 +126,7 @@ function trackDefaultSelection(
     event: DefaultSelectionEvent
 ): Promise<void>;
 function trackMassReport(c: AppContext, assembly: ElementPath): Promise<void>;
+function trackFrcShaperClick(c: AppContext): Promise<void>;
 // Awaited inside the workflow's `record-run` step, which swallows its failure.
 async function trackVersionRun(
     env: AppBindings,
@@ -1323,9 +1328,11 @@ no foreign key crosses between them):
    `trackDefaultSelection` once the default is saved (see
    [favorites.md](./favorites.md)); `GET /api/mass-analysis` calls
    `trackMassReport` once the BOM is read (see
-   [mass-analysis.md](./mass-analysis.md)).
-2. A use, an open, a FeatureScript add, a report, a default configuration and a
-   mass report are recorded in the background (`runInBackground`),
+   [mass-analysis.md](./mass-analysis.md)); `POST /api/frcshaper/click` calls
+   `trackFrcShaperClick` once a signed-in user clicked Get FRCShaper's store
+   button (see [frcshaper.md](./frcshaper.md)).
+2. A use, an open, a FeatureScript add, a report, a default configuration, a
+   mass report and an FRCShaper click are recorded in the background (`runInBackground`),
    after the response; a workflow's step swallows a failure to record. So
    tracking never slows or fails what the user asked for.
 3. The selection is stored canonically (`canonicalValues`), so `5 in` and

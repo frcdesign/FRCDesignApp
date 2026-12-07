@@ -24,6 +24,8 @@ export enum EventType {
     DEFAULT_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
+    /** An Add to … button on the Get FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
+    FRCSHAPER_CLICK = "frcshaper_click",
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
@@ -92,5 +94,7 @@ export enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
+    /** Get FRCShaper's store buttons, clicked. */
+    FRCSHAPER = "frcshaper",
     REPORT = "report"
 }

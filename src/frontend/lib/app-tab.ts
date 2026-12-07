@@ -6,7 +6,8 @@ export enum UtilityTab {
     VERSION_MANAGER = "version-manager",
     AUTO_ASSEMBLY = "auto-assembly",
     FEATURESCRIPTS = "featurescripts",
-    MASS_ANALYSIS = "mass-analysis"
+    MASS_ANALYSIS = "mass-analysis",
+    FRCSHAPER = "frcshaper"
 }
 
 export type AppTab = LibraryId | UtilityTab;

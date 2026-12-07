@@ -26,6 +26,7 @@ import { useIsVersionManager } from "./features/version-manager/navigation";
 import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
+import { useIsFrcShaper } from "./features/frcshaper/navigation";
 import {
     FILLED_SHADE,
     FontWeight,
@@ -83,7 +84,9 @@ export const AppColor = {
     /** FeatureScripts are their own area, released apart from any library. */
     FEATURESCRIPTS: "blue",
     /** Mass Analysis acts on the open assembly, which is no library's. */
-    MASS_ANALYSIS: "blue"
+    MASS_ANALYSIS: "blue",
+    /** Get FRCShaper is a utility, themed as the others are. */
+    FRCSHAPER: "blue"
 } as const;
 
 /**
@@ -97,6 +100,7 @@ export function useAppColor(libraryId: string): string {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isFrcShaper = useIsFrcShaper();
 
     if (isDashboard) {
         return dashboardLibraryId
@@ -114,6 +118,9 @@ export function useAppColor(libraryId: string): string {
     }
     if (isMassAnalysis) {
         return AppColor.MASS_ANALYSIS;
+    }
+    if (isFrcShaper) {
+        return AppColor.FRCSHAPER;
     }
     return getLibraryColor(libraryId);
 }

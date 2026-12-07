@@ -177,6 +177,9 @@ export function syntheticEvents(
         if (random() < 0.3) {
             events.push(event(EventType.MASS_REPORT, {}));
         }
+        if (random() < 0.05) {
+            events.push(event(EventType.FRCSHAPER_CLICK, {}));
+        }
     }
     return events;
 }

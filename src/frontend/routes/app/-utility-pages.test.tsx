@@ -4,12 +4,15 @@ import { type ComponentType } from "react";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
+import { apiPost } from "../../lib/api-client";
+import { Route as FrcShaperRoute } from "./frcshaper";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
 import { Route as VersionManagerRoute } from "./version-manager";
 
 vi.mock("../../features/auth/access-level", () => ({
     useNeedsSignIn: () => false,
+    useIsSignedIn: () => true,
     useAccessData: () => ({ seenHints: [], signedIn: true, isPending: false })
 }));
 vi.mock("../../lib/api-client", () => ({
@@ -49,4 +52,36 @@ describe("a utility page without what it acts on", () => {
             expect(screen.queryByText(`${name} is not available`)).toBeNull();
         }
     );
+});
+
+describe("Get FRCShaper", () => {
+    const Page = FrcShaperRoute.options.component as ComponentType;
+
+    const post = (source: MessageEventSource | null) => {
+        window.dispatchEvent(
+            new MessageEvent("message", {
+                data: "frcshaper-store-click",
+                source
+            })
+        );
+    };
+
+    it("records a click on its page's store button", () => {
+        vi.mocked(apiPost).mockClear();
+        renderWithProviders(<Page />);
+        const frame = screen.getByTitle<HTMLIFrameElement>("Get FRCShaper");
+
+        post(frame.contentWindow);
+
+        expect(apiPost).toHaveBeenCalledExactlyOnceWith("/frcshaper/click");
+    });
+
+    it("ignores the same message from anywhere else", () => {
+        vi.mocked(apiPost).mockClear();
+        renderWithProviders(<Page />);
+
+        post(window);
+
+        expect(apiPost).not.toHaveBeenCalled();
+    });
 });
