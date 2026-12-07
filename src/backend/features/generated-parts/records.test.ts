@@ -4,13 +4,11 @@ import { NUT_MANIFEST } from "../../../__test_utils__/generated-fixtures";
 import { parseOnshapeConfiguration } from "../load/parse-configuration";
 import { type OnshapeConfigurationResponse } from "../../lib/onshape/types";
 import { generatedConfiguration } from "./records";
-import { releasedStudio } from "./manifest";
+import { parseRecords } from "./manifest";
 
-const released = releasedStudio(NUT_MANIFEST, {
-    set: "fasteners",
-    key: "nut",
-    manifestElementId: "manifest"
-});
+const released = {
+    records: parseRecords(NUT_MANIFEST.studios.nut.records, "fasteners/nut")
+};
 // The tab's configuration, as `fs release` writes it and Onshape answers it
 const parameters = parseOnshapeConfiguration({
     ...NUT_MANIFEST.studios.nut.configuration,

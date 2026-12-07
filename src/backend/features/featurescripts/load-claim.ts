@@ -8,7 +8,7 @@ import { kvStore } from "../../lib/kv-store";
 import { isWorkflowActive } from "../../lib/workflows";
 
 export interface LoadFeatureScriptsParams {
-    /** Who asked, whose session it reads with; absent for a webhook's run. */
+    /** Who asked, whose session it reads with. */
     sessionId?: string;
     /** Reloads every feature, unchanged or not. */
     force: boolean;

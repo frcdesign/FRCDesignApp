@@ -1,13 +1,13 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 6 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 7 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
 A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). Emulate Onshape is described in
-[environments.md](./environments.md#emulating-onshape). The library document
-stays until step 7, since `fs release --to library` still needs it. The rest of the rollout is in
-[staging-runbook.md](../staging-runbook.md). Once the rest is built,
+[environments.md](./environments.md#emulating-onshape). The rest of the rollout is in
+[staging-runbook.md](../staging-runbook.md), step 7's in
+[its step 6](../staging-runbook.md#6-remove-the-old-path). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -452,7 +452,7 @@ Steps 2 to 5's code (step 6's is listed below):
 | `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                    |
 | `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                  |
 | `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                      |
-| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: records first, the manifest for the rest                                |
+| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: each record's example, category and place                               |
 | `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                     |
 | `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                               |
 | `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                             |
@@ -491,16 +491,19 @@ What it does beyond the design above:
   row differs from its release: its version, tab or microversion, or a failed
   load.
 - A placed studio's `version_created_at` is its record's `releasedAt`.
-- Adoption takes the group's row of the studio's set and key, which a load of
-  its manifest wrote. Failing that, it takes the row on its
-  `frontendElementId` that has no set. A row of a released set that no
-  release names is deleted, as is any other row on a released frontend tab.
+- Placement keeps the id of the group's row of the studio's set and key. A
+  row of a released set that no release names is deleted, as is any other row
+  on a released frontend tab.
 - A new placed studio takes its frontend tab's place when a load read the
   document's tabs. A placement load puts it after the rest.
-- `generated_sets` still serves every set with no stored release. Fasten
-  detection reads released studios' features beside it (`generatedFeatures`).
-- `insertables.is_generated` is gone already. Its migration filled `part_set`
-  and `studio_key` from `generated_sets`.
+- Fasten detection reads released studios' features
+  (`releasedStudioFeatures`).
+- `insertables.is_generated` and `generated_sets` are gone. A load reads no
+  `*.parts.json` manifest: a set with no stored release isn't placed, and its
+  tabs load as hand-made ones.
+- `fs release` writes no `*.parts.json`, `*.render.json`, `featurescripts.json`
+  or icon tab. It deletes them where the frontend has them, as `fs deprecate`
+  does a feature's. The fs `Remote` reads and writes no file tab.
 
 For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
 
@@ -508,8 +511,15 @@ For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onsha
   the document, and a function for each endpoint the guarded pages call.
 - Every Onshape call passes through `OnshapeApi`, which hands one naming an
   emulated id to the emulator. Production sets none.
-- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings. The
-  library document stays until step 7.
+- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings.
+
+For removing the old path, step 7:
+
+- The library document is gone: its `fs.toml` entry, the `library` role and
+  its `seed.toml` group. The seed's other groups cover the part sets; no
+  production document replaces the hand-made parts it covered.
+- Staging's group of it is deleted by hand, in
+  [step 6](../staging-runbook.md#6-remove-the-old-path).
 
 For contributor documents:
 
@@ -546,16 +556,14 @@ For FeatureScripts ([featurescripts.md](./featurescripts.md)):
   until the owner's **Reload**. Posting calls Onshape for nothing.
 - Each row holds the version it is added from (`source_*`), so
   `featurescripts_document` holds only the workspace and the cache version.
-  A feature with no record is added from the frontend's latest version, as
-  before.
-- A load drops every manifest entry a record names, deprecated or not. It
-  reads the latest version only for the entries left, and fails for want of a
-  manifest only when no record is stored.
+- A load lists only records. It reads no `featurescripts.json`, no icon tab
+  and no version, and a feature with no record isn't listed.
+- The FeatureScripts webhook is gone. `0021_remove_old_path` deletes its
+  `onshape_webhooks` row, so Onshape deactivates it at its next delivery.
+  The load status names no version.
 - A load's save reads the records again, so a record posted during the load
   is kept.
-- Icons are stored under their SVG's hash, for a record's and an icon tab's
-  alike. The migration leaves existing rows with no icon, so the next load
-  reads their icon tabs again.
+- Icons are stored under their SVG's hash, from the record.
 
 ## Building it
 
@@ -583,7 +591,10 @@ Each step is a pull request, and leaves every environment working.
 6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
    each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
    goes. Independent of the steps before it.
-7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
+7. **Removing the old path.** Merge it only once the step 4 rollout's backfill
+   has given every set and feature a record, on staging and production. A set
+   released before soft releases built into the backend has no studios there,
+   so it needs a new release first. The loads' manifest branches, `generated_sets`,
    the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
    releases to a library go, and the library document with them: its

@@ -27,7 +27,8 @@ import { OnshapeApiError } from "../../lib/onshape/client";
 import { ThumbnailSize } from "./contract";
 import { thumbnailKey } from "./keys";
 import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
-import { saveGeneratedSet } from "../generated-parts/store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import { putPartFile } from "../generated-parts/parts-cache";
 import { PartFileKind } from "../generated-parts/render-contract";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
@@ -42,12 +43,8 @@ function mockThumbnails(answer: () => Promise<ArrayBuffer>) {
 }
 
 const rendered = () => Promise.resolve(new ArrayBuffer(4));
-/** The studio a release's manifest says the tab is. */
-const SCREW_STUDIO = {
-    set: "fasteners",
-    key: "screw",
-    manifestElementId: "manifest"
-};
+/** The released studio the row is placed as. */
+const SCREW_STUDIO = { set: "fasteners", studioKey: "screw", sortOrder: 0 };
 const missing = () =>
     Promise.reject(new OnshapeApiError("Onshape API error 404: nope", 404));
 
@@ -104,20 +101,8 @@ describe("reloading a thumbnail", () => {
 
     it("copies a generated part's from the parts cache, asking Onshape nothing", async () => {
         const calls = mockThumbnails(rendered);
-        await saveInsertable(
-            db,
-            { ...target, generated: SCREW_STUDIO },
-            parsedInsertable()
-        );
-        await saveGeneratedSet(db, {
-            libraryId: TEST_LIBRARY_ID,
-            set: "fasteners",
-            groupId: TEST_GROUP_ID,
-            features: {
-                screw: { elementId: target.elementPath.elementId, type: "s" }
-            },
-            catalog: { partFiles: "fasteners/v1.0.0" }
-        });
+        await saveInsertable(db, target, parsedInsertable(), SCREW_STUDIO);
+        await storePartSet(db, env.PARTS, partSetRecord());
         const part = {
             release: "fasteners/v1.0.0",
             studio: "screw",
@@ -161,21 +146,8 @@ describe("reloading a thumbnail", () => {
 
     it("never asks Onshape for a generated part's, though the parts cache lacks them", async () => {
         const calls = mockThumbnails(rendered);
-        await saveInsertable(
-            db,
-            { ...target, generated: SCREW_STUDIO },
-            parsedInsertable()
-        );
-        await saveGeneratedSet(db, {
-            libraryId: TEST_LIBRARY_ID,
-            set: "fasteners",
-            groupId: TEST_GROUP_ID,
-            features: {
-                screw: { elementId: target.elementPath.elementId, type: "s" }
-            },
-            // Nothing of it rendered yet
-            catalog: { partFiles: "fasteners/v1.0.0" }
-        });
+        await saveInsertable(db, target, parsedInsertable(), SCREW_STUDIO);
+        await storePartSet(db, env.PARTS, partSetRecord());
 
         await reloadInsertableThumbnail(
             db,

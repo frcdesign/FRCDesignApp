@@ -20,7 +20,7 @@ export interface FeatureScriptOut {
     id: string;
     /** Its Feature Studio in the frontend document. */
     elementId: string;
-    /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`, or the frontend's latest version. */
+    /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`. */
     addedFrom: VersionedStudio;
     name: string;
     description: string;
@@ -83,8 +83,6 @@ export interface FeatureScriptsLoadStatus {
     state: FeatureScriptsLoadState;
     startedAt: number;
     finishedAt?: number;
-    /** The frontend version's name, once the load has read it. */
-    versionName?: string;
     /** The features the load kept, once it finished. */
     featureCount?: number;
     /** Of those, the ones whose example or icon failed to load. */
