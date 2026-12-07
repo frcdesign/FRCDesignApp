@@ -70,7 +70,7 @@ export function FolderSections(props: FolderSectionsProps): ReactNode {
                         >
                             <FolderSimpleIcon
                                 size={IconSize.SMALL}
-                                className={`${styles.noShrink} ${styles.titleIcon}`}
+                                className={`${styles.noShrink} ${classes.icon}`}
                             />
                             <Text className={classes.title} truncate>
                                 {folder}

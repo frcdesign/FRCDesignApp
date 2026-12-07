@@ -15,6 +15,11 @@
     border-bottom: 1px solid var(--mantine-color-default-border);
 }
 
+/* `titleIcon`'s nudge and a pixel more: the folder's ink sits low in its box. */
+.icon {
+    transform: translateY(-2px);
+}
+
 .title {
     flex: 1;
     font-size: var(--mantine-font-size-sm);
