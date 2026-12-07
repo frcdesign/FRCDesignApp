@@ -78,6 +78,29 @@ export async function storePartSet(
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
 }
 
+/** When the stored release of the record's set or feature, on its track, was made; undefined if none is stored. */
+export async function storedReleasedAt(
+    db: Db,
+    record: ReleaseRecord
+): Promise<string | undefined> {
+    const name =
+        record.kind === "parts" ? record.set : record.frontendElementId;
+    const row = await db
+        .select({
+            releasedAt: sql<string>`json_extract(${releases.record}, '$.releasedAt')`
+        })
+        .from(releases)
+        .where(
+            and(
+                eq(releases.kind, record.kind),
+                eq(releases.name, name),
+                eq(releases.track, record.track)
+            )
+        )
+        .get();
+    return row?.releasedAt;
+}
+
 /** A set's stored record of a track, less its studios. */
 export async function releasedPartSet(
     db: Db,

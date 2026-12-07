@@ -1655,8 +1655,10 @@ async function post(workspace: Workspace, args: Args): Promise<number> {
         }
         return 0;
     }
+    const { NoFrontendStudioError } = await import("./release.ts");
     const releases = await everyLatestRelease(workspace, app, backendVersions);
     let failed = 0;
+    let skipped = 0;
     // Part sets released at another commit than HEAD, by that commit
     const elsewhere = new Map<string, string[]>();
     for (const release of releases) {
@@ -1667,14 +1669,20 @@ async function post(workspace: Workspace, args: Args): Promise<number> {
                 elsewhere.set(error.commit, [...(elsewhere.get(error.commit) ?? []), release.partSet!.name]);
                 continue;
             }
+            if (error instanceof NoFrontendStudioError) {
+                skipped++;
+                print(`Skipped ${release.backendVersion.name}: ${error.message}`);
+                continue;
+            }
             failed++;
             printError(`Failed to post ${release.backendVersion.name}: ${error instanceof Error ? error.message : String(error)}`);
         }
     }
     const left = [...elsewhere.values()].flat().length;
-    const posted = releases.length - failed - left;
+    const posted = releases.length - failed - skipped - left;
     print(
         `Posted ${plural(posted, "release")} to ${app}` +
+            (skipped ? `; skipped ${skipped} the frontend no longer has` : "") +
             (failed ? `; ${failed} failed` : "") +
             (left ? `; ${left} left to post from the commit each was released at` : "") +
             "."

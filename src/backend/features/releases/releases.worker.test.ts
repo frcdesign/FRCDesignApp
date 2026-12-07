@@ -309,6 +309,27 @@ describe("POST /api/releases", () => {
         }
     );
 
+    it.each([
+        ["a part set", partSetRecord],
+        ["a FeatureScript", featureScriptRecord]
+    ])(
+        "refuses a record of %s older than the one stored, and takes the same again",
+        async (_, record) => {
+            vi.spyOn(Jobs, "requestReload").mockResolvedValue();
+            vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
+            expect((await post(record())).status).toBe(200);
+
+            const older = await post(
+                record({ releasedAt: "2026-11-01T12:00:00.000+00:00" })
+            );
+
+            expect(older.status).toBe(409);
+            const [row] = await db.select().from(releases).all();
+            expect(row.record).toMatchObject({ releasedAt: RELEASED_AT });
+            expect((await post(record())).status).toBe(200);
+        }
+    );
+
     it("leaves hand-made insertables alone", async () => {
         await seedInsertable(db);
 

@@ -584,6 +584,13 @@ export async function frontendVersionOf(
 
 // Release records
 
+/** The frontend has no Feature Studio of a release, as of a feature renamed or taken out since: the app can't list it. */
+export class NoFrontendStudioError extends UsageError {
+    constructor(document: Document, studioName: string) {
+        super(`The ${document.name} document has no ${studioName}.`);
+    }
+}
+
 /**
  * A FeatureScript's record of a backend version releasing or deprecating it, for `app`: staging's points at that
  * version, production's at the frontend's of the same name. `code` is the studio's in that version, read from it unless
@@ -617,9 +624,7 @@ export async function featureScriptRecordAt(
         source = atVersion(await workspace.instanceOf(document), sourceVersion);
         frontendStudio = sourceStudio = (await remote.listStudios(source)).find(named);
     }
-    if (frontendStudio === undefined || sourceStudio === undefined) {
-        throw new UsageError(`The ${document.name} document has no ${studioName}.`);
-    }
+    if (frontendStudio === undefined || sourceStudio === undefined) throw new NoFrontendStudioError(document, studioName);
 
     const featureName = featureNameFor(studioName);
     const deprecated = backendVersion.name.startsWith(DEPRECATED);

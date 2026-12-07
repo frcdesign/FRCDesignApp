@@ -2516,6 +2516,26 @@ describe("release records", () => {
         expect(posts).toHaveLength(2);
     });
 
+    it("post --all skips a release whose Feature Studio the frontend no longer has", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        const [frontendStudio] = onshape.studios("front", "fw").values();
+        // Renamed since, as a renamed feature's tab is
+        frontendStudio!.name = "robotChassis.fs";
+        posts = [];
+        capsys.readouterr();
+
+        expect(await run(onshape, "post", "--all", "--to", "staging")).toBe(0);
+
+        const { out } = capsys.readouterr();
+        expect(out).toContain("Skipped Robot frame - v0.1.0: The ");
+        expect(out).toContain(" document has no robotFrame.fs.");
+        expect(out).toContain("Posted 0 releases to staging; skipped 1 the frontend no longer has.");
+        expect(posts).toEqual([]);
+    });
+
     it("post names one release, or --all", async () => {
         await releasedFrame();
         capsys.readouterr();
