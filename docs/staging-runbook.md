@@ -21,18 +21,9 @@ came before a soft release built a set's studios in the backend, so the
 backend has none to record. They keep loading from their manifests until
 [step 6](#6-remove-the-old-path).
 
-A patch release builds them and posts the record. Add a `releases/` file for
-each, with the set's name in `fs.toml`, and merge them into `staging`:
-
-```toml
-# releases/fasteners-studios.toml
-name = "fasteners"
-bump = "patch"
-description = "Builds its studios in the backend"
-```
-
-The others are `ftcFasteners`, `retainers` and `ftcRetainers`. The Onshape
-workflow makes each soft release and posts it to staging.
+A patch release of each builds them and posts the record. The
+`releases/*-studios.toml` files ask for them, and the Onshape workflow on
+`staging` makes each soft release and posts it.
 
 **It worked** if the workflow's release step says "Posted it to
 https://staging.frcdesign.org/api/releases" for each set, and on staging:
