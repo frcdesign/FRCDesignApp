@@ -9,6 +9,7 @@ import {
     createVersion,
     deleteElement,
     downloadFile,
+    getElementThumbnail,
     getConfiguration,
     getContents,
     getDefaultWorkspace,
@@ -143,6 +144,8 @@ export interface Remote {
     updateImage(instance: InstancePath, elementId: string, name: string, data: Uint8Array): Promise<RemoteImage>;
     /** Every tab in tab-bar order, with its folders (see frontend.ts). */
     frontendTabs(instance: InstancePath): Promise<FrontendTab[]>;
+    /** A tab's thumbnail at a size (`WxH`), as Onshape renders it. */
+    thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array>;
     /** Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open). */
     hasFeatures(instance: InstancePath, elementId: string): Promise<boolean>;
     /** The id of a Part Studio's one feature of a type, or undefined without one. */
@@ -279,6 +282,10 @@ export class OnshapeRemote implements Remote {
             root = null;
         }
         return tabsInOrder(tabs, root);
+    }
+
+    thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array> {
+        return getElementThumbnail(this.api, ElementPath.fromInstance(instance, elementId), size);
     }
 
     async hasFeatures(instance: InstancePath, elementId: string): Promise<boolean> {

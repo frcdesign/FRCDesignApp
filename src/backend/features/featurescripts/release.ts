@@ -1,46 +1,37 @@
 /** A FeatureScript's release record, stored as its row of the list. See docs/architecture/releases.md. */
-import { eq, max, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
 import { releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
-import type { FeatureScriptRecord } from "../../../../fs/src/cli/release-record.ts";
+import type {
+    ExampleRecord,
+    FeatureScriptRecord
+} from "../../../../fs/src/cli/release-record.ts";
 import { pushFeatureScriptsChanged } from "../push/notify";
-import type { StoredFeatureScript } from "../releases/record";
-import type { ThumbnailUrls } from "../thumbnails/contract";
-import { FeatureScriptProblem } from "./contract";
+import type { StoredExample, StoredFeatureScript } from "../releases/record";
+import { ThumbnailSize } from "../thumbnails/contract";
+import { thumbnailKey } from "../thumbnails/keys";
+import { deleteStaleThumbnails } from "../thumbnails/reconcile";
+import { putThumbnail } from "../thumbnails/store";
 import {
-    type FeatureScriptRow,
     type FeatureScriptValues,
     featureScripts,
     featureScriptsDocument
 } from "./schema";
-import { iconKey } from "./store";
+import { ICON_PREFIX, iconKey } from "./store";
 
-/** What a load reads of a feature from the frontend workspace, by hand-made tabs and folders. */
-export interface HandMade {
-    exampleElementId: string | null;
-    exampleMicroversionId: string | null;
-    thumbnailUrls: ThumbnailUrls | null;
-    category: string | null;
-    sortOrder: number;
-}
+/** An icon is stored before the row naming it, as a thumbnail is. */
+const STALE_ICON_GRACE_MS = 60 * 60 * 1000;
 
-/** A released feature's row: the record's fields, and what the workspace holds of it. */
+/** The example a row shows: its Part Studio, at a microversion. */
+type ShownExample = Pick<StoredExample, "elementId" | "microversionId">;
+
+/** A released feature's row, from its record and the example it shows. */
 export function releasedValues(
     record: StoredFeatureScript,
-    handMade: HandMade
+    example: ShownExample | undefined
 ): FeatureScriptValues {
-    const problems: FeatureScriptProblem[] = [];
-    if (!handMade.exampleElementId) {
-        problems.push(FeatureScriptProblem.NO_EXAMPLE);
-    }
-    if (!record.iconHash) {
-        problems.push(FeatureScriptProblem.NO_ICON);
-    }
-    if (handMade.exampleElementId && !handMade.thumbnailUrls) {
-        problems.push(FeatureScriptProblem.LOAD_FAILED);
-    }
     return {
         elementId: record.frontendElementId,
         sourceDocumentId: record.source.documentId,
@@ -54,18 +45,8 @@ export function releasedValues(
             typeof record.version === "string" ? record.version : null,
         sourceUrl: record.sourceUrl ?? null,
         iconHash: record.iconHash ?? null,
-        problems,
-        ...handMade
-    };
-}
-
-export function handMadeOf(row: FeatureScriptRow): HandMade {
-    return {
-        exampleElementId: row.exampleElementId,
-        exampleMicroversionId: row.exampleMicroversionId,
-        thumbnailUrls: row.thumbnailUrls,
-        category: row.category,
-        sortOrder: row.sortOrder
+        exampleElementId: example?.elementId ?? null,
+        exampleMicroversionId: example?.microversionId ?? null
     };
 }
 
@@ -80,11 +61,49 @@ export async function iconHash(svg: string): Promise<string> {
     ).join("");
 }
 
+/** Each size of a stored example's thumbnail, by its key in a record. */
+export const EXAMPLE_THUMBNAIL_SIZES = {
+    small: ThumbnailSize.SMALL,
+    large: ThumbnailSize.LARGE
+} as const;
+
+function fromBase64(text: string): ArrayBuffer {
+    return Uint8Array.from(atob(text), (char) => char.charCodeAt(0)).buffer;
+}
+
+function toBase64(bytes: ArrayBuffer): string {
+    let text = "";
+    for (const byte of new Uint8Array(bytes)) {
+        text += String.fromCharCode(byte);
+    }
+    return btoa(text);
+}
+
+/** A stored example's thumbnails as its record carries them; undefined if either is gone. */
+export async function exampleThumbnails(
+    blob: R2Bucket,
+    example: StoredExample
+): Promise<ExampleRecord["thumbnails"] | undefined> {
+    const thumbnails: Partial<ExampleRecord["thumbnails"]> = {};
+    for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
+        const object = await blob.get(
+            thumbnailKey(example.elementId, example.microversionId, size)
+        );
+        if (object === null) {
+            return undefined;
+        }
+        thumbnails[key as keyof ExampleRecord["thumbnails"]] = toBase64(
+            await object.arrayBuffer()
+        );
+    }
+    return thumbnails as ExampleRecord["thumbnails"];
+}
+
 /**
- * Stores the icon, then the record and the feature's row in one batch with a
- * bumped cache version, and tells every client. A deprecated record deletes
- * the row. A new feature has nothing from the workspace until the owner's
- * **Reload**: it goes last, at the top level, with no example.
+ * Stores the icon and the example's thumbnails, then the record and the
+ * feature's row in one batch with a bumped cache version, and tells every
+ * client. A deprecated record deletes the row. A branch record with no
+ * example keeps the one its row shows.
  */
 export async function storeFeatureScript(
     env: AppBindings,
@@ -92,7 +111,7 @@ export async function storeFeatureScript(
     record: FeatureScriptRecord
 ): Promise<void> {
     const db = getDb(env.DB);
-    const { icon, ...rest } = record;
+    const { icon, example, ...rest } = record;
     let hash: string | undefined;
     if (icon !== undefined) {
         hash = await iconHash(icon);
@@ -102,9 +121,23 @@ export async function storeFeatureScript(
             });
         }
     }
+    let storedExample: StoredExample | undefined;
+    if (example !== undefined) {
+        const { thumbnails, ...located } = example;
+        for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
+            await putThumbnail(
+                env.BLOB,
+                thumbnailKey(located.elementId, located.microversionId, size),
+                fromBase64(thumbnails[key as keyof typeof thumbnails]),
+                { microversionId: located.microversionId, configurationKey: "" }
+            );
+        }
+        storedExample = located;
+    }
     const stored: StoredFeatureScript = {
         ...rest,
-        ...(hash && { iconHash: hash })
+        ...(hash && { iconHash: hash }),
+        ...(storedExample && { example: storedExample })
     };
 
     const previous = await db
@@ -112,22 +145,16 @@ export async function storeFeatureScript(
         .from(featureScripts)
         .where(eq(featureScripts.elementId, record.frontendElementId))
         .get();
-    const handMade: HandMade = previous
-        ? handMadeOf(previous)
-        : {
-              exampleElementId: null,
-              exampleMicroversionId: null,
-              thumbnailUrls: null,
-              category: null,
-              sortOrder:
-                  ((
-                      await db
-                          .select({ last: max(featureScripts.sortOrder) })
-                          .from(featureScripts)
-                          .get()
-                  )?.last ?? -1) + 1
-          };
-    const values = releasedValues(stored, handMade);
+    const kept: ShownExample | undefined =
+        record.track === "branch" &&
+        previous?.exampleElementId &&
+        previous.exampleMicroversionId
+            ? {
+                  elementId: previous.exampleElementId,
+                  microversionId: previous.exampleMicroversionId
+              }
+            : undefined;
+    const values = releasedValues(stored, storedExample ?? kept);
 
     const row = {
         kind: record.kind,
@@ -154,14 +181,80 @@ export async function storeFeatureScript(
               }),
         db
             .insert(featureScriptsDocument)
-            .values({ documentId, cacheVersion: 1 })
+            .values({
+                documentId,
+                workspaceId: storedExample?.workspaceId,
+                cacheVersion: 1
+            })
             .onConflictDoUpdate({
                 target: featureScriptsDocument.documentId,
                 set: {
+                    ...(storedExample && {
+                        workspaceId: storedExample.workspaceId
+                    }),
                     cacheVersion: sql`${featureScriptsDocument.cacheVersion} + 1`
                 }
             })
     ];
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
     await pushFeatureScriptsChanged(env);
+
+    // Not fatal: what's left behind goes with a later record's cleanup.
+    try {
+        await deleteStale(env, documentId, [
+            previous?.exampleElementId,
+            storedExample?.elementId
+        ]);
+    } catch (error) {
+        console.error("Failed to delete stale FeatureScripts files", error);
+    }
+}
+
+/** Thumbnails of the examples named, and icons, that no row names any more, past a grace period. */
+async function deleteStale(
+    env: AppBindings,
+    documentId: string,
+    examples: (string | null | undefined)[]
+): Promise<void> {
+    const rows = await getDb(env.DB)
+        .select({
+            exampleElementId: featureScripts.exampleElementId,
+            exampleMicroversionId: featureScripts.exampleMicroversionId,
+            iconHash: featureScripts.iconHash
+        })
+        .from(featureScripts);
+    await deleteStaleThumbnails(env.BLOB, getDb(env.DB), {
+        documentId,
+        elementIds: examples.filter((id): id is string => !!id),
+        alsoLive: rows.flatMap((row) =>
+            row.exampleElementId && row.exampleMicroversionId
+                ? [
+                      {
+                          elementId: row.exampleElementId,
+                          microversionId: row.exampleMicroversionId
+                      }
+                  ]
+                : []
+        )
+    });
+
+    const liveIcons = new Set(
+        rows.flatMap((row) => (row.iconHash ? [iconKey(row.iconHash)] : []))
+    );
+    const now = Date.now();
+    let cursor: string | undefined;
+    do {
+        const listed = await env.BLOB.list({ prefix: ICON_PREFIX, cursor });
+        const stale = listed.objects
+            .filter(
+                (object) =>
+                    !liveIcons.has(object.key) &&
+                    now - object.uploaded.getTime() >= STALE_ICON_GRACE_MS
+            )
+            .map((object) => object.key);
+        if (stale.length > 0) {
+            await env.BLOB.delete(stale);
+        }
+        cursor = listed.truncated ? listed.cursor : undefined;
+    } while (cursor);
 }

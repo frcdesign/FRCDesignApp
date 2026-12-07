@@ -11,10 +11,10 @@ import type {
     ReleaseRecord,
     StudioRecord
 } from "../../../../fs/src/cli/release-record.ts";
+import { exampleThumbnails } from "../featurescripts/release";
 import { iconKey } from "../featurescripts/store";
 import type {
     ReleaseTrackName,
-    StoredFeatureScript,
     StoredPartSet,
     StoredRelease
 } from "./record";
@@ -333,30 +333,6 @@ export async function releasedTabsOf(
     };
 }
 
-/**
- * Every FeatureScript's record the list shows, deprecated ones too: its
- * `branch` record in place of its released one, which only a Preview holds.
- */
-export async function listedFeatureScripts(
-    db: Db
-): Promise<StoredFeatureScript[]> {
-    const rows = await db
-        .select({
-            name: releases.name,
-            track: releases.track,
-            record: recordOf<StoredFeatureScript>()
-        })
-        .from(releases)
-        .where(eq(releases.kind, "featurescript"));
-    const byName = new Map<string, StoredFeatureScript>();
-    for (const row of rows) {
-        if (row.track === "branch" || !byName.has(row.name)) {
-            byName.set(row.name, row.record);
-        }
-    }
-    return [...byName.values()];
-}
-
 /** Each studio key of a released set, by the tab it is in the set's frontend. */
 export async function releasedFrontendTabs(
     db: Db,
@@ -384,8 +360,9 @@ export async function releasedFrontendTabs(
 }
 
 /**
- * Every released record as it was posted, its studios, render source and
- * icon put back. A part set whose render source is gone is left out.
+ * Every released record as it was posted, its studios, render source, icon
+ * and example's thumbnails put back. A part set whose render source is gone
+ * is left out, as is an example whose thumbnails are.
  */
 export async function releasedRecords(
     db: Db,
@@ -419,14 +396,17 @@ export async function releasedRecords(
             } as PartSetRecord);
             continue;
         }
-        const { iconHash, ...rest } = record;
+        const { iconHash, example, ...rest } = record;
         const icon =
             iconHash === undefined
                 ? undefined
                 : await (await blob.get(iconKey(iconHash)))?.text();
+        const thumbnails =
+            example && (await exampleThumbnails(blob, example));
         records.push({
             ...rest,
-            ...(icon !== undefined && { icon })
+            ...(icon !== undefined && { icon }),
+            ...(example && thumbnails && { example: { ...example, thumbnails } })
         } as FeatureScriptRecord);
     }
     return records;

@@ -2375,12 +2375,22 @@ describe("release records", () => {
             frontendElementId: frontendStudio,
             icon: "<svg/>"
         };
+        // The empty example the release made, as the frontend workspace holds it
+        const [exampleId] = onshape.partStudiosOf("front", "fw").values();
+        const base64 = (text: string) => Buffer.from(text).toString("base64");
+        const example = {
+            workspaceId: "fw",
+            elementId: exampleId,
+            microversionId: onshape.partStudioMvs.get(exampleId!) ?? `m${exampleId}`,
+            thumbnails: { small: base64(`${exampleId} 70x40`), large: base64(`${exampleId} 300x300`) }
+        };
         const staging = record("staging", "featurescripts", "robotFrame");
         expect(staging).toEqual({
             ...described,
             source: { documentId: "back", versionId: backendVersion!.id },
             elementId,
-            microversionId: onshape.studios("back", backendVersion!.id).get(elementId)!.mv
+            microversionId: onshape.studios("back", backendVersion!.id).get(elementId)!.mv,
+            example
         });
         expect(fs.existsSync(`${repo}/.fs-releases/production`)).toBe(false);
         expect(posts).toEqual([{ url: "https://staging.test/api/releases", token: "Bearer staging-token", record: staging }]);
@@ -2393,14 +2403,18 @@ describe("release records", () => {
             ...described,
             source: { documentId: "front", versionId: frontendVersion!.id },
             elementId: frontendStudio,
-            microversionId: onshape.studios("front", frontendVersion!.id).get(frontendStudio)!.mv
+            microversionId: onshape.studios("front", frontendVersion!.id).get(frontendStudio)!.mv,
+            example
         });
+        // Staging's again, for an example modeled since
         expect(posts.slice(1)).toEqual([
+            { url: "https://staging.test/api/releases", token: "Bearer staging-token", record: staging },
             { url: "https://app.test/api/releases", token: "Bearer production-token", record: production }
         ]);
 
-        // From the versions alone
+        // From the versions alone, a thumbnail Onshape won't render at the version taken from the workspace
         fs.rmSync(`${repo}/.fs-releases`, { recursive: true });
+        onshape.unrenderable.add(frontendVersion!.id);
         posts = [];
         expect(await run(onshape, "post", "robotFrame", "--to", "staging")).toBe(0);
         expect(await run(onshape, "post", "featurescripts/released/frame/robotFrame.fs", "--to", "production")).toBe(0);

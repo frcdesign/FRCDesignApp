@@ -24,7 +24,6 @@ import * as analytics from "../analytics/schema";
 import { rememberBackgroundSession } from "../auth/background-sessions";
 import { saveAdminTeam } from "../admin-team/store";
 import { BuildIssueType } from "../build-checker/issues";
-import { requestFeatureScriptsLoad } from "../featurescripts/load-claim";
 import { featureScripts } from "../featurescripts/schema";
 import { LibraryId } from "../library/library-id";
 import { ensureLibrary } from "../library/db";
@@ -58,8 +57,9 @@ const seedState = kvStore<SeedState>("seed-state");
 const SEED_STATE_ID = "seed";
 
 /**
- * Copies production's releases, then starts a forced load of every group, as
- * the owner's session. The loads place the released sets.
+ * Copies production's releases, FeatureScripts' among them, then starts a
+ * forced load of every group, as the owner's session. The loads place the
+ * released sets.
  */
 export async function startSeedBuild(
     env: AppBindings,
@@ -68,7 +68,7 @@ export async function startSeedBuild(
 ): Promise<void> {
     const owner = env.OWNER_USER_ID;
     if (!owner) throw new Error("The seed needs OWNER_USER_ID");
-    // Loads and the FeatureScripts load borrow the owner's session.
+    // Loads borrow the owner's session.
     await rememberBackgroundSession(env.KV, owner, ownerSessionId);
     await seedState.put(env.KV, SEED_STATE_ID, {});
     await copyReleases(env, PRODUCTION_URL);
@@ -94,12 +94,6 @@ export async function startSeedBuild(
             groupIds,
             sessionId: ownerSessionId,
             forceReload: true
-        });
-    }
-    if (manifest.featureScriptsDocumentId !== undefined) {
-        await requestFeatureScriptsLoad(env, {
-            sessionId: ownerSessionId,
-            force: true
         });
     }
 }
@@ -152,7 +146,7 @@ export interface SeedFinalized {
 
 /**
  * Leaves only what the seed may hold: the libraries, groups, parts and
- * FeatureScripts loaded, the owner as each library's admin, and made-up usage.
+ * FeatureScripts copied and loaded, the owner as each library's admin, and made-up usage.
  * No webhook, user or real usage survives it, and KV isn't archived.
  */
 export async function finalizeSeed(

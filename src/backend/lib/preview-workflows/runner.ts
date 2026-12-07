@@ -232,10 +232,6 @@ export function withPreviewWorkflows(env: AppBindings): AppBindings {
             "version-manager"
         ),
         AUTO_ASSEMBLY_WORKFLOW: previewWorkflowBinding(runner, "auto-assembly"),
-        LOAD_FEATURESCRIPTS_WORKFLOW: previewWorkflowBinding(
-            runner,
-            "load-featurescripts"
-        ),
         PUSH_BRANCH_WORKFLOW: previewWorkflowBinding(runner, "push-branch")
     };
 }

@@ -1,32 +1,50 @@
-import { type FeatureScriptOut } from "@backend/features/featurescripts/contract";
+import {
+    FeatureScriptCategory,
+    type FeatureScriptOut
+} from "@backend/features/featurescripts/contract";
+import { m } from "../../paraglide/messages";
 
-export interface FeatureScriptCategory {
-    /** The frontend document's folder; undefined for the features at its top level. */
-    name?: string;
+export interface FeatureScriptSection {
+    /** Undefined for the features no category lists. */
+    category?: FeatureScriptCategory;
     features: FeatureScriptOut[];
 }
 
-/**
- * In the order the folders come in the frontend document, which the features'
- * tab order follows; the uncategorized last, since a release puts a new
- * feature there until it is filed.
- */
+export function categoryName(category: FeatureScriptCategory): string {
+    switch (category) {
+        case FeatureScriptCategory.LIGHTENING:
+            return m.featureScriptsCategoryLightening();
+        case FeatureScriptCategory.PARTS:
+            return m.featureScriptsCategoryParts();
+        case FeatureScriptCategory.PROFILES:
+            return m.featureScriptsCategoryProfiles();
+        case FeatureScriptCategory.BELTS:
+            return m.featureScriptsCategoryBelts();
+        case FeatureScriptCategory.UTILITIES:
+            return m.featureScriptsCategoryUtilities();
+    }
+}
+
+/** In the order the features come, which follows the backend's `categories.ts`; the uncategorized last. */
 export function groupByCategory(
     features: FeatureScriptOut[]
-): FeatureScriptCategory[] {
-    const byName = new Map<string | undefined, FeatureScriptOut[]>();
+): FeatureScriptSection[] {
+    const byCategory = new Map<
+        FeatureScriptCategory | undefined,
+        FeatureScriptOut[]
+    >();
     for (const feature of features) {
-        byName.set(feature.category, [
-            ...(byName.get(feature.category) ?? []),
+        byCategory.set(feature.category, [
+            ...(byCategory.get(feature.category) ?? []),
             feature
         ]);
     }
-    const uncategorized = byName.get(undefined);
-    byName.delete(undefined);
-    const categories: FeatureScriptCategory[] = [...byName].map(
-        ([name, grouped]) => ({ name, features: grouped })
+    const uncategorized = byCategory.get(undefined);
+    byCategory.delete(undefined);
+    const sections: FeatureScriptSection[] = [...byCategory].map(
+        ([category, grouped]) => ({ category, features: grouped })
     );
     return uncategorized
-        ? [...categories, { features: uncategorized }]
-        : categories;
+        ? [...sections, { features: uncategorized }]
+        : sections;
 }

@@ -116,7 +116,35 @@ icon. From then on, the Onshape workflow's release step says "Posted it to
 https://staging.frcdesign.org/api/releases", and its publish step the same of
 production.
 
-## 7. Checks to record
+## 7. Give FeatureScripts' records their examples
+
+The pull request after step 7 of
+[architecture/releases.md](./architecture/releases.md#building-it) removes the
+FeatureScripts load and its **Reload**. Each record carries its feature's
+example instead, and the app's source sets the categories. Records posted
+before it carry none, so post them again.
+
+1. Merge it. Once it's deployed to staging, post staging's releases again and
+   delete the load's Workflow, which nothing binds any more:
+
+    ```sh
+    npm run fs -- post --all --to staging
+    npx wrangler workflows delete load-featurescripts-workflow-staging
+    ```
+
+2. Once it reaches `main` and is deployed, from `main`'s commit:
+
+    ```sh
+    git checkout origin/main
+    npm run fs -- post --all --to production
+    npx wrangler workflows delete load-featurescripts-workflow-prod
+    ```
+
+**It worked** if each FeatureScripts tab lists every released feature in its
+category, with its icon and its example's thumbnail, and the owner sees no
+build check on any.
+
+## 8. Checks to record
 
 Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 

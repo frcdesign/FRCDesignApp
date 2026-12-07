@@ -19,10 +19,8 @@ import {
     type AddFeatureScriptOut,
     addFeatureScriptBody,
     type FeatureScriptFavoritesOut,
-    type FeatureScriptsLoadStatusOut,
     type FeatureScriptStatsOut,
     featureScriptVisibilityBody,
-    reloadFeatureScriptsBody,
     type FeatureScriptsVersionOut
 } from "./contract";
 import {
@@ -32,9 +30,6 @@ import {
 } from "./schema";
 import { getCacheVersion, getFeatureScriptsOut, iconKey } from "./store";
 import { trackFeatureAdd } from "../analytics/tracking";
-import { getSessionId } from "../auth/session";
-import { requestFeatureScriptsLoad } from "./load-claim";
-import { getLoadStatus } from "./load-status";
 import {
     dailyFeatureScriptMetrics,
     dailyFeatureScriptUsers
@@ -248,32 +243,6 @@ featureScriptRoutes.post(
         });
         return c.json({ success: true });
     }
-);
-
-/** POST /api/featurescripts/reload — the owner's: loads the latest frontend version now, as the owner. */
-featureScriptRoutes.post(
-    "/featurescripts/reload",
-    requireOwnerMiddleware,
-    validate("json", reloadFeatureScriptsBody),
-    async (c) => {
-        const { force } = c.req.valid("json");
-        await requestFeatureScriptsLoad(c.env, {
-            sessionId: getSessionId(c),
-            force
-        });
-        return c.json({ success: true });
-    }
-);
-
-/** GET /api/featurescripts/load-status — the owner's: how the last load is going or went. */
-featureScriptRoutes.get(
-    "/featurescripts/load-status",
-    requireOwnerMiddleware,
-    cacheMiddleware(),
-    async (c) =>
-        c.json({
-            status: await getLoadStatus(c.env)
-        } satisfies FeatureScriptsLoadStatusOut)
 );
 
 /** GET /api/featurescripts/stats — the owner's card's Usage, all time. */
