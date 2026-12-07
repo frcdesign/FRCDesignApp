@@ -1,10 +1,12 @@
 import { Accordion, Text, UnstyledButton } from "@mantine/core";
+import { FolderSimpleIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import { SectionChevron } from "../../../components/app-section";
 import { ItemTable } from "../../../components/item-row";
 import { IconSize } from "../../../lib/style-constants";
 import type { FolderSection } from "../folders";
 import { InsertableCard } from "./insertable-card";
+import styles from "../../../lib/styles.module.css";
 import classes from "./folder-sections.module.css";
 
 interface FolderSectionsProps {
@@ -66,6 +68,10 @@ export function FolderSections(props: FolderSectionsProps): ReactNode {
                             className={`${classes.control} interactive`}
                             onClick={() => toggle(folder)}
                         >
+                            <FolderSimpleIcon
+                                size={IconSize.SMALL}
+                                className={`${styles.noShrink} ${styles.titleIcon}`}
+                            />
                             <Text className={classes.title} truncate>
                                 {folder}
                             </Text>
