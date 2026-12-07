@@ -242,9 +242,9 @@ Emulate Onshape opens the panel in a generated document the Worker answers
 for (`lib/onshape/emulated/`). It needs nothing set and calls Onshape for
 nothing.
 
-**It worked** if staging's settings offer **Emulate Onshape** outside
-Onshape, and with **Assembly** chosen, Mass Analysis lists the emulated
-robot's plates, spacers and bracket.
+**It worked** if staging's settings offer **Emulate Onshape** under
+**Testing** outside Onshape, signed out too, and with **Assembly** chosen,
+Mass Analysis lists the emulated robot's plates, spacers and bracket.
 
 ## 15. Build the first seed
 

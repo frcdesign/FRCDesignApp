@@ -162,6 +162,13 @@ Onshape:
   session company or the document's company, **and** its user is the launch's `userId` when Onshape
   sends one.
 
+A **sessionless** caller (`isSessionless`) is signed in with no Onshape
+session: everyone under `FORCE_SIGNED_IN` in development, and, outside
+production, a caller with no session whose request carries
+`EMULATION_HEADER`. It is one fixed fake user at user access, and its client
+sends nothing, so only calls Emulate Onshape answers succeed
+([environments.md](./environments.md#emulating-onshape)).
+
 ### Access levels
 
 | Level      | Who                                | May                                                                                                                                         |
@@ -182,6 +189,9 @@ Onshape no longer creates. The webhook is registered under the owner's session
 with that company's id, and unregistered once no library has the team; a
 delivery about another of the company's teams is ignored, and one about this
 team syncs every library that has it, under a background session.
+
+A route that acts in Onshape as the caller, such as Create document, gates with
+`requireOnshapeSessionMiddleware`, which refuses a sessionless caller.
 
 Routes gate with `requireSignInMiddleware`, `requireEditorMiddleware`,
 `requireAdminMiddleware` and `requireOwnerMiddleware`. A library-gated route
@@ -220,7 +230,7 @@ each of them and each guard reads that library's access. The section and the
 | `OWNER_USER_ID`                          | `wrangler.jsonc` vars                            | `request-auth.ts`, `background-sessions.ts`        | The owner; unset grants nobody                                                                                                                                                                                                            |
 | `NODE_ENV`                               | `wrangler.jsonc` vars                            | `request-auth.ts`                                  | Anything but `production` arms the two dev overrides below                                                                                                                                                                                |
 | `VITE_ACCESS_LEVEL_OVERRIDE`             | `.env`                                           | Server and client                                  | Server grants it (dev only); client views the app at it by default                                                                                                                                                                        |
-| `FORCE_SIGNED_IN`                        | `.env`                                           | `request-auth.ts`                                  | Dev only: signed in as a fake user with no Onshape session                                                                                                                                                                                |
+| `FORCE_SIGNED_IN`                        | `.env`                                           | `request-auth.ts`                                  | Dev only: every caller is sessionless, a fake user with no Onshape session                                                                                                                                                                |
 | `APP_URL`                                | `wrangler.jsonc` vars; `.env` to override in dev | `onshape-oauth.ts`, webhooks, `vite.config.ts`     | Where the app is served: the OAuth redirect uri, every webhook url, and the host the dev server accepts                                                                                                                                   |
 | `ENVIRONMENT`, `PREVIEW_NAME`            | `wrangler.jsonc` vars; a Preview's from CI       | `environments/choice.ts`, `preview-auth/routes.ts` | Which deployment this is; a Preview signs in through staging ([environments.md](./environments.md))                                                                                                                                       |
 | `GITHUB_TOKEN`                           | Staging's secret, optional                       | `environments/previews.ts`                         | A read-only token the picker lists pull requests with; unset asks GitHub without one                                                                                                                                                      |
@@ -259,7 +269,9 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
 - Every elevated route checks the library the resource belongs to, not one the
   request claims.
 - The dev overrides do nothing when `NODE_ENV` is `production`, and an override
-  still requires a real session to pass a guard.
+  still requires a session, real or sessionless, to pass a guard.
+- Production has no sessionless caller: `EMULATION_HEADER` is ignored there,
+  and `NODE_ENV` turns `FORCE_SIGNED_IN` off.
 - The access level is a D1 read; no request calls Onshape to decide access.
 
 ## Failure and recovery

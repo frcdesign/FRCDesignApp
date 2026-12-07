@@ -48,6 +48,4 @@ export interface PushTarget {
     /** The user's FeatureScript document; undefined until they choose one. */
     documentId?: string;
     canEdit: boolean;
-    /** Back to staging, whose build menu holds the FeatureScript document's setting. */
-    settingsUrl: string;
 }

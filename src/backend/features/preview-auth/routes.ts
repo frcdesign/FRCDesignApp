@@ -17,9 +17,11 @@ import {
     exchangeCode,
     mintCode,
     type PreviewHandle,
-    resolveHandle
+    resolveHandle,
+    type StoredGrant
 } from "./grants";
-import { type StagingToken, TOKEN_PATH } from "./staging-token";
+import { SETTINGS_PATH, type StagingToken, TOKEN_PATH } from "./staging-token";
+import { saveFeatureScriptDocument } from "../environments/settings";
 
 /** Staging's side of a Preview's sign-in, mounted at /api. */
 export const previewAuthRoutes = getApp();
@@ -67,9 +69,8 @@ previewAuthRoutes.post(
     }
 );
 
-/** POST /api/preview-auth/token: a fresh access token for a Preview's handle. */
-previewAuthRoutes.post(TOKEN_PATH.slice("/api".length), async (c) => {
-    if (!isStaging(c)) throw notFound();
+/** The grant a Preview's handle stands for, from its Authorization header. */
+async function requireHandle(c: AppContext): Promise<StoredGrant> {
     const handle = c.req.header("Authorization")?.replace(/^Bearer /, "");
     const stored = handle ? await resolveHandle(c.env.KV, handle) : undefined;
     if (stored === undefined) {
@@ -78,6 +79,13 @@ previewAuthRoutes.post(TOKEN_PATH.slice("/api".length), async (c) => {
             HttpStatus.UNAUTHORIZED
         );
     }
+    return stored;
+}
+
+/** POST /api/preview-auth/token: a fresh access token for a Preview's handle. */
+previewAuthRoutes.post(TOKEN_PATH.slice("/api".length), async (c) => {
+    if (!isStaging(c)) throw notFound();
+    const stored = await requireHandle(c);
     const token = await freshAccessToken(
         c.env.KV,
         stored.sessionId,
@@ -85,6 +93,30 @@ previewAuthRoutes.post(TOKEN_PATH.slice("/api".length), async (c) => {
     );
     return c.json(token satisfies StagingToken);
 });
+
+const SettingsIn = z.object({
+    featureScriptDocumentId: z
+        .string()
+        .regex(/^[0-9a-f]{24}$/)
+        .nullable()
+});
+
+/** PUT /api/preview-auth/settings: a Preview saving its user's FeatureScript document, server to server. */
+previewAuthRoutes.put(
+    SETTINGS_PATH.slice("/api".length),
+    validate("json", SettingsIn),
+    async (c) => {
+        if (!isStaging(c)) throw notFound();
+        const stored = await requireHandle(c);
+        const { featureScriptDocumentId } = c.req.valid("json");
+        await saveFeatureScriptDocument(
+            c.env.DB,
+            stored.grant.userId,
+            featureScriptDocumentId ?? undefined
+        );
+        return c.json({});
+    }
+);
 
 /**
  * GET /auth/connect?preview=&redirectUrl=: on staging, signs the chosen

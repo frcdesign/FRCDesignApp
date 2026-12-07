@@ -329,7 +329,8 @@ A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
 ### Your own document
 
 On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id. Set it in
-the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create document** there makes one), so
+the repo's git-ignored `.env`, to the FeatureScript document chosen under **Testing** in the app's settings, on staging
+or in a Preview (**Create document** there makes one), so
 a Preview's Push FeatureScripts writes the same one. `fs push` sends the FeatureScripts the branch changed since its
 merge-base with the main branch, or those named, with what they import, overwriting Onshape's copies as `--to` does.
 

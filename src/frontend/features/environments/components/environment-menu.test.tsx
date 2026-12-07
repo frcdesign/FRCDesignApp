@@ -13,6 +13,8 @@ import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import * as PickerQueries from "../picker-queries";
 import { ENVIRONMENTS_QUERY_KEY } from "../picker-queries";
 import { EnvironmentMenu } from "./environment-menu";
+import { AppError } from "../../../lib/errors";
+import { ApiErrorKind } from "@backend/lib/api-error";
 
 const { access } = vi.hoisted(() => ({
     access: { signedIn: true }
@@ -32,8 +34,7 @@ const LIST: EnvironmentList = {
             pullRequestUrl: "https://github.com/frcdesign/FRCDesignApp/pull/12"
         }
     ],
-    canOpenSeed: false,
-    settings: {}
+    canOpenSeed: false
 };
 
 function renderMenu(info: EnvironmentInfo, list?: EnvironmentList) {
@@ -61,7 +62,6 @@ describe("the build menu", () => {
             screen.getAllByText("Staging")[1].closest("button")?.disabled
         ).toBe(true);
         expect(screen.queryByText("Seed")).toBeNull();
-        expect(screen.getByText("Preview settings")).toBeTruthy();
     });
 
     it("offers the seed to whoever staging says may open it", async () => {
@@ -116,13 +116,7 @@ describe("the build menu", () => {
         );
     });
 
-    it("offers Preview settings in place of pushing when no document is chosen", async () => {
-        vi.spyOn(PickerQueries, "getPushTarget").mockResolvedValue({
-            canEdit: false,
-            settingsUrl: "https://staging.frcdesign.org/api/environments/back"
-        });
-        const push = vi.spyOn(PickerQueries, "pushFeatureScripts");
-        const confirm = vi.spyOn(modals, "openConfirmModal");
+    async function pushFromPreview(): Promise<void> {
         const user = userEvent.setup();
         renderMenu({
             kind: EnvironmentKind.PREVIEW,
@@ -132,16 +126,47 @@ describe("the build menu", () => {
                 url: "https://github.com/frcdesign/FRCDesignApp/pull/12"
             }
         });
-
         await user.click(screen.getByText("PR #12"));
         await user.click(await screen.findByText("Push FeatureScripts"));
+    }
+
+    it("offers the settings in place of pushing when no document is chosen", async () => {
+        vi.spyOn(PickerQueries, "getPushTarget").mockResolvedValue({
+            canEdit: false
+        });
+        const push = vi.spyOn(PickerQueries, "pushFeatureScripts");
+        const confirm = vi.spyOn(modals, "openConfirmModal");
+
+        await pushFromPreview();
 
         await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
         expect(confirm.mock.calls[0][0]).toMatchObject({
             title: "No FeatureScript document",
-            labels: { confirm: "Back to staging" }
+            labels: { confirm: "Open settings" }
         });
         expect(push).not.toHaveBeenCalled();
+    });
+
+    it("asks a caller signed out of Onshape to sign in before pushing", async () => {
+        vi.spyOn(PickerQueries, "getPushTarget").mockRejectedValue(
+            new AppError(
+                { kind: ApiErrorKind.SIGN_IN_REQUIRED, message: "Sign in" },
+                {
+                    method: "GET",
+                    path: "/api/featurescripts/push-target",
+                    status: 401
+                }
+            )
+        );
+        const confirm = vi.spyOn(modals, "openConfirmModal");
+
+        await pushFromPreview();
+
+        await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
+        expect(confirm.mock.calls[0][0]).toMatchObject({
+            title: "Sign in to Onshape",
+            labels: { confirm: "Sign in" }
+        });
     });
 
     it("shows nothing in production", () => {

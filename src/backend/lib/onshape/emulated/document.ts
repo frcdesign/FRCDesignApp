@@ -1,6 +1,8 @@
 /**
- * The emulated document: a Part Studio of configured parts and an Assembly of
- * instances of them. `endpoints.ts` builds each Onshape response from it.
+ * The emulated documents: the one the panel opens in, a Part Studio of
+ * configured parts and an Assembly of instances of them, and a parent and a
+ * child for the Version Manager to link. `endpoints.ts` builds each Onshape
+ * response from them.
  */
 import { QuantityType, Unit } from "../../../features/configurations/enums";
 import { type Selection } from "../../../features/configurations/contract";
@@ -10,9 +12,12 @@ import {
     OnshapeVisibilityConditionType,
     type OnshapeConfigurationResponse
 } from "../types";
-import { EMULATED_DOCUMENT, emulatedId } from "./ids";
-
-export const DOCUMENT_NAME = "Emulated robot";
+import {
+    EMULATED_CHILD,
+    EMULATED_DOCUMENT,
+    EMULATED_PARENT,
+    emulatedId
+} from "./ids";
 
 export const EMULATED_USER_ID = emulatedId("f01");
 
@@ -37,23 +42,85 @@ export const ASSEMBLY: EmulatedTab = {
     microversionId: emulatedId("c02")
 };
 
-export const TABS = [PART_STUDIO, ASSEMBLY];
-
 export interface EmulatedVersion {
     id: string;
     name: string;
     createdAt: string;
 }
 
-/** Oldest first, as Onshape lists them. */
-export const VERSIONS: EmulatedVersion[] = [
-    { id: emulatedId("b01"), name: "Start", createdAt: "2026-09-01T12:00:00Z" },
-    { id: emulatedId("b02"), name: "V1", createdAt: "2026-10-01T12:00:00Z" },
-    { id: emulatedId("b03"), name: "V2", createdAt: "2026-11-01T12:00:00Z" }
-];
+export interface EmulatedDocument {
+    documentId: string;
+    workspaceId: string;
+    name: string;
+    tabs: EmulatedTab[];
+    /** Oldest first, as Onshape lists them. */
+    versions: EmulatedVersion[];
+    /** Edits in the workspace since its last version. */
+    changesSinceVersion: number;
+}
 
-/** Edits in the workspace since its last version. */
-export const CHANGES_SINCE_VERSION = 3;
+export const ROBOT: EmulatedDocument = {
+    documentId: EMULATED_DOCUMENT.documentId,
+    workspaceId: EMULATED_DOCUMENT.workspaceId,
+    name: "Emulated robot",
+    tabs: [PART_STUDIO, ASSEMBLY],
+    versions: [
+        {
+            id: emulatedId("b01"),
+            name: "Start",
+            createdAt: "2026-09-01T12:00:00Z"
+        },
+        {
+            id: emulatedId("b02"),
+            name: "V1",
+            createdAt: "2026-10-01T12:00:00Z"
+        },
+        { id: emulatedId("b03"), name: "V2", createdAt: "2026-11-01T12:00:00Z" }
+    ],
+    changesSinceVersion: 3
+};
+
+const PARENT: EmulatedDocument = {
+    documentId: EMULATED_PARENT.documentId,
+    workspaceId: EMULATED_PARENT.workspaceId,
+    name: "Emulated parts",
+    tabs: [
+        {
+            id: EMULATED_PARENT.partStudioId,
+            name: "Parts",
+            elementType: OnshapeElementType.PART_STUDIO,
+            microversionId: emulatedId("c03")
+        }
+    ],
+    versions: [
+        { id: emulatedId("b04"), name: "V1", createdAt: "2026-10-15T12:00:00Z" }
+    ],
+    changesSinceVersion: 2
+};
+
+const CHILD: EmulatedDocument = {
+    documentId: EMULATED_CHILD.documentId,
+    workspaceId: EMULATED_CHILD.workspaceId,
+    name: "Emulated practice robot",
+    tabs: [
+        {
+            id: EMULATED_CHILD.assemblyId,
+            name: "Practice robot",
+            elementType: OnshapeElementType.ASSEMBLY,
+            microversionId: emulatedId("c04")
+        }
+    ],
+    versions: [
+        { id: emulatedId("b05"), name: "V1", createdAt: "2026-11-15T12:00:00Z" }
+    ],
+    changesSinceVersion: 0
+};
+
+export const DOCUMENTS = [ROBOT, PARENT, CHILD];
+
+export function findDocument(documentId: string): EmulatedDocument | undefined {
+    return DOCUMENTS.find((document) => document.documentId === documentId);
+}
 
 export enum Material {
     ALUMINUM = "ALUMINUM",

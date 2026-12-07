@@ -57,6 +57,14 @@ export function useIsLaunchedFromOnshape(): boolean {
     return useOnshapeLaunch((state) => state.documentId !== undefined);
 }
 
+/** Outside a hook: whether the app stands in for a launch Onshape didn't make. */
+export function isEmulatingOnshape(): boolean {
+    return (
+        useOnshapeLaunch.getState().documentId === undefined &&
+        useOnshapeEmulation.getState().elementType !== undefined
+    );
+}
+
 /** The launch's path, or the emulated one when Onshape launched none. */
 function useLaunchPath(): OnshapeLaunch {
     const launch = useOnshapeLaunch(

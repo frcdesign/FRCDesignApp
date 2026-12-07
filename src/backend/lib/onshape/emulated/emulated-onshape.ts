@@ -7,10 +7,14 @@ import { HttpStatus } from "http-status-ts";
 import { handledError } from "../../api-error";
 import { endpointOf, type OnshapeCall, type OnshapeEmulator } from "../client";
 import { type ElementPath, type InstancePath } from "../path";
-import { type EmulatedTab } from "./document";
+import {
+    type EmulatedDocument,
+    type EmulatedTab,
+    findDocument
+} from "./document";
 import * as endpoints from "./endpoints";
 import { type Answer } from "./endpoints";
-import { EMULATED_DOCUMENT, namesEmulatedDocument } from "./ids";
+import { namesEmulatedDocument } from "./ids";
 import { OnshapeElementType } from "../types";
 
 const ID = "[0-9a-f]{24}";
@@ -43,25 +47,36 @@ function toElement(groups: Groups): ElementPath {
     return { ...toInstance(groups), elementId: groups.elementId };
 }
 
-/** Answered only for the emulated document. */
-function onDocument(answer: () => Answer): Route["answer"] {
-    return (_call, groups) =>
-        groups.documentId === EMULATED_DOCUMENT.documentId
-            ? answer()
-            : NOT_FOUND;
-}
-
-/** Answered only for the emulated document's instances. */
-function onInstance(
-    answer: (call: OnshapeCall, path: InstancePath) => Answer | undefined
+/** Answered only for an emulated document. */
+function onDocument(
+    answer: (
+        document: EmulatedDocument,
+        call: OnshapeCall,
+        groups: Groups
+    ) => Answer
 ): Route["answer"] {
     return (call, groups) => {
-        const path = toInstance(groups);
-        return endpoints.isInstance(path) ? answer(call, path) : NOT_FOUND;
+        const document = findDocument(groups.documentId);
+        return document ? answer(document, call, groups) : NOT_FOUND;
     };
 }
 
-/** Answered only for one of the emulated document's tabs, of the type given. */
+/** Answered only for an emulated document's instances. */
+function onInstance(
+    answer: (
+        document: EmulatedDocument,
+        call: OnshapeCall,
+        path: InstancePath
+    ) => Answer | undefined
+): Route["answer"] {
+    return (call, groups) => {
+        const path = toInstance(groups);
+        const document = endpoints.findInstance(path);
+        return document ? answer(document, call, path) : NOT_FOUND;
+    };
+}
+
+/** Answered only for one of an emulated document's tabs, of the type given. */
 function onTab(
     elementType: OnshapeElementType | undefined,
     answer: (call: OnshapeCall, tab: EmulatedTab) => Answer | undefined
@@ -89,7 +104,7 @@ const ROUTES: Route[] = [
     route(
         "GET",
         `/documents/(?<documentId>${ID})`,
-        onDocument(() => json(endpoints.getDocument()))
+        onDocument((document) => json(endpoints.getDocument(document)))
     ),
     route(
         "GET",
@@ -99,38 +114,38 @@ const ROUTES: Route[] = [
     route(
         "GET",
         `/documents/d/(?<documentId>${ID})/workspaces`,
-        onDocument(() => json(endpoints.getWorkspaces()))
+        onDocument((document) => json(endpoints.getWorkspaces(document)))
     ),
     route(
         "GET",
         `/documents/d/(?<documentId>${ID})/versions`,
-        onDocument(() => json(endpoints.getVersions()))
+        onDocument((document) => json(endpoints.getVersions(document)))
     ),
     route(
         "GET",
         `/documents/d/(?<documentId>${ID})/versions/(?<versionId>${ID})`,
-        (_call, groups) =>
-            groups.documentId === EMULATED_DOCUMENT.documentId
-                ? endpoints.getVersion(groups.versionId)
-                : NOT_FOUND
+        onDocument((document, _call, groups) =>
+            endpoints.getVersion(document, groups.versionId)
+        )
     ),
     route(
         "POST",
         `/documents/d/(?<documentId>${ID})/versions`,
-        (call, groups) =>
-            groups.documentId === EMULATED_DOCUMENT.documentId
-                ? json(endpoints.createVersion(call))
-                : NOT_FOUND
+        onDocument((document, call) =>
+            json(endpoints.createVersion(document, call))
+        )
     ),
     route(
         "GET",
         `/documents/${INSTANCE}/elements`,
-        onInstance((call) => json(endpoints.getElements(call)))
+        onInstance((document, call) =>
+            json(endpoints.getElements(document, call))
+        )
     ),
     route(
         "GET",
         `/documents/${INSTANCE}/contents`,
-        onInstance(() => json(endpoints.getContents()))
+        onInstance((document) => json(endpoints.getContents(document)))
     ),
     route(
         "GET",
@@ -140,7 +155,9 @@ const ROUTES: Route[] = [
     route(
         "GET",
         `/documents/${INSTANCE}/insertables`,
-        onInstance((call, path) => json(endpoints.getInsertables(call, path)))
+        onInstance((document, call, path) =>
+            json(endpoints.getInsertables(document, call, path))
+        )
     ),
     route(
         "GET",
@@ -221,6 +238,12 @@ const ROUTES: Route[] = [
         "POST",
         `/assemblies/${ELEMENT}/modify`,
         onTab(ASSEMBLY, () => json({}))
+    ),
+    // The emulated documents have no thumbnails, so their rows show the placeholder.
+    route(
+        "GET",
+        `/thumbnails/${INSTANCE}/s/[^/]+`,
+        onInstance(() => NOT_FOUND)
     ),
     route("POST", "/webhooks", (call) => json(endpoints.createWebhook(call))),
     route("GET", `/webhooks/${ID}`, () => json(endpoints.getWebhook())),

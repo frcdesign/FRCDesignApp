@@ -131,9 +131,10 @@ The library document, `library` in `fs.toml`, goes. See
 
 Each contributor tests in a FeatureScript document of their own, in their own
 Onshape account. It is the document Push FeatureScripts already writes to, the
-`featureScriptDocumentId` of their Preview settings.
+`featureScriptDocumentId` set under **Testing** in the settings, on staging
+or in a Preview.
 
-- **Making one.** Preview settings' **Create document** makes an empty
+- **Making one.** Testing's **Create document** makes an empty
   document in their account, named for them, and chooses it. Choosing an
   existing document stays.
 - **Pushing.** A Preview's **Push FeatureScripts** writes what the branch
@@ -198,9 +199,9 @@ refuses every write. Emulate Onshape does the same on placeholder ids, whose
 every read fails. They become one feature: Emulate Onshape on a fake document,
 whose reads and writes are answered from recorded data.
 
-1. Settings' **Emulate Onshape** offers Part Studio and Assembly on staging,
-   in a Preview and in development, outside Onshape. Production never offers
-   it.
+1. Settings' **Testing** section offers **Emulate Onshape**, Part Studio or
+   Assembly, on staging, in a Preview and in development, outside Onshape,
+   signed in or not. Production never offers it.
 2. Choosing one opens the panel as if Onshape had launched it in that tab of
    the emulated document, as it does now on placeholder ids.
 3. Every Onshape call passes `OnshapeApi._call` and `OnshapeApi.send`. One
@@ -215,6 +216,9 @@ whose reads and writes are answered from recorded data.
    endpoint, so a gap shows.
 5. A write, such as an insert or a fasten, answers as Onshape would and
    changes nothing.
+6. The model holds a parent and a child document too. Testing's **Add links**
+   links them to the emulated one, so the Version Manager has links to show;
+   unlinking them shows its welcome page.
 
 Nothing is recorded from Onshape. A new page that calls a new endpoint adds a
 function for it, and the model grows with what the pages need. Tests can
@@ -364,16 +368,16 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 
 ## Failure and recovery
 
-| What goes wrong                    | What it looks like                          | What puts it right         |
-| ---------------------------------- | ------------------------------------------- | -------------------------- |
-| A post fails after the release     | The app shows the previous release          | `fs post NAME --to <app>`  |
-| No group of the frontend document  | The set is stored, shown nowhere            | Adding the group places it |
-| Invalid record                     | The post answers 400, and stores nothing    | Fix `fs`, then `fs post`   |
-| A placement load fails             | That group keeps its previous studios       | Reload the group           |
-| An example edited in Onshape       | The old thumbnail shows                     | The owner's **Reload**     |
-| A push's build fails part way      | The group keeps the last push's studios     | Push FeatureScripts again  |
-| The contributor can't edit the doc | Push FeatureScripts offers Preview settings | Choose or create another   |
-| No document is chosen              | Push FeatureScripts offers Preview settings | Create or choose one       |
+| What goes wrong                    | What it looks like                       | What puts it right         |
+| ---------------------------------- | ---------------------------------------- | -------------------------- |
+| A post fails after the release     | The app shows the previous release       | `fs post NAME --to <app>`  |
+| No group of the frontend document  | The set is stored, shown nowhere         | Adding the group places it |
+| Invalid record                     | The post answers 400, and stores nothing | Fix `fs`, then `fs post`   |
+| A placement load fails             | That group keeps its previous studios    | Reload the group           |
+| An example edited in Onshape       | The old thumbnail shows                  | The owner's **Reload**     |
+| A push's build fails part way      | The group keeps the last push's studios  | Push FeatureScripts again  |
+| The contributor can't edit the doc | Push FeatureScripts offers the settings  | Choose or create another   |
+| No document is chosen              | Push FeatureScripts offers the settings  | Create or choose one       |
 
 ## Decisions
 

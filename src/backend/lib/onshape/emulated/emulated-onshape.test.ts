@@ -11,6 +11,7 @@ import { getDocument, getElements } from "../endpoints/documents";
 import { createVersion, getVersions } from "../endpoints/versions";
 import { evaluateFeatureScript } from "../endpoints/part-studios";
 import { createWebhook } from "../endpoints/webhooks";
+import { getWorkspaceThumbnail } from "../endpoints/thumbnails";
 import { ElementType } from "../element-type";
 import { type ElementPath } from "../path";
 import { toMassReport } from "../../../features/mass-analysis/bom";
@@ -21,7 +22,7 @@ import {
     scanScript
 } from "../../../features/auto-assembly/scan";
 import { EmulatedOnshape } from "./emulated-onshape";
-import { EMULATED_DOCUMENT } from "./ids";
+import { EMULATED_CHILD, EMULATED_DOCUMENT, EMULATED_PARENT } from "./ids";
 import { INSTANCES, PARTS } from "./document";
 
 /** Fails any call that would reach Onshape. */
@@ -61,6 +62,23 @@ describe("EmulatedOnshape", () => {
             EMULATED_DOCUMENT.assemblyId
         ]);
         expect((await getVersions(api, WORKSPACE)).at(-1)?.name).toBe("V2");
+    });
+
+    it("answers the parent and child that Add links links", async () => {
+        const names = await Promise.all(
+            [EMULATED_PARENT, EMULATED_CHILD].map(
+                async ({ documentId }) =>
+                    (await getDocument(api, { documentId })).name
+            )
+        );
+        expect(names).toEqual(["Emulated parts", "Emulated practice robot"]);
+        await expect(
+            getWorkspaceThumbnail(api, {
+                documentId: EMULATED_PARENT.documentId,
+                instanceType: "w",
+                instanceId: EMULATED_PARENT.workspaceId
+            })
+        ).rejects.toMatchObject({ status: 404 });
     });
 
     it("answers a configuration the load's parser reads", async () => {

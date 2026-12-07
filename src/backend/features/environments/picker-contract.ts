@@ -13,6 +13,7 @@ export interface LivePreview {
     pullRequestUrl: string;
 }
 
+/** GET and PUT /api/environments/settings, on staging and in a Preview. */
 export interface PreviewSettings {
     /** The document Push FeatureScripts writes to; undefined until one is chosen. */
     featureScriptDocumentId?: string;
@@ -25,7 +26,6 @@ export interface EnvironmentList {
     chosen?: PreviewName;
     /** The seed's Preview is offered to the owner alone. */
     canOpenSeed: boolean;
-    settings: PreviewSettings;
 }
 
 export const EnvironmentChoice = z.object({
