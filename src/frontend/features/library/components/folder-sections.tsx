@@ -37,21 +37,31 @@ export function FolderSections(props: FolderSectionsProps): ReactNode {
         >
             {sections.map((section) => {
                 const rows = (
-                    <ItemTable>
-                        {section.insertables.map((insertable) => (
-                            <InsertableCard
-                                key={insertable.id}
-                                insertable={insertable}
-                            />
-                        ))}
-                    </ItemTable>
+                    <div className={classes.rows}>
+                        <ItemTable>
+                            {section.insertables.map((insertable) => (
+                                <InsertableCard
+                                    key={insertable.id}
+                                    insertable={insertable}
+                                />
+                            ))}
+                        </ItemTable>
+                    </div>
                 );
                 const { folder } = section;
                 if (folder === undefined) {
-                    return <div key="">{rows}</div>;
+                    return (
+                        <div key="" className={classes.section}>
+                            {rows}
+                        </div>
+                    );
                 }
                 return (
-                    <Accordion.Item key={folder} value={folder}>
+                    <Accordion.Item
+                        key={folder}
+                        value={folder}
+                        className={classes.section}
+                    >
                         <UnstyledButton
                             className={`${classes.control} interactive`}
                             onClick={() => toggle(folder)}
