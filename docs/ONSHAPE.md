@@ -66,6 +66,9 @@ them and the urls they become.
 - **Contents** (`GET /documents/d/{did}/{wvm}/{wvmid}/contents`) answers a
   folder tree in tab-bar order and a flat list of elements. Some tabs are in
   the flat list and missing from the tree — _observed_.
+- **Folders and tab order** are read-only to the API: no endpoint makes a
+  folder, moves a tab into one or reorders tabs. `moveelement` only moves tabs
+  between documents — _documented_, by their absence from the OpenAPI spec.
 - **A few endpoints take a bare document id with no `/d/`**:
   `GET /documents/{did}` and `GET /documents/{did}/permissionset` —
   _documented_.

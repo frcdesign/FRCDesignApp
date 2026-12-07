@@ -166,7 +166,7 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
   they are per browser.
 - **Don't sleep through a lockout.** A Workflow step retrying after a
   `Retry-After` of over 10 minutes (`isLongRateLimit`) would hold its run a
-  day. The library reload, thumbnail render, FeatureScripts load and Version Manager workflows
+  day. The library reload, thumbnail render and Version Manager workflows
   wrap their steps in `failFastOnLongLimits`, which fails such a step at once,
   its message whole, so the run's report says the wait. Auto Assembly's
   `runTask` does the same for its own steps.
@@ -248,15 +248,14 @@ One `ClientRelay` Durable Object holds every client's WebSocket
 (`GET /api/push?library=<id>`), hibernating so idle sockets cost nothing, and
 tags each with the library it shows.
 
-| Message               | Sent by                                              | To                       | The client                                                     |
-| --------------------- | ---------------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
-| `jobs`                | A reload asked for, claiming, progressing, finishing | That library's sockets   | Sets the job status query (editors only)                       |
-| `library`             | A load that wrote, a shell group, an admin team sync | That library's sockets   | `refreshLibrary()`, which moves to the new cache version       |
-| `thumbnail`           | Each stored render size                              | Every socket             | Refetches rows that missed that render; wakes a waiting render |
-| `version-job`         | A push or pull starting, and the workflow ending it  | That workspace's sockets | Sets the run's status query                                    |
-| `assembly-job`        | A fastener run starting, each step, and its end      | That workspace's sockets | Refetches the run's status, if it's this page's assembly       |
-| `featurescripts`      | A FeatureScripts load that wrote                     | Every socket             | Refetches the FeatureScripts' cache version                    |
-| `featurescripts-load` | A FeatureScripts load starting or ending             | Every socket             | Refetches the owner's load status                              |
+| Message          | Sent by                                              | To                       | The client                                                     |
+| ---------------- | ---------------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| `jobs`           | A reload asked for, claiming, progressing, finishing | That library's sockets   | Sets the job status query (editors only)                       |
+| `library`        | A load that wrote, a shell group, an admin team sync | That library's sockets   | `refreshLibrary()`, which moves to the new cache version       |
+| `thumbnail`      | Each stored render size                              | Every socket             | Refetches rows that missed that render; wakes a waiting render |
+| `version-job`    | A push or pull starting, and the workflow ending it  | That workspace's sockets | Sets the run's status query                                    |
+| `assembly-job`   | A fastener run starting, each step, and its end      | That workspace's sockets | Refetches the run's status, if it's this page's assembly       |
+| `featurescripts` | A FeatureScript's record stored                      | Every socket             | Refetches the FeatureScripts' cache version                    |
 
 A socket is tagged with the library it shows and, where Onshape launched the app
 in one, the workspace it was launched in — which is what a `version-job` or `assembly-job` reaches.

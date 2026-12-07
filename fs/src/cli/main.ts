@@ -26,7 +26,7 @@ import { MANIFEST_TAB } from "./frontend.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
-import { App, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
+import { App, APPS, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
 import type { ReleaseRecord } from "./release-record.ts";
 import { OnshapeRemote, type Remote, type Version, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
@@ -1579,7 +1579,8 @@ async function publish(workspace: Workspace, args: Args): Promise<number> {
             console.error(`Run \`fs post ${name} --to production\` to send it again.`);
             continue;
         }
-        await writeRecords(config, found[0], [App.PRODUCTION], found[1], print);
+        // Staging's again too: a FeatureScript's example is modeled after its soft release
+        await writeRecords(config, found[0], each.partSet === undefined ? APPS : [App.PRODUCTION], found[1], print);
     }
     return unmodeled.length ? 1 : 0;
 }

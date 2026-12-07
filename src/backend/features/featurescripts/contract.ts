@@ -6,7 +6,17 @@ import type { ThumbnailUrls } from "../thumbnails/contract";
 export enum FeatureScriptProblem {
     NO_EXAMPLE = "no-example",
     NO_ICON = "no-icon",
-    LOAD_FAILED = "load-failed"
+    /** No category in `categories.ts` lists it. */
+    NO_CATEGORY = "no-category"
+}
+
+/** A section of the list, in `categories.ts`. */
+export enum FeatureScriptCategory {
+    LIGHTENING = "lightening",
+    PARTS = "parts",
+    PROFILES = "profiles",
+    BELTS = "belts",
+    UTILITIES = "utilities"
 }
 
 /** A Feature Studio in a version. */
@@ -24,8 +34,8 @@ export interface FeatureScriptOut {
     addedFrom: VersionedStudio;
     name: string;
     description: string;
-    /** The frontend document's folder it is in; absent at the top level. */
-    category?: string;
+    /** Absent for a feature no category lists. */
+    category?: FeatureScriptCategory;
     /** Shown to everyone; the owner sees a hidden one too, marked. */
     isVisible: boolean;
     /** Absent without an icon. */
@@ -42,11 +52,11 @@ export interface FeatureScriptOut {
 }
 
 export interface FeatureScriptsOut {
-    /** Absent before the first load or record. */
+    /** Absent before the first record. */
     documentId?: string;
-    /** The frontend workspace examples are read from, which **Open example** opens. */
+    /** The frontend workspace **Open example** opens; absent before a record names an example. */
     workspaceId?: string;
-    /** In the frontend document's tab order. */
+    /** In `categories.ts`'s order, the features it doesn't list last. */
     features: FeatureScriptOut[];
 }
 
@@ -69,33 +79,6 @@ export interface FeatureScriptsVersionOut {
     version: number;
 }
 
-export enum FeatureScriptsLoadState {
-    RUNNING = "running",
-    /** Wrote the version's features. */
-    LOADED = "loaded",
-    /** Nothing changed since the last load, so nothing was written. */
-    UP_TO_DATE = "up-to-date",
-    FAILED = "failed"
-}
-
-/** The last load: what it is doing, or how it ended. Times are epoch milliseconds. */
-export interface FeatureScriptsLoadStatus {
-    state: FeatureScriptsLoadState;
-    startedAt: number;
-    finishedAt?: number;
-    /** The features the load kept, once it finished. */
-    featureCount?: number;
-    /** Of those, the ones whose example or icon failed to load. */
-    failedCount?: number;
-    /** Why it failed, as the error said it. */
-    error?: string;
-}
-
-/** The owner's; no status is a load not run since it expired. */
-export interface FeatureScriptsLoadStatusOut {
-    status?: FeatureScriptsLoadStatus;
-}
-
 /** Left out of everyone's list but the owner's. */
 export function isHidden(feature: FeatureScriptOut): boolean {
     return !feature.isVisible;
@@ -103,11 +86,6 @@ export function isHidden(feature: FeatureScriptOut): boolean {
 
 export const featureScriptVisibilityBody = z.object({
     isVisible: z.boolean()
-});
-
-export const reloadFeatureScriptsBody = z.object({
-    /** Reloads every feature, unchanged or not. */
-    force: z.boolean().default(false)
 });
 
 export const addFeatureScriptBody = z.object({

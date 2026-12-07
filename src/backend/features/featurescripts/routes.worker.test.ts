@@ -13,16 +13,13 @@ import { INSERT_RETRY } from "../../lib/onshape/retry";
 import {
     type AddFeatureScriptOut,
     type FeatureScriptFavoritesOut,
+    FeatureScriptCategory,
     FeatureScriptProblem,
-    FeatureScriptsLoadState,
-    type FeatureScriptsLoadStatusOut,
     type FeatureScriptStatsOut,
     type FeatureScriptsOut
 } from "./contract";
 import { featureScripts, featureScriptsDocument } from "./schema";
 import { iconKey } from "./store";
-import * as LoadClaim from "./load-claim";
-import { reportLoadStatus } from "./load-status";
 import { AccessLevel } from "../auth/access-level";
 import { EventType } from "../analytics/usage";
 
@@ -57,11 +54,9 @@ async function seed() {
             exampleElementId: "e-frame-example",
             exampleMicroversionId: "mv-frame-example",
             iconHash: ICON_HASH,
-            category: "Parts",
             releaseVersion: "1.3.0",
             sourceUrl:
-                "https://github.com/robot-education/robot-code/blob/robotFrame/v1.3.0/featurescripts/released/frame/robotFrame.fs",
-            sortOrder: 1
+                "https://github.com/robot-education/robot-code/blob/robotFrame/v1.3.0/featurescripts/released/frame/robotFrame.fs"
         },
         {
             id: "belt",
@@ -72,9 +67,7 @@ async function seed() {
             microversionId: "mv-belt",
             featureType: "robotBelt",
             name: "Robot belt",
-            description: "Add a belt.",
-            problems: [FeatureScriptProblem.NO_EXAMPLE],
-            sortOrder: 0
+            description: "Add a belt."
         }
     ]);
 }
@@ -84,7 +77,7 @@ describe("featurescripts routes", () => {
         vi.restoreAllMocks();
     });
 
-    it("GET /featurescripts-version answers the cache version, 0 before a load", async () => {
+    it("GET /featurescripts-version answers the cache version, 0 before a record", async () => {
         const app = createTestApp();
         const before = await app.request(
             "/api/featurescripts-version",
@@ -98,7 +91,7 @@ describe("featurescripts routes", () => {
         expect(await after.json()).toEqual({ version: 3 });
     });
 
-    it("GET /featurescripts lists the features in tab order, without the absent", async () => {
+    it("GET /featurescripts lists the features in categories.ts's order, an unlisted one last, with its problems", async () => {
         await seed();
         const res = await createTestApp().request(
             "/api/featurescripts?v=3",
@@ -111,10 +104,10 @@ describe("featurescripts routes", () => {
         expect(body.documentId).toBe("frontend");
         expect(body.workspaceId).toBe("w-1");
         expect(body.features.map((feature) => feature.id)).toEqual([
-            "belt",
-            "frame"
+            "frame",
+            "belt"
         ]);
-        expect(body.features[0]).toEqual({
+        expect(body.features[1]).toEqual({
             id: "belt",
             elementId: "e-belt",
             addedFrom: {
@@ -125,19 +118,27 @@ describe("featurescripts routes", () => {
             name: "Robot belt",
             description: "Add a belt.",
             isVisible: true,
-            problems: [FeatureScriptProblem.NO_EXAMPLE]
+            problems: [
+                FeatureScriptProblem.NO_EXAMPLE,
+                FeatureScriptProblem.NO_ICON,
+                FeatureScriptProblem.NO_CATEGORY
+            ]
         });
-        expect(body.features[1]).toMatchObject({
+        expect(body.features[0]).toMatchObject({
             addedFrom: {
                 documentId: "backend",
                 versionId: "bv-1",
                 elementId: "b-frame"
             },
-            category: "Parts",
+            category: FeatureScriptCategory.PARTS,
             releaseVersion: "1.3.0",
             sourceUrl:
                 "https://github.com/robot-education/robot-code/blob/robotFrame/v1.3.0/featurescripts/released/frame/robotFrame.fs",
             exampleElementId: "e-frame-example",
+            thumbnailUrls: {
+                small: expect.stringContaining("e-frame-example"),
+                large: expect.stringContaining("mv-frame-example")
+            },
             iconUrl: `/api/featurescripts/icons/${ICON_HASH}`,
             problems: []
         });
@@ -316,31 +317,6 @@ describe("featurescripts routes", () => {
         ).toMatchObject({ isVisible: false });
     });
 
-    it("lets the owner alone reload, as themselves", async () => {
-        const load = vi
-            .spyOn(LoadClaim, "requestFeatureScriptsLoad")
-            .mockResolvedValue();
-        const reload = (accessLevel: AccessLevel) => {
-            const init = jsonRequest("POST", {});
-            return createTestApp({ accessLevel }).request(
-                "/api/featurescripts/reload",
-                {
-                    ...init,
-                    headers: {
-                        ...init.headers,
-                        Cookie: "__Host-frc-design-app-session=s"
-                    }
-                },
-                env
-            );
-        };
-
-        expect((await reload(AccessLevel.ADMIN)).status).toBe(403);
-        expect(load).not.toHaveBeenCalled();
-        expect((await reload(AccessLevel.OWNER)).status).toBe(200);
-        expect(load.mock.calls[0][1]).toEqual({ sessionId: "s", force: false });
-    });
-
     it("refuses visibility to anyone but the owner, and for a feature that isn't there", async () => {
         await seed();
         const admin = await createTestApp({
@@ -401,28 +377,6 @@ describe("featurescripts routes", () => {
             frame: { adds: 3, users: 2, favorites: 0 },
             belt: { adds: 0, users: 0, favorites: 1 }
         } satisfies FeatureScriptStatsOut);
-    });
-
-    it("tells the owner alone how the last load went", async () => {
-        const status = {
-            state: FeatureScriptsLoadState.FAILED,
-            startedAt: 1,
-            finishedAt: 2,
-            error: "No owner session to load FeatureScripts with"
-        };
-        await reportLoadStatus(env, status);
-        const read = (accessLevel: AccessLevel) =>
-            createTestApp({ accessLevel }).request(
-                "/api/featurescripts/load-status",
-                {},
-                env
-            );
-
-        expect((await read(AccessLevel.ADMIN)).status).toBe(403);
-        const res = await read(AccessLevel.OWNER);
-        expect(await res.json<FeatureScriptsLoadStatusOut>()).toEqual({
-            status
-        });
     });
 
     it("keeps the stats from anyone but the owner", async () => {

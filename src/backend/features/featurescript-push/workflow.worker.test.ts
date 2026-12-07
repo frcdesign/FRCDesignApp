@@ -29,7 +29,6 @@ import type { LoadContext } from "../load/context";
 import * as Jobs from "../load/jobs";
 import type { ReloadParams } from "../load/jobs";
 import { placeReleasedSets } from "../releases/place";
-import { listedFeatureScripts } from "../releases/store";
 import {
     branchPartFiles,
     type BundledPartSet,
@@ -434,7 +433,7 @@ describe("Push FeatureScripts' build", () => {
         expect(onshape.versions).toHaveLength(1);
     });
 
-    it("shows a branch FeatureScript in place of its released one", async () => {
+    it("shows a branch FeatureScript in place of its released one, with its example", async () => {
         await storeFeatureScript(env, "fs-doc", featureScriptRecord());
         const onshape = new FakeDocument();
 
@@ -455,7 +454,16 @@ describe("Push FeatureScripts' build", () => {
             })
         );
 
-        expect(await listedFeatureScripts(db)).toEqual([
+        const branch = await db
+            .select({ record: releases.record })
+            .from(releases)
+            .where(
+                and(
+                    eq(releases.kind, "featurescript"),
+                    eq(releases.track, "branch")
+                )
+            );
+        expect(branch.map((row) => row.record)).toEqual([
             expect.objectContaining({
                 track: "branch",
                 description: "Extrudes many, better.",
@@ -468,13 +476,16 @@ describe("Push FeatureScripts' build", () => {
             await db
                 .select({
                     sourceDocumentId: featureScripts.sourceDocumentId,
-                    description: featureScripts.description
+                    description: featureScripts.description,
+                    exampleElementId: featureScripts.exampleElementId
                 })
                 .from(featureScripts)
         ).toEqual([
             {
                 sourceDocumentId: DOCUMENT,
-                description: "Extrudes many, better."
+                description: "Extrudes many, better.",
+                // A branch's record names no example, so the released one's stays
+                exampleElementId: "extrude-example"
             }
         ]);
         expect(reloads).toEqual([]);

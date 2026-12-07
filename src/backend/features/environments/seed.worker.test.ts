@@ -22,7 +22,6 @@ import {
     RELEASE_PART_FILES
 } from "../../../__test_utils__/release-fixtures";
 import { dailyMetrics } from "../analytics/schema";
-import * as FeatureScriptsLoad from "../featurescripts/load-claim";
 import * as Jobs from "../load/jobs";
 import { renderSourceKey } from "../generated-parts/render-contract";
 import { storePartSet } from "../releases/store";
@@ -61,10 +60,6 @@ describe("building the seed in its Preview", () => {
             .spyOn(globalThis, "fetch")
             .mockResolvedValue(Response.json({ records: [partSetRecord()] }));
         const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
-        vi.spyOn(
-            FeatureScriptsLoad,
-            "requestFeatureScriptsLoad"
-        ).mockResolvedValue();
 
         const res = await post("/seed/build", SEED_ENV);
 
@@ -97,10 +92,6 @@ describe("building the seed in its Preview", () => {
             new Response("", { status: 404 })
         );
         const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
-        vi.spyOn(
-            FeatureScriptsLoad,
-            "requestFeatureScriptsLoad"
-        ).mockResolvedValue();
 
         expect((await post("/seed/build", SEED_ENV)).status).toBe(200);
         expect(reload).toHaveBeenCalled();

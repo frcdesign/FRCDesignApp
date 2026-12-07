@@ -19,30 +19,30 @@ Claude, held to these documents by their invariants, the tests and CI. So:
 read and comment on, the ones a branch changed first with their diffs; the
 `review-docs` skill publishes it.
 
-| Document                                   | Covers                                                                                       |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| [thumbnails.md](./thumbnails.md)           | Element, group and configuration thumbnails: rendering, R2 storage, cleanup                  |
-| [configurations.md](./configurations.md)   | Parameters, selections, configuration keys, indexing and enumeration                         |
-| [loading.md](./loading.md)                 | Loading a document into the library: jobs, the load workflow, webhooks                       |
-| [favorites.md](./favorites.md)             | Per-user favorites and the configuration each opens with                                     |
-| [recents.md](./recents.md)                 | Per-user recently inserted parts, and the configuration each was inserted with               |
-| [fasten.md](./fasten.md)                   | Insert and fasten: fasten mates to picked circular edges or faces                            |
-| [auth.md](./auth.md)                       | Onshape OAuth, sessions, access levels, and the environment variables                        |
-| [environments.md](./environments.md)       | Staging, the Previews, how staging signs them in, the seed, and the picker                   |
-| [search.md](./search.md)                   | Building, serving and querying each library's search index                                   |
-| [analytics.md](./analytics.md)             | Usage tracking, rollups, and the public dashboard                                            |
-| [build-issues.md](./build-issues.md)       | Build issues, the checks that raise them, and the admin card editors fix them from           |
-| [version-manager.md](./version-manager.md) | Links between Onshape workspaces, and the pushes and pulls along them                        |
-| [feedback.md](./feedback.md)               | Reports to Discord: the feedback form, part reports, error reports                           |
-| [auto-assembly.md](./auto-assembly.md)     | Auto Assembly: sizing fasteners to holes, scanning and caching, inserting, picking           |
-| [edit-parts.md](./edit-parts.md)           | Editing copies of a library part already in an assembly                                      |
-| [generated-parts.md](./generated-parts.md) | Library parts FeatureScript generates: syncing their records, loading, the badge             |
-| [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app (proposed)                     |
-| [download.md](./download.md)               | STEP downloads from the standalone app, and why they need sign-in                            |
-| [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks              |
-| [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: loading the frontend document, examples, adding a feature (proposed) |
-| [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                           |
-| [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching           |
+| Document                                   | Covers                                                                             |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| [thumbnails.md](./thumbnails.md)           | Element, group and configuration thumbnails: rendering, R2 storage, cleanup        |
+| [configurations.md](./configurations.md)   | Parameters, selections, configuration keys, indexing and enumeration               |
+| [loading.md](./loading.md)                 | Loading a document into the library: jobs, the load workflow, webhooks             |
+| [favorites.md](./favorites.md)             | Per-user favorites and the configuration each opens with                           |
+| [recents.md](./recents.md)                 | Per-user recently inserted parts, and the configuration each was inserted with     |
+| [fasten.md](./fasten.md)                   | Insert and fasten: fasten mates to picked circular edges or faces                  |
+| [auth.md](./auth.md)                       | Onshape OAuth, sessions, access levels, and the environment variables              |
+| [environments.md](./environments.md)       | Staging, the Previews, how staging signs them in, the seed, and the picker         |
+| [search.md](./search.md)                   | Building, serving and querying each library's search index                         |
+| [analytics.md](./analytics.md)             | Usage tracking, rollups, and the public dashboard                                  |
+| [build-issues.md](./build-issues.md)       | Build issues, the checks that raise them, and the admin card editors fix them from |
+| [version-manager.md](./version-manager.md) | Links between Onshape workspaces, and the pushes and pulls along them              |
+| [feedback.md](./feedback.md)               | Reports to Discord: the feedback form, part reports, error reports                 |
+| [auto-assembly.md](./auto-assembly.md)     | Auto Assembly: sizing fasteners to holes, scanning and caching, inserting, picking |
+| [edit-parts.md](./edit-parts.md)           | Editing copies of a library part already in an assembly                            |
+| [generated-parts.md](./generated-parts.md) | Library parts FeatureScript generates: syncing their records, loading, the badge   |
+| [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app (proposed)           |
+| [download.md](./download.md)               | STEP downloads from the standalone app, and why they need sign-in                  |
+| [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks    |
+| [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: release records, categories, examples, adding a feature    |
+| [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |
+| [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 
 [REFERENCE.md](../REFERENCE.md) is the tour of the whole system and links here
 for depth; [GUIDE.md](../GUIDE.md) holds recipes, and [UTILITIES.md](../UTILITIES.md) the one for adding a utility tab; [ONSHAPE.md](../ONSHAPE.md)

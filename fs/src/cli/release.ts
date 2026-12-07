@@ -24,7 +24,13 @@ import * as frontend from "./frontend.ts";
 import type { FrontendTab } from "./frontend.ts";
 import { headCommit } from "./git.ts";
 import { App, APPS, writeRecords } from "./records.ts";
-import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
+import {
+    type ExampleRecord,
+    parseReleaseRecord,
+    RELEASE_RECORD_SCHEMA_VERSION,
+    type ReleaseRecord,
+    THUMBNAIL_SIZES
+} from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
 import {
     featureNameFor,
@@ -36,6 +42,7 @@ import {
     type VersionType
 } from "./versions.ts";
 import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
+import { ApiError } from "../onshape-api/api.ts";
 import { ElementPath, InstancePath, InstanceType, pathToUrl } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { extname, join, relativeTo } from "../util/path.ts";
@@ -567,6 +574,12 @@ export async function featureScriptRecordAt(
     });
     if (entry === undefined) return undefined;
     const icon = iconOf(workspace, code);
+    const frontendWorkspace = await workspace.instanceOf(document);
+    // Staging's source is the backend, so its example is the frontend workspace's
+    const exampleAt = app === App.STAGING ? frontendWorkspace : source;
+    const example = deprecated
+        ? undefined
+        : await exampleOf(remote, frontendWorkspace, exampleAt, frontendStudio.elementId, entry.name);
     return parseReleaseRecord({
         schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
         commit: releaseCommit(workspace, backendVersion),
@@ -585,8 +598,42 @@ export async function featureScriptRecordAt(
         elementId: sourceStudio.elementId,
         microversionId: sourceStudio.microversionId,
         icon: icon !== undefined ? nodeFiles.readText(icon) : undefined,
+        example,
         deprecated: deprecated || undefined
     });
+}
+
+/**
+ * A feature's example in the frontend as `instance` holds it, with its thumbnails; undefined without one. A thumbnail
+ * Onshape won't render at a version is taken from the workspace.
+ */
+async function exampleOf(
+    remote: Remote,
+    workspace: InstancePath,
+    instance: InstancePath,
+    studioElementId: string,
+    name: string
+): Promise<ExampleRecord | undefined> {
+    const tab = frontend.findExample(await remote.frontendTabs(instance), studioElementId, name);
+    if (tab === undefined) return undefined;
+    const partStudio = (await remote.listPartStudios(instance)).find((each) => each.elementId === tab.elementId);
+    if (partStudio === undefined) return undefined;
+    const thumbnail = async (size: string): Promise<string> => {
+        let bytes: Uint8Array;
+        try {
+            bytes = await remote.thumbnail(instance, tab.elementId, size);
+        } catch (error) {
+            if (!(error instanceof ApiError) || instance.instanceId === workspace.instanceId) throw error;
+            bytes = await remote.thumbnail(workspace, tab.elementId, size);
+        }
+        return Buffer.from(bytes).toString("base64");
+    };
+    return {
+        workspaceId: workspace.instanceId,
+        elementId: tab.elementId,
+        microversionId: partStudio.microversionId,
+        thumbnails: { small: await thumbnail(THUMBNAIL_SIZES.small), large: await thumbnail(THUMBNAIL_SIZES.large) }
+    };
 }
 
 /** The `.svg` a feature's code shows as its icon: its own, or the default. */

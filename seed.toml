@@ -5,9 +5,6 @@
 # any other is its url. `version` pins the version the seed loads, so a rebuild loads the same; without one, the
 # build loads the latest and prints it to pin here. Every library needs at least one group.
 
-# fs.toml's FeatureScripts frontend document, which the seed's FeatureScripts tab loads (FEATURESCRIPTS_DOCUMENT_ID).
-featurescripts = "frontend"
-
 # FeatureScript-backed part sets, each spread over several frontend documents.
 [[groups]]
 library = "frc-design-lib"

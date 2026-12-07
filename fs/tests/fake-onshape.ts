@@ -365,6 +365,15 @@ export class FakeOnshape implements Remote {
         ];
     }
 
+    /** Instances whose thumbnails Onshape won't render, as it sometimes won't at a version */
+    unrenderable = new Set<string>();
+
+    async thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array> {
+        this.calls.add("thumbnail");
+        if (this.unrenderable.has(instance.instanceId)) throw new ApiError("Not found", 404);
+        return new TextEncoder().encode(`${elementId} ${size}`);
+    }
+
     /** Models every Part Studio in the document, like an example made by hand. */
     model(document = "front", instance = "fw"): void {
         for (const id of this.partStudios.get(key(document, instance))?.values() ?? []) this.modeled.add(id);

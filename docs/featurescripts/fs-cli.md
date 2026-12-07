@@ -296,7 +296,9 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   tabs, an example, and deleting the files the app read before release records); 1 more to look up a document's
   workspace when its url names none. A part set's: 4 to 5 per Part Studio built, in the backend and in the frontend.
   `fs deprecate`: about 12. Each release record: a few anonymous listings, 1 more to list a frontend's versions for
-  production's, and for a part set's, 1 per Part Studio to read its configuration.
+  production's, and for a part set's, 1 per Part Studio to read its configuration. A FeatureScript's: up to 3 more to
+  find its example (the frontend's tabs and Part Studios) and 2 for its thumbnails, which `fs publish` spends again for
+  staging's.
 - `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
   code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
@@ -694,16 +696,16 @@ released, so each FeatureScript gets the GitHub link at its next release.
 
 ### FRCDesignApp
 
-FRCDesignApp's FeatureScripts tab lists each feature from its [release record](#release-records), and takes the rest
-from the frontend workspace's layout: a feature's category is the folder its frontend studio is in, and its example is a
-Part Studio. Examples and folders can be edited by hand there without a version, and show on the owner's next
-**Reload**. A release keeps that side of the frontend document (`fs/src/cli/frontend.ts`):
+FRCDesignApp's FeatureScripts tab lists each feature from its [release record](#release-records), example included,
+and reads nothing from Onshape. Its categories and their order are in the app's source,
+`src/backend/features/featurescripts/categories.ts`: add a new feature there. A release keeps the frontend document's
+side (`fs/src/cli/frontend.ts`):
 
 - **The example**: a Part Studio named for the feature, its Feature Type Name in any case (`Multi extrude`), preferring
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
-  sharing an example sit before it in one folder. Deprecated tabs and folders are skipped, and the app finds examples
-  the same way. A feature with none gets an empty one, named for it, at the top level, and `fs publish` holds it back until
-  the example has features, so an empty example is never in a frontend version.
+  sharing an example sit before it in one folder. Deprecated tabs and folders are skipped. A feature with none gets an
+  empty one, named for it, at the top level, and `fs publish` holds it back until the example has features, so an empty
+  example is never in a frontend version. Its record names the example, with both its thumbnails.
 - **The icon**, which its record holds: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as
   `core/robotFeature.fs` exports `RobotIcon`, the robot icon of features without their own). A feature with none
   gets `default_icon` in `fs.toml` (here `core/robotIcon.svg`, the robot icon); only with neither has it none,
@@ -718,7 +720,7 @@ Part Studio. Examples and folders can be edited by hand there without a version,
   the document has them: the app reads neither.
 
 The API can't make or move folders, so a first release's studio and example land at the top level until they're filed
-by hand. `fs deprecate` renames its example `DEPRECATED ...` (unless another feature's example is it too), and deletes
+by hand. The folders are for people browsing the document; the app doesn't read them. `fs deprecate` renames its example `DEPRECATED ...` (unless another feature's example is it too), and deletes
 its icon tab and `featurescripts.json` where they're left.
 
 ### Release records
@@ -753,7 +755,11 @@ It also holds the manifest's catalog and the render source. For staging to inser
 first builds the set's Part Studios in the backend's main workspace (see [parts.md](parts.md#releasing)).
 
 A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
-version, and its icon's SVG. A deprecation's says `deprecated: true`.
+version, its icon's SVG, and its example: the Part Studio's tab and microversion, and its small and large thumbnails as
+Onshape renders them. Staging's example is the frontend workspace's, and production's the frontend version's, falling
+back to the workspace's thumbnail where the version's fails. `fs publish` posts each feature's record to staging again
+too, so staging shows the example as modeled since its soft release. A deprecation's says `deprecated: true`, with no
+example.
 
 The release is done in Onshape before its record is made, so a record that fails to be made or posted is reported,
 with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
