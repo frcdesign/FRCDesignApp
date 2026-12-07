@@ -176,6 +176,20 @@ export function useDeleteGroupMutation(groupId: string) {
     });
 }
 
+/** Testing's **Add group**: a made-up group shown by folder, in the library shown. */
+export function useAddEmulatedFolderGroupMutation() {
+    const libraryId = useLibraryId();
+    const refreshLibrary = useRefreshLibrary();
+    return useMutation({
+        mutationKey: ["emulated-folder-group", libraryId],
+        mutationFn: () =>
+            apiPost<{ groupId: string }>(
+                "/emulated-folder-group" + toLibraryPath(libraryId)
+            ),
+        onSuccess: () => refreshLibrary()
+    });
+}
+
 export function useSetGroupOrderMutation() {
     const libraryId = useLibraryId();
     const cacheVersion = useCacheVersion();

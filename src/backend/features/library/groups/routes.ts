@@ -7,7 +7,15 @@ import { getDb } from "../../../db/client";
 import { chunkForInArray } from "../../../db/chunk";
 import { getSessionId } from "../../auth/session";
 import { getDocument } from "../../../lib/onshape/endpoints/documents";
-import { requireEditorMiddleware } from "../../auth/guards";
+import {
+    requireEditorMiddleware,
+    requireSignInMiddleware
+} from "../../auth/guards";
+import {
+    EnvironmentKind,
+    toEnvironmentKind
+} from "../../environments/environment";
+import { addEmulatedFolderGroup } from "./emulated-folder-group";
 import { type DocumentPath } from "../../../lib/onshape/path";
 import {
     groups,
@@ -186,6 +194,31 @@ groupRoutes.post(
 
         await bumpLibraryVersion(db, libraryId);
         return c.json({ success: true });
+    }
+);
+
+/**
+ * POST /api/emulated-folder-group/library/:libraryId — Testing's **Add group**.
+ * Only in a Preview and in development, whose databases are throwaway.
+ */
+groupRoutes.post(
+    "/emulated-folder-group" + libraryRoute(),
+    requireSignInMiddleware,
+    async (c) => {
+        const kind = toEnvironmentKind(c.env.ENVIRONMENT);
+        if (
+            kind !== EnvironmentKind.PREVIEW &&
+            kind !== EnvironmentKind.DEVELOPMENT
+        ) {
+            throw handledError("Not found", HttpStatus.NOT_FOUND);
+        }
+        const libraryId = getLibraryParam(c);
+        const db = getDb(c.env.DB);
+        const groupId = await addEmulatedFolderGroup(db, libraryId);
+
+        await rebuildSearchDb(c.env.BLOB, db, libraryId);
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ groupId });
     }
 );
 

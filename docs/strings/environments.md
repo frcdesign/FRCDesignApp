@@ -67,6 +67,8 @@ The settings menu's section, outside production. Messages are keyed
 | "Off" / "Part Studio" / "Assembly"                             | Options                  | The select                        | With it                                       | **⚑** New |
 | "Version Manager links" / "Add links"                          | Row label / button       | The section                       | Emulating                                     | **⚑** New |
 | "Linked a parent and a child" / "Failed to add links"          | Toast                    | Bottom of the panel               | After **Add links**                           | **⚑** New |
+| "Group folders" / "Add example"                                | Row label / button       | The section                       | In a Preview or development                   | **⚑** New |
+| "Failed to add the example group"                              | Toast                    | Bottom of the panel               | **Add example** failed                        | **⚑** New |
 | "Splash screen" / "Show again"                                 | Row label / button       | The section                       | Always                                        | **⚑** New |
 | "FeatureScript document" / "Where Push FeatureScripts writes." | Input label, description | The section                       | Staging or a Preview, with an Onshape session | **⚑** New |
 | "FeatureScript document" / "Sign in"                           | Row label / button       | The section                       | Staging or a Preview, without one             | **⚑** New |

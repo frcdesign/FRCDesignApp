@@ -3,6 +3,7 @@ import {
     ArrowCounterClockwiseIcon,
     ArrowLeftIcon,
     ChatCircleTextIcon,
+    FolderSimpleIcon,
     LinkIcon,
     SignOutIcon
 } from "@phosphor-icons/react";
@@ -46,6 +47,8 @@ import { EnvironmentKind } from "@backend/features/environments/environment";
 import { useEnvironmentInfo } from "../../environments/queries";
 import { FeatureScriptDocumentSetting } from "../../environments/components/featurescript-document-setting";
 import { addEmulatedLinks } from "../../version-manager/queries";
+import { useAddEmulatedFolderGroupMutation } from "../../library/queries";
+import { useNavigate } from "@tanstack/react-router";
 import { showSplashScreenAgain } from "../../../components/splash-screen-again";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -288,6 +291,10 @@ function TestingSettings(props: TestingSettingsProps): ReactNode {
                     </Button>
                 </InputRow>
             )}
+            {(props.kind === EnvironmentKind.PREVIEW ||
+                props.kind === EnvironmentKind.DEVELOPMENT) && (
+                <FolderGroupRow />
+            )}
             <InputRow label={m.testingSplashScreen()}>
                 <Button
                     leftSection={<ArrowCounterClockwiseIcon />}
@@ -301,6 +308,41 @@ function TestingSettings(props: TestingSettingsProps): ReactNode {
             </InputRow>
             {hasFeatureScriptDocument && <FeatureScriptDocumentSetting />}
         </Stack>
+    );
+}
+
+/** Opens the group it adds, in the library shown or the default one. */
+function FolderGroupRow(): ReactNode {
+    const libraryId = useLibraryId();
+    const navigate = useNavigate();
+    const modal = useAppModal();
+    const mutation = useAddEmulatedFolderGroupMutation();
+
+    const add = () =>
+        mutation.mutate(undefined, {
+            onSuccess: ({ groupId }) => {
+                modal.close();
+                void navigate({
+                    to: "/app/library/$libraryId/groups/$groupId",
+                    params: { libraryId, groupId }
+                });
+            },
+            onError: (error) => {
+                console.error("Add group failed", error);
+                showErrorToast(m.testingAddFolderGroupFailed());
+            }
+        });
+
+    return (
+        <InputRow label={m.testingFolderGroup()}>
+            <Button
+                leftSection={<FolderSimpleIcon />}
+                loading={mutation.isPending}
+                onClick={add}
+            >
+                {m.testingAddFolderGroup()}
+            </Button>
+        </InputRow>
     );
 }
 

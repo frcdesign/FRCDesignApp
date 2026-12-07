@@ -664,6 +664,13 @@ Beside **Emulate Onshape**, the **Testing** section holds:
   the emulated robot to its parent and child, leaving a link already there.
   The links are real rows, shared by everyone on that deployment. Unlinking
   both in the Version Manager brings back its welcome page.
+- **Add example** under **Group folders**, in a Preview or development:
+  `POST /api/emulated-folder-group/library/:libraryId` writes a made-up group
+  shown by folder into the library shown, once, and opens it
+  (`addEmulatedFolderGroup`). Its tabs sit in folders and at the top level, so
+  the group page shows both. Its document is emulated and holds none of its
+  tabs, so nothing loads it: a reload of it fails, and flags it
+  `LOAD_FAILED`.
 - **Show again** for the splash screen (`showSplashScreenAgain`, `components/splash-screen-again.ts`). It opens
   until closed, whatever this user has seen; a new screen shown once adds its
   own row.
