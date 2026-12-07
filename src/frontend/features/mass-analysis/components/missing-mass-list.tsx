@@ -4,7 +4,9 @@ import { Section } from "../../../components/section";
 import { SectionNotice } from "../../../components/app-notice";
 import { sendHighlightMessage, showFocused } from "../../../lib/messages";
 import { useTargetElement } from "../../../lib/onshape-params";
-import { StatusColor } from "../../../lib/style-constants";
+import { StatusIcon } from "../../../components/status-icon";
+import { Status } from "../../../lib/status";
+import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { type MissingPart } from "../mass-data";
 import styles from "./missing-mass-list.module.css";
@@ -42,7 +44,16 @@ export function MissingMassList({ missing }: MissingMassListProps): ReactNode {
             }
         >
             {missing.length === 0 ? (
-                <SectionNotice title={m.massAnalysisMissingNone()} />
+                <SectionNotice
+                    icon={
+                        <StatusIcon
+                            status={Status.SUCCESS}
+                            size={IconSize.PAGE}
+                            raised={false}
+                        />
+                    }
+                    title={m.massAnalysisMissingNone()}
+                />
             ) : (
                 <Card p="xs">
                     <Stack gap={0} onMouseLeave={leave}>
