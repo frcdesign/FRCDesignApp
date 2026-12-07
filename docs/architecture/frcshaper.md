@@ -29,6 +29,14 @@ const FRCSHAPER_CLICK_MESSAGE = "frcshaper-store-click";
 function recordFrcShaperClick(): void;
 ```
 
+`src/frontend/features/frcshaper/navigation.ts`
+
+```ts
+function useIsFrcShaper(): boolean;
+// Until somebody first opens it, standalone too, since it works there.
+function useIsFrcShaperNew(): boolean;
+```
+
 `src/frontend/features/frcshaper/components/frcshaper-logo.tsx`
 
 ```ts
@@ -55,16 +63,21 @@ store button's menu), `site.css` and fonts, copied from
   button's menu, as the site keeps it.
 - The `FRCSHAPER_CLICK` event and its `daily_feature_users` row; see
   [analytics.md](./analytics.md).
+- KV `seen-hints:` — `Hint.OPENED_FRCSHAPER`, once the user has opened the
+  page; see [auth.md](./auth.md).
 
 ## Flows
 
 ### Finding the page
 
 1. The page picker lists **Get FRCShaper** last under Utilities, with
-   FRCShaper's logo, everywhere. It has no dot or **New** badge.
-2. The splash screen leaves it out (`StartingUtility`): it is somewhere to go,
-   not to start.
-3. `/` resumes into it like any page (`canResume`), since it needs nothing.
+   FRCShaper's logo, everywhere.
+2. It has a dot and a **New** badge until somebody signed in first opens it
+   (`useIsFrcShaperNew`), standalone too, since the page works there. Opening
+   it records `Hint.OPENED_FRCSHAPER` (`useMarkHintSeen`, see
+   [auth.md](./auth.md)).
+3. The splash screen offers it last among the utilities.
+4. `/` resumes into it like any page (`canResume`), since it needs nothing.
 
 ### The page
 
@@ -122,7 +135,7 @@ store button's menu), `site.css` and fonts, copied from
   the app calls its API through `api-client.ts`, as every other call does.
 - **Signed-in clicks only.** A signed-out user counts nowhere on the
   dashboard, and an open route would let anyone write rows.
-- **No feedback topic, no splash screen card, no dot.** It is an ad for
-  another tool, so it gets none of a utility's ways of being pointed at.
+- **A dot and a splash screen card, but no feedback topic.** It is an ad for
+  another tool: both point people at it, but nobody reports on it here.
 
 _Last reviewed: 2026-12-06_

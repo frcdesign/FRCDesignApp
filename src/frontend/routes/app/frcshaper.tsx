@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useRef } from "react";
 import { UtilityTab } from "../../lib/app-tab";
 import { updateUiState, useUiState } from "../../lib/ui-state";
+import { Hint } from "@backend/features/hints/contract";
 import { useIsSignedIn } from "../../features/auth/access-level";
+import { useMarkHintSeen } from "../../features/hints/queries";
 import {
     FRCSHAPER_CLICK_MESSAGE,
     recordFrcShaperClick
@@ -21,6 +23,9 @@ function FrcShaperPage(): ReactNode {
     const theme = useUiState((state) => state.theme);
     const isSignedIn = useIsSignedIn();
     const frame = useRef<HTMLIFrameElement>(null);
+    const markOpened = useMarkHintSeen(Hint.OPENED_FRCSHAPER);
+
+    useEffect(markOpened, [markOpened]);
 
     useEffect(() => {
         if (!isSignedIn) return;

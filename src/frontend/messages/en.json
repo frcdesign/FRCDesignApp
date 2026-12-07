@@ -1269,6 +1269,7 @@
     "splashScreenVersionManagerDescription": "Push and pull versions between linked documents",
     "splashScreenAutoAssemblyDescription": "Quickly add hardware to an assembly",
     "splashScreenMassAnalysisDescription": "Visualize the distribution of weight in an assembly",
+    "splashScreenFrcShaperDescription": "An Onshape extension that inserts and mates FRC parts",
     "dashboardAssemblyLoading": "Loading Auto Assembly...",
     "dashboardAssemblyRuns": "Runs",
     "dashboardAssemblyUsers": "Users",

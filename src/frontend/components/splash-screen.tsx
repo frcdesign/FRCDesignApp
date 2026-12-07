@@ -41,21 +41,19 @@ const LIBRARIES: LibraryChoice[] = [
     }
 ];
 
-/** A utility to start in; Get FRCShaper is somewhere to go, not to start. */
-type StartingUtility = Exclude<UtilityTab, UtilityTab.FRCSHAPER>;
-
 /** In the page picker's order. */
-const UTILITIES: StartingUtility[] = [
+const UTILITIES: UtilityTab[] = [
     UtilityTab.FEATURESCRIPTS,
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
-    UtilityTab.MASS_ANALYSIS
+    UtilityTab.MASS_ANALYSIS,
+    UtilityTab.FRCSHAPER
 ];
 
 /** FIRST's own site, which their notice has to name. */
 const FIRST_URL = "https://www.firstinspires.org";
 
-function describeUtility(tab: StartingUtility): string {
+function describeUtility(tab: UtilityTab): string {
     switch (tab) {
         case UtilityTab.VERSION_MANAGER:
             return m.splashScreenVersionManagerDescription();
@@ -65,6 +63,8 @@ function describeUtility(tab: StartingUtility): string {
             return m.splashScreenFeatureScriptsDescription();
         case UtilityTab.MASS_ANALYSIS:
             return m.splashScreenMassAnalysisDescription();
+        case UtilityTab.FRCSHAPER:
+            return m.splashScreenFrcShaperDescription();
     }
 }
 

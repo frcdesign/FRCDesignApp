@@ -6,9 +6,11 @@ page's own words are FRCShaper's homepage, in `public/frcshaper/index.html`.
 
 ## Getting there
 
-| String          | Kind      | Where                  | When   | Review    |
-| --------------- | --------- | ---------------------- | ------ | --------- |
-| "Get FRCShaper" | Menu item | Page picker, Utilities | Always | **⚑** New |
+| String                                                                    | Kind                    | Where                  | When                                   | Review    |
+| ------------------------------------------------------------------------- | ----------------------- | ---------------------- | -------------------------------------- | --------- |
+| "Get FRCShaper"                                                           | Menu item               | Page picker, Utilities | Always                                 | **⚑** New |
+| "Get FRCShaper" / "An Onshape extension that inserts and mates FRC parts" | Card title, description | Splash screen          | Always; see [library.md](./library.md) | **⚑** New |
+| "New"                                                                     | Badge                   | Beside the menu item   | Signed in, until first opened          | **⚑** New |
 
 ## The page
 

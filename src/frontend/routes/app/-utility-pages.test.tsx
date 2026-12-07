@@ -6,6 +6,7 @@ import { renderWithProviders } from "../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { apiPost } from "../../lib/api-client";
 import { Route as FrcShaperRoute } from "./frcshaper";
+import { Hint } from "@backend/features/hints/contract";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
 import { Route as VersionManagerRoute } from "./version-manager";
@@ -73,7 +74,11 @@ describe("Get FRCShaper", () => {
 
         post(frame.contentWindow);
 
-        expect(apiPost).toHaveBeenCalledExactlyOnceWith("/frcshaper/click");
+        expect(
+            vi
+                .mocked(apiPost)
+                .mock.calls.filter(([path]) => path === "/frcshaper/click")
+        ).toHaveLength(1);
     });
 
     it("ignores the same message from anywhere else", () => {
@@ -82,6 +87,15 @@ describe("Get FRCShaper", () => {
 
         post(window);
 
-        expect(apiPost).not.toHaveBeenCalled();
+        expect(apiPost).not.toHaveBeenCalledWith("/frcshaper/click");
+    });
+
+    it("clears its dot once opened", () => {
+        vi.mocked(apiPost).mockClear();
+        renderWithProviders(<Page />);
+
+        expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
+            body: { hint: Hint.OPENED_FRCSHAPER }
+        });
     });
 });

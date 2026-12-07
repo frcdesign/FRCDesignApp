@@ -59,7 +59,8 @@ describe("the splash screen", () => {
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",
-            "Mass Analysis"
+            "Mass Analysis",
+            "Get FRCShaper"
         ]) {
             expect(
                 screen.getByRole("button", { name: new RegExp(name) })

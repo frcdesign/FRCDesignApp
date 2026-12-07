@@ -64,7 +64,10 @@ import {
 } from "../features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "../features/featurescripts/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
-import { useIsFrcShaper } from "../features/frcshaper/navigation";
+import {
+    useIsFrcShaper,
+    useIsFrcShaperNew
+} from "../features/frcshaper/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import { type AppTab, UtilityTab } from "../lib/app-tab";
@@ -179,7 +182,8 @@ interface AppPage {
 }
 
 function useAppPages(): AppPage[] {
-    const isNew = useIsAutoAssemblyNew();
+    const isAutoAssemblyNew = useIsAutoAssemblyNew();
+    const isFrcShaperNew = useIsFrcShaperNew();
 
     const libraries = Object.values(LibraryId).map((libraryId) => ({
         tab: libraryId,
@@ -194,11 +198,13 @@ function useAppPages(): AppPage[] {
         )
     }));
 
-    const utility = (tab: UtilityTab): AppPage => ({
+    const utility = (tab: UtilityTab, isNew = false): AppPage => ({
         tab,
         group: UTILITIES_GROUP,
         icon: getUtilityIcon(tab),
-        color: getUtilityColor(tab)
+        color: getUtilityColor(tab),
+        badge: isNew ? <NewBadge /> : undefined,
+        isNew
     });
 
     return [
@@ -206,13 +212,9 @@ function useAppPages(): AppPage[] {
         // Listed everywhere: a page without what it acts on says what it needs.
         utility(UtilityTab.FEATURESCRIPTS),
         utility(UtilityTab.VERSION_MANAGER),
-        {
-            ...utility(UtilityTab.AUTO_ASSEMBLY),
-            badge: isNew ? <NewBadge /> : undefined,
-            isNew
-        },
+        utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
         utility(UtilityTab.MASS_ANALYSIS),
-        utility(UtilityTab.FRCSHAPER)
+        utility(UtilityTab.FRCSHAPER, isFrcShaperNew)
     ];
 }
 
