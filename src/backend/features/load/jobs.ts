@@ -21,6 +21,8 @@ export interface ReloadParams {
     sessionId?: string;
     /** Reloads groups whose version has not changed, too. */
     forceReload: boolean;
+    /** Only places the groups' released part sets, calling Onshape for nothing; see `releases/place.ts`. */
+    placeOnly?: boolean;
 }
 
 /** The reload holding a library, and the groups it has still to finish. */

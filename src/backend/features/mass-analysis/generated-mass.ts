@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, inArray, isNotNull } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { chunkForInArray } from "../../db/chunk";
 import { insertables } from "../../db/schema";
@@ -63,7 +63,7 @@ export async function withGeneratedMasses(
             .from(insertables)
             .where(
                 and(
-                    eq(insertables.isGenerated, true),
+                    isNotNull(insertables.partSet),
                     inArray(insertables.elementId, chunk)
                 )
             );

@@ -1,5 +1,4 @@
 import { PlusIcon } from "@phosphor-icons/react";
-import { useDemoReadOnly } from "../../../lib/onshape-params";
 import { type ReactNode } from "react";
 import { type PartialSelection } from "@backend/features/configurations/contract";
 import { type InsertableOut } from "@backend/features/library/contract";
@@ -41,7 +40,6 @@ export function QuickInsertButton(props: QuickInsertButtonProps): ReactNode {
     });
     const showFastenCircularEdgesTip = useFastenCircularEdgesTip();
     const hold = useRateLimitHold(HoldScope.INSERT);
-    const readOnly = useDemoReadOnly();
 
     if (!targetElementType) {
         return null;
@@ -54,9 +52,7 @@ export function QuickInsertButton(props: QuickInsertButtonProps): ReactNode {
             icon={<PlusIcon />}
             loading={insertMutation.isPending}
             disabledReason={
-                isAssemblyInPartStudio
-                    ? m.insertCannotDeriveAssembly()
-                    : (readOnly ?? hold)
+                isAssemblyInPartStudio ? m.insertCannotDeriveAssembly() : hold
             }
             onClick={() => {
                 insertMutation.mutate(fasten);

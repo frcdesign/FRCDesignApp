@@ -16,3 +16,8 @@ export function toEnvironmentKind(value: string | undefined): EnvironmentKind {
         EnvironmentKind.DEVELOPMENT
     );
 }
+
+/** Everywhere but production, which is for people's own documents. */
+export function emulatesOnshape(kind: EnvironmentKind): boolean {
+    return kind !== EnvironmentKind.PRODUCTION;
+}

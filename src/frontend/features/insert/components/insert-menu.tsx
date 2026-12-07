@@ -19,7 +19,6 @@ import {
 import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
 import { FavoriteButton } from "../../favorites/components/favorite-button";
 import { MenuButton } from "../../../components/app-menu";
-import { useDemoReadOnly } from "../../../lib/onshape-params";
 import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
@@ -308,9 +307,7 @@ function InsertButtons(props: InsertButtonsProps): ReactNode {
     );
 
     const canFasten = useCanFasten(insertable);
-    const rateLimited = useRateLimitHold(HoldScope.INSERT);
-    const readOnly = useDemoReadOnly();
-    const hold = readOnly ?? rateLimited;
+    const hold = useRateLimitHold(HoldScope.INSERT);
 
     const handleClick = useCallback(() => {
         insertMutation.mutate(canFasten && fasten);

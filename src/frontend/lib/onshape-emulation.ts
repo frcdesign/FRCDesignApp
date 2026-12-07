@@ -1,22 +1,28 @@
 /**
  * A stand-in for an Onshape launch, so standalone shows the pages and controls
- * that need one. On staging and in a pull request's Preview it's the demo
- * document, read for real; the Worker refuses every write to it. Elsewhere an
- * admin's stand-in uses placeholder ids that fail at Onshape.
+ * that need one. The panel opens in the emulated document, which the Worker
+ * answers for outside production (`lib/onshape/emulated/` in the backend).
  */
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { type DemoDocument } from "@backend/features/environments/contract";
+import { EMULATED_DOCUMENT } from "@backend/lib/onshape/emulated/ids";
 import { type OnshapeLaunch } from "./onshape-launch";
+import { queryClient } from "./query-client";
+import {
+    toWorkspacePath,
+    type WorkspacePath
+} from "@backend/features/version-manager/contract";
 
 interface OnshapeEmulation {
     /** The kind of tab the app pretends it was opened in; off when unset. */
     elementType?: ElementType;
 }
 
-/** Set from `/api/environment`, so the launch hooks read it without a query. */
-export const useDeploymentDemo = create<{ demo?: DemoDocument }>(() => ({}));
+export const EMULATED_WORKSPACE: WorkspacePath = toWorkspacePath(
+    EMULATED_DOCUMENT.documentId,
+    EMULATED_DOCUMENT.workspaceId
+);
 
 /** Per tab, like the launch it stands in for. */
 export const useOnshapeEmulation = create<OnshapeEmulation>()(
@@ -26,41 +32,23 @@ export const useOnshapeEmulation = create<OnshapeEmulation>()(
     })
 );
 
+/** Asks everything again: signed out, whether the app emulates decides whether it is signed in. */
 export function setEmulatedElementType(
     elementType: ElementType | undefined
 ): void {
     useOnshapeEmulation.setState({ elementType });
+    void queryClient.invalidateQueries();
 }
 
-/** Shaped like Onshape's 24-character ids, so validation upstream lets them through. */
-const PLACEHOLDER_ID = "0".repeat(24);
-
-export function toEmulatedLaunch(
-    elementType: ElementType,
-    demo?: DemoDocument
-): OnshapeLaunch {
-    if (demo) {
-        return {
-            documentId: demo.documentId,
-            instanceType: "w",
-            instanceId: demo.workspaceId,
-            elementId:
-                elementType === ElementType.ASSEMBLY
-                    ? demo.assemblyId
-                    : demo.partStudioId,
-            elementType
-        };
-    }
+export function toEmulatedLaunch(elementType: ElementType): OnshapeLaunch {
     return {
-        documentId: PLACEHOLDER_ID,
+        documentId: EMULATED_DOCUMENT.documentId,
         instanceType: "w",
-        instanceId: PLACEHOLDER_ID,
-        elementId: PLACEHOLDER_ID,
+        instanceId: EMULATED_DOCUMENT.workspaceId,
+        elementId:
+            elementType === ElementType.ASSEMBLY
+                ? EMULATED_DOCUMENT.assemblyId
+                : EMULATED_DOCUMENT.partStudioId,
         elementType
     };
-}
-
-/** The demo document, where this deployment offers one. */
-export function useDemoDocument(): DemoDocument | undefined {
-    return useDeploymentDemo((state) => state.demo);
 }

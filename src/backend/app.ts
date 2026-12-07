@@ -33,6 +33,7 @@ import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
 import { renderRoutes } from "./features/generated-parts/render-routes";
+import { releaseRoutes } from "./features/releases/routes";
 import { serveAsset } from "./lib/assets";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
@@ -66,6 +67,7 @@ const apiRoutes = [
     editPartsRoutes,
     downloadRoutes,
     renderRoutes,
+    releaseRoutes,
     featureScriptRoutes,
     environmentRoutes,
     previewAuthRoutes,

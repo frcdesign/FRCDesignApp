@@ -22,11 +22,31 @@ import { FeatureScriptProblem, FeatureScriptsLoadState } from "./contract";
 import { getLoadStatus } from "./load-status";
 import type { LoadFeatureScriptsParams } from "./load-claim";
 import { MANIFEST_TAB_NAME } from "./manifest";
+import { iconHash, storeFeatureScript } from "./release";
 import { featureScripts, featureScriptsDocument } from "./schema";
 import { iconKey } from "./store";
+import * as Notify from "../push/notify";
+import {
+    FEATURE_ICON,
+    featureScriptRecord
+} from "../../../__test_utils__/release-fixtures";
 
 const db = getDb(env.DB);
 const DOCUMENT_ID = env.FEATURESCRIPTS_DOCUMENT_ID;
+/** What every icon tab holds here. */
+const SVG_HASH = await iconHash("<svg/>");
+
+/** As `POST /api/releases` stores it. */
+function release(
+    overrides: Parameters<typeof featureScriptRecord>[0] = {}
+): Promise<void> {
+    return storeFeatureScript(env, DOCUMENT_ID, featureScriptRecord(overrides));
+}
+
+const downloaded = (elementId: string) =>
+    vi
+        .mocked(Blobs.downloadBlob)
+        .mock.calls.some(([, path]) => path.elementId === elementId);
 
 const { FEATURE_STUDIO, PART_STUDIO, BLOB } = OnshapeElementType;
 
@@ -196,6 +216,7 @@ describe("LoadFeatureScriptsWorkflow", () => {
             }
         );
         vi.spyOn(Registration, "ensureWebhook").mockResolvedValue();
+        vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
     });
     afterEach(() => vi.restoreAllMocks());
 
@@ -215,7 +236,7 @@ describe("LoadFeatureScriptsWorkflow", () => {
                 name: row.name,
                 category: row.category,
                 exampleElementId: row.exampleElementId,
-                iconElementId: row.iconElementId,
+                iconHash: row.iconHash,
                 problems: row.problems,
                 isVisible: row.isVisible
             }))
@@ -225,7 +246,7 @@ describe("LoadFeatureScriptsWorkflow", () => {
                 name: "Multi extrude",
                 category: "Basic operations",
                 exampleElementId: "multi",
-                iconElementId: "extrude-icon",
+                iconHash: SVG_HASH,
                 problems: [],
                 isVisible: true
             },
@@ -234,7 +255,7 @@ describe("LoadFeatureScriptsWorkflow", () => {
                 name: "Multi revolve",
                 category: "Basic operations",
                 exampleElementId: "multi",
-                iconElementId: null,
+                iconHash: null,
                 problems: [FeatureScriptProblem.NO_ICON],
                 isVisible: true
             },
@@ -243,7 +264,7 @@ describe("LoadFeatureScriptsWorkflow", () => {
                 name: "Robot frame",
                 category: null,
                 exampleElementId: null,
-                iconElementId: null,
+                iconHash: null,
                 problems: [
                     FeatureScriptProblem.NO_EXAMPLE,
                     FeatureScriptProblem.NO_ICON
@@ -261,12 +282,14 @@ describe("LoadFeatureScriptsWorkflow", () => {
                 elementId: "manifest"
             })
         );
-        expect(
-            await env.BLOB.get(iconKey("extrude-icon", "mv-extrude-icon"))
-        ).not.toBeNull();
+        expect(await env.BLOB.get(iconKey(SVG_HASH))).not.toBeNull();
+        expect(rows[0]).toMatchObject({
+            sourceDocumentId: DOCUMENT_ID,
+            sourceVersionId: "v-1",
+            sourceElementId: "extrude"
+        });
         expect(await db.select().from(featureScriptsDocument).get()).toEqual({
             documentId: DOCUMENT_ID,
-            versionId: "v-1",
             workspaceId: "w",
             cacheVersion: 1
         });
@@ -395,11 +418,167 @@ describe("LoadFeatureScriptsWorkflow", () => {
         expect(await readRows()).toEqual([]);
         expect(await getLoadStatus(env)).toMatchObject({
             state: FeatureScriptsLoadState.FAILED,
-            versionName: "v-1",
             error: "The frontend document's workspace has no featurescripts.json"
         });
         expect(
             await db.select().from(featureScriptsDocument).get()
         ).toBeUndefined();
+    });
+});
+
+describe("LoadFeatureScriptsWorkflow with releases", () => {
+    beforeEach(async () => {
+        await resetDb(db);
+        const { keys } = await env.KV.list();
+        await Promise.all(keys.map((key) => env.KV.delete(key.name)));
+        version = "v-1";
+        document = frontend();
+        versionContents = undefined;
+        thumbnailUploads = [];
+        vi.spyOn(
+            BackgroundSessions,
+            "getBackgroundOnshapeApi"
+        ).mockResolvedValue({} as OAuthApi);
+        vi.spyOn(Documents, "getDocument").mockResolvedValue({
+            id: DOCUMENT_ID,
+            name: "Frontend",
+            public: true,
+            defaultWorkspace: { id: "w" }
+        });
+        vi.spyOn(Versions, "getLatestVersion").mockImplementation(() =>
+            Promise.resolve({
+                id: version,
+                name: version,
+                createdAt: new Date().toISOString()
+            })
+        );
+        vi.spyOn(Documents, "getContents").mockImplementation(() =>
+            Promise.resolve(document.contents)
+        );
+        vi.spyOn(Blobs, "downloadBlob").mockImplementation((_api, path) =>
+            Promise.resolve(
+                new Response(
+                    path.elementId === "manifest"
+                        ? JSON.stringify(document.manifest)
+                        : "<svg/>"
+                )
+            )
+        );
+        vi.spyOn(ThumbnailStore, "uploadThumbnails").mockImplementation(
+            (_bucket, _api, path, _workspace, microversionId) => {
+                thumbnailUploads.push(path.elementId);
+                return Promise.resolve(
+                    ThumbnailStore.thumbnailUrls(path.elementId, microversionId)
+                );
+            }
+        );
+        vi.spyOn(Registration, "ensureWebhook").mockResolvedValue();
+        vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    it("takes a released feature from its record, and only its example and folder from the workspace", async () => {
+        await release();
+
+        await runLoad("first");
+
+        const rows = await readRows();
+        expect(rows.map((row) => row.elementId)).toEqual([
+            "extrude",
+            "revolve",
+            "frame"
+        ]);
+        expect(rows[0]).toMatchObject({
+            name: "Multi extrude",
+            description: "Extrudes many.",
+            releaseVersion: "2.0.0",
+            sourceDocumentId: "backend",
+            sourceVersionId: "bv-1",
+            sourceElementId: "backend-extrude",
+            microversionId: "bmv-extrude",
+            iconHash: await iconHash(FEATURE_ICON),
+            category: "Basic operations",
+            exampleElementId: "multi",
+            problems: []
+        });
+        expect(thumbnailUploads).toEqual(["multi"]);
+        // Its manifest entry's icon tab is never read.
+        expect(downloaded("extrude-icon")).toBe(false);
+        expect(rows[1]).toMatchObject({
+            sourceDocumentId: DOCUMENT_ID,
+            sourceVersionId: "v-1"
+        });
+    });
+
+    it("leaves out a deprecated feature the manifest still lists", async () => {
+        await release();
+        await release({ deprecated: true });
+
+        await runLoad("first");
+
+        expect((await readRows()).map((row) => row.elementId)).toEqual([
+            "revolve",
+            "frame"
+        ]);
+    });
+
+    it("reads no manifest and no version when every feature is released", async () => {
+        document.contents = {
+            ...document.contents,
+            elements: document.contents.elements.filter(
+                (element) => element.id !== "manifest"
+            )
+        };
+        await release();
+        await release({
+            frontendElementId: "frame",
+            featureType: "robotFrame",
+            name: "Robot frame",
+            icon: undefined
+        });
+
+        await runLoad("first");
+
+        const rows = await readRows();
+        expect(
+            rows.map((row) => ({
+                elementId: row.elementId,
+                problems: row.problems
+            }))
+        ).toEqual([
+            { elementId: "extrude", problems: [] },
+            {
+                elementId: "frame",
+                problems: [
+                    FeatureScriptProblem.NO_EXAMPLE,
+                    FeatureScriptProblem.NO_ICON
+                ]
+            }
+        ]);
+        expect(Versions.getLatestVersion).not.toHaveBeenCalled();
+        expect(Blobs.downloadBlob).not.toHaveBeenCalled();
+        expect(await getLoadStatus(env)).toMatchObject({
+            state: FeatureScriptsLoadState.LOADED,
+            featureCount: 2
+        });
+    });
+
+    it("keeps a feature released during the load", async () => {
+        await release();
+        // A record arriving while the load runs: posted as the workspace is read.
+        vi.mocked(Documents.getContents).mockImplementation(async () => {
+            await release({
+                frontendElementId: "late",
+                featureType: "late",
+                name: "Late"
+            });
+            return document.contents;
+        });
+
+        await runLoad("first");
+
+        expect((await readRows()).map((row) => row.elementId)).toContain(
+            "late"
+        );
     });
 });

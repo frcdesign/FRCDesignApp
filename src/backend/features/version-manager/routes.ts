@@ -18,6 +18,15 @@ import {
 import { type Db, getDb } from "../../db/client";
 import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
+import {
+    emulatesOnshape,
+    toEnvironmentKind
+} from "../environments/environment";
+import {
+    EMULATED_CHILD,
+    EMULATED_DOCUMENT,
+    EMULATED_PARENT
+} from "../../lib/onshape/emulated/ids";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { getSessionId } from "../auth/session";
 import {
@@ -402,6 +411,38 @@ versionManagerRoutes.post(
             return {};
         });
         return c.json(out);
+    }
+);
+
+/**
+ * POST /api/workspace-links/emulated — Testing's **Add links**: links the
+ * emulated document to its emulated parent and child, leaving a link already
+ * there as it is. Outside production alone, where the Worker answers for them.
+ */
+versionManagerRoutes.post(
+    "/workspace-links/emulated",
+    requireSignInMiddleware,
+    async (c) => {
+        if (!emulatesOnshape(toEnvironmentKind(c.env.ENVIRONMENT))) {
+            throw handledError("Not found", HttpStatus.NOT_FOUND);
+        }
+        const robot = toWorkspacePath(
+            EMULATED_DOCUMENT.documentId,
+            EMULATED_DOCUMENT.workspaceId
+        );
+        const db = getDb(c.env.DB);
+        const linked = await getLinkedDocumentIds(db, robot);
+        const parent = toWorkspacePath(
+            EMULATED_PARENT.documentId,
+            EMULATED_PARENT.workspaceId
+        );
+        const child = toWorkspacePath(
+            EMULATED_CHILD.documentId,
+            EMULATED_CHILD.workspaceId
+        );
+        if (!linked.has(parent.documentId)) await addLink(db, parent, robot);
+        if (!linked.has(child.documentId)) await addLink(db, robot, child);
+        return c.json({ success: true });
     }
 );
 

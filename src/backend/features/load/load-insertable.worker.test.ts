@@ -436,7 +436,7 @@ describe("loadInsertable, for a generated studio", () => {
             { ...TEST_PART_STUDIO_PATH, elementId: "manifest" }
         );
         const row = await readInsertable(db);
-        expect(row?.isGenerated).toBe(true);
+        expect(row?.partSet).toBe("fasteners");
         expect(row?.partMetadata?.name).toBe("#10-32 Nylock Nut");
         expect(row?.vendors).toContain(Vendor.MCM);
         expect(row?.fastenDisabled).toBe(false);

@@ -15,7 +15,7 @@ import {
 } from "../../../components/app-notice";
 import { useAppModal } from "../../../components/open-app-modal";
 import { sendHighlightMessage, showFocused } from "../../../lib/messages";
-import { useDemoReadOnly, useTargetElement } from "../../../lib/onshape-params";
+import { useTargetElement } from "../../../lib/onshape-params";
 import { Status, STATUS_COLOR } from "../../../lib/status";
 import { IconSize, PrimaryColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -33,7 +33,6 @@ export function AssembleDialog(props: AssembleDialogProps): ReactNode {
     const { assembly } = props;
     const query = useDeclaredPartsQuery(assembly);
     const assembleMutation = useAssembleDeclaredMutation(assembly);
-    const readOnly = useDemoReadOnly();
     const modal = useAppModal();
     const [left, setLeft] = useState<ReadonlySet<string>>(() => new Set());
     const [flipped, setFlipped] = useState<ReadonlySet<string>>(
@@ -116,15 +115,13 @@ export function AssembleDialog(props: AssembleDialogProps): ReactNode {
                 <Button variant="default" onClick={modal.close}>
                     {m.autoAssemblyAssembleCancel()}
                 </Button>
-                <Tooltip label={readOnly} disabled={!readOnly}>
-                    <Button
-                        disabled={chosen.length === 0 || readOnly !== undefined}
-                        loading={assembleMutation.isPending}
-                        onClick={assemble}
-                    >
-                        {m.autoAssemblyAssemble({ count: chosen.length })}
-                    </Button>
-                </Tooltip>
+                <Button
+                    disabled={chosen.length === 0}
+                    loading={assembleMutation.isPending}
+                    onClick={assemble}
+                >
+                    {m.autoAssemblyAssemble({ count: chosen.length })}
+                </Button>
             </AppModalFooter>
         </>
     );

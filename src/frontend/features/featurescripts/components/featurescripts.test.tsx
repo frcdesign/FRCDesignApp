@@ -48,6 +48,7 @@ const { queryClient: appQueryClient } =
 const FRAME: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
+    addedFrom: { documentId: "frontend", versionId: "v-1", elementId: "e-frame" },
     name: "Robot frame",
     description: "Add tube along an edge.\nOr extrude it from a point.",
     isVisible: true,
@@ -69,7 +70,6 @@ function renderMenu(feature: FeatureScriptOut) {
     queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
-        versionId: "v-1",
         workspaceId: "w-1",
         features: [feature]
     });
@@ -172,6 +172,11 @@ function feature(
     return {
         id,
         elementId: `e-${id}`,
+        addedFrom: {
+            documentId: "frontend",
+            versionId: "v-1",
+            elementId: `e-${id}`
+        },
         name,
         description: `${name}.`,
         category,
@@ -206,7 +211,6 @@ function renderList(
     queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
-        versionId: "v-1",
         workspaceId: "w-1",
         features: options.features ?? LISTED
     });

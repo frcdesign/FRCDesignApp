@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb, type Db } from "../../db/client";
@@ -67,7 +67,7 @@ downloadRoutes.post(
                 name: insertables.name,
                 libraryId: insertables.libraryId,
                 microversionId: insertables.microversionId,
-                isGenerated: insertables.isGenerated
+                isGenerated: isNotNull(insertables.partSet).mapWith(Boolean)
             })
             .from(insertables)
             .where(eq(insertables.id, insertableId))

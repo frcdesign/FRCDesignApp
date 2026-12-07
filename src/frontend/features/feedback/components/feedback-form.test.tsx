@@ -65,6 +65,11 @@ const INSERTABLE: InsertableOut = {
 const FEATURE: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
+    addedFrom: {
+        documentId: "frontend",
+        versionId: "v-1",
+        elementId: "e-frame"
+    },
     name: "Robot frame",
     description: "Add tube.",
     isVisible: true,

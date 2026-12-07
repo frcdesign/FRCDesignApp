@@ -42,6 +42,12 @@ function mockThumbnails(answer: () => Promise<ArrayBuffer>) {
 }
 
 const rendered = () => Promise.resolve(new ArrayBuffer(4));
+/** The studio a release's manifest says the tab is. */
+const SCREW_STUDIO = {
+    set: "fasteners",
+    key: "screw",
+    manifestElementId: "manifest"
+};
 const missing = () =>
     Promise.reject(new OnshapeApiError("Onshape API error 404: nope", 404));
 
@@ -100,8 +106,8 @@ describe("reloading a thumbnail", () => {
         const calls = mockThumbnails(rendered);
         await saveInsertable(
             db,
-            target,
-            parsedInsertable({ isGenerated: true })
+            { ...target, generated: SCREW_STUDIO },
+            parsedInsertable()
         );
         await saveGeneratedSet(db, {
             libraryId: TEST_LIBRARY_ID,
@@ -157,8 +163,8 @@ describe("reloading a thumbnail", () => {
         const calls = mockThumbnails(rendered);
         await saveInsertable(
             db,
-            target,
-            parsedInsertable({ isGenerated: true })
+            { ...target, generated: SCREW_STUDIO },
+            parsedInsertable()
         );
         await saveGeneratedSet(db, {
             libraryId: TEST_LIBRARY_ID,

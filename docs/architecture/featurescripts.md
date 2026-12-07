@@ -13,11 +13,14 @@ signed-in person favorite it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
 GitHub, and takes feedback on it, as a part's **Report an issue** does. What it
-knows of each feature comes from one file `fs release` writes into the
-frontend document, [the manifest](#the-manifest). A feature is added from the
-frontend document's latest version; the manifest, its example and its icon
-are read from the frontend workspace, so the owner can edit them there without
-cutting a version.
+knows of each feature comes from its release record, which `fs` posts to the
+app ([releases.md](./releases.md)). A released feature is added from its
+record's `source`. Its example and its category are read from the frontend
+workspace, so the owner can arrange them there without cutting a version.
+
+A feature with no stored release is read from one file `fs release` writes
+into the frontend document, [the manifest](#the-manifest), and its icon tab.
+It is added from the frontend document's latest version.
 
 It is its own area, not a library. A library is many documents of parts,
 curated by an admin team, with configurations, and is measured in uses of
@@ -45,7 +48,7 @@ It is not:
 ```text
 GET    /api/featurescripts-version           the cache version keying the list
 GET    /api/featurescripts?v=                every feature, the same for every caller, immutable under its version
-GET    /api/featurescripts/icon/:elementId   a feature's icon from R2, by ?v=<microversion>, sandboxed
+GET    /api/featurescripts/icons/:hash       a feature's icon from R2, by its SVG's SHA-256, sandboxed
 GET    /api/featurescripts/favorites         the caller's favorites, oldest first
 POST   /api/featurescripts/:featureId/favorite
 DELETE /api/featurescripts/:featureId/favorite
@@ -53,7 +56,7 @@ POST   /api/featurescripts/:featureId/visibility    owner: shows or hides it, bu
 POST   /api/featurescripts/:featureId/add    adds it to the Part Studio in the body
 GET    /api/featurescripts/stats             owner: each feature's adds, users and favorites, all time
 GET    /api/featurescripts/load-status       owner: how the last load is going or went
-POST   /api/featurescripts/reload            owner: loads the workspace and latest version now, as the owner
+POST   /api/featurescripts/reload            owner: loads the workspace now, as the owner
 ```
 
 `src/backend/features/featurescripts/store.ts`
@@ -61,14 +64,41 @@ POST   /api/featurescripts/reload            owner: loads the workspace and late
 ```ts
 function getFeatureScriptsOut(db: Db): Promise<FeatureScriptsOut>;
 function getCacheVersion(db: Db): Promise<number>;
-function iconKey(elementId: string, microversionId: string): string;
-function iconUrl(elementId: string, microversionId: string): string;
+function iconKey(hash: string): string;
+function iconUrl(hash: string): string;
+```
+
+`src/backend/features/featurescripts/release.ts`
+
+```ts
+// Stores the icon, then the record and the feature's row, bumping the cache version; deprecated deletes the row.
+function storeFeatureScript(
+    env: AppBindings,
+    documentId: string,
+    record: FeatureScriptRecord
+): Promise<void>;
+// A released feature's row: the record's fields, and what the workspace holds of it.
+function releasedValues(
+    record: StoredFeatureScript,
+    handMade: HandMade
+): FeatureScriptValues;
+// The SHA-256 hex of an icon's SVG, which names it in R2.
+function iconHash(svg: string): Promise<string>;
+
+// What a load reads of a feature from the frontend workspace.
+interface HandMade {
+    exampleElementId: string | null;
+    exampleMicroversionId: string | null;
+    thumbnailUrls: ThumbnailUrls | null;
+    category: string | null;
+    sortOrder: number;
+}
 ```
 
 `src/backend/features/featurescripts/workflow.ts`
 
 ```ts
-// Loads the frontend document: the workspace's manifest, examples and icons, and the latest version's studios; one run at a time.
+// Reads the frontend workspace's examples and folders, and the manifest, icons and latest version for features with no release; one run at a time.
 class LoadFeatureScriptsWorkflow extends WorkflowEntrypoint<
     AppBindings,
     LoadFeatureScriptsParams
@@ -156,10 +186,8 @@ class CustomFeature {
 
 ```ts
 interface FeatureScriptsOut {
-    /** Absent before the first load. */
+    /** Absent before the first load or record. */
     documentId?: string;
-    /** The frontend version features are added from, which **Get FeatureScript** opens. */
-    versionId?: string;
     /** The frontend workspace examples are read from, which **Open example** opens. */
     workspaceId?: string;
     /** In the frontend document's tab order. */
@@ -168,25 +196,33 @@ interface FeatureScriptsOut {
 
 interface FeatureScriptOut {
     id: string;
-    /** The frontend Feature Studio's tab, which **Get FeatureScript** opens. */
+    /** Its Feature Studio in the frontend document. */
     elementId: string;
+    /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`, or the frontend's latest version. */
+    addedFrom: VersionedStudio;
     name: string;
     description: string;
     /** The frontend document's folder it is in; absent at the top level. */
     category?: string;
     /** Shown to everyone; the owner sees a hidden one too, marked. */
     isVisible: boolean;
-    /** Absent without an icon tab. */
+    /** Absent without an icon. */
     iconUrl?: string;
     exampleElementId?: string;
     /** Absent without an example. */
     thumbnailUrls?: ThumbnailUrls;
-    /** e.g. "1.3.0", from the manifest; shown to the owner alone. */
+    /** e.g. "1.3.0"; shown to the owner alone. */
     releaseVersion?: string;
     /** The file on GitHub's main branch, the latest code people have. */
     sourceUrl?: string;
     /** Shown to the owner alone. */
     problems: FeatureScriptProblem[];
+}
+
+interface VersionedStudio {
+    documentId: string;
+    versionId: string;
+    elementId: string;
 }
 
 enum FeatureScriptProblem {
@@ -302,32 +338,34 @@ loads the version and the list, and `index.tsx` under it shows
 them, and they hold no foreign key into the rest; added to
 `drizzle.config.ts`):
 
-- `featurescripts_document` — one row: `document_id`, the loaded
-  `version_id` features are added from, the `workspace_id` the manifest,
-  examples and icons were read from (null until a load sets it), and
-  `cache_version` (bumped by every load that wrote).
-- `featurescripts` — one row per manifest entry whose Feature Studio the
-  loaded version has:
+- `featurescripts_document` — one row: `document_id`, the `workspace_id` a
+  load read (null until a load sets it), and `cache_version` (bumped by every
+  load that wrote, and by every record).
+- `featurescripts` — one row per released feature not deprecated, and per
+  manifest entry with no stored release whose Feature Studio the latest
+  version has:
 
-| Column                    | What it holds                                                                              |
-| ------------------------- | ------------------------------------------------------------------------------------------ |
-| `id`                      | Random, kept across loads for the same `element_id`, so analytics and urls stay stable     |
-| `element_id`              | The frontend Feature Studio's tab                                                          |
-| `microversion_id`         | Its microversion in the version, which goes into the namespace a Part Studio imports it by |
-| `feature_type`            | From the manifest: the exported constant, e.g. `robotFrame`, a Part Studio's type          |
-| `name`                    | From the manifest: the Feature Type Name, e.g. `Robot frame`, never the tab name           |
-| `description`             | From the manifest, its credit already cut by `fs release`                                  |
-| `release_version`         | From the manifest, e.g. `1.3.0`; shown to the owner alone                                  |
-| `source_url`              | From the manifest: the file on GitHub's main branch                                        |
-| `example_element_id`      | The feature's example Part Studio in the workspace (`findExample`); null without one       |
-| `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                  |
-| `icon_element_id`         | The icon tab the manifest names; null when it names none                                   |
-| `icon_microversion_id`    | Its microversion, which names its R2 object; null with it                                  |
-| `thumbnail_urls`          | As `insertables`'; null without an example                                                 |
-| `problems`                | `FeatureScriptProblem[]`                                                                   |
-| `category`                | The folder holding the Feature Studio in the workspace; null at its top level              |
-| `is_visible`              | The owner's choice, true for a new feature; a load never writes it                         |
-| `sort_order`              | The tab order in the workspace                                                             |
+| Column                    | What it holds                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| `id`                      | Random, kept across loads for the same `element_id`, so analytics and urls stay stable      |
+| `element_id`              | The frontend Feature Studio's tab                                                           |
+| `source_document_id`      | The document it is added from: the record's `source`, or the frontend                       |
+| `source_version_id`       | The version it is added from: the record's `source`, or the frontend's latest               |
+| `source_element_id`       | Its Feature Studio there: the record's `elementId`, or `element_id`                         |
+| `microversion_id`         | Its microversion there, which goes into the namespace a Part Studio imports it by           |
+| `feature_type`            | From the record or manifest: the exported constant, e.g. `robotFrame`, a Part Studio's type |
+| `name`                    | From the record or manifest: the Feature Type Name, e.g. `Robot frame`, never the tab name  |
+| `description`             | From the record or manifest, its credit already cut by `fs`                                 |
+| `release_version`         | From the record or manifest, e.g. `1.3.0`; shown to the owner alone                         |
+| `source_url`              | From the record or manifest: the file on GitHub's main branch                               |
+| `example_element_id`      | The feature's example Part Studio in the workspace (`findExample`); null without one        |
+| `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                   |
+| `icon_hash`               | The SHA-256 hex of its icon's SVG, which names its R2 object; null without an icon          |
+| `thumbnail_urls`          | As `insertables`'; null without an example                                                  |
+| `problems`                | `FeatureScriptProblem[]`                                                                    |
+| `category`                | The folder holding the Feature Studio in the workspace; null at its top level               |
+| `is_visible`              | The owner's choice, true for a new feature; a load or record never writes it                |
+| `sort_order`              | The tab order in the workspace                                                              |
 
 - `featurescript_favorites` — `user_id`, `featurescript_id` (referencing
   `featurescripts.id`, cascading, so a feature gone from the document takes
@@ -339,8 +377,9 @@ them, and they hold no foreign key into the rest; added to
 - the example's thumbnail, under the existing
   `thumbnails/default/{elementId}/{microversionId}/{size}`, with the example's
   element and microversion;
-- the icon, `featurescript-icons/{elementId}/{microversionId}.svg`, written by
-  the load that finds it and deleted by the load that orphans it.
+- the icon, `featurescript-icons/{hash}.svg`, by its SVG's SHA-256 hex.
+  Written by the record that brings it, or by the load that reads a
+  feature's icon tab. Deleted by the load that finds no row naming it.
 
 **KV**:
 
@@ -350,9 +389,14 @@ them, and they hold no foreign key into the rest; added to
   for the owner's callout, kept 30 days. Diagnostic only: nothing reads it to
   decide what to load.
 
+**D1** `releases`: each feature's last record, keyed by its
+`frontendElementId`, its icon replaced by `iconHash`
+([releases.md](./releases.md#storage)).
+
 **Onshape**: the manifest, `featurescripts.json`, an image-and-file (blob)
 tab in the frontend workspace, in any folder, written by `fs release`
-and edited by hand; see [The manifest](#the-manifest).
+and edited by hand; see [The manifest](#the-manifest). A load reads it only
+for features with no stored release.
 
 **Webhooks**: one `onshape_webhooks` row, subject
 `WebhookSubject.FEATURESCRIPTS`, subject id the frontend document's id.
@@ -398,6 +442,23 @@ reads one file for every feature:
 The API can't make or move folders, so a first release lands its studio at the
 top level, under **Other**, until the owner files it into its category's
 folder by hand, once.
+
+### Storing a release — `POST /api/releases`
+
+`fs` posts each feature's release record ([releases.md](./releases.md)).
+`storeFeatureScript` stores it:
+
+1. The icon, under its SVG's hash, unless that object is there already.
+2. One batch: the `releases` row, less the icon and with its `iconHash`; the
+   feature's `featurescripts` row, upserted by `element_id`; and the cache
+   version, bumped.
+3. `featurescripts-changed` to every client.
+
+The row takes the record's fields, and keeps its `id`, `is_visible` and what
+the last load read of the workspace. A feature new to the list has none of
+that: it goes last, at the top level, with `NO_EXAMPLE`, until the owner's
+**Reload**. A record with `deprecated: true` deletes the row instead. Posting
+calls Onshape for nothing.
 
 ### Finding the example
 
@@ -459,46 +520,56 @@ tab-bar order in any folder (`findManifestTab`).
 
 Started by the webhook for a new frontend version, and by the owner's
 **Reload** (under FRCDesignApp in the admin settings), which is how an edit to
-the workspace's manifest, examples or icons is picked up. A version is final
+the workspace's examples, folders or manifest is picked up. A version is final
 once it's in the frontend document, so a new version loads at once, with no
 approval. Nothing loads while `FEATURESCRIPTS_DOCUMENT_ID` is unset.
 
+A released feature's name, text, icon and source come from its record. A
+load reads for it only what is made by hand: its example and the example's
+thumbnail, its category and its place. Everything below about the manifest,
+icon tabs and the latest version is for features with no stored release.
+
 1. `claim-{turn}`: takes the load (`claimLoad`), waiting 30 seconds a turn
    while a live run holds it, as a library reload does.
-2. `document`, `version`: the document, for its default workspace, and its
-   latest version, which features are added from.
-3. `read-stored`: the loaded version and workspace, and the rows.
-4. `version-contents`, `workspace-contents`: each one's tabs, for each tab's
-   microversion, folder and place.
+2. `document`: the document, for its default workspace.
+3. `read-stored`: the workspace loaded, the rows, and every stored
+   FeatureScript record (`listedFeatureScripts`).
+4. `workspace-contents`: its tabs, for each tab's microversion, folder and
+   place.
 5. `manifest`: `findManifestTab` in the workspace, then
-   `GET /blobelements/d/{did}/w/{wid}/e/{eid}`, then `parseManifest`. A
-   workspace without one fails the load; one that doesn't parse fails it
-   without retrying. Either changes nothing.
-6. Pairs each entry with its Feature Studio in the version, and in the
-   workspace its example (`findExample`, deprecated tabs left out; see
-   [Finding the example](#finding-the-example)), its icon tab, its category
-   (`categoryOf`) and its place (`tabOrder`). An entry whose studio the
-   version doesn't have, as a first release not yet published, is logged and
-   left out of the list.
-7. Selects the entries that are new, whose studio's, example's or icon's tab
-   or microversion changed, or that failed last time; every one when forced.
-8. Per selected entry, under the run's limiters, from the workspace:
+   `GET /blobelements/d/{did}/w/{wid}/e/{eid}`, then `parseManifest`. Its
+   entries whose `studioElementId` a record names, deprecated or not, are
+   dropped. A workspace without one fails the load when no record is stored;
+   one that doesn't parse fails it without retrying. Either changes nothing.
+6. `version`, `version-contents`: the latest version, which a feature with no
+   release is added from, and its tabs. Skipped when every entry was dropped.
+7. Pairs each record not deprecated, and each entry left, with its Feature
+   Studio's example in the workspace (`findExample`, deprecated tabs left
+   out; see [Finding the example](#finding-the-example)), its category
+   (`categoryOf`) and its place (`tabOrder`). An entry also gets its studio
+   in the version and its icon tab. An entry whose studio the version doesn't
+   have, as a first release not yet published, is logged and left out.
+8. Per feature, under the run's limiters, from the workspace:
     - `thumbnail-{element}-{microversion}`: the example's, stored by
       `uploadThumbnailsStep` under the example's element and microversion,
-      once for every feature sharing it. No example: `NO_EXAMPLE`, and the
+      once for every feature sharing it. Rendered for a feature that is new,
+      whose example changed, that failed last time, or, for an entry, whose
+      studio changed; every one when forced. No example: `NO_EXAMPLE`, and the
       popup shows the app's empty state in its place.
-    - `icon-{element}-{microversion}`: the icon tab's file, stored in R2 as
-      `image/svg+xml`. No icon named: `NO_ICON`, and the card shows the
-      generic FeatureScript icon.
+    - `icon-{element}-{microversion}`: an entry's icon tab's file, stored in R2
+      under its hash as `image/svg+xml`. Read when the entry is new, its studio
+      changed, or it has no icon stored; every one when forced. No icon:
+      `NO_ICON`, and the card shows the generic FeatureScript icon.
     - An icon the manifest names that the workspace doesn't have, or a
       thumbnail or icon that failed, is `LOAD_FAILED`, which the next load
       retries.
-9. Ends here, registering the webhook, when the version and workspace are
-   the ones loaded and every row is as stored (`isUnchanged`), unless forced.
-10. `save`: one batch — the rows the manifest no longer lists deleted, every
+9. Ends here, registering the webhook, when the workspace is the one loaded
+   and every row is as stored (`isUnchanged`), unless forced.
+10. `save`: one batch — the rows of features no longer listed deleted, every
     listed row upserted by `element_id` (keeping its `id` and `is_visible`),
-    and the document row with its version, workspace and bumped
-    `cache_version`.
+    and the document row with its workspace and bumped `cache_version`. It
+    reads the records again first, so a record posted during the load is
+    neither undone nor deleted.
 11. `push`: `featurescripts-changed` (`PushType.FEATURESCRIPTS`) to every
     client, which refetches the cache version.
 12. `delete-stale`: thumbnails of examples no row names, through
@@ -512,7 +583,8 @@ The run reports its status as it goes (`reportLoadStatus`), each report a
 step: `report-running` once it holds the load; `report-done` after step 13,
 `loaded` with the features kept and how many failed, or `up-to-date` when
 step 9 ended it; and `report-failed` when anything above throws, with the
-version once step 2 read it and the error's message, before the run fails.
+version once step 6 read it and the error's message, before the run fails. A
+load that reads no version reports none, and the callout says so.
 With `FEATURESCRIPTS_DOCUMENT_ID` unset, `report-unset` records that failure
 and the run ends.
 
@@ -550,12 +622,12 @@ the owner's session; never a library team's.
    `GET /api/featurescripts/favorites`. Signed out, there is no heart and no
    Favorites.
 6. Each card shows the feature's icon inline before its name, at the size
-   of a line of text. `/api/featurescripts/icon/:elementId` serves it from R2
-   as `image/svg+xml`, immutable under its microversion, with
+   of a line of text. `/api/featurescripts/icons/:hash` serves it from R2
+   as `image/svg+xml`, immutable under its hash, with
    `Content-Security-Policy: sandbox`, and the client shows it in an `<img>`,
    so nothing in it runs.
 7. Each row's outlined **Add** adds the feature in one click, as below. Its
-   ⋯ menu also opens the Feature Studio in the loaded version (**Get
+   ⋯ menu also opens the Feature Studio it is added from (**Get
    FeatureScript**), for anyone who would rather add it to their toolbar
    Onshape's own way, and its source on GitHub (**View code**).
 8. To the owner, each row and the popup carry the status card
@@ -572,12 +644,12 @@ the owner's session; never a library team's.
 ### Adding a feature — `POST /api/featurescripts/:featureId/add`
 
 1. Signed in; the body names the Part Studio (`targetPath`, a workspace).
-2. Reads the feature and the loaded version.
+2. Reads the feature, with the version it is added from.
 3. Posts a `CustomFeature` to the Part Studio's features
    (`addPartStudioFeature`, under `retryInsert`, finished by
    `finishEvenIfDisconnected`): `featureType` the constant, `namespace`
-   `d{did}::v{vid}::e{eid}::m{mvid}` of the Feature Studio in the loaded
-   version, no parameters.
+   `d{did}::v{vid}::e{eid}::m{mvid}` of its `source_*` columns, no
+   parameters.
 4. Answers with the new feature's id. The client sends Onshape's
    `openFeatureDialog` client message for it (`sendOpenFeatureMessage`, as an
    insert does for its derive), so the feature's dialog opens for its
@@ -681,14 +753,19 @@ short has little use for them.
 
 ## Invariants
 
-- A feature is added from the version loaded, never from a workspace, so
-  what's added is what was released.
-- The manifest is the list: a feature is shown only when the workspace's
-  manifest names it and the loaded version has its Feature Studio, with the name, type, description, version, source and
-  icon it gives. The app never writes the manifest.
+- A feature is added from a version, never from a workspace, so what's added
+  is what was released: its record's `source`, or for a feature with no
+  release the frontend's latest version.
+- The list is the records not deprecated, and the manifest's entries no
+  record names whose Feature Studio the latest version has. A record's
+  fields win over the manifest's, and a load never reads an icon tab or a
+  manifest entry for a feature with a record. The app never writes the
+  manifest.
 - An example is a Part Studio in the **frontend workspace**, found by
-  `findExample` alone, and an icon the tab the manifest names there. Only the
-  Feature Studio a Part Studio adds comes from the version.
+  `findExample` alone. A load writes only a released feature's example,
+  thumbnail, category and place; a record writes the rest of its row.
+- An icon is stored under its SVG's hash, so its url never changes and one
+  stored is never rewritten.
 - The credit line is never shown: `fs release` cuts it before writing the
   description.
 - An icon is only ever shown as an image, never inlined into the page.
@@ -705,28 +782,43 @@ short has little use for them.
   else sets it.
 - Favorites are a person's own: every favorite route answers for the caller
   alone, and the list is never cached.
-- Only the owner shows or hides a feature, and a load never writes
-  `is_visible`, so a choice outlasts every reload. Hiding one bumps the cache
-  version, so no cached list still shows it.
+- Only the owner shows or hides a feature, and neither a load nor a record
+  writes `is_visible`, so a choice outlasts every reload and release. Hiding
+  one bumps the cache version, so no cached list still shows it.
 
 ## Failure and recovery
 
-| What goes wrong                                        | What happens                                        | What puts it right                                       |
-| ------------------------------------------------------ | --------------------------------------------------- | -------------------------------------------------------- |
-| An example is renamed, moved or deleted                | `NO_EXAMPLE`, or the next Part Studio in its folder | Name it for the feature, or move it after it; **Reload** |
-| An example is left empty                               | A blank thumbnail                                   | Model it; **Reload**                                     |
-| A release before icons has none in the frontend        | `NO_ICON`; the generic icon                         | Its next release writes it                               |
-| A thumbnail or an icon fails past its retries          | `LOAD_FAILED` on that feature; the rest save        | **Reload**                                               |
-| The workspace has no manifest, or one that won't parse | The load fails; the last load stays shown           | Release again, or fix it by hand; **Reload**             |
-| Any load fails                                         | `report-failed` keeps its error for the owner       | The FRCDesignApp settings' callout; **Details** shows it |
-| An entry names an icon the workspace lacks             | `LOAD_FAILED` on that feature                       | Release it again                                         |
-| An entry's studio isn't in the latest version yet      | Left out of the list                                | Publish the release (`fs sync-versions`)                 |
-| Onshape cancels or deactivates the webhook             | New versions don't load                             | The next **Reload** registers it                         |
-| No owner session to borrow                             | A webhook's load fails                              | The owner opens the app                                  |
-| Onshape refuses the feature at its defaults            | The add fails, toasted                              | Unverified; see the open questions                       |
+| What goes wrong                                           | What happens                                        | What puts it right                                       |
+| --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| An example is renamed, moved or deleted                   | `NO_EXAMPLE`, or the next Part Studio in its folder | Name it for the feature, or move it after it; **Reload** |
+| An example is left empty                                  | A blank thumbnail                                   | Model it; **Reload**                                     |
+| A release before icons has none in the frontend           | `NO_ICON`; the generic icon                         | Its next release writes it                               |
+| A feature is new to the list by its record                | Last, under **Other**, with `NO_EXAMPLE`            | **Reload**                                               |
+| A record is posted during a load                          | The load's save keeps it                            | Nothing                                                  |
+| A thumbnail or an icon fails past its retries             | `LOAD_FAILED` on that feature; the rest save        | **Reload**                                               |
+| No manifest and no record, or a manifest that won't parse | The load fails; the last load stays shown           | Release again, or fix it by hand; **Reload**             |
+| Any load fails                                            | `report-failed` keeps its error for the owner       | The FRCDesignApp settings' callout; **Details** shows it |
+| An entry names an icon the workspace lacks                | `LOAD_FAILED` on that feature                       | Release it again                                         |
+| An entry's studio isn't in the latest version yet         | Left out of the list                                | Publish the release (`fs sync-versions`)                 |
+| Onshape cancels or deactivates the webhook                | New versions don't load                             | The next **Reload** registers it                         |
+| No owner session to borrow                                | A webhook's load fails                              | The owner opens the app                                  |
+| Onshape refuses the feature at its defaults               | The add fails, toasted                              | Unverified; see the open questions                       |
 
 ## Decisions
 
+- **Records over the manifest.** `fs` posts each release to the app
+  ([releases.md](./releases.md)), so the app reads none of what `fs` writes.
+  The manifest and icon tabs stay read only for features with no record,
+  until every released feature has been posted.
+- **Each feature carries its source.** Staging adds a feature from the
+  backend's version, production from the frontend's, and a feature with no
+  record from the frontend's latest. So the version is the row's, not the
+  document's, and **Get FeatureScript** opens what a Part Studio adds.
+- **Icons by hash.** A record brings its icon's SVG, not a tab. Its hash names
+  it, so the same icon is stored once, and a changed one gets a new url
+  without a version to key it by.
+- **A new feature waits for Reload.** Posting calls Onshape for nothing, so a
+  feature new to the list has no example or folder until the owner reloads.
 - **The manifest may be filed in a folder.** The owner keeps it with the
   icons, and a load that looked only at the top level failed once it was
   moved. One at the top level still wins, so a copy kept in a folder never

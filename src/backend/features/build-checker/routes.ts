@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, isNotNull } from "drizzle-orm";
 import { CachePolicy, cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
@@ -52,7 +52,9 @@ buildStatusRoutes.get(
                     fastenInfo: insertables.fastenInfo,
                     indexConfigurations: insertables.indexConfigurations,
                     excludedParameterIds: insertables.excludedParameterIds,
-                    isGenerated: insertables.isGenerated,
+                    isGenerated: isNotNull(insertables.partSet).mapWith(
+                        Boolean
+                    ),
                     vendors: insertables.vendors,
                     sortOrder: insertables.sortOrder,
                     versionCreatedAt: insertables.versionCreatedAt

@@ -6,7 +6,7 @@ declare module "*.toml?raw" {
 
 /** The branch's FeatureScripts, for Push FeatureScripts; see `scripts/featurescripts-bundle.ts`. */
 declare module "virtual:featurescripts-bundle" {
-    const bundle: import("./features/featurescript-push/push").FeatureScriptBundle;
+    const bundle: import("./features/featurescript-push/bundle").FeatureScriptBundle;
     export default bundle;
 }
 

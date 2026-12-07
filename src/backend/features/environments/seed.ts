@@ -30,7 +30,11 @@ import { LibraryId } from "../library/library-id";
 import { ensureLibrary } from "../library/db";
 import { getJobStatus, requestReload } from "../load/jobs";
 import { createShellGroup } from "../load/workflows";
+import { copyReleases } from "../releases/copy";
+import { releasedPartFiles } from "../releases/store";
+import { renderSourceKey } from "../generated-parts/render-contract";
 import { workspaceLinks } from "../version-manager/schema";
+import { PRODUCTION_URL } from "./names";
 import type { SeedStatus } from "./seed-contract";
 import type { Manifest, ManifestGroup } from "./seed-manifest";
 import { syntheticEvents } from "./synthetic-analytics";
@@ -41,6 +45,9 @@ export const SEED_ADMIN_TEAM_ID = "seed-admin-team";
 /** Where the seed archive keeps the thumbnails; its D1 export is `d1.sql`. */
 export const SEED_BLOB_PREFIX = "blob/";
 
+/** Where the seed archive keeps the released sets' render sources, by their keys in `PARTS`. */
+export const SEED_PARTS_PREFIX = "parts/";
+
 /** How far the seed's Preview has got, for Rebuild seed to poll. */
 interface SeedState {
     finalized?: boolean;
@@ -50,7 +57,10 @@ interface SeedState {
 const seedState = kvStore<SeedState>("seed-state");
 const SEED_STATE_ID = "seed";
 
-/** Starts a forced load of every group, as the owner's session. */
+/**
+ * Copies production's releases, then starts a forced load of every group, as
+ * the owner's session. The loads place the released sets.
+ */
 export async function startSeedBuild(
     env: AppBindings,
     manifest: Manifest,
@@ -61,6 +71,7 @@ export async function startSeedBuild(
     // Loads and the FeatureScripts load borrow the owner's session.
     await rememberBackgroundSession(env.KV, owner, ownerSessionId);
     await seedState.put(env.KV, SEED_STATE_ID, {});
+    await copyReleases(env, PRODUCTION_URL);
     for (const libraryId of Object.values(LibraryId)) {
         const libraryGroups = manifest.groups.filter(
             (group) => group.libraryId === libraryId
@@ -245,6 +256,41 @@ const ANALYTICS_TABLES = [
 /** Marks the archive's thumbnails complete, once the last page is copied. */
 export async function markArchived(kv: KVNamespace): Promise<void> {
     await seedState.put(kv, SEED_STATE_ID, { finalized: true, archived: true });
+}
+
+/** Copies each released set's render source to the archive, in place of the last build's. */
+export async function archiveRenderSources(
+    env: AppBindings,
+    archive: R2Bucket
+): Promise<void> {
+    while (!(await deletePage(archive, SEED_PARTS_PREFIX))) {
+        // The last build's go first.
+    }
+    for (const partFiles of await releasedPartFiles(getDb(env.DB))) {
+        const key = renderSourceKey(partFiles);
+        const source = await env.PARTS.get(key);
+        if (!source) continue;
+        await archive.put(SEED_PARTS_PREFIX + key, source.body, {
+            httpMetadata: source.httpMetadata
+        });
+    }
+}
+
+/** Copies the archive's render sources into a Preview's parts cache. */
+export async function restoreRenderSources(
+    archive: R2Bucket,
+    parts: R2Bucket
+): Promise<void> {
+    let cursor: string | undefined;
+    do {
+        ({ cursor } = await copyObjectsPage(
+            archive,
+            parts,
+            SEED_PARTS_PREFIX,
+            "",
+            cursor
+        ));
+    } while (cursor !== undefined);
 }
 
 /** R2 lists at most 1,000; fewer keeps a page's copies well inside a Worker's subrequests. */

@@ -14,11 +14,19 @@ import {
     insertables,
     libraries,
     onshapeWebhooks,
+    releases,
     WebhookSubject
 } from "../../db/schema";
+import {
+    partSetRecord,
+    RELEASE_PART_FILES
+} from "../../../__test_utils__/release-fixtures";
 import { dailyMetrics } from "../analytics/schema";
 import * as FeatureScriptsLoad from "../featurescripts/load-claim";
 import * as Jobs from "../load/jobs";
+import { renderSourceKey } from "../generated-parts/render-contract";
+import { storePartSet } from "../releases/store";
+import { PRODUCTION_URL } from "./names";
 import { finalizeSeed } from "./seed";
 
 const db = getDb(env.DB);
@@ -36,7 +44,7 @@ function post(path: string, environment: object, userId: string = OWNER) {
 }
 
 async function emptyBuckets(): Promise<void> {
-    for (const bucket of [env.SEED, env.BLOB]) {
+    for (const bucket of [env.SEED, env.BLOB, env.PARTS]) {
         const listed = await bucket.list();
         if (listed.objects.length > 0) {
             await bucket.delete(listed.objects.map((object) => object.key));
@@ -48,7 +56,10 @@ describe("building the seed in its Preview", () => {
     beforeEach(() => resetDb(db));
     afterEach(() => vi.restoreAllMocks());
 
-    it("reloads seed.toml's groups, forced, as the owner's session", async () => {
+    it("copies production's releases, then reloads seed.toml's groups, forced, as the owner's session", async () => {
+        const fetched = vi
+            .spyOn(globalThis, "fetch")
+            .mockResolvedValue(Response.json({ records: [partSetRecord()] }));
         const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
         vi.spyOn(
             FeatureScriptsLoad,
@@ -67,6 +78,33 @@ describe("building the seed in its Preview", () => {
             "owner-session"
         );
         expect((await db.select().from(groups)).length).toBeGreaterThan(0);
+        expect(fetched).toHaveBeenCalledWith(`${PRODUCTION_URL}/api/releases`);
+        expect(await db.select().from(releases)).toHaveLength(1);
+    });
+
+    it("fails when production doesn't answer its releases", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("", { status: 503 })
+        );
+        const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
+
+        expect((await post("/seed/build", SEED_ENV)).status).toBe(500);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it("copies no releases from a production that doesn't serve them yet", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response("", { status: 404 })
+        );
+        const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
+        vi.spyOn(
+            FeatureScriptsLoad,
+            "requestFeatureScriptsLoad"
+        ).mockResolvedValue();
+
+        expect((await post("/seed/build", SEED_ENV)).status).toBe(200);
+        expect(reload).toHaveBeenCalled();
+        expect(await db.select().from(releases)).toEqual([]);
     });
 
     it("is the owner's alone, and the seed Preview's alone", async () => {
@@ -129,9 +167,29 @@ describe("finalizing the seed", { timeout: 30_000 }, () => {
     });
 });
 
-describe("the seed's thumbnails", () => {
+describe("the seed's thumbnails and render sources", () => {
     beforeEach(emptyBuckets);
     afterEach(emptyBuckets);
+
+    it("copy each released set's render source to the archive, then into a pull request's Preview", async () => {
+        await resetDb(db);
+        await storePartSet(db, env.PARTS, partSetRecord());
+        const key = renderSourceKey(RELEASE_PART_FILES);
+        await env.SEED.put("parts/old/source.json", "old");
+
+        await post("/seed/archive", SEED_ENV);
+        expect(
+            (await env.SEED.list({ prefix: "parts/" })).objects.map(
+                (object) => object.key
+            )
+        ).toEqual([`parts/${key}`]);
+
+        await env.PARTS.delete(key);
+        await post("/preview/restore-seed", PR_ENV);
+        expect(await (await env.PARTS.get(key))!.json()).toEqual(
+            partSetRecord().renderSource
+        );
+    });
 
     it("go from the seed's bucket to the archive, then into a pull request's Preview", async () => {
         await env.SEED.put("blob/old.png", "old");

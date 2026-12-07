@@ -21,6 +21,7 @@ import { updateUiState, useUiState } from "../lib/ui-state";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenScreen, useMarkHintSeen } from "../features/hints/queries";
 import { m } from "../paraglide/messages";
+import { useShownAgain } from "./splash-screen-again";
 import styles from "../lib/styles.module.css";
 
 interface LibraryChoice {
@@ -149,18 +150,24 @@ export function SplashScreen(): ReactNode {
     const tabId = useUiState((state) => state.tabId);
     const hasSeen = useHasSeenScreen(Hint.SAW_SPLASH_SCREEN);
     const markSeen = useMarkHintSeen(Hint.SAW_SPLASH_SCREEN);
+    const shownAgain = useShownAgain((state) => state.shown);
     const navigateToTab = useNavigateToTab();
 
-    const selectTab = (tabId: AppTab) => {
+    const close = () => {
         markSeen();
+        useShownAgain.setState({ shown: false });
+    };
+
+    const selectTab = (tabId: AppTab) => {
+        close();
         updateUiState({ tabId });
         navigateToTab(tabId);
     };
 
     return (
         <AppModal
-            opened={tabId === undefined || !hasSeen}
-            onClose={markSeen}
+            opened={tabId === undefined || !hasSeen || shownAgain}
+            onClose={close}
             dismissible={tabId !== undefined}
             size="lg"
         >

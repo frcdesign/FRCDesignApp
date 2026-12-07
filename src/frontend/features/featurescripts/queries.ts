@@ -76,16 +76,13 @@ export function useFeatureScriptsQuery() {
 }
 
 /** The Feature Studio in the version its feature is added from. */
-export function useStudioUrl(elementId: string): string | undefined {
+export function useStudioUrl(feature: FeatureScriptOut): string {
     const origin = useOnshapeOrigin();
-    const { data } = useFeatureScriptsQuery();
-    if (!data?.documentId || !data.versionId) {
-        return undefined;
-    }
+    const { documentId, versionId, elementId } = feature.addedFrom;
     return makeUrl(origin, {
-        documentId: data.documentId,
+        documentId,
         instanceType: "v",
-        instanceId: data.versionId,
+        instanceId: versionId,
         elementId
     });
 }

@@ -24,6 +24,7 @@ import { ElementType } from "../../lib/onshape/element-type";
 import type { IndexingSettings } from "../build-checker/contract";
 import type { FastenInfo } from "../library/insertables/fasten";
 import type { ThumbnailUrls } from "../thumbnails/contract";
+import type { ThumbnailSubject } from "../thumbnails/keys";
 import type { Vendor } from "../library/vendors";
 import { configurations, insertables } from "../../db/schema";
 import { thumbnailUrls, uploadThumbnails } from "../thumbnails/store";
@@ -82,8 +83,6 @@ export interface ParsedInsertable {
     /** The element's own part data; null when nothing was probed. */
     partMetadata: PartMetadata | null;
     configuration: Configuration;
-    /** Whether it's a Part Studio `fs` generates, rather than one modeled by hand. */
-    isGenerated: boolean;
 }
 
 /** The user-owned flags that decide how much of a load runs. */
@@ -100,7 +99,6 @@ interface ProbedInsertable {
     hasParts: boolean;
     partMetadata: PartMetadata | null;
     configuration: Configuration;
-    isGenerated: boolean;
     /** Everything raised so far; the thumbnail check adds its own. */
     buildIssues: BuildIssue[];
 }
@@ -117,7 +115,11 @@ export async function loadInsertable(
     // Nothing is asked for an empty studio, which renders to nothing at all.
     // A generated part's come from the parts cache alone, never Onshape
     const thumbnailUrls = target.generated
-        ? await cachePartFilesSteps(ctx, target, probed.configuration)
+        ? await cachePartFilesSteps(
+              ctx,
+              partFilesOf(target, target.generated),
+              probed.configuration
+          )
         : probed.hasParts
           ? await uploadThumbnailsStep(
                 ctx,
@@ -145,8 +147,7 @@ export async function loadInsertable(
             ...probed.buildIssues
         ),
         partMetadata: probed.partMetadata,
-        configuration: probed.configuration,
-        isGenerated: probed.isGenerated
+        configuration: probed.configuration
     };
 
     await ctx.step.do(`save-${insertableId}`, () =>
@@ -225,7 +226,6 @@ async function probeInsertable(
         hasParts,
         partMetadata: recordsResult.partMetadata,
         configuration: { parameters, records: recordsResult.records },
-        isGenerated: released !== undefined,
         buildIssues: addBuildIssue(
             hasParts ? [] : parts.buildIssues,
             ...recordsResult.buildIssues,
@@ -235,23 +235,42 @@ async function probeInsertable(
     };
 }
 
+/** Where a generated studio's files are in the parts cache, and which insertable serves them. */
+export interface PartFilesTarget {
+    insertableId: string;
+    /** Its release's folder; undefined for a release naming none. */
+    release?: string;
+    studio: string;
+    /** Its tab, where its files are served from. */
+    subject: ThumbnailSubject;
+}
+
+function partFilesOf(
+    { insertableId, elementPath, microversionId }: InsertableTarget,
+    generated: GeneratedTab
+): PartFilesTarget {
+    return {
+        insertableId,
+        release: generated.partFiles,
+        studio: generated.key,
+        subject: { elementId: elementPath.elementId, microversionId }
+    };
+}
+
 /**
  * A generated studio's files, every configuration the parts cache holds,
  * copied to where the app serves them. Its urls are the default's whether or
  * not that's cached yet: a miss is rendered by the browser, or the renderer
  * Container, and served from then on.
  */
-async function cachePartFilesSteps(
+export async function cachePartFilesSteps(
     ctx: LoadContext,
-    { insertableId, generated, elementPath, microversionId }: InsertableTarget,
+    { insertableId, release, studio, subject }: PartFilesTarget,
     { parameters, records }: Configuration
 ): Promise<ThumbnailUrls> {
-    const subject = { elementId: elementPath.elementId, microversionId };
-    const release = generated?.partFiles;
-    if (!generated || release === undefined) {
+    if (release === undefined) {
         return thumbnailUrls(subject.elementId, subject.microversionId);
     }
-    const studio = generated.key;
     const cached = await ctx.step.do(`part-files-${insertableId}`, async () =>
         [...(await cachedConfigurations(ctx.env.PARTS, release, studio))].map(
             ([key, kinds]) => ({ key, kinds: [...kinds] })
@@ -443,17 +462,32 @@ function findMateConnectorStep(
     );
 }
 
+/** A placed studio's set and key, and where it sits in its group, which placement decides. */
+export interface PlacedStudio {
+    set: string;
+    studioKey: string;
+    sortOrder: number;
+}
+
 /**
  * Only `parsed` is overwritten, so a reload keeps the user's flags. Sort order
- * is maintained by the group's save, which knows the tab order.
+ * is maintained by the group's save, which knows the tab order, but for a
+ * placed studio's.
  */
 export async function saveInsertable(
     db: Db,
     target: InsertableTarget,
-    parsed: ParsedInsertable
+    parsed: ParsedInsertable,
+    placed?: PlacedStudio
 ): Promise<void> {
     const configuration = parsed.configuration;
+    const generated = placed
+        ? { set: placed.set, key: placed.studioKey }
+        : target.generated;
     const reloaded = {
+        // A placed studio adopts a row loaded from its frontend tab
+        documentId: target.elementPath.documentId,
+        elementId: target.elementPath.elementId,
         name: target.name,
         elementType: target.elementType,
         microversionId: target.microversionId,
@@ -465,11 +499,13 @@ export async function saveInsertable(
         fastenInfo: parsed.fastenInfo,
         isOpenComposite: parsed.isOpenComposite,
         partMetadata: parsed.partMetadata,
-        isGenerated: parsed.isGenerated,
+        partSet: generated?.set ?? null,
+        studioKey: generated?.key ?? null,
         buildIssues: parsed.buildIssues,
         lastLoadedAt: new Date(),
         // Not an editor's to change: a generated part fastens
-        ...(target.generated !== undefined && { fastenDisabled: false })
+        ...(generated !== undefined && { fastenDisabled: false }),
+        ...(placed !== undefined && { sortOrder: placed.sortOrder })
     };
 
     const insertableWrite = db
@@ -478,8 +514,6 @@ export async function saveInsertable(
             id: target.insertableId,
             libraryId: target.libraryId,
             groupId: target.groupId,
-            documentId: target.elementPath.documentId,
-            elementId: target.elementPath.elementId,
             sortOrder: target.sortOrder,
             // Only on insert, so an existing row keeps the user's choices.
             isVisible: false,
