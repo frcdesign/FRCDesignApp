@@ -5,6 +5,7 @@ import {
 } from "../../lib/onshape/path";
 import { ElementType } from "../../lib/onshape/element-type";
 import { Vendor } from "./vendors";
+import { type LibraryId } from "./library-id";
 
 export interface InsertableOut {
     id: string;
@@ -54,4 +55,10 @@ export interface LibraryOut {
     groupOrder: string[];
     groups: Groups;
     insertables: Insertables;
+}
+
+/** Every cache version a `?v=` is keyed by, in one fetch. */
+export interface VersionsOut {
+    libraries: Record<LibraryId, number>;
+    featureScripts: number;
 }

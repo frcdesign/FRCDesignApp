@@ -1275,9 +1275,10 @@ The request is pinned to FRCDesignLib's cache version (`?v=`, as
 - A load that changes the library bumps the version, after it stores the set.
 - A new version is a new url and query key (`fastenerSetQueryKey`), so it
   fetches. The last version's answer stays up meanwhile.
-- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`. A `LIBRARY`
-  push or a reconnect refreshes it in FRCDesignLib's pages. Elsewhere, it's
-  asked again as the panel or callout opens, at most once a minute.
+- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`, read out
+  of `/versions`. A `LIBRARY` push sets it in FRCDesignLib's pages, and a
+  reconnect refetches it. Elsewhere, `/versions` is asked again as the panel or
+  callout opens, at most once a minute.
 
 The panel is a `ParameterGrid` of the configuration dialog's own inputs
 (`ParameterInput`), in groups (`ParameterGroup`), as an Onshape feature

@@ -43,7 +43,6 @@ It is not:
 `src/backend/features/featurescripts/routes.ts`
 
 ```text
-GET    /api/featurescripts-version           the cache version keying the list
 GET    /api/featurescripts?v=                every feature, the same for every caller, immutable under its version
 GET    /api/featurescripts/icons/:hash       a feature's icon from R2, by its SVG's SHA-256, sandboxed
 GET    /api/featurescripts/favorites         the caller's favorites, oldest first
@@ -395,12 +394,12 @@ place, so only step 1 can find its example.
 1. **FeatureScripts** sits in the page picker under Utilities, offered
    everywhere: browsing needs no document. Its page has no library search row
    or insert location, and themes the app in `AppColor.FEATURESCRIPTS`.
-2. The route reads `GET /api/featurescripts-version`, then
-   `GET /api/featurescripts?v=`. The list answers every feature in
+2. The route reads the FeatureScripts' cache version from `GET /api/versions`
+   (see [platform.md](./platform.md#caching)), then `GET /api/featurescripts?v=`. The list answers every feature in
    `categories.ts`'s order, an unlisted one last, with its problems:
    `NO_EXAMPLE`, `NO_ICON` and `NO_CATEGORY`. It is the same for every caller, so it is cached as a
-   library is. Hovering the page picker fetches the version ahead, as it does
-   each library's, so picking the tab has nothing to wait for.
+   library is. Hovering the page picker fetches the versions ahead, so picking
+   the tab has nothing to wait for.
    The client leaves out the features the owner hid (`isHidden`) unless the
    owner is looking. A favorite of a hidden feature is kept, and left out of
    the list with it.

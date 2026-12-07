@@ -376,6 +376,6 @@ export async function createShellGroup(
         .onConflictDoNothing();
     // Library responses are pinned to the version, so the row is unreachable until
     // it bumps. The search index is unaffected: the shell has no insertables.
-    await bumpLibraryVersion(db, params.libraryId);
-    await pushLibraryChanged(env, params.libraryId);
+    const version = await bumpLibraryVersion(db, params.libraryId);
+    await pushLibraryChanged(env, params.libraryId, version);
 }

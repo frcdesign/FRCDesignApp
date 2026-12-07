@@ -39,7 +39,8 @@ describe("the push hub", () => {
         const ftc = await connect(LibraryId.CONFIG_LIB);
         const message: PushMessage = {
             type: PushType.LIBRARY,
-            libraryId: LibraryId.FRC_DESIGN_LIB
+            libraryId: LibraryId.FRC_DESIGN_LIB,
+            version: 2
         };
 
         await getClientRelay(env).broadcast(message);

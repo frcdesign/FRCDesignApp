@@ -1,4 +1,4 @@
-/** Nothing private: a push says what changed, and the client refetches under its own access. */
+/** Nothing private: a push says what changed and its new cache version, and the client refetches under its own access. */
 import type { LibraryId } from "../library/library-id";
 import type { JobStatus } from "../load/contract";
 import type { ConfigurationKey } from "../configurations/contract";
@@ -23,6 +23,7 @@ export interface JobsPush {
 export interface LibraryPush {
     type: PushType.LIBRARY;
     libraryId: LibraryId;
+    version: number;
 }
 
 /** A configuration's thumbnail finished rendering. */
@@ -50,6 +51,7 @@ export interface AssemblyJobPush {
 /** A record of a FeatureScript was stored, so their cache version moved. */
 export interface FeatureScriptsPush {
     type: PushType.FEATURESCRIPTS;
+    version: number;
 }
 
 export type PushMessage =

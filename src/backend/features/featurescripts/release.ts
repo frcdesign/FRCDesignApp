@@ -19,7 +19,7 @@ import {
     featureScripts,
     featureScriptsDocument
 } from "./schema";
-import { ICON_PREFIX, iconKey } from "./store";
+import { getCacheVersion, ICON_PREFIX, iconKey } from "./store";
 
 /** An icon is stored before the row naming it, as a thumbnail is. */
 const STALE_ICON_GRACE_MS = 60 * 60 * 1000;
@@ -197,7 +197,7 @@ export async function storeFeatureScript(
             })
     ];
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
-    await pushFeatureScriptsChanged(env);
+    await pushFeatureScriptsChanged(env, await getCacheVersion(db));
 
     // Not fatal: what's left behind goes with a later record's cleanup.
     try {

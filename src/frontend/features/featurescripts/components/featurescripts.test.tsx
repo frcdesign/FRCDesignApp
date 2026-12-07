@@ -21,9 +21,12 @@ import {
     accessDataQueryKey,
     featureScriptStatsQueryKey,
     featureScriptFavoritesQueryKey,
-    featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
+    featureScriptsQueryKey
 } from "../../../lib/query-keys";
+import {
+    seedVersions,
+    testVersions
+} from "../../../../__test_utils__/versions";
 import {
     AccessLevel,
     type AccessData
@@ -68,7 +71,7 @@ const ASSEMBLY = { ...PART_STUDIO, elementType: ElementType.ASSEMBLY } as const;
 
 function renderMenu(feature: FeatureScriptOut) {
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
+    seedVersions(queryClient);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
         workspaceId: "w-1",
@@ -209,7 +212,7 @@ function renderList(
     const level = options.owner ? AccessLevel.OWNER : AccessLevel.USER;
     updateUiState({ accessLevel: level });
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
+    seedVersions(queryClient);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
         workspaceId: "w-1",
@@ -430,8 +433,8 @@ describe("loadFeatureScripts", () => {
     it("loads while the browser reports offline", async () => {
         apiGet.mockImplementation((path: string) =>
             Promise.resolve(
-                path === "/featurescripts-version"
-                    ? { version: 3 }
+                path === "/versions"
+                    ? testVersions({ featureScripts: 3 })
                     : { features: [] }
             )
         );

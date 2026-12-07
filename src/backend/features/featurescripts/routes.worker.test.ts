@@ -18,6 +18,7 @@ import {
     type FeatureScriptStatsOut,
     type FeatureScriptsOut
 } from "./contract";
+import { type VersionsOut } from "../library/contract";
 import { featureScripts, featureScriptsDocument } from "./schema";
 import { iconKey } from "./store";
 import { AccessLevel } from "../auth/access-level";
@@ -77,18 +78,18 @@ describe("featurescripts routes", () => {
         vi.restoreAllMocks();
     });
 
-    it("GET /featurescripts-version answers the cache version, 0 before a record", async () => {
+    it("GET /versions answers the FeatureScripts' cache version, 0 before a record", async () => {
         const app = createTestApp();
-        const before = await app.request(
-            "/api/featurescripts-version",
-            {},
-            env
-        );
-        expect(await before.json()).toEqual({ version: 0 });
+        const before: VersionsOut = await (
+            await app.request("/api/versions", {}, env)
+        ).json();
+        expect(before.featureScripts).toBe(0);
 
         await seed();
-        const after = await app.request("/api/featurescripts-version", {}, env);
-        expect(await after.json()).toEqual({ version: 3 });
+        const after: VersionsOut = await (
+            await app.request("/api/versions", {}, env)
+        ).json();
+        expect(after.featureScripts).toBe(3);
     });
 
     it("GET /featurescripts lists the features in categories.ts's order, an unlisted one last, with its problems", async () => {
@@ -304,12 +305,10 @@ describe("featurescripts routes", () => {
         );
         expect(res.status).toBe(200);
 
-        const version = await owner.request(
-            "/api/featurescripts-version",
-            {},
-            env
-        );
-        expect(await version.json()).toEqual({ version: 4 });
+        const versions: VersionsOut = await (
+            await owner.request("/api/versions", {}, env)
+        ).json();
+        expect(versions.featureScripts).toBe(4);
         const list = await owner.request("/api/featurescripts?v=4", {}, env);
         const body: FeatureScriptsOut = await list.json();
         expect(

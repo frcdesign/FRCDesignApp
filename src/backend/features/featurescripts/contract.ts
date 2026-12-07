@@ -75,10 +75,6 @@ export interface FeatureScriptStats {
 /** By feature id; a feature nobody has added or favorited is absent. */
 export type FeatureScriptStatsOut = Record<string, FeatureScriptStats>;
 
-export interface FeatureScriptsVersionOut {
-    version: number;
-}
-
 /** Left out of everyone's list but the owner's. */
 export function isHidden(feature: FeatureScriptOut): boolean {
     return !feature.isVisible;

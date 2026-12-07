@@ -20,15 +20,14 @@ import {
     addFeatureScriptBody,
     type FeatureScriptFavoritesOut,
     type FeatureScriptStatsOut,
-    featureScriptVisibilityBody,
-    type FeatureScriptsVersionOut
+    featureScriptVisibilityBody
 } from "./contract";
 import {
     featureScriptFavorites,
     featureScripts,
     featureScriptsDocument
 } from "./schema";
-import { getCacheVersion, getFeatureScriptsOut, iconKey } from "./store";
+import { getFeatureScriptsOut, iconKey } from "./store";
 import { trackFeatureAdd } from "../analytics/tracking";
 import {
     dailyFeatureScriptMetrics,
@@ -37,17 +36,7 @@ import {
 
 export const featureScriptRoutes = getApp();
 
-/** GET /api/featurescripts-version — keys the `?v=` below. */
-featureScriptRoutes.get(
-    "/featurescripts-version",
-    cacheMiddleware(),
-    async (c) =>
-        c.json({
-            version: await getCacheVersion(getDb(c.env.DB))
-        } satisfies FeatureScriptsVersionOut)
-);
-
-/** GET /api/featurescripts?v=:cacheVersion. The same for every caller: the client hides what only the owner sees. */
+/** GET /api/featurescripts?v=:cacheVersion, keyed by `/versions`. The same for every caller: the client hides what only the owner sees. */
 featureScriptRoutes.get(
     "/featurescripts",
     cacheMiddleware(CachePolicy.PUBLIC_CACHE),
