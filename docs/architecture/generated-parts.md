@@ -13,7 +13,9 @@ favorites, thumbnails and the insert menu treat them like any other part. Only
 the source of their records differs: a load reads them from the manifest
 `fs release` writes beside the Part Studios, rather than asking Onshape about
 each configuration. So they have no indexing limit and no admin indexing
-controls.
+controls. A set whose release record has been posted is placed from that
+record instead, and a load leaves its tabs and manifest alone (see
+[releases.md](./releases.md)).
 
 Parts modeled by hand aren't generated, whatever their configuration.
 
@@ -103,8 +105,10 @@ serves them from (`serveCachedFile`):
 
 ## Storage
 
-**D1** `insertables.is_generated` — whether the tab is a generated Part Studio.
-Written by each load.
+**D1** `insertables.part_set` and `insertables.studio_key` — the set and
+studio a generated Part Studio is; null for one modeled by hand. Written by
+each load and each placement, unique per group. The API sends `isGenerated`
+as `part_set !== null`.
 
 The records themselves are stored as any indexed insertable's are: the
 default's in `insertables.part_metadata`, the rest in `configurations.records`.
@@ -147,7 +151,8 @@ kept so a failed upload needn't render again.
 
 `loadGroup`, after reading the document's contents:
 
-1. `findManifestTabs` finds the version's file tabs named `*.parts.json`. With
+1. `findManifestTabs` finds the version's file tabs named `*.parts.json`,
+   leaving out a set with a stored release, which placement writes. With
    none, no tab is generated, and the load goes on as for any document.
 2. `readGeneratedTabsStep` downloads each (`getBlobText`, one call each),
    checks it (`parseManifest`), and stores its catalog and features in
@@ -331,8 +336,9 @@ insert and fasten switch. The library list's rows don't mark it.
   downloaded once a browser either way.
 - **Parameters and fasten info still come from Onshape.** They describe the
   Part Studio inserted into Onshape, not the part's files.
-- **A flag on the insertable, and the rest in `generated_sets`.** An insertable
-  only needs to know it's generated. What belongs to the whole set (its
+- **Its set and studio on the insertable, and the rest in `generated_sets`.**
+  An insertable knows which studio of which set it is, so its files and its
+  place in a release are found from it. What belongs to the whole set (its
   catalog, and which tab and feature each studio is) is stored once, with the
   set.
 

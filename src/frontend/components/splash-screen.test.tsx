@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LibraryId } from "@backend/features/library/library-id";
 import { Hint } from "@backend/features/hints/contract";
@@ -8,6 +8,7 @@ import { apiPost } from "../lib/api-client";
 import { UtilityTab } from "../lib/app-tab";
 import { getUiState, updateUiState } from "../lib/ui-state";
 import { SplashScreen } from "./splash-screen";
+import { showSplashScreenAgain } from "./splash-screen-again";
 
 const { navigateToTab, access } = vi.hoisted(() => ({
     navigateToTab: vi.fn(),
@@ -110,5 +111,19 @@ describe("the splash screen", () => {
         access.isPending = true;
         renderWithProviders(<SplashScreen />);
         expect(screen.queryByText(TITLE)).toBeNull();
+    });
+
+    it("shows again when Testing asks, until it is closed", async () => {
+        const user = userEvent.setup();
+        updateUiState({ tabId: LibraryId.FRC_DESIGN_LIB });
+        access.seenHints = [Hint.SAW_SPLASH_SCREEN];
+        renderWithProviders(<SplashScreen />);
+        expect(screen.queryByText(TITLE)).toBeNull();
+
+        act(() => showSplashScreenAgain());
+        expect(await screen.findByText(TITLE)).toBeTruthy();
+
+        await user.keyboard("{Escape}");
+        await waitFor(() => expect(screen.queryByText(TITLE)).toBeNull());
     });
 });

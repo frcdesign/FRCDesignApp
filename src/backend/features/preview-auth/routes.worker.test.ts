@@ -2,12 +2,14 @@ import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTestApp, jsonRequest } from "../../../__test_utils__";
 import { getOnshapeApiFromSessionId } from "../auth/request-auth";
-import { getSession } from "../auth/session";
+import { getSession, saveSession } from "../auth/session";
 import { exchangeCode, mintCode } from "./grants";
-import { TOKEN_PATH } from "./staging-token";
+import { SETTINGS_PATH, TOKEN_PATH } from "./staging-token";
+import { getPreviewSettings } from "../environments/settings";
 
 const STAGING = { ...env, ENVIRONMENT: "staging" };
 const HOUR = 3600_000;
+const DOCUMENT = "a".repeat(24);
 
 async function stagingSession(
     sessionId: string,
@@ -117,6 +119,67 @@ describe("staging's token handoff", () => {
             accessToken: "new-token",
             expiresAt,
             stagingHandle: "the-handle"
+        });
+    });
+
+    it("saves a handle's user's FeatureScript document", async () => {
+        const save = (handle: string, featureScriptDocumentId: string) =>
+            createTestApp().request(
+                SETTINGS_PATH,
+                {
+                    ...jsonRequest("PUT", { featureScriptDocumentId }),
+                    headers: {
+                        Authorization: `Bearer ${handle}`,
+                        "Content-Type": "application/json"
+                    }
+                },
+                STAGING
+            );
+        const handle = await handleFor();
+        expect((await save(handle, DOCUMENT)).status).toBe(200);
+        expect(await getPreviewSettings(env.DB, "user")).toEqual({
+            featureScriptDocumentId: DOCUMENT
+        });
+        expect((await save("nope", DOCUMENT)).status).toBe(401);
+    });
+
+    it("sets a Preview's FeatureScript document on staging, and in its session", async () => {
+        const handle = await handleFor();
+        await saveSession(env.KV, "preview-session", {
+            accessToken: "token",
+            refreshToken: "",
+            expiresAt: Date.now() + HOUR,
+            userId: "user",
+            stagingHandle: handle
+        });
+        // Staging's own routes answer the Preview's call to staging.
+        vi.spyOn(globalThis, "fetch").mockImplementation((input, init) =>
+            Promise.resolve(
+                createTestApp().request(
+                    new URL(input instanceof Request ? input.url : input)
+                        .pathname,
+                    init,
+                    STAGING
+                )
+            )
+        );
+        const res = await createTestApp({ userId: "user" }).request(
+            "/api/environments/settings",
+            {
+                ...jsonRequest("PUT", { featureScriptDocument: DOCUMENT }),
+                headers: {
+                    "Content-Type": "application/json",
+                    Cookie: "__Host-frc-design-app-session=preview-session"
+                }
+            },
+            { ...env, ENVIRONMENT: "preview" }
+        );
+        expect(await res.json()).toEqual({ featureScriptDocumentId: DOCUMENT });
+        expect(await getPreviewSettings(env.DB, "user")).toEqual({
+            featureScriptDocumentId: DOCUMENT
+        });
+        expect(await getSession(env.KV, "preview-session")).toMatchObject({
+            featureScriptDocumentId: DOCUMENT
         });
     });
 });

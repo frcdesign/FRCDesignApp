@@ -33,7 +33,7 @@ beforeAll(async () => {
         const model = build(evaluator, ref!, combination);
         BUILT.set(record?.name ?? JSON.stringify(combination), { combination, model, parts: model.parts() });
     }
-}, 600_000);
+}, 1_200_000);
 
 const built = (name: string): Built => {
     const found = BUILT.get(name);

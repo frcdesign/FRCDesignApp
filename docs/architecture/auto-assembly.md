@@ -34,7 +34,9 @@ them into FRCDesign's Fasteners library document, Part Studios and all, not to
 its public frontend document. They're generated parts (see
 [generated-parts.md](./generated-parts.md)): loading FRCDesignLib's Fasteners
 group stores the manifest's catalog and loads each studio, and Auto Assembly
-reads both (`FastenerSet`). The hole scan is the app's own
+reads both (`FastenerSet`). Once the set's release is posted, its catalog
+comes from the release instead, and its studios are placed (see
+[releases.md](./releases.md)). The hole scan is the app's own
 (`src/backend/features/auto-assembly/hole-scan.fs`), beside the code that
 parses its answer.
 
@@ -744,8 +746,9 @@ type StudioScan = z.infer<typeof scanSchema>;
 `src/backend/features/auto-assembly/studios.ts`
 
 ```ts
-// The catalog FRCDesignLib's last load stored and each kind's loaded studio;
-// undefined until there are both, or when the catalog isn't one this reads.
+// The catalog of the set's release, else the one FRCDesignLib's last load
+// stored, and each kind's studio; undefined until there are both, or when
+// the catalog isn't one this reads.
 async function getFastenerSet(
     db: Db,
     libraryId: LibraryId = FASTENER_LIBRARY
@@ -1119,10 +1122,12 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
 
 - **HTTP cache** `GET /api/auto-assembly/parts?v=` — public and immutable for a
   year, by FRCDesignLib's cache version and the build.
-- **D1** `generated_sets` (`fasteners` in FRCDesignLib) and the Fasteners
-  group's insertables — the catalog and each kind's studio (its parameters and
-  where it's released), as the group's last load stored them; read, never
-  written, here (see [generated-parts.md](./generated-parts.md)).
+- **D1** `releases` and `release_studios` (the `fasteners` set), else
+  `generated_sets` (`fasteners` in FRCDesignLib), and FRCDesignLib's
+  insertables whose `part_set` is `fasteners` — the catalog and each kind's
+  studio (its parameters and where it's released), by `studio_key`. Read,
+  never written, here (see [generated-parts.md](./generated-parts.md) and
+  [releases.md](./releases.md)).
 - **KV** `auto-assembly-assembly:{pin}|{options}` — the assembly's
   definition, for a week (`definitions` in `assembly-read.ts`), with
   non-solids so the insert location reads it too. The pin is the

@@ -84,11 +84,12 @@ export function AppModalBody(props: AppModalBodyProps): ReactNode {
     );
 }
 
-/** A modal's actions. A lone child sits at the end; two split the row. */
+/** A modal's actions. A lone child sits at the end; two split the row, and wrap in a narrow panel. */
 export function AppModalFooter(props: PropsWithChildren): ReactNode {
     return (
         <Group
             justify="space-between"
+            wrap="wrap"
             p="sm"
             flex="0 0 auto"
             className={`${styles.frame} ${styles.dividerTop}`}

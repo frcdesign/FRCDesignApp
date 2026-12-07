@@ -315,6 +315,6 @@ export const feedbackBody = z
 export type FeedbackIn = z.input<typeof feedbackBody>;
 
 export interface FeedbackOut {
-    /** Quoted in the Discord post, so a report can be found from the app. */
+    /** Quoted in the Discord post, so a report can be found from the app; a repeated error's is the first's. */
     reportId: string;
 }

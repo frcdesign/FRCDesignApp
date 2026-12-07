@@ -237,10 +237,28 @@
     "settingsOnshapeAccount": "Onshape account",
     "settingsSignOut": "Sign out",
     "settingsAccessLevel": "Access level",
-    "settingsEmulateOnshape": "Emulate Onshape",
-    "settingsEmulateOnshapeOff": "Off",
-    "settingsEmulateOnshapePartStudio": "Part Studio",
-    "settingsEmulateOnshapeAssembly": "Assembly",
+    "settingsTesting": "Testing",
+    "testingEmulateOnshape": "Emulate Onshape",
+    "testingEmulateOnshapeOff": "Off",
+    "testingEmulateOnshapePartStudio": "Part Studio",
+    "testingEmulateOnshapeAssembly": "Assembly",
+    "testingVersionManagerLinks": "Version Manager links",
+    "testingAddLinks": "Add links",
+    "testingLinksAdded": "Linked a parent and a child",
+    "testingAddLinksFailed": "Failed to add links",
+    "testingSplashScreen": "Splash screen",
+    "testingShowAgain": "Show again",
+    "testingFeatureScriptDocument": "FeatureScript document",
+    "testingFeatureScriptDocumentDescription": "Where Push FeatureScripts writes.",
+    "testingSave": "Save",
+    "testingFeatureScriptDocumentSaved": "FeatureScript document saved",
+    "testingDocumentInvalid": "Not an Onshape document",
+    "testingCreateDocument": "Create document",
+    "testingDocumentCreated": "Document created",
+    "testingCreateDocumentFailed": "Failed to create a document",
+    "testingSettingsLoading": "Loading settings...",
+    "testingSettingsFailed": "Failed to load settings",
+    "testingSignIn": "Sign in",
     "settingsOutdatedDocuments": "Outdated documents",
     "settingsAllDocuments": "All documents",
     "settingsAdminTeamMembers": "Admin team members",
@@ -1057,7 +1075,7 @@
     "featureScriptsProblemNoExample": "No example",
     "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder.",
     "featureScriptsProblemNoIcon": "No icon",
-    "featureScriptsProblemNoIconTip": "Release it again to write \"{name} icon.svg\".",
+    "featureScriptsProblemNoIconTip": "Give it an \"Icon\", then release it again.",
     "featureScriptsProblemLoadFailed": "Failed to load",
     "featureScriptsProblemLoadFailedTip": "The last load of this feature failed. Reload to try again.",
     "featureScriptsFavorites": "Favorites",
@@ -1135,7 +1153,40 @@
             }
         }
     ],
+    "featureScriptsLastLoadReleasedLoaded": [
+        {
+            "declarations": [
+                "input when",
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loaded {when}: 1 feature.",
+                "countPlural=other": "Loaded {when}: {formatted} features."
+            }
+        }
+    ],
+    "featureScriptsLastLoadReleasedLoadedWithFailures": [
+        {
+            "declarations": [
+                "input when",
+                "input failed",
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number",
+                "local failedFormatted = failed: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loaded {when}, but its 1 feature failed to load.",
+                "countPlural=other": "Loaded {when}, but {failedFormatted} of {formatted} features failed to load."
+            }
+        }
+    ],
     "featureScriptsLastLoadUpToDate": "{version} is loaded; checked {when}.",
+    "featureScriptsLastLoadReleasedUpToDate": "Up to date; checked {when}.",
     "featureScriptsLastLoadFailed": "The load of {version} failed {when}.",
     "featureScriptsLastLoadFailedEarly": "The last load failed {when}, before it read a version.",
     "featureScriptsLastLoadNone": "No load on record. Reload to start one.",
@@ -1293,13 +1344,6 @@
     "environmentMenuFailed": "Failed to load builds",
     "environmentMenuRateLimited": "GitHub rate limit reached",
     "environmentMenuSignIn": "Sign in to choose a build",
-    "environmentMenuPreviewSettings": "Preview settings",
-    "environmentMenuFeatureScriptDocument": "FeatureScript document",
-    "environmentMenuFeatureScriptDocumentDescription": "Where Push FeatureScripts writes.",
-    "environmentMenuBackendDocument": "The backend document",
-    "environmentMenuSave": "Save",
-    "environmentMenuUseBackend": "Use the backend document",
-    "environmentMenuSettingsInvalid": "Not an Onshape document",
     "seedTitle": "Seed",
     "seedLoading": "Loading the seed...",
     "seedFailed": "Failed to load the seed",
@@ -1343,11 +1387,28 @@
     "pushFeatureScriptsOverwrite": "Overwrite",
     "pushFeatureScriptsCancel": "Cancel",
     "pushFeatureScriptsNoAccessTitle": "Can't edit your FeatureScript document",
-    "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit in Preview settings, under Staging on staging.",
-    "pushFeatureScriptsBackToStaging": "Back to staging",
-    "demoReadOnly": "The demo document is read-only",
-    "demoDocument": "Demo document",
-    "demoDocumentOff": "Off",
-    "demoDocumentPartStudio": "Part Studio",
-    "demoDocumentAssembly": "Assembly"
+    "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit under Testing in the settings.",
+    "pushFeatureScriptsNoDocumentTitle": "No FeatureScript document",
+    "pushFeatureScriptsNoDocumentDescription": "Create or choose one under Testing in the settings.",
+    "pushFeatureScriptsOpenSettings": "Open settings",
+    "pushFeatureScriptsSignInTitle": "Sign in to Onshape",
+    "pushFeatureScriptsSignInDescription": "Push FeatureScripts writes to your Onshape document.",
+    "pushFeatureScriptsSignIn": "Sign in",
+    "pushFeatureScriptsBuilding": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Building {formatted} part set...",
+                "countPlural=other": "Building {formatted} part sets..."
+            }
+        }
+    ],
+    "pushFeatureScriptsRecording": "Versioning your document...",
+    "pushFeatureScriptsBuilt": "Pushed to your document's group",
+    "pushFeatureScriptsBuildFailed": "Failed to build: {error}"
 }

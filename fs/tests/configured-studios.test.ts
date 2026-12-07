@@ -19,6 +19,7 @@ import {
     LookupTable,
     Option,
     products,
+    readBackendLocations,
     readLocations
 } from "../src/cli/configured-studios.ts";
 import { writeLocations } from "../src/cli/configured-studios-node.ts";
@@ -516,12 +517,21 @@ describe("configured studios", () => {
         try {
             const definition = `${directory}/partTables.ts`;
             expect(readLocations(nodeFiles, definition)).toEqual({});
-            writeLocations(definition, "doc", { screw: "e1" });
+            writeLocations(definition, { documentId: "doc", elements: { screw: "e1" } });
             expect(fs.existsSync(`${directory}/partTables.studios.json`)).toBe(true);
             expect(fs.readFileSync(`${directory}/partTables.studios.json`, "utf8")).toBe(
                 '{\n  "documentId": "doc",\n  "elements": {\n    "screw": "e1"\n  }\n}\n'
             );
             expect(readLocations(nodeFiles, definition)).toEqual({ screw: { documentId: "doc", elementId: "e1" } });
+            expect(readBackendLocations(nodeFiles, definition)).toEqual({});
+
+            writeLocations(
+                definition,
+                { documentId: "doc", elements: { screw: "e1" } },
+                { documentId: "back", elements: { screw: "e2" } }
+            );
+            expect(readLocations(nodeFiles, definition)).toEqual({ screw: { documentId: "doc", elementId: "e1" } });
+            expect(readBackendLocations(nodeFiles, definition)).toEqual({ screw: { documentId: "back", elementId: "e2" } });
         } finally {
             fs.rmSync(directory, { recursive: true, force: true });
         }

@@ -255,7 +255,10 @@ describe("insertable routes", () => {
     });
 
     it("refuses to toggle fasten for a generated part", async () => {
-        await seedPartStudio(db, { isGenerated: true });
+        await seedPartStudio(db, {
+            partSet: "fasteners",
+            studioKey: "screw"
+        });
 
         const res = await createTestApp().request(
             `/api/toggle-insert-and-fasten/library/${TEST_LIBRARY_ID}/insertable/${TEST_PART_STUDIO_ID}`,
@@ -976,7 +979,7 @@ describe("insertable routes", () => {
         await seedPartStudio(db);
         await db
             .update(insertables)
-            .set({ isGenerated: true })
+            .set({ partSet: "fasteners", studioKey: "screw" })
             .where(eq(insertables.id, TEST_PART_STUDIO_ID));
         const getParts = vi.spyOn(PartsEndpoints, "getParts");
 

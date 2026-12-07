@@ -74,6 +74,8 @@ export interface VersionInfo {
     id: string;
     name: string;
     description?: string;
+    /** When it was made, ISO 8601. */
+    createdAt?: string;
     /** The document's microversion it holds, which is its workspace's while nothing changed since */
     microversion?: string;
 }

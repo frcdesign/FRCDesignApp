@@ -7,6 +7,7 @@
  * tabs, and deletes and commits nothing.
  */
 import type { PostOptions, QueryOptions } from "../../lib/query-params";
+import type { BundledFile, FeatureScriptBundle } from "./bundle";
 import type { PushConflict, PushResult } from "./contract";
 import {
     contentHash,
@@ -17,25 +18,7 @@ import {
     withRecord
 } from "./imports";
 
-/** A FeatureScript the branch changed, as the build bundled it. */
-export interface BundledFile {
-    /** Relative to the code folder, using /. */
-    path: string;
-    code: string;
-    /** `contentHash` of the file at the merge-base; undefined if it wasn't there. */
-    base?: string;
-}
-
-export interface FeatureScriptBundle {
-    /** The branch named in push records. */
-    branch: string;
-    /** What the branch changed since its merge-base with staging, or every file on staging and main. */
-    files: BundledFile[];
-    /** Every FeatureScript and image in the code folder, which imports name; images are pushed by `fs`, never here. */
-    paths: string[];
-    /** The backend document's tab of each path, from fs-studios.json. */
-    backendElementIds: Record<string, string>;
-}
+export type { BundledFile, FeatureScriptBundle };
 
 /** What the push asks of Onshape; `OnshapeApi` has it. */
 export interface PushApi {
@@ -56,16 +39,11 @@ function basename(path: string): string {
     return path.slice(path.lastIndexOf("/") + 1);
 }
 
-/**
- * Each path's tab: by element id where fs-studios.json names one that's there,
- * else by file name, as a new tab is paired with its file.
- */
+/** Each path's tab, by file name, as a new tab is paired with its file. */
 export function pairTabs(
     elements: ElementInfo[],
-    paths: string[],
-    elementIds: Readonly<Record<string, string>>
+    paths: string[]
 ): Map<string, ElementInfo> {
-    const byId = new Map(elements.map((element) => [element.id, element]));
     const byName = new Map<string, ElementInfo>();
     for (const element of elements) {
         const name = fileNameOfTab(
@@ -76,10 +54,7 @@ export function pairTabs(
     }
     const tabs = new Map<string, ElementInfo>();
     for (const path of paths) {
-        const id = elementIds[path];
-        const tab =
-            (id === undefined ? undefined : byId.get(id)) ??
-            byName.get(basename(path));
+        const tab = byName.get(basename(path));
         if (tab !== undefined) tabs.set(path, tab);
     }
     return tabs;
@@ -107,13 +82,11 @@ export function importWaves(files: BundledFile[]): BundledFile[][] {
     return waves;
 }
 
-/** @param elementIds Each path's tab, when the document is the backend's. */
 export async function pushFeatureScripts(
     api: PushApi,
     bundle: FeatureScriptBundle,
     documentId: string,
-    overwrite: ReadonlySet<string>,
-    elementIds: Readonly<Record<string, string>> = {}
+    overwrite: ReadonlySet<string>
 ): Promise<PushResult> {
     const document = await api.get<{ defaultWorkspace: { id: string } }>(
         `/documents/${documentId}`
@@ -125,8 +98,7 @@ export async function pushFeatureScripts(
     const listTabs = async () =>
         pairTabs(
             await api.get<ElementInfo[]>(`/documents${workspace}/elements`),
-            paths,
-            elementIds
+            paths
         );
 
     let tabs = await listTabs();

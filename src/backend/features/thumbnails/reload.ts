@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { groups, insertables, PLACEHOLDER_VERSION_ID } from "../../db/schema";
 import {
@@ -129,7 +129,7 @@ export async function reloadInsertableThumbnail(
             versionId: insertables.versionId,
             elementId: insertables.elementId,
             microversionId: insertables.microversionId,
-            isGenerated: insertables.isGenerated,
+            isGenerated: isNotNull(insertables.partSet).mapWith(Boolean),
             buildIssues: insertables.buildIssues
         })
         .from(insertables)

@@ -148,8 +148,8 @@ npm run fs -- push featurescripts/fasteners
 npm run fs -- build fasteners
 ```
 
-They're built in the backend's main workspace, which every branch pushes to (see [Branches](fs-cli.md#branches)), so
-the last build, from whichever branch, is what's there. Each Part Studio is built as `<tab> (TEST)`, e.g.
+On the main branch they're built in the backend's main workspace, and on any other in the contributor's own
+document (see [Branches](fs-cli.md#branches)), so the last build is what's there. Each Part Studio is built as `<tab> (TEST)`, e.g.
 `Screw (TEST)`, from the Feature Studio as pushed: its tab found by
 name or created, the feature a build inserted before deleted, its configuration written, and its feature inserted from
 the Feature Studio as it is now and configured. Before any of it, the set's configurations are checked offline against
@@ -179,10 +179,13 @@ npm run fs -- release fasteners --minor -d "Added zinc screws"
 A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#releasing)):
 
 1. Pushes the set's Feature Studio, and what it imports, as it is in the repo over Onshape's, deleting nothing.
-2. Creates a version named e.g. `Fasteners - v1.2.0` in the backend document.
-3. Points its frontend document's Feature Studio of the same name (`fasteners.fs`) at that version, creating it if
+2. Builds each Part Studio in the backend's main workspace, named for the set too (`Screw (Fasteners)`, as sets share the
+   backend), in the tab recorded for it there, else the one of that name. Staging inserts from the backend's version
+   (see [Release records](fs-cli.md#release-records)), so the version holds them.
+3. Creates a version named e.g. `Fasteners - v1.2.0` in the backend document.
+4. Points its frontend document's Feature Studio of the same name (`fasteners.fs`) at that version, creating it if
    needed: a small generated studio re-exporting the backend's, as the FeatureScripts' frontend's are.
-4. Builds each Part Studio in the frontend document, from that studio as just pushed. Beside them it writes the
+5. Builds each Part Studio in the frontend document, from that studio as just pushed. Beside them it writes the
    set's render source, `fasteners.render.json` (see [rendering.md](rendering.md#rendering-for-frcdesignapp)), then
    its manifest as a file tab, `fasteners.parts.json`: the definition's manifest export with each studio's tab there (`elementId`) in place of where it was last released. The manifest names the release's folder in FRCDesignApp's parts
    cache (`partFiles`: `fasteners/v1.2.0`, or a test release's `test/fasteners/<branch>-<commit>`) and its render
@@ -203,8 +206,9 @@ A release, as `fs release` makes a FeatureScript's (see [Releasing](fs-cli.md#re
    change a released studio's key, as with its option ids. For now a release also takes a tab by its name, for tabs
    released before manifests named them (`TEMP:` in `fs/src/cli/parts.ts`). `fs build`'s `(TEST)` tabs are always found by
    name, since nothing records them.
-5. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
-   each tab), and writes the definition's `EXPORTS` again.
+6. Records where the Part Studios are in `<definition>.studios.json` beside the definition (the frontend document and
+   each tab, and under `backend`, the backend's), and writes the definition's `EXPORTS` again.
+7. Writes staging's release record (see [Release records](fs-cli.md#release-records)).
 A release on `staging` is soft and stops there (see [Soft and hard releases](fs-cli.md#soft-and-hard-releases)): check
 the Part Studios in the frontend. Once it reaches `main`, `fs publish` creates the version in the frontend document
 (`Fasteners - v1.2.0`).
@@ -212,8 +216,9 @@ FRCDesignApp loads the frontend's version (or holds it for approval). Releases a
 versions.
 
 Every other studio in the set's folder must be pushed and in sync first. Versions can't be deleted, so it asks for
-confirmation (`-y` skips it). A feature that fails to regenerate stops the release before anything is recorded; the
-backend version stays, so the next try takes the next version number.
+confirmation (`-y` skips it). A feature that fails to regenerate stops the release before anything is recorded: in the
+backend, before it's versioned, or in the frontend, where the backend version stays, so the next try takes the next
+version number.
 
 A release runs on the main branch only. Ask for one in a release file (`name = "fasteners"`; see
 [Release files](fs-cli.md#release-files)), which the Onshape workflow makes once its branch is merged, committing the
@@ -223,7 +228,7 @@ itself, and Auto Assembly reads the catalog the library stored from it, so a rel
 ### Test releases
 
 `--to DOC` makes a test release, to a library document instead (see [Documents](fs-cli.md#documents)), from any
-branch: to load a set into a local FRCDesignApp, say, before releasing it. It does steps 1 to 4 there, then always
+branch: to load a set into a local FRCDesignApp, say, before releasing it. It does steps 1 and 3 to 5 there, then always
 versions it, so FRCDesignApp
 can load it; the versions are named for the branch and commit (`Fasteners test - my-branch 1a2b3c4`), not numbered, and
 nothing is recorded or marked released: the frontend document and the next release's number are untouched.

@@ -375,11 +375,14 @@ what `useIsConnectedToOnshape` tests, so standalone hides them. Append what
 Onshape would send to exercise that UI:
 `?elementType=PARTSTUDIO&documentId=…&instanceType=w&instanceId=…&elementId=…`
 
-Or pick a Part Studio or Assembly under **Emulate Onshape** in the admin
-settings (`lib/onshape-emulation.ts`). It stands in for a launch in that
-browser tab, with placeholder ids, so the guarded pages and controls show:
-the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
-is mocked, so whatever they ask Onshape for fails. A real launch always wins.
+Or pick a Part Studio or Assembly under **Testing**, **Emulate Onshape**, in
+the settings (`lib/onshape-emulation.ts`); no `FORCE_SIGNED_IN` needed. It stands in for a launch in that browser tab,
+in a generated document the Worker answers for without calling Onshape
+(`lib/onshape/emulated/` in the backend), so the guarded pages work: the
+Version Manager, Auto Assembly, Mass Analysis, insert and derive. A call it
+doesn't cover fails naming the endpoint; add a function for it in
+`endpoints.ts`. A real launch always wins. **Add links** links the emulated
+document to a parent and a child, for the Version Manager.
 
 Local D1 starts empty, so a library renders "No groups found". Import a staging
 dump rather than reloading from Onshape, which spends the account's API

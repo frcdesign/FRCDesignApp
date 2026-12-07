@@ -33,6 +33,8 @@ import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
 import { renderRoutes } from "./features/generated-parts/render-routes";
+import { releaseRoutes } from "./features/releases/routes";
+import { serveAsset } from "./lib/assets";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -65,6 +67,7 @@ const apiRoutes = [
     editPartsRoutes,
     downloadRoutes,
     renderRoutes,
+    releaseRoutes,
     featureScriptRoutes,
     environmentRoutes,
     previewAuthRoutes,
@@ -76,7 +79,10 @@ const apiRoutes = [
 export function createApp(resolveAuth: AuthResolver) {
     const app = getApp();
 
-    // To Workers Logs. Static assets don't run the Worker, so they aren't logged.
+    // Before the middleware, so a chunk costs no auth lookup or log line.
+    app.get("/assets/*", serveAsset);
+
+    // To Workers Logs; the build's assets aren't logged.
     app.use("*", logger());
 
     app.use("*", bindAuth(resolveAuth));

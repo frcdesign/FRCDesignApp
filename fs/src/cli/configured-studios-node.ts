@@ -1,9 +1,9 @@
 /** The Node side of configured-studios.ts: writing where a definition's studios were released. */
 
 import * as fs from "node:fs";
-import { locationsPath, locationsText } from "./configured-studios.ts";
+import { type Locations, locationsPath, locationsText } from "./configured-studios.ts";
 
-/** Records where a definition's studios were released: the library's document, and each one's tab. */
-export function writeLocations(definition: string, documentId: string, elements: Readonly<Record<string, string>>): void {
-    fs.writeFileSync(locationsPath(definition), locationsText(documentId, elements));
+/** Records where a definition's studios were released: in its frontend, and in the backend. */
+export function writeLocations(definition: string, frontend: Locations, backend?: Locations): void {
+    fs.writeFileSync(locationsPath(definition), locationsText(frontend, backend));
 }

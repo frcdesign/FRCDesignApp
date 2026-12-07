@@ -54,6 +54,8 @@ project.inlang/*
 .fs.lock
 .fs-audit/
 .fs-render/
+# Release records, until fs posts them to the app (see docs/featurescripts/fs-cli.md#release-records)
+.fs-releases/
 
 # A Preview's wrangler configs, written by CI (scripts/environments/preview-config.ts)
 wrangler.preview.jsonc

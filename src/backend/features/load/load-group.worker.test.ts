@@ -15,6 +15,9 @@ import * as PartStudioEndpoints from "../../lib/onshape/endpoints/part-studios";
 import { featureList } from "../../../__test_utils__/feature-fixtures";
 import * as BlobEndpoints from "../../lib/onshape/endpoints/blob-elements";
 import { getGeneratedSet } from "../generated-parts/store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
+import { NUT_TAB } from "../../../__test_utils__/generated-fixtures";
 import * as ThumbnailStore from "../thumbnails/store";
 import { getDb } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
@@ -36,6 +39,7 @@ import {
     type LoadContext
 } from "./context";
 import { createLimiter } from "../../lib/limiter";
+import { ElementType } from "../../lib/onshape/element-type";
 import * as LoadCommonModule from "./context";
 import {
     FAKE_STEP,
@@ -105,7 +109,8 @@ function storedRow(
         elementId,
         microversionId: "mv-1",
         buildIssues,
-        sortOrder
+        sortOrder,
+        partSet: null
     };
 }
 
@@ -421,6 +426,62 @@ describe("loadGroup", () => {
                 catalog: { sizes: [{ id: "NO_10_32" }] }
             }
         );
+    });
+
+    it("places a released set in place of its tabs, reading no manifest of it", async () => {
+        await storePartSet(db, env.PARTS, partSetRecord());
+        // The nut's tab as the last load read it from its manifest
+        await db.insert(insertables).values({
+            id: "loaded-nut",
+            groupId: TEST_GROUP_ID,
+            libraryId: TEST_LIBRARY_ID,
+            documentId: `doc-${TEST_GROUP_ID}`,
+            elementId: NUT_TAB,
+            name: "Nut",
+            elementType: ElementType.PART_STUDIO,
+            microversionId: "mv-1",
+            versionId: "inst-1",
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
+        mockContents([
+            tab("e1"),
+            tab(NUT_TAB, "mv-2"),
+            tab("LOCKNUT_TAB"),
+            {
+                id: "manifest",
+                name: "fasteners.parts.json",
+                elementType: OnshapeElementType.BLOB,
+                microversionId: "mv-1"
+            }
+        ]);
+        const getConfiguration = vi
+            .spyOn(ConfigurationEndpoints, "getConfiguration")
+            .mockResolvedValue(NO_CONFIGURATION);
+        const getBlobText = vi.spyOn(BlobEndpoints, "getBlobText");
+
+        await loadGroup(CTX, LOADED_TARGET, false);
+
+        expect(getBlobText).not.toHaveBeenCalled();
+        expect(getConfiguration).toHaveBeenCalledOnce();
+        const rows = await db
+            .select()
+            .from(insertables)
+            .orderBy(asc(insertables.sortOrder))
+            .all();
+        expect(
+            rows.map((row) => [row.id === "loaded-nut", row.elementId])
+        ).toEqual([
+            [false, "e1"],
+            [true, "backend-nut"],
+            [false, "backend-locknut"]
+        ]);
+        // Each placed studio points at its release's version, not the group's
+        expect(rows.map((row) => row.versionId)).toEqual([
+            "v-2",
+            "bv-1",
+            "bv-1"
+        ]);
     });
 
     it("clears a new group's not-loaded issue once it saves", async () => {

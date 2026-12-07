@@ -21,7 +21,8 @@ import {
 } from "./contract";
 import * as Jobs from "./jobs";
 import * as WorkspaceCache from "./workspace-cache";
-import { addLink, getParentLinks } from "./links";
+import { addLink, getChildLinks, getParentLinks } from "./links";
+import { EMULATED_DOCUMENT } from "../../lib/onshape/emulated/ids";
 import { workspaceLinks } from "./schema";
 
 const db = getDb(env.DB);
@@ -221,6 +222,24 @@ describe("Version Manager routes", () => {
         expect(await res.json()).toMatchObject({
             message: "That document is already linked as a child."
         });
+    });
+
+    it("links the emulated document to its parent and child, once", async () => {
+        const robot = toWorkspacePath(
+            EMULATED_DOCUMENT.documentId,
+            EMULATED_DOCUMENT.workspaceId
+        );
+        expect((await post("/workspace-links/emulated", {})).status).toBe(200);
+        expect((await post("/workspace-links/emulated", {})).status).toBe(200);
+        expect(await getParentLinks(db, robot)).toHaveLength(1);
+        expect(await getChildLinks(db, robot)).toHaveLength(1);
+
+        const production = await app.request(
+            "/api/workspace-links/emulated",
+            jsonRequest("POST", {}),
+            { ...env, ENVIRONMENT: "production" }
+        );
+        expect(production.status).toBe(404);
     });
 
     it("names what it linked", async () => {

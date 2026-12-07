@@ -391,6 +391,16 @@ export class ConfiguredStudio {
     }
 }
 
+/** A studio's fields as JSON gave them back, as a `ConfiguredStudio`. */
+export function reviveStudio(fields: ConfiguredStudioFields): ConfiguredStudio {
+    return new ConfiguredStudio({
+        ...fields,
+        inputs: fields.inputs.map(
+            (input: InputFields) => new Input({ ...input, options: (input.options ?? []).map((option) => new Option(option)) })
+        )
+    });
+}
+
 const keyOf = (value: unknown): string => JSON.stringify(value);
 
 /**
@@ -782,19 +792,45 @@ export interface Location {
     elementId: string;
 }
 
-/** Each of a definition's released studios, by name; none before its first release. */
-export function readLocations(files: Files, definition: string): Record<string, Location> {
+/** A document, and each studio's tab in it by name. */
+export interface Locations {
+    documentId: string;
+    elements: Record<string, string>;
+}
+
+interface LocationsFile extends Locations {
+    /** Where a release built them in the backend, which staging inserts from. */
+    backend?: Locations;
+}
+
+function readLocationsFile(files: Files, definition: string): LocationsFile | undefined {
     const path = locationsPath(definition);
-    if (!files.stat(path)?.isFile) return {};
-    const data = JSON.parse(files.readText(path)) as { documentId: string; elements: Record<string, string> };
+    if (!files.stat(path)?.isFile) return undefined;
+    return JSON.parse(files.readText(path)) as LocationsFile;
+}
+
+function byName(locations: Locations | undefined): Record<string, Location> {
+    if (locations === undefined) return {};
     return Object.fromEntries(
-        Object.entries(data.elements).map(([name, elementId]) => [name, { documentId: data.documentId, elementId }])
+        Object.entries(locations.elements).map(([name, elementId]) => [name, { documentId: locations.documentId, elementId }])
     );
 }
 
-/** The text of a definition's locations file: the library's document, and each studio's tab. */
-export function locationsText(documentId: string, elements: Readonly<Record<string, string>>): string {
-    return dumpJson({ documentId, elements: { ...elements } }, 2) + "\n";
+/** Each of a definition's released studios in its frontend, by name; none before its first release. */
+export function readLocations(files: Files, definition: string): Record<string, Location> {
+    return byName(readLocationsFile(files, definition));
+}
+
+/** Each of a definition's released studios in the backend, by name. */
+export function readBackendLocations(files: Files, definition: string): Record<string, Location> {
+    return byName(readLocationsFile(files, definition)?.backend);
+}
+
+/** The text of a definition's locations file: the frontend's document and each studio's tab, then the backend's. */
+export function locationsText(frontend: Locations, backend?: Locations): string {
+    const file: LocationsFile = { documentId: frontend.documentId, elements: { ...frontend.elements } };
+    if (backend !== undefined) file.backend = { documentId: backend.documentId, elements: { ...backend.elements } };
+    return dumpJson(file, 2) + "\n";
 }
 
 /** How a feature names the Feature Studio defining it, when the Part Studio is in the same workspace. */

@@ -42,7 +42,7 @@ beforeAll(async () => {
             .flat()
             .map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref])
     );
-}, 60_000);
+}, 300_000);
 
 /** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
 function stepBounds(bytes: Uint8Array): [Vec3, Vec3] {

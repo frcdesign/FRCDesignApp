@@ -5,6 +5,7 @@ import { configurations, insertables } from "../../db/schema";
 import { getGeneratedSet } from "../generated-parts/store";
 import { type GeneratedFeature } from "../generated-parts/manifest";
 import { type LibraryId } from "../library/library-id";
+import { releasedFeatures, releasedPartSet } from "../releases/store";
 import { catalogSchema } from "./catalog";
 import {
     FASTENER_LIBRARY,
@@ -14,29 +15,49 @@ import {
     type FastenerStudio
 } from "./studios";
 
+/** The set's catalog and each studio's feature, from its release, else from the manifest its group last loaded. */
+interface StoredFastenerSet {
+    catalog: unknown;
+    features: Record<string, GeneratedFeature>;
+    /** The group a manifest was loaded from; undefined for a release, placed in every group of its frontend. */
+    groupId?: string;
+}
+
+async function storedFastenerSet(
+    db: Db,
+    libraryId: LibraryId
+): Promise<StoredFastenerSet | undefined> {
+    const released = await releasedPartSet(db, FASTENERS);
+    if (released) {
+        const features = await releasedFeatures(db, FASTENERS);
+        return {
+            catalog: released.catalog,
+            features: Object.fromEntries(
+                features.map(({ studioKey, feature }) => [studioKey, feature])
+            )
+        };
+    }
+    return getGeneratedSet(db, libraryId, FASTENERS);
+}
+
 /**
- * Its manifest's catalog and each kind's loaded studio; undefined until a load
- * has stored a catalog and every kind's studio, or when the stored catalog
- * isn't one Auto Assembly reads.
+ * Its catalog and each kind's loaded studio; undefined until a release or a
+ * load has stored a catalog and the library has every kind's studio, or when
+ * the stored catalog isn't one Auto Assembly reads.
  */
 export async function getFastenerSet(
     db: Db,
     libraryId: LibraryId = FASTENER_LIBRARY
 ): Promise<FastenerSet | undefined> {
-    const stored = await getGeneratedSet(db, libraryId, FASTENERS);
+    const stored = await storedFastenerSet(db, libraryId);
     const catalog = catalogSchema.safeParse(stored?.catalog);
     if (!stored || !catalog.success) {
         return undefined;
     }
-    // Each kind's tab, as the manifest the set's group loaded names it
-    const kindByElement = new Map(
-        Object.entries(stored.features).flatMap(([key, feature]) =>
-            isKind(key) ? [[feature.elementId, key] as const] : []
-        )
-    );
     const rows = await db
         .select({
             insertableId: insertables.id,
+            studioKey: insertables.studioKey,
             documentId: insertables.documentId,
             versionId: insertables.versionId,
             elementId: insertables.elementId,
@@ -50,15 +71,18 @@ export async function getFastenerSet(
         )
         .where(
             and(
-                eq(insertables.groupId, stored.groupId),
-                eq(insertables.isGenerated, true),
-                inArray(insertables.elementId, [...kindByElement.keys()])
+                eq(insertables.libraryId, libraryId),
+                stored.groupId === undefined
+                    ? undefined
+                    : eq(insertables.groupId, stored.groupId),
+                eq(insertables.partSet, FASTENERS),
+                inArray(insertables.studioKey, Object.values(FastenerKind))
             )
         );
     const studios: Partial<Record<FastenerKind, FastenerStudio>> = {};
     for (const row of rows) {
-        const kind = kindByElement.get(row.elementId);
-        if (!kind) {
+        const kind = row.studioKey;
+        if (!isKind(kind)) {
             continue;
         }
         studios[kind] = {
@@ -100,6 +124,6 @@ function topConnectorId(
     return `${mateConnectorId.slice(0, -bottom.length)}.${feature.topMateConnector}`;
 }
 
-function isKind(key: string | undefined): key is FastenerKind {
+function isKind(key: string | null): key is FastenerKind {
     return Object.values(FastenerKind).includes(key as FastenerKind);
 }

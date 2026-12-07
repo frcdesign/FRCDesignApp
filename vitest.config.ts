@@ -89,7 +89,9 @@ export default defineConfig({
                         "fs/tests/**/*.test.ts",
                         "featurescripts/**/*.test.ts"
                     ],
-                    testTimeout: 60000
+                    testTimeout: 60000,
+                    // After the other projects: the geometry tests' timeouts assume they don't share the CPU with them
+                    sequence: { groupOrder: 1 }
                 }
             },
             {
@@ -107,7 +109,8 @@ export default defineConfig({
                                 bindings: {
                                     TEST_MIGRATIONS: migrations,
                                     RENDER_TICKET_SECRET:
-                                        "test-render-ticket-secret"
+                                        "test-render-ticket-secret",
+                                    RELEASE_TOKEN: "test-release-token"
                                 },
                                 // Bound in Previews alone, which wrangler.jsonc doesn't declare.
                                 r2Buckets: ["SEED"]
