@@ -11,7 +11,7 @@ import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
+import { occ, shapeBounds, toPlain, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
@@ -25,7 +25,8 @@ beforeAll(async () => {
     config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-    studios = new Map((await partSetStudios(config, "bearings")).map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
+    const refs = (await Promise.all(["bearings", "standoffs"].map((set) => partSetStudios(config, set)))).flat();
+    studios = new Map(refs.map((ref) => [`${ref.partSet.name}/${ref.studio.name}`, ref]));
 }, 60_000);
 
 /** A STEP file's shape's bounds, read with OpenCascade, in the file's units. */
@@ -59,6 +60,41 @@ it.each([
     const [diameter, width] = diameterAndWidth(stepBounds(fs.readFileSync(join(config.codeDir, "bearings", "vendor", step))));
     expect(Math.abs(hi[0] - lo[0] - diameter / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[2] - lo[2] - width / 1000)).toBeLessThan(0.05e-3);
+}, 60_000);
+
+it.each([
+    [{ vendor: "REV", size: "HEX_3_8", length: "IN_3_4" }, "REV-21-2062.STEP"],
+    [{ vendor: "REV", size: "HEX_1_2", length: "IN_1_1_2" }, "REV-21-2810.STEP"]
+])("standoffs %j measure REV's model %s", (choices, step) => {
+    const ref = studios.get("standoffs/standoff")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const [lo, hi] = shapeBounds(model.parts().map((body) => body.shape!));
+    const built = [0, 1, 2].map((i) => hi[i]! - lo[i]!).sort((a, b) => a - b);
+    // OpenCascade reads them in millimeters
+    const [stepLo, stepHi] = stepBounds(fs.readFileSync(join(config.codeDir, "standoffs", "vendor", step)));
+    const measured = [0, 1, 2].map((i) => (stepHi[i]! - stepLo[i]!) / 1000).sort((a, b) => a - b);
+    for (const i of [0, 1, 2]) expect(Math.abs(built[i]! - measured[i]!)).toBeLessThan(0.05e-3);
+}, 60_000);
+
+it.each([
+    // Tapped through by its vendor; where its taps meet; and from each end, each tap a face of its own
+    [{ vendor: "REV", size: "HEX_3_8", length: "IN_2" }, [["THROUGH", 0]]],
+    [{ vendor: "MCMASTER", size: "ROUND_1_4", length: "IN_1_2" }, [["THROUGH", 0]]],
+    [{ vendor: "WCP", size: "HEX_3_8", length: "IN_2" }, [["BLIND", 0.5], ["BLIND", 0.5]]],
+    [{ vendor: "SWYFT", size: "ROUND_7_MM", length: "IN_3" }, [["BLIND", 0.75], ["BLIND", 0.75]]]
+])("standoffs %j are tapped #10-32 %j, with cosmetic threads", (choices, taps) => {
+    const ref = studios.get("standoffs/standoff")!;
+    const model = build(evaluator, ref, configuration(ref.studio, choices));
+    const faces = new Set(model.parts().flatMap((body) => body.faces));
+    const onFaces = model.attributes.filter((each) => faces.has(each.entity));
+    const holes = onFaces
+        .map((each) => ({ entity: each.entity, value: toPlain(each.value) as Record<string, any> }))
+        .filter(({ value }) => typeof value === "object" && value !== null && value.tapSize === "#10-32");
+    expect(holes.map(({ value }) => [value.endType, Math.round((value.tappedDepth / 0.0254) * 1000) / 1000])).toEqual(taps);
+    // Each tapped face has its own cosmetic thread
+    expect(new Set(holes.map(({ entity }) => entity)).size).toBe(taps.length);
+    const cosmetic = new Set(onFaces.filter((each) => each.name !== undefined).map((each) => each.entity));
+    for (const { entity } of holes) expect(cosmetic.has(entity)).toBe(true);
 }, 60_000);
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {

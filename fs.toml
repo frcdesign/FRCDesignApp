@@ -129,3 +129,17 @@ definition = "bushingTables.ts"
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# Round spacers for screws and shafts, and hex shaft spacers, from WCP, REV, AndyMark, ThriftyBot, Swyft and
+# McMaster-Carr. Not released yet: give it FRCDesignLib's spacers document (c4dcc85e670893bc8e75e785) as its frontend.
+[parts.spacers]
+title = "Spacers"
+folder = "spacers"
+definition = "spacerTables.ts"
+
+# #10-32 aluminum standoffs from REV, WCP, McMaster-Carr and Swyft, tapped from both ends. Not released yet: give it
+# FRCDesignLib's spacers document (c4dcc85e670893bc8e75e785) as its frontend.
+[parts.standoffs]
+title = "Standoffs"
+folder = "standoffs"
+definition = "standoffTables.ts"

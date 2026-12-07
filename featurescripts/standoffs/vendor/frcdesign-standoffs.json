@@ -1,0 +1,1597 @@
+{
+ "source": "https://app.frcdesign.org/api/configuration/insertable/{id}?v=1796314923675 (frc-design-lib)",
+ "parts": [
+  {
+   "name": "#10-32 Aluminum Standoff - 3/8\" Hex (REV)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "32208e83e803f946a0de2b7c",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "3/4\""
+      },
+      {
+       "id": "_3_8__Hex_3__L",
+       "name": "1\""
+      },
+      {
+       "id": "_3_8__Hex_4__L",
+       "name": "1-1/4\""
+      },
+      {
+       "id": "_3_8__Hex_5__L",
+       "name": "1-1/2\""
+      },
+      {
+       "id": "_3_8__Hex_6__L",
+       "name": "1-3/4\""
+      },
+      {
+       "id": "_3_8__Hex_7__L",
+       "name": "2\""
+      },
+      {
+       "id": "_3_8__Hex_8__L",
+       "name": "2-1/4\""
+      },
+      {
+       "id": "_1_2__Hex_2__L",
+       "name": "2-1/2\""
+      },
+      {
+       "id": "_1_2__Hex_2_1_2__L",
+       "name": "2-3/4\""
+      },
+      {
+       "id": "_1_2__Hex_4__L",
+       "name": "3\""
+      },
+      {
+       "id": "_1_2__Hex_4_1_2__L",
+       "name": "4\""
+      },
+      {
+       "id": "_5__L",
+       "name": "5\""
+      },
+      {
+       "id": "_6__L",
+       "name": "6\""
+      },
+      {
+       "id": "_8__L",
+       "name": "8\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 0.75\" L)",
+     "partNumber": "REV-21-2062"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_3__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1\" L)",
+     "partNumber": "REV-21-2063"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1.25\" L)",
+     "partNumber": "REV-21-2065"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1.5\" L)",
+     "partNumber": "REV-21-2066"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_6__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1.75\" L)",
+     "partNumber": "REV-21-2067"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_7__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2\" L)",
+     "partNumber": "REV-21-2068"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2.25\" L)",
+     "partNumber": "REV-21-2069"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2.5\" L)",
+     "partNumber": "REV-21-2070"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2.75\" L)",
+     "partNumber": "REV-21-2071"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3\" L)",
+     "partNumber": "REV-21-2072"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 4\" L)",
+     "partNumber": "REV-21-2073"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 5\" L)",
+     "partNumber": "REV-21-2074"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_6__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 6\" L)",
+     "partNumber": "REV-21-2075"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 8\" L)",
+     "partNumber": "REV-21-2553"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 1/2\" Hex (REV)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "4f9c5856935433f33fb5ca03",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "_1_2__Hex_2_1_2__L",
+     "options": [
+      {
+       "id": "_1_2__Hex_2__L",
+       "name": "1\""
+      },
+      {
+       "id": "_1_2__Hex_2_1_2__L",
+       "name": "1.5\""
+      },
+      {
+       "id": "_1_2__Hex_4__L",
+       "name": "2\""
+      },
+      {
+       "id": "_1_2__Hex_4_1_2__L",
+       "name": "2.5\""
+      },
+      {
+       "id": "_3_",
+       "name": "3\""
+      },
+      {
+       "id": "_4_",
+       "name": "4\""
+      },
+      {
+       "id": "_5_",
+       "name": "5\""
+      },
+      {
+       "id": "_6_",
+       "name": "6\""
+      },
+      {
+       "id": "_7_",
+       "name": "7\""
+      },
+      {
+       "id": "_8_",
+       "name": "8\""
+      },
+      {
+       "id": "_10_",
+       "name": "10\""
+      },
+      {
+       "id": "_12_",
+       "name": "12\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Aluminum Standoff (1-1/2\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2810"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2__L"
+     },
+     "name": "#10 Aluminum Standoff (1\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2809"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4__L"
+     },
+     "name": "#10 Aluminum Standoff (2\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2811"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4_1_2__L"
+     },
+     "name": "#10 Aluminum Standoff (2-1/2\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2812"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_"
+     },
+     "name": "#10 Aluminum Standoff (3\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2813"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_4_"
+     },
+     "name": "#10 Aluminum Standoff (4\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2815"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_5_"
+     },
+     "name": "#10 Aluminum Standoff (5\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2817"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_6_"
+     },
+     "name": "#10 Aluminum Standoff (6\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2819"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_7_"
+     },
+     "name": "#10 Aluminum Standoff (7\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2821"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_8_"
+     },
+     "name": "#10 Aluminum Standoff (8\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2823"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_10_"
+     },
+     "name": "#10 Aluminum Standoff (10\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2824"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_12_"
+     },
+     "name": "#10 Aluminum Standoff (12\" L, 1/2\" Hex Profile)",
+     "partNumber": "REV-21-2825"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 3/8\" Hex (WCP)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "ac020a87628df3fa49b82bc1",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "2\""
+      },
+      {
+       "id": "_3_8__Hex_3__L",
+       "name": "3\""
+      },
+      {
+       "id": "_3_8__Hex_4__L",
+       "name": "4\""
+      },
+      {
+       "id": "_3_8__Hex_5__L",
+       "name": "5\""
+      },
+      {
+       "id": "_3_8__Hex_6__L",
+       "name": "6\""
+      },
+      {
+       "id": "_3_8__Hex_7__L",
+       "name": "7\""
+      },
+      {
+       "id": "_3_8__Hex_8__L",
+       "name": "8\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Aluminum Standoff (2\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0230"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_3__L"
+     },
+     "name": "#10 Aluminum Standoff (3\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0312"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_4__L"
+     },
+     "name": "#10 Aluminum Standoff (4\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0313"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_5__L"
+     },
+     "name": "#10 Aluminum Standoff (5\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0314"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_6__L"
+     },
+     "name": "#10 Aluminum Standoff (6\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0315"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_7__L"
+     },
+     "name": "#10 Aluminum Standoff (7\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0316"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_8__L"
+     },
+     "name": "#10 Aluminum Standoff (8\" L, 3/8\" Hex Profile)",
+     "partNumber": "WCP-0317"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 1/2\" Hex (WCP)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "7ca58e2c65e369f51160b267",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "_1_2__Hex_2__L",
+     "options": [
+      {
+       "id": "_1_2__Hex_2__L",
+       "name": "2-1/2\""
+      },
+      {
+       "id": "_1_2__Hex_2_1_2__L",
+       "name": "3-1/2\""
+      },
+      {
+       "id": "_1_2__Hex_4__L",
+       "name": "4\""
+      },
+      {
+       "id": "_1_2__Hex_4_1_2__L",
+       "name": "4-1/2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Aluminum Standoff (2-1/2\" L, 1/2\" Hex Profile)",
+     "partNumber": "WCP-0599"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2_1_2__L"
+     },
+     "name": "#10 Aluminum Standoff (3-1/2\" L, 1/2\" Hex Profile)",
+     "partNumber": "WCP-0575"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4__L"
+     },
+     "name": "#10 Aluminum Standoff (4\" L, 1/2\" Hex Profile)",
+     "partNumber": "WCP-0506"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4_1_2__L"
+     },
+     "name": "#10 Aluminum Standoff (4-1/2\" L, 1/2\" Hex Profile)",
+     "partNumber": "WCP-0573"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 3/8\" Hex (MCM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "90edae9b997289184b8625fd",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "_1__L",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/8\""
+      },
+      {
+       "id": "_3_8__Hex_3__L",
+       "name": "3/16\""
+      },
+      {
+       "id": "_3_8__Hex_4__L",
+       "name": "1/4\""
+      },
+      {
+       "id": "_3_8__Hex_5__L",
+       "name": "5/16\""
+      },
+      {
+       "id": "_3_8__Hex_6__L",
+       "name": "3/8\""
+      },
+      {
+       "id": "_3_8__Hex_7__L",
+       "name": "7/16\""
+      },
+      {
+       "id": "_3_8__Hex_8__L",
+       "name": "1/2\""
+      },
+      {
+       "id": "_1_2__Hex_2__L",
+       "name": "9/16\""
+      },
+      {
+       "id": "_1_2__Hex_2_1_2__L",
+       "name": "5/8\""
+      },
+      {
+       "id": "_1_2__Hex_4__L",
+       "name": "11/16\""
+      },
+      {
+       "id": "_1_2__Hex_4_1_2__L",
+       "name": "3/4\""
+      },
+      {
+       "id": "_13_16__L",
+       "name": "13/16\""
+      },
+      {
+       "id": "_7_8__L",
+       "name": "7/8\""
+      },
+      {
+       "id": "_15_16__L",
+       "name": "15/16\""
+      },
+      {
+       "id": "_1__L",
+       "name": "1\""
+      },
+      {
+       "id": "_1_1_8__L",
+       "name": "1-1/8\""
+      },
+      {
+       "id": "_1_1_4__L",
+       "name": "1-1/4\""
+      },
+      {
+       "id": "_1_3_8__L",
+       "name": "1-3/8\""
+      },
+      {
+       "id": "_1_1_2__L",
+       "name": "1-1/2\""
+      },
+      {
+       "id": "_1_5_8__L",
+       "name": "1-5/8\""
+      },
+      {
+       "id": "_1_3_4__L",
+       "name": "1-3/4\""
+      },
+      {
+       "id": "_1_7_8__L",
+       "name": "1-7/8\""
+      },
+      {
+       "id": "_2__L",
+       "name": "2\""
+      },
+      {
+       "id": "_2_1_4__L",
+       "name": "2-1/4\""
+      },
+      {
+       "id": "_2_1_2__L",
+       "name": "2-1/2\""
+      },
+      {
+       "id": "_2_3_4__L",
+       "name": "2-3/4\""
+      },
+      {
+       "id": "_3__L",
+       "name": "3\""
+      },
+      {
+       "id": "_3_1_2__L",
+       "name": "3-1/2\""
+      },
+      {
+       "id": "_4__L",
+       "name": "4\""
+      },
+      {
+       "id": "_4_1_2__L",
+       "name": "4-1/2\""
+      },
+      {
+       "id": "_5__L",
+       "name": "5\""
+      },
+      {
+       "id": "_5_1_2__L",
+       "name": "5-1/2\""
+      },
+      {
+       "id": "_6__L",
+       "name": "6\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1\" L)",
+     "partNumber": "91780A300"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "Default"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1/8\" L)",
+     "partNumber": "91780A652"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_3__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3/16\" L)",
+     "partNumber": "91780A670"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1/4\" L)",
+     "partNumber": "91780A272"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 5/16\" L)",
+     "partNumber": "91780A653"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_6__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3/8\" L)",
+     "partNumber": "91780A280"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_7__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 7/16\" L)",
+     "partNumber": "91780A654"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1/2\" L)",
+     "partNumber": "91780A284"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 9/16\" L)",
+     "partNumber": "91780A655"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 5/8\" L)",
+     "partNumber": "91780A288"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 11/16\" L)",
+     "partNumber": "91780A656"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3/4\" L)",
+     "partNumber": "91780A292"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_13_16__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 13/16\" L)",
+     "partNumber": "91780A598"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_7_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 7/8\" L)",
+     "partNumber": "91780A599"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_15_16__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 15/16\" L)",
+     "partNumber": "91780A657"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_1_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 1/8\" L)",
+     "partNumber": "91780A600"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_1_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 1/4\" L)",
+     "partNumber": "91780A304"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_3_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 3/8\" L)",
+     "partNumber": "91780A601"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 1/2\" L)",
+     "partNumber": "91780A308"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_5_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 5/8\" L)",
+     "partNumber": "91780A602"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_3_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 3/4\" L)",
+     "partNumber": "91780A658"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_7_8__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 7/8\" L)",
+     "partNumber": "91780A603"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2\" L)",
+     "partNumber": "91780A343"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_2_1_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2 1/4\" L)",
+     "partNumber": "91780A659"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_2_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2 1/2\" L)",
+     "partNumber": "91780A078"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_2_3_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2 3/4\" L)",
+     "partNumber": "91780A660"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3\" L)",
+     "partNumber": "91780A082"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 3 1/2\" L)",
+     "partNumber": "91780A086"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 4\" L)",
+     "partNumber": "91780A090"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_4_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 4 1/2\" L)",
+     "partNumber": "91780A661"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 5\" L)",
+     "partNumber": "91780A662"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_5_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 5 1/2\" L)",
+     "partNumber": "91780A564"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_6__L"
+     },
+     "name": "#10-32 Aluminum Standoff (3/8\" Hex, 6\" L)",
+     "partNumber": "91780A094"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 1/4\" (MCM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "edb65cb253a29f14e152a778",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_DCGtPz5uP6iWHr",
+     "name": "Profile",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "Hex"
+      },
+      {
+       "id": "Round",
+       "name": "Round"
+      }
+     ]
+    },
+    {
+     "id": "Custom_Length",
+     "name": "Custom Length",
+     "type": "boolean",
+     "default": "false",
+     "options": []
+    },
+    {
+     "id": "List_1D1MYzLOKDR0U5",
+     "name": "Length",
+     "type": "enum",
+     "default": "_1_",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/8\""
+      },
+      {
+       "id": "_5_32_",
+       "name": "5/32\""
+      },
+      {
+       "id": "_3_16",
+       "name": "3/16\""
+      },
+      {
+       "id": "_7_32_",
+       "name": "7/32\""
+      },
+      {
+       "id": "_1_4_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_9_32_",
+       "name": "9/32\""
+      },
+      {
+       "id": "_5_16_",
+       "name": "5/16\""
+      },
+      {
+       "id": "_11_32_",
+       "name": "11/32\""
+      },
+      {
+       "id": "_3_8_",
+       "name": "3/8\""
+      },
+      {
+       "id": "_13_32_",
+       "name": "13/32\""
+      },
+      {
+       "id": "_7_16_",
+       "name": "7/16\""
+      },
+      {
+       "id": "_15_32_",
+       "name": "15/32\""
+      },
+      {
+       "id": "_1_2_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_9_16_",
+       "name": "9/16\""
+      },
+      {
+       "id": "_5_8_",
+       "name": "5/8\""
+      },
+      {
+       "id": "_3_4_",
+       "name": "3/4\""
+      },
+      {
+       "id": "_7_8_",
+       "name": "7/8\""
+      },
+      {
+       "id": "_1_",
+       "name": "1\""
+      },
+      {
+       "id": "_1_1_4_",
+       "name": "1-1/4\""
+      },
+      {
+       "id": "_1_1_2_",
+       "name": "1-1/2\""
+      },
+      {
+       "id": "_2_",
+       "name": "2\""
+      },
+      {
+       "id": "_2_1_4_",
+       "name": "2-1/4\""
+      },
+      {
+       "id": "_2_1_2_",
+       "name": "2-1/2\""
+      },
+      {
+       "id": "_3_",
+       "name": "3\""
+      },
+      {
+       "id": "_3_1_2_",
+       "name": "3-1/2\""
+      },
+      {
+       "id": "_4_",
+       "name": "4\""
+      },
+      {
+       "id": "Custom",
+       "name": "Custom"
+      }
+     ]
+    },
+    {
+     "id": "Custom_Length0",
+     "name": "Length",
+     "type": "quantity",
+     "default": "1.875 in",
+     "options": []
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10-32 Aluminum Standoff (1\" L, 1/4\" Hex)",
+     "partNumber": "91780A188"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "true"
+     },
+     "name": "#10-32 Aluminum Standoff (1\" L, 1/4\" Hex)",
+     "partNumber": "91780A188"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "Default"
+     },
+     "name": "#10-32 Aluminum Standoff (0.125\" L, 1/4\" Hex)",
+     "partNumber": "91780A181"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.1562\" L, 1/4\" Hex)",
+     "partNumber": "91780A410"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_16"
+     },
+     "name": "#10-32 Aluminum Standoff (0.1875\" L, 1/4\" Hex)",
+     "partNumber": "91780A182"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.2187\" L, 1/4\" Hex)",
+     "partNumber": "91780A414"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.25\" L, 1/4\" Hex)",
+     "partNumber": "91780A183"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_9_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.2813\" L, 1/4\" Hex)",
+     "partNumber": "91780A418"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_16_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.3125\" L, 1/4\" Hex)",
+     "partNumber": "91780A152"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_11_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.3438\" L, 1/4\" Hex)",
+     "partNumber": "91780A422"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.375\" L, 1/4\" Hex)",
+     "partNumber": "91780A184"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_13_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4063\" L, 1/4\" Hex)",
+     "partNumber": "91780A426"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_16_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4375\" L, 1/4\" Hex)",
+     "partNumber": "91780A430"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_15_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4688\" L, 1/4\" Hex)",
+     "partNumber": "91780A434"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.5\" L, 1/4\" Hex)",
+     "partNumber": "91780A185"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.625\" L, 1/4\" Hex)",
+     "partNumber": "91780A186"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.75\" L, 1/4\" Hex)",
+     "partNumber": "91780A187"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.875\" L, 1/4\" Hex)",
+     "partNumber": "91780A409"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_1_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (1.25\" L, 1/4\" Hex)",
+     "partNumber": "91780A189"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (1.5\" L, 1/4\" Hex)",
+     "partNumber": "91780A190"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (2\" L, 1/4\" Hex)",
+     "partNumber": "91780A176"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_2_1_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (2.25\" L, 1/4\" Hex)",
+     "partNumber": "91780A044"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_2_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (2.5\" L, 1/4\" Hex)",
+     "partNumber": "91780A048"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_"
+     },
+     "name": "#10-32 Aluminum Standoff (3\" L, 1/4\" Hex)",
+     "partNumber": "91780A052"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (3.5\" L, 1/4\" Hex)",
+     "partNumber": "91780A056"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Default",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (4\" L, 1/4\" Hex)",
+     "partNumber": "91780A060"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "true"
+     },
+     "name": "#10-32 Aluminum Standoff (1\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A476"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "Default"
+     },
+     "name": "#10-32 Aluminum Standoff (0.125\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A474"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.1562\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A494"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_16"
+     },
+     "name": "#10-32 Aluminum Standoff (0.1875\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A490"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.2187\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A498"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.25\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A405"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_9_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.2813\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A502"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_16_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.3125\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A466"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_11_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.3438\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A506"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.375\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A467"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_13_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4063\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A510"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_16_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4375\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A514"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_15_32_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.4688\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A518"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.5\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A468"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_9_16_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.5625\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A574"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_5_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.625\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A469"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.75\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A474"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_7_8_"
+     },
+     "name": "#10-32 Aluminum Standoff (0.875\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A475"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_"
+     },
+     "name": "#10-32 Aluminum Standoff (1\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A476"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_1_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (1.25\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A491"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_1_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (1.5\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A492"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (2\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A493"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_2_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (2.5\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A534"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_"
+     },
+     "name": "#10-32 Aluminum Standoff (3\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A544"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_3_1_2_"
+     },
+     "name": "#10-32 Aluminum Standoff (3.5\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A554"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "_4_"
+     },
+     "name": "#10-32 Aluminum Standoff (4\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A564"
+    },
+    {
+     "values": {
+      "List_DCGtPz5uP6iWHr": "Round",
+      "Custom_Length": "false",
+      "List_1D1MYzLOKDR0U5": "Custom"
+     },
+     "name": "#10-32 Aluminum Standoff (1.875\" L,\" 1/4\\\" Round)\"",
+     "partNumber": "93330A564"
+    }
+   ]
+  },
+  {
+   "name": "#10-32 Aluminum Standoff - 7mm Round (SWYFT)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "ba3e939ff8f6b9ff7b710d8f",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_Wstj2lqgwUHYCL",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "3/4\""
+      },
+      {
+       "id": "_3_8__Hex_3__L",
+       "name": "1\""
+      },
+      {
+       "id": "_3_8__Hex_4__L",
+       "name": "1-1/4\""
+      },
+      {
+       "id": "_3_8__Hex_5__L",
+       "name": "1-1/2\""
+      },
+      {
+       "id": "_3_8__Hex_7__L",
+       "name": "2\""
+      },
+      {
+       "id": "_1_2__Hex_2__L",
+       "name": "2-1/2\""
+      },
+      {
+       "id": "_1_2__Hex_4__L",
+       "name": "3\""
+      },
+      {
+       "id": "_5__L",
+       "name": "3.5\""
+      },
+      {
+       "id": "_1_2__Hex_4_1_2__L",
+       "name": "4\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10-32 Aluminum Standoff (7mm OD, 3/4\" L)",
+     "partNumber": "SR-STANDOFF-1032-07"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_3__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 1\" L)",
+     "partNumber": "SR-STANDOFF-1032-10"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 1-1/4\" L)",
+     "partNumber": "SR-STANDOFF-1032-12"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 1-1/2\" L)",
+     "partNumber": "SR-STANDOFF-1032-15"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_3_8__Hex_7__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 2\" L)",
+     "partNumber": "SR-STANDOFF-1032-20"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 2-1/2\" L)",
+     "partNumber": "SR-STANDOFF-1032-25"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 3\" L)",
+     "partNumber": "SR-STANDOFF-1032-30"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_5__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 3-1/2\" L)",
+     "partNumber": "SR-STANDOFF-1032-35"
+    },
+    {
+     "values": {
+      "List_Wstj2lqgwUHYCL": "_1_2__Hex_4_1_2__L"
+     },
+     "name": "#10-32 Aluminum Standoff (7mm OD, 4\" L)",
+     "partNumber": "SR-STANDOFF-1032-40"
+    }
+   ]
+  }
+ ]
+}

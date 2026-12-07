@@ -14854,6 +14854,1229 @@
           "material": "Steel"
         }
       ]
+    },
+    "rivet": {
+      "name": "Rivet",
+      "feature": "fastenerRivet",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_126_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_313_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.313-0.375 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_126_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.126-0.25 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.251-0.375 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.751-0.875 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.876-1 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum, steel mandrel)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Steel)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_09_TO_0_159"
+          },
+          "name": "3/16 in Blind Rivet (0.09-0.159 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_125_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.125-0.25 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_188_TO_0_438"
+          },
+          "name": "3/16 in High Strength Blind Rivet (0.188-0.438 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_25_TO_0_438"
+          },
+          "name": "3/16 in Blind Rivet (0.25-0.438 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_375_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.375-0.5 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "grip": "IN_0_03_TO_0_125"
+          },
+          "name": "5/32 in Blind Rivet (0.03-0.125 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "grip": "IN_0_125_TO_0_188"
+          },
+          "name": "5/32 in Blind Rivet (0.125-0.188 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "grip": "IN_0_159_TO_0_25"
+          },
+          "name": "5/32 in Blind Rivet (0.159-0.25 in grip, Aluminum)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A045",
+          "url": "https://www.mcmaster.com/97447A045/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_126_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A050",
+          "url": "https://www.mcmaster.com/97447A050/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A055",
+          "url": "https://www.mcmaster.com/97447A055/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A060",
+          "url": "https://www.mcmaster.com/97447A060/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A065",
+          "url": "https://www.mcmaster.com/97447A065/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A070",
+          "url": "https://www.mcmaster.com/97447A070/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A071",
+          "url": "https://www.mcmaster.com/97447A071/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A072",
+          "url": "https://www.mcmaster.com/97447A072/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A045",
+          "url": "https://www.mcmaster.com/97517A045/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A050",
+          "url": "https://www.mcmaster.com/97517A050/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_313_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.313-0.375 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A055",
+          "url": "https://www.mcmaster.com/97517A055/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A060",
+          "url": "https://www.mcmaster.com/97517A060/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A065",
+          "url": "https://www.mcmaster.com/97517A065/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A070",
+          "url": "https://www.mcmaster.com/97517A070/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A071",
+          "url": "https://www.mcmaster.com/97517A071/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A072",
+          "url": "https://www.mcmaster.com/97517A072/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Blind Rivet (0.062-0.125 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A045",
+          "url": "https://www.mcmaster.com/97519A045/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_126_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.126-0.25 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A050",
+          "url": "https://www.mcmaster.com/97519A050/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.251-0.375 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A055",
+          "url": "https://www.mcmaster.com/97519A055/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.376-0.5 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A060",
+          "url": "https://www.mcmaster.com/97519A060/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Blind Rivet (0.501-0.625 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A065",
+          "url": "https://www.mcmaster.com/97519A065/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Blind Rivet (0.626-0.75 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A070",
+          "url": "https://www.mcmaster.com/97519A070/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Blind Rivet (0.751-0.875 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A072",
+          "url": "https://www.mcmaster.com/97519A072/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Blind Rivet (0.876-1 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A073",
+          "url": "https://www.mcmaster.com/97519A073/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A230",
+          "url": "https://www.mcmaster.com/97447A230/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A240",
+          "url": "https://www.mcmaster.com/97447A240/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A175",
+          "url": "https://www.mcmaster.com/97447A175/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A176",
+          "url": "https://www.mcmaster.com/97447A176/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A177",
+          "url": "https://www.mcmaster.com/97447A177/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_751_TO_0_875"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.751-0.875 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A178",
+          "url": "https://www.mcmaster.com/97447A178/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "ALUMINUM",
+            "grip": "IN_0_876_TO_1"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.876-1 in grip, Aluminum)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A179",
+          "url": "https://www.mcmaster.com/97447A179/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A199",
+          "url": "https://www.mcmaster.com/97517A199/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A240",
+          "url": "https://www.mcmaster.com/97517A240/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "mandrel": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum, steel mandrel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97517A250",
+          "url": "https://www.mcmaster.com/97517A250/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_062_TO_0_125"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A234",
+          "url": "https://www.mcmaster.com/97519A234/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_188_TO_0_25"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A204",
+          "url": "https://www.mcmaster.com/97519A204/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A208",
+          "url": "https://www.mcmaster.com/97519A208/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_376_TO_0_5"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A225",
+          "url": "https://www.mcmaster.com/97519A225/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_501_TO_0_625"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A226",
+          "url": "https://www.mcmaster.com/97519A226/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "IN_0_626_TO_0_75"
+          },
+          "name": "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A227",
+          "url": "https://www.mcmaster.com/97519A227/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "grip": "IN_0_126_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)",
+          "vendor": "REV",
+          "partNumber": "REV-29-2971",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "grip": "IN_0_251_TO_0_375"
+          },
+          "name": "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)",
+          "vendor": "REV",
+          "partNumber": "REV-29-2972",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "IN_0_09_TO_0_159"
+          },
+          "name": "3/16 in Blind Rivet (0.09-0.159 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0448",
+          "url": "https://wcproducts.com/products/wcp-0448",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "IN_0_125_TO_0_25"
+          },
+          "name": "3/16 in Blind Rivet (0.125-0.25 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0449",
+          "url": "https://wcproducts.com/products/wcp-0449",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "IN_0_188_TO_0_438"
+          },
+          "name": "3/16 in High Strength Blind Rivet (0.188-0.438 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0452",
+          "url": "https://wcproducts.com/products/wcp-0452",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "IN_0_25_TO_0_438"
+          },
+          "name": "3/16 in Blind Rivet (0.25-0.438 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0450",
+          "url": "https://wcproducts.com/products/wcp-0450",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "IN_0_375_TO_0_5"
+          },
+          "name": "3/16 in Blind Rivet (0.375-0.5 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0451",
+          "url": "https://wcproducts.com/products/wcp-0451",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "IN_0_03_TO_0_125"
+          },
+          "name": "5/32 in Blind Rivet (0.03-0.125 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0445",
+          "url": "https://wcproducts.com/products/wcp-0445",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "IN_0_125_TO_0_188"
+          },
+          "name": "5/32 in Blind Rivet (0.125-0.188 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0446",
+          "url": "https://wcproducts.com/products/wcp-0446",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "IN_0_159_TO_0_25"
+          },
+          "name": "5/32 in Blind Rivet (0.159-0.25 in grip, Aluminum)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0447",
+          "url": "https://wcproducts.com/products/wcp-0447",
+          "material": "Aluminum - 5052"
+        }
+      ]
     }
   },
   "vendors": [

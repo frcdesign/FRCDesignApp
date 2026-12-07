@@ -53,6 +53,67 @@ export function testButtonDomeIsAnArcCenteredOnTheAxis()
     expectTolerantEquals(dome.end, vector(1.4 * head.socketSize / 2, head.headHeight));
 }
 
+export function testRivetProfilesClose()
+{
+    for (var vendor, sizes in RIVETS)
+    {
+        for (var sizeId, heads in sizes)
+        {
+            for (var headType, made in heads)
+            {
+                for (var rivet in rivetsIn(made))
+                {
+                    expectRivetProfileCloses(RIVET_SIZES[sizeId], headType, rivet);
+                }
+            }
+        }
+    }
+}
+
+function expectRivetProfileCloses(spec is map, headType is RivetHead, rivet is map)
+{
+    const points = rivetProfile(spec, rivet, rivet.length);
+    // Its mandrel's head is narrower than its sleeve, and wider than the sleeve's end, which steps in past its chamfer
+    expectTrue(points[5][0] < points[4][0], "Sleeve's end outside its chamfer");
+    expectTrue(points[5][0] < spec.mandrelHeadDiameter / 2 && spec.mandrelHeadDiameter < spec.diameter, "Mandrel head outside its sleeve");
+    // Its mandrel's end sits below the head's top, just above the bottom of the chamfer round its hole
+    expectTrue(points[12][1] < points[11][1] && points[11][1] < points[13][1], "Mandrel's end outside its hole");
+    if (headType == RivetHead.DOME)
+    {
+        // The dome joins the hole's chamfer to the head's side, its highest point just above the head's height
+        const dome = rivetDome(spec, rivet);
+        expectTolerantEquals(dome.start, points[size(points) - 1]);
+        expectTolerantEquals(dome.end, points[0]);
+        const center = circleCenter(dome);
+        const radius = norm(dome.start - center);
+        expectTolerantEquals(norm(dome.end - center), radius);
+        expectTolerantEquals(center[1] + radius, rivet.headHeight + 0.0005 / 0.188 * spec.diameter);
+        expectTrue(center[0] < dome.start[0], "Dome's highest point outside the hole");
+    }
+    else
+    {
+        expectTolerantEquals(points[0], points[size(points) - 1]);
+        // Its cone meets the sleeve at the countersink angle, under a band
+        expectTolerantEquals(points[1][1], countersunkRivetDepth(spec, rivet) - rivet.headHeight);
+        expectTrue(points[1][1] < 0 * meter, "No band above the cone");
+    }
+}
+
+// Every rivet below a level of `RIVETS`
+function rivetsIn(table is map) returns array
+{
+    if (table.length != undefined)
+    {
+        return [table];
+    }
+    var found = [];
+    for (var _, value in table)
+    {
+        found = concatenateArrays([found, rivetsIn(value)]);
+    }
+    return found;
+}
+
 export function testMetricSocketHeadsAreThreaded2DPlus12Millimeters()
 {
     const size = FASTENER_SIZES[FastenerSize.M4];
@@ -356,4 +417,15 @@ function expectRetainerPoint(retainer is map, measured is Vector)
         }
     }
     expectMatchesModel(nearest, measured);
+}
+/** The center of the circle through an arc's three points. */
+function circleCenter(arc is map) returns Vector
+{
+    const a = arc.start;
+    const b = arc.mid;
+    const c = arc.end;
+    const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    const x = (squaredNorm(a) * (b[1] - c[1]) + squaredNorm(b) * (c[1] - a[1]) + squaredNorm(c) * (a[1] - b[1])) / d;
+    const y = (squaredNorm(a) * (c[0] - b[0]) + squaredNorm(b) * (a[0] - c[0]) + squaredNorm(c) * (b[0] - a[0])) / d;
+    return vector(x, y);
 }

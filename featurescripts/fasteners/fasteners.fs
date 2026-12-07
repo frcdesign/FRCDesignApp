@@ -9,7 +9,7 @@ import(path : "core/coreUtils.fs", version : "");
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
 /**
- * FRCDesign's library fasteners: its screws, washers, nuts, and retainers, generated for FRCDesignApp, FRC's imperial and FTC's
+ * FRCDesign's library fasteners: its screws, washers, nuts, retainers, and rivets, generated for FRCDesignApp, FRC's imperial and FTC's
  * metric. Each is made in a Part Studio of its own, whose configuration sets every parameter and offers only what's
  * made (see fastenerTables.ts), FRC's and FTC's studios each their own sizes, so these dialogs are rarely seen: each
  * is a flat list of enums, with no conditions, which the configuration filters.
@@ -424,6 +424,150 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
         cleanup(context, id + "deleteSketches", qCreatedBy(sketchId, EntityType.BODY));
         setFastenerProperties(context, body, retainer);
     });
+
+/**
+ * A blind rivet: its head and sleeve, and its mandrel's head below the sleeve and end in the head, its stem left out.
+ * Seated at the origin pointing up, as a screw is: under a dome head, or at a countersunk head's top.
+ */
+annotation { "Feature Type Name" : "Rivet",
+        "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
+export const fastenerRivet = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is RivetVendor;
+
+        annotation { "Name" : "Size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.size is RivetSize;
+
+        annotation { "Name" : "Head", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.head is RivetHead;
+
+        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.material is RivetMaterial;
+
+        annotation { "Name" : "Mandrel", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.mandrel is RivetMandrel;
+
+        annotation { "Name" : "Grip", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.grip is RivetGrip;
+    }
+    {
+        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "head", "material", "mandrel", "grip"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not make this rivet, change the grip.", ["grip"]);
+        }
+        definition = choices.definition;
+        const rivet = choices.made;
+        const size = RIVET_SIZES[definition.size];
+
+        // 1. Revolve its profile: a dome head's arc joined to the rest
+        const sketchId = id + "profile";
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
+        skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet, rivet.length) });
+        if (rivet.sideHeight != undefined)
+        {
+            skArc(sketch, "dome", rivetDome(size, rivet));
+        }
+        skSolve(sketch);
+        opRevolve(context, id + "revolve", {
+                    "entities" : qSketchRegion(sketchId),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+        const body = qCreatedBy(id + "revolve", EntityType.BODY);
+
+        // 2. Seat it
+        addSeatMateConnector(context, id + "mateConnector", body);
+
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setFastenerProperties(context, body, rivet);
+    });
+
+// FRCDesign's Generic Configurable Rivet's details, of its sleeve's diameter: the chamfer on the sleeve's end, how far
+// the sleeve's end steps in to where the mandrel's head flares out at 45 degrees, the chamfer under the mandrel's head,
+// how far the mandrel's end sits below the head's top, the chamfer round the hole it's in, and how far a dome's top
+// rises above the head's height
+const RIVET_SLEEVE_CHAMFER = 0.01 / 0.188;
+const RIVET_SLEEVE_STEP = 0.025 / 0.188;
+const RIVET_MANDREL_HEAD_CHAMFER = 0.02 / 0.188;
+const RIVET_MANDREL_RECESS = 0.004 / 0.188;
+const RIVET_HOLE_CHAMFER = 0.005 / 0.188;
+// fs check: ignore small-constant: a dimension of FRCDesign's model, not a tolerance
+const RIVET_DOME_RISE = 0.0005 / 0.188;
+
+/**
+ * A rivet's profile in `PROFILE_PLANE`, as (radius, height) points: from a dome head's side down its sleeve and
+ * mandrel head, up the axis to the mandrel's end, and out through the chamfer round its hole to where `rivetDome` meets
+ * it; a countersunk head's closes on itself, its top at the origin.
+ */
+export function rivetProfile(size is map, head is map, length is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const diameter = size.diameter;
+    const radius = diameter / 2;
+    const headRadius = head.headDiameter / 2;
+    const mandrelRadius = size.mandrelDiameter / 2;
+    const mandrelHeadRadius = size.mandrelHeadDiameter / 2;
+    const sleeveChamfer = RIVET_SLEEVE_CHAMFER * diameter;
+    const sleeveEnd = radius - RIVET_SLEEVE_STEP * diameter;
+    const mandrelHeadChamfer = RIVET_MANDREL_HEAD_CHAMFER * diameter;
+    const holeChamfer = RIVET_HOLE_CHAMFER * diameter;
+    const isDome = head.sideHeight != undefined;
+    const top = isDome ? head.headHeight : zero;
+    const bottom = -length - size.mandrelHeadLength;
+    const underHead = isDome ?
+        [vector(headRadius, head.sideHeight), vector(headRadius, zero), vector(radius, zero)] :
+        [vector(headRadius, zero), vector(headRadius, -head.headHeight + countersunkRivetDepth(size, head)), vector(radius, -head.headHeight)];
+    const sleeveAndMandrel = [
+        vector(radius, -length + sleeveChamfer),
+        vector(radius - sleeveChamfer, -length),
+        vector(sleeveEnd, -length),
+        vector(mandrelHeadRadius, -length - (mandrelHeadRadius - sleeveEnd)),
+        vector(mandrelHeadRadius, bottom + mandrelHeadChamfer),
+        vector(mandrelHeadRadius - mandrelHeadChamfer, bottom),
+        vector(zero, bottom),
+        vector(zero, top - RIVET_MANDREL_RECESS * diameter),
+        vector(mandrelRadius, top - RIVET_MANDREL_RECESS * diameter),
+        vector(mandrelRadius, top - holeChamfer),
+        vector(mandrelRadius + holeChamfer, top)
+    ];
+    return concatenateArrays([underHead, sleeveAndMandrel, isDome ? [] : [vector(headRadius, zero)]]);
+}
+
+/**
+ * How far a countersunk rivet's cone goes into its countersink: from its head's diameter down to its sleeve's at its
+ * countersink angle.
+ */
+export function countersunkRivetDepth(size is map, head is map) returns ValueWithUnits
+{
+    return (head.headDiameter - size.diameter) / 2 / tan(head.countersinkAngle / 2);
+}
+
+/**
+ * A dome head's arc, as FRCDesign's: from the chamfer round the mandrel's hole, at the head's height, out to the top of
+ * its side, its highest point `RIVET_DOME_RISE` above the head's height. Its center `(x, y)` and radius `r` solve
+ * `(hole - x)^2 = 2 r rise - rise^2` and `(side - x)^2 = 2 r H - H^2`, `H` the highest point's height above the side.
+ */
+export function rivetDome(size is map, head is map) returns map
+{
+    const rise = RIVET_DOME_RISE * size.diameter;
+    const hole = size.mandrelDiameter / 2 + RIVET_HOLE_CHAMFER * size.diameter;
+    const headRadius = head.headDiameter / 2;
+    const height = head.headHeight + rise - head.sideHeight;
+    const across = headRadius - hole;
+    // How far the highest point is inside the hole's edge, the positive root of a quadratic
+    const a = height / rise - 1;
+    const c = height * rise - height ^ 2 - across ^ 2;
+    const inside = (2 * across + sqrt(4 * across ^ 2 - 4 * a * c)) / (2 * a);
+    const sphereRadius = (inside ^ 2 + rise ^ 2) / (2 * rise);
+    const center = vector(hole - inside, head.headHeight + rise - sphereRadius);
+    const start = vector(hole, head.headHeight);
+    const end = vector(headRadius, head.sideHeight);
+    const middle = center + sphereRadius * normalize(normalize(start - center) + normalize(end - center));
+    return { "start" : start, "mid" : middle, "end" : end };
+}
 
 predicate vendorPredicate(definition is map)
 {

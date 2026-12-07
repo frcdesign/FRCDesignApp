@@ -3,10 +3,10 @@
 ## Summary
 
 FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them from the library and into assemblies: `fastenerScrew`,
-`fastenerWasher`, and `fastenerNut`, each built in a Part Studio of its own whose configuration sets every
+`fastenerWasher`, `fastenerNut`, and `fastenerRivet`, each built in a Part Studio of its own whose configuration sets every
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API, with WCP's and AndyMark's screws from
-their stores in `vendor/stores.json`, both refreshed by `npx tsx featurescripts/fasteners/fastenerTables.ts
+their stores in `vendor/stores.json`, and FRCDesign's rivets in `vendor/frcdesign-rivets.json`, all refreshed by `npx tsx featurescripts/fasteners/fastenerTables.ts
 fetch`: the enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
@@ -15,7 +15,7 @@ FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMar
 same features and tables, offered by Part Studios of their own: a second part set (`[parts.ftcFasteners]`),
 which `ftcFastenerTables.ts` configures from `fastenerTables.ts`'s `FTC` catalog, writing its manifest,
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
-offer what they did before FTC's.
+offer what they did before FTC's. Rivets are FRC's alone: FTC's set has no Rivet studio.
 
 `fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
 Studio, Retention ring, is two more part sets. `[parts.retainers]` is FRC's, configured by `retainerTables.ts`,
@@ -24,7 +24,7 @@ configured by `ftcRetainerTables.ts`, writing `ftcRetainers.gen.json`, and relea
 `fastenerTables.ts`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
 
 Unreleased. It's a part set (`[parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
-its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
+its Part Studios (Screw, Washer, Nut, and Rivet) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
 releases them into its frontend, FRCDesignLib's Fasteners document, recording where they are in
 `fastenerTables.studios.json`, which the manifest's locations come from.
@@ -36,6 +36,7 @@ releases them into its frontend, FRCDesignLib's Fasteners document, recording wh
 | `fastenerScrew` | Screw | A standard screw from FRCDesign's library, seated at the origin. |
 | `fastenerWasher` | Washer | A washer from FRCDesign's library, from the origin up. |
 | `fastenerNut` | Nut | A nut from FRCDesign's library, seated at the origin. |
+| `fastenerRivet` | Rivet | A blind rivet from FRCDesign's library, seated at the origin. |
 | `fastenerRetainer` | Retention ring | An e-clip or retaining ring from FRCDesign's library, from the origin up. |
 
 Each description ends with the credit.
@@ -48,6 +49,7 @@ Each description ends with the credit.
 | Selected vendor does not make this washer in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
 | Selected vendor does not make this nut, change the type. (error) | The vendor makes no nut of this size and type | Type | none |
 | Selected vendor does not make this nut in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
+| Selected vendor does not make this rivet, change the grip. (error) | The vendor makes no rivet of this size, head, material, mandrel, and grip | Grip | none |
 | Selected vendor does not make this retention ring for this shaft, change the shaft size. (error) | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
 
 The configurations only offer what's made, so these show only in the features' own dialogs.
@@ -57,6 +59,7 @@ The configurations only offer what's made, so these show only in the features' o
 | Screw | `<size> x <length> <head> Screw`, e.g. `#10-32 x 1/2 in Button Head Screw`, with any finish but black, and fully threaded, after it: `... Socket Head Screw (Zinc plated)`, `... (Fully threaded)` |
 | Washer | `<size> Washer (<type>)`, e.g. `#10 Washer (1/2 in OD x 0.049 in)`, with any finish but black after the type: `(7/16 in OD x 0.03 in, Stainless steel)`, `(3/4 in OD x 0.062 in, Zinc plated)` |
 | Nut | `<size> <type> Nut`, e.g. `#10-32 Thin Nylock Nut` |
+| Rivet | `<size> [High Strength] [Countersunk] Blind Rivet (<grip> grip, <material>[, steel mandrel])`: `3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)`, `3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Steel)`, `3/16 in Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)` |
 | FTC screw | `<size> x <length> <head> Screw (<finish>)`, by its size alone, with its finish but for Generic's: `M4 x 10 mm Socket Head Screw (Stainless steel)`, `M4 x 30 mm Socket Head Screw (Black, fully threaded)`, `M3 x 8 mm Hex Head Screw (Zinc plated)` |
 | FTC washer | As FRC's, with any finish but zinc plated after the type: `M3 Washer (7 mm OD x 0.5 mm, Stainless steel)` |
 | FTC nut | `<size> <type> Nut`, with any finish but zinc plated after it: `M4 Nylock Nut (Stainless steel)` |
@@ -151,11 +154,54 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
    (`retainingRingHole`): its fillets are computed (`filletToCircle`), not solved or added after.
 2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
 
+`fastenerRivet` makes blind rivets, one solid, as FRCDesign models them: head, sleeve, and the mandrel, its head below the sleeve and its end in the head. The mandrel's stem is left out. Its studio asks
+Vendor, Size (3/16 in, 5/32 in), Head (Dome head, Countersunk), Material (the sleeve's: Aluminum, or Zinc plated
+steel), Mandrel (Aluminum, Steel), and Grip, each shown only where more than one is made. They're FRCDesign's 3/16"
+Blind Rivet and Flush-Mount Blind Rivets (McMaster-Carr), 3/16" and 5/32" Aluminum Blind Rivet (WCP), and 3/16" Aluminum
+Blind Rivet (REV), read from each record's name (`RIVET`); a steel rivet's mandrel is steel. Generic makes every one a
+vendor does, as its first vendor does. WCP's Rivet Nut isn't offered: it's a threaded insert, not a blind rivet.
+
+| Rivet | Source |
+| --- | --- |
+| McMaster-Carr's sleeve lengths and heads, each part's own (`MCMASTER_RIVETS`): domes 0.393 in x 0.063 in (97517A's 0.394 in x 0.053 in, 97447A071's 0.375 in x 0.053 in); countersunk 0.348 in x 0.071 in, 120 degrees | Each part's product page, mcmaster.com/<part number> |
+| REV's: 0.25 in and 0.375 in sleeves, 0.394 in x 0.063 in dome (`REV_RIVETS`) | REV's STEP files, `vendor/<part number>.STEP` from revrobotics.com/content/cad/; their drawing gives only the diameters |
+| A dome's 0.01 in band | REV's STEP, and FRCDesign's Generic Configurable Rivet |
+| 3/16 in: 0.188 in sleeve, 0.114 in mandrel, its head 0.1675 in x 0.094 in | FRCDesign's Generic Configurable Rivet, which its rivets derive |
+| WCP's 3/16 in dome head, 0.366 in x 0.051 in (`RIVET_HEADS`) | The same: WCP publishes none |
+| WCP's sleeves: 0.175 in past the maximum grip (0.15 in for 5/32 in) | IFI-114's lengths: WCP publishes none |
+| 5/32 in: 0.156 in sleeve, 0.312 in x 0.043 in dome, 0.095 in mandrel | IFI-114's size 5, its head as tall as 3/16 in's in proportion: WCP publishes none |
+
+1. Revolves its profile (`rivetProfile`): a dome head above the origin, or a countersunk head's band and cone below it;
+   the sleeve down to its chamfered end, a countersunk one's length from its top; the mandrel's head below that, flaring
+   out at 45 degrees from where the sleeve's end steps in, and chamfered under; and the mandrel's end, 0.004 in below
+   the head's top in a hole chamfered round its edge. A dome is an arc from that chamfer to the head's side, its highest
+   point 0.0005 in above the head's height (`rivetDome`). These details are FRCDesign's, in proportion to the sleeve's
+   diameter for 5/32 in.
+2. Adds the mate connector at the origin pointing up, as a screw's: under a dome head, or at a countersunk head's top.
+3. Deletes the sketch and sets the part's properties: aluminum is 5052 (`ALUMINUM_5052`), medium grey; steel is
+   zinc-coated steel. The whole part is its sleeve's material.
+
 Threads are cosmetic: the parts are for fit and clearance.
 
 There are no `try`s.
 
 ## Issues found
+
+- Not yet tried in Onshape: rivets.
+- WCP's pages give only each rivet's grip and diameter, and they have no drawing or STEP, so their sleeves, heads and
+  5/32 in mandrel are nominal (IFI-114's, and FRCDesign's 3/16 in head).
+- REV's STEP sleeves are only as long as their maximum grip, shorter than McMaster-Carr's for the same grip.
+- No vendor dimensions a mandrel, so it is FRCDesign's 3/16 in model's: a 0.114 in stem, its head 0.1675 in x 0.094 in.
+  Measured from McMaster-Carr's drawings (to about 0.004 in) and REV's STEPs, vendors' differ part to part:
+
+  | Part | Stem | Head (diameter x length below the sleeve) |
+  | --- | --- | --- |
+  | 97447A050 (aluminum mandrel) | 0.093 in | 0.154 in x 0.075 in |
+  | 97517A050 (steel mandrel) | 0.094 in | 0.188 in x 0.132 in |
+  | 97519A050 (steel) | 0.112 in | 0.18 in x 0.094 in |
+  | 97447A230 (countersunk, aluminum mandrel) | 0.110 in | 0.188 in x 0.107 in |
+  | REV-29-2971 | 0.094 in | 0.185 in x 0.16 in |
+- A rivet's mass takes its sleeve's material for its mandrel too, so an aluminum rivet with a steel mandrel is light.
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.
