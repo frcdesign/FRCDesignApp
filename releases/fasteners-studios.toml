@@ -1,0 +1,3 @@
+name = "fasteners"
+bump = "patch"
+description = "Builds its studios in the backend, for its release record"

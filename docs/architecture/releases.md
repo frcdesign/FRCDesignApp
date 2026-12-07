@@ -5,9 +5,9 @@
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
 A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). Emulate Onshape is described in
-[environments.md](./environments.md#emulating-onshape). The one-time rollout is in
-[staging-runbook.md](../staging-runbook.md#18-post-releases-to-the-apps), and step 7's in
-[step 19](../staging-runbook.md#19-remove-the-old-path). Once the rest is built,
+[environments.md](./environments.md#emulating-onshape). The rest of the rollout is in
+[staging-runbook.md](../staging-runbook.md), step 7's in
+[its step 6](../staging-runbook.md#6-remove-the-old-path). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -131,9 +131,10 @@ The library document, `library` in `fs.toml`, goes. See
 
 Each contributor tests in a FeatureScript document of their own, in their own
 Onshape account. It is the document Push FeatureScripts already writes to, the
-`featureScriptDocumentId` of their Preview settings.
+`featureScriptDocumentId` set under **Testing** in the settings, on staging
+or in a Preview.
 
-- **Making one.** Preview settings' **Create document** makes an empty
+- **Making one.** Testing's **Create document** makes an empty
   document in their account, named for them, and chooses it. Choosing an
   existing document stays.
 - **Pushing.** A Preview's **Push FeatureScripts** writes what the branch
@@ -198,9 +199,9 @@ refuses every write. Emulate Onshape does the same on placeholder ids, whose
 every read fails. They become one feature: Emulate Onshape on a fake document,
 whose reads and writes are answered from recorded data.
 
-1. Settings' **Emulate Onshape** offers Part Studio and Assembly on staging,
-   in a Preview and in development, outside Onshape. Production never offers
-   it.
+1. Settings' **Testing** section offers **Emulate Onshape**, Part Studio or
+   Assembly, on staging, in a Preview and in development, outside Onshape,
+   signed in or not. Production never offers it.
 2. Choosing one opens the panel as if Onshape had launched it in that tab of
    the emulated document, as it does now on placeholder ids.
 3. Every Onshape call passes `OnshapeApi._call` and `OnshapeApi.send`. One
@@ -215,6 +216,9 @@ whose reads and writes are answered from recorded data.
    endpoint, so a gap shows.
 5. A write, such as an insert or a fasten, answers as Onshape would and
    changes nothing.
+6. The model holds a parent and a child document too. Testing's **Add links**
+   links them to the emulated one, so the Version Manager has links to show;
+   unlinking them shows its welcome page.
 
 Nothing is recorded from Onshape. A new page that calls a new endpoint adds a
 function for it, and the model grows with what the pages need. Tests can
@@ -280,7 +284,8 @@ record that brings it.
    `RELEASE_TOKEN`. `[apps]` in `fs.toml` names each app's origin, and
    `RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION` holds its token.
 4. The app checks the token and the record, then writes its rows, and the
-   render source or icon.
+   render source or icon. It refuses a record older than the one it holds of
+   that set or feature.
 5. A part set's post starts a placement load of each group whose document is
    the record's `frontend`, in every library. A FeatureScript's bumps the
    FeatureScripts cache version and pushes `featurescripts-changed`.
@@ -290,7 +295,9 @@ production after `fs publish`. It holds both tokens.
 
 `fs post NAME --to <app>` posts a release again, rebuilt from its version:
 for a post that failed, or an environment that missed one. `fs post --all
---to <app>` posts every release the app has, as the first posts did.
+--to <app>` posts every release the app has, as the first posts did. It
+skips a FeatureScript whose Feature Studio the frontend no longer has under
+that release's name, such as a feature renamed since.
 
 ### Pushing from a Preview
 
@@ -344,8 +351,8 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
   and placement write what a release describes.
 - Everything a placed insertable describes comes from one record: its tab,
   version, configuration, records and part files.
-- Each environment holds one record per set or feature and track: the last
-  stored.
+- Each environment holds one record per set or feature and track: the
+  newest. A record older than the one stored is refused.
 - Production's records point at frontend versions, and only `fs publish`
   posts there. Staging's point at backend versions.
 - Only the Onshape workflow on `staging` and `main` writes the backend. A
@@ -364,16 +371,17 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 
 ## Failure and recovery
 
-| What goes wrong                    | What it looks like                          | What puts it right         |
-| ---------------------------------- | ------------------------------------------- | -------------------------- |
-| A post fails after the release     | The app shows the previous release          | `fs post NAME --to <app>`  |
-| No group of the frontend document  | The set is stored, shown nowhere            | Adding the group places it |
-| Invalid record                     | The post answers 400, and stores nothing    | Fix `fs`, then `fs post`   |
-| A placement load fails             | That group keeps its previous studios       | Reload the group           |
-| An example edited in Onshape       | The old thumbnail shows                     | The owner's **Reload**     |
-| A push's build fails part way      | The group keeps the last push's studios     | Push FeatureScripts again  |
-| The contributor can't edit the doc | Push FeatureScripts offers Preview settings | Choose or create another   |
-| No document is chosen              | Push FeatureScripts offers Preview settings | Create or choose one       |
+| What goes wrong                    | What it looks like                       | What puts it right         |
+| ---------------------------------- | ---------------------------------------- | -------------------------- |
+| A post fails after the release     | The app shows the previous release       | `fs post NAME --to <app>`  |
+| No group of the frontend document  | The set is stored, shown nowhere         | Adding the group places it |
+| Invalid record                     | The post answers 400, and stores nothing | Fix `fs`, then `fs post`   |
+| A post of an older release         | The post answers 409, and stores nothing | Nothing: the newer stays   |
+| A placement load fails             | That group keeps its previous studios    | Reload the group           |
+| An example edited in Onshape       | The old thumbnail shows                  | The owner's **Reload**     |
+| A push's build fails part way      | The group keeps the last push's studios  | Push FeatureScripts again  |
+| The contributor can't edit the doc | Push FeatureScripts offers the settings  | Choose or create another   |
+| No document is chosen              | Push FeatureScripts offers the settings  | Create or choose one       |
 
 ## Decisions
 
@@ -413,6 +421,10 @@ repeat that, and drift from what admins arrange.
 **A token, not an admin session.** Posts come from CI and from `fs`, which hold
 no browser session. A record is recoverable data, so one token per
 environment is enough. A Preview needs none: its pushes run inside it.
+
+**The newest record wins.** A renamed feature keeps its Feature Studio, so
+its old name's release has the same key as its new one. Refusing the older
+record keeps a stray post from putting an old release back.
 
 **The seed copies production.** The seed stands for production. Copying its
 records through its API spends no Onshape calls, and needs no token.
@@ -507,7 +519,7 @@ For removing the old path, step 7:
   its `seed.toml` group. The seed's other groups cover the part sets; no
   production document replaces the hand-made parts it covered.
 - Staging's group of it is deleted by hand, in
-  [step 19](../staging-runbook.md#19-remove-the-old-path).
+  [step 6](../staging-runbook.md#6-remove-the-old-path).
 
 For contributor documents:
 

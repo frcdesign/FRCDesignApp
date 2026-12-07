@@ -8,7 +8,6 @@ import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
 import { getSession, getSessionId } from "../auth/session";
 import { isPreview } from "../environments/choice";
-import { STAGING_URL } from "../environments/names";
 import { BACKEND_DOCUMENT_ID } from "../environments/settings";
 import {
     type PushBuildStatus,
@@ -49,8 +48,7 @@ featureScriptPushRoutes.get(
         const documentId = await grantedDocument(c);
         const target: PushTarget = {
             documentId,
-            canEdit: documentId !== undefined && (await canEdit(c, documentId)),
-            settingsUrl: `${STAGING_URL}/api/environments/back`
+            canEdit: documentId !== undefined && (await canEdit(c, documentId))
         };
         return c.json(target);
     }

@@ -21,7 +21,7 @@ import {
 import type { LibraryId } from "../library/library-id";
 import { requestReload } from "../load/jobs";
 import type { PostReleaseOut, ReleasesOut } from "./contract";
-import { releasedRecords, storePartSet } from "./store";
+import { releasedRecords, storedReleasedAt, storePartSet } from "./store";
 import { storeFeatureScript } from "../featurescripts/release";
 
 export const releaseRoutes = getApp();
@@ -33,6 +33,13 @@ releaseRoutes.post("/releases", async (c) => {
         throw handledError(
             "Branch records come from a Preview's push",
             HttpStatus.BAD_REQUEST
+        );
+    }
+    const stored = await storedReleasedAt(getDb(c.env.DB), record);
+    if (stored !== undefined && Date.parse(stored) > Date.parse(record.releasedAt)) {
+        throw handledError(
+            `A newer release is stored, from ${stored}`,
+            HttpStatus.CONFLICT
         );
     }
     if (record.kind === "featurescript") {

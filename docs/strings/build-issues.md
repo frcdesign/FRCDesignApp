@@ -97,7 +97,7 @@ sits in an info tooltip at the callout's end.
 | "Get the FRCDesignApp" / "Instructions" | Row label / button | User settings                          | Standalone                                   |           |
 | "Onshape account" / "Sign out"          | Row label / button | User settings                          | Standalone and signed in                     |           |
 | "Access level"                          | Select label       | Admin settings                         | Always                                       |           |
-| "Emulate Onshape"                       | Select label       | User settings                          | See [environments.md](./environments.md)     | **⚑** New |
+| "Testing"                               | Section            | Below the user settings                | See [environments.md](./environments.md)     | **⚑** New |
 | "Settings for"                          | Select label       | Admin settings, under the access level | Editor or above in some library              | **⚑** New |
 | "FRCDesignApp"                          | Select option      | "Settings for", after the libraries    | Owner                                        | **⚑** New |
 | "Outdated documents" / "All documents"  | Row labels         | A library's admin settings             | Editor or above / owner                      |           |

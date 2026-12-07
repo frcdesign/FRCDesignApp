@@ -2,7 +2,7 @@
  * Writes the SQL that gives staging every group production has, as an unloaded group, and production's library
  * settings: which groups exist, their names, order and sorting, and whether a library holds new versions. Nothing a
  * person left (favorites, recents, usage, sessions) is read. Staging then loads them itself: the owner's Reload all on
- * staging. See docs/staging-runbook.md.
+ * staging.
  *
  *     npx wrangler d1 execute DB --remote --env production --json \
  *         --command "SELECT library_id, document_id, name, sort_order, sort_alphabetically FROM groups" > prod-groups.json

@@ -5,8 +5,13 @@ import {
     type PushBuild,
     PushBuildState,
     type PushConflict,
-    type PushResult
+    type PushResult,
+    type PushTarget
 } from "@backend/features/featurescript-push/contract";
+import { ApiErrorKind } from "@backend/lib/api-error";
+import { AppError } from "../../../lib/errors";
+import { startSignIn } from "../../auth/sign-in";
+import { openTestingSettings } from "../../settings/open-settings-menu";
 import {
     showErrorToast,
     showLoadingToast,
@@ -112,15 +117,43 @@ async function push(overwrite: string[]): Promise<void> {
     }
 }
 
+async function readTarget(): Promise<PushTarget | undefined> {
+    try {
+        return await getPushTarget();
+    } catch (error) {
+        if (
+            error instanceof AppError &&
+            error.body.kind === ApiErrorKind.SIGN_IN_REQUIRED
+        ) {
+            modals.openConfirmModal({
+                title: m.pushFeatureScriptsSignInTitle(),
+                children: (
+                    <Text size="sm">
+                        {m.pushFeatureScriptsSignInDescription()}
+                    </Text>
+                ),
+                labels: {
+                    confirm: m.pushFeatureScriptsSignIn(),
+                    cancel: m.pushFeatureScriptsCancel()
+                },
+                onConfirm: startSignIn
+            });
+        } else {
+            showErrorToast(m.pushFeatureScriptsFailed());
+            console.error("Push FeatureScripts failed", error);
+        }
+        return undefined;
+    }
+}
+
 /**
  * A pull request's Preview: writes its FeatureScripts to the user's
  * FeatureScript document, asking before overwriting a studio changed elsewhere.
- * `launchQuery` reopens the panel on staging, whose build menu sets the document.
+ * Testing, in the settings, sets the document.
  */
-export async function startPushFeatureScripts(
-    launchQuery: string
-): Promise<void> {
-    const target = await getPushTarget();
+export async function startPushFeatureScripts(): Promise<void> {
+    const target = await readTarget();
+    if (target === undefined) return;
     if (target.canEdit) {
         await push([]);
         return;
@@ -138,11 +171,9 @@ export async function startPushFeatureScripts(
             </Text>
         ),
         labels: {
-            confirm: m.pushFeatureScriptsBackToStaging(),
+            confirm: m.pushFeatureScriptsOpenSettings(),
             cancel: m.pushFeatureScriptsCancel()
         },
-        onConfirm: () => {
-            window.location.href = `${target.settingsUrl}?${launchQuery}`;
-        }
+        onConfirm: openTestingSettings
     });
 }

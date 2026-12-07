@@ -5,10 +5,10 @@ import {
     useOnshapeLaunch,
     useTargetElement
 } from "../../../lib/onshape-params";
-import {
-    setEmulatedElementType,
-    useEmulationOffered
-} from "../../../lib/onshape-emulation";
+import { setEmulatedElementType } from "../../../lib/onshape-emulation";
+import { EnvironmentKind } from "@backend/features/environments/environment";
+import { type EnvironmentInfo } from "@backend/features/environments/contract";
+import { ENVIRONMENT_QUERY_KEY } from "../../environments/queries";
 import userEvent from "@testing-library/user-event";
 import { use } from "react";
 import {
@@ -211,25 +211,41 @@ describe("the admin settings", () => {
     });
 });
 
-describe("Emulate Onshape", () => {
-    it("is offered to anyone signed in where the deployment emulates Onshape", async () => {
+describe("Testing", () => {
+    afterEach(() => mocks.apiPost.mockReset());
+
+    function renderTesting(kind = EnvironmentKind.DEVELOPMENT) {
+        renderSettings({}, AccessLevel.USER, (queryClient) =>
+            queryClient.setQueryData<EnvironmentInfo>(ENVIRONMENT_QUERY_KEY, {
+                kind,
+                emulatesOnshape: kind !== EnvironmentKind.PRODUCTION
+            })
+        );
+    }
+
+    it("emulates Onshape, and links the emulated document", async () => {
         const user = userEvent.setup();
-        useEmulationOffered.setState({ offered: true });
-        renderSettings({}, AccessLevel.USER);
+        mocks.apiPost.mockResolvedValue({});
+        renderTesting();
         const { result } = renderHook(() => useTargetElement());
         expect(result.current).toBeUndefined();
 
-        await user.click(screen.getByLabelText("Emulate Onshape"));
+        await user.click(screen.getByText("Testing"));
+        await user.click(await screen.findByLabelText("Emulate Onshape"));
+        expect(screen.queryByText("Add links")).toBeNull();
         await user.click(screen.getByRole("option", { name: "Assembly" }));
 
         expect(valueOf("Emulate Onshape")).toBe("Assembly");
         expect(result.current?.elementType).toBe(ElementType.ASSEMBLY);
         // The panel's own "Open outside Onshape" row follows the emulation.
         expect(screen.getByText("Open outside Onshape")).toBeTruthy();
+
+        await user.click(screen.getByText("Add links"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/workspace-links/emulated");
     });
 
-    it("leaves a real Onshape launch alone", () => {
-        useEmulationOffered.setState({ offered: true });
+    it("leaves a real Onshape launch alone", async () => {
+        const user = userEvent.setup();
         useOnshapeLaunch.setState({
             documentId: "d",
             instanceType: "w",
@@ -238,15 +254,24 @@ describe("Emulate Onshape", () => {
             elementType: ElementType.PART_STUDIO
         });
         setEmulatedElementType(ElementType.ASSEMBLY);
-        renderSettings({}, AccessLevel.USER);
+        renderTesting();
         const { result } = renderHook(() => useTargetElement());
 
+        await user.click(screen.getByText("Testing"));
+        expect(await screen.findByText("Show again")).toBeTruthy();
         expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
         expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
     });
 
-    it("isn't offered where the deployment doesn't emulate Onshape", () => {
-        renderSettings({}, AccessLevel.USER);
-        expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
+    it("sets the FeatureScript document on staging and in a Preview alone", async () => {
+        const user = userEvent.setup();
+        renderTesting(EnvironmentKind.STAGING);
+        await user.click(screen.getByText("Testing"));
+        expect(await screen.findByText("Loading settings...")).toBeTruthy();
+    });
+
+    it("isn't shown in production", () => {
+        renderTesting(EnvironmentKind.PRODUCTION);
+        expect(screen.queryByText("Testing")).toBeNull();
     });
 });

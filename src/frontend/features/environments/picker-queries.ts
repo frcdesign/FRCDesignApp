@@ -8,13 +8,13 @@ import {
     type EnvironmentList,
     type PreviewSettings
 } from "@backend/features/environments/picker-contract";
-import { apiGet, apiPost } from "../../lib/api-client";
+import { apiGet, apiPost, apiPut } from "../../lib/api-client";
 import { LAUNCH_KEYS } from "../../lib/onshape-launch";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 
 export const ENVIRONMENTS_QUERY_KEY = ["environments"];
 
-/** Staging's picker: the open pull requests with a Preview, and the settings. */
+/** Staging's picker: the open pull requests with a Preview. */
 export function useEnvironmentList() {
     return useQuery({
         queryKey: ENVIRONMENTS_QUERY_KEY,
@@ -26,16 +26,23 @@ export function chooseEnvironment(preview: string | null): Promise<void> {
     return apiPost("/environments/choice", { body: { preview } });
 }
 
-export async function saveFeatureScriptDocument(
+export const SETTINGS_QUERY_KEY = ["preview-settings"];
+
+/** On staging, the user's; in a Preview, what staging granted it. */
+export function useFeatureScriptSettings() {
+    return useQuery({
+        queryKey: SETTINGS_QUERY_KEY,
+        queryFn: () => apiGet<PreviewSettings>("/environments/settings"),
+        retry: false
+    });
+}
+
+export function saveFeatureScriptDocument(
     featureScriptDocument: string | null
 ): Promise<PreviewSettings> {
-    const response = await fetch("/api/environments/settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ featureScriptDocument })
+    return apiPut<PreviewSettings>("/environments/settings", {
+        body: { featureScriptDocument }
     });
-    if (!response.ok) throw new Error(await response.text());
-    return (await response.json()) as PreviewSettings;
 }
 
 /** Create document: a new document in the user's account, chosen as their FeatureScript document. */

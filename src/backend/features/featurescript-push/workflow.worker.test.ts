@@ -519,8 +519,7 @@ describe("Push FeatureScripts' routes", () => {
     ])("refuses to push when %s, asking Onshape nothing", async (_, id) => {
         const target = await request(id, "push-target");
         expect(await target.res.json()).toEqual({
-            canEdit: false,
-            settingsUrl: expect.any(String) as string
+            canEdit: false
         });
 
         const { res, get } = await request(

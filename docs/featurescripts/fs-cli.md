@@ -327,7 +327,8 @@ A CI checkout may leave no branch checked out; `FS_BRANCH` names it.
 ### Your own document
 
 On a branch, `fs push` and `fs build` without `--to` write the document `FS_DOCUMENT` names, by url or id. Set it in
-the repo's git-ignored `.env`, to the document Preview settings chose for you (**Create document** there makes one), so
+the repo's git-ignored `.env`, to the FeatureScript document chosen under **Testing** in the app's settings, on staging
+or in a Preview (**Create document** there makes one), so
 a Preview's Push FeatureScripts writes the same one. `fs push` sends the FeatureScripts the branch changed since its
 merge-base with the main branch, or those named, with what they import, overwriting Onshape's copies as `--to` does.
 
@@ -758,7 +759,8 @@ The release is done in Onshape before its record is made, so a record that fails
 with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
 from NAME's latest release (production's: the latest its frontend has), writes it, and posts it. `--all` does that for
 every FeatureScript and part set the app has a release of, deprecated ones too, going on past one that fails; it's
-how the apps were given the releases made before posting:
+how the apps were given the releases made before posting. It skips a FeatureScript whose Feature Studio the frontend no
+longer has, under that release's name: one renamed or taken out since. The app can't list it.
 
 ```
 npm run fs -- post fasteners --to staging
@@ -767,7 +769,8 @@ npm run fs -- post --all --to production
 ```
 
 It reads from Onshape, and writes only the file and the app. Without the app's token, or when the app refuses the
-record, it fails, having written the file. A FeatureScript's code is read from its version. A part set's catalog,
+record, it fails, having written the file. The app refuses a record older than the one it holds of the same feature or
+set. A FeatureScript's code is read from its version. A part set's catalog,
 records and render source come from the checkout, so `fs post` refuses a part set unless HEAD is the commit its version
 names, and says which to check out. `--all` posts none of those, and ends by listing each one's `git checkout` and
 `fs post`, by commit. A version naming no commit, from before records, is built from HEAD. `fs publish` builds a part set's record from the checkout too, without checking.

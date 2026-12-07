@@ -41,29 +41,24 @@ import {
     type OnshapeWorkspaceInfo
 } from "../types";
 import {
-    CHANGES_SINCE_VERSION,
     CONFIGURATION,
-    DOCUMENT_NAME,
     EMULATED_USER_ID,
+    type EmulatedDocument,
     type EmulatedInstance,
     type EmulatedTab,
+    type EmulatedVersion,
+    findDocument,
     INSTANCES,
     massOf,
     materialName,
     PART_STUDIO,
     PARTS,
-    TABS,
-    VERSIONS
+    ROBOT
 } from "./document";
-import { EMULATED_DOCUMENT, emulatedId } from "./ids";
+import { emulatedId } from "./ids";
 
 /** What a function answers: Onshape's JSON, or a status alone for a refusal. */
 export type Answer = { json: unknown } | { status: number };
-
-const WORKSPACE: OnshapeWorkspaceInfo = {
-    id: EMULATED_DOCUMENT.workspaceId,
-    name: "Main"
-};
 
 const PERMISSIONS = [
     OnshapePermission.READ,
@@ -78,22 +73,28 @@ function newId(): string {
     return crypto.randomUUID().replaceAll("-", "").slice(0, 24);
 }
 
-export function isInstance(path: InstancePath): boolean {
-    if (path.documentId !== EMULATED_DOCUMENT.documentId) return false;
+/** The document an instance path names, when it names one of its instances. */
+export function findInstance(path: InstancePath): EmulatedDocument | undefined {
+    const document = findDocument(path.documentId);
+    if (!document) return undefined;
     switch (path.instanceType) {
         case "w":
-            return path.instanceId === WORKSPACE.id;
+            return path.instanceId === document.workspaceId
+                ? document
+                : undefined;
         case "v":
-            return VERSIONS.some((version) => version.id === path.instanceId);
+            return document.versions.some(
+                (version) => version.id === path.instanceId
+            )
+                ? document
+                : undefined;
         case "m":
-            return true;
+            return document;
     }
 }
 
 export function findTab(path: ElementPath): EmulatedTab | undefined {
-    return isInstance(path)
-        ? TABS.find((tab) => tab.id === path.elementId)
-        : undefined;
+    return findInstance(path)?.tabs.find((tab) => tab.id === path.elementId);
 }
 
 /** The configuration a query names. */
@@ -103,12 +104,16 @@ function selectionOf(call: OnshapeCall): Selection {
 
 // === documents ===
 
-export function getDocument(): OnshapeDocumentInfo {
+function toWorkspaceInfo(document: EmulatedDocument): OnshapeWorkspaceInfo {
+    return { id: document.workspaceId, name: "Main" };
+}
+
+export function getDocument(document: EmulatedDocument): OnshapeDocumentInfo {
     return {
-        id: EMULATED_DOCUMENT.documentId,
-        name: DOCUMENT_NAME,
+        id: document.documentId,
+        name: document.name,
         public: false,
-        defaultWorkspace: { id: WORKSPACE.id },
+        defaultWorkspace: { id: document.workspaceId },
         permissionSet: PERMISSIONS,
         owner: { id: EMULATED_USER_ID, type: OnshapeOwnerType.USER }
     };
@@ -118,53 +123,62 @@ export function getPermissions(): OnshapePermission[] {
     return PERMISSIONS;
 }
 
-export function getWorkspaces(): OnshapeWorkspaceInfo[] {
-    return [WORKSPACE];
+export function getWorkspaces(
+    document: EmulatedDocument
+): OnshapeWorkspaceInfo[] {
+    return [toWorkspaceInfo(document)];
 }
 
-function toVersionInfo(version: {
-    id: string;
-    name: string;
-    createdAt: string;
-}): OnshapeVersionInfo {
+function toVersionInfo(version: EmulatedVersion): OnshapeVersionInfo {
     return { ...version, creator: { id: EMULATED_USER_ID } };
 }
 
-export function getVersions(): OnshapeVersionInfo[] {
-    return VERSIONS.map(toVersionInfo);
+export function getVersions(document: EmulatedDocument): OnshapeVersionInfo[] {
+    return document.versions.map(toVersionInfo);
 }
 
-export function getVersion(versionId: string): Answer {
-    const version = VERSIONS.find((each) => each.id === versionId);
+export function getVersion(
+    document: EmulatedDocument,
+    versionId: string
+): Answer {
+    const version = document.versions.find((each) => each.id === versionId);
     return version ? { json: toVersionInfo(version) } : NOT_FOUND;
 }
 
-export function createVersion(call: OnshapeCall): OnshapeVersionInfo {
+export function createVersion(
+    document: EmulatedDocument,
+    call: OnshapeCall
+): OnshapeVersionInfo {
     const body = call.body as { name?: string } | undefined;
     return toVersionInfo({
         id: newId(),
-        name: body?.name || `V${VERSIONS.length}`,
+        name: body?.name || `V${document.versions.length}`,
         createdAt: new Date().toISOString()
     });
 }
 
-export function getElements(call: OnshapeCall): OnshapeElement[] {
+export function getElements(
+    document: EmulatedDocument,
+    call: OnshapeCall
+): OnshapeElement[] {
     const elementType = call.query.get("elementType");
-    return TABS.filter(
+    return document.tabs.filter(
         (tab) => !elementType || tab.elementType === elementType
     );
 }
 
-export function getContents(): OnshapeDocumentContents {
+export function getContents(
+    document: EmulatedDocument
+): OnshapeDocumentContents {
     return {
         folders: {
             btType: OnshapeFolderEntryType.GROUP,
-            groups: TABS.map((tab) => ({
+            groups: document.tabs.map((tab) => ({
                 btType: OnshapeFolderEntryType.ELEMENT,
                 elementId: tab.id
             }))
         },
-        elements: TABS
+        elements: document.tabs
     };
 }
 
@@ -182,6 +196,7 @@ export function getUnitInfo(): unknown {
 }
 
 export function getInsertables(
+    document: EmulatedDocument,
     call: OnshapeCall,
     path: InstancePath
 ): OnshapeInsertables {
@@ -190,12 +205,12 @@ export function getInsertables(
             ? [{ predictableThumbnailId: emulatedId("701") }]
             : [],
         ...(path.instanceType === "w"
-            ? { changesSinceVersionSave: CHANGES_SINCE_VERSION }
+            ? { changesSinceVersionSave: document.changesSinceVersion }
             : {})
     };
 }
 
-/** The emulated document references no other. */
+/** No emulated document references another. */
 export function getExternalReferences(): OnshapeExternalReferences {
     return { elementExternalReferences: {}, latestVersions: [] };
 }
@@ -315,7 +330,7 @@ function toAssemblyInstance(instance: EmulatedInstance) {
     return {
         id: instance.id,
         type: "Part",
-        documentId: EMULATED_DOCUMENT.documentId,
+        documentId: ROBOT.documentId,
         elementId: PART_STUDIO.id,
         partId: instance.part.partId,
         configuration,
@@ -359,11 +374,11 @@ export function getBom(): OnshapeBom {
             rowId: `row-${rows.size}`,
             indentLevel: 0,
             itemSource: {
-                documentId: EMULATED_DOCUMENT.documentId,
+                documentId: ROBOT.documentId,
                 elementId: PART_STUDIO.id,
                 partId: instance.part.partId,
                 wvmType: "w",
-                wvmId: WORKSPACE.id,
+                wvmId: ROBOT.workspaceId,
                 configuration,
                 fullConfiguration: configuration
             },

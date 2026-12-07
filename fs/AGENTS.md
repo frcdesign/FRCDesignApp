@@ -72,7 +72,7 @@ updates the frontend's workspace but doesn't version it; a hard release versions
 documents update to. Use these terms, not "publish a release" or "finalize".
 
 A git branch pushes to its contributor's document, which `FS_DOCUMENT` in the git-ignored `.env` names: the one their
-Preview settings chose, which a Preview's Push FeatureScripts also writes. With it unset, a branch's `fs push` and
+FeatureScript document under **Testing** in the app's settings, which a Preview's Push FeatureScripts also writes. With it unset, a branch's `fs push` and
 `fs build` refuse, as does `--to backend` (see `docs/featurescripts/fs-cli.md#your-own-document`). Only the Onshape
 workflow on staging and main writes the backend. Releases are asked for in `releases/` files, which the Onshape
 workflow runs on staging once they're merged, as soft releases: each pushes what it releases over Onshape's, as it is on

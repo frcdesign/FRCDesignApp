@@ -78,9 +78,29 @@ interface EnvironmentInfo {
 function emulatesOnshape(kind: EnvironmentKind): boolean;
 ```
 
-`src/frontend/lib/onshape-emulation.ts` holds `useEmulationOffered`, which
-`useEnvironmentInfo` keeps current. `toEmulatedLaunch` opens the emulated
-document's Part Studio or Assembly.
+`src/frontend/lib/onshape-emulation.ts` holds the emulated launch's element
+type. `toEmulatedLaunch` opens the emulated document's Part Studio or
+Assembly. While the app emulates, `src/frontend/lib/api-client.ts` sends
+`EMULATION_HEADER` on every call.
+
+`src/frontend/features/settings/components/settings-menu.tsx` holds the
+**Testing** section, shown where `/api/environment` says `emulatesOnshape`.
+`src/frontend/features/environments/components/featurescript-document-setting.tsx`
+is its FeatureScript document.
+
+`src/backend/features/auth/request-auth.ts`
+
+```ts
+/** Signed in with no Onshape session: FORCE_SIGNED_IN, or an emulated launch signed out of Onshape. */
+function isSessionless(c: AppContext): Promise<boolean>;
+```
+
+`src/backend/features/auth/guards.ts`
+
+```ts
+/** For a route that acts in Onshape as the caller, which a sessionless caller can't. */
+const requireOnshapeSessionMiddleware: MiddlewareHandler<AppContextEnv>;
+```
 
 `src/backend/lib/onshape/client.ts`
 
@@ -96,10 +116,13 @@ function setOnshapeEmulator(value: OnshapeEmulator | undefined): void;
 
 `src/backend/lib/onshape/emulated/`:
 
-- `ids.ts`: `EMULATED_DOCUMENT`'s ids, which the frontend imports, and
+- `ids.ts`: the ids of `EMULATED_DOCUMENT`, `EMULATED_PARENT` and
+  `EMULATED_CHILD`, which the frontend imports, `EMULATION_HEADER`, and
   `namesEmulatedDocument`.
-- `document.ts`: the model. A Part Studio of three parts configured by
-  length and material, and an Assembly of six instances of them.
+- `document.ts`: the model. The emulated robot is a Part Studio of three parts
+  configured by length and material, and an Assembly of six instances of
+  them. A parent with one Part Studio and a child with one Assembly are there
+  for **Add links**.
 - `endpoints.ts`: one function per Onshape endpoint, building its response
   from the model, typed by `lib/onshape/types.ts`.
 - `emulated-onshape.ts`: `EmulatedOnshape`, routing each call to its
@@ -112,6 +135,7 @@ GET  /auth/connect?preview=&redirectUrl=   staging: signs the chosen Preview in 
 GET  /auth/staging?code=&redirectUrl=      a Preview: trades staging's code for a handle and a token
 POST /api/preview-auth/exchange            staging: a code for a handle and an access token, server to server
 POST /api/preview-auth/token               staging: a fresh access token for a handle
+PUT  /api/preview-auth/settings            staging: a handle's user's FeatureScript document, server to server
 ```
 
 `src/backend/features/preview-auth/grants.ts`
@@ -142,6 +166,11 @@ interface PreviewGrant {
 ```ts
 /** A fresh access token for the handle's user; a 401 once staging's grant has lapsed, so the app signs in again. */
 function tokenFromStaging(handle: string): Promise<StagingToken>;
+/** Saves the handle's user's FeatureScript document on staging, which grants it to every Preview; undefined clears it. */
+function saveSettingsOnStaging(
+    handle: string,
+    featureScriptDocumentId: string | undefined
+): Promise<void>;
 ```
 
 `src/backend/features/environments/choice.ts`
@@ -237,10 +266,11 @@ function previewMigrationsConfig(
 `src/backend/features/environments/picker-routes.ts`
 
 ```text
-GET  /api/environments              staging: the live Previews, this browser's choice, the settings
+GET  /api/environments              staging: the live Previews and this browser's choice
 POST /api/environments/choice       staging: which build this browser's panel opens
-PUT  /api/environments/settings     staging: the FeatureScript document
-POST /api/environments/document     staging: Create document, chosen as the FeatureScript document
+GET  /api/environments/settings     staging and a Preview: the FeatureScript document
+PUT  /api/environments/settings     staging and a Preview: the FeatureScript document
+POST /api/environments/document     staging and a Preview: Create document, chosen as the FeatureScript document
 GET  /api/environments/back         staging: Back to staging, then `/init`
 ```
 
@@ -283,6 +313,7 @@ interface LivePreview {
     pullRequestUrl: string;
 }
 
+/** GET and PUT /api/environments/settings, on staging and in a Preview. */
 interface PreviewSettings {
     /** The document Push FeatureScripts writes to; undefined until one is chosen. */
     featureScriptDocumentId?: string;
@@ -295,7 +326,6 @@ interface EnvironmentList {
     chosen?: PreviewName;
     /** The owner, while the seed's Preview answers. */
     canOpenSeed: boolean;
-    settings: PreviewSettings;
 }
 ```
 
@@ -420,18 +450,18 @@ The seed's tooling:
 
 ## Storage
 
-| Store                                                      | Where                              | Holds                                                             | Lifetime                      |
-| ---------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------- | ----------------------------- |
-| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                          | 60 s, spent once              |
-| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                               | 8 hours                       |
-| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, with the handle as `stagingHandle`               | 30 days                       |
-| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                        | Until the next build          |
-| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status    | The Preview's life            |
-| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                 | Until the pull request closes |
-| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, thumbnails under `blob/`, render sources under `parts/` | Until the next Rebuild seed   |
-| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document                                | Until changed                 |
-| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                        | 60 s                          |
-| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                            | 30 days                       |
+| Store                                                      | Where                              | Holds                                                                                    | Lifetime                      |
+| ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------- |
+| `preview-code` (`kvStore`)                                 | Staging's KV                       | A grant and the staging session it's for                                                 | 60 s, spent once              |
+| `preview-handle` (`kvStore`)                               | Staging's KV                       | The same, by handle                                                                      | 8 hours                       |
+| `session` (`kvStore`)                                      | A Preview's KV                     | An access token, the handle as `stagingHandle`, and a copy of the FeatureScript document | 30 days                       |
+| `seed-state` (`kvStore`)                                   | The seed Preview's KV              | Whether the seed is finalized and archived                                               | Until the next build          |
+| `step:*`, `events`, `meta`                                 | `PreviewWorkflowRunner` storage    | One Workflow instance's step results, queued events and status                           | The Preview's life            |
+| A Preview's D1, KV, R2                                     | The account, one set per Preview   | `previewResources(name)`, made by `cloudflare.ts`                                        | Until the pull request closes |
+| The seed archive                                           | The account, `SEED_ARCHIVE_BUCKET` | `d1.sql`, thumbnails under `blob/`, render sources under `parts/`                        | Until the next Rebuild seed   |
+| `preview_settings` (D1, `features/environments/schema.ts`) | Staging's D1                       | Each user's FeatureScript document                                                       | Until changed                 |
+| `live-previews` (`kvStore`)                                | Staging's KV                       | The open pull requests with a live Preview                                               | 60 s                          |
+| `__Host-frc-design-app-preview`                            | Staging's cookie                   | The Preview this browser's panel opens                                                   | 30 days                       |
 
 Each deployment's vars say which it is: `ENVIRONMENT` (`staging`,
 `production` or `preview`) and, in a Preview, `PREVIEW_NAME`.
@@ -548,19 +578,27 @@ A Preview's Workflow binding would run the base Worker's code, so
 5. When `/init` finds the chosen pull request closed, or the seed not
    answering, it drops the choice and opens staging.
 
-Staging's menu has **Preview settings**, a dialog holding the **FeatureScript
-document**, by url or id. Its **Create document** makes an empty private
-document in the user's account, named "FRCDesign FeatureScripts (<name>)",
-and chooses it.
-Staging keeps it in `preview_settings` and puts it in each grant, so the
-Preview knows where Push FeatureScripts writes.
+### The FeatureScript document
+
+1. Settings' **Testing** section holds the **FeatureScript document**, by url
+   or id, on staging and in a Preview. It needs an Onshape session
+   (`requireOnshapeSessionMiddleware`); without one it offers **Sign in**.
+2. **Create document** makes an empty private document in the user's account,
+   named "FRCDesign FeatureScripts (<name>)", and chooses it. In a Preview it
+   is made with the Preview's own access token.
+3. **Save** and **Create document** confirm in a toast.
+4. Staging keeps the choice in `preview_settings`, by user, and puts it in
+   each grant.
+5. A Preview reads the copy in its session. It saves through staging's
+   `/api/preview-auth/settings` with its handle, then updates that copy.
 
 ### Push FeatureScripts
 
 1. In a pull request's Preview, the build menu's **Push FeatureScripts** first
    asks `push-target` whether the user can edit their FeatureScript document.
-   If they chose none, or can't edit it, it offers **Back to staging**, whose
-   menu has **Preview settings**. The backend counts as none.
+   Signed out, it offers **Sign in**. If they chose none, or can't edit it, it
+   offers **Open settings**, which opens **Testing**. The backend counts as
+   none. Any other failure is a "Failed to push FeatureScripts" toast.
 2. `pushFeatureScripts` lists the main workspace's tabs, and pairs every
    FeatureScript and image in the code folder with the tab of its file name
    (`pairTabs`).
@@ -591,24 +629,46 @@ its element id, and deletes the tabs of deleted files.
 
 ### Emulating Onshape
 
-1. Settings' **Emulate Onshape** offers Part Studio and Assembly to anyone
-   signed in outside Onshape, where `/api/environment` says
+1. Settings' **Testing** section offers **Emulate Onshape**, Part Studio or
+   Assembly, to anyone outside Onshape where `/api/environment` says
    `emulatesOnshape`: staging, every Preview and development.
 2. Choosing one opens the panel as if Onshape had launched it in that tab of
    the emulated document (`toEmulatedLaunch`). A real launch always wins.
-3. Every Onshape call passes `OnshapeApi._call` or `OnshapeApi.send`. Outside
+   Every query is asked again.
+3. Every API call then carries `EMULATION_HEADER`. Outside production, a
+   caller with it and no Onshape session is sessionless (`isSessionless`):
+   signed in as one fixed fake user, at user access, with a client that sends
+   nothing.
+4. Every Onshape call passes `OnshapeApi._call` or `OnshapeApi.send`. Outside
    production the Worker's entry sets `EmulatedOnshape`, which takes each call
    whose path, query or body names an emulated id (`EMULATED_ID_PREFIX`).
-4. It routes the call to its function in `endpoints.ts`, which builds
-   Onshape's response from the model. A tab the document lacks answers 404.
-5. A write, such as an insert, a fasten, a version or a webhook, answers as
+5. It routes the call to its function in `endpoints.ts`, which builds
+   Onshape's response from the model. A tab or document the model lacks
+   answers 404.
+6. A write, such as an insert, a fasten, a version or a webhook, answers as
    Onshape would and changes nothing.
-6. A call no function covers is a handled error naming the endpoint, "Emulated
+7. A call no function covers is a handled error naming the endpoint, "Emulated
    Onshape has no answer for GET /drawings/d/:id/…", so a gap shows.
 
-In development, `FORCE_SIGNED_IN`'s client sends nothing: it answers 401 to
-everything the emulator doesn't, so the pages run on the emulated document
-with no Onshape session.
+A signed-in caller keeps their own session while emulating. A sessionless
+caller's calls to anything but the emulated documents fail as Onshape's 401.
+
+In development, `FORCE_SIGNED_IN` makes every caller sessionless, emulating or
+not, so the pages run on the emulated document with no Onshape session.
+
+### Testing
+
+Beside **Emulate Onshape**, the **Testing** section holds:
+
+- **Add links**, while emulating: `POST /api/workspace-links/emulated` links
+  the emulated robot to its parent and child, leaving a link already there.
+  The links are real rows, shared by everyone on that deployment. Unlinking
+  both in the Version Manager brings back its welcome page.
+- **Show again** for the splash screen (`showSplashScreenAgain`, `components/splash-screen-again.ts`). It opens
+  until closed, whatever this user has seen; a new screen shown once adds its
+  own row.
+- **FeatureScript document**, on staging and in a Preview
+  ([above](#the-featurescript-document)).
 
 ## User-facing strings
 
@@ -623,9 +683,12 @@ with no Onshape session.
 - No refresh token or OAuth client secret is ever sent to a Preview. It gets
   access tokens alone, from staging, and only while its handle lasts.
   Every non-production sign-in finishes on staging.
-- Production never offers Emulate Onshape, and never answers a call from the
-  emulated document: its Worker sets no `EmulatedOnshape`. Elsewhere an
-  emulated call never reaches Onshape.
+- Production never offers Emulate Onshape or Testing, and never answers a
+  call from the emulated document: its Worker sets no `EmulatedOnshape`.
+  Elsewhere an emulated call never reaches Onshape.
+- Production signs no caller in without an Onshape session. Elsewhere a
+  sessionless caller sends nothing to Onshape, and is refused what needs a
+  session (`requireOnshapeSessionMiddleware`).
 - Staging mints a code only for the Preview this browser's picker chose.
 - A code is spent once, by the Preview it names.
 
@@ -656,16 +719,16 @@ with no Onshape session.
 
 ## Failure and recovery
 
-| What                                    | What happens                                                                  | Put right by                                   |
-| --------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------- |
-| A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging | Open the panel again                           |
-| The staging session can't refresh       | Staging's token route fails with a 401                                        | Sign in on staging again                       |
-| Staging is down                         | A Preview can't sign in, or refresh once its token expires                    | Wait for staging                               |
-| GitHub rate-limits the picker's listing | The menu says "GitHub rate limit reached"; `/init` keeps the choice           | Set `GITHUB_TOKEN` on staging                  |
-| A file imports a tab its document lacks | The push fails naming it                                                      | Push it with `fs push NAME --to` that document |
-| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                           | Fix the step; start another                    |
-| Rebuild seed waits forever              | The job times out after four hours                                            | Build and finish the seed, then run it again   |
-| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails                   | Empty and delete it by hand                    |
+| What                                    | What happens                                                                                | Put right by                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| A handle expires                        | Staging's token route answers 401; the Preview signs in again through staging               | Open the panel again                           |
+| The staging session can't refresh       | Staging's token route fails with a 401                                                      | Sign in on staging again                       |
+| Staging is down                         | A Preview can't sign in, refresh once its token expires, or save its FeatureScript document | Wait for staging                               |
+| GitHub rate-limits the picker's listing | The menu says "GitHub rate limit reached"; `/init` keeps the choice                         | Set `GITHUB_TOKEN` on staging                  |
+| A file imports a tab its document lacks | The push fails naming it                                                                    | Push it with `fs push NAME --to` that document |
+| A Preview's step fails past its retries | The instance is `errored`, as a Workflow's would be                                         | Fix the step; start another                    |
+| Rebuild seed waits forever              | The job times out after four hours                                                          | Build and finish the seed, then run it again   |
+| A Preview's bucket won't empty          | `preview-closed.yml` goes on, and the bucket's delete fails                                 | Empty and delete it by hand                    |
 
 ## Decisions
 
@@ -713,6 +776,15 @@ with no Onshape session.
   Onshape only shows its reads, and needs recording again when the app asks
   for something new. A generated one shows writes too, changes with the code,
   and spends no Onshape calls. A new endpoint is a function in `endpoints.ts`.
+- **Signed out, an emulated launch is a fake user.** Anybody can try the
+  guarded pages on staging or a Preview without an Onshape account. The fake
+  user can only reach the emulated documents and the app's own storage, which
+  outside production is test data.
+- **The FeatureScript document is set where it's used.** A Preview can't read
+  staging's cookies, so it saves through its handle, as it gets tokens. One
+  setting serves every Preview, since staging grants it to each.
+- **Add links writes real link rows.** The Version Manager then runs
+  unchanged, and unlinking returns its welcome page with no switch of its own.
 - **The emulator is answered in `OnshapeApi`,** below every route and
   Workflow, so a page needs no change to run on it. The client holds only the
   hook; the Worker's entry sets it, so production's never does.

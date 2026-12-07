@@ -94,7 +94,6 @@ describe("staging's picker", () => {
         ]);
         expect(list.previews[0].url).toBe(previewOrigin("pr-7", SUBDOMAIN));
         expect(list.canOpenSeed).toBe(false);
-        expect(list.settings).toEqual({});
     });
 
     const choose = (preview: string | null, userId = "user") =>
