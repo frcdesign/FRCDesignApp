@@ -435,7 +435,6 @@ function AdminSettings(): ReactNode {
             <AccessLevelSelect />
             {scope !== undefined && (
                 <>
-                    <Divider />
                     <SettingSelect
                         label={m.settingsAdminScope()}
                         value={scope}
