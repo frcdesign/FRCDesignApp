@@ -6,9 +6,8 @@ The app takes a part set's record and places it, lists a FeatureScript's, and se
 A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). Emulate Onshape is described in
 [environments.md](./environments.md#emulating-onshape). The rest of the rollout is in
-[staging-runbook.md](../staging-runbook.md), step 7's in
-[its step 6](../staging-runbook.md#6-remove-the-old-path) and step 8's in
-[its step 7](../staging-runbook.md#7-give-featurescripts-records-their-examples). Once the rest is built,
+[staging-runbook.md](../staging-runbook.md); steps 7 and 8 reach production in
+[its step 3](../staging-runbook.md#3-ship-the-rest-to-main). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -527,7 +526,7 @@ For removing the old path, step 7:
   its `seed.toml` group. The seed's other groups cover the part sets; no
   production document replaces the hand-made parts it covered.
 - Staging's group of it is deleted by hand, in
-  [step 6](../staging-runbook.md#6-remove-the-old-path).
+  [step 3](../staging-runbook.md#3-ship-the-rest-to-main).
 
 For contributor documents:
 
@@ -610,5 +609,5 @@ Each step is a pull request, and leaves every environment working.
    the runbook's test-release steps.
 8. **No FeatureScripts load.** A FeatureScript's record carries its example,
    and `categories.ts` arranges the tab. The load, its Workflow, claim, status
-   and **Reload** go. Then post every release again, on staging and
-   production ([the runbook's step 7](../staging-runbook.md#7-give-featurescripts-records-their-examples)).
+   and **Reload** go. Production's records are posted again once it's there
+   ([the runbook's step 3](../staging-runbook.md#3-ship-the-rest-to-main)).
