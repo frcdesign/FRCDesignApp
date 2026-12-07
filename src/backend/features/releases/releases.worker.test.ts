@@ -19,6 +19,7 @@ import {
     TEST_PART_STUDIO_ID
 } from "../../../__test_utils__";
 import {
+    FEATURE_EXAMPLE,
     FEATURE_ICON,
     featureScriptRecord,
     partSetRecord,
@@ -40,6 +41,7 @@ import type { ReleasesOut } from "./contract";
 import { copyReleases } from "./copy";
 import { placeReleasedSets } from "./place";
 import {
+    FeatureScriptCategory,
     FeatureScriptProblem,
     type FeatureScriptsOut
 } from "../featurescripts/contract";
@@ -49,6 +51,8 @@ import {
     featureScriptsDocument
 } from "../featurescripts/schema";
 import * as Notify from "../push/notify";
+import { ThumbnailSize } from "../thumbnails/contract";
+import { thumbnailKey } from "../thumbnails/keys";
 
 const db = getDb(env.DB);
 const TOKEN = "test-release-token";
@@ -280,34 +284,45 @@ describe("POST /api/releases", () => {
         });
     });
 
-    it.each([
-        ["its set and studio", { partSet: "fasteners", studioKey: "nut" }],
-        // A row whose migration found no set for it
-        ["only its frontend tab", {}]
-    ])(
-        "adopts the row a load made, known by %s, keeping its id",
-        async (_, studio) => {
-            await seedInsertable(db, {
-                id: "loaded-nut",
-                elementId: NUT_TAB,
-                documentId: RELEASE_FRONTEND,
-                isVisible: true,
-                ...studio
-            });
+    it("keeps the id of a row of the same set and studio", async () => {
+        await seedInsertable(db, {
+            id: "loaded-nut",
+            elementId: NUT_TAB,
+            documentId: RELEASE_FRONTEND,
+            isVisible: true,
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
 
-            await postAndPlace();
+        await postAndPlace();
 
-            const rows = await placedRows();
-            expect(rows).toHaveLength(2);
-            expect(rows.find((row) => row.studioKey === "nut")).toMatchObject({
-                id: "loaded-nut",
-                elementId: "backend-nut",
-                documentId: "backend",
-                // An editor's choice, which placement keeps
-                isVisible: true
-            });
-        }
-    );
+        const rows = await placedRows();
+        expect(rows).toHaveLength(2);
+        expect(rows.find((row) => row.studioKey === "nut")).toMatchObject({
+            id: "loaded-nut",
+            elementId: "backend-nut",
+            documentId: "backend",
+            // An editor's choice, which placement keeps
+            isVisible: true
+        });
+    });
+
+    it("deletes a row on a released frontend tab that names no set", async () => {
+        await seedInsertable(db, {
+            id: "loaded-nut",
+            elementId: NUT_TAB,
+            documentId: RELEASE_FRONTEND
+        });
+
+        await postAndPlace();
+
+        const rows = await placedRows();
+        expect(rows.map((row) => row.id)).not.toContain("loaded-nut");
+        expect(rows.map((row) => row.studioKey).sort()).toEqual([
+            "locknut",
+            "nut"
+        ]);
+    });
 
     it.each([
         ["a part set", partSetRecord],
@@ -355,7 +370,7 @@ describe("POST /api/releases for a FeatureScript", () => {
         vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
     });
 
-    it("lists the feature with its icon, adding from its source", async () => {
+    it("lists the feature with its icon and example, adding from its source", async () => {
         const res = await post(featureScriptRecord());
         expect(res.status).toBe(200);
 
@@ -370,11 +385,24 @@ describe("POST /api/releases for a FeatureScript", () => {
                 },
                 name: "Multi extrude",
                 description: "Extrudes many.",
+                category: FeatureScriptCategory.UTILITIES,
                 releaseVersion: "2.0.0",
                 isVisible: true,
-                problems: [FeatureScriptProblem.NO_EXAMPLE]
+                exampleElementId: FEATURE_EXAMPLE.elementId,
+                problems: []
             })
         ]);
+        const small = await env.BLOB.get(
+            thumbnailKey(
+                FEATURE_EXAMPLE.elementId,
+                FEATURE_EXAMPLE.microversionId,
+                ThumbnailSize.SMALL
+            )
+        );
+        expect(await small?.text()).toBe("small");
+        expect(features[0].thumbnailUrls?.large).toContain(
+            FEATURE_EXAMPLE.microversionId
+        );
         const hash = await iconHash(FEATURE_ICON);
         expect(features[0].iconUrl).toBe(`/api/featurescripts/icons/${hash}`);
         const icon = await createTestApp().request(
@@ -392,31 +420,29 @@ describe("POST /api/releases for a FeatureScript", () => {
         });
         expect(row.record).toMatchObject({ iconHash: hash });
         expect(row.record).not.toHaveProperty("icon");
+        expect(row.record).toMatchObject({
+            example: { elementId: FEATURE_EXAMPLE.elementId }
+        });
+        expect(row.record).not.toHaveProperty("example.thumbnails");
         expect(await db.select().from(featureScriptsDocument).get()).toEqual({
             documentId: env.FEATURESCRIPTS_DOCUMENT_ID,
-            workspaceId: null,
+            workspaceId: FEATURE_EXAMPLE.workspaceId,
             cacheVersion: 1
         });
         expect(Notify.pushFeatureScriptsChanged).toHaveBeenCalledOnce();
     });
 
-    it("keeps what a load read of the workspace, and the owner's choice, across releases", async () => {
+    it("keeps the owner's choice across releases, taking each record's example", async () => {
         await post(featureScriptRecord());
         const [before] = await db.select().from(featureScripts).all();
-        await db.update(featureScripts).set({
-            exampleElementId: "multi",
-            exampleMicroversionId: "mv-multi",
-            thumbnailUrls: { small: "s", large: "l" },
-            category: "Basic operations",
-            sortOrder: 4,
-            isVisible: false
-        });
+        await db.update(featureScripts).set({ isVisible: false });
 
         await post(
             featureScriptRecord({
                 version: "2.1.0",
                 microversionId: "bmv-extrude-2",
-                icon: undefined
+                icon: undefined,
+                example: { ...FEATURE_EXAMPLE, microversionId: "fmv-example-2" }
             })
         );
 
@@ -425,20 +451,19 @@ describe("POST /api/releases for a FeatureScript", () => {
             id: before.id,
             microversionId: "bmv-extrude-2",
             releaseVersion: "2.1.0",
-            exampleElementId: "multi",
-            category: "Basic operations",
-            sortOrder: 4,
+            exampleMicroversionId: "fmv-example-2",
             isVisible: false,
-            iconHash: null,
-            problems: [FeatureScriptProblem.NO_ICON]
+            iconHash: null
         });
+        expect((await listed()).features[0].problems).toEqual([
+            FeatureScriptProblem.NO_ICON
+        ]);
         expect(
             (await db.select().from(featureScriptsDocument).get())?.cacheVersion
         ).toBe(2);
     });
 
-    it("puts a new feature after the rest", async () => {
-        await post(featureScriptRecord());
+    it("orders features as categories.ts does, whatever order they're released in", async () => {
         await post(
             featureScriptRecord({
                 frontendElementId: "revolve",
@@ -446,8 +471,17 @@ describe("POST /api/releases for a FeatureScript", () => {
                 name: "Multi revolve"
             })
         );
+        await post(
+            featureScriptRecord({
+                frontendElementId: "lighten",
+                featureType: "robotLighten",
+                name: "Robot lighten"
+            })
+        );
+        await post(featureScriptRecord());
 
         expect((await listed()).features.map((f) => f.elementId)).toEqual([
+            "lighten",
             "extrude",
             "revolve"
         ]);

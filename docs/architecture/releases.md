@@ -1,13 +1,13 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 6 of [Building it](#building-it) are built.
+**Status: proposed.** Steps 1 to 8 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
 A Preview's push builds a branch's sets in the contributor's document and places them
 ([What's built](#whats-built)). Emulate Onshape is described in
-[environments.md](./environments.md#emulating-onshape). The library document
-stays until step 7, since `fs release --to library` still needs it. The rest of the rollout is in
-[staging-runbook.md](../staging-runbook.md). Once the rest is built,
+[environments.md](./environments.md#emulating-onshape). The rest of the rollout is in
+[staging-runbook.md](../staging-runbook.md); steps 7 and 8 reach production in
+[its step 3](../staging-runbook.md#3-ship-the-rest-to-main). Once the rest is built,
 [generated-parts.md](./generated-parts.md),
 [featurescripts.md](./featurescripts.md) and
 [environments.md](./environments.md) take it in, and this document goes.
@@ -34,9 +34,8 @@ Under this design:
 - The app stores it. A part set's studios are **placed** into the groups of
   its frontend document, beside the parts admins model by hand. A
   FeatureScript is listed in the FeatureScripts tab.
-- A load **skips** every tab a release names. It reads from Onshape only what
-  people make by hand: hand-made parts, and FeatureScripts' examples and
-  folders.
+- A load **skips** every tab a release names. It reads from Onshape only the
+  parts people make by hand. FeatureScripts have no load at all.
 - A contributor tests a branch in a **document of their own**. A Preview's
   Push FeatureScripts writes the branch there, builds its part sets, versions
   it, and places them in a group of the Preview's library.
@@ -98,6 +97,10 @@ parameter is the same whichever path made it.
 - `frontendElementId`: its Feature Studio in the frontend, which keys it.
 - `elementId` and `microversionId`: its Feature Studio in `source`.
 - `icon`: its SVG, inline, or none.
+- `example`: its example Part Studio in the frontend, or none: `workspaceId`,
+  `elementId` and `microversionId`, and both `thumbnails`, base64, as Onshape
+  renders them. Staging's comes from the frontend workspace, and production's
+  from the version it adds from. A `branch` record has none.
 
 `fs deprecate` posts the same record with `deprecated: true`, which takes the
 feature out of the list.
@@ -255,19 +258,20 @@ A placed insertable's `document_id`, `version_id`, `element_id` and
 `microversion_id` are its studio's in `source`. Its records, metadata and
 parameters are stored as any indexed insertable's are.
 
-**D1** `featurescripts`: written by a record, except what a load still reads
-from the frontend workspace: `example_element_id`, `example_microversion_id`,
-`thumbnail_urls`, `category` and `sort_order`. `icon_element_id` and
-`icon_microversion_id` become an icon hash. `featurescripts_document` keeps
-only the workspace a load reads. In a Preview, a `branch` FeatureScript shows
-in place of its released one.
+**D1** `featurescripts`: written by a record, but for the owner's
+`is_visible`. Its example is the record's; a `branch` record keeps the row's.
+Its category and place come from `categories.ts`, in source.
+`featurescripts_document` holds the example's workspace. In a Preview, a
+`branch` FeatureScript shows in place of its released one.
 
 **R2** `PARTS` `<release>/source.json`: the render source, written with its
 record rather than copied by a load. A branch push's folder is
 `branch/<set>/<branch>-<commit>`.
 
-**R2** `featurescript-icons/<hash>.svg`: a feature's icon, written with the
-record that brings it.
+**R2** `featurescript-icons/<hash>.svg`: a feature's icon, and
+`thumbnails/default/…`: its example's thumbnails, each written with the record
+that brings it. The `releases` row leaves the thumbnails out, and
+`GET /api/releases` puts them back.
 
 **Onshape**: nothing the app reads is written by `fs` any more. The
 `*.parts.json`, `*.render.json`, `featurescripts.json` and icon tabs go.
@@ -284,14 +288,16 @@ record that brings it.
    `RELEASE_TOKEN`. `[apps]` in `fs.toml` names each app's origin, and
    `RELEASE_TOKEN_STAGING` or `RELEASE_TOKEN_PRODUCTION` holds its token.
 4. The app checks the token and the record, then writes its rows, and the
-   render source or icon. It refuses a record older than the one it holds of
+   render source, or the icon and example thumbnails. It refuses a record older than the one it holds of
    that set or feature.
 5. A part set's post starts a placement load of each group whose document is
    the record's `frontend`, in every library. A FeatureScript's bumps the
    FeatureScripts cache version and pushes `featurescripts-changed`.
 
 The Onshape workflow posts to staging after each soft release, and to
-production after `fs publish`. It holds both tokens.
+production after `fs publish`. `fs publish` posts each feature's record to
+staging again too, with its example as modeled since the soft release. It
+holds both tokens.
 
 `fs post NAME --to <app>` posts a release again, rebuilt from its version:
 for a post that failed, or an environment that missed one. `fs post --all
@@ -338,12 +344,11 @@ As today, but its tab list leaves out every tab a stored release names, as
 `frontendElementId` or `elementId`. A contributor document's group is never
 loaded.
 
-### Loading the FeatureScripts tab
+### The FeatureScripts tab
 
-The owner's **Reload** reads the frontend workspace, for what is made by hand:
-each feature's example and its thumbnail, its category (its folder) and its
-place. It reads no manifest and no icon. Steps 2, 5 and the icon half of 8 of
-today's load go. Nothing loads on a new frontend version: `fs publish` posts.
+Nothing loads it. Each record carries the feature's example, and
+`categories.ts` arranges the list
+([featurescripts.md](./featurescripts.md#storing-a-release--post-apireleases)).
 
 ## Invariants
 
@@ -371,17 +376,17 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 
 ## Failure and recovery
 
-| What goes wrong                    | What it looks like                       | What puts it right         |
-| ---------------------------------- | ---------------------------------------- | -------------------------- |
-| A post fails after the release     | The app shows the previous release       | `fs post NAME --to <app>`  |
-| No group of the frontend document  | The set is stored, shown nowhere         | Adding the group places it |
-| Invalid record                     | The post answers 400, and stores nothing | Fix `fs`, then `fs post`   |
-| A post of an older release         | The post answers 409, and stores nothing | Nothing: the newer stays   |
-| A placement load fails             | That group keeps its previous studios    | Reload the group           |
-| An example edited in Onshape       | The old thumbnail shows                  | The owner's **Reload**     |
-| A push's build fails part way      | The group keeps the last push's studios  | Push FeatureScripts again  |
-| The contributor can't edit the doc | Push FeatureScripts offers the settings  | Choose or create another   |
-| No document is chosen              | Push FeatureScripts offers the settings  | Create or choose one       |
+| What goes wrong                    | What it looks like                       | What puts it right          |
+| ---------------------------------- | ---------------------------------------- | --------------------------- |
+| A post fails after the release     | The app shows the previous release       | `fs post NAME --to <app>`   |
+| No group of the frontend document  | The set is stored, shown nowhere         | Adding the group places it  |
+| Invalid record                     | The post answers 400, and stores nothing | Fix `fs`, then `fs post`    |
+| A post of an older release         | The post answers 409, and stores nothing | Nothing: the newer stays    |
+| A placement load fails             | That group keeps its previous studios    | Reload the group            |
+| An example edited in Onshape       | The old thumbnail shows                  | Release again, or `fs post` |
+| A push's build fails part way      | The group keeps the last push's studios  | Push FeatureScripts again   |
+| The contributor can't edit the doc | Push FeatureScripts offers the settings  | Choose or create another    |
+| No document is chosen              | Push FeatureScripts offers the settings  | Create or choose one        |
 
 ## Decisions
 
@@ -389,9 +394,10 @@ today's load go. Nothing loads on a new frontend version: `fs publish` posts.
 before it touches the frontend. Reading it back from Onshape costs calls in
 every environment, and can only lag `fs`.
 
-**What people make by hand stays in Onshape.** Hand-made parts, examples and
-the FeatureScripts' folders are arranged in Onshape, where people browse them
-too. Only what `fs` writes moves.
+**What people make by hand stays in Onshape.** Hand-made parts and examples
+are modeled in Onshape, where people browse them too. `fs` reads an example
+at each release, and posts it in the record. The FeatureScripts tab's
+categories are in source, as Onshape's API can't arrange tabs.
 
 **A FeatureScript's text from its source.** Its description is its
 `"Feature Type Description"`, released like the rest of it. A tweak is a
@@ -442,30 +448,31 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 Steps 2 to 5's code (step 6's is listed below):
 
-| Path                                                  | Role                                                                                             |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `fs/src/cli/records.ts`                               | `writeRecords`, `postRecord`: a release's records, written and posted                            |
-| `src/backend/features/releases/routes.ts`             | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record   |
-| `src/backend/features/releases/store.ts`              | `storePartSet`, `releasedStudiosOf`, `branchStudiosOf`, `releasedTabsOf`, `listedFeatureScripts` |
-| `src/backend/features/releases/copy.ts`               | `copyReleases`: another environment's records, for the seed                                      |
-| `src/backend/features/releases/place.ts`              | `placeReleasedSets`, `planPlacement`: placing a group's released sets                            |
-| `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                    |
-| `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                  |
-| `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                      |
-| `src/backend/features/featurescripts/workflow.ts`     | The FeatureScripts load: records first, the manifest for the rest                                |
-| `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                     |
-| `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                               |
-| `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                             |
-| `src/backend/features/featurescript-push/fs-api.ts`   | `FsApi`: the app's Onshape client as `fs`'s `Api`                                                |
-| `src/backend/features/releases/contributor.ts`        | `ensureContributorGroups`: the contributor document's group in each library                      |
-| `fs/src/cli/branches.ts`                              | `branchDocument`: `FS_DOCUMENT` on a branch                                                      |
-| `src/__test_utils__/release-fixtures.ts`              | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                   |
+| Path                                                  | Role                                                                                           |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `fs/src/cli/records.ts`                               | `writeRecords`, `postRecord`: a release's records, written and posted                          |
+| `src/backend/features/releases/routes.ts`             | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record |
+| `src/backend/features/releases/store.ts`              | `storePartSet`, `releasedStudiosOf`, `branchStudiosOf`, `releasedTabsOf`, `releasedRecords`    |
+| `src/backend/features/releases/copy.ts`               | `copyReleases`: another environment's records, for the seed                                    |
+| `src/backend/features/releases/place.ts`              | `placeReleasedSets`, `planPlacement`: placing a group's released sets                          |
+| `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                  |
+| `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                |
+| `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                    |
+| `src/backend/features/featurescripts/categories.ts`   | `CATEGORIES`, `placementOf`: the FeatureScripts tab's categories and order                     |
+| `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                   |
+| `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                             |
+| `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                           |
+| `src/backend/features/featurescript-push/fs-api.ts`   | `FsApi`: the app's Onshape client as `fs`'s `Api`                                              |
+| `src/backend/features/releases/contributor.ts`        | `ensureContributorGroups`: the contributor document's group in each library                    |
+| `fs/src/cli/branches.ts`                              | `branchDocument`: `FS_DOCUMENT` on a branch                                                    |
+| `src/__test_utils__/release-fixtures.ts`              | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                 |
 
 What it does beyond the design above:
 
 - `GET /api/releases` answers every `released` record as it was posted, its
-  studios, render source and icon put back, deprecated features too. It leaves
-  out a part set whose render source is gone. It needs no token.
+  studios, render source, icon and example thumbnails put back, deprecated
+  features too. It leaves out a part set whose render source is gone, and an
+  example whose thumbnails are. It needs no token.
 - `fs` posts after writing the file. A failed post, or an unset token, prints
   the `fs post` that sends it again, and the release still succeeds.
   `fs post` itself fails without one.
@@ -491,16 +498,19 @@ What it does beyond the design above:
   row differs from its release: its version, tab or microversion, or a failed
   load.
 - A placed studio's `version_created_at` is its record's `releasedAt`.
-- Adoption takes the group's row of the studio's set and key, which a load of
-  its manifest wrote. Failing that, it takes the row on its
-  `frontendElementId` that has no set. A row of a released set that no
-  release names is deleted, as is any other row on a released frontend tab.
+- Placement keeps the id of the group's row of the studio's set and key. A
+  row of a released set that no release names is deleted, as is any other row
+  on a released frontend tab.
 - A new placed studio takes its frontend tab's place and folder when a load
   read the document's tabs. A placement load puts it after the rest.
-- `generated_sets` still serves every set with no stored release. Fasten
-  detection reads released studios' features beside it (`generatedFeatures`).
-- `insertables.is_generated` is gone already. Its migration filled `part_set`
-  and `studio_key` from `generated_sets`.
+- Fasten detection reads released studios' features
+  (`releasedStudioFeatures`).
+- `insertables.is_generated` and `generated_sets` are gone. A load reads no
+  `*.parts.json` manifest: a set with no stored release isn't placed, and its
+  tabs load as hand-made ones.
+- `fs release` writes no `*.parts.json`, `*.render.json`, `featurescripts.json`
+  or icon tab. It deletes them where the frontend has them, as `fs deprecate`
+  does a feature's. The fs `Remote` reads and writes no file tab.
 
 For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
 
@@ -508,8 +518,15 @@ For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onsha
   the document, and a function for each endpoint the guarded pages call.
 - Every Onshape call passes through `OnshapeApi`, which hands one naming an
   emulated id to the emulator. Production sets none.
-- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings. The
-  library document stays until step 7.
+- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings.
+
+For removing the old path, step 7:
+
+- The library document is gone: its `fs.toml` entry, the `library` role and
+  its `seed.toml` group. The seed's other groups cover the part sets; no
+  production document replaces the hand-made parts it covered.
+- Staging's group of it is deleted by hand, in
+  [step 3](../staging-runbook.md#3-ship-the-rest-to-main).
 
 For contributor documents:
 
@@ -540,22 +557,20 @@ For contributor documents:
 
 For FeatureScripts ([featurescripts.md](./featurescripts.md)):
 
-- A record writes the feature's `featurescripts` row whole, but for its id,
-  the owner's `is_visible`, and what the last load read of the workspace.
-- A feature new to the list goes last, at the top level, with no example,
-  until the owner's **Reload**. Posting calls Onshape for nothing.
+- A record writes the feature's `featurescripts` row whole, but for its id
+  and the owner's `is_visible`.
+- A feature `categories.ts` doesn't list goes last, under **Other**, with
+  `NO_CATEGORY`. Posting calls Onshape for nothing.
 - Each row holds the version it is added from (`source_*`), so
-  `featurescripts_document` holds only the workspace and the cache version.
-  A feature with no record is added from the frontend's latest version, as
-  before.
-- A load drops every manifest entry a record names, deprecated or not. It
-  reads the latest version only for the entries left, and fails for want of a
-  manifest only when no record is stored.
-- A load's save reads the records again, so a record posted during the load
-  is kept.
-- Icons are stored under their SVG's hash, for a record's and an icon tab's
-  alike. The migration leaves existing rows with no icon, so the next load
-  reads their icon tabs again.
+  `featurescripts_document` holds only the example's workspace and the cache
+  version.
+- The list is only records, and a feature with no record isn't listed.
+- The FeatureScripts webhook is gone. `0021_remove_old_path` deletes its
+  `onshape_webhooks` row, so Onshape deactivates it at its next delivery.
+- The FeatureScripts load is gone, with its Workflow, claim, status and
+  **Reload**. `0022_featurescript-records` drops the columns it wrote.
+- Icons are stored under their SVG's hash, and example thumbnails under their
+  element and microversion, from the record.
 
 ## Building it
 
@@ -583,9 +598,16 @@ Each step is a pull request, and leaves every environment working.
 6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
    each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
    goes. Independent of the steps before it.
-7. **Removing the old path.** The loads' manifest branches, `generated_sets`,
+7. **Removing the old path.** Merge it only once the step 4 rollout's backfill
+   has given every set and feature a record, on staging and production. A set
+   released before soft releases built into the backend has no studios there,
+   so it needs a new release first. The loads' manifest branches, `generated_sets`,
    the FeatureScripts webhook and the adoption go.
    `fs` stops writing the tabs, and deletes them at each release. Test
    releases to a library go, and the library document with them: its
    `fs.toml` entry and role, its `seed.toml` group, staging's test group and
    the runbook's test-release steps.
+8. **No FeatureScripts load.** A FeatureScript's record carries its example,
+   and `categories.ts` arranges the tab. The load, its Workflow, claim, status
+   and **Reload** go. Production's records are posted again once it's there
+   ([the runbook's step 3](../staging-runbook.md#3-ship-the-rest-to-main)).

@@ -1022,7 +1022,6 @@
     "queryListDeselectRefused": "Due to Onshape limitations, deselecting via the graphics window is not possible after resuming a selection.",
     "settingsAdminScope": "Settings for",
     "settingsAdminScopeApp": "FRCDesignApp",
-    "settingsFeatureScripts": "FeatureScripts",
     "feedbackFeatureScriptReportTitle": "Report issue with {name}",
     "feedbackTopicFeatureScripts": "FeatureScripts",
     "feedbackAreaPartLibrary": "Part Library",
@@ -1079,13 +1078,18 @@
     "featureScriptsOpenExample": "Open example",
     "featureScriptsNoExample": "No example yet",
     "featureScriptsProblemNoExample": "No example",
-    "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder.",
+    "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder, then release it again.",
     "featureScriptsProblemNoIcon": "No icon",
     "featureScriptsProblemNoIconTip": "Give it an \"Icon\", then release it again.",
-    "featureScriptsProblemLoadFailed": "Failed to load",
-    "featureScriptsProblemLoadFailedTip": "The last load of this feature failed. Reload to try again.",
+    "featureScriptsProblemNoCategory": "No category",
+    "featureScriptsProblemNoCategoryTip": "Add it to a category in categories.ts.",
     "featureScriptsFavorites": "Favorites",
     "featureScriptsOtherCategory": "Other",
+    "featureScriptsCategoryLightening": "Lightening",
+    "featureScriptsCategoryParts": "Parts",
+    "featureScriptsCategoryProfiles": "Profiles",
+    "featureScriptsCategoryBelts": "Belts",
+    "featureScriptsCategoryUtilities": "Utilities",
     "featureScriptsFavorite": "Favorite",
     "featureScriptsUnfavorite": "Unfavorite",
     "featureScriptsFavoriteFailed": "Failed to favorite {name}.",
@@ -1123,87 +1127,6 @@
     "featureScriptsVersionUnknown": "Unknown",
     "featureScriptsGet": "Get FeatureScript",
     "featureScriptsViewCode": "View code",
-    "featureScriptsReload": "Reload",
-    "featureScriptsLastLoadRunning": "Loading FeatureScripts...",
-    "featureScriptsLastLoadLoaded": [
-        {
-            "declarations": [
-                "input version",
-                "input when",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {version} {when}: 1 feature.",
-                "countPlural=other": "Loaded {version} {when}: {formatted} features."
-            }
-        }
-    ],
-    "featureScriptsLastLoadLoadedWithFailures": [
-        {
-            "declarations": [
-                "input version",
-                "input when",
-                "input failed",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number",
-                "local failedFormatted = failed: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {version} {when}, but its 1 feature failed to load.",
-                "countPlural=other": "Loaded {version} {when}, but {failedFormatted} of {formatted} features failed to load."
-            }
-        }
-    ],
-    "featureScriptsLastLoadReleasedLoaded": [
-        {
-            "declarations": [
-                "input when",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {when}: 1 feature.",
-                "countPlural=other": "Loaded {when}: {formatted} features."
-            }
-        }
-    ],
-    "featureScriptsLastLoadReleasedLoadedWithFailures": [
-        {
-            "declarations": [
-                "input when",
-                "input failed",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number",
-                "local failedFormatted = failed: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {when}, but its 1 feature failed to load.",
-                "countPlural=other": "Loaded {when}, but {failedFormatted} of {formatted} features failed to load."
-            }
-        }
-    ],
-    "featureScriptsLastLoadUpToDate": "{version} is loaded; checked {when}.",
-    "featureScriptsLastLoadReleasedUpToDate": "Up to date; checked {when}.",
-    "featureScriptsLastLoadFailed": "The load of {version} failed {when}.",
-    "featureScriptsLastLoadFailedEarly": "The last load failed {when}, before it read a version.",
-    "featureScriptsLastLoadNone": "No load on record. Reload to start one.",
-    "featureScriptsLastLoadDetails": "Details",
-    "featureScriptsLastLoadDetailsTitle": "Last FeatureScripts load",
-    "featureScriptsLastLoadDetailsVersion": "Version",
-    "featureScriptsLastLoadDetailsStarted": "Started",
-    "featureScriptsLastLoadDetailsFinished": "Finished",
-    "featureScriptsLastLoadDetailsError": "Error",
-    "featureScriptsReloadStarted": "Reloading FeatureScripts. The list updates when the load finishes.",
-    "featureScriptsReloadFailed": "Failed to reload FeatureScripts.",
     "featureScriptsBuildChecks": "Build checks",
     "featureScriptsSettings": "Settings",
     "featureScriptsUsage": "Usage",

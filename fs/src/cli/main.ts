@@ -22,10 +22,11 @@ import {
     checkSyncedWithOrigin
 } from "./branches.ts";
 import { type Config, ConfigError, type Document, type PartSet, Role, loadConfig } from "./config.ts";
+import { MANIFEST_TAB } from "./frontend.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
-import { App, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
+import { App, APPS, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
 import type { ReleaseRecord } from "./release-record.ts";
 import { OnshapeRemote, type Remote, type Version, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
@@ -462,23 +463,16 @@ export function makeParser(): ArgumentParser {
 
     const release = command(
         "release",
-        "release a FeatureScript, or a part set with its Part Studios, to its frontend document (on main only), or to a " +
-            "library document to try it out (a test release, from any branch): push what it releases over Onshape's, " +
-            "version the backend, and point the document at that version. A soft release, the default, leaves the " +
+        "release a FeatureScript, or a part set with its Part Studios, to its frontend document (on main only): push " +
+            "what it releases over Onshape's, version the backend, and point the document at that version. A soft release, the default, leaves the " +
             "frontend unversioned (`fs publish` versions it later); a hard one (--hard) versions it too",
         false
     );
     release.addArgument("name", {
         help: "a FeatureScript, by name or file (robotFrame), or a part set in [parts] in fs.toml (fasteners)"
     });
-    bumps(release, "release a new {} version (not to a library, whose releases aren't numbered)");
+    bumps(release, "release a new {} version");
     release.addArgument("-d", "--description", { default: "", help: "a brief, internal-only description of the changes" });
-    release.addArgument("--to", {
-        metavar: "DOC",
-        help:
-            "a test release, to a library document in [documents] in fs.toml instead, to load in a test FRCDesignApp: " +
-            "from any branch, named for the branch and commit, always versioned there, and not numbered or marked released"
-    });
     release.addArgument("--hard", {
         action: "store_true",
         help:
@@ -781,7 +775,6 @@ async function runReleases(workspace: Workspace, args: Args): Promise<number> {
         print(`Running ${RELEASES_FOLDER}/${basename(file.path)}:`);
         await release(workspace, {
             name: file.name,
-            to: null,
             bump: file.bump,
             description: file.described,
             hard: file.hard,
@@ -1412,18 +1405,13 @@ function syncedStudios(config: Config, state: State, args: string[]): [string, s
 
 // Releasing
 
-/** `fs release NAME`: a FeatureScript, or a part set with its Part Studios, to its frontend document, or `--to` a library. */
+/** `fs release NAME`: a FeatureScript, or a part set with its Part Studios, to its frontend document. */
 async function release(workspace: Workspace, args: Args): Promise<number> {
     const releaseModule = await import("./release.ts");
     const parts = await import("./parts.ts");
     const config = workspace.config;
     const partSet = config.partSet(args.name);
-    let document: Document;
-    if (args.to !== null && args.to !== undefined) document = config.findDocument(args.to, Role.LIBRARY);
-    else if (partSet !== null) document = parts.frontendOf(partSet);
-    else document = releaseModule.frontendDocument(workspace);
-    // What's refused before anything's pushed
-    releaseModule.checkReleaseDocument(document, args.bump ?? undefined);
+    const document = partSet !== null ? parts.frontendOf(partSet) : releaseModule.frontendDocument(workspace);
     let script: string;
     if (partSet !== null) script = await parts.partSetScript(workspace, partSet);
     else {
@@ -1439,40 +1427,37 @@ async function release(workspace: Workspace, args: Args): Promise<number> {
             }
         }
     }
-    if (document.role === Role.FRONTEND) {
-        const stems = [
-            ...new Set(selectModules(projectOf(config), [script]).map((module) => basename(module.path).replace(/\.fs$/, "")))
-        ].sort();
-        const heldName = [args.name as string, ...stems].find((name) => name in config.held);
-        if (heldName !== undefined) {
-            throw new UsageError(`${args.name} is held back from release ([held] in fs.toml): ${config.held[heldName]}`);
-        }
-        checkMainBranch(config);
-        if (args.hard) checkHard(config);
-        // `fs releases --run` checks once, before its first release commits
-        if (!args.checked) checkSyncedWithOrigin(config, await releasePaths(workspace, script));
+    const stems = [
+        ...new Set(selectModules(projectOf(config), [script]).map((module) => basename(module.path).replace(/\.fs$/, "")))
+    ].sort();
+    const heldName = [args.name as string, ...stems].find((name) => name in config.held);
+    if (heldName !== undefined) {
+        throw new UsageError(`${args.name} is held back from release ([held] in fs.toml): ${config.held[heldName]}`);
     }
+    checkMainBranch(config);
+    if (args.hard) checkHard(config);
+    // `fs releases --run` checks once, before its first release commits
+    if (!args.checked) checkSyncedWithOrigin(config, await releasePaths(workspace, script));
     // What's released, as it is in the repo (on GitHub, for a frontend), over whatever Onshape has
     await pushForRelease(workspace, [script], args.dry_run);
     if (partSet !== null) return releasePartSet(workspace, partSet, document, args);
     const plan = await releaseModule.planRelease(workspace, script, args.bump ?? undefined, document, args.hard);
     const previous = plan.previous ? plan.previous.name : "none";
     print(
-        `${releaseKind(plan.released, args.hard)} of ${plan.studio.path} to ${document.name} as ${plan.versionName} (previous release: ${previous})`
+        `${releaseKind(args.hard)} of ${plan.studio.path} to ${document.name} as ${plan.versionName} (previous release: ${previous})`
     );
     print(`  1. Create version ${plan.versionName} in the backend document`);
     const steps = [`Point ${plan.studio.name} in the ${plan.label} at that version`];
     if (plan.example === undefined || plan.example === null) {
         steps.push(`Create an empty example Part Studio, ${plan.displayName}, in the ${plan.label}`);
     } else steps.push(`Keep ${plan.example.name} as its example`);
-    steps.push("Write its icon and its entry in featurescripts.json there, for FRCDesignApp");
-    if (args.hard || !plan.released) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
+    steps.push(`Delete ${MANIFEST_TAB} and its icon tab there, if it has them`);
+    if (args.hard) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
     steps.forEach((step, index) => print(`  ${index + 2}. ${step}`));
     if (args.dry_run) return 0;
     if (!args.yes) await confirm("Versions can't be deleted.");
     await releaseModule.runRelease(workspace, plan, args.description, args.hard);
     print(`Released ${plan.versionName}.`);
-    if (!plan.released) return 0;
     if (!args.hard) print(SOFT_RELEASED);
     return 0;
 }
@@ -1480,39 +1465,30 @@ async function release(workspace: Workspace, args: Args): Promise<number> {
 async function releasePartSet(workspace: Workspace, partSet: PartSet, document: Document, args: Args): Promise<number> {
     const { backendStudios, planPartRelease, runPartRelease } = await import("./parts.ts");
     const plan = await planPartRelease(workspace, partSet, args.bump ?? undefined, document);
-    const kind = releaseKind(plan.released, args.hard);
-    if (plan.released) {
-        const previous = plan.previous ? plan.previous.name : "none";
-        print(`${kind} of the ${partSet.name} part set to ${document.name} as ${plan.versionName} (previous release: ${previous})`);
-    } else print(`${kind} of the ${partSet.name} part set to ${document.name} as ${plan.versionName}`);
+    const previous = plan.previous ? plan.previous.name : "none";
+    print(
+        `${releaseKind(args.hard)} of the ${partSet.name} part set to ${document.name} as ${plan.versionName} (previous release: ${previous})`
+    );
     const tabs = plan.definitions.flatMap(([, studios]) => studios.map((studio) => studio.tabName)).join(", ");
-    const steps: string[] = [];
-    if (plan.released) {
-        const built = plan.definitions
-            .flatMap(([, studios]) => backendStudios(partSet, studios).map((studio) => studio.tabName))
-            .join(", ");
-        steps.push(`Build ${built} in the backend document`);
-    }
-    steps.push(
+    const built = plan.definitions
+        .flatMap(([, studios]) => backendStudios(partSet, studios).map((studio) => studio.tabName))
+        .join(", ");
+    const steps = [
+        `Build ${built} in the backend document`,
         `Create version ${plan.versionName} in the backend document`,
         `Point ${plan.studio.name} in the ${plan.label} at that version`,
-        `Build ${tabs} in the ${plan.label}, and write its manifest there`
-    );
-    if (plan.released) {
-        steps.push(
-            "Record where its Part Studios are beside " +
-                plan.definitions.map(([definition]) => basename(definition)).join(", ") +
-                ", and write their exports again"
-        );
-    }
-    if (args.hard || !plan.released) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
-    if (plan.released) steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);
+        `Build ${tabs} in the ${plan.label}, and delete its old manifest and render source there, if it has them`,
+        "Record where its Part Studios are beside " +
+            plan.definitions.map(([definition]) => basename(definition)).join(", ") +
+            ", and write their exports again"
+    ];
+    if (args.hard) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
+    steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);
     steps.forEach((step, index) => print(`  ${index + 1}. ${step}`));
     if (args.dry_run) return 0;
     if (!args.yes) await confirm("Versions can't be deleted.");
     await runPartRelease(workspace, plan, args.description, args.hard);
     print(`Released ${plan.versionName}.`);
-    if (!plan.released) return 0;
     print("Commit the recorded locations and exports.");
     if (!args.hard) print(SOFT_RELEASED);
     return 0;
@@ -1522,8 +1498,8 @@ const SOFT_RELEASED =
     "It's a soft release: its frontend isn't versioned, so people's documents don't update to it yet. Once it's " +
     "checked there, `fs publish` on the publish branch versions the frontend for it.";
 
-function releaseKind(released: unknown, hard: boolean): string {
-    return released === null || released === undefined ? "Test release" : hard ? "Hard release" : "Soft release";
+function releaseKind(hard: boolean): string {
+    return hard ? "Hard release" : "Soft release";
 }
 
 async function deprecate(workspace: Workspace, args: Args): Promise<number> {
@@ -1537,8 +1513,7 @@ async function deprecate(workspace: Workspace, args: Args): Promise<number> {
     steps.push(
         `Create version ${plan.versionName} in the backend document`,
         `Point ${plan.frontendStudio.name} in the frontend document at that version`,
-        "Take it out of FRCDesignApp: remove its entry from featurescripts.json, and rename its icon and its " +
-            `example (unless another feature's is it too) ${DEPRECATED}...`,
+        `Rename its example (unless another feature's is it too) ${DEPRECATED}..., and delete its icon tab and ${MANIFEST_TAB}, if there`,
         `Rename it ${plan.frontendName}`
     );
     if (args.hard) steps.push(`Create version ${plan.versionName} in the frontend document`);
@@ -1604,7 +1579,8 @@ async function publish(workspace: Workspace, args: Args): Promise<number> {
             console.error(`Run \`fs post ${name} --to production\` to send it again.`);
             continue;
         }
-        await writeRecords(config, found[0], [App.PRODUCTION], found[1], print);
+        // Staging's again too: a FeatureScript's example is modeled after its soft release
+        await writeRecords(config, found[0], each.partSet === undefined ? APPS : [App.PRODUCTION], found[1], print);
     }
     return unmodeled.length ? 1 : 0;
 }

@@ -10,8 +10,6 @@ export interface ManifestGroup {
 
 export interface Manifest {
     groups: ManifestGroup[];
-    /** The FeatureScripts frontend document's id, if the manifest names it. */
-    featureScriptsDocumentId?: string;
     /** What's wrong or missing; a build refuses while any is listed. */
     problems: string[];
 }
@@ -104,11 +102,5 @@ export function readManifest(seedToml: string, fsToml: string): Manifest {
             );
         }
     }
-    let featureScriptsDocumentId: string | undefined;
-    if (data.featurescripts !== undefined) {
-        featureScriptsDocumentId = resolve("featurescripts", {
-            document: data.featurescripts
-        });
-    }
-    return { groups, featureScriptsDocumentId, problems };
+    return { groups, problems };
 }

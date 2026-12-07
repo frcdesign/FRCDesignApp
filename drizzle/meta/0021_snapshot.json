@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "325790cd-cdd2-4d59-a9a4-5bd7738118fc",
+    "id": "96770647-3db5-4e4b-b983-9cb7dfb6d672",
     "prevId": "d0c0b48c-4994-4dec-95f3-c2cff3569adb",
     "tables": {
         "configurations": {
@@ -146,75 +146,6 @@
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
-        "generated_sets": {
-            "name": "generated_sets",
-            "columns": {
-                "library_id": {
-                    "name": "library_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "set": {
-                    "name": "set",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "group_id": {
-                    "name": "group_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "features": {
-                    "name": "features",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "catalog": {
-                    "name": "catalog",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {},
-            "foreignKeys": {
-                "generated_sets_library_id_libraries_id_fk": {
-                    "name": "generated_sets_library_id_libraries_id_fk",
-                    "tableFrom": "generated_sets",
-                    "tableTo": "libraries",
-                    "columnsFrom": ["library_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "no action",
-                    "onUpdate": "no action"
-                },
-                "generated_sets_group_id_groups_id_fk": {
-                    "name": "generated_sets_group_id_groups_id_fk",
-                    "tableFrom": "generated_sets",
-                    "tableTo": "groups",
-                    "columnsFrom": ["group_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {
-                "generated_sets_library_id_set_pk": {
-                    "columns": ["library_id", "set"],
-                    "name": "generated_sets_library_id_set_pk"
-                }
-            },
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
         "groups": {
             "name": "groups",
             "columns": {
@@ -275,22 +206,6 @@
                     "notNull": true,
                     "autoincrement": false,
                     "default": 0
-                },
-                "show_folders": {
-                    "name": "show_folders",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": false
-                },
-                "folders_loaded": {
-                    "name": "folders_loaded",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": false
                 },
                 "small_thumbnail_url": {
                     "name": "small_thumbnail_url",
@@ -479,13 +394,6 @@
                     "notNull": true,
                     "autoincrement": false,
                     "default": 0
-                },
-                "folder": {
-                    "name": "folder",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
                 },
                 "vendors": {
                     "name": "vendors",

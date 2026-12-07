@@ -4,7 +4,6 @@ export { RenderThumbnailWorkflow } from "./features/thumbnails/render-workflow";
 export { ClientRelay } from "./features/push/client-relay";
 export { VersionManagerWorkflow } from "./features/version-manager/workflow";
 export { AutoAssemblyWorkflow } from "./features/auto-assembly/workflow";
-export { LoadFeatureScriptsWorkflow } from "./features/featurescripts/workflow";
 export { PreviewWorkflowRunner } from "./lib/preview-workflows/runner";
 export { PartRenderer } from "./features/generated-parts/renderer-container";
 import { env } from "cloudflare:workers";

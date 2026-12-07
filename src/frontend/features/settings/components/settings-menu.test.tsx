@@ -16,10 +16,6 @@ import {
     type AccessData
 } from "@backend/features/auth/access-level";
 import type { AdminTeamOut } from "@backend/features/admin-team/contract";
-import {
-    FeatureScriptsLoadState,
-    type FeatureScriptsLoadStatusOut
-} from "@backend/features/featurescripts/contract";
 import type { QueryClient } from "@tanstack/react-query";
 import {
     DEFAULT_LIBRARY,
@@ -29,11 +25,7 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
-import {
-    accessDataQueryKey,
-    adminTeamQueryKey,
-    featureScriptsLoadStatusQueryKey
-} from "../../../lib/query-keys";
+import { accessDataQueryKey, adminTeamQueryKey } from "../../../lib/query-keys";
 import { updateUiState } from "../../../lib/ui-state";
 
 const mocks = vi.hoisted(() => ({
@@ -129,7 +121,7 @@ describe("the admin settings", () => {
         expect(valueOf("Admin team")).toBe("frc-team");
     });
 
-    it("give the owner the app's own settings, FeatureScripts reload among them", async () => {
+    it("give the owner the app's own settings", async () => {
         mocks.shownLibraryId = LibraryId.FRC_DESIGN_LIB;
         const user = userEvent.setup();
         renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
@@ -137,45 +129,8 @@ describe("the admin settings", () => {
         await user.click(screen.getByLabelText("Settings for"));
         await user.click(screen.getByRole("option", { name: "FRCDesignApp" }));
         expect(screen.queryByText("Outdated documents")).toBeNull();
-        await user.click(screen.getByRole("button", { name: "Reload" }));
-
-        expect(mocks.apiPost).toHaveBeenCalledWith("/featurescripts/reload", {
-            body: { force: false }
-        });
-    });
-
-    it("show the owner why the last FeatureScripts load failed", () => {
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER, (queryClient) =>
-            queryClient.setQueryData<FeatureScriptsLoadStatusOut>(
-                featureScriptsLoadStatusQueryKey(),
-                {
-                    status: {
-                        state: FeatureScriptsLoadState.FAILED,
-                        startedAt: Date.now(),
-                        finishedAt: Date.now(),
-                        versionName: "V3",
-                        error: "Version V3 of the frontend document has no featurescripts.json"
-                    }
-                }
-            )
-        );
-
         expect(
-            screen.getByText("The load of V3 failed just now.")
-        ).toBeTruthy();
-        expect(screen.getByRole("button", { name: "Details" })).toBeTruthy();
-    });
-
-    it("say when no FeatureScripts load is on record", () => {
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER, (queryClient) =>
-            queryClient.setQueryData<FeatureScriptsLoadStatusOut>(
-                featureScriptsLoadStatusQueryKey(),
-                {}
-            )
-        );
-
-        expect(
-            screen.getByText("No load on record. Reload to start one.")
+            screen.getByRole("button", { name: "Open testbench" })
         ).toBeTruthy();
     });
 

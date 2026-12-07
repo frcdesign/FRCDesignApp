@@ -13,7 +13,6 @@ import {
     type FeatureScriptFavoritesOut,
     type FeatureScriptOut,
     type FeatureScriptsOut,
-    type FeatureScriptsLoadStatusOut,
     type FeatureScriptStatsOut,
     type FeatureScriptsVersionOut
 } from "@backend/features/featurescripts/contract";
@@ -23,7 +22,6 @@ import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
 import { handleAppError } from "../../lib/errors";
 import { sendOpenFeatureMessage } from "../../lib/messages";
 import {
-    showInfoToast,
     showLoadingToast,
     showSuccessToast
 } from "../../lib/notifications";
@@ -32,7 +30,6 @@ import { makeUrl } from "../../lib/url";
 import { queryClient } from "../../lib/query-client";
 import {
     featureScriptFavoritesQueryKey,
-    featureScriptsLoadStatusQueryKey,
     featureScriptStatsQueryKey,
     featureScriptsQueryKey,
     featureScriptsVersionQueryKey
@@ -244,28 +241,6 @@ export function useSetVisibilityMutation(feature: FeatureScriptOut) {
             queryClient.invalidateQueries({
                 queryKey: featureScriptsVersionQueryKey()
             })
-    });
-}
-
-/** The owner's reload; the list moves when the load's push arrives. */
-export function useReloadFeatureScriptsMutation() {
-    return useMutation({
-        mutationKey: ["reload-featurescripts"],
-        mutationFn: () =>
-            apiPost("/featurescripts/reload", { body: { force: false } }),
-        onError: (error) =>
-            handleAppError(error, m.featureScriptsReloadFailed()),
-        onSuccess: () => {
-            showInfoToast(m.featureScriptsReloadStarted());
-        }
-    });
-}
-
-/** The owner's: how the last load is going or went. A push refetches it as the load moves. */
-export function useFeatureScriptsLoadStatusQuery() {
-    return useQuery<FeatureScriptsLoadStatusOut>({
-        queryKey: featureScriptsLoadStatusQueryKey(),
-        queryFn: () => apiGet("/featurescripts/load-status")
     });
 }
 

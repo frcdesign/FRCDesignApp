@@ -18,8 +18,7 @@ PowerShell and in a POSIX shell, but where a step says otherwise.
 `fs post --all --to staging` posted every release staging had, but four part
 sets: Fasteners, FTC Fasteners, Retainers and FTC Retainers. Their releases
 came before a soft release built a set's studios in the backend, so the
-backend has none to record. They keep loading from their manifests until
-[step 6](#6-remove-the-old-path).
+backend has none to record.
 
 A patch release of each builds them and posts the record. The
 `releases/*-studios.toml` files ask for them, and the Onshape workflow on
@@ -32,57 +31,81 @@ https://staging.frcdesign.org/api/releases" for each set, and on staging:
 2. A configuration nobody has rendered renders in the browser, then shows.
 3. Its STEP file downloads.
 
-## 2. Reload staging's FeatureScripts
+## 2. Ship records to `main`, and post production's releases
 
-On staging, as the owner, **Reload** the FeatureScripts tab once. An icon
-stays blank until a load reads its icon tab again.
-
-**It worked** if the tab lists every released feature, with its icon. Test
-staging as long as you like before step 3.
-
-## 3. Ship to `main`, and post production's releases
+`staging` holds step 7 of
+[architecture/releases.md](./architecture/releases.md#building-it), which
+places part sets from records alone, and adopts no row a load made. So
+production takes its first records from the commit before it, which still
+adopts: each placed fastener keeps its row's id, and with it its favorites
+and recents. Ship that commit, not `staging`'s head.
 
 1. List what would move, as [AGENTS.md](../AGENTS.md#pushing-to-main) says,
    and push:
 
     ```sh
     git fetch
-    git log origin/main..origin/staging
-    git push origin origin/staging:main
+    git log origin/main..a83a00ae
+    git push origin a83a00ae:main
     ```
 
 2. Wait for the Deploy and Onshape workflows on `main`. The Onshape
    workflow's `fs publish` makes step 1's releases hard, and posts their
    records to production.
-3. Post every release production has, from `main`'s commit:
+3. Post every release production has, from that commit:
 
     ```sh
-    git checkout origin/main
+    git checkout a83a00ae
     npm run fs -- post --all --to production
     ```
 
     It skips a FeatureScript the frontend no longer has, such as Robot spline
     shaft (renamed Robot spline profile) and Robot shaft end. For a part set
     released at another commit, it ends by listing the `git checkout` and
-    `fs post` to run. Run those as listed, then `git checkout origin/main`
+    `fs post` to run. Run those as listed, then `git checkout a83a00ae`
     again.
 
 **It worked** if production's `/api/releases` counts every released
-FeatureScript and part set, and production's fasteners still insert. In
-PowerShell:
+FeatureScript and part set, and production's fasteners still insert, with the
+favorites they had. In PowerShell:
 `(Invoke-RestMethod https://app.frcdesign.org/api/releases).records.Count`; in
 a POSIX shell:
 `curl -s https://app.frcdesign.org/api/releases | jq '.records | length'`.
 
-## 4. Reload production's FeatureScripts
+## 3. Ship the rest to `main`
 
-On production, as the owner, **Reload** the FeatureScripts tab once.
+Once step 2 worked, production has a record of every set and feature, and
+the rest of `staging` can follow.
 
-**It worked** if the tab lists every released feature, with its icon.
+1. On staging, as the owner, delete the FRCDesignLib Test Document's group
+   (`b82fec8aded5d7a705a3d658`). No release places it, and `fs` no longer
+   names it.
+2. Push `staging` to `main`, listing what moves first, as in step 2.
+3. Once it's deployed, post production's releases again from `main`, so each
+   FeatureScript's record carries its example. Then delete the FeatureScripts
+   load's Workflows, which nothing binds any more:
 
-## 5. Build the seed
+    ```sh
+    git checkout origin/main
+    npm run fs -- post --all --to production
+    npx wrangler workflows delete load-featurescripts-workflow-staging
+    npx wrangler workflows delete load-featurescripts-workflow-prod
+    ```
 
-The seed copies production's releases, so build it after step 3.
+The migration deletes the FeatureScripts webhook's row, so Onshape
+deactivates the webhook at its next delivery. Staging needs no post: its
+FeatureScripts keep the examples their last load found.
+
+**It worked** if production's fasteners still insert and fasten, and its
+FeatureScripts tab lists every released feature in its category, with its
+icon and its example's thumbnail. From then on, the Onshape workflow's release
+step says "Posted it to https://staging.frcdesign.org/api/releases", and its
+publish step the same of production.
+
+## 4. Build the seed
+
+The seed copies production's records, examples included, so build it after
+step 3.
 
 1. Add MKCad's test documents to `seed.toml`, and merge it.
 2. **Actions**, **Rebuild seed**, **Run workflow** on `staging`.
@@ -96,27 +119,9 @@ The seed copies production's releases, so build it after step 3.
    run it once more.
 
 **It worked** if a new pull request's Preview opens with the seed's groups,
-thumbnails and released FeatureScripts.
+thumbnails and released FeatureScripts, each with its example.
 
-## 6. Remove the old path
-
-Step 7 of [architecture/releases.md](./architecture/releases.md#building-it)
-stops reading the tabs releases wrote before records. Merge it only once
-every part set and FeatureScript has a record, on staging and production.
-
-1. On staging, as the owner, delete the FRCDesignLib Test Document's group
-   (`b82fec8aded5d7a705a3d658`). No release places it, and `fs` no longer
-   names it.
-2. Merge step 7. Its migration deletes the FeatureScripts webhook's row, so
-   Onshape deactivates the webhook at its next delivery.
-
-**It worked** if staging's and production's fasteners still insert and
-fasten, and the FeatureScripts tab lists every released feature with its
-icon. From then on, the Onshape workflow's release step says "Posted it to
-https://staging.frcdesign.org/api/releases", and its publish step the same of
-production.
-
-## 7. Checks to record
+## 5. Checks to record
 
 Record each in `docs/ONSHAPE.md` or `environments.md`, as _observed_:
 

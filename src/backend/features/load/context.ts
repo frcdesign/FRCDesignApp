@@ -7,7 +7,6 @@ import type { OAuthApi } from "../../lib/onshape/client";
 import type { ElementType } from "../../lib/onshape/element-type";
 import type { LibraryId } from "../library/library-id";
 import type { ElementPath, InstancePath } from "../../lib/onshape/path";
-import type { GeneratedTab } from "../generated-parts/manifest";
 
 /**
  * Onshape calls in flight across a whole reload, every group sharing it.
@@ -107,6 +106,4 @@ export interface InsertableTarget {
     sortOrder: number;
     /** The outermost folder holding its tab; absent at the top level. */
     folder?: string;
-    /** The generated studio a released manifest in its version says it is. */
-    generated?: GeneratedTab;
 }

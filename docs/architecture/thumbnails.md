@@ -68,11 +68,11 @@ Once copied, they are stored, served and cleaned up as any other.
 4. The group's thumbnail comes from the document's designated thumbnail tab, or
    its first tab without one (`NO_THUMBNAIL_TAB`).
 
-### Generated parts' thumbnails, during a load
+### Generated parts' thumbnails, during placement
 
-A generated tab asks Onshape for no thumbnail:
+A placed studio asks Onshape for no thumbnail:
 
-1. One step lists the parts cache for the tab's studio, at the current
+1. One step lists the parts cache for the studio, at the current
    renderer version (`cachedConfigurations`).
 2. Steps of `PART_FILES_BATCH` (100) configurations each copy both sizes to
    `thumbnailKey`, and the STEP file to `exportKey`, by the cached key
@@ -229,7 +229,7 @@ it is disconnected is still picked up by the insert menu when its minute is up.
 - Serving never starts a render; only `POST /api/render-thumbnail/...` does, for
   a signed-in caller, and at most one instance runs per key.
 - A generated part's thumbnails come from the parts cache, at the release its
-  manifest names in the version the load reads. None comes from Onshape.
+  record names. None comes from Onshape.
 - Configuration renders are resolved and fetched on the version. Element and
   group thumbnails are read from the version, and from the document's own
   workspace only when the version won't give one up.
