@@ -4,5 +4,13 @@
     "screw": "7c4dbd25e4274f4d5490ee33",
     "nut": "ee29f4513c05613e73ec1c45",
     "washer": "5c93e3ec8ef0fbbc9b09551a"
+  },
+  "backend": {
+    "documentId": "00dd11dabe44da2db458f898",
+    "elements": {
+      "screw": "bf8e5ef0e1e8fd3eb70b8507",
+      "nut": "4c820c02320930280fc5df27",
+      "washer": "c331ea88bcb97172d875da75"
+    }
   }
 }
