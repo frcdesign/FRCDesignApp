@@ -26,6 +26,7 @@ import { useIsVersionManager } from "./features/version-manager/navigation";
 import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
+import { useIsNesting } from "./features/nesting/navigation";
 import { useIsFrcShaper } from "./features/frcshaper/navigation";
 import {
     FILLED_SHADE,
@@ -85,6 +86,8 @@ export const AppColor = {
     FEATURESCRIPTS: "blue",
     /** Mass Analysis acts on the open assembly, which is no library's. */
     MASS_ANALYSIS: "blue",
+    /** Nesting acts on the open Part Studio, which is no library's. */
+    NESTING: "blue",
     /** FRCShaper's page is an extension's, in its own red. */
     FRCSHAPER: "red"
 } as const;
@@ -100,6 +103,7 @@ export function useAppColor(libraryId: string): string {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isNesting = useIsNesting();
     const isFrcShaper = useIsFrcShaper();
 
     if (isDashboard) {
@@ -118,6 +122,9 @@ export function useAppColor(libraryId: string): string {
     }
     if (isMassAnalysis) {
         return AppColor.MASS_ANALYSIS;
+    }
+    if (isNesting) {
+        return AppColor.NESTING;
     }
     if (isFrcShaper) {
         return AppColor.FRCSHAPER;

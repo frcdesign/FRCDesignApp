@@ -51,6 +51,9 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
     }
+    if (event.type === EventType.SHEET_LAYOUT_WRITE) {
+        return [AppFeature.NESTING];
+    }
     if (event.type === EventType.FRCSHAPER_CLICK) {
         return [AppFeature.FRCSHAPER];
     }

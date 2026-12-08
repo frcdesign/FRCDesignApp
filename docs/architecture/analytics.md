@@ -45,7 +45,9 @@ enum EventType {
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
-    ASSEMBLY_CHECK = "assembly_check"
+    ASSEMBLY_CHECK = "assembly_check",
+    /** A layout written into a Sheet layout feature; see `features/nesting`. Not a use. */
+    SHEET_LAYOUT_WRITE = "sheet_layout_write"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -101,6 +103,8 @@ enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
+    /** Layouts written back into Sheet layout. */
+    NESTING = "nesting",
     /** FRCShaper's store buttons, clicked. */
     FRCSHAPER = "frcshaper",
     REPORT = "report"
@@ -1328,11 +1332,13 @@ no foreign key crosses between them):
    `trackDefaultSelection` once the default is saved (see
    [favorites.md](./favorites.md)); `GET /api/mass-analysis` calls
    `trackMassReport` once the BOM is read (see
-   [mass-analysis.md](./mass-analysis.md)); `POST /api/frcshaper/click` calls
+   [mass-analysis.md](./mass-analysis.md)); `POST /api/nesting/layout` calls
+   `trackSheetLayoutWrite` once Sheet layout rebuilt without an error (see
+   [nesting.md](./nesting.md)); `POST /api/frcshaper/click` calls
    `trackFrcShaperClick` once a signed-in user clicked FRCShaper's store
    button (see [frcshaper.md](./frcshaper.md)).
 2. A use, an open, a FeatureScript add, a report, a default configuration, a
-   mass report and an FRCShaper click are recorded in the background (`runInBackground`),
+   mass report, a Sheet layout write and an FRCShaper click are recorded in the background (`runInBackground`),
    after the response; a workflow's step swallows a failure to record. So
    tracking never slows or fails what the user asked for.
 3. The selection is stored canonically (`canonicalValues`), so `5 in` and

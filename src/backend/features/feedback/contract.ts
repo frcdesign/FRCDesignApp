@@ -8,6 +8,7 @@ export enum FeedbackTopic {
     VERSION_MANAGER = "version-manager",
     AUTO_ASSEMBLY = "auto-assembly",
     MASS_ANALYSIS = "mass-analysis",
+    NESTING = "nesting",
     FRC_DESIGN_LIB = "frc-design-lib",
     MKCAD = "mkcad",
     CONFIG_LIB = "config-lib",
@@ -49,6 +50,7 @@ export const FEEDBACK_TOPIC_LABELS: Record<FeedbackTopic, string> = {
     [FeedbackTopic.VERSION_MANAGER]: "Version Manager",
     [FeedbackTopic.AUTO_ASSEMBLY]: "Auto Assembly",
     [FeedbackTopic.MASS_ANALYSIS]: "Mass Analysis",
+    [FeedbackTopic.NESTING]: "Nesting",
     [FeedbackTopic.FRC_DESIGN_LIB]: "FRCDesignLib",
     [FeedbackTopic.MKCAD]: "MKCad",
     [FeedbackTopic.CONFIG_LIB]: "ConfigLib",
@@ -120,6 +122,7 @@ export function topicLibrary(topic: FeedbackTopic): LibraryId | undefined {
         case FeedbackTopic.VERSION_MANAGER:
         case FeedbackTopic.AUTO_ASSEMBLY:
         case FeedbackTopic.MASS_ANALYSIS:
+        case FeedbackTopic.NESTING:
         case FeedbackTopic.FEATURESCRIPTS:
             return undefined;
     }
@@ -147,6 +150,7 @@ export enum FeedbackArea {
     VERSION_MANAGER = "version-manager",
     AUTO_ASSEMBLY = "auto-assembly",
     MASS_ANALYSIS = "mass-analysis",
+    NESTING = "nesting",
     FEATURESCRIPTS = "featurescripts"
 }
 
@@ -172,6 +176,8 @@ export function topicArea(topic: FeedbackTopic): FeedbackArea {
             return FeedbackArea.AUTO_ASSEMBLY;
         case FeedbackTopic.MASS_ANALYSIS:
             return FeedbackArea.MASS_ANALYSIS;
+        case FeedbackTopic.NESTING:
+            return FeedbackArea.NESTING;
         case FeedbackTopic.FEATURESCRIPTS:
             return FeedbackArea.FEATURESCRIPTS;
         case FeedbackTopic.FRC_DESIGN_LIB:

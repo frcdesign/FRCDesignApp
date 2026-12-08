@@ -17,6 +17,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
+import { Route as AppNestingRouteImport } from './routes/app/nesting'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
@@ -77,6 +78,11 @@ const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
 const AppVersionManagerRoute = AppVersionManagerRouteImport.update({
   id: '/version-manager',
   path: '/version-manager',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppNestingRoute = AppNestingRouteImport.update({
+  id: '/nesting',
+  path: '/nesting',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppMassAnalysisRoute = AppMassAnalysisRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
+  '/app/nesting': typeof AppNestingRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
+  '/app/nesting': typeof AppNestingRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -270,6 +278,7 @@ export interface FileRoutesById {
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
+  '/app/nesting': typeof AppNestingRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -303,6 +312,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
+    | '/app/nesting'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/dashboard/'
@@ -332,6 +342,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
+    | '/app/nesting'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/dashboard'
@@ -361,6 +372,7 @@ export interface FileRouteTypes {
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
+    | '/app/nesting'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
     | '/dashboard/'
@@ -447,6 +459,13 @@ declare module '@tanstack/react-router' {
       path: '/version-manager'
       fullPath: '/app/version-manager'
       preLoaderRoute: typeof AppVersionManagerRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/nesting': {
+      id: '/app/nesting'
+      path: '/nesting'
+      fullPath: '/app/nesting'
+      preLoaderRoute: typeof AppNestingRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/app/mass-analysis': {
@@ -635,6 +654,7 @@ interface AppRouteRouteChildren {
   AppAutoAssemblyRoute: typeof AppAutoAssemblyRoute
   AppFrcshaperRoute: typeof AppFrcshaperRoute
   AppMassAnalysisRoute: typeof AppMassAnalysisRoute
+  AppNestingRoute: typeof AppNestingRoute
   AppVersionManagerRoute: typeof AppVersionManagerRoute
   AppLibraryLibraryIdRouteRoute: typeof AppLibraryLibraryIdRouteRouteWithChildren
 }
@@ -644,6 +664,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppAutoAssemblyRoute: AppAutoAssemblyRoute,
   AppFrcshaperRoute: AppFrcshaperRoute,
   AppMassAnalysisRoute: AppMassAnalysisRoute,
+  AppNestingRoute: AppNestingRoute,
   AppVersionManagerRoute: AppVersionManagerRoute,
   AppLibraryLibraryIdRouteRoute: AppLibraryLibraryIdRouteRouteWithChildren,
 }

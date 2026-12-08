@@ -75,6 +75,7 @@ the frontend reads too. Only the webhooks, which can post as us, are secrets.
 | Version Manager | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | Auto Assembly   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | Mass Analysis   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
+| Nesting         | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | FRCDesignLib    | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | MKCad           | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | ConfigLib       | `CONFIG_LIB`           | `DISCORD_CONFIG_LIB_WEBHOOK_URL`     | its own |

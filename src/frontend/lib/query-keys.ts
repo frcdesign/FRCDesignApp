@@ -209,3 +209,16 @@ export function massReportQueryKey(assembly: ElementPath | undefined) {
         ]
     ];
 }
+
+/** By the path alone, so a launch's extra fields don't make a second entry. */
+export function nestingQueryKey(partStudio: ElementPath | undefined) {
+    return [
+        "nesting",
+        partStudio && [
+            partStudio.documentId,
+            partStudio.instanceType,
+            partStudio.instanceId,
+            partStudio.elementId
+        ]
+    ];
+}

@@ -29,7 +29,9 @@ export enum EventType {
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
-    ASSEMBLY_CHECK = "assembly_check"
+    ASSEMBLY_CHECK = "assembly_check",
+    /** A layout written into a Sheet layout feature; see `features/nesting`. Not a use. */
+    SHEET_LAYOUT_WRITE = "sheet_layout_write"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */
@@ -94,6 +96,8 @@ export enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
+    /** Layouts written back into Sheet layout. */
+    NESTING = "nesting",
     /** FRCShaper's store buttons, clicked. */
     FRCSHAPER = "frcshaper",
     REPORT = "report"

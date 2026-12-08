@@ -180,6 +180,9 @@ export function syntheticEvents(
         if (random() < 0.05) {
             events.push(event(EventType.FRCSHAPER_CLICK, {}));
         }
+        if (random() < 0.05) {
+            events.push(event(EventType.SHEET_LAYOUT_WRITE, {}));
+        }
     }
     return events;
 }

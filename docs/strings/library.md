@@ -22,6 +22,7 @@ fixed wording, kept in the code.
 | "Push and pull versions between linked documents"       | Card description | Version Manager's card            | Always | **⚑** New |
 | "Quickly add hardware to an assembly"                   | Card description | Auto Assembly's card              | Always | **⚑** New |
 | "Visualize the distribution of weight in an assembly"   | Card description | Mass Analysis's card              | Always | **⚑** New |
+| "Lay out flat parts on sheets for cutting"              | Card description | Nesting's card                    | Always | **⚑** New |
 | "An Onshape extension that inserts and mates FRC parts" | Card description | FRCShaper's card                  | Always | **⚑** New |
 
 ## Menus

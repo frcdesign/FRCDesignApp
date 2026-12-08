@@ -47,7 +47,8 @@ const UTILITIES: UtilityTab[] = [
     UtilityTab.FEATURESCRIPTS,
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
-    UtilityTab.MASS_ANALYSIS
+    UtilityTab.MASS_ANALYSIS,
+    UtilityTab.NESTING
 ];
 
 /** FIRST's own site, which their notice has to name. */
@@ -63,6 +64,8 @@ function describeUtility(tab: UtilityTab): string {
             return m.splashScreenFeatureScriptsDescription();
         case UtilityTab.MASS_ANALYSIS:
             return m.splashScreenMassAnalysisDescription();
+        case UtilityTab.NESTING:
+            return m.splashScreenNestingDescription();
         case UtilityTab.FRCSHAPER:
             return m.splashScreenFrcShaperDescription();
     }

@@ -76,6 +76,38 @@ describe("readSheetLayoutExports", () => {
         });
     });
 
+    it("reads values typed by their full class names, as Onshape answers", async () => {
+        const api = new MockOnshapeApi();
+        const full = (name: string) =>
+            `com.belmonttech.serialize.fsvalue.${name}`;
+        vi.spyOn(api, "post").mockResolvedValue({
+            result: {
+                btType: full("BTFSValueArray"),
+                value: [
+                    {
+                        btType: full("BTFSValueMap"),
+                        value: [
+                            ["feature", "FsheetA"],
+                            ["export", "{}"]
+                        ].map(([key, value]) => ({
+                            key: {
+                                btType: full("BTFSValueString"),
+                                value: key
+                            },
+                            value: {
+                                btType: full("BTFSValueString"),
+                                value
+                            }
+                        }))
+                    }
+                ]
+            }
+        });
+        await expect(readSheetLayoutExports(api, STUDIO)).resolves.toEqual([
+            { featureId: "FsheetA", exportText: "{}" }
+        ]);
+    });
+
     it("fails with Onshape's notices when the script fails", async () => {
         const api = new MockOnshapeApi();
         vi.spyOn(api, "post").mockResolvedValue({

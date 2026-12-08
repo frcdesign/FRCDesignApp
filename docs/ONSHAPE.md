@@ -422,8 +422,13 @@ errors.
   Assembly's FeatureScript parts rely on all of these
   ([auto-assembly.md](./architecture/auto-assembly.md)).
 - **A feature's `id[0]` in FeatureScript is its `featureId` in the API** —
-  _unverified_. Sheet layout stores its `id[0]` in an attribute, and
+  _observed_. Sheet layout stores its `id[0]` in an attribute, and
   [nesting.md](./architecture/nesting.md) finds the feature to write by it.
+- **Evaluate FeatureScript takes no `queries` array** — _observed_: `"queries": []`
+  answers 400, since Onshape wants a map there. The app sends no `queries` key.
+- **Updating a feature rebuilds the Part Studio before it answers** — _observed_:
+  writing Sheet layout's layout (19 parts) took about 20 s, and answered the
+  feature's state.
 
 ## Selection messages
 

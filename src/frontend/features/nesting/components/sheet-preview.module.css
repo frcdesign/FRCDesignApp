@@ -1,0 +1,24 @@
+.sheet {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sheetFill {
+    fill: var(--mantine-color-default);
+    stroke: var(--mantine-color-default-border);
+}
+
+.margin {
+    fill: none;
+    stroke: var(--mantine-color-dimmed);
+    stroke-dasharray: 6 6;
+    vector-effect: non-scaling-stroke;
+}
+
+.part {
+    fill: var(--mantine-primary-color-light);
+    stroke: var(--mantine-primary-color-filled);
+    fill-rule: evenodd;
+    vector-effect: non-scaling-stroke;
+}

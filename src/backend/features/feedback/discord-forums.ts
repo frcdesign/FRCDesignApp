@@ -100,6 +100,7 @@ export const TOPIC_FORUMS: Record<FeedbackTopic, DiscordForum> = {
     [FeedbackTopic.VERSION_MANAGER]: DiscordForum.APP,
     [FeedbackTopic.AUTO_ASSEMBLY]: DiscordForum.APP,
     [FeedbackTopic.MASS_ANALYSIS]: DiscordForum.APP,
+    [FeedbackTopic.NESTING]: DiscordForum.APP,
     [FeedbackTopic.FRC_DESIGN_LIB]: DiscordForum.LIBRARY,
     [FeedbackTopic.MKCAD]: DiscordForum.LIBRARY,
     [FeedbackTopic.CONFIG_LIB]: DiscordForum.CONFIG_LIB,

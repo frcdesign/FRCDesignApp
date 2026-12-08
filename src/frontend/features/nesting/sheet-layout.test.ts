@@ -20,10 +20,10 @@ describe("readSheetLayoutExport", () => {
 
     it("says what is wrong with other text", () => {
         expect(readSheetLayoutExport("hello")).toEqual({
-            error: expect.stringMatching(/not the export/)
+            error: expect.stringMatching(/not an export/)
         });
         expect(readSheetLayoutExport('{"format":"nest-layout 2"}')).toEqual({
-            error: expect.stringMatching(/nest-layout 3/)
+            error: expect.stringMatching(/older/)
         });
     });
 });

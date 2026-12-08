@@ -437,6 +437,36 @@ export function trackMassReport(
     );
 }
 
+/** As `trackInsert`, once Onshape took a layout. Not a use: it belongs to no library. */
+export function trackSheetLayoutWrite(
+    c: AppContext,
+    partStudio: ElementPath
+): Promise<void> {
+    return runInBackground(c, "record a sheet layout write", async () =>
+        record(
+            c.env,
+            {
+                ...eventCore(
+                    EventType.SHEET_LAYOUT_WRITE,
+                    null,
+                    await c.var.getUserId()
+                ),
+                documentId: partStudio.documentId,
+                instanceType: partStudio.instanceType,
+                instanceId: partStudio.instanceId,
+                elementId: partStudio.elementId,
+                insertableId: null,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
+            },
+            []
+        )
+    );
+}
+
 /** As `trackInsert`, once a store button was clicked. Not a use: it belongs to no library. */
 export function trackFrcShaperClick(c: AppContext): Promise<void> {
     return runInBackground(c, "record an FRCShaper click", async () =>

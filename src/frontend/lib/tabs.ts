@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
     GitBranchIcon,
     type Icon,
+    LayoutIcon,
     PuzzlePieceIcon,
     ScalesIcon,
     ScrewdriverIcon
@@ -42,6 +43,8 @@ export function getUtilityName(tabId: UtilityTab): string {
             return m.featureScriptsTabName();
         case UtilityTab.MASS_ANALYSIS:
             return m.massAnalysisTabName();
+        case UtilityTab.NESTING:
+            return m.nestingTabName();
         case UtilityTab.FRCSHAPER:
             return m.frcShaperTabName();
     }
@@ -57,6 +60,8 @@ export function getUtilityIcon(tabId: UtilityTab): Icon {
             return PuzzlePieceIcon;
         case UtilityTab.MASS_ANALYSIS:
             return ScalesIcon;
+        case UtilityTab.NESTING:
+            return LayoutIcon;
         case UtilityTab.FRCSHAPER:
             return FrcShaperLogo;
     }
@@ -73,6 +78,8 @@ export function getUtilityColor(tabId: UtilityTab): string {
             return AppColor.FEATURESCRIPTS;
         case UtilityTab.MASS_ANALYSIS:
             return AppColor.MASS_ANALYSIS;
+        case UtilityTab.NESTING:
+            return AppColor.NESTING;
         case UtilityTab.FRCSHAPER:
             return AppColor.FRCSHAPER;
     }

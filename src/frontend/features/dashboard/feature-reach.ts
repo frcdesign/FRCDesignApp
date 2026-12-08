@@ -328,6 +328,8 @@ export function featureLabel(feature: AppFeature): string {
             return m.dashboardFeatureFeatureScripts();
         case AppFeature.MASS_ANALYSIS:
             return m.dashboardFeatureMassAnalysis();
+        case AppFeature.NESTING:
+            return m.dashboardFeatureNesting();
         case AppFeature.FRCSHAPER:
             return m.dashboardFeatureFrcShaper();
         case AppFeature.REPORT:

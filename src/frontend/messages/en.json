@@ -1352,5 +1352,109 @@
     ],
     "pushFeatureScriptsRecording": "Versioning your document...",
     "pushFeatureScriptsBuilt": "Pushed to your document's group",
-    "pushFeatureScriptsBuildFailed": "Failed to build: {error}"
+    "pushFeatureScriptsBuildFailed": "Failed to build: {error}",
+    "nestingTabName": "Nesting",
+    "splashScreenNestingDescription": "Lay out flat parts on sheets for cutting",
+    "feedbackTopicNesting": "Nesting",
+    "feedbackAreaNesting": "Nesting",
+    "dashboardFeatureNesting": "Nesting",
+    "dashboardFeatureReachLayouts": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} layout",
+                "countPlural=other": "{formatted} layouts"
+            }
+        }
+    ],
+    "nestingOpenPartStudioTitle": "Open a Part Studio to lay out its parts",
+    "nestingOpenPartStudioDescription": "Nesting lays a Part Studio's flat parts out on sheets. Open it from a Part Studio's panel.",
+    "nestingOnshapeOnlyTitle": "Nesting is not available",
+    "nestingOnshapeOnlyDescription": "To use Nesting, open FRCDesignApp in an Onshape Part Studio.",
+    "nestingSignInTitle": "Sign in to lay out your parts",
+    "nestingSignInDescription": "Nesting reads your Part Studio and writes the layout into it as you.",
+    "nestingSignIn": "Sign in",
+    "nestingLoading": "Reading the Part Studio...",
+    "nestingLoadFailed": "Failed to read the Part Studio",
+    "nestingAddTitle": "Add a Sheet layout",
+    "nestingAddDescription": "Sheet layout holds the parts to cut, and moves them where the layout says.",
+    "nestingAddDescriptionNest": "This Part Studio uses Nest. Add a Sheet layout for Nesting to lay out its parts.",
+    "nestingAdd": "Add Sheet layout",
+    "nestingInserting": "Adding Sheet layout...",
+    "nestingInserted": "Added Sheet layout. Pick its parts, then refresh.",
+    "nestingInsertFailed": "Failed to add Sheet layout",
+    "nestingSheetLayoutLabel": "Sheet layout",
+    "nestingOpenFeature": "Open in Onshape",
+    "nestingSuppressedTitle": "This Sheet layout is suppressed",
+    "nestingSuppressedDescription": "Unsuppress it in Onshape, then refresh.",
+    "nestingNoPartsTitle": "This Sheet layout has no parts",
+    "nestingNoPartsDescription": "Pick the parts in its dialog in Onshape, then refresh.",
+    "nestingExportUnreadableTitle": "Can't read this Sheet layout",
+    "nestingLayoutTitle": "Layout",
+    "nestingSheetSize": "{width: number} × {height: number} mm sheets, {distance: number} mm between parts",
+    "nestingStart": "Lay out",
+    "nestingStartAgain": "Lay out again",
+    "nestingStop": "Stop",
+    "nestingApply": "Apply",
+    "nestingProgressToPlace": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} part to lay out.",
+                "countPlural=other": "{formatted} parts to lay out."
+            }
+        }
+    ],
+    "nestingProgressPlaced": [
+        {
+            "declarations": [
+                "input placed",
+                "input total",
+                "input sheets",
+                "local sheetsPlural = sheets: plural",
+                "local placedCount = placed: number",
+                "local totalCount = total: number",
+                "local sheetCount = sheets: number"
+            ],
+            "selectors": ["sheetsPlural"],
+            "match": {
+                "sheetsPlural=one": "{placedCount} of {totalCount} parts on {sheetCount} sheet.",
+                "sheetsPlural=other": "{placedCount} of {totalCount} parts on {sheetCount} sheets."
+            }
+        }
+    ],
+    "nestingTries": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} try",
+                "countPlural=other": "{formatted} tries"
+            }
+        }
+    ],
+    "nestingTooLong": "This layout is too long for Sheet layout.",
+    "nestingTooBig": "Too big for the sheet at every angle they may take: {parts}",
+    "nestingApplying": "Onshape is rebuilding the Part Studio with the layout. This takes about 20 seconds.",
+    "nestingApplied": "Applied the layout",
+    "nestingApplyFailed": "Failed to apply the layout",
+    "nestingStatusOk": "Sheet layout placed the parts.",
+    "nestingStatusWarning": "Sheet layout warns about this layout: the parts or settings changed. Refresh and lay out again.",
+    "nestingStatusError": "Sheet layout failed with this layout. Check it in Onshape.",
+    "nestingStatusUnknown": "Onshape didn't say how Sheet layout rebuilt.",
+    "nestingSheetName": "Sheet {number: number}"
 }

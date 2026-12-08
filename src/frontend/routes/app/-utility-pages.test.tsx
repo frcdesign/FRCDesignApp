@@ -9,6 +9,7 @@ import { Route as FrcShaperRoute } from "./frcshaper";
 import { Hint } from "@backend/features/hints/contract";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
+import { Route as NestingRoute } from "./nesting";
 import { Route as VersionManagerRoute } from "./version-manager";
 
 vi.mock("../../features/auth/access-level", () => ({
@@ -23,7 +24,8 @@ vi.mock("../../lib/api-client", () => ({
 const PAGES: [string, ComponentType][] = [
     ["Auto Assembly", AutoAssemblyRoute.options.component as ComponentType],
     ["Mass Analysis", MassAnalysisRoute.options.component as ComponentType],
-    ["Version Manager", VersionManagerRoute.options.component as ComponentType]
+    ["Version Manager", VersionManagerRoute.options.component as ComponentType],
+    ["Nesting", NestingRoute.options.component as ComponentType]
 ];
 
 beforeEach(() => {
@@ -96,6 +98,32 @@ describe("FRCShaper", () => {
 
         expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
             body: { hint: Hint.OPENED_FRCSHAPER }
+        });
+    });
+});
+
+describe("Nesting", () => {
+    const Page = NestingRoute.options.component as ComponentType;
+
+    it("needs a Part Studio, in an assembly", () => {
+        useOnshapeLaunch.setState({
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "w",
+            elementId: "e",
+            elementType: ElementType.ASSEMBLY
+        });
+        renderWithProviders(<Page />);
+
+        expect(screen.getByText(/^Open a Part Studio/)).toBeTruthy();
+    });
+
+    it("clears its dot once opened", () => {
+        vi.mocked(apiPost).mockClear();
+        renderWithProviders(<Page />);
+
+        expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
+            body: { hint: Hint.OPENED_NESTING }
         });
     });
 });

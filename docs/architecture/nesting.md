@@ -9,15 +9,25 @@ feature in the user's Part Studio. Sheet layout exports its parts (format
 `nest-layout 3`), the app packs them in the browser, and writes the layout
 back into the feature, which moves the parts.
 
-This is the first integration: the packer and the Onshape calls, with no tab,
-route or strings yet. Those come with the UI, as do analytics and a feedback
-topic.
+The Nesting tab, a utility, drives it in the Part Studio the panel is open in.
+Its strings are in [strings/nesting.md](../strings/nesting.md).
 
 The packer is nest-pack (MIT), a dependency pinned to a tag of its
 GitHub repository and shared with the 4481 CAM tools page. Its README
 documents the API, and its `index.d.ts` types it.
 
 ## Code map
+
+| File                                                         | What it holds                                                              |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `src/frontend/routes/app/nesting.tsx`                        | The page and its zero states                                               |
+| `src/frontend/features/nesting/components/nesting-panel.tsx` | Picking a Sheet layout, the run, applying, the feature's state             |
+| `src/frontend/features/nesting/components/sheet-preview.tsx` | The sheets with the placed parts, as SVG                                   |
+| `src/frontend/features/nesting/queries.ts`                   | The read query and the write and insert mutations                          |
+| `src/frontend/features/nesting/navigation.ts`                | `useIsNesting`, `useIsNestingNew`                                          |
+| `src/backend/features/nesting/routes.ts`                     | `GET /api/nesting`, `POST /api/nesting/layout`, `POST /api/nesting/insert` |
+| `src/backend/features/nesting/contract.ts`                   | Their bodies and answers; a leaf the frontend imports                      |
+| `src/backend/features/nesting/sheet-layout-source.ts`        | `SHEET_LAYOUT_SOURCE`: the Feature Studio inserted from                    |
 
 `src/frontend/features/nesting/sheet-layout.ts`
 
@@ -88,9 +98,51 @@ interface SheetLayoutExport {
 `updatePartStudioFeature` in `src/backend/lib/onshape/endpoints/part-studios.ts`
 posts the changed feature.
 
+## Storage
+
+None. The layout lives in the Sheet layout feature; the app keeps nothing.
+
 ## Flows
 
-Reading and writing are the only Onshape calls; packing is in the browser.
+Reading, writing and inserting are the only Onshape calls; packing is in the
+browser.
+
+### Finding the page
+
+1. The page picker lists Nesting under Utilities everywhere, with a dot until
+   it is opened (`OPENED_NESTING`). The splash screen offers it among the
+   utilities.
+2. Standalone, the page is a notice that it is only available inside Onshape.
+   Inside Onshape but outside a Part Studio workspace, the notice says to open
+   it from a Part Studio. Signed out, it is a notice with a sign-in button.
+3. `/` resumes into it only when the launch names an element
+   (`canResume` in `src/frontend/routes/index.tsx`).
+
+### The page
+
+1. **`GET /api/nesting`**, signed in, as the caller. Lists the features
+   (`getFeatures`), keeps those whose `featureType` is `sheetLayout`, and
+   notes a `nest` one. Only if an unsuppressed Sheet layout is there does it
+   read the exports (step 1 below). The query is never stale and never
+   retried; the refresh button reads again.
+2. **No Sheet layout:** the page offers to add one, saying so when the Part
+   Studio uses Nest instead. **`POST /api/nesting/insert`** posts a
+   `CustomFeature` from `SHEET_LAYOUT_SOURCE` under `retryInsert`, and the
+   panel opens its dialog in Onshape (`sendOpenFeatureMessage`). The user
+   picks the parts and refreshes.
+3. **Several Sheet layouts:** a select picks one; the first unsuppressed one
+   to start with. A suppressed one, or one without parts, is a notice.
+4. **Lay out** packs (step 2 below), showing the tries, how many parts are
+   placed on how many sheets, any too big for the sheet, and the best layout
+   drawn. **Stop** ends the run and keeps the best layout.
+5. **Apply** stops the run and posts the layout to
+   **`POST /api/nesting/layout`** (step 3 below). Onshape rebuilds the Part
+   Studio first, about 20 s, so the page says it is waiting. The answer's
+   feature state shows as an alert: OK, a warning (a stale layout), or an
+   error. Unless it is an error, `trackSheetLayoutWrite` records it
+   ([analytics.md](./analytics.md)).
+
+### Onshape calls
 
 1. **Read.** `readSheetLayoutExports` runs `SHEET_LAYOUT_SCRIPT`. It returns
    the `export` of every part carrying the `nestSheetLayout` attribute, with
@@ -117,6 +169,8 @@ Reading and writing are the only Onshape calls; packing is in the browser.
   polls or refetches them: both endpoints lock a user out for about a day once
   spent ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)).
 - Only a workspace is written to.
+- Each route takes the Part Studio's path and acts as the caller; the
+  frontend sends only the path, not the launch's other fields.
 
 ## Failure and recovery
 
@@ -128,6 +182,10 @@ Reading and writing are the only Onshape calls; packing is in the browser.
   Sheet layout keeps the parts where they were and warns. `writeSheetLayout`
   answers that as the `WARNING` feature state, not as an error. Read and pack
   again.
+- **A read fails:** the page is an error with Send a report, under the
+  Nesting feedback topic ([feedback.md](./feedback.md)).
+- **No Sheet layout release is configured** (`SHEET_LAYOUT_SOURCE` unset):
+  Add Sheet layout is disabled, and `POST /api/nesting/insert` answers 503.
 - **A worker breaks:** a broken helper's jobs go back to the packing worker;
   a broken packing worker rejects `done`.
 
@@ -141,5 +199,12 @@ Reading and writing are the only Onshape calls; packing is in the browser.
   would resolve against the bundle instead of the package. The build bundles
   each worker as its own chunk.
 - **The feature is found by the attribute's `feature`.** Sheet layout stores
-  its own `id[0]`, taken to be the API's `featureId`
+  its own `id[0]`, which is the API's `featureId`
   ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)).
+- **Its own tab, not a FeatureScript in the library.** Sheet layout lives in
+  its own FeatureScript document, so the FeatureScripts tab doesn't list it;
+  the Nesting tab inserts it from `SHEET_LAYOUT_SOURCE`.
+- **Nest is detected, not driven.** Its layout text is v2, which nest-pack
+  doesn't read; the page offers Sheet layout instead.
+- **The preview is drawn in React**, not with nest-pack's `svg()` string, so
+  no HTML is injected and the colors follow the theme.

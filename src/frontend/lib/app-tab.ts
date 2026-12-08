@@ -7,6 +7,7 @@ export enum UtilityTab {
     AUTO_ASSEMBLY = "auto-assembly",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass-analysis",
+    NESTING = "nesting",
     FRCSHAPER = "frcshaper"
 }
 

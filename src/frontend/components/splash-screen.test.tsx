@@ -64,7 +64,8 @@ describe("the splash screen", () => {
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",
-            "Mass Analysis"
+            "Mass Analysis",
+            "Nesting"
         ].map((name) => names.findIndex((text) => text?.includes(name)));
         expect(order).not.toContain(-1);
         expect(order).toEqual([...order].sort((a, b) => a - b));

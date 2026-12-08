@@ -63,6 +63,7 @@ import {
 } from "../features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "../features/featurescripts/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
+import { useIsNesting, useIsNestingNew } from "../features/nesting/navigation";
 import {
     useIsFrcShaper,
     useIsFrcShaperNew
@@ -114,12 +115,14 @@ export function AppNavbar(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isNesting = useIsNesting();
     const isFrcShaper = useIsFrcShaper();
     const isLibrary =
         !isVersionManager &&
         !isAutoAssembly &&
         !isFeatureScripts &&
         !isMassAnalysis &&
+        !isNesting &&
         !isFrcShaper;
     const workspace = useTargetWorkspace();
 
@@ -181,6 +184,7 @@ interface AppPage {
 function useAppPages(): AppPage[] {
     const isAutoAssemblyNew = useIsAutoAssemblyNew();
     const isFrcShaperNew = useIsFrcShaperNew();
+    const isNestingNew = useIsNestingNew();
 
     const libraries = Object.values(LibraryId).map((libraryId) => ({
         tab: libraryId,
@@ -213,7 +217,8 @@ function useAppPages(): AppPage[] {
         utility(UtilityTab.FEATURESCRIPTS),
         utility(UtilityTab.VERSION_MANAGER),
         utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
-        utility(UtilityTab.MASS_ANALYSIS)
+        utility(UtilityTab.MASS_ANALYSIS),
+        utility(UtilityTab.NESTING, isNestingNew)
     ];
 }
 
@@ -234,6 +239,7 @@ function PagePicker(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isNesting = useIsNesting();
     const isFrcShaper = useIsFrcShaper();
     const navigateToTab = useNavigateToTab();
 
@@ -245,9 +251,11 @@ function PagePicker(): ReactNode {
             ? UtilityTab.FEATURESCRIPTS
             : isMassAnalysis
               ? UtilityTab.MASS_ANALYSIS
-              : isFrcShaper
-                ? UtilityTab.FRCSHAPER
-                : currentLibraryId;
+              : isNesting
+                ? UtilityTab.NESTING
+                : isFrcShaper
+                  ? UtilityTab.FRCSHAPER
+                  : currentLibraryId;
     const currentPage = pages.find((page) => page.tab === current);
 
     // Warm the versions on hover, so picking one has nothing left to wait for.
