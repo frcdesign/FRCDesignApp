@@ -403,7 +403,8 @@ export const widget = defineFeature(function(context is Context, id is Id, defin
     it("assets.ts is generated from the files it embeds", () => {
         const assets = fileURLToPath(new URL("../src/cli/assets.ts", import.meta.url));
         expect(existsSync(assets)).toBe(true);
-        expect(readFileSync(assets, "utf-8"), "run npx tsx fs/src/cli/gen-assets.ts").toBe(assetsModule());
+        // A Windows checkout writes it with CRLF
+        expect(readFileSync(assets, "utf-8").replace(/\r\n/g, "\n"), "run npx tsx fs/src/cli/gen-assets.ts").toBe(assetsModule());
     });
 
     it("html for the preview", () => {
