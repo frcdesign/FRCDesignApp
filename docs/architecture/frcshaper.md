@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Points people at FRCShaper, the Onshape extension, from a utility tab. The
+Points people at FRCShaper, the Onshape extension, from a tab of its own. The
 page is FRCShaper's homepage hero: its name, one sentence, the **Add to
 Chrome** button with its browser menu, and the FRC parts you can throw,
 mate and assemble behind them. **Learn More** opens frcshaper.org.
@@ -27,6 +27,13 @@ const FRCSHAPER_CLICK_MESSAGE = "frcshaper-store-click";
 
 /** Tracking only, so a failure is dropped: the store opened either way. */
 function recordFrcShaperClick(): void;
+```
+
+`src/frontend/lib/app-tab.ts`
+
+```ts
+// Files Get FRCShaper under Extensions in the page picker.
+function isExtensionTab(tab: UtilityTab): boolean;
 ```
 
 `src/frontend/features/frcshaper/navigation.ts`
@@ -70,13 +77,14 @@ store button's menu), `site.css` and fonts, copied from
 
 ### Finding the page
 
-1. The page picker lists **Get FRCShaper** last under Utilities, with
-   FRCShaper's logo, everywhere.
+1. The page picker lists **Get FRCShaper** under Extensions, after the
+   libraries and before Utilities, with FRCShaper's logo, everywhere
+   (`isExtensionTab`).
 2. It has a dot and a **New** badge until somebody signed in first opens it
    (`useIsFrcShaperNew`), standalone too, since the page works there. Opening
    it records `Hint.OPENED_FRCSHAPER` (`useMarkHintSeen`, see
    [auth.md](./auth.md)).
-3. The splash screen offers it last among the utilities.
+3. The splash screen offers it right after ConfigLib, ahead of the utilities.
 4. `/` resumes into it like any page (`canResume`), since it needs nothing.
 
 ### The page
@@ -89,8 +97,9 @@ store button's menu), `site.css` and fonts, copied from
 3. `bg-parts.js` runs the parts on a canvas behind the hero. The pill at its
    foot (Assemble, Add part, Gravity) sends it the site's `frcshaper-parts`
    window event, as the site does.
-4. The app keeps its utility blue and hides the library search
-   (`AppNavbar`'s `isLibrary`).
+4. The app themes itself in `AppColor.FRCSHAPER`, the `extension` virtual
+   color: white in dark mode, near-black in light. It hides the library
+   search (`AppNavbar`'s `isLibrary`).
 
 ### Recording a click
 

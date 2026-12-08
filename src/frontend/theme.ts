@@ -15,7 +15,8 @@ import {
     Table,
     Text,
     Tooltip,
-    Select
+    Select,
+    virtualColor
 } from "@mantine/core";
 import {
     useDashboardLibraryId,
@@ -48,6 +49,27 @@ const frcGreen: MantineColorsTuple = [
     "#236b28"
 ];
 
+/** Near-white throughout, so its filled shade (8 in dark mode) reads as white. */
+const frcWhite: MantineColorsTuple = [
+    "#ffffff",
+    "#ffffff",
+    "#fefefe",
+    "#fdfdfd",
+    "#fbfbfb",
+    "#f8f8f8",
+    "#f5f5f5",
+    "#f2f2f2",
+    "#f0f0f0",
+    "#e0e0e0"
+];
+
+/** White in dark mode; in light mode white would vanish, so near-black. */
+const extension = virtualColor({
+    name: "extension",
+    dark: "frcWhite",
+    light: "dark"
+});
+
 /** Falls back for unknown libraries and non-library tabs. */
 export function getLibraryColor(libraryId: string): string {
     switch (libraryId) {
@@ -71,7 +93,7 @@ export function getLibraryShade(libraryId: string): string {
 
 /**
  * The colors of the pages that are not a library's. Each says which part of the
- * app is showing, the way a library's color says which library is; the two
+ * app is showing, the way a library's color says which library is; the
  * utility pages share blue. An object, since an enum can't repeat a value.
  */
 export const AppColor = {
@@ -85,8 +107,8 @@ export const AppColor = {
     FEATURESCRIPTS: "blue",
     /** Mass Analysis acts on the open assembly, which is no library's. */
     MASS_ANALYSIS: "blue",
-    /** Get FRCShaper is a utility, themed as the others are. */
-    FRCSHAPER: "blue"
+    /** Get FRCShaper is an extension's page, neutral beside the app's own colors. */
+    FRCSHAPER: "extension"
 } as const;
 
 /**
@@ -138,7 +160,7 @@ const FLOATING = {
 /** The frame stays neutral; the page's color is an accent on its controls. */
 export function createAppTheme(primaryColor: string) {
     return createTheme({
-        colors: { frcGreen },
+        colors: { frcGreen, frcWhite, extension },
         primaryColor,
         autoContrast: true,
         // Mantine's "md" default reads soft for a dense CAD panel.

@@ -41,13 +41,13 @@ const LIBRARIES: LibraryChoice[] = [
     }
 ];
 
-/** In the page picker's order. */
+/** In the page picker's order: the extensions, then the app's own tools. */
 const UTILITIES: UtilityTab[] = [
+    UtilityTab.FRCSHAPER,
     UtilityTab.FEATURESCRIPTS,
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
-    UtilityTab.MASS_ANALYSIS,
-    UtilityTab.FRCSHAPER
+    UtilityTab.MASS_ANALYSIS
 ];
 
 /** FIRST's own site, which their notice has to name. */

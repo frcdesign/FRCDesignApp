@@ -53,19 +53,21 @@ describe("the splash screen", () => {
         });
     });
 
-    it("offers every utility, and opens the one picked", async () => {
+    it("offers every page in the picker's order, and opens the one picked", async () => {
         renderWithProviders(<SplashScreen />);
-        for (const name of [
+        const names = screen
+            .getAllByRole("button")
+            .map((button) => button.textContent);
+        const order = [
+            "ConfigLib",
+            "Get FRCShaper",
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",
-            "Mass Analysis",
-            "Get FRCShaper"
-        ]) {
-            expect(
-                screen.getByRole("button", { name: new RegExp(name) })
-            ).toBeDefined();
-        }
+            "Mass Analysis"
+        ].map((name) => names.findIndex((text) => text?.includes(name)));
+        expect(order).not.toContain(-1);
+        expect(order).toEqual([...order].sort((a, b) => a - b));
         await userEvent.click(
             screen.getByRole("button", { name: /Auto Assembly/ })
         );

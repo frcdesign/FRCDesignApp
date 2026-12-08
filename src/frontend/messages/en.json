@@ -1153,6 +1153,8 @@
     "versionManagerQuickRecursivePullTip": "Tip: Quick recursive pull in a link's ⋯ menu does this in one click, without opening the form.",
     "massAnalysisTabName": "Mass Analysis",
     "frcShaperTabName": "Get FRCShaper",
+    "pagePickerExtensions": "Extensions",
+    "pagePickerUtilities": "Utilities",
     "massAnalysisOpenAssemblyTitle": "Open an assembly to weigh it",
     "massAnalysisOpenAssemblyDescription": "Mass Analysis shows where an assembly's mass is. Open it from an assembly's panel.",
     "massAnalysisOnshapeOnlyTitle": "Mass Analysis is not available",

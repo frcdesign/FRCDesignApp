@@ -69,7 +69,8 @@ import {
 } from "../features/frcshaper/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
-import { type AppTab, UtilityTab } from "../lib/app-tab";
+import { type AppTab, isExtensionTab, UtilityTab } from "../lib/app-tab";
+import { m } from "../paraglide/messages";
 import {
     getTabName,
     getUtilityColor,
@@ -163,13 +164,10 @@ export function SignInButton(): ReactNode {
     );
 }
 
-/** What the menu files the pages that are not a library under. */
-const UTILITIES_GROUP = "Utilities";
-
 /** One of the app's top-level pages, as the page picker lists it. */
 interface AppPage {
     tab: AppTab;
-    /** The heading the menu lists it under: its program, or the utilities. */
+    /** The heading the menu lists it under: its program, the extensions or the utilities. */
     group: string;
     /** A book for a library. */
     icon: Icon;
@@ -199,7 +197,9 @@ function useAppPages(): AppPage[] {
 
     const utility = (tab: UtilityTab, isNew = false): AppPage => ({
         tab,
-        group: UTILITIES_GROUP,
+        group: isExtensionTab(tab)
+            ? m.pagePickerExtensions()
+            : m.pagePickerUtilities(),
         icon: getUtilityIcon(tab),
         color: getUtilityColor(tab),
         badge: isNew ? <NewBadge /> : undefined,
@@ -208,12 +208,12 @@ function useAppPages(): AppPage[] {
 
     return [
         ...libraries,
+        utility(UtilityTab.FRCSHAPER, isFrcShaperNew),
         // Listed everywhere: a page without what it acts on says what it needs.
         utility(UtilityTab.FEATURESCRIPTS),
         utility(UtilityTab.VERSION_MANAGER),
         utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
-        utility(UtilityTab.MASS_ANALYSIS),
-        utility(UtilityTab.FRCSHAPER, isFrcShaperNew)
+        utility(UtilityTab.MASS_ANALYSIS)
     ];
 }
 
