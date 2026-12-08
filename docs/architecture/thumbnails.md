@@ -77,7 +77,7 @@ A placed studio asks Onshape for no thumbnail:
 2. Steps of `PART_FILES_BATCH` (100) configurations each copy both sizes to
    `thumbnailKey`, and the STEP file to `exportKey`, by the cached key
    (`serveCachedFile`). Each configuration costs up to six R2 calls, so a step
-   stays inside staging's 1,000 subrequests.
+   stays inside the 10,000 subrequests a Preview gets by default.
 3. The insertable's urls point at the default's keys, whether it's cached or
    not.
 

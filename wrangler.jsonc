@@ -228,8 +228,9 @@
                 // The account's workers.dev subdomain, where Previews live; set in setup (docs/staging-runbook.md).
                 "WORKERS_SUBDOMAIN": "frcdesign-org"
             },
+            // Production's: a reload runs every group of a library in one Workflow instance.
             "limits": {
-                "subrequests": 1000
+                "subrequests": 100000
             }
         },
         "production": {

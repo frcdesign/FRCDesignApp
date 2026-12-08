@@ -26,7 +26,7 @@ export const PART_FILES_SOURCE = "part-files";
 /**
  * Configurations copied per Workflow step. Each costs up to six R2 calls (a get
  * and a put for each thumbnail size and its STEP file), 600 a batch, inside
- * staging's 1,000-subrequest limit (`wrangler.jsonc`).
+ * the 10,000 subrequests a Preview gets by default.
  */
 export const PART_FILES_BATCH = 100;
 
