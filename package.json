@@ -15,7 +15,7 @@
         "pretsc": "npm run messages",
         "tsc": "tsc -b",
         "build": "npm run messages && tsc -b && vite build",
-        "lint": "eslint .",
+        "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js .",
         "preview": "npm run build && vite preview",
         "typegen": "wrangler types",
         "gen:onshape-types": "openapi-ts",

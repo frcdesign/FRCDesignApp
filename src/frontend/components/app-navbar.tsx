@@ -63,9 +63,14 @@ import {
 } from "../features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "../features/featurescripts/navigation";
 import { useIsMassAnalysis } from "../features/mass-analysis/navigation";
+import {
+    useIsFrcShaper,
+    useIsFrcShaperNew
+} from "../features/frcshaper/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
-import { type AppTab, UtilityTab } from "../lib/app-tab";
+import { type AppTab, isExtensionTab, UtilityTab } from "../lib/app-tab";
+import { m } from "../paraglide/messages";
 import {
     getTabName,
     getUtilityColor,
@@ -109,11 +114,13 @@ export function AppNavbar(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isFrcShaper = useIsFrcShaper();
     const isLibrary =
         !isVersionManager &&
         !isAutoAssembly &&
         !isFeatureScripts &&
-        !isMassAnalysis;
+        !isMassAnalysis &&
+        !isFrcShaper;
     const workspace = useTargetWorkspace();
 
     return (
@@ -157,13 +164,10 @@ export function SignInButton(): ReactNode {
     );
 }
 
-/** What the menu files the pages that are not a library under. */
-const UTILITIES_GROUP = "Utilities";
-
 /** One of the app's top-level pages, as the page picker lists it. */
 interface AppPage {
     tab: AppTab;
-    /** The heading the menu lists it under: its program, or the utilities. */
+    /** The heading the menu lists it under: its program, the extensions or the utilities. */
     group: string;
     /** A book for a library. */
     icon: Icon;
@@ -175,7 +179,8 @@ interface AppPage {
 }
 
 function useAppPages(): AppPage[] {
-    const isNew = useIsAutoAssemblyNew();
+    const isAutoAssemblyNew = useIsAutoAssemblyNew();
+    const isFrcShaperNew = useIsFrcShaperNew();
 
     const libraries = Object.values(LibraryId).map((libraryId) => ({
         tab: libraryId,
@@ -190,23 +195,24 @@ function useAppPages(): AppPage[] {
         )
     }));
 
-    const utility = (tab: UtilityTab): AppPage => ({
+    const utility = (tab: UtilityTab, isNew = false): AppPage => ({
         tab,
-        group: UTILITIES_GROUP,
+        group: isExtensionTab(tab)
+            ? m.pagePickerExtensions()
+            : m.pagePickerUtilities(),
         icon: getUtilityIcon(tab),
-        color: getUtilityColor(tab)
+        color: getUtilityColor(tab),
+        badge: isNew ? <NewBadge /> : undefined,
+        isNew
     });
 
     return [
         ...libraries,
+        utility(UtilityTab.FRCSHAPER, isFrcShaperNew),
         // Listed everywhere: a page without what it acts on says what it needs.
         utility(UtilityTab.FEATURESCRIPTS),
         utility(UtilityTab.VERSION_MANAGER),
-        {
-            ...utility(UtilityTab.AUTO_ASSEMBLY),
-            badge: isNew ? <NewBadge /> : undefined,
-            isNew
-        },
+        utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
         utility(UtilityTab.MASS_ANALYSIS)
     ];
 }
@@ -228,6 +234,7 @@ function PagePicker(): ReactNode {
     const isAutoAssembly = useIsAutoAssembly();
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
+    const isFrcShaper = useIsFrcShaper();
     const navigateToTab = useNavigateToTab();
 
     const current: AppTab = isVersionManager
@@ -238,7 +245,9 @@ function PagePicker(): ReactNode {
             ? UtilityTab.FEATURESCRIPTS
             : isMassAnalysis
               ? UtilityTab.MASS_ANALYSIS
-              : currentLibraryId;
+              : isFrcShaper
+                ? UtilityTab.FRCSHAPER
+                : currentLibraryId;
     const currentPage = pages.find((page) => page.tab === current);
 
     // Warm the versions on hover, so picking one has nothing left to wait for.

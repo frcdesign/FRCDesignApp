@@ -18,6 +18,7 @@ import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
+import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
@@ -81,6 +82,11 @@ const AppVersionManagerRoute = AppVersionManagerRouteImport.update({
 const AppMassAnalysisRoute = AppMassAnalysisRouteImport.update({
   id: '/mass-analysis',
   path: '/mass-analysis',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppFrcshaperRoute = AppFrcshaperRouteImport.update({
+  id: '/frcshaper',
+  path: '/frcshaper',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppAutoAssemblyRoute = AppAutoAssemblyRouteImport.update({
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -231,6 +238,7 @@ export interface FileRoutesByTo {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
+  '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/version-error'
     | '/app/auto-assembly'
+    | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/version-error'
     | '/app/auto-assembly'
+    | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/_pages/sign-in-error'
     | '/_pages/version-error'
     | '/app/auto-assembly'
+    | '/app/frcshaper'
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/dashboard/auto-assembly'
@@ -442,6 +454,13 @@ declare module '@tanstack/react-router' {
       path: '/mass-analysis'
       fullPath: '/app/mass-analysis'
       preLoaderRoute: typeof AppMassAnalysisRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/frcshaper': {
+      id: '/app/frcshaper'
+      path: '/frcshaper'
+      fullPath: '/app/frcshaper'
+      preLoaderRoute: typeof AppFrcshaperRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/app/auto-assembly': {
@@ -614,6 +633,7 @@ const AppLibraryLibraryIdRouteRouteWithChildren =
 interface AppRouteRouteChildren {
   AppFeaturescriptsRouteRoute: typeof AppFeaturescriptsRouteRouteWithChildren
   AppAutoAssemblyRoute: typeof AppAutoAssemblyRoute
+  AppFrcshaperRoute: typeof AppFrcshaperRoute
   AppMassAnalysisRoute: typeof AppMassAnalysisRoute
   AppVersionManagerRoute: typeof AppVersionManagerRoute
   AppLibraryLibraryIdRouteRoute: typeof AppLibraryLibraryIdRouteRouteWithChildren
@@ -622,6 +642,7 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppFeaturescriptsRouteRoute: AppFeaturescriptsRouteRouteWithChildren,
   AppAutoAssemblyRoute: AppAutoAssemblyRoute,
+  AppFrcshaperRoute: AppFrcshaperRoute,
   AppMassAnalysisRoute: AppMassAnalysisRoute,
   AppVersionManagerRoute: AppVersionManagerRoute,
   AppLibraryLibraryIdRouteRoute: AppLibraryLibraryIdRouteRouteWithChildren,

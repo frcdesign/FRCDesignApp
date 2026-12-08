@@ -57,7 +57,8 @@ team, plus one owner set by configuration.
   once the feature has been opened: the Version Manager's page on showing, an
   insert menu's ⋯ menu offering **Set
   default configuration** on closing, and a part's menu (on its card or in the
-  insert menu) offering **Report an issue** on closing. Fastening an insert to
+  insert menu) offering **Report an issue** on closing, and FRCShaper's
+  page on showing. Fastening an insert to
   circular edges is recorded by the insert request itself, and `markHintSeen`
   shows it at once. The splash screen is recorded once a card on it is picked
   or it is closed. Kept until deleted; losing it only shows a dot again. The

@@ -503,6 +503,20 @@
             }
         }
     ],
+    "dashboardFeatureReachClicks": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} click",
+                "countPlural=other": "{formatted} clicks"
+            }
+        }
+    ],
     "dashboardFeatureReachViews": [
         {
             "declarations": [
@@ -1138,6 +1152,9 @@
     "versionManagerQuickRecursivePushTip": "Tip: Quick recursive push in a link's ⋯ menu does this in one click, without opening the form.",
     "versionManagerQuickRecursivePullTip": "Tip: Quick recursive pull in a link's ⋯ menu does this in one click, without opening the form.",
     "massAnalysisTabName": "Mass Analysis",
+    "frcShaperTabName": "FRCShaper",
+    "pagePickerExtensions": "Extensions",
+    "pagePickerUtilities": "Utilities",
     "massAnalysisOpenAssemblyTitle": "Open an assembly to weigh it",
     "massAnalysisOpenAssemblyDescription": "Mass Analysis shows where an assembly's mass is. Open it from an assembly's panel.",
     "massAnalysisOnshapeOnlyTitle": "Mass Analysis is not available",
@@ -1169,6 +1186,7 @@
     "massAnalysisMissingNone": "Every part has a mass",
     "massAnalysisQuantity": "×{count: number}",
     "dashboardFeatureMassAnalysis": "Mass Analysis",
+    "dashboardFeatureFrcShaper": "FRCShaper",
     "splashScreenTitle": "Welcome to the FRCDesignApp!",
     "splashScreenFrcDesignLibDescription": "Parts library for FRC®",
     "splashScreenConfigLibDescription": "Parts library for FTC®",
@@ -1176,6 +1194,7 @@
     "splashScreenVersionManagerDescription": "Push and pull versions between linked documents",
     "splashScreenAutoAssemblyDescription": "Quickly add hardware to an assembly",
     "splashScreenMassAnalysisDescription": "Visualize the distribution of weight in an assembly",
+    "splashScreenFrcShaperDescription": "An Onshape extension that inserts and mates FRC parts",
     "dashboardAssemblyLoading": "Loading Auto Assembly...",
     "dashboardAssemblyRuns": "Runs",
     "dashboardAssemblyUsers": "Users",

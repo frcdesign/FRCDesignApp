@@ -22,6 +22,7 @@ import { thumbnailRoutes } from "./features/thumbnails/routes";
 import { versionManagerRoutes } from "./features/version-manager/routes";
 import { autoAssemblyRoutes } from "./features/auto-assembly/routes";
 import { massAnalysisRoutes } from "./features/mass-analysis/routes";
+import { frcShaperRoutes } from "./features/frcshaper/routes";
 import { editPartsRoutes } from "./features/edit-parts/routes";
 import { webhookRoutes } from "./features/webhooks/routes";
 import { webhookProbeRoutes } from "./features/testbench/webhook-probe";
@@ -64,6 +65,7 @@ const apiRoutes = [
     feedbackRoutes,
     autoAssemblyRoutes,
     massAnalysisRoutes,
+    frcShaperRoutes,
     editPartsRoutes,
     downloadRoutes,
     renderRoutes,
