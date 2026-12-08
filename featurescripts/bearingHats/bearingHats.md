@@ -14,9 +14,10 @@ Sources, in `vendor/`:
   (`npx tsx featurescripts/bearingHats/hatTables.ts fetch` refreshes it).
 - `TTB-0059.stp`, `TTB-0101.stp`: TTB's STEP files, which TTB's hats are measured from.
 
-Unreleased. It's a part set (`[parts.bearingHats]`, see docs/featurescripts/parts.md), released into FRCDesignLib's shafts document, its Part Studio, Bearing Hat, built from its definition's `STUDIOS`, never by hand.
-Robot bearing retention's COTS hats choose from it and declare it for Auto Assembly, with their screws seated on it
-(`featurescripts/released/bearing/`).
+Unreleased: it has no release file until it offers WCP's roller plates (see Issues found). It's a part set
+(`[parts.bearingHats]`, see docs/featurescripts/parts.md), released into FRCDesignLib's shafts document. Its Part
+Studio, Bearing Hat, is built from its definition's `STUDIOS`, never by hand. Robot bearing retention's COTS hats
+choose from it and declare it for Auto Assembly, with their screws seated on it (`featurescripts/released/bearing/`).
 
 ## Strings
 
@@ -29,8 +30,8 @@ The description ends with the credit.
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
 | Selected vendor does not make this style of hat, change the style. (error) | The vendor makes none of this style | Style | none |
-| Selected vendor does not make this hat in this size, change the size. (error) | The vendor makes none of this style for this bearing | Size | none |
-| Selected vendor does not make this hat with these centers, change the centers. (error) | The vendor makes none of this size at these centers | Centers | none |
+| Selected vendor does not make this hat in this size, change the size. (error) | The vendor makes none of this style for this bearing | Bearing size | none |
+| Selected vendor does not make this hat with these centers, change the centers. (error) | The vendor makes none of this size at these centers | Center to center | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -55,8 +56,8 @@ choices before it:
 Each plate lies on the XY plane, above it:
 
 1. Its outline is a circle about the bore, a rim past the bearing's outer diameter, and a lobe round each lobed
-   mounting hole, joined by tangents (`core/boundary.fs`), drawn in one sketch whose region is extruded. A center hat lobes both holes. An end hat lobes only its far
-   hole, so it tapers to it.
+   mounting hole, joined by tangents (`core/boundary.fs`), drawn in one sketch whose region is extruded. A center
+   hat lobes both holes. An end hat lobes only its far hole, so it tapers to it.
 2. It's extruded up by its thickness.
 3. Its bore and its mounting holes are cut through. A hat with a counterbore (TTB's) has it cut up from the face it sits
    on, for the bearing's flange.
