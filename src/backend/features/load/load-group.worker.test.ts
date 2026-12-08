@@ -18,6 +18,8 @@ import { storePartSet } from "../releases/store";
 import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import { NUT_TAB } from "../../../__test_utils__/generated-fixtures";
 import * as ThumbnailStore from "../thumbnails/store";
+import { parseThumbnailUrl } from "../thumbnails/keys";
+import { RENDERER_VERSION } from "../generated-parts/render-contract";
 import { getDb } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
 import {
@@ -549,6 +551,36 @@ describe("loadGroup", () => {
         expect(groupCall?.[2]).toMatchObject({ instanceId: "v-2" });
         expect(groupCall?.[3]).toMatchObject({ instanceId: "w-main" });
         expect(document).not.toHaveBeenCalled();
+    });
+
+    it("takes a released studio's render for its tab's group thumbnail, asking Onshape for none", async () => {
+        await storePartSet(db, env.PARTS, partSetRecord());
+        mockContents([tab("e1"), tab(NUT_TAB)]);
+        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
+            NO_CONFIGURATION
+        );
+        const uploaded = vi
+            .spyOn(ThumbnailStore, "uploadThumbnails")
+            .mockResolvedValue({ small: "s", large: "l" });
+
+        await loadGroup(
+            CTX,
+            { ...LOADED_TARGET, thumbnailElementId: NUT_TAB },
+            false
+        );
+
+        expect(
+            uploaded.mock.calls.some((args) => args[2].elementId === NUT_TAB)
+        ).toBe(false);
+        const group = await readGroup();
+        expect(parseThumbnailUrl(group?.largeThumbnailUrl ?? "")).toEqual({
+            elementId: "backend-nut",
+            microversionId: "mv-nut",
+            renderer: RENDERER_VERSION
+        });
+        expect(group?.buildIssues).not.toContainEqual({
+            type: BuildIssueType.THUMBNAIL_FAILED
+        });
     });
 
     // Its id is what inserts and document links are built from.

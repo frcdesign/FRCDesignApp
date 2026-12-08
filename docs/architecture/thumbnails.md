@@ -11,7 +11,8 @@ account's API allocation. There are three kinds:
 - **Generated parts' thumbnails** — every configuration of a generated part,
   rendered by the app's own renderer, never Onshape: copied by the load from
   the parts cache, or rendered by the browser on a miss.
-- **Group thumbnails** — the document's thumbnail tab, stored by the load.
+- **Group thumbnails** — the document's thumbnail tab, stored by the load. A
+  generated studio's tab shows its render instead.
 - **Configuration thumbnails** — one configuration of an insertable, rendered on
   demand the first time someone picks it.
 
@@ -26,7 +27,8 @@ account's API allocation. There are three kinds:
 | `src/backend/features/thumbnails/render-workflow.ts`        | `RenderThumbnailWorkflow`: waits out Onshape's render and stores both sizes |
 | `src/backend/features/thumbnails/reload.ts`                 | The **Reload thumbnail** action for one insertable or group                 |
 | `src/backend/features/thumbnails/reconcile.ts`              | `deleteStaleThumbnails`: removes objects nothing points at                  |
-| `src/backend/features/generated-parts/parts-cache.ts`       | `serveCachedFile`: a generated part's thumbnails from the parts cache       |
+| `src/backend/features/generated-parts/parts-cache.ts`       | `serveCachedFile`, `renderedThumbnailUrls`: a generated part's thumbnails   |
+| `src/backend/features/releases/place.ts`                    | `placeGroupThumbnail`: a group's thumbnail from a placed studio's render    |
 | `src/backend/lib/onshape/endpoints/thumbnails.ts`           | Onshape calls: element thumbnail, thumbnail id, thumbnail by id             |
 | `src/frontend/features/thumbnails/components/thumbnail.tsx` | `CardThumbnail` (rows) and `PreviewImageCard` (insert menu)                 |
 | `src/frontend/features/thumbnails/render-wait.ts`           | `loadRenderedImage`: starts a render on a miss, waits for its push          |
@@ -39,6 +41,11 @@ account's API allocation. There are three kinds:
 thumbnails/default/{elementId}/{microversionId}/{size}
 thumbnails/config/{elementId}/{microversionId}/{encodeURIComponent(configurationKey)}/{size}
 ```
+
+A generated part's thumbnails also name the renderer that drew them, after the
+microversion: `{microversionId}~r{RENDERER_VERSION}`. Their urls carry it as
+`r`. So a new renderer's land on new keys and urls, which no browser has
+cached.
 
 Each object carries `microversionId` and `configurationKey` as custom metadata,
 and is stored with an immutable one-year cache header. Nothing expires on a
@@ -66,7 +73,9 @@ Once copied, they are stored, served and cleaned up as any other.
    10, 20 and 40 seconds apart. Exhausted, it records `THUMBNAIL_FAILED` and the
    load carries on.
 4. The group's thumbnail comes from the document's designated thumbnail tab, or
-   its first tab without one (`NO_THUMBNAIL_TAB`).
+   its first tab without one (`NO_THUMBNAIL_TAB`). When that tab is a released
+   studio's, the group points at the studio's default render, at this renderer,
+   and nothing is asked of Onshape.
 
 ### Generated parts' thumbnails, during placement
 
@@ -78,8 +87,12 @@ A placed studio asks Onshape for no thumbnail:
    `thumbnailKey`, and the STEP file to `exportKey`, by the cached key
    (`serveCachedFile`). Each configuration costs up to six R2 calls, so a step
    stays inside staging's 1,000 subrequests.
-3. The insertable's urls point at the default's keys, whether it's cached or
-   not.
+3. The insertable's urls point at the default's keys, at this renderer,
+   whether it's cached or not. A row whose urls name another renderer, or none,
+   is placed again, even when its release hasn't changed.
+4. A group with no thumbnail, or one a render gave it, points at a placed
+   studio's current default render: the same studio's, else its first by tab
+   order (`placeGroupThumbnail`). One a load took from Onshape stays.
 
 A configuration the cache lacks misses; the browser renders it, uploads it, and
 it's served from then on (see
@@ -87,8 +100,8 @@ it's served from then on (see
 
 ### Serving
 
-`GET /api/thumbnail/:size/:elementId?v={microversionId}&configurationKey=` only
-serves what is stored:
+`GET /api/thumbnail/:size/:elementId?v={microversionId}&r={renderer}&configurationKey=`
+only serves what is stored:
 
 - **Hit**: streamed from R2, cacheable for a year.
 - **Miss**: 404, uncached, so a render landing later is not shadowed. A
@@ -130,15 +143,19 @@ On the client, `loadRenderedImage` fetches; on the first miss it starts the
 render and fetches again at once, then waits for the push (or its 60-second
 deadline) before fetching once more. The row shows the insertable's default
 meanwhile. For a generated part, starting the render is the browser's own
-render and upload (`renderMissing`), never this workflow; the fetch after it
-finds the uploaded file.
+render and upload (`renderMissing`), never this workflow. A row shows the file
+this browser rendered, which it can't upload signed out (`loadRenderedHere`).
+A library row renders a generated part's missing default too, but no search
+hit's configuration.
 
 ### Reload thumbnail
 
 Editors can refetch one insertable's or group's thumbnail from its menu
 (`POST /api/reload-thumbnail/library/:libraryId`, naming the group or insertable
 in the body). A generated part copies its default's again from the parts
-cache, asking Onshape nothing, and keeps its urls when the cache lacks them. It fetches again as a load does (the version, then the
+cache, asking Onshape nothing, and points at this renderer's urls whether or
+not the cache has them. A group whose thumbnail tab is a released studio's
+points at that studio's render. It fetches again as a load does (the version, then the
 document's workspace), overwriting each stored size only once its new image is
 in hand, clears `THUMBNAIL_FAILED` and bumps the library version. Onshape still
 rendering answers 503 and leaves what was stored. A group's tab is picked as a
@@ -150,8 +167,10 @@ group that has never loaded is refused.
 `deleteStaleThumbnails` runs after each load saves its group, and when a group
 is deleted. For each element of the document, past and present, it lists both
 prefixes and deletes objects whose `(elementId, microversionId)` no insertable
-row in **any** library names and no group thumbnail url points at. It cleans
-generated parts' STEP files under `exports/` by the same rule. A forced
+row in **any** library names and no group thumbnail url points at. A generated
+part's thumbnails count only at the current renderer, so an older renderer's
+go. It cleans generated parts' STEP files under `exports/` by the same rule,
+by microversion alone. A forced
 reload also deletes every configuration render of the document
 (`dropRenders`), so bad ones are redone. It keeps thumbnails copied from a
 release's files (custom metadata `source: part-files`), which the same reload
@@ -232,9 +251,13 @@ it is disconnected is still picked up by the insert menu when its minute is up.
   a signed-in caller, and at most one instance runs per key.
 - A generated part's thumbnails come from the parts cache, at the release its
   record names. None comes from Onshape.
+- A generated part's thumbnail keys and urls name the renderer that drew them.
+  Its row, and a group showing it, point at the current renderer's.
+- A group whose thumbnail tab is a released studio's shows that studio's
+  render.
 - Configuration renders are resolved and fetched on the version. Element and
-  group thumbnails are read from the version, and from the document's own
-  workspace only when the version won't give one up.
+  group thumbnails Onshape renders are read from the version, and from the
+  document's own workspace only when the version won't give one up.
 - A render workflow asks Onshape for one size at a time.
 - Configuration thumbnails are named by `ConfigurationKey`, and keys are used for
   nothing else (see [configurations.md](./configurations.md)).
@@ -271,6 +294,12 @@ it is disconnected is still picked up by the insert menu when its minute is up.
   without a render workflow. Copying into `BLOB` keeps serving, search,
   favorites, recents and cleanup unchanged. They don't match Onshape's
   renders pixel for pixel.
+- **The renderer in the key, not only in the parts cache.** Thumbnails are
+  served immutably for a year. A new renderer under the same url would leave
+  browsers, and the copies in `BLOB`, showing the old one's.
+- **A group takes its studio's render.** A group of generated parts often
+  never loads, so placement gives it one. A loaded group whose thumbnail tab is
+  a studio shows the same picture its row does.
 - **No R2 lifecycle rule.** Renders are meant to last; cleanup deletes what is
   orphaned instead of expiring what might still be shown.
 

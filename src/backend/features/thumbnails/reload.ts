@@ -20,10 +20,14 @@ import {
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { type ThumbnailUrls } from "./contract";
-import { thumbnailUrls, uploadThumbnails } from "./store";
+import { uploadThumbnails } from "./store";
+import { releasedTabsOf } from "../releases/store";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { generatedPartOf } from "../generated-parts/generated-part";
-import { serveCachedFile } from "../generated-parts/parts-cache";
+import {
+    renderedThumbnailUrls,
+    serveCachedFile
+} from "../generated-parts/parts-cache";
 import { PartFileKind } from "../generated-parts/render-contract";
 import {
     documentThumbnailElement,
@@ -154,7 +158,7 @@ export async function reloadInsertableThumbnail(
         if (parts !== undefined) {
             await copyDefaultPartFiles(db, parts, bucket, insertableId);
         }
-        urls = thumbnailUrls(subject.elementId, subject.microversionId);
+        urls = renderedThumbnailUrls(subject);
     } else {
         const document = await getDocument(onshapeApi, {
             documentId: row.documentId
@@ -224,11 +228,19 @@ export async function reloadGroupThumbnail(
         );
     }
 
-    const urls = await replaceThumbnails(bucket, onshapeApi, {
-        elementPath: { ...versionPath, elementId: element.id },
-        elementWorkspacePath: { ...workspace, elementId: element.id },
-        microversionId: element.microversionId
-    });
+    // A generated studio's tab shows its render, as a load picks it
+    const { studios } = await releasedTabsOf(db, row.documentId);
+    const studio = studios.find(
+        (tab) =>
+            tab.frontendElementId === element.id || tab.elementId === element.id
+    );
+    const urls = studio
+        ? renderedThumbnailUrls(studio)
+        : await replaceThumbnails(bucket, onshapeApi, {
+              elementPath: { ...versionPath, elementId: element.id },
+              elementWorkspacePath: { ...workspace, elementId: element.id },
+              microversionId: element.microversionId
+          });
 
     await db
         .update(groups)

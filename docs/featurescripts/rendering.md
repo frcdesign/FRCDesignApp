@@ -20,7 +20,8 @@ OpenCascade is opencascade.js, a WebAssembly build, a devDependency. `loadGeomet
 
 To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<choices>`):
 
-- `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges. It's drawn
+- `.png`: the part drawn from `--view` (`iso` by default), `--size` pixels square, shaded, with its edges, on a
+  transparent background. It's fitted to its outline, not its bounding box, with a small margin. It's drawn
   in software (`fs/src/cli/raster.ts`), so it needs no browser or GPU and draws the same anywhere.
 - `.json`: what it is: name, vendor, part number, material, density, appearance, volume, mass, center of mass, size,
   threads and mate connectors. Threads come from the hole attributes threading it, as std's External thread and Hole

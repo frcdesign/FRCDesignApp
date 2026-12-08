@@ -49,12 +49,13 @@ async function renderInBrowser(source: RenderSource): Promise<RenderStatus> {
 }
 
 /**
- * A generated part's large thumbnail for a signed-out caller, who can't upload: one the server holds, or else this
- * browser's own render. Throws `UnbuildableError` when the configuration doesn't build.
+ * A generated part's thumbnail of `kind`: one the server holds, or else this browser's own render, which a signed-out
+ * caller can't upload. Throws `UnbuildableError` when the configuration doesn't build.
  */
-export async function loadLargeRenderedHere(
+export async function loadRenderedHere(
     url: string,
     source: RenderSource,
+    kind: PartFileKind.LARGE | PartFileKind.SMALL,
     signal?: AbortSignal
 ): Promise<string> {
     try {
@@ -63,12 +64,12 @@ export async function loadLargeRenderedHere(
         // Rendered below.
     }
     const files = await renderMissing(source.insertableId, source.selection);
-    const large = files[PartFileKind.LARGE];
-    if (large === undefined) {
+    const image = files[kind];
+    if (image === undefined) {
         // The server had it after all.
         return loadImage(url, signal);
     }
     return URL.createObjectURL(
-        new Blob([large as Uint8Array<ArrayBuffer>], { type: "image/png" })
+        new Blob([image as Uint8Array<ArrayBuffer>], { type: "image/png" })
     );
 }

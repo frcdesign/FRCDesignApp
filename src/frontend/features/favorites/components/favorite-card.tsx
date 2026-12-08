@@ -91,6 +91,7 @@ export function FavoriteCard(props: FavoriteCardProps): ReactNode {
                                 configurationKey:
                                     favorite.configurationKey ??
                                     DEFAULT_CONFIGURATION_KEY,
+                                isGenerated: insertable.isGenerated,
                                 renderSource: {
                                     insertableId: insertable.id,
                                     selection: favorite.defaultSelection ?? {},

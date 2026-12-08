@@ -93,6 +93,8 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
         });
     };
 
+    const configurationKey =
+        match?.configurationKey ?? DEFAULT_CONFIGURATION_KEY;
     const thumbnail = (
         <CardThumbnail
             smallThumbnailUrl={insertable.smallThumbnailUrl}
@@ -100,9 +102,18 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
             target={{
                 elementId: insertable.elementId,
                 microversionId: insertable.microversionId,
-                configurationKey:
-                    match?.configurationKey ?? DEFAULT_CONFIGURATION_KEY
-                // No insertableId: a cold search would otherwise start a render per row.
+                configurationKey,
+                isGenerated: insertable.isGenerated,
+                // Only a generated part's default: a cold search would otherwise start a render per row.
+                renderSource:
+                    insertable.isGenerated &&
+                    configurationKey === DEFAULT_CONFIGURATION_KEY
+                        ? {
+                              insertableId: insertable.id,
+                              selection: {},
+                              isGenerated: true
+                          }
+                        : undefined
             }}
         />
     );

@@ -16,6 +16,7 @@ import {
     partFileCacheKey,
     PartFileKind,
     RENDER_TICKET_HEADER,
+    RENDERER_VERSION,
     type RenderTicketOut,
     renderSourceKey
 } from "./render-contract";
@@ -118,7 +119,9 @@ describe("render tickets and uploads", () => {
             thumbnailKey(
                 TEST_PART_STUDIO_PATH.elementId,
                 MICROVERSION,
-                ThumbnailSize.LARGE
+                ThumbnailSize.LARGE,
+                DEFAULT_CONFIGURATION_KEY,
+                RENDERER_VERSION
             )
         );
         expect(new Uint8Array(await served!.arrayBuffer())).toEqual(large);

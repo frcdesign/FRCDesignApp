@@ -5,12 +5,16 @@
  * docs/architecture/releases.md.
  */
 import { NonRetryableError } from "cloudflare:workflows";
-import { eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db, getDb } from "../../db/client";
 import { chunkForInArray } from "../../db/chunk";
-import { insertables } from "../../db/schema";
-import { BuildIssueType, hasBuildIssue } from "../build-checker/issues";
+import { groups, insertables } from "../../db/schema";
+import {
+    BuildIssueType,
+    clearBuildIssue,
+    hasBuildIssue
+} from "../build-checker/issues";
 import { checkInsertable } from "../build-checker/checks";
 import type { Configuration, PartMetadata } from "../configurations/contract";
 import {
@@ -19,6 +23,9 @@ import {
     parseRecords
 } from "../generated-parts/manifest";
 import { generatedConfiguration } from "../generated-parts/records";
+import { renderedThumbnailUrls } from "../generated-parts/parts-cache";
+import { RENDERER_VERSION } from "../generated-parts/render-contract";
+import { parseThumbnailUrl } from "../thumbnails/keys";
 import {
     type FastenInfo,
     MateLocation
@@ -89,11 +96,80 @@ export async function placeReleasedSets(
             savePlacedGroup(getDb(ctx.env.DB), plan)
         );
     }
+    const thumbnailChanged = await ctx.step.do(
+        `place-group-thumbnail-${group.groupId}`,
+        () => placeGroupThumbnail(getDb(ctx.env.DB), group.groupId)
+    );
     return (
         plan.targets.length > 0 ||
         plan.moved.length > 0 ||
-        plan.removed.length > 0
+        plan.removed.length > 0 ||
+        thumbnailChanged
     );
+}
+
+/**
+ * Points a group with no thumbnail, or a render's, at a placed studio's
+ * current render: the same studio's, else its first. One a load took from
+ * Onshape stays. Whether it changed.
+ */
+export async function placeGroupThumbnail(
+    db: Db,
+    groupId: string
+): Promise<boolean> {
+    const row = await db
+        .select({
+            largeThumbnailUrl: groups.largeThumbnailUrl,
+            buildIssues: groups.buildIssues
+        })
+        .from(groups)
+        .where(eq(groups.id, groupId))
+        .get();
+    if (!row) {
+        return false;
+    }
+    const current =
+        row.largeThumbnailUrl === null
+            ? undefined
+            : parseThumbnailUrl(row.largeThumbnailUrl);
+    if (current !== undefined && current.renderer === undefined) {
+        return false;
+    }
+    const studios = await db
+        .select({
+            elementId: insertables.elementId,
+            microversionId: insertables.microversionId
+        })
+        .from(insertables)
+        .where(
+            and(
+                eq(insertables.groupId, groupId),
+                isNotNull(insertables.partSet)
+            )
+        )
+        .orderBy(asc(insertables.sortOrder));
+    const studio =
+        studios.find(({ elementId }) => elementId === current?.elementId) ??
+        studios.at(0);
+    if (studio === undefined) {
+        return false;
+    }
+    const urls = renderedThumbnailUrls(studio);
+    if (urls.large === row.largeThumbnailUrl) {
+        return false;
+    }
+    await db
+        .update(groups)
+        .set({
+            smallThumbnailUrl: urls.small,
+            largeThumbnailUrl: urls.large,
+            buildIssues: clearBuildIssue(
+                row.buildIssues,
+                BuildIssueType.THUMBNAIL_FAILED
+            )
+        })
+        .where(eq(groups.id, groupId));
+    return true;
 }
 
 /**
@@ -124,7 +200,8 @@ export async function planPlacement(
             partSet: insertables.partSet,
             studioKey: insertables.studioKey,
             sortOrder: insertables.sortOrder,
-            buildIssues: insertables.buildIssues
+            buildIssues: insertables.buildIssues,
+            largeThumbnailUrl: insertables.largeThumbnailUrl
         })
         .from(insertables)
         .where(eq(insertables.groupId, group.groupId));
@@ -156,6 +233,7 @@ export async function planPlacement(
             row.versionId === release.source.versionId &&
             row.elementId === studio.elementId &&
             row.microversionId === studio.microversionId &&
+            isCurrentRender(row.largeThumbnailUrl) &&
             !hasBuildIssue(row.buildIssues, BuildIssueType.LOAD_FAILED);
         if (!matches || force) {
             plan.targets.push({
@@ -178,6 +256,12 @@ export async function planPlacement(
         )
         .map((row) => row.id);
     return plan;
+}
+
+/** Whether a row's thumbnail is this renderer's, not an older one's or Onshape's. */
+function isCurrentRender(url: string | null): boolean {
+    const subject = url === null ? undefined : parseThumbnailUrl(url);
+    return subject?.renderer === RENDERER_VERSION;
 }
 
 /** What a placed studio's row is, read from its release in one step. */

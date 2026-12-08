@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../../db/client";
 import {
     configurations,
+    groups,
     insertables,
     releases,
     releaseStudios
@@ -33,7 +34,10 @@ import { createLimiter } from "../../lib/limiter";
 import { LibraryId } from "../library/library-id";
 import { MateLocation } from "../library/insertables/fasten";
 import { Vendor } from "../library/vendors";
-import { renderSourceKey } from "../generated-parts/render-contract";
+import {
+    RENDERER_VERSION,
+    renderSourceKey
+} from "../generated-parts/render-contract";
 import type { LoadContext } from "../load/context";
 import * as Jobs from "../load/jobs";
 import type { ReloadParams } from "../load/jobs";
@@ -52,7 +56,8 @@ import {
 } from "../featurescripts/schema";
 import * as Notify from "../push/notify";
 import { ThumbnailSize } from "../thumbnails/contract";
-import { thumbnailKey } from "../thumbnails/keys";
+import { parseThumbnailUrl, thumbnailKey } from "../thumbnails/keys";
+import { thumbnailUrls } from "../thumbnails/store";
 
 const db = getDb(env.DB);
 const TOKEN = "test-release-token";
@@ -107,6 +112,10 @@ async function postAndPlace(
         }
     }
     return reloads;
+}
+
+function readGroup() {
+    return db.select().from(groups).where(eq(groups.id, TEST_GROUP_ID)).get();
 }
 
 function placedRows(groupId = TEST_GROUP_ID) {
@@ -544,6 +553,56 @@ describe("placeReleasedSets", () => {
             ["locknut", 0],
             ["nut", 5]
         ]);
+    });
+    it("points a group with no thumbnail at its first studio's render", async () => {
+        await postAndPlace();
+
+        const [first] = (await placedRows()).sort(
+            (a, b) => a.sortOrder - b.sortOrder
+        );
+        const stored = await readGroup();
+        expect(stored?.largeThumbnailUrl).toBe(first.largeThumbnailUrl);
+        expect(parseThumbnailUrl(stored?.largeThumbnailUrl ?? "")).toEqual({
+            elementId: first.elementId,
+            microversionId: first.microversionId,
+            renderer: RENDERER_VERSION
+        });
+    });
+
+    it("keeps a group thumbnail a load took from Onshape", async () => {
+        const onshape = thumbnailUrls("cover", "mv-cover");
+        await db
+            .update(groups)
+            .set({
+                smallThumbnailUrl: onshape.small,
+                largeThumbnailUrl: onshape.large
+            })
+            .where(eq(groups.id, TEST_GROUP_ID));
+
+        await postAndPlace();
+
+        expect((await readGroup())?.largeThumbnailUrl).toBe(onshape.large);
+    });
+
+    it("places a row again whose thumbnail isn't this renderer's", async () => {
+        await postAndPlace();
+        const [row] = await placedRows();
+        const onshape = thumbnailUrls(row.elementId, row.microversionId);
+        await db
+            .update(insertables)
+            .set({
+                smallThumbnailUrl: onshape.small,
+                largeThumbnailUrl: onshape.large
+            })
+            .where(eq(insertables.id, row.id));
+
+        expect(await placeReleasedSets(CTX, group, { force: false })).toBe(
+            true
+        );
+        const [placed] = await placedRows();
+        expect(
+            parseThumbnailUrl(placed.largeThumbnailUrl ?? "")?.renderer
+        ).toBe(RENDERER_VERSION);
     });
 });
 

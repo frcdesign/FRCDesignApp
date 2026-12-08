@@ -226,10 +226,16 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
         const bytes = png(image);
         const view = new DataView(bytes.buffer, bytes.byteOffset);
         expect([view.getUint32(16), view.getUint32(20)]).toEqual([width, height]);
-        // The middle is the part, the corners background
-        const at = (x: number, y: number) => image.pixels[(y * width + x) * 3]!;
-        expect(Math.abs(at(width >> 1, height >> 1) - at(0, 0))).toBeGreaterThan(0.1);
-        expect(at(width - 1, height - 1)).toBeCloseTo(at(0, 0), 5);
+        expect(bytes[25]).toBe(6); // RGBA
+        // The middle is the part, the corners transparent
+        const alpha = (x: number, y: number) => image.alpha[y * width + x]!;
+        expect(alpha(width >> 1, height >> 1)).toBe(1);
+        expect([alpha(0, 0), alpha(width - 1, height - 1)]).toEqual([0, 0]);
+        // Fitted to its outline: it spans the frame one way, to within the margin
+        const rows = Array.from({ length: height }, (_, y) => Array.from({ length: width }, (_, x) => alpha(x, y)).some((a) => a > 0));
+        const columns = Array.from({ length: width }, (_, x) => Array.from({ length: height }, (_, y) => alpha(x, y)).some((a) => a > 0));
+        const span = (covered: boolean[]) => covered.lastIndexOf(true) - covered.indexOf(true) + 1;
+        expect(Math.max(span(rows) / height, span(columns) / width)).toBeGreaterThan(0.88);
     }
 });
 

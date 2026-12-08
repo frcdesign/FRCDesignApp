@@ -30,7 +30,10 @@ import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
 import { storePartSet } from "../releases/store";
 import { partSetRecord } from "../../../__test_utils__/release-fixtures";
 import { putPartFile } from "../generated-parts/parts-cache";
-import { PartFileKind } from "../generated-parts/render-contract";
+import {
+    PartFileKind,
+    RENDERER_VERSION
+} from "../generated-parts/render-contract";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 
 const db = getDb(env.DB);
@@ -137,7 +140,9 @@ describe("reloading a thumbnail", () => {
             thumbnailKey(
                 target.elementPath.elementId,
                 target.microversionId,
-                ThumbnailSize.LARGE
+                ThumbnailSize.LARGE,
+                DEFAULT_CONFIGURATION_KEY,
+                RENDERER_VERSION
             )
         );
         expect(await stored?.text()).toBe("large");

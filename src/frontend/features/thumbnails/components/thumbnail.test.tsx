@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor } from "@testing-library/react";
-import { PartFileKind } from "@backend/features/generated-parts/render-contract";
+import {
+    PartFileKind,
+    RENDERER_VERSION
+} from "@backend/features/generated-parts/render-contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import {
@@ -11,7 +14,7 @@ import { loadImage } from "../../../lib/api-client";
 import { ImageLoadError } from "../../../lib/errors";
 import { accessDataQueryKey } from "../../../lib/query-keys";
 import { renderMissing } from "../../generated-parts/renderer";
-import { PreviewImageCard } from "./thumbnail";
+import { CardThumbnail, PreviewImageCard } from "./thumbnail";
 
 vi.mock("../../../lib/api-client", async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -32,13 +35,18 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 const STORED_URL = "/api/thumbnail/300x300/el?v=mv";
 
 /** Signed out, as the server answers. */
-function renderSignedOut(isGenerated: boolean) {
+function signedOutClient() {
     const queryClient = createTestQueryClient();
     queryClient.setQueryData(accessDataQueryKey(DEFAULT_LIBRARY), {
         maxAccessLevel: AccessLevel.USER,
         signedIn: false,
         seenHints: []
     });
+    return queryClient;
+}
+
+function renderSignedOut(isGenerated: boolean) {
+    const queryClient = signedOutClient();
     renderWithProviders(
         <PreviewImageCard
             path={{
@@ -67,7 +75,8 @@ beforeEach(() => {
             : Promise.reject(new ImageLoadError(404))
     );
     vi.mocked(renderMissing).mockResolvedValue({
-        [PartFileKind.LARGE]: new Uint8Array([1, 2, 3])
+        [PartFileKind.LARGE]: new Uint8Array([1, 2, 3]),
+        [PartFileKind.SMALL]: new Uint8Array([4, 5, 6])
     });
 });
 
@@ -96,5 +105,52 @@ describe("PreviewImageCard signed out", () => {
             expect(screen.getByRole("img").getAttribute("src")).toBe(STORED_URL)
         );
         expect(renderMissing).not.toHaveBeenCalled();
+    });
+});
+
+describe("CardThumbnail", () => {
+    const generated = {
+        elementId: "el",
+        microversionId: "mv",
+        isGenerated: true,
+        renderSource: { insertableId: "ins", selection: {}, isGenerated: true }
+    };
+
+    it("renders a generated part's missing default in the browser", async () => {
+        renderWithProviders(
+            <CardThumbnail
+                smallThumbnailUrl={`/api/thumbnail/70x40/el?v=mv&r=${RENDERER_VERSION}`}
+                target={{ ...generated, configurationKey: "" }}
+            />,
+            signedOutClient()
+        );
+
+        await waitFor(() =>
+            expect(screen.getByRole("img").getAttribute("src")).toBe(
+                "blob:rendered"
+            )
+        );
+        expect(renderMissing).toHaveBeenCalledWith("ins", {});
+    });
+
+    it("asks for a generated part's configuration by its renderer", async () => {
+        renderWithProviders(
+            <CardThumbnail
+                smallThumbnailUrl={STORED_URL}
+                target={{
+                    ...generated,
+                    configurationKey: "size=10_32",
+                    renderSource: undefined
+                }}
+            />,
+            signedOutClient()
+        );
+
+        await waitFor(() =>
+            expect(loadImage).toHaveBeenCalledWith(
+                expect.stringContaining(`r=${RENDERER_VERSION}`),
+                expect.anything()
+            )
+        );
     });
 });

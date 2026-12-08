@@ -1,20 +1,17 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { loadImage } from "../../../lib/api-client";
 import { isInvalidConfiguration, loadRenderedImage } from "../render-wait";
-import {
-    loadLargeRenderedHere,
-    type RenderSource,
-    startRender
-} from "../queries";
+import { loadRenderedHere, type RenderSource, startRender } from "../queries";
 import {
     renderQueryKey,
     storedThumbnailQueryKey
 } from "../../../lib/query-keys";
 import { ElementType } from "@backend/lib/onshape/element-type";
+import { ThumbnailSize } from "@backend/features/thumbnails/contract";
 import {
-    type RenderStatus,
-    ThumbnailSize
-} from "@backend/features/thumbnails/contract";
+    PartFileKind,
+    RENDERER_VERSION
+} from "@backend/features/generated-parts/render-contract";
 import { ElementPath } from "@backend/lib/onshape/path";
 import { Box, Card, Center, Loader } from "@mantine/core";
 import { AppHoverCard } from "../../../components/app-hover-card";
@@ -63,7 +60,13 @@ interface ThumbnailTarget {
     microversionId: string;
     /** Empty means the element default. */
     configurationKey: ConfigurationKey;
-    /** Starts a render on a miss. Only set where the user picked the configuration, so a search doesn't start one per row. */
+    /** Drawn by the app's renderer, whose version is part of its url. */
+    isGenerated: boolean;
+    /**
+     * Starts a render on a miss: a configuration's only where the user picked
+     * it, so a search doesn't start one per row, and a generated part's default
+     * wherever it's given.
+     */
     renderSource?: RenderSource;
 }
 
@@ -86,14 +89,37 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             : undefined;
 
     const urlFor = (size: ThumbnailSize, stored?: string) =>
-        configuredTarget ? thumbnailUrl({ ...configuredTarget, size }) : stored;
+        configuredTarget
+            ? thumbnailUrl({
+                  ...configuredTarget,
+                  size,
+                  renderer: configuredTarget.isGenerated
+                      ? RENDERER_VERSION
+                      : undefined
+              })
+            : stored;
 
     const fallbackFor = (stored?: string) =>
         configuredTarget ? stored : undefined;
 
     // Only a row that can start the render waits for one.
-    const renderSource = configuredTarget?.renderSource;
-    const render = renderSource ? () => startRender(renderSource) : undefined;
+    const renderSource =
+        configuredTarget?.renderSource ??
+        (target?.isGenerated ? target.renderSource : undefined);
+    const loaderFor = (
+        kind: PartFileKind.LARGE | PartFileKind.SMALL
+    ): RenderLoader | undefined => {
+        if (renderSource === undefined) {
+            return undefined;
+        }
+        // Shown from this browser's render, which it also uploads when signed in.
+        if (renderSource.isGenerated) {
+            return (url, signal) =>
+                loadRenderedHere(url, renderSource, kind, signal);
+        }
+        return (url, signal) =>
+            loadRenderedImage(url, () => startRender(renderSource), signal);
+    };
 
     return (
         <AppHoverCard
@@ -108,7 +134,7 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
                     fallbackUrl={fallbackFor(smallThumbnailUrl)}
                     heightAndWidth={getHeightAndWidth(ThumbnailSize.SMALL, 0.8)}
                     spinnerSize={25}
-                    startRender={render}
+                    loadRendered={loaderFor(PartFileKind.SMALL)}
                 />
             }
         >
@@ -117,7 +143,7 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
                 fallbackUrl={fallbackFor(largeThumbnailUrl)}
                 heightAndWidth={getHeightAndWidth(ThumbnailSize.LARGE, 0.6)}
                 spinnerSize={48}
-                startRender={render}
+                loadRendered={loaderFor(PartFileKind.LARGE)}
             />
         </AppHoverCard>
     );
@@ -132,12 +158,14 @@ interface ThumbnailProps {
     fallbackUrl?: string;
     spinnerSize: number;
     heightAndWidth: HeightAndWidth;
-    /** Starts a render on a miss, which is then worth waiting out. */
-    startRender?: () => Promise<RenderStatus>;
+    /** Loads `url`, rendering it on a miss, which is then worth waiting out. */
+    loadRendered?: RenderLoader;
 }
 
+type RenderLoader = (url: string, signal: AbortSignal) => Promise<string>;
+
 function Thumbnail(props: ThumbnailProps): ReactNode {
-    const { url, fallbackUrl, heightAndWidth, spinnerSize, startRender } =
+    const { url, fallbackUrl, heightAndWidth, spinnerSize, loadRendered } =
         props;
     // The one url the element itself has rejected; kept rather than a flag, so
     // a new url is tried afresh without an effect to clear anything.
@@ -147,12 +175,12 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
         queryKey: storedThumbnailQueryKey(url),
         queryFn: url
             ? ({ signal }) =>
-                  startRender
-                      ? loadRenderedImage(url, startRender, signal)
+                  loadRendered
+                      ? loadRendered(url, signal)
                       : loadImage(url, signal)
             : skipToken,
         // A render waits itself out; retrying would restart the wait.
-        retry: startRender ? false : STORED_RETRIES
+        retry: loadRendered ? false : STORED_RETRIES
     });
     const fallbackQuery = useQuery({
         queryKey: storedThumbnailQueryKey(fallbackUrl),
@@ -243,7 +271,8 @@ function usePreviewThumbnail(
         elementId: path.elementId,
         microversionId,
         size: PREVIEW_SIZE,
-        configurationKey
+        configurationKey,
+        renderer: isGenerated ? RENDERER_VERSION : undefined
     });
 
     return useQuery({
@@ -252,7 +281,7 @@ function usePreviewThumbnail(
             const source = { insertableId, selection, isGenerated };
             return signedIn
                 ? loadRenderedImage(url, () => startRender(source), signal)
-                : loadLargeRenderedHere(url, source, signal);
+                : loadRenderedHere(url, source, PartFileKind.LARGE, signal);
         },
         // Keeps the previous render up while this one is waited on.
         placeholderData: (previousData) => previousData,

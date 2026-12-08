@@ -91,6 +91,7 @@ export function RecentCard(props: RecentCardProps): ReactNode {
                                 configurationKey:
                                     recent.configurationKey ??
                                     DEFAULT_CONFIGURATION_KEY,
+                                isGenerated: insertable.isGenerated,
                                 renderSource: {
                                     insertableId: insertable.id,
                                     selection: recent.selection ?? {},

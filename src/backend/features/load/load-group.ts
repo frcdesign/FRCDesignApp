@@ -33,6 +33,7 @@ import {
 import { releaseHold } from "./holds";
 import { ONSHAPE_STEP_RETRIES, uploadThumbnailsStep } from "./steps";
 import { deleteStaleThumbnails } from "../thumbnails/reconcile";
+import { renderedThumbnailUrls } from "../generated-parts/parts-cache";
 import { releasedTabsOf, type ReleasedTabs } from "../releases/store";
 import { placeReleasedSets } from "../releases/place";
 
@@ -108,7 +109,12 @@ export async function loadGroup(
 
     const failed = await loadInsertables(ctx, insertablesToLoad);
 
-    const thumbnailUrls = await loadDocumentThumbnail(ctx, target, contents);
+    const thumbnailUrls = await loadDocumentThumbnail(
+        ctx,
+        target,
+        contents,
+        released
+    );
 
     await ctx.step.do(`save-group-${groupId}`, () =>
         saveGroup(getDb(ctx.env.DB), target, {
@@ -206,7 +212,8 @@ export function failureReason(error: unknown): string {
 async function loadDocumentThumbnail(
     ctx: LoadContext,
     target: GroupTarget,
-    contents: OnshapeDocumentContents
+    contents: OnshapeDocumentContents,
+    released: ReleasedTabs
 ): Promise<ThumbnailUrls | null> {
     const { groupId, versionPath, workspacePath } = target;
 
@@ -218,6 +225,14 @@ async function loadDocumentThumbnail(
     );
     if (!element) {
         return null;
+    }
+    // A generated studio's tab shows its render, as its row does
+    const studio = released.studios.find(
+        (tab) =>
+            tab.frontendElementId === element.id || tab.elementId === element.id
+    );
+    if (studio) {
+        return renderedThumbnailUrls(studio);
     }
 
     return uploadThumbnailsStep(

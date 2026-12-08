@@ -11,14 +11,16 @@ import {
     DEFAULT_CONFIGURATION_KEY
 } from "../configurations/contract";
 import { exportKey } from "../download/keys";
-import { ThumbnailSize } from "../thumbnails/contract";
+import { ThumbnailSize, type ThumbnailUrls } from "../thumbnails/contract";
 import { thumbnailKey, type ThumbnailSubject } from "../thumbnails/keys";
 import {
     PART_FILE_KINDS,
     partFileCacheKey,
     partFileFolder,
-    PartFileKind
+    PartFileKind,
+    RENDERER_VERSION
 } from "./render-contract";
+import { thumbnailUrls } from "../thumbnails/store";
 
 /** A copied object's `source`, so a forced reload's drop of Onshape's renders keeps it. */
 export const PART_FILES_SOURCE = "part-files";
@@ -135,20 +137,34 @@ function servedKey(
                 subject.elementId,
                 subject.microversionId,
                 ThumbnailSize.LARGE,
-                key
+                key,
+                RENDERER_VERSION
             );
         case PartFileKind.SMALL:
             return thumbnailKey(
                 subject.elementId,
                 subject.microversionId,
                 ThumbnailSize.SMALL,
-                key
+                key,
+                RENDERER_VERSION
             );
         case PartFileKind.STEP:
             return exportKey(subject.elementId, subject.microversionId, key);
         case PartFileKind.JSON:
             return undefined;
     }
+}
+
+/** The urls of a generated part's default thumbnails, as this renderer draws them, cached or not. */
+export function renderedThumbnailUrls(
+    subject: ThumbnailSubject
+): ThumbnailUrls {
+    return thumbnailUrls(
+        subject.elementId,
+        subject.microversionId,
+        DEFAULT_CONFIGURATION_KEY,
+        RENDERER_VERSION
+    );
 }
 
 /**

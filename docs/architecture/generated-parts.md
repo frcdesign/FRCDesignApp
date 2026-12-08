@@ -145,13 +145,15 @@ Onshape for nothing:
    feature's mate connector.
 3. It copies every configuration the parts cache holds to where the app serves
    it, and points the insertable at its default thumbnail's urls, cached or
-   not (see [thumbnails.md](./thumbnails.md#generated-parts-thumbnails-during-placement)).
+   not, at this renderer (see [thumbnails.md](./thumbnails.md#generated-parts-thumbnails-during-placement)).
+   A group with no thumbnail, or a render's, points at a studio's.
 4. It queues the configurations the cache lacks for the renderer Container.
 
 ### Rendering in the browser
 
 1. A thumbnail miss, or a download answered `StepExportKind.RENDER`, calls
-   `renderMissing` with the insertable and selection. Concurrent calls for one
+   `renderMissing` with the insertable and selection. A library row's default
+   is one such miss. Concurrent calls for one
    configuration share one render.
 2. `POST /api/generated-parts/render-ticket` answers the release, studio,
    choices and the kinds the cache lacks. It copies any kind cached since the
@@ -240,6 +242,8 @@ insert and fasten switch. The library list's rows don't mark it.
   `fs/src/cli/render-part.ts` at `RENDERER_VERSION`, and keyed by both.
 - A cached file is written once: the first write of a key wins, and nothing
   overwrites it.
+- Every renderer draws on a transparent background, the part fitted to its
+  outline. Anything that changes a render bumps `RENDERER_VERSION`.
 - Only a signed-in user, with a ticket the Worker signed for that key, or the
   renderer Container, writes the parts cache.
 

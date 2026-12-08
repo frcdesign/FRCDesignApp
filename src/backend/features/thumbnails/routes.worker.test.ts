@@ -91,6 +91,30 @@ describe("reading a thumbnail address back", () => {
         }
     );
 
+    it("round-trips a generated part's key, which names its renderer", () => {
+        const rendered = { ...SUBJECT, renderer: 2 };
+        const key = thumbnailKey(
+            SUBJECT.elementId,
+            SUBJECT.microversionId,
+            SIZE,
+            "a=1",
+            rendered.renderer
+        );
+        expect(key).not.toBe(
+            thumbnailKey(SUBJECT.elementId, SUBJECT.microversionId, SIZE, "a=1")
+        );
+        expect(parseThumbnailKey(key)).toEqual(rendered);
+        expect(
+            parseThumbnailUrl(
+                thumbnailUrl({
+                    ...rendered,
+                    size: SIZE,
+                    configurationKey: "a=1"
+                })
+            )
+        ).toEqual(rendered);
+    });
+
     it("round-trips a configuration key, separators and all", () => {
         const key = thumbnailKey(
             SUBJECT.elementId,
@@ -161,6 +185,32 @@ describe("thumbnail serving", () => {
         expect(res.headers.get("Cache-Control")).toBe(
             "public, max-age=31536000, immutable"
         );
+    });
+
+    it("serves a generated part's by the renderer its url names", async () => {
+        const elementId = "rendered-element";
+        await env.BLOB.put(
+            thumbnailKey(
+                elementId,
+                MICROVERSION,
+                SIZE,
+                DEFAULT_CONFIGURATION_KEY,
+                2
+            ),
+            "png-bytes"
+        );
+        const url = (renderer?: number) =>
+            thumbnailUrl({
+                elementId,
+                microversionId: MICROVERSION,
+                size: SIZE,
+                configurationKey: DEFAULT_CONFIGURATION_KEY,
+                renderer
+            });
+
+        expect(await (await get(url(2))).text()).toBe("png-bytes");
+        expect((await get(url(1))).status).toBe(404);
+        expect((await get(url())).status).toBe(404);
     });
 
     it("requires the microversion, which is part of the key", async () => {

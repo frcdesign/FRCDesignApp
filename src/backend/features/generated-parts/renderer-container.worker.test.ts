@@ -18,6 +18,7 @@ import {
     PART_FILE_KINDS,
     partFileCacheKey,
     PartFileKind,
+    RENDERER_VERSION,
     renderSourceKey
 } from "./render-contract";
 
@@ -164,7 +165,8 @@ describe("PartRenderer", () => {
                     SUBJECT.elementId,
                     SUBJECT.microversionId,
                     ThumbnailSize.SMALL,
-                    KEY
+                    KEY,
+                    RENDERER_VERSION
                 )
             )
         ).toBe("rendered 70x40");
