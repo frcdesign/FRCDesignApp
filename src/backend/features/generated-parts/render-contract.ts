@@ -80,6 +80,28 @@ export interface RenderTicketOut {
     wasmUrl: string;
 }
 
+/** Where a browser's render of a configuration failed. */
+export enum RenderFailureStage {
+    /** The renderer refused the configuration, or its FeatureScript failed to build it. */
+    UNBUILDABLE = "unbuildable",
+    /** The renderer threw anything else, or its worker died. */
+    CRASHED = "crashed",
+    /** The server refused an upload. */
+    UPLOAD = "upload"
+}
+
+/** POST /api/generated-parts/render-failure: a render that failed in the browser, for the Worker's logs. */
+export interface RenderFailureIn {
+    insertableId: string;
+    /** As the ticket was asked for. */
+    selection?: Record<string, string>;
+    stage: RenderFailureStage;
+    message: string;
+    stack?: string;
+    /** A crash is tried once more in a new worker; this is that second try. */
+    retried: boolean;
+}
+
 /** PUT /api/generated-parts/files/:kind, with the body's SHA-256 as hex. */
 export const RENDER_TICKET_HEADER = "X-Render-Ticket";
 export const CONTENT_SHA256_HEADER = "X-Content-SHA256";

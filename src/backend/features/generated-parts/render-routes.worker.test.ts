@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
     TEST_PART_STUDIO_ID,
     TEST_PART_STUDIO_PATH,
@@ -17,6 +17,8 @@ import {
     PartFileKind,
     RENDER_TICKET_HEADER,
     RENDERER_VERSION,
+    RenderFailureStage,
+    type RenderFailureIn,
     type RenderTicketOut,
     renderSourceKey
 } from "./render-contract";
@@ -215,6 +217,53 @@ describe("render tickets and uploads", () => {
             elementId: "e-plain"
         });
         expect((await ticketFor("plain")).status).toBe(404);
+    });
+});
+
+describe("render failures", () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    const report = (body: RenderFailureIn) =>
+        app().request(
+            "/api/generated-parts/render-failure",
+            jsonRequest("POST", body),
+            env
+        );
+
+    it("logs a browser's failed render with the release, studio and choices", async () => {
+        const logged = vi
+            .spyOn(console, "error")
+            .mockImplementation(() => undefined);
+
+        const answer = await report({
+            insertableId: TEST_PART_STUDIO_ID,
+            stage: RenderFailureStage.CRASHED,
+            message: "RuntimeError: unreachable",
+            stack: "at wasm-function[812]",
+            retried: true
+        });
+
+        expect(answer.status).toBe(204);
+        expect(logged).toHaveBeenCalledWith(
+            `Browser render of ${RELEASE} nut {} failed (crashed, retried): RuntimeError: unreachable`,
+            expect.objectContaining({
+                insertableId: TEST_PART_STUDIO_ID,
+                stack: "at wasm-function[812]"
+            })
+        );
+    });
+
+    it("refuses a part that isn't generated", async () => {
+        await seedPartStudio(db, { id: "plain", elementId: "e-plain" });
+        const answer = await report({
+            insertableId: "plain",
+            stage: RenderFailureStage.UNBUILDABLE,
+            message: "no",
+            retried: false
+        });
+        expect(answer.status).toBe(404);
     });
 });
 

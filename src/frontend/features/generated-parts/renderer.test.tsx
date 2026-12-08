@@ -3,11 +3,12 @@ import {
     CONTENT_SHA256_HEADER,
     PartFileKind,
     RENDER_TICKET_HEADER,
+    RenderFailureStage,
     type RenderTicketOut
 } from "@backend/features/generated-parts/render-contract";
 import { apiPost } from "../../lib/api-client";
 import { renderMissing } from "./renderer";
-import { renderInWorker } from "./worker-client";
+import { renderInWorker, UnbuildableError } from "./worker-client";
 
 vi.mock("../../lib/api-client", () => ({ apiPost: vi.fn() }));
 
@@ -188,9 +189,81 @@ describe("renderMissing", () => {
         expect(uploads).toHaveLength(2);
     });
 
-    it("fails when the server refuses an upload", async () => {
+    it("fails when the server refuses an upload, and reports it", async () => {
         vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 403 }));
 
         await expect(renderMissing("ins", { size: "10_32" })).rejects.toThrow();
+        expect(reports()).toEqual([
+            expect.objectContaining({
+                insertableId: "ins",
+                selection: { size: "10_32" },
+                stage: RenderFailureStage.UPLOAD,
+                retried: false
+            })
+        ]);
+    });
+});
+
+/** What was reported to `/generated-parts/render-failure`. */
+function reports(): unknown[] {
+    return vi
+        .mocked(apiPost)
+        .mock.calls.filter(
+            ([path]) => path === "/generated-parts/render-failure"
+        )
+        .map(([, options]) => options?.body);
+}
+
+describe("renderMissing failures", () => {
+    it("reports a crash and renders once more", async () => {
+        vi.mocked(renderInWorker)
+            .mockRejectedValueOnce(new Error("RuntimeError: unreachable"))
+            .mockResolvedValueOnce(RENDERED);
+
+        await renderMissing("ins", { size: "8_32" });
+
+        expect(renderInWorker).toHaveBeenCalledTimes(2);
+        expect(uploads).toHaveLength(2);
+        expect(reports()).toEqual([
+            expect.objectContaining({
+                insertableId: "ins",
+                selection: { size: "8_32" },
+                stage: RenderFailureStage.CRASHED,
+                message: "RuntimeError: unreachable",
+                retried: false
+            })
+        ]);
+    });
+
+    it("fails after a second crash, reporting both", async () => {
+        vi.mocked(renderInWorker).mockRejectedValue(new Error("Aborted()"));
+
+        await expect(renderMissing("ins", { size: "8_32" })).rejects.toThrow(
+            "Aborted()"
+        );
+
+        expect(renderInWorker).toHaveBeenCalledTimes(2);
+        expect(reports()).toEqual([
+            expect.objectContaining({ retried: false }),
+            expect.objectContaining({ retried: true })
+        ]);
+    });
+
+    it("reports a configuration that doesn't build, without rendering it again", async () => {
+        vi.mocked(renderInWorker).mockRejectedValue(
+            new UnbuildableError("length=IN_9 isn't an offered option")
+        );
+
+        await expect(
+            renderMissing("ins", { size: "8_32" })
+        ).rejects.toBeInstanceOf(UnbuildableError);
+
+        expect(renderInWorker).toHaveBeenCalledTimes(1);
+        expect(reports()).toEqual([
+            expect.objectContaining({
+                stage: RenderFailureStage.UNBUILDABLE,
+                message: "length=IN_9 isn't an offered option"
+            })
+        ]);
     });
 });

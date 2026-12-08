@@ -31,6 +31,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/renderer-container.ts`     | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
 | `containers/renderer/`                                           | The renderer Container's image and server                                                     |
 | `src/frontend/features/generated-parts/renderer.ts`              | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in      |
+| `src/frontend/features/generated-parts/worker-client.ts`         | `renderInWorker`: the shared worker, replaced after a crash                                   |
 | `src/frontend/features/generated-parts/render-worker.ts`         | The Web Worker running the renderer                                                           |
 | `fs/src/cli/render-part.ts`                                      | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
 | `fs/src/cli/render-source.ts`                                    | `renderSource`: the render source a release record carries                                    |
@@ -165,7 +166,7 @@ Onshape for nothing:
 4. The files are kept in Cache Storage. With a ticket, each missing kind is
    uploaded: `PUT /api/generated-parts/files/<kind>`, with the ticket and the
    body's SHA-256. Without one, the insert menu's preview shows the large
-   file from this browser (`loadLargeRenderedHere`), and the server's cache
+   file from this browser (`loadRenderedHere`), and the server's cache
    stays as it was.
 5. The server accepts an upload only when all of these hold:
     - the session is valid;
@@ -176,6 +177,17 @@ Onshape for nothing:
       a JSON object, within 8 MiB.
 6. It writes the cache, unless the key is there already, and copies the
    cached file to where the app serves it.
+
+Every configuration the app offers renders, so a browser reports each failure
+to `POST /api/generated-parts/render-failure`, which logs it with the release,
+studio and choices (`RenderFailureStage` names the step):
+
+- **Unbuildable.** The renderer refused the choices, or the FeatureScript
+  failed to build them. Nothing tries again.
+- **Crashed.** Anything else the renderer threw. The worker is replaced, since
+  an aborted OpenCascade fails every render after it, and the render runs once
+  more there. A second crash is reported too, and fails the render.
+- **Upload.** The server refused an upload.
 
 ### Filling gaps with the renderer Container
 
@@ -256,6 +268,7 @@ insert and fasten switch. The library list's rows don't mark it.
 | Catalog not one Auto Assembly reads | Auto Assembly says no fasteners are loaded   | Release the set and deploy the app together               |
 | A configuration not rendered yet    | Its thumbnail misses; the browser renders it | Nothing: the render fills the cache                       |
 | A configuration fails to build      | Its preview says it failed to regenerate     | Fix the part set's FeatureScript and release again        |
+| The browser's renderer crashes      | One more try in a new worker; then it fails  | Find it in the Worker's logs, and fix the renderer        |
 | Rendering isn't set up (no secret)  | Tickets answer 503; misses stay missing      | Set `RENDER_TICKET_SECRET`                                |
 
 ## Decisions

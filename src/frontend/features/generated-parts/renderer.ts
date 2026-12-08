@@ -6,6 +6,8 @@ import {
     CONTENT_SHA256_HEADER,
     type PartFileKind,
     RENDER_TICKET_HEADER,
+    type RenderFailureIn,
+    RenderFailureStage,
     type RenderTicketIn,
     type RenderTicketOut
 } from "@backend/features/generated-parts/render-contract";
@@ -14,9 +16,9 @@ import type {
     Selection
 } from "@backend/features/configurations/contract";
 import { apiPost } from "../../lib/api-client";
-import { renderInWorker } from "./worker-client";
+import { renderInWorker, UnbuildableError } from "./worker-client";
 
-export { UnbuildableError } from "./worker-client";
+export { UnbuildableError };
 
 const CACHE_NAME = "generated-parts";
 
@@ -120,6 +122,54 @@ async function upload(
 /** The files the server's cache lacked, rendered or kept here; none when it had them all. */
 export type MissingFiles = Partial<Record<PartFileKind, Uint8Array>>;
 
+/** Logged by the server; a report that fails is dropped. */
+function reportFailure(
+    insertableId: string,
+    selection: Selection | undefined,
+    stage: RenderFailureStage,
+    error: unknown,
+    retried = false
+): void {
+    const caught = error instanceof Error ? error : new Error(String(error));
+    apiPost("/generated-parts/render-failure", {
+        body: {
+            insertableId,
+            selection,
+            stage,
+            message: caught.message.slice(0, 2000),
+            stack: caught.stack?.slice(0, 8000),
+            retried
+        } satisfies RenderFailureIn
+    }).catch(() => undefined);
+}
+
+/** A crash is tried once more, in the new worker it leaves. */
+async function renderWithRetry(
+    insertableId: string,
+    selection: Selection | undefined,
+    request: Parameters<typeof renderInWorker>[0]
+): Promise<Record<PartFileKind, Uint8Array>> {
+    for (let retried = false; ; retried = true) {
+        try {
+            return await renderInWorker(request);
+        } catch (error) {
+            const unbuildable = error instanceof UnbuildableError;
+            reportFailure(
+                insertableId,
+                selection,
+                unbuildable
+                    ? RenderFailureStage.UNBUILDABLE
+                    : RenderFailureStage.CRASHED,
+                error,
+                retried
+            );
+            if (unbuildable || retried) {
+                throw error;
+            }
+        }
+    }
+}
+
 async function render(
     insertableId: string,
     selection: Selection | undefined
@@ -135,7 +185,7 @@ async function render(
     const kept = await readKept(cache, ticket);
     let files = kept;
     if (ticket.missing.some((kind) => kept[kind] === undefined)) {
-        const rendered = await renderInWorker({
+        const rendered = await renderWithRetry(insertableId, selection, {
             sourceUrl: ticket.sourceUrl,
             wasmUrl: ticket.wasmUrl,
             studio: ticket.studio,
@@ -146,11 +196,21 @@ async function render(
     }
     const uploadTicket = ticket.ticket;
     if (uploadTicket !== undefined) {
-        await Promise.all(
-            ticket.missing.map((kind) =>
-                upload(uploadTicket, kind, files[kind]!)
-            )
-        );
+        try {
+            await Promise.all(
+                ticket.missing.map((kind) =>
+                    upload(uploadTicket, kind, files[kind]!)
+                )
+            );
+        } catch (error) {
+            reportFailure(
+                insertableId,
+                selection,
+                RenderFailureStage.UPLOAD,
+                error
+            );
+            throw error;
+        }
     }
     return files;
 }

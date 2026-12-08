@@ -24,6 +24,7 @@ import {
     PartFileKind,
     RENDER_TICKET_HEADER,
     RENDERER_VERSION,
+    RenderFailureStage,
     renderSourceKey,
     type RenderTicketOut
 } from "./render-contract";
@@ -111,6 +112,50 @@ renderRoutes.post(
             sourceUrl: `/api/generated-parts/source?release=${encodeURIComponent(part.release)}`,
             wasmUrl: `/api/generated-parts/opencascade/${OPENCASCADE_VERSION}.wasm`
         } satisfies RenderTicketOut);
+    }
+);
+
+const failureIn = z.object({
+    insertableId: z.string().min(1),
+    selection: selectionSchema,
+    stage: z.enum(RenderFailureStage),
+    message: z.string().max(2000),
+    stack: z.string().max(8000).optional(),
+    retried: z.boolean()
+});
+
+/**
+ * POST /api/generated-parts/render-failure. Open to anyone, as the ticket is:
+ * every configuration the app offers renders, so a failure is logged.
+ */
+renderRoutes.post(
+    "/generated-parts/render-failure",
+    validate("json", failureIn),
+    async (c) => {
+        const body = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        const part = await generatedPartOf(db, body.insertableId);
+        if (part === undefined) {
+            throw handledError("Not a generated part", HttpStatus.NOT_FOUND);
+        }
+        const { selection, parameters } = await readSelection(
+            db,
+            body.insertableId,
+            body.selection
+        );
+        const choices = selection
+            ? normalizeSelection(selection, parameters)
+            : {};
+        console.error(
+            `Browser render of ${part.release} ${part.studio} ${JSON.stringify(choices)} failed (${body.stage}${body.retried ? ", retried" : ""}): ${body.message}`,
+            {
+                insertableId: body.insertableId,
+                rendererVersion: RENDERER_VERSION,
+                userAgent: c.req.header("User-Agent"),
+                stack: body.stack
+            }
+        );
+        return c.body(null, HttpStatus.NO_CONTENT);
     }
 );
 
