@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Moves a robot-code branch here as robot-code/<branch>, then merges cert into it. Stops for you to resolve and commit
+# Moves a robot-code branch here as robot-code/<branch>, then merges staging into it. Stops for you to resolve and commit
 # a merge that conflicts, then run it again with --finish.
 #
-#     scripts/robot-code-move/move-branch.sh <branch> [<ref to merge, default origin/cert>]
+#     scripts/robot-code-move/move-branch.sh <branch> [<ref to merge, default origin/staging>]
 #     scripts/robot-code-move/move-branch.sh --finish [<ref to merge>]
 set -euo pipefail
 
@@ -68,8 +68,8 @@ finish() {
 }
 
 if [ "${1:-}" = --finish ]; then
-    finish "${2:-origin/cert}"
+    finish "${2:-origin/staging}"
 else
     start "$1"
-    finish "${2:-origin/cert}"
+    finish "${2:-origin/staging}"
 fi

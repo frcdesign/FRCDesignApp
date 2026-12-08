@@ -14,7 +14,9 @@ import * as PartsEndpoints from "../../lib/onshape/endpoints/parts";
 import * as PartStudioEndpoints from "../../lib/onshape/endpoints/part-studios";
 import { featureList } from "../../../__test_utils__/feature-fixtures";
 import * as BlobEndpoints from "../../lib/onshape/endpoints/blob-elements";
-import { getGeneratedSet } from "../generated-parts/store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
+import { NUT_TAB } from "../../../__test_utils__/generated-fixtures";
 import * as ThumbnailStore from "../thumbnails/store";
 import { getDb } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
@@ -36,6 +38,7 @@ import {
     type LoadContext
 } from "./context";
 import { createLimiter } from "../../lib/limiter";
+import { ElementType } from "../../lib/onshape/element-type";
 import * as LoadCommonModule from "./context";
 import {
     FAKE_STEP,
@@ -105,7 +108,8 @@ function storedRow(
         elementId,
         microversionId: "mv-1",
         buildIssues,
-        sortOrder
+        sortOrder,
+        partSet: null
     };
 }
 
@@ -168,43 +172,6 @@ describe("selectInsertablesToLoad", () => {
         const toLoad = select([tab("e1")], [storedRow("e1")], true);
         expect(toLoad).toHaveLength(1);
         expect(toLoad[0].insertableId).toBe("row-e1");
-    });
-
-    it("marks the tabs a released manifest names as generated", () => {
-        const nut = { set: "fasteners", key: "nut", manifestElementId: "m" };
-        const targets = selectInsertablesToLoad(
-            GROUP,
-            [tab("e-nut"), tab("e-other")],
-            [],
-            false,
-            { "e-nut": nut }
-        );
-        expect(targets.map((target) => target.generated)).toEqual([
-            nut,
-            undefined
-        ]);
-        expect(targets.map((target) => target.name)).toEqual([
-            "Tab e-nut",
-            "Tab e-other"
-        ]);
-    });
-
-    it("names a generated tab as its manifest does", () => {
-        const [target] = selectInsertablesToLoad(
-            GROUP,
-            [tab("e-nut")],
-            [],
-            false,
-            {
-                "e-nut": {
-                    set: "fasteners",
-                    key: "nut",
-                    manifestElementId: "m",
-                    name: "Hex nut"
-                }
-            }
-        );
-        expect(target.name).toBe("Hex nut");
     });
 
     it("seeds sortOrder from the tab position", () => {
@@ -380,9 +347,26 @@ describe("loadGroup", () => {
         }
     });
 
-    it("stores a released manifest's catalog, which Auto Assembly sizes fasteners by", async () => {
+    it("places a released set in place of its tabs, reading no manifest of it", async () => {
+        await storePartSet(db, env.PARTS, partSetRecord());
+        // The nut as the last placement stored it
+        await db.insert(insertables).values({
+            id: "loaded-nut",
+            groupId: TEST_GROUP_ID,
+            libraryId: TEST_LIBRARY_ID,
+            documentId: `doc-${TEST_GROUP_ID}`,
+            elementId: NUT_TAB,
+            name: "Nut",
+            elementType: ElementType.PART_STUDIO,
+            microversionId: "mv-1",
+            versionId: "inst-1",
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
         mockContents([
             tab("e1"),
+            tab(NUT_TAB, "mv-2"),
+            tab("LOCKNUT_TAB"),
             {
                 id: "manifest",
                 name: "fasteners.parts.json",
@@ -390,37 +374,33 @@ describe("loadGroup", () => {
                 microversionId: "mv-1"
             }
         ]);
-        vi.spyOn(ConfigurationEndpoints, "getConfiguration").mockResolvedValue(
-            NO_CONFIGURATION
-        );
-        vi.spyOn(BlobEndpoints, "getBlobText").mockResolvedValue(
-            JSON.stringify({
-                source: "robot-code",
-                studios: {
-                    nut: {
-                        feature: "fastenerNut",
-                        elementId: "elsewhere",
-                        configuration: { configurationParameters: [] },
-                        records: []
-                    }
-                },
-                sizes: [{ id: "NO_10_32" }]
-            })
-        );
+        const getConfiguration = vi
+            .spyOn(ConfigurationEndpoints, "getConfiguration")
+            .mockResolvedValue(NO_CONFIGURATION);
+        const getBlobText = vi.spyOn(BlobEndpoints, "getBlobText");
 
         await loadGroup(CTX, LOADED_TARGET, false);
 
-        expect(await getGeneratedSet(db, TEST_LIBRARY_ID, "fasteners")).toEqual(
-            {
-                libraryId: TEST_LIBRARY_ID,
-                set: "fasteners",
-                groupId: TEST_GROUP_ID,
-                features: {
-                    nut: { elementId: "elsewhere", type: "fastenerNut" }
-                },
-                catalog: { sizes: [{ id: "NO_10_32" }] }
-            }
-        );
+        expect(getBlobText).not.toHaveBeenCalled();
+        expect(getConfiguration).toHaveBeenCalledOnce();
+        const rows = await db
+            .select()
+            .from(insertables)
+            .orderBy(asc(insertables.sortOrder))
+            .all();
+        expect(
+            rows.map((row) => [row.id === "loaded-nut", row.elementId])
+        ).toEqual([
+            [false, "e1"],
+            [true, "backend-nut"],
+            [false, "backend-locknut"]
+        ]);
+        // Each placed studio points at its release's version, not the group's
+        expect(rows.map((row) => row.versionId)).toEqual([
+            "v-2",
+            "bv-1",
+            "bv-1"
+        ]);
     });
 
     it("clears a new group's not-loaded issue once it saves", async () => {

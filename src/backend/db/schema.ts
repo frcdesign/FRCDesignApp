@@ -11,7 +11,6 @@ import { ElementType } from "../lib/onshape/element-type";
 import { FastenInfo } from "../features/library/insertables/fasten";
 import { DEFAULT_LIBRARY, LibraryId } from "../features/library/library-id";
 import type { AdminTeamMember } from "../features/admin-team/contract";
-import type { GeneratedFeature } from "../features/generated-parts/manifest";
 import { Vendor } from "../features/library/vendors";
 import {
     ConfigurationParameter,
@@ -20,6 +19,12 @@ import {
     PartMetadata
 } from "../features/configurations/contract";
 import { BuildIssue, knownBuildIssues } from "../features/build-checker/issues";
+import type {
+    ReleaseKind,
+    ReleaseTrackName,
+    StoredRelease
+} from "../features/releases/record";
+import type { StudioRecord } from "../../../fs/src/cli/release-record.ts";
 
 /** A JSON column whose stored rows may predate its current shape. */
 function upgradedJson<T>(upgrade: (stored: T) => T) {
@@ -105,67 +110,76 @@ export const groups = sqliteTable(
         buildIssues: buildIssues(),
         lastLoadedAt: lastLoadedAt(),
         // When a webhook last reported a version not yet loaded; null when none is held.
-        heldAt: integer("held_at", { mode: "timestamp_ms" })
+        heldAt: integer("held_at", { mode: "timestamp_ms" }),
+        // A Preview's group of a contributor's document: it shows their pushed part sets, and is never loaded.
+        isContributor: integer("is_contributor", { mode: "boolean" })
+            .notNull()
+            .default(false)
     },
     (t) => [unique().on(t.documentId, t.libraryId)]
 );
 
-export const insertables = sqliteTable("insertables", {
-    id: text("id")
-        .primaryKey()
-        .$defaultFn(() => crypto.randomUUID()),
-    elementId: text("element_id").notNull(),
-    // The group this insertable belongs to (its primary parent).
-    groupId: text("group_id")
-        .notNull()
-        .references(() => groups.id, { onDelete: "cascade" }),
-    // The Onshape document the element lives in (kept for Onshape API calls).
-    documentId: text("document_id").notNull(),
-    libraryId: libraryId().references(() => libraries.id),
-    name: text("name").notNull(),
-    elementType: text("element_type").notNull().$type<ElementType>(),
-    microversionId: text("microversion_id").notNull(),
-    isVisible: integer("is_visible", { mode: "boolean" })
-        .notNull()
-        .default(false),
-    isOpenComposite: integer("is_open_composite", { mode: "boolean" })
-        .notNull()
-        .default(false),
-    // Set by an admin; kept across reloads.
-    fastenDisabled: integer("fasten_disabled", { mode: "boolean" })
-        .notNull()
-        .default(false),
-    // Set by an admin; kept across reloads.
-    indexConfigurations: integer("index_configurations", { mode: "boolean" })
-        .notNull()
-        .default(false),
-    // Set by an admin; kept across reloads.
-    excludedParameterIds: text("excluded_parameter_ids", { mode: "json" })
-        .$type<string[]>()
-        .notNull()
-        .default([]),
-    versionId: text("version_id").notNull(),
-    versionCreatedAt: versionCreatedAt(),
-    sortOrder: integer("sort_order").notNull().default(0),
-    vendors: text("vendors", { mode: "json" })
-        .$type<Vendor[]>()
-        .notNull()
-        .default([]),
-    ...thumbnailUrls(),
-    fastenInfo: text("fasten_info", {
-        mode: "json"
-    }).$type<FastenInfo | null>(),
-    // Null until probed; a configurable insertable left unindexed never is.
-    partMetadata: text("part_metadata", {
-        mode: "json"
-    }).$type<PartMetadata | null>(),
-    // A Part Studio `fs` generates, whose records come from its manifest
-    isGenerated: integer("is_generated", { mode: "boolean" })
-        .notNull()
-        .default(false),
-    buildIssues: buildIssues(),
-    lastLoadedAt: lastLoadedAt()
-});
+export const insertables = sqliteTable(
+    "insertables",
+    {
+        id: text("id")
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        elementId: text("element_id").notNull(),
+        // The group this insertable belongs to (its primary parent).
+        groupId: text("group_id")
+            .notNull()
+            .references(() => groups.id, { onDelete: "cascade" }),
+        // The Onshape document the element lives in (kept for Onshape API calls).
+        documentId: text("document_id").notNull(),
+        libraryId: libraryId().references(() => libraries.id),
+        name: text("name").notNull(),
+        elementType: text("element_type").notNull().$type<ElementType>(),
+        microversionId: text("microversion_id").notNull(),
+        isVisible: integer("is_visible", { mode: "boolean" })
+            .notNull()
+            .default(false),
+        isOpenComposite: integer("is_open_composite", { mode: "boolean" })
+            .notNull()
+            .default(false),
+        // Set by an admin; kept across reloads.
+        fastenDisabled: integer("fasten_disabled", { mode: "boolean" })
+            .notNull()
+            .default(false),
+        // Set by an admin; kept across reloads.
+        indexConfigurations: integer("index_configurations", {
+            mode: "boolean"
+        })
+            .notNull()
+            .default(false),
+        // Set by an admin; kept across reloads.
+        excludedParameterIds: text("excluded_parameter_ids", { mode: "json" })
+            .$type<string[]>()
+            .notNull()
+            .default([]),
+        versionId: text("version_id").notNull(),
+        versionCreatedAt: versionCreatedAt(),
+        sortOrder: integer("sort_order").notNull().default(0),
+        vendors: text("vendors", { mode: "json" })
+            .$type<Vendor[]>()
+            .notNull()
+            .default([]),
+        ...thumbnailUrls(),
+        fastenInfo: text("fasten_info", {
+            mode: "json"
+        }).$type<FastenInfo | null>(),
+        // Null until probed; a configurable insertable left unindexed never is.
+        partMetadata: text("part_metadata", {
+            mode: "json"
+        }).$type<PartMetadata | null>(),
+        // The part set and studio a Part Studio `fs` generates is; null for one modeled by hand
+        partSet: text("part_set"),
+        studioKey: text("studio_key"),
+        buildIssues: buildIssues(),
+        lastLoadedAt: lastLoadedAt()
+    },
+    (t) => [unique().on(t.groupId, t.partSet, t.studioKey)]
+);
 
 // Its own table because `parameters` and `records` are large and would slow
 // every scan of `insertables`.
@@ -182,27 +196,39 @@ export const configurations = sqliteTable("configurations", {
 });
 
 /**
- * A generated set's released manifest less its studios, as the last load of
- * the group releasing it read it: what Auto Assembly sizes fasteners by. The
- * studios themselves are the group's insertables.
+ * The last release record of each kind, name and track this environment was
+ * sent, less a part set's studios and render source. A part set's `frontend`
+ * is its frontend document, which the groups it's placed in load.
  */
-export const generatedSets = sqliteTable(
-    "generated_sets",
+export const releases = sqliteTable(
+    "releases",
     {
-        libraryId: libraryId().references(() => libraries.id),
-        // As the manifest's tab names it, `fasteners`
-        set: text("set").notNull(),
-        groupId: text("group_id")
-            .notNull()
-            .references(() => groups.id, { onDelete: "cascade" }),
-        // Each studio's tab, feature and mate connector's id, by its key
-        features: text("features", { mode: "json" })
-            .$type<Record<string, GeneratedFeature>>()
+        kind: text("kind").notNull().$type<ReleaseKind>(),
+        // A part set's name in fs.toml, or a FeatureScript's `frontendElementId`
+        name: text("name").notNull(),
+        track: text("track").notNull().$type<ReleaseTrackName>(),
+        frontend: text("frontend"),
+        record: text("record", { mode: "json" })
+            .$type<StoredRelease>()
             .notNull(),
-        // Checked against its set's schema where it's read
-        catalog: text("catalog", { mode: "json" }).$type<unknown>().notNull()
+        storedAt: integer("stored_at", { mode: "timestamp_ms" }).notNull()
     },
-    (t) => [primaryKey({ columns: [t.libraryId, t.set] })]
+    (t) => [
+        primaryKey({ columns: [t.kind, t.name, t.track] }),
+        index("releases_frontend_idx").on(t.frontend)
+    ]
+);
+
+/** Each studio of a part set's stored release, as its record holds it. */
+export const releaseStudios = sqliteTable(
+    "release_studios",
+    {
+        set: text("set").notNull(),
+        track: text("track").notNull().$type<ReleaseTrackName>(),
+        studioKey: text("studio_key").notNull(),
+        studio: text("studio", { mode: "json" }).$type<StudioRecord>().notNull()
+    },
+    (t) => [primaryKey({ columns: [t.set, t.track, t.studioKey] })]
 );
 
 export const users = sqliteTable("users", {
@@ -277,9 +303,7 @@ export const recentInserts = sqliteTable(
 export enum WebhookSubject {
     DOCUMENT = "document",
     /** A library's admin team, heard about through its company. */
-    TEAM = "team",
-    /** The FeatureScripts frontend document, for its new versions. */
-    FEATURESCRIPTS = "featurescripts"
+    TEAM = "team"
 }
 
 /**

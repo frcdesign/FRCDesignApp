@@ -19,22 +19,16 @@ import {
     type AddFeatureScriptOut,
     addFeatureScriptBody,
     type FeatureScriptFavoritesOut,
-    type FeatureScriptsLoadStatusOut,
     type FeatureScriptStatsOut,
-    featureScriptVisibilityBody,
-    reloadFeatureScriptsBody,
-    type FeatureScriptsVersionOut
+    featureScriptVisibilityBody
 } from "./contract";
 import {
     featureScriptFavorites,
     featureScripts,
     featureScriptsDocument
 } from "./schema";
-import { getCacheVersion, getFeatureScriptsOut, iconKey } from "./store";
+import { getFeatureScriptsOut, iconKey } from "./store";
 import { trackFeatureAdd } from "../analytics/tracking";
-import { getSessionId } from "../auth/session";
-import { requestFeatureScriptsLoad } from "./load-claim";
-import { getLoadStatus } from "./load-status";
 import {
     dailyFeatureScriptMetrics,
     dailyFeatureScriptUsers
@@ -42,38 +36,25 @@ import {
 
 export const featureScriptRoutes = getApp();
 
-/** GET /api/featurescripts-version — keys the `?v=` below. */
-featureScriptRoutes.get(
-    "/featurescripts-version",
-    cacheMiddleware(),
-    async (c) =>
-        c.json({
-            version: await getCacheVersion(getDb(c.env.DB))
-        } satisfies FeatureScriptsVersionOut)
-);
-
-/** GET /api/featurescripts?v=:cacheVersion. The same for every caller: the client hides what only the owner sees. */
+/** GET /api/featurescripts?v=:cacheVersion, keyed by `/versions`. The same for every caller: the client hides what only the owner sees. */
 featureScriptRoutes.get(
     "/featurescripts",
     cacheMiddleware(CachePolicy.PUBLIC_CACHE),
     async (c) => c.json(await getFeatureScriptsOut(getDb(c.env.DB)))
 );
 
-const iconParams = z.object({ elementId: z.string().min(1) });
-const iconQuery = z.object({ v: z.string().min(1) });
+const iconParams = z.object({ hash: z.string().regex(/^[0-9a-f]{64}$/) });
 
 /**
- * GET /api/featurescripts/icon/:elementId?v=:microversionId. Sandboxed, since
- * an SVG can carry script; the client only ever shows it in an `<img>`.
+ * GET /api/featurescripts/icons/:hash. Sandboxed, since an SVG can carry
+ * script; the client only ever shows it in an `<img>`.
  */
 featureScriptRoutes.get(
-    "/featurescripts/icon/:elementId",
+    "/featurescripts/icons/:hash",
     validate("param", iconParams),
-    validate("query", iconQuery),
     async (c) => {
-        const { elementId } = c.req.valid("param");
-        const { v: microversionId } = c.req.valid("query");
-        const object = await c.env.BLOB.get(iconKey(elementId, microversionId));
+        const { hash } = c.req.valid("param");
+        const object = await c.env.BLOB.get(iconKey(hash));
         if (!object) {
             return setCache(
                 new Response(null, { status: HttpStatus.NOT_FOUND }),
@@ -105,20 +86,19 @@ featureScriptRoutes.post(
                 const { targetPath } = c.req.valid("json");
                 const db = getDb(c.env.DB);
 
-                const [row, document] = await Promise.all([
-                    db
-                        .select({
-                            elementId: featureScripts.elementId,
-                            microversionId: featureScripts.microversionId,
-                            featureType: featureScripts.featureType,
-                            name: featureScripts.name
-                        })
-                        .from(featureScripts)
-                        .where(eq(featureScripts.id, c.req.param("featureId")))
-                        .get(),
-                    db.select().from(featureScriptsDocument).get()
-                ]);
-                if (!row || !document) {
+                const row = await db
+                    .select({
+                        sourceDocumentId: featureScripts.sourceDocumentId,
+                        sourceVersionId: featureScripts.sourceVersionId,
+                        sourceElementId: featureScripts.sourceElementId,
+                        microversionId: featureScripts.microversionId,
+                        featureType: featureScripts.featureType,
+                        name: featureScripts.name
+                    })
+                    .from(featureScripts)
+                    .where(eq(featureScripts.id, c.req.param("featureId")))
+                    .get();
+                if (!row) {
                     throw handledError(
                         "That FeatureScript is no longer available. Reload the app and try again.",
                         HttpStatus.NOT_FOUND
@@ -126,9 +106,9 @@ featureScriptRoutes.post(
                 }
 
                 const studioPath = toElementPath({
-                    documentId: document.documentId,
-                    versionId: document.versionId,
-                    elementId: row.elementId
+                    documentId: row.sourceDocumentId,
+                    versionId: row.sourceVersionId,
+                    elementId: row.sourceElementId
                 });
                 const feature = new CustomFeature(
                     row.featureType,
@@ -252,32 +232,6 @@ featureScriptRoutes.post(
         });
         return c.json({ success: true });
     }
-);
-
-/** POST /api/featurescripts/reload — the owner's: loads the latest frontend version now, as the owner. */
-featureScriptRoutes.post(
-    "/featurescripts/reload",
-    requireOwnerMiddleware,
-    validate("json", reloadFeatureScriptsBody),
-    async (c) => {
-        const { force } = c.req.valid("json");
-        await requestFeatureScriptsLoad(c.env, {
-            sessionId: getSessionId(c),
-            force
-        });
-        return c.json({ success: true });
-    }
-);
-
-/** GET /api/featurescripts/load-status — the owner's: how the last load is going or went. */
-featureScriptRoutes.get(
-    "/featurescripts/load-status",
-    requireOwnerMiddleware,
-    cacheMiddleware(),
-    async (c) =>
-        c.json({
-            status: await getLoadStatus(c.env)
-        } satisfies FeatureScriptsLoadStatusOut)
 );
 
 /** GET /api/featurescripts/stats — the owner's card's Usage, all time. */

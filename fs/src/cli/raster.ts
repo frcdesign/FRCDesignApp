@@ -4,7 +4,7 @@
  * draws the same anywhere, a cloud session's container included.
  */
 
-import { deflateSync } from "node:zlib";
+import { zlibSync } from "fflate";
 import { add, cross, dot, norm, scale, sub, unit, type Vec3 } from "../eval/geometry.ts";
 import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
 
@@ -200,7 +200,7 @@ export function png(image: Image): Uint8Array {
     view.setUint32(0, width);
     view.setUint32(4, height);
     header.set([8, 2, 0, 0, 0], 8);
-    const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", deflateSync(raw, { level: 9 })), chunk("IEND", new Uint8Array())];
+    const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", zlibSync(raw, { level: 9 })), chunk("IEND", new Uint8Array())];
     const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
     let offset = 0;
     for (const part of parts) {

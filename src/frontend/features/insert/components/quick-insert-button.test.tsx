@@ -7,6 +7,7 @@ import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { updateUiState } from "../../../lib/ui-state";
+import { setEmulatedElementType } from "../../../lib/onshape-emulation";
 
 const mutate = vi.hoisted(() => vi.fn());
 vi.mock("../queries", () => ({
@@ -38,6 +39,7 @@ const SHAFT: InsertableOut = {
     supportsFasten: true,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: false,
+    isGenerated: false,
     vendors: []
 };
 
@@ -111,5 +113,13 @@ describe("QuickInsertButton", () => {
                 "Assemblies can't be derived into a Part Studio."
             )
         ).toBeTruthy();
+    });
+
+    it("inserts into the emulated document", async () => {
+        setEmulatedElementType(ElementType.ASSEMBLY);
+        renderButton();
+
+        await userEvent.click(screen.getByRole("button", { name: "Insert" }));
+        expect(mutate).toHaveBeenCalled();
     });
 });

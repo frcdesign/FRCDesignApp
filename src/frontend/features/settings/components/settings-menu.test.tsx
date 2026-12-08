@@ -6,6 +6,9 @@ import {
     useTargetElement
 } from "../../../lib/onshape-params";
 import { setEmulatedElementType } from "../../../lib/onshape-emulation";
+import { EnvironmentKind } from "@backend/features/environments/environment";
+import { type EnvironmentInfo } from "@backend/features/environments/contract";
+import { ENVIRONMENT_QUERY_KEY } from "../../environments/queries";
 import userEvent from "@testing-library/user-event";
 import { use } from "react";
 import {
@@ -13,10 +16,6 @@ import {
     type AccessData
 } from "@backend/features/auth/access-level";
 import type { AdminTeamOut } from "@backend/features/admin-team/contract";
-import {
-    FeatureScriptsLoadState,
-    type FeatureScriptsLoadStatusOut
-} from "@backend/features/featurescripts/contract";
 import type { QueryClient } from "@tanstack/react-query";
 import {
     DEFAULT_LIBRARY,
@@ -26,11 +25,7 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
-import {
-    accessDataQueryKey,
-    adminTeamQueryKey,
-    featureScriptsLoadStatusQueryKey
-} from "../../../lib/query-keys";
+import { accessDataQueryKey, adminTeamQueryKey } from "../../../lib/query-keys";
 import { updateUiState } from "../../../lib/ui-state";
 
 const mocks = vi.hoisted(() => ({
@@ -126,7 +121,7 @@ describe("the admin settings", () => {
         expect(valueOf("Admin team")).toBe("frc-team");
     });
 
-    it("give the owner the app's own settings, FeatureScripts reload among them", async () => {
+    it("give the owner the app's own settings", async () => {
         mocks.shownLibraryId = LibraryId.FRC_DESIGN_LIB;
         const user = userEvent.setup();
         renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
@@ -134,45 +129,8 @@ describe("the admin settings", () => {
         await user.click(screen.getByLabelText("Settings for"));
         await user.click(screen.getByRole("option", { name: "FRCDesignApp" }));
         expect(screen.queryByText("Outdated documents")).toBeNull();
-        await user.click(screen.getByRole("button", { name: "Reload" }));
-
-        expect(mocks.apiPost).toHaveBeenCalledWith("/featurescripts/reload", {
-            body: { force: false }
-        });
-    });
-
-    it("show the owner why the last FeatureScripts load failed", () => {
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER, (queryClient) =>
-            queryClient.setQueryData<FeatureScriptsLoadStatusOut>(
-                featureScriptsLoadStatusQueryKey(),
-                {
-                    status: {
-                        state: FeatureScriptsLoadState.FAILED,
-                        startedAt: Date.now(),
-                        finishedAt: Date.now(),
-                        versionName: "V3",
-                        error: "Version V3 of the frontend document has no featurescripts.json"
-                    }
-                }
-            )
-        );
-
         expect(
-            screen.getByText("The load of V3 failed just now.")
-        ).toBeTruthy();
-        expect(screen.getByRole("button", { name: "Details" })).toBeTruthy();
-    });
-
-    it("say when no FeatureScripts load is on record", () => {
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER, (queryClient) =>
-            queryClient.setQueryData<FeatureScriptsLoadStatusOut>(
-                featureScriptsLoadStatusQueryKey(),
-                {}
-            )
-        );
-
-        expect(
-            screen.getByText("No load on record. Reload to start one.")
+            screen.getByRole("button", { name: "Open testbench" })
         ).toBeTruthy();
     });
 
@@ -197,37 +155,6 @@ describe("the admin settings", () => {
         ).toEqual(["ConfigLib"]);
     });
 
-    it("emulate an Onshape assembly standalone", async () => {
-        const user = userEvent.setup();
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
-        const { result } = renderHook(() => useTargetElement());
-        expect(result.current).toBeUndefined();
-
-        await user.click(screen.getByLabelText("Emulate Onshape"));
-        await user.click(screen.getByRole("option", { name: "Assembly" }));
-
-        expect(valueOf("Emulate Onshape")).toBe("Assembly");
-        expect(result.current?.elementType).toBe(ElementType.ASSEMBLY);
-        // The panel's own "Open outside Onshape" row follows the emulation.
-        expect(screen.getByText("Open outside Onshape")).toBeTruthy();
-    });
-
-    it("leave a real Onshape launch alone", () => {
-        useOnshapeLaunch.setState({
-            documentId: "d",
-            instanceType: "w",
-            instanceId: "w",
-            elementId: "e",
-            elementType: ElementType.PART_STUDIO
-        });
-        setEmulatedElementType(ElementType.ASSEMBLY);
-        renderSettings(OWNER_EVERYWHERE, AccessLevel.OWNER);
-        const { result } = renderHook(() => useTargetElement());
-
-        expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
-        expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
-    });
-
     it("keep the access level within reach when viewed as a user", () => {
         renderSettings(OWNER_EVERYWHERE, AccessLevel.USER);
 
@@ -239,5 +166,70 @@ describe("the admin settings", () => {
         renderSettings({}, AccessLevel.USER);
 
         expect(screen.queryByText("Admin settings")).toBeNull();
+    });
+});
+
+describe("Testing", () => {
+    afterEach(() => mocks.apiPost.mockReset());
+
+    function renderTesting(kind = EnvironmentKind.DEVELOPMENT) {
+        renderSettings({}, AccessLevel.USER, (queryClient) =>
+            queryClient.setQueryData<EnvironmentInfo>(ENVIRONMENT_QUERY_KEY, {
+                kind,
+                emulatesOnshape: kind !== EnvironmentKind.PRODUCTION
+            })
+        );
+    }
+
+    it("emulates Onshape, and links the emulated document", async () => {
+        const user = userEvent.setup();
+        mocks.apiPost.mockResolvedValue({});
+        renderTesting();
+        const { result } = renderHook(() => useTargetElement());
+        expect(result.current).toBeUndefined();
+
+        await user.click(screen.getByText("Testing"));
+        await user.click(await screen.findByLabelText("Emulate Onshape"));
+        expect(screen.queryByText("Add links")).toBeNull();
+        await user.click(screen.getByRole("option", { name: "Assembly" }));
+
+        expect(valueOf("Emulate Onshape")).toBe("Assembly");
+        expect(result.current?.elementType).toBe(ElementType.ASSEMBLY);
+        // The panel's own "Open outside Onshape" row follows the emulation.
+        expect(screen.getByText("Open outside Onshape")).toBeTruthy();
+
+        await user.click(screen.getByText("Add links"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/workspace-links/emulated");
+    });
+
+    it("leaves a real Onshape launch alone", async () => {
+        const user = userEvent.setup();
+        useOnshapeLaunch.setState({
+            documentId: "d",
+            instanceType: "w",
+            instanceId: "w",
+            elementId: "e",
+            elementType: ElementType.PART_STUDIO
+        });
+        setEmulatedElementType(ElementType.ASSEMBLY);
+        renderTesting();
+        const { result } = renderHook(() => useTargetElement());
+
+        await user.click(screen.getByText("Testing"));
+        expect(await screen.findByText("Show again")).toBeTruthy();
+        expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
+        expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
+    });
+
+    it("sets the FeatureScript document on staging and in a Preview alone", async () => {
+        const user = userEvent.setup();
+        renderTesting(EnvironmentKind.STAGING);
+        await user.click(screen.getByText("Testing"));
+        expect(await screen.findByText("Loading settings...")).toBeTruthy();
+    });
+
+    it("isn't shown in production", () => {
+        renderTesting(EnvironmentKind.PRODUCTION);
+        expect(screen.queryByText("Testing")).toBeNull();
     });
 });

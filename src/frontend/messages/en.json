@@ -237,10 +237,28 @@
     "settingsOnshapeAccount": "Onshape account",
     "settingsSignOut": "Sign out",
     "settingsAccessLevel": "Access level",
-    "settingsEmulateOnshape": "Emulate Onshape",
-    "settingsEmulateOnshapeOff": "Off",
-    "settingsEmulateOnshapePartStudio": "Part Studio",
-    "settingsEmulateOnshapeAssembly": "Assembly",
+    "settingsTesting": "Testing",
+    "testingEmulateOnshape": "Emulate Onshape",
+    "testingEmulateOnshapeOff": "Off",
+    "testingEmulateOnshapePartStudio": "Part Studio",
+    "testingEmulateOnshapeAssembly": "Assembly",
+    "testingVersionManagerLinks": "Version Manager links",
+    "testingAddLinks": "Add links",
+    "testingLinksAdded": "Linked a parent and a child",
+    "testingAddLinksFailed": "Failed to add links",
+    "testingSplashScreen": "Splash screen",
+    "testingShowAgain": "Show again",
+    "testingFeatureScriptDocument": "FeatureScript document",
+    "testingFeatureScriptDocumentDescription": "Where Push FeatureScripts writes.",
+    "testingSave": "Save",
+    "testingFeatureScriptDocumentSaved": "FeatureScript document saved",
+    "testingDocumentInvalid": "Not an Onshape document",
+    "testingCreateDocument": "Create document",
+    "testingDocumentCreated": "Document created",
+    "testingCreateDocumentFailed": "Failed to create a document",
+    "testingSettingsLoading": "Loading settings...",
+    "testingSettingsFailed": "Failed to load settings",
+    "testingSignIn": "Sign in",
     "settingsOutdatedDocuments": "Outdated documents",
     "settingsAllDocuments": "All documents",
     "settingsAdminTeamMembers": "Admin team members",
@@ -259,6 +277,8 @@
     "feedbackErrorReportTitle": "Send a report",
     "feedbackTopicApp": "FRCDesignApp",
     "feedbackTopicVersionManager": "Version Manager",
+    "feedbackTopicAutoAssembly": "Auto Assembly",
+    "feedbackTopicMassAnalysis": "Mass Analysis",
     "feedbackTopicFrcDesignLib": "FRCDesignLib",
     "feedbackTopicMkcad": "MKCad",
     "feedbackTopicConfigLib": "ConfigLib",
@@ -321,7 +341,8 @@
     "libraryReorderGroupFailed": "Unexpectedly failed to reorder group.",
     "favoritesSetDefaultFailed": "Failed to set the default configuration.",
     "documentAccessTitle": "The FRCDesignApp can't edit this document.",
-    "documentAccessOtherAccount": "Sign in and choose your personal account. If the problem persists, send a report.",
+    "documentAccessOtherAccount": "Sign in and choose your personal account, cad.onshape.com. If the problem persists, send a report.",
+    "documentAccessOtherAccountAgain": "Onshape signed you in to your enterprise again. Sign in and choose cad.onshape.com. If the problem persists, send a report.",
     "documentAccessViewOnly": "Verify the document has been shared with you. If the problem persists, send a report.",
     "documentAccessSignIn": "Sign in",
     "documentAccessClassroom": "This document belongs to a classroom. Check that the FRCDesignApp has access to the classroom on Onshape's Applications page, then open the app again. If the problem persists, send a report.",
@@ -338,6 +359,9 @@
     "downloadStepOnshapeFailed": "Onshape couldn't export {name}.",
     "downloadStepTimedOut": "Onshape is taking too long to export {name}. Try again later.",
     "downloadStepFailed": "Unexpectedly failed to download {name}.",
+    "downloadStepPreparing": "Preparing {name}...",
+    "downloadStepUnbuildable": "Failed to build {name} in this configuration.",
+    "downloadStepRenderFailed": "Failed to save {name}'s STEP file.",
     "dashboardMetricUses": "Total uses",
     "dashboardMetricIntoAssembly": "Into an assembly",
     "dashboardMetricOfUses": "% of uses",
@@ -476,6 +500,20 @@
             "match": {
                 "countPlural=one": "{formatted} run",
                 "countPlural=other": "{formatted} runs"
+            }
+        }
+    ],
+    "dashboardFeatureReachClicks": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{formatted} click",
+                "countPlural=other": "{formatted} clicks"
             }
         }
     ],
@@ -984,15 +1022,21 @@
     "insertMenuInsert": "Insert",
     "insertMenuConfiguration": "Configuration",
     "insertMenuDerive": "Derive",
+    "insertPreviewNoPart": "Part failed to regenerate.",
+    "insertPreviewNoPartDescription": "Your configuration may be invalid.",
+    "insertPreviewFailed": "The thumbnail could not be loaded.",
+    "insertPreviewCanInsert": "You can still insert the part.",
+    "insertPreviewCanDerive": "You can still derive the part.",
     "queryListDeselectRefused": "Due to Onshape limitations, deselecting via the graphics window is not possible after resuming a selection.",
     "settingsAdminScope": "Settings for",
     "settingsAdminScopeApp": "FRCDesignApp",
-    "settingsFeatureScripts": "FeatureScripts",
     "feedbackFeatureScriptReportTitle": "Report issue with {name}",
     "feedbackTopicFeatureScripts": "FeatureScripts",
     "feedbackAreaPartLibrary": "Part Library",
     "feedbackAreaApp": "FRCDesignApp",
     "feedbackAreaVersionManager": "Version Manager",
+    "feedbackAreaAutoAssembly": "Auto Assembly",
+    "feedbackAreaMassAnalysis": "Mass Analysis",
     "feedbackAreaFeatureScripts": "FeatureScripts",
     "feedbackLibraryLabel": "Library",
     "feedbackFeatureScriptLabel": "FeatureScript",
@@ -1042,13 +1086,18 @@
     "featureScriptsOpenExample": "Open example",
     "featureScriptsNoExample": "No example yet",
     "featureScriptsProblemNoExample": "No example",
-    "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder.",
+    "featureScriptsProblemNoExampleTip": "Name a Part Studio \"{name}\", or put one after it in its folder, then release it again.",
     "featureScriptsProblemNoIcon": "No icon",
-    "featureScriptsProblemNoIconTip": "Release it again to write \"{name} icon.svg\".",
-    "featureScriptsProblemLoadFailed": "Failed to load",
-    "featureScriptsProblemLoadFailedTip": "The last load of this feature failed. Reload to try again.",
+    "featureScriptsProblemNoIconTip": "Give it an \"Icon\", then release it again.",
+    "featureScriptsProblemNoCategory": "No category",
+    "featureScriptsProblemNoCategoryTip": "Add it to a category in categories.ts.",
     "featureScriptsFavorites": "Favorites",
     "featureScriptsOtherCategory": "Other",
+    "featureScriptsCategoryLightening": "Lightening",
+    "featureScriptsCategoryParts": "Parts",
+    "featureScriptsCategoryProfiles": "Profiles",
+    "featureScriptsCategoryBelts": "Belts",
+    "featureScriptsCategoryUtilities": "Utilities",
     "featureScriptsFavorite": "Favorite",
     "featureScriptsUnfavorite": "Unfavorite",
     "featureScriptsFavoriteFailed": "Failed to favorite {name}.",
@@ -1086,54 +1135,6 @@
     "featureScriptsVersionUnknown": "Unknown",
     "featureScriptsGet": "Get FeatureScript",
     "featureScriptsViewCode": "View code",
-    "featureScriptsReload": "Reload",
-    "featureScriptsLastLoadRunning": "Loading FeatureScripts...",
-    "featureScriptsLastLoadLoaded": [
-        {
-            "declarations": [
-                "input version",
-                "input when",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {version} {when}: 1 feature.",
-                "countPlural=other": "Loaded {version} {when}: {formatted} features."
-            }
-        }
-    ],
-    "featureScriptsLastLoadLoadedWithFailures": [
-        {
-            "declarations": [
-                "input version",
-                "input when",
-                "input failed",
-                "input count",
-                "local countPlural = count: plural",
-                "local formatted = count: number",
-                "local failedFormatted = failed: number"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loaded {version} {when}, but its 1 feature failed to load.",
-                "countPlural=other": "Loaded {version} {when}, but {failedFormatted} of {formatted} features failed to load."
-            }
-        }
-    ],
-    "featureScriptsLastLoadUpToDate": "{version} is loaded; checked {when}.",
-    "featureScriptsLastLoadFailed": "The load of {version} failed {when}.",
-    "featureScriptsLastLoadFailedEarly": "The last load failed {when}, before it read a version.",
-    "featureScriptsLastLoadNone": "No load on record. Reload to start one.",
-    "featureScriptsLastLoadDetails": "Details",
-    "featureScriptsLastLoadDetailsTitle": "Last FeatureScripts load",
-    "featureScriptsLastLoadDetailsVersion": "Version",
-    "featureScriptsLastLoadDetailsStarted": "Started",
-    "featureScriptsLastLoadDetailsFinished": "Finished",
-    "featureScriptsLastLoadDetailsError": "Error",
-    "featureScriptsReloadStarted": "Reloading FeatureScripts. The list updates when the load finishes.",
-    "featureScriptsReloadFailed": "Failed to reload FeatureScripts.",
     "featureScriptsBuildChecks": "Build checks",
     "featureScriptsSettings": "Settings",
     "featureScriptsUsage": "Usage",
@@ -1151,6 +1152,9 @@
     "versionManagerQuickRecursivePushTip": "Tip: Quick recursive push in a link's ⋯ menu does this in one click, without opening the form.",
     "versionManagerQuickRecursivePullTip": "Tip: Quick recursive pull in a link's ⋯ menu does this in one click, without opening the form.",
     "massAnalysisTabName": "Mass Analysis",
+    "frcShaperTabName": "FRCShaper",
+    "pagePickerExtensions": "Extensions",
+    "pagePickerUtilities": "Utilities",
     "massAnalysisOpenAssemblyTitle": "Open an assembly to weigh it",
     "massAnalysisOpenAssemblyDescription": "Mass Analysis shows where an assembly's mass is. Open it from an assembly's panel.",
     "massAnalysisOnshapeOnlyTitle": "Mass Analysis is not available",
@@ -1182,6 +1186,7 @@
     "massAnalysisMissingNone": "Every part has a mass",
     "massAnalysisQuantity": "×{count: number}",
     "dashboardFeatureMassAnalysis": "Mass Analysis",
+    "dashboardFeatureFrcShaper": "FRCShaper",
     "splashScreenTitle": "Welcome to the FRCDesignApp!",
     "splashScreenFrcDesignLibDescription": "Parts library for FRC®",
     "splashScreenConfigLibDescription": "Parts library for FTC®",
@@ -1189,6 +1194,7 @@
     "splashScreenVersionManagerDescription": "Push and pull versions between linked documents",
     "splashScreenAutoAssemblyDescription": "Quickly add hardware to an assembly",
     "splashScreenMassAnalysisDescription": "Visualize the distribution of weight in an assembly",
+    "splashScreenFrcShaperDescription": "An Onshape extension that inserts and mates FRC parts",
     "dashboardAssemblyLoading": "Loading Auto Assembly...",
     "dashboardAssemblyRuns": "Runs",
     "dashboardAssemblyUsers": "Users",
@@ -1265,5 +1271,86 @@
     "dashboardAssemblyProblemNotInFaces": "Not in the faces picked",
     "dashboardAssemblyProblemStopFace": "Face to stop at",
     "dashboardAssemblyProblemNotAScrew": "Not a screw",
-    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit"
+    "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit",
+    "environmentMenuPr": "PR #{number}",
+    "environmentMenuStaging": "Staging",
+    "environmentMenuSeed": "Seed",
+    "environmentMenuPullRequest": "Pull request",
+    "environmentMenuBuildSeed": "Build seed",
+    "environmentMenuBackToStaging": "Back to staging",
+    "environmentMenuOpenInPanel": "Open in this panel",
+    "environmentMenuOwner": "Owner",
+    "environmentMenuPrTitle": "#{number}: {title}",
+    "environmentMenuNone": "No pull request has a Preview",
+    "environmentMenuLoading": "Loading builds...",
+    "environmentMenuFailed": "Failed to load builds",
+    "environmentMenuRateLimited": "GitHub rate limit reached",
+    "environmentMenuSignIn": "Sign in to choose a build",
+    "seedTitle": "Seed",
+    "seedLoading": "Loading the seed...",
+    "seedFailed": "Failed to load the seed",
+    "seedArchived": "Archived. Rebuild seed exports it next.",
+    "seedLoadingGroups": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Loading {count} group...",
+                "countPlural=other": "Loading {count} groups..."
+            }
+        }
+    ],
+    "seedGroups": [
+        {
+            "declarations": [
+                "input count",
+                "input failed",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{count} group, {failed} failed",
+                "countPlural=other": "{count} groups, {failed} failed"
+            }
+        }
+    ],
+    "seedBuild": "Build seed",
+    "seedFinish": "Finish and archive",
+    "pushFeatureScripts": "Push FeatureScripts",
+    "pushFeatureScriptsDone": "Created {created: number}, updated {updated: number}",
+    "pushFeatureScriptsFailed": "Failed to push FeatureScripts",
+    "pushFeatureScriptsConflictTitle": "Conflicts",
+    "pushFeatureScriptsConflictDescription": "Onshape's copies of these aren't this branch's.",
+    "pushFeatureScriptsEditedInOnshape": "{path}: edited in Onshape",
+    "pushFeatureScriptsPushedFromBranch": "{path}: last pushed from {branch}",
+    "pushFeatureScriptsOverwrite": "Overwrite",
+    "pushFeatureScriptsCancel": "Cancel",
+    "pushFeatureScriptsNoAccessTitle": "Can't edit your FeatureScript document",
+    "pushFeatureScriptsNoAccessDescription": "Choose a document you can edit under Testing in the settings.",
+    "pushFeatureScriptsNoDocumentTitle": "No FeatureScript document",
+    "pushFeatureScriptsNoDocumentDescription": "Create or choose one under Testing in the settings.",
+    "pushFeatureScriptsOpenSettings": "Open settings",
+    "pushFeatureScriptsSignInTitle": "Sign in to Onshape",
+    "pushFeatureScriptsSignInDescription": "Push FeatureScripts writes to your Onshape document.",
+    "pushFeatureScriptsSignIn": "Sign in",
+    "pushFeatureScriptsBuilding": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Building {formatted} part set...",
+                "countPlural=other": "Building {formatted} part sets..."
+            }
+        }
+    ],
+    "pushFeatureScriptsRecording": "Versioning your document...",
+    "pushFeatureScriptsBuilt": "Pushed to your document's group",
+    "pushFeatureScriptsBuildFailed": "Failed to build: {error}"
 }

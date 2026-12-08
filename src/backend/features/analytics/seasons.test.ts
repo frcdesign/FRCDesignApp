@@ -22,7 +22,7 @@ describe("seasonOf", () => {
 
     it("names an FTC season by the two years it spans", () => {
         expect(seasonOf(Program.FTC, 2027)).toMatchObject({
-            from: "2026-09-01",
+            from: "2026-09-12",
             to: "2027-04-30",
             label: "FTC 2026–27"
         });
@@ -40,8 +40,8 @@ describe("currentSeason", () => {
     });
 
     it.each([
-        ["2026-08-31", undefined],
-        ["2026-09-01", "FTC 2026–27"],
+        ["2026-09-11", undefined],
+        ["2026-09-12", "FTC 2026–27"],
         // January belongs to the season that opened the previous September.
         ["2027-01-15", "FTC 2026–27"],
         ["2027-04-30", "FTC 2026–27"],
@@ -97,12 +97,12 @@ describe("baselineWindow", () => {
     });
 
     it("keeps an FTC baseline on the same side of New Year", () => {
-        // 40 days into a season that opened in September lands in October.
+        // 29 days into a season that opened in September lands in October.
         const baseline = baselineWindow(
             seasonWindow(Program.FTC, "2026-10-10")
         );
         expect(baseline).toMatchObject({
-            from: "2025-09-01",
+            from: "2025-09-12",
             to: "2025-10-10"
         });
     });
@@ -162,9 +162,8 @@ describe("season months", () => {
         );
     });
 
-    it("names the months its days open and close on", () => {
+    it("names the month its days close on", () => {
         const season = seasonOf(Program.FTC, 2027);
-        expect(season.startMonth).toBe(season.from.slice(0, 7));
         expect(season.endMonth).toBe(season.to.slice(0, 7));
     });
 });

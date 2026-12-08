@@ -1,15 +1,15 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-import(path : "452d43a015d17145ad7775e4", version : "5632c018fec45fab4e533392");
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "01402b7c9eebd8bf0b5d3e52", version : "bb7c494edc43a307e631af8d");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/boundary.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/stdHole.fs", version : "");
 // Exports MateConnectorAxisType, a parameter type
-export import(path : "58d66340f7b70cfc86606676", version : "da525a155390a101429f7f9a");
+export import(path : "core/mounting.fs", version : "");
 export import(path : "core/autoAssembly.fs", version : "");
-export import(path : "cd2c6499801ec51a7947274e", version : "6a0eab11cdac6776966381cd");
+export import(path : "released/bearing/bearingHatTables.gen.fs", version : "");
 export import(path : "released/bearing/robotBearingTables.gen.fs", version : "");
 
 export enum RetentionType

@@ -50,7 +50,7 @@ R2 is Cloudflare's blob storage. One bucket holds everything the app stores as a
 | `search-index/` | Each library's serialized MiniSearch index, under a version for its shape | Rewritten on every index rebuild; built on a miss |
 | `exports/`      | Generated parts' STEP files, by element, microversion and configuration   | Deleted by the load that orphans them             |
 
-A second bucket, `PARTS` (`frcdesign-parts`), holds robot-code's part sets' files, which loads copy into `BLOB`; the app only reads it ([architecture/generated-parts.md](./architecture/generated-parts.md)).
+A second bucket, `PARTS`, is the environment's parts cache: generated parts' renders, which loads copy into `BLOB`, and each release's render source ([architecture/generated-parts.md](./architecture/generated-parts.md)).
 
 Every thumbnail the app shows is served from R2, never fetched from Onshape per view. How they are rendered, keyed, served and cleaned up is in [architecture/thumbnails.md](./architecture/thumbnails.md).
 
@@ -80,6 +80,8 @@ The asset binding is configured with `single-page-application` mode, which means
 ## How Users Get Into the App
 
 Onshape opens the app at `/init`, which sends a caller without a working session through Onshape sign-in and back, checks that the grant can edit the document (sending one that can't to `/document-access`), then hands off to the SPA at `/`. `/` resumes the last tab and group from `localStorage`. The sign-in flow, sessions and access are in [architecture/auth.md](./architecture/auth.md).
+
+Staging, the pull requests' Previews, and how staging signs them in and hands them access tokens are in [architecture/environments.md](./architecture/environments.md). The owner's one-time setup for them is [staging-runbook.md](./staging-runbook.md).
 
 The `/app` route reads Onshape's parameters off the url once per page load, into `ui-state` (`src/frontend/routes/app/route.tsx`). From then on the store is what the app reads, and in-app navigation keeps only the app's own parameters (`q`, `part`, `config`, `favorite`) in the url.
 
@@ -129,6 +131,7 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
     - `version-manager/` — links between Onshape workspaces and the pushes and pulls along them; see [architecture/version-manager.md](./architecture/version-manager.md)
     - `auto-assembly/` — sizing and inserting fasteners in an assembly's holes, from the fasteners FRCDesignLib loaded; see [architecture/auto-assembly.md](./architecture/auto-assembly.md)
     - `mass-analysis/` — an assembly's mass by part from its BOM, and the parts with none; see [architecture/mass-analysis.md](./architecture/mass-analysis.md)
+    - `frcshaper/` — records clicks on FRCShaper's store button; see [architecture/frcshaper.md](./architecture/frcshaper.md)
     - `generated-parts/` — library parts FeatureScript generates, whose records `fs release` writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
     - `feedback/` — reports posted to the FRCDesign Discord; see [architecture/feedback.md](./architecture/feedback.md)
     - `download/` — STEP downloads for the standalone app, exported by Onshape as the signed-in caller; see [architecture/download.md](./architecture/download.md)

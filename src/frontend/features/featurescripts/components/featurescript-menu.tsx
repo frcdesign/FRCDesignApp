@@ -1,4 +1,4 @@
-import { Button, Card, Center, Group, Image, Text } from "@mantine/core";
+import { AspectRatio, Button, Card, Group, Image, Text } from "@mantine/core";
 import { ArrowSquareOutIcon, PuzzlePieceIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
 import { type FeatureScriptOut } from "@backend/features/featurescripts/contract";
@@ -20,8 +20,8 @@ import { FeatureScriptMenuItems } from "./featurescript-menu-items";
 import { MenuButton } from "../../../components/app-menu";
 import { FeatureScriptFavoriteButton } from "./featurescript-favorite-button";
 
-/** The hero's height, the stored large thumbnail's. */
-const HERO_HEIGHT = 300;
+/** The stored large thumbnail's side, which the hero shrinks from but never grows past. */
+const HERO_SIZE = 300;
 
 interface FeatureScriptHeroProps {
     feature: FeatureScriptOut;
@@ -45,15 +45,9 @@ function FeatureScriptHero(props: FeatureScriptHeroProps): ReactNode {
     }
     return (
         <Card p="xs" radius="sm" bg={RENDER_BACKGROUND}>
-            <Center h={HERO_HEIGHT}>
-                <Image
-                    src={feature.thumbnailUrls.large}
-                    h={HERO_HEIGHT}
-                    w="auto"
-                    fit="contain"
-                    alt=""
-                />
-            </Center>
+            <AspectRatio ratio={1} w="100%" maw={HERO_SIZE} mx="auto">
+                <Image src={feature.thumbnailUrls.large} fit="contain" alt="" />
+            </AspectRatio>
         </Card>
     );
 }
@@ -86,7 +80,7 @@ export function FeatureScriptMenu(props: FeatureScriptMenuProps): ReactNode {
                         <FeatureScriptMenuItems feature={feature} inPopup />
                     </MenuButton>
                 </Group>
-                <Group gap="sm" ml="auto">
+                <Group gap="sm" ml="auto" justify="flex-end" wrap="wrap">
                     {exampleUrl && (
                         <Button
                             variant="default"

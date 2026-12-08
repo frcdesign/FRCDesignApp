@@ -28,6 +28,7 @@ who they are beyond what they typed, nor anything about their own documents.
 | `src/backend/features/feedback/reported-part.ts`                     | `findReportedPart`: the part, its link and its configuration as the reader sees      |
 | `src/backend/features/feedback/reported-featurescript.ts`            | `findReportedFeatureScript`: the feature, its version and its links                  |
 | `src/backend/features/feedback/rate-limit.ts`                        | `takeReportSlot`: reports per reporter per hour                                      |
+| `src/backend/features/feedback/duplicates.ts`                        | `errorSignature`, `findPostedError`: an untyped error report posted once a day       |
 | `src/backend/features/analytics/tracking.ts`                         | `trackReport`, which records each sent report                                        |
 | `src/backend/features/analytics/report-queries.ts`                   | The dashboard's report counts and most reported parts                                |
 | `src/frontend/features/feedback/components/feedback-form.tsx`        | The one form every report is sent from                                               |
@@ -47,6 +48,8 @@ who they are beyond what they typed, nor anything about their own documents.
 
 - **Discord**, not ours: each report is one thread in the topic's forum
   channel.
+- **KV** `feedback-error:` — by an untyped error report's signature
+  (`errorSignature`), the id of the report posted for it, for a day.
 - **KV** `feedback-sent:` — by reporter (`user:<id>` signed in, `ip:<address>`
   otherwise), the times of their reports in the last hour, for an hour.
 - **Workers Logs** — each report as one `event: "report"` entry: everything
@@ -70,6 +73,8 @@ the frontend reads too. Only the webhooks, which can post as us, are secrets.
 | --------------- | ---------------------- | ------------------------------------ | ------- |
 | FRCDesignApp    | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | Version Manager | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
+| Auto Assembly   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
+| Mass Analysis   | `APP`                  | `DISCORD_APP_WEBHOOK_URL`            | —       |
 | FRCDesignLib    | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | MKCad           | `LIBRARY`              | `DISCORD_FRC_DESIGN_LIB_WEBHOOK_URL` | its own |
 | ConfigLib       | `CONFIG_LIB`           | `DISCORD_CONFIG_LIB_WEBHOOK_URL`     | its own |
@@ -85,13 +90,20 @@ when absent) and its `tags`.
 
 Each thread is filed under up to three of its forum's tags (`reportTagIds`):
 its topic's, its type's, and **Error report** when it started from an error.
-The keys are the topic values (`app`, `version-manager`, `frc-design-lib`,
-`mkcad`, `config-lib`), the category values (`bug`, `feature-request`,
-`part-request`, `organization`, `metadata`, `incorrect-geometry`,
-`broken-configuration`, `kudos`, `other`) and
-`error-report`. A forum holding one topic, ConfigLib's or FeatureScripts',
-has no topic tag; FeatureScripts' takes no errors, so has no **Error
-report** tag either. A key with no id is left untagged. A tag id the forum doesn't
+The keys are the topic values (`frc-design-lib`, `mkcad`), the category values
+(`bug`, `feature-request`, `part-request`, `organization`, `metadata`,
+`incorrect-geometry`, `broken-configuration`, `kudos`, `other`) and
+`error-report`.
+
+Only the library forum has topic tags, for its two libraries:
+
+- ConfigLib's and FeatureScripts' forums each hold one topic.
+- The app's forum holds the app and every utility tab but FRCShaper,
+  which has no topic of its own. The details block's **Topic** line names
+  which, so a new utility needs no tag.
+
+FeatureScripts' forum takes no errors, so has no **Error report** tag either.
+A key with no id is left untagged. A tag id the forum doesn't
 have makes Discord refuse the post, which then goes again untagged.
 
 ### Where a report starts
@@ -101,7 +113,7 @@ The source decides what the form offers and what the report carries
 
 - **General** — **Leave feedback** in settings, which is also the app's way
   into the Discord, and the `/feedback` page. The reporter picks the area
-  first (`FeedbackArea`: Part Library, FRCDesignApp, Version Manager or
+  first (`FeedbackArea`: Part Library, FRCDesignApp, each utility tab, or
   FeatureScripts; Part Library to start), then under Part Library which
   library (FRCDesignLib to start), and under FeatureScripts, optionally, which FeatureScript; that one
   is sent as `featureScript` and the report names it as one from its menu
@@ -180,11 +192,16 @@ teamNumber?, featureScript?, part?, diagnostics }`, where `part` is
    `onshapeOverrides` and the readable `Name: value` lines from the parameters
    the reporter could see. The link is to the library's own document. The post
    says whether the reporter put the problem in the Onshape document.
-   A report naming a FeatureScript looks it up among those loaded
+   A report naming a FeatureScript looks it up among those listed
    (`findReportedFeatureScript`), and refuses with a 404 one that isn't. The
-   post names it with its version and links its Feature Studio in the loaded
-   frontend version, and its source when it has one.
-6. The report is logged, then `postToDiscord` posts the message with
+   post names it with its version and links the Feature Studio it is added
+   from, and its source when it has one.
+6. An error report with nothing typed has a signature: its topic, title, build,
+   and the part or FeatureScript it names (`errorSignature`). If a report with
+   the same signature was posted in the last day, this one isn't posted, and
+   the route answers with the first one's id. It is still logged and recorded.
+   A crash many people hit is one thread, not one each.
+7. The report is logged, then `postToDiscord` posts the message with
    `?wait=true`, opening a thread named by the title (`thread_name`) under the report's tags (`applied_tags`). The
    message is two embeds: the report in its type's color (title, link to the
    part, what they typed, then the part, its configuration, the error (with its
@@ -194,10 +211,10 @@ teamNumber?, featureScript?, part?, diagnostics }`, where `part` is
    level (per library from the server, one level when they agree, and the
    level viewed at when someone chose one), cookies (names only), build, window,
    browser) with the report id in its footer.
-7. Once posted, `trackReport` records it in the background, under the id the
+8. Once posted, or matched to a post, `trackReport` records it in the background, under the id the
    post quotes in its footer, with the team number when there is one and the
    feature's type when it names a FeatureScript.
-8. The form turns into a success notice (`ReportSent`, a `SectionNotice`):
+9. The form turns into a success notice (`ReportSent`, a `SectionNotice`):
    "Report sent!", "You can find your report in #frcdesignlib-feedback if you want
    to follow up in Discord.", and **Open Discord**, the forum's invite
    (`forumInvite`). Replies happen only there. If anything failed, the form
@@ -211,7 +228,9 @@ parts still in the library, each opening the part's page.
 
 ## Invariants
 
-- A report reaches Discord before it is recorded; a failed post records
+- An untyped error report is posted at most once a day per signature, short of
+  KV's lag; a report someone wrote in is always posted.
+- A report reaches Discord, or matches one posted, before it is recorded; a failed post records
   nothing, and a failed record never fails the report.
 - Text a reporter typed can never mention anyone (`allowed_mentions` is empty).
 - A report names a part in the topic's own library, or any library for an
@@ -237,7 +256,7 @@ parts still in the library, each opening the part's page.
 | ---------------------------------- | --------------------------------------------- | ---------------------------------------- |
 | Topic's webhook secret unset       | 503: "Reports can't be sent right now…"       | Set the secret                           |
 | Discord refuses or is down         | 502; the form stays open with what was typed  | Send again                               |
-| A named FeatureScript isn't loaded | 404; the form stays open                      | Reload FeatureScripts, or pick none      |
+| A named FeatureScript isn't listed | 404; the form stays open                      | Pick none                                |
 | More than 10 reports in an hour    | 429: "You've sent a lot of reports recently…" | Wait out the hour                        |
 | Webhook deleted in Discord         | Every report to that topic fails with 502     | Make a new webhook and update the secret |
 | The record fails after the post    | The report is in Discord but not counted      | None needed                              |
@@ -252,6 +271,12 @@ parts still in the library, each opening the part's page.
 - **The area first.** Reporters took FRCDesignApp for its libraries when both
   were one list of topics, so the form asks the broad area, then narrows to a
   library or a FeatureScript.
+- **Every utility tab is a topic.** Each is its own area of the form, so a
+  report says which tab it is about. The Version Manager's and Auto
+  Assembly's run errors report under their topic.
+- **Utilities aren't tagged.** A tag per utility is one more to make in
+  Discord for each new tab. The topic is in the post instead, and the app's
+  forum is tagged by type.
 - **FeatureScripts in a forum of their own.** They are a different audience
   and backlog from the app's, and one topic, so the forum needs no topic tag.
 - **`/feedback` in the app, behind a redirect.** feedback.frcdesign.org is a
@@ -261,6 +286,13 @@ parts still in the library, each opening the part's page.
 - **FeatureScript errors are the app's.** A FeatureScript that fails to add
   is the app failing to add it, so its report goes to the app's forum, and
   the FeatureScripts forum holds bugs, requests and kudos about the features.
+- **Untyped error reports are deduplicated, typed ones never.** One click sends
+  a crash, so every tab that hits it sends the same post. A report someone
+  wrote in says something the first didn't. The build is in the signature, so
+  a crash that survives a fix gets a thread of its own. KV's lag lets reports
+  in the same minute from different places each post, which bounds a flood
+  without a Durable Object. A duplicate is still recorded, so the dashboard
+  counts how many hit it.
 - **Signed out may report, rate-limited by address.** A sign-in that fails is
   exactly when a report is wanted; the limit bounds what an open endpoint can
   post. KV's lag lets two reports at the same moment both pass, which is fine

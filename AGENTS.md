@@ -95,8 +95,9 @@ pure types and functions, no Worker-only imports — or it lands in the client
 bundle.
 
 D1 tables live in `db/schema.ts`, except a feature's own: tracking's are in
-`features/analytics/schema.ts` and workspace links in
-`features/version-manager/schema.ts`, since nothing outside those features reads
+`features/analytics/schema.ts`, workspace links in
+`features/version-manager/schema.ts`, and the picker's settings in
+`features/environments/schema.ts`, since nothing outside those features reads
 them and they hold no foreign key into the rest. `drizzle.config.ts` lists every schema
 file, so a new one has to be added there or its tables generate no migration.
 
@@ -106,7 +107,7 @@ than generating another. Delete the branch's `.sql`, its snapshot and its
 `_journal.json` entry, run `npx drizzle-kit generate --name <feature>`, and
 carry over anything written by hand, such as a backfill; `npm run
 check:migrations` checks it applies, with data and without. Never edit a
-migration another branch added, or one already applied to cert or production.
+migration another branch added, or one already applied to staging or production.
 
 KV is for what may expire or be lost: sessions, and caches that save Onshape
 calls. Every key belongs to a `kvStore` (`lib/kv-store.ts`) declared beside the
@@ -149,6 +150,16 @@ lookup tables, dialogs and generated Part Studios
 (`docs/featurescripts/featurescript-style.md`, "Vendor goes first"). Where the app lays a part's choices out itself — a form
 such as Auto Assembly's, a filter, a list of options — Vendor comes first; a
 configuration's own parameters keep the order Onshape gives them.
+
+# Feedback
+
+Every utility tab (`UtilityTab` in `src/frontend/lib/app-tab.ts`) is a topic in
+the feedback form: a new tab adds a `FeedbackTopic` and `FeedbackArea` in
+`src/backend/features/feedback/contract.ts`, and passes its topic to its
+errors' **Send a report**. A utility posts to the app's forum, and gets no
+Discord tag of its own: the post's **Topic** line names it. FRCShaper, a
+link out to another tool, has no topic.
+`docs/architecture/feedback.md` covers the area.
 
 # User-facing strings
 
@@ -283,23 +294,23 @@ checks no files and passes whatever is wrong.
 
 # Pushing to main
 
-`cert` is where pull requests merge, and it deploys to cert. Pushing it to
+`staging` is where pull requests merge, and it deploys to staging. Pushing it to
 `main` deploys production and publishes every soft FeatureScript release on
-`cert` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
-`git log origin/main..origin/cert`.
+`staging` (`fs/AGENTS.md`). So before pushing to `main`, list what would move with
+`git log origin/main..origin/staging`.
 
 If that holds non-trivial work from another branch than the one being shipped,
 stop and ask before pushing, naming those commits. That's a feature, a
 migration, or a soft FeatureScript release. Ask even when told to push: a
 hotfix headed for production may sweep a feature along with it.
 
-`main` holds nothing `cert` lacks, so `cert` reaches it by fast-forward:
-`git push origin origin/cert:main`. Never force-push `main`.
+`main` holds nothing `staging` lacks, so `staging` reaches it by fast-forward:
+`git push origin origin/staging:main`. Never force-push `main`.
 
-An emergency fix that can't wait for the rest of `cert` goes onto `main` alone,
-committed or cherry-picked there. The Sync cert workflow
-(`.github/workflows/sync-cert.yml`) then merges `main` into `cert`. If that
-conflicts, it fails: merge `main` into `cert` by hand before anything else
+An emergency fix that can't wait for the rest of `staging` goes onto `main` alone,
+committed or cherry-picked there. The Sync staging workflow
+(`.github/workflows/sync-staging.yml`) then merges `main` into `staging`. If that
+conflicts, it fails: merge `main` into `staging` by hand before anything else
 reaches `main`.
 
 # Tests
@@ -364,18 +375,21 @@ what `useIsConnectedToOnshape` tests, so standalone hides them. Append what
 Onshape would send to exercise that UI:
 `?elementType=PARTSTUDIO&documentId=…&instanceType=w&instanceId=…&elementId=…`
 
-Or pick a Part Studio or Assembly under **Emulate Onshape** in the admin
-settings (`lib/onshape-emulation.ts`). It stands in for a launch in that
-browser tab, with placeholder ids, so the guarded pages and controls show:
-the Version Manager, Auto Assembly, Mass Analysis, insert and derive. Nothing
-is mocked, so whatever they ask Onshape for fails. A real launch always wins.
+Or pick a Part Studio or Assembly under **Testing**, **Emulate Onshape**, in
+the settings (`lib/onshape-emulation.ts`); no `FORCE_SIGNED_IN` needed. It stands in for a launch in that browser tab,
+in a generated document the Worker answers for without calling Onshape
+(`lib/onshape/emulated/` in the backend), so the guarded pages work: the
+Version Manager, Auto Assembly, Mass Analysis, insert and derive. A call it
+doesn't cover fails naming the endpoint; add a function for it in
+`endpoints.ts`. A real launch always wins. **Add links** links the emulated
+document to a parent and a child, for the Version Manager.
 
-Local D1 starts empty, so a library renders "No groups found". Import a cert
+Local D1 starts empty, so a library renders "No groups found". Import a staging
 dump rather than reloading from Onshape, which spends the account's API
 allocation:
 
 ```
-npx wrangler d1 execute DB --local --file=<cert-dump>.sql
+npx wrangler d1 execute DB --local --file=<staging-dump>.sql
 ```
 
 # Cloudflare Workers

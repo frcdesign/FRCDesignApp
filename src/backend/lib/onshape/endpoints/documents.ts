@@ -16,6 +16,17 @@ import {
     OnshapeInsertables
 } from "../types";
 
+/**
+ * `POST /documents`: a new document, owned by the token's user. Private
+ * unless `isPublic`.
+ */
+export function createDocument(
+    client: OnshapeApi,
+    name: string
+): Promise<OnshapeDocumentInfo> {
+    return client.post("/documents", { body: { name, isPublic: false } });
+}
+
 /** Describes possible part types. */
 export enum PartType {
     PARTS = "PARTS",

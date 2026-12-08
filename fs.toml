@@ -15,17 +15,22 @@ frontend = "frontend"
 # The repo on GitHub: released FeatureScripts link to it.
 github = "https://github.com/frcdesign/FRCDesignApp"
 # The git branch releases to frontend documents run on, once it's what GitHub has (see docs/featurescripts/fs-cli.md#branches).
-main_branch = "cert"
+main_branch = "staging"
 # The git branch soft releases are published on (`fs publish`): releases on main_branch are soft, and reaching it makes
 # them hard.
 publish_branch = "main"
 # The icon (in `path`) FRCDesignApp shows for a released feature with no icon of its own: the robot icon.
 default_icon = "core/robotIcon.svg"
 
+# FRCDesignApp's origins, which release records are posted to (see docs/featurescripts/fs-cli.md#release-records),
+# with the token in RELEASE_TOKEN_STAGING or RELEASE_TOKEN_PRODUCTION.
+[apps]
+staging = "https://staging.frcdesign.org"
+production = "https://app.frcdesign.org"
+
 # The documents fs works with (see docs/featurescripts/fs-cli.md#documents). Each has a role:
 # - backend: FeatureScripts' and part sets' source, to try them out in. `backend` above is synced with `path`; `fs push
 #   NAME --to DOC` pushes copies of FeatureScripts to another, and `fs build SET --to DOC` builds a part set there.
-# - library: for loading into a test FRCDesignApp. `fs release NAME --to DOC` releases there, unnumbered, from any branch.
 # - frontend: user facing. Releases go there, numbered, from main: FeatureScripts' to `frontend` above, and each part
 #   set's to its own.
 # `keys` names the variables holding a document's own API keys (`<keys>_API_ACCESS_KEY` and `<keys>_API_SECRET_KEY`, in
@@ -38,10 +43,6 @@ url = "https://cad.onshape.com/documents/00dd11dabe44da2db458f898/w/6c20cd994b17
 role = "backend"
 url = "https://frcdesign.onshape.com/documents/d52352ee99ffad3a0b87c80c/w/7f19e94456b15d1e8ca5715c"
 keys = "FRCDESIGN"
-
-[documents.library]   # FRCDesignLib Test Document, for a local FRCDesignApp
-role = "library"
-url = "https://cad.onshape.com/documents/b82fec8aded5d7a705a3d658"
 
 [documents.frontend]   # The public document people import FeatureScripts from
 role = "frontend"
@@ -68,7 +69,7 @@ role = "frontend"
 url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
 
 # Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
-# docs/featurescripts/fs-cli.md#holding-a-release). A test release to a library still runs.
+# docs/featurescripts/fs-cli.md#holding-a-release).
 [held]
 robotBearingRetention = "Robot bearing hat's rework into Robot bearing retention (hats and screws around a bore's edge) hasn't been tried in Onshape."
 

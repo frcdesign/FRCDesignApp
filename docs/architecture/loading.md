@@ -26,6 +26,7 @@ stopped. One reload holds a library at a time.
 | `src/backend/features/load/flag.ts`                             | `flagFailedLoads`, for loads that died without saying so     |
 | `src/backend/features/load/routes.ts`                           | Reload and approve endpoints                                 |
 | `src/backend/features/load/parse-*.ts`                          | Onshape responses to what we store                           |
+| `src/backend/features/releases/place.ts`                        | `placeReleasedSets`: placing a group's released part sets    |
 | `src/backend/features/library/groups/routes.ts`                 | Adding a document (shell group + load) and deleting a group  |
 | `src/backend/features/webhooks/`                                | The per-document webhook that reports new versions           |
 | `src/backend/features/push/`                                    | Pushes job status and library changes to open clients        |
@@ -48,7 +49,7 @@ stopped. One reload holds a library at a time.
 - `libraries.cache_version` — bumped by every load that wrote; every library
   response is cached under it, for a year. A bump moves it to the time in
   milliseconds, or one past it if that's later (`bumpLibraryVersion`), so it
-  never repeats after a database is reset, restored or replaced by a cert dump,
+  never repeats after a database is reset, restored or replaced by a staging dump,
   where a counter starting over would serve a browser another database's
   cached library.
 - `groups.held_at` — when a webhook last reported a version not yet loaded;
@@ -75,8 +76,8 @@ wrote.
 
 ### Starting reloads
 
-Four things call `requestReload`, each naming the groups to load; all but the
-webhook pass their requester's session:
+Five things call `requestReload`, each naming the groups to load; all but the
+webhook and a release pass their requester's session:
 
 - **Adding a document** writes a shell group first, flagged `NOT_LOADED`, so a
   first load that fails or never starts still leaves something to retry or
@@ -91,6 +92,11 @@ webhook pass their requester's session:
 - **A webhook for a new version** reloads the document's group in a library
   that doesn't hold new versions, and only holds it in the rest; see
   [Version approval](#version-approval).
+- **A part set's release record**, posted to `POST /api/releases`, starts a
+  placement load (`placeOnly`) of each group of its frontend document. It
+  reads nothing from Onshape and registers no webhook; it only places every
+  studio of the group's released sets again (see
+  [releases.md](./releases.md#placing-a-part-set)).
 
 `requestReload` marks the reload queued, so its groups show as loading at once,
 creates the instance and pushes the library's job status.
@@ -111,8 +117,9 @@ the reload's limiters:
 
 1. Reads the group row, and resolves the document and its latest version.
 2. Skips the group when its version is unchanged, it isn't forced and its last
-   load didn't fail, releasing a hold it still carries; otherwise runs
-   `loadGroup`. A failure flags it `LOAD_FAILED` and the rest carry on.
+   load didn't fail, releasing a hold it still carries and placing its
+   released sets; otherwise runs `loadGroup`. A failure flags it
+   `LOAD_FAILED` and the rest carry on.
 3. Makes sure the document's webhook exists.
 4. Records the group done, so the job status counts down.
 
@@ -122,20 +129,24 @@ the reload's limiters:
    whose name contains "deprecated", in any case, or any tab inside a folder
    so named, is dropped from the contents (`withoutDeprecated`), so everything
    after treats it as deleted.
-2. Selects tabs to load: new ones, changed ones (microversion differs), ones
+2. Reads the tabs the stored releases for the document name, and the rows
+   placement owns (`releasedTabsOf`, `isPlaced`). It leaves both alone.
+3. Selects tabs to load: new ones, changed ones (microversion differs), ones
    whose last load failed, or all when forced. Removed and reordered tabs are
    computed from the same lists.
-3. Loads each selected tab (`loadInsertable`) in parallel under the reload's
+4. Loads each selected tab (`loadInsertable`) in parallel under the reload's
    limiter (`LOAD_CONCURRENCY`, 30, shared by every group). A tab that fails is
    recorded with its error's message (`failureReason`), and the rest carry on.
-4. Stores the group's thumbnail, then saves the group in one step: its fields,
+5. Stores the group's thumbnail, then saves the group in one step: its fields,
    removals, new order, and the group checks (`checkGroup`), among them
    `INSERTABLES_FAILED` if any tab failed, and `NOT_PUBLIC` from the document
    read that pinned the version (`GroupTarget.isPublic`). A save with no failed tab releases
    the group's hold. A failed tab's row gains `LOAD_FAILED` with the message
    (`flagFailedInsertables`). A tab with no row yet gets a hidden one holding
    only that issue, with no microversion, so the build card says why.
-5. Deletes stale thumbnails, which is never fatal.
+6. Places the group's released sets (`placeReleasedSets`), each in its tab's
+   place. Placement keeps a placed row's version, which is its release's.
+7. Deletes stale thumbnails, which is never fatal.
 
 Every build issue is stored. The one that depends on an editor's choice,
 `NO_UNHIDDEN_INSERTABLES`, is checked by the save and again whenever an editor
@@ -145,8 +156,8 @@ insertables.
 `loadInsertable`: probes the tab under the limiter (configuration, parts, mate
 connector, vendors, and a record per indexed combination), fetches its thumbnail
 under the thumbnail limiter, runs the insertable checks, and saves the row. A
-generated tab's vendors and records are its manifest's instead, and a tab
-configured otherwise fails (see [generated-parts.md](./generated-parts.md)).
+load skips the tabs a release names, which placement writes (see
+[generated-parts.md](./generated-parts.md)).
 
 Fastening (`parse-fasten.ts`):
 
@@ -183,6 +194,7 @@ library, so the workflow's step limit is raised to 25,000.
 | `release-hold` (skipped and held)                          | —                                                                                                       | default     |
 | `document-contents-{group}`                                | `GET /documents/d/{did}/v/{vid}/contents`                                                               | `ONSHAPE`   |
 | `stored-insertables-{group}`, `select-insertables-{group}` | —                                                                                                       | default     |
+| `released-tabs-{group}`                                    | —                                                                                                       | default     |
 | `flags-{insertable}`                                       | —                                                                                                       | default     |
 | `config-{insertable}`                                      | `GET /elements/d/{did}/v/{vid}/e/{eid}/configuration`                                                   | `ONSHAPE`   |
 | `parts-{insertable}` (part studios)                        | `GET /parts/d/{did}/v/{vid}/e/{eid}`                                                                    | `ONSHAPE`   |
@@ -192,6 +204,9 @@ library, so the workflow's step limit is raised to 25,000.
 | `save-{insertable}`                                        | —                                                                                                       | default     |
 | `document-thumbnail-{group}`                               | As `thumbnail-`, for the thumbnail tab                                                                  | `THUMBNAIL` |
 | `save-group-{group}`                                       | —                                                                                                       | default     |
+| `place-plan-{group}`, `place-{insertable}`                 | — (D1 only)                                                                                             | default     |
+| `part-files-{insertable}`, `part-renders-{insertable}`     | — (R2, and the renderer Container's queue)                                                              | default     |
+| `place-save-{insertable}`, `place-group-{group}`           | —                                                                                                       | default     |
 | `delete-stale-thumbnails-{group}`                          | — (R2 only)                                                                                             | default     |
 | `register-webhook`                                         | `GET /webhooks/{id}`, `POST /webhooks` if gone                                                          | `ONSHAPE`   |
 | `flag-failed` (on a failure)                               | —                                                                                                       | default     |

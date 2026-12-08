@@ -3,25 +3,25 @@
 What [featurescripts.md](../architecture/featurescripts.md) shows a person.
 Each is a message in `src/frontend/messages/en.json`, keyed `featureScripts…`;
 the section marked proposed isn't built yet. A feature's name and
-description come from the manifest `fs release` writes and are parameters, not
+description come from its release record, or the manifest, and are parameters, not
 messages.
 
 ## The tab and its cards
 
-| String                                                          | Kind            | Where                                                              | When                                                          | Review                                  |
-| --------------------------------------------------------------- | --------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- | --------------------------------------- |
-| "FeatureScripts"                                                | Page name       | The page picker, under Utilities                                   | Always                                                        | **⚑** New                               |
-| "Search FeatureScripts..."                                      | Placeholder     | The navbar's second row                                            | Always                                                        | **⚑** New                               |
-| "Get FeatureScript" / "Open example" / "View code"              | Menu items      | A card's ⋯ menu; the popup's ⋯ has Get FeatureScript and View code | Open example with an example; View code with a source         | **⚑** New: Get FeatureScript, View code |
-| "Add"                                                           | Outlined button | Each row, before the heart                                         | In a Part Studio or an assembly; none standalone              | **⚑** New                               |
-| "FeatureScripts can only be added to Part Studios."             | Tooltip         | On the disabled Add, row or popup                                  | In an assembly                                                | **⚑** New                               |
-| "Favorites"                                                     | Section title   | Top of the list                                                    | Signed in, with a favorite, not searching                     | **⚑** New                               |
-| "{folder}" / "Other"                                            | Section titles  | The list, after Favorites                                          | Each folder in the frontend document; Other for its top level | **⚑** New: Other                        |
-| "Favorite" / "Unfavorite"                                       | Button title    | A card's heart; the popup's heart                                  | Signed in                                                     | **⚑** New                               |
-| "Failed to favorite {name}." / "Failed to unfavorite {name}."   | Error toast     |                                                                    | The toggle failed, without a worded reason                    | **⚑** New                               |
-| "Loading FeatureScripts..."                                     | Loading         | In place of the list                                               | The list is being read                                        | **⚑** New                               |
-| "Failed to load FeatureScripts."                                | Page error      | In place of the list                                               | The list couldn't be read                                     | **⚑** New                               |
-| "No FeatureScripts yet" / "No FeatureScripts match your search" | Empty notice    | In place of the list                                               | Nothing loaded / no match                                     | **⚑** New                               |
+| String                                                                | Kind            | Where                                                              | When                                                             | Review                                  |
+| --------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- | --------------------------------------- |
+| "FeatureScripts"                                                      | Page name       | The page picker, under Utilities                                   | Always                                                           | **⚑** New                               |
+| "Search FeatureScripts..."                                            | Placeholder     | The navbar's second row                                            | Always                                                           | **⚑** New                               |
+| "Get FeatureScript" / "Open example" / "View code"                    | Menu items      | A card's ⋯ menu; the popup's ⋯ has Get FeatureScript and View code | Open example with an example; View code with a source            | **⚑** New: Get FeatureScript, View code |
+| "Add"                                                                 | Outlined button | Each row, before the heart                                         | In a Part Studio or an assembly; none standalone                 | **⚑** New                               |
+| "FeatureScripts can only be added to Part Studios."                   | Tooltip         | On the disabled Add, row or popup                                  | In an assembly                                                   | **⚑** New                               |
+| "Favorites"                                                           | Section title   | Top of the list                                                    | Signed in, with a favorite, not searching                        | **⚑** New                               |
+| "Lightening" / "Parts" / "Profiles" / "Belts" / "Utilities" / "Other" | Section titles  | The list, after Favorites                                          | Each category in `categories.ts`; Other for what it doesn't list | **⚑** New                               |
+| "Favorite" / "Unfavorite"                                             | Button title    | A card's heart; the popup's heart                                  | Signed in                                                        | **⚑** New                               |
+| "Failed to favorite {name}." / "Failed to unfavorite {name}."         | Error toast     |                                                                    | The toggle failed, without a worded reason                       | **⚑** New                               |
+| "Loading FeatureScripts..."                                           | Loading         | In place of the list                                               | The list is being read                                           | **⚑** New                               |
+| "Failed to load FeatureScripts."                                      | Page error      | In place of the list                                               | The list couldn't be read                                        | **⚑** New                               |
+| "No FeatureScripts yet" / "No FeatureScripts match your search"       | Empty notice    | In place of the list                                               | Nothing loaded / no match                                        | **⚑** New                               |
 
 ## The popup
 
@@ -41,45 +41,23 @@ messages.
 A status icon beside each row's name and in the popup's footer, opening a hover
 card with a part's admin card's sections. The owner's alone.
 
-| String                                                               | Kind            | Where                        | When                                       | Review                           |
-| -------------------------------------------------------------------- | --------------- | ---------------------------- | ------------------------------------------ | -------------------------------- |
-| "{name}"                                                             | Card title      | Beside the feature's icon    | Always                                     |                                  |
-| "Build checks"                                                       | Section title   | The card                     | It has a problem                           | **⚑** New                        |
-| "No example"                                                         | Callout         | In it                        | `NO_EXAMPLE`                               | **⚑** New                        |
-| "Name a Part Studio \"{name}\", or put one after it in its folder."  | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
-| "No icon"                                                            | Callout         | In it                        | `NO_ICON`                                  | **⚑** New                        |
-| "Release it again to write \"{name} icon.svg\"."                     | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
-| "Failed to load"                                                     | Callout         | In it                        | `LOAD_FAILED`                              | **⚑** New                        |
-| "The last load of this feature failed. Reload to try again."         | Callout tooltip | On it                        | Same                                       | **⚑** New                        |
-| "Settings"                                                           | Section title   | The card                     | Always                                     | **⚑** New                        |
-| "Visible to users"                                                   | Switch row      | In it                        | Always                                     | **⚑** New                        |
-| "Version"                                                            | Row label       | In it                        | Always                                     | **⚑** New                        |
-| "v{version}" / "Unknown"                                             | Row value       | Beside it                    | The manifest gave one / didn't             | **⚑** New                        |
-| "Usage"                                                              | Section title   | The card                     | Always                                     | **⚑** New                        |
-| "Adds" / "Users" / "Favorites"                                       | Stat labels     | In it, under each number     | Always, all time                           | **⚑** New                        |
-| "Failed to hide {name}." / "Failed to show {name}."                  | Error toast     |                              | The switch failed, without a worded reason | **⚑** New                        |
-| "Reload"                                                             | Button          | Admin settings, FRCDesignApp | The owner's alone; starts a load           | **⚑** Was the header's "Refresh" |
-| "Reloading FeatureScripts. The list updates when the load finishes." | Info toast      |                              | The load started                           | **⚑** New                        |
-| "Failed to reload FeatureScripts."                                   | Error toast     |                              | The load couldn't start                    | **⚑** New                        |
-
-## Load status
-
-The owner's callout above **Reload** in the admin settings, under
-FRCDesignApp. `{version}` is the frontend version's name and `{when}` the
-time it ended, "5 minutes ago".
-
-| String                                                                                                                 | Kind            | Where            | When                                          | Review    |
-| ---------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------- | --------------------------------------------- | --------- |
-| "Loading FeatureScripts..."                                                                                            | Callout         | Above **Reload** | A load is running                             | **⚑** New |
-| "Loaded {version} {when}: 1 feature." / "...: {count} features."                                                       | Callout         | Same             | The last load wrote                           | **⚑** New |
-| "Loaded {version} {when}, but its 1 feature failed to load." / "..., but {failed} of {count} features failed to load." | Warning callout | Same             | It wrote, and some features are `LOAD_FAILED` | **⚑** New |
-| "{version} is loaded; checked {when}."                                                                                 | Callout         | Same             | Nothing changed since the last load           | **⚑** New |
-| "The load of {version} failed {when}."                                                                                 | Error callout   | Same             | It failed after reading the version           | **⚑** New |
-| "The last load failed {when}, before it read a version."                                                               | Error callout   | Same             | It failed before                              | **⚑** New |
-| "No load on record. Reload to start one."                                                                              | Callout         | Same             | None in the last 30 days                      | **⚑** New |
-| "Details"                                                                                                              | Callout button  | In a failure's   | Always                                        | **⚑** New |
-| "Last FeatureScripts load"                                                                                             | Modal title     | **Details**      | Always                                        | **⚑** New |
-| "Version" / "Started" / "Finished" / "Error"                                                                           | Labels          | In it            | Version and Finished once known               | **⚑** New |
+| String                                                                                     | Kind            | Where                     | When                                       | Review         |
+| ------------------------------------------------------------------------------------------ | --------------- | ------------------------- | ------------------------------------------ | -------------- |
+| "{name}"                                                                                   | Card title      | Beside the feature's icon | Always                                     |                |
+| "Build checks"                                                                             | Section title   | The card                  | It has a problem                           | **⚑** New      |
+| "No example"                                                                               | Callout         | In it                     | `NO_EXAMPLE`                               | **⚑** New      |
+| "Name a Part Studio \"{name}\", or put one after it in its folder, then release it again." | Callout tooltip | On it                     | Same                                       | **⚑** Reworded |
+| "No icon"                                                                                  | Callout         | In it                     | `NO_ICON`                                  | **⚑** New      |
+| "Give it an \"Icon\", then release it again."                                              | Callout tooltip | On it                     | Same                                       | **⚑** Reworded |
+| "No category"                                                                              | Callout         | In it                     | `NO_CATEGORY`                              | **⚑** New      |
+| "Add it to a category in categories.ts."                                                   | Callout tooltip | On it                     | Same                                       | **⚑** New      |
+| "Settings"                                                                                 | Section title   | The card                  | Always                                     | **⚑** New      |
+| "Visible to users"                                                                         | Switch row      | In it                     | Always                                     | **⚑** New      |
+| "Version"                                                                                  | Row label       | In it                     | Always                                     | **⚑** New      |
+| "v{version}" / "Unknown"                                                                   | Row value       | Beside it                 | The manifest gave one / didn't             | **⚑** New      |
+| "Usage"                                                                                    | Section title   | The card                  | Always                                     | **⚑** New      |
+| "Adds" / "Users" / "Favorites"                                                             | Stat labels     | In it, under each number  | Always, all time                           | **⚑** New      |
+| "Failed to hide {name}." / "Failed to show {name}."                                        | Error toast     |                           | The switch failed, without a worded reason | **⚑** New      |
 
 ## Feedback
 

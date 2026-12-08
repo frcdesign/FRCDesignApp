@@ -1,0 +1,334 @@
+/**
+ * Placing a part set: each studio of each set released for a group's
+ * document, or pushed to a contributor document's group, upserted as the
+ * group's insertable from its stored record. Calls Onshape for nothing. See
+ * docs/architecture/releases.md.
+ */
+import { NonRetryableError } from "cloudflare:workflows";
+import { eq, inArray } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
+import { type Db, getDb } from "../../db/client";
+import { chunkForInArray } from "../../db/chunk";
+import { insertables } from "../../db/schema";
+import { BuildIssueType, hasBuildIssue } from "../build-checker/issues";
+import { checkInsertable } from "../build-checker/checks";
+import type { Configuration, PartMetadata } from "../configurations/contract";
+import {
+    GeneratedManifestError,
+    MAX_STEP_RESULT_BYTES,
+    parseRecords
+} from "../generated-parts/manifest";
+import { generatedConfiguration } from "../generated-parts/records";
+import {
+    type FastenInfo,
+    MateLocation
+} from "../library/insertables/fasten";
+import type { LibraryId } from "../library/library-id";
+import type { Vendor } from "../library/vendors";
+import { ElementType } from "../../lib/onshape/element-type";
+import type { ElementPath } from "../../lib/onshape/path";
+import type { OnshapeConfigurationResponse } from "../../lib/onshape/types";
+import type { InsertableTarget, LoadContext } from "../load/context";
+import { cachePartFilesSteps, saveInsertable } from "../load/load-insertable";
+import { parseOnshapeConfiguration } from "../load/parse-configuration";
+import type { ReleaseTrackName } from "./record";
+import {
+    branchStudiosOf,
+    type ReleasedStudio,
+    releasedStudio,
+    releasedStudiosOf
+} from "./store";
+
+/** The group placed into, and the document whose sets it shows. */
+export interface PlacementGroup {
+    libraryId: LibraryId;
+    groupId: string;
+    documentId: string;
+    /** A contributor document's group, which shows the `branch` sets pushed to it. */
+    isContributor: boolean;
+}
+
+export interface PlacementOptions {
+    /** Places every studio, even one whose row already matches its release. */
+    force: boolean;
+    /** Each tab's place in the document, by element id, when the load read it. */
+    tabOrder?: Record<string, number>;
+}
+
+/** A studio to place, and the row it goes in. */
+interface PlacementTarget {
+    insertableId: string;
+    set: string;
+    track: ReleaseTrackName;
+    studioKey: string;
+    sortOrder: number;
+}
+
+interface PlacementPlan {
+    targets: PlacementTarget[];
+    /** Placed rows already matching their release, whose place in the group changed. */
+    moved: { insertableId: string; sortOrder: number }[];
+    /** Placed rows no release names any more. */
+    removed: string[];
+}
+
+/** Whether it wrote anything. A failure throws, leaving the group's studios as they were. */
+export async function placeReleasedSets(
+    ctx: LoadContext,
+    group: PlacementGroup,
+    options: PlacementOptions
+): Promise<boolean> {
+    const plan = await ctx.step.do(`place-plan-${group.groupId}`, () =>
+        planPlacement(getDb(ctx.env.DB), group, options)
+    );
+    await Promise.all(
+        plan.targets.map((target) => placeStudio(ctx, group, target))
+    );
+    if (plan.moved.length > 0 || plan.removed.length > 0) {
+        await ctx.step.do(`place-group-${group.groupId}`, () =>
+            savePlacedGroup(getDb(ctx.env.DB), plan)
+        );
+    }
+    return (
+        plan.targets.length > 0 ||
+        plan.moved.length > 0 ||
+        plan.removed.length > 0
+    );
+}
+
+/**
+ * Each studio keeps its row across releases: the one of its set and key, or,
+ * before any, the row a load made of its frontend tab. A new studio gets a new
+ * id, here, so a retried step reuses it.
+ */
+export async function planPlacement(
+    db: Db,
+    group: PlacementGroup,
+    { force, tabOrder }: PlacementOptions
+): Promise<PlacementPlan> {
+    const shown = group.isContributor
+        ? await branchStudiosOf(db, group.libraryId, group.documentId)
+        : await releasedStudiosOf(db, group.documentId);
+    const studios = shown.sort(
+        (a, b) =>
+            a.set.localeCompare(b.set) ||
+            a.studioKey.localeCompare(b.studioKey)
+    );
+    const rows = await db
+        .select({
+            id: insertables.id,
+            documentId: insertables.documentId,
+            versionId: insertables.versionId,
+            elementId: insertables.elementId,
+            microversionId: insertables.microversionId,
+            partSet: insertables.partSet,
+            studioKey: insertables.studioKey,
+            sortOrder: insertables.sortOrder,
+            buildIssues: insertables.buildIssues
+        })
+        .from(insertables)
+        .where(eq(insertables.groupId, group.groupId));
+
+    const byStudio = new Map(
+        rows.flatMap((row) =>
+            row.partSet ? [[`${row.partSet}/${row.studioKey}`, row]] : []
+        )
+    );
+    const releasedSets = new Set(studios.map(({ set }) => set));
+    const frontendTabs = new Set(
+        studios.map(({ studio }) => studio.frontendElementId)
+    );
+    let next = Math.max(-1, ...rows.map((row) => row.sortOrder)) + 1;
+
+    const kept = new Set<string>();
+    const plan: PlacementPlan = { targets: [], moved: [], removed: [] };
+    for (const { set, track, studioKey, studio, release } of studios) {
+        const row = byStudio.get(`${set}/${studioKey}`);
+        const insertableId = row?.id ?? crypto.randomUUID();
+        kept.add(insertableId);
+        const sortOrder =
+            tabOrder?.[studio.frontendElementId] ?? row?.sortOrder ?? next++;
+        const matches =
+            row !== undefined &&
+            row.partSet === set &&
+            row.studioKey === studioKey &&
+            row.documentId === release.source.documentId &&
+            row.versionId === release.source.versionId &&
+            row.elementId === studio.elementId &&
+            row.microversionId === studio.microversionId &&
+            !hasBuildIssue(row.buildIssues, BuildIssueType.LOAD_FAILED);
+        if (!matches || force) {
+            plan.targets.push({
+                insertableId,
+                set,
+                track,
+                studioKey,
+                sortOrder
+            });
+        } else if (row.sortOrder !== sortOrder) {
+            plan.moved.push({ insertableId, sortOrder });
+        }
+    }
+    plan.removed = rows
+        .filter(
+            (row) =>
+                !kept.has(row.id) &&
+                ((row.partSet !== null && releasedSets.has(row.partSet)) ||
+                    frontendTabs.has(row.elementId))
+        )
+        .map((row) => row.id);
+    return plan;
+}
+
+/** What a placed studio's row is, read from its release in one step. */
+interface PlacedRelease {
+    name: string;
+    elementPath: ElementPath;
+    microversionId: string;
+    /** Epoch ms: a step's result is persisted, and a Date isn't. */
+    versionCreatedAt: number;
+    partFiles: string;
+    configuration: Configuration;
+    partMetadata: PartMetadata;
+    vendors: Vendor[];
+    fastenInfo: FastenInfo | null;
+}
+
+async function placeStudio(
+    ctx: LoadContext,
+    group: PlacementGroup,
+    target: PlacementTarget
+): Promise<void> {
+    const { insertableId, set, track, studioKey } = target;
+    const placed = await ctx.step.do(`place-${insertableId}`, async () => {
+        const found = await releasedStudio(
+            getDb(ctx.env.DB),
+            set,
+            studioKey,
+            track
+        );
+        if (!found) {
+            throw new NonRetryableError(`Missing release: ${set}/${studioKey}`);
+        }
+        return nonRetryable(() => placedRelease(found));
+    });
+
+    const thumbnailUrls = await cachePartFilesSteps(
+        ctx,
+        {
+            insertableId,
+            release: placed.partFiles,
+            studio: studioKey,
+            subject: {
+                elementId: placed.elementPath.elementId,
+                microversionId: placed.microversionId
+            }
+        },
+        placed.configuration
+    );
+
+    const insertableTarget: InsertableTarget = {
+        insertableId,
+        libraryId: group.libraryId,
+        groupId: group.groupId,
+        elementPath: placed.elementPath,
+        elementWorkspacePath: placed.elementPath,
+        versionCreatedAt: new Date(placed.versionCreatedAt),
+        elementType: ElementType.PART_STUDIO,
+        name: placed.name,
+        microversionId: placed.microversionId,
+        sortOrder: target.sortOrder
+    };
+    await ctx.step.do(`place-save-${insertableId}`, () =>
+        saveInsertable(
+            getDb(ctx.env.DB),
+            insertableTarget,
+            {
+                vendors: placed.vendors,
+                thumbnailUrls,
+                fastenInfo: placed.fastenInfo,
+                isOpenComposite: false,
+                buildIssues: checkInsertable({
+                    vendors: placed.vendors,
+                    thumbnailUrls
+                }),
+                partMetadata: placed.partMetadata,
+                configuration: placed.configuration
+            },
+            { set, studioKey, sortOrder: target.sortOrder }
+        )
+    );
+}
+
+/**
+ * A placed studio, as a load stores a generated tab: the records are its
+ * release's, and its fasten mate names the connector its feature makes.
+ */
+function placedRelease({
+    set,
+    studioKey,
+    studio,
+    release
+}: ReleasedStudio): PlacedRelease {
+    const parameters = parseOnshapeConfiguration(
+        studio.configuration as unknown as OnshapeConfigurationResponse
+    );
+    const generated = generatedConfiguration(
+        parameters,
+        parseRecords(studio.records, `${set}/${studioKey}`)
+    );
+    const placed: PlacedRelease = {
+        name: studio.name,
+        elementPath: {
+            documentId: release.source.documentId,
+            instanceType: "v",
+            instanceId: release.source.versionId,
+            elementId: studio.elementId
+        },
+        microversionId: studio.microversionId,
+        versionCreatedAt: new Date(release.releasedAt).getTime(),
+        partFiles: release.partFiles,
+        configuration: { parameters, records: generated.records },
+        partMetadata: generated.partMetadata,
+        vendors: generated.vendors,
+        fastenInfo: studio.mateConnector
+            ? {
+                  mateConnectorId: `${studio.featureId}.${studio.mateConnector}`,
+                  mateLocation: MateLocation.Feature,
+                  path: []
+              }
+            : null
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(placed)).length;
+    if (bytes > MAX_STEP_RESULT_BYTES) {
+        throw new NonRetryableError(`Release too large: ${set}/${studioKey}`);
+    }
+    return placed;
+}
+
+async function savePlacedGroup(db: Db, plan: PlacementPlan): Promise<void> {
+    const writes: BatchItem<"sqlite">[] = plan.moved.map(
+        ({ insertableId, sortOrder }) =>
+            db
+                .update(insertables)
+                .set({ sortOrder })
+                .where(eq(insertables.id, insertableId))
+    );
+    // Configurations, favorites and recents cascade.
+    for (const ids of chunkForInArray(plan.removed)) {
+        writes.push(db.delete(insertables).where(inArray(insertables.id, ids)));
+    }
+    await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+}
+
+/** Runs `read` in a step, failing it at once on records it can't read, which every retry would read the same. */
+function nonRetryable<T>(read: () => T): T {
+    try {
+        return read();
+    } catch (error) {
+        if (error instanceof GeneratedManifestError) {
+            throw new NonRetryableError(error.message);
+        }
+        throw error;
+    }
+}

@@ -27,6 +27,7 @@ import {
 import { useIsSignedIn } from "../auth/access-level";
 import { documentLabel } from "./document-label";
 import { m } from "../../paraglide/messages";
+import { EMULATED_WORKSPACE } from "../../lib/onshape-emulation";
 
 /** A GET about the workspace; idle without one, or signed out. */
 function useWorkspaceQuery<T>(
@@ -83,6 +84,12 @@ export function useLinkSuggestionsQuery(workspace: WorkspacePath | undefined) {
         workspace,
         Infinity
     );
+}
+
+/** Testing's **Add links**: the emulated document's parent and child. */
+export async function addEmulatedLinks(): Promise<void> {
+    await apiPost("/workspace-links/emulated");
+    await refreshLinks(EMULATED_WORKSPACE);
 }
 
 async function refreshLinks(workspace: WorkspacePath): Promise<void> {

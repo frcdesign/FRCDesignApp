@@ -1,6 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/coreUtils.fs", version : "");
 
 /**
  * @param name {string} : A string used for the name. Appended to the string `"Sketch point to place "`.

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb, type Db } from "../../db/client";
@@ -67,7 +67,7 @@ downloadRoutes.post(
                 name: insertables.name,
                 libraryId: insertables.libraryId,
                 microversionId: insertables.microversionId,
-                isGenerated: insertables.isGenerated
+                isGenerated: isNotNull(insertables.partSet).mapWith(Boolean)
             })
             .from(insertables)
             .where(eq(insertables.id, insertableId))
@@ -93,7 +93,7 @@ downloadRoutes.post(
                 source: body.source
             });
 
-        // A generated part's file was built by robot-code and copied at load
+        // A generated part's file comes from the parts cache, never Onshape; one it lacks, the browser renders
         if (row.isGenerated) {
             const key = selection
                 ? toKey(normalizeSelection(selection, parameters), parameters)
@@ -112,6 +112,9 @@ downloadRoutes.post(
                     )
                 } satisfies StepExportOut);
             }
+            return c.json({
+                kind: StepExportKind.RENDER
+            } satisfies StepExportOut);
         }
 
         const translation = await startStepExport(

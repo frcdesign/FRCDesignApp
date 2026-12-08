@@ -14,6 +14,7 @@ import { appError, getAppErrorHandler } from "../../lib/errors";
 import { showLoadingToast, showSuccessToast } from "../../lib/notifications";
 import { toInsertablePath } from "../../lib/api-paths";
 import { m } from "../../paraglide/messages";
+import { renderMissing, UnbuildableError } from "../generated-parts/renderer";
 
 /** Onshape asks for polling with a backoff; most exports finish in seconds. */
 const FIRST_POLL_MS = 1000;
@@ -49,6 +50,22 @@ async function waitForExport(
     throw appError(m.downloadStepTimedOut({ name }));
 }
 
+/** Renders the part here and uploads it, after which the route answers with the stored file. */
+async function renderStep(
+    insertableId: string,
+    selection: PartialSelection | undefined,
+    name: string
+): Promise<void> {
+    try {
+        await renderMissing(insertableId, selection);
+    } catch (error) {
+        if (error instanceof UnbuildableError) {
+            throw appError(m.downloadStepUnbuildable({ name }));
+        }
+        throw error;
+    }
+}
+
 /** The route answers with an attachment, so the page stays where it is. */
 function saveFile(path: string): void {
     const link = document.createElement("a");
@@ -73,12 +90,25 @@ export function useStepExportMutation(
     return useMutation({
         mutationKey: ["step-export", insertable.id],
         mutationFn: async () => {
-            showLoadingToast(m.downloadStepExporting({ name }), toastId);
-            const answer = await apiPost<StepExportOut>(
-                "/step-export" + toInsertablePath(insertable.id),
-                { body: { selection, ...downloadArgs } }
+            showLoadingToast(
+                insertable.isGenerated
+                    ? m.downloadStepPreparing({ name })
+                    : m.downloadStepExporting({ name }),
+                toastId
             );
+            const askForExport = () =>
+                apiPost<StepExportOut>(
+                    "/step-export" + toInsertablePath(insertable.id),
+                    { body: { selection, ...downloadArgs } }
+                );
+            let answer = await askForExport();
+            if (answer.kind === StepExportKind.RENDER) {
+                await renderStep(insertable.id, selection, name);
+                answer = await askForExport();
+            }
             switch (answer.kind) {
+                case StepExportKind.RENDER:
+                    throw appError(m.downloadStepRenderFailed({ name }));
                 case StepExportKind.STORED:
                     saveFile(answer.url);
                     break;

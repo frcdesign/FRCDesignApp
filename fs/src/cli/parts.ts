@@ -5,17 +5,17 @@
  *
  * - `fs build SET` builds each Part Studio in the backend workspace (or with `--to`, another backend), named
  *   `<tab> (TEST)`, from the FeatureScript as pushed, to try a change. Nothing else is written.
- * - `fs release SET` versions the backend document, points the set's frontend document at that version, builds each
- *   Part Studio there (in the tab it was built in before, found by its key) and writes the set's manifest beside them
- *   (`<set>.parts.json`), records where they are beside their definition (`<definition>.studios.json`), and writes the
- *   definition's exports again. That's a soft release; a hard one (`--hard`) also versions the frontend. With `--to`,
- *   it does the same to a library document, a test release, and versions it, but numbers and records nothing.
+ * - `fs release SET` builds each Part Studio in the backend workspace as `<tab> (<title>)`, versions the backend
+ *   document, points the set's frontend document at that version, builds each Part Studio there (in the tab it was built
+ *   in before, found by its key), deletes the files FRCDesignApp read before release records, records where the Part
+ *   Studios are beside their definition (`<definition>.studios.json`), writes the definition's exports again, and writes
+ *   the app's release record. That's a soft release; a hard one (`--hard`) also versions the frontend.
  *
  * See docs/featurescripts/parts.md.
  */
 
 import * as fs from "node:fs";
-import { type Document, type PartSet, Role } from "./config.ts";
+import type { Config, Document, PartSet } from "./config.ts";
 import {
     type Built,
     ConfiguredStudio,
@@ -23,26 +23,42 @@ import {
     configuredStudios,
     defines,
     type Diagnosis,
+    type Location,
     LOCATIONS_SUFFIX,
     locationsPath,
+    readBackendLocations,
     readLocations
 } from "./configured-studios.ts";
 import { writeLocations } from "./configured-studios-node.ts";
 import { type Definition, loadDefinition } from "./definitions.ts";
+import { App, APPS, writeRecords } from "./records.ts";
 import {
-    checkReleaseDocument,
+    atVersion,
+    deleteFiles,
     findOrCreateFrontendStudio,
+    frontendVersionOf,
     type Log,
-    testVersionName,
+    releaseCommit,
+    releasedAt,
     versionBackend
 } from "./release.ts";
-import type { Remote, RemoteStudio } from "./remote.ts";
-import { latestRelease, nextVersion, ReleasedVersion, type VersionType } from "./versions.ts";
+import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
+import type { Remote, RemoteStudio, Version } from "./remote.ts";
+import type { RenderSource } from "./render-part.ts";
+import { renderSource } from "./render-source.ts";
+import {
+    latestRelease,
+    nextVersion,
+    parseVersionName,
+    ReleasedVersion,
+    type SemVersion,
+    type VersionType
+} from "./versions.ts";
 import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { basename, comparePaths, dirname, join } from "../util/path.ts";
-import { dumpJson, parseJson } from "../util/py-json.ts";
+import { parseJson } from "../util/py-json.ts";
 import { removeSuffix } from "../util/text.ts";
 
 export { defines, LOCATIONS_SUFFIX, writeLocations };
@@ -69,7 +85,7 @@ function exportsOf(definition: Definition): Record<string, string> {
  * the configuration rules before anything is sent to Onshape.
  */
 export async function partSetDefinitions(
-    workspace: Workspace,
+    workspace: Pick<Workspace, "config">,
     partSet: PartSet
 ): Promise<[string, ConfiguredStudio[]][]> {
     const folder = join(workspace.config.codeDir, partSet.folder);
@@ -264,19 +280,17 @@ export async function runDiagnose(
 
 // Releasing
 
-/** A part set's manifest export (`fasteners.gen.json`) is released as `fasteners.parts.json`. */
+/** A part set's manifest export, e.g. `fasteners.gen.json`, which its release record holds. */
 export const MANIFEST_SUFFIX = ".gen.json";
-export const RELEASED_MANIFEST_SUFFIX = ".parts.json";
 
-/** A release of a part set: to its frontend document, numbered (`released`), or to a library, to try it out. */
+/** A release of a part set to its frontend document. */
 export class PartReleasePlan {
     constructor(
         public partSet: PartSet,
         public studio: Studio,
         public definitions: [string, ConfiguredStudio[]][],
         public previous: ReleasedVersion | undefined,
-        /** Its version number; undefined for a library's, which isn't numbered or recorded. */
-        public released: ReleasedVersion | undefined,
+        public released: ReleasedVersion,
         /** Where it's released to. */
         public document: Document,
         /** That document's workspace. */
@@ -294,7 +308,7 @@ export function frontendOf(partSet: PartSet): Document {
     if (!partSet.frontend) {
         throw new UsageError(
             `The ${partSet.name} part set has no frontend document yet: name the one it's released to in ` +
-                `[parts.${partSet.name}] frontend (\`--to DOC\` releases it to a library meanwhile).`
+                `[parts.${partSet.name}] frontend.`
         );
     }
     return partSet.frontend;
@@ -306,14 +320,9 @@ export async function planPartRelease(
     bump: VersionType | undefined,
     document: Document
 ): Promise<PartReleasePlan> {
-    checkReleaseDocument(document, bump);
     const definitions = await partSetDefinitions(workspace, partSet);
     const studio = await featureStudio(workspace, partSet, definitions.flatMap(([, studios]) => studios));
     const target = await workspace.instanceOf(document);
-    if (document.role === Role.LIBRARY) {
-        const name = testVersionName(workspace, partSet.title);
-        return new PartReleasePlan(partSet, studio, definitions, undefined, undefined, document, target, name);
-    }
     // Numbered by the backend's versions, as the frontend has only its hard releases'
     const previous = latestRelease(partSet.title, await workspace.remote.versions(workspace.instance)) ?? undefined;
     let version;
@@ -327,63 +336,24 @@ export async function planPartRelease(
     return new PartReleasePlan(partSet, studio, definitions, previous, released, document, target, released.name);
 }
 
-/**
- * The tab each of a definition's studios was released in, in the document `target` is in, by the studio's key: where
- * it's recorded beside the definition, else the manifest released there. The key ties a studio to its tab.
- */
-export async function knownTabs(
-    remote: Remote,
-    target: InstancePath,
-    definition: string,
-    studios: readonly ConfiguredStudio[]
-): Promise<Record<string, string>> {
-    const known: Record<string, string> = {};
-    for (const [name, location] of Object.entries(readLocations(nodeFiles, definition))) {
-        if (location.documentId === target.documentId) known[name] = location.elementId;
-    }
-    if (studios.every((studio) => studio.name in known)) return known;
-    for (const name of Object.keys(exportsOf(await run(definition)))) {
-        if (!name.endsWith(MANIFEST_SUFFIX)) continue;
-        const released = await remote.readFile(target, removeSuffix(name, MANIFEST_SUFFIX) + RELEASED_MANIFEST_SUFFIX);
-        if (released === null || released === undefined) continue;
-        const text = typeof released === "string" ? released : new TextDecoder().decode(released);
-        for (const [key, studio] of Object.entries<Record<string, unknown>>(parseJson(text).studios ?? {})) {
-            if ("elementId" in studio && !(key in known)) known[key] = studio.elementId as string;
-        }
-    }
-    return known;
+/** The tab each of a definition's studios was released in, in the document `target` is in, by the studio's key. */
+export function knownTabs(target: InstancePath, definition: string): Record<string, string> {
+    return tabsIn(readLocations(nodeFiles, definition), target.documentId);
 }
 
-/**
- * A definition's manifests as released beside its Part Studios: each studio with its tab in that document
- * (`elementId`), in place of where it was last released (`location`). By the name of the tab each is uploaded to.
- */
-export function releasedManifestsFrom(
-    exported: Readonly<Record<string, string>>,
-    built: Readonly<Record<string, Pick<Built, "elementId">>>
-): Record<string, Uint8Array> {
-    const manifests: Record<string, Uint8Array> = {};
-    for (const [name, text] of Object.entries(exported)) {
-        if (!name.endsWith(MANIFEST_SUFFIX)) continue;
-        const manifest = parseJson(text);
-        for (const [key, studio] of Object.entries<Record<string, unknown>>(manifest.studios ?? {})) {
-            delete studio.location;
-            studio.elementId = built[key]!.elementId;
+/** The files a release deletes from the frontend, which FRCDesignApp read before release records. */
+async function oldFiles(plan: PartReleasePlan): Promise<string[]> {
+    const names = [`${plan.partSet.name}.render.json`];
+    for (const [definition] of plan.definitions) {
+        for (const name of Object.keys(exportsOf(await run(definition)))) {
+            if (name.endsWith(MANIFEST_SUFFIX)) names.push(removeSuffix(name, MANIFEST_SUFFIX) + ".parts.json");
         }
-        // Indented, for people reading it in Onshape
-        manifests[removeSuffix(name, MANIFEST_SUFFIX) + RELEASED_MANIFEST_SUFFIX] = new TextEncoder().encode(
-            dumpJson(manifest, 4) + "\n"
-        );
     }
-    return manifests;
+    return names;
 }
 
-export async function releasedManifests(
-    definition: string,
-    built: Readonly<Record<string, Built>>
-): Promise<Record<string, Uint8Array>> {
-    return releasedManifestsFrom(exportsOf(await run(definition)), built);
-}
+/** Where a release's render source comes from; tests, whose repos have no std, replace it. */
+export const releaseSources = { renderSource };
 
 export async function runPartRelease(
     workspace: Workspace,
@@ -394,10 +364,22 @@ export async function runPartRelease(
 ): Promise<void> {
     const remote = workspace.remoteFor(plan.document);
     const name = plan.studio.remote!.name;
-    const code = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
+    // Staging inserts a soft release from the backend's version, so it holds them
+    const inBackend: Record<string, Record<string, Built>> = {};
+    for (const [definition, studios] of plan.definitions) {
+        inBackend[definition] = await buildStudios(
+            workspace.remote,
+            workspace.instance,
+            backendStudios(plan.partSet, studios),
+            plan.studio.remote!,
+            log,
+            tabsIn(readBackendLocations(nodeFiles, definition), workspace.instance.documentId)
+        );
+    }
+    const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log);
     log(`Updating ${name} in the ${plan.label}...`);
-    await remote.push(plan.target, targetStudio.elementId, code);
+    await remote.push(plan.target, targetStudio.elementId, backend.code);
     // Its microversion as pushed, which the Part Studios insert its features at
     const pushed = (await remote.listStudios(plan.target)).find((each) => each.elementId === targetStudio.elementId)!;
     const built: [string, Record<string, Built>][] = [];
@@ -410,35 +392,183 @@ export async function runPartRelease(
                 studios,
                 pushed,
                 log,
-                await knownTabs(remote, plan.target, definition, studios),
-                // TEMP: also take a tab by its name, for documents whose tabs neither a record nor a manifest names.
-                // Every release since manifests named their tabs (2026-11-08) has both, so remove this once none
-                // predates them.
+                knownTabs(plan.target, definition),
+                // TEMP: also take a tab by its name, for documents whose tabs no record names. Every release since
+                // 2026-11-08 records them, so remove this once none predates it.
                 true
             )
         ]);
     }
-    for (const [definition, studios] of built) {
-        for (const [tab, manifest] of Object.entries(await releasedManifests(definition, studios))) {
-            log(`Writing ${tab} in the ${plan.label}...`);
-            await remote.putFile(plan.target, tab, manifest, "application/json");
-        }
-    }
+    await deleteFiles(remote, plan.target, await oldFiles(plan), plan.label, log);
 
-    // A library is always versioned, for a test FRCDesignApp to load
-    if (hard || plan.released === undefined) {
+    if (hard) {
         log(`Creating version ${plan.versionName} in the ${plan.label}...`);
         await remote.createVersion(plan.target, plan.versionName, description);
     }
-    if (plan.released === undefined) return;
+    const elements = (studios: Record<string, Built>): Record<string, string> =>
+        Object.fromEntries(Object.entries(studios).map(([key, each]) => [key, each.elementId]));
     for (const [definition, studios] of built) {
         writeLocations(
             definition,
-            plan.target.documentId,
-            Object.fromEntries(Object.entries(studios).map(([key, each]) => [key, each.elementId]))
+            { documentId: plan.target.documentId, elements: elements(studios) },
+            { documentId: workspace.instance.documentId, elements: elements(inBackend[definition]!) }
         );
         for (const exported of await writeExports(definition)) log(`Updated ${basename(exported)}`);
     }
     // Its tab has to stay put from now on (see `loadReleased`)
     workspace.state.released.add(plan.studio.remote!.elementId);
+    await writeRecords(
+        workspace.config,
+        plan.partSet.name,
+        hard ? APPS : [App.STAGING],
+        (app) => partSetRecordAt(workspace, plan.partSet, app, backend.version),
+        log
+    );
+}
+
+/** The set's studios as a release builds them in the backend: named for the set too, as sets share the backend. */
+export function backendStudios(partSet: PartSet, studios: readonly ConfiguredStudio[]): ConfiguredStudio[] {
+    return studios.map((studio) => studio.replace({ tab: `${studio.tabName} (${partSet.title})` }));
+}
+
+function tabsIn(locations: Readonly<Record<string, Location>>, documentId: string): Record<string, string> {
+    return Object.fromEntries(
+        Object.entries(locations)
+            .filter(([, location]) => location.documentId === documentId)
+            .map(([key, location]) => [key, location.elementId])
+    );
+}
+
+/** A release's folder in the parts cache. */
+export function partFilesFolder(partSet: PartSet, version: SemVersion): string {
+    return `${partSet.name}/v${version.format()}`;
+}
+
+/**
+ * Each studio's tab in a document by key: where `recorded` names one there, else the tab of its name in `instance`.
+ */
+async function locateStudios(
+    remote: Remote,
+    instance: InstancePath,
+    studios: readonly ConfiguredStudio[],
+    recorded: Readonly<Record<string, Location>>
+): Promise<Record<string, string>> {
+    const tabs = tabsIn(recorded, instance.documentId);
+    let listed: RemoteStudio[] | undefined;
+    for (const studio of studios) {
+        if (studio.name in tabs) continue;
+        listed ??= await remote.listPartStudios(instance);
+        const found = listed.find((each) => each.name === studio.tabName);
+        if (found === undefined) throw new UsageError(`No Part Studio of ${studio.name} is recorded or named ${studio.tabName}.`);
+        tabs[studio.name] = found.elementId;
+    }
+    return tabs;
+}
+
+/** Every studio's manifest entry by key, and the one manifest its definitions export less its studios. */
+async function manifestOf(definitions: readonly string[]): Promise<[Record<string, Record<string, unknown>>, Record<string, unknown>]> {
+    const manifests: Record<string, unknown>[] = [];
+    for (const definition of definitions) {
+        for (const [name, text] of Object.entries(exportsOf(await run(definition)))) {
+            if (name.endsWith(MANIFEST_SUFFIX)) manifests.push(parseJson(text));
+        }
+    }
+    if (manifests.length !== 1) {
+        throw new UsageError(`A part set's release record holds one manifest; its definitions export ${manifests.length}.`);
+    }
+    const catalog = { ...manifests[0]! };
+    const studios = (catalog.studios ?? {}) as Record<string, Record<string, unknown>>;
+    delete catalog.studios;
+    return [studios, catalog];
+}
+
+/** What of a part set's record is built offline, from the checkout: everything but what Onshape gives its studios. */
+export interface OfflinePartSet {
+    /** Each studio's manifest entry by key: its name, feature, mate connectors and records. */
+    studios: Record<string, Record<string, unknown>>;
+    catalog: Record<string, unknown>;
+    renderSource: RenderSource;
+}
+
+/** A part set's studios, catalog and render source, as a record at `partFiles` holds them. */
+export async function offlinePartSet(config: Config, partSet: PartSet, partFiles: string): Promise<OfflinePartSet> {
+    const definitions = await partSetDefinitions({ config }, partSet);
+    const [studios, catalog] = await manifestOf(definitions.map(([definition]) => definition));
+    for (const studio of Object.values(studios)) delete studio.location;
+    return { studios, catalog, renderSource: await releaseSources.renderSource(config, partSet, partFiles) };
+}
+
+/**
+ * A part set's record of a backend version releasing it, for `app`: staging's points at that version, production's at
+ * the frontend's of the same name. Its catalog, records and render source are the repo's, as the release made them.
+ */
+export async function partSetRecordAt(
+    workspace: Workspace,
+    partSet: PartSet,
+    app: App,
+    backendVersion: Version
+): Promise<ReleaseRecord> {
+    const released = parseVersionName(backendVersion.name);
+    if (released === null) throw new UsageError(`${backendVersion.name} isn't a release.`);
+    const frontend = frontendOf(partSet);
+    const frontendRemote = workspace.remoteFor(frontend);
+    const frontendWorkspace = await workspace.instanceOf(frontend);
+    const definitions = await partSetDefinitions(workspace, partSet);
+    const sourceVersion = app === App.STAGING ? backendVersion : await frontendVersionOf(workspace, frontend, backendVersion);
+    const [remote, source] =
+        app === App.STAGING
+            ? [workspace.remote, atVersion(workspace.instance, sourceVersion)]
+            : [frontendRemote, atVersion(frontendWorkspace, sourceVersion)];
+
+    const frontendTabs: Record<string, string> = {};
+    const sourceTabs: Record<string, string> = {};
+    for (const [definition, studios] of definitions) {
+        const located = await locateStudios(
+            frontendRemote,
+            app === App.STAGING ? frontendWorkspace : source,
+            studios,
+            readLocations(nodeFiles, definition)
+        );
+        Object.assign(frontendTabs, located);
+        Object.assign(
+            sourceTabs,
+            app === App.STAGING
+                ? await locateStudios(remote, source, backendStudios(partSet, studios), readBackendLocations(nodeFiles, definition))
+                : located
+        );
+    }
+
+    const [manifestStudios, catalog] = await manifestOf(definitions.map(([definition]) => definition));
+    const microversions = new Map((await remote.listPartStudios(source)).map((each) => [each.elementId, each.microversionId]));
+    const studios: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(manifestStudios)) {
+        const elementId = sourceTabs[key];
+        if (elementId === undefined) throw new UsageError(`The ${partSet.name} manifest names ${key}, which no definition builds.`);
+        const studio: Record<string, unknown> = {
+            ...entry,
+            frontendElementId: frontendTabs[key],
+            elementId,
+            microversionId: microversions.get(elementId),
+            featureId: await remote.featureIdOf(source, elementId, String(entry.feature)),
+            configuration: await remote.configuration(source, elementId)
+        };
+        delete studio.location;
+        studios[key] = studio;
+    }
+    const partFiles = partFilesFolder(partSet, released.version);
+    return parseReleaseRecord({
+        schemaVersion: RELEASE_RECORD_SCHEMA_VERSION,
+        commit: releaseCommit(workspace, backendVersion),
+        releasedAt: releasedAt(sourceVersion),
+        kind: "parts",
+        track: "released",
+        version: released.version.format(),
+        source: { documentId: source.documentId, versionId: source.instanceId },
+        set: partSet.name,
+        partFiles,
+        frontend: frontend.documentId,
+        studios,
+        catalog,
+        renderSource: await releaseSources.renderSource(workspace.config, partSet, partFiles)
+    });
 }

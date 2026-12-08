@@ -50,6 +50,7 @@ import { loadGroup } from "./load-group";
 import { ONSHAPE_STEP_RETRIES, prefixSteps } from "./steps";
 import { failFastOnLongLimits } from "../../lib/workflow-steps";
 import { ensureWebhook } from "../webhooks/registration";
+import { type PlacementGroup, placeReleasedSets } from "../releases/place";
 
 /**
  * Reloads a library's groups, all of them or the few it is given. One holds a
@@ -107,11 +108,13 @@ async function reloadGroups(
     let reported = Promise.resolve();
     const results = await Promise.all(
         params.groupIds.map(async (groupId) => {
-            const changed = await loadDocument(
-                { ...ctx, step: prefixSteps(ctx.step, `${groupId}-`) },
-                groupId,
-                params.forceReload
-            );
+            const groupCtx = {
+                ...ctx,
+                step: prefixSteps(ctx.step, `${groupId}-`)
+            };
+            const changed = params.placeOnly
+                ? await placeOnly(groupCtx, groupId)
+                : await loadDocument(groupCtx, groupId, params.forceReload);
             remaining.delete(groupId);
             const progress = { ...claim, loadingGroupIds: [...remaining] };
             reported = reported.then(() =>
@@ -138,7 +141,8 @@ async function loadDocument(
                 versionId: groups.versionId,
                 buildIssues: groups.buildIssues,
                 // A boolean: step results are persisted, and a Date isn't.
-                isHeld: isNotNull(groups.heldAt).mapWith(Boolean)
+                isHeld: isNotNull(groups.heldAt).mapWith(Boolean),
+                isContributor: groups.isContributor
             })
             .from(groups)
             .where(eq(groups.id, groupId))
@@ -147,6 +151,15 @@ async function loadDocument(
     // Deleted since the reload was asked for.
     if (!stored) {
         return false;
+    }
+    // A contributor document's group is never loaded from Onshape.
+    if (stored.isContributor) {
+        return placeGroup(ctx, {
+            libraryId,
+            groupId,
+            documentId: stored.documentId,
+            isContributor: true
+        });
     }
 
     let changed = true;
@@ -163,7 +176,7 @@ async function loadDocument(
             !hasFailedLoad(stored.buildIssues)
         ) {
             // Held by a webhook that arrived after the version it names was loaded.
-            changed =
+            const released =
                 stored.isHeld &&
                 (await ctx.step.do("release-hold", async () => {
                     const released = await releaseHold(
@@ -173,6 +186,17 @@ async function loadDocument(
                     );
                     return released.length > 0;
                 }));
+            const placed = await placeReleasedSets(
+                ctx,
+                {
+                    libraryId,
+                    groupId,
+                    documentId: stored.documentId,
+                    isContributor: false
+                },
+                { force: false }
+            );
+            changed = released || placed;
         } else {
             await loadGroup(ctx, target, forceReload);
         }
@@ -205,6 +229,51 @@ async function loadDocument(
         );
     }
     return changed;
+}
+
+/**
+ * A placement load: places the sets released for the group's document, or
+ * pushed to a contributor document's, and reads nothing from Onshape. Every
+ * studio is placed again, since a record posted again can change one without
+ * a new version.
+ */
+async function placeOnly(ctx: LoadContext, groupId: string): Promise<boolean> {
+    const stored = await ctx.step.do("read-group", () =>
+        getDb(ctx.env.DB)
+            .select({
+                documentId: groups.documentId,
+                isContributor: groups.isContributor
+            })
+            .from(groups)
+            .where(eq(groups.id, groupId))
+            .get()
+    );
+    if (!stored) {
+        return false;
+    }
+    return placeGroup(ctx, {
+        libraryId: ctx.libraryId,
+        groupId,
+        documentId: stored.documentId,
+        isContributor: stored.isContributor
+    });
+}
+
+/** Places every studio again; a failure flags the group, which keeps its studios. */
+async function placeGroup(
+    ctx: LoadContext,
+    group: PlacementGroup
+): Promise<boolean> {
+    const { groupId } = group;
+    try {
+        return await placeReleasedSets(ctx, group, { force: true });
+    } catch (error) {
+        console.error(`Failed to place releases in group ${groupId}`, error);
+        await ctx.step.do("flag-failed", () =>
+            flagFailedLoads(ctx.env, [groupId])
+        );
+        return true;
+    }
 }
 
 /**
@@ -307,6 +376,6 @@ export async function createShellGroup(
         .onConflictDoNothing();
     // Library responses are pinned to the version, so the row is unreachable until
     // it bumps. The search index is unaffected: the shell has no insertables.
-    await bumpLibraryVersion(db, params.libraryId);
-    await pushLibraryChanged(env, params.libraryId);
+    const version = await bumpLibraryVersion(db, params.libraryId);
+    await pushLibraryChanged(env, params.libraryId, version);
 }

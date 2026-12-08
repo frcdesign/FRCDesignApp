@@ -7,6 +7,8 @@ import { getSeenHints } from "../hints/store";
 import { doCallback, doSignIn } from "./onshape-oauth";
 import { endSession } from "./session";
 import { getSignInCompanyId } from "./company";
+import { isPreview } from "../environments/choice";
+import { previewSignInUrl, toLocalPath } from "../preview-auth/routes";
 
 /** The OAuth redirects, mounted at /auth. */
 export const authRoutes = getApp();
@@ -31,17 +33,11 @@ accessRoutes.get(
     }
 );
 
-/** A path within the app, so the parameter cannot forward a caller offsite. */
-function toLocalPath(redirectUrl: string | undefined): string {
-    if (!redirectUrl?.startsWith("/") || redirectUrl.startsWith("//")) {
-        return "/";
-    }
-    return redirectUrl;
-}
-
 /** GET /auth/sign-in?redirectUrl=&sessionCompanyId= */
 authRoutes.get("/sign-in", (c) => {
     const redirectUrl = toLocalPath(c.req.query("redirectUrl"));
+    // A Preview holds no OAuth client: staging signs its user in.
+    if (isPreview(c)) return c.redirect(previewSignInUrl(c, redirectUrl));
     // Absent but for an enterprise, so the user can pick their account on Onshape.
     return c.redirect(doSignIn(c, redirectUrl, getSignInCompanyId(c)));
 });
@@ -53,5 +49,6 @@ authRoutes.get("/sign-out", async (c) => {
 });
 
 authRoutes.get("/callback", async (c) => {
+    if (isPreview(c)) return c.redirect("/");
     return doCallback(c);
 });

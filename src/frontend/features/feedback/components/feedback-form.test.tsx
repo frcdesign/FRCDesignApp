@@ -15,10 +15,8 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
-import {
-    featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
-} from "../../../lib/query-keys";
+import { featureScriptsQueryKey } from "../../../lib/query-keys";
+import { seedVersions } from "../../../../__test_utils__/versions";
 import {
     DISCORD_FORUMS,
     DISCORD_INVITE_URL,
@@ -58,12 +56,18 @@ const INSERTABLE: InsertableOut = {
     supportsFasten: false,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 
 const FEATURE: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
+    addedFrom: {
+        documentId: "frontend",
+        versionId: "v-1",
+        elementId: "e-frame"
+    },
     name: "Robot frame",
     description: "Add tube.",
     isVisible: true,
@@ -147,10 +151,13 @@ describe("FeedbackForm", () => {
         const user = userEvent.setup();
         renderWithProviders(
             <FeedbackForm
-                initialTopic={FeedbackTopic.VERSION_MANAGER}
+                initialTopic={FeedbackTopic.APP}
                 source={FeedbackSource.GENERAL}
             />
         );
+        // Each utility tab is an area of its own.
+        await user.click(screen.getByRole("combobox", { name: "About" }));
+        await user.click(screen.getByRole("option", { name: "Auto Assembly" }));
         const send = screen.getByRole("button", { name: "Send" });
         const title = screen.getByRole<HTMLInputElement>("textbox", {
             name: /Title/
@@ -160,11 +167,11 @@ describe("FeedbackForm", () => {
 
         await user.type(
             screen.getByRole("textbox", { name: /Description/ }),
-            "  Pull is slow.  "
+            "  Insert is slow.  "
         );
         // A title is required, and general feedback has none until written.
         expect(send).toHaveProperty("disabled", true);
-        await user.type(title, "Slow pulls");
+        await user.type(title, "Slow inserts");
         await user.type(
             screen.getByRole("textbox", { name: /Team number/ }),
             "254"
@@ -172,11 +179,11 @@ describe("FeedbackForm", () => {
         await user.click(send);
 
         expect(sent()).toMatchObject({
-            topic: FeedbackTopic.VERSION_MANAGER,
+            topic: FeedbackTopic.AUTO_ASSEMBLY,
             category: FeedbackCategory.BUG,
             source: FeedbackSource.GENERAL,
-            title: "Slow pulls",
-            message: "Pull is slow.",
+            title: "Slow inserts",
+            message: "Insert is slow.",
             teamNumber: 254
         });
         expect(sent().part).toBeUndefined();
@@ -337,7 +344,7 @@ describe("FeedbackForm", () => {
     it("sends a FeatureScript picked under FeatureScripts, or none", async () => {
         const user = userEvent.setup();
         const queryClient = createTestQueryClient();
-        queryClient.setQueryData(featureScriptsVersionQueryKey(), 3);
+        seedVersions(queryClient, { featureScripts: 3 });
         queryClient.setQueryData(featureScriptsQueryKey(3), {
             features: [FEATURE]
         });

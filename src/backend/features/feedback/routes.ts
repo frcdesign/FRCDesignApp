@@ -19,6 +19,11 @@ import { buildReportMessage, postToDiscord, type Report } from "./discord";
 import { ANY_LIBRARY, findReportedPart } from "./reported-part";
 import { findReportedFeatureScript } from "./reported-featurescript";
 import { reporterKey, takeReportSlot } from "./rate-limit";
+import {
+    errorSignature,
+    findPostedError,
+    rememberPostedError
+} from "./duplicates";
 
 export const feedbackRoutes = getApp();
 
@@ -120,9 +125,19 @@ feedbackRoutes.post("/feedback", validate("json", feedbackBody), async (c) => {
         diagnostics: body.diagnostics,
         createdAt: new Date()
     };
+    const signature = await errorSignature(body);
+    const postedId =
+        signature === undefined
+            ? undefined
+            : await findPostedError(c.env.KV, signature);
     // To Workers Logs, so a report can be looked up there by its id.
-    console.log({ event: "report", userId, ...report });
-    await postToDiscord(webhookUrl, buildReportMessage(report));
+    console.log({ event: "report", userId, duplicateOf: postedId, ...report });
+    if (postedId === undefined) {
+        await postToDiscord(webhookUrl, buildReportMessage(report));
+        if (signature !== undefined) {
+            await rememberPostedError(c.env.KV, signature, reportId);
+        }
+    }
 
     await trackReport(c, {
         id: reportId,
@@ -135,5 +150,5 @@ feedbackRoutes.post("/feedback", validate("json", feedbackBody), async (c) => {
         part,
         featureType: featureScript?.featureType
     });
-    return c.json({ reportId } satisfies FeedbackOut);
+    return c.json({ reportId: postedId ?? reportId } satisfies FeedbackOut);
 });

@@ -76,6 +76,14 @@ export function downloadFile(api: Api, elementPath: ElementPath): Promise<Uint8A
     });
 }
 
+/** A tab's thumbnail at a size (`WxH`), as Onshape renders it. */
+export function getElementThumbnail(api: Api, elementPath: ElementPath, size: string): Promise<Uint8Array> {
+    return api.get(apiPath("thumbnails", elementPath, "element", `s/${size}`), {
+        headers: { Accept: "*/*" },
+        raw: true
+    });
+}
+
 // Documents
 
 /** Fetches all elements (tabs) in a document, with each one's microversion. Anonymous for public documents. */

@@ -2,12 +2,12 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 // Exports Fit and SplineType, parameter types
-export import(path : "926d933eb33b11a3452660fd", version : "4283a0cea8f16367032c5114");
-export import(path : "6e24956e9977116c79280620", version : "4bf61c29c6573723844585f5");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
-import(path : "eb11a2948f8123134339137f", version : "2209aff42808fb5a7c367b91");
+export import(path : "core/fit.fs", version : "");
+export import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
+import(path : "core/coreUtils.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
 // SplineXS bores at each standard fit
-import(path : "35acc10879cd067431ae1122", version : "ad6db8d328f9066cba1a5714");
+import(path : "core/boreProfiles.gen.fs", version : "");
 
 /**
  * Bores through parts on a shaft (sprockets, gears, and the like): a hex, round, or spline bore, and optionally an

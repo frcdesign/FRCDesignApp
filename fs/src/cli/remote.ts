@@ -9,6 +9,8 @@ import {
     createVersion,
     deleteElement,
     downloadFile,
+    getElementThumbnail,
+    getConfiguration,
     getContents,
     getDefaultWorkspace,
     getDocument,
@@ -89,7 +91,9 @@ export class Version {
     constructor(
         public id: string,
         public name: string,
-        public description = ""
+        public description = "",
+        /** When Onshape made it, ISO 8601. */
+        public createdAt?: string
     ) {}
 }
 
@@ -108,6 +112,10 @@ export class RemoteDocument {
 export interface Remote {
     /** Lists the Feature Studios in a document, with their microversions (but not folders). */
     listStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** Lists the Part Studios in a document, with their microversions (anonymous). */
+    listPartStudios(instance: InstancePath): Promise<RemoteStudio[]>;
+    /** A Part Studio's configuration as Onshape stores it. */
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>>;
     /** Maps element ids to the folders containing them, outermost first. */
     studioFolders(instance: InstancePath): Promise<Map<string, string[]>>;
     pull(instance: InstancePath, elementId: string): Promise<string>;
@@ -134,16 +142,16 @@ export interface Remote {
     uploadImage(instance: InstancePath, name: string, data: Uint8Array): Promise<RemoteImage>;
     /** Replaces an image tab's file, returning its new microversion. */
     updateImage(instance: InstancePath, elementId: string, name: string, data: Uint8Array): Promise<RemoteImage>;
-    /** Writes a file to the tab of that name, which it creates if there's none (2 calls, 1 anonymous); its id. */
-    putFile(instance: InstancePath, name: string, data: Uint8Array, contentType: string): Promise<string>;
     /** Every tab in tab-bar order, with its folders (see frontend.ts). */
     frontendTabs(instance: InstancePath): Promise<FrontendTab[]>;
+    /** A tab's thumbnail at a size (`WxH`), as Onshape renders it. */
+    thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array>;
     /** Whether a Part Studio has any features (an anonymous call, for a document anyone with the link can open). */
     hasFeatures(instance: InstancePath, elementId: string): Promise<boolean>;
+    /** The id of a Part Studio's one feature of a type, or undefined without one. */
+    featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined>;
     /** Creates an empty Part Studio at the top level; returns its element id. */
     createPartStudio(instance: InstancePath, name: string): Promise<string>;
-    /** The file in the blob tab named `name`, or null without one. */
-    readFile(instance: InstancePath, name: string): Promise<Uint8Array | null>;
     /** Makes a configured Part Studio in a workspace, from a Feature Studio there (4 or 5 calls). */
     buildStudio(
         instance: InstancePath,
@@ -163,6 +171,15 @@ export class OnshapeRemote implements Remote {
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
         const elements = await getDocumentElements(this.api, instance, ElementType.FEATURE_STUDIO);
         return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    async listPartStudios(instance: InstancePath): Promise<RemoteStudio[]> {
+        const elements = await getDocumentElements(this.api, instance, ElementType.PART_STUDIO);
+        return elements.map((element) => new RemoteStudio(element.id, element.name, element.microversionId));
+    }
+
+    configuration(instance: InstancePath, elementId: string): Promise<Record<string, unknown>> {
+        return getConfiguration(this.api, ElementPath.fromInstance(instance, elementId));
     }
 
     async studioFolders(instance: InstancePath): Promise<Map<string, string[]>> {
@@ -200,13 +217,13 @@ export class OnshapeRemote implements Remote {
 
     async versions(instance: InstancePath): Promise<Version[]> {
         return (await getVersions(this.api, instance)).map(
-            (version) => new Version(version.id, version.name, version.description || "")
+            (version) => new Version(version.id, version.name, version.description || "", version.createdAt)
         );
     }
 
     async createVersion(instance: InstancePath, name: string, description: string): Promise<Version> {
         const response = await createVersion(this.api, instance, name, description);
-        return new Version(response.id, response.name, description);
+        return new Version(response.id, response.name, description, response.createdAt);
     }
 
     latestStdVersion(): Promise<string> {
@@ -253,23 +270,6 @@ export class OnshapeRemote implements Remote {
         return new RemoteImage(response.id, response.name, response.microversionId, contentType);
     }
 
-    private async blobTabs(instance: InstancePath, name: string): Promise<string[]> {
-        const tabs = (await getDocumentElements(this.api, instance, ElementType.BLOB))
-            .filter((element) => element.name === name)
-            .map((element) => element.id);
-        if (tabs.length > 1) throw new Error(`The document has ${tabs.length} tabs named ${name}; delete all but one.`);
-        return tabs;
-    }
-
-    async putFile(instance: InstancePath, name: string, data: Uint8Array, contentType: string): Promise<string> {
-        const tabs = await this.blobTabs(instance, name);
-        if (tabs.length) {
-            const path = ElementPath.fromInstance(instance, tabs[0]!);
-            return (await uploadFileUpdateElement(this.api, path, name, data, contentType)).id;
-        }
-        return (await uploadFileCreateElement(this.api, instance, name, data, contentType)).id;
-    }
-
     async frontendTabs(instance: InstancePath): Promise<FrontendTab[]> {
         const { tabsInOrder } = await import("./frontend.ts");
         const tabs = await getDocumentElements(this.api, instance);
@@ -284,19 +284,23 @@ export class OnshapeRemote implements Remote {
         return tabsInOrder(tabs, root);
     }
 
+    thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array> {
+        return getElementThumbnail(this.api, ElementPath.fromInstance(instance, elementId), size);
+    }
+
     async hasFeatures(instance: InstancePath, elementId: string): Promise<boolean> {
         const features = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
         return Boolean(features.features?.length);
     }
 
-    async createPartStudio(instance: InstancePath, name: string): Promise<string> {
-        return (await createPartStudio(this.api, instance, name)).id;
+    async featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined> {
+        const list = await getFeatures(this.api, ElementPath.fromInstance(instance, elementId));
+        const features: { featureId: string; featureType: string }[] = list.features ?? [];
+        return features.find((feature) => feature.featureType === featureType)?.featureId;
     }
 
-    async readFile(instance: InstancePath, name: string): Promise<Uint8Array | null> {
-        const tabs = await this.blobTabs(instance, name);
-        if (!tabs.length) return null;
-        return downloadFile(this.api, ElementPath.fromInstance(instance, tabs[0]!));
+    async createPartStudio(instance: InstancePath, name: string): Promise<string> {
+        return (await createPartStudio(this.api, instance, name)).id;
     }
 
     async buildStudio(

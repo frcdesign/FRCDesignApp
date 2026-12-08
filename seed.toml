@@ -1,0 +1,23 @@
+# The documents a PR environment's seed is loaded from (see docs/architecture/environments.md, "The seed"). The owner
+# rebuilds the seed from this with the "Rebuild seed" workflow, which spends their Onshape calls.
+#
+# Each group is one library's document. One fs.toml names is named the same (`document`, from its [documents]);
+# any other is its url. `version` pins the version the seed loads, so a rebuild loads the same; without one, the
+# build loads the latest and prints it to pin here. Every library needs at least one group.
+
+# FeatureScript-backed part sets, each spread over several frontend documents.
+[[groups]]
+library = "frc-design-lib"
+document = "frcdesignlib-fasteners"
+
+[[groups]]
+library = "frc-design-lib"
+document = "frcdesignlib-shafts"
+
+[[groups]]
+library = "config-lib"
+document = "configlib-fasteners"
+
+[[groups]]
+library = "config-lib"
+document = "configlib-shafts"

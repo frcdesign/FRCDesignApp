@@ -101,7 +101,7 @@ export function LibraryUsesChart({
     );
 }
 
-/** By month, since the championship moves within its month each year. */
+/** Kickoff on its day; the championship by month, since it moves within it each year. */
 function seasonLines(
     programs: Program[] | undefined,
     points: BucketPoint[]
@@ -112,8 +112,13 @@ function seasonLines(
     const last = buckets[buckets.length - 1];
 
     const labels = new Map<string, string[]>();
-    const mark = (month: string, label: string) => {
-        const bucket = buckets.find((candidate) => candidate.startsWith(month));
+    // The bucket holding `day`; else, as for a month, the first bucket in its month.
+    const mark = (day: string, label: string) => {
+        const month = day.slice(0, 7);
+        const bucket =
+            buckets.findLast(
+                (candidate) => candidate <= day && candidate.startsWith(month)
+            ) ?? buckets.find((candidate) => candidate.startsWith(month));
         if (bucket === undefined) return;
         const existing = labels.get(bucket) ?? [];
         if (!existing.includes(label)) labels.set(bucket, [...existing, label]);
@@ -121,7 +126,7 @@ function seasonLines(
 
     for (const program of programs) {
         for (const season of seasonsBetween(program, first, last)) {
-            mark(season.startMonth, `${program} kickoff`);
+            mark(season.from, `${program} kickoff`);
             // Both programs close at the same event, so this deduplicates.
             mark(season.endMonth, "Championship");
         }

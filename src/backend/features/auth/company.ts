@@ -10,8 +10,8 @@ export function getDocumentCompanyId(c: AppContext): string {
 }
 
 /**
- * The company the caller's Onshape session is in, from the extension's
- * `{$sessionCompanyId}`: an enterprise's, and `cad` everywhere else, a
+ * The company the caller's Onshape session is in, which Onshape adds to the
+ * launch as `sessionCompanyId`: an enterprise's, and `cad` everywhere else, a
  * classroom included.
  */
 export function getSessionCompanyId(c: AppContext): string {

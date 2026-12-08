@@ -1,0 +1,8 @@
+{
+    "extends": "../../tsconfig.fs.json",
+    "compilerOptions": {
+        "composite": false,
+        "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.renderer.tsbuildinfo"
+    },
+    "include": ["server.ts"]
+}

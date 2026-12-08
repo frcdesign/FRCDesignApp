@@ -27,7 +27,11 @@ import { OnshapeApiError } from "../../lib/onshape/client";
 import { ThumbnailSize } from "./contract";
 import { thumbnailKey } from "./keys";
 import { reloadGroupThumbnail, reloadInsertableThumbnail } from "./reload";
-import { saveGeneratedSet } from "../generated-parts/store";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
+import { putPartFile } from "../generated-parts/parts-cache";
+import { PartFileKind } from "../generated-parts/render-contract";
+import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 
 const db = getDb(env.DB);
 const MAIN_WORKSPACE = "w-main";
@@ -39,6 +43,8 @@ function mockThumbnails(answer: () => Promise<ArrayBuffer>) {
 }
 
 const rendered = () => Promise.resolve(new ArrayBuffer(4));
+/** The released studio the row is placed as. */
+const SCREW_STUDIO = { set: "fasteners", studioKey: "screw", sortOrder: 0 };
 const missing = () =>
     Promise.reject(new OnshapeApiError("Onshape API error 404: nope", 404));
 
@@ -93,36 +99,29 @@ describe("reloading a thumbnail", () => {
         expect(row?.buildIssues).toEqual([]);
     });
 
-    it("copies a generated part's from its release's files, asking Onshape nothing", async () => {
+    it("copies a generated part's from the parts cache, asking Onshape nothing", async () => {
         const calls = mockThumbnails(rendered);
-        await saveInsertable(
-            db,
-            target,
-            parsedInsertable({ isGenerated: true })
+        await saveInsertable(db, target, parsedInsertable(), SCREW_STUDIO);
+        await storePartSet(db, env.PARTS, partSetRecord());
+        const part = {
+            release: "fasteners/v1.0.0",
+            studio: "screw",
+            key: DEFAULT_CONFIGURATION_KEY
+        };
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.LARGE,
+            new TextEncoder().encode("large"),
+            "test"
         );
-        await saveGeneratedSet(db, {
-            libraryId: TEST_LIBRARY_ID,
-            set: "fasteners",
-            groupId: TEST_GROUP_ID,
-            features: {
-                screw: { elementId: target.elementPath.elementId, type: "s" }
-            },
-            catalog: { partFiles: "fasteners/v1.0.0" }
-        });
-        await env.PARTS.put(
-            "fasteners/v1.0.0/index.json",
-            JSON.stringify({
-                configurations: [
-                    {
-                        studio: "screw",
-                        configuration: {},
-                        files: { "300x300": "large.png", "70x40": "small.png" }
-                    }
-                ]
-            })
+        await putPartFile(
+            env.PARTS,
+            part,
+            PartFileKind.SMALL,
+            new TextEncoder().encode("small"),
+            "test"
         );
-        await env.PARTS.put("fasteners/v1.0.0/large.png", "large");
-        await env.PARTS.put("fasteners/v1.0.0/small.png", "small");
 
         await reloadInsertableThumbnail(
             db,
@@ -145,23 +144,10 @@ describe("reloading a thumbnail", () => {
         expect((await readRow())?.buildIssues).toEqual([]);
     });
 
-    it("asks Onshape when a generated part's release files are missing", async () => {
+    it("never asks Onshape for a generated part's, though the parts cache lacks them", async () => {
         const calls = mockThumbnails(rendered);
-        await saveInsertable(
-            db,
-            target,
-            parsedInsertable({ isGenerated: true })
-        );
-        await saveGeneratedSet(db, {
-            libraryId: TEST_LIBRARY_ID,
-            set: "fasteners",
-            groupId: TEST_GROUP_ID,
-            features: {
-                screw: { elementId: target.elementPath.elementId, type: "s" }
-            },
-            // Its index was never uploaded
-            catalog: { partFiles: "fasteners/v1.0.0" }
-        });
+        await saveInsertable(db, target, parsedInsertable(), SCREW_STUDIO);
+        await storePartSet(db, env.PARTS, partSetRecord());
 
         await reloadInsertableThumbnail(
             db,
@@ -172,7 +158,7 @@ describe("reloading a thumbnail", () => {
             env.PARTS
         );
 
-        expect(calls).toHaveBeenCalled();
+        expect(calls).not.toHaveBeenCalled();
         const row = await readRow();
         expect(row?.smallThumbnailUrl).toContain(target.elementPath.elementId);
         expect(row?.buildIssues).toEqual([]);

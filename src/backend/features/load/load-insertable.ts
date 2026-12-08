@@ -1,13 +1,18 @@
-import { NonRetryableError } from "cloudflare:workflows";
 import { eq } from "drizzle-orm";
-import { generatedFeatures } from "../generated-parts/store";
+import { releasedStudioFeatures } from "../releases/store";
 import { type Db, getDb } from "../../db/client";
 import {
     type Configuration,
+    DEFAULT_CONFIGURATION_KEY,
     type PartMetadata,
     type ConfigurationParameter,
     type PartialSelection
 } from "../configurations/contract";
+import {
+    normalizeSelection,
+    toKey,
+    toSelection
+} from "../configurations/selection";
 import {
     addBuildIssue,
     type BuildIssue,
@@ -18,27 +23,22 @@ import { ElementType } from "../../lib/onshape/element-type";
 import type { IndexingSettings } from "../build-checker/contract";
 import type { FastenInfo } from "../library/insertables/fasten";
 import type { ThumbnailUrls } from "../thumbnails/contract";
+import type { ThumbnailSubject } from "../thumbnails/keys";
 import type { Vendor } from "../library/vendors";
 import { configurations, insertables } from "../../db/schema";
 import { thumbnailUrls, uploadThumbnails } from "../thumbnails/store";
 import {
     batches,
-    copyPartFiles,
-    readStudioFiles
-} from "../generated-parts/part-files";
+    cachedConfigurations,
+    COPIES_AT_ONCE,
+    serveCachedFile
+} from "../generated-parts/parts-cache";
+import { createLimiter } from "../../lib/limiter";
+import { PART_FILE_KINDS } from "../generated-parts/render-contract";
+import { queueRenders } from "../generated-parts/renderer-container";
 import { getConfiguration } from "../../lib/onshape/endpoints/configurations";
 import { getParts } from "../../lib/onshape/endpoints/parts";
 import { checkInsertable } from "../build-checker/checks";
-import { generatedConfiguration } from "../generated-parts/records";
-import {
-    type GeneratedFeature,
-    GeneratedManifestError,
-    type GeneratedTab,
-    parseManifest,
-    releasedStudio,
-    type ReleasedStudio
-} from "../generated-parts/manifest";
-import { getBlobText } from "../../lib/onshape/endpoints/blob-elements";
 import { parseOnshapeConfiguration } from "./parse-configuration";
 import { parseVendors } from "./parse-vendors";
 import {
@@ -72,8 +72,6 @@ export interface ParsedInsertable {
     /** The element's own part data; null when nothing was probed. */
     partMetadata: PartMetadata | null;
     configuration: Configuration;
-    /** Whether it's a Part Studio `fs` generates, rather than one modeled by hand. */
-    isGenerated: boolean;
 }
 
 /** The user-owned flags that decide how much of a load runs. */
@@ -90,7 +88,6 @@ interface ProbedInsertable {
     hasParts: boolean;
     partMetadata: PartMetadata | null;
     configuration: Configuration;
-    isGenerated: boolean;
     /** Everything raised so far; the thumbnail check adds its own. */
     buildIssues: BuildIssue[];
 }
@@ -106,12 +103,7 @@ export async function loadInsertable(
 
     // Nothing is asked for an empty studio, which renders to nothing at all.
     const thumbnailUrls = probed.hasParts
-        ? ((await copyPartFilesSteps(
-              ctx,
-              target,
-              probed.configuration.parameters
-          )) ??
-          (await uploadThumbnailsStep(
+        ? await uploadThumbnailsStep(
               ctx,
               `thumbnail-${insertableId}`,
               async () =>
@@ -122,7 +114,7 @@ export async function loadInsertable(
                       target.elementWorkspacePath,
                       target.microversionId
                   )
-          )))
+          )
         : null;
 
     const parsed: ParsedInsertable = {
@@ -137,8 +129,7 @@ export async function loadInsertable(
             ...probed.buildIssues
         ),
         partMetadata: probed.partMetadata,
-        configuration: probed.configuration,
-        isGenerated: probed.isGenerated
+        configuration: probed.configuration
     };
 
     await ctx.step.do(`save-${insertableId}`, () =>
@@ -157,55 +148,33 @@ async function probeInsertable(
 
     const parameters = await parseConfigurationStep(ctx, target);
 
-    // Its records are its manifest's, released with its configuration
-    const released = target.generated
-        ? await readReleasedStudioStep(ctx, target, target.generated)
-        : undefined;
-    const generated =
-        released && generatedConfiguration(parameters, released.records);
-
-    const vendors = generated
-        ? generated.vendors
-        : parseVendors(target.name, parameters);
+    const vendors = parseVendors(target.name, parameters);
 
     const fasten = decideFasten(
         flags.fastenDisabled
             ? undefined
-            : ((await findMateConnectorStep(
-                  ctx,
-                  target,
-                  released && {
-                      elementId: elementPath.elementId,
-                      type: released.feature,
-                      mateConnector: released.mateConnector
-                  }
-              )) ?? undefined)
+            : ((await findMateConnectorStep(ctx, target)) ?? undefined)
     );
 
     const parts = await readPartsStep(ctx, target);
     const { isOpenComposite } = parts;
     const hasParts = !hasBuildIssue(parts.buildIssues, BuildIssueType.NO_PARTS);
 
-    // A generated studio indexes every configuration, whatever its count or the admin's settings
-    const indexing = generated
-        ? { shouldIndex: false, configurations: [], buildIssues: [] }
-        : decideIndexing(parameters, flags);
+    const indexing = decideIndexing(parameters, flags);
 
-    const recordsResult = generated
-        ? { ...generated, buildIssues: [] }
-        : indexing.shouldIndex
-          ? await loadConfigurationRecords(
-                ctx,
-                insertableId,
-                {
-                    elementPath,
-                    elementType: target.elementType,
-                    isOpenComposite
-                },
-                parameters,
-                indexing.configurations
-            )
-          : NO_RECORDS;
+    const recordsResult = indexing.shouldIndex
+        ? await loadConfigurationRecords(
+              ctx,
+              insertableId,
+              {
+                  elementPath,
+                  elementType: target.elementType,
+                  isOpenComposite
+              },
+              parameters,
+              indexing.configurations
+          )
+        : NO_RECORDS;
 
     return {
         vendors,
@@ -214,7 +183,6 @@ async function probeInsertable(
         hasParts,
         partMetadata: recordsResult.partMetadata,
         configuration: { parameters, records: recordsResult.records },
-        isGenerated: released !== undefined,
         buildIssues: addBuildIssue(
             hasParts ? [] : parts.buildIssues,
             ...recordsResult.buildIssues,
@@ -224,108 +192,85 @@ async function probeInsertable(
     };
 }
 
-/**
- * A generated studio's thumbnails, every configuration's, copied from the files
- * its release uploaded. Undefined when it has none, or they lack the default's,
- * which the load then asks Onshape for.
- */
-async function copyPartFilesSteps(
-    ctx: LoadContext,
-    { insertableId, generated, elementPath, microversionId }: InsertableTarget,
-    parameters: ConfigurationParameter[]
-): Promise<ThumbnailUrls | undefined> {
-    const partFiles = generated?.partFiles;
-    if (!generated || partFiles === undefined) {
-        return undefined;
-    }
-    const subject = { elementId: elementPath.elementId, microversionId };
-    try {
-        const configurations = await ctx.step.do(
-            `part-files-${insertableId}`,
-            async () => {
-                try {
-                    return await readStudioFiles(
-                        ctx.env.PARTS,
-                        partFiles,
-                        generated.key
-                    );
-                } catch (error) {
-                    // Every retry would read the same index
-                    if (error instanceof GeneratedManifestError) {
-                        throw new NonRetryableError(error.message);
-                    }
-                    throw error;
-                }
-            }
-        );
-        let hasDefault = false;
-        for (const [index, batch] of batches(configurations).entries()) {
-            const copied = await ctx.step.do(
-                `part-files-${insertableId}-${index}`,
-                () =>
-                    copyPartFiles(
-                        ctx.env.PARTS,
-                        ctx.env.BLOB,
-                        partFiles,
-                        batch,
-                        subject,
-                        parameters
-                    )
-            );
-            hasDefault ||= copied;
-        }
-        return hasDefault
-            ? thumbnailUrls(subject.elementId, subject.microversionId)
-            : undefined;
-    } catch (error) {
-        console.error(`Failed to copy part files: ${partFiles}`, error);
-        return undefined;
-    }
+/** Where a generated studio's files are in the parts cache, and which insertable serves them. */
+export interface PartFilesTarget {
+    insertableId: string;
+    /** Its release's folder; undefined for a release naming none. */
+    release?: string;
+    studio: string;
+    /** Its tab, where its files are served from. */
+    subject: ThumbnailSubject;
 }
 
-/** Its studio's part of the manifest released beside it, as a step returns at most 1 MiB. */
-function readReleasedStudioStep(
+/**
+ * A generated studio's files, every configuration the parts cache holds,
+ * copied to where the app serves them. Its urls are the default's whether or
+ * not that's cached yet: a miss is rendered by the browser, or the renderer
+ * Container, and served from then on.
+ */
+export async function cachePartFilesSteps(
     ctx: LoadContext,
-    target: InsertableTarget,
-    generated: GeneratedTab
-): Promise<ReleasedStudio> {
-    return ctx.step.do(
-        `generated-${target.insertableId}`,
-        { retries: ONSHAPE_STEP_RETRIES },
-        async () => {
-            const text = await getBlobText(
-                await getOnshapeApiFromContext(ctx),
-                {
-                    ...target.elementPath,
-                    elementId: generated.manifestElementId
-                }
-            );
-            return nonRetryable(() =>
-                releasedStudio(
-                    parseManifest(text, `${generated.set}'s manifest`),
-                    generated
+    { insertableId, release, studio, subject }: PartFilesTarget,
+    { parameters, records }: Configuration
+): Promise<ThumbnailUrls> {
+    if (release === undefined) {
+        return thumbnailUrls(subject.elementId, subject.microversionId);
+    }
+    const cached = await ctx.step.do(`part-files-${insertableId}`, async () =>
+        [...(await cachedConfigurations(ctx.env.PARTS, release, studio))].map(
+            ([key, kinds]) => ({ key, kinds: [...kinds] })
+        )
+    );
+    for (const [index, batch] of batches(cached).entries()) {
+        await ctx.step.do(`part-files-${insertableId}-${index}`, async () => {
+            const limit = createLimiter(COPIES_AT_ONCE);
+            await Promise.all(
+                batch.flatMap(({ key, kinds }) =>
+                    kinds.map((kind) =>
+                        limit(() =>
+                            serveCachedFile(
+                                ctx.env.PARTS,
+                                ctx.env.BLOB,
+                                { release, studio, key },
+                                kind,
+                                subject
+                            )
+                        )
+                    )
                 )
             );
-        }
-    );
-}
-
-/** Runs `read` in a step, failing it at once on a manifest it can't read, which every retry would read the same. */
-export function nonRetryable<T>(read: () => T): T {
-    try {
-        return read();
-    } catch (error) {
-        if (error instanceof GeneratedManifestError) {
-            throw new NonRetryableError(error.message);
-        }
-        throw error;
+        });
     }
+    // Every configuration the cache lacks a file of, for the renderer Container
+    await ctx.step.do(`part-renders-${insertableId}`, async () => {
+        const complete = new Set(
+            cached
+                .filter(({ kinds }) => kinds.length === PART_FILE_KINDS.length)
+                .map(({ key }) => key)
+        );
+        const jobs = (records.length ? records : [{ values: {} }]).flatMap(
+            ({ values }) => {
+                const choices = normalizeSelection(
+                    toSelection(values, parameters),
+                    parameters
+                );
+                const key = parameters.length
+                    ? toKey(choices, parameters)
+                    : DEFAULT_CONFIGURATION_KEY;
+                return complete.has(key)
+                    ? []
+                    : [{ release, studio, key, choices, subject }];
+            }
+        );
+        await queueRenders(ctx.env, jobs);
+    });
+    return thumbnailUrls(subject.elementId, subject.microversionId);
 }
 
 /** A new insertable has no row, so it gets the defaults the save writes. */
 function readFlagsStep(
     ctx: LoadContext,
-    { insertableId, generated }: InsertableTarget
+    { insertableId }: InsertableTarget
 ): Promise<InsertableFlags> {
     return ctx.step.do(`flags-${insertableId}`, async () => {
         const row = await getDb(ctx.env.DB)
@@ -337,13 +282,13 @@ function readFlagsStep(
             .from(insertables)
             .where(eq(insertables.id, insertableId))
             .get();
-        const flags = row ?? {
-            fastenDisabled: false,
-            indexConfigurations: false,
-            excludedParameterIds: []
-        };
-        // A generated studio's part makes a mate connector, and always fastens
-        return generated ? { ...flags, fastenDisabled: false } : flags;
+        return (
+            row ?? {
+                fastenDisabled: false,
+                indexConfigurations: false,
+                excludedParameterIds: []
+            }
+        );
     });
 }
 
@@ -397,15 +342,10 @@ function readPartsStep(
     );
 }
 
-/**
- * Null when there is none: a step's result can't be undefined. `ownFeature`: a
- * generated studio's feature, which its own load knows before any set naming it
- * is stored.
- */
+/** Null when there is none: a step's result can't be undefined. */
 function findMateConnectorStep(
     ctx: LoadContext,
-    { insertableId, elementPath, elementType }: InsertableTarget,
-    ownFeature: GeneratedFeature | undefined
+    { insertableId, elementPath, elementType }: InsertableTarget
 ): Promise<MateConnector | null> {
     return ctx.step.do(
         `fasten-${insertableId}`,
@@ -415,25 +355,33 @@ function findMateConnectorStep(
                 await getOnshapeApiFromContext(ctx),
                 elementPath,
                 elementType,
-                [
-                    ...(await generatedFeatures(getDb(ctx.env.DB))),
-                    ...(ownFeature ? [ownFeature] : [])
-                ]
+                await releasedStudioFeatures(getDb(ctx.env.DB))
             )) ?? null
     );
 }
 
+/** A placed studio's set and key, and where it sits in its group, which placement decides. */
+export interface PlacedStudio {
+    set: string;
+    studioKey: string;
+    sortOrder: number;
+}
+
 /**
  * Only `parsed` is overwritten, so a reload keeps the user's flags. Sort order
- * is maintained by the group's save, which knows the tab order.
+ * is maintained by the group's save, which knows the tab order, but for a
+ * placed studio's.
  */
 export async function saveInsertable(
     db: Db,
     target: InsertableTarget,
-    parsed: ParsedInsertable
+    parsed: ParsedInsertable,
+    placed?: PlacedStudio
 ): Promise<void> {
     const configuration = parsed.configuration;
     const reloaded = {
+        documentId: target.elementPath.documentId,
+        elementId: target.elementPath.elementId,
         name: target.name,
         elementType: target.elementType,
         microversionId: target.microversionId,
@@ -445,11 +393,15 @@ export async function saveInsertable(
         fastenInfo: parsed.fastenInfo,
         isOpenComposite: parsed.isOpenComposite,
         partMetadata: parsed.partMetadata,
-        isGenerated: parsed.isGenerated,
+        partSet: placed?.set ?? null,
+        studioKey: placed?.studioKey ?? null,
         buildIssues: parsed.buildIssues,
         lastLoadedAt: new Date(),
         // Not an editor's to change: a generated part fastens
-        ...(target.generated !== undefined && { fastenDisabled: false })
+        ...(placed !== undefined && {
+            fastenDisabled: false,
+            sortOrder: placed.sortOrder
+        })
     };
 
     const insertableWrite = db
@@ -458,8 +410,6 @@ export async function saveInsertable(
             id: target.insertableId,
             libraryId: target.libraryId,
             groupId: target.groupId,
-            documentId: target.elementPath.documentId,
-            elementId: target.elementPath.elementId,
             sortOrder: target.sortOrder,
             // Only on insert, so an existing row keeps the user's choices.
             isVisible: false,

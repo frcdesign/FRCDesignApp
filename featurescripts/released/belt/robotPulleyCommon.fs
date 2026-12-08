@@ -2,8 +2,8 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 export import(path : "onshape/std/persistentCoordSystem.fs", version : "2960.0");
 
-import(path : "00b10ef1fb1a7418097fc0af", version : "2994750994597bce75afd4a7");
-import(path : "948c83c1b1ac83de4ccf921b", version : "5bd77bd9ef3230343bfbc217");
+import(path : "released/belt/robotBeltCommon.fs", version : "");
+import(path : "core/unitSystem.fs", version : "");
 
 export const PULLEY_TEETH_BOUNDS = { (unitless) : [2, 24, 1e50] } as IntegerBoundSpec;
 

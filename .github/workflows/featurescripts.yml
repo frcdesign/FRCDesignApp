@@ -4,7 +4,7 @@ name: FeatureScripts
 on:
   pull_request:
   push:
-    branches: [cert]
+    branches: [staging]
 
 jobs:
   checks:

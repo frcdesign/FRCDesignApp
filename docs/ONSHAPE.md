@@ -56,9 +56,19 @@ them and the urls they become.
   in the body as well as the document in the path, and needs write on the
   document — _documented_. Onshape's own dialog suggests `V<n>`, one past the
   highest such name — _observed_.
+  Whether two versions of a document may share a name is _unverified_: a
+  Preview's push adds " (2)" to a name already taken
+  ([releases.md](./architecture/releases.md#whats-built)).
+- **A new document** is made by `POST /documents` with its `name` and
+  `isPublic`, owned by the signed-in user, and answers it with its `id` —
+  _unverified_: the trimmed spec in `fs/src/onshape-api/reference/` leaves it out. Create document uses it with `isPublic: false`
+  ([environments.md](./architecture/environments.md)).
 - **Contents** (`GET /documents/d/{did}/{wvm}/{wvmid}/contents`) answers a
   folder tree in tab-bar order and a flat list of elements. Some tabs are in
   the flat list and missing from the tree — _observed_.
+- **Folders and tab order** are read-only to the API: no endpoint makes a
+  folder, moves a tab into one or reorders tabs. `moveelement` only moves tabs
+  between documents — _documented_, by their absence from the OpenAPI spec.
 - **A few endpoints take a bare document id with no `/d/`**:
   `GET /documents/{did}` and `GET /documents/{did}/permissionset` —
   _documented_.
@@ -211,10 +221,9 @@ the app makes of them.
   account and a classroom alike — _observed_.
 - **A launch** carries `companyId`, the company that owns the document (`cad`
   for a personal one), and `sessionCompanyId`, the company the caller's session
-  is in: an enterprise's id, and `cad` everywhere else. Onshape sends
-  `sessionCompanyId` only when the extension's action url names
-  `{$sessionCompanyId}` — _observed_. [auth.md](./architecture/auth.md) covers
-  sign-in.
+  is in: an enterprise's id, and `cad` everywhere else. Onshape adds both on
+  its own, so the extension's action url names neither — _unverified_.
+  [auth.md](./architecture/auth.md) covers sign-in.
 - **OAuth's `company_id`** takes an enterprise's id and nothing else: a
   classroom's id is refused as "Invalid company ID", and `cad` is rejected.
   Without one, Onshape asks the caller which account to use — _observed_.
@@ -225,7 +234,11 @@ the app makes of them.
   every Onshape user — _documented_. An enterprise's document is never public
   — _observed_. Whether any user may also export one is _unverified_. Some reads
   of a public document answer without credentials, but a translation doesn't
-  ("Unauthenticated API request", 401) — _observed_.
+  ("Unauthenticated API request", 401) — _observed_. Listing a public or
+  link-shared document's tabs is one of them: `fs` lists them so —
+  _observed_.
+- **A private OAuth app can be shared with a team,** whose members then see its
+  extensions; nobody else does — _observed_ by the owner, 2026-12-01.
 - **Teams** are owned by a company, or by a person (an old kind Onshape no
   longer creates). A team's events reach only a webhook registered on the
   company that owns it, by an admin of that company; a person's team has no

@@ -14,14 +14,15 @@ Each card shows the tab's name and its
 navbar icon over a description. FIRST's trademark notice under the cards is
 fixed wording, kept in the code.
 
-| String                                                | Kind             | Where                             | When   | Review    |
-| ----------------------------------------------------- | ---------------- | --------------------------------- | ------ | --------- |
-| "Welcome to the FRCDesignApp!"                        | Notice title     | Top of the modal                  | Always |           |
-| "Parts library for FRC®" / "Parts library for FTC®"   | Card description | FRCDesignLib's card / ConfigLib's | Always | **⚑** New |
-| "Add custom features to your Part Studios"            | Card description | FeatureScripts' card              | Always | **⚑** New |
-| "Push and pull versions between linked documents"     | Card description | Version Manager's card            | Always | **⚑** New |
-| "Quickly add hardware to an assembly"                 | Card description | Auto Assembly's card              | Always | **⚑** New |
-| "Visualize the distribution of weight in an assembly" | Card description | Mass Analysis's card              | Always | **⚑** New |
+| String                                                  | Kind             | Where                             | When   | Review    |
+| ------------------------------------------------------- | ---------------- | --------------------------------- | ------ | --------- |
+| "Welcome to the FRCDesignApp!"                          | Notice title     | Top of the modal                  | Always |           |
+| "Parts library for FRC®" / "Parts library for FTC®"     | Card description | FRCDesignLib's card / ConfigLib's | Always | **⚑** New |
+| "Add custom features to your Part Studios"              | Card description | FeatureScripts' card              | Always | **⚑** New |
+| "Push and pull versions between linked documents"       | Card description | Version Manager's card            | Always | **⚑** New |
+| "Quickly add hardware to an assembly"                   | Card description | Auto Assembly's card              | Always | **⚑** New |
+| "Visualize the distribution of weight in an assembly"   | Card description | Mass Analysis's card              | Always | **⚑** New |
+| "An Onshape extension that inserts and mates FRC parts" | Card description | FRCShaper's card                  | Always | **⚑** New |
 
 ## Menus
 
@@ -52,6 +53,17 @@ The insert menu's remaining tips are in
 | "Sign in to Onshape to see a preview of your selection." / "Sign in"              | Tip toast, button |                        | Signed out, after changing the configuration         |           |
 | "Still inserting {name}. Onshape is taking longer than usual..."                  | Loading toast     |                        | An insert has gone 15 s without an answer            | **⚑** New |
 | "Onshape timed out while inserting. If your part doesn't appear, file a report."  | Error toast       |                        | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
+
+## Insert menu preview
+
+The live preview of the configuration picked, at the top of the insert menu:
+`PreviewImage` in `src/frontend/features/thumbnails/components/thumbnail.tsx`.
+
+| String                                                              | Kind                | Where             | When                                           | Review |
+| ------------------------------------------------------------------- | ------------------- | ----------------- | ---------------------------------------------- | ------ |
+| "Part failed to regenerate." / "Your configuration may be invalid." | Notice, description | In the preview    | The configuration builds no part               |        |
+| "The thumbnail could not be loaded."                                | Notice              | In the preview    | The render failed or timed out                 |        |
+| "You can still insert the part." / "You can still derive the part." | Notice description  | Under that notice | Inside Onshape, in an assembly / a Part Studio |        |
 
 ## Group page
 

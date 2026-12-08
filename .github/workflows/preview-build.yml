@@ -1,0 +1,91 @@
+name: Preview build
+
+# Builds a pull request's Worker for its Preview, with no secrets and no
+# environment: this runs the pull request's own code. preview.yml and
+# preview-closed.yml run from the default branch when it finishes, and only
+# they can read the Cloudflare token. See docs/architecture/environments.md.
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, closed]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: preview-build-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        # Forks get no Preview.
+        if: >
+            github.event.action != 'closed' &&
+            github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  # The FeatureScripts bundle compares against the merge base with staging.
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build
+              run: npm run build
+              env:
+                  FS_BRANCH: ${{ github.head_ref }}
+
+            - name: Lay out the build
+              run: |
+                  worker=$(dirname dist/*/wrangler.json)
+                  mkdir -p preview-build
+                  cp -r "$worker" preview-build/worker
+                  cp -r dist/client preview-build/client
+                  cp -r drizzle preview-build/drizzle
+
+            - name: Record the pull request
+              run: |
+                  mkdir -p pull-request
+                  echo "$NUMBER" > pull-request/number
+              env:
+                  NUMBER: ${{ github.event.pull_request.number }}
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: preview
+                  path: preview-build/
+                  include-hidden-files: true
+                  retention-days: 3
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pull-request
+                  path: pull-request/
+                  retention-days: 3
+
+    closed:
+        if: >
+            github.event.action == 'closed' &&
+            github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        steps:
+            - name: Record the pull request
+              run: |
+                  mkdir -p pull-request
+                  echo "$NUMBER" > pull-request/number
+              env:
+                  NUMBER: ${{ github.event.pull_request.number }}
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pull-request
+                  path: pull-request/
+                  retention-days: 3

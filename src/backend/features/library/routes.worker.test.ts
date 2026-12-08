@@ -13,8 +13,8 @@ import {
     seedLibrary
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
-import { rebuildSearchDb, searchIndexKey } from "./db";
-import { LibraryOut } from "./contract";
+import { bumpLibraryVersion, rebuildSearchDb, searchIndexKey } from "./db";
+import { LibraryOut, type VersionsOut } from "./contract";
 import { LibraryId } from "./library-id";
 
 const db = getDb(env.DB);
@@ -114,6 +114,21 @@ describe("library routes", () => {
         expect(
             await env.BLOB.head(searchIndexKey(TEST_LIBRARY_ID))
         ).not.toBeNull();
+    });
+
+    it("GET /versions answers every library's version, 0 for one with no row yet", async () => {
+        await seedLibrary(db);
+        const version = await bumpLibraryVersion(db, TEST_LIBRARY_ID);
+        const app = createTestApp();
+
+        const res = await app.request("/api/versions", jsonRequest("GET"), env);
+        expect(res.status).toBe(200);
+        const body: VersionsOut = await res.json();
+        expect(body.libraries[TEST_LIBRARY_ID]).toBe(version);
+        expect(body.libraries[LibraryId.MKCAD]).toBe(0);
+        expect(body.featureScripts).toBe(0);
+        // Must stay fresh: it is what moves every other versioned url.
+        expect(res.headers.get("Cache-Control")).toBe("private, no-store");
     });
 
     it("GET /library-version returns the library's version", async () => {

@@ -8,6 +8,7 @@ a change to one checked, without opening Onshape or spending API calls.
 ```
 npm run fs -- render bearings                                   # each bearing studio's default
 npm run fs -- render fasteners/screw --set size=QUARTER_20 --step   # a 1/4-20 screw, with a STEP file
+npm run fs -- render fasteners/nut --set size=NO_10_32 --each type  # every #10-32 nut, on one 3D page
 npm run fs -- render fasteners --check-all                      # build every configuration, report the ones that fail
 npm run fs -- render bearings --all -o <dir>                    # every configuration, as a catalog for FRCDesignApp
 ```
@@ -28,11 +29,32 @@ To `.fs-render/<targets>/` (or `-o`), for each configuration (`<set>-<studio>-<c
   millimeters. Each solid is named as the part is and colored as its appearance; a face with its own, like a nylock's
   insert, keeps it. Mate connectors and cosmetic threads aren't STEP geometry, so they're only in the `.json`.
 
+And `index.html`, a page showing them all in 3D (below), unless `--no-page`.
+
 Choose configurations by their inputs' ids and option ids, as the part set's definition names them (`size=NO_10_32`,
 `head=BUTTON`). `--set` picks options; the rest take their defaults, or the first option offered with the choices.
 Choices are checked against what the configuration offers, so a mistyped or unoffered option says what is offered.
-Rendering several studios, each takes the `--set` inputs it has, and an input none of them has is an error. At most
+`--each INPUT` renders every option of an input offered with the other choices, to compare them. Rendering several
+studios, each takes the `--set` and `--each` inputs it has, and an input none of them has is an error. At most
 `--limit` (60) configurations render at once. `--check-all` builds them all and draws nothing.
+
+## The 3D page
+
+`index.html` (`fs/src/cli/part-page.ts`) shows the configurations rendered in 3D, drawn with three.js from jsDelivr:
+
+- the part, turned, zoomed and panned by mouse or touch, from four views, with its edges;
+- its mate connectors, drawn as Onshape draws them, with the selected one's triad;
+- a list of the configurations, to step through;
+- its spec sheet: name, vendor, part number, material, appearance, mass, size, volume and threads.
+
+Its data is inline, so it opens from disk. With `--artifact`, it's a claude.ai Artifact's page instead: no document
+around it, its data in `parts.json` beside it, to publish.
+
+`fs audit` of a part set's Feature Studio shows the same page in a **Parts** section, with each studio's default
+configuration (`featurePartsPage` in `fs/src/cli/render.ts`). Choosing an option in a configuration panel shows that
+configuration's part, where the page has it, or the `fs render` command that builds it. VS Code's preview builds the
+configuration its panel chooses, through the language server's `featurescript/buildPart` request (`PartBuilder`),
+from the files on disk.
 
 ## A catalog for FRCDesignApp
 
@@ -43,8 +65,7 @@ Each configuration's files go in `<set>/<studio>/<choices>`:
   the part fitted and centered in each;
 - `.step` and `.json`, as above.
 
-Its `index.json` is what a release's part files hold, and what a load reads
-(`src/backend/features/generated-parts/part-files.ts`):
+Its `index.json` lists them:
 
 ```json
 {
@@ -110,3 +131,23 @@ opencascade.js's typings give each enum member as `{}`, so `geometry.ts` passes 
 
 `fs/tests/geometry.test.ts` tests the operations, queries, rollback and errors on FeatureScript of its own: regions with
 and without inner loops, a revolved cut, arcs, an intersection, and measured volumes.
+
+## Rendering for FRCDesignApp
+
+FRCDesignApp never asks Onshape for a generated part's thumbnails or STEP files: it renders them with this renderer.
+`fs/src/cli/render-part.ts` is the part of it that runs anywhere, on the same code as the command. The browser's Web
+Worker and the renderer Container run it, as `fs render` does (see
+[generated-parts.md](../architecture/generated-parts.md#rendering-and-the-parts-cache)).
+
+- **The render source.** A part set's release record holds it (`renderSource` in
+  `fs/src/cli/render-source.ts`). It holds every file building each studio's default reads, std's included, and each
+  studio's inputs. `sourceEvaluator` evaluates from those files alone, so a render anywhere builds what the release
+  built.
+- **`renderPart`** builds one configuration from a source and returns its files by kind: `300x300` and `70x40` PNGs
+  from the `iso` view, its STEP file, and its metadata as JSON.
+- **The same bytes everywhere.** PNGs are deflated with fflate, and the STEP header's time is fixed, so a render's
+  files depend on its inputs alone.
+- **`RENDERER_VERSION`** keys every cached file. Bump it whenever a render's output may change: the evaluator, the
+  mesher, the rasterizer, the STEP writer, std, or opencascade.js. FRCDesignApp's copy in
+  `src/backend/features/generated-parts/render-contract.ts` must match it; `scripts/featurescripts-bundle.test.ts`
+  checks they do.

@@ -61,6 +61,38 @@ it("local files are only checked when named", async () => {
     expect(capsys.readouterr().out).toContain("triple isn't defined");
 });
 
+it("check refuses two featurescripts with the same file name", async () => {
+    writeFile(`${repo}/featurescripts/other/utils.fs`, "FeatureScript 1;\n");
+    expect(await main(["check"])).toBe(1);
+    expect(capsys.readouterr().out).toContain("core/utils.fs, other/utils.fs share a file name");
+});
+
+it("paths rewrites imports by element id as imports by path", async () => {
+    const icon = "b".repeat(24);
+    const other = "c".repeat(24);
+    writeFile(
+        `${repo}/fs-studios.json`,
+        JSON.stringify({ version: 1, studios: { [UTILS_ID]: "core/utils.fs" }, images: { [icon]: "core/icon.svg" } })
+    );
+    writeFile(
+        `${repo}/featurescripts/feature.fs`,
+        `FeatureScript 1;\nimport(path : "${UTILS_ID}", version : "${"1".repeat(24)}");\n` +
+            `Icon::import(path : "${icon}", version : "${"2".repeat(24)}");\n` +
+            `import(path : "${other}", version : "${"3".repeat(24)}");\n`
+    );
+    expect(await main(["paths", "--dry-run"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("Would rewrite 2 imports in featurescripts/feature.fs");
+    expect(await main(["paths"])).toBe(0);
+    expect(readFile(`${repo}/featurescripts/feature.fs`)).toBe(
+        'FeatureScript 1;\nimport(path : "core/utils.fs", version : "");\n' +
+            'Icon::import(path : "core/icon.svg", version : "");\n' +
+            `import(path : "${other}", version : "${"3".repeat(24)}");\n`
+    );
+    capsys.readouterr();
+    expect(await main(["paths"])).toBe(0);
+    expect(capsys.readouterr().out).toContain("Every import of a synced tab is by path.");
+});
+
 it("format", async () => {
     const utils = `${repo}/featurescripts/core/utils.fs`;
     const formatted = readFile(utils);

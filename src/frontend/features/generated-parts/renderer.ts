@@ -1,0 +1,180 @@
+/**
+ * Generated parts are never rendered by Onshape: a configuration whose files the server's cache lacks is rendered
+ * here, kept in this browser, and uploaded. See docs/architecture/generated-parts.md.
+ */
+import {
+    CONTENT_SHA256_HEADER,
+    type PartFileKind,
+    RENDER_TICKET_HEADER,
+    type RenderTicketIn,
+    type RenderTicketOut
+} from "@backend/features/generated-parts/render-contract";
+import type {
+    PartialSelection,
+    Selection
+} from "@backend/features/configurations/contract";
+import { apiPost } from "../../lib/api-client";
+import { renderInWorker } from "./worker-client";
+
+export { UnbuildableError } from "./worker-client";
+
+const CACHE_NAME = "generated-parts";
+
+function byKey([a]: [string, unknown], [b]: [string, unknown]): number {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/** Cache Storage keys requests by url; this origin never serves these paths. */
+function cacheUrl(ticket: RenderTicketOut, kind: PartFileKind): string {
+    const choices = Object.entries(ticket.choices)
+        .sort(byKey)
+        .map(
+            ([id, option]) =>
+                `${encodeURIComponent(id)}=${encodeURIComponent(option)}`
+        )
+        .join("&");
+    return new URL(
+        `/__generated-parts/${ticket.release}/r${ticket.rendererVersion}/${ticket.studio}/${kind}?${choices}`,
+        window.location.origin
+    ).href;
+}
+
+/** Cache Storage is missing outside a secure context and may refuse in a private window: a miss, then. */
+async function openCache(): Promise<Cache | undefined> {
+    try {
+        return await caches.open(CACHE_NAME);
+    } catch {
+        return undefined;
+    }
+}
+
+async function readKept(
+    cache: Cache | undefined,
+    ticket: RenderTicketOut
+): Promise<Partial<Record<PartFileKind, Uint8Array>>> {
+    const kept: Partial<Record<PartFileKind, Uint8Array>> = {};
+    if (cache === undefined) {
+        return kept;
+    }
+    for (const kind of ticket.missing) {
+        try {
+            const response = await cache.match(cacheUrl(ticket, kind));
+            if (response !== undefined) {
+                kept[kind] = new Uint8Array(await response.arrayBuffer());
+            }
+        } catch {
+            // Read as a miss.
+        }
+    }
+    return kept;
+}
+
+async function keep(
+    cache: Cache | undefined,
+    ticket: RenderTicketOut,
+    files: Record<PartFileKind, Uint8Array>
+): Promise<void> {
+    if (cache === undefined) {
+        return;
+    }
+    try {
+        await Promise.all(
+            Object.entries(files).map(([kind, bytes]) =>
+                cache.put(
+                    cacheUrl(ticket, kind as PartFileKind),
+                    new Response(bytes as Uint8Array<ArrayBuffer>)
+                )
+            )
+        );
+    } catch {
+        // Quota or a private window: the upload still goes ahead.
+    }
+}
+
+async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(digest, (byte) =>
+        byte.toString(16).padStart(2, "0")
+    ).join("");
+}
+
+async function upload(
+    ticket: RenderTicketOut,
+    kind: PartFileKind,
+    bytes: Uint8Array
+): Promise<void> {
+    const body = bytes as Uint8Array<ArrayBuffer>;
+    const response = await fetch(`/api/generated-parts/files/${kind}`, {
+        method: "PUT",
+        headers: {
+            [RENDER_TICKET_HEADER]: ticket.ticket,
+            [CONTENT_SHA256_HEADER]: await sha256Hex(body)
+        },
+        body
+    });
+    if (!response.ok) {
+        throw new Error(`Upload of ${kind} answered ${response.status}`);
+    }
+}
+
+async function render(
+    insertableId: string,
+    selection: Selection | undefined
+): Promise<void> {
+    const ticket = await apiPost<RenderTicketOut>(
+        "/generated-parts/render-ticket",
+        { body: { insertableId, selection } satisfies RenderTicketIn }
+    );
+    if (ticket.missing.length === 0) {
+        return;
+    }
+    const cache = await openCache();
+    const kept = await readKept(cache, ticket);
+    let files = kept;
+    if (ticket.missing.some((kind) => kept[kind] === undefined)) {
+        const rendered = await renderInWorker({
+            sourceUrl: ticket.sourceUrl,
+            wasmUrl: ticket.wasmUrl,
+            studio: ticket.studio,
+            choices: ticket.choices
+        });
+        await keep(cache, ticket, rendered);
+        files = rendered;
+    }
+    await Promise.all(
+        ticket.missing.map((kind) => upload(ticket, kind, files[kind]!))
+    );
+}
+
+function definedValues(selection: PartialSelection): Selection {
+    return Object.fromEntries(
+        Object.entries(selection).filter(
+            (entry): entry is [string, string] => entry[1] !== undefined
+        )
+    );
+}
+
+const inFlight = new Map<string, Promise<void>>();
+
+/**
+ * Resolves once the server holds every file of the configuration, rendering it here if needed. Throws
+ * `UnbuildableError` when the configuration doesn't build.
+ */
+export function renderMissing(
+    insertableId: string,
+    selection?: PartialSelection
+): Promise<void> {
+    const whole = selection && definedValues(selection);
+    const key = JSON.stringify([
+        insertableId,
+        Object.entries(whole ?? {}).sort(byKey)
+    ]);
+    let running = inFlight.get(key);
+    if (running === undefined) {
+        running = render(insertableId, whole).finally(() =>
+            inFlight.delete(key)
+        );
+        inFlight.set(key, running);
+    }
+    return running;
+}

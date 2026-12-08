@@ -167,6 +167,11 @@ copied the link was looking at. A document already linked to this workspace, as
 a parent or a child and in any of its workspaces, is refused with a 409. The
 answer names what was linked (`AddLinkOut`), for the toast.
 
+`POST /api/workspace-links/emulated` is Testing's **Add links**, outside
+production alone. It links the emulated robot to its emulated parent and
+child, skipping either already linked
+([environments.md](./environments.md#testing)).
+
 `POST /api/workspace-link/:linkId/move` turns a link around, for one filed the
 wrong way up — **Switch to parent** or **Switch to child** in the row's menu.
 It rewrites the row rather than deleting and re-adding it. Where

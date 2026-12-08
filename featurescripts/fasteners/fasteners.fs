@@ -3,10 +3,10 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "onshape/std/cosmeticThreadUtils.fs", version : "2960.0");
 import(path : "onshape/std/externalThread.fs", version : "2960.0");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/coreUtils.fs", version : "");
 // Also exports the enums used as parameter types
-export import(path : "86033ffc9510cee8dd457b7f", version : "17e28341ddf675d8d6d9435f");
+export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
 /**
  * FRCDesign's library fasteners: its screws, washers, nuts, and retainers, generated for FRCDesignApp, FRC's imperial and FTC's

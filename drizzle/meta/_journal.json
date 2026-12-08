@@ -134,6 +134,34 @@
             "when": 1795934204074,
             "tag": "0018_auto_assembly_analytics",
             "breakpoints": true
+        },
+        {
+            "idx": 19,
+            "version": "6",
+            "when": 1796069193847,
+            "tag": "0019_environments",
+            "breakpoints": true
+        },
+        {
+            "idx": 20,
+            "version": "6",
+            "when": 1796280720279,
+            "tag": "0020_releases",
+            "breakpoints": true
+        },
+        {
+            "idx": 21,
+            "version": "6",
+            "when": 1796354969480,
+            "tag": "0021_remove_old_path",
+            "breakpoints": true
+        },
+        {
+            "idx": 22,
+            "version": "6",
+            "when": 1796614562391,
+            "tag": "0022_featurescript-records",
+            "breakpoints": true
         }
     ]
 }

@@ -35,8 +35,8 @@ function problemLabel(problem: FeatureScriptProblem): string {
             return m.featureScriptsProblemNoExample();
         case FeatureScriptProblem.NO_ICON:
             return m.featureScriptsProblemNoIcon();
-        case FeatureScriptProblem.LOAD_FAILED:
-            return m.featureScriptsProblemLoadFailed();
+        case FeatureScriptProblem.NO_CATEGORY:
+            return m.featureScriptsProblemNoCategory();
     }
 }
 
@@ -48,19 +48,13 @@ function problemTip(
         case FeatureScriptProblem.NO_EXAMPLE:
             return m.featureScriptsProblemNoExampleTip({ name: feature.name });
         case FeatureScriptProblem.NO_ICON:
-            return m.featureScriptsProblemNoIconTip({ name: feature.name });
-        case FeatureScriptProblem.LOAD_FAILED:
-            return m.featureScriptsProblemLoadFailedTip();
+            return m.featureScriptsProblemNoIconTip();
+        case FeatureScriptProblem.NO_CATEGORY:
+            return m.featureScriptsProblemNoCategoryTip();
     }
 }
 
-function problemStatus(problem: FeatureScriptProblem): Status {
-    return problem === FeatureScriptProblem.LOAD_FAILED
-        ? Status.ERROR
-        : Status.WARNING;
-}
-
-/** The worst of its problems; a hidden one shows that it is hidden first, as a part's card does. */
+/** Whether it has problems; a hidden one shows that it is hidden first, as a part's card does. */
 function StatusTarget(props: { feature: FeatureScriptOut; size: IconSize }) {
     const { feature, size } = props;
     if (!feature.isVisible) {
@@ -72,12 +66,8 @@ function StatusTarget(props: { feature: FeatureScriptOut; size: IconSize }) {
             />
         );
     }
-    const statuses = feature.problems.map(problemStatus);
-    const status = statuses.includes(Status.ERROR)
-        ? Status.ERROR
-        : statuses.includes(Status.WARNING)
-          ? Status.WARNING
-          : Status.SUCCESS;
+    const status =
+        feature.problems.length > 0 ? Status.WARNING : Status.SUCCESS;
     return <StatusIcon status={status} size={size} raised={false} />;
 }
 
@@ -89,7 +79,8 @@ interface ProblemCalloutProps {
 /** As a part's build issue is drawn: a tinted box, its icon, its title, and why on hover. */
 function ProblemCallout(props: ProblemCalloutProps): ReactNode {
     const { problem, feature } = props;
-    const status = problemStatus(problem);
+    // Each problem leaves the feature working, so none is an error
+    const status = Status.WARNING;
     return (
         <Group
             gap="xs"

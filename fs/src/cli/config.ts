@@ -13,7 +13,7 @@ import type { Files } from "../util/files.ts";
 import { dirname, join } from "../util/path.ts";
 
 export const CONFIG_FILE = "fs.toml";
-export const STATE_FILE = ".fs-state.json";
+export const STATE_FILE = ".fs-cache.json";
 export const STUDIOS_FILE = "fs-studios.json";
 
 export class ConfigError extends Error {}
@@ -22,13 +22,11 @@ export class ConfigError extends Error {}
 export const Role = {
     /** The source of FeatureScripts and part sets, to try them out in. */
     BACKEND: "backend",
-    /** For loading into a test FRCDesignApp: releases to it aren't numbered, and are made from any branch. */
-    LIBRARY: "library",
     /** User facing: numbered releases, made on the main branch, are what people use. */
     FRONTEND: "frontend"
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
-const ROLES: Role[] = ["backend", "library", "frontend"];
+const ROLES: Role[] = ["backend", "frontend"];
 
 /** An Onshape document fs reads or writes: `[documents.<name>]`. */
 export class Document {
@@ -106,6 +104,8 @@ export class Config {
     held: Record<string, string> = {};
     /** The folders holding scripts the app sends Onshape to evaluate, each `.fs` file one lambda (`scripts`). */
     scriptDirs: string[] = [];
+    /** FRCDesignApp's origins, by app (`[apps]`): where release records are posted. */
+    apps: Record<string, string> = {};
 
     constructor(
         /** The repo root (the folder containing fs.toml). */
@@ -256,6 +256,7 @@ export function parseConfig(root: string, data: Table): Config {
     );
     config.held = parseHeld(data.held ?? {});
     config.scriptDirs = parseScripts(data.scripts ?? []).map((folder) => join(root, folder));
+    config.apps = parseApps(data.apps ?? {});
     if ("frontend" in data) config.frontend = named(config, "frontend", data.frontend, Role.FRONTEND);
     const parts = data.parts ?? {};
     if (!isTable(parts)) throw new ConfigError("[parts] must hold a table for each part set.");
@@ -268,6 +269,14 @@ function parseScripts(folders: unknown): string[] {
         throw new ConfigError("scripts must list folders, like [\"src/backend\"].");
     }
     return folders as string[];
+}
+
+function parseApps(entries: unknown): Record<string, string> {
+    const origin = /^https?:\/\/[^/]+$/;
+    if (!isTable(entries) || !Object.values(entries).every((url) => typeof url === "string" && origin.test(url))) {
+        throw new ConfigError('[apps] maps each app to its origin, like staging = "https://staging.frcdesign.org".');
+    }
+    return { ...(entries as Record<string, string>) };
 }
 
 function parseHeld(entries: unknown): Record<string, string> {

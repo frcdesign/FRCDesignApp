@@ -1,21 +1,18 @@
 /**
- * What a release keeps in the frontend document beside each feature's studio, for FRCDesignApp's FeatureScripts tab.
+ * What a release reads of a feature for FRCDesignApp's FeatureScripts tab, and keeps beside its studio in the frontend
+ * document.
  *
- * The app reads one file, `featurescripts.json` at the frontend document's top level (the manifest), for everything it
- * shows of a feature but two things it takes from the document's layout: its category (the folder its studio is in),
- * and its example Part Studio (see `findExample`, which is the app's rule too). A release writes the feature's entry and
- * its icon (`<Feature Type Name> icon.svg`), and creates an empty example if it has none; `fs deprecate` takes them back
- * out.
+ * The app takes a feature from its release record (`featureEntry` and the icon), but for two things it takes from the
+ * document's layout: its category (the folder its studio is in), and its example Part Studio (see `findExample`, which
+ * is the app's rule too). A release creates an empty example if it has none.
  */
 
 import type { Files } from "../util/files.ts";
 import { extname, join } from "../util/path.ts";
-import { deepEqual, dumpJson, parseJson, str } from "../util/py-json.ts";
 import { escapeRegExp, strip } from "../util/text.ts";
 
-export const MANIFEST_NAME = "featurescripts.json";
-// Bumped when a field's meaning changes; the app refuses a manifest of a version it doesn't know
-export const MANIFEST_SCHEMA_VERSION = 1;
+/** A tab no release writes, which each release deletes: the app reads a feature from its record. */
+export const MANIFEST_TAB = "featurescripts.json";
 
 export const PART_STUDIO = "PARTSTUDIO";
 
@@ -116,6 +113,7 @@ export function isSvg(data: Uint8Array): boolean {
     return head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"));
 }
 
+/** A feature's icon tab, which no release writes, and each release deletes. */
 export function iconTabName(featureName: string): string {
     return `${featureName} icon.svg`;
 }
@@ -160,17 +158,17 @@ export function featureDescription(code: string): string {
     return strip(unescape(match[1]!).replace(/\s*<br\s*\/?>\s*/g, "\n"));
 }
 
-// A Feature Studio's import of another studio in the same document, by its element id
-const STUDIO_IMPORT = /\bimport\(\s*path\s*:\s*"([0-9a-f]{24})"/g;
+// A Feature Studio's import of another studio in the same document, by its element id or its path in the code folder
+const STUDIO_IMPORT = /\bimport\(\s*path\s*:\s*"([0-9a-f]{24}|(?!onshape\/)[^"]+\.fs)"/g;
 
 /**
  * What the feature's `"Icon"` namespace imports: an image tab's element id, or a path in the code folder. Found in
  * `code`, or in the studios it imports, and theirs, which can export it (as robotFeature.fs exports `RobotIcon`):
- * `studioCode` gives a studio's code by its element id, or undefined.
+ * `studioCode` gives a studio's code by its element id or path, or undefined.
  */
 export function iconImport(
     code: string,
-    studioCode: (elementId: string) => string | undefined = () => undefined
+    studioCode: (imported: string) => string | undefined = () => undefined
 ): string | undefined {
     const icon = ICON.exec(code);
     if (!icon) return undefined;
@@ -182,24 +180,24 @@ export function iconImport(
         const imported = namespaceImport.exec(each);
         if (imported) return imported[1];
         for (const match of each.matchAll(STUDIO_IMPORT)) {
-            const elementId = match[1]!;
-            if (seen.has(elementId)) continue;
-            seen.add(elementId);
-            const found = studioCode(elementId);
+            const imported = match[1]!;
+            if (seen.has(imported)) continue;
+            seen.add(imported);
+            const found = studioCode(imported);
             if (found !== undefined) pending.push(found);
         }
     }
     return undefined;
 }
 
-/** `iconImport`'s `studioCode` from the synced studios' files, given their files by element id. */
+/** `iconImport`'s `studioCode` from the code folder, given the synced studios' files by element id. */
 export function localStudioCode(
     files: Files,
     codeDir: string,
     studioFiles: Readonly<Record<string, string>>
-): (elementId: string) => string | undefined {
-    return (elementId) => {
-        const file = studioFiles[elementId];
+): (imported: string) => string | undefined {
+    return (imported) => {
+        const file = studioFiles[imported] ?? (imported.endsWith(".fs") ? imported : undefined);
         const path = file ? join(codeDir, file) : undefined;
         return path !== undefined && files.stat(path)?.isFile ? files.readText(path) : undefined;
     };
@@ -219,80 +217,38 @@ export function iconFile(
     return extname(path).toLowerCase() === ".svg" && files.stat(path)?.isFile ? path : undefined;
 }
 
-/** A feature's entry in the manifest. */
-export interface ManifestEntry {
+/** What the app shows of a feature, from its code. */
+export interface FeatureEntry {
     studioElementId: string;
     featureType: string;
     name: string;
     description: string;
     version: string;
-    iconElementId: string | null;
     autoAssembly: boolean;
     simplification: boolean;
     sourceUrl?: string;
 }
 
-export interface Manifest {
-    schemaVersion: number;
-    features: ManifestEntry[];
-    [key: string]: unknown;
-}
-
-/** A feature's entry in the manifest; undefined when its code exports no `defineFeature`, which the app can't add. */
-export function manifestEntry(options: {
+/** A feature's entry; undefined when its code exports no `defineFeature`, which the app can't add. */
+export function featureEntry(options: {
     code: string;
     studioElementId: string;
     fallbackName: string;
     version: string;
-    iconElementId: string | null | undefined;
     sourceUrl: string | null | undefined;
-}): ManifestEntry | undefined {
+}): FeatureEntry | undefined {
     const { code } = options;
     const constant = featureType(code);
     if (constant === undefined) return undefined;
-    const entry: ManifestEntry = {
+    const entry: FeatureEntry = {
         studioElementId: options.studioElementId,
         featureType: constant,
         name: featureTypeName(code) || options.fallbackName,
         description: featureDescription(code),
         version: options.version,
-        // Written as null, which the app reads as no icon
-        iconElementId: options.iconElementId ?? null,
         autoAssembly: supportsAutoAssembly(code),
         simplification: supportsSimplification(code)
     };
     if (options.sourceUrl) entry.sourceUrl = options.sourceUrl;
     return entry;
-}
-
-/** The manifest as stored, or an empty one; refuses one of another schema version rather than overwrite it. */
-export function parseManifest(data: Uint8Array | string | null | undefined): Manifest {
-    const text = typeof data === "string" ? data : data ? new TextDecoder().decode(data) : "";
-    if (!text) return { schemaVersion: MANIFEST_SCHEMA_VERSION, features: [] };
-    const manifest = parseJson(text) as Manifest;
-    if (manifest.schemaVersion !== MANIFEST_SCHEMA_VERSION) {
-        throw new Error(
-            `${MANIFEST_NAME} is schema version ${str(manifest.schemaVersion)}; this fs writes version ` +
-                `${MANIFEST_SCHEMA_VERSION}. Update fs.`
-        );
-    }
-    return manifest;
-}
-
-/** The manifest with `entry` in place of the one for the same studio, or added at the end. */
-export function withEntry(manifest: Manifest, entry: ManifestEntry): Manifest {
-    const features = manifest.features.map((feature) =>
-        feature.studioElementId === entry.studioElementId ? entry : feature
-    );
-    if (!features.some((feature) => deepEqual(feature, entry))) features.push(entry);
-    return { ...manifest, features };
-}
-
-export function withoutStudio(manifest: Manifest, studioElementId: string): Manifest {
-    return { ...manifest, features: manifest.features.filter((feature) => feature.studioElementId !== studioElementId) };
-}
-
-/** The manifest's bytes, indented for people reading it in Onshape. */
-export function dumpManifest(manifest: Manifest): Uint8Array {
-    return new TextEncoder().encode(dumpJson(manifest, 4) + "\n");
 }

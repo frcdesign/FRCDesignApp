@@ -1,13 +1,13 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-RobotFrameIcon::import(path : "94bcdc0a50ec32f81a3aa449", version : "0ee450364120d3c453712009");
+RobotFrameIcon::import(path : "released/frame/robotFrameIcon.svg", version : "");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "dd81a3971f6dacd7133eb42f", version : "ddf07734d76b647377ae9c89");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "ff444db0395e01aaa8c7e555", version : "e86bc1e521d096574b878ed9");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/cutStock.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "released/frame/frameTables.gen.fs", version : "");
 // Also exports the enums used as parameter types
-export import(path : "9fc889bb93a3c29feb4f9ae5", version : "dc743d84eb93818b166598fe");
+export import(path : "core/linearStock.fs", version : "");
 
 /**
  * Whether a frame is one someone sells, or custom: a common size of tube or angle, with holes as the feature says

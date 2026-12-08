@@ -21,6 +21,8 @@ export interface ReloadParams {
     sessionId?: string;
     /** Reloads groups whose version has not changed, too. */
     forceReload: boolean;
+    /** Only places the groups' released part sets, calling Onshape for nothing; see `releases/place.ts`. */
+    placeOnly?: boolean;
 }
 
 /** The reload holding a library, and the groups it has still to finish. */
@@ -156,8 +158,8 @@ export async function finishReload(
     // Before the bump, which makes /search-db immutable for a year.
     if (changed) {
         await rebuildSearchDb(env.BLOB, db, libraryId);
-        await bumpLibraryVersion(db, libraryId);
-        await pushLibraryChanged(env, libraryId);
+        const version = await bumpLibraryVersion(db, libraryId);
+        await pushLibraryChanged(env, libraryId, version);
     }
     const current = await running.get(env.KV, libraryId);
     if (current?.instanceId === instanceId) {

@@ -21,6 +21,7 @@ import { updateUiState, useUiState } from "../lib/ui-state";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenScreen, useMarkHintSeen } from "../features/hints/queries";
 import { m } from "../paraglide/messages";
+import { useShownAgain } from "./splash-screen-again";
 import styles from "../lib/styles.module.css";
 
 interface LibraryChoice {
@@ -40,8 +41,9 @@ const LIBRARIES: LibraryChoice[] = [
     }
 ];
 
-/** In the page picker's order. */
+/** In the page picker's order: the extensions, then the app's own tools. */
 const UTILITIES: UtilityTab[] = [
+    UtilityTab.FRCSHAPER,
     UtilityTab.FEATURESCRIPTS,
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
@@ -61,6 +63,8 @@ function describeUtility(tab: UtilityTab): string {
             return m.splashScreenFeatureScriptsDescription();
         case UtilityTab.MASS_ANALYSIS:
             return m.splashScreenMassAnalysisDescription();
+        case UtilityTab.FRCSHAPER:
+            return m.splashScreenFrcShaperDescription();
     }
 }
 
@@ -84,6 +88,9 @@ function withRegisteredMarks(text: string): ReactNode[] {
     return nodes;
 }
 
+/** Pixels: tight, so every card fits a full-height Onshape panel without scrolling. */
+const CARD_SPACING = 8;
+
 interface PageCardProps {
     tab: AppTab;
     icon: Icon;
@@ -102,7 +109,7 @@ function PageCard(props: PageCardProps): ReactNode {
         <UnstyledButton
             className={`interactive ${styles.outlined}`}
             px="md"
-            py="sm"
+            py={CARD_SPACING}
             onClick={() => {
                 onSelect(tab);
             }}
@@ -111,7 +118,7 @@ function PageCard(props: PageCardProps): ReactNode {
                 <AppIcon icon={icon} size={IconSize.CONTROL} color={shade} />
                 <Stack gap={0} flex={1} miw={0} ta="left">
                     <Text fw={FontWeight.BOLD}>{name}</Text>
-                    <Text size="sm" c={StatusColor.DIMMED}>
+                    <Text size="sm" lh={1.3} c={StatusColor.DIMMED}>
                         {description}
                     </Text>
                 </Stack>
@@ -149,18 +156,24 @@ export function SplashScreen(): ReactNode {
     const tabId = useUiState((state) => state.tabId);
     const hasSeen = useHasSeenScreen(Hint.SAW_SPLASH_SCREEN);
     const markSeen = useMarkHintSeen(Hint.SAW_SPLASH_SCREEN);
+    const shownAgain = useShownAgain((state) => state.shown);
     const navigateToTab = useNavigateToTab();
 
-    const selectTab = (tabId: AppTab) => {
+    const close = () => {
         markSeen();
+        useShownAgain.setState({ shown: false });
+    };
+
+    const selectTab = (tabId: AppTab) => {
+        close();
         updateUiState({ tabId });
         navigateToTab(tabId);
     };
 
     return (
         <AppModal
-            opened={tabId === undefined || !hasSeen}
-            onClose={markSeen}
+            opened={tabId === undefined || !hasSeen || shownAgain}
+            onClose={close}
             dismissible={tabId !== undefined}
             size="lg"
         >
@@ -168,9 +181,10 @@ export function SplashScreen(): ReactNode {
                 <SectionNotice
                     icon={<AppBrandMark size={IconSize.PAGE} />}
                     title={m.splashScreenTitle()}
+                    py={CARD_SPACING}
                     action={
                         // Side by side, each would be narrower than its description in Onshape's panel.
-                        <Stack gap="sm" w="100%" maw={320}>
+                        <Stack gap={CARD_SPACING} w="100%" maw={320}>
                             {LIBRARIES.map(({ libraryId, description }) => (
                                 <PageCard
                                     key={libraryId}

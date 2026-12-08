@@ -5,6 +5,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { fileURLToPath } from "url";
+import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 
 const srcPath = (dir: string) =>
     fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
@@ -18,11 +19,21 @@ export const alias = {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
     resolve: { alias },
+    // The generated-parts renderer worker loads OpenCascade with a dynamic
+    // import, which needs a format that splits chunks.
+    worker: { format: "es" },
     define: {
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.
         "import.meta.env.VITE_BUILD_ID": JSON.stringify(
             process.env.GITHUB_SHA ?? "dev"
         )
+    },
+    build: {
+        rolldownOptions: {
+            // Not the default base64: some browsers hold index.html, cached for a
+            // year, under base64-named chunks' urls.
+            output: { hashCharacters: "base36" }
+        }
     },
     plugins: [
         tanstackRouter({
@@ -40,6 +51,7 @@ export default defineConfig(({ mode }) => ({
             emitTsDeclarations: true
         }),
         react(),
+        featureScriptsBundle(),
         cloudflare()
     ],
     server: {

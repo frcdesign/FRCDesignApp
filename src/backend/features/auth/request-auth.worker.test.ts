@@ -13,6 +13,7 @@ import { saveSession } from "./session";
 import * as Users from "../../lib/onshape/endpoints/users";
 import * as Documents from "../../lib/onshape/endpoints/documents";
 import { OnshapePermission } from "../../lib/onshape/endpoints/permissions";
+import { EMULATION_HEADER } from "../../lib/onshape/emulated/ids";
 
 const app = createApp(productionAuth);
 
@@ -225,7 +226,42 @@ describe("the launch's sign-in check", () => {
         ).toBe("/auth/sign-in");
     });
 
+    // Signing in as the enterprise again would take the personal grant away.
+    it("takes a personal session for a personal document in an enterprise's session", async () => {
+        expect(
+            await launchAs("user-a", "companyId=cad&sessionCompanyId=company-1")
+        ).toBe("/");
+    });
+
     it("takes the session's word for it when the launch names nobody", async () => {
         expect(await launchAs("user-a", "")).toBe("/");
+    });
+});
+
+describe("an emulated launch signed out of Onshape", () => {
+    async function signedIn(
+        headers: Record<string, string>,
+        environment?: "staging" | "production"
+    ): Promise<boolean> {
+        const res = await app.request(
+            "/api/access-data/library/frc-design-lib",
+            { method: "GET", headers },
+            { ...env, ENVIRONMENT: environment }
+        );
+        const body: { signedIn: boolean } = await res.json();
+        return body.signedIn;
+    }
+
+    it("is signed in as a fake user outside production", async () => {
+        expect(await signedIn({ [EMULATION_HEADER]: "1" }, "staging")).toBe(
+            true
+        );
+    });
+
+    it("is signed out without the header, and in production", async () => {
+        expect(await signedIn({}, "staging")).toBe(false);
+        expect(await signedIn({ [EMULATION_HEADER]: "1" }, "production")).toBe(
+            false
+        );
     });
 });

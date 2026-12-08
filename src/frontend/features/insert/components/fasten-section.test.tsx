@@ -72,6 +72,7 @@ const SCREW: InsertableOut = {
     supportsFasten: true,
     elementType: ElementType.PART_STUDIO,
     isConfigurable: true,
+    isGenerated: false,
     vendors: []
 };
 

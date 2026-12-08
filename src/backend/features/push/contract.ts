@@ -1,4 +1,4 @@
-/** Nothing private: a push says what changed, and the client refetches under its own access. */
+/** Nothing private: a push says what changed and its new cache version, and the client refetches under its own access. */
 import type { LibraryId } from "../library/library-id";
 import type { JobStatus } from "../load/contract";
 import type { ConfigurationKey } from "../configurations/contract";
@@ -9,8 +9,7 @@ export enum PushType {
     THUMBNAIL = "thumbnail",
     VERSION_JOB = "version-job",
     ASSEMBLY_JOB = "assembly-job",
-    FEATURESCRIPTS = "featurescripts",
-    FEATURESCRIPTS_LOAD = "featurescripts-load"
+    FEATURESCRIPTS = "featurescripts"
 }
 
 /** A library's load jobs started or finished. */
@@ -24,6 +23,7 @@ export interface JobsPush {
 export interface LibraryPush {
     type: PushType.LIBRARY;
     libraryId: LibraryId;
+    version: number;
 }
 
 /** A configuration's thumbnail finished rendering. */
@@ -48,19 +48,14 @@ export interface AssemblyJobPush {
     assemblyKey: string;
 }
 
-/** A load of the FeatureScripts wrote, so their cache version moved. */
+/** A record of a FeatureScript was stored, so their cache version moved. */
 export interface FeatureScriptsPush {
     type: PushType.FEATURESCRIPTS;
-}
-
-/** A load of the FeatureScripts started or ended. */
-export interface FeatureScriptsLoadPush {
-    type: PushType.FEATURESCRIPTS_LOAD;
+    version: number;
 }
 
 export type PushMessage =
     | FeatureScriptsPush
-    | FeatureScriptsLoadPush
     | JobsPush
     | LibraryPush
     | ThumbnailPush

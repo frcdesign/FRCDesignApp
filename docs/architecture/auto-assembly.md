@@ -27,14 +27,14 @@ only what's made.
 
 The FeatureScripts own everything the catalog says:
 `featurescripts/fasteners/fastenerTables.ts` generates the features'
-FeatureScript data, the Part Studios' configurations, and the manifest released
-beside them. The fasteners are a
+FeatureScript data, the Part Studios' configurations, and the release record
+posted with them. The fasteners are a
 part set (`[parts.fasteners]`): `fs release fasteners` releases
 them into FRCDesign's Fasteners library document, Part Studios and all, not to
 its public frontend document. They're generated parts (see
-[generated-parts.md](./generated-parts.md)): loading FRCDesignLib's Fasteners
-group stores the manifest's catalog and loads each studio, and Auto Assembly
-reads both (`FastenerSet`). The hole scan is the app's own
+[generated-parts.md](./generated-parts.md)): its release record holds the
+catalog, its studios are placed in FRCDesignLib's Fasteners group, and Auto
+Assembly reads both (`FastenerSet`; see [releases.md](./releases.md)). The hole scan is the app's own
 (`src/backend/features/auto-assembly/hole-scan.fs`), beside the code that
 parses its answer.
 
@@ -744,8 +744,9 @@ type StudioScan = z.infer<typeof scanSchema>;
 `src/backend/features/auto-assembly/studios.ts`
 
 ```ts
-// The catalog FRCDesignLib's last load stored and each kind's loaded studio;
-// undefined until there are both, or when the catalog isn't one this reads.
+// The catalog of the set's release, else the one FRCDesignLib's last load
+// stored, and each kind's studio; undefined until there are both, or when
+// the catalog isn't one this reads.
 async function getFastenerSet(
     db: Db,
     libraryId: LibraryId = FASTENER_LIBRARY
@@ -1119,10 +1120,11 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
 
 - **HTTP cache** `GET /api/auto-assembly/parts?v=` — public and immutable for a
   year, by FRCDesignLib's cache version and the build.
-- **D1** `generated_sets` (`fasteners` in FRCDesignLib) and the Fasteners
-  group's insertables — the catalog and each kind's studio (its parameters and
-  where it's released), as the group's last load stored them; read, never
-  written, here (see [generated-parts.md](./generated-parts.md)).
+- **D1** `releases` and `release_studios` (the `fasteners` set), and FRCDesignLib's
+  insertables whose `part_set` is `fasteners` — the catalog and each kind's
+  studio (its parameters and where it's released), by `studio_key`. Read,
+  never written, here (see [generated-parts.md](./generated-parts.md) and
+  [releases.md](./releases.md)).
 - **KV** `auto-assembly-assembly:{pin}|{options}` — the assembly's
   definition, for a week (`definitions` in `assembly-read.ts`), with
   non-solids so the insert location reads it too. The pin is the
@@ -1273,9 +1275,10 @@ The request is pinned to FRCDesignLib's cache version (`?v=`, as
 - A load that changes the library bumps the version, after it stores the set.
 - A new version is a new url and query key (`fastenerSetQueryKey`), so it
   fetches. The last version's answer stays up meanwhile.
-- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`. A `LIBRARY`
-  push or a reconnect refreshes it in FRCDesignLib's pages. Elsewhere, it's
-  asked again as the panel or callout opens, at most once a minute.
+- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`, read out
+  of `/versions`. A `LIBRARY` push sets it in FRCDesignLib's pages, and a
+  reconnect refetches it. Elsewhere, `/versions` is asked again as the panel or
+  callout opens, at most once a minute.
 
 The panel is a `ParameterGrid` of the configuration dialog's own inputs
 (`ParameterInput`), in groups (`ParameterGroup`), as an Onshape feature
@@ -1623,9 +1626,9 @@ recorded with why, and the steps after it are skipped.
    its `RunPartRole`), and records each part's occurrence path as Onshape
    answers it, then, once fastening ends, whether it was mated.
 4. **Fasten parts**:
-    1. Takes each studio's mate connector id from its load
+    1. Takes each studio's mate connector id from its placement
        (`FastenerStudio.mateConnectorId`, the insertable's fasten info), and
-       the washer's top connector (`topMateConnectorId`, from the manifest).
+       the washer's top connector (`topMateConnectorId`, from the release record).
        With one missing, the step fails.
     2. Adds one fasten mate per part, one at a time (`mate-{n}`). A washer,
        or a screw or nut on no washer, is fastened to an implicit connector at
@@ -1804,8 +1807,7 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   and before anything is inserted; a run deletes only top-level instances of
   the fastener studios, on a picked screw's axis within its length, and the
   mates naming them.
-- The catalog and studios are the ones FRCDesignLib last loaded from
-  the released manifest; nothing here edits them, and a run reads
+- The catalog and studios are the last release's, placed in FRCDesignLib; nothing here edits them, and a run reads
   them once, at its start.
 - Only standard fasteners are inserted: a length, nut or washer the catalog says
   its vendor makes.
@@ -1910,7 +1912,7 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   removes more than one entity at once as that click is a stopgap until
   Onshape offers a way to resume one.
 - **A washer's top is a mate connector.** The washer's feature makes one on
-  its top face, which the manifest names. A screw or nut fastens to it
+  its top face, which the release record names. A screw or nut fastens to it
   directly, so nothing has to find the washer's top edge by scanning its Part
   Studio, which broke mates and cost an Onshape call per configuration.
 - **A hole with a screw already is a warning, not an error.** The run leaves
@@ -1949,11 +1951,10 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   each becoming a tool of its own. What is fastener-specific keeps the
   fastener name (`FastenerSet`, `FastenerKind`, the catalog and planner); a
   run, its tasks and its status are `AssemblyJob*` and `AssemblyTask*`.
-- **The fasteners come from the loaded library.** `featurescripts/` holds
-  the FeatureScript, and `fs release` releases a manifest beside the Part
-  Studios; the library's load stores its catalog with the studios, so what
-  Auto Assembly offers is what FRCDesignLib has loaded, and a release reaches
-  it without a deploy.
+- **The fasteners come from their release.** `featurescripts/` holds the
+  FeatureScript, and `fs release` posts its record, catalog and studios
+  together, so what Auto Assembly offers is the last release, and a release
+  reaches it without a deploy.
 - **The hole scan lives in the app.** The app evaluates it and parses its
   answer, so the FeatureScript sits beside its parser (`hole-scan.fs`, imported
   as text), and a change to either is one commit, reviewed and deployed

@@ -1,8 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/coreUtils.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bushings/bushingTables.gen.fs", version : "");
 // The bearings' choices, bore, and properties, which bushings share

@@ -137,8 +137,11 @@ export function auditSections(
     return { tables: tablesHtml, writeup: writeupHtml, problems: problemsHtml };
 }
 
-/** A Part Studio's configuration panel on the page: its label, and its panel's shell and script. */
-export type ConfigurationPanel = [label: string, shell: string, script: string];
+/**
+ * A Part Studio's configuration panel on the page: its label, its panel's shell and script, and its studio as
+ * `fs render` takes it, which the Parts section knows its parts by.
+ */
+export type ConfigurationPanel = [label: string, shell: string, script: string, target?: string];
 
 /**
  * The audit page: the dialog (in a frame of its own, as its styles are Onshape's), drawn by `script` (see
@@ -149,7 +152,8 @@ export type ConfigurationPanel = [label: string, shell: string, script: string];
  * only the dialog, Onshape's, takes), sets its colors.
  *
  * With `configurations` (see configurations.ts's `configurationScript`), the page shows those panels in the dialog's
- * place.
+ * place. With `parts` (render.ts's `featurePartsPage`), it shows the parts its Part Studios build in 3D after them, in
+ * the configuration a panel chooses.
  */
 export function auditPage(
     title: string,
@@ -161,12 +165,13 @@ export function auditPage(
     theme: string,
     tables: readonly Table[] = [],
     artifact = false,
-    configurations: readonly ConfigurationPanel[] = []
+    configurations: readonly ConfigurationPanel[] = [],
+    parts?: string
 ): string {
     let dialogSection: string;
     if (configurations.length) {
         const frames = configurations
-            .map(([label, frameShell, frameScript]) => `<h3>${htmlEscape(label)}</h3>` + frame(label, frameShell, frameScript))
+            .map(([label, frameShell, frameScript, target]) => `<h3>${htmlEscape(label)}</h3>` + frame(label, frameShell, frameScript, target))
             .join("");
         dialogSection =
             "<h2>Configurations</h2>\n<p class=\"limit\">Its Part Studios' configurations, as <code>fs build</code> writes them to Onshape: " +
@@ -174,6 +179,13 @@ export function auditPage(
             frames;
     } else {
         dialogSection = "<h2>Dialog</h2>\n" + DIALOG_HELP + frame("Dialog", shell, script);
+    }
+    if (parts !== undefined) {
+        dialogSection +=
+            '<h2 id="parts">Parts</h2>\n<p class="limit">Its Part Studios\' parts, built offline from the FeatureScript ' +
+            "(<code>fs render</code>, without Onshape): drag to turn one. Choosing in a configuration panel above shows " +
+            "that configuration, where it was built for this page.</p>\n" +
+            `<iframe class="parts-frame" title="Parts" srcdoc="${htmlEscape(parts, true)}"></iframe>\n`;
     }
     const sections = auditSections(writeup, problems, tables);
     // A part set's audit says so, as its feature's name is often a FeatureScript's too (Bearing, Robot bearing)
@@ -191,13 +203,17 @@ function replaceFirst(text: string, find: string, replacement: string): string {
     return index < 0 ? text : text.slice(0, index) + replacement + text.slice(index + find.length);
 }
 
-/** A dialog, in a frame of its own (its styles are Onshape's), drawn by `script` in `shell`. */
-function frame(label: string, shell: string, script: string): string {
+/**
+ * A dialog, in a frame of its own (its styles are Onshape's), drawn by `script` in `shell`; a configuration panel's
+ * names its studio (`target`), which the Parts section knows its parts by.
+ */
+function frame(label: string, shell: string, script: string, target?: string): string {
     let page = shell.replaceAll("\0", "");
     page = replaceFirst(page, "<body>", "<body>" + DIALOG_TOOLBAR);
     page = replaceFirst(page, "</body>", `<script>${script}\n${safe(DIALOG_PAGE_SCRIPT)}\n${DIALOG_SCRIPT}</script></body>`);
     page = replaceFirst(page, "<style>", "<style>" + DIALOG_STYLE);
-    return `<iframe class="dialog-frame" title="${htmlEscape(label)}" srcdoc="${htmlEscape(page, true)}"></iframe>\n`;
+    const targetAttribute = target !== undefined ? ` data-target="${htmlEscape(target, true)}"` : "";
+    return `<iframe class="dialog-frame" title="${htmlEscape(label)}"${targetAttribute} srcdoc="${htmlEscape(page, true)}"></iframe>\n`;
 }
 
 const DIALOG_HELP =
@@ -213,6 +229,7 @@ function safe(script: string): string {
 /** The sections' styles, using the page's colors: --fg, --bg, --muted, --line, --head, --code, --accent, and --empty */
 export const SECTION_STYLE =
     `
+.parts-frame { width: 100%; max-width: 1100px; height: 760px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 .limit { color: var(--muted); font-size: 12px; margin: 4px 0; }
 .writeup table { border-collapse: collapse; font-size: 13px; display: block; overflow-x: auto; }
 .writeup th, .writeup td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -309,6 +326,11 @@ window.addEventListener("message", (event) => {
   if (frame && event.data && event.data.fsAuditHeight) {
     frame.style.height = Math.max(200, event.data.fsAuditHeight) + "px";
   }
+  // A configuration panel's choices: the Parts section shows that configuration
+  const parts = document.querySelector(".parts-frame");
+  if (frame && parts && event.data && event.data.fsConfiguration && frame.dataset.target) {
+    parts.contentWindow.postMessage({ fsShow: { target: frame.dataset.target, values: event.data.fsConfiguration } }, "*");
+  }
 });
 </script>
 `;
@@ -325,6 +347,8 @@ export interface AuditOptions {
     artifact?: boolean;
     /** The Part Studios of the part sets using the file's features (configurations-node.ts's `loadPartSetViews`) */
     views?: readonly StudioView[];
+    /** The Parts section's viewer page (render.ts's `featurePartsPage`) */
+    parts?: string | undefined;
     setBy?: SetByLoader;
 }
 
@@ -361,9 +385,22 @@ export function auditFeature(config: Config, project: Project, path: string, opt
         .map((view): ConfigurationPanel => [
             view.label,
             splitPage(configurationPage(view.tab, view.configuration, new Map(), theme))[0],
-            configurationScript(view.configuration, theme)
+            configurationScript(view.configuration, theme),
+            view.target
         ]);
-    const page = auditPage(name, source, shell, pageScript(data, conditions), writeup, problems, theme, tables, options.artifact, configurations);
+    const page = auditPage(
+        name,
+        source,
+        shell,
+        pageScript(data, conditions),
+        writeup,
+        problems,
+        theme,
+        tables,
+        options.artifact,
+        configurations,
+        configurations.length ? options.parts : undefined
+    );
     const shown = configurations.length
         ? `${configurations.length} Part Studio configurations`
         : `${data.parameters.size} parameters, ${conditions.split("(v) =>").length - 1} conditions`;

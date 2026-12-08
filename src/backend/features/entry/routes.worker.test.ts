@@ -95,6 +95,16 @@ describe("GET /init", () => {
         expect(location.pathname).toBe("/auth/sign-in");
     });
 
+    // Naming the enterprise would hand back the grant that can't edit it.
+    it("signs in for a personal document without naming the session's enterprise", async () => {
+        const location = await signInRedirect(
+            "/init?companyId=cad&sessionCompanyId=company-1"
+        );
+
+        expect(location.pathname).toBe("/auth/sign-in");
+        expect(location.searchParams.has("sessionCompanyId")).toBe(false);
+    });
+
     // An enterprise session opening a personal document.
     it("signs in a caller whose session is for a company the document isn't", async () => {
         const res = await createTestApp({ isAuthenticated: false }).request(
@@ -219,6 +229,24 @@ describe("GET /init's document access check", () => {
         expect(location.pathname).toBe("/document-access");
         expect(location.searchParams.has("signInAttempted")).toBe(false);
         expect(location.searchParams.get("problem")).toBe("other-account");
+    });
+
+    // The access page's sign-in asked for the personal account and got the enterprise.
+    it("says so when the personal sign-in comes back with a company's grant", async () => {
+        document([OnshapePermission.READ], OnshapeOwnerType.USER);
+        grantFor("company-1");
+
+        const res = await createTestApp({ isAuthenticated: false }).request(
+            "/init?documentId=doc&signInAttempted=1&personalSignIn=1",
+            jsonRequest("GET"),
+            env
+        );
+
+        const location = new URL(res.headers.get("Location")!, "http://x");
+        expect(location.searchParams.has("personalSignIn")).toBe(false);
+        expect(location.searchParams.get("problem")).toBe(
+            "other-account-again"
+        );
     });
 
     it("explains a personal document the personal grant can only view", async () => {

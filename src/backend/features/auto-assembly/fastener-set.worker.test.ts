@@ -6,40 +6,54 @@ import {
     resetDb,
     seedGroup,
     seedInsertable,
-    TEST_GROUP_ID,
     TEST_LIBRARY_ID
 } from "../../../__test_utils__";
 import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
 import { FASTENERS_MANIFEST } from "../../../__test_utils__/fasteners-manifest";
-import { releasedCatalog } from "../generated-parts/manifest";
-import { generatedFeatures, saveGeneratedSet } from "../generated-parts/store";
 import { getFastenerSet } from "./fastener-set";
 import { FastenerKind } from "./studios";
 import { MateLocation } from "../library/insertables/fasten";
+import { releasedStudioFeatures, storePartSet } from "../releases/store";
+import {
+    partSetRecord,
+    releasedStudio
+} from "../../../__test_utils__/release-fixtures";
 
 const db = getDb(env.DB);
 
+/** The fasteners' release, each studio's tab as the group's insertables name it. */
 async function storeCatalog() {
-    await saveGeneratedSet(db, {
-        libraryId: TEST_LIBRARY_ID,
-        set: "fasteners",
-        groupId: TEST_GROUP_ID,
-        // Each studio's tab, as the group's insertables name them
-        ...releasedCatalog({
-            ...FASTENERS_MANIFEST,
+    const catalog = Object.fromEntries(
+        Object.entries(FASTENERS_MANIFEST).filter(
+            ([key]) => key !== "studios" && key !== "source"
+        )
+    );
+    await storePartSet(
+        db,
+        env.PARTS,
+        partSetRecord({
+            catalog,
             studios: Object.fromEntries(
                 Object.entries(FASTENERS_MANIFEST.studios).map(
                     ([key, studio]) => [
                         key,
-                        { ...studio, elementId: `${key}Studio`, records: [] }
+                        releasedStudio({
+                            elementId: `${key}Studio`,
+                            feature: studio.feature,
+                            mateConnector: studio.mateConnector,
+                            ...("topMateConnector" in studio && {
+                                topMateConnector: studio.topMateConnector
+                            }),
+                            records: []
+                        })
                     ]
                 )
             )
         })
-    });
+    );
 }
 
-/** Each kind's tab, loaded as its generated studio, with its parameters. */
+/** Each kind's tab, placed as its studio, with its parameters. */
 async function storeStudios(kinds = Object.values(FastenerKind)) {
     for (const kind of kinds) {
         const id = await seedInsertable(db, {
@@ -47,7 +61,8 @@ async function storeStudios(kinds = Object.values(FastenerKind)) {
             elementId: `${kind}Studio`,
             documentId: "lib",
             versionId: "libv",
-            isGenerated: true,
+            partSet: "fasteners",
+            studioKey: kind,
             fastenInfo: {
                 // As a load names what the studio's feature made
                 mateConnectorId: `${kind}-feature.mateConnector`,
@@ -68,7 +83,7 @@ beforeEach(async () => {
 });
 
 describe("getFastenerSet", () => {
-    it("reads the catalog a load stored and each kind's loaded studio", async () => {
+    it("reads the released catalog and each kind's placed studio", async () => {
         await storeCatalog();
         await storeStudios();
         const studios = Object.fromEntries(
@@ -94,7 +109,7 @@ describe("getFastenerSet", () => {
         });
     });
 
-    it("is undefined until a load has stored the catalog and every studio", async () => {
+    it("is undefined until a release is stored and every studio placed", async () => {
         expect(await getFastenerSet(db, TEST_LIBRARY_ID)).toBeUndefined();
         await storeStudios();
         expect(await getFastenerSet(db, TEST_LIBRARY_ID)).toBeUndefined();
@@ -106,10 +121,10 @@ describe("getFastenerSet", () => {
     });
 
     it("names every stored set's features, with the id each gives its mate connector", async () => {
-        expect(await generatedFeatures(db)).toEqual([]);
+        expect(await releasedStudioFeatures(db)).toEqual([]);
         await storeCatalog();
         expect(
-            (await generatedFeatures(db)).sort((a, b) =>
+            (await releasedStudioFeatures(db)).sort((a, b) =>
                 a.type.localeCompare(b.type)
             )
         ).toEqual([

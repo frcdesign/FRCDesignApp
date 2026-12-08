@@ -1,13 +1,13 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "8b8c46128a5dbc2594925f4a", version : "0a4039e144d8b21589cb8d49");
+import(path : "core/coreUtils.fs", version : "");
 
-export import(path : "afa4f72a120e4ce160eb6972", version : "a21ca40e43c6fde484fe66e5");
-import(path : "6e24956e9977116c79280620", version : "4bf61c29c6573723844585f5");
-import(path : "6c65805103086c85362ee4b7", version : "c8ae72bd99ee1f581e10e759");
-import(path : "0794d10863d10d98a88c2ab4", version : "ee89dca8b88ae07af559109e");
-import(path : "ea127c07807644fb48d3a1ae", version : "71504a904ad4d8a579c5b4da");
-RobotSpacerIcon::import(path : "e4dd2771f6ee924d601486f7", version : "20b29a41ecdb9cd7dcd3a491");
+export import(path : "released/spacer/robotSpacerUi.fs", version : "");
+import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
+import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
+import(path : "core/unitSystemDisplay.fs", version : "");
+RobotSpacerIcon::import(path : "released/spacer/robotSpacerIcon.svg", version : "");
 
 annotation {
         "Feature Type Name" : "Robot spacer",

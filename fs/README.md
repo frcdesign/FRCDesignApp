@@ -108,7 +108,6 @@ npm run fs -- gen                # regenerate lookup tables, profiles, and icons
 npm run fs -- build SET          # build a part set's Part Studios in the backend, to try them
 npm run fs -- release NAME --minor -d "What changed"   # soft release a FeatureScript or part set to its frontend document
 npm run fs -- publish            # on main: make the soft releases hard (the Onshape workflow does)
-npm run fs -- release NAME --to library   # release one to the library, for a test FRCDesignApp
 npm run test:fs                  # run the tests
 ```
 

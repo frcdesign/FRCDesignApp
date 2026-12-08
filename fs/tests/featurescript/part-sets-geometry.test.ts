@@ -8,7 +8,9 @@ import os from "node:os";
 import path from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
-import { build, configuration, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { build, configuration, featurePartsPage, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
+import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
+import { renderSource } from "../../src/cli/render-source.ts";
 import { occ, shapeBounds, type Vec3 } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
@@ -93,4 +95,50 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STE
         expect(Math.abs(width / 1000 - sizes[0]!)).toBeLessThan(1e-6);
     }
     fs.rmSync(output, { recursive: true, force: true });
+}, 120_000);
+
+it("writes a 3D page of the configurations rendered, each option of an --each input among them", async () => {
+    const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
+    const args = { targets: ["bearings/bearing"], set: ["vendor=GENERIC"], each: ["bore"], all: false, checkAll: false, step: false, view: "iso", size: 64, limit: 60 };
+    expect(await renderCommand(config, { ...args, output })).toBe(0);
+    const page = fs.readFileSync(`${output}/index.html`, "utf8");
+    const data = JSON.parse(/<script type="application\/json" id="parts-data">([\s\S]*?)<\/script>/.exec(page)![1]!) as {
+        parts: { target: string; configuration: Record<string, string>; mesh: { primitives: { positions: string }[] } }[];
+    };
+    expect(new Set(data.parts.map((part) => part.configuration.bore))).toEqual(new Set(["HEX", "ROUNDED_HEX", "ROUND"]));
+    for (const part of data.parts) {
+        expect(part.target).toBe("bearings/bearing");
+        expect(part.configuration.vendor).toBe("GENERIC");
+        expect(Buffer.from(part.mesh.primitives[0]!.positions, "base64").length).toBeGreaterThan(0);
+    }
+    // An Artifact's page fetches its data from parts.json
+    expect(await renderCommand(config, { ...args, each: [], artifact: true, output: `${output}/artifact` })).toBe(0);
+    expect(fs.readFileSync(`${output}/artifact/index.html`, "utf8")).not.toContain("<!doctype");
+    expect(JSON.parse(fs.readFileSync(`${output}/artifact/parts.json`, "utf8")).parts).toHaveLength(1);
+    fs.rmSync(output, { recursive: true, force: true });
+}, 120_000);
+
+it("builds the part a configuration panel chooses, and an audit's parts", async () => {
+    const builder = new PartBuilder(config);
+    // A choice the panel shows but the configuration doesn't offer takes what the panel shows
+    const part = await builder.build("bearings/bearing", { vendor: "GENERIC", bore: "HEX", seal: "NOT_AN_OPTION" });
+    expect(part.configuration).toMatchObject({ vendor: "GENERIC", bore: "HEX" });
+    expect(part.configuration.seal).not.toBe("NOT_AN_OPTION");
+    expect(part.key).toBe(`bearings/bearing:${part.label}`);
+    const page = await featurePartsPage(config, join(config.codeDir, "bearings", "bearings.fs"));
+    for (const target of ["bearings/bearing", "bearings/specialtyBearing", "ftcBearings/bearing"]) expect(page).toContain(`"target":"${target}"`);
+    expect(await featurePartsPage(config, join(config.codeDir, "uiTestBench", "uiTestBench.local.fs"))).toBeUndefined();
+}, 120_000);
+
+it("a release's render source renders alone what the repo renders", async () => {
+    const partSet = config.parts.find((each) => each.name === "bearings")!;
+    const source = await renderSource(config, partSet, "bearings/v1.0.0");
+    const choices = { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" };
+    // Only the source's files, as the browser and the renderer Container have
+    const alone = renderPart(sourceEvaluator(JSON.parse(JSON.stringify(source))), source, "bearing", choices);
+    const ref = studios.get("bearings/bearing")!;
+    const direct = partFiles(build(evaluator, ref, configuration(ref.studio, choices)));
+    for (const kind of PART_FILE_KINDS) expect(alone.files[kind]).toEqual(direct.files[kind]);
+    expect(Object.keys(source.files).some((file) => file.startsWith("fs/std/"))).toBe(true);
+    expect(new TextEncoder().encode(JSON.stringify(source)).length).toBeLessThan(8 * 1024 * 1024);
 }, 120_000);

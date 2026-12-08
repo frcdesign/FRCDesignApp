@@ -1,6 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "core/robotProperties.fs", version : ""); // core/robotProperties.fs
+import(path : "core/robotProperties.fs", version : "");
 
 /* Generated from bushingTables.ts by `fs gen` -- DO NOT EDIT */
 
