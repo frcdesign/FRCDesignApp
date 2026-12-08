@@ -428,7 +428,7 @@ export interface OnshapeMetadataObject {
 // === part studios (GET .../partstudios/.../features) ===
 
 /** A feature in a part studio. */
-interface OnshapePartStudioFeature {
+export interface OnshapePartStudioFeature {
     featureType: string;
     featureId: string;
     name: string;
@@ -436,10 +436,18 @@ interface OnshapePartStudioFeature {
     suppressed: boolean;
     /** A configuration decides whether it is suppressed. */
     suppressionConfigured?: boolean;
+    parameters?: OnshapeFeatureParameter[];
+}
+
+/** A feature's parameter as Onshape stores it (the subset we read); a string one is `BTMParameterString-149` with a `value`. */
+export interface OnshapeFeatureParameter {
+    btType: string;
+    parameterId: string;
+    value?: unknown;
 }
 
 /** Whether a feature regenerated. */
-interface OnshapeFeatureState {
+export interface OnshapeFeatureState {
     featureStatus?: "OK" | "INFO" | "WARNING" | "ERROR" | "UNKNOWN";
 }
 
@@ -448,6 +456,15 @@ export interface OnshapeFeatureListResponse {
     features: OnshapePartStudioFeature[];
     /** Keyed by feature id. */
     featureStates?: Record<string, OnshapeFeatureState>;
+    /** What a feature update posts back, so Onshape knows which edit it changes. */
+    sourceMicroversion?: string;
+    serializationVersion?: string;
+}
+
+/** POST /partstudios/.../features/featureid/{fid} (the subset we read). */
+export interface OnshapeUpdatedFeature {
+    feature: { featureId: string };
+    featureState?: OnshapeFeatureState;
 }
 
 // === external references (GET /documents/d/{did}/w/{wid}/externalreferences) ===

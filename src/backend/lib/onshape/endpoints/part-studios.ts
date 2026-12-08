@@ -4,7 +4,9 @@ import { ElementPath, toElementApiPath } from "../path";
 import {
     OnshapeCreatedFeature,
     OnshapeFeatureListResponse,
-    OnshapeFeatureScriptResponse
+    OnshapeFeatureScriptResponse,
+    OnshapePartStudioFeature,
+    OnshapeUpdatedFeature
 } from "../types";
 
 export function addPartStudioFeature(
@@ -17,6 +19,29 @@ export function addPartStudioFeature(
     return client.post(
         `/partstudios${toElementApiPath(partStudioPath)}/features`,
         { body: { feature }, timeoutMs }
+    );
+}
+
+/**
+ * Replaces a feature, by its `featureId`, with `feature` as changed from a
+ * listing; the versions are that listing's.
+ */
+export function updatePartStudioFeature(
+    client: OnshapeApi,
+    partStudioPath: ElementPath,
+    feature: OnshapePartStudioFeature,
+    versions: { sourceMicroversion?: string; serializationVersion?: string }
+): Promise<OnshapeUpdatedFeature> {
+    assertInstanceType(partStudioPath, "w");
+    return client.post(
+        `/partstudios${toElementApiPath(partStudioPath)}/features/featureid/${encodeURIComponent(feature.featureId)}`,
+        {
+            body: {
+                btType: "BTFeatureDefinitionCall-1406",
+                feature,
+                ...versions
+            }
+        }
     );
 }
 

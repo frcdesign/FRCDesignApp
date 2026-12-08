@@ -22,6 +22,9 @@ export default defineConfig(({ mode }) => ({
     // The generated-parts renderer worker loads OpenCascade with a dynamic
     // import, which needs a format that splits chunks.
     worker: { format: "es" },
+    // nest-pack starts its workers from `new URL(..., import.meta.url)`, which
+    // pre-bundling would point away from the worker files.
+    optimizeDeps: { exclude: ["nest-pack"] },
     define: {
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.
         "import.meta.env.VITE_BUILD_ID": JSON.stringify(

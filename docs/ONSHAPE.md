@@ -421,6 +421,9 @@ errors.
   answering connectors a feature attached to a part with `owner`. Auto
   Assembly's FeatureScript parts rely on all of these
   ([auto-assembly.md](./architecture/auto-assembly.md)).
+- **A feature's `id[0]` in FeatureScript is its `featureId` in the API** —
+  _unverified_. Sheet layout stores its `id[0]` in an attribute, and
+  [nesting.md](./architecture/nesting.md) finds the feature to write by it.
 
 ## Selection messages
 

@@ -44,6 +44,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |
 | [frcshaper.md](./frcshaper.md)             | FRCShaper: the extension's homepage hero in a tab of its own, and its store clicks |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
+| [nesting.md](./nesting.md)                 | Nesting: packing Sheet layout's parts in the browser and writing the layout back   |
 
 [REFERENCE.md](../REFERENCE.md) is the tour of the whole system and links here
 for depth; [GUIDE.md](../GUIDE.md) holds recipes, and [UTILITIES.md](../UTILITIES.md) the one for adding a utility tab; [ONSHAPE.md](../ONSHAPE.md)
