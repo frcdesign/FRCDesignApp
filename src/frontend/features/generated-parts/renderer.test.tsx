@@ -127,6 +127,15 @@ describe("renderMissing", () => {
         expect(uploads).toHaveLength(2);
     });
 
+    it("renders without uploading when signed out, and hands back what it rendered", async () => {
+        vi.mocked(apiPost).mockResolvedValue({ ...TICKET, ticket: undefined });
+
+        const files = await renderMissing("ins", { size: "10_32" });
+
+        expect(files[PartFileKind.LARGE]).toEqual(bytes("large"));
+        expect(uploads).toEqual([]);
+    });
+
     it("renders nothing when the server already has every file", async () => {
         vi.mocked(apiPost).mockResolvedValue({ ...TICKET, missing: [] });
 

@@ -1,7 +1,11 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { loadImage } from "../../../lib/api-client";
 import { isInvalidConfiguration, loadRenderedImage } from "../render-wait";
-import { type RenderSource, startRender } from "../queries";
+import {
+    loadLargeRenderedHere,
+    type RenderSource,
+    startRender
+} from "../queries";
 import {
     renderQueryKey,
     storedThumbnailQueryKey
@@ -209,7 +213,7 @@ interface PreviewImageProps {
     insertableId: string;
     /** Rendered in the browser, never by Onshape. */
     isGenerated: boolean;
-    /** Stored thumbnail, shown instead of the live preview when not signed in. */
+    /** Stored thumbnail, shown instead of the live preview when not signed in, unless the part is generated. */
     largeThumbnailUrl?: string;
 }
 
@@ -218,8 +222,15 @@ const PREVIEW_SIZE = ThumbnailSize.LARGE;
 
 const PREVIEW_SPINNER_SIZE = 36;
 
-/** The first ask starts the render; later asks start nothing more. */
-function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
+/**
+ * The first ask starts the render; later asks start nothing more. Signed out, a
+ * generated part is rendered here and shown without uploading.
+ */
+function usePreviewThumbnail(
+    props: PreviewImageProps,
+    signedIn: boolean,
+    enabled: boolean
+) {
     const {
         path,
         insertableId,
@@ -237,12 +248,12 @@ function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
 
     return useQuery({
         queryKey: renderQueryKey(url),
-        queryFn: ({ signal }) =>
-            loadRenderedImage(
-                url,
-                () => startRender({ insertableId, selection, isGenerated }),
-                signal
-            ),
+        queryFn: ({ signal }) => {
+            const source = { insertableId, selection, isGenerated };
+            return signedIn
+                ? loadRenderedImage(url, () => startRender(source), signal)
+                : loadLargeRenderedHere(url, source, signal);
+        },
         // Keeps the previous render up while this one is waited on.
         placeholderData: (previousData) => previousData,
         retry: false,
@@ -265,7 +276,8 @@ function PreviewBox(props: PreviewBoxProps): ReactNode {
 }
 
 function PreviewImage(props: PreviewImageProps): ReactNode {
-    const { insertableId, microversionId, largeThumbnailUrl } = props;
+    const { insertableId, microversionId, largeThumbnailUrl, isGenerated } =
+        props;
     const { signedIn, isPending } = useAccessData();
     const isConnected = useIsConnectedToOnshape();
     const isFetchingConfiguration = useIsFetchingConfiguration(
@@ -273,9 +285,12 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         microversionId
     );
     const targetElementType = useTargetElementType();
+    // A generated part renders in this browser, so it needs no Onshape session.
+    const isLive = signedIn || isGenerated;
     const query = usePreviewThumbnail(
         props,
-        !isFetchingConfiguration && signedIn
+        signedIn,
+        !isFetchingConfiguration && !isPending && isLive
     );
 
     const heightAndWidth = getHeightAndWidth(PREVIEW_SIZE, 0.7);
@@ -290,8 +305,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         return spinner;
     }
 
-    // Live previews need an Onshape session.
-    if (!signedIn) {
+    if (!isLive) {
         return (
             <Thumbnail
                 url={largeThumbnailUrl}

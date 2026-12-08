@@ -1,6 +1,6 @@
 /**
  * Generated parts are never rendered by Onshape: a configuration whose files the server's cache lacks is rendered
- * here, kept in this browser, and uploaded. See docs/architecture/generated-parts.md.
+ * here, kept in this browser, and uploaded when signed in. See docs/architecture/generated-parts.md.
  */
 import {
     CONTENT_SHA256_HEADER,
@@ -99,7 +99,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 }
 
 async function upload(
-    ticket: RenderTicketOut,
+    ticket: string,
     kind: PartFileKind,
     bytes: Uint8Array
 ): Promise<void> {
@@ -107,7 +107,7 @@ async function upload(
     const response = await fetch(`/api/generated-parts/files/${kind}`, {
         method: "PUT",
         headers: {
-            [RENDER_TICKET_HEADER]: ticket.ticket,
+            [RENDER_TICKET_HEADER]: ticket,
             [CONTENT_SHA256_HEADER]: await sha256Hex(body)
         },
         body
@@ -117,16 +117,19 @@ async function upload(
     }
 }
 
+/** The files the server's cache lacked, rendered or kept here; none when it had them all. */
+export type MissingFiles = Partial<Record<PartFileKind, Uint8Array>>;
+
 async function render(
     insertableId: string,
     selection: Selection | undefined
-): Promise<void> {
+): Promise<MissingFiles> {
     const ticket = await apiPost<RenderTicketOut>(
         "/generated-parts/render-ticket",
         { body: { insertableId, selection } satisfies RenderTicketIn }
     );
     if (ticket.missing.length === 0) {
-        return;
+        return {};
     }
     const cache = await openCache();
     const kept = await readKept(cache, ticket);
@@ -141,9 +144,15 @@ async function render(
         await keep(cache, ticket, rendered);
         files = rendered;
     }
-    await Promise.all(
-        ticket.missing.map((kind) => upload(ticket, kind, files[kind]!))
-    );
+    const uploadTicket = ticket.ticket;
+    if (uploadTicket !== undefined) {
+        await Promise.all(
+            ticket.missing.map((kind) =>
+                upload(uploadTicket, kind, files[kind]!)
+            )
+        );
+    }
+    return files;
 }
 
 function definedValues(selection: PartialSelection): Selection {
@@ -154,16 +163,17 @@ function definedValues(selection: PartialSelection): Selection {
     );
 }
 
-const inFlight = new Map<string, Promise<void>>();
+const inFlight = new Map<string, Promise<MissingFiles>>();
 
 /**
- * Resolves once the server holds every file of the configuration, rendering it here if needed. Throws
- * `UnbuildableError` when the configuration doesn't build.
+ * Renders here whatever of the configuration the server's cache lacks. Signed in, it resolves once the server holds
+ * every file; signed out, the server holds only what it had. Throws `UnbuildableError` when the configuration doesn't
+ * build.
  */
 export function renderMissing(
     insertableId: string,
     selection?: PartialSelection
-): Promise<void> {
+): Promise<MissingFiles> {
     const whole = selection && definedValues(selection);
     const key = JSON.stringify([
         insertableId,

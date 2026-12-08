@@ -202,6 +202,8 @@ previous picture up with a small spinner while the new one renders.
 - On giving up, the preview says "The thumbnail could not be loaded." A
   configuration that produces no part says "Part failed to regenerate." at once.
 - Picking the configuration again tries again.
+- Signed out, a part Onshape renders keeps its default's picture, and a tip
+  offers sign-in. A generated part's is rendered in the browser all the same.
 
 **A favorite was saved, or a part inserted, with a configuration.** Its favorite
 or recent row starts the same render,

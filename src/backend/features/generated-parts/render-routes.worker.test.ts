@@ -63,7 +63,7 @@ async function ticketFor(
 async function upload(
     kind: PartFileKind,
     body: Uint8Array<ArrayBuffer>,
-    ticket: string,
+    ticket: string | undefined,
     hash?: string
 ): Promise<Response> {
     return app().request(
@@ -72,7 +72,7 @@ async function upload(
             method: "PUT",
             body,
             headers: {
-                [RENDER_TICKET_HEADER]: ticket,
+                [RENDER_TICKET_HEADER]: ticket ?? "",
                 [CONTENT_SHA256_HEADER]: hash ?? (await sha256(body))
             }
         },
@@ -150,7 +150,7 @@ describe("render tickets and uploads", () => {
         const { ticket } = await (await ticketFor()).json<RenderTicketOut>();
         const forged = await signTicket(
             "not the secret",
-            (await verifyTicket("test-render-ticket-secret", ticket))!
+            (await verifyTicket("test-render-ticket-secret", ticket!))!
         );
         expect(
             (await upload(PartFileKind.SMALL, png(70, 40), forged)).status
@@ -172,6 +172,38 @@ describe("render tickets and uploads", () => {
         expect(
             (await env.PARTS.list()).objects.map((object) => object.key)
         ).toEqual([renderSourceKey(RELEASE)]);
+    });
+
+    it("lets a signed-out caller render, but not upload", async () => {
+        const signedOut = createTestApp({ signedIn: false });
+        const answer = await signedOut.request(
+            "/api/generated-parts/render-ticket",
+            jsonRequest("POST", { insertableId: TEST_PART_STUDIO_ID }),
+            env
+        );
+        expect(answer.status).toBe(200);
+        const out = await answer.json<RenderTicketOut>();
+        expect(out.ticket).toBeUndefined();
+        expect(out.missing).toContain(PartFileKind.LARGE);
+        expect((await signedOut.request(out.sourceUrl, {}, env)).status).toBe(
+            200
+        );
+
+        const { ticket } = await (await ticketFor()).json<RenderTicketOut>();
+        const large = png(300, 300);
+        const refused = await signedOut.request(
+            `/api/generated-parts/files/${PartFileKind.LARGE}`,
+            {
+                method: "PUT",
+                body: large,
+                headers: {
+                    [RENDER_TICKET_HEADER]: ticket!,
+                    [CONTENT_SHA256_HEADER]: await sha256(large)
+                }
+            },
+            env
+        );
+        expect(refused.status).toBe(401);
     });
 
     it("gives no ticket for a part that isn't generated", async () => {

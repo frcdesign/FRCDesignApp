@@ -66,8 +66,8 @@ export interface RenderTicketIn {
 }
 
 export interface RenderTicketOut {
-    /** Signed by the Worker; names this configuration's key. Spent by its uploads. */
-    ticket: string;
+    /** Signed by the Worker; names this configuration's key. Spent by its uploads. Only a signed-in caller gets one. */
+    ticket?: string;
     /** What to render: the release's studio, with the selection as its choices. */
     release: string;
     studio: string;

@@ -30,7 +30,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/render-ticket.ts`          | `signTicket`, `verifyTicket`, `spendTicket`                                                   |
 | `src/backend/features/generated-parts/renderer-container.ts`     | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
 | `containers/renderer/`                                           | The renderer Container's image and server                                                     |
-| `src/frontend/features/generated-parts/renderer.ts`              | `renderMissing`: the browser's render, kept in Cache Storage and uploaded                     |
+| `src/frontend/features/generated-parts/renderer.ts`              | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in      |
 | `src/frontend/features/generated-parts/render-worker.ts`         | The Web Worker running the renderer                                                           |
 | `fs/src/cli/render-part.ts`                                      | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
 | `fs/src/cli/render-source.ts`                                    | `renderSource`: the render source a release record carries                                    |
@@ -153,15 +153,18 @@ Onshape for nothing:
 1. A thumbnail miss, or a download answered `StepExportKind.RENDER`, calls
    `renderMissing` with the insertable and selection. Concurrent calls for one
    configuration share one render.
-2. `POST /api/generated-parts/render-ticket`, signed in, answers the release,
-   studio, choices and the kinds the cache lacks, with a ticket. It copies any
-   kind cached since the placement to where the app serves it.
+2. `POST /api/generated-parts/render-ticket` answers the release, studio,
+   choices and the kinds the cache lacks. It copies any kind cached since the
+   placement to where the app serves it. Anyone may ask; only a signed-in
+   caller gets a ticket.
 3. With nothing missing, that's all. Otherwise the Web Worker loads
    OpenCascade (once, from `wasmUrl`) and the render source (once a release),
    and renders the configuration.
-4. The files are kept in Cache Storage, then each missing kind is uploaded:
-   `PUT /api/generated-parts/files/<kind>`, with the ticket and the body's
-   SHA-256.
+4. The files are kept in Cache Storage. With a ticket, each missing kind is
+   uploaded: `PUT /api/generated-parts/files/<kind>`, with the ticket and the
+   body's SHA-256. Without one, the insert menu's preview shows the large
+   file from this browser (`loadLargeRenderedHere`), and the server's cache
+   stays as it was.
 5. The server accepts an upload only when all of these hold:
     - the session is valid;
     - the ticket was signed by the Worker, hasn't expired, and hasn't been
@@ -274,6 +277,9 @@ insert and fasten switch. The library list's rows don't mark it.
   measures the same everywhere, and costs no API calls.
 - **A Worker never renders.** OpenCascade's heap exceeds an isolate's 128 MB.
   The browser renders on demand, and a Container fills gaps.
+- **Signed out renders, but doesn't upload.** The render needs nothing of
+  Onshape, so a signed-out preview shows the configuration picked. An upload
+  writes a file nobody can replace, so it takes a signed-in writer.
 - **Browser uploads are trusted.** A ticket names the exact key, and the Worker
   signs it. The server checks the session, the hash and the file's kind. A bad
   upload can only fill a key nobody had rendered, and the first write wins.

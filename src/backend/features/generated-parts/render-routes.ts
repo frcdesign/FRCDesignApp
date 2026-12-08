@@ -6,6 +6,7 @@ import { CachePolicy, setCache } from "../../lib/cache";
 import { getApp, type AppContext } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
+import { isSignedIn } from "../auth/request-auth";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { normalizeSelection, toKey } from "../configurations/selection";
 import {
@@ -52,13 +53,14 @@ const ticketIn = z.object({
     selection: selectionSchema
 });
 
-/** POST /api/generated-parts/render-ticket */
+/**
+ * POST /api/generated-parts/render-ticket. Open to anyone, so a signed-out
+ * browser renders for itself; only a signed-in one gets a ticket to upload.
+ */
 renderRoutes.post(
     "/generated-parts/render-ticket",
-    requireSignInMiddleware,
     validate("json", ticketIn),
     async (c) => {
-        const secret = ticketSecret(c);
         const body = c.req.valid("json");
         const db = getDb(c.env.DB);
         const part = await generatedPartOf(db, body.insertableId);
@@ -90,13 +92,15 @@ renderRoutes.post(
                     )
             )
         );
-        const ticket = await signTicket(secret, {
-            id: crypto.randomUUID(),
-            ...cached,
-            subject: part.subject,
-            rendererVersion: RENDERER_VERSION,
-            expires: Math.floor(Date.now() / 1000) + TICKET_SECONDS
-        });
+        const ticket = (await isSignedIn(c))
+            ? await signTicket(ticketSecret(c), {
+                  id: crypto.randomUUID(),
+                  ...cached,
+                  subject: part.subject,
+                  rendererVersion: RENDERER_VERSION,
+                  expires: Math.floor(Date.now() / 1000) + TICKET_SECONDS
+              })
+            : undefined;
         return c.json({
             ticket,
             release: part.release,
@@ -234,7 +238,6 @@ const sourceQuery = z.object({ release: z.string().min(1) });
 /** GET /api/generated-parts/source?release=: a release's render source, which never changes. */
 renderRoutes.get(
     "/generated-parts/source",
-    requireSignInMiddleware,
     validate("query", sourceQuery),
     async (c) => {
         const object = await c.env.PARTS.get(
