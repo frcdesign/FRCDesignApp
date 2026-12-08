@@ -1,98 +1,22 @@
 {
- "source": "WCP's and The Thrifty Bot's stores (each product's Shopify JSON and page) and WCP's docs (Framing & Material: Bearing Mount & Retention Plates), read 2026-11-30. Null where neither publishes it.",
+ "source": "Each vendor's store page, read 2026-12-08, with its STEP file (beside this file, named by part number) and its drawing. hatTables.ts measures each plate from its STEP file.",
  "hats": [
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0487",
-   "title": ".875 Bore, 1.25\" C-C Bearing Retention Plate (2-Pack)",
-   "style": "center",
-   "bearingOD": 0.875,
-   "centers": 1.25,
-   "holes": "clearance",
-   "weightGrams": 5,
-   "url": "https://wcproducts.com/products/wcp-0487"
-  },
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0327",
-   "title": ".875 Bore, 2\" C-C Bearing Retention Plate (2-Pack)",
-   "style": "center",
-   "bearingOD": 0.875,
-   "centers": 2,
-   "holes": "clearance",
-   "weightGrams": null,
-   "url": "https://wcproducts.com/products/wcp-0327"
-  },
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0488",
-   "title": "1.125 Bore, 1.5\" C-C Bearing Retention Plate (2-Pack)",
-   "style": "center",
-   "bearingOD": 1.125,
-   "centers": 1.5,
-   "holes": "clearance",
-   "weightGrams": null,
-   "url": "https://wcproducts.com/products/wcp-0488"
-  },
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0328",
-   "title": "1.125 Bore, 2\" C-C Bearing Retention Plate (2-Pack)",
-   "style": "center",
-   "bearingOD": 1.125,
-   "centers": 2,
-   "holes": "clearance",
-   "weightGrams": 11,
-   "url": "https://wcproducts.com/products/wcp-0328"
-  },
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0476",
-   "title": "1.125\" Bore Bearing Roller Center Plate (2-pack)",
-   "style": "center",
-   "bearingOD": 1.125,
-   "centers": null,
-   "holes": "unknown",
-   "weightGrams": 27,
-   "note": "WCP's docs: .875\" bore for a 1.125\" bearing. Thicker than the retention plates.",
-   "url": "https://wcproducts.com/products/wcp-0476"
-  },
-  {
-   "vendor": "WCP",
-   "partNumber": "WCP-0475",
-   "title": "1.125\" Bore Bearing Roller End Plate (2-Pack)",
-   "style": "end",
-   "bearingOD": 1.125,
-   "centers": null,
-   "holes": "tapped",
-   "weightGrams": 38,
-   "note": "WCP's docs: .875\" bore for a 1.125\" bearing. Two tapped holes in line with the bore.",
-   "url": "https://wcproducts.com/products/wcp-0475"
-  },
-  {
-   "vendor": "TTB",
-   "partNumber": "TTB-0059",
-   "title": "QTY 4 - Bearing Retention Hats",
-   "style": "center",
-   "bearingOD": 1.125,
-   "centers": 2,
-   "holes": "#10 or 3/16 in rivet clearance",
-   "weightGrams": null,
-   "note": "Listed weight 0.01 lb. 6061, anodized black.",
-   "url": "https://www.thethriftybot.com/products/qty-4-bearing-retention-hats",
-   "step": "https://drive.google.com/file/d/1gHd7ZPjQqJXmFe1Z6BNigqBX-l2Uh7eN/view"
-  },
-  {
-   "vendor": "TTB",
-   "partNumber": "TTB-0101",
-   "title": "QTY 4 - Inline Bearing Hats",
-   "style": "end",
-   "bearingOD": 1.125,
-   "centers": null,
-   "holes": "unknown",
-   "weightGrams": null,
-   "url": "https://www.thethriftybot.com/products/qty-4-inline-bearing-hats",
-   "step": "https://drive.google.com/file/d/1_eRW4xqiY78FUxN-K3InaQ2L8Z1Tdp4p/view"
-  }
+  { "vendor": "WCP", "partNumber": "WCP-0487", "title": ".875 Bore, 1.25\" C-C Bearing Retention Plate (2-Pack)", "type": "retention", "style": "center", "bearingOD": 0.875, "holesFromBore": [-0.625, 0.625], "holes": "0.196 in", "weightLb": 0.007, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0487.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0327", "title": ".875 Bore, 2\" C-C Bearing Retention Plate (2-Pack)", "type": "retention", "style": "center", "bearingOD": 0.875, "holesFromBore": [-1, 1], "holes": "0.196 in", "weightLb": 0.013, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0327.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0488", "title": "1.125 Bore, 1.5\" C-C Bearing Retention Plate (2-Pack)", "type": "retention", "style": "center", "bearingOD": 1.125, "holesFromBore": [-0.75, 0.75], "holes": "0.196 in", "weightLb": 0.008, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0488.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0328", "title": "1.125 Bore, 2\" C-C Bearing Retention Plate (2-Pack)", "type": "retention", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, 1], "holes": "0.196 in", "weightLb": 0.012, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0328.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0105", "title": ".875\" Bore Roller Center Plate (2-Pack)", "type": "mount", "style": "center", "bearingOD": 0.875, "holesFromBore": [-1, 1], "holes": "#10-32 tapped", "weightLb": 0.025, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0105.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0104", "title": ".875\" Bore Roller End Plate (2-Pack)", "type": "mount", "style": "end", "bearingOD": 0.875, "holesFromBore": [1, 1.5], "holes": "#10-32 tapped", "weightLb": 0.007, "note": "Listed weight is the retention plate's; its STEP file's volume gives 0.025 lb.", "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0104.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0476", "title": "1.125\" Bore Bearing Roller Center Plate (2-pack)", "type": "mount", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, 1], "holes": "#10-32 tapped", "weightLb": 0.03, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0476.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "WCP", "partNumber": "WCP-0475", "title": "1.125\" Bore Bearing Roller End Plate (2-Pack)", "type": "mount", "style": "end", "bearingOD": 1.125, "holesFromBore": [1, 2], "holes": "#10-32 tapped", "weightLb": 0.042, "url": "https://wcproducts.com/products/bearing-mounts-retention-plates", "step": "https://wcproducts.info/files/frc/cad/WCP-0475.step", "drawing": "https://wcproducts.info/files/frc/drawings/Web-Roller%20Plates.PDF" },
+  { "vendor": "TTB", "partNumber": "TTB-0059", "title": "QTY 4 - Bearing Retention Hats", "type": "retention", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, 1], "holes": "#10 or 3/16 in rivet clearance", "weightLb": 0.01, "note": "6061, anodized black.", "url": "https://www.thethriftybot.com/products/qty-4-bearing-retention-hats", "step": "https://drive.google.com/file/d/1gHd7ZPjQqJXmFe1Z6BNigqBX-l2Uh7eN/view" },
+  { "vendor": "TTB", "partNumber": "TTB-0101", "title": "QTY 4 - Inline Bearing Hats", "type": "retention", "style": "end", "bearingOD": 1.125, "holesFromBore": [1, 1.5], "holes": "0.1969 in", "weightLb": null, "url": "https://www.thethriftybot.com/products/qty-4-inline-bearing-hats", "step": "https://drive.google.com/file/d/1_eRW4xqiY78FUxN-K3InaQ2L8Z1Tdp4p/view" },
+  { "vendor": "AndyMark", "partNumber": "am-5669", "title": "Bearing Retention and Mount Plates: 0.875 in. / Symmetric Retention", "type": "retention", "style": "center", "bearingOD": 0.875, "holesFromBore": [-1, -0.7071, 0.7071, 1], "holes": "0.196 in", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "AndyMark", "partNumber": "am-5273a", "title": "Bearing Retention and Mount Plates: 1.125 in. / Symmetric Retention", "type": "retention", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, -0.7071, 0.7071, 1], "holes": "0.196 in", "note": "Replaces am-5273. 6061-T6.", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "AndyMark", "partNumber": "am-5668", "title": "Bearing Retention and Mount Plates: 0.875 in. / Inline Retention", "type": "retention", "style": "end", "bearingOD": 0.875, "holesFromBore": [1, 1.5], "holes": "0.196 in", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "AndyMark", "partNumber": "am-5667", "title": "Bearing Retention and Mount Plates: 1.125 in. / Inline Retention", "type": "retention", "style": "end", "bearingOD": 1.125, "holesFromBore": [1, 1.5], "holes": "0.196 in", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "AndyMark", "partNumber": "am-5671", "title": "Bearing Retention and Mount Plates: 0.875 in. / Symmetric Mount", "type": "mount", "style": "center", "bearingOD": 0.875, "holesFromBore": [-1, -0.7071, 0.7071, 1], "holes": "0.196 in", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "AndyMark", "partNumber": "am-5670", "title": "Bearing Retention and Mount Plates: 1.125 in. / Symmetric Mount", "type": "mount", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, -0.7071, 0.7071, 1], "holes": "0.196 in", "note": "Its STEP file's link on the store is named a retention plate.", "url": "https://www.andymark.com/am-5273a" },
+  { "vendor": "REV", "partNumber": "REV-21-2286", "title": "Bearing Retaining Plate - 10 Pack", "type": "retention", "style": "center", "bearingOD": 1.125, "holesFromBore": [-1, 1], "holes": "0.1969 in slots, 0.118 in long, for #10 screws or 3/16 in rivets", "weightLb": 0.01, "note": "Glass-filled nylon. Slots let it mount at an angle on a MAX pattern.", "url": "https://www.revrobotics.com/rev-21-2286/", "step": "https://revrobotics.com/content/cad/REV-21-2286.STEP", "drawing": "https://revrobotics.com/content/docs/REV-21-2286-DR.pdf" }
  ]
 }

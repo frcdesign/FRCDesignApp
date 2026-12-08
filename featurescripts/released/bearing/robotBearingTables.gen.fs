@@ -1138,8 +1138,8 @@ export const hatTable = {
                         "displayName" : "Center to center",
                         "default" : "2 in",
                         "entries" : {
-                            "1.25 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 0.625 * inch, "holeNear" : -0.625 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_0_875", "centers" : "IN_1_25" }, "name" : "0.875\" OD Bearing Retention Plate (1.25\" C-C)" }, "thickness" : 0.09 * inch },
-                            "2 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_0_875", "centers" : "IN_2" }, "name" : "0.875\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                            "1.25 in" : { "holeDiameter" : 0.196 * inch, "holeFar" : 0.625 * inch, "holeNear" : -0.625 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "plateType" : "RETENTION", "size" : "OD_0_875", "centers" : "IN_1_25" }, "name" : "0.875\" OD Bearing Retention Plate (1.25\" C-C)" }, "thickness" : 0.1181 * inch },
+                            "2 in" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "plateType" : "RETENTION", "size" : "OD_0_875", "centers" : "IN_2" }, "name" : "0.875\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.1181 * inch },
                         },
                     },
                     "1.125 in" : {
@@ -1147,8 +1147,8 @@ export const hatTable = {
                         "displayName" : "Center to center",
                         "default" : "2 in",
                         "entries" : {
-                            "1.5 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 0.75 * inch, "holeNear" : -0.75 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_1_125", "centers" : "IN_1_5" }, "name" : "1.125\" OD Bearing Retention Plate (1.5\" C-C)" }, "thickness" : 0.09 * inch },
-                            "2 in" : { "holeDiameter" : 0.201 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "size" : "OD_1_125", "centers" : "IN_2" }, "name" : "1.125\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.09 * inch },
+                            "1.5 in" : { "holeDiameter" : 0.196 * inch, "holeFar" : 0.75 * inch, "holeNear" : -0.75 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "plateType" : "RETENTION", "size" : "OD_1_125", "centers" : "IN_1_5" }, "name" : "1.125\" OD Bearing Retention Plate (1.5\" C-C)" }, "thickness" : 0.1181 * inch },
+                            "2 in" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "WCP", "plateType" : "RETENTION", "size" : "OD_1_125", "centers" : "IN_2" }, "name" : "1.125\" OD Bearing Retention Plate (2\" C-C)" }, "thickness" : 0.1181 * inch },
                         },
                     },
                 },
@@ -1161,6 +1161,30 @@ export const hatTable = {
                     "End" : { "holeDiameter" : 0.1969 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "THRIFTYBOT", "style" : "END" }, "name" : "1.125\" OD Inline Bearing Hat" }, "thickness" : 0.125 * inch },
                 },
             },
+            "AndyMark" : {
+                "name" : "bore",
+                "displayName" : "Bore",
+                "default" : "1.125 in",
+                "entries" : {
+                    "0.875 in" : {
+                        "name" : "style",
+                        "displayName" : "Style",
+                        "entries" : {
+                            "Center" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "CENTER", "size" : "OD_0_875" }, "name" : "0.875\" OD Bearing Symmetric Retention Plate" }, "thickness" : 0.125 * inch },
+                            "End" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 0.875 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "END", "size" : "OD_0_875" }, "name" : "0.875\" OD Bearing Inline Retention Plate" }, "thickness" : 0.125 * inch },
+                        },
+                    },
+                    "1.125 in" : {
+                        "name" : "style",
+                        "displayName" : "Style",
+                        "entries" : {
+                            "Center" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "CENTER", "size" : "OD_1_125" }, "name" : "1.125\" OD Bearing Symmetric Retention Plate" }, "thickness" : 0.125 * inch },
+                            "End" : { "holeDiameter" : 0.196 * inch, "holeFar" : 1.5 * inch, "holeNear" : 1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "ANDYMARK", "plateType" : "RETENTION", "style" : "END", "size" : "OD_1_125" }, "name" : "1.125\" OD Bearing Inline Retention Plate" }, "thickness" : 0.125 * inch },
+                        },
+                    },
+                },
+            },
+            "REV" : { "holeDiameter" : 0.1969 * inch, "holeFar" : 1 * inch, "holeNear" : -1 * inch, "outerDiameter" : 1.125 * inch, "product" : { "documentId" : "", "elementId" : "", "configuration" : { "vendor" : "REV" }, "name" : "Bearing Retaining Plate" }, "thickness" : 0.125 * inch },
         },
     };
 

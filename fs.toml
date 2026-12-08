@@ -124,7 +124,8 @@ folder = "bushings"
 definition = "bushingTables.ts"
 frontend = "frcdesignlib-bearings"
 
-# WCP's and TTB's bearing hats, which Robot bearing retention's COTS hats declare, released beside the shafts
+# WCP's, TTB's, AndyMark's and REV's bearing retention and mount plates, whose retention plates Robot bearing
+# retention's COTS hats declare, released beside the shafts
 [parts.bearingHats]
 title = "Bearing Hats"
 folder = "bearingHats"

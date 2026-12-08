@@ -11,6 +11,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "plateType": "RETENTION",
             "size": "OD_0_875",
             "centers": "IN_1_25"
           },
@@ -22,6 +23,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "plateType": "RETENTION",
             "size": "OD_0_875",
             "centers": "IN_2"
           },
@@ -33,6 +35,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "plateType": "RETENTION",
             "size": "OD_1_125",
             "centers": "IN_1_5"
           },
@@ -44,12 +47,61 @@
         {
           "values": {
             "vendor": "WCP",
+            "plateType": "RETENTION",
             "size": "OD_1_125",
             "centers": "IN_2"
           },
           "name": "1.125\" OD Bearing Retention Plate (2\" C-C)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0328",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "plateType": "MOUNT",
+            "style": "CENTER",
+            "size": "OD_0_875"
+          },
+          "name": "0.875\" OD Bearing Roller Center Plate",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0105",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "plateType": "MOUNT",
+            "style": "END",
+            "size": "OD_0_875"
+          },
+          "name": "0.875\" OD Bearing Roller End Plate",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0104",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "plateType": "MOUNT",
+            "style": "CENTER",
+            "size": "OD_1_125"
+          },
+          "name": "1.125\" OD Bearing Roller Center Plate",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0476",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "plateType": "MOUNT",
+            "style": "END",
+            "size": "OD_1_125"
+          },
+          "name": "1.125\" OD Bearing Roller End Plate",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0475",
           "material": "Aluminum - 6061"
         },
         {
@@ -71,6 +123,85 @@
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0101",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "RETENTION",
+            "style": "CENTER",
+            "size": "OD_0_875"
+          },
+          "name": "0.875\" OD Bearing Symmetric Retention Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5669",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "RETENTION",
+            "style": "CENTER",
+            "size": "OD_1_125"
+          },
+          "name": "1.125\" OD Bearing Symmetric Retention Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5273a",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "MOUNT",
+            "size": "OD_0_875"
+          },
+          "name": "0.875\" OD Bearing Symmetric Mount Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5671",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "MOUNT",
+            "size": "OD_1_125"
+          },
+          "name": "1.125\" OD Bearing Symmetric Mount Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5670",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "RETENTION",
+            "style": "END",
+            "size": "OD_0_875"
+          },
+          "name": "0.875\" OD Bearing Inline Retention Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5668",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "plateType": "RETENTION",
+            "style": "END",
+            "size": "OD_1_125"
+          },
+          "name": "1.125\" OD Bearing Inline Retention Plate",
+          "vendor": "AndyMark",
+          "partNumber": "am-5667",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV"
+          },
+          "name": "Bearing Retaining Plate",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2286",
+          "material": "Nylon 6/6"
         }
       ]
     }
@@ -83,51 +214,108 @@
     {
       "id": "THRIFTYBOT",
       "name": "ThriftyBot"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
     }
   ],
   "hats": [
     {
       "vendor": "WCP",
+      "type": "RETENTION",
       "style": "CENTER",
       "size": "OD_0_875",
       "centers": "IN_1_25",
       "outerDiameter": 0.022225,
       "centerDistance": 0.03175,
-      "thickness": 0.002286,
+      "thickness": 0.00299974,
       "partNumber": "WCP-0487"
     },
     {
       "vendor": "WCP",
+      "type": "RETENTION",
       "style": "CENTER",
       "size": "OD_0_875",
       "centers": "IN_2",
       "outerDiameter": 0.022225,
       "centerDistance": 0.0508,
-      "thickness": 0.002286,
+      "thickness": 0.00299974,
       "partNumber": "WCP-0327"
     },
     {
       "vendor": "WCP",
+      "type": "RETENTION",
       "style": "CENTER",
       "size": "OD_1_125",
       "centers": "IN_1_5",
       "outerDiameter": 0.028575,
       "centerDistance": 0.0381,
-      "thickness": 0.002286,
+      "thickness": 0.00299974,
       "partNumber": "WCP-0488"
     },
     {
       "vendor": "WCP",
+      "type": "RETENTION",
       "style": "CENTER",
       "size": "OD_1_125",
       "centers": "IN_2",
       "outerDiameter": 0.028575,
       "centerDistance": 0.0508,
-      "thickness": 0.002286,
+      "thickness": 0.00299974,
       "partNumber": "WCP-0328"
     },
     {
+      "vendor": "WCP",
+      "type": "MOUNT",
+      "style": "CENTER",
+      "size": "OD_0_875",
+      "centers": "IN_2",
+      "outerDiameter": 0.022225,
+      "centerDistance": 0.0508,
+      "thickness": 0.00599948,
+      "partNumber": "WCP-0105"
+    },
+    {
+      "vendor": "WCP",
+      "type": "MOUNT",
+      "style": "END",
+      "size": "OD_0_875",
+      "centers": "IN_0_5",
+      "outerDiameter": 0.022225,
+      "centerDistance": 0.0127,
+      "thickness": 0.00599948,
+      "partNumber": "WCP-0104"
+    },
+    {
+      "vendor": "WCP",
+      "type": "MOUNT",
+      "style": "CENTER",
+      "size": "OD_1_125",
+      "centers": "IN_2",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0508,
+      "thickness": 0.00635,
+      "partNumber": "WCP-0476"
+    },
+    {
+      "vendor": "WCP",
+      "type": "MOUNT",
+      "style": "END",
+      "size": "OD_1_125",
+      "centers": "IN_1",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0254,
+      "thickness": 0.00635,
+      "partNumber": "WCP-0475"
+    },
+    {
       "vendor": "THRIFTYBOT",
+      "type": "RETENTION",
       "style": "CENTER",
       "size": "OD_1_125",
       "centers": "IN_2",
@@ -138,6 +326,7 @@
     },
     {
       "vendor": "THRIFTYBOT",
+      "type": "RETENTION",
       "style": "END",
       "size": "OD_1_125",
       "centers": "IN_0_5",
@@ -145,6 +334,83 @@
       "centerDistance": 0.0127,
       "thickness": 0.003175,
       "partNumber": "TTB-0101"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "RETENTION",
+      "style": "CENTER",
+      "size": "OD_0_875",
+      "centers": "IN_2",
+      "outerDiameter": 0.022225,
+      "centerDistance": 0.0508,
+      "thickness": 0.003175,
+      "partNumber": "am-5669"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "RETENTION",
+      "style": "CENTER",
+      "size": "OD_1_125",
+      "centers": "IN_2",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0508,
+      "thickness": 0.003175,
+      "partNumber": "am-5273a"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "MOUNT",
+      "style": "CENTER",
+      "size": "OD_0_875",
+      "centers": "IN_2",
+      "outerDiameter": 0.022225,
+      "centerDistance": 0.0508,
+      "thickness": 0.00635,
+      "partNumber": "am-5671"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "MOUNT",
+      "style": "CENTER",
+      "size": "OD_1_125",
+      "centers": "IN_2",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0508,
+      "thickness": 0.00635,
+      "partNumber": "am-5670"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "RETENTION",
+      "style": "END",
+      "size": "OD_0_875",
+      "centers": "IN_0_5",
+      "outerDiameter": 0.022225,
+      "centerDistance": 0.0127,
+      "thickness": 0.003175,
+      "partNumber": "am-5668"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "type": "RETENTION",
+      "style": "END",
+      "size": "OD_1_125",
+      "centers": "IN_0_5",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0127,
+      "thickness": 0.003175,
+      "partNumber": "am-5667"
+    },
+    {
+      "vendor": "REV",
+      "type": "RETENTION",
+      "style": "CENTER",
+      "size": "OD_1_125",
+      "centers": "IN_2",
+      "outerDiameter": 0.028575,
+      "centerDistance": 0.0508,
+      "thickness": 0.003175,
+      "partNumber": "REV-21-2286"
     }
   ]
 }

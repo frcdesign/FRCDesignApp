@@ -21,8 +21,8 @@ last release:
 - A top level Retention type: Hat (the old feature's hats) or Screws. A second top level option is Hat type, or
   Screws type: Standard screws (two or three around the bore) or Custom screws (at Screw locations).
 - A standard or custom hat's bore is the edge's diameter; its Bearing hat table and Bore table are gone. A standard
-  hat's size is Hat centers. A COTS hat is chosen from FRCDesign's bearing hats part set (Hat: its vendor, bore,
-  style and centers, each left out where it has one option). Documents' hats lose their table choices and take the
+  hat's size is Hat centers. A COTS hat is one of FRCDesign's bearing hats part set's retention plates (Hat: its
+  vendor, bore, style and centers, each left out where it has one option). Documents' hats lose their table choices and take the
   defaults.
 - The angle reference and Angle apply to standard screws too.
 - The holes' tables are in their own group, Mounting holes.
@@ -112,6 +112,4 @@ path changes.
 - None of the new geometry has run in Onshape: the screws' places, and the hat around the edge's diameter.
 - Every #10-32 nut the fasteners set has is McMaster-Carr's, so Nut asks only the type. FRCDesignApp's Auto Assembly
   still uses the screw's vendor's nut where that vendor makes it.
-- A WCP COTS hat's thickness and holes are the hats set's estimates (see `featurescripts/bearingHats/hatTables.ts`):
-  WCP publishes none. TTB's are measured from its STEP files.
 - Only #10 holes: the hole tables are #10's, as the hat's were.

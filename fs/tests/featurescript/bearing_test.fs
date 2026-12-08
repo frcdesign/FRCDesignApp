@@ -57,72 +57,86 @@ export function testScrewHolesClearTheBore()
 
 export function testEveryCotsHatIsOneTheHatSetMakes()
 {
-    for (var _, byBore in hatTable.entries)
+    for (var entry in leaves(hatTable))
     {
-        for (var entry in (byBore.entries == undefined ? [byBore] : leaves(byBore)))
-        {
-            // As the feature reads its configuration, whose hidden inputs are left out
-            const configuration = entry.product.configuration;
-            const definition = {
-                    "vendor" : configuration.vendor == undefined ? undefined : BearingHatVendor[configuration.vendor],
-                    "style" : configuration.style == undefined ? undefined : BearingHatStyle[configuration.style],
-                    "size" : configuration.size == undefined ? undefined : BearingHatSize[configuration.size],
-                    "centers" : configuration.centers == undefined ? undefined : BearingHatCenters[configuration.centers]
-                };
-            const made = resolveChoices(BEARING_HATS, definition, ["vendor", "style", "size", "centers"]).made;
-            expectTrue(made != undefined, entry.product.name);
-            expectEqual(entry.thickness, made.thickness);
-            expectEqual(entry.holeNear, made.holes[0].x);
-            expectEqual(entry.holeFar, made.holes[1].x);
-            expectEqual(entry.outerDiameter, made.outerDiameter);
-            expectEqual(entry.holeDiameter, made.holeDiameter);
-        }
+        // As the feature reads its configuration, whose hidden inputs are left out
+        const configuration = entry.product.configuration;
+        const definition = {
+                "vendor" : configuration.vendor == undefined ? undefined : BearingHatVendor[configuration.vendor],
+                "plateType" : configuration.plateType == undefined ? undefined : BearingHatType[configuration.plateType],
+                "style" : configuration.style == undefined ? undefined : BearingHatStyle[configuration.style],
+                "size" : configuration.size == undefined ? undefined : BearingHatSize[configuration.size],
+                "centers" : configuration.centers == undefined ? undefined : BearingHatCenters[configuration.centers]
+            };
+        const choices = resolveChoices(BEARING_HATS, definition, ["vendor", "plateType", "style", "size", "centers"]);
+        const made = choices.made;
+        expectTrue(made != undefined, entry.product.name);
+        expectEqual(choices.definition.plateType, BearingHatType.RETENTION);
+        const screws = filter(made.holes, hole => hole.screw);
+        expectEqual(size(screws), 2);
+        expectEqual(entry.thickness, made.thickness);
+        expectEqual(entry.holeNear, screws[0].x);
+        expectEqual(entry.holeFar, screws[1].x);
+        expectEqual(entry.outerDiameter, made.outerDiameter);
+        expectEqual(entry.holeDiameter, made.holeDiameter);
     }
 }
 
-export function testTtbMakesACenterAndAnEndHat()
+export function testEveryVendorsRetentionPlatesAreCotsHats()
 {
     expectEqual(hatTable.entries["ThriftyBot"].entries["Center"].product.name, "1.125\" OD Bearing Retention Hat (2\" C-C)");
     expectEqual(hatTable.entries["ThriftyBot"].entries["End"].product.name, "1.125\" OD Inline Bearing Hat");
+    expectEqual(hatTable.entries["AndyMark"].entries["1.125 in"].entries["End"].product.name, "1.125\" OD Bearing Inline Retention Plate");
+    expectEqual(hatTable.entries["REV"].product.name, "Bearing Retaining Plate");
+    // WCP's roller plates are mounts, which a bore's edge can't take
+    for (var entry in leaves(hatTable.entries["WCP"]))
+    {
+        expectTrue(indexOf(entry.product.name, "Roller") == -1, entry.product.name);
+    }
 }
 
 export function testEveryHatHoldsItsBearingAndHasItsHolesAtItsCenters()
 {
-    for (var _, byStyle in BEARING_HATS)
+    for (var _, byType in BEARING_HATS)
     {
-        for (var style, bySize in byStyle)
+        for (var plateType, byStyle in byType)
         {
-            for (var _, byCenters in bySize)
+            for (var style, bySize in byStyle)
             {
-                for (var _, hat in byCenters)
+                for (var _, byCenters in bySize)
                 {
-                    if (hat.counterboreDiameter == undefined)
+                    for (var _, hat in byCenters)
                     {
-                        // It reaches over the bearing's outer race
-                        expectTrue(hat.boreDiameter < hat.outerDiameter, hat.name);
-                    }
-                    else
-                    {
-                        // It holds the bearing's flange in a pocket, under a lip
-                        expectTrue(hat.boreDiameter < hat.counterboreDiameter, hat.name);
-                        expectTrue(hat.counterboreDepth < hat.thickness, hat.name);
-                    }
-                    const holes = hatHoles(hat);
-                    expectTolerantEquals(norm(holes[1] - holes[0]), hat.centers);
-                    if (style == BearingHatStyle.CENTER)
-                    {
-                        expectTolerantEquals(holes[0] + holes[1], vector(0, 0) * meter);
-                    }
-                    else
-                    {
-                        // Both to one side, the far one lobed
-                        expectTrue(holes[0][0] > 0 * meter && holes[1][0] > holes[0][0], hat.name);
-                        expectTrue(hat.holes[1].lobe, hat.name);
-                    }
-                    // Each hole clears the bearing
-                    for (var hole in holes)
-                    {
-                        expectTrue(norm(hole) - hat.holeDiameter / 2 > hat.outerDiameter / 2, hat.name);
+                        // The bearing passes through its bore, or presses into it
+                        expectTrue(abs(hat.boreDiameter - hat.outerDiameter) < 0.002 * inch, hat.name);
+                        if (hat.counterboreDiameter != undefined)
+                        {
+                            // Its flange sits in a pocket, under a lip
+                            expectTrue(hat.boreDiameter < hat.counterboreDiameter, hat.name);
+                            expectTrue(hat.counterboreDepth < hat.thickness, hat.name);
+                        }
+                        else
+                        {
+                            // Only a mount goes without: the flange sits on its face
+                            expectEqual(plateType, BearingHatType.MOUNT);
+                        }
+                        const screws = mapArray(filter(hat.holes, hole => hole.screw), hole => vector(hole.x, 0 * meter));
+                        expectTolerantEquals(norm(screws[1] - screws[0]), hat.centers);
+                        if (style == BearingHatStyle.CENTER)
+                        {
+                            expectTolerantEquals(screws[0] + screws[1], vector(0, 0) * meter);
+                        }
+                        else
+                        {
+                            // Both to one side, the far one lobed
+                            expectTrue(screws[0][0] > 0 * meter && screws[1][0] > screws[0][0], hat.name);
+                            expectTrue(hat.holes[1].lobe, hat.name);
+                        }
+                        // Each hole clears the bearing
+                        for (var hole in hatHoles(hat))
+                        {
+                            expectTrue(norm(hole) - hat.holeDiameter / 2 > hat.outerDiameter / 2, hat.name);
+                        }
                     }
                 }
             }

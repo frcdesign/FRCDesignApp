@@ -142,15 +142,17 @@ export function bushingNode(): Node {
 }
 
 /**
- * The hats set's hats by vendor, then the bearing's outer diameter ("1.125 in"), style and centers, for Robot bearing
- * retention: each its product, the bearing's outer diameter, where its two mounting holes are along X from the bore,
- * and the sizes a screw through it needs.
+ * The hats set's retention plates by vendor, then the bearing's outer diameter ("1.125 in"), style and centers, for
+ * Robot bearing retention: each its product, the bearing's outer diameter, where its two screws go along X from the
+ * bore, and the sizes a screw through it needs.
  */
 export function hatNode(): Node {
     const location = HAT_SET.LOCATIONS.bearingHat;
     type Tree = Map<string, Tree | Value>;
     const tree: Tree = new Map();
-    for (const [[vendor, style, , centers], record] of HAT_SET.RECORDS.bearingHat!.items()) {
+    for (const [[vendor, type, style, , centers], record] of HAT_SET.RECORDS.bearingHat!.items()) {
+        // A mount plate is what a bearing presses into, not what holds it at a bore's edge
+        if (type !== "RETENTION") continue;
         const hat = record.hat;
         const path = [
             HAT_SET.BearingHatVendor.names![vendor!]!,
@@ -162,7 +164,7 @@ export function hatNode(): Node {
             if (!level.has(name)) level.set(name, new Map());
             level = level.get(name) as Tree;
         }
-        const [near, far] = hat.holes;
+        const [near, far] = hat.holes.filter((hole) => hole.screw);
         level.set(
             HAT_SET.BearingHatCenters.names![centers!]!,
             new Value(HAT_SET.BearingHatCenters.names![centers!]!, {
