@@ -60,7 +60,7 @@ describe("the splash screen", () => {
             .map((button) => button.textContent);
         const order = [
             "ConfigLib",
-            "Get FRCShaper",
+            "FRCShaper",
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",

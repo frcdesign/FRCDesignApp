@@ -3,8 +3,8 @@
 A utility is a top-level page that is not a library: FeatureScripts, the
 Version Manager, Auto Assembly and Mass Analysis. Each is one value of
 `UtilityTab` in `src/frontend/lib/app-tab.ts`, and each is wired into the same
-places. This guide walks through them in order. Get FRCShaper is a utility
-too, but a link out rather than a tool: it skips the zero
+places. This guide walks through them in order. FRCShaper is a
+`UtilityTab` too, but a link out filed under Extensions: it skips the zero
 states and feedback topic ([frcshaper.md](./architecture/frcshaper.md)). Copy Mass Analysis where in
 doubt: it is the newest and the smallest.
 

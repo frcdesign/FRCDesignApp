@@ -1,4 +1,4 @@
-# Get FRCShaper: strings
+# FRCShaper: strings
 
 What [frcshaper.md](../architecture/frcshaper.md) shows a person. The tab's
 name and its heading are messages in `src/frontend/messages/en.json`,
@@ -7,12 +7,12 @@ FRCShaper's homepage, in `public/frcshaper/index.html`.
 
 ## Getting there
 
-| String                                                                    | Kind                    | Where                            | When                                   | Review    |
-| ------------------------------------------------------------------------- | ----------------------- | -------------------------------- | -------------------------------------- | --------- |
-| "Extensions"                                                              | Menu heading            | Page picker, after the libraries | Always                                 | **⚑** New |
-| "Get FRCShaper"                                                           | Menu item               | Page picker, Extensions          | Always                                 | **⚑** New |
-| "Get FRCShaper" / "An Onshape extension that inserts and mates FRC parts" | Card title, description | Splash screen                    | Always; see [library.md](./library.md) | **⚑** New |
-| "New"                                                                     | Badge                   | Beside the menu item             | Signed in, until first opened          | **⚑** New |
+| String                                                                | Kind                    | Where                            | When                                   | Review    |
+| --------------------------------------------------------------------- | ----------------------- | -------------------------------- | -------------------------------------- | --------- |
+| "Extensions"                                                          | Menu heading            | Page picker, after the libraries | Always                                 | **⚑** New |
+| "FRCShaper"                                                           | Menu item               | Page picker, Extensions          | Always                                 | **⚑** New |
+| "FRCShaper" / "An Onshape extension that inserts and mates FRC parts" | Card title, description | Splash screen                    | Always; see [library.md](./library.md) | **⚑** New |
+| "New"                                                                 | Badge                   | Beside the menu item             | Signed in, until first opened          | **⚑** New |
 
 ## The page
 

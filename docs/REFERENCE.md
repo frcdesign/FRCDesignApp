@@ -131,7 +131,7 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
     - `version-manager/` — links between Onshape workspaces and the pushes and pulls along them; see [architecture/version-manager.md](./architecture/version-manager.md)
     - `auto-assembly/` — sizing and inserting fasteners in an assembly's holes, from the fasteners FRCDesignLib loaded; see [architecture/auto-assembly.md](./architecture/auto-assembly.md)
     - `mass-analysis/` — an assembly's mass by part from its BOM, and the parts with none; see [architecture/mass-analysis.md](./architecture/mass-analysis.md)
-    - `frcshaper/` — records clicks on Get FRCShaper's store button; see [architecture/frcshaper.md](./architecture/frcshaper.md)
+    - `frcshaper/` — records clicks on FRCShaper's store button; see [architecture/frcshaper.md](./architecture/frcshaper.md)
     - `generated-parts/` — library parts FeatureScript generates, whose records `fs release` writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
     - `feedback/` — reports posted to the FRCDesign Discord; see [architecture/feedback.md](./architecture/feedback.md)
     - `download/` — STEP downloads for the standalone app, exported by Onshape as the signed-in caller; see [architecture/download.md](./architecture/download.md)

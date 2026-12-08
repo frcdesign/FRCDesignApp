@@ -15,8 +15,7 @@ import {
     Table,
     Text,
     Tooltip,
-    Select,
-    virtualColor
+    Select
 } from "@mantine/core";
 import {
     useDashboardLibraryId,
@@ -48,27 +47,6 @@ const frcGreen: MantineColorsTuple = [
     "#318235",
     "#236b28"
 ];
-
-/** Near-white throughout, so its filled shade (8 in dark mode) reads as white. */
-const frcWhite: MantineColorsTuple = [
-    "#ffffff",
-    "#ffffff",
-    "#fefefe",
-    "#fdfdfd",
-    "#fbfbfb",
-    "#f8f8f8",
-    "#f5f5f5",
-    "#f2f2f2",
-    "#f0f0f0",
-    "#e0e0e0"
-];
-
-/** White in dark mode; in light mode white would vanish, so near-black. */
-const extension = virtualColor({
-    name: "extension",
-    dark: "frcWhite",
-    light: "dark"
-});
 
 /** Falls back for unknown libraries and non-library tabs. */
 export function getLibraryColor(libraryId: string): string {
@@ -107,8 +85,8 @@ export const AppColor = {
     FEATURESCRIPTS: "blue",
     /** Mass Analysis acts on the open assembly, which is no library's. */
     MASS_ANALYSIS: "blue",
-    /** Get FRCShaper is an extension's page, neutral beside the app's own colors. */
-    FRCSHAPER: "extension"
+    /** FRCShaper's page is an extension's, in its own red. */
+    FRCSHAPER: "red"
 } as const;
 
 /**
@@ -160,7 +138,7 @@ const FLOATING = {
 /** The frame stays neutral; the page's color is an accent on its controls. */
 export function createAppTheme(primaryColor: string) {
     return createTheme({
-        colors: { frcGreen, frcWhite, extension },
+        colors: { frcGreen },
         primaryColor,
         autoContrast: true,
         // Mantine's "md" default reads soft for a dense CAD panel.

@@ -40,7 +40,7 @@ enum EventType {
     DEFAULT_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
-    /** An Add to … button on the Get FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
+    /** An Add to … button on the FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
     FRCSHAPER_CLICK = "frcshaper_click",
     /** One finished Auto Assembly run; see `features/auto-assembly`. Its inserts are uses of their own. */
     ASSEMBLY_RUN = "assembly_run",
@@ -101,7 +101,7 @@ enum AppFeature {
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
-    /** Get FRCShaper's store buttons, clicked. */
+    /** FRCShaper's store buttons, clicked. */
     FRCSHAPER = "frcshaper",
     REPORT = "report"
 }
@@ -1329,7 +1329,7 @@ no foreign key crosses between them):
    [favorites.md](./favorites.md)); `GET /api/mass-analysis` calls
    `trackMassReport` once the BOM is read (see
    [mass-analysis.md](./mass-analysis.md)); `POST /api/frcshaper/click` calls
-   `trackFrcShaperClick` once a signed-in user clicked Get FRCShaper's store
+   `trackFrcShaperClick` once a signed-in user clicked FRCShaper's store
    button (see [frcshaper.md](./frcshaper.md)).
 2. A use, an open, a FeatureScript add, a report, a default configuration, a
    mass report and an FRCShaper click are recorded in the background (`runInBackground`),

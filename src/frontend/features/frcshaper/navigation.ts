@@ -2,7 +2,7 @@ import { useMatch } from "@tanstack/react-router";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenHint } from "../hints/queries";
 
-/** Whether the Get FRCShaper page is the one showing. */
+/** Whether the FRCShaper page is the one showing. */
 export function useIsFrcShaper(): boolean {
     return (
         useMatch({ from: "/app/frcshaper", shouldThrow: false }) !== undefined

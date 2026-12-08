@@ -55,7 +55,7 @@ describe("a utility page without what it acts on", () => {
     );
 });
 
-describe("Get FRCShaper", () => {
+describe("FRCShaper", () => {
     const Page = FrcShaperRoute.options.component as ComponentType;
 
     const post = (source: MessageEventSource | null) => {
@@ -70,7 +70,7 @@ describe("Get FRCShaper", () => {
     it("records a click on its page's store button", () => {
         vi.mocked(apiPost).mockClear();
         renderWithProviders(<Page />);
-        const frame = screen.getByTitle<HTMLIFrameElement>("Get FRCShaper");
+        const frame = screen.getByTitle<HTMLIFrameElement>("FRCShaper");
 
         post(frame.contentWindow);
 

@@ -98,7 +98,7 @@ The keys are the topic values (`frc-design-lib`, `mkcad`), the category values
 Only the library forum has topic tags, for its two libraries:
 
 - ConfigLib's and FeatureScripts' forums each hold one topic.
-- The app's forum holds the app and every utility tab but Get FRCShaper,
+- The app's forum holds the app and every utility tab but FRCShaper,
   which has no topic of its own. The details block's **Topic** line names
   which, so a new utility needs no tag.
 

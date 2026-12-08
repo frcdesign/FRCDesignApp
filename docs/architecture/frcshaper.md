@@ -1,4 +1,4 @@
-# Get FRCShaper
+# FRCShaper
 
 ## Purpose
 
@@ -32,7 +32,7 @@ function recordFrcShaperClick(): void;
 `src/frontend/lib/app-tab.ts`
 
 ```ts
-// Files Get FRCShaper under Extensions in the page picker.
+// Files FRCShaper under Extensions in the page picker.
 function isExtensionTab(tab: UtilityTab): boolean;
 ```
 
@@ -77,7 +77,7 @@ store button's menu), `site.css` and fonts, copied from
 
 ### Finding the page
 
-1. The page picker lists **Get FRCShaper** under Extensions, after the
+1. The page picker lists **FRCShaper** under Extensions, after the
    libraries and before Utilities, with FRCShaper's logo, everywhere
    (`isExtensionTab`).
 2. It has a dot and a **New** badge until somebody signed in first opens it
@@ -97,9 +97,8 @@ store button's menu), `site.css` and fonts, copied from
 3. `bg-parts.js` runs the parts on a canvas behind the hero. The pill at its
    foot (Assemble, Add part, Gravity) sends it the site's `frcshaper-parts`
    window event, as the site does.
-4. The app themes itself in `AppColor.FRCSHAPER`, the `extension` virtual
-   color: white in dark mode, near-black in light. It hides the library
-   search (`AppNavbar`'s `isLibrary`).
+4. The app themes itself in `AppColor.FRCSHAPER`, FRCShaper's red. It
+   hides the library search (`AppNavbar`'s `isLibrary`).
 
 ### Recording a click
 
