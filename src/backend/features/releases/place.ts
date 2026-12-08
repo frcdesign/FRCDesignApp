@@ -14,6 +14,7 @@ import { BuildIssueType, hasBuildIssue } from "../build-checker/issues";
 import { checkInsertable } from "../build-checker/checks";
 import type { Configuration, PartMetadata } from "../configurations/contract";
 import {
+    GeneratedManifestError,
     MAX_STEP_RESULT_BYTES,
     parseRecords
 } from "../generated-parts/manifest";
@@ -28,11 +29,7 @@ import { ElementType } from "../../lib/onshape/element-type";
 import type { ElementPath } from "../../lib/onshape/path";
 import type { OnshapeConfigurationResponse } from "../../lib/onshape/types";
 import type { InsertableTarget, LoadContext } from "../load/context";
-import {
-    cachePartFilesSteps,
-    nonRetryable,
-    saveInsertable
-} from "../load/load-insertable";
+import { cachePartFilesSteps, saveInsertable } from "../load/load-insertable";
 import { parseOnshapeConfiguration } from "../load/parse-configuration";
 import type { ReleaseTrackName } from "./record";
 import {
@@ -137,7 +134,6 @@ export async function planPlacement(
             row.partSet ? [[`${row.partSet}/${row.studioKey}`, row]] : []
         )
     );
-    const byElement = new Map(rows.map((row) => [row.elementId, row]));
     const releasedSets = new Set(studios.map(({ set }) => set));
     const frontendTabs = new Set(
         studios.map(({ studio }) => studio.frontendElementId)
@@ -147,13 +143,7 @@ export async function planPlacement(
     const kept = new Set<string>();
     const plan: PlacementPlan = { targets: [], moved: [], removed: [] };
     for (const { set, track, studioKey, studio, release } of studios) {
-        const adoptable = byElement.get(studio.frontendElementId);
-        // A row with a set is matched by its key, so only one without is adopted
-        const row =
-            byStudio.get(`${set}/${studioKey}`) ??
-            (adoptable && !kept.has(adoptable.id) && adoptable.partSet === null
-                ? adoptable
-                : undefined);
+        const row = byStudio.get(`${set}/${studioKey}`);
         const insertableId = row?.id ?? crypto.randomUUID();
         kept.add(insertableId);
         const sortOrder =
@@ -329,4 +319,16 @@ async function savePlacedGroup(db: Db, plan: PlacementPlan): Promise<void> {
         writes.push(db.delete(insertables).where(inArray(insertables.id, ids)));
     }
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+}
+
+/** Runs `read` in a step, failing it at once on records it can't read, which every retry would read the same. */
+function nonRetryable<T>(read: () => T): T {
+    try {
+        return read();
+    } catch (error) {
+        if (error instanceof GeneratedManifestError) {
+            throw new NonRetryableError(error.message);
+        }
+        throw error;
+    }
 }

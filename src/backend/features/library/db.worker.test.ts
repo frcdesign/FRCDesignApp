@@ -66,9 +66,10 @@ describe("bumpLibraryVersion", () => {
             .set({ cacheVersion: ahead })
             .where(eq(libraries.id, TEST_LIBRARY_ID));
 
-        await bumpLibraryVersion(db, TEST_LIBRARY_ID);
+        const version = await bumpLibraryVersion(db, TEST_LIBRARY_ID);
 
         expect(await readVersion()).toBe(ahead + 1);
+        expect(version).toBe(ahead + 1);
     });
 });
 

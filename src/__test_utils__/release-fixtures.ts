@@ -73,6 +73,14 @@ export const FEATURE_ICON =
  * Multi extrude's release record, as `fs release` would post it for staging:
  * from the backend's version, placed on the frontend tab `extrude`.
  */
+/** The example Part Studio a FeatureScript's record names, with each thumbnail's bytes as its size. */
+export const FEATURE_EXAMPLE = {
+    workspaceId: "fw",
+    elementId: "extrude-example",
+    microversionId: "fmv-example",
+    thumbnails: { small: btoa("small"), large: btoa("large") }
+};
+
 export function featureScriptRecord(
     overrides: Partial<FeatureScriptRecord> = {}
 ): FeatureScriptRecord {
@@ -95,6 +103,7 @@ export function featureScriptRecord(
         elementId: "backend-extrude",
         microversionId: "bmv-extrude",
         icon: FEATURE_ICON,
+        example: FEATURE_EXAMPLE,
         ...overrides
     } as FeatureScriptRecord;
 }

@@ -158,8 +158,8 @@ export async function finishReload(
     // Before the bump, which makes /search-db immutable for a year.
     if (changed) {
         await rebuildSearchDb(env.BLOB, db, libraryId);
-        await bumpLibraryVersion(db, libraryId);
-        await pushLibraryChanged(env, libraryId);
+        const version = await bumpLibraryVersion(db, libraryId);
+        await pushLibraryChanged(env, libraryId, version);
     }
     const current = await running.get(env.KV, libraryId);
     if (current?.instanceId === instanceId) {

@@ -4,7 +4,6 @@ import { configurations, groups, insertables } from "../../db/schema";
 import { type ConfigurationParameter } from "../configurations/contract";
 import { type ThumbnailSubject } from "../thumbnails/keys";
 import { releasedPartSet } from "../releases/store";
-import { getGeneratedSet } from "./store";
 
 /** A generated insertable, as the parts cache knows it: its release's folder and its studio there. */
 export interface GeneratedPart {
@@ -35,17 +34,14 @@ export async function generatedPartOf(
         .where(eq(insertables.id, insertableId))
         .get();
     if (!row?.partSet || !row.studioKey) return undefined;
-    const release =
-        (
-            await releasedPartSet(
-                db,
-                row.partSet,
-                row.isContributor ? "branch" : "released"
-            )
-        )?.partFiles ??
-        (await getGeneratedSet(db, row.libraryId, row.partSet))?.catalog
-            .partFiles;
-    if (typeof release !== "string") return undefined;
+    const release = (
+        await releasedPartSet(
+            db,
+            row.partSet,
+            row.isContributor ? "branch" : "released"
+        )
+    )?.partFiles;
+    if (release === undefined) return undefined;
     const parameters =
         (
             await db

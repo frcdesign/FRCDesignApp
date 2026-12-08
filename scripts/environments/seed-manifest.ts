@@ -25,12 +25,7 @@ function main(): void {
         process.exit(manifest.problems.length ? 1 : 0);
     }
     if (command === "json") {
-        console.log(
-            JSON.stringify({
-                groups: manifest.groups,
-                featureScripts: manifest.featureScriptsDocumentId !== undefined
-            })
-        );
+        console.log(JSON.stringify({ groups: manifest.groups }));
         return;
     }
     throw new Error("Commands: check, json");

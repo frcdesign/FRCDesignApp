@@ -11,9 +11,6 @@ describe("the seed manifest", () => {
             FS_TOML
         );
         expect(manifest.groups.length).toBeGreaterThan(0);
-        expect(manifest.featureScriptsDocumentId).toBe(
-            "9cffa92db8b62219498f89af"
-        );
         for (const problem of manifest.problems)
             expect(problem).toMatch(/has no group/);
     });
@@ -39,8 +36,8 @@ describe("the seed manifest", () => {
     it("refuses a name fs.toml doesn't have, and a document twice", () => {
         const manifest = readManifest(
             '[[groups]]\nlibrary = "mkcad"\ndocument = "nowhere"\n' +
-                '[[groups]]\nlibrary = "mkcad"\ndocument = "library"\n' +
-                '[[groups]]\nlibrary = "mkcad"\ndocument = "library"\n',
+                '[[groups]]\nlibrary = "mkcad"\ndocument = "frontend"\n' +
+                '[[groups]]\nlibrary = "mkcad"\ndocument = "frontend"\n',
             FS_TOML
         );
         expect(manifest.problems).toContain(

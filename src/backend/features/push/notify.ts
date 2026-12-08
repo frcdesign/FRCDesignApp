@@ -25,12 +25,13 @@ export function pushJobStatus(
     return broadcast(env, { type: PushType.JOBS, libraryId, status });
 }
 
-/** Tells a library's viewers to move to its new cache version. */
+/** Moves a library's viewers to its new cache version. */
 export function pushLibraryChanged(
     env: AppBindings,
-    libraryId: LibraryId
+    libraryId: LibraryId,
+    version: number
 ): Promise<void> {
-    return broadcast(env, { type: PushType.LIBRARY, libraryId });
+    return broadcast(env, { type: PushType.LIBRARY, libraryId, version });
 }
 
 /** Tells whoever is in a workspace that the push or pull it runs moved on. */
@@ -54,14 +55,12 @@ export function pushAssemblyJob(
     });
 }
 
-/** Tells every client the FeatureScripts' cache version moved. */
-export function pushFeatureScriptsChanged(env: AppBindings): Promise<void> {
-    return broadcast(env, { type: PushType.FEATURESCRIPTS });
-}
-
-/** Tells every client the last FeatureScripts load's status moved. */
-export function pushFeatureScriptsLoad(env: AppBindings): Promise<void> {
-    return broadcast(env, { type: PushType.FEATURESCRIPTS_LOAD });
+/** Moves every client to the FeatureScripts' new cache version. */
+export function pushFeatureScriptsChanged(
+    env: AppBindings,
+    version: number
+): Promise<void> {
+    return broadcast(env, { type: PushType.FEATURESCRIPTS, version });
 }
 
 export function pushThumbnailRendered(

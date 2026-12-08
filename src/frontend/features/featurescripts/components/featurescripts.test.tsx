@@ -3,6 +3,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { onlineManager } from "@tanstack/react-query";
 import {
+    FeatureScriptCategory,
     type FeatureScriptOut,
     FeatureScriptProblem,
     type FeatureScriptStatsOut,
@@ -20,9 +21,12 @@ import {
     accessDataQueryKey,
     featureScriptStatsQueryKey,
     featureScriptFavoritesQueryKey,
-    featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
+    featureScriptsQueryKey
 } from "../../../lib/query-keys";
+import {
+    seedVersions,
+    testVersions
+} from "../../../../__test_utils__/versions";
 import {
     AccessLevel,
     type AccessData
@@ -67,7 +71,7 @@ const ASSEMBLY = { ...PART_STUDIO, elementType: ElementType.ASSEMBLY } as const;
 
 function renderMenu(feature: FeatureScriptOut) {
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
+    seedVersions(queryClient);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
         workspaceId: "w-1",
@@ -167,7 +171,7 @@ describe("FeatureScriptMenu", () => {
 function feature(
     id: string,
     name: string,
-    category?: string
+    category?: FeatureScriptCategory
 ): FeatureScriptOut {
     return {
         id,
@@ -185,16 +189,16 @@ function feature(
     };
 }
 
-/** In the frontend document's tab order, folder by folder. */
+/** In the order the server lists them, category by category. */
 const LISTED: FeatureScriptOut[] = [
-    feature("lighten", "Robot lighten", "Lightening"),
-    feature("rib", "Quick rib", "Lightening"),
-    feature("extrude", "Multi extrude", "Basic operations"),
+    feature("lighten", "Robot lighten", FeatureScriptCategory.LIGHTENING),
+    feature("rib", "Quick rib", FeatureScriptCategory.LIGHTENING),
     feature("loose", "Loose feature"),
-    feature("frame", "Robot frame", "Parts")
+    feature("frame", "Robot frame", FeatureScriptCategory.PARTS),
+    feature("extrude", "Multi extrude", FeatureScriptCategory.UTILITIES)
 ];
 
-const SECTIONS = /^(Favorites|Lightening|Basic operations|Parts|Other)$/;
+const SECTIONS = /^(Favorites|Lightening|Parts|Utilities|Other)$/;
 
 /** Seeded before rendering, so the list never shows loading. */
 function renderList(
@@ -208,7 +212,7 @@ function renderList(
     const level = options.owner ? AccessLevel.OWNER : AccessLevel.USER;
     updateUiState({ accessLevel: level });
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(featureScriptsVersionQueryKey(), 0);
+    seedVersions(queryClient);
     queryClient.setQueryData<FeatureScriptsOut>(featureScriptsQueryKey(0), {
         documentId: "frontend",
         workspaceId: "w-1",
@@ -248,15 +252,15 @@ describe("FeatureScriptList", () => {
         vi.restoreAllMocks();
     });
 
-    it("shows favorites, then each folder in the document's order, the unfiled last", async () => {
+    it("shows favorites, then each category in order, the uncategorized last", async () => {
         renderList(["frame"]);
 
         await screen.findByText("Favorites");
         expect(sectionNames()).toEqual([
             "Favorites",
             "Lightening",
-            "Basic operations",
             "Parts",
+            "Utilities",
             "Other"
         ]);
         // In Favorites and in Parts.
@@ -314,7 +318,10 @@ describe("FeatureScriptList", () => {
                       isVisible: false,
                       releaseVersion: "1.0.0",
                       iconUrl: "/icon.svg",
-                      problems: [FeatureScriptProblem.NO_EXAMPLE]
+                      problems: [
+                          FeatureScriptProblem.NO_EXAMPLE,
+                          FeatureScriptProblem.NO_CATEGORY
+                      ]
                   }
                 : each
         );
@@ -333,6 +340,7 @@ describe("FeatureScriptList", () => {
         expect(screen.getByText("v1.0.0")).toBeTruthy();
         expect(screen.getByText("Build checks")).toBeTruthy();
         expect(screen.getByText("No example")).toBeTruthy();
+        expect(screen.getByText("No category")).toBeTruthy();
         expect(screen.getByText("Usage")).toBeTruthy();
         expect(screen.getByText("12")).toBeTruthy();
         expect(screen.getByText("Adds")).toBeTruthy();
@@ -399,7 +407,7 @@ describe("FeatureScriptList", () => {
         expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
     });
 
-    it("searches every folder, without repeating favorites", async () => {
+    it("searches every category, without repeating favorites", async () => {
         const user = userEvent.setup();
         renderList(["rib"]);
         await screen.findByText("Favorites");
@@ -425,8 +433,8 @@ describe("loadFeatureScripts", () => {
     it("loads while the browser reports offline", async () => {
         apiGet.mockImplementation((path: string) =>
             Promise.resolve(
-                path === "/featurescripts-version"
-                    ? { version: 3 }
+                path === "/versions"
+                    ? testVersions({ featureScripts: 3 })
                     : { features: [] }
             )
         );

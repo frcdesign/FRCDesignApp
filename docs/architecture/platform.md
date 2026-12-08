@@ -9,31 +9,32 @@ their Onshape calls and link here for how those calls behave.
 
 ## Code map
 
-| Path                                              | Role                                                                                                                   |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `src/backend/lib/onshape/client.ts`               | `OnshapeApi`, `OAuthApi`, `ApiKeyApi`; `OnshapeApiError`, `OnshapeRateLimitError`, `OnshapeTimeoutError`               |
-| `src/backend/lib/onshape/retry.ts`                | `retryInsert`, `INSERT_RETRY`: an insert's timeout, calling again on a 5xx, and wording a timeout                      |
-| `src/backend/lib/onshape/endpoints/`              | One wrapper per Onshape endpoint, grouped by Onshape's API category                                                    |
-| `src/backend/lib/onshape/pin.ts`                  | `pinElement`: what pins an element's content, for keying a cache of Onshape's answers                                  |
-| `src/backend/lib/kv-store.ts`                     | `kvStore`; `putQuietly`, a cache write whose failure is a later miss                                                   |
-| `src/backend/lib/api-error.ts`                    | `ApiError` and its four kinds; the body every failed `/api` response carries                                           |
-| `src/backend/lib/errors.ts`                       | `errorHandler`: turns any thrown error into that body and a status                                                     |
-| `src/backend/lib/error-text.ts`                   | `describeError`: an error's message and its causes', as one line for a log                                             |
-| `src/backend/lib/onshape/failures.ts`             | `onshapeStatus`, `isTransient`, `isRateLimited`; `OnshapeFailure` and `describeOnshapeFailure`: one wording per status |
-| `src/backend/lib/workflow-steps.ts`               | `failFastOnLongLimits`, `isLongRateLimit`: a step fails at once on a rate limit too long to sleep through              |
-| `src/backend/lib/run-failures.ts`                 | `runFailures`: a background run's failures worded at the step and read back at the report                              |
-| `src/backend/features/load/steps.ts`              | Workflow retry policies for Onshape and thumbnail steps                                                                |
-| `src/backend/features/load/context.ts`            | The load's limiters                                                                                                    |
-| `src/backend/lib/cache.ts`                        | `CachePolicy`, `cacheMiddleware`, `setCache`                                                                           |
-| `src/backend/lib/assets.ts`                       | `serveAsset`: a build file cached for a year, or a 404 nothing caches                                                  |
-| `src/backend/features/push/`                      | `ClientRelay` Durable Object, message contract, `notify.ts` senders                                                    |
-| `src/frontend/lib/api-client.ts`                  | `apiGet`, `apiPost`, `apiDelete`, `loadImage`; appends `?v=` for cached reads                                          |
-| `src/frontend/lib/errors.ts`                      | `AppError`, `handleAppError`, `getAppErrorHandler`                                                                     |
-| `src/frontend/lib/rate-limit-holds.ts`            | `HoldScope`, `unlessHeld`, `useRateLimitHold`: a feature stops calling after a 429 until its wait is over              |
-| `src/frontend/lib/stale-build.ts`                 | `reloadOnStaleBuild`: reloads a tab whose build a deploy removed                                                       |
-| `src/frontend/lib/notifications.tsx`              | `showLoadingToast`, `showSuccessToast`, `showInfoToast`, `showErrorToast`                                              |
-| `src/frontend/lib/query-client.ts`                | TanStack Query defaults, including retry                                                                               |
-| `src/frontend/lib/push-socket.ts`, `push-sync.ts` | The client's WebSocket, and applying pushes to the cache                                                               |
+| Path                                              | Role                                                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/backend/lib/onshape/client.ts`               | `OnshapeApi`, `OAuthApi`, `ApiKeyApi`; `OnshapeApiError`, `OnshapeRateLimitError`, `OnshapeTimeoutError`                                |
+| `src/backend/lib/onshape/retry.ts`                | `retryInsert`, `INSERT_RETRY`: an insert's timeout, calling again on a 5xx, and wording a timeout                                       |
+| `src/backend/lib/onshape/endpoints/`              | One wrapper per Onshape endpoint, grouped by Onshape's API category                                                                     |
+| `src/backend/lib/onshape/pin.ts`                  | `pinElement`: what pins an element's content, for keying a cache of Onshape's answers                                                   |
+| `src/backend/lib/kv-store.ts`                     | `kvStore`; `putQuietly`, a cache write whose failure is a later miss                                                                    |
+| `src/backend/lib/api-error.ts`                    | `ApiError` and its four kinds; the body every failed `/api` response carries                                                            |
+| `src/backend/lib/errors.ts`                       | `errorHandler`: turns any thrown error into that body and a status                                                                      |
+| `src/backend/lib/error-text.ts`                   | `describeError`: an error's message and its causes', as one line for a log                                                              |
+| `src/backend/lib/onshape/failures.ts`             | `onshapeStatus`, `isTransient`, `isRateLimited`; `OnshapeFailure` and `describeOnshapeFailure`: one wording per status                  |
+| `src/backend/lib/workflow-steps.ts`               | `failFastOnLongLimits`, `isLongRateLimit`: a step fails at once on a rate limit too long to sleep through                               |
+| `src/backend/lib/run-failures.ts`                 | `runFailures`: a background run's failures worded at the step and read back at the report                                               |
+| `src/backend/features/load/steps.ts`              | Workflow retry policies for Onshape and thumbnail steps                                                                                 |
+| `src/backend/features/load/context.ts`            | The load's limiters                                                                                                                     |
+| `src/backend/lib/cache.ts`                        | `CachePolicy`, `cacheMiddleware`, `setCache`                                                                                            |
+| `src/backend/lib/assets.ts`                       | `serveAsset`: a build file cached for a year, or a 404 nothing caches                                                                   |
+| `src/backend/features/push/`                      | `ClientRelay` Durable Object, message contract, `notify.ts` senders                                                                     |
+| `src/frontend/lib/api-client.ts`                  | `apiGet`, `apiPost`, `apiDelete`, `loadImage`; appends `?v=` for cached reads                                                           |
+| `src/frontend/lib/versions.ts`                    | `getVersionsQuery`, `ensureVersions`: every cache version in one query; `setLibraryVersion` and `setFeatureScriptsVersion` apply a push |
+| `src/frontend/lib/errors.ts`                      | `AppError`, `handleAppError`, `getAppErrorHandler`                                                                                      |
+| `src/frontend/lib/rate-limit-holds.ts`            | `HoldScope`, `unlessHeld`, `useRateLimitHold`: a feature stops calling after a 429 until its wait is over                               |
+| `src/frontend/lib/stale-build.ts`                 | `reloadOnStaleBuild`: reloads a tab whose build a deploy removed                                                                        |
+| `src/frontend/lib/notifications.tsx`              | `showLoadingToast`, `showSuccessToast`, `showInfoToast`, `showErrorToast`                                                               |
+| `src/frontend/lib/query-client.ts`                | TanStack Query defaults, including retry                                                                                                |
+| `src/frontend/lib/push-socket.ts`, `push-sync.ts` | The client's WebSocket, and applying pushes to the cache                                                                                |
 
 ## Calling Onshape
 
@@ -166,7 +167,7 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
   they are per browser.
 - **Don't sleep through a lockout.** A Workflow step retrying after a
   `Retry-After` of over 10 minutes (`isLongRateLimit`) would hold its run a
-  day. The library reload, thumbnail render, FeatureScripts load and Version Manager workflows
+  day. The library reload, thumbnail render and Version Manager workflows
   wrap their steps in `failFastOnLongLimits`, which fails such a step at once,
   its message whole, so the run's report says the wait. Auto Assembly's
   `runTask` does the same for its own steps.
@@ -185,7 +186,7 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
 | A reload waiting its turn       | `TURN_INTERVAL`                    | Checks the library again every 30 s                                                        |
 | Client queries                  | `queryClient` default              | 2 retries after 1 and 2 s, none for an `AppError` that isn't `internal`; sent even offline |
 | After a 429, on the client      | `unlessHeld`                       | That feature sends nothing until the `Retry-After` is over                                 |
-| A library's cache version       | `LIBRARY_VERSION_RETRIES`          | 5 retries after 1, 2, 4, 8 and 16 s, none for an `AppError` that isn't `internal`          |
+| The cache versions              | `VERSIONS_RETRIES`                 | 5 retries after 1, 2, 4, 8 and 16 s, none for an `AppError` that isn't `internal`          |
 | D1 reads                        | D1's own                           | D1 retries a read-only query twice on a retryable error; the app adds none                 |
 | Stored thumbnails on the client | `STORED_RETRIES`                   | 1 retry                                                                                    |
 | Waiting on a render             | `RENDER_TIMEOUT_MS`                | Gives up after 60 s without the image                                                      |
@@ -248,29 +249,46 @@ One `ClientRelay` Durable Object holds every client's WebSocket
 (`GET /api/push?library=<id>`), hibernating so idle sockets cost nothing, and
 tags each with the library it shows.
 
-| Message               | Sent by                                              | To                       | The client                                                     |
-| --------------------- | ---------------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
-| `jobs`                | A reload asked for, claiming, progressing, finishing | That library's sockets   | Sets the job status query (editors only)                       |
-| `library`             | A load that wrote, a shell group, an admin team sync | That library's sockets   | `refreshLibrary()`, which moves to the new cache version       |
-| `thumbnail`           | Each stored render size                              | Every socket             | Refetches rows that missed that render; wakes a waiting render |
-| `version-job`         | A push or pull starting, and the workflow ending it  | That workspace's sockets | Sets the run's status query                                    |
-| `assembly-job`        | A fastener run starting, each step, and its end      | That workspace's sockets | Refetches the run's status, if it's this page's assembly       |
-| `featurescripts`      | A FeatureScripts load that wrote                     | Every socket             | Refetches the FeatureScripts' cache version                    |
-| `featurescripts-load` | A FeatureScripts load starting or ending             | Every socket             | Refetches the owner's load status                              |
+| Message          | Sent by                                              | To                       | The client                                                     |
+| ---------------- | ---------------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| `jobs`           | A reload asked for, claiming, progressing, finishing | That library's sockets   | Sets the job status query (editors only)                       |
+| `library`        | A load that wrote, a shell group, an admin team sync | That library's sockets   | Sets the library's new cache version, and refreshes the rest   |
+| `thumbnail`      | Each stored render size                              | Every socket             | Refetches rows that missed that render; wakes a waiting render |
+| `version-job`    | A push or pull starting, and the workflow ending it  | That workspace's sockets | Sets the run's status query                                    |
+| `assembly-job`   | A fastener run starting, each step, and its end      | That workspace's sockets | Refetches the run's status, if it's this page's assembly       |
+| `featurescripts` | A FeatureScript's record stored                      | Every socket             | Sets the FeatureScripts' new cache version                     |
 
 A socket is tagged with the library it shows and, where Onshape launched the app
 in one, the workspace it was launched in — which is what a `version-job` or `assembly-job` reaches.
 
-A push says only what changed; the client refetches under its own access, so
-nothing private travels over it. A failed send is logged, not thrown. A client
-that reconnects refreshes the library, since pushes during the outage are lost.
+A push says only what changed, and a `library` or `featurescripts` push
+carries the new cache version, which `/versions` gives anyone. The client
+refetches the rest under its own access, so nothing private travels over it.
+
+A pushed version only moves forward, so pushes arriving out of order are
+harmless. While `/versions` is being fetched, a push refetches it instead,
+since the fetch in flight could land older.
+
+A failed send is logged, not thrown. A client that reconnects refreshes the
+library and refetches `/versions`, since pushes during the outage are lost.
 
 ## Caching
 
 - **Versioned reads** (`library-data`, `search-db`, `build-status`,
-  `configuration`, health) carry `?v=`, and `cacheMiddleware(PUBLIC_CACHE)`
-  answers `public, max-age=31536000, immutable`, refusing a request without `v`.
-  Only a success is cached; an error answers `private, no-store`.
+  `configuration`, health, `featurescripts`, `auto-assembly/parts`) carry
+  `?v=`, and `cacheMiddleware(PUBLIC_CACHE)` answers
+  `public, max-age=31536000, immutable`, refusing a request without `v`. Only a
+  success is cached; an error answers `private, no-store`.
+- **The versions.** `GET /api/versions` answers every library's cache version
+  and the FeatureScripts', `private, no-store`. Every versioned read waits on
+  it, so the client fetches it once, not one version per area.
+  `GET /api/library-version/library/:libraryId` answers one library's, for
+  the `fs` tooling and the FeatureScript table generators.
+- **Workers Caching** (`cache.enabled` in `wrangler.jsonc`) stores a `public`
+  response at Cloudflare's edge, so one user's fetch of a new version serves
+  everyone after. Its key is the path and query string and the Worker version,
+  never `Cookie` or another header. So a `PUBLIC_CACHE` route must answer
+  everyone the same. Nothing is purged: a new version is a new url.
 - **Stored thumbnails** are immutable by their url (`v` is the microversion); a
   miss is `no-store`.
 - **Everything else** from `/api` is `private, no-store`.
@@ -282,15 +300,16 @@ that reconnects refreshes the library, since pushes during the outage are lost.
   Each deploy also carries the previous release's `/assets/` files; see
   **Decisions**.
 - On the client, `useRefreshLibrary` invalidates the library's unversioned
-  queries and the version itself; a versioned query's old url is left alone,
-  since refetching it would restore the old state.
+  queries, and sets the version a push carried or else refetches `/versions`.
+  A versioned query's old url is left alone, since refetching it would restore
+  the old state.
 
 ## Failure and recovery
 
-| Failure                               | Result                                                                                     | Recovery                                                |
-| ------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| D1 reads failing for under 30 s       | The library route waits on its cache version's retries; other queries show their own error | The version's retries outlast it, and the library loads |
-| D1 reads failing for longer than that | The library route's loader throws, and the root error component shows the crash page       | Reloading the panel once D1 answers                     |
+| Failure                               | Result                                                                               | Recovery                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| D1 reads failing for under 30 s       | The library route waits on `/versions`' retries; other queries show their own error  | The versions' retries outlast it, and the library loads |
+| D1 reads failing for longer than that | The library route's loader throws, and the root error component shows the crash page | Reloading the panel once D1 answers                     |
 
 ## Invariants
 
@@ -299,12 +318,20 @@ that reconnects refreshes the library, since pushes during the outage are lost.
 - A failed `/api` response always carries `{ kind, message }`, and only
   `handled`, `forbidden` and `sign-in-required` messages reach the user verbatim.
 - A cached `/api` url always includes its version.
+- A `PUBLIC_CACHE` route answers every caller the same: the edge keys it by url
+  alone.
+- A client's cache versions never move back.
 - A url under `/assets/` is never answered with `index.html`: what is cached
   there for a year is the file it names.
 - A push carries no data a viewer isn't already allowed to fetch.
 
 ## Decisions
 
+- **Versioned urls and one `/versions`, not ETags or purges.** One small
+  uncached read pins every versioned url, which the browser and the edge then
+  hold for a year with no revalidating and nothing to purge. ETags would
+  revalidate each response, reading its version from D1 each time. Pushes move
+  open tabs, but a cold start or a tab that was offline still needs `/versions`.
 - **Retries at the step, not the request.** A workflow step's retry is durable
   and visible; a retry inside `fetch` would hide attempts inside one step's
   timeout.
@@ -322,7 +349,7 @@ that reconnects refreshes the library, since pushes during the outage are lost.
   client's loading toast says Onshape is slow after 15 s (`SLOW_INSERT_MS`), so
   the wait doesn't look stuck. A 5xx is still retried, as nothing says it
   inserted.
-- **The cache version retries for half a minute; D1 reads aren't retried on
+- **The versions retry for half a minute; D1 reads aren't retried on
   the server.** The library route awaits the version, so its failure is the
   crash page, where any other query's is one section's error. D1 already
   retries a read twice, so a read that still fails is an outage longer than a

@@ -205,6 +205,7 @@ export class FakeOnshape implements Remote {
         this.calls.add("delete");
         this.studios(instance.documentId, instance.instanceId).delete(elementId);
         this.images(instance.documentId, instance.instanceId).delete(elementId);
+        this.files.get(key(instance.documentId, instance.instanceId))?.delete(elementId);
     }
 
     async rename(instance: InstancePath, elementId: string, name: string): Promise<void> {
@@ -362,6 +363,15 @@ export class FakeOnshape implements Remote {
             ...[...this.images(instance.documentId, instance.instanceId)].map(([id, image]) => new FrontendTab(id, image.name, "BLOB")),
             ...[...(this.files.get(at) ?? [])].map(([id, [name]]) => new FrontendTab(id, name, "BLOB"))
         ];
+    }
+
+    /** Instances whose thumbnails Onshape won't render, as it sometimes won't at a version */
+    unrenderable = new Set<string>();
+
+    async thumbnail(instance: InstancePath, elementId: string, size: string): Promise<Uint8Array> {
+        this.calls.add("thumbnail");
+        if (this.unrenderable.has(instance.instanceId)) throw new ApiError("Not found", 404);
+        return new TextEncoder().encode(`${elementId} ${size}`);
     }
 
     /** Models every Part Studio in the document, like an example made by hand. */

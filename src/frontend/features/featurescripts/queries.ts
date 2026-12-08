@@ -13,9 +13,7 @@ import {
     type FeatureScriptFavoritesOut,
     type FeatureScriptOut,
     type FeatureScriptsOut,
-    type FeatureScriptsLoadStatusOut,
-    type FeatureScriptStatsOut,
-    type FeatureScriptsVersionOut
+    type FeatureScriptStatsOut
 } from "@backend/features/featurescripts/contract";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -23,7 +21,6 @@ import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
 import { handleAppError } from "../../lib/errors";
 import { sendOpenFeatureMessage } from "../../lib/messages";
 import {
-    showInfoToast,
     showLoadingToast,
     showSuccessToast
 } from "../../lib/notifications";
@@ -32,23 +29,19 @@ import { makeUrl } from "../../lib/url";
 import { queryClient } from "../../lib/query-client";
 import {
     featureScriptFavoritesQueryKey,
-    featureScriptsLoadStatusQueryKey,
     featureScriptStatsQueryKey,
     featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
+    versionsQueryKey
 } from "../../lib/query-keys";
+import { ensureVersions, getVersionsQuery } from "../../lib/versions";
 import { useAccessData, useIsSignedIn } from "../auth/access-level";
 import { m } from "../../paraglide/messages";
 
-/** The cache version keying `/featurescripts?v=`; bumped only by a load. */
+/** The cache version keying `/featurescripts?v=`. */
 export function getFeatureScriptsVersionQuery() {
-    return queryOptions<number>({
-        queryKey: featureScriptsVersionQueryKey(),
-        queryFn: () =>
-            apiGet<FeatureScriptsVersionOut>("/featurescripts-version").then(
-                (result) => result.version
-            ),
-        staleTime: Infinity
+    return queryOptions({
+        ...getVersionsQuery(),
+        select: (versions) => versions.featureScripts
     });
 }
 
@@ -63,9 +56,7 @@ export function getFeatureScriptsQuery(cacheVersion: number) {
 
 /** The route's loader: the version is the only wait, since the list's url is keyed by it. */
 export async function loadFeatureScripts(): Promise<void> {
-    const cacheVersion = await queryClient.ensureQueryData(
-        getFeatureScriptsVersionQuery()
-    );
+    const cacheVersion = (await ensureVersions()).featureScripts;
     void queryClient.prefetchQuery(getFeatureScriptsQuery(cacheVersion));
 }
 
@@ -241,31 +232,7 @@ export function useSetVisibilityMutation(feature: FeatureScriptOut) {
                     : m.featureScriptsHideFailed({ name: feature.name })
             ),
         onSuccess: () =>
-            queryClient.invalidateQueries({
-                queryKey: featureScriptsVersionQueryKey()
-            })
-    });
-}
-
-/** The owner's reload; the list moves when the load's push arrives. */
-export function useReloadFeatureScriptsMutation() {
-    return useMutation({
-        mutationKey: ["reload-featurescripts"],
-        mutationFn: () =>
-            apiPost("/featurescripts/reload", { body: { force: false } }),
-        onError: (error) =>
-            handleAppError(error, m.featureScriptsReloadFailed()),
-        onSuccess: () => {
-            showInfoToast(m.featureScriptsReloadStarted());
-        }
-    });
-}
-
-/** The owner's: how the last load is going or went. A push refetches it as the load moves. */
-export function useFeatureScriptsLoadStatusQuery() {
-    return useQuery<FeatureScriptsLoadStatusOut>({
-        queryKey: featureScriptsLoadStatusQueryKey(),
-        queryFn: () => apiGet("/featurescripts/load-status")
+            queryClient.invalidateQueries({ queryKey: versionsQueryKey() })
     });
 }
 

@@ -1,8 +1,7 @@
-/** The fasteners a library loaded, read back for Auto Assembly. */
+/** The fasteners a library placed, read back for Auto Assembly. */
 import { and, eq, inArray } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { configurations, insertables } from "../../db/schema";
-import { getGeneratedSet } from "../generated-parts/store";
 import { type GeneratedFeature } from "../generated-parts/manifest";
 import { type LibraryId } from "../library/library-id";
 import { releasedFeatures, releasedPartSet } from "../releases/store";
@@ -15,41 +14,36 @@ import {
     type FastenerStudio
 } from "./studios";
 
-/** The set's catalog and each studio's feature, from its release, else from the manifest its group last loaded. */
+/** The set's catalog and each studio's feature, from its release. */
 interface StoredFastenerSet {
     catalog: unknown;
     features: Record<string, GeneratedFeature>;
-    /** The group a manifest was loaded from; undefined for a release, placed in every group of its frontend. */
-    groupId?: string;
 }
 
 async function storedFastenerSet(
-    db: Db,
-    libraryId: LibraryId
+    db: Db
 ): Promise<StoredFastenerSet | undefined> {
     const released = await releasedPartSet(db, FASTENERS);
-    if (released) {
-        const features = await releasedFeatures(db, FASTENERS);
-        return {
-            catalog: released.catalog,
-            features: Object.fromEntries(
-                features.map(({ studioKey, feature }) => [studioKey, feature])
-            )
-        };
-    }
-    return getGeneratedSet(db, libraryId, FASTENERS);
+    if (!released) return undefined;
+    const features = await releasedFeatures(db, FASTENERS);
+    return {
+        catalog: released.catalog,
+        features: Object.fromEntries(
+            features.map(({ studioKey, feature }) => [studioKey, feature])
+        )
+    };
 }
 
 /**
- * Its catalog and each kind's loaded studio; undefined until a release or a
- * load has stored a catalog and the library has every kind's studio, or when
- * the stored catalog isn't one Auto Assembly reads.
+ * Its catalog and each kind's placed studio; undefined until a release is
+ * stored and the library has every kind's studio, or when the stored catalog
+ * isn't one Auto Assembly reads.
  */
 export async function getFastenerSet(
     db: Db,
     libraryId: LibraryId = FASTENER_LIBRARY
 ): Promise<FastenerSet | undefined> {
-    const stored = await storedFastenerSet(db, libraryId);
+    const stored = await storedFastenerSet(db);
     const catalog = catalogSchema.safeParse(stored?.catalog);
     if (!stored || !catalog.success) {
         return undefined;
@@ -72,9 +66,6 @@ export async function getFastenerSet(
         .where(
             and(
                 eq(insertables.libraryId, libraryId),
-                stored.groupId === undefined
-                    ? undefined
-                    : eq(insertables.groupId, stored.groupId),
                 eq(insertables.partSet, FASTENERS),
                 inArray(insertables.studioKey, Object.values(FastenerKind))
             )

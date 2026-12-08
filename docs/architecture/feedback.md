@@ -192,10 +192,10 @@ teamNumber?, featureScript?, part?, diagnostics }`, where `part` is
    `onshapeOverrides` and the readable `Name: value` lines from the parameters
    the reporter could see. The link is to the library's own document. The post
    says whether the reporter put the problem in the Onshape document.
-   A report naming a FeatureScript looks it up among those loaded
+   A report naming a FeatureScript looks it up among those listed
    (`findReportedFeatureScript`), and refuses with a 404 one that isn't. The
-   post names it with its version and links its Feature Studio in the loaded
-   frontend version, and its source when it has one.
+   post names it with its version and links the Feature Studio it is added
+   from, and its source when it has one.
 6. An error report with nothing typed has a signature: its topic, title, build,
    and the part or FeatureScript it names (`errorSignature`). If a report with
    the same signature was posted in the last day, this one isn't posted, and
@@ -256,7 +256,7 @@ parts still in the library, each opening the part's page.
 | ---------------------------------- | --------------------------------------------- | ---------------------------------------- |
 | Topic's webhook secret unset       | 503: "Reports can't be sent right now…"       | Set the secret                           |
 | Discord refuses or is down         | 502; the form stays open with what was typed  | Send again                               |
-| A named FeatureScript isn't loaded | 404; the form stays open                      | Reload FeatureScripts, or pick none      |
+| A named FeatureScript isn't listed | 404; the form stays open                      | Pick none                                |
 | More than 10 reports in an hour    | 429: "You've sent a lot of reports recently…" | Wait out the hour                        |
 | Webhook deleted in Discord         | Every report to that topic fails with 502     | Make a new webhook and update the secret |
 | The record fails after the post    | The report is in Discord but not counted      | None needed                              |
