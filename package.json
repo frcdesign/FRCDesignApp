@@ -51,7 +51,7 @@
         "http-status-ts": "^2.0.1",
         "immer": "^11.1.8",
         "minisearch": "^7.2.0",
-        "nest-pack": "github:ItsJupiter21/nest-pack#v0.1.1",
+        "nest-pack": "github:ItsJupiter21/nest-pack#v0.2.0",
         "react": "^19.2.7",
         "react-dom": "^19.2.7",
         "recharts": "^3.10.1",
