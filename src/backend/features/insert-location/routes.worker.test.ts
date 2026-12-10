@@ -13,6 +13,7 @@ import {
     type InsertLocationOut
 } from "./contract";
 import { type OnshapeAssemblyInstance } from "../../lib/onshape/types";
+import { MARKER_START } from "./placement";
 
 const targetPath = {
     documentId: "doc-target",
@@ -147,6 +148,43 @@ describe("insert location routes", () => {
         );
     });
 
+    it("GET finds a marker added since the last read, after it is dragged", async () => {
+        const read = mockAssembly([]);
+        vi.spyOn(AssemblyEndpoints, "addFeatureToAssembly").mockResolvedValue({
+            insertInstanceResponses: [{ occurrences: [{ path: ["marker"] }] }]
+        });
+        const app = createTestApp();
+        const get = async () =>
+            (
+                await app.request(
+                    `/api/insert-location?${targetQuery}`,
+                    jsonRequest("GET"),
+                    env
+                )
+            ).json();
+
+        expect(await get()).toEqual({} satisfies InsertLocationOut);
+        await app.request(
+            "/api/insert-location",
+            jsonRequest("POST", { targetPath }),
+            env
+        );
+        read.mockResolvedValue({
+            rootAssembly: {
+                features: [],
+                instances: [MARKER],
+                occurrences: []
+            },
+            parts: [],
+            subAssemblies: []
+        });
+        atMicroversion("a3");
+
+        expect(await get()).toEqual({
+            instanceId: "marker"
+        } satisfies InsertLocationOut);
+    });
+
     it("POST still adds a marker when the bounding box cannot be read", async () => {
         mockAssembly([]);
         vi.spyOn(AssemblyEndpoints, "getAssemblyBoundingBox").mockRejectedValue(
@@ -167,7 +205,10 @@ describe("insert location routes", () => {
         );
 
         expect(res.status).toBe(200);
-        expect(spy.mock.calls[0][4]?.slice(3, 4)).toEqual([0]);
+        const transform = spy.mock.calls[0][4];
+        expect([transform?.[3], transform?.[7], transform?.[11]]).toEqual(
+            MARKER_START
+        );
     });
 
     it("POST keeps the one already there rather than adding a second", async () => {
