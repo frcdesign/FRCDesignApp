@@ -8,6 +8,7 @@ import {
     getAssemblyBoundingBox
 } from "../../lib/onshape/endpoints/assemblies";
 import { toTranslation } from "../../lib/onshape/objects/transform";
+import { forgetLatestRead } from "../auto-assembly/assembly-read";
 import {
     INSERT_LOCATION_SKETCH_ID,
     INSERT_LOCATION_SOURCE,
@@ -74,6 +75,8 @@ insertLocationRoutes.post(
             INSERT_LOCATION_SKETCH_ID,
             toTranslation(toMarkerPoint(box))
         );
+        // The last read predates the marker, and GET answers from it.
+        await forgetLatestRead(c.env.KV, targetPath);
 
         // Looked up again if the insert didn't report the occurrence.
         const instanceId =

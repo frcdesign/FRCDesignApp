@@ -68,6 +68,14 @@ function hasOccurrences(
     return paths.every((path) => present.has(pathKey(path)));
 }
 
+/** After an edit that `holding` reads mustn't miss, so the next read of the tab is fresh. */
+export function forgetLatestRead(
+    kv: KVNamespace,
+    assembly: ElementPath
+): Promise<void> {
+    return latestReads.delete(kv, tabId(assembly));
+}
+
 /**
  * The definition from the cache when the assembly tab hasn't changed since it
  * was last read. With `holding`, the last definition read of a workspace
