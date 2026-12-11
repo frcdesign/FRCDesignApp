@@ -2959,3 +2959,288 @@ export const RETAINERS = {
                 }
             }
         };
+
+export enum RivetVendor
+{
+    annotation { "Name" : "Generic" }
+    GENERIC,
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "WCP" }
+    WCP
+}
+
+export enum RivetSize
+{
+    annotation { "Name" : "3/16 in" }
+    IN_3_16,
+    annotation { "Name" : "5/32 in" }
+    IN_5_32
+}
+
+export enum RivetHead
+{
+    annotation { "Name" : "Dome head" }
+    DOME,
+    annotation { "Name" : "Countersunk" }
+    COUNTERSUNK
+}
+
+export enum RivetMaterial
+{
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM,
+    annotation { "Name" : "Zinc plated steel" }
+    STEEL
+}
+
+export enum RivetMandrel
+{
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM,
+    annotation { "Name" : "Steel" }
+    STEEL
+}
+
+export enum RivetGrip
+{
+    annotation { "Name" : "0.03-0.125 in" }
+    IN_0_03_TO_0_125,
+    annotation { "Name" : "0.062-0.125 in" }
+    IN_0_062_TO_0_125,
+    annotation { "Name" : "0.09-0.159 in" }
+    IN_0_09_TO_0_159,
+    annotation { "Name" : "0.125-0.188 in" }
+    IN_0_125_TO_0_188,
+    annotation { "Name" : "0.125-0.25 in" }
+    IN_0_125_TO_0_25,
+    annotation { "Name" : "0.126-0.25 in" }
+    IN_0_126_TO_0_25,
+    annotation { "Name" : "0.159-0.25 in" }
+    IN_0_159_TO_0_25,
+    annotation { "Name" : "0.188-0.25 in" }
+    IN_0_188_TO_0_25,
+    annotation { "Name" : "0.188-0.438 in" }
+    IN_0_188_TO_0_438,
+    annotation { "Name" : "0.25-0.438 in" }
+    IN_0_25_TO_0_438,
+    annotation { "Name" : "0.251-0.375 in" }
+    IN_0_251_TO_0_375,
+    annotation { "Name" : "0.313-0.375 in" }
+    IN_0_313_TO_0_375,
+    annotation { "Name" : "0.375-0.5 in" }
+    IN_0_375_TO_0_5,
+    annotation { "Name" : "0.376-0.5 in" }
+    IN_0_376_TO_0_5,
+    annotation { "Name" : "0.501-0.625 in" }
+    IN_0_501_TO_0_625,
+    annotation { "Name" : "0.626-0.75 in" }
+    IN_0_626_TO_0_75,
+    annotation { "Name" : "0.751-0.875 in" }
+    IN_0_751_TO_0_875,
+    annotation { "Name" : "0.876-1 in" }
+    IN_0_876_TO_1
+}
+
+export const ALUMINUM_5052 = material("Aluminum - 5052", 2.68 * gram / centimeter ^ 3);
+
+export const RIVET_SIZES = {
+            RivetSize.IN_3_16 : { "diameter" : 0.188 * inch, "mandrelDiameter" : 0.114 * inch, "mandrelHeadDiameter" : 0.1675 * inch, "mandrelHeadLength" : 0.094 * inch },
+            RivetSize.IN_5_32 : { "diameter" : 0.156 * inch, "mandrelDiameter" : 0.095 * inch, "mandrelHeadDiameter" : 0.135 * inch, "mandrelHeadLength" : 0.078 * inch }
+        };
+
+/** What each vendor makes, by vendor, size, head, material, mandrel, and grip: each rivet's sleeve length (a countersunk one's from the top of its head), head, and properties. A dome head rises from a band `sideHeight` tall. */
+export const RIVETS = {
+        RivetVendor.GENERIC : {
+            RivetSize.IN_3_16 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_126_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.8 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.175 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_09_TO_0_159 : { "length" : 0.334 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.09-0.159 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_125_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.125-0.25 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_438 : { "length" : 0.613 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in High Strength Blind Rivet (0.188-0.438 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_25_TO_0_438 : { "length" : 0.613 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.25-0.438 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_375_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.375-0.5 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.325 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.45 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_313_TO_0_375 : { "length" : 0.575 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.313-0.375 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.7 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.95 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.2 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetMaterial.STEEL : {
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_126_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.126-0.25 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.251-0.375 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.8 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.2 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        }
+                    }
+                },
+                RivetHead.COUNTERSUNK : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.05 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.751-0.875 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.175 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.876-1 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum, steel mandrel)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetMaterial.STEEL : {
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.325 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.45 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.575 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.7 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.95 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Steel)", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        }
+                    }
+                }
+            },
+            RivetSize.IN_5_32 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_03_TO_0_125 : { "length" : 0.275 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.03-0.125 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_125_TO_0_188 : { "length" : 0.338 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.125-0.188 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_159_TO_0_25 : { "length" : 0.4 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.159-0.25 in grip, Aluminum)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            }
+        },
+        RivetVendor.MCMASTER : {
+            RivetSize.IN_3_16 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A045", "url" : "https://www.mcmaster.com/97447A045/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_126_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A050", "url" : "https://www.mcmaster.com/97447A050/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A055", "url" : "https://www.mcmaster.com/97447A055/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A060", "url" : "https://www.mcmaster.com/97447A060/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.8 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A065", "url" : "https://www.mcmaster.com/97447A065/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A070", "url" : "https://www.mcmaster.com/97447A070/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A071", "url" : "https://www.mcmaster.com/97447A071/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.175 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A072", "url" : "https://www.mcmaster.com/97447A072/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.325 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A045", "url" : "https://www.mcmaster.com/97517A045/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.45 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A050", "url" : "https://www.mcmaster.com/97517A050/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_313_TO_0_375 : { "length" : 0.575 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.313-0.375 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A055", "url" : "https://www.mcmaster.com/97517A055/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.7 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A060", "url" : "https://www.mcmaster.com/97517A060/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A065", "url" : "https://www.mcmaster.com/97517A065/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.95 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A070", "url" : "https://www.mcmaster.com/97517A070/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A071", "url" : "https://www.mcmaster.com/97517A071/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.2 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.053 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A072", "url" : "https://www.mcmaster.com/97517A072/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetMaterial.STEEL : {
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.062-0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A045", "url" : "https://www.mcmaster.com/97519A045/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_126_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.126-0.25 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A050", "url" : "https://www.mcmaster.com/97519A050/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.251-0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A055", "url" : "https://www.mcmaster.com/97519A055/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.376-0.5 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A060", "url" : "https://www.mcmaster.com/97519A060/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.8 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.501-0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A065", "url" : "https://www.mcmaster.com/97519A065/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.393 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.626-0.75 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A070", "url" : "https://www.mcmaster.com/97519A070/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.075 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.751-0.875 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A072", "url" : "https://www.mcmaster.com/97519A072/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.2 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.876-1 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A073", "url" : "https://www.mcmaster.com/97519A073/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        }
+                    }
+                },
+                RivetHead.COUNTERSUNK : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A230", "url" : "https://www.mcmaster.com/97447A230/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A240", "url" : "https://www.mcmaster.com/97447A240/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A175", "url" : "https://www.mcmaster.com/97447A175/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A176", "url" : "https://www.mcmaster.com/97447A176/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.925 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A177", "url" : "https://www.mcmaster.com/97447A177/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_751_TO_0_875 : { "length" : 1.05 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.751-0.875 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A178", "url" : "https://www.mcmaster.com/97447A178/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_876_TO_1 : { "length" : 1.175 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.876-1 in grip, Aluminum)", "vendor" : "McMaster-Carr", "partNumber" : "97447A179", "url" : "https://www.mcmaster.com/97447A179/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.3 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A199", "url" : "https://www.mcmaster.com/97517A199/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A240", "url" : "https://www.mcmaster.com/97517A240/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.55 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Aluminum, steel mandrel)", "vendor" : "McMaster-Carr", "partNumber" : "97517A250", "url" : "https://www.mcmaster.com/97517A250/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetMaterial.STEEL : {
+                        RivetMandrel.STEEL : {
+                            RivetGrip.IN_0_062_TO_0_125 : { "length" : 0.325 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.062-0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A234", "url" : "https://www.mcmaster.com/97519A234/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_188_TO_0_25 : { "length" : 0.45 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.188-0.25 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A204", "url" : "https://www.mcmaster.com/97519A204/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.575 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.251-0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A208", "url" : "https://www.mcmaster.com/97519A208/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_376_TO_0_5 : { "length" : 0.7 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.376-0.5 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A225", "url" : "https://www.mcmaster.com/97519A225/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_501_TO_0_625 : { "length" : 0.825 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.501-0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A226", "url" : "https://www.mcmaster.com/97519A226/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
+                            RivetGrip.IN_0_626_TO_0_75 : { "length" : 0.95 * inch, "headDiameter" : 0.348 * inch, "headHeight" : 0.071 * inch, "countersinkAngle" : 120 * degree, "name" : "3/16 in Countersunk Blind Rivet (0.626-0.75 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A227", "url" : "https://www.mcmaster.com/97519A227/", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+                        }
+                    }
+                }
+            }
+        },
+        RivetVendor.REV : {
+            RivetSize.IN_3_16 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_126_TO_0_25 : { "length" : 0.25 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.126-0.25 in grip, Aluminum)", "vendor" : "REV", "partNumber" : "REV-29-2971", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_251_TO_0_375 : { "length" : 0.375 * inch, "headDiameter" : 0.394 * inch, "headHeight" : 0.063 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.251-0.375 in grip, Aluminum)", "vendor" : "REV", "partNumber" : "REV-29-2972", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            }
+        },
+        RivetVendor.WCP : {
+            RivetSize.IN_3_16 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_09_TO_0_159 : { "length" : 0.334 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.09-0.159 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0448", "url" : "https://wcproducts.com/products/wcp-0448", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_125_TO_0_25 : { "length" : 0.425 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.125-0.25 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0449", "url" : "https://wcproducts.com/products/wcp-0449", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_188_TO_0_438 : { "length" : 0.613 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in High Strength Blind Rivet (0.188-0.438 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0452", "url" : "https://wcproducts.com/products/wcp-0452", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_25_TO_0_438 : { "length" : 0.613 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.25-0.438 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0450", "url" : "https://wcproducts.com/products/wcp-0450", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_375_TO_0_5 : { "length" : 0.675 * inch, "headDiameter" : 0.366 * inch, "headHeight" : 0.051 * inch, "sideHeight" : 0.01 * inch, "name" : "3/16 in Blind Rivet (0.375-0.5 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0451", "url" : "https://wcproducts.com/products/wcp-0451", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            },
+            RivetSize.IN_5_32 : {
+                RivetHead.DOME : {
+                    RivetMaterial.ALUMINUM : {
+                        RivetMandrel.ALUMINUM : {
+                            RivetGrip.IN_0_03_TO_0_125 : { "length" : 0.275 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.03-0.125 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0445", "url" : "https://wcproducts.com/products/wcp-0445", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_125_TO_0_188 : { "length" : 0.338 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.125-0.188 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0446", "url" : "https://wcproducts.com/products/wcp-0446", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.IN_0_159_TO_0_25 : { "length" : 0.4 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.043 * inch, "sideHeight" : 0.009 * inch, "name" : "5/32 in Blind Rivet (0.159-0.25 in grip, Aluminum)", "vendor" : "WCP", "partNumber" : "WCP-0447", "url" : "https://wcproducts.com/products/wcp-0447", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
+                }
+            }
+        }
+    };

@@ -1,0 +1,677 @@
+{
+ "source": "https://app.frcdesign.org/api/configuration/insertable/{id}?v=1796314923675 (frc-design-lib)",
+ "parts": [
+  {
+   "name": "3/16\" Blind Rivet (MCM)",
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "elementId": "926e22bef8730e0cc7dd97e9",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_tINVQmtlA6gKHv",
+     "name": "Body Material",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "Aluminum 5052"
+      },
+      {
+       "id": "Zinc_Plated_Steel",
+       "name": "Zinc-Plated Steel"
+      }
+     ]
+    },
+    {
+     "id": "List_4AzunycRc9rS1c",
+     "name": "Mandrel Material",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "Aluminum"
+      },
+      {
+       "id": "Steel",
+       "name": "Steel"
+      }
+     ]
+    },
+    {
+     "id": "List_DLwJ02OiHGW3qk",
+     "name": "Grip Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "0.062\" - 0.125\""
+      },
+      {
+       "id": "Copy_of_0_062____0_125_",
+       "name": "0.126\" - 0.25\""
+      },
+      {
+       "id": "_0_188_",
+       "name": "0.188\" - 0.25\""
+      },
+      {
+       "id": "_0_251__0_375",
+       "name": "0.251\" - 0.375\""
+      },
+      {
+       "id": "Copy_of_0_188____0_25_",
+       "name": "0.313\" - 0.375\""
+      },
+      {
+       "id": "_0_376__0_5_",
+       "name": "0.376\" - 0.5\""
+      },
+      {
+       "id": "_0_501__0_625_",
+       "name": "0.501\" - 0.625\""
+      },
+      {
+       "id": "_0_626__0_75_",
+       "name": "0.626\" - 0.75\""
+      },
+      {
+       "id": "_0_751__0_875_",
+       "name": "0.751\" - 0.875\""
+      },
+      {
+       "id": "_0_876__1_",
+       "name": "0.876\" - 1\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/16\" Blind Rivet (.062\" - .125\" Grip Length, Aluminum)",
+     "partNumber": "97447A045"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "Copy_of_0_062____0_125_"
+     },
+     "name": "3/16\" Blind Rivet (.126\" - .25\" Grip Length, Aluminum)",
+     "partNumber": "97447A050"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_251__0_375"
+     },
+     "name": "3/16\" Blind Rivet (.251\" - .375\" Grip Length, Aluminum)",
+     "partNumber": "97447A055"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_376__0_5_"
+     },
+     "name": "3/16\" Blind Rivet (.376\" - .5\" Grip Length, Aluminum)",
+     "partNumber": "97447A060"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_501__0_625_"
+     },
+     "name": "3/16\" Blind Rivet (.501\" - .625\" Grip Length, Aluminum)",
+     "partNumber": "97447A065"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_626__0_75_"
+     },
+     "name": "3/16\" Blind Rivet (.626\" - .75\" Grip Length, Aluminum)",
+     "partNumber": "97447A070"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_751__0_875_"
+     },
+     "name": "3/16\" Blind Rivet (.751\" - .875\" Grip Length, Aluminum)",
+     "partNumber": "97447A071"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_876__1_"
+     },
+     "name": "3/16\" Blind Rivet (.876\" - 1\" Grip Length, Aluminum)",
+     "partNumber": "97447A072"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "Default"
+     },
+     "name": "3/16\" Blind Rivet (.062\" - .125\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A045"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_188_"
+     },
+     "name": "3/16\" Blind Rivet (.188\" - .25\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A050"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "Copy_of_0_188____0_25_"
+     },
+     "name": "3/16\" Blind Rivet (.313\" - .375\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A055"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_376__0_5_"
+     },
+     "name": "3/16\" Blind Rivet (.376\" - .5\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A060"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_501__0_625_"
+     },
+     "name": "3/16\" Blind Rivet (.501\" - .625\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A065"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_626__0_75_"
+     },
+     "name": "3/16\" Blind Rivet (.626\" - .75\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A070"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_751__0_875_"
+     },
+     "name": "3/16\" Blind Rivet (.751\" - .875\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A071"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_876__1_"
+     },
+     "name": "3/16\" Blind Rivet (.876\" - 1\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A072"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "Default"
+     },
+     "name": "3/16\" Blind Rivet (.062\" - .125\" Grip Length, Steel)",
+     "partNumber": "97519A045"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "Copy_of_0_062____0_125_"
+     },
+     "name": "3/16\" Blind Rivet (.126\" - .25\" Grip Length, Steel)",
+     "partNumber": "97519A050"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_251__0_375"
+     },
+     "name": "3/16\" Blind Rivet (.251\" - .375\" Grip Length, Steel)",
+     "partNumber": "97519A055"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_376__0_5_"
+     },
+     "name": "3/16\" Blind Rivet (.376\" - .5\" Grip Length, Steel)",
+     "partNumber": "97519A060"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_501__0_625_"
+     },
+     "name": "3/16\" Blind Rivet (.501\" - .625\" Grip Length, Steel)",
+     "partNumber": "97519A065"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_626__0_75_"
+     },
+     "name": "3/16\" Blind Rivet (.626\" - .75\" Grip Length, Steel)",
+     "partNumber": "97519A070"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_751__0_875_"
+     },
+     "name": "3/16\" Blind Rivet (.751\" - .875\" Grip Length, Steel)",
+     "partNumber": "97519A072"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_876__1_"
+     },
+     "name": "3/16\" Blind Rivet (.876\" - 1\" Grip Length, Steel)",
+     "partNumber": "97519A073"
+    }
+   ]
+  },
+  {
+   "name": "3/16\" Flush-Mount Blind Rivets (MCM)",
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "elementId": "41ec6eb962b541a955171418",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_tINVQmtlA6gKHv",
+     "name": "Body Material",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "Aluminum 5052"
+      },
+      {
+       "id": "Zinc_Plated_Steel",
+       "name": "Zinc-Plated Steel"
+      }
+     ]
+    },
+    {
+     "id": "List_4AzunycRc9rS1c",
+     "name": "Mandrel Material",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "Aluminum"
+      },
+      {
+       "id": "Steel",
+       "name": "Steel"
+      }
+     ]
+    },
+    {
+     "id": "List_DLwJ02OiHGW3qk",
+     "name": "Grip Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "0.062\" - 0.125\""
+      },
+      {
+       "id": "_0_188_",
+       "name": "0.188\" - 0.25\""
+      },
+      {
+       "id": "_0_251__0_375",
+       "name": "0.251\" - 0.375\""
+      },
+      {
+       "id": "_0_376__0_5_",
+       "name": "0.376\" - 0.5\""
+      },
+      {
+       "id": "_0_501__0_625_",
+       "name": "0.501\" - 0.625\""
+      },
+      {
+       "id": "_0_626__0_75_",
+       "name": "0.626\" - 0.75\""
+      },
+      {
+       "id": "_0_751__0_875_",
+       "name": "0.751\" - 0.875\""
+      },
+      {
+       "id": "_0_876__1_",
+       "name": "0.876\" - 1\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_188_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.188\" - .25\" Grip Length, Aluminum)",
+     "partNumber": "97447A230"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_251__0_375"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.251\" - .375\" Grip Length, Aluminum)",
+     "partNumber": "97447A240"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_376__0_5_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.376\" - .5\" Grip Length, Aluminum)",
+     "partNumber": "97447A175"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_501__0_625_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.501\" - .625\" Grip Length, Aluminum)",
+     "partNumber": "97447A176"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_626__0_75_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.626\" - .75\" Grip Length, Aluminum)",
+     "partNumber": "97447A177"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_751__0_875_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.751\" - .875\" Grip Length, Aluminum)",
+     "partNumber": "97447A178"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Default",
+      "List_DLwJ02OiHGW3qk": "_0_876__1_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.876\" - 1\" Grip Length, Aluminum)",
+     "partNumber": "97447A179"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "Default"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.062\" - .125\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A199"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_188_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.188\" - .250\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A240"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Default",
+      "List_4AzunycRc9rS1c": "Steel",
+      "List_DLwJ02OiHGW3qk": "_0_251__0_375"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.251\" - .375\" Grip Length, Aluminum, Steel Mandrel)",
+     "partNumber": "97517A250"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "Default"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.062\" - .125\" Grip Length, Steel)",
+     "partNumber": "97519A234"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_188_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.188\" - .250\" Grip Length, Steel)",
+     "partNumber": "97519A204"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_251__0_375"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.251\" - .375\" Grip Length, Steel)",
+     "partNumber": "97519A208"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_376__0_5_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.376\" - .5\" Grip Length, Steel)",
+     "partNumber": "97519A225"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_501__0_625_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.501\" - .625\" Grip Length, Steel)",
+     "partNumber": "97519A226"
+    },
+    {
+     "values": {
+      "List_tINVQmtlA6gKHv": "Zinc_Plated_Steel",
+      "List_DLwJ02OiHGW3qk": "_0_626__0_75_"
+     },
+     "name": "3/16\" Flush-Mount Blind Rivet (.626\" - .75\" Grip Length, Steel)",
+     "partNumber": "97519A227"
+    }
+   ]
+  },
+  {
+   "name": "3/16\" Aluminum Blind Rivet (REV)",
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "elementId": "dbd9716440a5800a021b1aff",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_CPgXDFkCI2djxu",
+     "name": "Grip Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": ".126\" - .250\""
+      },
+      {
+       "id": "_251_____375",
+       "name": ".251\" - .375\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
+     "partNumber": "REV-29-2971"
+    },
+    {
+     "values": {
+      "List_CPgXDFkCI2djxu": "_251_____375"
+     },
+     "name": "3/16\" Blind Rivet (.251\" - .375\" Grip Length, Aluminum)",
+     "partNumber": "REV-29-2972"
+    }
+   ]
+  },
+  {
+   "name": "3/16\" Aluminum Blind Rivet (WCP)",
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "elementId": "3aebad42318f760af9c76f55",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_jCJcjzv05vLXLW",
+     "name": "Grip Length",
+     "type": "enum",
+     "default": "_250_____438_",
+     "options": [
+      {
+       "id": "Default",
+       "name": ".090\" - .159\""
+      },
+      {
+       "id": "_125_____188_",
+       "name": ".125\" - .250\""
+      },
+      {
+       "id": "_188_____438___High_Strength_",
+       "name": ".188\" - .438\" (High Strength)"
+      },
+      {
+       "id": "_250_____438_",
+       "name": ".250\" - .438\""
+      },
+      {
+       "id": "_375_____500_",
+       "name": ".375\" - .500\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/16\" Blind Rivet (.250\" - .438\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0450"
+    },
+    {
+     "values": {
+      "List_jCJcjzv05vLXLW": "Default"
+     },
+     "name": "3/16\" Blind Rivet (.090\" - .159\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0448"
+    },
+    {
+     "values": {
+      "List_jCJcjzv05vLXLW": "_125_____188_"
+     },
+     "name": "3/16\" Blind Rivet (.125\" - .250\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0449"
+    },
+    {
+     "values": {
+      "List_jCJcjzv05vLXLW": "_188_____438___High_Strength_"
+     },
+     "name": "3/16\" High Strength Blind Rivet (.188\" - .438\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0452"
+    },
+    {
+     "values": {
+      "List_jCJcjzv05vLXLW": "_375_____500_"
+     },
+     "name": "3/16\" Blind Rivet (.375\" - .500\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0451"
+    }
+   ]
+  },
+  {
+   "name": "5/32\" Aluminum Blind Rivet (WCP)",
+   "documentId": "77461d97ef7c9d816f0c7351",
+   "elementId": "8d19c76fcb22156b98be2394",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_yvyaCPcCDihcmz",
+     "name": "Grip Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": ".030\" - .125\""
+      },
+      {
+       "id": "_125_____188_",
+       "name": ".125\" - .188\""
+      },
+      {
+       "id": "_159_____250_",
+       "name": ".159\" - .250\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "5/32\" Blind Rivet (.030\" - .125\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0445"
+    },
+    {
+     "values": {
+      "List_yvyaCPcCDihcmz": "_125_____188_"
+     },
+     "name": "5/32\" Blind Rivet (.125\" - .188\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0446"
+    },
+    {
+     "values": {
+      "List_yvyaCPcCDihcmz": "_159_____250_"
+     },
+     "name": "5/32\" Blind Rivet (.159\" - .250\" Grip Length, Aluminum)",
+     "partNumber": "WCP-0447"
+    }
+   ]
+  }
+ ]
+}

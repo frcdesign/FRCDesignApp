@@ -1,0 +1,1996 @@
+{
+ "source": "https://app.frcdesign.org/api/configuration/insertable/{id}?v=1796314923675 (frc-design-lib)",
+ "parts": [
+  {
+   "name": "#8 Aluminum Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "13ec5d636e94868050504d9d",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_MuuOzXJzMOwdr9",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "5/8\""
+      },
+      {
+       "id": "_3_4",
+       "name": "3/4\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#8 Aluminum Spacer (5/8\" L, 1/4\" OD)",
+     "partNumber": "am-1530"
+    },
+    {
+     "values": {
+      "List_MuuOzXJzMOwdr9": "_3_4"
+     },
+     "name": "#8 Aluminum Spacer (3/4\" L, 1/4\" OD)",
+     "partNumber": "am-3743"
+    }
+   ]
+  },
+  {
+   "name": "#10 Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "26ac19231e0a9d18ab222ff7",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_q4ACeSSk7OjSE4",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/8\" L, 3/8\" OD, Steel"
+      },
+      {
+       "id": "_11_16",
+       "name": "1/8\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "_1_",
+       "name": "1/4\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "_1_5_",
+       "name": "1/4\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "_2_",
+       "name": "3/8\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "_10_Steel_Spacer__1_8__L__3_8__OD___10_Nylon_Spacer__1_8__L__3_8__OD___10_Aluminum_Spacer__1_4__L__3_8__OD___10_Nylon_Spacer__1_4__L__3_8__OD___10_Nylon_Spacer__3_8__L__3_8__OD___10_Nylon_Spacer__1_2__L__3_8__OD___10_Aluminum_Spacer__5_8__L__5_16__OD___10_Aluminum_Spacer__5_8__L__3_8__OD___10_Aluminum_Spacer__11_16__L__5_16__OD___10_Nylon_Spacer__11_16__L__3_8__OD___10_Aluminum_Spacer__1__L__5_16__OD___10_Aluminum_Spacer__1__L__3_8__OD___10_Nylon_Spacer__1__L__3_8__OD___10_Aluminum_Spacer__1_5_16__L__3_8__OD___10_Aluminum_Spacer__1_1_2__L__5_16__OD___10_Aluminum_Spacer__1_1_2__L__3_8__OD___10_Aluminum_Spacer__2__L__5_16__OD___10_Brass_Spacer__2_140__L__1_4__OD_",
+       "name": "1/2\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "_1",
+       "name": "5/8\" L, 5/16\" OD, Aluminum"
+      },
+      {
+       "id": "_10",
+       "name": "5/8\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "_11",
+       "name": "11/16\" L, 5/16\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_1",
+       "name": "11/16\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "Untitled_2",
+       "name": "1\" L, 5/16\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_3",
+       "name": "1\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_4",
+       "name": "1\" L, 3/8\" OD, Nylon"
+      },
+      {
+       "id": "Untitled_5",
+       "name": "1-5/16\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_6",
+       "name": "1-1/2\" L, 5/16\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_7",
+       "name": "1-1/2\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_8",
+       "name": "2\" L, 5/16\" OD, Aluminum"
+      },
+      {
+       "id": "Copy_of_2__L__5_16__OD__Aluminum",
+       "name": "2\" L, 3/8\" OD, Aluminum"
+      },
+      {
+       "id": "Untitled_9",
+       "name": "2.140\" L, 1/4\" OD, Brass"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Steel Spacer (1/8\" L, 3/8\" OD)",
+     "partNumber": "am-1726"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_11_16"
+     },
+     "name": "#10 Nylon Spacer (1/8\" L, 3/8\" OD)",
+     "partNumber": "am-1732"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_1_"
+     },
+     "name": "#10 Aluminum Spacer (1/4\" L, 3/8\" OD)",
+     "partNumber": "am-4209"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_1_5_"
+     },
+     "name": "#10 Nylon Spacer (1/4\" L, 3/8\" OD)",
+     "partNumber": "am-1700"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_2_"
+     },
+     "name": "#10 Nylon Spacer (3/8\" L, 3/8\" OD)",
+     "partNumber": "am-4107"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_10_Steel_Spacer__1_8__L__3_8__OD___10_Nylon_Spacer__1_8__L__3_8__OD___10_Aluminum_Spacer__1_4__L__3_8__OD___10_Nylon_Spacer__1_4__L__3_8__OD___10_Nylon_Spacer__3_8__L__3_8__OD___10_Nylon_Spacer__1_2__L__3_8__OD___10_Aluminum_Spacer__5_8__L__5_16__OD___10_Aluminum_Spacer__5_8__L__3_8__OD___10_Aluminum_Spacer__11_16__L__5_16__OD___10_Nylon_Spacer__11_16__L__3_8__OD___10_Aluminum_Spacer__1__L__5_16__OD___10_Aluminum_Spacer__1__L__3_8__OD___10_Nylon_Spacer__1__L__3_8__OD___10_Aluminum_Spacer__1_5_16__L__3_8__OD___10_Aluminum_Spacer__1_1_2__L__5_16__OD___10_Aluminum_Spacer__1_1_2__L__3_8__OD___10_Aluminum_Spacer__2__L__5_16__OD___10_Brass_Spacer__2_140__L__1_4__OD_"
+     },
+     "name": "#10 Nylon Spacer (1/2\" L, 3/8\" OD)",
+     "partNumber": "am-1697"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_1"
+     },
+     "name": "#10 Aluminum Spacer (5/8\" L, 5/16\" OD)",
+     "partNumber": "am-2919a"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_10"
+     },
+     "name": "#10 Aluminum Spacer (5/8\" L, 3/8\" OD)",
+     "partNumber": "am-1731"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "_11"
+     },
+     "name": "#10 Aluminum Spacer (11/16\" L, 5/16\" OD)",
+     "partNumber": "am-1682"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_1"
+     },
+     "name": "#10 Nylon Spacer (11/16\" L, 3/8\" OD)",
+     "partNumber": "am-1255"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_2"
+     },
+     "name": "#10 Aluminum Spacer (1\" L, 5/16\" OD)",
+     "partNumber": "am-1683"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_3"
+     },
+     "name": "#10 Aluminum Spacer (1\" L, 3/8\" OD)",
+     "partNumber": "am-3876"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_4"
+     },
+     "name": "#10 Nylon Spacer (1\" L, 3/8\" OD)",
+     "partNumber": "am-1696"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_5"
+     },
+     "name": "#10 Aluminum Spacer (1-5/16\" L, 3/8\" OD)",
+     "partNumber": "am-1601"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_6"
+     },
+     "name": "#10 Aluminum Spacer (1-1/2\" L, 5/16\" OD)",
+     "partNumber": "am-1503"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_7"
+     },
+     "name": "#10 Aluminum Spacer (1-1/2\" L, 3/8\" OD)",
+     "partNumber": "am-1599"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_8"
+     },
+     "name": "#10 Aluminum Spacer (2\" L, 5/16\" OD)",
+     "partNumber": "am-1582"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Copy_of_2__L__5_16__OD__Aluminum"
+     },
+     "name": "#10 Steel Spacer (1/8\" L, 3/8\" OD)"
+    },
+    {
+     "values": {
+      "List_q4ACeSSk7OjSE4": "Untitled_9"
+     },
+     "name": "#10 Brass Spacer (2.140\" L, 1/4\" OD)",
+     "partNumber": "am-0602"
+    }
+   ]
+  },
+  {
+   "name": "#10 Aluminum Spacer (WCP)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "466b83531e35ad462b258386",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_6v8P3spTkBDV7b",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "_1_",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_4_",
+       "name": "1/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_3_8_",
+       "name": "3/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_7_16_",
+       "name": "7/16\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_2_",
+       "name": "1/2\" L, 3/8\" OD"
+      },
+      {
+       "id": "_5_8_",
+       "name": "5/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_3_4_",
+       "name": "3/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_",
+       "name": "1\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_1_8_",
+       "name": "1-1/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_1_4_",
+       "name": "1-1/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_3_8_",
+       "name": "1-3/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_1_2_",
+       "name": "1-1/2\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_3_4_",
+       "name": "1-3/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_7_8_",
+       "name": "1-7/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_2_",
+       "name": "2\" L, 3/8\" OD"
+      },
+      {
+       "id": "_10_Aluminum_Spacer__2__L__1_2__OD_",
+       "name": "2\" L, 1/2\" OD"
+      },
+      {
+       "id": "_2_1_4_",
+       "name": "2-1/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_2_1_2_",
+       "name": "2-1/2\" L, 3/8\" OD"
+      },
+      {
+       "id": "_2_3_4_",
+       "name": "2-3/4\" L, 3/8\" OD"
+      },
+      {
+       "id": "_3_",
+       "name": "3\" L, 3/8\" OD"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Aluminum Spacer (1\" L, 3/8\" OD)",
+     "partNumber": "WCP-0204"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "Default"
+     },
+     "name": "#10 Aluminum Spacer (1/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0307"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_4_"
+     },
+     "name": "#10 Aluminum Spacer (1/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0308"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_3_8_"
+     },
+     "name": "#10 Aluminum Spacer (3/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0309"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_7_16_"
+     },
+     "name": "#10 Aluminum Spacer (7/16\" L, 3/8\" OD)",
+     "partNumber": "WCP-0329"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_2_"
+     },
+     "name": "#10 Aluminum Spacer (1/2\" L, 3/8\" OD)",
+     "partNumber": "WCP-0202"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_5_8_"
+     },
+     "name": "#10 Aluminum Spacer (5/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0203"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_3_4_"
+     },
+     "name": "#10 Aluminum Spacer (3/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0217"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_1_8_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0226"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_1_4_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0222"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_3_8_"
+     },
+     "name": "#10 Aluminum Spacer (1-3/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0388"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_1_2_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/2\" L, 3/8\" OD)",
+     "partNumber": "WCP-0205"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_3_4_"
+     },
+     "name": "#10 Aluminum Spacer (1-3/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0206"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_1_7_8_"
+     },
+     "name": "#10 Aluminum Spacer (1-7/8\" L, 3/8\" OD)",
+     "partNumber": "WCP-0387"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_2_"
+     },
+     "name": "#10 Aluminum Spacer (2\" L, 3/8\" OD)",
+     "partNumber": "WCP-0207"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_10_Aluminum_Spacer__2__L__1_2__OD_"
+     },
+     "name": "#10 Aluminum Spacer (2\" L, 1/2\" OD)",
+     "partNumber": "WCP-0566"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_2_1_4_"
+     },
+     "name": "#10 Aluminum Spacer (2-1/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0310"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_2_1_2_"
+     },
+     "name": "#10 Aluminum Spacer (2-1/2\" L, 3/8\" OD)",
+     "partNumber": "WCP-0208"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_2_3_4_"
+     },
+     "name": "#10 Aluminum Spacer (2-3/4\" L, 3/8\" OD)",
+     "partNumber": "WCP-0311"
+    },
+    {
+     "values": {
+      "List_6v8P3spTkBDV7b": "_3_"
+     },
+     "name": "#10 Aluminum Spacer (3\" L, 3/8\" OD)",
+     "partNumber": "WCP-0209"
+    }
+   ]
+  },
+  {
+   "name": "#10 Nylon Spacer (REV)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "c9ec94ebc3e17813e4a8d914",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_vZOfGt3RS19F3N",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/8\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__1_4__L__0_380__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__3_8__L__0_380__OD_",
+       "name": "3/8\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__1_2__L__0_380__OD_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__3_4__L__0_380__OD_",
+       "name": "3/4\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__1__L__0_380__OD_",
+       "name": "1\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__1_1_8__L__0_380__OD_",
+       "name": "1-1/8\""
+      },
+      {
+       "id": "_10_Nylon_Spacer__2__L__0_380__OD_",
+       "name": "2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Nylon Spacer (1/8\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2085"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__1_4__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (1/4\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2085"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__3_8__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (3/8\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2087"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__1_2__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (1/2\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2088"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__3_4__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (3/4\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2089"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__1__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (1\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2090"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__1_1_8__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (1-1/8\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2095"
+    },
+    {
+     "values": {
+      "List_vZOfGt3RS19F3N": "_10_Nylon_Spacer__2__L__0_380__OD_"
+     },
+     "name": "#10 Nylon Spacer (2\" L, 0.380\" OD)",
+     "partNumber": "REV-21-2092"
+    }
+   ]
+  },
+  {
+   "name": "#10 Aluminum Spacer (MCM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "03fe942eed39b775105e23f4",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_9bJhZ08CUnN69u",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__3_32__L_3_8__OD_",
+       "name": "3/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_8__L_3_8__OD_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__5_32__L_3_8__OD_",
+       "name": "5/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__3_16__L_3_8__OD_",
+       "name": "3/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__7_32__L_3_8__OD_",
+       "name": "7/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_4__L_3_8__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__9_32__L_3_8__OD_",
+       "name": "9/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__5_16__L_3_8__OD_",
+       "name": "5/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__11_32__L_3_8__OD_",
+       "name": "11/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__3_8__L_3_8__OD_",
+       "name": "3/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__13_32__L_3_8__OD_",
+       "name": "13/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__7_16__L_3_8__OD_",
+       "name": "7/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__15_32__L_3_8__OD_",
+       "name": "15/32\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_2__L_3_8__OD_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__9_16__L_3_8__OD_",
+       "name": "9/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__5_8__L_3_8__OD_",
+       "name": "5/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__11_16__L_3_8__OD_",
+       "name": "11/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__3_4__L_3_8__OD_",
+       "name": "3/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__13_16__L_3_8__OD_",
+       "name": "13/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__7_8__L_3_8__OD_",
+       "name": "7/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__15_16__L_3_8__OD_",
+       "name": "15/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1__L_3_8__OD_",
+       "name": "1\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_1_8__L_3_8__OD_",
+       "name": "1 1/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_3_16__L_3_8__OD_",
+       "name": "1 3/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_1_4__L_3_8__OD_",
+       "name": "1 1/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_5_16__L_3_8__OD_",
+       "name": "1 5/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_3_8__L_3_8__OD_",
+       "name": "1 3/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_7_16__L_3_8__OD_",
+       "name": "1 7/16\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_1_2__L_3_8__OD_",
+       "name": "1 1/2\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_5_8__L_3_8__OD_",
+       "name": "1 5/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_3_4__L_3_8__OD_",
+       "name": "1 3/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__1_7_8__L_3_8__OD_",
+       "name": "1 7/8\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__2__L_3_8__OD_",
+       "name": "2\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__2_1_4__L_3_8__OD_",
+       "name": "2 1/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__2_1_2__L_3_8__OD_",
+       "name": "2 1/2\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__2_3_4__L_3_8__OD_",
+       "name": "2 3/4\""
+      },
+      {
+       "id": "_10_Aluminum_Spacer__3__L_3_8__OD_",
+       "name": "3\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "#10 Aluminum Spacer (1/16\" L 3/8\" OD)",
+     "partNumber": "92510A392"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__3_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (3/32\" L 3/8\" OD)",
+     "partNumber": "92510A559"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1/8\" L 3/8\" OD)",
+     "partNumber": "92510A640"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__5_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (5/32\" L 3/8\" OD)",
+     "partNumber": "92510A257"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__3_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (3/16\" L 3/8\" OD)",
+     "partNumber": "92510A641"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__7_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (7/32\" L 3/8\" OD)",
+     "partNumber": "92510A261"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1/4\" L 3/8\" OD)",
+     "partNumber": "92510A642"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__9_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (9/32\" L 3/8\" OD)",
+     "partNumber": "92510A265"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__5_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (5/16\" L 3/8\" OD)",
+     "partNumber": "92510A643"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__11_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (11/32\" L 3/8\" OD)",
+     "partNumber": "92510A269"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__3_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (3/8\" L 3/8\" OD)",
+     "partNumber": "92510A644"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__13_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (13/32\" L 3/8\" OD)",
+     "partNumber": "92510A273"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__7_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (7/16\" L 3/8\" OD)",
+     "partNumber": "92510A277"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__15_32__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (15/32\" L 3/8\" OD)",
+     "partNumber": "92510A281"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_2__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1/2\" L 3/8\" OD)",
+     "partNumber": "92510A645"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__9_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (9/16\" L 3/8\" OD)",
+     "partNumber": "92510A285"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__5_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (5/8\" L 3/8\" OD)",
+     "partNumber": "92510A646"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__11_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (11/16\" L 3/8\" OD)",
+     "partNumber": "92510A289"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__3_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (3/4\" L 3/8\" OD)",
+     "partNumber": "92510A647"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__13_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (13/16\" L 3/8\" OD)",
+     "partNumber": "92510A293"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__7_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (7/8\" L 3/8\" OD)",
+     "partNumber": "92510A648"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__15_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (15/16\" L 3/8\" OD)",
+     "partNumber": "92511A004"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1\" L 3/8\" OD)",
+     "partNumber": "92510A649"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_1_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/8\" L 3/8\" OD)",
+     "partNumber": "92511A008"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_3_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-3/16\" L 3/8\" OD)",
+     "partNumber": "92511A012"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_1_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/4\" L 3/8\" OD)",
+     "partNumber": "92510A650"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_5_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-5/16\" L 3/8\" OD)",
+     "partNumber": "92511A016"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_3_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-3/8\" L 3/8\" OD)",
+     "partNumber": "92511A020"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_7_16__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-7/16\" L 3/8\" OD)",
+     "partNumber": "92511A024"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_1_2__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-1/2\" L 3/8\" OD)",
+     "partNumber": "92510A651"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_5_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-5/8\" L 3/8\" OD)",
+     "partNumber": "92510A672"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_3_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-3/4\" L 3/8\" OD)",
+     "partNumber": "92511A028"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__1_7_8__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (1-7/8\" L 3/8\" OD)",
+     "partNumber": "92510A673"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__2__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (2\" L 3/8\" OD)",
+     "partNumber": "92511A032"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__2_1_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (2-1/4\" L 3/8\" OD)",
+     "partNumber": "92510A434"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__2_1_2__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (2-1/2\" L 3/8\" OD)",
+     "partNumber": "92510A438"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__2_3_4__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (2-3/4\" L 3/8\" OD)",
+     "partNumber": "92510A572"
+    },
+    {
+     "values": {
+      "List_9bJhZ08CUnN69u": "_10_Aluminum_Spacer__3__L_3_8__OD_"
+     },
+     "name": "#10 Aluminum Spacer (3\" L 3/8\" OD)",
+     "partNumber": "92510A573"
+    }
+   ]
+  },
+  {
+   "name": "1/4\" ID Aluminum Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "d3faee9a4e1e5ef199d05f4a",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_egFmZPZbSRGf9M",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/4\" L, 5/16\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__0_297__L__1_2__OD_",
+       "name": "0.297\" L, 1/2\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__0_438__L__1_2__OD_",
+       "name": "7/16\" L, 1/2\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_2__L__1_2__OD_",
+       "name": "1/2\" L, 1/2\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_2__L__5_8__OD_",
+       "name": "1/2\" L, 5/8\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__0_594__L__3_8__OD_",
+       "name": "0.594\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__7_8__L__3_8__OD_",
+       "name": "7/8\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_1_8__L__1_2__OD_",
+       "name": "1-1/8\" L, 1/2\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_172__L__3_8__OD_",
+       "name": "1.172\" L, 3/8\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_1_2__L__1_2__OD_",
+       "name": "1-1/2\" L, 1/2\" OD"
+      },
+      {
+       "id": "_1_4__Aluminum_Spacer__1_7_8__L__3_8__OD_",
+       "name": "1-7/8\" L, 3/8\" OD"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/4\" ID Aluminum Spacer (1/4\" L, 5/16\" OD)",
+     "partNumber": "am-3424"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__0_297__L__1_2__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (0.297\" L, 1/2\" OD)",
+     "partNumber": "am-1665"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__0_438__L__1_2__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (0.438\" L, 1/2\" OD)",
+     "partNumber": "am-1664"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_2__L__1_2__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1/2\" L, 1/2\" OD)",
+     "partNumber": "am-2264"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_2__L__5_8__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1/2\" L, 5/8\" OD)",
+     "partNumber": "am-3720"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__0_594__L__3_8__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (0.594\" L, 3/8\" OD)",
+     "partNumber": "am-1290"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__7_8__L__3_8__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (7/8\" L, 3/8\" OD)",
+     "partNumber": "am-1513"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_1_8__L__1_2__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1-1/8\" L, 1/2\" OD)",
+     "partNumber": "am-3944"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_172__L__3_8__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1.172\" L, 3/8\" OD)",
+     "partNumber": "am-3406"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_1_2__L__1_2__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1-1/2\" L, 1/2\" OD)",
+     "partNumber": "am-23591"
+    },
+    {
+     "values": {
+      "List_egFmZPZbSRGf9M": "_1_4__Aluminum_Spacer__1_7_8__L__3_8__OD_"
+     },
+     "name": "1/4\" ID Aluminum Spacer (1-7/8\" L, 3/8\" OD)",
+     "partNumber": "am-1571"
+    }
+   ]
+  },
+  {
+   "name": "3/8\" ID Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "10b22b6947531962ade0155d",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_SKl8XRlzyR8mD9",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "0.320\" L, 1/2\" OD, Nylon"
+      },
+      {
+       "id": "_3_8__Round_Spacer__7_16__L__1_2__OD_",
+       "name": "7/16\" L, 1/2\" OD, Nylon"
+      },
+      {
+       "id": "_3_8__Round_Spacer__1_2__L__1_2__OD_",
+       "name": "1/2\" L, 1/2\" OD, Aluminum"
+      },
+      {
+       "id": "_3_8__Round_Spacer__11_16__L__1_2__OD_",
+       "name": "11/16\" L, 1/2\" OD, Nylon"
+      },
+      {
+       "id": "_3_8__Round_Spacer__13_16__L__1_2__OD_",
+       "name": "13/16\" L, 1/2\" OD, Aluminum"
+      },
+      {
+       "id": "_3_8__Round_Spacer__7_8__L__1_2__OD_",
+       "name": "7/8\" L, 7/16\" OD, Brass"
+      },
+      {
+       "id": "_3_8__Round_Spacer__1_3_16_L__1_2__OD_",
+       "name": "1-3/16 L, 1/2\" OD, Aluminum"
+      },
+      {
+       "id": "_3_8__Round_Spacer__1_1_2__L__1_2__OD_",
+       "name": "1-1/2\" L, 1/2\" OD, Aluminum"
+      },
+      {
+       "id": "_3_8__Round_Spacer__2__L__1_2__OD_",
+       "name": "2\" L, 7/16\" OD, Brass"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/8\" ID Nylon Spacer (0.320\" L, 1/2\" OD)",
+     "partNumber": "am-1519"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__7_16__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Nylon Spacer (7/16\" L, 1/2\" OD)",
+     "partNumber": "am-3337"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__1_2__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Aluminum Spacer (1/2\" L, 1/2\" OD)",
+     "partNumber": "am-1590-0500"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__11_16__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Nylon Spacer (11/16\" L, 1/2\" OD)",
+     "partNumber": "am-1611"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__13_16__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Aluminum Spacer (13/16\" L, 1/2\" OD)",
+     "partNumber": "am-1590-0813"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__7_8__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Brass Spacer (7/8\" L, 7/16\" OD)",
+     "partNumber": "am-3713"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__1_3_16_L__1_2__OD_"
+     },
+     "name": "3/8\" ID Aluminum Spacer (1-3/16 L, 1/2\" OD)",
+     "partNumber": "am-1590-1188"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__1_1_2__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Aluminum Spacer (1-1/2\" L, 1/2\" OD)",
+     "partNumber": "am-1590-1500"
+    },
+    {
+     "values": {
+      "List_SKl8XRlzyR8mD9": "_3_8__Round_Spacer__2__L__1_2__OD_"
+     },
+     "name": "3/8\" ID Brass Spacer (2\" L, 7/16\" OD)",
+     "partNumber": "am-3709"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" ID Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "0c1099703993d66dc91e1233",
+   "elementType": "PARTSTUDIO",
+   "parameters": [],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" ID Nylon Spacer (5/8\" L, 5/8\" OD)",
+     "partNumber": "am-3551"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" Hex Shaft Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "a0fe5a98ea2e56e86865e9d5",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_T26E8xkjP3jv8L",
+     "name": "Configuration",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__0_100__L__20mm_OD_",
+       "name": "0.100\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__1_8__L__20mm_OD_",
+       "name": "1/8\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__3_16__L__20mm_OD_",
+       "name": "3/16\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__1_4__L__20mm_OD_",
+       "name": "1/4\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__3_8__L__20mm_OD_",
+       "name": "3/8\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__1_2__L__20mm_OD_",
+       "name": "1/2\" L, 20mm OD, Polycarbonate"
+      },
+      {
+       "id": "_1_2__Polypropylene_Hex_Spacer__0_570__L__1_1_8__OD_",
+       "name": "0.570\" L, 1-1/8\" OD, Polypropylene"
+      },
+      {
+       "id": "_1_2__Polycarbonate_Hex_Spacer__1__L__20mm_OD_",
+       "name": "1\" L, 20mm OD, Polycarbonate"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" Hex Shaft Spacer (1/16\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-063"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__0_100__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (0.100\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-100"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__1_8__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/8\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-125"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__3_16__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (3/16\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-188"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__1_4__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/4\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-250"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__3_8__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (3/8\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-375"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__1_2__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/2\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-500"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polypropylene_Hex_Spacer__0_570__L__1_1_8__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (0.570\" L, 1-1/8\" OD, Polypropylene)",
+     "partNumber": "am-1305"
+    },
+    {
+     "values": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__1__L__20mm_OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1\" L, 20mm OD, Polycarbonate)",
+     "partNumber": "am-3948-1000"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" Hex Shaft Spacer (WCP)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "0383171bda5db2409b9b6f58",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_LEB9pnOd5uXAk6",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/32\""
+      },
+      {
+       "id": "_1_16_",
+       "name": "1/16\""
+      },
+      {
+       "id": "_1_8_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_1_4_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_1_2_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_1",
+       "name": "1\""
+      },
+      {
+       "id": "_2",
+       "name": "2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" Hex Shaft Spacer (1/32\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0786"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_16_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/16\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0787"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_8_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/8\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0788"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_4_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0789"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_2_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/2\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0790"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0791"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_2"
+     },
+     "name": "1/2\" Hex Shaft Spacer (2\" L, 3/4\" OD, Acetal)",
+     "partNumber": "WCP-0792"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" Hex Shaft Spacer (REV)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "d7cf478306805cac836721dc",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_PUAKc6DsgWtBVB",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "Untitled_1",
+       "name": "1/8\""
+      },
+      {
+       "id": "Untitled_2",
+       "name": "1/4\""
+      },
+      {
+       "id": "Untitled_3",
+       "name": "1/2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" Hex Shaft Spacer (1/16\" L, .720\" OD, Acetal)",
+     "partNumber": "REV-21-2003"
+    },
+    {
+     "values": {
+      "List_PUAKc6DsgWtBVB": "Untitled_1"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/8\" L, .720\" OD, Acetal)",
+     "partNumber": "REV-21-2004"
+    },
+    {
+     "values": {
+      "List_PUAKc6DsgWtBVB": "Untitled_2"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/4\" L, .720\" OD, Acetal)",
+     "partNumber": "REV-21-2005"
+    },
+    {
+     "values": {
+      "List_PUAKc6DsgWtBVB": "Untitled_3"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/2\" L, .720\" OD, Acetal)",
+     "partNumber": "REV-21-2006"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" Hex Shaft Spacer (TTB)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "feedaede8bde747e2e1111fa",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_DEwLTFEXYngSia",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_8__L__0_76__OD_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_4__L__0_76__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_2__L__0_76__OD_",
+       "name": "1/2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" Hex Shaft Spacer (1/16\" L, 0.76\" OD, Acetal)",
+     "partNumber": "TTB-0017-1/16"
+    },
+    {
+     "values": {
+      "List_DEwLTFEXYngSia": "_1_2__Acetal_Hex_Spacer__1_8__L__0_76__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/8\" L, 0.76\" OD, Acetal)",
+     "partNumber": "TTB-0017-1/8"
+    },
+    {
+     "values": {
+      "List_DEwLTFEXYngSia": "_1_2__Acetal_Hex_Spacer__1_4__L__0_76__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/4\" L, 0.76\" OD, Acetal)",
+     "partNumber": "TTB-0017-1/4"
+    },
+    {
+     "values": {
+      "List_DEwLTFEXYngSia": "_1_2__Acetal_Hex_Spacer__1_2__L__0_76__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/2\" L, 0.76\" OD, Acetal)",
+     "partNumber": "TTB-0017-1/2"
+    }
+   ]
+  },
+  {
+   "name": "1/2\" Rounded Hex Shaft Spacer (Swyft)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "b3f187177be976127f350315",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_HqXp4n3qAhCV7D",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_8_L_0_770__OD_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_4_L_0_770__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_2_L_0_770__OD_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__1_L_0_770__OD_",
+       "name": "1\""
+      },
+      {
+       "id": "_1_2__Acetal_Hex_Spacer__2_L_0_770__OD_",
+       "name": "2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "1/2\" Hex Shaft Spacer (1/16\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0001"
+    },
+    {
+     "values": {
+      "List_HqXp4n3qAhCV7D": "_1_2__Acetal_Hex_Spacer__1_8_L_0_770__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/8\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0002"
+    },
+    {
+     "values": {
+      "List_HqXp4n3qAhCV7D": "_1_2__Acetal_Hex_Spacer__1_4_L_0_770__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/4\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0003"
+    },
+    {
+     "values": {
+      "List_HqXp4n3qAhCV7D": "_1_2__Acetal_Hex_Spacer__1_2_L_0_770__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1/2\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0004"
+    },
+    {
+     "values": {
+      "List_HqXp4n3qAhCV7D": "_1_2__Acetal_Hex_Spacer__1_L_0_770__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (1\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0005"
+    },
+    {
+     "values": {
+      "List_HqXp4n3qAhCV7D": "_1_2__Acetal_Hex_Spacer__2_L_0_770__OD_"
+     },
+     "name": "1/2\" Hex Shaft Spacer (2\" L 0.770\" OD, Acetal)",
+     "partNumber": "SPC-0006"
+    }
+   ]
+  },
+  {
+   "name": "3/8\" Hex Shaft Spacer (AM)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "e61308fea2ab20cd1ca6df5a",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_O7Wdr5AxtavvRU",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__0_100__L__0_787__OD_",
+       "name": "0.100\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__1_8__L__0_787__OD_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__3_16__L__0_787__OD_",
+       "name": "3/16\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__1_4__L__0_787__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__3_8__L__0_787__OD_",
+       "name": "3/8\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__1_2__L__0_787__OD_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_3_8__Hex_Spacer__1__L__0_787__OD_",
+       "name": "1\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/8\" Hex Spacer (1/16\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-063"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__0_100__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (0.100\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-100"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__1_8__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (1/8\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-125"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__3_16__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (3/16\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-188"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__1_4__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (1/4\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-250"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__3_8__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (3/8\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-375"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__1_2__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (1/2\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-500"
+    },
+    {
+     "values": {
+      "List_O7Wdr5AxtavvRU": "_3_8__Hex_Spacer__1__L__0_787__OD_"
+     },
+     "name": "3/8\" Hex Spacer (1\" L, 20mm\" OD, Polycarbonate)",
+     "partNumber": "am-3947-1000"
+    }
+   ]
+  },
+  {
+   "name": "3/8\" Hex Shaft Spacer (WCP)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "6e2f0baa524c49b23be08886",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_LEB9pnOd5uXAk6",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/32\""
+      },
+      {
+       "id": "_1_16_",
+       "name": "1/16\""
+      },
+      {
+       "id": "_1_8_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_1_4_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_1_2_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_1",
+       "name": "1\""
+      },
+      {
+       "id": "_2",
+       "name": "2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/8\" Hex Shaft Spacer (1/32\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0955"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_16_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/16\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0956"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_8_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/8\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0957"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_4_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/4\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0958"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1_2_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/2\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0959"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_1"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0960"
+    },
+    {
+     "values": {
+      "List_LEB9pnOd5uXAk6": "_2"
+     },
+     "name": "3/8\" Hex Shaft Spacer (2\" L, 5/8\" OD, Acetal)",
+     "partNumber": "WCP-0961"
+    }
+   ]
+  },
+  {
+   "name": "3/8\" Hex Shaft Spacer (Swyft)",
+   "documentId": "c4dcc85e670893bc8e75e785",
+   "elementId": "ad20941a6a7a99e34f00e24b",
+   "elementType": "PARTSTUDIO",
+   "parameters": [
+    {
+     "id": "List_w6jGrXByCKIYYn",
+     "name": "Length",
+     "type": "enum",
+     "default": "Default",
+     "options": [
+      {
+       "id": "Default",
+       "name": "1/16\""
+      },
+      {
+       "id": "_3_8__Acetal_Hex_Spacer__1_8_L_0_630__OD_",
+       "name": "1/8\""
+      },
+      {
+       "id": "_3_8__Acetal_Hex_Spacer__1_4_L_0_630__OD_",
+       "name": "1/4\""
+      },
+      {
+       "id": "_3_8__Acetal_Hex_Spacer__1_2_L_0_630__OD_",
+       "name": "1/2\""
+      },
+      {
+       "id": "_3_8__Acetal_Hex_Spacer__1_L_0_630__OD_",
+       "name": "1\""
+      },
+      {
+       "id": "_3_8__Acetal_Hex_Spacer__2_L_0_630__OD_",
+       "name": "2\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "values": {},
+     "name": "3/8\" Hex Shaft Spacer (1/16\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1001"
+    },
+    {
+     "values": {
+      "List_w6jGrXByCKIYYn": "_3_8__Acetal_Hex_Spacer__1_8_L_0_630__OD_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/8\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1002"
+    },
+    {
+     "values": {
+      "List_w6jGrXByCKIYYn": "_3_8__Acetal_Hex_Spacer__1_4_L_0_630__OD_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/4\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1003"
+    },
+    {
+     "values": {
+      "List_w6jGrXByCKIYYn": "_3_8__Acetal_Hex_Spacer__1_2_L_0_630__OD_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1/2\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1004"
+    },
+    {
+     "values": {
+      "List_w6jGrXByCKIYYn": "_3_8__Acetal_Hex_Spacer__1_L_0_630__OD_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (1\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1005"
+    },
+    {
+     "values": {
+      "List_w6jGrXByCKIYYn": "_3_8__Acetal_Hex_Spacer__2_L_0_630__OD_"
+     },
+     "name": "3/8\" Hex Shaft Spacer (2\" L 0.630\" OD, Acetal)",
+     "partNumber": "SPC-1006"
+    }
+   ]
+  }
+ ]
+}
