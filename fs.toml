@@ -56,11 +56,15 @@ url = "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351"
 role = "frontend"
 url = "https://cad.onshape.com/documents/d67349e2db0a99ac62c57a10"
 
-[documents.frcdesignlib-shafts]   # FRCDesignLib's shafts
+[documents.frcdesignlib-bearings]   # FRCDesignLib's bearings and bushings
+role = "frontend"
+url = "https://cad.onshape.com/documents/836cd26e60025118646fa104"
+
+[documents.frcdesignlib-shafts]   # FRCDesignLib's shaft and bearing accessories
 role = "frontend"
 url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
 
-[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts
+[documents.configlib-shafts]   # ConfigLib's (FTC's) shafts, collars and bearings
 role = "frontend"
 url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
 
@@ -99,28 +103,31 @@ folder = "fasteners"
 definition = "ftcRetainerTables.ts"
 frontend = "configlib-shafts"
 
-# FRCDesign's flanged and radial bearings. Not released yet: give it its FRCDesignLib document as its frontend.
+# FRCDesign's flanged and radial bearings
 [parts.bearings]
 title = "Bearings"
 folder = "bearings"
 definition = "bearingTables.ts"
+frontend = "frcdesignlib-bearings"
 
-# FTC's goBILDA bearings: the same Feature Studio and tables, configured by their own definition. Not released yet: give
-# it its ConfigLib document as its frontend.
+# FTC's bearings: the same Feature Studio and tables, configured by their own definition, released beside FTC's shafts
 [parts.ftcBearings]
 title = "FTC Bearings"
 folder = "bearings"
 definition = "ftcBearingTables.ts"
+frontend = "configlib-shafts"
 
-# FRCDesign's flanged bushings. Not released yet: give it its FRCDesignLib document as its frontend.
+# FRCDesign's flanged bushings, released beside the bearings
 [parts.bushings]
 title = "Bushings"
 folder = "bushings"
 definition = "bushingTables.ts"
+frontend = "frcdesignlib-bearings"
 
-# WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
-# document as its frontend.
+# WCP's, TTB's, AndyMark's and REV's bearing retention and mount plates, whose retention plates Robot bearing
+# retention's COTS hats declare, released beside the shafts
 [parts.bearingHats]
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+frontend = "frcdesignlib-shafts"

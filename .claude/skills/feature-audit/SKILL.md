@@ -29,7 +29,8 @@ the user's say-so).
    `npm run fs -- ui <file> --set name=value` renders any state as a PNG. For a part set's Feature Studio (fasteners,
    bearings), it shows each of its Part Studios' configuration panels instead, as Onshape will (see docs/featurescripts/parts.md),
    and a Parts section with each one's default part in 3D, built offline (see docs/featurescripts/rendering.md; the
-   `part-render` skill shows other configurations).
+   `part-render` skill shows other configurations). It's titled a part audit (`Bearing hat part audit`): write a part
+   set's to `<scratchpad>/<feature>PartAudit.html`.
 
 The page also lists every option of each lookup table the feature's parameters use (a row per path through its
 levels, without values), to glance through rather than clicking through the dialog. For a writeup, `npm run fs -- table <file or folder> --name <table> --md`

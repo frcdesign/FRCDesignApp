@@ -8,7 +8,7 @@ overlap it (two or three around the bore, or at locations picked). It declares a
 | File | What it is |
 | --- | --- |
 | `robotBearingRetention.fs` | The feature: its dialog, the hat or screws, and the screws it declares |
-| `robotBearingTables.ts` | The bearing hats part set's hats with their bearing's outer diameter, centers, thickness and holes (from `../../bearingHats/hatTables.ts`), and the fasteners part set's #10-32 screws and nuts (`screwTable`, `nutTable`, from `../../fasteners/fastenerTables.ts`); generates `robotBearingTables.gen.fs` |
+| `robotBearingTables.ts` | The bearing hats part set's hats with their bearing's outer diameter, mounting holes' places, thickness and hole diameter (from `../../bearingHats/hatTables.ts`), and the fasteners part set's #10-32 screws and nuts (`screwTable`, `nutTable`, from `../../fasteners/fastenerTables.ts`); generates `robotBearingTables.gen.fs` |
 | `bearingHatTables.ts` | The mounting holes' tables; generates `bearingHatTables.gen.fs` |
 | `../../core/autoAssembly.fs` | Declarations |
 
@@ -21,8 +21,9 @@ last release:
 - A top level Retention type: Hat (the old feature's hats) or Screws. A second top level option is Hat type, or
   Screws type: Standard screws (two or three around the bore) or Custom screws (at Screw locations).
 - A standard or custom hat's bore is the edge's diameter; its Bearing hat table and Bore table are gone. A standard
-  hat's size is Hat centers. A COTS hat is chosen from FRCDesign's bearing hats part set (Hat: its bore and centers).
-  Documents' hats lose their table choices and take the defaults.
+  hat's size is Hat centers. A COTS hat is one of FRCDesign's bearing hats part set's retention plates (Hat: its
+  vendor, bore, style and centers, each left out where it has one option). Documents' hats lose their table choices and take the
+  defaults.
 - The angle reference and Angle apply to standard screws too.
 - The holes' tables are in their own group, Mounting holes.
 - A COTS hat is declared for Auto Assembly. With Auto assembly, a checkbox driving its group, so are the screws in any
@@ -77,9 +78,10 @@ path changes.
       circle, its normal out of the hole (`edgeOutOfHole`). It's turned to the angle reference, flipped, and turned by
       Angle, with the angle's manipulator. A custom hat or custom screws skip the angle reference and Angle.
    2. Hole diameter's info, if it's overridden.
-   3. **Hat** (`retainWithHat`): its mounting locations: Custom hat's selections, or its centers apart on the plane's x
-      axis (a COTS hat's from its Hat entry, a standard hat's Hat centers). Selections are placed on the plane by
-      `selectedPositions`: a vertex's or mate connector's point, or a circle's center.
+   3. **Hat** (`retainWithHat`): its mounting locations: Custom hat's selections, a COTS hat's holes from its Hat
+      entry (`holeNear`, `holeFar`, along the plane's x axis), or a standard hat's Hat centers apart about the bore.
+      Selections are placed on the plane by `selectedPositions`: a vertex's or mate connector's point, or a circle's
+      center.
       - A COTS hat must be for the bearing whose outer diameter is nearest the edge's (`cotsHatBore`), or it's an
         error. It's declared on the host (its Hat entry's product), on a `mateConnector` connector at the bore's
         center, x toward a mounting hole. With Auto assembly, a screw is declared at each mounting hole, seated as high
@@ -110,6 +112,4 @@ path changes.
 - None of the new geometry has run in Onshape: the screws' places, and the hat around the edge's diameter.
 - Every #10-32 nut the fasteners set has is McMaster-Carr's, so Nut asks only the type. FRCDesignApp's Auto Assembly
   still uses the screw's vendor's nut where that vendor makes it.
-- A COTS hat's thickness and holes are the hats set's estimates (see `featurescripts/bearingHats/hatTables.ts`): WCP
-  publishes none.
 - Only #10 holes: the hole tables are #10's, as the hat's were.

@@ -15,6 +15,10 @@ library = "frc-design-lib"
 document = "frcdesignlib-shafts"
 
 [[groups]]
+library = "frc-design-lib"
+document = "frcdesignlib-bearings"
+
+[[groups]]
 library = "config-lib"
 document = "configlib-fasteners"
 
