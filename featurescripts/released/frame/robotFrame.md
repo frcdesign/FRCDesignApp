@@ -1,7 +1,8 @@
 # Robot frame
 
 Adds tube, channel, angle, or extrusion along an edge, on a face, or between holes, or extrudes it from a point, tagged
-as a frame so std's frame features work with it. Frames are COTS (from vendors' tables) or custom (a common size of tube or angle, or any size,
+as a frame so std's frame features work with it. Along edges, it takes any number of straight edges and groups those
+which meet end to end into chains, placing a member on each chain with butt and tee ends where members meet. Frames are COTS (from vendors' tables) or custom (a common size of tube or angle, or any size,
 with holes as the dialog says). The placing and building are linear stock's; see [linearStock.md](../core/linearStock.md), which this
 writeup doesn't repeat.
 
@@ -17,6 +18,14 @@ writeup doesn't repeat.
 
 Since v1.2.0 (`fs changes robotFrame`).
 
+- Edges to place frame takes any number of straight edges. Those which meet end to end form a chain, and a chain gets
+  one member from its first edge to its last, with butt ends where it meets another chain and tee ends where it runs
+  into one. Each chain has its own hidden alignment point, dragged with its own nine point manipulator.
+- Finished-length frames cut only the holes a member's length needs, and reused identical members build from a
+  prototype, instead of cutting the stock's full hole pattern on every member. Both are hidden; editing logic turns
+  finished-length frames on for new features.
+- Simplified geometry builds the frame without its hole pattern or tied-hole display. Show hole centers adds
+  selectable points for the holes on its drilling faces.
 - Start offset and End offset (along an edge) extend the frame past the edge's ends, and move them in with Opposite
   direction: the other way around from before, so an existing frame with an offset gets longer where it got shorter.
   They're in an Ends group in Position.
@@ -68,6 +77,8 @@ Since v1.2.0 (`fs changes robotFrame`).
 | Parameter | Description |
 | --- | --- |
 | Hole start distance (`holeStart`) | The distance from the start of the frame to its first hole. |
+| Simplified geometry | Build the frame without its hole pattern or tied-hole display. |
+| Show hole centers | Create selectable sketch points for the hole pattern on the stock's drilling faces. |
 
 `customSize` is hidden: editing logic sets it (its "Set By" function, `isCustomSizeFrame`) for the Custom size, and it
 shows Width, Height, and the Add top holes and Add side holes groups (each with its face's rows and row distance), in
@@ -77,6 +88,11 @@ the Custom size without Add top holes), and it hides Top row distance; `noSideHo
 With both, Distance between holes, Hole diameter, and Hole start distance are hidden too. Hole diameter (FRC) is shown, but editing logic sets it to the frame's when the frame changes, and likewise a COTS frame's Hole start distance
 to where its holes start as it's sold (unless it's been set).
 
+`finishedLengthFrames` and `reuseIdenticalMembers` are hidden: the first cuts only the holes a member's length needs,
+and the second builds members of one length from a prototype. Editing logic turns `finishedLengthFrames` on for new
+features. `chainAlignments` is hidden too: it holds each chain's reference edge and its alignment point, which the
+chain's own manipulator sets.
+
 ### Errors, warnings, and info
 
 | Message | Kind | When | Highlights |
@@ -84,6 +100,8 @@ to where its holes start as it's sold (unless it's been set).
 | This frame's holes are `<diameter>`, so holes can't be smaller. | error | FRC COTS: Hole diameter is smaller than the frame's holes | `holeDiameter` |
 | The walls are too thick for the frame. | error | Custom: two walls are as thick as the frame is wide or high | `customFrame`, `width`, `height`, `wallThickness` |
 | The rows of holes don't fit across the frame's faces. | error | Custom: a face's rows (and a hole's diameter) are wider than the face inside its walls | `customFrame`, `width`, `height`, `topRows`, `sideRows`, `topRowSpacing`, `sideRowSpacing`, `tableTopRowSpacing`, `tableSideRowSpacing`, `holeDiameter` |
+| Select straight edges to place frame. | error | an edge selected for placement isn't a straight line | `edge` |
+| The butt joints leave no length for this frame member. | error | the ends cut away by butt joints leave a member no length | `edge` |
 
 And linear stock's, with `<name>` "frame".
 
@@ -100,19 +118,25 @@ from `lengthString` (to 3 places), and it's Medium Gray (`MEDIUM_GRAY`), with no
 1. **Precondition**: Program; Source (FRC); the Frame group: FRC's, FTC's, or the custom table, and for custom frames
    the Custom size's size and Add top holes and Add side holes groups (by the hidden `customSize`), or a table size's
    row distances (each unless the hidden `noTopHoles` or `noSideHoles`), wall thickness, and hole spacing (unless
-   both); Hole diameter (FRC); Hole start distance; linear
-   stock's groups.
+   both); Hole diameter (FRC); Hole start distance; linear stock's groups, where Edges to place frame takes any
+   number of straight edges, with the hidden chain alignments. Simplified geometry, with Show hole centers, chooses
+   whether the frame has its hole pattern and tied holes.
 2. **Editing logic** (`robotFrameEditLogic`, then `frameChangeEditLogic`): sets `customSize`
    (`isCustomSizeFrame`: whether it's the Custom size), and `noTopHoles` and `noSideHoles` (`isNoTopHolesFrame` and
    `isNoSideHolesFrame`, with `noRows`: whether its top or sides have no rows, from its entry or the Custom size's Add
-   top holes and Add side holes). Then if the program, source, or any of the three frame
+   top holes and Add side holes). It turns `finishedLengthFrames` on for a new feature. Then if the program, source, or any of the three frame
    paths changed (or the feature is being created), sets a COTS frame's Hole start distance to where its holes start as it's sold (`tieStart`) unless
    it's been set, and Hole diameter to the frame's (`frameHoleDiameter`: the table's, or 0.196 in. for custom frames), unless it's
    been set larger. Then `stockEditLogic`, with the frame (`getFrame`) and no default offset for edges: between holes, an
    offset turned on extends its end by the frame's pattern of holes.
-3. **Body**: `verifyFrame` checks the hole diameter, or the walls and rows, then `getFrame` builds the `Stock`, and `placeStock`
-   places it.
-4. **Manipulator change**: `stockManipulatorChange` (linear stock's).
+3. **Body**: `verifyFrame` checks the hole diameter, or the walls and rows, then `getFrame` builds the `Stock`. Away
+   from edges, `placeStock` places it once. Along edges, `frameEdgeTangents` and `frameChains` group them into chains,
+   `frameButtEnds` and `frameTeeEnds` shorten members where they meet, and `placeStock` places each member with
+   `frameChainBuilder`, which uses `buildFrameStock` (or `buildRepeatedFrame` with prototypes) and gives each chain
+   after the first its own manipulator. Simplified, `withoutFrameHoles` takes out the stock's rows, and
+   `sketchFrameHoleCenters` draws them instead.
+4. **Manipulator change**: `robotFrameManipulatorChange`: `stockManipulatorChange` (linear stock's), then each chain's
+   manipulator sets that chain's hidden alignment point.
 
 ### Functions
 
@@ -129,6 +153,15 @@ from `lengthString` (to 3 places), and it's Medium Gray (`MEDIUM_GRAY`), with no
 | `isCustomSizeFrame`, `isNoTopHolesFrame`, `isNoSideHolesFrame` | Set `customSize`, `noTopHoles`, and `noSideHoles` (above). |
 | `noRows` | Whether a custom frame's top (or sides) has no rows: a table size's entry has none, or the Custom size doesn't add them. |
 | `robotFrameEditLogic` | Above. |
+| `frameEdgeTangents`, `frameChains` | Each selected edge's two tangents, and the chains of edges which meet end to end. |
+| `closedFrameDirections`, `closedFrameAlignment` | Whether a chain is closed, which way each of its edges runs, and how its alignment point turns when it runs the other way. |
+| `frameChainQuery`, `frameChainAlignment` | A chain's edges as one query, and its hidden alignment point (its stored one, or the feature's). |
+| `frameJointSection`, `frameSectionRange`, `frameButtEnds`, `frameTeeEnds` | Where each member's ends stop at another member: a corner or tee lets the uninterrupted member through and butts the other against it. |
+| `frameChainBuilder` | `placeStock`'s builder for one member: shortens it for its joints, gives its chain a manipulator, then builds it. |
+| `buildFrameStock` | `buildCutStock`, or for a finished length off the stock's pattern, a profile and only the hole groups its length needs (`finishedFrameHoleGroups`, `cutFinishedFrameHoles`). |
+| `buildRepeatedFrame`, `sketchFinishedFrameSeed` | Members of an identical length, built from a prototype's hole pattern. |
+| `sketchFrameHoleCenters`, `withoutFrameHoles` | Simplified geometry's selectable hole centers, and the stock with its rows left out. |
+| `frameLocationPredicate` | Linear stock's Position and Trim groups, with any number of edges and the hidden chain alignments. |
 
 ### Data flow
 
@@ -156,3 +189,6 @@ None of its own, and no fallbacks.
 - A face's row distance is shown when it has one row, where it does nothing.
 - A custom frame's hole diameter isn't checked against anything but its rows: holes bigger than the distance between
   holes overlap.
+- None of the multi-edge, joint, finished-length, or hole-center geometry has run in Onshape: the chains, the butt and
+  tee cuts, the prototypes, and the manipulators' positions are only reasoned out.
+- `reuseIdenticalMembers` has no dialog control yet, so it only does anything if a document sets it.

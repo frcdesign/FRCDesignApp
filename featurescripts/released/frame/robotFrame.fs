@@ -56,6 +56,12 @@ export const robotFrame = defineFeature(function(context is Context, id is Id, d
     {
         programPredicate(definition);
 
+        annotation { "Name" : "Finished-length frames", "Default" : false, "UIHint" : ["ALWAYS_HIDDEN"] }
+        definition.finishedLengthFrames is boolean;
+
+        annotation { "Name" : "Reuse identical members", "Default" : false, "UIHint" : ["ALWAYS_HIDDEN"] }
+        definition.reuseIdenticalMembers is boolean;
+
         if (isFrc(definition))
         {
             annotation { "Name" : "Source", "UIHint" : ["HORIZONTAL_ENUM", "REMEMBER_PREVIOUS_VALUE"] }
@@ -168,14 +174,827 @@ export const robotFrame = defineFeature(function(context is Context, id is Id, d
             }
         }
 
-        stockLocationPredicate(definition, "frame");
+        frameLocationPredicate(definition);
 
-        tieHolesPredicate(definition);
+        annotation { "Name" : "Simplified geometry", "Default" : false,
+            "Description" : "Build the frame without its hole pattern or tied-hole display." }
+        definition.simplifiedGeometry is boolean;
+
+        if (definition.simplifiedGeometry)
+        {
+            annotation { "Name" : "Show hole centers", "Default" : false,
+                "Description" : "Create selectable sketch points for the hole pattern on the stock's drilling faces." }
+            definition.showHoleCenters is boolean;
+        }
+
+        if (!definition.simplifiedGeometry || definition.showHoleCenters)
+        {
+            tieHolesPredicate(definition);
+        }
     }
     {
         verifyFrame(definition);
-        placeStock(context, id, definition, getFrame(definition), "frame", buildCutStock);
+        var stock = getFrame(definition);
+        var holeReference;
+        if (definition.simplifiedGeometry && definition.showHoleCenters)
+        {
+            holeReference = { "stock" : stock, "tie" : getTie(definition, stock.tieStart, stock.tieUnit) };
+        }
+        if (definition.simplifiedGeometry ?? false)
+        {
+            stock = withoutFrameHoles(stock);
+            definition.tieHoles = false;
+        }
+        if (!isEdgePlacement(definition))
+        {
+            placeStock(context, id, definition, stock, "frame", frameChainBuilder(id, 0, holeReference, undefined, undefined));
+            return;
+        }
+
+        var prototypes;
+        if (((definition.finishedLengthFrames ?? false) || (definition.reuseIdenticalMembers ?? false)) && !definition.simplifiedGeometry &&
+            ((definition.finishedLengthFrames ?? false) || !(definition.tieHoles && definition.showTiedHoles)) &&
+            !definition.trimEnds)
+        {
+            prototypes = new box([]);
+        }
+
+        const edges = verifyNonemptyQuery(context, definition, "edge", "Select edges to place frame.");
+        const tangents = frameEdgeTangents(context, edges);
+        const chains = frameChains(size(edges), tangents);
+        var chainByEdge = {};
+        for (var chainIndex, chain in chains)
+        {
+            const alignment = frameChainAlignment(context, definition, edges, chain);
+            const directions = closedFrameDirections(chain, tangents);
+            for (var edgeIndex in chain)
+            {
+                chainByEdge[edgeIndex] = {
+                        "chainNumber" : chainIndex, "anchor" : chain[0],
+                        "index" : closedFrameAlignment(definition, alignment, directions[edgeIndex]),
+                        "reversed" : directions[edgeIndex]
+                    };
+            }
+        }
+        const buttEnds = size(edges) > 1 && !definition.trimEnds && !definition.hasStartOffset && !definition.hasEndOffset ?
+            frameButtEnds(context, definition, stock, edges, chainByEdge, tangents) : [];
+        var memberDefinition = definition;
+        for (var index = 0; index < size(edges); index += 1)
+        {
+            const edge = edges[index];
+            // Keep the first member's operation IDs and the shared flip and length offset controls.
+            const memberId = index == 0 ? id : id + "members" + unstableIdComponent(index);
+            if (index != 0)
+            {
+                setExternalDisambiguation(context, memberId, edge);
+            }
+            memberDefinition.edge = edge;
+            const chain = chainByEdge[index];
+            memberDefinition.index = chain.index;
+            const dotChain = index == chain.anchor ? chain.chainNumber : 0;
+            var joint;
+            if (buttEnds != [])
+            {
+                const start = buttEnds[index][0] ?? 0 * meter;
+                const end = buttEnds[index][1] ?? 0 * meter;
+                if (!tolerantEqualsZero(start) || !tolerantEqualsZero(end))
+                {
+                    joint = new box({ "start" : start, "end" : end });
+                }
+            }
+            placeStock(context, memberId, memberDefinition, stock, "frame",
+                frameChainBuilder(id, dotChain, holeReference, prototypes, joint));
+            if (joint != undefined)
+            {
+                setStockProperties(context, joint[].body, memberDefinition, stock, joint[].length);
+            }
+            if (index != 0)
+            {
+                processSubfeatureStatus(context, id, { "subfeatureId" : memberId });
+            }
+        }
     });
+
+// Use the same axes and alignment point as the stock placement helper.
+function frameJointSection(context is Context, edge is Query, definition is map, stock is Stock, alignment is number, frame is array) returns map
+{
+    const axis = frame[0].direction;
+    const normal = isQueryEmpty(context, qSketchFilter(edge, SketchObject.YES)) ?
+        perpendicularVector(axis) : evOwnerSketchPlane(context, { "entity" : edge }).normal;
+    const side = cross(axis, normal);
+    var xAxis = normal;
+    if (definition.secondaryAxisType == MateConnectorAxisType.PLUS_Y)
+    {
+        xAxis = side;
+    }
+    else if (definition.secondaryAxisType == MateConnectorAxisType.MINUS_X)
+    {
+        xAxis = -normal;
+    }
+    else if (definition.secondaryAxisType == MateConnectorAxisType.MINUS_Y)
+    {
+        xAxis = -side;
+    }
+    const y = cross(axis, xAxis);
+    const offset = ninePointOffsets(stock.width, stock.height)[alignment];
+    const ends = (definition.flip ?? false) ? [frame[1].origin, frame[0].origin] : [frame[0].origin, frame[1].origin];
+    return { "ends" : ends, "axis" : normalize(ends[1] - ends[0]),
+             "centerShift" : -offset[0] * xAxis - offset[1] * y,
+             "halfX" : stock.width / 2 * xAxis, "halfY" : stock.height / 2 * y };
+}
+
+function frameSectionRange(section is map, direction is Vector) returns map
+{
+    const center = dot(section.centerShift, direction);
+    const half = abs(dot(section.halfX, direction)) + abs(dot(section.halfY, direction));
+    return { "low" : center - half, "high" : center + half };
+}
+
+function frameButtEnds(context is Context, definition is map, stock is Stock, edges is array, chainByEdge is map, tangents is array) returns array
+{
+    var sections = [];
+    var offsets = [];
+    for (var i, edge in edges)
+    {
+        sections = append(sections, frameJointSection(context, edge, definition, stock, chainByEdge[i].index, tangents[i]));
+        offsets = append(offsets, [undefined, undefined]);
+    }
+
+    // At a shared corner the lower selection index runs through. At a tee the uninterrupted member runs through.
+    for (var i, first in sections)
+    {
+        for (var j = i + 1; j < size(sections); j += 1)
+        {
+            const second = sections[j];
+            if (!tolerantEqualsZero(dot(first.axis, second.axis)))
+            {
+                continue;
+            }
+            const commonNormal = cross(first.axis, second.axis);
+            const firstHeight = frameSectionRange(first, commonNormal);
+            const secondHeight = frameSectionRange(second, commonNormal);
+            const shift = dot(second.ends[0] - first.ends[0], commonNormal);
+            if (!tolerantEqualsZero(shift) ||
+                !tolerantLessThan(max(firstHeight.low, secondHeight.low), min(firstHeight.high, secondHeight.high)))
+            {
+                continue;
+            }
+            for (var a in [0, 1])
+            {
+                for (var b in [0, 1])
+                {
+                    if (offsets[i][a] != undefined || offsets[j][b] != undefined ||
+                        !tolerantEquals(first.ends[a], second.ends[b]))
+                    {
+                        continue;
+                    }
+                    const firstIn = a == 0 ? first.axis : -first.axis;
+                    const secondIn = b == 0 ? second.axis : -second.axis;
+                    const reversed = chainByEdge[i].reversed;
+                    const firstThrough = reversed == undefined || a == ((reversed != (definition.flip ?? false)) ? 0 : 1);
+                    offsets[i][a] = firstThrough ? frameSectionRange(second, firstIn).low : frameSectionRange(second, firstIn).high;
+                    offsets[j][b] = firstThrough ? frameSectionRange(first, secondIn).high : frameSectionRange(first, secondIn).low;
+                }
+            }
+            offsets[i] = frameTeeEnds(first, second, offsets[i]);
+            offsets[j] = frameTeeEnds(second, first, offsets[j]);
+        }
+    }
+    return offsets;
+}
+
+function frameTeeEnds(stub is map, through is map, offsets is array) returns array
+{
+    const span = norm(through.ends[1] - through.ends[0]);
+    const footprint = frameSectionRange(stub, through.axis);
+    for (var end in [0, 1])
+    {
+        if (offsets[end] != undefined)
+        {
+            continue;
+        }
+        const delta = stub.ends[end] - through.ends[0];
+        const along = dot(delta, through.axis);
+        if (tolerantEquals(delta, along * through.axis) &&
+            tolerantLessThan(0 * meter, along) && tolerantLessThan(along, span) &&
+            tolerantLessThanOrEqual(0 * meter, along + footprint.low) &&
+            tolerantLessThanOrEqual(along + footprint.high, span))
+        {
+            const inward = end == 0 ? stub.axis : -stub.axis;
+            offsets[end] = frameSectionRange(through, inward).high;
+        }
+    }
+    return offsets;
+}
+
+function withoutFrameHoles(stock is Stock) returns Stock
+{
+    stock.xRows = [];
+    stock.yRows = [];
+    return stock as Stock;
+}
+
+// Group selected straight edges that meet at endpoints, including separate sketch edges at the same point.
+function frameEdgeTangents(context is Context, edges is array) returns array
+{
+    const selected = qUnion(edges);
+    if (!isQueryEmpty(context, qSubtraction(selected, qGeometry(qEntityFilter(selected, EntityType.EDGE), GeometryType.LINE))))
+    {
+        throw regenError("Select straight edges to place frame.", ["edge"]);
+    }
+    if (size(edges) < 2)
+    {
+        return [];
+    }
+    return mapArray(edges, function(edge)
+        {
+            return evEdgeTangentLines(context, {
+                        "edge" : edge, "parameters" : [0, 1], "arcLengthParameterization" : false
+                    });
+        });
+}
+
+// Walk a simple closed chain in the direction of its first edge.
+function closedFrameDirections(chain is array, tangents is array) returns map
+{
+    if (size(chain) < 3)
+    {
+        return {};
+    }
+    var directions = { (chain[0]) : false };
+    const start = tangents[chain[0]][0].origin;
+    var tip = tangents[chain[0]][1].origin;
+    for (var step = 1; step < size(chain); step += 1)
+    {
+        var next;
+        var backwards = false;
+        for (var index in chain)
+        {
+            if (directions[index] != undefined)
+            {
+                continue;
+            }
+            const edge = tangents[index];
+            const atStart = tolerantEquals(tip, edge[0].origin);
+            const atEnd = tolerantEquals(tip, edge[1].origin);
+            if (atStart || atEnd)
+            {
+                if (next != undefined)
+                {
+                    return {};
+                }
+                next = index;
+                backwards = atEnd;
+            }
+        }
+        if (next == undefined)
+        {
+            return {};
+        }
+        directions[next] = backwards;
+        tip = tangents[next][backwards ? 0 : 1].origin;
+    }
+    return tolerantEquals(tip, start) ? directions : {};
+}
+
+function closedFrameAlignment(definition is map, alignment is number, reversed) returns number
+{
+    if (!(reversed ?? false))
+    {
+        return alignment;
+    }
+    const col = alignment % 3;
+    const row = floor(alignment / 3);
+    if (definition.secondaryAxisType == MateConnectorAxisType.PLUS_Y ||
+        definition.secondaryAxisType == MateConnectorAxisType.MINUS_Y)
+    {
+        return 3 * row + 2 - col;
+    }
+    return 3 * (2 - row) + col;
+}
+
+function frameChains(edgeCount is number, tangents is array) returns array
+{
+    if (edgeCount == 0)
+    {
+        return [];
+    }
+    if (edgeCount == 1)
+    {
+        return [[0]];
+    }
+    const endpoints = mapArray(tangents, function(pair)
+        {
+            return [pair[0].origin, pair[1].origin];
+        });
+
+    var chains = [];
+    var visited = {};
+    for (var first = 0; first < edgeCount; first += 1)
+    {
+        if (visited[first] ?? false)
+        {
+            continue;
+        }
+        var chain = [first];
+        visited[first] = true;
+        for (var member = 0; member < size(chain); member += 1)
+        {
+            const ends = endpoints[chain[member]];
+            for (var candidate = first + 1; candidate < edgeCount; candidate += 1)
+            {
+                if (visited[candidate] ?? false)
+                {
+                    continue;
+                }
+                const other = endpoints[candidate];
+                if (tolerantEquals(ends[0], other[0]) || tolerantEquals(ends[0], other[1]) ||
+                    tolerantEquals(ends[1], other[0]) || tolerantEquals(ends[1], other[1]))
+                {
+                    chain = append(chain, candidate);
+                    visited[candidate] = true;
+                }
+            }
+        }
+        chains = append(chains, chain);
+    }
+    return chains;
+}
+
+function frameChainQuery(edges is array, chain is array) returns Query
+{
+    return qUnion(mapArray(chain, function(index)
+            {
+                return edges[index];
+            }));
+}
+
+function frameChainAlignment(context is Context, definition is map, edges is array, chain is array) returns number
+{
+    const members = frameChainQuery(edges, chain);
+    for (var alignment in definition.chainAlignments ?? [])
+    {
+        if (!isQueryEmpty(context, qIntersection([members, alignment.chainReference])))
+        {
+            return alignment.alignmentPoint;
+        }
+    }
+    return getNinePointIndex(definition);
+}
+
+function frameChainManipulatorName(chainNumber is number) returns string
+{
+    return chainNumber == 0 ? "pointManipulator" : "chainAlignment" ~ chainNumber;
+}
+
+// The builder receives the profile's final placement from placeStock.
+function frameChainBuilder(featureId is Id, chainNumber is number, holeReference, prototypes, joint) returns function
+{
+    return function(context is Context, id is Id, definition is map, stock is Stock, center is CoordSystem,
+        length is ValueWithUnits, ends is map)
+        {
+            if (joint != undefined)
+            {
+                length -= joint[].start + joint[].end;
+                if (tolerantLessThanOrEqual(length, 0 * meter))
+                {
+                    throw regenError("The butt joints leave no length for this frame member.", ["edge"], definition.edge);
+                }
+                center.origin += joint[].start * center.zAxis;
+            }
+            if (chainNumber > 0)
+            {
+                const points = mapArray(ninePointOffsets(stock.width, stock.height), function(offset)
+                    {
+                        return toWorld(center, vector(acrossSign(definition) * offset[0], offset[1], length / 2));
+                    });
+                addManipulators(context, featureId, {
+                            (frameChainManipulatorName(chainNumber)) : pointsManipulator({
+                                    "points" : points,
+                                    "index" : getNinePointIndex(definition)
+                                })
+                        });
+            }
+            const built = prototypes == undefined ?
+                buildFrameStock(context, id, definition, stock, center, length, ends) :
+                buildRepeatedFrame(context, id, definition, stock, center, length, ends, prototypes);
+            if (joint != undefined)
+            {
+                joint[].body = built.body;
+                joint[].length = length;
+            }
+            if (holeReference != undefined)
+            {
+                sketchFrameHoleCenters(context, id, center, length, ends, holeReference, acrossSign(definition));
+            }
+            return built;
+        };
+}
+
+// Keep legacy trim IDs on existing features and on new members with an intersecting hole.
+function buildFrameStock(context is Context, id is Id, definition is map, stock is Stock,
+    center is CoordSystem, length is ValueWithUnits, ends is map) returns map
+{
+    if (!(definition.finishedLengthFrames ?? false) || ends.startPlane != undefined || ends.endPlane != undefined ||
+        ends.cuts != [] || stock.thread != undefined || (stock.xRows == [] && stock.yRows == []))
+    {
+        return buildCutStock(context, id, definition, stock, center, length, ends);
+    }
+
+    const tie = getTie(definition, stock.tieStart, stock.tieUnit);
+    if (tolerantEquals(regularLength(length, tie), length))
+    {
+        return buildCutStock(context, id, definition, stock, center, length, ends);
+    }
+
+    const across = acrossSign(definition);
+    const groups = finishedFrameHoleGroups(stock, center, length, tie, across);
+    if (groups == undefined)
+    {
+        return buildCutStock(context, id, definition, stock, center, length, ends);
+    }
+
+    const profileId = id + "profile";
+    const sketch = newSketchOnPlane(context, profileId, { "sketchPlane" : plane(center) });
+    sketchProfile(sketch, stock, across);
+    skSolve(sketch);
+    const stockId = id + "stock";
+    opExtrude(context, stockId, {
+                "entities" : qSketchRegion(profileId, true),
+                "direction" : center.zAxis,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : length
+            });
+    opDeleteBodies(context, id + "deleteProfile", { "entities" : qCreatedBy(profileId, EntityType.BODY) });
+    const body = qCreatedBy(stockId, EntityType.BODY);
+    RobotFrameTags::tagExtrudeAsFrame(context, stockId, stock.partName, stock.vendor);
+
+    var tiedHoles = [];
+    for (var i, group in groups)
+    {
+        const groupId = id + ("holes" ~ i);
+        cutFinishedFrameHoles(context, groupId, group, body, stock.holeDiameter);
+        if (group.tied)
+        {
+            tiedHoles = append(tiedHoles, qCreatedBy(groupId, EntityType.FACE)->qOwnedByBody(body));
+        }
+    }
+
+    return {
+            "body" : body,
+            "endFace" : qCapEntity(stockId, CapType.END, EntityType.FACE)->qOwnedByBody(body),
+            "tiedHoles" : qUnion(tiedHoles),
+            "tie" : tie
+        };
+}
+
+function finishedFrameHoleGroups(stock is Stock, location is CoordSystem, length is ValueWithUnits, tie is map, across is number)
+{
+    var groups = [];
+    for (var face in stockFaces(stock, location, across))
+    {
+        for (var row in face.rows)
+        {
+            const extent = rowExtent(row, stock.holeDiameter);
+            const positions = holePositions(row, extent, length, tie);
+            if (positions != [] && !tolerantLessThan(positions[size(positions) - 1].position + extent, length))
+            {
+                return undefined;
+            }
+            for (var tied in [false, true])
+            {
+                const holes = filter(positions, function(hole)
+                    {
+                        return hole.tied == tied;
+                    });
+                if (holes == [])
+                {
+                    continue;
+                }
+                const seed = {
+                        "face" : face,
+                        "shapes" : row.shapes,
+                        "position" : tied ? holes[size(holes) - 1].position : holes[0].position
+                    };
+                const count = size(holes);
+                const step = location.zAxis * (tied ? -row.pitch : row.pitch);
+                var found = false;
+                for (var i, group in groups)
+                {
+                    if (group.count == count && group.tied == tied && tolerantEquals(group.step, step))
+                    {
+                        groups[i].seeds = append(group.seeds, seed);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    groups = append(groups, { "count" : count, "step" : step, "tied" : tied, "seeds" : [seed] });
+                }
+            }
+        }
+    }
+    return groups;
+}
+
+function cutFinishedFrameHoles(context is Context, groupId is Id, group is map, body is Query, holeDiameter is ValueWithUnits)
+{
+    for (var i, seed in group.seeds)
+    {
+        sketchFinishedFrameSeed(context, groupId + ("seed" ~ i), seed.face, seed.shapes, seed.position, holeDiameter);
+    }
+    opBoolean(context, groupId + "cut", {
+                "tools" : qCreatedBy(groupId, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    opDeleteBodies(context, groupId + "deleteSketches", {
+                "entities" : qCreatedBy(groupId, EntityType.BODY)->qSketchFilter(SketchObject.YES)
+            });
+    if (group.count > 1)
+    {
+        const instances = range(1, group.count - 1);
+        opPattern(context, groupId + "pattern", {
+                    "entities" : qCreatedBy(groupId, EntityType.FACE)->qOwnedByBody(body),
+                    "transforms" : mapArray(instances, function(k)
+                        {
+                            return transform(group.step * k);
+                        }),
+                    "instanceNames" : mapArray(instances, function(k)
+                        {
+                            return toString(k);
+                        })
+                });
+    }
+}
+
+function sketchFinishedFrameSeed(context is Context, seedId is Id, face is map, shapes is array, position is ValueWithUnits, holeDiameter is ValueWithUnits)
+{
+    const sketch = newSketchOnPlane(context, seedId + "sketch", { "sketchPlane" : face.plane });
+    for (var i, shape in shapes)
+    {
+        sketchShape(sketch, "shape" ~ i, vector(position + shape.along, face.sign * shape.offset), shape, holeDiameter);
+    }
+    skSolve(sketch);
+    opExtrude(context, seedId + "tool", {
+                "entities" : qSketchRegion(seedId + "sketch"),
+                "direction" : face.plane.normal,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : face.depth
+            });
+}
+
+// A prototype's coordinate system maps its geometry from local stock space to the Part Studio.
+function buildRepeatedFrame(context is Context, id is Id, definition is map, stock is Stock,
+    center is CoordSystem, length is ValueWithUnits, ends is map, prototypes is box) returns map
+{
+    if (ends.startPlane != undefined || ends.endPlane != undefined || ends.cuts != [] ||
+        stock.thread != undefined || (stock.xRows == [] && stock.yRows == []))
+    {
+        return buildFrameStock(context, id, definition, stock, center, length, ends);
+    }
+
+    for (var prototype in prototypes[])
+    {
+        if (tolerantEquals(prototype.length, length))
+        {
+            const copyId = id + "repeatStock";
+            opPattern(context, copyId, {
+                        "entities" : prototype.built.body,
+                        "transforms" : [toWorld(center) * fromWorld(prototype.center)],
+                        "instanceNames" : ["member"]
+                    });
+            const body = qCreatedBy(copyId, EntityType.BODY);
+            return {
+                    "body" : body,
+                    "endFace" : qIntersection([qOwnedByBody(body, EntityType.FACE), qHasAttribute("robotFrameTiedDisplay")]),
+                    "tiedHoles" : qNothing(),
+                    "tie" : prototype.built.tie
+                };
+        }
+    }
+
+    const built = buildFrameStock(context, id, definition, stock, center, length, ends);
+    if (definition.tieHoles && definition.showTiedHoles)
+    {
+        const displayFaces = qUnion([built.endFace, built.tiedHoles]);
+        if (!isQueryEmpty(context, displayFaces))
+        {
+            setAttribute(context, { "entities" : displayFaces, "name" : "robotFrameTiedDisplay", "attribute" : true });
+        }
+    }
+    prototypes[] = append(prototypes[], { "length" : length, "center" : center, "built" : built });
+    return built;
+}
+
+function sketchFrameHoleCenters(context is Context, id is Id, center is CoordSystem,
+    length is ValueWithUnits, ends is map, reference is map, across is number)
+{
+    var limits = ends.cuts;
+    limits = append(limits, { "plane" : ends.startPlane ?? plane(center.origin, -center.zAxis), "away" : -center.zAxis });
+    limits = append(limits, {
+                "plane" : ends.endPlane ?? plane(center.origin + length * center.zAxis, center.zAxis),
+                "away" : center.zAxis
+            });
+
+    for (var face in stockFaces(reference.stock, center, across))
+    {
+        var centers = {};
+        for (var rowIndex, row in face.rows)
+        {
+            const holes = holePositions(row, rowExtent(row, reference.stock.holeDiameter), length, reference.tie);
+            for (var holeIndex, hole in holes)
+            {
+                const holeName = hole.tied ? "end" ~ (size(holes) - 1 - holeIndex) : "start" ~ holeIndex;
+                for (var shapeIndex, shape in row.shapes)
+                {
+                    const position = vector(hole.position + shape.along, face.sign * shape.offset);
+                    const world = planeToWorld(face.plane, position);
+                    var kept = true;
+                    for (var limit in limits)
+                    {
+                        const outward = dot(limit.plane.normal, limit.away) > 0 ? limit.plane.normal : -limit.plane.normal;
+                        if (tolerantGreaterThan(dot(world - limit.plane.origin, outward), 0 * meter))
+                        {
+                            kept = false;
+                            break;
+                        }
+                    }
+                    if (kept)
+                    {
+                        centers["row" ~ rowIndex ~ holeName ~ "shape" ~ shapeIndex] = position;
+                    }
+                }
+            }
+        }
+        if (centers != {})
+        {
+            const sketch = newSketchOnPlane(context, id + ("holeCenters" ~ face.name), { "sketchPlane" : face.plane });
+            for (var point in centers)
+            {
+                skPoint(sketch, point.key, { "position" : point.value });
+            }
+            skSolve(sketch);
+        }
+    }
+}
+
+export function robotFrameManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
+{
+    if (!isEdgePlacement(definition))
+    {
+        return stockManipulatorChange(context, definition, newManipulators);
+    }
+
+    const edges = evaluateQuery(context, definition.edge);
+    const chains = frameChains(size(edges), frameEdgeTangents(context, edges));
+    var alignments = definition.chainAlignments ?? [];
+    if (size(chains) <= 1 && alignments == [])
+    {
+        return stockManipulatorChange(context, definition, newManipulators);
+    }
+
+    var sharedManipulators = newManipulators;
+    sharedManipulators.pointManipulator = undefined;
+    definition = stockManipulatorChange(context, definition, sharedManipulators);
+    for (var chainNumber, chain in chains)
+    {
+        const manipulator = newManipulators[frameChainManipulatorName(chainNumber)];
+        if (manipulator == undefined || !(manipulator.index is number))
+        {
+            continue;
+        }
+
+        const members = frameChainQuery(edges, chain);
+        var retained = [];
+        for (var alignment in alignments)
+        {
+            if (isQueryEmpty(context, qIntersection([members, alignment.chainReference])))
+            {
+                retained = append(retained, alignment);
+            }
+        }
+        alignments = append(retained, {
+                    "chainReference" : makeRobustQuery(context, edges[chain[0]]),
+                    "alignmentPoint" : manipulator.index
+                });
+    }
+    definition.chainAlignments = alignments;
+    return definition;
+}
+
+// Robot frame's stock controls, less the single edge and with a hidden alignment point per chain.
+predicate frameLocationPredicate(definition is map)
+{
+    annotation { "Group Name" : "Position", "Collapsed By Default" : false }
+    {
+        annotation { "Name" : "Selection type", "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
+        definition.placement is StockPlacement;
+
+        if (isEdgePlacement(definition))
+        {
+            annotation { "Name" : "Edges to place frame", "Filter" : EntityType.EDGE && GeometryType.LINE,
+                        "UIHint" : ["UNCONFIGURABLE"] }
+            definition.edge is Query;
+
+            annotation { "Name" : "Chain alignments", "Item name" : "Chain alignment", "UIHint" : ["ALWAYS_HIDDEN"] }
+            definition.chainAlignments is array;
+            for (var alignment in definition.chainAlignments ?? [])
+            {
+                annotation { "Name" : "Chain reference", "Filter" : EntityType.EDGE && GeometryType.LINE }
+                alignment.chainReference is Query;
+                annotation { "Name" : "Alignment point" }
+                isInteger(alignment.alignmentPoint, NINE_POINT_INDEX_BOUNDS);
+            }
+        }
+        else if (isFacePlacement(definition))
+        {
+            annotation { "Name" : "Face to place frame", "Filter" : EntityType.FACE && GeometryType.PLANE, "MaxNumberOfPicks" : 1,
+                        "UIHint" : ["UNCONFIGURABLE"] }
+            definition.face is Query;
+
+            annotation { "Name" : "Face at", "Default" : SelectionAt.BOTTOM, "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
+            definition.faceAt is SelectionAt;
+        }
+        else if (isHolePlacement(definition))
+        {
+            annotation { "Name" : "Start hole",
+                        "Filter" : (EntityType.EDGE && GeometryType.CIRCLE) || (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR,
+                        "MaxNumberOfPicks" : 1, "UIHint" : ["UNCONFIGURABLE"] }
+            definition.startHole is Query;
+
+            annotation { "Name" : "End hole",
+                        "Filter" : (EntityType.EDGE && GeometryType.CIRCLE) || (EntityType.VERTEX && SketchObject.YES) || BodyType.MATE_CONNECTOR,
+                        "MaxNumberOfPicks" : 1, "UIHint" : ["UNCONFIGURABLE"] }
+            definition.endHole is Query;
+
+            annotation { "Name" : "Holes at", "Default" : SelectionAt.BOTTOM, "UIHint" : ["SHOW_LABEL", "REMEMBER_PREVIOUS_VALUE"] }
+            definition.holesAt is SelectionAt;
+        }
+        else
+        {
+            locationPredicate(definition, "frame");
+
+            annotation { "Name" : "End type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.endBound is StockBoundingType;
+
+            // The extrude's opposite direction, on the row with the rotate button
+            annotation { "Name" : "Flip primary axis", "UIHint" : ["OPPOSITE_DIRECTION", "FIRST_IN_ROW"] }
+            definition.oppositeDirection is boolean;
+        }
+
+        // Shared by every placement, since Onshape doesn't allow declaring a parameter twice (even in different branches)
+        secondaryAxisPredicate(definition);
+
+        annotation { "Name" : "Flip frame ends" }
+        definition.flip is boolean;
+
+        ninePointManipulatorPredicate(definition);
+
+        if (isPointPlacement(definition))
+        {
+            stockBoundsPredicate(definition);
+            extrudeDirectionPredicate(definition);
+        }
+        // Std's extrude's starting offset, declared once for every placement but an edge's
+        if (!isEdgePlacement(definition))
+        {
+            extrudeOffsetPredicate(definition);
+        }
+        if (isPointPlacement(definition))
+        {
+            newExtrudeSecondEndPredicate(definition);
+        }
+        // Along an edge or between holes, its ends' offsets, in a group of their own
+        if (isEdgePlacement(definition) || isHolePlacement(definition))
+        {
+            annotation { "Group Name" : "Ends", "Collapsed By Default" : false }
+            {
+                stockOffsetsPredicate(definition);
+            }
+        }
+    }
+
+    if (!isPointPlacement(definition))
+    {
+        annotation { "Name" : "Trim frame ends" }
+        definition.trimEnds is boolean;
+
+        annotation { "Group Name" : "Trim frame ends", "Driving Parameter" : "trimEnds", "Collapsed By Default" : false }
+        {
+            if (definition.trimEnds)
+            {
+                annotation { "Name" : "Faces to trim to", "Filter" : (EntityType.FACE && GeometryType.PLANE) || BodyType.MATE_CONNECTOR,
+                            "MaxNumberOfPicks" : 2 }
+                definition.trimFaces is Query;
+
+                annotation { "Name" : "Parts to trim to", "Filter" : EntityType.BODY && BodyType.SOLID }
+                definition.trimBodies is Query;
+            }
+        }
+    }
+}
 
 /**
  * The selected frame as stock: its entry in its lookup table (see frameTables.ts), or a custom one, with holes as big
@@ -392,6 +1211,11 @@ function noRows(definition is map, rowsKey is string, addKey is string) returns 
 export function robotFrameEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean,
     specifiedParameters is map, hiddenBodies is Query) returns map
 {
+    if (isCreating)
+    {
+        definition.program = Program.FRC;
+        definition.finishedLengthFrames = true;
+    }
     definition.customSize = isCustomSizeFrame(definition);
     definition.noTopHoles = isNoTopHolesFrame(definition);
     definition.noSideHoles = isNoSideHolesFrame(definition);
