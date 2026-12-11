@@ -1,0 +1,36 @@
+/* Stuck under the group's header until the next folder's pushes it off. */
+.control {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    width: 100%;
+    min-height: rem(32px);
+    /* As the group's header is, so its title sits under the back arrow */
+    padding-inline: var(--mantine-spacing-md);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--mantine-color-body);
+    color: var(--mantine-color-text);
+    border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+/* `titleIcon`'s nudge and a pixel more: the folder's ink sits low in its box. */
+.icon {
+    transform: translateY(-2px);
+}
+
+.title {
+    flex: 1;
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+}
+
+.content {
+    padding: 0;
+}
+
+/* A table's last row draws no line, and the group's list draws the one after the last section. */
+.section:not(:last-child) .rows {
+    border-bottom: 1px solid var(--mantine-color-default-border);
+}

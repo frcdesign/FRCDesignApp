@@ -30,6 +30,7 @@ buildStatusRoutes.get(
                     id: groups.id,
                     buildIssues: groups.buildIssues,
                     sortAlphabetically: groups.sortAlphabetically,
+                    showFolders: groups.showFolders,
                     sortOrder: groups.sortOrder,
                     versionCreatedAt: groups.versionCreatedAt,
                     heldAt: groups.heldAt
@@ -94,6 +95,7 @@ buildStatusRoutes.get(
             groupsOut[group.id] = {
                 buildIssues: group.buildIssues,
                 sortAlphabetically: group.sortAlphabetically,
+                showFolders: group.showFolders,
                 insertableOrder: groupInsertables.map((ins) => ins.id),
                 versionCreatedAt: group.versionCreatedAt?.getTime(),
                 isHeld: group.heldAt !== null

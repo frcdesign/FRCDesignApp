@@ -106,6 +106,14 @@ export const groups = sqliteTable(
             .notNull()
             .default(false),
         sortOrder: integer("sort_order").notNull().default(0),
+        // Set by an admin: the document's folders divide the group.
+        showFolders: integer("show_folders", { mode: "boolean" })
+            .notNull()
+            .default(false),
+        // Whether a load has stored its insertables' folders, which a group shown by folder needs.
+        foldersLoaded: integer("folders_loaded", { mode: "boolean" })
+            .notNull()
+            .default(false),
         ...thumbnailUrls(),
         buildIssues: buildIssues(),
         lastLoadedAt: lastLoadedAt(),
@@ -160,6 +168,8 @@ export const insertables = sqliteTable(
         versionId: text("version_id").notNull(),
         versionCreatedAt: versionCreatedAt(),
         sortOrder: integer("sort_order").notNull().default(0),
+        // The outermost folder holding its tab; null at the document's top level.
+        folder: text("folder"),
         vendors: text("vendors", { mode: "json" })
             .$type<Vendor[]>()
             .notNull()

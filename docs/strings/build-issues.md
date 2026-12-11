@@ -59,6 +59,9 @@ sits in an info tooltip at the callout's end.
 | "None found"                                                                                                                  | Row value          | Beside Vendors    | No vendors parsed                                                  |            |
 | "Sort alphabetically"                                                                                                         | Switch label       | Document settings | Always                                                             |            |
 | "Unexpectedly failed to update sort order."                                                                                   | Error toast        |                   | The write failed                                                   |            |
+| "Show folders"                                                                                                                | Switch label       | Document settings | Always                                                             |            |
+| "Divides the group by the document's top-level folders."                                                                      | Switch description | Under the label   | Always                                                             |            |
+| "Unexpectedly failed to update folders."                                                                                      | Error toast        |                   | The write failed                                                   |            |
 
 ## Configuration section
 

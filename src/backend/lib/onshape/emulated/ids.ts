@@ -32,6 +32,12 @@ export const EMULATED_CHILD = {
     assemblyId: emulatedId("e04")
 } as const;
 
+/** The document of Testing's **Add group**, a made-up library group whose tabs sit in folders. */
+export const EMULATED_FOLDER_GROUP = {
+    documentId: emulatedId("d04"),
+    versionId: emulatedId("b04")
+} as const;
+
 /** Sent on the app's API calls while it emulates a launch, so a caller signed out of Onshape is let in. */
 export const EMULATION_HEADER = "X-Emulate-Onshape";
 

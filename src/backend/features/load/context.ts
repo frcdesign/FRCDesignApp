@@ -104,4 +104,6 @@ export interface InsertableTarget {
     name: string;
     microversionId: string;
     sortOrder: number;
+    /** The outermost folder holding its tab; absent at the top level. */
+    folder?: string;
 }

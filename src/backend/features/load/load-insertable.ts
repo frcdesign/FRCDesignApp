@@ -365,12 +365,13 @@ export interface PlacedStudio {
     set: string;
     studioKey: string;
     sortOrder: number;
+    folder: string | null;
 }
 
 /**
  * Only `parsed` is overwritten, so a reload keeps the user's flags. Sort order
- * is maintained by the group's save, which knows the tab order, but for a
- * placed studio's.
+ * and folder are maintained by the group's save, which knows the tab order,
+ * but for a placed studio's.
  */
 export async function saveInsertable(
     db: Db,
@@ -400,7 +401,8 @@ export async function saveInsertable(
         // Not an editor's to change: a generated part fastens
         ...(placed !== undefined && {
             fastenDisabled: false,
-            sortOrder: placed.sortOrder
+            sortOrder: placed.sortOrder,
+            folder: placed.folder
         })
     };
 
@@ -411,6 +413,7 @@ export async function saveInsertable(
             libraryId: target.libraryId,
             groupId: target.groupId,
             sortOrder: target.sortOrder,
+            folder: target.folder ?? null,
             // Only on insert, so an existing row keeps the user's choices.
             isVisible: false,
             indexConfigurations: false,

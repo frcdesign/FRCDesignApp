@@ -44,7 +44,12 @@ function mockThumbnails(answer: () => Promise<ArrayBuffer>) {
 
 const rendered = () => Promise.resolve(new ArrayBuffer(4));
 /** The released studio the row is placed as. */
-const SCREW_STUDIO = { set: "fasteners", studioKey: "screw", sortOrder: 0 };
+const SCREW_STUDIO = {
+    set: "fasteners",
+    studioKey: "screw",
+    sortOrder: 0,
+    folder: null
+};
 const missing = () =>
     Promise.reject(new OnshapeApiError("Onshape API error 404: nope", 404));
 

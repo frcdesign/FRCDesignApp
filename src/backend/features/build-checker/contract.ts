@@ -7,6 +7,7 @@ import { Vendor } from "../library/vendors";
 export interface GroupBuildStatus {
     buildIssues: BuildIssue[];
     sortAlphabetically: boolean;
+    showFolders: boolean;
     insertableOrder: string[];
     /** When Onshape cut the version this group is pinned to (epoch ms). */
     versionCreatedAt?: number;
