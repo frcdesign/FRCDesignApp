@@ -92,6 +92,8 @@ export interface InputFields {
      * combination names an input only where that input and its option show.
      */
     shownWhen?: Combinations | undefined;
+    /** Shown where it offers one option, so it is plain which is built: `problems` allows it. */
+    oneOptionShown?: boolean | undefined;
 }
 
 /** A configuration input, configuring one of the feature's parameters. */
@@ -104,6 +106,7 @@ export class Input {
     readonly enumName?: string | undefined;
     readonly default?: string | undefined;
     readonly shownWhen?: Combinations | undefined;
+    readonly oneOptionShown?: boolean | undefined;
 
     constructor(fields: InputFields) {
         this.id = fields.id;
@@ -114,6 +117,7 @@ export class Input {
         this.enumName = fields.enumName ?? undefined;
         this.default = fields.default ?? undefined;
         this.shownWhen = fields.shownWhen ?? undefined;
+        this.oneOptionShown = fields.oneOptionShown ?? undefined;
         this.check();
     }
 
@@ -300,7 +304,7 @@ export class ConfiguredStudio {
         const configured = this.configuredInputs();
         for (const combination of this.combinations()) {
             configured.forEach((input, index) => {
-                if (input.kind === "boolean" || !inputShows(input, combination)) return;
+                if (input.kind === "boolean" || input.oneOptionShown || !inputShows(input, combination)) return;
                 const shown = input.options.filter((option) => shows(option, combination)).map((option) => option.id);
                 const ids = configured.slice(0, index).map((each) => each.id);
                 const before = Object.fromEntries(Object.entries(combination).filter(([id]) => ids.includes(id)));
@@ -404,16 +408,19 @@ const keyOf = (value: unknown): string => JSON.stringify(value);
  * inputs `ids` in order.
  *
  * An input shows where more than one of its options is made with the choices shown before it, and is hidden where only
- * one is. An input never shown is fixed. A configuration of the table is the choices it shows (`shown`).
+ * one is, unless it's `alwaysShown`. An input never shown is fixed. A configuration of the table is the choices it shows
+ * (`shown`).
  */
 export class LookupTable {
     readonly ids: string[];
     // For each input, the options made in each context: the choices shown before it
     private madeIn: Map<string, { context: [string, string][]; values: string[] }>[] = [];
     private shownBy: Map<string, [string, string][]>;
+    private alwaysShown: ReadonlySet<string>;
 
-    constructor(ids: readonly string[], made: readonly (readonly string[])[]) {
+    constructor(ids: readonly string[], made: readonly (readonly string[])[], { alwaysShown = [] }: { alwaysShown?: readonly string[] } = {}) {
         this.ids = [...ids];
+        this.alwaysShown = new Set(alwaysShown);
         let contexts = new Map<string, { key: readonly string[]; context: [string, string][] }>();
         for (const key of made) {
             const id = keyOf(key);
@@ -430,7 +437,7 @@ export class LookupTable {
             this.madeIn.push(madeIn);
             const next = new Map<string, { key: readonly string[]; context: [string, string][] }>();
             for (const [keyId, { key, context }] of contexts) {
-                const many = madeIn.get(keyOf(context))!.values.length > 1;
+                const many = madeIn.get(keyOf(context))!.values.length > 1 || this.alwaysShown.has(id);
                 next.set(keyId, { key, context: many ? [...context, [id, key[index]!]] : context });
             }
             contexts = next;
@@ -458,7 +465,7 @@ export class LookupTable {
         if (unknown.length) throw new Error(`Input ${spec.id} has no option for ${repr(unknown.sort())}`);
         const shownIn = new Map<string, Record<string, string>[]>();
         for (const { context, values } of madeIn.values()) {
-            if (values.length > 1) {
+            if (values.length > 1 || this.alwaysShown.has(spec.id)) {
                 for (const value of values) {
                     if (!shownIn.has(value)) shownIn.set(value, []);
                     shownIn.get(value)!.push(Object.fromEntries(context));
@@ -471,7 +478,7 @@ export class LookupTable {
                 const shownWhen = shownIn.get(option.id)!;
                 return option.replace({ shownWhen: shownWhen.length === madeIn.size ? undefined : shownWhen });
             });
-        if (options.length) return spec.replace({ options });
+        if (options.length) return spec.replace({ options, oneOptionShown: this.alwaysShown.has(spec.id) || undefined });
         const fixed =
             spec.default !== undefined && made.has(spec.default)
                 ? spec.default

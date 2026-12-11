@@ -3,9 +3,10 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/choices.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bushings/bushingTables.gen.fs", version : "");
-// The bearings' choices, bore, and properties, which bushings share
+// The bearings' bore and properties, which bushings share
 import(path : "bearings/bearings.fs", version : "");
 
 /**

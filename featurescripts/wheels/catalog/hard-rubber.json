@@ -1,0 +1,1117 @@
+{
+    "vendors": {
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "REV": {
+            "name": "REV",
+            "fullName": "REV Robotics"
+        },
+        "TTB": {
+            "name": "TTB",
+            "fullName": "The Thrifty Bot"
+        }
+    },
+    "types": {
+        "SOLID_RUBBER": "Solid Rubber Wheel",
+        "GRIP": "Grip Wheel",
+        "STEALTH": "Stealth Wheel",
+        "SUSHI": "Sushi Roller"
+    },
+    "bores": {
+        "HEX_1_2": "1/2 in hex",
+        "HEX_3_8": "3/8 in hex",
+        "HEX_5MM": "5 mm hex",
+        "NUB_8MM": "8 mm nub"
+    },
+    "materials": {
+        "TPU": {
+            "name": "TPU",
+            "density": 1.21
+        },
+        "TPE": {
+            "name": "TPE",
+            "density": 1.1
+        },
+        "URETHANE": {
+            "name": "Urethane",
+            "density": 1.2
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4541_green",
+            "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-4541",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4541_orange",
+            "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-4541",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4541_blue",
+            "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-4541",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4541_black",
+            "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-4541",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4541_gray",
+            "name": "1 in. Sushi Roller, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-4541",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4590_green",
+            "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-4590",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4590_orange",
+            "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-4590",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4590_blue",
+            "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-4590",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4590_black",
+            "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-4590",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4590_gray",
+            "name": "1 in. Sushi Roller, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-4590",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3155_green",
+            "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3155",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3155_orange",
+            "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3155",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3155_blue",
+            "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3155",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3155_black",
+            "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3155",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3155_gray",
+            "name": "2 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-3155",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3436_green",
+            "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3436",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3436_orange",
+            "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3436",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3436_blue",
+            "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3436",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3436_black",
+            "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3436",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3436_gray",
+            "name": "2 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-3436",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3664_green",
+            "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+            "model": "am/am-3664",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3664_orange",
+            "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+            "model": "am/am-3664",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3664_blue",
+            "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+            "model": "am/am-3664",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3664_black",
+            "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+            "model": "am/am-3664",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3664_gray",
+            "name": "2 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+            "model": "am/am-3664",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3156_green",
+            "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+            "model": "am/am-3156",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3156_orange",
+            "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+            "model": "am/am-3156",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3156_black",
+            "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 60A Durometer",
+            "model": "am/am-3156",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3156_gray",
+            "name": "2 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+            "model": "am/am-3156",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4716_green",
+            "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-4716",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4716_orange",
+            "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-4716",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4716_blue",
+            "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-4716",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4716_black",
+            "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-4716",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4716_gray",
+            "name": "3 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-4716",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4718_green",
+            "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-4718",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4718_orange",
+            "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-4718",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4718_blue",
+            "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-4718",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4718_black",
+            "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-4718",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4718_gray",
+            "name": "3 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-4718",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4719_green",
+            "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 35A Durometer",
+            "model": "am/am-4719",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4719_orange",
+            "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+            "model": "am/am-4719",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4719_blue",
+            "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+            "model": "am/am-4719",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4719_black",
+            "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 60A Durometer",
+            "model": "am/am-4719",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4719_gray",
+            "name": "3 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+            "model": "am/am-4719",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4717_green",
+            "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+            "model": "am/am-4717",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4717_orange",
+            "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+            "model": "am/am-4717",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4717_blue",
+            "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 50A Durometer",
+            "model": "am/am-4717",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4717_black",
+            "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 60A Durometer",
+            "model": "am/am-4717",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4717_gray",
+            "name": "3 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+            "model": "am/am-4717",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-2647_green",
+            "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-2647",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-2647_orange",
+            "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-2647",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-2647_blue",
+            "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-2647",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-2647_black",
+            "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-2647",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-2647_gray",
+            "name": "4 in. Stealth Wheel, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-2647",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3435_green",
+            "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3435",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3435_orange",
+            "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3435",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3435_blue",
+            "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3435",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3435_black",
+            "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3435",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3435_gray",
+            "name": "4 in. Stealth Wheel, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-3435",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3665_orange",
+            "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 40A Durometer",
+            "model": "am/am-3665",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3665_blue",
+            "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 50A Durometer",
+            "model": "am/am-3665",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-3665_gray",
+            "name": "4 in. Stealth Wheel, 5 mm Hex Bore, 80A Durometer",
+            "model": "am/am-3665",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-2648_green",
+            "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 35A Durometer",
+            "model": "am/am-2648",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-2648_orange",
+            "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 40A Durometer",
+            "model": "am/am-2648",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STEALTH",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-2648_gray",
+            "name": "4 in. Stealth Wheel, 8 mm Nub Bore, 80A Durometer",
+            "model": "am/am-2648",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2044-PK4",
+            "name": "ION Grip Wheel - 2in - 1/2in Hex - Soft",
+            "model": "rev/REV-21-2044",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "REV-21-2043-PK4",
+            "name": "ION Grip Wheel - 2in - 1/2in Hex - Medium",
+            "model": "rev/REV-21-2043",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2026-PK4",
+            "name": "ION Grip Wheel - 2in - 1/2in Hex - Hard",
+            "model": "rev/REV-21-2026",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "TTB-0332",
+            "name": "2 Inch Solid Urethane Wheel - 45A durometer",
+            "model": "ttb/solid-2in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0369",
+            "name": "2 Inch Solid Urethane Wheel - 60A durometer",
+            "model": "ttb/solid-2in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "TTB-0334",
+            "name": "3 Inch Solid Urethane Wheel - 45A durometer",
+            "model": "ttb/solid-3in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0367",
+            "name": "3 Inch Solid Urethane Wheel - 60A durometer",
+            "model": "ttb/solid-3in",
+            "material": "URETHANE"
+        }
+    ]
+}

@@ -262,14 +262,32 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
     };
 }
 
+const EMPTY_BUNDLE: FeatureScriptBundle = {
+    branch: "HEAD",
+    commit: "HEAD",
+    files: [],
+    paths: [],
+    partSets: [],
+    features: []
+};
+
+interface FeatureScriptsBundleOptions {
+    /** Serve a bundle with no FeatureScripts. The whole tree is too large a module for the Workers test runtime to load. */
+    empty?: boolean;
+}
+
 /** The Vite plugin serving the bundle; the build and the backend tests use it. */
-export function featureScriptsBundle(): Plugin {
+export function featureScriptsBundle({
+    empty = false
+}: FeatureScriptsBundleOptions = {}): Plugin {
     return {
         name: "featurescripts-bundle",
         resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
         async load(id) {
             if (id !== RESOLVED_ID) return undefined;
-            const bundle = await buildBundle(process.cwd());
+            const bundle = empty
+                ? EMPTY_BUNDLE
+                : await buildBundle(process.cwd());
             return `export default ${JSON.stringify(bundle)};`;
         }
     };

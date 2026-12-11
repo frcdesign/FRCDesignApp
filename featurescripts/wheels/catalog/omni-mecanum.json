@@ -1,0 +1,620 @@
+{
+    "vendors": {
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "REV": {
+            "name": "REV",
+            "fullName": "REV Robotics"
+        },
+        "TTB": {
+            "name": "TTB",
+            "fullName": "The Thrifty Bot"
+        },
+        "WCP": {
+            "name": "WCP",
+            "fullName": "West Coast Products"
+        }
+    },
+    "types": {
+        "OMNI": "Omni Wheel",
+        "MECANUM": "Mecanum Wheel",
+        "VECTORED_INTAKE": "Vectored Intake Wheel"
+    },
+    "bores": {
+        "HEX_5MM": "5 mm hex",
+        "HEX_1_2": "1/2 in hex",
+        "HEX_3_8": "3/8 in hex",
+        "HEX_14MM": "14 mm hex",
+        "BEARING_1_125": "1-1/8 in bearing",
+        "MAX_SPLINE": "MAXSpline"
+    },
+    "variants": {
+        "LEFT": "left",
+        "RIGHT": "right",
+        "ALUMINUM": "aluminum",
+        "PLASTIC": "plastic"
+    },
+    "materials": {
+        "POLYCARBONATE": {
+            "name": "Polycarbonate",
+            "density": 1.2
+        },
+        "NYLON_GF": {
+            "name": "Glass-filled nylon",
+            "density": 1.36
+        },
+        "ONYX": {
+            "name": "Onyx",
+            "density": 1.2
+        },
+        "ALUMINUM": {
+            "name": "Aluminum",
+            "density": 2.7
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A35",
+            "partNumber": "am-4044",
+            "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 35A",
+            "model": "am/am-4044",
+            "material": "NYLON_GF",
+            "color": "#3C8A3C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A50",
+            "partNumber": "am-4044",
+            "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 50A",
+            "model": "am/am-4044",
+            "material": "NYLON_GF",
+            "color": "#2F5DA8",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A80",
+            "partNumber": "am-4044",
+            "name": "2 in. Dualie Omni Wheel, 5 mm Hex, 80A",
+            "model": "am/am-4044",
+            "material": "NYLON_GF",
+            "color": "#8C8C8C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A35",
+            "partNumber": "am-3952",
+            "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 35A",
+            "model": "am/am-3952",
+            "material": "NYLON_GF",
+            "color": "#3C8A3C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A50",
+            "partNumber": "am-3952",
+            "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 50A",
+            "model": "am/am-3952",
+            "material": "NYLON_GF",
+            "color": "#2F5DA8",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A80",
+            "partNumber": "am-3952",
+            "name": "2 in. Dualie Omni Wheel, 3/8 in Hex, 80A",
+            "model": "am/am-3952",
+            "material": "NYLON_GF",
+            "color": "#8C8C8C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A35",
+            "partNumber": "am-3951",
+            "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 35A",
+            "model": "am/am-3951",
+            "material": "NYLON_GF",
+            "color": "#3C8A3C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A50",
+            "partNumber": "am-3951",
+            "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 50A",
+            "model": "am/am-3951",
+            "material": "NYLON_GF",
+            "color": "#2F5DA8",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A80",
+            "partNumber": "am-3951",
+            "name": "2 in. Dualie Omni Wheel, 1/2 in Hex, 80A",
+            "model": "am/am-3951",
+            "material": "NYLON_GF",
+            "color": "#8C8C8C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_14MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A35",
+            "partNumber": "am-3902",
+            "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 35A",
+            "model": "am/am-3902",
+            "material": "NYLON_GF",
+            "color": "#3C8A3C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_14MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A50",
+            "partNumber": "am-3902",
+            "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 50A",
+            "model": "am/am-3902",
+            "material": "NYLON_GF",
+            "color": "#2F5DA8",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_14MM",
+            "size": {
+                "diameter": 2,
+                "width": 1.08
+            },
+            "durometer": "A80",
+            "partNumber": "am-3902",
+            "name": "2 in. Dualie Omni Wheel, 14 mm Hex, 80A",
+            "model": "am/am-3902",
+            "material": "NYLON_GF",
+            "color": "#8C8C8C",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.94,
+                "variant": "ALUMINUM"
+            },
+            "partNumber": "am-4967",
+            "name": "3 in. Aluminum Omni Wheel With 3/8 Hex Bore",
+            "model": "am/am-4967",
+            "material": "ALUMINUM",
+            "color": "#373737",
+            "hubColor": "#E6E6E6"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.94,
+                "variant": "PLASTIC"
+            },
+            "partNumber": "am-4967a",
+            "name": "3 in. Plastic Omni Wheel With 3/8 Hex Bore",
+            "model": "am/am-4967a",
+            "material": "POLYCARBONATE",
+            "color": "#373737",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 4,
+                "width": 2
+            },
+            "partNumber": "am-3047",
+            "name": "4 in. DuraOmni Wheel",
+            "model": "am/am-3047",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "OMNI",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2
+            },
+            "partNumber": "am-3154",
+            "name": "6 in. DuraOmni Wheel",
+            "model": "am/am-3154",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-3918L",
+            "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Left",
+            "model": "am/am-3918L",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-3918R",
+            "name": "4 in. HD Mecanum Wheel, 1/2 in. Hex, Right",
+            "model": "am/am-3918R",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-4763L",
+            "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Left",
+            "model": "am/am-4763L",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1.9375,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-4763R",
+            "name": "4 in. HD Mecanum Wheel, 3/8 in. Hex, Right",
+            "model": "am/am-4763R",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2.0625,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-3479L",
+            "name": "6 in. SR Mecanum Wheel, Left",
+            "model": "am/am-3479L",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 6,
+                "width": 2.0625,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-3479R",
+            "name": "6 in. SR Mecanum Wheel, Right",
+            "model": "am/am-3479R",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6"
+        },
+        {
+            "vendor": "AM",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1.75,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-4418L",
+            "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Left",
+            "model": "am/am-4418L",
+            "material": "POLYCARBONATE",
+            "color": "#373737",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1.75,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-4418R",
+            "name": "2.25 in. HD Mecanum Vectored Intake Wheel, Right",
+            "model": "am/am-4418R",
+            "material": "POLYCARBONATE",
+            "color": "#373737",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 3.5,
+                "variant": "LEFT"
+            },
+            "partNumber": "am-3340L",
+            "name": "8 in. MK Mecanum Wheel, Left",
+            "model": "am/am-3340L",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "MECANUM",
+            "bore": "BEARING_1_125",
+            "size": {
+                "diameter": 8,
+                "width": 3.5,
+                "variant": "RIGHT"
+            },
+            "partNumber": "am-3340R",
+            "name": "8 in. MK Mecanum Wheel, Right",
+            "model": "am/am-3340R",
+            "material": "POLYCARBONATE",
+            "color": "#B3B3B3",
+            "hubColor": "#E6E6E6",
+            "moldedColor": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "partNumber": "REV-21-2472",
+            "name": "ION Omni Wheel - 2in - 1/2in Hex",
+            "model": "rev/REV-21-2472",
+            "material": "NYLON_GF",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2473",
+            "name": "ION Omni Wheel - 3in - MAXSpline",
+            "model": "rev/REV-21-2473",
+            "material": "NYLON_GF",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2474",
+            "name": "ION Omni Wheel - 4in - MAXSpline",
+            "model": "rev/REV-21-2474",
+            "material": "NYLON_GF",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 5,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2475",
+            "name": "ION Omni Wheel - 5in - MAXSpline",
+            "model": "rev/REV-21-2475",
+            "material": "NYLON_GF",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "OMNI",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 1.5
+            },
+            "partNumber": "REV-21-2476",
+            "name": "ION Omni Wheel - 6in - MAXSpline",
+            "model": "rev/REV-21-2476",
+            "material": "NYLON_GF",
+            "color": "#B3B3B3",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "TTB",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.875,
+                "variant": "LEFT"
+            },
+            "partNumber": "TTB-0010",
+            "name": "2 Inch Vectored Intake Wheel, Left Hand",
+            "model": "ttb/TTB-0010-LH",
+            "material": "ONYX",
+            "color": "#373737",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "TTB",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.875,
+                "variant": "RIGHT"
+            },
+            "partNumber": "TTB-0010",
+            "name": "2 Inch Vectored Intake Wheel, Right Hand",
+            "model": "ttb/TTB-0010-RH",
+            "material": "ONYX",
+            "color": "#373737",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "WCP",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1,
+                "variant": "LEFT"
+            },
+            "partNumber": "WCP-0353",
+            "name": "2\" Vector Intake Wheel (Left Hand, 1/2\" Hex Bore)",
+            "model": "wcp/WCP-0353",
+            "material": "NYLON_GF",
+            "color": "#373737",
+            "hubColor": "#373737"
+        },
+        {
+            "vendor": "WCP",
+            "type": "VECTORED_INTAKE",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1,
+                "variant": "RIGHT"
+            },
+            "partNumber": "WCP-0354",
+            "name": "2\" Vector Intake Wheel (Right Hand, 1/2\" Hex Bore)",
+            "model": "wcp/WCP-0354",
+            "material": "NYLON_GF",
+            "color": "#373737",
+            "hubColor": "#373737"
+        }
+    ]
+}

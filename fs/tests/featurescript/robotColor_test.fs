@@ -64,6 +64,10 @@ export function testStandardColorsAreTheirNamedHexCodes()
             StandardColor.STEEL_GREY : STEEL_GRAY,
             StandardColor.GENERAL_BLACK : BLACK,
             StandardColor.MACHINED_BRASS_YELLOW : BRASS_YELLOW,
+            StandardColor.BRONZE_BUSHINGS : BRONZE_BUSHING,
+            StandardColor.BEARING_RECESS : BEARING_RECESS,
+            StandardColor.WCP_ALUMINUM_GEARS : WCP_ALUMINUM_GEAR,
+            StandardColor.ANDYMARK_ALUMINUM_GEARS : ANDYMARK_ALUMINUM_GEAR,
             StandardColor.REV_ORANGE : REV_ORANGE,
             StandardColor.COPPER : COPPER,
             StandardColor.ZINC_COATED_STEEL : ZINC_COATED_STEEL

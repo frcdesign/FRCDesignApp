@@ -179,3 +179,47 @@ function addLocation(sketchData is map, location is Vector, keys is array, needO
     }
     return sketchData;
 }
+
+/**
+ * Adds a measured section's entities to `sketch`, numbers in millimeters: a line `[0, its ends]`, an arc `[1, its
+ * start, middle and end]`, a circle `[2, its center, its radius]` or a spline `[3, its points]`. They're half the size
+ * of a `SketchDataArray`, which matters in the tables of library parts built from their vendors' models.
+ */
+export function skSection(sketch is Sketch, name is string, entities is array)
+{
+    skTurnedSection(sketch, name, entities, 0 * degree);
+}
+
+/** Adds a section to `sketch` as `skSection` does, turned `angle` about the sketch's origin. */
+export function skTurnedSection(sketch is Sketch, name is string, entities is array, angle is ValueWithUnits)
+{
+    const at = function(x is number, y is number) returns Vector
+        {
+            return vector(x * cos(angle) - y * sin(angle), x * sin(angle) + y * cos(angle)) * millimeter;
+        };
+    for (var i, entity in entities)
+    {
+        const entityId = name ~ i;
+        if (entity[0] == 0)
+        {
+            skLineSegment(sketch, entityId, { "start" : at(entity[1], entity[2]), "end" : at(entity[3], entity[4]) });
+        }
+        else if (entity[0] == 1)
+        {
+            skArc(sketch, entityId, { "start" : at(entity[1], entity[2]), "mid" : at(entity[3], entity[4]), "end" : at(entity[5], entity[6]) });
+        }
+        else if (entity[0] == 2)
+        {
+            skCircle(sketch, entityId, { "center" : at(entity[1], entity[2]), "radius" : entity[3] * millimeter });
+        }
+        else
+        {
+            var points = [];
+            for (var j = 1; j < size(entity); j += 2)
+            {
+                points = append(points, at(entity[j], entity[j + 1]));
+            }
+            skFitSpline(sketch, entityId, { "points" : points });
+        }
+    }
+}

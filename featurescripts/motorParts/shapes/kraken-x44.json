@@ -1,0 +1,444 @@
+{
+    "id": "KRAKEN_X44",
+    "name": "Kraken X44",
+    "part": { "name": "Kraken X44 Brushless Motor", "vendor": "WCP", "partNumber": "WCP-0941" },
+    "mass": 0.3402,
+    "masses": [
+        { "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] }, "mass": 0.018597 },
+        { "when": { "krakenX44BackCap": ["REFIRE"] }, "mass": 0.0117 },
+        { "when": { "krakenX44BackCap": ["REFIRE"], "krakenX44BoardCase": ["true"] }, "mass": 0.00547 }
+    ],
+    "source": "FRCDesignLib's Kraken X44 Brushless Motor, simplified (15710549e439233462c28b22), its Include Back Cap configuration for the standard cap, with its Flipped PowerPole Adapter Board and ReFire Quick Connect Board and Case placed as its assembly places them.",
+    "inputs": [
+        {
+            "id": "krakenX44BackCap",
+            "name": "Back cap",
+            "options": [
+                { "id": "NONE", "name": "None" },
+                { "id": "STANDARD", "name": "Standard" },
+                { "id": "WCP_FLIPPED_POWERPOLE", "name": "WCP flipped PowerPole adapter" },
+                { "id": "REFIRE", "name": "ReFire PowerPole" }
+            ],
+            "default": "NONE"
+        },
+        {
+            "id": "krakenX44BoardCase",
+            "name": "Board case",
+            "kind": "boolean",
+            "default": "true",
+            "shownWhen": { "krakenX44BackCap": ["REFIRE"] }
+        }
+    ],
+    "operations": [
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, 0], [21.5, 0], [22, -0.5], [22, -63.5], [21.99, -63.71], [21.71, -74.62], [0, -74.62]]
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [
+                {
+                    "path": [[5, -21], [15.56, -15.56], [24.93, -6.18], { "through": [25.28, -5.66] }, [25.4, -5.05], [25.4, 5.05], { "through": [25.28, 5.66] }, [24.93, 6.18], [15.56, 15.56], [5, 21]]
+                }
+            ],
+            "from": -63.94,
+            "to": 0
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": {
+                "origin": [0, 0, 0],
+                "normal": [0.707106781187, -0.707106781187, 0],
+                "x": [0.707106781187, 0.707106781187, 0]
+            },
+            "shapes": [{ "path": [[21.4, 0.1], [22.1, -0.6], [30, -0.6], [30, 0.1]] }],
+            "from": -3,
+            "to": 16.92
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": {
+                "origin": [0, 0, 0],
+                "normal": [-0.707106781187, -0.707106781187, 0],
+                "x": [0.707106781187, -0.707106781187, 0]
+            },
+            "shapes": [{ "path": [[21.4, 0.1], [22.1, -0.6], [30, -0.6], [30, 0.1]] }],
+            "from": -16.92,
+            "to": 3
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": { "origin": [0, 0, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "shapes": [{ "path": [[24.8, 0.1], [25.5, -0.6], [33.4, -0.6], [33.4, 0.1]] }],
+            "from": -8,
+            "to": 8
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": {
+                "origin": [0, 0, 0],
+                "normal": [0.707106781187, -0.707106781187, 0],
+                "x": [0.707106781187, 0.707106781187, 0]
+            },
+            "shapes": [{ "path": [[22.1, -62.84], [20.9, -64.04], [30, -64.04], [30, -62.84]] }],
+            "from": 4.13,
+            "to": 16.92
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": {
+                "origin": [0, 0, 0],
+                "normal": [-0.707106781187, -0.707106781187, 0],
+                "x": [0.707106781187, -0.707106781187, 0]
+            },
+            "shapes": [{ "path": [[22.1, -62.84], [20.9, -64.04], [30, -64.04], [30, -62.84]] }],
+            "from": -16.92,
+            "to": -4.13
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": { "origin": [0, 0, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "shapes": [{ "path": [[25.5, -62.84], [24.3, -64.04], [33.4, -64.04], [33.4, -62.84]] }],
+            "from": -7,
+            "to": 7
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "plane": { "origin": [0, 30, 0], "normal": [0, -1, 0], "x": [1, 0, 0] },
+            "shapes": [{ "path": [[-15.49, -74.62], [-30, -54.32], [-30, -80], [-15.49, -80]] }],
+            "from": 0,
+            "to": 60
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [{ "rect": [1.47, -30, 40, 30] }],
+            "from": -75,
+            "to": -67.11
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "shapes": [{ "rect": [1.4, -0.75, 10.5, 0.75] }],
+            "from": -71.11,
+            "to": -67
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                {
+                    "path": [[18.48, -12.64], [14.12, -8.29], { "through": [13.33, -6.3] }, [14.01, -4.44], [17.89, -3.4], { "through": [19.66, 0] }, [17.89, 3.4], [14.01, 4.44], { "through": [13.33, 6.3] }, [14.12, 8.29], [18.48, 12.64], [30, 24.16], [40, 24.16], [40, -24.16], [30, -24.16]]
+                }
+            ],
+            "from": -67.2,
+            "to": -63.94
+        },
+        {
+            "op": "extrude",
+            "color": "#e1e7ec",
+            "shapes": [{ "circle": [16.23, -6.3, 2.78] }, { "circle": [16.23, 6.3, 2.78] }],
+            "from": -64.04,
+            "to": -63.9
+        },
+        {
+            "op": "extrude",
+            "color": "#e1e7ec",
+            "shapes": [{ "circle": [10.19, -11.89, 3.57] }, { "circle": [10.19, 11.89, 3.57] }],
+            "from": -67.21,
+            "to": -67.05
+        },
+        {
+            "op": "extrude",
+            "color": "#e1e7ec",
+            "cut": true,
+            "shapes": [{ "circle": [16.23, -6.3, 1.13] }, { "circle": [16.23, 6.3, 1.13] }],
+            "from": -64.1,
+            "to": -59.34,
+            "hole": { "thread": "NO_4_40", "mouth": -64.04 }
+        },
+        {
+            "op": "extrude",
+            "color": "#e1e7ec",
+            "cut": true,
+            "shapes": [{ "circle": [10.19, -11.89, 1.83] }, { "circle": [10.19, 11.89, 1.83] }],
+            "from": -67.3,
+            "to": -59.34
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "cut": true,
+            "shapes": [
+                { "circle": [15.12, 8.73, 2.02] },
+                { "circle": [8.73, 15.12, 2.02] },
+                { "circle": [0, 17.46, 2.02] },
+                { "circle": [-8.73, 15.12, 2.02] },
+                { "circle": [-15.12, 8.73, 2.02] },
+                { "circle": [-17.46, 0, 2.02] },
+                { "circle": [-15.12, -8.73, 2.02] },
+                { "circle": [-8.73, -15.12, 2.02] },
+                { "circle": [0, -17.46, 2.02] },
+                { "circle": [8.73, -15.12, 2.02] },
+                { "circle": [15.12, -8.73, 2.02] }
+            ],
+            "from": -6.35,
+            "to": 0.1,
+            "hole": { "thread": "NO_10_32", "mouth": 0 }
+        },
+        {
+            "op": "revolve",
+            "color": "#373737",
+            "profile": [[0, 0], [9.53, 0], [9.53, 4.51], [9.28, 4.76], [4.34, 4.76], [4.34, 5.56], [0, 5.56]]
+        },
+        {
+            "op": "revolve",
+            "color": "#c6c6c6",
+            "cut": true,
+            "profile": [[4.34, 4.56], [7.75, 4.56], [8, 4.31], [8, 4.51], [8.25, 4.76], [8.35, 4.86], [4.34, 4.86]]
+        },
+        {
+            "op": "revolve",
+            "color": "#c6c6c6",
+            "profile": [[0, 5.56], [3.97, 5.56], [3.97, 36.39], [3, 37.36], [0, 37.36]]
+        },
+        {
+            "op": "revolve",
+            "color": "#b3b3b3",
+            "cut": true,
+            "profile": [[0, 27.83], [2.02, 27.83], [2.02, 37.5], [0, 37.5]],
+            "hole": { "thread": "NO_10_32", "mouth": 37.36 }
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "krakenX44BackCap": ["STANDARD"] },
+            "shapes": [
+                {
+                    "path": [[1.4, -21.66], { "through": [8.95, -19.78] }, [15.38, -15.38], [25.1, -5.66], [25.1, 5.66], [15.38, 15.38], { "through": [8.95, 19.78] }, [1.4, 21.66]]
+                }
+            ],
+            "from": -74.62,
+            "to": -67.11
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "krakenX44BackCap": ["STANDARD"] },
+            "shapes": [{ "rect": [3.5, -2, 25, 2] }],
+            "from": -67.2,
+            "to": -63.94
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "krakenX44BackCap": ["STANDARD"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.79, -16.79, 3.18] }, { "circle": [4.79, 16.79, 3.18] }],
+            "from": -74.7,
+            "to": -72.3
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "krakenX44BackCap": ["STANDARD"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.79, -16.79, 1.47] }, { "circle": [4.79, 16.79, 1.47] }],
+            "from": -72.4,
+            "to": -67.11,
+            "hole": { "clearance": "NO_4_40", "mouth": -72.3 }
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "shapes": [
+                {
+                    "path": [[1.48, -20.14], [2.78, -21.85], [17.87, -21.06], [28.93, -10], [35.64, -8.02], [35.64, 8.02], [28.93, 10], [17.87, 21.06], [2.78, 21.85], [1.48, 20.14]]
+                }
+            ],
+            "from": -74.62,
+            "to": -67.11
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.81, -16.79, 3.35] }, { "circle": [4.81, 16.79, 3.35] }],
+            "from": -74.7,
+            "to": -72.33
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.81, -16.79, 1.42] }, { "circle": [4.81, 16.79, 1.42] }],
+            "from": -72.4,
+            "to": -67.11,
+            "hole": { "clearance": "NO_4_40", "mouth": -72.33 }
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "shapes": [{ "rect": [27.62, -7.81, 35.36, -0.06] }],
+            "from": -67.2,
+            "to": -42.09
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "shapes": [{ "rect": [27.62, 0.06, 35.36, 7.81] }],
+            "from": -67.2,
+            "to": -42.09
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "cut": true,
+            "shapes": [{ "rect": [28.51, -6.92, 31.43, -0.95] }],
+            "from": -50.04,
+            "to": -41.99
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "cut": true,
+            "shapes": [{ "rect": [28.51, 0.95, 31.43, 6.92] }],
+            "from": -50.04,
+            "to": -41.99
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["WCP_FLIPPED_POWERPOLE"] },
+            "shapes": [
+                { "path": [[14.25, 17.43], [18.92, 22.09], [24.14, 16.88], [19.47, 12.21]] },
+                { "path": [[20.09, 11.59], [24.76, 16.26], [29.97, 11.04], [25.31, 6.37]] },
+                { "path": [[15.32, -16.36], [24.24, -7.44], [27.83, -11.03], [18.91, -19.95]] }
+            ],
+            "from": -67.2,
+            "to": -55.48
+        },
+        {
+            "op": "extrude",
+            "color": "#373737",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "shapes": [
+                {
+                    "path": [[1.78, -20.3], [3.05, -21.59], [18.54, -21.59], [29.82, -10.31], [36.85, -8.1], [36.85, 8.1], [29.82, 10.31], [18.54, 21.59], [3.05, 21.59], [1.78, 20.3]]
+                }
+            ],
+            "from": -68.8,
+            "to": -67.11
+        },
+        {
+            "op": "extrude",
+            "color": "#c6c6c6",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "shapes": [{ "circle": [16.23, -6.3, 2.76] }, { "circle": [16.23, 6.3, 2.76] }],
+            "from": -67.2,
+            "to": -64.04
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "shapes": [{ "rect": [28.85, -7.81, 36.6, -0.06] }],
+            "from": -67.2,
+            "to": -42.06
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "shapes": [{ "rect": [28.85, 0.06, 36.6, 7.81] }],
+            "from": -67.2,
+            "to": -42.06
+        },
+        {
+            "op": "extrude",
+            "color": "#c90202",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "cut": true,
+            "shapes": [{ "rect": [29.74, -6.92, 32.66, -0.95] }],
+            "from": -49.99,
+            "to": -41.96
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "cut": true,
+            "shapes": [{ "rect": [29.74, 0.95, 32.66, 6.92] }],
+            "from": -49.99,
+            "to": -41.96
+        },
+        {
+            "op": "extrude",
+            "color": "#191919",
+            "when": { "krakenX44BackCap": ["REFIRE"] },
+            "shapes": [
+                { "path": [[14.99, 17.6], [18.58, 21.19], [27.56, 12.21], [23.97, 8.62]] },
+                { "path": [[15.31, -17.28], [20.52, -12.07], [25.01, -16.56], [19.8, -21.77]] },
+                { "path": [[20.7, -11.89], [25.91, -6.68], [30.4, -11.17], [25.19, -16.38]] }
+            ],
+            "from": -67.2,
+            "to": -55.4
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["REFIRE"], "krakenX44BoardCase": ["true"] },
+            "shapes": [
+                {
+                    "path": [[1.78, -20.3], [3.05, -21.59], [18.54, -21.59], [29.82, -10.31], [36.85, -8.1], [36.85, 8.1], [29.82, 10.31], [18.54, 21.59], [3.05, 21.59], [1.78, 20.3]]
+                }
+            ],
+            "from": -74.71,
+            "to": -68.75
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["REFIRE"], "krakenX44BoardCase": ["true"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.81, -16.79, 3.18] }, { "circle": [4.81, 16.79, 3.18] }],
+            "from": -74.8,
+            "to": -72.33
+        },
+        {
+            "op": "extrude",
+            "color": "#404040",
+            "when": { "krakenX44BackCap": ["REFIRE"], "krakenX44BoardCase": ["true"] },
+            "cut": true,
+            "shapes": [{ "circle": [4.81, -16.79, 1.45] }, { "circle": [4.81, 16.79, 1.45] }],
+            "from": -72.4,
+            "to": -68.8,
+            "hole": { "clearance": "NO_4_40", "mouth": -72.33 }
+        }
+    ]
+}

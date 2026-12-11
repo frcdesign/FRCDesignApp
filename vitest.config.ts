@@ -89,14 +89,17 @@ export default defineConfig({
                         "fs/tests/**/*.test.ts",
                         "featurescripts/**/*.test.ts"
                     ],
-                    testTimeout: 60000
+                    testTimeout: 60000,
+                    // After the other projects: the geometry tests' timeouts assume they don't share the CPU with them
+                    sequence: { groupOrder: 1 }
                 }
             },
             {
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
-                    featureScriptsBundle(),
+                    // No test pushes FeatureScripts.
+                    featureScriptsBundle({ empty: true }),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {
