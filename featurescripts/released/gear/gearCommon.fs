@@ -569,7 +569,7 @@ export function rackCutRegions(form is map, faceHeight is ValueWithUnits, length
         };
     // With a stop, its tooth too, at the end it's at
     const stopAfter = stop != undefined && stop.after;
-    const teeth = stop == undefined ? centers : stopAfter ? append(centers, stop.center) : concatenateArrays([[stop.center], centers]);
+    const teeth = stop == undefined ? centers : (stopAfter ? append(centers, stop.center) : concatenateArrays([[stop.center], centers]));
     var regions = [];
     if (tip < faceHeight)
     {

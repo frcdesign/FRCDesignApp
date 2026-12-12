@@ -167,14 +167,15 @@ export class Parser {
 
     // Expressions
 
+    // The ternary is left-associative, as in Onshape: `a ? b : c ? d : e` is `(a ? b : c) ? d : e`
     expression(): Node {
-        const condition = this.binary(0);
-        if (this.accept("?")) {
+        let expression = this.binary(0);
+        while (this.accept("?")) {
             const then = this.expression();
             this.expect(":");
-            return new Node("ternary", [condition, then, this.expression()]);
+            expression = new Node("ternary", [expression, then, this.binary(0)]);
         }
-        return condition;
+        return expression;
     }
 
     binary(level: number): Node {

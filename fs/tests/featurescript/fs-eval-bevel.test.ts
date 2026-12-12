@@ -271,7 +271,7 @@ it.each([
         const form = sphericalBevelForm(millimeter, 13, cones.gear, cones.mate.pitchAngle, 20 * degree, depths.thickness, depths.addendum,
             depths.dedendum, depths.mateAddendum, 0 * meter);
         const root = bevelBitRoot(form, ${bitMm} * millimeter, 0.6);
-        return root.slot == undefined ? "none" : root.slot.tooLarge ? "too large" : "slot";
+        return root.slot == undefined ? "none" : (root.slot.tooLarge ? "too large" : "slot");
     })()`;
     expect(toPython(sharedEvaluator().eval(expression, "released/gear/robotGear.fs"))).toBe(expected);
 });

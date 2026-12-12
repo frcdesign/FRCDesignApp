@@ -908,6 +908,7 @@ export class Project {
         problems.push(...duplicateSymbolProblems(module, providers));
         problems.push(...duplicateOverloadProblems(module, providers));
         problems.push(...booleanComparisonProblems(module));
+        problems.push(...chainedTernaryProblems(module));
         problems.push(...boundDefaultProblems(module));
         problems.push(...smallConstantProblems(module));
         problems.push(...keywordKeyProblems(module));
@@ -3506,6 +3507,41 @@ function booleanComparisonProblems(module: Module): Problem[] {
             }
         }
     });
+    return problems;
+}
+
+/** A ternary in another's `:` branch without parentheses: Onshape reads `a ? b : c ? d : e` as `(a ? b : c) ? d : e`. */
+function chainedTernaryProblems(module: Module): Problem[] {
+    const problems: Problem[] = [];
+    // Per bracket depth: the ternaries awaiting their `:`, and whether one has ended in the current expression
+    const levels = [{ open: 0, ended: false }];
+    for (const token of module.index.tokens) {
+        const level = levels[levels.length - 1]!;
+        if (token.value === "(" || token.value === "[" || token.value === "{" || token.value === "?[") {
+            levels.push({ open: 0, ended: false });
+        } else if (token.value === ")" || token.value === "]" || token.value === "}") {
+            if (levels.length > 1) levels.pop();
+        } else if (token.value === "," || token.value === ";") {
+            level.open = 0;
+            level.ended = false;
+        } else if (token.value === "?") {
+            if (level.ended) {
+                problems.push(
+                    new Problem(
+                        token.offset,
+                        token.end,
+                        "error",
+                        "Onshape reads a ? b : c ? d : e as (a ? b : c) ? d : e; parenthesize the second ternary.",
+                        "chained-ternary"
+                    )
+                );
+            }
+            level.open++;
+        } else if (token.value === ":" && level.open) {
+            level.open--;
+            level.ended = level.open === 0;
+        }
+    }
     return problems;
 }
 

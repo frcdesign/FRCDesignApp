@@ -11,13 +11,16 @@ import { assetsModule } from "../src/cli/gen-assets.ts";
 import {
     BUTTONS,
     ICON_VALUES,
+    Node,
     PARAMETER_ICONS,
+    Parser,
     renderFeature,
     type RenderInfo,
     SPRITE_ICONS,
     UiError
 } from "../src/cli/ui.ts";
 import { findChromium, screenshot } from "../src/cli/ui-node.ts";
+import { scan } from "../src/lsp/scanner.ts";
 import { MemoryFiles } from "../src/util/files.ts";
 
 const FEATURE = `FeatureScript 1;
@@ -262,6 +265,12 @@ export const widget = defineFeature(function(context is Context, id is Id, defin
         expect(shown).toContain("Second");
         expect(page).toContain("os-param-group-expander node-expander-disabled");
         expect(page).toContain("<div class='os-param-group-collapsible-contents ng-hide'>");
+    });
+
+    it("the ternary is left-associative, as in Onshape", () => {
+        const names = (node: Node): unknown => (node.kind === "name" ? node.args[0] : node.args.map(names));
+        expect(names(new Parser(scan("a ? b : c ? d : e").tokens).expression())).toEqual([["a", "b", "c"], "d", "e"]);
+        expect(names(new Parser(scan("a ? b ? c : d : e").tokens).expression())).toEqual(["a", ["b", "c", "d"], "e"]);
     });
 
     it("groups inside false conditions keep their headers", () => {

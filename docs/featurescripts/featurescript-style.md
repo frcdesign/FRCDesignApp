@@ -555,6 +555,12 @@ Don't name map keys after keywords (`type`, `default`, `function`, ...): `x.type
 a key can only be read as `x["type"]`. Use them only where a format needs them (std's hole attributes, lookup tables'
 `"default"`); `fs check` warns about the rest.
 
+## Chained ternaries
+
+Onshape's ternary is left-associative, unlike C's: it reads `a ? b : c ? d : e` as `(a ? b : c) ? d : e`, which fails
+at runtime when `b` or `c` isn't a boolean. Parenthesize a ternary in another's `:` branch:
+`a ? b : (c ? d : e)`. `fs check` flags one without them, and the evaluator reads them as Onshape does.
+
 ## Types for structured data
 
 When a map with a known shape is passed between functions, like the stock robot frame and robot nut strip place,
@@ -728,6 +734,7 @@ Onshape warns about a variable which is set but never used. Name one you don't n
   twice and leaving out a branch which throws or returns. Build each id's operations together, or give them other ids.
 - Annotation strings (names, descriptions) must be printable ASCII: no degree signs or curly quotes.
 - No comparisons with `true` or `false`; use the value, or `!` it.
+- No ternary in another's `:` branch without parentheses (see "Chained ternaries").
 - `LengthBoundSpec`s have an `(inch)` and a `(millimeter)` default (see "Length bounds").
 - No parameters which can be toleranced, directly or through std's predicates (see "No field tolerancing").
 - Precondition conditions may only use parameters, enum values, literals, and predicates.
