@@ -1,8 +1,8 @@
-import { Box } from "@mantine/core";
-import { ArrowClockwiseIcon } from "@phosphor-icons/react";
+import { Box, Loader } from "@mantine/core";
 import { lazy, type ReactNode, Suspense } from "react";
 import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 import { AppIcon } from "../../../components/app-icon";
+import { Rotate3dIcon } from "../../../components/rotate-3d-icon";
 import { IconSize } from "../../../lib/style-constants";
 import type { PartViewerProps } from "./part-viewer";
 import { type ModelSource, useMeshQuery } from "../queries";
@@ -20,35 +20,51 @@ interface PartModelProps {
     height: number;
     /** The thumbnail: shown while the viewer loads, and where it can't run. */
     children: ReactNode;
+    /** Another configuration is loading: a spinner takes the mark's place. */
+    isUpdating?: boolean;
 }
 
-/** A generated part's model in place of its thumbnail, marked as one that turns. */
+/** Where the mark sits in the frame around the model. */
+const CORNER = 10;
+
+/**
+ * A generated part's model in place of its thumbnail, marked as one that
+ * turns. The mark goes in the corner of the nearest positioned frame.
+ */
 export function PartModel(props: PartModelProps): ReactNode {
-    const { mesh, width, height, children } = props;
+    const { mesh, width, height, children, isUpdating = false } = props;
     return (
         <Suspense fallback={children}>
-            <Box pos="relative" w={width} h={height}>
-                <PartViewer
-                    mesh={mesh}
-                    width={width}
-                    height={height}
-                    fallback={children}
+            <PartViewer
+                mesh={mesh}
+                width={width}
+                height={height}
+                fallback={children}
+            />
+            {isUpdating ? (
+                <Loader
+                    pos="absolute"
+                    bottom={CORNER}
+                    right={CORNER}
+                    size={IconSize.MEDIUM}
                 />
+            ) : (
                 <Box
                     pos="absolute"
-                    top={0}
-                    right={0}
+                    bottom={CORNER}
+                    right={CORNER}
                     display="flex"
                     style={{ pointerEvents: "none" }}
                 >
                     <AppIcon
-                        icon={ArrowClockwiseIcon}
-                        size={IconSize.MEDIUM}
+                        icon={Rotate3dIcon}
+                        // A flat ring: its height is half its width.
+                        size={IconSize.CONTROL}
                         weight="bold"
                         color="dimmed"
                     />
                 </Box>
-            </Box>
+            )}
         </Suspense>
     );
 }

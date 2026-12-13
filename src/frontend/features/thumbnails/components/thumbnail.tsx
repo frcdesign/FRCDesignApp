@@ -410,14 +410,13 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
     );
     if (meshQuery.data !== undefined) {
         return (
-            <>
-                <PartModel mesh={meshQuery.data} {...heightAndWidth}>
-                    {image}
-                </PartModel>
-                {meshQuery.isPlaceholderData && (
-                    <Loader pos="absolute" bottom={15} right={15} size={18} />
-                )}
-            </>
+            <PartModel
+                mesh={meshQuery.data}
+                {...heightAndWidth}
+                isUpdating={meshQuery.isPlaceholderData}
+            >
+                {image}
+            </PartModel>
         );
     }
     if (!query.data) {

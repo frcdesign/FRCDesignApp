@@ -109,8 +109,9 @@ the large thumbnail:
    Otherwise it fetches the ticket's `meshUrl`.
 3. The thumbnail shows until the model is drawn. `PartViewer` opens from the
    thumbnail's view, fitted the same way, so the swap doesn't move the part.
-4. Dragging turns the model, and scrolling zooms it. A mark in the corner says
-   it turns. It is drawn only when it moves.
+4. Dragging turns the model, and scrolling zooms it. A 360 mark in the
+   frame's bottom-right corner says it turns. A spinner takes its place while
+   the next configuration loads. The model is drawn only when it moves.
 
 The thumbnail stays where the mesh fails to load, where three.js fails to
 load, and where the browser has no WebGL 2. Rows keep their small thumbnails.
