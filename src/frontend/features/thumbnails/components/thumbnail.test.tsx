@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {
     PartFileKind,
     RENDERER_VERSION
@@ -13,7 +14,8 @@ import {
 import { loadImage } from "../../../lib/api-client";
 import { ImageLoadError } from "../../../lib/errors";
 import { accessDataQueryKey } from "../../../lib/query-keys";
-import { renderMissing } from "../../generated-parts/renderer";
+import { loadMesh, renderMissing } from "../../generated-parts/renderer";
+import type { PageMesh } from "../../../../../fs/src/cli/page-mesh";
 import { CardThumbnail, PreviewImageCard } from "./thumbnail";
 
 vi.mock("../../../lib/api-client", async (importOriginal) => ({
@@ -24,8 +26,25 @@ vi.mock("../../../lib/api-client", async (importOriginal) => ({
 
 vi.mock("../../generated-parts/renderer", async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    renderMissing: vi.fn()
+    renderMissing: vi.fn(),
+    loadMesh: vi.fn()
 }));
+
+// jsdom has no WebGL; the viewer stands in as the model it would draw.
+vi.mock("../../generated-parts/components/part-viewer", () => ({
+    default: () => <div data-testid="part-model" />
+}));
+
+const MESH: PageMesh = {
+    primitives: [],
+    edges: "",
+    mateConnectors: [],
+    bounds: [
+        [0, 0, 0],
+        [1, 1, 1]
+    ],
+    metallic: 0
+};
 
 vi.mock("../../../lib/library", async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -78,12 +97,14 @@ beforeEach(() => {
         [PartFileKind.LARGE]: new Uint8Array([1, 2, 3]),
         [PartFileKind.SMALL]: new Uint8Array([4, 5, 6])
     });
+    vi.mocked(loadMesh).mockRejectedValue(new Error("No mesh"));
 });
 
 afterEach(() => {
     cleanup();
     vi.mocked(loadImage).mockReset();
     vi.mocked(renderMissing).mockReset();
+    vi.mocked(loadMesh).mockReset();
 });
 
 describe("PreviewImageCard signed out", () => {
@@ -98,6 +119,29 @@ describe("PreviewImageCard signed out", () => {
         expect(renderMissing).toHaveBeenCalledWith("ins", { size: "10_32" });
     });
 
+    it("shows a generated part's model once it loads", async () => {
+        vi.mocked(loadMesh).mockResolvedValue(MESH);
+        renderSignedOut(true);
+
+        expect(await screen.findByTestId("part-model")).toBeDefined();
+        expect(loadMesh).toHaveBeenCalledWith(
+            "ins",
+            { size: "10_32" },
+            expect.anything()
+        );
+    });
+
+    it("keeps the thumbnail when the model fails to load", async () => {
+        renderSignedOut(true);
+
+        await waitFor(() =>
+            expect(screen.getByRole("img").getAttribute("src")).toBe(
+                "blob:rendered"
+            )
+        );
+        expect(screen.queryByTestId("part-model")).toBeNull();
+    });
+
     it("shows the stored thumbnail for a part Onshape renders", async () => {
         renderSignedOut(false);
 
@@ -105,6 +149,7 @@ describe("PreviewImageCard signed out", () => {
             expect(screen.getByRole("img").getAttribute("src")).toBe(STORED_URL)
         );
         expect(renderMissing).not.toHaveBeenCalled();
+        expect(loadMesh).not.toHaveBeenCalled();
     });
 });
 
@@ -151,6 +196,32 @@ describe("CardThumbnail", () => {
                 expect.stringContaining(`r=${RENDERER_VERSION}`),
                 expect.anything()
             )
+        );
+    });
+
+    it("shows a search hit's model in its hover", async () => {
+        vi.mocked(loadMesh).mockResolvedValue(MESH);
+        const user = userEvent.setup();
+        renderWithProviders(
+            <CardThumbnail
+                smallThumbnailUrl={STORED_URL}
+                target={{
+                    ...generated,
+                    configurationKey: "size=10_32",
+                    renderSource: undefined,
+                    model: { insertableId: "ins", selection: { size: "10_32" } }
+                }}
+            />,
+            signedOutClient()
+        );
+
+        await user.hover(await screen.findByRole("img"));
+
+        expect(await screen.findByTestId("part-model")).toBeDefined();
+        expect(loadMesh).toHaveBeenCalledWith(
+            "ins",
+            { size: "10_32" },
+            expect.anything()
         );
     });
 });

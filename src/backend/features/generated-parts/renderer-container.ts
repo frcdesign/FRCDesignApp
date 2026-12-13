@@ -18,6 +18,8 @@ import {
 import {
     PART_FILE_KINDS,
     type PartFileKind,
+    RENDERER_VERSION,
+    RENDERER_VERSION_HEADER,
     renderSourceKey
 } from "./render-contract";
 
@@ -242,6 +244,13 @@ export class PartRenderer extends DurableObject<AppBindings> {
             });
         }
         if (response.ok) {
+            // A Container still running an older image renders as the old renderer did; a later try reaches a new one
+            const version = response.headers.get(RENDERER_VERSION_HEADER);
+            if (version !== String(RENDERER_VERSION)) {
+                throw new Error(
+                    `The renderer Container runs renderer ${version ?? "unknown"}, not ${RENDERER_VERSION}`
+                );
+            }
             return decodePartFiles(
                 response.headers.get(PART_FILES_HEADER),
                 await response.arrayBuffer()

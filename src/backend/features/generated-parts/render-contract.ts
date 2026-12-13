@@ -10,7 +10,7 @@ import type { ConfigurationKey } from "../configurations/contract";
  * built from. Part of each cached file's key, so a new renderer never serves an
  * old one's files (`scripts/featurescripts-bundle.test.ts` checks they match).
  */
-export const RENDERER_VERSION = 2;
+export const RENDERER_VERSION = 3;
 
 /** A rendered configuration's files, as `fs render` names them. */
 export enum PartFileKind {
@@ -64,6 +64,8 @@ export function partFileFolder(release: string, studio: string): string {
 /** POST /api/generated-parts/render-ticket: a configuration whose files are missing. */
 export interface RenderTicketIn {
     insertableId: string;
+    /** The caller's renderer: only one at the Worker's `RENDERER_VERSION` gets a ticket to upload. */
+    rendererVersion: number;
     /** The configuration, as the insert menu holds it; the default when undefined. */
     selection?: Record<string, string>;
 }
@@ -106,6 +108,9 @@ export interface RenderFailureIn {
     /** A crash is tried once more in a new worker; this is that second try. */
     retried: boolean;
 }
+
+/** The renderer Container's `RENDERER_VERSION`, on each render it answers. */
+export const RENDERER_VERSION_HEADER = "X-Renderer-Version";
 
 /** PUT /api/generated-parts/files/:kind, with the body's SHA-256 as hex. */
 export const RENDER_TICKET_HEADER = "X-Render-Ticket";

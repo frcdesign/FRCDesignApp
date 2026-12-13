@@ -113,7 +113,13 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
                               selection: {},
                               isGenerated: true
                           }
-                        : undefined
+                        : undefined,
+                model: insertable.isGenerated
+                    ? {
+                          insertableId: insertable.id,
+                          selection: match?.values ?? {}
+                      }
+                    : undefined
             }}
         />
     );

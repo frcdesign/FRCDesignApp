@@ -3,11 +3,12 @@ import {
     CONTENT_SHA256_HEADER,
     PartFileKind,
     RENDER_TICKET_HEADER,
+    RENDERER_VERSION,
     RenderFailureStage,
     type RenderTicketOut
 } from "@backend/features/generated-parts/render-contract";
 import { apiPost } from "../../lib/api-client";
-import { renderMissing } from "./renderer";
+import { loadMesh, renderMissing } from "./renderer";
 import { renderInWorker, UnbuildableError } from "./worker-client";
 
 vi.mock("../../lib/api-client", () => ({ apiPost: vi.fn() }));
@@ -103,7 +104,11 @@ describe("renderMissing", () => {
         await renderMissing("ins", { size: "10_32" });
 
         expect(apiPost).toHaveBeenCalledWith("/generated-parts/render-ticket", {
-            body: { insertableId: "ins", selection: { size: "10_32" } }
+            body: {
+                insertableId: "ins",
+                selection: { size: "10_32" },
+                rendererVersion: RENDERER_VERSION
+            }
         });
         expect(renderInWorker).toHaveBeenCalledWith({
             sourceUrl: TICKET.sourceUrl,
@@ -215,6 +220,37 @@ function reports(): unknown[] {
         )
         .map(([, options]) => options?.body);
 }
+
+describe("loadMesh", () => {
+    it("hands back the mesh it rendered, without fetching it", async () => {
+        vi.mocked(apiPost).mockResolvedValue({
+            ...TICKET,
+            ticket: undefined,
+            missing: [PartFileKind.LARGE, PartFileKind.MESH]
+        });
+
+        expect(await loadMesh("ins", { size: "10_32" })).toEqual({
+            primitives: []
+        });
+        expect(fetch).not.toHaveBeenCalled();
+    });
+
+    it("fetches the server's mesh when it has every file", async () => {
+        vi.mocked(apiPost).mockResolvedValue({ ...TICKET, missing: [] });
+        vi.mocked(fetch).mockResolvedValue(
+            Response.json({ primitives: [], edges: "" })
+        );
+
+        expect(await loadMesh("ins", { size: "10_32" })).toEqual({
+            primitives: [],
+            edges: ""
+        });
+        expect(renderInWorker).not.toHaveBeenCalled();
+        expect(fetch).toHaveBeenCalledWith(TICKET.meshUrl, {
+            signal: undefined
+        });
+    });
+});
 
 describe("renderMissing failures", () => {
     it("reports a crash and renders once more", async () => {

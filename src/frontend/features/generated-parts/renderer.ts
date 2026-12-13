@@ -4,8 +4,9 @@
  */
 import {
     CONTENT_SHA256_HEADER,
-    type PartFileKind,
+    PartFileKind,
     RENDER_TICKET_HEADER,
+    RENDERER_VERSION,
     type RenderFailureIn,
     RenderFailureStage,
     type RenderTicketIn,
@@ -15,6 +16,7 @@ import type {
     PartialSelection,
     Selection
 } from "@backend/features/configurations/contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import { apiPost } from "../../lib/api-client";
 import { renderInWorker, UnbuildableError } from "./worker-client";
 
@@ -170,16 +172,27 @@ async function renderWithRetry(
     }
 }
 
+interface Rendered {
+    ticket: RenderTicketOut;
+    files: MissingFiles;
+}
+
 async function render(
     insertableId: string,
     selection: Selection | undefined
-): Promise<MissingFiles> {
+): Promise<Rendered> {
     const ticket = await apiPost<RenderTicketOut>(
         "/generated-parts/render-ticket",
-        { body: { insertableId, selection } satisfies RenderTicketIn }
+        {
+            body: {
+                insertableId,
+                selection,
+                rendererVersion: RENDERER_VERSION
+            } satisfies RenderTicketIn
+        }
     );
     if (ticket.missing.length === 0) {
-        return {};
+        return { ticket, files: {} };
     }
     const cache = await openCache();
     const kept = await readKept(cache, ticket);
@@ -212,7 +225,7 @@ async function render(
             throw error;
         }
     }
-    return files;
+    return { ticket, files };
 }
 
 function definedValues(selection: PartialSelection): Selection {
@@ -223,17 +236,12 @@ function definedValues(selection: PartialSelection): Selection {
     );
 }
 
-const inFlight = new Map<string, Promise<MissingFiles>>();
+const inFlight = new Map<string, Promise<Rendered>>();
 
-/**
- * Renders here whatever of the configuration the server's cache lacks. Signed in, it resolves once the server holds
- * every file; signed out, the server holds only what it had. Throws `UnbuildableError` when the configuration doesn't
- * build.
- */
-export function renderMissing(
+function renderShared(
     insertableId: string,
-    selection?: PartialSelection
-): Promise<MissingFiles> {
+    selection: PartialSelection | undefined
+): Promise<Rendered> {
     const whole = selection && definedValues(selection);
     const key = JSON.stringify([
         insertableId,
@@ -247,4 +255,34 @@ export function renderMissing(
         inFlight.set(key, running);
     }
     return running;
+}
+
+/**
+ * Renders here whatever of the configuration the server's cache lacks. Signed in, it resolves once the server holds
+ * every file; signed out, the server holds only what it had. Throws `UnbuildableError` when the configuration doesn't
+ * build.
+ */
+export async function renderMissing(
+    insertableId: string,
+    selection?: PartialSelection
+): Promise<MissingFiles> {
+    return (await renderShared(insertableId, selection)).files;
+}
+
+/** The configuration's mesh: the server's, or else this browser's render, shared with any render of it running. */
+export async function loadMesh(
+    insertableId: string,
+    selection: PartialSelection,
+    signal?: AbortSignal
+): Promise<PageMesh> {
+    const { ticket, files } = await renderShared(insertableId, selection);
+    const rendered = files[PartFileKind.MESH];
+    if (rendered !== undefined) {
+        return JSON.parse(new TextDecoder().decode(rendered)) as PageMesh;
+    }
+    const response = await fetch(ticket.meshUrl, { signal });
+    if (!response.ok) {
+        throw new Error(`Mesh answered ${response.status}`);
+    }
+    return (await response.json()) as PageMesh;
 }

@@ -31,6 +31,11 @@ import { useIsFetchingConfiguration } from "../../insert/queries";
 import { useAccessData } from "../../auth/access-level";
 import { useIsConnectedToOnshape } from "../../../lib/onshape-params";
 import { m } from "../../../paraglide/messages";
+import {
+    PartModel,
+    PartModelPreview
+} from "../../generated-parts/components/part-model";
+import { type ModelSource, useMeshQuery } from "../../generated-parts/queries";
 
 const FIT_INSIDE_BOX = {
     objectFit: "contain",
@@ -68,6 +73,8 @@ interface ThumbnailTarget {
      * wherever it's given.
      */
     renderSource?: RenderSource;
+    /** The configuration a generated part's hover shows the model of; `renderSource`'s when omitted. */
+    model?: Pick<RenderSource, "insertableId" | "selection">;
 }
 
 interface CardThumbnailProps {
@@ -121,6 +128,17 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             loadRenderedImage(url, () => startRender(renderSource), signal);
     };
 
+    const modelOf = target?.isGenerated
+        ? (target.model ?? target.renderSource)
+        : undefined;
+    const modelSource: ModelSource | undefined = modelOf && {
+        insertableId: modelOf.insertableId,
+        selection: modelOf.selection,
+        microversionId: target!.microversionId,
+        configurationKey: target!.configurationKey
+    };
+    const largeSize = getHeightAndWidth(ThumbnailSize.LARGE, 0.6);
+
     return (
         <AppHoverCard
             openDelay={150}
@@ -128,6 +146,8 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             position="right"
             arrowSize={20}
             padding="xs"
+            // Held open while the model is turned.
+            interactive={modelSource !== undefined}
             target={
                 <Thumbnail
                     url={urlFor(ThumbnailSize.SMALL, smallThumbnailUrl)}
@@ -138,13 +158,15 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
                 />
             }
         >
-            <Thumbnail
-                url={urlFor(ThumbnailSize.LARGE, largeThumbnailUrl)}
-                fallbackUrl={fallbackFor(largeThumbnailUrl)}
-                heightAndWidth={getHeightAndWidth(ThumbnailSize.LARGE, 0.6)}
-                spinnerSize={48}
-                loadRendered={loaderFor(PartFileKind.LARGE)}
-            />
+            <PartModelPreview source={modelSource} {...largeSize}>
+                <Thumbnail
+                    url={urlFor(ThumbnailSize.LARGE, largeThumbnailUrl)}
+                    fallbackUrl={fallbackFor(largeThumbnailUrl)}
+                    heightAndWidth={largeSize}
+                    spinnerSize={48}
+                    loadRendered={loaderFor(PartFileKind.LARGE)}
+                />
+            </PartModelPreview>
         </AppHoverCard>
     );
 }
@@ -316,10 +338,18 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
     const targetElementType = useTargetElementType();
     // A generated part renders in this browser, so it needs no Onshape session.
     const isLive = signedIn || isGenerated;
-    const query = usePreviewThumbnail(
-        props,
-        signedIn,
-        !isFetchingConfiguration && !isPending && isLive
+    const isEnabled = !isFetchingConfiguration && !isPending && isLive;
+    const query = usePreviewThumbnail(props, signedIn, isEnabled);
+    const meshQuery = useMeshQuery(
+        isGenerated
+            ? {
+                  insertableId,
+                  microversionId,
+                  configurationKey: props.configurationKey,
+                  selection: props.selection
+              }
+            : undefined,
+        { keepPrevious: true, enabled: isEnabled }
     );
 
     const heightAndWidth = getHeightAndWidth(PREVIEW_SIZE, 0.7);
@@ -370,23 +400,33 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
             </PreviewBox>
         );
     }
+
+    const image = query.data ? (
+        <Box pos="relative" w={heightAndWidth.width} h={heightAndWidth.height}>
+            <img src={query.data} {...heightAndWidth} style={FIT_INSIDE_BOX} />
+        </Box>
+    ) : (
+        spinner
+    );
+    if (meshQuery.data !== undefined) {
+        return (
+            <>
+                <PartModel mesh={meshQuery.data} {...heightAndWidth}>
+                    {image}
+                </PartModel>
+                {meshQuery.isPlaceholderData && (
+                    <Loader pos="absolute" bottom={15} right={15} size={18} />
+                )}
+            </>
+        );
+    }
     if (!query.data) {
         return spinner;
     }
 
     return (
         <>
-            <Box
-                pos="relative"
-                w={heightAndWidth.width}
-                h={heightAndWidth.height}
-            >
-                <img
-                    src={query.data}
-                    {...heightAndWidth}
-                    style={FIT_INSIDE_BOX}
-                />
-            </Box>
+            {image}
             {/* What is on screen is the previous configuration's render, not
                 the one that was asked for. */}
             {query.isPlaceholderData && (

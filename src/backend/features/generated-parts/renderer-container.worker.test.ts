@@ -19,6 +19,7 @@ import {
     partFileCacheKey,
     PartFileKind,
     RENDERER_VERSION,
+    RENDERER_VERSION_HEADER,
     renderSourceKey
 } from "./render-contract";
 
@@ -47,6 +48,10 @@ function job(release: string, overrides: Partial<RenderJob> = {}): RenderJob {
 }
 
 function rendered(): Response {
+    return renderedBy(String(RENDERER_VERSION));
+}
+
+function renderedBy(version: string): Response {
     const files = PART_FILE_KINDS.map((kind) =>
         new TextEncoder().encode(`rendered ${kind}`)
     );
@@ -61,7 +66,9 @@ function rendered(): Response {
     const header = PART_FILE_KINDS.map(
         (kind, index) => `${kind}=${files[index].length}`
     ).join(",");
-    return new Response(body, { headers: { "X-Part-Files": header } });
+    return new Response(body, {
+        headers: { "X-Part-Files": header, [RENDERER_VERSION_HEADER]: version }
+    });
 }
 
 /** A renderer answering each request with `reply`, recording the bodies it was sent. */
@@ -196,6 +203,22 @@ describe("PartRenderer", () => {
 
         expect(fetch).toHaveBeenCalledTimes(MAX_ATTEMPTS);
         expect(error).toHaveBeenCalledOnce();
+    });
+
+    it("writes nothing a Container running another renderer sends, and tries again", async () => {
+        const release = `stale/${crypto.randomUUID()}`;
+        const { renderer } = fakeRenderer(() =>
+            renderedBy(String(RENDERER_VERSION - 1))
+        );
+
+        expect(await runQueue(release, renderer, [job(release)])).toBe(1);
+        for (const kind of PART_FILE_KINDS) {
+            expect(
+                await env.PARTS.head(
+                    partFileCacheKey(release, "bearing", KEY, kind)
+                )
+            ).toBeNull();
+        }
     });
 
     it("drops a configuration the renderer can't render without retrying", async () => {

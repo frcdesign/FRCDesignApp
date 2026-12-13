@@ -54,11 +54,12 @@ async function sha256(body: Uint8Array<ArrayBuffer>): Promise<string> {
 const app = () => createTestApp();
 
 async function ticketFor(
-    insertableId = TEST_PART_STUDIO_ID
+    insertableId = TEST_PART_STUDIO_ID,
+    rendererVersion = RENDERER_VERSION
 ): Promise<Response> {
     return app().request(
         "/api/generated-parts/render-ticket",
-        jsonRequest("POST", { insertableId }),
+        jsonRequest("POST", { insertableId, rendererVersion }),
         env
     );
 }
@@ -217,6 +218,19 @@ describe("render tickets and uploads", () => {
             elementId: "e-plain"
         });
         expect((await ticketFor("plain")).status).toBe(404);
+    });
+});
+
+describe("renderer versions", () => {
+    it("gives a browser running another renderer no ticket to upload", async () => {
+        const stale = await (
+            await ticketFor(TEST_PART_STUDIO_ID, RENDERER_VERSION - 1)
+        ).json<RenderTicketOut>();
+        expect(stale.ticket).toBeUndefined();
+        expect(stale.missing.length).toBeGreaterThan(0);
+
+        const current = await (await ticketFor()).json<RenderTicketOut>();
+        expect(current.ticket).toBeDefined();
     });
 });
 

@@ -57,6 +57,7 @@ function ticketSecret(c: AppContext): string {
 
 const ticketIn = z.object({
     insertableId: z.string().min(1),
+    rendererVersion: z.number().int().optional(),
     selection: selectionSchema
 });
 
@@ -99,7 +100,10 @@ renderRoutes.post(
                     )
             )
         );
-        const ticket = (await isSignedIn(c))
+        // A tab loaded before a deploy renders as the old renderer did, so it may not write the new one's keys
+        const canUpload =
+            body.rendererVersion === RENDERER_VERSION && (await isSignedIn(c));
+        const ticket = canUpload
             ? await signTicket(ticketSecret(c), {
                   id: crypto.randomUUID(),
                   ...cached,

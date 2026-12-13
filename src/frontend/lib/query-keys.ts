@@ -209,3 +209,12 @@ export function massReportQueryKey(assembly: ElementPath | undefined) {
         ]
     ];
 }
+
+/** A generated part's model, by the configuration it renders. */
+export function partMeshQueryKey(
+    insertableId: string,
+    microversionId: string,
+    configurationKey: string
+) {
+    return ["part-mesh", insertableId, microversionId, configurationKey];
+}

@@ -19,29 +19,32 @@ Parts modeled by hand aren't generated, whatever their configuration.
 
 ## Code map
 
-| Path                                                             | Role                                                                                          |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `src/backend/features/generated-parts/manifest.ts`               | `parseRecords`, `GeneratedFeature`: a studio's records and feature, as its release holds them |
-| `src/backend/features/generated-parts/records.ts`                | `generatedConfiguration`: a studio's records as placement stores them                         |
-| `src/backend/features/generated-parts/render-contract.ts`        | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe   |
-| `src/backend/features/generated-parts/parts-cache.ts`            | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`    |
-| `src/backend/features/generated-parts/generated-part.ts`         | `generatedPartOf`: an insertable's release and studio                                         |
-| `src/backend/features/generated-parts/render-routes.ts`          | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache  |
-| `src/backend/features/generated-parts/render-ticket.ts`          | `signTicket`, `verifyTicket`, `spendTicket`                                                   |
-| `src/backend/features/generated-parts/renderer-container.ts`     | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
-| `containers/renderer/`                                           | The renderer Container's image and server                                                     |
-| `src/frontend/features/generated-parts/renderer.ts`              | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in      |
-| `src/frontend/features/generated-parts/worker-client.ts`         | `renderInWorker`: the shared worker, replaced after a crash                                   |
-| `src/frontend/features/generated-parts/render-worker.ts`         | The Web Worker running the renderer                                                           |
-| `fs/src/cli/render-part.ts`                                      | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
-| `fs/src/cli/render-source.ts`                                    | `renderSource`: the render source a release record carries                                    |
-| `fs/src/cli/page-mesh.ts`                                        | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                              |
-| `src/backend/features/mass-analysis/generated-mass.ts`           | `withGeneratedMasses`: a generated part's mass from its render                                |
-| `src/backend/features/releases/place.ts`                         | `placeReleasedSets`: each studio placed from its set's release record                         |
-| `src/backend/features/load/load-insertable.ts`                   | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                   |
-| `src/backend/features/generated-parts/studios.ts`                | `StudioLocation`; client-safe                                                                 |
-| `src/frontend/components/generated-badge.tsx`                    | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header             |
-| `src/frontend/features/build-status/components/build-status.tsx` | Leaves out the configuration section for a generated part, which indexes every configuration  |
+| Path                                                               | Role                                                                                          |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `src/backend/features/generated-parts/manifest.ts`                 | `parseRecords`, `GeneratedFeature`: a studio's records and feature, as its release holds them |
+| `src/backend/features/generated-parts/records.ts`                  | `generatedConfiguration`: a studio's records as placement stores them                         |
+| `src/backend/features/generated-parts/render-contract.ts`          | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe   |
+| `src/backend/features/generated-parts/parts-cache.ts`              | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`    |
+| `src/backend/features/generated-parts/generated-part.ts`           | `generatedPartOf`: an insertable's release and studio                                         |
+| `src/backend/features/generated-parts/render-routes.ts`            | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache  |
+| `src/backend/features/generated-parts/render-ticket.ts`            | `signTicket`, `verifyTicket`, `spendTicket`                                                   |
+| `src/backend/features/generated-parts/renderer-container.ts`       | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
+| `containers/renderer/`                                             | The renderer Container's image and server                                                     |
+| `src/frontend/features/generated-parts/renderer.ts`                | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in      |
+| `src/frontend/features/generated-parts/queries.ts`                 | `useMeshQuery`: a configuration's model, rendered here on a miss                              |
+| `src/frontend/features/generated-parts/components/part-model.tsx`  | `PartModel`, `PartModelPreview`: the model in place of the large thumbnail                    |
+| `src/frontend/features/generated-parts/components/part-viewer.tsx` | `PartViewer`: the three.js viewer, loaded with the first model shown                          |
+| `src/frontend/features/generated-parts/worker-client.ts`           | `renderInWorker`: the shared worker, replaced after a crash                                   |
+| `src/frontend/features/generated-parts/render-worker.ts`           | The Web Worker running the renderer                                                           |
+| `fs/src/cli/render-part.ts`                                        | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
+| `fs/src/cli/render-source.ts`                                      | `renderSource`: the render source a release record carries                                    |
+| `fs/src/cli/page-mesh.ts`                                          | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                              |
+| `src/backend/features/mass-analysis/generated-mass.ts`             | `withGeneratedMasses`: a generated part's mass from its render                                |
+| `src/backend/features/releases/place.ts`                           | `placeReleasedSets`: each studio placed from its set's release record                         |
+| `src/backend/features/load/load-insertable.ts`                     | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                   |
+| `src/backend/features/generated-parts/studios.ts`                  | `StudioLocation`; client-safe                                                                 |
+| `src/frontend/components/generated-badge.tsx`                      | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header             |
+| `src/frontend/features/build-status/components/build-status.tsx`   | Leaves out the configuration section for a generated part, which indexes every configuration  |
 
 Each set's definition is a TypeScript module beside its FeatureScript. For the fasteners it's
 `featurescripts/fasteners/fastenerTables.ts`, which writes three things from
@@ -94,6 +97,23 @@ of its large thumbnail. The thumbnails are drawn from the same mesh, so writing
 it costs a render a few milliseconds. It isn't copied into `BLOB`:
 `GET /api/generated-parts/mesh` serves it from the parts cache, at the url a
 render ticket names (`meshUrl`).
+
+### Turning the model
+
+A generated part's hover card and insert preview show its model in place of
+the large thumbnail:
+
+1. Opening either calls `loadMesh`, which asks for a render ticket like any
+   render. It shares a running render of that configuration.
+2. A browser that rendered the configuration reads the `mesh` file it kept.
+   Otherwise it fetches the ticket's `meshUrl`.
+3. The thumbnail shows until the model is drawn. `PartViewer` opens from the
+   thumbnail's view, fitted the same way, so the swap doesn't move the part.
+4. Dragging turns the model, and scrolling zooms it. A mark in the corner says
+   it turns. It is drawn only when it moves.
+
+The thumbnail stays where the mesh fails to load, where three.js fails to
+load, and where the browser has no WebGL 2. Rows keep their small thumbnails.
 
 OpenCascade's WebAssembly is 50 MB, over a static asset's 25 MiB limit. The
 deploy uploads it to the parts cache (`opencascadeKey`), and the Worker serves
@@ -165,8 +185,9 @@ Onshape for nothing:
    configuration share one render.
 2. `POST /api/generated-parts/render-ticket` answers the release, studio,
    choices and the kinds the cache lacks. It copies any kind cached since the
-   placement to where the app serves it. Anyone may ask; only a signed-in
-   caller gets a ticket.
+   placement to where the app serves it. Anyone may ask. Only a signed-in
+   caller whose renderer is the Worker's `RENDERER_VERSION` gets a ticket: a
+   tab loaded before a deploy still renders, but uploads nothing.
 3. With nothing missing, that's all. Otherwise the Web Worker loads
    OpenCascade (once, from `wasmUrl`) and the render source (once a release),
    and renders the configuration.
@@ -203,7 +224,9 @@ studio and choices (`RenderFailureStage` names the step):
 at a time, in the background:
 
 1. It skips any configuration now cached.
-2. It starts the Container and renders each one.
+2. It starts the Container and renders each one. A reply whose
+   `X-Renderer-Version` isn't the Worker's `RENDERER_VERSION` writes nothing
+   and is tried again: an instance can run the old image after a deploy.
 3. It writes the cache as `container`, and copies the files to where the app
    serves them.
 
@@ -265,6 +288,8 @@ insert and fasten switch. The library list's rows don't mark it.
   outline. Anything that changes a render bumps `RENDERER_VERSION`.
 - Only a signed-in user, with a ticket the Worker signed for that key, or the
   renderer Container, writes the parts cache.
+- A file under a renderer version is that renderer's: a browser or Container
+  running another writes nothing.
 
 ## Failure and recovery
 
@@ -316,6 +341,12 @@ insert and fasten switch. The library list's rows don't mark it.
   static asset's limit. A build of only the classes the renderer uses needs
   Emscripten, which the repo doesn't build with yet. Served immutably, it's
   downloaded once a browser either way.
+- **A model only where it's looked at.** The hover card and insert preview
+  turn the model, since a 300 px thumbnail blurs at those sizes on a phone.
+  Rows keep their small thumbnails. three.js loads with the first model shown,
+  and each viewer gives its WebGL context back when it closes.
+- **Not a use.** Turning a model is a look at a part, like its hover, so it
+  records no analytics event.
 - **Its set and studio on the insertable, and the rest with the release.**
   An insertable knows which studio of which set it is, so its files and its
   place in a release are found from it. What belongs to the whole set (its
