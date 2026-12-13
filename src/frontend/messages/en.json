@@ -90,7 +90,7 @@
     "adminCardUsage": "Usage",
     "adminCardVisibleToUsers": "Visible to users",
     "adminCardHideTitle": "Hide elements",
-    "adminCardHideBody": "You are about to hide one or more elements. This will also permanently remove them from all users' favorites. Are you sure?",
+    "adminCardHideBody": "Hide these elements from users? Their favorites are kept for when they're shown again.",
     "adminCardHideConfirm": "Hide",
     "adminCardHideCancel": "Cancel",
     "adminCardShowing": [

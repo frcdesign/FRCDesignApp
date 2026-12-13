@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { insertables, users } from "../../db/schema";
@@ -1361,6 +1361,21 @@ describe("analytics routes", () => {
             expect(body.totals.favorites).toBe(2);
         });
 
+        it("leaves out a hidden part's favorites", async () => {
+            await seedTestData(db);
+            await db
+                .update(insertables)
+                .set({ isVisible: false })
+                .where(eq(insertables.id, TEST_PART_STUDIO_ID));
+
+            const res = await anonymousGet(
+                "/api/analytics/overview/usage?from=2026-01-01&to=2026-01-02"
+            );
+            const body: OverviewUsageOut = await res.json();
+
+            expect(body.totals.favorites).toBe(1);
+        });
+
         it("scopes the count to one library", async () => {
             await seedTestData(db);
 
@@ -1549,7 +1564,8 @@ describe("analytics routes", () => {
             await db.update(insertables).set({ isVisible: true });
             await seedPartStudio(db, {
                 id: "hidden",
-                elementId: "hidden-element"
+                elementId: "hidden-element",
+                isVisible: false
             });
 
             const res = await anonymousGet("/api/analytics/overview/health");

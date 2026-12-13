@@ -1,4 +1,4 @@
-import { and, asc, count, eq, max } from "drizzle-orm";
+import { and, asc, count, eq, max, sql } from "drizzle-orm";
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { cacheMiddleware } from "../../lib/cache";
@@ -54,13 +54,20 @@ async function getFavorites(
     userId: string,
     libraryId: LibraryId
 ): Promise<FavoritesData> {
+    // A hidden part's favorite is kept for when it is shown again, but never sent.
     const rows = await db
-        .select()
+        .select({
+            id: favorites.id,
+            insertableId: favorites.insertableId,
+            defaultSelection: favorites.defaultSelection
+        })
         .from(favorites)
+        .innerJoin(insertables, eq(insertables.id, favorites.insertableId))
         .where(
             and(
                 eq(favorites.userId, userId),
-                eq(favorites.libraryId, libraryId)
+                eq(favorites.libraryId, libraryId),
+                eq(insertables.isVisible, true)
             )
         )
         .orderBy(asc(favorites.sortOrder))
@@ -133,13 +140,17 @@ favoriteRoutes.post(
             .values({ id: userId, libraryId, createdAt: new Date() })
             .onConflictDoNothing();
 
-        // The highest order, not the count: deletes leave gaps.
+        // The highest order, not the count: deletes leave gaps. Hidden favorites
+        // hold an order but don't count toward the cap, since nobody can remove them.
         const existing = await db
             .select({
-                value: count(),
+                visible: count(
+                    sql`case when ${insertables.isVisible} then 1 end`
+                ),
                 highestOrder: max(favorites.sortOrder)
             })
             .from(favorites)
+            .innerJoin(insertables, eq(insertables.id, favorites.insertableId))
             .where(
                 and(
                     eq(favorites.userId, userId),
@@ -149,7 +160,7 @@ favoriteRoutes.post(
             .get();
 
         const sortOrder = (existing?.highestOrder ?? -1) + 1;
-        if ((existing?.value ?? 0) >= MAX_FAVORITES) {
+        if ((existing?.visible ?? 0) >= MAX_FAVORITES) {
             throw handledError(
                 `You can keep up to ${MAX_FAVORITES} favorites in a library. Remove one to add another.`,
                 HttpStatus.CONFLICT
@@ -198,12 +209,30 @@ favoriteRoutes.post(
     requireSignInMiddleware,
     validate("json", favoriteOrderBody),
     async (c) => {
+        const libraryId = getLibraryParam(c);
         const { favoriteOrder } = c.req.valid("json");
         const userId = await c.var.getUserId();
 
         const db = getDb(c.env.DB);
+        // The client never sees hidden favorites, so they follow the posted order.
+        const stored = await db
+            .select({ id: favorites.id })
+            .from(favorites)
+            .where(
+                and(
+                    eq(favorites.userId, userId),
+                    eq(favorites.libraryId, libraryId)
+                )
+            )
+            .orderBy(asc(favorites.sortOrder))
+            .all();
+        const listed = new Set(favoriteOrder);
+        const order = [
+            ...favoriteOrder,
+            ...stored.map((row) => row.id).filter((id) => !listed.has(id))
+        ];
         // Scoped to the owner, so someone else's favorite matches nothing.
-        const writes = favoriteOrder.map((id, i) =>
+        const writes = order.map((id, i) =>
             db
                 .update(favorites)
                 .set({ sortOrder: i })

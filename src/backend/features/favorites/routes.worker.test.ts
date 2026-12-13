@@ -77,7 +77,8 @@ async function fillFavorites(howMany: number) {
                 name: `Filler ${row.sortOrder}`,
                 elementType: ElementType.PART_STUDIO,
                 microversionId: "m-1",
-                versionId: "v-test"
+                versionId: "v-test",
+                isVisible: true
             }))
         );
         await db.insert(favorites).values(
@@ -273,6 +274,40 @@ describe("favorites routes", () => {
             );
         });
 
+        it("leaves out a hidden part's favorite, and returns it once shown", async () => {
+            await seedTestData(db);
+            const app = createTestApp();
+            const read = async () => {
+                const res = await app.request(
+                    favoritesUrl,
+                    jsonRequest("GET"),
+                    env
+                );
+                const body: FavoritesBody = await res.json();
+                return body.favoriteOrder.map(
+                    (id) => body.favorites[id].insertableId
+                );
+            };
+            const setVisible = (isVisible: boolean) =>
+                app.request(
+                    `/api/set-insertable-visibility/library/${TEST_LIBRARY_ID}`,
+                    jsonRequest("POST", {
+                        insertableIds: [TEST_PART_STUDIO_ID],
+                        isVisible
+                    }),
+                    env
+                );
+
+            expect((await setVisible(false)).status).toBe(200);
+            expect(await read()).toEqual([TEST_ASSEMBLY_ID]);
+
+            expect((await setVisible(true)).status).toBe(200);
+            expect(await read()).toEqual([
+                TEST_PART_STUDIO_ID,
+                TEST_ASSEMBLY_ID
+            ]);
+        });
+
         it("only returns the current user's favorites", async () => {
             await seedTestData(db);
             await seedFavorite(db, TEST_PART_STUDIO_ID, "other-user");
@@ -350,6 +385,31 @@ describe("favorites routes", () => {
                 message: expect.stringContaining(String(MAX_FAVORITES))
             });
             expect(await countFavorites()).toBe(MAX_FAVORITES);
+        });
+
+        it("leaves hidden favorites out of the cap, and orders past them", async () => {
+            await seedPartStudio(db);
+            await seedAssembly(db);
+            await fillFavorites(MAX_FAVORITES);
+            await db
+                .update(insertables)
+                .set({ isVisible: false })
+                .where(eq(insertables.id, "filler-insertable-0"));
+
+            const app = createTestApp();
+            const res = await app.request(
+                `${favoritesUrl}?insertableId=${TEST_ASSEMBLY_ID}&id=fav-past-hidden`,
+                jsonRequest("POST"),
+                env
+            );
+
+            expect(res.status).toBe(200);
+            const row = await db
+                .select()
+                .from(favorites)
+                .where(eq(favorites.id, "fav-past-hidden"))
+                .get();
+            expect(row?.sortOrder).toBe(MAX_FAVORITES);
         });
 
         it("still takes the one that lands exactly on the cap", async () => {
@@ -493,6 +553,36 @@ describe("favorites routes", () => {
                 .orderBy(asc(favorites.sortOrder))
                 .all();
             expect(rows.map((r) => r.id)).toEqual([favB, favA]);
+        });
+
+        it("puts the hidden favorites the client never sees after the posted order", async () => {
+            await fillFavorites(4);
+            await db
+                .update(insertables)
+                .set({ isVisible: false })
+                .where(eq(insertables.id, "filler-insertable-1"));
+            const app = createTestApp();
+
+            const res = await app.request(
+                `/api/favorite-order/library/${TEST_LIBRARY_ID}`,
+                jsonRequest("POST", {
+                    favoriteOrder: ["filler-3", "filler-0", "filler-2"]
+                }),
+                env
+            );
+            expect(res.status).toBe(200);
+
+            const rows = await db
+                .select()
+                .from(favorites)
+                .orderBy(asc(favorites.sortOrder))
+                .all();
+            expect(rows.map((r) => [r.id, r.sortOrder])).toEqual([
+                ["filler-3", 0],
+                ["filler-0", 1],
+                ["filler-2", 2],
+                ["filler-1", 3]
+            ]);
         });
 
         // One id per favorite they could hold, so the cap bounds the batch too.

@@ -34,7 +34,7 @@ inserts the user first if they have no row yet.
 ### Reading
 
 `GET /api/favorites/library/:libraryId` returns the caller's favorites in order.
-For each it makes the stored selection whole against the insertable's current
+It leaves out a favorite of a hidden insertable. For each it makes the stored selection whole against the insertable's current
 parameters (`toSelection`), and **derives** its configuration key and matching
 record, rather than storing them: a reload can move the defaults a key is
 measured against, and the record must match the saved configuration's part
@@ -47,9 +47,11 @@ number.
   (`namedValues`) and its key, so the row opens in that configuration before
   the refetch. The server stores the selection with `toStoredSelection`
   (whole, derivation variables removed). Past `MAX_FAVORITES` (250) answers 409.
+  The cap counts only favorites of visible insertables.
 - **Delete**, **reorder** and **set configuration**: every write is scoped to the
   caller's user id, so another user's favorite id matches nothing. A reorder is
-  one D1 batch.
+  one D1 batch. It puts the favorites the client never saw, those of hidden
+  insertables, after the posted order, keeping their own order.
 - The frontend applies each change optimistically and refetches on settle.
 
 ### Opening a favorite
@@ -75,6 +77,8 @@ menu offering it, a blue dot marks the ⋯ button and the item
   response.
 - A stored selection never holds a derivation variable.
 - Deleting an insertable deletes its favorites.
+- Hiding an insertable keeps its favorites. They are never sent while it is
+  hidden, and return when it is shown.
 
 ## Failure and recovery
 
@@ -89,5 +93,9 @@ menu offering it, a blue dot marks the ⋯ button and the item
   a follow-up edit before the refetch hits the right row.
 - **Derived keys.** Storing a key would go stale the moment a reload changed the
   element's defaults.
+- **Hiding keeps favorites.** The rows stay so a part can be shown again, or its
+  favorites moved to a replacement, without losing them. Hidden favorites go
+  after the visible ones on a reorder, so a part shown again lands at the end
+  of the list.
 
 _Last reviewed: 2026-09-27_

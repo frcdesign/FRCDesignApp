@@ -645,9 +645,9 @@ Type Description"` is already written for every released feature, and is
   gathers what an editor can see and change about it behind one icon; the
   same shape keeps the switch, the version and the problems together, and
   out of a user's way.
-- **Hiding keeps favorites.** A library's hide removes the part from everyone's
-  favorites; a FeatureScript's leaves them, only left out of the list while
-  hidden, so showing it again loses nothing. A new feature starts shown: a
+- **Hiding keeps favorites.** A hidden feature's favorites are left out of the
+  list while it is hidden, so showing it again loses nothing. A library's hide
+  does the same. A new feature starts shown: a
   release is already reviewed in its pull request.
 - **Favorites without a configuration or an order.** A feature has nothing to
   configure, and a list this short is ordered well enough by when each was

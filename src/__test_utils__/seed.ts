@@ -160,6 +160,7 @@ export async function seedInsertable(
         elementType,
         name: `Test ${elementType}`,
         microversionId: "mv-1",
+        isVisible: true,
         ...overrides
     };
     await db.insert(insertables).values(values).onConflictDoNothing();

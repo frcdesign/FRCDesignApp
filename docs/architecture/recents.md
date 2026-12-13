@@ -94,8 +94,7 @@ removed by hand, since later inserts push it out.
 - A row stores only the selection, never a key or anything else derived from
   it; the key and record are derived per response.
 - A stored selection never holds a derivation variable.
-- Deleting an insertable deletes its recents; hiding one deletes them too, as it
-  does favorites.
+- Deleting an insertable deletes its recents; hiding one deletes them too.
 - Recording a recent never fails an insert.
 
 ## Failure and recovery
