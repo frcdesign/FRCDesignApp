@@ -37,7 +37,7 @@ https://staging.frcdesign.org/api/releases" for each set, and on staging:
 [architecture/releases.md](./architecture/releases.md#building-it), which
 places part sets from records alone, and adopts no row a load made. So
 production takes its first records from the commit before it, which still
-adopts: each placed fastener keeps its row's id, and with it its favorites
+adopts: each placed fastener keeps its row's id, and with it its saved parts
 and recents. Ship that commit, not `staging`'s head.
 
 1. List what would move, as [AGENTS.md](../AGENTS.md#pushing-to-main) says,
@@ -67,7 +67,7 @@ and recents. Ship that commit, not `staging`'s head.
 
 **It worked** if production's `/api/releases` counts every released
 FeatureScript and part set, and production's fasteners still insert, with the
-favorites they had. In PowerShell:
+saved parts they had. In PowerShell:
 `(Invoke-RestMethod https://app.frcdesign.org/api/releases).records.Count`; in
 a POSIX shell:
 `curl -s https://app.frcdesign.org/api/releases | jq '.records | length'`.

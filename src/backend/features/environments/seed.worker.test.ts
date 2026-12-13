@@ -9,7 +9,7 @@ import {
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
 import {
-    favorites,
+    savedParts,
     groups,
     insertables,
     libraries,
@@ -126,7 +126,7 @@ describe("finalizing the seed", { timeout: 30_000 }, () => {
 
         expect(result.events).toBeGreaterThan(0);
         expect(await db.select().from(onshapeWebhooks)).toEqual([]);
-        expect(await db.select().from(favorites)).toEqual([]);
+        expect(await db.select().from(savedParts)).toEqual([]);
         expect((await db.select().from(dailyMetrics)).length).toBeGreaterThan(
             0
         );

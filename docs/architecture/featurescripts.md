@@ -8,7 +8,7 @@ still the design below.
 A tab of the app, beside the libraries, that lists the released FeatureScripts
 in the public frontend document (`frontend` in `fs.toml`),
 grouped by category, such as Lightening or Parts. It shows each one by its icon and name, lets a
-signed-in person favorite it, opens it onto
+signed-in person save it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
 GitHub, and takes feedback on it, as a part's **Report an issue** does. What it
@@ -228,22 +228,23 @@ interface FeatureScriptSection {
 
 Under `src/frontend/features/featurescripts/components/`:
 
-- `featurescript-list.tsx` — Favorites and the category sections, filtered
+- `featurescript-list.tsx` — **Saved** and the category sections, filtered
   by `featurescript-search-bar.tsx`, the navbar's search, through the
   `useFeatureScriptsSearch` store (`src/frontend/features/featurescripts/search.ts`).
-- `featurescript-favorite-button.tsx` — the heart. Favoriting has no menu
-  item: the heart is on every row and in the popup.
+- `featurescript-save-button.tsx` — `FeatureScriptSaveButton`, the bookmark,
+  filled once saved. Saving has no menu item: the bookmark is on every row and
+  in the popup.
 - `featurescript-menu-items.tsx` — `FeatureScriptMenuItems`, the one menu a
   row's ⋯ and right-click and the popup's ⋯ share: only what no button beside
   it does, **Get FeatureScript**, **Open example** and **View code**, the
-  popup's leaving out **Open example**, its own button. Adding and favoriting
+  popup's leaving out **Open example**, its own button. Adding and saving
   are the buttons'.
 - `featurescript-card.tsx` — a row: the icon inline before the name and the
   owner's card, then, in `ItemRow`'s `actions`, an outlined **Add** and the
-  heart, and last the ⋯ menu.
+  bookmark, and last the ⋯ menu.
 - `featurescript-menu.tsx` — the popup a row opens: the example's thumbnail
   as a hero image across the top, the whole description, and a footer with
-  the heart, the owner's card and a ⋯, as the insert menu's has, then **Open
+  the bookmark, the owner's card and a ⋯, as the insert menu's has, then **Open
   example** and **Add to Part Studio**.
 - `featurescript-add-button.tsx` — the row's outlined **Add**
   (`RowActionButton`, in `src/frontend/components/row-action-button.tsx`) or
@@ -254,7 +255,7 @@ Under `src/frontend/features/featurescripts/components/`:
   warning when it has a problem) opening a hover card with the same sections: **Build
   checks**, each problem as a tinted callout with how to fix it, shown only
   when there is one; **Settings**, with **Visible to users** and the
-  **Version**; and **Usage**, with adds, users and favorites from
+  **Version**; and **Usage**, with adds, users and saves from
   `GET /api/featurescripts/stats`, fetched only while it is open. The sections
   open and close with the admin card's, as one setting. Nothing for anyone
   else.
@@ -401,9 +402,9 @@ place, so only step 1 can find its example.
    library is. Hovering the page picker fetches the versions ahead, so picking
    the tab has nothing to wait for.
    The client leaves out the features the owner hid (`isHidden`) unless the
-   owner is looking. A favorite of a hidden feature is kept, and left out of
+   owner is looking. A save of a hidden feature is kept, and left out of
    the list with it.
-3. `FeatureScriptList` shows **Favorites** first, when the signed-in caller
+3. `FeatureScriptList` shows **Saved** first, when the signed-in caller
    has any, then one section per category (`groupByCategory`), in
    `categories.ts`'s order, and **Other** last for the features it doesn't
    list. Each section opens and closes on its own; a new one starts open.
@@ -411,12 +412,12 @@ place, so only step 1 can find its example.
    the list on the client, every word against the name and the description,
    which the rows don't show but the popup does: it is a few dozen features,
    not an index's worth.
-   While searching, Favorites is left out, so each match shows once, in its
+   While searching, Saved is left out, so each match shows once, in its
    category.
-5. The heart on a row, its ⋯ menu, and the popup's favorites or unfavorites
-   the feature, shown at once and put right by the refetch of
-   `GET /api/featurescripts/favorites`. Signed out, there is no heart and no
-   Favorites.
+5. The bookmark on a row and in the popup saves or unsaves the feature, shown
+   at once and put right by the refetch of
+   `GET /api/featurescripts/favorites`. Signed out, there is no bookmark and no
+   Saved.
 6. Each card shows the feature's icon inline before its name, at the size
    of a line of text. `/api/featurescripts/icons/:hash` serves it from R2
    as `image/svg+xml`, immutable under its hash, with
@@ -538,9 +539,10 @@ What this area reuses, and what each needed to stop assuming a library.
 | `record` in analytics                                             | `FEATURE_ADD`, with its own columns and rollups                                          |
 | The feedback form, `POST /api/feedback`                           | A `FEATURESCRIPT` source, topic and forum, and `featureScript` beside `part` in the body |
 
-Favorites are the area's own, since a library's reference insertables and
-carry a configuration a feature doesn't have; they reuse the library's heart
-(`FavoriteIcon`, `UnfavoriteIcon`). Recents stay the library's: a list this
+Saves are the area's own, since a library's reference insertables and
+carry a configuration a feature doesn't have; they reuse the library's bookmark
+(`SavedIcon`). The UI says "Saved", never "saved parts"; storage and routes
+keep the name favorites. Recents stay the library's: a list this
 short has little use for them.
 
 ## Invariants
@@ -625,7 +627,7 @@ Type Description"` is already written for every released feature, and is
 - **A thumbnail as the hero, an icon in the list.** A list of features reads
   by name, and the icon is what Onshape's own toolbar shows beside one; the
   example is what a feature does, worth the space only once one is chosen.
-- **A menu holds what no button does.** Adding and favoriting each have a
+- **A menu holds what no button does.** Adding and saving each have a
   button on the row and in the popup, so their menus leave them out rather
   than offer the same action twice.
 - **Feedback through the one form.** A FeatureScript report differs from a
@@ -645,13 +647,15 @@ Type Description"` is already written for every released feature, and is
   gathers what an editor can see and change about it behind one icon; the
   same shape keeps the switch, the version and the problems together, and
   out of a user's way.
-- **Hiding keeps favorites.** A hidden feature's favorites are left out of the
+- **Hiding keeps saves.** A hidden feature's saves are left out of the
   list while it is hidden, so showing it again loses nothing. A library's hide
   does the same. A new feature starts shown: a
   release is already reviewed in its pull request.
-- **Favorites without a configuration or an order.** A feature has nothing to
-  configure, and a list this short is ordered well enough by when each was
-  favorited.
+- **One save per feature, without a configuration or an order.** A feature
+  has nothing to configure, and a list this short is ordered well enough by
+  when each was saved. Should features take default options, a save can take
+  a saved part's shape: a name, a selection and an order
+  ([saved-parts.md](./saved-parts.md)).
 - **Opens aren't counted.** Only an add is recorded; counting how often a
   feature's popup is opened would need a call from the client for each,
   and can be added beside `FEATURE_ADD` if adds alone don't say enough.

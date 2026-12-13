@@ -112,12 +112,12 @@ function UsageStats(props: UsageStatsProps): ReactNode {
         <SimpleGrid cols={3} spacing="xs">
             <Stat label={m.adminCardUses()} value={total?.useCount} />
             <Stat label={m.adminCardPerMonth()} value={total?.usesPerMonth} />
-            <Stat label={m.adminCardFavorites()} value={total?.favorites} />
+            <Stat label={m.adminCardSavers()} value={total?.savers} />
         </SimpleGrid>
     );
 }
 
-type UsageTotal = Pick<PartUsageOut, "useCount" | "usesPerMonth" | "favorites">;
+type UsageTotal = Pick<PartUsageOut, "useCount" | "usesPerMonth" | "savers">;
 
 /** Undefined when the report lists none of them, as for a part added since it ran. */
 function totalUsage(
@@ -130,7 +130,7 @@ function totalUsage(
     return {
         useCount: sum(listed, (part) => part.useCount),
         usesPerMonth: sum(listed, (part) => part.usesPerMonth),
-        favorites: sum(listed, (part) => part.favorites)
+        savers: sum(listed, (part) => part.savers)
     };
 }
 

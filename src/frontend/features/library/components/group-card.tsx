@@ -180,7 +180,7 @@ function DeleteGroupMenuItem(props: DeleteGroupMenuItemProps): ReactNode {
     const confirmDelete = () => {
         openDeleteConfirm({
             title: "Delete group",
-            text: `Are you sure you want to delete ${name}? All favorites which reference it will be permanently deleted.`,
+            text: `Are you sure you want to delete ${name}? All saved parts which reference it will be permanently deleted.`,
             confirmLabel: "Delete group",
             onConfirm: () => mutation.mutate()
         });

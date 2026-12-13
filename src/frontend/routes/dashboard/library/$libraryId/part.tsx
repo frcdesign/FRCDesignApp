@@ -129,8 +129,8 @@ function ReportBody({
                     value={formatCount(report.uniqueUsers)}
                 />
                 <SummaryCard
-                    label={m.dashboardPartFavorites()}
-                    value={formatCount(report.favorites)}
+                    label={m.dashboardPartSavers()}
+                    value={formatCount(report.savers)}
                 />
                 <SummaryCard
                     label={METRICS.assemblyFraction.label}

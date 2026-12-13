@@ -39,7 +39,7 @@ need. These work without signing in; `{date}`s are like `2026-01-31`:
 | `/analytics/health/library/{library}?v={version}` | How many of its parts have errors or warnings |
 | `/search-db/library/{library}?v={version}` | The app's search index (a serialized MiniSearch index of part names, groups, and part numbers) |
 
-Others (`/build-status/library/{library}`, `/job-status/library/{library}`, and `/favorites/library/{library}`) need
+Others (`/build-status/library/{library}`, `/job-status/library/{library}`, and `/saved-parts/library/{library}`) need
 signing in to Onshape. Libraries are `frc-design-lib`, `config-lib`, and `mkcad`. A part's page in the app, like
 `https://app.frcdesign.org/app/library/frc-design-lib?part={insertable id}`, shows the options its configuration
 endpoint returns. It rejects some clients by their user agent (Python's `urllib`, for one); `curl` works.

@@ -104,7 +104,7 @@ interface UsageStatsProps {
 /** Mounted only while Usage is open, so the stats are fetched only then. */
 function UsageStats(props: UsageStatsProps): ReactNode {
     const stats = useFeatureScriptStatsQuery();
-    // Absent from a loaded answer means nobody has added or favorited it yet.
+    // Absent from a loaded answer means nobody has added or saved it yet.
     const feature =
         stats.data &&
         (stats.data[props.featureId] ?? { adds: 0, users: 0, favorites: 0 });
@@ -113,7 +113,7 @@ function UsageStats(props: UsageStatsProps): ReactNode {
             <Stat label={m.featureScriptsAdds()} value={feature?.adds} />
             <Stat label={m.featureScriptsUsers()} value={feature?.users} />
             <Stat
-                label={m.featureScriptsFavoritesCount()}
+                label={m.featureScriptsSavesCount()}
                 value={feature?.favorites}
             />
         </SimpleGrid>

@@ -279,7 +279,7 @@ describe("insertable routes", () => {
             jsonRequest("POST", {
                 targetPath,
                 configuration: undefined,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false
             }),
             env
@@ -308,7 +308,7 @@ describe("insertable routes", () => {
             jsonRequest("POST", {
                 targetPath,
                 configuration: undefined,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false,
                 source: UseSource.GROUP_SEARCH
             }),
@@ -328,7 +328,7 @@ describe("insertable routes", () => {
             `/api/add-to-part-studio/insertable/${TEST_PART_STUDIO_ID}`,
             jsonRequest("POST", {
                 targetPath,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false,
                 source: UseSource.UNKNOWN
             }),
@@ -349,7 +349,7 @@ describe("insertable routes", () => {
             `/api/add-to-part-studio/insertable/${TEST_PART_STUDIO_ID}`,
             jsonRequest("POST", {
                 targetPath,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false
             }),
             env
@@ -412,7 +412,7 @@ describe("insertable routes", () => {
             jsonRequest("POST", {
                 targetPath,
                 configuration: undefined,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false
             }),
             env
@@ -432,7 +432,7 @@ describe("insertable routes", () => {
                 targetPath,
                 configuration: undefined,
                 fasten: false,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false
             }),
             env
@@ -641,7 +641,7 @@ describe("insertable routes", () => {
                 targetPath,
                 configuration: undefined,
                 fasten,
-                isFavorite: false,
+                isSaved: false,
                 isQuickInsert: false
             }),
             env

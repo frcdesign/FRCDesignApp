@@ -8,7 +8,7 @@ import { equalsIgnoreCase } from "@backend/lib/text";
 import { mergePositions, type Position } from "../lib/highlight";
 import styles from "../lib/styles.module.css";
 
-/** Not `SearchHit`: a favorites row fills this without a query. */
+/** Not `SearchHit`: a saved part's row fills this without a query. */
 export interface RowMatch {
     /** Where the query matched inside the row's title; empty when none ran. */
     positions: Position[];

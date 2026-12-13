@@ -7,10 +7,10 @@ import { InsertableOut } from "@backend/features/library/contract";
 import { UseSource } from "@backend/features/analytics/usage";
 import { openInsertMenu } from "../../insert/open-insert-menu";
 import {
-    FavoriteButton,
-    FavoriteInsertableItem
-} from "../../favorites/components/favorite-button";
-import { useFavorite } from "../../favorites/queries";
+    SavePartButton,
+    SavePartItem
+} from "../../saved-parts/components/save-button";
+import { useSavedPartsFor } from "../../saved-parts/queries";
 import {
     CardTitle,
     ItemRow,
@@ -37,7 +37,7 @@ interface RecentCardProps {
 export function RecentCard(props: RecentCardProps): ReactNode {
     const { insertable, recent, searchHit } = props;
 
-    const favorite = useFavorite(insertable.id);
+    const isSaved = useSavedPartsFor(insertable.id).length > 0;
     const isHidden = useIsInsertableHidden(insertable);
     const isAssemblyInPartStudio = useIsAssemblyInPartStudio(
         insertable.elementType
@@ -108,14 +108,14 @@ export function RecentCard(props: RecentCardProps): ReactNode {
                     <QuickInsertButton
                         insertable={insertable}
                         selection={recent.selection}
-                        isFavorite={favorite !== undefined}
+                        isSaved={isSaved}
                         source={UseSource.RECENTS}
                     />
-                    <FavoriteButton
-                        favorite={favorite}
+                    <SavePartButton
                         insertable={insertable}
                         selection={recent.selection}
                         configurationKey={recent.configurationKey}
+                        source={UseSource.RECENTS}
                     />
                 </Group>
             }
@@ -134,22 +134,22 @@ interface RecentMenuItemsProps {
 function RecentMenuItems(props: RecentMenuItemsProps): ReactNode {
     const { insertable, recent } = props;
 
-    const favorite = useFavorite(insertable.id);
+    const isSaved = useSavedPartsFor(insertable.id).length > 0;
 
     return (
         <>
             <DownloadStepMenuSection
                 insertable={insertable}
                 selection={recent.selection}
-                isFavorite={favorite !== undefined}
+                isSaved={isSaved}
                 source={UseSource.RECENTS}
             />
-            <MenuSection label={m.libraryMenuFavorites()}>
-                <FavoriteInsertableItem
-                    favorite={favorite}
+            <MenuSection label={m.libraryMenuSaved()}>
+                <SavePartItem
                     insertable={insertable}
                     selection={recent.selection}
                     configurationKey={recent.configurationKey}
+                    source={UseSource.RECENTS}
                 />
             </MenuSection>
             <MenuSection label={m.libraryMenuDocument()}>

@@ -415,7 +415,7 @@ const toEvent = (
         insertableId: insertable?.id ?? null,
         targetElementType: row.target as ElementType,
         selection: legacySelection(logged, parameters),
-        isFavorite: row.is_favorite === "true",
+        isSaved: row.is_favorite === "true",
         isQuickInsert: row.quick_insert === "true",
         source: UseSource.UNKNOWN,
         fasten: row.fasten === "true",

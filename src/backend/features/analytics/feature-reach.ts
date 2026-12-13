@@ -45,8 +45,8 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         // Nobody to count among a week's users.
         return event.userId === SIGNED_OUT_USER_ID ? [] : [AppFeature.REPORT];
     }
-    if (event.type === EventType.DEFAULT_SELECTION) {
-        return [AppFeature.DEFAULT_CONFIGURATION];
+    if (event.type === EventType.SAVED_SELECTION) {
+        return [AppFeature.SAVED_CONFIGURATION];
     }
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
@@ -80,8 +80,8 @@ function sourceFeature(source: UseSource): AppFeature | undefined {
         case UseSource.SEARCH:
         case UseSource.GROUP_SEARCH:
             return AppFeature.SEARCH;
-        case UseSource.FAVORITES:
-            return AppFeature.FAVORITES;
+        case UseSource.SAVED:
+            return AppFeature.SAVED;
         case UseSource.RECENTS:
             return AppFeature.RECENTS;
         case UseSource.BROWSE:

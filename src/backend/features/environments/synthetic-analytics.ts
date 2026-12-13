@@ -90,7 +90,7 @@ export function syntheticEvents(
                         ? null
                         : pick(Object.values(ElementType)),
                     source: pick(Object.values(UseSource)),
-                    isFavorite: random() < 0.2,
+                    isSaved: random() < 0.2,
                     isQuickInsert: random() < 0.3,
                     fasten: random() < 0.4,
                     fastenable: true,
@@ -167,7 +167,7 @@ export function syntheticEvents(
         if (random() < 0.2 && parts.length > 0) {
             const part = pick(parts);
             events.push(
-                event(EventType.DEFAULT_SELECTION, {
+                event(EventType.SAVED_SELECTION, {
                     libraryId: part.libraryId,
                     insertableId: part.insertableId,
                     selection: {}
@@ -197,7 +197,7 @@ const EMPTY_EVENT: Omit<
     insertableId: null,
     targetElementType: null,
     selection: null,
-    isFavorite: null,
+    isSaved: null,
     isQuickInsert: null,
     source: null,
     fasten: null,

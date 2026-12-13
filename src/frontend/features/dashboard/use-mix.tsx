@@ -19,8 +19,8 @@ function sourceLabel(source: UseSource): string {
             return m.dashboardSourceGroupSearch();
         case UseSource.BROWSE:
             return m.dashboardSourceBrowse();
-        case UseSource.FAVORITES:
-            return m.dashboardSourceFavorites();
+        case UseSource.SAVED:
+            return m.dashboardSourceSaved();
         case UseSource.RECENTS:
             return m.dashboardSourceRecents();
         case UseSource.AUTO_ASSEMBLY:

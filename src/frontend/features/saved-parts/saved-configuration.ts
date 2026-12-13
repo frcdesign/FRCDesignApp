@@ -1,13 +1,13 @@
-import type { Favorite } from "@backend/features/favorites/contract";
+import type { SavedPart } from "@backend/features/saved-parts/contract";
 import { sameSelection } from "@backend/features/configurations/selection";
 import type { SelectionReport } from "../insert/components/configurations";
 
-/** The favorite's saved configuration where it has one, else the element's own. */
-export function isDefaultConfiguration(
-    favorite: Favorite | undefined,
+/** Whether the configuration on screen is the one the menu opened on: the saved part's, else the element's own. */
+export function isOpeningConfiguration(
+    savedPart: SavedPart | undefined,
     report: SelectionReport
 ): boolean {
-    const saved = favorite?.defaultSelection;
+    const saved = savedPart?.selection;
     // Exact: saving would store this selection, so any difference is a change.
     return saved
         ? sameSelection(report.stored, saved)

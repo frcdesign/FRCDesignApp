@@ -26,19 +26,19 @@ fixed wording, kept in the code.
 
 ## Menus
 
-| String                                     | Kind          | Where                                         | When                                                  | Review    |
-| ------------------------------------------ | ------------- | --------------------------------------------- | ----------------------------------------------------- | --------- |
-| "Configuration" / "Favorites" / "Document" | Menu sections | A part's menu; a favorite's and a recent's    | As each applies                                       |           |
-| "Update references"                        | Menu item     | The Admin section of a part's or group's menu | An editor or above                                    | **⚑** New |
-| "Updating references..."                   | Loading toast |                                               | While the update runs                                 | **⚑** New |
-| "Updated references."                      | Success toast |                                               | Something moved                                       | **⚑** New |
-| "References are already up to date."       | Success toast |                                               | Nothing was out of date                               | **⚑** New |
-| "Failed to update references."             | Error toast   |                                               | The update failed for a reason the server didn't word | **⚑** New |
+| String                               | Kind          | Where                                         | When                                                  | Review                                                 |
+| ------------------------------------ | ------------- | --------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------ |
+| "Saved" / "Document"                 | Menu sections | A part's menu; a saved part's and a recent's  | As each applies                                       | **⚑** "Saved" was "Favorites"; "Configuration" is gone |
+| "Update references"                  | Menu item     | The Admin section of a part's or group's menu | An editor or above                                    | **⚑** New                                              |
+| "Updating references..."             | Loading toast |                                               | While the update runs                                 | **⚑** New                                              |
+| "Updated references."                | Success toast |                                               | Something moved                                       | **⚑** New                                              |
+| "References are already up to date." | Success toast |                                               | Nothing was out of date                               | **⚑** New                                              |
+| "Failed to update references."       | Error toast   |                                               | The update failed for a reason the server didn't word | **⚑** New                                              |
 
 ## Row buttons
 
-Every part row (a group's, Favorites', Recently Used's) carries the same
-outlined button, before its heart and ⋯; the button is
+Every part row (a group's, Saved's, Recently Used's) carries the same
+outlined button, before its bookmark and ⋯; the button is
 `src/frontend/features/insert/components/quick-insert-button.tsx`. It is the
 only quick insert: the menus offer none. In an assembly it fastens wherever
 the part has a mate connector, whatever the insert menu's **Fasten** is set to.

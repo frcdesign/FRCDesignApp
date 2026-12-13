@@ -76,7 +76,7 @@ type UseColumns = Omit<
 export const NOT_A_USE: UseColumns = {
     targetElementType: null,
     selection: null,
-    isFavorite: null,
+    isSaved: null,
     isQuickInsert: null,
     source: null,
     fasten: null,

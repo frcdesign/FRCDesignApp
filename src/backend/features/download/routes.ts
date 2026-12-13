@@ -46,7 +46,7 @@ downloadRoutes.use("/step-file/*", cacheMiddleware());
 
 const stepExportBody = z.object({
     selection: selectionSchema,
-    isFavorite: z.boolean().default(false),
+    isSaved: z.boolean().default(false),
     source: z.enum(CLIENT_USE_SOURCES).default(UseSource.BROWSE)
 });
 
@@ -89,7 +89,7 @@ downloadRoutes.post(
                 insertableId,
                 selection,
                 parameters,
-                isFavorite: body.isFavorite,
+                isSaved: body.isSaved,
                 source: body.source
             });
 

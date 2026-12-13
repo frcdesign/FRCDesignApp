@@ -9,8 +9,8 @@ export function toInsertablePath(insertableId: string): string {
     return `/insertable/${insertableId}`;
 }
 
-export function toFavoritePath(favoriteId: string): string {
-    return `/favorite/${favoriteId}`;
+export function toSavedPartPath(savedPartId: string): string {
+    return `/saved-part/${savedPartId}`;
 }
 
 export function toWorkspaceLinkPath(linkId: string): string {

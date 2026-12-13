@@ -34,7 +34,7 @@ function day(index: number, values: Partial<DailyMetricPoint> = {}) {
         uses: 0,
         appOpens: 0,
         activeUsers: 0,
-        favoriteUses: 0,
+        savedUses: 0,
         targets: emptyTargets(),
         ...values
     };

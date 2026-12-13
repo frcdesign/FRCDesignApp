@@ -9,7 +9,7 @@ import { eq } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
 import {
-    favorites,
+    savedParts,
     groups,
     insertables,
     libraries,
@@ -174,7 +174,7 @@ export async function finalizeSeed(
     }
     await db.batch([
         db.delete(onshapeWebhooks),
-        db.delete(favorites),
+        db.delete(savedParts),
         db.delete(recentInserts),
         db.delete(users),
         db.delete(workspaceLinks),

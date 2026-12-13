@@ -4,7 +4,7 @@ import { UseSource } from "@backend/features/analytics/usage";
 import { updateUiState, useUiState } from "../../lib/ui-state";
 import { useIsSignedIn } from "../auth/access-level";
 import { useLibraryQuery } from "../library/queries";
-import { useFavoritesQuery } from "../favorites/queries";
+import { useSavedPartsQuery } from "../saved-parts/queries";
 import { openInsertMenu } from "./open-insert-menu";
 
 /** Once per load: a caller who closes the restored menu has closed it. */
@@ -12,15 +12,15 @@ let restored = false;
 
 /** Reopens the menu after an Onshape tab switch, a relaunch, or a shared link. */
 export function useRestoreInsertMenu(): void {
-    const { openInsertableId, openSelection, openFavoriteId } = useUiState(
+    const { openInsertableId, openSelection, openSavedPartId } = useUiState(
         useShallow((state) => ({
             openInsertableId: state.openInsertableId,
             openSelection: state.openSelection,
-            openFavoriteId: state.openFavoriteId
+            openSavedPartId: state.openSavedPartId
         }))
     );
     const libraryQuery = useLibraryQuery();
-    const favoritesQuery = useFavoritesQuery();
+    const savedPartsQuery = useSavedPartsQuery();
     const isSignedIn = useIsSignedIn();
 
     useEffect(() => {
@@ -35,8 +35,8 @@ export function useRestoreInsertMenu(): void {
         if (!libraryQuery.isSuccess) {
             return;
         }
-        // Signed out, the favorites query stays pending forever.
-        if (openFavoriteId && isSignedIn && favoritesQuery.isPending) {
+        // Signed out, the saved parts query stays pending forever.
+        if (openSavedPartId && isSignedIn && savedPartsQuery.isPending) {
             return;
         }
         restored = true;
@@ -47,14 +47,14 @@ export function useRestoreInsertMenu(): void {
             updateUiState({
                 openInsertableId: undefined,
                 openSelection: undefined,
-                openFavoriteId: undefined
+                openSavedPartId: undefined
             });
             return;
         }
 
-        // Someone else's favorite resolves to nothing, leaving the plain menu.
-        const favorite = openFavoriteId
-            ? favoritesQuery.data?.favorites[openFavoriteId]
+        // Someone else's saved part resolves to nothing, leaving the plain menu.
+        const savedPart = openSavedPartId
+            ? savedPartsQuery.data?.savedParts[openSavedPartId]
             : undefined;
 
         // The url wins: it's what was on screen.
@@ -63,20 +63,20 @@ export function useRestoreInsertMenu(): void {
             ...(openSelection
                 ? { initialSelection: openSelection }
                 : {
-                      initialSelection: favorite?.defaultSelection,
-                      configurationKey: favorite?.configurationKey
+                      initialSelection: savedPart?.selection,
+                      configurationKey: savedPart?.configurationKey
                   }),
-            favoriteId: favorite?.id,
-            source: favorite ? UseSource.FAVORITES : UseSource.BROWSE
+            savedPartId: savedPart?.id,
+            source: savedPart ? UseSource.SAVED : UseSource.BROWSE
         });
     }, [
         openInsertableId,
         openSelection,
-        openFavoriteId,
+        openSavedPartId,
         libraryQuery.isSuccess,
         libraryQuery.data,
-        favoritesQuery.isPending,
-        favoritesQuery.data,
+        savedPartsQuery.isPending,
+        savedPartsQuery.data,
         isSignedIn
     ]);
 }

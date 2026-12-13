@@ -412,7 +412,7 @@ async function savePlacedGroup(db: Db, plan: PlacementPlan): Promise<void> {
                 .set({ sortOrder, folder })
                 .where(eq(insertables.id, insertableId))
     );
-    // Configurations, favorites and recents cascade.
+    // Configurations, saved parts and recents cascade.
     for (const ids of chunkForInArray(plan.removed)) {
         writes.push(db.delete(insertables).where(inArray(insertables.id, ids)));
     }

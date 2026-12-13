@@ -36,8 +36,8 @@ enum EventType {
     REPORT = "report",
     /** One FeatureScript added to a Part Studio; see `features/featurescripts`. Not a use. */
     FEATURE_ADD = "feature_add",
-    /** A favorite's default configuration saved; see `features/favorites`. Not a use. */
-    DEFAULT_SELECTION = "default_selection",
+    /** A saved part's configuration updated; see `features/saved-parts`. Not a use. */
+    SAVED_SELECTION = "default_selection",
     /** An assembly's masses read; see `features/mass-analysis`. Not a use. */
     MASS_REPORT = "mass_report",
     /** An Add to … button on the FRCShaper page, clicked; see `features/frcshaper`. Not a use. */
@@ -61,7 +61,7 @@ enum UseTarget {
     DOWNLOAD = "DOWNLOAD"
 }
 
-/** Where the use started, not whether the part is favorited. */
+/** Where the use started, not whether the part is saved. */
 enum UseSource {
     /** Searching the whole library, from its home list. */
     SEARCH = "search",
@@ -69,7 +69,8 @@ enum UseSource {
     GROUP_SEARCH = "group_search",
     /** The group's own list of parts. */
     BROWSE = "browse",
-    FAVORITES = "favorites",
+    /** The Saved list. */
+    SAVED = "favorites",
     RECENTS = "recents",
     /** An Auto Assembly run, which inserts a part per fastener it places. */
     AUTO_ASSEMBLY = "auto_assembly",
@@ -88,7 +89,7 @@ const CLIENT_USE_SOURCES: readonly UseSource[];
 enum AppFeature {
     /** A use started from a search, the library's or a group's. */
     SEARCH = "search",
-    FAVORITES = "favorites",
+    SAVED = "favorites",
     RECENTS = "recents",
     QUICK_INSERT = "quick_insert",
     FASTEN = "fasten",
@@ -97,7 +98,8 @@ enum AppFeature {
     INSERT_LOCATION = "insert_location",
     AUTO_ASSEMBLY = "auto_assembly",
     DOWNLOAD = "download",
-    DEFAULT_CONFIGURATION = "default_configuration",
+    /** A saved part's configuration updated. */
+    SAVED_CONFIGURATION = "default_configuration",
     VERSION_MANAGER = "version_manager",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass_analysis",
@@ -121,9 +123,9 @@ function trackInsert(
 function trackDownload(c: AppContext, event: UseEvent): Promise<void>;
 function trackAppOpen(c: AppContext): Promise<void>;
 function trackReport(c: AppContext, event: ReportEvent): Promise<void>;
-function trackDefaultSelection(
+function trackSavedSelection(
     c: AppContext,
-    event: DefaultSelectionEvent
+    event: SavedSelectionEvent
 ): Promise<void>;
 function trackMassReport(c: AppContext, assembly: ElementPath): Promise<void>;
 function trackFrcShaperClick(c: AppContext): Promise<void>;
@@ -166,8 +168,8 @@ interface UseEvent {
     selection: Selection | undefined;
     /** Passed in, since the route already loaded them. */
     parameters: ConfigurationParameter[];
-    /** Whether the part was favorited, not where the use came from. */
-    isFavorite: boolean;
+    /** Whether the part was saved, not where the use came from. */
+    isSaved: boolean;
     source: UseSource;
 }
 
@@ -184,8 +186,8 @@ interface InsertEvent extends UseEvent {
     atInsertLocation: boolean;
 }
 
-/** A favorite's default configuration, saved; `path` is its part in the loaded version. */
-interface DefaultSelectionEvent {
+/** A saved part's configuration, updated; `path` is its part in the loaded version. */
+interface SavedSelectionEvent {
     libraryId: LibraryId;
     path: ElementPath;
     insertableId: string;
@@ -259,8 +261,8 @@ type LoggedEvent = {
     targetElementType: ElementType | null;
     /** What the insert or download applied, minus the parameters it hid. */
     selection: Selection | null;
-    /** Favorited at the time of the use; `source` says where the use started. */
-    isFavorite: boolean | null;
+    /** Saved at the time of the use; `source` says where the use started. */
+    isSaved: boolean | null;
     isQuickInsert: boolean | null;
     source: UseSource | null;
     /** Insert-and-fasten, which Onshape only offers for assembly targets. */
@@ -543,7 +545,7 @@ interface PartRow {
     versionId: string;
     isVisible: boolean;
     firstUsedAt: Date | null;
-    favorites: number;
+    savers: number;
 }
 
 interface ConfigurationCount {
@@ -607,7 +609,7 @@ interface AnalyticsTotals {
     appOpens: number;
     uniqueUsers: number;
     /** A subset of `uses`. */
-    favoriteUses: number;
+    savedUses: number;
     /** A subset of the inserts, from a row's own Insert or Derive button. */
     quickInserts: number;
     /** Into an assembly, of a part offering insert and fasten when it was inserted; the base of the next two. */
@@ -617,8 +619,8 @@ interface AnalyticsTotals {
     /** Placed by Auto Assembly; also its entry of the sources. */
     autoAssemblyInserts: number;
     targets: UseTargets;
-    /** Current, not over the range: a favorite is state, not an event. */
-    favorites: number;
+    /** Current, not over the range: a saved part is state, not an event. */
+    savedParts: number;
 }
 
 /** One day of the range chart; `counts` is keyed by library id. */
@@ -635,7 +637,7 @@ interface DailyMetricPoint {
     appOpens: number;
     /** Distinct users active that day; not summable across days. */
     activeUsers: number;
-    favoriteUses: number;
+    savedUses: number;
     targets: UseTargets;
 }
 
@@ -1156,7 +1158,7 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   `0016_drop_events.sql` dropped that table.
 - An event's columns are `eventColumns`. Every event has an id, type, time, day key,
   user and schema version, and the library where it has one; a use adds the
-  element path, insertable, canonical selection, source and favorite flag, and
+  element path, insertable, canonical selection, source and saved flag (`is_favorite`), and
   an insert also its target tab type and the quick-insert, fasten, fastenable
   (the part offered insert and fasten), preselected (fastened to picks made
   beforehand) and insert-location flags, which a download leaves null; an Auto
@@ -1168,8 +1170,8 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   path and insertable, and a report naming a FeatureScript its constant in
   `feature_type`. A FeatureScript add has its feature's constant in
   `feature_type`, and its Feature Studio's path in the loaded version in the
-  element columns. A default configuration saved on a favorite has its library
-  and its part's path and insertable. An Auto Assembly run has its summary
+  element columns. A saved part's configuration updated (`default_selection`) has
+  its library and its part's path and insertable. An Auto Assembly run has its summary
   (`AssemblyRunSummary`) as JSON in `assembly_run`, from schema version 5:
     - how its holes were picked and its screws sized;
     - what it flipped, how it ended, and its max thread depth and max length
@@ -1214,7 +1216,7 @@ no foreign key crosses between them):
 - A use writes every library rollup, an insert and a download alike.
   `daily_metrics` keeps a row per event type, so the uses are the sum of the
   `insert` and `download` rows and either can be read alone. Beside its
-  favorite, fasten and quick-insert counts it keeps, of inserts into an
+  saved (`favorite_count`), fasten and quick-insert counts it keeps, of inserts into an
   assembly of a part offering insert and fasten, `fastenable_count`, with the
   `preselected_count` and `auto_assembly_count` inside it. Both of Auto
   Assembly's sources count toward `auto_assembly_count`, and toward its reach.
@@ -1269,7 +1271,7 @@ no foreign key crosses between them):
   partial index, `daily_feature_users_uncounted_idx`, holds only those rows. Feature first,
   so a feature's first recorded day is an index seek. Any kind of event can
   write it: a use by where it started and its flags, a version run, a
-  FeatureScript add, a signed-in report, a default configuration. An Auto
+  FeatureScript add, a signed-in report, a saved configuration. An Auto
   Assembly run's uses count only toward `AUTO_ASSEMBLY`, not toward fasten or
   the other flags they set. Live tracking writes it from migration
   `0015_feature_reach.sql` on. Its history was filled from D1's `events`,
@@ -1281,15 +1283,15 @@ no foreign key crosses between them):
 - `users`, in `db/schema.ts`, is each person's record. `record` creates it,
   dated `created_at`, in the same batch as their first event that names a
   person (`namesPerson`): activity, an open, or a use of a feature. For most
-  that is the open from Onshape. A favorite creates it too, for someone who
-  favorites first.
+  that is the open from Onshape. A saved part creates it too, for someone who
+  saves one first.
 - Its dead `library_id` must name a library, so the insert selects one
   through `libraries` and writes nothing where none exists.
 - Migration `0015_feature_reach.sql` created a record for everybody the
   rollups name, dated noon UTC of their first day in
   `daily_user_activity`, `daily_app_opens` or `daily_feature_users`.
-- `favorites`, in `db/schema.ts`, is read for each part's standing favorites,
-  through its index on `insertable_id` (`favorites_insertable_idx`).
+- `saved_parts`, in `db/schema.ts`, is read for each part's standing saves,
+  through its index on `insertable_id` (`saved_parts_insertable_idx`).
 
 ## Flows
 
@@ -1301,7 +1303,7 @@ no foreign key crosses between them):
    `recordRunInserts` in its `record-inserts` step once fastening has ended,
    however it ended: each part it inserted is an insert from the library its
    studio is in, source `auto_assembly`, fastened if its mate was added, never
-   favorited. The parts a run deletes to replace a screw aren't recorded;
+   saved. The parts a run deletes to replace a screw aren't recorded;
    their replacements are inserts like any other. An edit
    ([edit-parts.md](./edit-parts.md)) calls `recordInserts` with an insert per
    copy it replaced, source `edit`, which the dashboard's source mix lists as
@@ -1324,14 +1326,14 @@ no foreign key crosses between them):
    posted to Discord (see [feedback.md](./feedback.md));
    `POST /api/featurescripts/:featureId/add` calls `trackFeatureAdd` once
    Onshape accepted the feature (see [featurescripts.md](./featurescripts.md));
-   `POST /api/default-selection/favorite/:favoriteId` calls
-   `trackDefaultSelection` once the default is saved (see
-   [favorites.md](./favorites.md)); `GET /api/mass-analysis` calls
+   `POST /api/saved-part/:savedPartId` calls
+   `trackSavedSelection` once a saved part's configuration is updated (see
+   [saved-parts.md](./saved-parts.md)); `GET /api/mass-analysis` calls
    `trackMassReport` once the BOM is read (see
    [mass-analysis.md](./mass-analysis.md)); `POST /api/frcshaper/click` calls
    `trackFrcShaperClick` once a signed-in user clicked FRCShaper's store
    button (see [frcshaper.md](./frcshaper.md)).
-2. A use, an open, a FeatureScript add, a report, a default configuration, a
+2. A use, an open, a FeatureScript add, a report, a saved configuration, a
    mass report and an FRCShaper click are recorded in the background (`runInBackground`),
    after the response; a workflow's step swallows a failure to record. So
    tracking never slows or fails what the user asked for.
@@ -1512,13 +1514,14 @@ analytics." with **Try again**, which refetches only that query, and **Send a
 report** (`DashboardState`). The rest of the page is unaffected.
 
 The admin card in the app reads the library's **Parts** report, all time and
-fetched once for every card, for a part's uses, monthly rate and favorites,
+fetched once for every card, for a part's uses, monthly rate and the users who saved it,
 and links to its **Part** report. It asks only while the card's Usage section is
 open, and reuses an answer for five minutes.
 
 Every page's totals are over its range, and two numbers are not: the
-favorites and linked documents standing now, which are state rather than events
-and say so on the tile. The favorites total leaves out a hidden part's. Beside each headline number is its change
+saved parts and linked documents standing now, which are state rather than events
+and say so on the tile. The saved parts total leaves out a hidden part's. A
+part's own count is of the users who saved it, however many times each did. Beside each headline number is its change
 (`getGrowthFor`): on **All time** against the same stretch of the season
 before, and on any shorter range against as many days just before it. Either
 is withheld while its baseline reaches back before tracking began.
@@ -1538,7 +1541,7 @@ is withheld while its baseline reaches back before tracking began.
   its picks `daily_assembly_check_problems`, and a
   FeatureScript add its two, `daily_featurescript_metrics` and
   `daily_featurescript_users`. A report writes `daily_report_metrics` alone,
-  with a library or without, and a default configuration nothing else. Every
+  with a library or without, and a saved configuration nothing else. Every
   other rollup is keyed by library.
 - `featuresOf` is the one place that says which events are a use of which
   feature.
@@ -1644,7 +1647,7 @@ is withheld while its baseline reaches back before tracking began.
 - **An Auto Assembly run's uses are Auto Assembly's alone.** A run's planner
   fastens the parts it places. Counting those toward Insert and fasten would
   credit a choice nobody made.
-- **A default configuration is not activity.** Saving one places nothing, so
+- **A saved configuration is not activity.** Updating one places nothing, so
   like a report it writes no library rollup; it counts only toward its
   feature's reach.
 - **Releases are listed in code, dated by production's deploys.** A feature
@@ -1689,8 +1692,8 @@ is withheld while its baseline reaches back before tracking began.
   own, and its zero state says which.
 - **Indexes for the dashboard's reads.** D1 runs one query at a time per
   database, so a slow read queues every other, the app's included, until D1
-  refuses them. `favorites_insertable_idx` serves the parts table's favorite
-  counts, which otherwise scan every favorite per part, and
+  refuses them. `saved_parts_insertable_idx` serves the parts table's saver
+  counts, which otherwise scan every saved part per part, and
   `daily_app_opens_day_opens_idx` covers summing a range's opens, which the
   primary key's index can't. At a season's volume they take the overview
   page's reads from about 3 s to under 0.4 s.

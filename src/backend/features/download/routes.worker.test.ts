@@ -96,8 +96,8 @@ describe("step export routes", () => {
             `/api/step-export/insertable/${TEST_PART_STUDIO_ID}`,
             jsonRequest("POST", {
                 selection: { boolean: "false" },
-                isFavorite: true,
-                source: UseSource.FAVORITES
+                isSaved: true,
+                source: UseSource.SAVED
             }),
             env
         );
@@ -107,8 +107,8 @@ describe("step export routes", () => {
                 type: EventType.DOWNLOAD,
                 insertableId: TEST_PART_STUDIO_ID,
                 selection: { boolean: "false" },
-                isFavorite: true,
-                source: UseSource.FAVORITES
+                isSaved: true,
+                source: UseSource.SAVED
             }
         ]);
     });

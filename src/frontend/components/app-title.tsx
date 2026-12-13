@@ -7,12 +7,14 @@ import {
     Text,
     Tooltip
 } from "@mantine/core";
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
-import { type ReactNode } from "react";
+import { CheckIcon, CopyIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { type ReactNode, useState } from "react";
 import type { SearchRecord } from "@backend/features/configurations/contract";
 import { FontWeight, IconSize, StatusColor } from "../lib/style-constants";
 import { meaningfulPartNumber } from "@backend/features/configurations/part-number";
 import { PartNumber } from "./part-number";
+import { InlineRenameInput } from "./inline-rename";
+import { m } from "../paraglide/messages";
 
 interface AppTitleProps {
     title: string;
@@ -69,18 +71,43 @@ export interface MenuTitleProps {
     /** The configuration in view, which names the part the element resolves to. */
     record?: SearchRecord;
     icon?: ReactNode;
+    /** Offers a pencil that edits the name in place. */
+    onRename?: (name: string) => void;
+    maxNameLength?: number;
 }
 
 export function MenuTitle(props: MenuTitleProps): ReactNode {
-    const { name, record, icon } = props;
+    const { name, record, icon, onRename, maxNameLength } = props;
+    const [isRenaming, setIsRenaming] = useState(false);
     const partNumber = meaningfulPartNumber(record?.partNumber, name);
+    const subtitle = partNumber && (
+        <PartNumberLine partNumber={partNumber} url={record?.url} />
+    );
+    if (onRename && isRenaming) {
+        return (
+            <InlineRenameInput
+                value={name}
+                maxLength={maxNameLength}
+                onRename={onRename}
+                onDone={() => setIsRenaming(false)}
+            />
+        );
+    }
     return (
         <AppTitle
             icon={icon}
             title={name}
-            subtitle={
-                partNumber && (
-                    <PartNumberLine partNumber={partNumber} url={record?.url} />
+            subtitle={subtitle}
+            rightSection={
+                onRename && (
+                    <Tooltip label={m.menuTitleRename()}>
+                        <ActionIcon
+                            size="sm"
+                            onClick={() => setIsRenaming(true)}
+                        >
+                            <PencilSimpleIcon size={IconSize.SMALL} />
+                        </ActionIcon>
+                    </Tooltip>
                 )
             }
         />

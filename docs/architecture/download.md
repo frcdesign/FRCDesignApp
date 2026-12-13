@@ -55,7 +55,7 @@ function useStepExportMutation(
 
 /** What a download records beside the part, as an insert does. */
 interface DownloadArgs {
-    isFavorite: boolean;
+    isSaved: boolean;
     source: UseSource;
 }
 ```
@@ -63,7 +63,7 @@ interface DownloadArgs {
 `src/backend/features/download/routes.ts`
 
 ```text
-POST /api/step-export/insertable/:insertableId    a stored file's url, or starts the export; records it; body { selection, isFavorite, source }
+POST /api/step-export/insertable/:insertableId    a stored file's url, or starts the export; records it; body { selection, isSaved, source }
 GET  /api/step-export/:translationId              its state
 GET  /api/step-export/:translationId/file         the finished file, as an attachment
 GET  /api/step-file/insertable/:insertableId      a generated part's stored file, as an attachment; ?v={microversionId}&configurationKey=
@@ -206,7 +206,7 @@ its rollups ([analytics.md](./analytics.md)).
    (`onshapeOverrides`, then `encodeConfiguration`), one file for the whole tab
    (`grouping`), kept outside the document (`storeInDocument: false`). Once
    Onshape accepts it, the route records a download (`trackDownload`): the
-   part, its whole selection, whether it is a favorite, and where the menu was
+   part, its whole selection, whether it is saved, and where the menu was
    opened from (`UseSource`), in the background as an insert is recorded.
 3. The client polls `GET /api/step-export/:translationId`, first after a
    second and then backing off by half again up to five seconds, for at most

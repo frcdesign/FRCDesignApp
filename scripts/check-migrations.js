@@ -117,11 +117,19 @@ function seed(db, dump) {
         );
     }
     // Something pointing at that user, so a migration that rebuilds `users` has
-    // a foreign key to answer for, as it does on a real database.
-    db.exec(
-        "INSERT OR IGNORE INTO favorites (id, user_id, library_id, insertable_id)" +
-            " VALUES ('f1', 'u1', 'frc-design-lib', 'i1')"
-    );
+    // a foreign key to answer for, as it does on a real database. 0024 rebuilds
+    // `favorites` as `saved_parts`, with a name.
+    if (tables(db).includes("saved_parts")) {
+        db.exec(
+            "INSERT OR IGNORE INTO saved_parts (id, user_id, library_id, insertable_id, name)" +
+                " VALUES ('s1', 'u1', 'frc-design-lib', 'i2', 'Saved')"
+        );
+    } else {
+        db.exec(
+            "INSERT OR IGNORE INTO favorites (id, user_id, library_id, insertable_id)" +
+                " VALUES ('f1', 'u1', 'frc-design-lib', 'i1')"
+        );
+    }
     // Named per migration, since the column it is keyed by is what 0001 renames.
     const key = hasColumn(db, "configurations", "insertable_id")
         ? "insertable_id"
@@ -182,6 +190,17 @@ function run(dump, populated) {
             if (tabs.length) {
                 failures.push(
                     `users.tab_id holds ${tabs.slice(0, 3).join(", ")}, not the seeded tab`
+                );
+            }
+        }
+        // A favorite becomes a saved part named for its part.
+        if (populated && tables(db).includes("saved_parts")) {
+            const row = db
+                .prepare("SELECT name FROM saved_parts WHERE id = 'f1'")
+                .get();
+            if (row?.name !== "Part 1") {
+                failures.push(
+                    `saved_parts kept favorite f1 as ${row ? `"${row.name}"` : "nothing"}, not "Part 1"`
                 );
             }
         }

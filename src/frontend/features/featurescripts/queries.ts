@@ -208,8 +208,8 @@ export function useToggleFavoriteMutation(feature: FeatureScriptOut) {
             handleAppError(
                 error,
                 favorite
-                    ? m.featureScriptsFavoriteFailed({ name: feature.name })
-                    : m.featureScriptsUnfavoriteFailed({ name: feature.name })
+                    ? m.featureScriptsSaveFailed({ name: feature.name })
+                    : m.featureScriptsUnsaveFailed({ name: feature.name })
             ),
         onSettled: () => queryClient.invalidateQueries({ queryKey })
     });

@@ -16,14 +16,14 @@ export const AppParamsType = z.object({
     part: z.string().optional().catch(undefined),
     /** Its selection. */
     config: z.partialRecord(z.string(), z.string()).optional().catch(undefined),
-    /** The favorite the menu was opened from, when it was opened from one. */
-    favorite: z.string().optional().catch(undefined)
+    /** The saved part the menu was opened from, when it was opened from one. */
+    saved: z.string().optional().catch(undefined)
 });
 
 export type AppParams = z.infer<typeof AppParamsType>;
 
 /** Kept across in-app navigation, like the parameters Onshape launched with. */
-export const APP_PARAM_KEYS = ["q", "part", "config", "favorite"] as const;
+export const APP_PARAM_KEYS = ["q", "part", "config", "saved"] as const;
 
 /** Takes what the url names into the stored state, leaving the rest alone. */
 export function adoptAppParams(params: AppParams): void {
@@ -33,7 +33,7 @@ export function adoptAppParams(params: AppParams): void {
         ...(params.part !== undefined && {
             openInsertableId: params.part,
             openSelection: params.config,
-            openFavoriteId: params.favorite
+            openSavedPartId: params.saved
         })
     });
 }
@@ -41,13 +41,13 @@ export function adoptAppParams(params: AppParams): void {
 /** Writes the stored state back to the url, whenever it changes. */
 export function useAppParamMirror(): void {
     const navigate = useNavigate();
-    const { searchQuery, openInsertableId, openSelection, openFavoriteId } =
+    const { searchQuery, openInsertableId, openSelection, openSavedPartId } =
         useUiState(
             useShallow((state) => ({
                 searchQuery: state.searchQuery,
                 openInsertableId: state.openInsertableId,
                 openSelection: state.openSelection,
-                openFavoriteId: state.openFavoriteId
+                openSavedPartId: state.openSavedPartId
             }))
         );
 
@@ -61,7 +61,7 @@ export function useAppParamMirror(): void {
                 q: searchQuery || undefined,
                 part: openInsertableId,
                 config: openSelection,
-                favorite: openFavoriteId
+                saved: openSavedPartId
             })
         });
     }, [
@@ -69,6 +69,6 @@ export function useAppParamMirror(): void {
         searchQuery,
         openInsertableId,
         openSelection,
-        openFavoriteId
+        openSavedPartId
     ]);
 }

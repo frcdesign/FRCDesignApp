@@ -25,7 +25,7 @@ import { useRecentsQuery } from "../queries";
 import { RecentCard } from "./recent-card";
 import { RecentIcon } from "./recent-icon";
 
-/** Only shown signed in. Searched within itself, like the favorites list. */
+/** Only shown signed in. Searched within itself, like the Saved list. */
 export function RecentsList(): ReactNode {
     const searchQuery = useUiState((state) => state.searchQuery);
     const recentsQuery = useRecentsQuery();
