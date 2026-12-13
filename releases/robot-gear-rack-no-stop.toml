@@ -1,3 +1,0 @@
-name = "robotGear"
-bump = "patch"
-description = "Fixes racks without a stop"
