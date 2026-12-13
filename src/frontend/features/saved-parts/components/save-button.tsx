@@ -38,24 +38,26 @@ export function SavedIcon(props: SavedIconProps): ReactNode {
     );
 }
 
-interface SaveCountIconProps {
+interface SaveCountIndicatorProps {
     /** How many times the part is saved. */
     count: number;
-    size?: IconSize;
+    /** The button, which clips what overflows it, so the count goes outside. */
+    children: ReactNode;
 }
 
-/** Filled once the part is saved, and counted once it is saved twice. */
-export function SaveCountIcon(props: SaveCountIconProps): ReactNode {
-    const { count, size } = props;
+/** The count once a part is saved twice, at the bottom so a hint's dot keeps the top. */
+export function SaveCountIndicator(props: SaveCountIndicatorProps): ReactNode {
+    const { count, children } = props;
     return (
         <Indicator
             label={count}
             size={14}
             disabled={count < 2}
-            offset={2}
+            position="bottom-end"
+            offset={4}
             color="gray"
         >
-            <SavedIcon filled={count > 0} size={size} />
+            {children}
         </Indicator>
     );
 }
@@ -94,15 +96,19 @@ export function SavePartButton(props: SavePartButtonProps): ReactNode {
     const count = useSavedPartsFor(props.insertable.id).length;
     const openSaveMenu = useOpenSaveMenu(props);
     return (
-        <ActionIcon
-            title={count > 0 ? m.savedPartsSaveAnother() : m.savedPartsSave()}
-            onClick={(event) => {
-                event.stopPropagation();
-                openSaveMenu();
-            }}
-        >
-            <SaveCountIcon count={count} />
-        </ActionIcon>
+        <SaveCountIndicator count={count}>
+            <ActionIcon
+                title={
+                    count > 0 ? m.savedPartsSaveAnother() : m.savedPartsSave()
+                }
+                onClick={(event) => {
+                    event.stopPropagation();
+                    openSaveMenu();
+                }}
+            >
+                <SavedIcon filled={count > 0} />
+            </ActionIcon>
+        </SaveCountIndicator>
     );
 }
 

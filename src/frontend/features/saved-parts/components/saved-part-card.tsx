@@ -1,14 +1,11 @@
-import { ActionIcon, Center, Group, Menu, Table } from "@mantine/core";
+import { ActionIcon, Group, Menu } from "@mantine/core";
 import {
     CopyIcon,
-    DotsSixVerticalIcon,
     PencilSimpleIcon,
     TrashIcon,
     ArrowsDownUpIcon
 } from "@phosphor-icons/react";
-import { useSortable } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { type CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { m } from "../../../paraglide/messages";
 import { DEFAULT_CONFIGURATION_KEY } from "@backend/features/configurations/contract";
 import {
@@ -30,10 +27,8 @@ import { CardThumbnail } from "../../thumbnails/components/thumbnail";
 import { useIsAssemblyInPartStudio } from "../../insert/insert-hooks";
 import { ChangeOrderItems } from "../../../components/change-order";
 import { MenuSection } from "../../../components/app-menu";
-import { InlineRenameInput } from "../../../components/inline-rename";
+import { EditableName } from "../../../components/editable-name";
 import { openCannotDeriveAssemblyAlert } from "../../../components/alerts";
-import { IconSize } from "../../../lib/style-constants";
-import styles from "../../../lib/styles.module.css";
 import { SearchHit } from "../../search/search";
 import {
     useDeleteSavedPartMutation,
@@ -110,33 +105,35 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
     const thumbnail = (
         <SavedPartThumbnail insertable={insertable} savedPart={savedPart} />
     );
-    const left = isRenaming ? (
+    const left = (
         <Group gap="sm" flex={1} miw={0} wrap="nowrap">
             {thumbnail}
-            <InlineRenameInput
-                value={savedPart.name}
-                maxLength={MAX_SAVED_PART_NAME_LENGTH}
+            <EditableName
+                name={savedPart.name}
+                isEditing={isRenaming}
+                onEditingChange={(isEditing) =>
+                    useSavedPartsEditing.setState({
+                        renamingId: isEditing ? savedPart.id : undefined
+                    })
+                }
                 onRename={(name) =>
                     updateMutation.mutate({ savedPartId: savedPart.id, name })
                 }
-                onDone={() =>
-                    useSavedPartsEditing.setState({ renamingId: undefined })
-                }
-            />
-        </Group>
-    ) : (
-        <CardTitle
-            disabled={isAssemblyInPartStudio}
-            title={savedPart.name}
-            badge={
-                <ConfigurationHoverCard
-                    insertable={insertable}
-                    selection={savedPart.selection}
+                maxLength={MAX_SAVED_PART_NAME_LENGTH}
+            >
+                <CardTitle
+                    disabled={isAssemblyInPartStudio}
+                    title={savedPart.name}
+                    badge={
+                        <ConfigurationHoverCard
+                            insertable={insertable}
+                            selection={savedPart.selection}
+                        />
+                    }
+                    match={toRowMatch(insertable, savedPart, searchHit)}
                 />
-            }
-            thumbnail={thumbnail}
-            match={toRowMatch(insertable, savedPart, searchHit)}
-        />
+            </EditableName>
+        </Group>
     );
 
     return (
@@ -236,58 +233,24 @@ function SavedPartMenuItems(props: SavedPartCardProps): ReactNode {
     );
 }
 
-interface SortableSavedPartRowProps {
+interface SavedPartTitleProps {
     insertable: InsertableOut;
     savedPart: SavedPart;
 }
 
-/** A row while the list is being reordered: dragged anywhere, and nothing else. */
-export function SortableSavedPartRow(
-    props: SortableSavedPartRowProps
-): ReactNode {
+/** A saved part's row while the list is being reordered. */
+export function SavedPartTitle(props: SavedPartTitleProps): ReactNode {
     const { insertable, savedPart } = props;
-    const {
-        attributes,
-        listeners,
-        setNodeRef,
-        transform,
-        transition,
-        isDragging
-    } = useSortable({ id: savedPart.id });
-    const style: CSSProperties = {
-        transform: CSS.Translate.toString(transform),
-        transition,
-        cursor: isDragging ? "grabbing" : "grab",
-        position: "relative",
-        zIndex: isDragging ? 1 : undefined,
-        // Pointer drags only; the page would otherwise scroll under a touch.
-        touchAction: "none"
-    };
     return (
-        <Table.Tr
-            ref={setNodeRef}
-            style={style}
-            bg={isDragging ? "var(--mantine-color-body)" : undefined}
-            {...attributes}
-            {...listeners}
-        >
-            <Table.Td>
-                <Group wrap="nowrap">
-                    <CardTitle
-                        title={savedPart.name}
-                        thumbnail={
-                            <SavedPartThumbnail
-                                insertable={insertable}
-                                savedPart={savedPart}
-                            />
-                        }
-                        match={toRowMatch(insertable, savedPart, undefined)}
-                    />
-                    <Center className={styles.noShrink}>
-                        <DotsSixVerticalIcon size={IconSize.MEDIUM} />
-                    </Center>
-                </Group>
-            </Table.Td>
-        </Table.Tr>
+        <CardTitle
+            title={savedPart.name}
+            thumbnail={
+                <SavedPartThumbnail
+                    insertable={insertable}
+                    savedPart={savedPart}
+                />
+            }
+            match={toRowMatch(insertable, savedPart, undefined)}
+        />
     );
 }

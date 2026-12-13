@@ -1,4 +1,5 @@
 import { ActionIcon, Button, Popover, Stack, TextInput } from "@mantine/core";
+import { FloppyDiskIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import type { InsertableOut } from "@backend/features/library/contract";
 import {
@@ -18,7 +19,7 @@ import {
     useUpdateSavedPartMutation
 } from "../queries";
 import { isOpeningConfiguration } from "../saved-configuration";
-import { SaveCountIcon } from "./save-button";
+import { SaveCountIndicator, SavedIcon } from "./save-button";
 
 interface SavePopoverProps {
     insertable: InsertableOut;
@@ -78,20 +79,25 @@ export function SavePopover(props: SavePopoverProps): ReactNode {
             <Popover.Target>
                 {/* Points at Update for whoever opens a saved part's menu before they've seen it. */}
                 <DotIndicator shown={!!savedPart && !hasOpened}>
-                    <ActionIcon
-                        size="input-sm"
-                        title={
-                            count > 0
-                                ? m.savedPartsSaveAnother()
-                                : m.savedPartsSave()
-                        }
-                        onClick={() => {
-                            setName(insertable.name);
-                            setOpened((wasOpened) => !wasOpened);
-                        }}
-                    >
-                        <SaveCountIcon count={count} size={IconSize.CONTROL} />
-                    </ActionIcon>
+                    <SaveCountIndicator count={count}>
+                        <ActionIcon
+                            size="input-sm"
+                            title={
+                                count > 0
+                                    ? m.savedPartsSaveAnother()
+                                    : m.savedPartsSave()
+                            }
+                            onClick={() => {
+                                setName(insertable.name);
+                                setOpened((wasOpened) => !wasOpened);
+                            }}
+                        >
+                            <SavedIcon
+                                filled={count > 0}
+                                size={IconSize.CONTROL}
+                            />
+                        </ActionIcon>
+                    </SaveCountIndicator>
                 </DotIndicator>
             </Popover.Target>
             <Popover.Dropdown>
@@ -107,7 +113,11 @@ export function SavePopover(props: SavePopoverProps): ReactNode {
                             if (event.key === "Enter") save();
                         }}
                     />
-                    <Button disabled={!name.trim()} onClick={save}>
+                    <Button
+                        disabled={!name.trim()}
+                        leftSection={<FloppyDiskIcon />}
+                        onClick={save}
+                    >
                         {m.savedPartsSave()}
                     </Button>
                     {savedPart && (

@@ -5,7 +5,12 @@ import { LibraryStatusBadge } from "../../../../components/library-status-badge"
 import { BooksIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { IconSize, PrimaryColor } from "../../../../lib/style-constants";
 import { ReactNode, useState } from "react";
-import { GroupCard } from "../../../../features/library/components/group-card";
+import {
+    GroupCard,
+    GroupTitle
+} from "../../../../features/library/components/group-card";
+import { SortableList } from "../../../../components/sortable-list";
+import { SortableListId, useIsReordering } from "../../../../lib/reordering";
 import { ItemTable } from "../../../../components/item-row";
 import { m } from "../../../../paraglide/messages";
 import { SavedIcon } from "../../../../features/saved-parts/components/save-button";
@@ -22,7 +27,10 @@ import { SavedPartsList } from "../../../../features/saved-parts/components/save
 import { RecentsList } from "../../../../features/recents/components/recents-list";
 import { RecentIcon } from "../../../../features/recents/components/recent-icon";
 import { useNeedsSignIn } from "../../../../features/auth/access-level";
-import { useLibraryQuery } from "../../../../features/library/queries";
+import {
+    useLibraryQuery,
+    useSetGroupOrderMutation
+} from "../../../../features/library/queries";
 import { getLibraryName, useLibraryId } from "../../../../lib/library";
 import {
     SectionId,
@@ -77,7 +85,7 @@ function useHomeSections(): Section[] {
 
     const recents: Section = {
         value: "recents",
-        name: "Recently Used",
+        name: m.librarySectionRecents(),
         icon: <RecentIcon size={IconSize.MEDIUM} />,
         panel: <RecentsList />,
         opened: isRecentsOpen,
@@ -86,7 +94,7 @@ function useHomeSections(): Section[] {
 
     const search: Section = {
         value: "search",
-        name: "Search Results",
+        name: m.librarySectionSearch(),
         icon: (
             <MagnifyingGlassIcon
                 size={IconSize.MEDIUM}
@@ -184,13 +192,15 @@ function LibraryTitle(props: LibraryTitleProps): ReactNode {
 
 function LibraryList() {
     const libraryQuery = useLibraryQuery();
+    const isReordering = useIsReordering(SortableListId.GROUPS);
+    const setGroupOrderMutation = useSetGroupOrderMutation();
 
     if (libraryQuery.isPending) {
-        return <SectionLoading title="Loading groups..." />;
+        return <SectionLoading title={m.libraryGroupsLoading()} />;
     } else if (libraryQuery.isError) {
         return (
             <SectionError
-                title="Failed to load groups."
+                title={m.libraryGroupsLoadFailed()}
                 error={libraryQuery.error}
             />
         );
@@ -202,11 +212,29 @@ function LibraryList() {
     if (groupOrder.length <= 0) {
         return (
             <SectionNotice
-                title="No groups found"
+                title={m.libraryNoGroups()}
                 action={
                     <RequireAccessLevel>
                         <AddGroupButton />
                     </RequireAccessLevel>
+                }
+            />
+        );
+    }
+
+    if (isReordering) {
+        return (
+            <SortableList
+                ids={groupOrder.filter((groupId) => groups[groupId])}
+                renderRow={(groupId) => {
+                    const group = groups[groupId];
+                    return group && <GroupTitle group={group} />;
+                }}
+                onSave={(order) =>
+                    setGroupOrderMutation.mutate([
+                        ...order,
+                        ...groupOrder.filter((groupId) => !groups[groupId])
+                    ])
                 }
             />
         );

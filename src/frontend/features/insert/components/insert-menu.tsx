@@ -6,7 +6,7 @@ import {
 import { InsertableOut } from "@backend/features/library/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { Button, Group, Stack, Tooltip } from "@mantine/core";
-import { PlusIcon } from "@phosphor-icons/react";
+import { FloppyDiskIcon, PlusIcon } from "@phosphor-icons/react";
 import {
     AppModalBody,
     AppModalFooter,
@@ -22,7 +22,6 @@ import {
 import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
 import { SavePopover } from "../../saved-parts/components/save-popover";
 import { MenuButton } from "../../../components/app-menu";
-import { SavedIcon } from "../../saved-parts/components/save-button";
 import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
@@ -240,8 +239,8 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     )}
                     <Button
                         variant="filled"
-                        flex={1}
-                        leftSection={<SavedIcon filled={false} />}
+                        ml="auto"
+                        leftSection={<FloppyDiskIcon />}
                         onClick={saveAndClose}
                     >
                         {m.savedPartsSave()}

@@ -13,7 +13,7 @@ import type { SearchRecord } from "@backend/features/configurations/contract";
 import { FontWeight, IconSize, StatusColor } from "../lib/style-constants";
 import { meaningfulPartNumber } from "@backend/features/configurations/part-number";
 import { PartNumber } from "./part-number";
-import { InlineRenameInput } from "./inline-rename";
+import { EditableName } from "./editable-name";
 import { m } from "../paraglide/messages";
 
 interface AppTitleProps {
@@ -83,17 +83,7 @@ export function MenuTitle(props: MenuTitleProps): ReactNode {
     const subtitle = partNumber && (
         <PartNumberLine partNumber={partNumber} url={record?.url} />
     );
-    if (onRename && isRenaming) {
-        return (
-            <InlineRenameInput
-                value={name}
-                maxLength={maxNameLength}
-                onRename={onRename}
-                onDone={() => setIsRenaming(false)}
-            />
-        );
-    }
-    return (
+    const title = (
         <AppTitle
             icon={icon}
             title={name}
@@ -111,6 +101,20 @@ export function MenuTitle(props: MenuTitleProps): ReactNode {
                 )
             }
         />
+    );
+    if (!onRename) {
+        return title;
+    }
+    return (
+        <EditableName
+            name={name}
+            isEditing={isRenaming}
+            onEditingChange={setIsRenaming}
+            onRename={onRename}
+            maxLength={maxNameLength}
+        >
+            {title}
+        </EditableName>
     );
 }
 

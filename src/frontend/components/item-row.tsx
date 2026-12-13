@@ -22,7 +22,7 @@ export interface RowMatch {
 interface CardTitleProps {
     title: string;
     /** The row's `CardThumbnail`, which only the caller knows how to address. */
-    thumbnail: ReactNode;
+    thumbnail?: ReactNode;
     /** The configuration this row shows, and what a query underlined in it. */
     match?: RowMatch;
     /** Dims the text, for a row that cannot be acted on. */

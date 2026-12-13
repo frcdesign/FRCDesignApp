@@ -126,10 +126,7 @@ describe("the Saved list", () => {
 
     afterEach(() => {
         queryClient.clear();
-        useSavedPartsEditing.setState({
-            isReordering: false,
-            renamingId: undefined
-        });
+        useSavedPartsEditing.setState({ renamingId: undefined });
         api.apiPost.mockClear();
         api.apiDelete.mockClear();
     });

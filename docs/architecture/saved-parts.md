@@ -15,7 +15,7 @@ order. Saved parts are per user and per library.
 | `src/backend/features/saved-parts/routes.ts`                             | List, create, update (name or configuration), delete, reorder     |
 | `src/backend/features/configurations/stored-selections.ts`               | Reading a stored selection back, with its key and record          |
 | `src/frontend/features/saved-parts/queries.ts`                           | Query, optimistic mutations, duplicating, delete with undo        |
-| `src/frontend/features/saved-parts/editing.ts`                           | Which row is being renamed, and whether the list is being ordered |
+| `src/frontend/features/saved-parts/editing.ts`                           | Which row is being renamed                                        |
 | `src/frontend/features/saved-parts/components/saved-parts-list.tsx`      | The **Saved** section, its search, and reordering by drag         |
 | `src/frontend/features/saved-parts/components/saved-part-card.tsx`       | A saved part's row, its menu, and its row while reordering        |
 | `src/frontend/features/saved-parts/components/save-button.tsx`           | A part row's bookmark and **Save** item, and the bookmark icon    |
@@ -23,8 +23,10 @@ order. Saved parts are per user and per library.
 | `src/frontend/features/saved-parts/saved-configuration.ts`               | Whether the configuration on screen is the one the menu opened on |
 | `src/frontend/features/insert/insert-menu-mode.ts`                       | `InsertMenuMode`: the insert menu inserts, or saves               |
 | `src/frontend/features/insert/components/reset-configuration-button.tsx` | Back to the configuration the menu opened on                      |
-| `src/frontend/components/inline-rename.tsx`                              | A name edited where it is shown                                   |
+| `src/frontend/components/editable-name.tsx`                              | A name edited where it is shown, on Mantine's `Editable`          |
+| `src/frontend/components/sortable-list.tsx`                              | A list dragged into order, shared with the groups                 |
 | `src/frontend/components/reorder-bar.tsx`                                | The bar that confirms or cancels a new order                      |
+| `src/frontend/lib/reordering.ts`                                         | Which list, if any, is being dragged into order                   |
 
 ## Storage
 
@@ -55,14 +57,14 @@ must match the saved configuration's part number.
 
 ### Saving
 
-A part row's bookmark is filled once the part is saved, with a count once it
-is saved twice. On a part row it only ever saves: clicking it, or **Save** in
+A part row's bookmark is filled once the part is saved, with a count at its
+bottom corner once it is saved twice. On a part row it only ever saves: clicking it, or **Save** in
 the row's menu, opens the insert menu in `InsertMenuMode.SAVE`.
 
 - The menu opens on the row's configuration, its title set to the part's name.
 - The pencil beside the title edits the name in place.
-- **Save**, where **Insert** would be, saves the configuration on screen and
-  closes the menu.
+- **Save**, with a floppy disk, where **Insert** would be, saves the
+  configuration on screen and closes the menu.
 
 In the insert menu, the bookmark opens a popover instead. It takes a name and
 saves the configuration on screen. The menu is then open on the new saved part.
@@ -112,7 +114,9 @@ settle.
   of the one that followed it.
 - **Reorder**: **Move up**, **Move down** and the rest in a row's menu, or
   **Reorder...**, which turns the list into rows dragged anywhere
-  (`@dnd-kit`). A bar under the list saves the new order or cancels it. A
+  (`@dnd-kit`). A bar at the bottom of the screen (Mantine's `ActionBar`)
+  saves the new order or cancels it. The groups on a library's home page
+  reorder the same way, from **Reorder...** in a group's Admin menu. A
   search or vendor filter shows part of the list, so neither is offered then.
 - A reorder posts the whole order as one D1 batch. It puts the saved parts the
   client never saw, those of hidden insertables, after the posted order,
@@ -153,6 +157,8 @@ In [strings/saved-parts.md](../strings/saved-parts.md).
 - **A part row's bookmark never deletes.** A part can be saved many times, so
   its row can't say which one a click would delete. The Saved row is one saved
   part, so its bookmark can.
+- **A floppy disk saves, a bookmark marks.** The bookmark shows that a part is
+  saved; the button that writes a save carries the floppy disk.
 - **Reordering confirms.** Dragging rows that also open on a click is easy to
   set off; a mode with a bar to save or cancel keeps the list still otherwise.
 - **The log keeps its old names.** `source = "favorites"`, `is_favorite` and
