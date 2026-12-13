@@ -1,5 +1,5 @@
 import { AppLink } from "../../../components/app-link";
-import { Badge, Group, Stack, Text } from "@mantine/core";
+import { Alert, Badge, Group, Stack, Text } from "@mantine/core";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { ReactNode } from "react";
 import {
@@ -24,7 +24,7 @@ import {
     StatusIcon,
     type StatusIconProps
 } from "../../../components/status-icon";
-import { Status, STATUS_COLOR, statusWash } from "../../../lib/status";
+import { Status, STATUS_COLOR } from "../../../lib/status";
 import { InfoTooltip } from "../../../components/info-tooltip";
 import { useOnshapeOrigin } from "../../../lib/onshape-params";
 import styles from "../../../lib/styles.module.css";
@@ -193,14 +193,6 @@ export function BuildIssueList(props: BuildIssueListProps): ReactNode {
     );
 }
 
-/** Shared by both callouts, so the linked one is laid out like the plain one. */
-const CALLOUT_LAYOUT = {
-    gap: "xs",
-    wrap: "nowrap",
-    align: "flex-start",
-    p: "xs"
-} as const;
-
 interface IssueCalloutProps {
     issue: BuildIssue;
     /** Where the issue opens, when it blames one configuration. */
@@ -211,17 +203,28 @@ interface IssueCalloutProps {
 function IssueCallout(props: IssueCalloutProps): ReactNode {
     const { issue, url } = props;
     const severity = getIssueSeverity(issue);
-    const background = statusWash(severityStatus(severity));
+    const callout = (
+        <Alert
+            color={STATUS_COLOR[severityStatus(severity)]}
+            size="sm"
+            icon={<IssueIcon severity={severity} raised={false} />}
+        >
+            <Group gap="xs" wrap="nowrap" align="flex-start">
+                <IssueText issue={issue} />
+                {url && (
+                    <AppIcon
+                        icon={ArrowSquareOutIcon}
+                        className={styles.noShrink}
+                        style={CALLOUT_ICON_NUDGE}
+                    />
+                )}
+            </Group>
+        </Alert>
+    );
 
     if (!url) {
-        return (
-            <Group {...CALLOUT_LAYOUT} bg={background} bdrs="sm">
-                <CalloutIcon severity={severity} />
-                <IssueText issue={issue} />
-            </Group>
-        );
+        return callout;
     }
-
     return (
         <AppLink
             href={url}
@@ -230,15 +233,7 @@ function IssueCallout(props: IssueCalloutProps): ReactNode {
             underline="never"
             c="inherit"
         >
-            <Group {...CALLOUT_LAYOUT} bg={background} bdrs="sm">
-                <CalloutIcon severity={severity} />
-                <IssueText issue={issue} />
-                <AppIcon
-                    icon={ArrowSquareOutIcon}
-                    className={styles.noShrink}
-                    style={CALLOUT_ICON_NUDGE}
-                />
-            </Group>
+            {callout}
         </AppLink>
     );
 }
@@ -266,20 +261,5 @@ function IssueText(props: IssueTextProps): ReactNode {
     );
 }
 
-interface CalloutIconProps {
-    severity: BuildIssueSeverity;
-}
-
 /** Down to the first line of text, which a centred icon sits above. */
 const CALLOUT_ICON_NUDGE = { marginTop: 2 };
-
-function CalloutIcon(props: CalloutIconProps): ReactNode {
-    return (
-        <IssueIcon
-            severity={props.severity}
-            className={styles.noShrink}
-            style={CALLOUT_ICON_NUDGE}
-            raised={false}
-        />
-    );
-}

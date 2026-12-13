@@ -1,4 +1,11 @@
-import { Box, Group, type MantineSpacing, Modal, Stack } from "@mantine/core";
+import {
+    Box,
+    FocusTrap,
+    Group,
+    type MantineSpacing,
+    Modal,
+    Stack
+} from "@mantine/core";
 import { PropsWithChildren, ReactNode } from "react";
 import styles from "../lib/styles.module.css";
 import classes from "./app-modal.module.css";
@@ -7,18 +14,14 @@ import { APP_MODAL_CLASSES } from "./app-modal-classes";
 /**
  * What every modal's content sits in, so its body can scroll. The focus trap
  * takes the first `data-autofocus` it finds: a field that asks for focus gets
- * it, and otherwise the empty target after the content does, since landing on
+ * it, and otherwise the hidden target after the content does, since landing on
  * the first control makes it look pre-selected.
  */
 export function AppModalContent(props: PropsWithChildren): ReactNode {
     return (
         <div className={classes.fill}>
             {props.children}
-            <span
-                data-autofocus
-                tabIndex={-1}
-                className={classes.focusTarget}
-            />
+            <FocusTrap.InitialFocus />
         </div>
     );
 }

@@ -14,7 +14,6 @@ import {
 } from "../../../lib/onshape-url";
 import { useAddLinkMutation } from "../queries";
 import { useSelectAllOnFocus } from "../../../lib/select-all";
-import classes from "./add-link-input.module.css";
 
 interface AddLinkInputProps {
     workspace: WorkspacePath;
@@ -67,7 +66,6 @@ export function AddLinkInput(props: AddLinkInputProps): ReactNode {
             <Button
                 size={compact ? "compact-sm" : undefined}
                 variant="outline"
-                className={classes.addButton}
                 rightSection={<PlusIcon size={IconSize.SMALL} />}
                 loading={addLink.isPending}
                 disabled={isEmpty}

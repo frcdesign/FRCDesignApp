@@ -6,25 +6,22 @@
 
 /* The rule between the app's bands: a navbar, a section header, a modal's frame. */
 .dividerBottom {
-    border-bottom: 1px solid var(--mantine-color-default-border);
+    border-bottom: 1px solid var(--mantine-color-border);
 }
 
 .dividerTop {
-    border-top: 1px solid var(--mantine-color-default-border);
+    border-top: 1px solid var(--mantine-color-border);
 }
 
 /* A box of ours with its edge drawn, cut like the theme cuts every other. */
 .outlined {
-    border: 1px solid var(--mantine-color-default-border);
+    border: 1px solid var(--mantine-color-border);
     border-radius: var(--mantine-radius-sm);
 }
 
 /* A step off the page, for the bars framing it: a navbar, a modal's header and footer. */
 .frame {
-    background: light-dark(
-        var(--mantine-color-gray-2),
-        var(--mantine-color-dark-8)
-    );
+    background: var(--mantine-color-surface-sunken);
 }
 
 /*

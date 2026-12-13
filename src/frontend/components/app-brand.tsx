@@ -1,13 +1,8 @@
-import { Box, Center, Group, Text } from "@mantine/core";
+import { Box, Center, Group, Text, ThemeIcon } from "@mantine/core";
 import { type ReactNode } from "react";
 import { useNeedsSignIn } from "../features/auth/access-level";
 import { useHasRoom } from "../lib/layout";
-import {
-    FontWeight,
-    IconSize,
-    maskedImage,
-    PrimaryColor
-} from "../lib/style-constants";
+import { FontWeight, IconSize, maskedImage } from "../lib/style-constants";
 
 import frcDesignBook from "/frc-design-book.svg";
 
@@ -27,13 +22,12 @@ export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
     const { size = IconSize.CONTROL } = props;
 
     return (
-        <Center
-            w={size}
-            h={size}
-            bg={PrimaryColor.FILLED}
+        <ThemeIcon
+            size={size}
+            radius="sm"
+            variant="filled"
             // The contrast color flips to black on lighter libraries.
-            c="white"
-            bdrs="sm"
+            autoContrast={false}
         >
             {/* Masked, not drawn, so the book takes the color above rather
                 than the gray in the file. */}
@@ -42,7 +36,7 @@ export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
                 h={size * BOOK_SCALE}
                 style={maskedImage(frcDesignBook)}
             />
-        </Center>
+        </ThemeIcon>
     );
 }
 

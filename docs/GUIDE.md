@@ -641,9 +641,18 @@ The only SCSS file is `src/frontend/main.scss`, imported once in `main.tsx`. It 
 .my-element {
     background-color: var(--mantine-color-default-hover);
     color: var(--mantine-color-text);
+    border: 1px solid var(--mantine-color-border);
     border-radius: var(--mantine-radius-sm);
 }
 ```
+
+Reach for the semantic variables Mantine's own components use, which follow the color scheme by themselves:
+
+- `--mantine-color-border` (and `-subtle`, `-strong`) for lines and outlines.
+- `--mantine-color-surface-page`, `-panel`, `-sunken` and `-muted` for backgrounds.
+- `--mantine-color-text` and `--mantine-color-dimmed` for text.
+
+Avoid numbered neutral shades such as `--mantine-color-gray-2` or `--mantine-color-dark-8` in a `light-dark()` pair: a theme change moves the page out from under them.
 
 Prefer Mantine component props (`c=`, `bg=`, `p=`, `radius=`) over adding new SCSS when possible — Mantine props are theme-aware and respond to light/dark mode automatically. Add to `main.scss` only for truly global styles or utility classes that Mantine doesn't cover.
 

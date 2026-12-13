@@ -3,14 +3,14 @@
  * footer stays put.
  */
 .content {
-    border: 1px solid var(--mantine-color-default-border);
+    border: 1px solid var(--mantine-color-border);
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 
 .header {
-    border-bottom: 1px solid var(--mantine-color-default-border);
+    border-bottom: 1px solid var(--mantine-color-border);
     padding: var(--mantine-spacing-sm);
     /* Otherwise a Mantine minimum, not the padding, sets the height. */
     min-height: 0;
@@ -34,11 +34,6 @@
     padding: 0;
 }
 
-/* Takes the focus the trap would otherwise land on a control. */
-.fill {
-    outline: none;
-}
-
 /* A flex item otherwise floors at its content height, pushing the footer off. */
 .scroll {
     flex: 1;
@@ -49,9 +44,4 @@
 /* The body scrolls instead: a child that clips, like a callout, would otherwise be squeezed and cut off. */
 .scroll > * {
     flex-shrink: 0;
-}
-
-/* Holds focus unseen, so opening a modal draws no ring. */
-.focusTarget {
-    outline: none;
 }
