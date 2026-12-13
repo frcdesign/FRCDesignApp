@@ -297,6 +297,8 @@ describe("project", () => {
                 "        for (var item in definition.items) { if (item.on) { } }\n" +
                 "    }\n    {\n" +
                 "        if (definition.flag == true) { }\n" +
+                "        const chained = definition.a ? 1 : definition.b ? 2 : 3;\n" +
+                '        const fine = [definition.a ? 1 : (definition.b ? 2 : 3), definition.a ? definition.b ? 1 : 2 : 3, { "k" : definition.a ? 1 : 2 }];\n' +
                 "    });\n"
         );
         const linted = project.module(path)!;
@@ -304,6 +306,8 @@ describe("project", () => {
         expect(problems).toContainEqual(["precondition", "SIZES"]);
         expect(problems.some(([c, text]) => c === "precondition" && text !== "SIZES")).toBe(false);
         expect(problems).toContainEqual(["boolean-comparison", "== true"]);
+        const chained = linted.parsed.source.indexOf("definition.b ? 2 : 3;") + "definition.b ".length;
+        expect(project.check(linted).filter((p) => p.code === "chained-ternary").map((p) => p.start)).toEqual([chained]);
     });
 
     it("length bounds have inch and millimeter defaults", () => {
