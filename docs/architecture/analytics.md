@@ -1518,7 +1518,7 @@ open, and reuses an answer for five minutes.
 
 Every page's totals are over its range, and two numbers are not: the
 favorites and linked documents standing now, which are state rather than events
-and say so on the tile. Beside each headline number is its change
+and say so on the tile. The favorites total leaves out a hidden part's. Beside each headline number is its change
 (`getGrowthFor`): on **All time** against the same stretch of the season
 before, and on any shorter range against as many days just before it. Either
 is withheld while its baseline reaches back before tracking began.

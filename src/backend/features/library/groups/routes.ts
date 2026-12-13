@@ -20,7 +20,6 @@ import { type DocumentPath } from "../../../lib/onshape/path";
 import {
     groups,
     insertables,
-    favorites,
     recentInserts,
     WebhookSubject
 } from "../../../db/schema";
@@ -87,16 +86,9 @@ groupRoutes.post(
         // "Hide all" can name more ids than one statement binds.
         const writes: BatchItem<"sqlite">[] = [];
         for (const insertableIds of chunkForInArray(body.insertableIds)) {
+            // Favorites are kept, and come back when the part is shown again.
             if (!body.isVisible) {
                 writes.push(
-                    db
-                        .delete(favorites)
-                        .where(
-                            and(
-                                eq(favorites.libraryId, libraryId),
-                                inArray(favorites.insertableId, insertableIds)
-                            )
-                        ),
                     db
                         .delete(recentInserts)
                         .where(

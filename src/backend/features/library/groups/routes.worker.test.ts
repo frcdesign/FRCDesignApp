@@ -43,7 +43,7 @@ describe("group admin routes", () => {
         await resetDb(db);
     });
 
-    it("POST /set-insertable-visibility hides an insertable and drops its favorites", async () => {
+    it("POST /set-insertable-visibility hides an insertable and keeps its favorites", async () => {
         await seedTestData(db);
 
         const res = await createTestApp().request(
@@ -63,12 +63,12 @@ describe("group admin routes", () => {
             .get();
         expect(insertable?.isVisible).toBe(false);
 
-        const remaining = await db
+        const kept = await db
             .select()
             .from(favorites)
             .where(eq(favorites.insertableId, TEST_PART_STUDIO_ID))
             .all();
-        expect(remaining).toHaveLength(0);
+        expect(kept).toHaveLength(1);
     });
 
     // Search reads isVisible from the index.

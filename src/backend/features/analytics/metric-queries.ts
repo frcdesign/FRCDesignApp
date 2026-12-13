@@ -12,7 +12,7 @@ import {
 } from "drizzle-orm";
 import { type SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { type Db } from "../../db/client";
-import { favorites } from "../../db/schema";
+import { favorites, insertables } from "../../db/schema";
 import {
     dailyAppOpens,
     dailyMetrics,
@@ -223,12 +223,18 @@ export async function countActiveUsers(
     return row?.value ?? 0;
 }
 
-/** Favorites standing now, which have no day to be windowed by. */
+/** Favorites standing now, which have no day to be windowed by; a hidden part's are kept but not counted. */
 function countFavorites(db: Db, libraryId?: LibraryId) {
     return db
         .select({ value: count() })
         .from(favorites)
-        .where(libraryId ? eq(favorites.libraryId, libraryId) : undefined)
+        .innerJoin(insertables, eq(insertables.id, favorites.insertableId))
+        .where(
+            and(
+                eq(insertables.isVisible, true),
+                libraryId ? eq(favorites.libraryId, libraryId) : undefined
+            )
+        )
         .get();
 }
 
