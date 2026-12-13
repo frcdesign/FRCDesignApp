@@ -35,16 +35,16 @@ export function HeadlineTiles({
     return (
         <SimpleGrid cols={{ base: 1, sm: 2, lg: withOpens ? 4 : 3 }}>
             <StatTile
-                label={m.dashboardMetricUses()}
-                value={totals.uses}
-                change={growth?.uses}
-                spark={spark.uses}
-            />
-            <StatTile
                 label={m.dashboardTileUsers()}
                 value={totals.uniqueUsers}
                 change={growth?.activeUsers}
                 spark={spark.activeUsers}
+            />
+            <StatTile
+                label={m.dashboardMetricUses()}
+                value={totals.uses}
+                change={growth?.uses}
+                spark={spark.uses}
             />
             <StatTile
                 label={m.dashboardTileUsesPerUser()}
