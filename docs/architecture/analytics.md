@@ -1521,10 +1521,13 @@ open, and reuses an answer for five minutes.
 Every page's totals are over its range, and two numbers are not: the
 saved parts and linked documents standing now, which are state rather than events
 and say so on the tile. The saved parts total leaves out a hidden part's. A
-part's own count is of the users who saved it, however many times each did. Beside each headline number is its change
+part's own count is of the users who saved it, however many times each did.
+Under each headline number is its change
 (`getGrowthFor`): on **All time** against the same stretch of the season
 before, and on any shorter range against as many days just before it. Either
-is withheld while its baseline reaches back before tracking began.
+is withheld while its baseline reaches back before tracking began. The
+headline row's caption names the baseline once; a change's tooltip gives its
+value.
 
 ## Invariants
 

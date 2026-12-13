@@ -140,10 +140,8 @@ export function createAppTheme(primaryColor: string) {
     return createTheme({
         colors: { frcGreen },
         primaryColor,
-        autoContrast: true,
         // Mantine's "md" default reads soft for a dense CAD panel.
         defaultRadius: "sm",
-        cursorType: "pointer",
         // Drops Mantine's 1px press-down nudge.
         activeClassName: "",
         components: {

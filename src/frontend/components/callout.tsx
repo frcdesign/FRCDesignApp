@@ -1,6 +1,6 @@
 import { Alert, Button, Group, Loader, Text } from "@mantine/core";
 import { ReactNode } from "react";
-import { Status, STATUS_COLOR, statusWash } from "../lib/status";
+import { Status, STATUS_COLOR } from "../lib/status";
 import { IconSize } from "../lib/style-constants";
 import styles from "../lib/styles.module.css";
 import { StatusIcon } from "./status-icon";
@@ -19,19 +19,16 @@ interface CalloutProps {
 /** Info by default, so it reads as a remark rather than library content. */
 export function Callout(props: CalloutProps): ReactNode {
     const { text, action, status = Status.INFO, loading = false } = props;
-    const color = STATUS_COLOR[status];
-    const foreground = `light-dark(var(--mantine-color-${color}-light-color), var(--mantine-color-${color}-4))`;
 
     return (
         <Alert
-            color={color}
-            py="xs"
-            px="sm"
+            color={STATUS_COLOR[status]}
+            size="sm"
             icon={
                 loading ? (
                     <Loader
                         size={IconSize.MEDIUM}
-                        color="var(--alert-color)"
+                        color="var(--alert-icon-color)"
                         className={styles.titleIcon}
                     />
                 ) : (
@@ -40,27 +37,16 @@ export function Callout(props: CalloutProps): ReactNode {
                         size={IconSize.MEDIUM}
                         // Phosphor fills its check into a square.
                         weight={status === Status.SUCCESS ? "bold" : "fill"}
-                        color="var(--alert-color)"
+                        color="var(--alert-icon-color)"
                     />
                 )
             }
-            vars={() => ({
-                root: {
-                    "--alert-bg": statusWash(status),
-                    "--alert-color": foreground
-                }
-            })}
-            styles={{
-                body: { minWidth: 0 },
-                wrapper: { alignItems: "center" }
-            }}
+            styles={{ wrapper: { alignItems: "center" } }}
         >
             {/* Wraps rather than squeezing: on a narrow panel the button drops
                 under the text instead of running off the edge. */}
             <Group justify="space-between" gap="xs" wrap="wrap">
-                <Text flex="1 1 12rem" c="var(--alert-color)">
-                    {text}
-                </Text>
+                <Text flex="1 1 12rem">{text}</Text>
                 {action}
             </Group>
         </Alert>

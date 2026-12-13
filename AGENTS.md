@@ -60,6 +60,19 @@ function useIsDashboard(): boolean {
 }
 ```
 
+## Mantine
+
+Build UI from Mantine before writing it by hand: a component (`Alert`, not a
+tinted `Group`), a prop, or the theme's `components` defaults in
+`src/frontend/theme.ts`, which is where an app-wide look belongs. A component
+of our own wraps Mantine's to fix what the app repeats, not to restyle it.
+Custom CSS uses Mantine's semantic variables (`docs/GUIDE.md`, "SCSS in this
+project"). Check Mantine's docs, through its MCP server, for what a version
+offers before building around a gap.
+
+Mantine is on a 10.0 alpha, pinned to an exact version: move every
+`@mantine/*` package together.
+
 ## Accessibility
 
 Not a goal. Don't add `aria-*` attributes, screen-reader labels or keyboard

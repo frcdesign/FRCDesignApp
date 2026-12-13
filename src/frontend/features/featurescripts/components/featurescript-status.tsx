@@ -1,4 +1,4 @@
-import { Group, SimpleGrid, Stack, Text } from "@mantine/core";
+import { Alert, Group, SimpleGrid, Stack, Text } from "@mantine/core";
 import { EyeSlashIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
 import {
@@ -11,7 +11,7 @@ import {
 } from "../../../components/app-hover-bubble";
 import { AppIcon } from "../../../components/app-icon";
 import { StatusIcon } from "../../../components/status-icon";
-import { Status, statusWash } from "../../../lib/status";
+import { Status, STATUS_COLOR } from "../../../lib/status";
 import { SectionId } from "../../../lib/ui-state";
 import { InfoTooltip } from "../../../components/info-tooltip";
 import {
@@ -76,24 +76,22 @@ interface ProblemCalloutProps {
     feature: FeatureScriptOut;
 }
 
-/** As a part's build issue is drawn: a tinted box, its icon, its title, and why on hover. */
+/** As a part's build issue is drawn: its icon, its title, and why on hover. */
 function ProblemCallout(props: ProblemCalloutProps): ReactNode {
     const { problem, feature } = props;
     // Each problem leaves the feature working, so none is an error
     const status = Status.WARNING;
     return (
-        <Group
-            gap="xs"
-            wrap="nowrap"
-            align="flex-start"
-            p="xs"
-            bg={statusWash(status)}
-            bdrs="sm"
+        <Alert
+            color={STATUS_COLOR[status]}
+            size="sm"
+            icon={<StatusIcon status={status} raised={false} />}
         >
-            <StatusIcon status={status} raised={false} />
-            <Text flex={1}>{problemLabel(problem)}</Text>
-            <InfoTooltip label={problemTip(problem, feature)} />
-        </Group>
+            <Group gap="xs" wrap="nowrap" align="flex-start">
+                <Text flex={1}>{problemLabel(problem)}</Text>
+                <InfoTooltip label={problemTip(problem, feature)} />
+            </Group>
+        </Alert>
     );
 }
 

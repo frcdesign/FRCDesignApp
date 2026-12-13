@@ -12,7 +12,7 @@
     z-index: 1;
     background: var(--mantine-color-body);
     color: var(--mantine-color-text);
-    border-bottom: 1px solid var(--mantine-color-default-border);
+    border-bottom: 1px solid var(--mantine-color-border);
 }
 
 /* `titleIcon`'s nudge and a pixel more: the folder's ink sits low in its box. */
@@ -32,5 +32,5 @@
 
 /* A table's last row draws no line, and the group's list draws the one after the last section. */
 .section:not(:last-child) .rows {
-    border-bottom: 1px solid var(--mantine-color-default-border);
+    border-bottom: 1px solid var(--mantine-color-border);
 }

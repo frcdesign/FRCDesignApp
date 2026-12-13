@@ -35,7 +35,7 @@ export enum StatusColor {
 /** For a badge naming a kind; not a status color, and not gray, which reads as disabled. */
 export const CATEGORY_COLOR = "violet";
 
-/** Mantine's default shade. */
+/** Mantine's filled shade in the light scheme; the dark scheme fills with 7. */
 export const FILLED_SHADE = 6;
 
 /** For props that take a CSS value. */
@@ -73,8 +73,7 @@ export const INPUT_HEIGHT = "36px";
 export const NAVBAR_ROW_HEIGHT = 48;
 
 /** Stands out against the navbar's frame in either theme. */
-export const NAVBAR_DIVIDER_COLOR =
-    "light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3))";
+export const NAVBAR_DIVIDER_COLOR = "var(--mantine-color-border-strong)";
 
 /** The app's primary color as a filled background. */
 export enum PrimaryColor {

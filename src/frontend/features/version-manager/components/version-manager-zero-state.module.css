@@ -4,7 +4,7 @@
 }
 
 .connector {
-    --line: 1px solid var(--mantine-color-default-border);
+    --line: 1px solid var(--mantine-color-border);
     --elbow-height: 16px;
     --arrow-width: 9px;
     --arrow-height: 7px;
@@ -52,6 +52,6 @@
     left: 50%;
     border-left: calc(var(--arrow-width) / 2) solid transparent;
     border-right: calc(var(--arrow-width) / 2) solid transparent;
-    border-top: var(--arrow-height) solid var(--mantine-color-default-border);
+    border-top: var(--arrow-height) solid var(--mantine-color-border);
     transform: translateX(-50%);
 }

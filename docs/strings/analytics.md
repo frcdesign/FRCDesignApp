@@ -8,14 +8,15 @@ catalog. A **use** is an insert or a download.
 
 ## Headline tiles
 
-| String                                    | Kind           | Where                          | When                                                                | Review                                      |
-| ----------------------------------------- | -------------- | ------------------------------ | ------------------------------------------------------------------- | ------------------------------------------- |
-| "Total uses"                              | Tile label     | First headline tile            | Always; inserts and downloads                                       | **⚑** Now counts downloads                  |
-| "Total users"                             | Tile label     | Beside it                      | Always                                                              |                                             |
-| "Uses per user"                           | Tile label     | Beside it                      | Always                                                              |                                             |
-| "App sessions"                            | Tile label     | Beside it                      | The overview only                                                   |                                             |
-| "vs last season" / "vs previous {n} days" | Change caption | Under a headline tile's change | All time / any shorter range; built in `growth.ts`, not the catalog | **⚑** New: shorter ranges now show a change |
-| "Uses over time"                          | Card title     | Under the tiles                | Always                                                              |                                             |
+| String                                                    | Kind            | Where                                                                        | When                                                                                                         | Review                                              |
+| --------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| "Total users"                                             | Tile label      | First headline tile                                                          | Always                                                                                                       | **⚑** Moved ahead of "Total uses"                   |
+| "Total uses"                                              | Tile label      | Beside it                                                                    | Always; inserts and downloads                                                                                | **⚑** Now counts downloads                          |
+| "Uses per user"                                           | Tile label      | Beside it                                                                    | Always                                                                                                       |                                                     |
+| "App sessions"                                            | Tile label      | Beside it                                                                    | The overview only                                                                                            |                                                     |
+| "Overall"                                                 | Section title   | Above the headline tiles, on the overview and a library's page               | Always                                                                                                       | **⚑** New on a library's page                       |
+| "Change vs {baseline}" / "{range} · change vs {baseline}" | Section caption | Beside "Overall": the library page / the overview, whose range is "All time" | A change is shown; `baseline` is "last season" or "previous {n} days", built in `growth.ts`, not the catalog | **⚑** Was "vs {baseline}" under every tile's change |
+| "Uses over time"                                          | Card title      | Under the tiles                                                              | Always                                                                                                       |                                                     |
 
 ## How people use the app
 

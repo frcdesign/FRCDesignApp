@@ -24,7 +24,10 @@ import {
     useRangePreset
 } from "../../../../features/dashboard/range";
 import { UsageTreemap } from "../../../../features/dashboard/usage-treemap";
-import { HeadlineTiles } from "../../../../features/dashboard/headline-tiles";
+import {
+    HeadlineTiles,
+    HeadlineSection
+} from "../../../../features/dashboard/headline-tiles";
 import { Section, SectionCard } from "../../../../components/section";
 import { LibraryReports } from "../../../../features/dashboard/report-summary";
 import {
@@ -86,11 +89,13 @@ function LibraryBody({
 
     return (
         <>
-            <HeadlineTiles
-                totals={totals}
-                growth={growth}
-                series={metricSeries}
-            />
+            <HeadlineSection growth={growth}>
+                <HeadlineTiles
+                    totals={totals}
+                    growth={growth}
+                    series={metricSeries}
+                />
+            </HeadlineSection>
 
             <UsesOverTimeCard series={metricSeries} libraryId={libraryId} />
 

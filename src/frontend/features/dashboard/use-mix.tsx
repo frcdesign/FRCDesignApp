@@ -1,4 +1,5 @@
-import { Card, Group, Progress, Stack, Text } from "@mantine/core";
+import { BarsList } from "@mantine/charts";
+import { Card, Stack, Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import {
     type AnalyticsTotals,
@@ -45,7 +46,7 @@ interface ShareBarsProps {
     empty: string;
 }
 
-/** Each share as a fraction of their sum. */
+/** The longest bar is the largest share; each value states its fraction of the sum. */
 function ShareBars({ shares, empty }: ShareBarsProps): ReactNode {
     const total = shares.reduce((sum, share) => sum + share.count, 0);
 
@@ -54,20 +55,15 @@ function ShareBars({ shares, empty }: ShareBarsProps): ReactNode {
     }
 
     return (
-        <Stack gap="xs">
-            {shares.map((share) => (
-                <div key={share.label}>
-                    <Group justify="space-between" gap="xs" mb={4}>
-                        <Text>{share.label}</Text>
-                        <Text c="dimmed">
-                            {formatCount(share.count)} (
-                            {formatFraction(share.count, total)})
-                        </Text>
-                    </Group>
-                    <Progress value={(share.count / total) * 100} size="sm" />
-                </div>
-            ))}
-        </Stack>
+        <BarsList
+            data={shares.map((share) => ({
+                name: share.label,
+                value: share.count
+            }))}
+            valueFormatter={(count) =>
+                `${formatCount(count)} (${formatFraction(count, total)})`
+            }
+        />
     );
 }
 
