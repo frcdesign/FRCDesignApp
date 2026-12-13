@@ -501,8 +501,8 @@ What it does beyond the design above:
 - Placement keeps the id of the group's row of the studio's set and key. A
   row of a released set that no release names is deleted, as is any other row
   on a released frontend tab.
-- A new placed studio takes its frontend tab's place when a load read the
-  document's tabs. A placement load puts it after the rest.
+- A new placed studio takes its frontend tab's place and folder when a load
+  read the document's tabs. A placement load puts it after the rest.
 - Fasten detection reads released studios' features
   (`releasedStudioFeatures`).
 - `insertables.is_generated` and `generated_sets` are gone. A load reads no

@@ -9,6 +9,7 @@ import { StatusColor } from "../../../lib/style-constants";
 import {
     useSetVisibilityMutation,
     useToggleInsertAndFastenMutation,
+    useToggleShowFoldersMutation,
     useToggleSortOrderMutation
 } from "../queries";
 import { SwitchRow } from "./sections";
@@ -109,13 +110,20 @@ interface GroupSettingsProps {
 
 export function GroupSettings(props: GroupSettingsProps): ReactNode {
     const { groupId, status } = props;
-    const mutation = useToggleSortOrderMutation(groupId);
+    const sortMutation = useToggleSortOrderMutation(groupId);
+    const foldersMutation = useToggleShowFoldersMutation(groupId);
     return (
         <Stack gap="sm">
             <SwitchRow
                 label={m.adminCardSortAlphabetically()}
                 checked={status.sortAlphabetically}
-                onToggle={() => mutation.mutate(!status.sortAlphabetically)}
+                onToggle={() => sortMutation.mutate(!status.sortAlphabetically)}
+            />
+            <SwitchRow
+                label={m.adminCardShowFolders()}
+                description={m.adminCardShowFoldersDescription()}
+                checked={status.showFolders}
+                onToggle={() => foldersMutation.mutate(!status.showFolders)}
             />
         </Stack>
     );

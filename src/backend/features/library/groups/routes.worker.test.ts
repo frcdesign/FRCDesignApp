@@ -16,7 +16,8 @@ import {
 import MiniSearch from "minisearch";
 import { getDb } from "../../../db/client";
 import type { JobStatus } from "../../load/contract";
-import { searchIndexKey } from "../db";
+import { getLibraryOut, searchIndexKey } from "../db";
+import { LibraryId } from "../library-id";
 import { BuildIssueType } from "../../build-checker/issues";
 import { SEARCH_OPTIONS, type SearchDocument } from "../../search/contract";
 import * as DocumentsEndpoint from "../../../lib/onshape/endpoints/documents";
@@ -203,6 +204,75 @@ describe("group admin routes", () => {
             .where(eq(groups.id, TEST_GROUP_ID))
             .get();
         expect(groupRow?.sortAlphabetically).toBe(true);
+    });
+
+    it("POST /show-group-folders loads a group whose folders were never stored", async () => {
+        await seedTestData(db);
+        const reload = vi.spyOn(Jobs, "requestReload").mockResolvedValue();
+        const show = (showFolders: boolean) =>
+            createTestApp().request(
+                `/api/show-group-folders/library/${TEST_LIBRARY_ID}`,
+                sessionRequest("POST", { groupId: TEST_GROUP_ID, showFolders }),
+                env
+            );
+
+        expect((await show(true)).status).toBe(200);
+        const groupRow = await db
+            .select()
+            .from(groups)
+            .where(eq(groups.id, TEST_GROUP_ID))
+            .get();
+        expect(groupRow?.showFolders).toBe(true);
+        expect(reload).toHaveBeenCalledWith(
+            env,
+            expect.objectContaining({
+                groupIds: [TEST_GROUP_ID],
+                forceReload: false
+            })
+        );
+
+        reload.mockClear();
+        await db
+            .update(groups)
+            .set({ foldersLoaded: true })
+            .where(eq(groups.id, TEST_GROUP_ID));
+        await show(false);
+        await show(true);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it("POST /emulated-folder-group adds one group shown by folder, outside staging and production", async () => {
+        await seedTestData(db);
+        const add = (environment?: string) =>
+            createTestApp().request(
+                `/api/emulated-folder-group/library/${LibraryId.MKCAD}`,
+                sessionRequest("POST", {}),
+                environment ? { ...env, ENVIRONMENT: environment } : env
+            );
+
+        const first = await add();
+        expect(first.status).toBe(200);
+        const { groupId } = await first.json<{ groupId: string }>();
+        expect(await (await add()).json()).toEqual({ groupId });
+
+        const library = await getLibraryOut(db, LibraryId.MKCAD);
+        expect(
+            library.groups[groupId].insertableOrder.map(
+                (id) => library.insertables[id].folder
+            )
+        ).toEqual([
+            undefined,
+            undefined,
+            "Gears",
+            "Gears",
+            "Gears",
+            "Bearings",
+            "Bearings",
+            "Hardware"
+        ]);
+
+        expect((await add("staging")).status).toBe(404);
+        expect((await add("production")).status).toBe(404);
     });
 
     it("POST /group-order reorders groups", async () => {

@@ -44,8 +44,12 @@ stopped. One reload holds a library at a time.
   null when there is none or fastening is off. Written by every load and by
   the insert-and-fasten switch.
 - `insertables.fasten_disabled`, `is_visible`, `index_configurations`,
-  `excluded_parameter_ids` — an admin's choices, which a load reads but never
-  writes.
+  `excluded_parameter_ids`, and `groups.show_folders` — an admin's choices,
+  which a load reads but never writes.
+- `insertables.folder` — the outermost folder holding the tab; null at the
+  document's top level. Written by every load, as `sort_order` is.
+- `groups.folders_loaded` — whether a load has stored the group's folders. Set
+  by every save.
 - `libraries.cache_version` — bumped by every load that wrote; every library
   response is cached under it, for a year. A bump moves it to the time in
   milliseconds, or one past it if that's later (`bumpLibraryVersion`), so it
@@ -116,9 +120,10 @@ Each group runs under its own step names (`prefixSteps`, `{group}-`), sharing
 the reload's limiters:
 
 1. Reads the group row, and resolves the document and its latest version.
-2. Skips the group when its version is unchanged, it isn't forced and its last
-   load didn't fail, releasing a hold it still carries and placing its
-   released sets; otherwise runs `loadGroup`. A failure flags it
+2. Skips the group when its version is unchanged, it isn't forced, its last
+   load didn't fail, and its folders are stored if it shows them. A skip
+   releases a hold it still carries and places its released sets; otherwise
+   it runs `loadGroup`. A failure flags it
    `LOAD_FAILED` and the rest carry on.
 3. Makes sure the document's webhook exists.
 4. Records the group done, so the job status counts down.
@@ -132,20 +137,21 @@ the reload's limiters:
 2. Reads the tabs the stored releases for the document name, and the rows
    placement owns (`releasedTabsOf`, `isPlaced`). It leaves both alone.
 3. Selects tabs to load: new ones, changed ones (microversion differs), ones
-   whose last load failed, or all when forced. Removed and reordered tabs are
-   computed from the same lists.
+   whose last load failed, or all when forced. Removed tabs, and tabs moved in
+   order or between folders, are computed from the same lists
+   (`findMovedInsertables`).
 4. Loads each selected tab (`loadInsertable`) in parallel under the reload's
    limiter (`LOAD_CONCURRENCY`, 30, shared by every group). A tab that fails is
    recorded with its error's message (`failureReason`), and the rest carry on.
 5. Stores the group's thumbnail, then saves the group in one step: its fields,
-   removals, new order, and the group checks (`checkGroup`), among them
+   removals, new order and folders, and the group checks (`checkGroup`), among them
    `INSERTABLES_FAILED` if any tab failed, and `NOT_PUBLIC` from the document
    read that pinned the version (`GroupTarget.isPublic`). A save with no failed tab releases
    the group's hold. A failed tab's row gains `LOAD_FAILED` with the message
    (`flagFailedInsertables`). A tab with no row yet gets a hidden one holding
    only that issue, with no microversion, so the build card says why.
 6. Places the group's released sets (`placeReleasedSets`), each in its tab's
-   place. Placement keeps a placed row's version, which is its release's.
+   place and folder. Placement keeps a placed row's version, which is its release's.
 7. Deletes stale thumbnails, which is never fatal.
 
 Every build issue is stored. The one that depends on an editor's choice,
@@ -331,5 +337,16 @@ approval. A failed load leaves the hold in place.
   checking each configuration would cost a call per configuration.
 - **Loads skip unchanged versions.** Reloading spends the Onshape allocation;
   only the owner can force it.
+- **Every load stores folders; showing them is an admin's choice.** Moving a
+  tab between folders changes no microversion, so the save writes each row's
+  folder as it writes its order. A group switched to folders before any load
+  stored them gets one load, which reloads no unchanged tab
+  (`groups.folders_loaded`).
+- **Only the outermost folder.** A nested folder's tabs show under the folder
+  holding it, as the FeatureScripts tab's categories do. One level folds
+  cleanly in a narrow panel.
+- **The top level comes first.** It has no header to fold under, so after a
+  folder it would read as that folder's. `orderGroup` puts it first, then each
+  folder where its first tab is, sorted within when the group sorts by name.
 
 _Last reviewed: 2026-10-10_

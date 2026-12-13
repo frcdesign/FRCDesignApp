@@ -54,14 +54,15 @@ export async function getLibraryOut(
     );
 
     const groupsOut: Groups = {};
+    const showingFolders = new Set<string>();
     for (const group of allGroups) {
-        const groupInsertables = allInsertables.filter(
-            (ins) => ins.groupId === group.id
-        );
-        if (group.sortAlphabetically) {
-            groupInsertables.sort((a, b) => a.name.localeCompare(b.name));
+        if (group.showFolders) {
+            showingFolders.add(group.id);
         }
-        const insertableOrder = groupInsertables.map((ins) => ins.id);
+        const insertableOrder = orderGroup(
+            allInsertables.filter((ins) => ins.groupId === group.id),
+            group
+        ).map((ins) => ins.id);
         // A shell group has no version, so link to the document instead.
         const hasVersion = group.versionId !== PLACEHOLDER_VERSION_ID;
         groupsOut[group.id] = {
@@ -105,7 +106,10 @@ export async function getLibraryOut(
             largeThumbnailUrl: ins.largeThumbnailUrl ?? undefined,
             isConfigurable: configurableIds.has(ins.id),
             vendors: ins.vendors,
-            isGenerated: ins.partSet !== null
+            isGenerated: ins.partSet !== null,
+            folder: showingFolders.has(ins.groupId)
+                ? (ins.folder ?? undefined)
+                : undefined
         } satisfies InsertableOut;
     }
 
@@ -114,6 +118,36 @@ export async function getLibraryOut(
         groups: groupsOut,
         insertables: insertablesOut
     };
+}
+
+interface GroupOrdering {
+    sortAlphabetically: boolean;
+    showFolders: boolean;
+}
+
+/**
+ * In tab order, or by name. Shown by folder, the top level comes first, since
+ * it has no header to fold under, then each folder where its first tab is.
+ */
+export function orderGroup<T extends { name: string; folder: string | null }>(
+    rows: T[],
+    ordering: GroupOrdering
+): T[] {
+    const folderRanks = new Map<string, number>();
+    if (ordering.showFolders) {
+        for (const { folder } of rows) {
+            if (folder !== null && !folderRanks.has(folder)) {
+                folderRanks.set(folder, folderRanks.size);
+            }
+        }
+    }
+    const rank = (row: T) =>
+        row.folder === null ? -1 : (folderRanks.get(row.folder) ?? -1);
+    return [...rows].sort(
+        (a, b) =>
+            rank(a) - rank(b) ||
+            (ordering.sortAlphabetically ? a.name.localeCompare(b.name) : 0)
+    );
 }
 
 /** Returns the new slot; the caller writes the row. */

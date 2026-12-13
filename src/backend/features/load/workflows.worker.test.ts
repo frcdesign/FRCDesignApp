@@ -277,6 +277,26 @@ describe("ReloadLibraryWorkflow", () => {
         expect(await db.select().from(insertables).all()).toHaveLength(2);
     });
 
+    it("loads an unchanged group shown by folder once, to store its folders", async () => {
+        vi.spyOn(VersionEndpoints, "getLatestVersion").mockResolvedValue({
+            id: "inst-1",
+            name: "V1",
+            createdAt: new Date().toISOString()
+        });
+        await db
+            .update(groups)
+            .set({ showFolders: true })
+            .where(eq(groups.id, "a"));
+        await db
+            .update(groups)
+            .set({ showFolders: true, foldersLoaded: true })
+            .where(eq(groups.id, "b"));
+
+        await runReload("folders", RELOAD);
+
+        expect(loaded).toEqual(["a"]);
+    });
+
     it("leaves the library alone when nothing changed", async () => {
         vi.spyOn(VersionEndpoints, "getLatestVersion").mockResolvedValue({
             id: "inst-1",

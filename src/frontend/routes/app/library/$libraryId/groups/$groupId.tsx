@@ -18,6 +18,8 @@ import { GroupOut, Insertables } from "@backend/features/library/contract";
 import { filterInsertables } from "../../../../../features/search/filter";
 import { GroupMenuItems } from "../../../../../features/library/components/group-card";
 import { InsertableCard } from "../../../../../features/library/components/insertable-card";
+import { FolderSections } from "../../../../../features/library/components/folder-sections";
+import { sectionsByFolder } from "../../../../../features/library/folders";
 import { ItemTable } from "../../../../../components/item-row";
 import { AppContextMenu, MenuButton } from "../../../../../components/app-menu";
 import { SearchCallout } from "../../../../../features/search/components/search-errors";
@@ -217,14 +219,22 @@ function GroupListContent(props: GroupListCardsProps): ReactNode {
         );
     }
 
-    const insertableCards = result.insertables.map((insertable) => (
-        <InsertableCard key={insertable.id} insertable={insertable} />
-    ));
+    // Only a group shown by folder names any.
+    const sections = sectionsByFolder(result.insertables);
+    const content = sections.some((section) => section.folder) ? (
+        <FolderSections sections={sections} />
+    ) : (
+        <ItemTable>
+            {result.insertables.map((insertable) => (
+                <InsertableCard key={insertable.id} insertable={insertable} />
+            ))}
+        </ItemTable>
+    );
 
     return (
         <>
             <SearchCallout objectLabel="element" filtered={result.filtered} />
-            <ItemTable>{insertableCards}</ItemTable>
+            {content}
         </>
     );
 }

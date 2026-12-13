@@ -7,7 +7,15 @@ import { getDb } from "../../../db/client";
 import { chunkForInArray } from "../../../db/chunk";
 import { getSessionId } from "../../auth/session";
 import { getDocument } from "../../../lib/onshape/endpoints/documents";
-import { requireEditorMiddleware } from "../../auth/guards";
+import {
+    requireEditorMiddleware,
+    requireSignInMiddleware
+} from "../../auth/guards";
+import {
+    EnvironmentKind,
+    toEnvironmentKind
+} from "../../environments/environment";
+import { addEmulatedFolderGroup } from "./emulated-folder-group";
 import { type DocumentPath } from "../../../lib/onshape/path";
 import {
     groups,
@@ -39,6 +47,11 @@ const setVisibilityBody = z.object({
 const sortGroupBody = z.object({
     groupId: z.string().min(1),
     sortAlphabetically: z.boolean()
+});
+
+const showFoldersBody = z.object({
+    groupId: z.string().min(1),
+    showFolders: z.boolean()
 });
 
 const groupOrderBody = z.object({ groupOrder: z.array(z.string()) });
@@ -145,6 +158,67 @@ groupRoutes.post(
 
         await bumpLibraryVersion(db, libraryId);
         return c.json({ success: true });
+    }
+);
+
+/** POST /api/show-group-folders/library/:libraryId */
+groupRoutes.post(
+    "/show-group-folders" + libraryRoute(),
+    requireEditorMiddleware,
+    validate("json", showFoldersBody),
+    async (c) => {
+        const libraryId = getLibraryParam(c);
+        const body = c.req.valid("json");
+
+        const db = getDb(c.env.DB);
+        const [group] = await db
+            .update(groups)
+            .set({ showFolders: body.showFolders })
+            .where(
+                and(
+                    eq(groups.id, body.groupId),
+                    eq(groups.libraryId, libraryId)
+                )
+            )
+            .returning({ foldersLoaded: groups.foldersLoaded });
+
+        // Its folders come from a load, which skips nothing else that is unchanged.
+        if (body.showFolders && group && !group.foldersLoaded) {
+            await requestReload(c.env, {
+                libraryId,
+                groupIds: [body.groupId],
+                sessionId: getSessionId(c),
+                forceReload: false
+            });
+        }
+
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ success: true });
+    }
+);
+
+/**
+ * POST /api/emulated-folder-group/library/:libraryId — Testing's **Add group**.
+ * Only in a Preview and in development, whose databases are throwaway.
+ */
+groupRoutes.post(
+    "/emulated-folder-group" + libraryRoute(),
+    requireSignInMiddleware,
+    async (c) => {
+        const kind = toEnvironmentKind(c.env.ENVIRONMENT);
+        if (
+            kind !== EnvironmentKind.PREVIEW &&
+            kind !== EnvironmentKind.DEVELOPMENT
+        ) {
+            throw handledError("Not found", HttpStatus.NOT_FOUND);
+        }
+        const libraryId = getLibraryParam(c);
+        const db = getDb(c.env.DB);
+        const groupId = await addEmulatedFolderGroup(db, libraryId);
+
+        await rebuildSearchDb(c.env.BLOB, db, libraryId);
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ groupId });
     }
 );
 

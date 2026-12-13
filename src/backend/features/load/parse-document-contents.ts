@@ -50,25 +50,47 @@ export function withoutDeprecated(
     };
 }
 
+/** A tab a load reads, and the outermost folder holding it. */
+export interface InsertableTab extends OnshapeElement {
+    folder?: string;
+}
+
 /** In tab-bar order, from the folder tree; tabs Onshape omits from the tree are appended. */
 export function parseInsertableTabs(
     contents: OnshapeDocumentContents
-): OnshapeElement[] {
+): InsertableTab[] {
     const remaining = new Map(
         contents.elements
             .filter((element) => VALID_ELEMENT_TYPES.has(element.elementType))
             .map((element) => [element.id, element])
     );
 
-    const tabs: OnshapeElement[] = [];
+    const folders = outerFolders(contents);
+    const tabs: InsertableTab[] = [];
     for (const elementId of traverseFolders(contents.folders.groups)) {
         const tab = remaining.get(elementId);
         if (tab) {
-            tabs.push(tab);
+            tabs.push({ ...tab, folder: folders.get(elementId) });
             remaining.delete(elementId);
         }
     }
     return [...tabs, ...remaining.values()];
+}
+
+/** The outermost folder holding each tab, by element id; a tab at the top level has none. */
+function outerFolders(contents: OnshapeDocumentContents): Map<string, string> {
+    const folders = new Map<string, string>();
+    for (const entry of contents.folders.groups) {
+        if (
+            entry.btType === OnshapeFolderEntryType.GROUP &&
+            entry.groupName !== undefined
+        ) {
+            for (const elementId of traverseFolders(entry.groups)) {
+                folders.set(elementId, entry.groupName);
+            }
+        }
+    }
+    return folders;
 }
 
 /** Yields each elementId in a folder tree, depth-first, in display order. */

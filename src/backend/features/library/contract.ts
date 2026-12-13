@@ -26,6 +26,8 @@ export interface InsertableOut {
     vendors: Vendor[];
     /** Built by a part set's FeatureScript: its files come from the parts cache, or the browser renders them. */
     isGenerated: boolean;
+    /** The document folder it is shown under, when its group is shown by folder. */
+    folder?: string;
 }
 
 export interface GroupOut {

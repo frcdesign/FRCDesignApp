@@ -137,3 +137,19 @@ describe("withoutDeprecated", () => {
         expect(tabIds(document)).toEqual(["a", "b"]);
     });
 });
+
+describe("parseInsertableTabs folders", () => {
+    it("files a nested tab under its outermost folder, and a top-level tab under none", () => {
+        const document = contents(
+            [element("a"), element("b"), element("c")],
+            folder(ref("a"), named("Gears", ref("b"), named("Spur", ref("c"))))
+        );
+        expect(
+            parseInsertableTabs(document).map((tab) => [tab.id, tab.folder])
+        ).toEqual([
+            ["a", undefined],
+            ["b", "Gears"],
+            ["c", "Gears"]
+        ]);
+    });
+});

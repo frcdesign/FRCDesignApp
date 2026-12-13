@@ -142,7 +142,9 @@ async function loadDocument(
                 buildIssues: groups.buildIssues,
                 // A boolean: step results are persisted, and a Date isn't.
                 isHeld: isNotNull(groups.heldAt).mapWith(Boolean),
-                isContributor: groups.isContributor
+                isContributor: groups.isContributor,
+                showFolders: groups.showFolders,
+                foldersLoaded: groups.foldersLoaded
             })
             .from(groups)
             .where(eq(groups.id, groupId))
@@ -173,7 +175,9 @@ async function loadDocument(
         if (
             !isNewVersion &&
             !forceReload &&
-            !hasFailedLoad(stored.buildIssues)
+            !hasFailedLoad(stored.buildIssues) &&
+            // Folders are stored by every load, so a group shown by them needs one first.
+            (stored.foldersLoaded || !stored.showFolders)
         ) {
             // Held by a webhook that arrived after the version it names was loaded.
             const released =
