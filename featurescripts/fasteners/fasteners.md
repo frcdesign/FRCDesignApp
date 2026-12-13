@@ -93,9 +93,9 @@ visibility conditions, not the dialog, show only what's made, laid out by `Looku
 so Length shows the lengths the chosen vendor makes in the chosen size, head, and finish, and Finish shows only where
 there's a choice of finish. An input with one option anywhere is fixed and left out: McMaster-Carr makes every nut, so
 the nut's configuration has no Vendor. A hidden input keeps whatever it was last set to, so the features resolve
-each choice with `resolveChoices` to the one option made where only one is, and build from those: a screw's size and
+each choice with `resolveChoices` (`core/choices.fs`) to the one option made where only one is, and build from those: a screw's size and
 head as well as its part. The tables hold both sets' parts, and REV makes a #10-32 screw for FRC and an M3 one for FTC,
-so a hidden size resolves within its own set (imperial or metric), the only sizes its studio offers. Anything else not
+so a hidden size resolves within its own set (imperial or metric, `resolve`, passed as `FASTENER_RESOLVER`), the only sizes its studio offers. Anything else not
 made is an error.
 
 FRC's default screw is McMaster-Carr's black #10-32 x 1/2 in button head. Its black screws make nearly every size, head
@@ -157,6 +157,7 @@ There are no `try`s.
 
 ## Issues found
 
+- No fastener carries a published weight yet, so none has a mass override. Generic fasteners have no part number.
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.
 - AndyMark's, WCP's, and FRC's Generic retainers are modeled as McMaster-Carr's, as FRCDesign's are. AndyMark's and WCP's

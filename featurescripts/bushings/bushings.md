@@ -35,7 +35,7 @@ The configuration only offers what's made, so these show only in the feature's o
 | --- | --- |
 | Bushing | `<size> <bore> Flanged <material> Bushing (<OD> OD x <width>)`: `1/2 in Rounded Hex Flanged Bronze Bushing (0.75 in OD x 0.313 in)`, `3/4 in Round Flanged Bronze Bushing (1.125 in OD x 0.333 in)` |
 
-Bronze bushings are SAE 841 oil-impregnated bronze (`BRONZE` in `core/robotProperties.fs`), machined brass yellow;
+Bronze bushings are SAE 841 oil-impregnated bronze (`BRONZE` in `core/robotProperties.fs`), the standards' bronze bushing color (`BRONZE_BUSHING`, #EBCDA6);
 nylon ones Nylon 6/6 (`NYLON`), general black, as ThriftyBot sells its in black only. Each has its vendor as its Vendor
 and its part number where the vendor has one; Generic has neither.
 
@@ -68,7 +68,7 @@ wide, REV's stepped one) aren't either. The 3/8 in ID bushing with a 1/2 in hex 
 
 `libraryBushing`:
 
-1. Resolves each choice with the bearings' `resolveChoices`: a hidden input keeps whatever it was last set to, so it
+1. Resolves each choice with `resolveChoices` (`core/choices.fs`): a hidden input keeps whatever it was last set to, so it
    stands for the one option made there. Anything else not made is an error.
 2. Revolves its half section (`bushingProfile`, in `PROFILE_PLANE`) a full turn about Z: a solid from the axis, its
    flange above the origin, and its body below.
@@ -85,6 +85,7 @@ There are no `try`s.
 
 ## Issues found
 
+- No bushing carries a published weight yet, so none has a mass override. Generic bushings have no part number.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
 - FRCDesign names ThriftyBot's 3/8 in rounded hex bushing 0.333 in wide in its record, and 0.375 in in its option;
   TTB-0266's model is 0.375 in, as built.

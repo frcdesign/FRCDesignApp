@@ -1,0 +1,67 @@
+{
+    "vendors": {
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "TTB": {
+            "name": "TTB",
+            "fullName": "The Thrifty Bot"
+        }
+    },
+    "types": {
+        "POLYBELT_PULLEY": "Polybelt Pulley"
+    },
+    "bores": {
+        "HEX_1_2": "1/2 in hex",
+        "HEX_3_8": "3/8 in hex",
+        "TUBE_1_25": "1-1/4 in tube"
+    },
+    "materials": {
+        "POLYCARBONATE": {
+            "name": "Polycarbonate",
+            "density": 1.2
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "AM",
+            "type": "POLYBELT_PULLEY",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 0.97,
+                "width": 2
+            },
+            "partNumber": "am-5199",
+            "name": "Polybelt Roller, 3/8 in. Hex",
+            "model": "am/am-5199",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "AM",
+            "type": "POLYBELT_PULLEY",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 0.97,
+                "width": 2
+            },
+            "partNumber": "am-5176",
+            "name": "Polybelt Roller, 1/2 in. Hex",
+            "model": "am/am-5176",
+            "material": "POLYCARBONATE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "POLYBELT_PULLEY",
+            "bore": "TUBE_1_25",
+            "size": {
+                "diameter": 1.625,
+                "width": 2.875
+            },
+            "partNumber": "TTB-0096",
+            "name": "Crowned Roller Pulley",
+            "model": "ttb/TTB-0096",
+            "material": "POLYCARBONATE"
+        }
+    ]
+}

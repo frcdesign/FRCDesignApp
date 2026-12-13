@@ -5,10 +5,9 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/boundary.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/choices.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bearingHats/hatTables.gen.fs", version : "");
-// Resolving the configuration's hidden inputs, as the bearings' are
-import(path : "bearings/bearings.fs", version : "");
 
 /**
  * FRCDesign's library bearing hats, generated for FRCDesignApp: WCP's bearing retention plates, in a Part Studio whose

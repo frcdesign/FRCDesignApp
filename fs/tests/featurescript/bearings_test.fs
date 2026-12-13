@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "bearings/bearings.fs", version : "");
+import(path : "core/choices.fs", version : "");
 import(path : "testing.fs", version : "");
 
 export function testRoundedHexBoreReachesItsRound()

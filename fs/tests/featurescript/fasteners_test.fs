@@ -1,6 +1,7 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "fasteners/fasteners.fs", version : "");
+import(path : "core/choices.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "testing.fs", version : "");
 
@@ -241,20 +242,20 @@ export function testAHiddenSizeResolvesWithinItsOwnPartSet()
     // REV makes #10-32 screws for FRC and M3 ones for FTC: each studio's hidden Size holds one of its own set's sizes
     const parameters = ["vendor", "size", "head", "finish", "length"];
     const ftc = resolveChoices(SCREWS, { "vendor" : FastenerVendor.REV, "size" : FastenerSize.M4, "head" : ScrewHead.SOCKET,
-                "finish" : ScrewFinish.STAINLESS, "length" : ScrewLength.MM_20 }, parameters);
+                "finish" : ScrewFinish.STAINLESS, "length" : ScrewLength.MM_20 }, parameters, FASTENER_RESOLVER);
     expectEqual(ftc.definition.size, FastenerSize.M3);
     expectEqual(ftc.definition.head, ScrewHead.HEX);
     expectEqual(ftc.made, SCREWS[FastenerVendor.REV][FastenerSize.M3][ScrewHead.HEX][ftc.definition.finish][ScrewLength.MM_20]);
     const frc = resolveChoices(SCREWS, { "vendor" : FastenerVendor.REV, "size" : FastenerSize.NO_8_32, "head" : ScrewHead.SOCKET,
-                "finish" : ScrewFinish.BLACK, "length" : ScrewLength.IN_0_5 }, parameters);
+                "finish" : ScrewFinish.BLACK, "length" : ScrewLength.IN_0_5 }, parameters, FASTENER_RESOLVER);
     expectEqual(frc.definition.size, FastenerSize.NO_10_32);
     // McMaster-Carr's e-clips come in four sizes for FRC, and one for FTC
     const eClip = resolveChoices(RETAINERS, { "vendor" : RetainerVendor.MCMASTER, "retainerType" : RetainerType.E_CLIP,
-                "size" : RetainerSize.MM_12 }, ["vendor", "retainerType", "size"]);
+                "size" : RetainerSize.MM_12 }, ["vendor", "retainerType", "size"], FASTENER_RESOLVER);
     expectEqual(eClip.definition.size, RetainerSize.MM_8);
     // Nothing of goBILDA's comes in #10-32
     const unmade = resolveChoices(NUTS, { "vendor" : FastenerVendor.GOBILDA, "size" : FastenerSize.NO_10_32,
-                "nutType" : NutType.NYLOCK, "finish" : NutFinish.ZINC_PLATED }, ["vendor", "size", "nutType", "finish"]);
+                "nutType" : NutType.NYLOCK, "finish" : NutFinish.ZINC_PLATED }, ["vendor", "size", "nutType", "finish"], FASTENER_RESOLVER);
     expectEqual(unmade.unmade, "size");
 }
 

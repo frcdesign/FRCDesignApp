@@ -20,7 +20,7 @@ import { loadDefinition } from "./definitions.ts";
 import { meshPart, metadata, type PartMesh } from "./part-mesh.ts";
 import { type PageEntry, pageMesh, partPage } from "./part-page.ts";
 import { stepFile } from "./part-step.ts";
-import { png, render, VIEWS } from "./raster.ts";
+import { png, render, VIEWS, type RenderOptions } from "./raster.ts";
 import { APP_THUMBNAILS, buildStudio, configuration, configurationName, RenderError } from "./render-part.ts";
 
 export { APP_THUMBNAILS, configuration, configurationName, featureDefinition, RenderError } from "./render-part.ts";
@@ -165,7 +165,7 @@ export function writeConfiguration(
     model: GeometryModel,
     output: string,
     stem: string,
-    options: { view: string; size: number; step: boolean; thumbnails?: readonly [number, number][] }
+    options: { view: string; size: number; step: boolean; thumbnails?: readonly [number, number][]; draw?: RenderOptions }
 ): { files: Record<string, string>; info: Record<string, unknown>; mesh: PartMesh } {
     const mesh = meshPart(model);
     const info = metadata(model);
@@ -174,7 +174,7 @@ export function writeConfiguration(
     for (const [width, height] of options.thumbnails ?? [[options.size, options.size] as const]) {
         const kind = options.thumbnails ? `${width}x${height}` : "png";
         const file = options.thumbnails ? `${stem}.${kind}.png` : `${stem}.png`;
-        writeBytes(join(output, file), png(render(mesh, options.view, width, height)));
+        writeBytes(join(output, file), png(render(mesh, options.view, width, height, undefined, options.draw)));
         files[kind] = file;
     }
     if (options.step) {
@@ -235,6 +235,10 @@ export interface RenderArgs {
     artifact?: boolean;
     noPage?: boolean;
     title?: string | undefined;
+    /** Leave cosmetic threads out of the PNGs */
+    noThreads?: boolean;
+    /** Leave mate connectors out of the PNGs */
+    noMates?: boolean;
 }
 
 export async function renderCommand(config: Config, args: RenderArgs): Promise<number> {
@@ -285,7 +289,8 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
             view: args.view,
             size: args.size,
             step: args.step || args.all,
-            ...(args.all ? { thumbnails: APP_THUMBNAILS } : {})
+            // A catalog's thumbnails are drawn as FRCDesignApp's are
+            ...(args.all ? { thumbnails: APP_THUMBNAILS } : { draw: { threads: !args.noThreads, mateConnectors: !args.noMates } })
         });
         const part = ((info.parts as Record<string, unknown>[])[0] ?? {}) as { name?: string; partNumber?: string; mass?: number };
         if (args.all) {

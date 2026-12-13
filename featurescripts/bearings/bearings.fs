@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/choices.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bearings/bearingTables.gen.fs", version : "");
 
@@ -20,8 +21,8 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
  * stacked on its shaft sits against it: a flange's top points up, and any bearing's bottom down. A radial bearing's top
  * is where it seats, so it has no other.
  *
- * Every ball bearing's colors are the same, as WCP's models color them, whatever its vendor's: steel grey races, and
- * shields of `SHIELD_COLOR` or black seals between them.
+ * Every ball bearing's colors are the same, whatever its vendor's model has: steel grey races, and bearing recess
+ * shields or black seals between them.
  */
 
 // Each race's thickness, of the distance from the bore's corners to the outer diameter, as REV's and AndyMark's models
@@ -29,8 +30,6 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
 const RACE_FRACTION = 0.3;
 // How far the shields or seals between the races sit in from the faces, of the bearing's width
 const SHIELD_RECESS = 1 / 16;
-// WCP-0785's model's shields
-const SHIELD_COLOR = color(171 / 255, 169 / 255, 156 / 255);
 
 annotation { "Feature Type Name" : "Bearing",
         "Feature Type Description" : "A bearing from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -129,7 +128,7 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
             setProperty(context, {
                         "entities" : seals,
                         "propertyType" : PropertyType.APPEARANCE,
-                        "value" : definition.seal == BearingSeal.SEALED ? BLACK : SHIELD_COLOR
+                        "value" : definition.seal == BearingSeal.SEALED ? BLACK : BEARING_RECESS
                     });
         }
     });
@@ -157,40 +156,6 @@ export function catalogBearings(entries is map, catalog is BearingCatalog) retur
         }
     }
     return found;
-}
-
-/**
- * `definition` with each of `parameters`, a level of `entries` each, set to the option it stands for (see `resolve`),
- * and what they make (`made`); or the first parameter nothing is made in (`unmade`).
- */
-export function resolveChoices(entries is map, definition is map, parameters is array) returns map
-{
-    var level = entries;
-    for (var parameter in parameters)
-    {
-        const option = resolve(level, definition[parameter]);
-        if (option == undefined)
-        {
-            return { "unmade" : parameter };
-        }
-        definition[parameter] = option;
-        level = level[option];
-    }
-    return { "definition" : definition, "made" : level };
-}
-
-/**
- * The option of `entries` an input holding `value` stands for: `value` where it's made, or else the one option made.
- * The configuration hides an input where only one of its options is made, and a hidden input keeps whatever it was last
- * set to.
- */
-export function resolve(entries is map, value)
-{
-    if (entries[value] != undefined)
-    {
-        return value;
-    }
-    return size(entries) == 1 ? keys(entries)[0] : undefined;
 }
 
 // The XZ plane, with the sketch's X along the radius and its Y along the axis

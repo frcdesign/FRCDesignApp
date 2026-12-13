@@ -10,7 +10,7 @@ import type { ConfigurationKey } from "../configurations/contract";
  * built from. Part of each cached file's key, so a new renderer never serves an
  * old one's files (`scripts/featurescripts-bundle.test.ts` checks they match).
  */
-export const RENDERER_VERSION = 1;
+export const RENDERER_VERSION = 2;
 
 /** A rendered configuration's files, as `fs render` names them. */
 export enum PartFileKind {

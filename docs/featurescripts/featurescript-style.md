@@ -180,6 +180,31 @@ which part it is (a bore, a size) still shows.
 its first; `fs check` reports a feature's `vendor` that isn't its first shown parameter after its horizontal enums, and
 a `<part>Vendor` after another of its part's (`vendor-order`).
 
+A part that is the same whoever sells it, such as a motor, isn't chosen by its vendor and asks none: the motors ask
+Motor first. Its Vendor property still names who makes it.
+
+A vendor's option id and name are the same in every part set, and its name, which is also the part's Vendor property,
+is short:
+
+| Vendor | Id | Name |
+| --- | --- | --- |
+| West Coast Products | `WCP` | WCP |
+| AndyMark | `AM` | AndyMark |
+| REV Robotics | `REV` | REV |
+| The Thrifty Bot | `TTB` | ThriftyBot |
+| Swyft Robotics | `SWYFT` | Swyft |
+| Swerve Drive Specialties | `SDS` | SDS |
+| Last Anvil Innovations | `LAI` | LAI |
+| CTR Electronics | `CTRE` | CTRE |
+| VEX Robotics | `VEX` | VEX |
+| goBILDA | `GOBILDA` | goBILDA |
+| McMaster-Carr | `MCMASTER` | McMaster-Carr |
+
+`VENDORS` in `fs/src/cli/vendors.ts` holds this table, and a part set's definition makes its vendor enum with
+`vendorEnum`, so the two can't drift; `fs/tests/gen.test.ts` checks the table here against it. A new vendor goes in
+both. The fasteners and bearings say `ANDYMARK`, and the bearings and bushings `THRIFTYBOT`. The fasteners' are
+released, so they stay.
+
 ## One option
 
 A choice with one option isn't a choice. In a lookup table:

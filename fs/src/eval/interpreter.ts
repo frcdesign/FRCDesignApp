@@ -366,6 +366,11 @@ export class Interpreter {
     /** The overload `operator` chose, by the operator and its arguments' types (see `operatorChoice`) */
     operatorChoices = new Map<string, DeclFunction | undefined>();
     builtins: ReadonlyMap<string, BuiltinFunction> = BUILTINS;
+    /**
+     * The built-in the evaluator lacks whose error the last `try` caught: a feature's `try` reports it only as a regen
+     * error.
+     */
+    missingBuiltin: string | undefined;
     output: string[] = [];
     trace: string[] = [];
     private typeCache = new WeakMap<ast.TypeRef, string | FSType>();
@@ -1113,6 +1118,7 @@ export class Compiler {
             } catch (caught) {
                 interpreter.trace.length = depth;
                 if (!(caught instanceof FSError)) throw caught;
+                interpreter.missingBuiltin = caught.missingBuiltin;
                 if (catchBody === undefined) return undefined;
                 const inner = new Scope(scope);
                 if (catchName !== undefined) inner.vars.set(catchName, caught.value);
@@ -1305,7 +1311,11 @@ export class Compiler {
         const name = node.name;
         const at = node.at;
         return (scope) => {
-            if (builtin === undefined) throw error(`@${name} isn't available in the evaluator`, at);
+            if (builtin === undefined) {
+                const missing = error(`@${name} isn't available in the evaluator`, at);
+                missing.missingBuiltin = name;
+                throw missing;
+            }
             const values = args.map((arg) => arg(scope));
             try {
                 return builtin(interpreter, values, at);
@@ -1409,8 +1419,9 @@ export class Compiler {
                 return value(scope);
             } catch (caught) {
                 interpreter.trace.length = depth;
-                if (caught instanceof FSError) return undefined;
-                throw caught;
+                if (!(caught instanceof FSError)) throw caught;
+                interpreter.missingBuiltin = caught.missingBuiltin;
+                return undefined;
             }
         };
     }

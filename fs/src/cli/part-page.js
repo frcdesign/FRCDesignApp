@@ -1,7 +1,7 @@
 // The parts viewer's script (part-page.ts), run after three.js and its OrbitControls load
 (function () {
   const $ = (id) => document.getElementById(id);
-  const state = { index: -1, edges: true, mates: true, selected: -1, data: null, view: "iso" };
+  const state = { index: -1, edges: true, threads: true, mates: true, selected: -1, data: null, view: "iso" };
   const stage = $("stage"), status = $("status");
   const fail = (message) => { status.hidden = false; status.textContent = message; };
   if (!window.THREE || !THREE.OrbitControls) { fail("three.js didn't load."); return; }
@@ -26,7 +26,7 @@
   fill.position.set(-1, -0.3, 0.6);
   camera.add(key, fill);
   scene.add(camera);
-  let part = null, edges = null, mates = null, glyphs = [], size = 1;
+  let part = null, edges = null, threads = null, mates = null, glyphs = [], size = 1;
 
   const bytes = (b64) => { const s = atob(b64); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; };
   const floats = (b64) => new Float32Array(bytes(b64));
@@ -127,11 +127,19 @@
       edges.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x14181d })));
     }
     part.add(edges);
+    threads = new THREE.Group();
+    if (mesh.threads) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(floats(mesh.threads), 3));
+      threads.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x545961 })));
+    }
+    part.add(threads);
     mates = new THREE.Group();
     glyphs = mesh.mateConnectors.map(glyph);
     glyphs.forEach((g) => mates.add(g));
     part.add(mates);
     edges.visible = state.edges;
+    threads.visible = state.threads;
     mates.visible = state.mates;
     scene.add(part);
     const lo = new THREE.Vector3(...mesh.bounds[0]), hi = new THREE.Vector3(...mesh.bounds[1]);
@@ -205,6 +213,7 @@
     state[name] = on;
     $(name).setAttribute("aria-pressed", String(on));
     if (name === "edges" && edges) edges.visible = on;
+    if (name === "threads" && threads) threads.visible = on;
     if (name === "mates" && mates) mates.visible = on;
     store.set("fs-render-" + name, on ? "1" : "0");
   }
@@ -256,12 +265,12 @@
   function start(data) {
     $("search").addEventListener("input", (e) => list(e.target.value));
     $("items").addEventListener("click", (e) => { const b = e.target.closest(".item"); if (b) show(Number(b.dataset.index)); });
-    for (const name of ["edges", "mates"]) if (store.get("fs-render-" + name) === "0") setToggle(name, false);
+    for (const name of ["edges", "threads", "mates"]) if (store.get("fs-render-" + name) === "0") setToggle(name, false);
     load(data);
     (function loop() { controls.update(); placeGlyphs(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
   }
 
-  for (const name of ["edges", "mates"]) $(name).addEventListener("click", () => setToggle(name, !state[name]));
+  for (const name of ["edges", "threads", "mates"]) $(name).addEventListener("click", () => setToggle(name, !state[name]));
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => view(b.dataset.view)));
   $("prev").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index - 1); });
   $("next").addEventListener("click", () => { if (state.data && state.data.parts.length) show(state.index + 1); });

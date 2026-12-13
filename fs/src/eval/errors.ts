@@ -10,6 +10,8 @@ export class FSError extends Error {
     override name = "FSError";
     value: Value;
     trace: string[];
+    /** The built-in the evaluator lacks, where calling it threw this. */
+    missingBuiltin?: string;
 
     constructor(value: Value, trace: string[] = []) {
         super(fsErrorMessage(value));

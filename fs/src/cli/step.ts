@@ -225,6 +225,31 @@ export class StepFile {
         return loops.flatMap((loop) => (loop.args[1] as Ref[]).map((ref) => this.edge(ref, tolerance)));
     }
 
+    /**
+     * Every planar face perpendicular to Z within `within` of height z (in inches), each as its outer loop and its inner
+     * loops, as `profile` reads them: an engraving's floor, each letter a face.
+     */
+    faces(z: number, options: { tolerance?: number; within?: number } = {}): { outer: Entity[]; holes: Entity[][] }[] {
+        const { tolerance = 2e-4, within = 1e-6 } = options;
+        const found: { outer: Entity[]; holes: Entity[][] }[] = [];
+        for (const [id, instances] of this.entities) {
+            const face = instances[0]!;
+            if (face.type !== "ADVANCED_FACE") continue;
+            const plane = this.get(face.args[2]!);
+            if (plane.type !== "PLANE") continue;
+            const placement = this.get(plane.args[1]!);
+            if (Math.abs(Math.abs(this.direction(placement.args[2]!)[2]) - 1) > 1e-9) continue;
+            if (Math.abs(this.point(placement.args[1]!)[2] - z) > within) continue;
+            const outer = this.outerLoop(id, face);
+            const entities = (loop: Instance): Entity[] => (loop.args[1] as Ref[]).map((ref) => this.edge(ref, tolerance));
+            const holes = (face.args[1] as Ref[])
+                .map((bound) => this.get(this.get(bound).args[1]!, "EDGE_LOOP"))
+                .filter((loop) => loop !== outer);
+            found.push({ outer: entities(outer), holes: holes.map(entities) });
+        }
+        return found;
+    }
+
     /** The planar face perpendicular to Z at height z (in inches), or the highest one. */
     private face(z: number | null): [number, Instance] {
         let faces: [number, number, Instance][] = [];

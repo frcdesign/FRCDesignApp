@@ -28,6 +28,7 @@
  */
 
 import { ConfiguredStudio, Input, type Location, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { fsFields, type Key, keyOf, listInput, nested, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
@@ -98,8 +99,6 @@ export const SNAPSHOT = JSON.parse(definitionFiles().readText(SNAPSHOT_PATH));
 
 export const INCH = 0.0254;
 
-type Key = readonly string[];
-const keyOf = (key: Key): string => key.join("\u0000");
 const indexOf = (values: readonly string[], value: string): number => values.indexOf(value);
 
 // Vendors, by how often FRCDesign's bearings are inserted from each
@@ -804,9 +803,7 @@ export class Catalog {
 
     private list(table: LookupTable, id: string, name: string, enumeration: Enum, parameter: string, defaultValue: string): Input {
         const order = enumeration === BearingVendor ? this.vendors : [];
-        const values = [...order, ...enumeration.values.filter((value) => !order.includes(value))];
-        const options = values.map((value) => new Option({ id: value, name: enumeration.names![value]!, value }));
-        return table.input(new Input({ id, name, parameter, options, enumName: enumeration.name, default: defaultValue }));
+        return table.input(listInput({ id, name, enumeration, parameter, default: defaultValue, order }));
     }
 }
 
@@ -862,36 +859,13 @@ function length(value: string | number, unit: string): string {
     return unit === "in" ? inch(pyRound(Number(value), 6)) : mm(pyRound(Number(value), 6));
 }
 
-function map(entries: [string, string][], indent: number): string {
-    const pad = " ".repeat(indent);
-    return "{\n" + entries.map(([key, value]) => `${pad}    ${key} : ${value}`).join(",\n") + `\n${pad}}`;
-}
-
-function fields(values: Record<string, string>): string {
-    return "{ " + Object.entries(values).map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }";
-}
-
-/** A map of maps, keyed by each level's enum, from a table keyed by tuples of their values. */
-function nested<T>(table: [Key, T][], enums: Enum[], render: (value: T) => string, indent = 4): string {
-    const groups = new Map<string, [Key, T][]>();
-    for (const [key, value] of table) {
-        if (!groups.has(key[0]!)) groups.set(key[0]!, []);
-        groups.get(key[0]!)!.push([key.slice(1), value]);
-    }
-    const entries = [...groups].map(([first, rest]): [string, string] => [
-        enums[0]!.get(first),
-        enums.length === 1 ? render(rest.find(([key]) => key.length === 0)![1]) : nested(rest, enums.slice(1), render, indent + 4)
-    ]);
-    return map(entries, indent);
-}
-
 function boreFields(bore: string, size: string): string {
     const spec = SIZES_BY_ID[size]!;
     const value = BORE_FLATS.get(keyOf([bore, size])) ?? length(spec.value, spec.unit);
     const result: Record<string, string> = bore === "ROUND" ? { diameter: value } : { acrossFlats: value };
     const rounded = ROUNDED_DIAMETERS.get(keyOf([bore, size]));
     if (rounded !== undefined) result.diameter = rounded;
-    return fields(result);
+    return fsFields(result);
 }
 
 function bearingFields([bearing, record, catalogs]: [Bearing, Record_, string[]]): string {
@@ -907,7 +881,7 @@ function bearingFields([bearing, record, catalogs]: [Bearing, Record_, string[]]
         result.flangeDiameter = length(diameter, unit);
         result.flangeThickness = length(thickness, unit);
     }
-    return fields({ ...result, ...record.fields(), catalogs: `[${catalogs.map((each) => BearingCatalog.get(each)).join(", ")}]` });
+    return fsFields({ ...result, ...record.fields(), catalogs: `[${catalogs.map((each) => BearingCatalog.get(each)).join(", ")}]` });
 }
 
 const BORE_SIZES = new KeyMap<Key, Key>(keyOf, BEARINGS.values().map(([bearing]): [Key, Key] => [[bearing.bore, bearing.size], [bearing.bore, bearing.size]]));
@@ -960,19 +934,11 @@ export function manifest(
 ): Record<string, unknown> {
     return {
         source: `featurescripts/bearings/${source}`,
-        studios: Object.fromEntries(
-            Object.entries(catalog.studios).map(([name, studio]) => [
-                name,
-                {
-                    ...studio.manifest(),
-                    location: locations[name] ?? null,
-                    records: catalog.records[name]!.values().map((record) => record.manifest())
-                }
-            ])
+        studios: studiosManifest(catalog.studios, catalog.records, locations),
+        vendors: vendorsManifest(
+            BearingVendor,
+            BearingVendor.values.filter((id) => catalog.bearings.keys().some((key) => key[0] === id))
         ),
-        vendors: BearingVendor.values
-            .filter((id) => catalog.bearings.keys().some((key) => key[0] === id))
-            .map((id) => ({ id, name: BearingVendor.names![id] })),
         bearings: catalog.bearings.items().map(([key, [bearing, stock]]) => {
             const [vendor, type, bore, size, dimensions, seal] = key as string[];
             return {

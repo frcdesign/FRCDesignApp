@@ -219,7 +219,8 @@ export const FRC_MOTORS = new Node("motor", [
     new Value("Falcon 500", {}, FALCON_VERSIONS),
     kraken("Kraken X44", inch(1.375), "Kraken_X44", product("Kraken X44 Brushless Motor")),
     new Value("NEO", {}, NEO_VERSIONS),
-    // REV-21-1652-REV-11-2159-DR; its pilot isn't dimensioned: 1.25 in. is measured from the drawing
+    // REV-21-1652-REV-11-2159-DR. The SPARK Flex's face is flat, with no boss: 1.25 in. is a hole clearing its shafts
+    // and the MAXPlanetary coupler (1 in.), measured from the drawing
     leaf(
         "NEO Vortex",
         "NEO Vortex",

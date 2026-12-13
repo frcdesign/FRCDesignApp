@@ -118,9 +118,71 @@ title = "Bushings"
 folder = "bushings"
 definition = "bushingTables.ts"
 
+# FRC's motors, each one part with its accessories, modeled from FRCDesignLib's. Not released yet: give it its
+# FRCDesignLib document as its frontend.
+[parts.motorParts]
+title = "Motors"
+folder = "motorParts"
+definition = "motorPartTables.ts"
+
 # WCP's bearing retention plates, which Robot bearing retention's COTS hats declare. Not released yet: give it its FRCDesignLib
 # document as its frontend.
 [parts.bearingHats]
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# Tube plugs from WCP, REV, The Thrifty Bot, Swyft, SDS and Last Anvil, each modeled from what its vendor publishes. Not
+# released yet: give it its FRCDesignLib document as its frontend.
+[parts.tubePlugs]
+title = "Tube Plugs"
+folder = "tubePlugs"
+definition = "tubePlugTables.ts"
+
+# WCP's, AndyMark's, REV's and The Thrifty Bot's #25 and #35 sprockets. Not released yet: give it its FRCDesignLib
+# document as its frontend.
+[parts.sprockets]
+title = "Sprockets"
+folder = "sprockets"
+definition = "sprocketTables.ts"
+
+# WCP's, AndyMark's and REV's spur gears. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.gears]
+title = "Gears"
+folder = "gears"
+definition = "gearTables.ts"
+
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys. Not released yet: give it
+# its FRCDesignLib document as its frontend.
+[parts.pulleys]
+title = "Pulleys"
+folder = "pulleys"
+definition = "pulleyTables.ts"
+
+# Straight bevel gears, each vendor's as its STEP file has it. Not released yet: give it its FRCDesignLib document as its
+# frontend.
+[parts.bevelGears]
+title = "Bevel Gears"
+folder = "bevelGears"
+definition = "bevelGearTables.ts"
+
+# FRCDesignLib's elevator blocks, each one part that looks like its whole kit: the vendor's own parts, with the bearings,
+# screws, nuts and pulleys in it. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.elevatorBlocks]
+title = "Elevator Blocks"
+folder = "elevatorBlocks"
+definition = "blockTables.ts"
+
+# Wheels from WCP, AndyMark, REV, The Thrifty Bot and Swyft, each built from its vendor's model. Not released yet: give
+# it its FRCDesignLib document as its frontend.
+[parts.wheels]
+title = "Wheels"
+folder = "wheels"
+definition = "wheelTables.ts"
+
+# WCP's Spartan chain tensioners, and WCP's, REV's and The Thrifty Bot's turnbuckles, each built from dimensions
+# measured off its vendor's model. Not released yet: give it its FRCDesignLib document as its frontend.
+[parts.tensioners]
+title = "Tensioners"
+folder = "tensioners"
+definition = "tensionerTables.ts"

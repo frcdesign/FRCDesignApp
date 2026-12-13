@@ -1,0 +1,1957 @@
+{
+    "vendors": {
+        "WCP": {
+            "name": "WCP",
+            "fullName": "West Coast Products"
+        },
+        "AM": {
+            "name": "AndyMark",
+            "fullName": "AndyMark"
+        },
+        "REV": {
+            "name": "REV",
+            "fullName": "REV Robotics"
+        },
+        "TTB": {
+            "name": "TTB",
+            "fullName": "The Thrifty Bot"
+        },
+        "SWYFT": {
+            "name": "Swyft",
+            "fullName": "Swyft Robotics"
+        }
+    },
+    "types": {
+        "FLEX": "Flex Wheel",
+        "STAR": "Star Wheel",
+        "ENTRAPPTION_STAR": "Entrapption Star",
+        "FLAP": "Flap Wheel"
+    },
+    "bores": {
+        "HEX_1_2": "1/2 in hex",
+        "HEX_1_2_STRETCH": "1/2 in hex stretch",
+        "ROUND_1_25_STRETCH": "1-1/4 in round stretch",
+        "HEX_3_8": "3/8 in hex",
+        "HEX_5MM": "5 mm hex",
+        "NUB_8MM": "8 mm nub",
+        "MAX_SPLINE": "MAXSpline"
+    },
+    "variants": {
+        "SPOKES_6": "6 spoke",
+        "TEETH_2": "2 teeth",
+        "TEETH_6": "6 teeth",
+        "TEETH_9": "9 teeth"
+    },
+    "materials": {
+        "SILICONE": {
+            "name": "Silicone rubber",
+            "density": 1.15
+        },
+        "TPU": {
+            "name": "TPU",
+            "density": 1.21
+        },
+        "TPE": {
+            "name": "TPE",
+            "density": 1.1
+        }
+    },
+    "wheels": [
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1287",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1287",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1288",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1288",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1289",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1289",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1290",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1290",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1291",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1291",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1292",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1292",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1293",
+            "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1293",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1294",
+            "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1294",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.625,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1295",
+            "name": "1.625\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1295",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1296",
+            "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1296",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1297",
+            "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1297",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1298",
+            "name": "2\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1298",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1299",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1299",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1300",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1300",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1301",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1301",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1302",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1302",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1303",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1303",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1304",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1304",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1,
+                "variant": "SPOKES_6"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1073",
+            "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1073",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1,
+                "variant": "SPOKES_6"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1074",
+            "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1074",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1,
+                "variant": "SPOKES_6"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1075",
+            "name": "3\" OD x 1\" Wide 6 Spoke Straight Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1075",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1281",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
+            "model": "wcp/WCP-1281",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1282",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
+            "model": "wcp/WCP-1282",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 1.625,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1283",
+            "name": "1.625\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
+            "model": "wcp/WCP-1283",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1284",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 30A)",
+            "model": "wcp/WCP-1284",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1285",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 45A)",
+            "model": "wcp/WCP-1285",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1286",
+            "name": "2\" OD x 1/2\" Wide Straight Flex Wheel (1/2\" Hex Stretch, 60A)",
+            "model": "wcp/WCP-1286",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1358",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
+            "model": "wcp/WCP-1358",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1359",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
+            "model": "wcp/WCP-1359",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1360",
+            "name": "3\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
+            "model": "wcp/WCP-1360",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1361",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 30A)",
+            "model": "wcp/WCP-1361",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1362",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 45A)",
+            "model": "wcp/WCP-1362",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "FLEX",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1363",
+            "name": "4\" OD x 1\" Wide Straight Flex Wheel (1-1/4\" Round Stretch, 60A)",
+            "model": "wcp/WCP-1363",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5,
+                "variant": "TEETH_6"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-2204",
+            "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-2204",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5,
+                "variant": "TEETH_6"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-2205",
+            "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-2205",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5,
+                "variant": "TEETH_6"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-2206",
+            "name": "6T x 3\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-2206",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-2088",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-2088",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-2089",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-2089",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-2090",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-2090",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_2"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1811",
+            "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 30A)",
+            "model": "wcp/WCP-1811",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_2"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-1812",
+            "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 45A)",
+            "model": "wcp/WCP-1812",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_2"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1813",
+            "name": "2T x 5\" OD x 1/2\" Wide Flex Wheel (1/2\" Hex, 60A)",
+            "model": "wcp/WCP-1813",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A30",
+            "partNumber": "WCP-1356",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 30A)",
+            "model": "wcp/WCP-1356",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A45",
+            "partNumber": "WCP-0406",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 45A)",
+            "model": "wcp/WCP-0406",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "STAR",
+            "bore": "ROUND_1_25_STRETCH",
+            "size": {
+                "diameter": 5,
+                "width": 0.5,
+                "variant": "TEETH_9"
+            },
+            "durometer": "A60",
+            "partNumber": "WCP-1357",
+            "name": "9T x 5\" OD x 1/2\" Wide Star Flex Wheel (1-1/4\" Round Stretch, 60A)",
+            "model": "wcp/WCP-1357",
+            "material": "SILICONE"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-3462_green",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-3462_orange",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-3462_blue",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-3462_black",
+            "name": "2 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3462",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3949_green",
+            "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3949",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3949_orange",
+            "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3949",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3949_blue",
+            "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3949",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3949_black",
+            "name": "2.25 in. HD Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3949",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3945_green",
+            "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3945",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3945_orange",
+            "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3945",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3945_blue",
+            "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3945",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3945_black",
+            "name": "3 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3945",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3480_green",
+            "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3480",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3480_orange",
+            "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3480",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3480_blue",
+            "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3480",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3480_black",
+            "name": "4 in. Compliant Wheel, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3480",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-3571_green",
+            "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3571",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-3571_orange",
+            "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3571",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-3571_blue",
+            "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3571",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-3571_black",
+            "name": "2 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3571",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3950_green",
+            "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3950",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3950_orange",
+            "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3950",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3950_blue",
+            "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3950",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 2.25,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3950_black",
+            "name": "2.25 in. HD Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3950",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3946_green",
+            "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3946",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3946_orange",
+            "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3946",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3946_blue",
+            "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3946",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3946_black",
+            "name": "3 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3946",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3562_green",
+            "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-3562",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3562_orange",
+            "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-3562",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3562_blue",
+            "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-3562",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3562_black",
+            "name": "4 in. Compliant Wheel, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-3562",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4537_orange",
+            "name": "3 in. Compliant Wheel, 5 mm Hex Bore, 40A Durometer",
+            "model": "am/am-4537",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4537_black",
+            "name": "3 in. Compliant Wheel, 5 mm Hex Bore, 60A Durometer",
+            "model": "am/am-4537",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-3572_green",
+            "name": "2 in. Compliant Wheel, Nub Bore, 35A Durometer",
+            "model": "am/am-3572",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-3572_blue",
+            "name": "2 in. Compliant Wheel, Nub Bore, 50A Durometer",
+            "model": "am/am-3572",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-3572_black",
+            "name": "2 in. Compliant Wheel, Nub Bore, 60A Durometer",
+            "model": "am/am-3572",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-3563_green",
+            "name": "4 in. Compliant Wheel, Nub Bore, 35A Durometer",
+            "model": "am/am-3563",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-3563_orange",
+            "name": "4 in. Compliant Wheel, Nub Bore, 40A Durometer",
+            "model": "am/am-3563",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-3563_blue",
+            "name": "4 in. Compliant Wheel, Nub Bore, 50A Durometer",
+            "model": "am/am-3563",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "FLEX",
+            "bore": "NUB_8MM",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-3563_black",
+            "name": "4 in. Compliant Wheel, Nub Bore, 60A Durometer",
+            "model": "am/am-3563",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5740_green",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5740_orange",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5740_blue",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5740_black",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5740_gray",
+            "name": "3 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5740",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5123_green",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5123_orange",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5123_blue",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5123_black",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5123_gray",
+            "name": "5 in. Compliant Star, 1/2 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5123",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5709_green",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5709_orange",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5709_blue",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5709_black",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 3,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5709_gray",
+            "name": "3 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5709",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A35",
+            "partNumber": "am-5124_green",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 35A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "am-5124_orange",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 40A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A50",
+            "partNumber": "am-5124_blue",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 50A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "am-5124_black",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 60A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "STAR",
+            "bore": "HEX_3_8",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A80",
+            "partNumber": "am-5124_gray",
+            "name": "5 in. Compliant Star, 3/8 in. Hex Bore, 80A Durometer",
+            "model": "am/am-5124",
+            "material": "TPU",
+            "color": "#9A9A9A"
+        },
+        {
+            "vendor": "AM",
+            "type": "ENTRAPPTION_STAR",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 5,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "name": "5\" Entrapption Star (40A, 1/2\" Hex Bore)",
+            "model": "doc/entrapption-5in",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2029-PK4",
+            "name": "ION Compliant Wheel - 2in - 1/2in Hex - Soft",
+            "model": "rev/REV-21-2029",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2030-PK4",
+            "name": "ION Compliant Wheel - 2in - 1/2in Hex - Medium",
+            "model": "rev/REV-21-2030",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2031-PK4",
+            "name": "ION Compliant Wheel - 2in - 1/2in Hex - Hard",
+            "model": "rev/REV-21-2031",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-6555",
+            "name": "ION Compliant Wheel - 2in - MAXSpline - Medium",
+            "model": "rev/REV-21-6555",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2452",
+            "name": "ION Compliant Wheel - 3in - MAXSpline - Soft",
+            "model": "rev/Compliant-Wheel-3in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2456",
+            "name": "ION Compliant Wheel - 3in - MAXSpline - Medium",
+            "model": "rev/Compliant-Wheel-3in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2453",
+            "name": "ION Compliant Wheel - 4in - MAXSpline - Soft",
+            "model": "rev/Compliant-Wheel-4in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLEX",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2457",
+            "name": "ION Compliant Wheel - 4in - MAXSpline - Medium",
+            "model": "rev/Compliant-Wheel-4in-MAXSpline",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2704-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Soft",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-2705-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Medium",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2706-PK4",
+            "name": "ION Flap Wheel - 4in - 1/2in Hex - Hard",
+            "model": "rev/REV-21-2704",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-6567",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Soft",
+            "model": "rev/REV-21-6567",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A40",
+            "partNumber": "REV-21-6568",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Medium",
+            "model": "rev/REV-21-6568",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "FLAP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-6559",
+            "name": "ION Flap Wheel - 6in - MAXSpline - Hard",
+            "model": "rev/REV-21-6567",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "TTB-0032",
+            "name": "2 Inch Thrifty Squish Wheel",
+            "model": "ttb/squish-2in",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "TTB-0066",
+            "name": "3 Inch Thrifty Squish Wheel",
+            "model": "ttb/squish-3in",
+            "material": "TPE"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1.5,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-1.5in-0.5inHEX-02",
+            "name": "1.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+            "model": "doc/swyft-1.5in",
+            "material": "TPU"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 2.5,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-2.5in-0.5inHEX-02",
+            "name": "2.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+            "model": "doc/swyft-2.5in",
+            "material": "TPU"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3.5,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-3.5in-0.5inHEX-02",
+            "name": "3.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+            "model": "doc/swyft-3.5in",
+            "material": "TPU"
+        },
+        {
+            "vendor": "SWYFT",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4.5,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "SR-INTAKEWHEEL-4.5in-0.5inHEX-02",
+            "name": "4.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+            "model": "doc/swyft-4.5in",
+            "material": "TPU"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2_STRETCH",
+            "size": {
+                "diameter": 2,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0372",
+            "name": "QTY 10 - Hard Durometer 60A - 2 Inch Thrifty Squish Wheels",
+            "model": "ttb/squish-2in",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 3,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0376",
+            "name": "QTY 4 - 60A Harder Durometer - 3 Inch Thrifty Squish Wheels",
+            "model": "ttb/squish-3in",
+            "material": "TPE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "FLEX",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "TTB-0057",
+            "name": "4 Inch Thrifty Squish Wheel",
+            "model": "ttb/squish-4in",
+            "material": "TPE"
+        }
+    ]
+}
