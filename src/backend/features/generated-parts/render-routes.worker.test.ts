@@ -220,6 +220,29 @@ describe("render tickets and uploads", () => {
     });
 });
 
+describe("meshes", () => {
+    it("serves a cached mesh at the ticket's url, and misses until then", async () => {
+        const out = await (await ticketFor()).json<RenderTicketOut>();
+        const miss = await app().request(out.meshUrl, {}, env);
+        expect(miss.status).toBe(404);
+        expect(miss.headers.get("Cache-Control")).toContain("no-store");
+
+        await env.PARTS.put(
+            partFileCacheKey(
+                RELEASE,
+                "nut",
+                DEFAULT_CONFIGURATION_KEY,
+                PartFileKind.MESH
+            ),
+            '{"primitives":[]}'
+        );
+        const hit = await app().request(out.meshUrl, {}, env);
+        expect(hit.status).toBe(200);
+        expect(await hit.json()).toEqual({ primitives: [] });
+        expect(hit.headers.get("Cache-Control")).toContain("immutable");
+    });
+});
+
 describe("render failures", () => {
     afterEach(() => {
         vi.restoreAllMocks();
@@ -278,6 +301,13 @@ describe("render ticket checks", () => {
         expect(isPartFile(PartFileKind.STEP, text("<html>"))).toBe(false);
         expect(isPartFile(PartFileKind.JSON, text('{"mass": 1}'))).toBe(true);
         expect(isPartFile(PartFileKind.JSON, text("[1]"))).toBe(false);
+        expect(
+            isPartFile(
+                PartFileKind.MESH,
+                text('{"primitives": [], "edges": ""}')
+            )
+        ).toBe(true);
+        expect(isPartFile(PartFileKind.MESH, text('{"mass": 1}'))).toBe(false);
     });
 
     it("expires a ticket", async () => {

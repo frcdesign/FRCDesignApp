@@ -48,7 +48,8 @@ const CONTENT_TYPES: Record<PartFileKind, string> = {
     [PartFileKind.LARGE]: "image/png",
     [PartFileKind.SMALL]: "image/png",
     [PartFileKind.STEP]: "model/step",
-    [PartFileKind.JSON]: "application/json"
+    [PartFileKind.JSON]: "application/json",
+    [PartFileKind.MESH]: "application/json"
 };
 
 /** One configuration of a release's studio. */
@@ -151,6 +152,7 @@ function servedKey(
         case PartFileKind.STEP:
             return exportKey(subject.elementId, subject.microversionId, key);
         case PartFileKind.JSON:
+        case PartFileKind.MESH:
             return undefined;
     }
 }

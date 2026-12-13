@@ -26,7 +26,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/backend/features/generated-parts/render-contract.ts`        | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe   |
 | `src/backend/features/generated-parts/parts-cache.ts`            | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`    |
 | `src/backend/features/generated-parts/generated-part.ts`         | `generatedPartOf`: an insertable's release and studio                                         |
-| `src/backend/features/generated-parts/render-routes.ts`          | Render tickets, uploads, and the render source and OpenCascade served from the cache          |
+| `src/backend/features/generated-parts/render-routes.ts`          | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache  |
 | `src/backend/features/generated-parts/render-ticket.ts`          | `signTicket`, `verifyTicket`, `spendTicket`                                                   |
 | `src/backend/features/generated-parts/renderer-container.ts`     | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
 | `containers/renderer/`                                           | The renderer Container's image and server                                                     |
@@ -35,6 +35,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `src/frontend/features/generated-parts/render-worker.ts`         | The Web Worker running the renderer                                                           |
 | `fs/src/cli/render-part.ts`                                      | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
 | `fs/src/cli/render-source.ts`                                    | `renderSource`: the render source a release record carries                                    |
+| `fs/src/cli/page-mesh.ts`                                        | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                              |
 | `src/backend/features/mass-analysis/generated-mass.ts`           | `withGeneratedMasses`: a generated part's mass from its render                                |
 | `src/backend/features/releases/place.ts`                         | `placeReleasedSets`: each studio placed from its set's release record                         |
 | `src/backend/features/load/load-insertable.ts`                   | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                   |
@@ -79,7 +80,7 @@ the FeatureScripts of the release the record names:
   staging's, and each Preview's. A configuration's files are keyed by release,
   renderer version, studio and configuration key
   (`partFileCacheKey`): `<release>/r<RENDERER_VERSION>/<studio>/<key>.<kind>`,
-  the kinds `300x300`, `70x40`, `step` and `json`. A new renderer version never
+  the kinds `300x300`, `70x40`, `step`, `json` and `mesh`. A new renderer version never
   serves an old one's files.
 - **The browser renders what the cache lacks.** A thumbnail miss or a
   download of a generated part asks for a render ticket, renders in a Web
@@ -87,6 +88,12 @@ the FeatureScripts of the release the record names:
 - **The renderer Container fills gaps.** A Worker can't hold OpenCascade, so a
   Container runs the renderer under Node, behind the `PartRenderer` Durable
   Object, which writes the cache.
+
+The `mesh` file is the part's mesh as `pageMesh` encodes it, about the size
+of its large thumbnail. The thumbnails are drawn from the same mesh, so writing
+it costs a render a few milliseconds. It isn't copied into `BLOB`:
+`GET /api/generated-parts/mesh` serves it from the parts cache, at the url a
+render ticket names (`meshUrl`).
 
 OpenCascade's WebAssembly is 50 MB, over a static asset's 25 MiB limit. The
 deploy uploads it to the parts cache (`opencascadeKey`), and the Worker serves

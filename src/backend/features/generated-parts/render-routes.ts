@@ -14,13 +14,19 @@ import {
     selectionSchema
 } from "../library/insertables/read-selection";
 import { generatedPartOf } from "./generated-part";
-import { missingKinds, putPartFile, serveCachedFile } from "./parts-cache";
+import {
+    type CachedPart,
+    missingKinds,
+    putPartFile,
+    serveCachedFile
+} from "./parts-cache";
 import {
     CONTENT_SHA256_HEADER,
     MAX_PART_FILE_BYTES,
     OPENCASCADE_VERSION,
     opencascadeKey,
     PART_FILE_KINDS,
+    partFileCacheKey,
     PartFileKind,
     RENDER_TICKET_HEADER,
     RENDERER_VERSION,
@@ -109,6 +115,7 @@ renderRoutes.post(
             choices: normalized ?? {},
             rendererVersion: RENDERER_VERSION,
             missing,
+            meshUrl: meshUrl(cached),
             sourceUrl: `/api/generated-parts/source?release=${encodeURIComponent(part.release)}`,
             wasmUrl: `/api/generated-parts/opencascade/${OPENCASCADE_VERSION}.wasm`
         } satisfies RenderTicketOut);
@@ -186,18 +193,22 @@ export function isPartFile(kind: PartFileKind, body: Uint8Array): boolean {
                 "ISO-10303-21;"
             );
         case PartFileKind.JSON:
-            try {
-                const parsed: unknown = JSON.parse(
-                    new TextDecoder().decode(body)
-                );
-                return (
-                    typeof parsed === "object" &&
-                    parsed !== null &&
-                    !Array.isArray(parsed)
-                );
-            } catch {
-                return false;
-            }
+            return jsonObject(body) !== undefined;
+        case PartFileKind.MESH:
+            return Array.isArray(jsonObject(body)?.primitives);
+    }
+}
+
+function jsonObject(body: Uint8Array): Record<string, unknown> | undefined {
+    try {
+        const parsed: unknown = JSON.parse(new TextDecoder().decode(body));
+        return typeof parsed === "object" &&
+            parsed !== null &&
+            !Array.isArray(parsed)
+            ? (parsed as Record<string, unknown>)
+            : undefined;
+    } catch {
+        return undefined;
     }
 }
 
@@ -290,6 +301,45 @@ renderRoutes.get(
         );
         if (!object)
             throw handledError("No render source", HttpStatus.NOT_FOUND);
+        return setCache(
+            new Response(object.body, {
+                headers: { "Content-Type": "application/json" }
+            }),
+            CachePolicy.PUBLIC_CACHE
+        );
+    }
+);
+
+function meshUrl(part: CachedPart): string {
+    const query = new URLSearchParams({
+        release: part.release,
+        studio: part.studio,
+        key: part.key
+    });
+    return `/api/generated-parts/mesh?${query.toString()}`;
+}
+
+const meshQuery = z.object({
+    release: z.string().min(1),
+    studio: z.string().min(1),
+    key: z.string()
+});
+
+/** GET /api/generated-parts/mesh?release=&studio=&key=: a configuration's cached mesh, which never changes once written. */
+renderRoutes.get(
+    "/generated-parts/mesh",
+    validate("query", meshQuery),
+    async (c) => {
+        const { release, studio, key } = c.req.valid("query");
+        const object = await c.env.PARTS.get(
+            partFileCacheKey(release, studio, key, PartFileKind.MESH)
+        );
+        if (!object) {
+            return setCache(
+                new Response(null, { status: HttpStatus.NOT_FOUND }),
+                CachePolicy.NO_CACHE
+            );
+        }
         return setCache(
             new Response(object.body, {
                 headers: { "Content-Type": "application/json" }

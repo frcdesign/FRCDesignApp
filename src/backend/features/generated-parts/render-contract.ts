@@ -17,14 +17,17 @@ export enum PartFileKind {
     LARGE = "300x300",
     SMALL = "70x40",
     STEP = "step",
-    JSON = "json"
+    JSON = "json",
+    /** `PageMesh` (`fs/src/cli/page-mesh.ts`): what the previews turn. */
+    MESH = "mesh"
 }
 
 export const PART_FILE_KINDS = [
     PartFileKind.LARGE,
     PartFileKind.SMALL,
     PartFileKind.STEP,
-    PartFileKind.JSON
+    PartFileKind.JSON,
+    PartFileKind.MESH
 ] as const;
 
 /** The largest file an upload may hold. A STEP file is the largest kind. */
@@ -75,6 +78,8 @@ export interface RenderTicketOut {
     rendererVersion: number;
     /** The files the cache lacks. */
     missing: PartFileKind[];
+    /** Where the configuration's mesh is served once cached. */
+    meshUrl: string;
     /** The release's render source, and OpenCascade's WebAssembly. */
     sourceUrl: string;
     wasmUrl: string;

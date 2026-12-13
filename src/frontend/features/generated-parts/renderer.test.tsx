@@ -24,6 +24,7 @@ const TICKET: RenderTicketOut = {
     choices: { size: "10_32", length: "0_5" },
     rendererVersion: 1,
     missing: [PartFileKind.LARGE, PartFileKind.STEP],
+    meshUrl: "/api/generated-parts/mesh?release=screws%2F3&studio=button&key=k",
     sourceUrl: "/api/generated-parts/source/screws/3",
     wasmUrl: "https://assets.example/opencascade.full.wasm"
 };
@@ -34,7 +35,8 @@ const RENDERED = {
     [PartFileKind.LARGE]: bytes("large"),
     [PartFileKind.SMALL]: bytes("small"),
     [PartFileKind.STEP]: bytes("step"),
-    [PartFileKind.JSON]: bytes("{}")
+    [PartFileKind.JSON]: bytes("{}"),
+    [PartFileKind.MESH]: bytes('{"primitives":[]}')
 };
 
 async function sha256(text: string): Promise<string> {
@@ -173,7 +175,7 @@ describe("renderMissing", () => {
         await renderMissing("ins", { size: "10_32" });
         await renderMissing("ins", { size: "10_32" });
 
-        expect(kept.size).toBe(4);
+        expect(kept.size).toBe(Object.keys(RENDERED).length);
         expect(renderInWorker).toHaveBeenCalledTimes(1);
         expect(uploads).toHaveLength(4);
     });

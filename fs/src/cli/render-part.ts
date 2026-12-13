@@ -17,6 +17,7 @@ import {
     reviveStudio,
     shows
 } from "./configured-studios.ts";
+import { pageMesh } from "./page-mesh.ts";
 import { meshPart, metadata } from "./part-mesh.ts";
 import { stepFile } from "./part-step.ts";
 import { png, render } from "./raster.ts";
@@ -141,7 +142,8 @@ export function partFiles(model: GeometryModel): RenderedPart {
             "300x300": thumbnail(APP_THUMBNAILS[0]!),
             "70x40": thumbnail(APP_THUMBNAILS[1]!),
             step: stepFile(model),
-            json: new TextEncoder().encode(JSON.stringify(info, null, 4) + "\n")
+            json: new TextEncoder().encode(JSON.stringify(info, null, 4) + "\n"),
+            mesh: new TextEncoder().encode(JSON.stringify(pageMesh(mesh)))
         },
         info
     };
