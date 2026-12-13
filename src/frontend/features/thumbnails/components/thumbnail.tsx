@@ -1,16 +1,17 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { loadImage } from "../../../lib/api-client";
 import { isInvalidConfiguration, loadRenderedImage } from "../render-wait";
-import { type RenderSource, startRender } from "../queries";
+import { loadRenderedHere, type RenderSource, startRender } from "../queries";
 import {
     renderQueryKey,
     storedThumbnailQueryKey
 } from "../../../lib/query-keys";
 import { ElementType } from "@backend/lib/onshape/element-type";
+import { ThumbnailSize } from "@backend/features/thumbnails/contract";
 import {
-    type RenderStatus,
-    ThumbnailSize
-} from "@backend/features/thumbnails/contract";
+    PartFileKind,
+    RENDERER_VERSION
+} from "@backend/features/generated-parts/render-contract";
 import { ElementPath } from "@backend/lib/onshape/path";
 import { Box, Card, Center, Loader } from "@mantine/core";
 import { AppHoverCard } from "../../../components/app-hover-card";
@@ -30,6 +31,11 @@ import { useIsFetchingConfiguration } from "../../insert/queries";
 import { useAccessData } from "../../auth/access-level";
 import { useIsConnectedToOnshape } from "../../../lib/onshape-params";
 import { m } from "../../../paraglide/messages";
+import {
+    PartModel,
+    PartModelPreview
+} from "../../generated-parts/components/part-model";
+import { type ModelSource, useMeshQuery } from "../../generated-parts/queries";
 
 const FIT_INSIDE_BOX = {
     objectFit: "contain",
@@ -59,8 +65,16 @@ interface ThumbnailTarget {
     microversionId: string;
     /** Empty means the element default. */
     configurationKey: ConfigurationKey;
-    /** Starts a render on a miss. Only set where the user picked the configuration, so a search doesn't start one per row. */
+    /** Drawn by the app's renderer, whose version is part of its url. */
+    isGenerated: boolean;
+    /**
+     * Starts a render on a miss: a configuration's only where the user picked
+     * it, so a search doesn't start one per row, and a generated part's default
+     * wherever it's given.
+     */
     renderSource?: RenderSource;
+    /** The configuration a generated part's hover shows the model of; `renderSource`'s when omitted. */
+    model?: Pick<RenderSource, "insertableId" | "selection">;
 }
 
 interface CardThumbnailProps {
@@ -82,14 +96,48 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             : undefined;
 
     const urlFor = (size: ThumbnailSize, stored?: string) =>
-        configuredTarget ? thumbnailUrl({ ...configuredTarget, size }) : stored;
+        configuredTarget
+            ? thumbnailUrl({
+                  ...configuredTarget,
+                  size,
+                  renderer: configuredTarget.isGenerated
+                      ? RENDERER_VERSION
+                      : undefined
+              })
+            : stored;
 
     const fallbackFor = (stored?: string) =>
         configuredTarget ? stored : undefined;
 
     // Only a row that can start the render waits for one.
-    const renderSource = configuredTarget?.renderSource;
-    const render = renderSource ? () => startRender(renderSource) : undefined;
+    const renderSource =
+        configuredTarget?.renderSource ??
+        (target?.isGenerated ? target.renderSource : undefined);
+    const loaderFor = (
+        kind: PartFileKind.LARGE | PartFileKind.SMALL
+    ): RenderLoader | undefined => {
+        if (renderSource === undefined) {
+            return undefined;
+        }
+        // Shown from this browser's render, which it also uploads when signed in.
+        if (renderSource.isGenerated) {
+            return (url, signal) =>
+                loadRenderedHere(url, renderSource, kind, signal);
+        }
+        return (url, signal) =>
+            loadRenderedImage(url, () => startRender(renderSource), signal);
+    };
+
+    const modelOf = target?.isGenerated
+        ? (target.model ?? target.renderSource)
+        : undefined;
+    const modelSource: ModelSource | undefined = modelOf && {
+        insertableId: modelOf.insertableId,
+        selection: modelOf.selection,
+        microversionId: target!.microversionId,
+        configurationKey: target!.configurationKey
+    };
+    const largeSize = getHeightAndWidth(ThumbnailSize.LARGE, 0.6);
 
     return (
         <AppHoverCard
@@ -98,23 +146,27 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             position="right"
             arrowSize={20}
             padding="xs"
+            // Held open while the model is turned.
+            interactive={modelSource !== undefined}
             target={
                 <Thumbnail
                     url={urlFor(ThumbnailSize.SMALL, smallThumbnailUrl)}
                     fallbackUrl={fallbackFor(smallThumbnailUrl)}
                     heightAndWidth={getHeightAndWidth(ThumbnailSize.SMALL, 0.8)}
                     spinnerSize={25}
-                    startRender={render}
+                    loadRendered={loaderFor(PartFileKind.SMALL)}
                 />
             }
         >
-            <Thumbnail
-                url={urlFor(ThumbnailSize.LARGE, largeThumbnailUrl)}
-                fallbackUrl={fallbackFor(largeThumbnailUrl)}
-                heightAndWidth={getHeightAndWidth(ThumbnailSize.LARGE, 0.6)}
-                spinnerSize={48}
-                startRender={render}
-            />
+            <PartModelPreview source={modelSource} {...largeSize}>
+                <Thumbnail
+                    url={urlFor(ThumbnailSize.LARGE, largeThumbnailUrl)}
+                    fallbackUrl={fallbackFor(largeThumbnailUrl)}
+                    heightAndWidth={largeSize}
+                    spinnerSize={48}
+                    loadRendered={loaderFor(PartFileKind.LARGE)}
+                />
+            </PartModelPreview>
         </AppHoverCard>
     );
 }
@@ -128,12 +180,14 @@ interface ThumbnailProps {
     fallbackUrl?: string;
     spinnerSize: number;
     heightAndWidth: HeightAndWidth;
-    /** Starts a render on a miss, which is then worth waiting out. */
-    startRender?: () => Promise<RenderStatus>;
+    /** Loads `url`, rendering it on a miss, which is then worth waiting out. */
+    loadRendered?: RenderLoader;
 }
 
+type RenderLoader = (url: string, signal: AbortSignal) => Promise<string>;
+
 function Thumbnail(props: ThumbnailProps): ReactNode {
-    const { url, fallbackUrl, heightAndWidth, spinnerSize, startRender } =
+    const { url, fallbackUrl, heightAndWidth, spinnerSize, loadRendered } =
         props;
     // The one url the element itself has rejected; kept rather than a flag, so
     // a new url is tried afresh without an effect to clear anything.
@@ -143,12 +197,12 @@ function Thumbnail(props: ThumbnailProps): ReactNode {
         queryKey: storedThumbnailQueryKey(url),
         queryFn: url
             ? ({ signal }) =>
-                  startRender
-                      ? loadRenderedImage(url, startRender, signal)
+                  loadRendered
+                      ? loadRendered(url, signal)
                       : loadImage(url, signal)
             : skipToken,
         // A render waits itself out; retrying would restart the wait.
-        retry: startRender ? false : STORED_RETRIES
+        retry: loadRendered ? false : STORED_RETRIES
     });
     const fallbackQuery = useQuery({
         queryKey: storedThumbnailQueryKey(fallbackUrl),
@@ -209,7 +263,7 @@ interface PreviewImageProps {
     insertableId: string;
     /** Rendered in the browser, never by Onshape. */
     isGenerated: boolean;
-    /** Stored thumbnail, shown instead of the live preview when not signed in. */
+    /** Stored thumbnail, shown instead of the live preview when not signed in, unless the part is generated. */
     largeThumbnailUrl?: string;
 }
 
@@ -218,8 +272,15 @@ const PREVIEW_SIZE = ThumbnailSize.LARGE;
 
 const PREVIEW_SPINNER_SIZE = 36;
 
-/** The first ask starts the render; later asks start nothing more. */
-function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
+/**
+ * The first ask starts the render; later asks start nothing more. Signed out, a
+ * generated part is rendered here and shown without uploading.
+ */
+function usePreviewThumbnail(
+    props: PreviewImageProps,
+    signedIn: boolean,
+    enabled: boolean
+) {
     const {
         path,
         insertableId,
@@ -232,17 +293,18 @@ function usePreviewThumbnail(props: PreviewImageProps, enabled: boolean) {
         elementId: path.elementId,
         microversionId,
         size: PREVIEW_SIZE,
-        configurationKey
+        configurationKey,
+        renderer: isGenerated ? RENDERER_VERSION : undefined
     });
 
     return useQuery({
         queryKey: renderQueryKey(url),
-        queryFn: ({ signal }) =>
-            loadRenderedImage(
-                url,
-                () => startRender({ insertableId, selection, isGenerated }),
-                signal
-            ),
+        queryFn: ({ signal }) => {
+            const source = { insertableId, selection, isGenerated };
+            return signedIn
+                ? loadRenderedImage(url, () => startRender(source), signal)
+                : loadRenderedHere(url, source, PartFileKind.LARGE, signal);
+        },
         // Keeps the previous render up while this one is waited on.
         placeholderData: (previousData) => previousData,
         retry: false,
@@ -265,7 +327,8 @@ function PreviewBox(props: PreviewBoxProps): ReactNode {
 }
 
 function PreviewImage(props: PreviewImageProps): ReactNode {
-    const { insertableId, microversionId, largeThumbnailUrl } = props;
+    const { insertableId, microversionId, largeThumbnailUrl, isGenerated } =
+        props;
     const { signedIn, isPending } = useAccessData();
     const isConnected = useIsConnectedToOnshape();
     const isFetchingConfiguration = useIsFetchingConfiguration(
@@ -273,9 +336,20 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         microversionId
     );
     const targetElementType = useTargetElementType();
-    const query = usePreviewThumbnail(
-        props,
-        !isFetchingConfiguration && signedIn
+    // A generated part renders in this browser, so it needs no Onshape session.
+    const isLive = signedIn || isGenerated;
+    const isEnabled = !isFetchingConfiguration && !isPending && isLive;
+    const query = usePreviewThumbnail(props, signedIn, isEnabled);
+    const meshQuery = useMeshQuery(
+        isGenerated
+            ? {
+                  insertableId,
+                  microversionId,
+                  configurationKey: props.configurationKey,
+                  selection: props.selection
+              }
+            : undefined,
+        { keepPrevious: true, enabled: isEnabled }
     );
 
     const heightAndWidth = getHeightAndWidth(PREVIEW_SIZE, 0.7);
@@ -290,8 +364,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         return spinner;
     }
 
-    // Live previews need an Onshape session.
-    if (!signedIn) {
+    if (!isLive) {
         return (
             <Thumbnail
                 url={largeThumbnailUrl}
@@ -327,23 +400,33 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
             </PreviewBox>
         );
     }
+
+    const image = query.data ? (
+        <Box pos="relative" w={heightAndWidth.width} h={heightAndWidth.height}>
+            <img src={query.data} {...heightAndWidth} style={FIT_INSIDE_BOX} />
+        </Box>
+    ) : (
+        spinner
+    );
+    if (meshQuery.data !== undefined) {
+        return (
+            <>
+                <PartModel mesh={meshQuery.data} {...heightAndWidth}>
+                    {image}
+                </PartModel>
+                {meshQuery.isPlaceholderData && (
+                    <Loader pos="absolute" bottom={15} right={15} size={18} />
+                )}
+            </>
+        );
+    }
     if (!query.data) {
         return spinner;
     }
 
     return (
         <>
-            <Box
-                pos="relative"
-                w={heightAndWidth.width}
-                h={heightAndWidth.height}
-            >
-                <img
-                    src={query.data}
-                    {...heightAndWidth}
-                    style={FIT_INSIDE_BOX}
-                />
-            </Box>
+            {image}
             {/* What is on screen is the previous configuration's render, not
                 the one that was asked for. */}
             {query.isPlaceholderData && (

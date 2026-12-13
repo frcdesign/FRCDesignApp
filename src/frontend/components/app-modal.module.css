@@ -46,6 +46,11 @@
     overflow-y: auto;
 }
 
+/* The body scrolls instead: a child that clips, like a callout, would otherwise be squeezed and cut off. */
+.scroll > * {
+    flex-shrink: 0;
+}
+
 /* Holds focus unseen, so opening a modal draws no ring. */
 .focusTarget {
     outline: none;

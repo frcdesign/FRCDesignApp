@@ -16,11 +16,11 @@ import { useTargetAssembly, useTargetWorkspace } from "./onshape-params";
 import { queryClient } from "./query-client";
 import {
     assemblyJobQueryKey,
-    featureScriptsVersionQueryKey,
     jobStatusQueryKey,
     versionJobQueryKey
 } from "./query-keys";
 import { useRefreshLibrary } from "./refresh";
+import { setFeatureScriptsVersion } from "./versions";
 
 export function usePushSync(): void {
     const libraryId = useLibraryId();
@@ -53,7 +53,7 @@ export function usePushSync(): void {
                     break;
                 case PushType.LIBRARY:
                     if (message.libraryId === libraryId) {
-                        void refreshLibrary();
+                        void refreshLibrary({ version: message.version });
                     }
                     break;
                 case PushType.VERSION_JOB:
@@ -76,9 +76,7 @@ export function usePushSync(): void {
                     }
                     break;
                 case PushType.FEATURESCRIPTS:
-                    void queryClient.invalidateQueries({
-                        queryKey: featureScriptsVersionQueryKey()
-                    });
+                    setFeatureScriptsVersion(message.version);
                     break;
                 case PushType.THUMBNAIL:
                     // Rows that took a miss; anything waiting on the render hears the push itself.
@@ -107,10 +105,8 @@ export function usePushSync(): void {
                     return;
                 }
                 if (hasConnected.current) {
+                    // Refetches every version, the FeatureScripts' too.
                     void refreshLibrary();
-                    void queryClient.invalidateQueries({
-                        queryKey: featureScriptsVersionQueryKey()
-                    });
                     if (workspace) {
                         void queryClient.invalidateQueries({
                             queryKey: versionJobQueryKey(workspace)

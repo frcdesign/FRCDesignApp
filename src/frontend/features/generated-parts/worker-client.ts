@@ -11,6 +11,7 @@ export class UnbuildableError extends Error {
 }
 
 interface Pending {
+    request: RenderRequest;
     resolve: (files: Record<PartFileKind, Uint8Array>) => void;
     reject: (error: Error) => void;
 }
@@ -18,6 +19,23 @@ interface Pending {
 let worker: Worker | undefined;
 let nextId = 0;
 const pending = new Map<number, Pending>();
+
+function replyError(reply: Extract<RenderReply, { error: string }>): Error {
+    const error = reply.unbuildable
+        ? new UnbuildableError(reply.error)
+        : new Error(reply.error);
+    error.stack = reply.stack ?? error.stack;
+    return error;
+}
+
+/** A crash can leave OpenCascade aborted, failing every render after it, so the rest go to a new worker. */
+function restartWorker(): void {
+    worker?.terminate();
+    worker = undefined;
+    for (const { request } of pending.values()) {
+        getWorker().postMessage(request);
+    }
+}
 
 function getWorker(): Worker {
     if (worker === undefined) {
@@ -33,13 +51,12 @@ function getWorker(): Worker {
             }
             if ("files" in reply) {
                 waiting.resolve(reply.files);
-            } else {
-                waiting.reject(
-                    reply.unbuildable
-                        ? new UnbuildableError(reply.error)
-                        : new Error(reply.error)
-                );
+                return;
             }
+            if (!reply.unbuildable) {
+                restartWorker();
+            }
+            waiting.reject(replyError(reply));
         };
         worker.onerror = (event) => {
             const error = new Error(event.message || "Render worker failed");
@@ -59,8 +76,9 @@ export function renderInWorker(
     request: Omit<RenderRequest, "id">
 ): Promise<Record<PartFileKind, Uint8Array>> {
     const id = nextId++;
+    const sent = { ...request, id } satisfies RenderRequest;
     return new Promise((resolve, reject) => {
-        pending.set(id, { resolve, reject });
-        getWorker().postMessage({ ...request, id } satisfies RenderRequest);
+        pending.set(id, { request: sent, resolve, reject });
+        getWorker().postMessage(sent);
     });
 }

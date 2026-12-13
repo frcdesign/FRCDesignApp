@@ -84,6 +84,12 @@ it("equality", () => {
     expect(run("", '[1] == "1"')).toBe(false);
 });
 
+it("the ternary is left-associative, as in Onshape", () => {
+    expect(run("", "true ? false : true ? 1 : 2")).toBe(2);
+    expect(run("", "true ? false : (true ? 1 : 2)")).toBe(false);
+    expect(run("", "true ? false ? 1 : 2 : 3")).toBe(2);
+});
+
 it("units", () => {
     expectApprox(toPython(run("", "3 * inch + 2 * millimeter"), "millimeter"), 78.2);
     expectApprox(run("", "(2 * inch) / inch"), 2);

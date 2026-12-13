@@ -1135,7 +1135,8 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
 - **KV** `auto-assembly-latest:{documentId}|w|{workspaceId}|{elementId}` —
   the `auto-assembly-assembly` id a workspace assembly was last read under,
   for a week (`latestReads`). Read by `IndexScope.PICKS` and by the insert
-  location's `GET`.
+  location's `GET`. Adding an insert location deletes it
+  (`forgetLatestRead`), so the next read has the marker.
 - **KV** `auto-assembly-picks:v{n}|{key}` — what each entity picked in a Part
   Studio gave, by its id: circles for an edge or a face, a plane for a face to
   stop at, an empty list for one that gave nothing. For a month, under the
@@ -1275,9 +1276,10 @@ The request is pinned to FRCDesignLib's cache version (`?v=`, as
 - A load that changes the library bumps the version, after it stores the set.
 - A new version is a new url and query key (`fastenerSetQueryKey`), so it
   fetches. The last version's answer stays up meanwhile.
-- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`. A `LIBRARY`
-  push or a reconnect refreshes it in FRCDesignLib's pages. Elsewhere, it's
-  asked again as the panel or callout opens, at most once a minute.
+- The version comes from `getLibraryVersionQuery(FASTENER_LIBRARY)`, read out
+  of `/versions`. A `LIBRARY` push sets it in FRCDesignLib's pages, and a
+  reconnect refetches it. Elsewhere, `/versions` is asked again as the panel or
+  callout opens, at most once a minute.
 
 The panel is a `ParameterGrid` of the configuration dialog's own inputs
 (`ParameterInput`), in groups (`ParameterGroup`), as an Onshape feature

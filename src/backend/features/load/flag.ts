@@ -43,7 +43,7 @@ export async function publishLibraries(
 ): Promise<void> {
     const db = getDb(env.DB);
     for (const libraryId of new Set(libraryIds)) {
-        await bumpLibraryVersion(db, libraryId);
-        await pushLibraryChanged(env, libraryId);
+        const version = await bumpLibraryVersion(db, libraryId);
+        await pushLibraryChanged(env, libraryId, version);
     }
 }

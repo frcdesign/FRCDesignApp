@@ -35,22 +35,34 @@ const configurationKeyQuery = z.string().default(DEFAULT_CONFIGURATION_KEY);
 const storedThumbnailQuery = z.object({
     /** The microversion, part of the key — which is what makes a hit immutable. */
     v: z.string().min(1),
+    /** The renderer that drew a generated part's, also part of the key. */
+    r: z.coerce.number().int().positive().optional(),
     configurationKey: configurationKeyQuery
 });
 
-/** GET /api/thumbnail/:size/:elementId?v=&configurationKey= */
+/** GET /api/thumbnail/:size/:elementId?v=&r=&configurationKey= */
 thumbnailRoutes.get(
     "/thumbnail/:size/:elementId",
     validate("param", storedThumbnailParams),
     validate("query", storedThumbnailQuery),
     async (c) => {
         const { size, elementId } = c.req.valid("param");
-        const { v: microversionId, configurationKey } = c.req.valid("query");
+        const {
+            v: microversionId,
+            r: renderer,
+            configurationKey
+        } = c.req.valid("query");
         const object = await c.env.BLOB.get(
-            thumbnailKey(elementId, microversionId, size, configurationKey)
+            thumbnailKey(
+                elementId,
+                microversionId,
+                size,
+                configurationKey,
+                renderer
+            )
         );
         if (object) {
-            // The url pins microversion and configuration.
+            // The url pins microversion, renderer and configuration.
             return setCache(
                 thumbnailResponse(object),
                 CachePolicy.PUBLIC_CACHE

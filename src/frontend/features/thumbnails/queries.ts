@@ -5,7 +5,8 @@ import {
     type RenderOut,
     RenderStatus
 } from "@backend/features/thumbnails/contract";
-import { apiPost } from "../../lib/api-client";
+import { PartFileKind } from "@backend/features/generated-parts/render-contract";
+import { apiPost, loadImage } from "../../lib/api-client";
 import { toInsertablePath } from "../../lib/api-paths";
 import { renderMissing, UnbuildableError } from "../generated-parts/renderer";
 
@@ -45,4 +46,30 @@ async function renderInBrowser(source: RenderSource): Promise<RenderStatus> {
         }
         throw error;
     }
+}
+
+/**
+ * A generated part's thumbnail of `kind`: one the server holds, or else this browser's own render, which a signed-out
+ * caller can't upload. Throws `UnbuildableError` when the configuration doesn't build.
+ */
+export async function loadRenderedHere(
+    url: string,
+    source: RenderSource,
+    kind: PartFileKind.LARGE | PartFileKind.SMALL,
+    signal?: AbortSignal
+): Promise<string> {
+    try {
+        return await loadImage(url, signal);
+    } catch {
+        // Rendered below.
+    }
+    const files = await renderMissing(source.insertableId, source.selection);
+    const image = files[kind];
+    if (image === undefined) {
+        // The server had it after all.
+        return loadImage(url, signal);
+    }
+    return URL.createObjectURL(
+        new Blob([image as Uint8Array<ArrayBuffer>], { type: "image/png" })
+    );
 }

@@ -26,11 +26,12 @@ import type { ThumbnailUrls } from "../thumbnails/contract";
 import type { ThumbnailSubject } from "../thumbnails/keys";
 import type { Vendor } from "../library/vendors";
 import { configurations, insertables } from "../../db/schema";
-import { thumbnailUrls, uploadThumbnails } from "../thumbnails/store";
+import { uploadThumbnails } from "../thumbnails/store";
 import {
     batches,
     cachedConfigurations,
     COPIES_AT_ONCE,
+    renderedThumbnailUrls,
     serveCachedFile
 } from "../generated-parts/parts-cache";
 import { createLimiter } from "../../lib/limiter";
@@ -214,7 +215,7 @@ export async function cachePartFilesSteps(
     { parameters, records }: Configuration
 ): Promise<ThumbnailUrls> {
     if (release === undefined) {
-        return thumbnailUrls(subject.elementId, subject.microversionId);
+        return renderedThumbnailUrls(subject);
     }
     const cached = await ctx.step.do(`part-files-${insertableId}`, async () =>
         [...(await cachedConfigurations(ctx.env.PARTS, release, studio))].map(
@@ -264,7 +265,7 @@ export async function cachePartFilesSteps(
         );
         await queueRenders(ctx.env, jobs);
     });
-    return thumbnailUrls(subject.elementId, subject.microversionId);
+    return renderedThumbnailUrls(subject);
 }
 
 /** A new insertable has no row, so it gets the defaults the save writes. */

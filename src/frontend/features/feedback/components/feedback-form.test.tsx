@@ -15,10 +15,8 @@ import {
     createTestQueryClient,
     renderWithProviders
 } from "../../../../__test_utils__/render";
-import {
-    featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
-} from "../../../lib/query-keys";
+import { featureScriptsQueryKey } from "../../../lib/query-keys";
+import { seedVersions } from "../../../../__test_utils__/versions";
 import {
     DISCORD_FORUMS,
     DISCORD_INVITE_URL,
@@ -346,7 +344,7 @@ describe("FeedbackForm", () => {
     it("sends a FeatureScript picked under FeatureScripts, or none", async () => {
         const user = userEvent.setup();
         const queryClient = createTestQueryClient();
-        queryClient.setQueryData(featureScriptsVersionQueryKey(), 3);
+        seedVersions(queryClient, { featureScripts: 3 });
         queryClient.setQueryData(featureScriptsQueryKey(3), {
             features: [FEATURE]
         });

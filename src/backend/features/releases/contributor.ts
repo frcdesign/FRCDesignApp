@@ -93,8 +93,8 @@ export async function ensureContributorGroups(
             sortOrder,
             isContributor: true
         });
-        await bumpLibraryVersion(db, libraryId);
-        await pushLibraryChanged(env, libraryId);
+        const cacheVersion = await bumpLibraryVersion(db, libraryId);
+        await pushLibraryChanged(env, libraryId, cacheVersion);
         found.push({ libraryId, groupId });
     }
     return found;

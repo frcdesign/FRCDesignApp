@@ -24,9 +24,9 @@ import { apiGet, apiPost } from "../../../lib/api-client";
 import {
     assemblyJobQueryKey,
     fastenerSetQueryKey,
-    libraryVersionQueryKey,
     pickCheckQueryKey
 } from "../../../lib/query-keys";
+import { seedVersions } from "../../../../__test_utils__/versions";
 import { FASTENER_SET } from "../../../../__test_utils__/fastener-set";
 import { type QueryClient } from "@tanstack/react-query";
 import {
@@ -98,10 +98,9 @@ function seedFasteners(
     set: FastenerSet | null,
     cacheVersion = 1
 ) {
-    queryClient.setQueryData(
-        libraryVersionQueryKey(FASTENER_LIBRARY),
-        cacheVersion
-    );
+    seedVersions(queryClient, {
+        libraries: { [FASTENER_LIBRARY]: cacheVersion }
+    });
     queryClient.setQueryData(fastenerSetQueryKey(cacheVersion), set);
 }
 
@@ -166,10 +165,9 @@ describe("AutoAssemblyPanel", () => {
             queryClient
         );
         act(() => {
-            queryClient.setQueryData(
-                libraryVersionQueryKey(FASTENER_LIBRARY),
-                2
-            );
+            seedVersions(queryClient, {
+                libraries: { [FASTENER_LIBRARY]: 2 }
+            });
         });
         expect(
             await screen.findByRole("button", { name: "Insert" })

@@ -13,6 +13,7 @@ import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { deleteStaleThumbnails } from "./reconcile";
 import { exportKey } from "../download/keys";
 import { PART_FILES_SOURCE } from "../generated-parts/parts-cache";
+import { RENDERER_VERSION } from "../generated-parts/render-contract";
 import { LibraryId } from "../library/library-id";
 
 const ELEMENT = "element-1";
@@ -177,6 +178,34 @@ describe("deleteStaleThumbnails", () => {
         expect(await clean([ELEMENT])).toBe(1);
         const listed = await env.BLOB.list({ prefix: "exports/" });
         expect(listed.objects.map((object) => object.key)).toEqual([live]);
+    });
+
+    it("keeps a generated part's thumbnails only at this renderer, and its STEP files", async () => {
+        await seedPartStudio(db, {
+            elementId: ELEMENT,
+            microversionId: LIVE_MICROVERSION,
+            partSet: "fasteners",
+            studioKey: "nut"
+        });
+        const rendered = (renderer?: number) =>
+            thumbnailKey(
+                ELEMENT,
+                LIVE_MICROVERSION,
+                ThumbnailSize.LARGE,
+                DEFAULT_CONFIGURATION_KEY,
+                renderer
+            );
+        const step = exportKey(ELEMENT, LIVE_MICROVERSION);
+        await store(
+            rendered(RENDERER_VERSION),
+            rendered(RENDERER_VERSION - 1),
+            rendered(),
+            step
+        );
+
+        expect(await clean([ELEMENT])).toBe(2);
+        expect(await storedKeys()).toEqual([rendered(RENDERER_VERSION)]);
+        expect(await env.BLOB.head(step)).not.toBeNull();
     });
 
     it("keeps a generated part's copied thumbnails when dropping renders", async () => {

@@ -197,9 +197,9 @@ export async function ensureLibrary(
 export async function bumpLibraryVersion(
     db: Db,
     libraryId: LibraryId
-): Promise<void> {
+): Promise<number> {
     const now = Date.now();
-    await db
+    const row = await db
         .insert(libraries)
         .values({ id: libraryId, cacheVersion: now })
         .onConflictDoUpdate({
@@ -207,7 +207,10 @@ export async function bumpLibraryVersion(
             set: {
                 cacheVersion: sql`max(${libraries.cacheVersion} + 1, ${now})`
             }
-        });
+        })
+        .returning({ cacheVersion: libraries.cacheVersion })
+        .get();
+    return row.cacheVersion;
 }
 
 /** Versioned by shape: an older index is ignored and the route rebuilds it. */

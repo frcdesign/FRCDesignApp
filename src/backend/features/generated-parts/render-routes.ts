@@ -6,6 +6,7 @@ import { CachePolicy, setCache } from "../../lib/cache";
 import { getApp, type AppContext } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { requireSignInMiddleware } from "../auth/guards";
+import { isSignedIn } from "../auth/request-auth";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import { normalizeSelection, toKey } from "../configurations/selection";
 import {
@@ -13,16 +14,23 @@ import {
     selectionSchema
 } from "../library/insertables/read-selection";
 import { generatedPartOf } from "./generated-part";
-import { missingKinds, putPartFile, serveCachedFile } from "./parts-cache";
+import {
+    type CachedPart,
+    missingKinds,
+    putPartFile,
+    serveCachedFile
+} from "./parts-cache";
 import {
     CONTENT_SHA256_HEADER,
     MAX_PART_FILE_BYTES,
     OPENCASCADE_VERSION,
     opencascadeKey,
     PART_FILE_KINDS,
+    partFileCacheKey,
     PartFileKind,
     RENDER_TICKET_HEADER,
     RENDERER_VERSION,
+    RenderFailureStage,
     renderSourceKey,
     type RenderTicketOut
 } from "./render-contract";
@@ -49,16 +57,18 @@ function ticketSecret(c: AppContext): string {
 
 const ticketIn = z.object({
     insertableId: z.string().min(1),
+    rendererVersion: z.number().int().optional(),
     selection: selectionSchema
 });
 
-/** POST /api/generated-parts/render-ticket */
+/**
+ * POST /api/generated-parts/render-ticket. Open to anyone, so a signed-out
+ * browser renders for itself; only a signed-in one gets a ticket to upload.
+ */
 renderRoutes.post(
     "/generated-parts/render-ticket",
-    requireSignInMiddleware,
     validate("json", ticketIn),
     async (c) => {
-        const secret = ticketSecret(c);
         const body = c.req.valid("json");
         const db = getDb(c.env.DB);
         const part = await generatedPartOf(db, body.insertableId);
@@ -90,13 +100,18 @@ renderRoutes.post(
                     )
             )
         );
-        const ticket = await signTicket(secret, {
-            id: crypto.randomUUID(),
-            ...cached,
-            subject: part.subject,
-            rendererVersion: RENDERER_VERSION,
-            expires: Math.floor(Date.now() / 1000) + TICKET_SECONDS
-        });
+        // A tab loaded before a deploy renders as the old renderer did, so it may not write the new one's keys
+        const canUpload =
+            body.rendererVersion === RENDERER_VERSION && (await isSignedIn(c));
+        const ticket = canUpload
+            ? await signTicket(ticketSecret(c), {
+                  id: crypto.randomUUID(),
+                  ...cached,
+                  subject: part.subject,
+                  rendererVersion: RENDERER_VERSION,
+                  expires: Math.floor(Date.now() / 1000) + TICKET_SECONDS
+              })
+            : undefined;
         return c.json({
             ticket,
             release: part.release,
@@ -104,9 +119,54 @@ renderRoutes.post(
             choices: normalized ?? {},
             rendererVersion: RENDERER_VERSION,
             missing,
+            meshUrl: meshUrl(cached),
             sourceUrl: `/api/generated-parts/source?release=${encodeURIComponent(part.release)}`,
             wasmUrl: `/api/generated-parts/opencascade/${OPENCASCADE_VERSION}.wasm`
         } satisfies RenderTicketOut);
+    }
+);
+
+const failureIn = z.object({
+    insertableId: z.string().min(1),
+    selection: selectionSchema,
+    stage: z.enum(RenderFailureStage),
+    message: z.string().max(2000),
+    stack: z.string().max(8000).optional(),
+    retried: z.boolean()
+});
+
+/**
+ * POST /api/generated-parts/render-failure. Open to anyone, as the ticket is:
+ * every configuration the app offers renders, so a failure is logged.
+ */
+renderRoutes.post(
+    "/generated-parts/render-failure",
+    validate("json", failureIn),
+    async (c) => {
+        const body = c.req.valid("json");
+        const db = getDb(c.env.DB);
+        const part = await generatedPartOf(db, body.insertableId);
+        if (part === undefined) {
+            throw handledError("Not a generated part", HttpStatus.NOT_FOUND);
+        }
+        const { selection, parameters } = await readSelection(
+            db,
+            body.insertableId,
+            body.selection
+        );
+        const choices = selection
+            ? normalizeSelection(selection, parameters)
+            : {};
+        console.error(
+            `Browser render of ${part.release} ${part.studio} ${JSON.stringify(choices)} failed (${body.stage}${body.retried ? ", retried" : ""}): ${body.message}`,
+            {
+                insertableId: body.insertableId,
+                rendererVersion: RENDERER_VERSION,
+                userAgent: c.req.header("User-Agent"),
+                stack: body.stack
+            }
+        );
+        return c.body(null, HttpStatus.NO_CONTENT);
     }
 );
 
@@ -137,18 +197,22 @@ export function isPartFile(kind: PartFileKind, body: Uint8Array): boolean {
                 "ISO-10303-21;"
             );
         case PartFileKind.JSON:
-            try {
-                const parsed: unknown = JSON.parse(
-                    new TextDecoder().decode(body)
-                );
-                return (
-                    typeof parsed === "object" &&
-                    parsed !== null &&
-                    !Array.isArray(parsed)
-                );
-            } catch {
-                return false;
-            }
+            return jsonObject(body) !== undefined;
+        case PartFileKind.MESH:
+            return Array.isArray(jsonObject(body)?.primitives);
+    }
+}
+
+function jsonObject(body: Uint8Array): Record<string, unknown> | undefined {
+    try {
+        const parsed: unknown = JSON.parse(new TextDecoder().decode(body));
+        return typeof parsed === "object" &&
+            parsed !== null &&
+            !Array.isArray(parsed)
+            ? (parsed as Record<string, unknown>)
+            : undefined;
+    } catch {
+        return undefined;
     }
 }
 
@@ -234,7 +298,6 @@ const sourceQuery = z.object({ release: z.string().min(1) });
 /** GET /api/generated-parts/source?release=: a release's render source, which never changes. */
 renderRoutes.get(
     "/generated-parts/source",
-    requireSignInMiddleware,
     validate("query", sourceQuery),
     async (c) => {
         const object = await c.env.PARTS.get(
@@ -242,6 +305,45 @@ renderRoutes.get(
         );
         if (!object)
             throw handledError("No render source", HttpStatus.NOT_FOUND);
+        return setCache(
+            new Response(object.body, {
+                headers: { "Content-Type": "application/json" }
+            }),
+            CachePolicy.PUBLIC_CACHE
+        );
+    }
+);
+
+function meshUrl(part: CachedPart): string {
+    const query = new URLSearchParams({
+        release: part.release,
+        studio: part.studio,
+        key: part.key
+    });
+    return `/api/generated-parts/mesh?${query.toString()}`;
+}
+
+const meshQuery = z.object({
+    release: z.string().min(1),
+    studio: z.string().min(1),
+    key: z.string()
+});
+
+/** GET /api/generated-parts/mesh?release=&studio=&key=: a configuration's cached mesh, which never changes once written. */
+renderRoutes.get(
+    "/generated-parts/mesh",
+    validate("query", meshQuery),
+    async (c) => {
+        const { release, studio, key } = c.req.valid("query");
+        const object = await c.env.PARTS.get(
+            partFileCacheKey(release, studio, key, PartFileKind.MESH)
+        );
+        if (!object) {
+            return setCache(
+                new Response(null, { status: HttpStatus.NOT_FOUND }),
+                CachePolicy.NO_CACHE
+            );
+        }
         return setCache(
             new Response(object.body, {
                 headers: { "Content-Type": "application/json" }

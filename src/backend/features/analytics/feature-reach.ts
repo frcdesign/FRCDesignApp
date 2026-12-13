@@ -51,6 +51,9 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
     }
+    if (event.type === EventType.FRCSHAPER_CLICK) {
+        return [AppFeature.FRCSHAPER];
+    }
     const use = asUse(event);
     if (!use) return [];
     // A run's planner fastens its parts; nobody chose to.

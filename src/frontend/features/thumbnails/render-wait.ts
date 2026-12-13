@@ -6,6 +6,7 @@ import { RenderStatus } from "@backend/features/thumbnails/contract";
 import { loadImage } from "../../lib/api-client";
 import { subscribePushes } from "../../lib/push-socket";
 import { parseUrl } from "@backend/lib/parse-url";
+import { UnbuildableError } from "../generated-parts/renderer";
 
 /** As long as `RenderThumbnailWorkflow` tries. */
 const RENDER_TIMEOUT_MS = 60_000;
@@ -20,7 +21,7 @@ class NoPartError extends Error {
 }
 
 export function isInvalidConfiguration(error: unknown): boolean {
-    return error instanceof NoPartError;
+    return error instanceof NoPartError || error instanceof UnbuildableError;
 }
 
 /** Whether a push says the render `url` serves has landed. */

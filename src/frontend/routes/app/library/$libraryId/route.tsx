@@ -4,8 +4,8 @@ import { queryClient } from "../../../../lib/query-client";
 import { prefetchFavorites } from "../../../../features/favorites/queries";
 import { prefetchRecents } from "../../../../features/recents/queries";
 import {
-    getLibraryQuery,
-    getLibraryVersionQuery
+    ensureLibraryVersion,
+    getLibraryQuery
 } from "../../../../features/library/queries";
 import { getSearchDbQuery } from "../../../../features/search/queries";
 import { parseLibraryId } from "../../../../lib/library";
@@ -31,9 +31,7 @@ export const Route = createFileRoute("/app/library/$libraryId")({
     loader: async ({ params }) => {
         const { libraryId } = params;
         // The only awaited fetch: everything below keys its url off the version.
-        const cacheVersion = await queryClient.ensureQueryData(
-            getLibraryVersionQuery(libraryId)
-        );
+        const cacheVersion = await ensureLibraryVersion(libraryId);
         void queryClient.prefetchQuery(
             getLibraryQuery(libraryId, cacheVersion)
         );

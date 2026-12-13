@@ -13,8 +13,7 @@ import {
     type FeatureScriptFavoritesOut,
     type FeatureScriptOut,
     type FeatureScriptsOut,
-    type FeatureScriptStatsOut,
-    type FeatureScriptsVersionOut
+    type FeatureScriptStatsOut
 } from "@backend/features/featurescripts/contract";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -32,20 +31,17 @@ import {
     featureScriptFavoritesQueryKey,
     featureScriptStatsQueryKey,
     featureScriptsQueryKey,
-    featureScriptsVersionQueryKey
+    versionsQueryKey
 } from "../../lib/query-keys";
+import { ensureVersions, getVersionsQuery } from "../../lib/versions";
 import { useAccessData, useIsSignedIn } from "../auth/access-level";
 import { m } from "../../paraglide/messages";
 
-/** The cache version keying `/featurescripts?v=`; bumped only by a load. */
+/** The cache version keying `/featurescripts?v=`. */
 export function getFeatureScriptsVersionQuery() {
-    return queryOptions<number>({
-        queryKey: featureScriptsVersionQueryKey(),
-        queryFn: () =>
-            apiGet<FeatureScriptsVersionOut>("/featurescripts-version").then(
-                (result) => result.version
-            ),
-        staleTime: Infinity
+    return queryOptions({
+        ...getVersionsQuery(),
+        select: (versions) => versions.featureScripts
     });
 }
 
@@ -60,9 +56,7 @@ export function getFeatureScriptsQuery(cacheVersion: number) {
 
 /** The route's loader: the version is the only wait, since the list's url is keyed by it. */
 export async function loadFeatureScripts(): Promise<void> {
-    const cacheVersion = await queryClient.ensureQueryData(
-        getFeatureScriptsVersionQuery()
-    );
+    const cacheVersion = (await ensureVersions()).featureScripts;
     void queryClient.prefetchQuery(getFeatureScriptsQuery(cacheVersion));
 }
 
@@ -238,9 +232,7 @@ export function useSetVisibilityMutation(feature: FeatureScriptOut) {
                     : m.featureScriptsHideFailed({ name: feature.name })
             ),
         onSuccess: () =>
-            queryClient.invalidateQueries({
-                queryKey: featureScriptsVersionQueryKey()
-            })
+            queryClient.invalidateQueries({ queryKey: versionsQueryKey() })
     });
 }
 

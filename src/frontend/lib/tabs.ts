@@ -10,6 +10,7 @@ import {
 import { type AppTab, getTabPath, isLibraryTab, UtilityTab } from "./app-tab";
 import { getLibraryName } from "./library";
 import { AppColor } from "../theme";
+import { FrcShaperLogo } from "../features/frcshaper/components/frcshaper-logo";
 import { m } from "../paraglide/messages";
 
 export function useNavigateToTab(): (tabId: AppTab) => void {
@@ -41,6 +42,8 @@ export function getUtilityName(tabId: UtilityTab): string {
             return m.featureScriptsTabName();
         case UtilityTab.MASS_ANALYSIS:
             return m.massAnalysisTabName();
+        case UtilityTab.FRCSHAPER:
+            return m.frcShaperTabName();
     }
 }
 
@@ -54,6 +57,8 @@ export function getUtilityIcon(tabId: UtilityTab): Icon {
             return PuzzlePieceIcon;
         case UtilityTab.MASS_ANALYSIS:
             return ScalesIcon;
+        case UtilityTab.FRCSHAPER:
+            return FrcShaperLogo;
     }
 }
 
@@ -68,5 +73,7 @@ export function getUtilityColor(tabId: UtilityTab): string {
             return AppColor.FEATURESCRIPTS;
         case UtilityTab.MASS_ANALYSIS:
             return AppColor.MASS_ANALYSIS;
+        case UtilityTab.FRCSHAPER:
+            return AppColor.FRCSHAPER;
     }
 }

@@ -107,7 +107,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         name: insertable.name,
         record: report?.record ?? soleRecord
     });
-    useSignInPreviewTip(isEdited);
+    useSignInPreviewTip(isEdited, insertable.isGenerated);
 
     const onEdit = useCallback(() => {
         setIsEdited(true);

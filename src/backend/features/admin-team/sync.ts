@@ -34,8 +34,8 @@ export async function syncAdminTeam(
         }))
     );
 
-    await bumpLibraryVersion(db, libraryId);
-    await pushLibraryChanged(env, libraryId);
+    const version = await bumpLibraryVersion(db, libraryId);
+    await pushLibraryChanged(env, libraryId, version);
 }
 
 /** Every library whose admin team it is, after Onshape says the team's members changed. */

@@ -44,6 +44,7 @@ import {
     trackDefaultSelection,
     trackDownload,
     trackFeatureAdd,
+    trackFrcShaperClick,
     trackInsert,
     trackReport,
     trackVersionRun,
@@ -221,6 +222,7 @@ describe("rollupWrites", () => {
                 })
             );
             await trackDownload(fakeContext("downloader"), insertEvent());
+            await trackFrcShaperClick(fakeContext("shopper"));
             await trackVersionRun(env, {
                 userId: "pusher",
                 kind: VersionJobKind.PUSH,
@@ -281,7 +283,8 @@ describe("rollupWrites", () => {
                     `${AppFeature.DEFAULT_CONFIGURATION} configurer`,
                     `${AppFeature.VERSION_MANAGER} pusher`,
                     `${AppFeature.FEATURESCRIPTS} scripter`,
-                    `${AppFeature.REPORT} reporter`
+                    `${AppFeature.REPORT} reporter`,
+                    `${AppFeature.FRCSHAPER} shopper`
                 ].sort()
             );
             expect(await readFeatureUsers()).not.toContainEqual(

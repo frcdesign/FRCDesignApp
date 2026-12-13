@@ -54,10 +54,6 @@ export function libraryDataQueryKey(
     return [...libraryQueryKey(libraryId), LIBRARY_DATA, cacheVersion];
 }
 
-export function libraryVersionQueryKey(libraryId: LibraryId) {
-    return [...libraryQueryKey(libraryId), "library-version"];
-}
-
 export function searchDbQueryKey(libraryId: LibraryId, cacheVersion: number) {
     return [...libraryQueryKey(libraryId), SEARCH_DB, cacheVersion];
 }
@@ -183,9 +179,9 @@ export function declaredPartsQueryKey(assembly: ElementPath) {
     return ["declared-parts", assemblyKey(assembly)];
 }
 
-/** Not library-scoped: FeatureScripts are their own area. */
-export function featureScriptsVersionQueryKey() {
-    return ["featurescripts", "version"];
+/** Every library's cache version and the FeatureScripts', in one query. */
+export function versionsQueryKey() {
+    return ["versions"];
 }
 
 /** Immutable under its version, as a library's data is. */
@@ -212,4 +208,13 @@ export function massReportQueryKey(assembly: ElementPath | undefined) {
             assembly.elementId
         ]
     ];
+}
+
+/** A generated part's model, by the configuration it renders. */
+export function partMeshQueryKey(
+    insertableId: string,
+    microversionId: string,
+    configurationKey: string
+) {
+    return ["part-mesh", insertableId, microversionId, configurationKey];
 }

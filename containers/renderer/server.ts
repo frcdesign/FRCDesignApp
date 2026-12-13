@@ -18,6 +18,7 @@ import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { loadGeometryKernel } from "../../fs/src/eval/geometry-node.ts";
 import {
     PART_FILE_KINDS,
+    RENDERER_VERSION,
     RenderError,
     type RenderSource,
     renderPart,
@@ -26,6 +27,7 @@ import {
 
 const PORT = 8080;
 const PART_FILES_HEADER = "X-Part-Files";
+const RENDERER_VERSION_HEADER = "X-Renderer-Version";
 
 interface RenderRequest {
     release: string;
@@ -100,6 +102,7 @@ function handleRender(text: string): Reply {
             status: 200,
             headers: {
                 "Content-Type": "application/octet-stream",
+                [RENDERER_VERSION_HEADER]: String(RENDERER_VERSION),
                 [PART_FILES_HEADER]: PART_FILE_KINDS.map(
                     (kind) => `${kind}=${files[kind].length}`
                 ).join(",")

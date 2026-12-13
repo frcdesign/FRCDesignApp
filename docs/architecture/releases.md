@@ -292,7 +292,7 @@ that brings it. The `releases` row leaves the thumbnails out, and
    that set or feature.
 5. A part set's post starts a placement load of each group whose document is
    the record's `frontend`, in every library. A FeatureScript's bumps the
-   FeatureScripts cache version and pushes `featurescripts-changed`.
+   FeatureScripts cache version and pushes `featurescripts` with it.
 
 The Onshape workflow posts to staging after each soft release, and to
 production after `fs publish`. `fs publish` posts each feature's record to

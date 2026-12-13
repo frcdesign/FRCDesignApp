@@ -93,20 +93,23 @@ export async function uploadThumbnails(
 export function thumbnailUrls(
     elementId: string,
     microversionId: string,
-    configurationKey: ConfigurationKey = DEFAULT_CONFIGURATION_KEY
+    configurationKey: ConfigurationKey = DEFAULT_CONFIGURATION_KEY,
+    renderer?: number
 ): ThumbnailUrls {
     return {
         small: thumbnailUrl({
             elementId,
             microversionId,
             size: ThumbnailSize.SMALL,
-            configurationKey
+            configurationKey,
+            renderer
         }),
         large: thumbnailUrl({
             elementId,
             microversionId,
             size: ThumbnailSize.LARGE,
-            configurationKey
+            configurationKey,
+            renderer
         })
     };
 }

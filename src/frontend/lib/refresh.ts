@@ -5,13 +5,17 @@ import {
     accessDataQueryKey,
     favoritesQueryKey,
     isVersionedLibraryQuery,
-    libraryQueryKey
+    libraryQueryKey,
+    versionsQueryKey
 } from "./query-keys";
 import { useLibraryId } from "./library";
+import { setLibraryVersion } from "./versions";
 
 interface RefreshLibraryOptions {
     /** For a failed mutation: refetches versioned queries to drop optimistic patches. */
     discardPatches?: boolean;
+    /** The new cache version, when a push carried it; otherwise the versions are refetched. */
+    version?: number;
 }
 
 /**
@@ -24,8 +28,19 @@ export function useRefreshLibrary(): (
     const router = useRouter();
     const libraryId = useLibraryId();
     return useCallback(
-        async ({ discardPatches = false }: RefreshLibraryOptions = {}) => {
+        async ({
+            discardPatches = false,
+            version
+        }: RefreshLibraryOptions = {}) => {
+            if (version !== undefined) {
+                setLibraryVersion(libraryId, version);
+            }
             await Promise.all([
+                // Awaited, so the loaders below read the new version.
+                version === undefined &&
+                    queryClient.invalidateQueries({
+                        queryKey: versionsQueryKey()
+                    }),
                 queryClient.invalidateQueries({
                     queryKey: libraryQueryKey(libraryId),
                     predicate: (query) =>

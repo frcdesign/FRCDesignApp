@@ -292,6 +292,14 @@ export interface ReleasedTabs {
     sets: string[];
     /** Each studio's `frontendElementId` and `elementId`. */
     tabs: string[];
+    /** Each studio's tabs, and the subject its renders are served under. */
+    studios: ReleasedStudioTab[];
+}
+
+export interface ReleasedStudioTab {
+    frontendElementId: string | null;
+    elementId: string;
+    microversionId: string;
 }
 
 export async function releasedTabsOf(
@@ -302,7 +310,8 @@ export async function releasedTabsOf(
         .select({
             set: releaseStudios.set,
             frontendElementId: studioField("$.frontendElementId"),
-            elementId: studioField("$.elementId")
+            elementId: studioField("$.elementId"),
+            microversionId: studioField("$.microversionId")
         })
         .from(releases)
         .innerJoin(
@@ -329,7 +338,13 @@ export async function releasedTabsOf(
                     )
                 )
             )
-        ]
+        ],
+        studios: rows.flatMap(
+            ({ frontendElementId, elementId, microversionId }) =>
+                elementId !== null && microversionId !== null
+                    ? [{ frontendElementId, elementId, microversionId }]
+                    : []
+        )
     };
 }
 

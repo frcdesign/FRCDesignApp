@@ -1,11 +1,14 @@
 /**
  * Generated parts are never rendered by Onshape: a configuration whose files the server's cache lacks is rendered
- * here, kept in this browser, and uploaded. See docs/architecture/generated-parts.md.
+ * here, kept in this browser, and uploaded when signed in. See docs/architecture/generated-parts.md.
  */
 import {
     CONTENT_SHA256_HEADER,
-    type PartFileKind,
+    PartFileKind,
     RENDER_TICKET_HEADER,
+    RENDERER_VERSION,
+    type RenderFailureIn,
+    RenderFailureStage,
     type RenderTicketIn,
     type RenderTicketOut
 } from "@backend/features/generated-parts/render-contract";
@@ -13,10 +16,11 @@ import type {
     PartialSelection,
     Selection
 } from "@backend/features/configurations/contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import { apiPost } from "../../lib/api-client";
-import { renderInWorker } from "./worker-client";
+import { renderInWorker, UnbuildableError } from "./worker-client";
 
-export { UnbuildableError } from "./worker-client";
+export { UnbuildableError };
 
 const CACHE_NAME = "generated-parts";
 
@@ -99,7 +103,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 }
 
 async function upload(
-    ticket: RenderTicketOut,
+    ticket: string,
     kind: PartFileKind,
     bytes: Uint8Array
 ): Promise<void> {
@@ -107,7 +111,7 @@ async function upload(
     const response = await fetch(`/api/generated-parts/files/${kind}`, {
         method: "PUT",
         headers: {
-            [RENDER_TICKET_HEADER]: ticket.ticket,
+            [RENDER_TICKET_HEADER]: ticket,
             [CONTENT_SHA256_HEADER]: await sha256Hex(body)
         },
         body
@@ -117,22 +121,84 @@ async function upload(
     }
 }
 
+/** The files the server's cache lacked, rendered or kept here; none when it had them all. */
+export type MissingFiles = Partial<Record<PartFileKind, Uint8Array>>;
+
+/** Logged by the server; a report that fails is dropped. */
+function reportFailure(
+    insertableId: string,
+    selection: Selection | undefined,
+    stage: RenderFailureStage,
+    error: unknown,
+    retried = false
+): void {
+    const caught = error instanceof Error ? error : new Error(String(error));
+    apiPost("/generated-parts/render-failure", {
+        body: {
+            insertableId,
+            selection,
+            stage,
+            message: caught.message.slice(0, 2000),
+            stack: caught.stack?.slice(0, 8000),
+            retried
+        } satisfies RenderFailureIn
+    }).catch(() => undefined);
+}
+
+/** A crash is tried once more, in the new worker it leaves. */
+async function renderWithRetry(
+    insertableId: string,
+    selection: Selection | undefined,
+    request: Parameters<typeof renderInWorker>[0]
+): Promise<Record<PartFileKind, Uint8Array>> {
+    for (let retried = false; ; retried = true) {
+        try {
+            return await renderInWorker(request);
+        } catch (error) {
+            const unbuildable = error instanceof UnbuildableError;
+            reportFailure(
+                insertableId,
+                selection,
+                unbuildable
+                    ? RenderFailureStage.UNBUILDABLE
+                    : RenderFailureStage.CRASHED,
+                error,
+                retried
+            );
+            if (unbuildable || retried) {
+                throw error;
+            }
+        }
+    }
+}
+
+interface Rendered {
+    ticket: RenderTicketOut;
+    files: MissingFiles;
+}
+
 async function render(
     insertableId: string,
     selection: Selection | undefined
-): Promise<void> {
+): Promise<Rendered> {
     const ticket = await apiPost<RenderTicketOut>(
         "/generated-parts/render-ticket",
-        { body: { insertableId, selection } satisfies RenderTicketIn }
+        {
+            body: {
+                insertableId,
+                selection,
+                rendererVersion: RENDERER_VERSION
+            } satisfies RenderTicketIn
+        }
     );
     if (ticket.missing.length === 0) {
-        return;
+        return { ticket, files: {} };
     }
     const cache = await openCache();
     const kept = await readKept(cache, ticket);
     let files = kept;
     if (ticket.missing.some((kind) => kept[kind] === undefined)) {
-        const rendered = await renderInWorker({
+        const rendered = await renderWithRetry(insertableId, selection, {
             sourceUrl: ticket.sourceUrl,
             wasmUrl: ticket.wasmUrl,
             studio: ticket.studio,
@@ -141,9 +207,25 @@ async function render(
         await keep(cache, ticket, rendered);
         files = rendered;
     }
-    await Promise.all(
-        ticket.missing.map((kind) => upload(ticket, kind, files[kind]!))
-    );
+    const uploadTicket = ticket.ticket;
+    if (uploadTicket !== undefined) {
+        try {
+            await Promise.all(
+                ticket.missing.map((kind) =>
+                    upload(uploadTicket, kind, files[kind]!)
+                )
+            );
+        } catch (error) {
+            reportFailure(
+                insertableId,
+                selection,
+                RenderFailureStage.UPLOAD,
+                error
+            );
+            throw error;
+        }
+    }
+    return { ticket, files };
 }
 
 function definedValues(selection: PartialSelection): Selection {
@@ -154,16 +236,12 @@ function definedValues(selection: PartialSelection): Selection {
     );
 }
 
-const inFlight = new Map<string, Promise<void>>();
+const inFlight = new Map<string, Promise<Rendered>>();
 
-/**
- * Resolves once the server holds every file of the configuration, rendering it here if needed. Throws
- * `UnbuildableError` when the configuration doesn't build.
- */
-export function renderMissing(
+function renderShared(
     insertableId: string,
-    selection?: PartialSelection
-): Promise<void> {
+    selection: PartialSelection | undefined
+): Promise<Rendered> {
     const whole = selection && definedValues(selection);
     const key = JSON.stringify([
         insertableId,
@@ -177,4 +255,34 @@ export function renderMissing(
         inFlight.set(key, running);
     }
     return running;
+}
+
+/**
+ * Renders here whatever of the configuration the server's cache lacks. Signed in, it resolves once the server holds
+ * every file; signed out, the server holds only what it had. Throws `UnbuildableError` when the configuration doesn't
+ * build.
+ */
+export async function renderMissing(
+    insertableId: string,
+    selection?: PartialSelection
+): Promise<MissingFiles> {
+    return (await renderShared(insertableId, selection)).files;
+}
+
+/** The configuration's mesh: the server's, or else this browser's render, shared with any render of it running. */
+export async function loadMesh(
+    insertableId: string,
+    selection: PartialSelection,
+    signal?: AbortSignal
+): Promise<PageMesh> {
+    const { ticket, files } = await renderShared(insertableId, selection);
+    const rendered = files[PartFileKind.MESH];
+    if (rendered !== undefined) {
+        return JSON.parse(new TextDecoder().decode(rendered)) as PageMesh;
+    }
+    const response = await fetch(ticket.meshUrl, { signal });
+    if (!response.ok) {
+        throw new Error(`Mesh answered ${response.status}`);
+    }
+    return (await response.json()) as PageMesh;
 }

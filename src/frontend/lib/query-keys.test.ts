@@ -5,9 +5,9 @@ import {
     isVersionedLibraryQuery,
     jobStatusQueryKey,
     libraryDataQueryKey,
-    libraryVersionQueryKey,
     recentsQueryKey,
-    searchDbQueryKey
+    searchDbQueryKey,
+    versionsQueryKey
 } from "./query-keys";
 import { LibraryId } from "@backend/features/library/library-id";
 
@@ -27,7 +27,7 @@ describe("isVersionedLibraryQuery", () => {
         ["favorites", favoritesQueryKey(LIBRARY)],
         ["recents", recentsQueryKey(LIBRARY)],
         ["job status", jobStatusQueryKey(LIBRARY)],
-        ["library version", libraryVersionQueryKey(LIBRARY)]
+        ["versions", versionsQueryKey()]
     ])("does not hold for %s", (_name, key) => {
         expect(isVersionedLibraryQuery(key)).toBe(false);
     });

@@ -6,6 +6,7 @@
 import { eq, inArray } from "drizzle-orm";
 import { EXPORT_PREFIX, parseExportKey } from "../download/keys";
 import { PART_FILES_SOURCE } from "../generated-parts/parts-cache";
+import { RENDERER_VERSION } from "../generated-parts/render-contract";
 import { chunkForInArray } from "../../db/chunk";
 import { type Db } from "../../db/client";
 import { groups, insertables } from "../../db/schema";
@@ -50,7 +51,7 @@ export async function deleteStaleThumbnails(
     const elementIds = [...new Set(scope.elementIds)];
     const live = await liveSubjects(db, scope.documentId, elementIds);
     for (const subject of scope.alsoLive ?? []) {
-        live.add(subjectKey(subject));
+        live.thumbnails.add(subjectKey(subject));
     }
 
     let deleted = 0;
@@ -59,20 +60,23 @@ export async function deleteStaleThumbnails(
             {
                 prefix: `${THUMBNAIL_PREFIX}default/${elementId}/`,
                 parse: parseThumbnailKey,
-                renders: false
+                renders: false,
+                kept: live.thumbnails
             },
             {
                 prefix: `${THUMBNAIL_PREFIX}config/${elementId}/`,
                 parse: parseThumbnailKey,
-                renders: true
+                renders: true,
+                kept: live.thumbnails
             },
             {
                 prefix: `${EXPORT_PREFIX}${elementId}/`,
                 parse: parseExportKey,
-                renders: false
+                renders: false,
+                kept: live.exports
             }
         ];
-        for (const { prefix, parse, renders } of listings) {
+        for (const { prefix, parse, renders, kept } of listings) {
             const dropping = renders && scope.dropRenders === true;
             let cursor: string | undefined;
             do {
@@ -94,7 +98,7 @@ export async function deleteStaleThumbnails(
                         const subject = parse(object.key);
                         return (
                             subject &&
-                            !live.has(subjectKey(subject)) &&
+                            !kept.has(subjectKey(subject)) &&
                             now - object.uploaded.getTime() >= graceMs
                         );
                     })
@@ -110,21 +114,38 @@ export async function deleteStaleThumbnails(
     return deleted;
 }
 
+/** By `subjectKey`. A generated part's thumbnails are live only at this renderer; its STEP files carry none. */
+interface LiveSubjects {
+    thumbnails: Set<string>;
+    exports: Set<string>;
+}
+
 async function liveSubjects(
     db: Db,
     documentId: string,
     elementIds: string[]
-): Promise<Set<string>> {
-    const live = new Set<string>();
+): Promise<LiveSubjects> {
+    const live: LiveSubjects = { thumbnails: new Set(), exports: new Set() };
     for (const chunk of chunkForInArray(elementIds)) {
         const rows = await db
             .select({
                 elementId: insertables.elementId,
-                microversionId: insertables.microversionId
+                microversionId: insertables.microversionId,
+                partSet: insertables.partSet
             })
             .from(insertables)
             .where(inArray(insertables.elementId, chunk));
-        rows.forEach((row) => live.add(subjectKey(row)));
+        for (const { elementId, microversionId, partSet } of rows) {
+            const subject = { elementId, microversionId };
+            live.exports.add(subjectKey(subject));
+            live.thumbnails.add(
+                subjectKey(
+                    partSet === null
+                        ? subject
+                        : { ...subject, renderer: RENDERER_VERSION }
+                )
+            );
+        }
     }
     // A group's thumbnail element is often not one of its insertables.
     const groupRows = await db
@@ -137,7 +158,7 @@ async function liveSubjects(
     for (const row of groupRows) {
         for (const url of [row.smallThumbnailUrl, row.largeThumbnailUrl]) {
             const subject = url ? parseThumbnailUrl(url) : undefined;
-            if (subject) live.add(subjectKey(subject));
+            if (subject) live.thumbnails.add(subjectKey(subject));
         }
     }
     return live;

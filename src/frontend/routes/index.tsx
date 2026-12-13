@@ -55,6 +55,8 @@ function utilityRoute(tab: UtilityTab) {
             return "/app/featurescripts" as const;
         case UtilityTab.MASS_ANALYSIS:
             return "/app/mass-analysis" as const;
+        case UtilityTab.FRCSHAPER:
+            return "/app/frcshaper" as const;
     }
 }
 
@@ -76,6 +78,7 @@ function canResume(tab: UtilityTab, search: Record<string, unknown>): boolean {
             );
         // Browsing needs nothing; adding says why it can't.
         case UtilityTab.FEATURESCRIPTS:
+        case UtilityTab.FRCSHAPER:
             return true;
     }
 }

@@ -65,15 +65,18 @@ export function useThumbnailWaitTip(configurationKey: ConfigurationKey): void {
 }
 
 /**
- * Signed out, the preview stays on the default's stored thumbnail, so say so
- * on the first change.
+ * Signed out, the preview of a part Onshape renders stays on the default's
+ * stored thumbnail, so say so on the first change.
  */
-export function useSignInPreviewTip(isSelectionEdited: boolean): void {
+export function useSignInPreviewTip(
+    isSelectionEdited: boolean,
+    isGenerated: boolean
+): void {
     const { signedIn, isPending } = useAccessData();
 
     useEffect(() => {
         // Pending reads as signed out, which would prompt a signed-in caller.
-        if (isPending || signedIn || !isSelectionEdited) {
+        if (isPending || signedIn || isGenerated || !isSelectionEdited) {
             return;
         }
         showTipToast(
@@ -83,5 +86,5 @@ export function useSignInPreviewTip(isSelectionEdited: boolean): void {
             }),
             "sign-in-preview"
         );
-    }, [signedIn, isPending, isSelectionEdited]);
+    }, [signedIn, isPending, isGenerated, isSelectionEdited]);
 }

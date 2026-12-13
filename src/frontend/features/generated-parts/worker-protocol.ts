@@ -14,6 +14,7 @@ export type RenderReply =
     | {
           id: number;
           error: string;
+          stack?: string;
           /** The configuration itself didn't build, so rendering it again won't help. */
           unbuildable: boolean;
       };

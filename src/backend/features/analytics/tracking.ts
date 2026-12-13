@@ -437,6 +437,29 @@ export function trackMassReport(
     );
 }
 
+/** As `trackInsert`, once a store button was clicked. Not a use: it belongs to no library. */
+export function trackFrcShaperClick(c: AppContext): Promise<void> {
+    return runInBackground(c, "record an FRCShaper click", async () =>
+        record(
+            c.env,
+            {
+                ...eventCore(
+                    EventType.FRCSHAPER_CLICK,
+                    null,
+                    await c.var.getUserId()
+                ),
+                ...NO_ELEMENT,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
+            },
+            []
+        )
+    );
+}
+
 /** Batched so neither half lands without the other. */
 function record(
     env: TrackingBindings,
