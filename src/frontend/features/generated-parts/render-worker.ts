@@ -54,15 +54,23 @@ interface LoadedSource {
 /** A release's source never changes, so each is fetched once; the evaluator keeps what it has parsed. */
 const sources = new Map<string, Promise<LoadedSource>>();
 
-function loadSource(sourceUrl: string): Promise<LoadedSource> {
+async function fetchSource(sourceUrl: string): Promise<RenderSource> {
+    const response = await fetch(sourceUrl);
+    if (!response.ok) {
+        throw new Error(`Render source answered ${response.status}`);
+    }
+    return (await response.json()) as RenderSource;
+}
+
+/** A geometry evaluator refuses to start before the kernel, which takes far longer to load than the source. */
+function loadSource(sourceUrl: string, wasmUrl: string): Promise<LoadedSource> {
     let loaded = sources.get(sourceUrl);
     if (loaded === undefined) {
         loaded = (async () => {
-            const response = await fetch(sourceUrl);
-            if (!response.ok) {
-                throw new Error(`Render source answered ${response.status}`);
-            }
-            const source = (await response.json()) as RenderSource;
+            const [source] = await Promise.all([
+                fetchSource(sourceUrl),
+                loadKernel(wasmUrl)
+            ]);
             return { source, evaluator: sourceEvaluator(source) };
         })();
         loaded.catch(() => sources.delete(sourceUrl));
@@ -73,10 +81,10 @@ function loadSource(sourceUrl: string): Promise<LoadedSource> {
 
 async function handle(request: RenderRequest): Promise<RenderReply> {
     try {
-        const [{ source, evaluator }] = await Promise.all([
-            loadSource(request.sourceUrl),
-            loadKernel(request.wasmUrl)
-        ]);
+        const { source, evaluator } = await loadSource(
+            request.sourceUrl,
+            request.wasmUrl
+        );
         const { files } = renderPart(
             evaluator,
             source,
