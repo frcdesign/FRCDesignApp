@@ -32,8 +32,8 @@ function recordFrcShaperClick(): void;
 `src/frontend/lib/app-tab.ts`
 
 ```ts
-// Files FRCShaper under Extensions in the page picker.
-function isExtensionTab(tab: UtilityTab): boolean;
+// Files FRCShaper under Partners in the page picker.
+function isPartnerTab(tab: UtilityTab): boolean;
 ```
 
 `src/frontend/features/frcshaper/navigation.ts`
@@ -77,14 +77,13 @@ store button's menu), `site.css` and fonts, copied from
 
 ### Finding the page
 
-1. The page picker lists **FRCShaper** under Extensions, after the
-   libraries and before Utilities, with FRCShaper's logo, everywhere
-   (`isExtensionTab`).
+1. The page picker lists **FRCShaper** under Partners, last, after
+   Utilities, with FRCShaper's logo, everywhere (`isPartnerTab`).
 2. It has a dot and a **New** badge until somebody signed in first opens it
    (`useIsFrcShaperNew`), standalone too, since the page works there. Opening
    it records `Hint.OPENED_FRCSHAPER` (`useMarkHintSeen`, see
    [auth.md](./auth.md)).
-3. The splash screen offers it right after ConfigLib, ahead of the utilities.
+3. The splash screen offers it last, after the utilities.
 4. `/` resumes into it like any page (`canResume`), since it needs nothing.
 
 ### The page

@@ -60,11 +60,11 @@ describe("the splash screen", () => {
             .map((button) => button.textContent);
         const order = [
             "ConfigLib",
-            "FRCShaper",
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",
-            "Mass Analysis"
+            "Mass Analysis",
+            "FRCShaper"
         ].map((name) => names.findIndex((text) => text?.includes(name)));
         expect(order).not.toContain(-1);
         expect(order).toEqual([...order].sort((a, b) => a - b));
