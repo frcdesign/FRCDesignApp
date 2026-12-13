@@ -1,4 +1,4 @@
-import { Card, Group, SimpleGrid, Text, Title } from "@mantine/core";
+import { Card, Group, SimpleGrid, Stat, Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import type { LibraryHealthCounts } from "@backend/features/analytics/contract";
 import { BuildIssueSeverity } from "@backend/features/build-checker/issues";
@@ -64,14 +64,20 @@ export function HealthTiles({ counts }: HealthTilesProps): ReactNode {
         <SimpleGrid cols={{ base: 1, sm: 3 }}>
             {tiles.map((tile) => (
                 <Card key={tile.label}>
-                    <Group gap="xs">
-                        {tile.icon}
-                        <Text c="dimmed" tt="uppercase" fw={700}>
-                            {tile.label}
-                        </Text>
-                    </Group>
-                    <Title order={2}>{tile.value}</Title>
-                    {tile.caption && <Text c="dimmed">{tile.caption}</Text>}
+                    <Stat>
+                        <Stat.Label>
+                            <Group gap="xs">
+                                {tile.icon}
+                                {tile.label}
+                            </Group>
+                        </Stat.Label>
+                        <Stat.Value>{tile.value}</Stat.Value>
+                        {tile.caption && (
+                            <Text size="sm" c="dimmed">
+                                {tile.caption}
+                            </Text>
+                        )}
+                    </Stat>
                 </Card>
             ))}
         </SimpleGrid>

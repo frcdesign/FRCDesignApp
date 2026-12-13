@@ -1,4 +1,4 @@
-import { Stat, Text, Tooltip } from "@mantine/core";
+import { Stat, Tooltip } from "@mantine/core";
 import { type ReactNode } from "react";
 import {
     ChangeUnavailable,
@@ -12,7 +12,7 @@ interface ChangeIndicatorProps {
     format?: (value: number) => string;
 }
 
-/** A `Stat`'s change line. Always names the baseline, since the tiles mix windows. */
+/** A `Stat`'s change. Its section's caption names the baseline; the tooltip, its value. */
 export function ChangeIndicator({
     comparison,
     format = formatCount
@@ -25,26 +25,11 @@ export function ChangeIndicator({
         );
     }
 
-    // Rounded here, as Mantine's own formatter would, so a change under 0.05% reads flat.
-    const percent = Math.round(comparison.changeRatio * 1000) / 10;
-
     return (
         <Tooltip
             label={`${format(comparison.previous)} in ${comparison.baselineLabel}`}
         >
-            <Stat.Diff
-                value={percent}
-                formatter={(value) => (
-                    <>
-                        {value > 0 ? "+" : ""}
-                        {value}%
-                        <Text span inherit c="dimmed" fw="normal">
-                            {" "}
-                            vs {comparison.baselineShort}
-                        </Text>
-                    </>
-                )}
-            />
+            <Stat.Diff value={comparison.changeRatio * 100} />
         </Tooltip>
     );
 }

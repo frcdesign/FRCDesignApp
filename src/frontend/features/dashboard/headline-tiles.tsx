@@ -9,7 +9,35 @@ import { formatRate } from "./format";
 import { perUnit } from "./derived";
 import { toSparkSeries } from "./series";
 import { StatTile } from "./stat-tiles";
+import { Section } from "../../components/section";
 import { m } from "../../paraglide/messages";
+
+interface HeadlineSectionProps {
+    /** The window the totals cover, where the page doesn't pick one. */
+    range?: string;
+    growth?: GrowthOut;
+    children: ReactNode;
+}
+
+/** Names the baseline once, for every tile's change. */
+export function HeadlineSection({
+    range,
+    growth,
+    children
+}: HeadlineSectionProps): ReactNode {
+    const baseline = growth?.uses.baselineShort;
+    const caption =
+        baseline === undefined
+            ? range
+            : range === undefined
+              ? m.dashboardTileChange({ baseline })
+              : m.dashboardTileRangeChange({ range, baseline });
+    return (
+        <Section title={m.dashboardOverviewOverall()} caption={caption}>
+            {children}
+        </Section>
+    );
+}
 
 interface HeadlineTilesProps {
     /** Over the selected window. */

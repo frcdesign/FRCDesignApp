@@ -374,6 +374,8 @@
     "dashboardTileUsers": "Total users",
     "dashboardTileUsesPerUser": "Uses per user",
     "dashboardTileAppSessions": "App sessions",
+    "dashboardTileChange": "Change vs {baseline}",
+    "dashboardTileRangeChange": "{range} · change vs {baseline}",
     "dashboardUsesOverTime": "Uses over time",
     "dashboardSourceSearch": "Search results",
     "dashboardSourceGroupSearch": "Search within a group",

@@ -32,7 +32,10 @@ import {
     toDayRange,
     useChartPreset
 } from "../../features/dashboard/range";
-import { HeadlineTiles } from "../../features/dashboard/headline-tiles";
+import {
+    HeadlineTiles,
+    HeadlineSection
+} from "../../features/dashboard/headline-tiles";
 import { Section, SectionCard } from "../../components/section";
 import { UsageTreemap } from "../../features/dashboard/usage-treemap";
 import { VersionManagerTiles } from "../../features/dashboard/version-manager-tiles";
@@ -80,9 +83,9 @@ function DashboardOverview(): ReactNode {
 
     return (
         <Stack gap="xl">
-            <Section
-                title={m.dashboardOverviewOverall()}
-                caption={m.dashboardRangeAllTime()}
+            <HeadlineSection
+                range={m.dashboardRangeAllTime()}
+                growth={usage.data?.growth}
             >
                 {usage.data ? (
                     <HeadlineTiles
@@ -97,7 +100,7 @@ function DashboardOverview(): ReactNode {
                         loading={m.dashboardLoadingUsage()}
                     />
                 )}
-            </Section>
+            </HeadlineSection>
 
             <SectionCard
                 title={m.dashboardUsesOverTime()}

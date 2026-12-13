@@ -1521,7 +1521,9 @@ favorites and linked documents standing now, which are state rather than events
 and say so on the tile. Under each headline number is its change
 (`getGrowthFor`): on **All time** against the same stretch of the season
 before, and on any shorter range against as many days just before it. Either
-is withheld while its baseline reaches back before tracking began.
+is withheld while its baseline reaches back before tracking began. The
+headline row's caption names the baseline once; a change's tooltip gives its
+value.
 
 ## Invariants
 
