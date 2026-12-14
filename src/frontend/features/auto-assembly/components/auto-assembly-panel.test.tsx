@@ -6,8 +6,10 @@ import {
     AssemblyRunKind,
     DeclaredPartStatus,
     FastenerMode,
+    FastenerType,
     AssemblyTaskAction,
     AssemblyTaskState,
+    type AutoAssemblyIn,
     PickList,
     ProblemKind,
     ProblemSeverity,
@@ -27,7 +29,10 @@ import {
     pickCheckQueryKey
 } from "../../../lib/query-keys";
 import { seedVersions } from "../../../../__test_utils__/versions";
-import { FASTENER_SET } from "../../../../__test_utils__/fastener-set";
+import {
+    FASTENER_SET,
+    SCREW_ONLY_SET
+} from "../../../../__test_utils__/fastener-set";
 import { type QueryClient } from "@tanstack/react-query";
 import {
     selectionKey,
@@ -41,6 +46,7 @@ import {
     Part,
     settleChoices
 } from "../options";
+import { FormInput } from "../parameters";
 import { PICK_CHECK_DELAY_MS } from "../queries";
 import { specifiedKey, useAutoAssemblyStore } from "../store";
 import * as Notifications from "../../../lib/notifications";
@@ -105,8 +111,11 @@ function seedFasteners(
 }
 
 /** As the app renders it, the library having loaded the fasteners. */
-function renderPanel(queryClient = createTestQueryClient()) {
-    seedFasteners(queryClient, FASTENER_SET);
+function renderPanel(
+    queryClient = createTestQueryClient(),
+    set: FastenerSet = FASTENER_SET
+) {
+    seedFasteners(queryClient, set);
     return renderWithProviders(
         <AutoAssemblyPanel assembly={ASSEMBLY} />,
         queryClient
@@ -755,6 +764,110 @@ describe("AutoAssemblyPanel", () => {
                 },
                 options: expect.objectContaining({ stop: StopCondition.FACE })
             })
+        });
+    });
+
+    it("offers rivets only where the library loaded them", async () => {
+        const { unmount } = renderPanel(
+            createTestQueryClient(),
+            SCREW_ONLY_SET
+        );
+        expect(screen.queryByLabelText("Fastener type")).toBeNull();
+        unmount();
+
+        renderPanel();
+        await choose("Fastener type", "Rivet");
+        expect(
+            settleChoices(FASTENER_SET, useAutoAssemblyStore.getState())
+                .fastener
+        ).toBe(FastenerType.RIVET);
+    });
+
+    it("inserts rivets alone, sizing the grip automatically until switched to manual", async () => {
+        renderPanel();
+        await choose("Fastener type", "Rivet");
+        expect(screen.queryByText("Add nut")).toBeNull();
+        expect(screen.queryByLabelText("Stop condition")).toBeNull();
+        expect(screen.queryByLabelText("Grip")).toBeNull();
+
+        await choose("Sizing", "Manual");
+        await choose("Grip", "1/4 to 3/8 in");
+        await userEvent.click(screen.getByLabelText("Select by"));
+        expect(
+            screen.queryByRole("option", { name: "Existing screws" })
+        ).toBeNull();
+        await userEvent.click(
+            await screen.findByRole("option", { name: "Circular edges" })
+        );
+
+        await userEvent.click(
+            screen.getByText("Circular edges", { selector: "p" })
+        );
+        select({ ...face("E"), entityType: "EDGE" });
+        await userEvent.click(insertButton());
+
+        const body = vi.mocked(apiPost).mock.calls.at(-1)?.[1]?.body as
+            | AutoAssemblyIn
+            | undefined;
+        const options = body?.options;
+        expect(options).toMatchObject({
+            fastener: FastenerType.RIVET,
+            mode: FastenerMode.PRESET,
+            stop: StopCondition.ALL_HOLES,
+            rivet: { size: "IN_3_16", grip: "GRIP_3_8" }
+        });
+        expect(options).not.toHaveProperty("nut");
+    });
+
+    it("sizes the rivet by the first hole picked, until Size is chosen by hand", async () => {
+        const queryClient = createTestQueryClient();
+        renderPanel(queryClient);
+        await choose("Fastener type", "Rivet");
+        await userEvent.click(
+            screen.getByText("Circular edges", { selector: "p" })
+        );
+        select({ ...face("E"), entityType: "EDGE" });
+        const settled = settleChoices(
+            FASTENER_SET,
+            useAutoAssemblyStore.getState()
+        );
+        queryClient.setQueryData(
+            pickCheckQueryKey({
+                assembly: ASSEMBLY,
+                selectionMode: SelectionMode.LOCATIONS,
+                targets: toSelectedEntities(
+                    useAutoAssemblyStore.getState().targets
+                ),
+                excluded: [],
+                replaced: [],
+                options: fastenerOptions(settled),
+                followed: Object.values(StudioInput)
+            }),
+            { problems: [], holeSize: "IN_1_8" }
+        );
+        await waitFor(
+            () =>
+                expect(useAutoAssemblyStore.getState().rivet.size).toBe(
+                    "IN_1_8"
+                ),
+            SETTLED
+        );
+
+        await choose("Size", "5/32 in");
+        useAutoAssemblyStore.getState().followRivet({ size: "IN_1_8" });
+        expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
+    });
+
+    it("updates existing screws as screws", () => {
+        useAutoAssemblyStore
+            .getState()
+            .setForm(FormInput.FASTENER, FastenerType.RIVET);
+        useAutoAssemblyStore
+            .getState()
+            .updateScrew({ ...face("S"), entityType: "BODY" });
+        expect(useAutoAssemblyStore.getState().form).toMatchObject({
+            [FormInput.FASTENER]: FastenerType.SCREW,
+            [FormInput.SELECT_BY]: SelectionMode.SCREWS
         });
     });
 });

@@ -6,6 +6,7 @@ import {
     AssemblyJobState,
     type AutoAssemblyIn,
     FastenerMode,
+    FastenerType,
     type PickCheckIn,
     SelectionMode,
     StopCondition
@@ -166,6 +167,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             form: state.form,
             mode: state.mode,
             screw: state.screw,
+            rivet: state.rivet,
             parts: state.parts,
             added: state.added
         }))
@@ -179,6 +181,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const setExcluded = useAutoAssemblyStore((state) => state.setExcluded);
     const setReplaced = useAutoAssemblyStore((state) => state.setReplaced);
     const followScrew = useAutoAssemblyStore((state) => state.followScrew);
+    const followRivet = useAutoAssemblyStore((state) => state.followRivet);
     const followParts = useAutoAssemblyStore((state) => state.followParts);
     const open = useAutoAssemblyStore((state) => state.open);
     const finishRun = useAutoAssemblyStore((state) => state.finishRun);
@@ -186,9 +189,11 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const insertMutation = useInsertMutation(assembly);
     const settled = useMemo(() => settleChoices(set, choices), [set, choices]);
     const mode = selectionMode(settled);
+    const isRivet = settled.fastener === FastenerType.RIVET;
     const isFaces = mode === SelectionMode.FACES;
     const isScrews = mode === SelectionMode.SCREWS;
     const isStopFace =
+        !isRivet &&
         settled.mode === FastenerMode.AUTOMATIC &&
         settled.form[FormInput.STOP] === StopCondition.FACE;
     // Only the lists showing
@@ -210,9 +215,12 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     const followed = useMemo(
         () =>
             Object.values(StudioInput).filter(
-                (id) => !specified.includes(specifiedKey("screw", id))
+                (id) =>
+                    !specified.includes(
+                        specifiedKey(isRivet ? "rivet" : "screw", id)
+                    )
             ),
-        [specified]
+        [specified, isRivet]
     );
     const checkBody = useMemo(
         (): PickCheckIn | undefined =>
@@ -239,9 +247,13 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     // Opened afresh, as an Onshape feature dialog: nothing set by hand yet
     useEffect(open, [open]);
 
-    // The screw follows the first hole picked, but for what's specified, as an Onshape feature's editing logic does
+    // The screw, or rivet, follows the first hole picked, but for what's specified, as an Onshape feature's editing logic does
     useEffect(() => {
         if (!holeSize) {
+            return;
+        }
+        if (isRivet) {
+            followRivet({ [StudioInput.SIZE]: holeSize });
             return;
         }
         const { screw } = useAutoAssemblyStore.getState();
@@ -257,7 +269,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             [StudioInput.SIZE]: holeSize,
             ...(head ? { [StudioInput.HEAD]: head } : {})
         });
-    }, [holeSize, isHoleCountersunk, set, followScrew]);
+    }, [holeSize, isHoleCountersunk, isRivet, set, followScrew, followRivet]);
     useEffect(() => {
         if (existingScrew) {
             // The screw first: a new vendor moves every part to it

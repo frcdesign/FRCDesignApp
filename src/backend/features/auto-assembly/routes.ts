@@ -14,6 +14,7 @@ import {
     AssemblyJobState,
     AssemblyRunKind,
     FastenerMode,
+    FastenerType,
     type AssemblyJobStatus,
     assemblyKey,
     type DeclaredCheckOut,
@@ -43,6 +44,7 @@ import {
     type FastenerSet,
     isMade,
     type PartChoice,
+    type RivetChoice,
     type ScrewChoice,
     StudioInput
 } from "./studios";
@@ -71,15 +73,29 @@ const partSchema = z.object({
     finish: optionId.optional()
 });
 
+const rivetSchema = z.object({
+    vendor: optionId,
+    size: optionId,
+    grip: optionId
+});
+
 function isEveryPartMade(
     set: FastenerSet,
     options: {
+        fastener?: FastenerType;
         screw: ScrewChoice;
         screwWasher?: PartChoice;
         nut?: PartChoice;
         nutWasher?: PartChoice;
+        rivet?: RivetChoice;
     }
 ): boolean {
+    if (options.fastener === FastenerType.RIVET) {
+        return (
+            options.rivet !== undefined &&
+            isMade(set, FastenerKind.RIVET, options.rivet)
+        );
+    }
     const parts: [FastenerKind, PartChoice | undefined][] = [
         [FastenerKind.WASHER, options.screwWasher],
         [FastenerKind.NUT, options.nut],
@@ -98,6 +114,7 @@ function isEveryPartMade(
 const optionsSchema = z
     .object({
         program: z.enum(Program),
+        fastener: z.enum(FastenerType).optional(),
         mode: z.enum(FastenerMode),
         screw: screwSchema,
         screwWasher: partSchema.optional(),
@@ -105,7 +122,8 @@ const optionsSchema = z
         nutWasher: partSchema.optional(),
         stop: z.enum(StopCondition),
         maxLength: z.number().positive().max(MAX_LENGTH_LIMIT).optional(),
-        maxThreadDepth: z.number().positive().max(MAX_LENGTH_LIMIT)
+        maxThreadDepth: z.number().positive().max(MAX_LENGTH_LIMIT),
+        rivet: rivetSchema.optional()
     })
     .refine(
         (options) =>
@@ -116,7 +134,26 @@ const optionsSchema = z
     .refine(
         (options) => !options.nutWasher || options.nut,
         "A nut washer goes under a nut."
+    )
+    .refine(
+        (options) =>
+            (options.fastener === FastenerType.RIVET) ===
+            (options.rivet !== undefined),
+        "A rivet goes with the Rivet type."
     );
+
+/** Existing screws are updated with screws, not rivets. */
+function isRivetPickable(body: {
+    selectionMode: SelectionMode;
+    options?: { fastener?: FastenerType };
+}): boolean {
+    return !(
+        body.options?.fastener === FastenerType.RIVET &&
+        body.selectionMode === SelectionMode.SCREWS
+    );
+}
+
+const RIVET_PICK_MESSAGE = "Rivets go in holes, not in place of screws.";
 
 /** An assembly in a workspace: fasteners are only ever added to one. */
 const assemblySchema = z.object({
@@ -168,6 +205,7 @@ const insertBody = z
     .refine(isConsistentPick, INCONSISTENT_PICK_MESSAGE)
     .refine(isFlipPicked, FLIP_MESSAGE)
     .refine(hasStopFace, STOP_FACE_MESSAGE)
+    .refine(isRivetPickable, RIVET_PICK_MESSAGE)
     .refine(
         (body) => body.targets.length > 0 || body.replaced.length > 0,
         "Select holes to fasten or screws to update."
@@ -188,7 +226,8 @@ const checkBody = z
     })
     .refine(isConsistentPick, INCONSISTENT_PICK_MESSAGE)
     .refine(isFlipPicked, FLIP_MESSAGE)
-    .refine(hasStopFace, STOP_FACE_MESSAGE);
+    .refine(hasStopFace, STOP_FACE_MESSAGE)
+    .refine(isRivetPickable, RIVET_PICK_MESSAGE);
 
 /**
  * POST /api/auto-assembly/prepare — reads the assembly and scans every Part
@@ -315,7 +354,9 @@ autoAssemblyRoutes.post(
         const set = await requireFastenerSet(getDb(c.env.DB));
         if (!isEveryPartMade(set, request.options)) {
             throw handledError(
-                "Every part must be one its vendor makes, in the screw's size.",
+                request.options.fastener === FastenerType.RIVET
+                    ? "The rivet must be one its vendor makes."
+                    : "Every part must be one its vendor makes, in the screw's size.",
                 HttpStatus.BAD_REQUEST
             );
         }

@@ -262,14 +262,32 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
     };
 }
 
-/** The Vite plugin serving the bundle; the build and the backend tests use it. */
-export function featureScriptsBundle(): Plugin {
+/** A bundle with nothing in it. */
+const EMPTY_BUNDLE: FeatureScriptBundle = {
+    branch: "test",
+    commit: "HEAD",
+    files: [],
+    partSets: [],
+    features: [],
+    paths: []
+};
+
+/**
+ * The Vite plugin serving the bundle; the build and the backend tests use it.
+ * The tests get an empty one: a changed part set's records run to megabytes,
+ * past what the Workers test pool sends, and no test reads them.
+ */
+export function featureScriptsBundle(
+    options: { isEmpty?: boolean } = {}
+): Plugin {
     return {
         name: "featurescripts-bundle",
         resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
         async load(id) {
             if (id !== RESOLVED_ID) return undefined;
-            const bundle = await buildBundle(process.cwd());
+            const bundle = options.isEmpty
+                ? EMPTY_BUNDLE
+                : await buildBundle(process.cwd());
             return `export default ${JSON.stringify(bundle)};`;
         }
     };

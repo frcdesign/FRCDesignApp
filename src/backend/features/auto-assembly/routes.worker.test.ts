@@ -20,6 +20,7 @@ import {
     AssemblyRunKind,
     DeclaredPartStatus,
     AssemblyTaskAction,
+    FastenerType,
     AssemblyTaskState,
     HoleStatus,
     type AssemblyJobStatus,
@@ -157,6 +158,50 @@ describe("POST /api/auto-assembly/insert", () => {
                         type: "OD_1_2_X_0_049"
                     }
                 })
+            ).status
+        ).toBe(400);
+    });
+
+    it("takes a rivet only with the Rivet type, and only into holes", async () => {
+        publish();
+        const rivet = { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" };
+        const insert = (body: object, options: object) =>
+            post("/auto-assembly/insert", {
+                ...BODY,
+                ...body,
+                options: { ...BODY.options, ...options }
+            });
+        expect((await insert({}, { rivet })).status).toBe(400);
+        expect(
+            (await insert({}, { fastener: FastenerType.RIVET })).status
+        ).toBe(400);
+        expect(
+            (
+                await insert(
+                    {
+                        selectionMode: SelectionMode.SCREWS,
+                        targets: [],
+                        replaced: [
+                            {
+                                occurrencePath: ["plate"],
+                                entityId: "S",
+                                entityType: SelectedEntityType.BODY
+                            }
+                        ]
+                    },
+                    { fastener: FastenerType.RIVET, rivet }
+                )
+            ).status
+        ).toBe(400);
+        expect(
+            (
+                await insert(
+                    {},
+                    {
+                        fastener: FastenerType.RIVET,
+                        rivet: { ...rivet, grip: "GRIP_9" }
+                    }
+                )
             ).status
         ).toBe(400);
     });

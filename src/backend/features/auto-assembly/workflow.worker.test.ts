@@ -19,7 +19,7 @@ import * as PartStudios from "../../lib/onshape/endpoints/part-studios";
 import { OnshapeApiError, type OAuthApi } from "../../lib/onshape/client";
 import * as Planner from "./planner";
 import * as IndexHoles from "./index-holes";
-import { FastenerKind } from "./studios";
+import { FastenerKind, studioOf } from "./studios";
 import { MateLocation } from "../library/insertables/fasten";
 
 const WASHER = { vendor: "GENERIC", size: "NO_10_32", type: "OD_1_2_X_0_049" };
@@ -31,6 +31,7 @@ import {
     DeclaredPartStatus,
     AssemblyTaskAction,
     AssemblyTaskState,
+    FastenerType,
     HoleEnd,
     HoleStatus,
     RunPartRole,
@@ -204,6 +205,43 @@ describe("AutoAssemblyWorkflow", () => {
         );
     });
 
+    it("inserts a rivet alone, gripping both plates, and fastens it to the hole's edge", async () => {
+        const status = await run("rivet", {
+            sessionId: "session",
+            userId: "user",
+            request: {
+                ...BODY,
+                options: {
+                    ...BODY.options,
+                    fastener: FastenerType.RIVET,
+                    rivet: {
+                        vendor: "GENERIC",
+                        size: "IN_3_16",
+                        grip: "GRIP_1_4"
+                    },
+                    nut: undefined
+                }
+            }
+        });
+
+        expect(status.state).toBe(AssemblyJobState.COMPLETE);
+        expect(status.holes?.[0]).toMatchObject({
+            status: HoleStatus.READY,
+            rivet: { size: "IN_3_16" }
+        });
+        expect(status.screws?.[0].parts).toEqual([
+            { role: RunPartRole.RIVET, path: ["part0"], isFastened: true }
+        ]);
+        expect(status.result).toEqual({
+            inserted: 1,
+            fastened: 1,
+            replaced: 0
+        });
+        expect(mates).toHaveLength(1);
+        expect(mates[0]).toContain('"featureId":"rivetMC"');
+        expect(mates[0]).toContain('"deterministicIds":["TOP-top"]');
+    });
+
     it("records each part it inserted as a fastened Auto Assembly insert", async () => {
         const db = getDb(env.DB);
         await seedGroup(db);
@@ -375,7 +413,7 @@ describe("AutoAssemblyWorkflow", () => {
                 .insert(configurations)
                 .values({
                     insertableId: `${kind}-row`,
-                    parameters: FASTENER_SET.studios[kind].parameters
+                    parameters: studioOf(FASTENER_SET, kind).parameters
                 })
                 .onConflictDoNothing();
         }
@@ -749,6 +787,7 @@ describe("AutoAssemblyWorkflow", () => {
         expect(runs[0]).toMatchObject({ userId: "user", libraryId: null });
         expect(runs[0].assemblyRun).toEqual({
             pickMethod: PickMethod.CIRCULAR_EDGES,
+            fastener: FastenerType.SCREW,
             sizing: AssemblySizing.ALL_HOLES,
             flip: FlipKind.NONE,
             end: RunEnd.FINISHED,

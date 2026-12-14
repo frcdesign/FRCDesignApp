@@ -104,8 +104,9 @@ async function findFastener(
         set &&
         Object.values(FastenerKind).find(
             (kind) =>
-                set.studios[kind].location.documentId === instance.documentId &&
-                set.studios[kind].location.elementId === instance.elementId
+                set.studios[kind]?.location.documentId ===
+                    instance.documentId &&
+                set.studios[kind]?.location.elementId === instance.elementId
         )
     );
 }

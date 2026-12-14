@@ -31,8 +31,18 @@ export const FASTENER_LIBRARY = LibraryId.FRC_DESIGN_LIB;
 export enum FastenerKind {
     SCREW = "screw",
     WASHER = "washer",
-    NUT = "nut"
+    NUT = "nut",
+    RIVET = "rivet"
 }
+
+/** The kinds in a screw's stack, which every loaded set has. */
+export type StackKind = Exclude<FastenerKind, FastenerKind.RIVET>;
+
+export const STACK_KINDS: StackKind[] = [
+    FastenerKind.SCREW,
+    FastenerKind.WASHER,
+    FastenerKind.NUT
+];
 
 /** The generated set the fasteners are in. */
 export const FASTENERS = "fasteners";
@@ -51,7 +61,26 @@ export interface FastenerStudio {
 /** The fasteners a library loaded: its manifest's catalog, and each kind's studio. */
 export interface FastenerSet {
     catalog: Catalog;
-    studios: Record<FastenerKind, FastenerStudio>;
+    /** A rivet's only once a release with rivets is loaded. */
+    studios: Record<StackKind, FastenerStudio> &
+        Partial<Record<FastenerKind.RIVET, FastenerStudio>>;
+}
+
+/** A kind's studio, which a set has for any part planned from it. */
+export function studioOf(set: FastenerSet, kind: FastenerKind): FastenerStudio {
+    const studio = set.studios[kind];
+    if (!studio) {
+        throw new Error(`No ${kind} studio is loaded`);
+    }
+    return studio;
+}
+
+/** Whether the library loaded rivets, so a run can put them in. */
+export function hasRivets(set: FastenerSet): boolean {
+    return (
+        set.studios[FastenerKind.RIVET] !== undefined &&
+        set.catalog.rivets.length > 0
+    );
 }
 
 /** Whether a head sits in a countersink, where no washer goes under it. */
@@ -90,7 +119,7 @@ export const GENERIC = "GENERIC";
 /** The finish a screw's name leaves out. */
 export const STANDARD_FINISH = "BLACK";
 
-/** The studios' parameter ids, which `fastenerTables.py` names its inputs. */
+/** The studios' parameter ids, which `fastenerTables.ts` names its inputs. */
 export enum StudioInput {
     VENDOR = "vendor",
     SIZE = "size",
@@ -100,7 +129,9 @@ export enum StudioInput {
     FULLY_THREADED = "fullyThreaded",
     TYPE = "type",
     /** A screw's, before its length, and a washer's, after its type. */
-    FINISH = "finish"
+    FINISH = "finish",
+    /** A rivet's, the thickness it holds together. */
+    GRIP = "grip"
 }
 
 interface Made {
@@ -148,6 +179,12 @@ function madeParts(catalog: Catalog): Record<FastenerKind, Made> {
         [FastenerKind.NUT]: {
             inputs: [StudioInput.VENDOR, StudioInput.SIZE, StudioInput.TYPE],
             parts: catalog.nuts.map((nut) => [nut.vendor, nut.size, nut.type])
+        },
+        [FastenerKind.RIVET]: {
+            inputs: [StudioInput.VENDOR, StudioInput.SIZE, StudioInput.GRIP],
+            parts: catalog.rivets.flatMap((rivet) =>
+                rivet.grips.map((grip) => [rivet.vendor, rivet.size, grip.id])
+            )
         }
     };
 }
@@ -192,7 +229,7 @@ function settle(
     kind: FastenerKind,
     choice: PartialSelection
 ): Selection {
-    const { parameters } = set.studios[kind];
+    const { parameters } = studioOf(set, kind);
     const values: Selection = {};
     for (const input of made(set, kind).inputs) {
         values[input] = choice[input] ?? "";
@@ -212,6 +249,13 @@ export interface ScrewChoice {
     fullyThreaded: string;
 }
 
+/** A rivet: its vendor, size, and grip, which automatic sizing picks for each hole. */
+export interface RivetChoice {
+    vendor: string;
+    size: string;
+    grip: string;
+}
+
 /** A washer or a nut: its vendor, the screw's size, and its type, and a washer's finish. */
 export interface PartChoice {
     vendor: string;
@@ -225,7 +269,7 @@ export function getParameter(
     kind: FastenerKind,
     id: StudioInput
 ): EnumParameter | undefined {
-    const parameter = set.studios[kind].parameters.find(
+    const parameter = set.studios[kind]?.parameters.find(
         (each) => each.id === id
     );
     return parameter?.type === ParameterType.ENUM ? parameter : undefined;
@@ -239,12 +283,26 @@ export function settleScrew(
     return settle(set, FastenerKind.SCREW, choice) as unknown as ScrewChoice;
 }
 
+/** A rivet as its studio allows it; undefined when the library loaded none. */
+export function settleRivet(
+    set: FastenerSet,
+    choice: PartialSelection
+): RivetChoice | undefined {
+    if (!hasRivets(set)) {
+        return undefined;
+    }
+    return settle(set, FastenerKind.RIVET, choice) as unknown as RivetChoice;
+}
+
 /** Whether a studio makes a choice, as it's settled. */
 export function isMade(
     set: FastenerSet,
     kind: FastenerKind,
-    choice: ScrewChoice | PartChoice
+    choice: ScrewChoice | PartChoice | RivetChoice
 ): boolean {
+    if (!set.studios[kind]) {
+        return false;
+    }
     const values: PartialSelection = { ...choice };
     const { inputs, parts } = made(set, kind);
     const part = inputs.map((input) => values[input]);
@@ -302,9 +360,9 @@ export function settlePart(
 export function studioConfiguration(
     set: FastenerSet,
     kind: FastenerKind,
-    choice: ScrewChoice | PartChoice
+    choice: ScrewChoice | PartChoice | RivetChoice
 ): Selection {
-    const { parameters } = set.studios[kind];
+    const { parameters } = studioOf(set, kind);
     return partStudioInsertOverrides(
         toSelection({ ...choice }, parameters),
         parameters

@@ -2,7 +2,18 @@
 import { type ElementPath } from "../../lib/onshape/path";
 import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
-import { type PartChoice, type ScrewChoice, type StudioInput } from "./studios";
+import {
+    type PartChoice,
+    type RivetChoice,
+    type ScrewChoice,
+    type StudioInput
+} from "./studios";
+
+/** What goes in each hole: a screw, with its washers and nut, or a rivet. */
+export enum FastenerType {
+    SCREW = "screw",
+    RIVET = "rivet"
+}
 
 export enum FastenerMode {
     /** Long enough for each hole, from what it goes through. */
@@ -27,6 +38,8 @@ export const DEFAULT_MAX_THREAD_DEPTH = 0.5 * 0.0254;
 
 export interface FastenerOptions {
     program: Program;
+    /** A screw when absent. */
+    fastener?: FastenerType;
     mode: FastenerMode;
     /** Its length is the preset's, and automatic picks one in its place. */
     screw: ScrewChoice;
@@ -41,6 +54,8 @@ export interface FastenerOptions {
     maxLength?: number;
     /** Metres; the farthest an automatic screw goes past where threads, or a blind hole, start. */
     maxThreadDepth: number;
+    /** With `FastenerType.RIVET` only: its grip is the preset's, and automatic picks one in its place. */
+    rivet?: RivetChoice;
 }
 
 /** What the picks are: faces to fasten every hole in, the holes' own edges, or library screws to replace. */
@@ -218,6 +233,8 @@ export interface PlannedHole {
     screwWasher?: PartChoice;
     nut?: PartChoice;
     nutWasher?: PartChoice;
+    /** In place of a screw and its parts, on a rivet run. */
+    rivet?: RivetChoice;
 }
 
 /** Places the parts FeatureScripts in the assembly declared. */
@@ -340,7 +357,9 @@ export enum RunPartRole {
     SCREW_WASHER = "screw-washer",
     SCREW = "screw",
     NUT_WASHER = "nut-washer",
-    NUT = "nut"
+    NUT = "nut",
+    /** Alone in its hole. */
+    RIVET = "rivet"
 }
 
 /** A part a run inserts, as it goes. */

@@ -6,7 +6,8 @@ Assembling parts into an assembly automatically. It does two things:
 
 - **Fasteners**: putting a screw, and a washer and nut where they're wanted,
   in each hole picked in an assembly. Each screw is sized to its hole, and long
-  enough to go through everything on its axis.
+  enough to go through everything on its axis. Or a rivet in each hole, its
+  grip sized to what it holds together.
 - **FeatureScript parts**: putting in the parts robot-code's FeatureScripts
   declared, such as Robot bearing's bearing and Robot bushing's bushing, each
   fastened on the connector its feature made for it. The **Assemble
@@ -19,7 +20,7 @@ it.
 It inserts only standard fasteners: the lengths and parts the catalog says each
 vendor makes. It has no FTC fasteners yet.
 
-Its screws, washers and nuts are FRCDesign's library fasteners: the same Part
+Its screws, washers, nuts and rivets are FRCDesign's library fasteners: the same Part
 Studios someone inserts from the library's Fasteners group. Each studio's
 feature takes flat enums with no conditions, each wired to a configuration
 input of the same options, and the configuration's visibility conditions show
@@ -128,14 +129,16 @@ interface RowProblem {
 
 ```ts
 const FORM_PARAMETERS: ConfigurationParameter[];
-// Sizing: Automatic (a length per hole) or Manual (the screw's Length).
+// Sizing: Automatic (a length or grip per hole) or Manual (the screw's Length, or the rivet's Grip).
 const SIZING_PARAMETER: EnumParameter;
 // The choices as entered (kept) and the picks (not).
 const useAutoAssemblyStore: UseBoundStore<StoreApi<AutoAssemblyState>>;
 // Every studio's selection normalized, and each part into the screw's size.
 function settleChoices(set: FastenerSet, choices: Choices): SettledChoices;
-// The run's options, its quantities in metres.
+// The run's options, its quantities in metres; a rivet's alone, with no washers or nut.
 function fastenerOptions(settled: SettledChoices): FastenerOptions;
+// Select by, but Existing screws is Circular edges for a rivet.
+function selectionMode(settled: SettledChoices): SelectionMode;
 
 interface AutoAssemblyState extends Choices {
     targets: OnshapeSelection[];
@@ -151,8 +154,11 @@ interface AutoAssemblyState extends Choices {
     setForm: (id: FormInput, value: string) => void;
     setMode: (mode: FastenerMode) => void;
     setScrew: (id: string, value: string) => void;
+    setRivet: (id: string, value: string) => void;
     /** The screw's inputs as the picks say, but those specified. */
     followScrew: (screw: Record<string, string>) => void;
+    /** The rivet's inputs as the picks say, but those specified. */
+    followRivet: (rivet: Record<string, string>) => void;
     /** Each washer and the nut added as the existing screw has it, configured as its own, but for what's specified. */
     followParts: (existing: ExistingScrew) => void;
     /** Updates this screw alone, with nothing specified, so everything follows it: how Edit parts hands a screw over. */
@@ -170,6 +176,7 @@ interface Choices {
     form: PartialSelection;
     mode: FastenerMode;
     screw: PartialSelection;
+    rivet: PartialSelection;
     parts: Record<Part, PartialSelection>;
     added: Record<Part, boolean>;
 }
@@ -178,8 +185,12 @@ interface SettledChoices {
     /** What they were settled onto. */
     set: FastenerSet;
     form: Selection;
+    /** A rivet only where the library loaded rivets. */
+    fastener: FastenerType;
     mode: FastenerMode;
     screw: ScrewChoice;
+    /** Undefined where the library loaded no rivets. */
+    rivet: RivetChoice | undefined;
     /** Undefined where nobody makes the part in the screw's size. */
     parts: Record<Part, PartChoice | undefined>;
     /** Which parts go in: added, made in the size, and allowed by the rest. */
@@ -189,6 +200,7 @@ interface SettledChoices {
 enum FormInput {
     SELECT_BY = "selectBy",
     PROGRAM = "program",
+    FASTENER = "fastener",
     STOP = "stop",
     MAX_LENGTH = "maxLength",
     MAX_THREAD_DEPTH = "maxThreadDepth"
@@ -209,7 +221,7 @@ enum Part {
 ```ts
 // The last run, the Selections group, the options, and Insert.
 function AutoAssemblyPanel(props: AutoAssemblyPanelProps): ReactNode;
-// The Fastener and Length groups, and a group per washer and the nut.
+// The Fastener group; for a screw, the Length group and a group per washer and the nut.
 function FastenerOptionsForm(props: FastenerOptionsFormProps): ReactNode;
 // Onshape's parameter groups, as unstyled accordions: each folds from its title, and may be driven by a checkbox beside it.
 function ParameterGroup(props: ParameterGroupProps): ReactNode;
@@ -266,6 +278,8 @@ function pendingTasks(): AssemblyTask[];
 
 interface FastenerOptions {
     program: Program;
+    /** A screw when absent. */
+    fastener?: FastenerType;
     mode: FastenerMode;
     /** Its length is the preset's, and automatic picks one in its place. */
     screw: ScrewChoice;
@@ -280,6 +294,14 @@ interface FastenerOptions {
     maxLength?: number;
     /** Metres; the farthest an automatic screw goes past where threads, or a blind hole, start. */
     maxThreadDepth: number;
+    /** With `FastenerType.RIVET` only: its grip is the preset's, and automatic picks one in its place. */
+    rivet?: RivetChoice;
+}
+
+/** What goes in each hole: a screw, with its washers and nut, or a rivet. */
+enum FastenerType {
+    SCREW = "screw",
+    RIVET = "rivet"
 }
 
 enum FastenerMode {
@@ -392,7 +414,7 @@ interface PlannedHole {
     status: HoleStatus;
     /** Why it can't be fastened, in words, when it can't. */
     reason?: string;
-    /** The screw size the hole is made for, where it's one the catalog has. */
+    /** The screw size, or on a rivet run the rivet size, the hole is made for, where it's one the catalog has. */
     madeFor?: string;
     /** Its circular edge is a countersink's rim: the hole is made for a flat head. */
     isCountersunk?: boolean;
@@ -405,6 +427,8 @@ interface PlannedHole {
     screwWasher?: PartChoice;
     nut?: PartChoice;
     nutWasher?: PartChoice;
+    /** In place of a screw and its parts, on a rivet run. */
+    rivet?: RivetChoice;
 }
 
 interface AssemblyJobResult {
@@ -438,7 +462,8 @@ enum RunPartRole {
     SCREW_WASHER = "screw-washer",
     SCREW = "screw",
     NUT_WASHER = "nut-washer",
-    NUT = "nut"
+    NUT = "nut",
+    RIVET = "rivet"
 }
 
 enum AssemblyTaskAction {
@@ -765,6 +790,11 @@ function holeSize(
     hole: AssemblyHole,
     catalog: Catalog
 ): CatalogSize | undefined;
+// The rivet size a hole is drilled for: from its diameter to a tenth over it.
+function rivetHoleSize(
+    hole: AssemblyHole,
+    catalog: Catalog
+): CatalogRivetSize | undefined;
 
 interface PlanContext {
     /** The plane `StopCondition.FACE` stops at. */
@@ -779,6 +809,15 @@ function getLengths(
 ): CatalogLength[];
 // Each studio input settled onto what's made: hidden and fixed ones from the catalog.
 function settleScrew(set: FastenerSet, choice: PartialSelection): ScrewChoice;
+// The same for a rivet; undefined when the library loaded none.
+function settleRivet(
+    set: FastenerSet,
+    choice: PartialSelection
+): RivetChoice | undefined;
+// Whether the library loaded rivets, so a run can put them in.
+function hasRivets(set: FastenerSet): boolean;
+// A kind's studio; throws for the rivet's where none was loaded.
+function studioOf(set: FastenerSet, kind: FastenerKind): FastenerStudio;
 // The head a hole asks for, where `head` doesn't suit it; undefined to leave it.
 function headForHole(
     set: FastenerSet,
@@ -789,7 +828,7 @@ function headForHole(
 function studioConfiguration(
     set: FastenerSet,
     kind: FastenerKind,
-    choice: ScrewChoice | PartChoice
+    choice: ScrewChoice | PartChoice | RivetChoice
 ): Selection;
 
 interface ScrewChoice {
@@ -806,6 +845,12 @@ interface PartChoice {
     size: string;
     type: string;
     finish?: string;
+}
+
+interface RivetChoice {
+    vendor: string;
+    size: string;
+    grip: string;
 }
 
 enum Program {
@@ -868,8 +913,12 @@ interface CatalogLength {
 enum FastenerKind {
     SCREW = "screw",
     WASHER = "washer",
-    NUT = "nut"
+    NUT = "nut",
+    RIVET = "rivet"
 }
+
+/** The kinds a screw's stack is made of, which every set has. */
+type StackKind = Exclude<FastenerKind, FastenerKind.RIVET>;
 
 interface MateEdge {
     occurrencePath: string[];
@@ -878,7 +927,9 @@ interface MateEdge {
 
 interface FastenerSet {
     catalog: Catalog;
-    studios: Record<FastenerKind, FastenerStudio>;
+    /** A rivet's only once a release with rivets is loaded. */
+    studios: Record<StackKind, FastenerStudio> &
+        Partial<Record<FastenerKind.RIVET, FastenerStudio>>;
 }
 
 interface Catalog {
@@ -889,6 +940,22 @@ interface Catalog {
     nutTypes: { id: string; name: string }[];
     nuts: CatalogNut[];
     washers: CatalogWasher[];
+    /** Empty in a release without rivets. */
+    rivetSizes: CatalogRivetSize[];
+    rivets: CatalogRivet[];
+}
+
+/** Each grip range a vendor makes a size in, shortest first, in metres. */
+interface CatalogRivet {
+    vendor: string;
+    size: string;
+    grips: {
+        id: string;
+        name: string;
+        minGrip: number;
+        maxGrip: number;
+        length: number;
+    }[];
 }
 
 interface FastenerStudio {
@@ -1297,11 +1364,17 @@ The groups:
 1. **Selections**, first, so the picks can decide the screw: _Select by_
    (Circular edges, the default, Faces, or Existing screws), and its query
    lists, the first focused.
-2. **Fastener**: Program, then the screw studio's Vendor, Size, Head and
-   Finish. Then comes _Sizing_ in place of its Length: **Automatic** (the default)
-   picks a length for each hole, and **Manual** shows the studio's Length, and,
-   beside a length sold both ways, its Fully threaded.
-3. **Length**, only when sized automatically: _Stop condition_ (**All holes**,
+2. **Fastener**: Program, then _Fastener type_ (**Screw**, the default, or
+   **Rivet**), shown only once the library loaded rivets (`settleRivet`).
+    - A screw: the screw studio's Vendor, Size, Head and Finish. Then comes
+      _Sizing_ in place of its Length: **Automatic** (the default) picks a
+      length for each hole, and **Manual** shows the studio's Length, and,
+      beside a length sold both ways, its Fully threaded.
+    - A rivet: the rivet studio's Size, then _Sizing_ in place of its Grip:
+      **Automatic** picks a grip for each hole, and **Manual** shows the
+      studio's Grip. The groups below are gone, and _Select by_ offers no
+      Existing screws (`selectionMode`).
+3. **Length**, only for a screw sized automatically: _Stop condition_ (**All holes**,
    the default; **Max length** with _Max length_; or **Face** with _Face to
    stop at_), then _Max thread depth_. _Face to stop at_ is a query list of one
    planar face, where a new pick takes the old one's place. It's required:
@@ -1337,6 +1410,9 @@ clicking Insert each leave nothing specified (`open`, `finishRun`).
   checkbox ticked by hand is specified, as its inputs are.
 - What's picked sets only the screw inputs that aren't specified
   (`followScrew`).
+- A rivet's Size follows the first hole picked made for a rivet size, unless
+  it's specified (`followRivet`). Sizing is one choice, the screw's and the
+  rivet's.
 - Where that changes the screw's settled head or size, a toast says so
   ("Screw type updated", "Screw size updated", or both in one), each replacing
   the last (`followAndAnnounce`).
@@ -1510,7 +1586,9 @@ right after a check reads nothing from Onshape but the tab listing.
 1. Answers 400 for FTC, 503 when no fasteners are loaded (`getFastenerSet`),
    400 for a part the loaded catalog doesn't make in the screw's size
    (`isMade`), and 409 while a run in the same assembly is still going
-   (`getJobStatus`).
+   (`getJobStatus`). It also answers 400 for a rivet that isn't made, a rivet
+   without the Rivet type or the type without one, and a rivet in place of
+   existing screws (`isRivetPickable`).
 2. Creates a `AutoAssemblyWorkflow` run with the caller's session id, stores
    it as `RUNNING` with every step pending, pushes, and answers that status.
    Picks are cleared on the page; the run goes on whether or not anyone stays.
@@ -1608,9 +1686,28 @@ recorded with why, and the steps after it are skipped.
            warning: made for another size (it's no thread, clearance or tap
            drill of the screw's, `isMadeFor`), a countersink under a head
            that isn't flat, or a flat head over no countersink.
+
+        On a rivet run, `planRivetHole` plans each edge in place of all of that:
+        1. A library screw or rivet already on its axis: **fastened**.
+        2. The first hole must start at the circular edge, as a screw's.
+        3. The rivet size it's drilled for (`rivetHoleSize`): from the
+           rivet's diameter to a tenth over it. Every plan from here carries
+           it (`madeFor`). A face's hole made for another size is
+           **skipped**.
+        4. The first hole must be at least the rivet's diameter across.
+        5. Follow the holes (`followRivetStack`): through the holes that
+           touch, each through, stopping at a gap or past the longest grip. A
+           blind hole, or one along the axis too small, is **no fit**.
+        6. Grip: automatic takes the shortest whose range reaches the stack's
+           thickness; manual takes the one chosen. Neither reaching it is
+           **no fit**, saying how far short it is. A stack thinner than the
+           grip's range is fastened with a warning, as is a hole made for
+           another size, or loose for this one.
+
     7. Stores each hole's plan with the status, and each pick with the problem
        the check would mark it with (`runPicks`, from `pickProblems`). With any
        pick's problem, the step finishes with a warning saying how many.
+
 2. **Delete screws** (`remove`), skipped unless a screw to update has
    a ready plan; one whose hole doesn't keeps its parts. Deletes every replaced
    stack's instances in one `modify` call (`remove-instances`), then each mate
@@ -1618,7 +1715,8 @@ recorded with why, and the steps after it are skipped.
    screws' new parts are inserted and fastened as any hole's.
 3. **Insert parts** (`insert`): places each ready hole's parts (`placements`)
    in two stacks — the screw washer on the circular edge and the screw on it;
-   the nut washer on the far side's edge and the nut on it, turned over — and
+   the nut washer on the far side's edge and the nut on it, turned over; or a
+   rivet alone on the circular edge, its head out — and
    inserts them all in one `transformedinstances` call, from each studio's
    released version, with its configuration. Skipped when no hole is ready.
    Each part is named as its studio's records name its configuration
@@ -1655,9 +1753,12 @@ recorded with why, and the steps after it are skipped.
     - what was flipped: circular edges, the screws to update, or nothing;
     - how the run ended. One that completed with nothing inserted and no
       step failed had nothing to fasten: every pick had an error;
+    - whether it put in screws or rivets;
     - each planned hole by what became of it. A ready hole counts by its
-      end (through, tapped or blind) only once its screw went in;
+      end (through, tapped or blind), or as riveted, only once its screw or
+      rivet went in;
     - each screw inserted, by the vendor of every part that went in with it.
+      A rivet makes no stack.
 
     A failure to record is logged and nothing else. See
     [analytics.md](./analytics.md).
@@ -1828,6 +1929,10 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
   which Onshape won't insert a Part Studio from): the client and the Part
   Studio can't disagree on what's offered.
 - Every part is in the screw's size.
+- A rivet goes in alone: no washer, nut or stop condition goes with it, and
+  it never replaces an existing screw.
+- Every set has a screw, washer and nut studio; the rivet's is there only
+  once a release with rivets is loaded, and the form offers rivets only then.
 - A scan is keyed by something that never changes, so a cached scan is never
   stale and nothing invalidates it.
 - An assembly read for planning is keyed by the assembly tab's own
@@ -1876,6 +1981,14 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 | The run dies without reporting       | The job reads failed once the run has errored or been terminated      | Run it again                                             |
 
 ## Decisions
+
+- **A rivet is sized by grip, through touching holes only.** A rivet clamps
+  what's between its head and its set tail, so the grip has to span the
+  stack. A gap would leave the far parts loose, so the stack stops at one,
+  where a screw's goes on across it.
+- **Rivets share the screws' form.** A run is one fastener type, chosen at
+  the top of the Fastener group, so picking and Sizing work as they do for
+  screws. Rivets are for holes, so Existing screws isn't offered.
 
 - **FeatureScript parts go on their host connectors, with nothing picked.**
   A feature puts a connector carrying its part's declaration on the part it

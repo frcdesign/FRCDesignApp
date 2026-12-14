@@ -2,6 +2,7 @@
 import {
     type ExistingScrew,
     type FastenerOptions,
+    FastenerType,
     HoleStatus,
     type PickCheckIn,
     type PickCheckOut,
@@ -19,9 +20,25 @@ import {
     StudioInput
 } from "./studios";
 
-const ALREADY_FASTENED = "This hole already has a screw and will be ignored.";
-const SOME_FASTENED = "Some holes already have screws and will be ignored.";
-const NO_HOLE_OF_SIZE = "No holes in this face fit the screw.";
+/** What a face's holes say of the fastener a run puts in. */
+interface Wording {
+    alreadyFastened: string;
+    someFastened: string;
+    noHoleOfSize: string;
+}
+
+const SCREW_WORDING: Wording = {
+    alreadyFastened: "This hole already has a screw and will be ignored.",
+    someFastened: "Some holes already have screws and will be ignored.",
+    noHoleOfSize: "No holes in this face fit the screw."
+};
+
+// A rivet's hole is left alone with a screw or a rivet in it
+const RIVET_WORDING: Wording = {
+    alreadyFastened: "This hole already has a fastener and will be ignored.",
+    someFastened: "Some holes already have fasteners and will be ignored.",
+    noHoleOfSize: "No holes in this face fit the rivet."
+};
 
 type Problem = Omit<AssemblyPickProblem, "key">;
 
@@ -62,7 +79,8 @@ function holeProblem(planned: PlannedHole | undefined): Problem | undefined {
  */
 function plannedProblem(
     edges: string[],
-    plans: Map<string, PlannedHole> | undefined
+    plans: Map<string, PlannedHole> | undefined,
+    wording: Wording
 ): Problem | undefined {
     if (!plans) {
         return undefined;
@@ -73,7 +91,7 @@ function plannedProblem(
         (edge) => plans.get(edge)?.status !== HoleStatus.SKIPPED
     );
     if (all.length > 0 && edges.length === 0) {
-        return error(NO_HOLE_OF_SIZE, ProblemKind.NO_HOLE_OF_SIZE);
+        return error(wording.noHoleOfSize, ProblemKind.NO_HOLE_OF_SIZE);
     }
     const problems = edges.flatMap((edge) => {
         const problem = holeProblem(plans.get(edge));
@@ -90,7 +108,9 @@ function plannedProblem(
         return isFastened
             ? {
                   message:
-                      edges.length === 1 ? ALREADY_FASTENED : SOME_FASTENED,
+                      edges.length === 1
+                          ? wording.alreadyFastened
+                          : wording.someFastened,
                   severity: ProblemSeverity.WARNING,
                   kind: ProblemKind.ALREADY_FASTENED
               }
@@ -132,11 +152,15 @@ export function pickedHole(
 export function pickProblems(
     request: Pick<
         PickCheckIn,
-        "targets" | "excluded" | "replaced" | "stopFace"
+        "targets" | "excluded" | "replaced" | "stopFace" | "options"
     >,
     indexed: IndexedHoles,
     planned?: PlannedHole[]
 ): AssemblyPickProblem[] {
+    const wording =
+        request.options?.fastener === FastenerType.RIVET
+            ? RIVET_WORDING
+            : SCREW_WORDING;
     const unfound = new Map(
         indexed.unfound.map((hole) => [hole.key, hole.reason])
     );
@@ -159,7 +183,7 @@ export function pickProblems(
             return problem(
                 key,
                 unfoundProblem(key, ProblemKind.NOT_A_HOLE) ??
-                    plannedProblem(indexed.pickEdges[key] ?? [], plans)
+                    plannedProblem(indexed.pickEdges[key] ?? [], plans, wording)
             );
         }),
         ...request.excluded.flatMap((pick) => {
@@ -185,7 +209,11 @@ export function pickProblems(
             : []),
         ...request.replaced.flatMap((pick) => {
             const key = pickKey(pick);
-            const planned = plannedProblem(indexed.pickEdges[key] ?? [], plans);
+            const planned = plannedProblem(
+                indexed.pickEdges[key] ?? [],
+                plans,
+                wording
+            );
             return problem(
                 key,
                 unfoundProblem(key, ProblemKind.NOT_A_SCREW) ??
@@ -213,6 +241,13 @@ export function isFollowing(
         existingScrew?: ExistingScrew;
     }
 ): boolean {
+    if (options.fastener === FastenerType.RIVET) {
+        return (
+            followed.includes(StudioInput.SIZE) &&
+            follow.holeSize !== undefined &&
+            follow.holeSize !== options.rivet?.size
+        );
+    }
     const { screw } = options;
     const head =
         follow.isHoleCountersunk === undefined

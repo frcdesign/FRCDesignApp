@@ -43,9 +43,10 @@ export function stackCounts(
     return counts;
 }
 
-/** Parts inserted of each kind: a screw per stack, and each part it had. */
+/** Parts inserted of each kind: a screw per stack, and each part it had; a rivet per riveted hole, as rivets make no stack. */
 export function roleCounts(
-    stacks: AssemblyStackUsage[]
+    stacks: AssemblyStackUsage[],
+    rivetedHoles: number
 ): Record<RunPartRole, number> {
     const counts = zeroed(Object.values(RunPartRole));
     for (const stack of stacks) {
@@ -53,6 +54,7 @@ export function roleCounts(
             counts[role] += stack.count;
         }
     }
+    counts[RunPartRole.RIVET] = rivetedHoles;
     return counts;
 }
 

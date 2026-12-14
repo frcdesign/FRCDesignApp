@@ -16,7 +16,7 @@ import {
     withoutExcluded,
     type PartOccurrence
 } from "./assembly";
-import { FastenerKind, type FastenerSet } from "./studios";
+import { FastenerKind, type FastenerSet, type StackKind } from "./studios";
 import {
     type ExistingScrew,
     HoleStatus,
@@ -80,7 +80,7 @@ function isFastener(
     fasteners: FastenerSet | undefined
 ): boolean {
     return Object.values(FastenerKind).some((kind) =>
-        isFromStudio(occurrence, fasteners?.studios[kind].location)
+        isFromStudio(occurrence, fasteners?.studios[kind]?.location)
     );
 }
 
@@ -373,7 +373,8 @@ async function indexRead(
             occurrences.filter(
                 (occurrence) => !seated.has(pathKey(occurrence.path))
             ),
-            fasteners?.studios[FastenerKind.SCREW].location
+            fasteners?.studios[FastenerKind.SCREW].location,
+            fasteners?.studios[FastenerKind.RIVET]?.location
         ),
         replacements,
         pickEdges,
@@ -386,7 +387,7 @@ async function indexRead(
 /** A placed fastener's configuration, each input it leaves out at its studio's default. */
 function studioSelection(
     fasteners: FastenerSet,
-    kind: FastenerKind,
+    kind: StackKind,
     occurrence: PartOccurrence
 ): Selection {
     const chosen = decodeConfiguration(occurrence.source.configuration ?? "");
@@ -412,7 +413,7 @@ function existingScrew(
             : stackParts(screw, length, occurrences, fasteners),
         fasteners
     );
-    const selection = (kind: FastenerKind, part: PartOccurrence | undefined) =>
+    const selection = (kind: StackKind, part: PartOccurrence | undefined) =>
         part && studioSelection(fasteners, kind, part);
     return {
         screw: studioSelection(fasteners, FastenerKind.SCREW, screw),

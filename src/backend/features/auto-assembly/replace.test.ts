@@ -10,7 +10,7 @@ import {
     stackParts,
     stackRoles
 } from "./replace";
-import { FastenerKind } from "./studios";
+import { FastenerKind, studioOf } from "./studios";
 
 const INCH = 0.0254;
 const UP: Vec3 = [0, 0, 1];
@@ -40,7 +40,7 @@ function part(
     zAxis: Vec3,
     configuration?: string
 ): PartOccurrence {
-    const location = FASTENER_SET.studios[kind].location;
+    const location = studioOf(FASTENER_SET, kind).location;
     return {
         path: [id],
         transform: frameTransform(origin, zAxis),

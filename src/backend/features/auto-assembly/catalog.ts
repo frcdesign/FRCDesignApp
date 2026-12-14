@@ -1,5 +1,5 @@
 /**
- * Auto Assembly's parts, as `featurescripts/fasteners/fastenerTables.py` defines them and
+ * Auto Assembly's parts, as `featurescripts/fasteners/fastenerTables.ts` defines them and
  * a library loads them from the manifest released beside the studios: what the
  * planner sizes them by. The Part Studios they're inserted from are in
  * `studios.ts`. Lengths are metres.
@@ -79,6 +79,33 @@ export interface CatalogWasher {
     finishes: string[];
 }
 
+/** A rivet's diameter, with what fits it: the drill its hole takes, and its head. */
+export interface CatalogRivetSize {
+    id: string;
+    name: string;
+    diameter: number;
+    holeDiameter: number;
+    headDiameter: number;
+    headHeight: number;
+}
+
+/** A thickness a rivet holds together, from just past `minGrip` to `maxGrip`. */
+export interface CatalogGrip {
+    id: string;
+    name: string;
+    minGrip: number;
+    maxGrip: number;
+    /** Its body under its head, unset. */
+    length: number;
+}
+
+/** The grips a vendor makes a rivet size in, shortest first. */
+export interface CatalogRivet {
+    vendor: string;
+    size: string;
+    grips: CatalogGrip[];
+}
+
 export interface Catalog {
     vendors: CatalogVendor[];
     sizes: CatalogSize[];
@@ -87,6 +114,9 @@ export interface Catalog {
     nutTypes: { id: string; name: string }[];
     nuts: CatalogNut[];
     washers: CatalogWasher[];
+    /** None in a catalog released before rivets. */
+    rivetSizes: CatalogRivetSize[];
+    rivets: CatalogRivet[];
 }
 
 const named = z.object({ id: z.string(), name: z.string() });
@@ -155,8 +185,33 @@ export const catalogSchema = z.object({
             thickness: z.number(),
             finishes: z.array(z.string())
         })
-    )
-}) satisfies z.ZodType<Catalog>;
+    ),
+    rivetSizes: z
+        .array(
+            named.extend({
+                diameter: z.number(),
+                holeDiameter: z.number(),
+                headDiameter: z.number(),
+                headHeight: z.number()
+            })
+        )
+        .default([]),
+    rivets: z
+        .array(
+            z.object({
+                vendor: z.string(),
+                size: z.string(),
+                grips: z.array(
+                    named.extend({
+                        minGrip: z.number(),
+                        maxGrip: z.number(),
+                        length: z.number()
+                    })
+                )
+            })
+        )
+        .default([])
+}) satisfies z.ZodType<Catalog, unknown>;
 
 export function getSize(
     catalog: Catalog,
@@ -213,5 +268,25 @@ export function getWasher(
             washer.vendor === vendor &&
             washer.size === size &&
             washer.type === type
+    );
+}
+
+export function getRivetSize(
+    catalog: Catalog,
+    sizeId: string
+): CatalogRivetSize | undefined {
+    return catalog.rivetSizes.find((size) => size.id === sizeId);
+}
+
+/** The grips a vendor makes a rivet size in; none when it doesn't make it. */
+export function getGrips(
+    catalog: Catalog,
+    vendor: string,
+    size: string
+): CatalogGrip[] {
+    return (
+        catalog.rivets.find(
+            (rivet) => rivet.vendor === vendor && rivet.size === size
+        )?.grips ?? []
     );
 }

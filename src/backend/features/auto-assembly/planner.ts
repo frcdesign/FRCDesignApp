@@ -2,6 +2,9 @@
  * Picks the fastener for each hole: pure, from the assembly's holes and the
  * circular edges picked, both in the assembly's coordinates.
  *
+ * A rivet goes through the holes on the axis that touch, and grips them all:
+ * its grip is their thickness, and a blind hole or one too small stops it.
+ *
  * A hole is followed from its circular edge into the parts, through every hole on the
  * same axis, until it ends: in threads (tapped), at the bottom of a hole
  * (blind), or out the far side (through, where a nut goes). It stops past the
@@ -10,9 +13,12 @@
  */
 import {
     type Catalog,
+    type CatalogRivetSize,
     type CatalogSize,
     Program,
+    getGrips,
     getHead,
+    getRivetSize,
     getLengths,
     getNut,
     getSize,
@@ -21,12 +27,13 @@ import {
 import {
     FastenerMode,
     type FastenerOptions,
+    FastenerType,
     HoleEnd,
     HoleStatus,
     type PlannedHole,
     StopCondition
 } from "./contract";
-import { type PartChoice, type ScrewChoice } from "./studios";
+import { type PartChoice, type RivetChoice, type ScrewChoice } from "./studios";
 import { type AssemblyPlane } from "./assembly";
 import {
     add,
@@ -132,6 +139,9 @@ export function planHoles(
 ): HolePlan[] {
     return circularEdges.map((circularEdge) => {
         const planOptions = { ...options, catalog, ...context };
+        if (options.fastener === FastenerType.RIVET) {
+            return planRivetHole(circularEdge, holes, placed, planOptions);
+        }
         if (!circularEdge.isFlipped) {
             return planHole(circularEdge, holes, placed, planOptions);
         }
@@ -757,4 +767,156 @@ function pickScrew(
                 : `${named} is ${distance(under(closest.length))} too short: it goes only ${into} into the hole.`;
     }
     return { screw: choose(closest.id), warning };
+}
+
+/** How far past a rivet's diameter a hole is still taken for its: a #7 drill for a 3/16 in rivet. */
+const RIVET_HOLE_SLACK_RATIO = 0.1;
+
+/** The rivet size a hole is drilled for: from its diameter up to a little over it. */
+export function rivetHoleSize(
+    hole: AssemblyHole,
+    catalog: Catalog
+): CatalogRivetSize | undefined {
+    const diameter = 2 * hole.radius;
+    return catalog.rivetSizes.find(
+        (size) =>
+            diameter >= size.diameter - LINEAR_TOLERANCE &&
+            diameter <= size.diameter * (1 + RIVET_HOLE_SLACK_RATIO)
+    );
+}
+
+/** The holes a rivet goes through from the first: those that touch, out the far side; or why it can't. */
+function followRivetStack(
+    segments: Segment[],
+    first: Segment,
+    size: CatalogRivetSize,
+    reachLimit: number
+): { depth: number } | { error: string } {
+    const blind = "The hole is blind, and a rivet goes through.";
+    const tooSmall = `A hole along the axis is too small for a ${size.name} rivet.`;
+    if (first.closedFar) {
+        return { error: blind };
+    }
+    let reach = first.far;
+    for (const segment of segments) {
+        if (segment === first || segment.far <= reach + LINEAR_TOLERANCE) {
+            continue;
+        }
+        // A gap: what's past it isn't held
+        if (segment.near > reach + LINEAR_TOLERANCE || reach > reachLimit) {
+            break;
+        }
+        if (2 * segment.hole.radius < size.diameter - LINEAR_TOLERANCE) {
+            return { error: tooSmall };
+        }
+        if (segment.closedFar) {
+            return { error: blind };
+        }
+        reach = segment.far;
+    }
+    return { depth: reach };
+}
+
+/** A rivet's hole: its grip, the stack's thickness, picked or checked against its grip range. */
+function planRivetHole(
+    circularEdge: AssemblyCircularEdge,
+    holes: AssemblyHole[],
+    placed: PlacedScrew[],
+    options: PlanOptions
+): HolePlan {
+    const plan = (planned: Omit<PlannedHole, "key">): HolePlan => ({
+        planned: { key: circularEdge.key, ...planned },
+        circularEdge
+    });
+    const into = scale(circularEdge.normal, -1);
+    const maxWasher = Math.max(
+        0,
+        ...options.catalog.washers.map((washer) => washer.thickness)
+    );
+    if (placed.some((each) => isInHole(each, circularEdge, into, maxWasher))) {
+        return plan({ status: HoleStatus.FASTENED });
+    }
+    const segments = alongAxis(circularEdge, into, holes);
+    const first = segments.find(
+        (segment) =>
+            segment.near <= LINEAR_TOLERANCE && segment.far > LINEAR_TOLERANCE
+    );
+    if (!first) {
+        return plan({
+            status: HoleStatus.NO_FIT,
+            reason: "No hole goes into the part from this circular edge."
+        });
+    }
+    const choice = options.rivet;
+    const size = choice && getRivetSize(options.catalog, choice.size);
+    const madeFor = rivetHoleSize(first.hole, options.catalog);
+    const sized = (planned: Omit<PlannedHole, "key">): HolePlan =>
+        plan({ ...planned, ...(madeFor ? { madeFor: madeFor.id } : {}) });
+    if (circularEdge.isFromFace && madeFor?.id !== choice?.size) {
+        return sized({ status: HoleStatus.SKIPPED });
+    }
+    const grips = choice
+        ? getGrips(options.catalog, choice.vendor, choice.size)
+        : [];
+    if (!choice || !size || grips.length === 0) {
+        return sized({
+            status: HoleStatus.NO_FIT,
+            reason: "The vendor doesn't make this rivet size."
+        });
+    }
+    if (2 * first.hole.radius < size.diameter - LINEAR_TOLERANCE) {
+        return sized({
+            status: HoleStatus.NO_FIT,
+            reason: `The hole is too small for a ${size.name} rivet.`
+        });
+    }
+    const longest = grips[grips.length - 1];
+    const stack = followRivetStack(segments, first, size, longest.maxGrip);
+    if ("error" in stack) {
+        return sized({ status: HoleStatus.NO_FIT, reason: stack.error });
+    }
+    const { depth } = stack;
+    const distance = (meters: number) =>
+        formatDistance(meters, options.program);
+    const isPreset = options.mode === FastenerMode.PRESET;
+    const grip = isPreset
+        ? grips.find((each) => each.id === choice.grip)
+        : grips.find((each) => each.maxGrip >= depth - LINEAR_TOLERANCE);
+    if (!grip) {
+        return sized({
+            status: HoleStatus.NO_FIT,
+            end: HoleEnd.THROUGH,
+            depth,
+            reason: isPreset
+                ? "The vendor doesn't make this grip in this size."
+                : `The longest rivet, ${longest.name} grip, is ${distance(depth - longest.maxGrip)} too short for the parts.`
+        });
+    }
+    if (depth > grip.maxGrip + LINEAR_TOLERANCE) {
+        return sized({
+            status: HoleStatus.NO_FIT,
+            end: HoleEnd.THROUGH,
+            depth,
+            reason: `The ${grip.name} grip rivet is ${distance(depth - grip.maxGrip)} too short for the parts.`
+        });
+    }
+    const warning = [
+        depth < grip.minGrip - LINEAR_TOLERANCE
+            ? `The ${grip.name} grip rivet is ${distance(grip.minGrip - depth)} too long to set tight.`
+            : undefined,
+        madeFor && madeFor.id !== size.id
+            ? `Made for a ${madeFor.name} rivet.`
+            : undefined,
+        !madeFor ? `The hole is loose for a ${size.name} rivet.` : undefined
+    ]
+        .filter((each) => each !== undefined)
+        .join(" ");
+    const rivet: RivetChoice = { ...choice, grip: grip.id };
+    return sized({
+        status: HoleStatus.READY,
+        end: HoleEnd.THROUGH,
+        depth,
+        rivet,
+        ...(warning ? { warning } : {})
+    });
 }

@@ -486,7 +486,7 @@ async function fastenParts(
     const washerTop = set.studios[FastenerKind.WASHER].topMateConnectorId;
     const isOnWasher = parts.some((part) => "washer" in part.seat);
     if (
-        parts.some((part) => !set.studios[part.kind].mateConnectorId) ||
+        parts.some((part) => !set.studios[part.kind]?.mateConnectorId) ||
         (isOnWasher && !washerTop)
     ) {
         throw runFailure(
@@ -496,7 +496,7 @@ async function fastenParts(
     const insertedPaths = paths.map((path) => path ?? undefined);
     for (const [index, part] of parts.entries()) {
         const path = insertedPaths[index];
-        const connector = set.studios[part.kind].mateConnectorId;
+        const connector = set.studios[part.kind]?.mateConnectorId;
         const mate =
             path && connector
                 ? partMate(

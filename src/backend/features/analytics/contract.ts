@@ -13,7 +13,7 @@ import type {
     PickMethod,
     StackVendors
 } from "../auto-assembly/run-summary";
-import type { ProblemKind } from "../auto-assembly/contract";
+import type { FastenerType, ProblemKind } from "../auto-assembly/contract";
 import type { FastenerKind } from "../auto-assembly/studios";
 
 /** Every target is listed, so an unused one reads as zero. They sum to the uses. */
@@ -190,6 +190,8 @@ export interface AutoAssemblyUsageOut {
     sizings: Record<AssemblySizing, number>;
     /** Of `runs`. */
     flips: Record<FlipKind, number>;
+    /** Runs by what they put in; none for those recorded before rivets. */
+    fasteners: Record<FastenerType, number>;
     /** Automatic runs by their max thread depth, shallowest first. */
     maxThreadDepths: AssemblySettingUsage[];
     /** Runs under the Max length stop condition by their max length, shortest first. */

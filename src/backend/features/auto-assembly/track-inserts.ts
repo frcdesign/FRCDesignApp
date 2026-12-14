@@ -21,7 +21,9 @@ export async function recordRunInserts(
     paths: (string[] | null)[],
     mated: Set<number>
 ): Promise<void> {
-    const studios = Object.values(set.studios);
+    const studios = Object.values(set.studios).filter(
+        (studio) => studio !== undefined
+    );
     const rows = await getDb(env.DB)
         .select({
             id: insertables.id,
@@ -42,8 +44,8 @@ export async function recordRunInserts(
 
     const inserts = parts.flatMap((part, index): InsertEvent[] => {
         const studio = set.studios[part.kind];
-        const row = byId.get(studio.insertableId);
-        if (!paths[index] || !row) {
+        const row = studio && byId.get(studio.insertableId);
+        if (!paths[index] || !studio || !row) {
             return [];
         }
         return [

@@ -7,6 +7,7 @@ import type {
 import {
     DEFAULT_MAX_LENGTH,
     DEFAULT_MAX_THREAD_DEPTH,
+    FastenerType,
     ProblemKind,
     RunPartRole
 } from "@backend/features/auto-assembly/contract";
@@ -116,6 +117,13 @@ function RunsSection({ usage }: AssemblyUsageProps): ReactNode {
                     }))}
                 />
                 <ShareCard
+                    title={m.dashboardAssemblyFastenerTitle()}
+                    shares={Object.values(FastenerType).map((fastener) => ({
+                        label: fastenerLabel(fastener),
+                        count: usage.fasteners[fastener]
+                    }))}
+                />
+                <ShareCard
                     title={m.dashboardAssemblyFlipTitle()}
                     shares={Object.values(FlipKind).map((flip) => ({
                         label: flipLabel(flip),
@@ -140,7 +148,7 @@ function RunsSection({ usage }: AssemblyUsageProps): ReactNode {
 
 function InsertedSection({ usage }: AssemblyUsageProps): ReactNode {
     const stacks = stackCounts(usage.stacks);
-    const roles = roleCounts(usage.stacks);
+    const roles = roleCounts(usage.stacks, usage.holes[HoleResult.RIVETED]);
     return (
         <Section title={m.dashboardAssemblyInsertedSection()}>
             <SimpleGrid cols={CARD_COLUMNS}>
@@ -160,7 +168,11 @@ function InsertedSection({ usage }: AssemblyUsageProps): ReactNode {
                 />
                 <ShareCard
                     title={m.dashboardAssemblyPartsByKindTitle()}
-                    shares={[RunPartRole.SCREW, ...PART_ROLES].map((role) => ({
+                    shares={[
+                        RunPartRole.SCREW,
+                        ...PART_ROLES,
+                        RunPartRole.RIVET
+                    ].map((role) => ({
                         label: roleLabel(role),
                         count: roles[role]
                     }))}
@@ -315,6 +327,15 @@ function sizingLabel(sizing: AssemblySizing): string {
     }
 }
 
+function fastenerLabel(fastener: FastenerType): string {
+    switch (fastener) {
+        case FastenerType.SCREW:
+            return m.dashboardAssemblyFastenerScrew();
+        case FastenerType.RIVET:
+            return m.dashboardAssemblyFastenerRivet();
+    }
+}
+
 function flipLabel(flip: FlipKind): string {
     switch (flip) {
         case FlipKind.NONE:
@@ -334,6 +355,8 @@ function holeLabel(result: HoleResult): string {
             return m.dashboardAssemblyHoleTapped();
         case HoleResult.BLIND:
             return m.dashboardAssemblyHoleBlind();
+        case HoleResult.RIVETED:
+            return m.dashboardAssemblyHoleRiveted();
         case HoleResult.NOT_INSERTED:
             return m.dashboardAssemblyHoleNotInserted();
         case HoleResult.NO_FIT:
@@ -372,6 +395,8 @@ function roleLabel(role: RunPartRole | PartRole): string {
             return m.dashboardAssemblyRoleNut();
         case RunPartRole.NUT_WASHER:
             return m.dashboardAssemblyRoleNutWasher();
+        case RunPartRole.RIVET:
+            return m.dashboardAssemblyRoleRivet();
     }
 }
 
@@ -394,6 +419,8 @@ function studioLabel(kind: FastenerKind): string {
             return m.dashboardAssemblyStudioWasher();
         case FastenerKind.NUT:
             return m.dashboardAssemblyStudioNut();
+        case FastenerKind.RIVET:
+            return m.dashboardAssemblyStudioRivet();
     }
 }
 
