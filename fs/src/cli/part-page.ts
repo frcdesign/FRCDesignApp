@@ -1,7 +1,8 @@
 /**
  * The parts viewer `fs render` writes: the configurations it built in 3D (turn, zoom and pan by mouse or touch), a list
  * of them, and the one shown's spec sheet: what it is, what it's made of, how big and heavy it is, its threads, and its
- * mate connectors, drawn as Onshape draws them. three.js loads from jsDelivr.
+ * mate connectors. The view is drawn as Onshape's, view cube and all, and the rest styled as Mantine's defaults, as
+ * FRCDesignApp is. three.js loads from jsDelivr.
  *
  * Written two ways: a standalone page, its data inline, to open from disk or show in `fs audit` and VS Code's preview;
  * or a claude.ai Artifact's, its data in `parts.json` beside it, to publish.
@@ -13,13 +14,8 @@ import type { PageMesh } from "./page-mesh.ts";
 
 const THREE = "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js";
 const ORBIT = "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js";
-const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
-
 const ICONS = {
-    iso: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.8 14 5v6.2L8 14.4 2 11.2V5z"/><path d="M2 5l6 3.2L14 5M8 8.2v6.2"/></svg>',
-    top: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11" opacity=".45"/></svg>',
-    front: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="4.5" width="11" height="9" rx="1.5"/><path d="M4.5 2.5h7" opacity=".45"/></svg>',
-    right: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4.5" y="2.5" width="9" height="11" rx="1.5"/><path d="M2.5 4.5v7" opacity=".45"/></svg>',
+    home: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.8 14 5v6.2L8 14.4 2 11.2V5z"/><path d="M2 5l6 3.2L14 5M8 8.2v6.2"/></svg>',
     prev: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
     next: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>'
 };
@@ -68,21 +64,16 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
     <div class="status" id="status">Loading&hellip;</div>
     <div class="notice" id="notice" hidden></div>
     <div class="bar top">
-      <div class="group-btns">
-        <button class="btn toggle" id="edges" type="button" aria-pressed="true"><span class="switch"></span><span class="label">Edges</span></button>
-        <button class="btn toggle" id="mates" type="button" aria-pressed="true"><span class="switch"></span><span class="label">Mate connectors</span></button>
-      </div>
-      <div class="group-btns">
-        <button class="btn" type="button" data-view="iso" title="Isometric">${ICONS.iso}<span class="label">Iso</span></button>
-        <button class="btn" type="button" data-view="top" title="Top">${ICONS.top}<span class="label">Top</span></button>
-        <button class="btn" type="button" data-view="front" title="Front">${ICONS.front}<span class="label">Front</span></button>
-        <button class="btn" type="button" data-view="right" title="Right">${ICONS.right}<span class="label">Right</span></button>
+      <div class="card toggles">
+        <button class="switch" id="edges" type="button" aria-pressed="true"><span class="track"></span>Edges</button>
+        <button class="switch" id="mates" type="button" aria-pressed="true"><span class="track"></span>Mate connectors</button>
       </div>
     </div>
-    <div class="bar bottom group-btns">
-      <button class="btn" id="prev" type="button" title="Previous (&uarr;)">${ICONS.prev}</button>
+    <button class="card icon-btn home" id="home" type="button" title="Home">${ICONS.home}</button>
+    <div class="bar bottom card pager">
+      <button class="icon-btn" id="prev" type="button" title="Previous (&uarr;)">${ICONS.prev}</button>
       <span class="step" id="step"></span>
-      <button class="btn" id="next" type="button" title="Next (&darr;)">${ICONS.next}</button>
+      <button class="icon-btn" id="next" type="button" title="Next (&darr;)">${ICONS.next}</button>
     </div>
   </main>
   <section class="panel sheet" id="sheet"></section>
@@ -91,7 +82,7 @@ export function partPage(title: string, entries: readonly PageEntry[], options: 
     const scripts = `<script src="${THREE}"></script>\n<script src="${ORBIT}"></script>\n${inline}\n<script>${safe(PART_PAGE_SCRIPT)}</script>`;
     const head =
         `<title>${htmlEscape(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n` +
-        `<link rel="stylesheet" href="${FONTS}">\n<style>${PART_PAGE_STYLE}</style>`;
+        `<style>${PART_PAGE_STYLE}</style>`;
     if (options.artifact) return { page: `${head}\n${body}\n${scripts}\n`, data };
     return {
         page:

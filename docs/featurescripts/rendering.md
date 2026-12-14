@@ -43,10 +43,13 @@ studios, each takes the `--set` and `--each` inputs it has, and an input none of
 
 `index.html` (`fs/src/cli/part-page.ts`) shows the configurations rendered in 3D, drawn with three.js from jsDelivr:
 
-- the part, turned, zoomed and panned by mouse or touch, from four views, with its edges;
-- its mate connectors, drawn as Onshape draws them, with the selected one's triad;
+- the part, turned, zoomed and panned by mouse or touch, with its edges, in Onshape's graphics area: lit from the
+  viewer, on a gradient, with a view cube whose faces turn to that view, and Home for the isometric one;
+- its mate connectors, drawn as Onshape draws them: orange under the pointer, and the selected one blue with its triad;
 - a list of the configurations, to step through;
 - its spec sheet: name, vendor, part number, material, appearance, mass, size, volume and threads.
+
+The controls around the view are styled as Mantine's default theme styles FRCDesignApp's, in light and dark.
 
 Its data is inline, so it opens from disk. With `--artifact`, it's a claude.ai Artifact's page instead: no document
 around it, its data in `parts.json` beside it, to publish.
