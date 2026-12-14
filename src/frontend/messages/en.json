@@ -684,7 +684,7 @@
     "libraryHideAllElements": "Hide all elements",
     "libraryDeleteGroup": "Delete",
     "libraryDeleteGroupTitle": "Delete group",
-    "libraryDeleteGroupConfirm": "Delete {name}? Its saved parts are deleted too.",
+    "libraryDeleteGroupConfirm": "Are you sure you want to delete {name}? This is a very destructive action.",
     "libraryDeleteGroupConfirmLabel": "Delete group",
     "savedPartsSection": "Saved",
     "savedPartsLoading": "Loading saved parts...",
