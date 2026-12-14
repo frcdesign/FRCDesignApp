@@ -18,12 +18,12 @@ The code is `fs/src/cli/stores.ts`, and `fs/tests/stores.test.ts` tests it again
 
 `STORES` lists them, by the vendor code part tables use:
 
-| Vendor       | Store                       | Platform   |
-| ------------ | --------------------------- | ---------- |
-| `WCP`        | `wcproducts.com`            | Shopify    |
-| `ANDYMARK`   | `andymark.com`              | Shopify    |
-| `THRIFTYBOT` | `www.thethriftybot.com`     | Shopify    |
-| `CTRE`       | `store.ctr-electronics.com` | Shopify    |
+| Vendor       | Store                       | Platform    |
+| ------------ | --------------------------- | ----------- |
+| `WCP`        | `wcproducts.com`            | Shopify     |
+| `ANDYMARK`   | `andymark.com`              | Shopify     |
+| `THRIFTYBOT` | `www.thethriftybot.com`     | Shopify     |
+| `CTRE`       | `store.ctr-electronics.com` | Shopify     |
 | `REV`        | `www.revrobotics.com`       | BigCommerce |
 | `GOBILDA`    | `www.gobilda.com`           | BigCommerce |
 
