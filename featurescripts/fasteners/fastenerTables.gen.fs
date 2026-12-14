@@ -350,6 +350,36 @@ export enum RetainerSize
     MM_12
 }
 
+export enum RivetVendor
+{
+    annotation { "Name" : "Generic" }
+    GENERIC
+}
+
+export enum RivetSize
+{
+    annotation { "Name" : "1/8 in" }
+    IN_1_8,
+    annotation { "Name" : "5/32 in" }
+    IN_5_32,
+    annotation { "Name" : "3/16 in" }
+    IN_3_16
+}
+
+export enum RivetGrip
+{
+    annotation { "Name" : "1/32 to 1/8 in" }
+    GRIP_1_8,
+    annotation { "Name" : "1/8 to 3/16 in" }
+    GRIP_3_16,
+    annotation { "Name" : "3/16 to 1/4 in" }
+    GRIP_1_4,
+    annotation { "Name" : "1/4 to 3/8 in" }
+    GRIP_3_8,
+    annotation { "Name" : "3/8 to 1/2 in" }
+    GRIP_1_2
+}
+
 export const FASTENER_SIZES = {
             FastenerSize.NO_4_40 : { "name" : "#4-40", "size" : "#4", "pitch" : "40 tpi", "threadPitch" : inch / 40, "majorDiameter" : 0.112 * inch, "minorDiameter" : 0.0814 * inch, "tapDrillDiameter" : 0.089 * inch, "closeClearanceDiameter" : 0.116 * inch, "freeClearanceDiameter" : 0.1285 * inch, "threadAllowance" : 0.5 * inch, "metric" : false },
             FastenerSize.NO_6_32 : { "name" : "#6-32", "size" : "#6", "pitch" : "32 tpi", "threadPitch" : inch / 32, "majorDiameter" : 0.138 * inch, "minorDiameter" : 0.1 * inch, "tapDrillDiameter" : 0.1065 * inch, "closeClearanceDiameter" : 0.144 * inch, "freeClearanceDiameter" : 0.1495 * inch, "threadAllowance" : 0.5 * inch, "metric" : false },
@@ -2956,6 +2986,49 @@ export const RETAINERS = {
                 RetainerType.E_CLIP : {
                     RetainerSize.MM_8 : { "outerDiameter" : 12.3 * millimeter, "innerDiameter" : 6 * millimeter, "pocketDiameter" : 8.8052 * millimeter, "thickness" : 0.7 * millimeter, "filletRadius" : 0.42 * millimeter, "prongFilletRadius" : 0 * millimeter, "prongAngle" : 20.7058 * degree, "openingAngle" : 38.5 * degree, "opening" : 0.6926, "pocketAngle" : 0 * degree, "endFilletRadius" : 0.6393 * millimeter, "name" : "8 mm E-Clip", "vendor" : "goBILDA", "material" : CARBON_STEEL, "appearance" : BLACK },
                     RetainerSize.MM_12 : { "outerDiameter" : 18 * millimeter, "innerDiameter" : 9.1 * millimeter, "pocketDiameter" : 14.2 * millimeter, "thickness" : 1 * millimeter, "filletRadius" : 0.8 * millimeter, "prongFilletRadius" : 0.5 * millimeter, "prongAngle" : 16.9998 * degree, "openingAngle" : 16.2496 * degree, "opening" : 0.90336, "pocketAngle" : -17.0175 * degree, "name" : "12 mm E-Clip", "vendor" : "goBILDA", "material" : CARBON_STEEL, "appearance" : BLACK }
+                }
+            }
+        };
+
+/** Each rivet size's body, head, the drill its hole takes, and its mandrel. */
+export const RIVET_SIZES = {
+            RivetSize.IN_1_8 : { "name" : "1/8 in", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch },
+            RivetSize.IN_5_32 : { "name" : "5/32 in", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch },
+            RivetSize.IN_3_16 : { "name" : "3/16 in", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch }
+        };
+
+/** The thickness each grip range holds together. */
+export const RIVET_GRIPS = {
+            RivetGrip.GRIP_1_8 : { "name" : "1/32 to 1/8 in", "minGrip" : 0.03125 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_3_16 : { "name" : "1/8 to 3/16 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.1875 * inch },
+            RivetGrip.GRIP_1_4 : { "name" : "3/16 to 1/4 in", "minGrip" : 0.1875 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_3_8 : { "name" : "1/4 to 3/8 in", "minGrip" : 0.25 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_1_2 : { "name" : "3/8 to 1/2 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch }
+        };
+
+/** What each vendor makes, by vendor, size, and grip: each rivet's body length under its head, and its properties. */
+export const RIVETS = {
+            RivetVendor.GENERIC : {
+                RivetSize.IN_1_8 : {
+                    RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                },
+                RivetSize.IN_5_32 : {
+                    RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
                 }
             }
         };

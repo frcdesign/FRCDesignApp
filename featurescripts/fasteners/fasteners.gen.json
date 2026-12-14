@@ -14854,6 +14854,134 @@
           "material": "Steel"
         }
       ]
+    },
+    "rivet": {
+      "name": "Rivet",
+      "feature": "fastenerRivet",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "size": "IN_1_8",
+            "grip": "GRIP_1_8"
+          },
+          "name": "1/8 in Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_1_8",
+            "grip": "GRIP_3_16"
+          },
+          "name": "1/8 in Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_1_8",
+            "grip": "GRIP_1_4"
+          },
+          "name": "1/8 in Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_1_8",
+            "grip": "GRIP_3_8"
+          },
+          "name": "1/8 in Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_1_8",
+            "grip": "GRIP_1_2"
+          },
+          "name": "1/8 in Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_5_32",
+            "grip": "GRIP_1_8"
+          },
+          "name": "5/32 in Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_5_32",
+            "grip": "GRIP_3_16"
+          },
+          "name": "5/32 in Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_5_32",
+            "grip": "GRIP_1_4"
+          },
+          "name": "5/32 in Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_5_32",
+            "grip": "GRIP_3_8"
+          },
+          "name": "5/32 in Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_5_32",
+            "grip": "GRIP_1_2"
+          },
+          "name": "5/32 in Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_3_16",
+            "grip": "GRIP_1_8"
+          },
+          "name": "3/16 in Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_3_16",
+            "grip": "GRIP_3_16"
+          },
+          "name": "3/16 in Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_3_16",
+            "grip": "GRIP_1_4"
+          },
+          "name": "3/16 in Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_3_16",
+            "grip": "GRIP_3_8"
+          },
+          "name": "3/16 in Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "size": "IN_3_16",
+            "grip": "GRIP_1_2"
+          },
+          "name": "3/16 in Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 6061"
+        }
+      ]
     }
   },
   "vendors": [
@@ -22891,6 +23019,157 @@
       "thickness": 0.001524,
       "finishes": [
         "ZINC_PLATED"
+      ]
+    }
+  ],
+  "rivetSizes": [
+    {
+      "id": "IN_1_8",
+      "name": "1/8 in",
+      "diameter": 0.003175,
+      "holeDiameter": 0.0032639,
+      "headDiameter": 0.00635,
+      "headHeight": 0.001016
+    },
+    {
+      "id": "IN_5_32",
+      "name": "5/32 in",
+      "diameter": 0.00396875,
+      "holeDiameter": 0.0040894,
+      "headDiameter": 0.0079248,
+      "headHeight": 0.00127
+    },
+    {
+      "id": "IN_3_16",
+      "name": "3/16 in",
+      "diameter": 0.0047625,
+      "holeDiameter": 0.0048514,
+      "headDiameter": 0.009525,
+      "headHeight": 0.001524
+    }
+  ],
+  "rivets": [
+    {
+      "vendor": "GENERIC",
+      "size": "IN_1_8",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.006985
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0085725
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01016
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.013335
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01651
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.0079375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.009525
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.0111125
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.0142875
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.0174625
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_3_16",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0104775
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        }
       ]
     }
   ]

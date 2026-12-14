@@ -9,7 +9,7 @@ import(path : "core/coreUtils.fs", version : "");
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
 /**
- * FRCDesign's library fasteners: its screws, washers, nuts, and retainers, generated for FRCDesignApp, FRC's imperial and FTC's
+ * FRCDesign's library fasteners: its screws, washers, nuts, retainers, and rivets, generated for FRCDesignApp, FRC's imperial and FTC's
  * metric. Each is made in a Part Studio of its own, whose configuration sets every parameter and offers only what's
  * made (see fastenerTables.ts), FRC's and FTC's studios each their own sizes, so these dialogs are rarely seen: each
  * is a flat list of enums, with no conditions, which the configuration filters.
@@ -423,6 +423,53 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
 
         cleanup(context, id + "deleteSketches", qCreatedBy(sketchId, EntityType.BODY));
         setFastenerProperties(context, body, retainer);
+    });
+
+/**
+ * A blind rivet, as it's put in: its dome head above the origin, its body below, and the recess its mandrel breaks off in
+ * down its head. Its body is as long as it's sold, unset: its longest grip and the tail that's pulled up to set it.
+ */
+annotation { "Feature Type Name" : "Rivet",
+        "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
+export const fastenerRivet = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is RivetVendor;
+
+        annotation { "Name" : "Size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.size is RivetSize;
+
+        annotation { "Name" : "Grip", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.grip is RivetGrip;
+    }
+    {
+        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "grip"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not make this rivet, change the grip.", ["grip"]);
+        }
+        const rivet = choices.made;
+        const size = RIVET_SIZES[choices.definition.size];
+
+        // 1. Revolve its section
+        const sketchId = id + "profile";
+        const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
+        skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet.length) });
+        skArc(sketch, "dome", rivetDome(size));
+        skSolve(sketch);
+        opRevolve(context, id + "revolve", {
+                    "entities" : qSketchRegion(sketchId),
+                    "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
+                    "angleForward" : 2 * PI * radian
+                });
+        const body = qCreatedBy(id + "revolve", EntityType.BODY);
+
+        // 2. Seat it, under its head
+        addSeatMateConnector(context, id + "mateConnector", body);
+
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setFastenerProperties(context, body, rivet);
     });
 
 predicate vendorPredicate(definition is map)
@@ -906,6 +953,47 @@ function addNutThread(context is Context, id is Id, nut is Query, size is map, h
 
     addCosmeticThreadAttribute(context, bore, createCosmeticThreadDataFromEntity(
                 coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), height / meter, size.threadPitch / meter));
+}
+
+// A rivet's head: its rim's height, of the head's, below the dome; its mandrel's recess, of the head's height
+const RIVET_HEAD_RIM = 0.2;
+const RIVET_RECESS = 0.5;
+// Its tail's chamfer, of its diameter
+const RIVET_TAIL_CHAMFER = 0.05;
+
+/**
+ * A rivet's profile in `PROFILE_PLANE`: from its head's rim, down under its head and its body, up the axis into its
+ * mandrel's recess, and out to where `rivetDome` meets it.
+ */
+export function rivetProfile(size is map, length is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const radius = size.diameter / 2;
+    const chamfer = RIVET_TAIL_CHAMFER * size.diameter;
+    const dome = rivetDome(size);
+    const recess = dome.start[1] - RIVET_RECESS * size.headHeight;
+    return [dome.end, vector(size.headDiameter / 2, zero), vector(radius, zero), vector(radius, -length + chamfer),
+            vector(radius - chamfer, -length), vector(zero, -length), vector(zero, recess), vector(size.mandrelDiameter / 2, recess),
+            dome.start];
+}
+
+/**
+ * A rivet's dome: an arc centered on the axis, peaking at the head's height, from the mandrel's recess out to the top of
+ * its rim.
+ */
+export function rivetDome(size is map) returns map
+{
+    const rimRadius = size.headDiameter / 2;
+    const rim = RIVET_HEAD_RIM * size.headHeight;
+    // Equally far from the rim's top and the dome's peak on the axis
+    const height = (size.headHeight ^ 2 - rimRadius ^ 2 - rim ^ 2) / (2 * (size.headHeight - rim));
+    const radius = size.headHeight - height;
+    const inner = size.mandrelDiameter / 2;
+    const start = vector(inner, height + sqrt(radius ^ 2 - inner ^ 2));
+    const end = vector(rimRadius, rim);
+    const center = vector(0 * meter, height);
+    const middle = center + radius * normalize(normalize(start - center) + normalize(end - center));
+    return { "start" : start, "mid" : middle, "end" : end };
 }
 
 /**

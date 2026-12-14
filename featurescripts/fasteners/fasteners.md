@@ -3,7 +3,7 @@
 ## Summary
 
 FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them from the library and into assemblies: `fastenerScrew`,
-`fastenerWasher`, and `fastenerNut`, each built in a Part Studio of its own whose configuration sets every
+`fastenerWasher`, `fastenerNut`, and `fastenerRivet`, each built in a Part Studio of its own whose configuration sets every
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API, with WCP's and AndyMark's screws from
 their stores in `vendor/stores.json`, both refreshed by `npx tsx featurescripts/fasteners/fastenerTables.ts
@@ -15,7 +15,7 @@ FTC's metric fasteners (M3 and M4, from McMaster-Carr, goBILDA, REV, and AndyMar
 same features and tables, offered by Part Studios of their own: a second part set (`[parts.ftcFasteners]`),
 which `ftcFastenerTables.ts` configures from `fastenerTables.ts`'s `FTC` catalog, writing its manifest,
 `ftcFasteners.gen.json`, and released into ConfigLib's document. Each set's studios offer its own sizes alone, so FRC's
-offer what they did before FTC's.
+offer what they did before FTC's. FTC's make no rivets, so its set has no Rivet studio (`Catalog.kinds`).
 
 `fastenerRetainer` (e-clips and retaining rings) is released beside the shafts it goes on, not the fasteners: its Part
 Studio, Retention ring, is two more part sets. `[parts.retainers]` is FRC's, configured by `retainerTables.ts`,
@@ -24,7 +24,7 @@ configured by `ftcRetainerTables.ts`, writing `ftcRetainers.gen.json`, and relea
 `fastenerTables.ts`'s `FASTENER_KINDS` and `RETAINER_KINDS` say which studios each kind of set releases.
 
 Unreleased. It's a part set (`[parts.fasteners]`, see docs/featurescripts/parts.md), not released to the frontend document:
-its Part Studios (Screw, Washer, and Nut) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
+its Part Studios (Screw, Washer, Nut, and Rivet) are built from `fastenerTables.ts`'s `STUDIOS`, never by hand. `fs build
 fasteners` builds them in the backend document as `Screw (TEST)` and so on, to try a change, and `fs release fasteners`
 releases them into its frontend, FRCDesignLib's Fasteners document, recording where they are in
 `fastenerTables.studios.json`, which the manifest's locations come from.
@@ -37,6 +37,7 @@ releases them into its frontend, FRCDesignLib's Fasteners document, recording wh
 | `fastenerWasher` | Washer | A washer from FRCDesign's library, from the origin up. |
 | `fastenerNut` | Nut | A nut from FRCDesign's library, seated at the origin. |
 | `fastenerRetainer` | Retention ring | An e-clip or retaining ring from FRCDesign's library, from the origin up. |
+| `fastenerRivet` | Rivet | A blind rivet from FRCDesign's library, seated at the origin. |
 
 Each description ends with the credit.
 
@@ -49,6 +50,7 @@ Each description ends with the credit.
 | Selected vendor does not make this nut, change the type. (error) | The vendor makes no nut of this size and type | Type | none |
 | Selected vendor does not make this nut in this finish, change the finish. (error) | The type is made in other finishes, but not this one | Finish | none |
 | Selected vendor does not make this retention ring for this shaft, change the shaft size. (error) | The vendor makes no retention ring of this type for this shaft | Shaft size | none |
+| Selected vendor does not make this rivet, change the grip. (error) | The vendor makes no rivet of this size and grip | Grip | none |
 
 The configurations only offer what's made, so these show only in the features' own dialogs.
 
@@ -57,6 +59,7 @@ The configurations only offer what's made, so these show only in the features' o
 | Screw | `<size> x <length> <head> Screw`, e.g. `#10-32 x 1/2 in Button Head Screw`, with any finish but black, and fully threaded, after it: `... Socket Head Screw (Zinc plated)`, `... (Fully threaded)` |
 | Washer | `<size> Washer (<type>)`, e.g. `#10 Washer (1/2 in OD x 0.049 in)`, with any finish but black after the type: `(7/16 in OD x 0.03 in, Stainless steel)`, `(3/4 in OD x 0.062 in, Zinc plated)` |
 | Nut | `<size> <type> Nut`, e.g. `#10-32 Thin Nylock Nut` |
+| Rivet | `<size> Rivet (<grip> grip)`, e.g. `3/16 in Rivet (3/16 to 1/4 in grip)` |
 | FTC screw | `<size> x <length> <head> Screw (<finish>)`, by its size alone, with its finish but for Generic's: `M4 x 10 mm Socket Head Screw (Stainless steel)`, `M4 x 30 mm Socket Head Screw (Black, fully threaded)`, `M3 x 8 mm Hex Head Screw (Zinc plated)` |
 | FTC washer | As FRC's, with any finish but zinc plated after the type: `M3 Washer (7 mm OD x 0.5 mm, Stainless steel)` |
 | FTC nut | `<size> <type> Nut`, with any finish but zinc plated after it: `M4 Nylock Nut (Stainless steel)` |
@@ -151,11 +154,26 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
    (`retainingRingHole`): its fillets are computed (`filletToCircle`), not solved or added after.
 2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
 
+`fastenerRivet` makes FRC's blind rivets: aluminum, dome headed, 1/8, 5/32, and 3/16 in, each in five grip ranges
+named for their longest grip, as IFI-114's dash numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in). Generic alone makes
+them, with no part numbers. Its dialog asks Vendor, Size, and Grip; Vendor has one option, so the configuration leaves
+it out. The default is 3/16 in, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its dimensions are
+IFI-114's nominal ones (`RIVET_SIZES`): head diameter and height, the drill its hole takes (#30, #20, and #11), and the
+mandrel's stem. It's built unset, its body 1.2 diameters longer than its longest grip (`rivetLength`), as sold.
+
+1. Revolves its profile (`rivetProfile`, in `PROFILE_PLANE`): its head above the origin, a short rim under a dome
+   (`rivetDome`, an arc centered on the axis), and its body below, its tail chamfered. The mandrel's stem breaks off in
+   a recess down the head, half the head's height deep.
+2. Adds the mate connector under its head, deletes the sketch, and names the part, aluminum in the aluminum finish's
+   medium grey.
+
 Threads are cosmetic: the parts are for fit and clearance.
 
 There are no `try`s.
 
 ## Issues found
+
+- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model.
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.

@@ -336,7 +336,7 @@ describe("fastener configuration rules", () => {
         sameSet(DEFINITION.FRC.screws.keys().map((key) => key[1]), DEFINITION.IMPERIAL);
         sameSet(DEFINITION.FTC.screws.keys().map((key) => key[1]), DEFINITION.METRIC);
         expect(FTC_MANIFEST.sizes.map((size: any) => size.id)).toEqual(["M3", "M4"]);
-        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
+        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet"]);
         sameSet(Object.keys(FTC_DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
         const retainers = (catalog: typeof DEFINITION.FRC) => new Set(catalog.retainers.keys().map((key) => joined(key.slice(1))));
         expect(retainers(DEFINITION.FRC)).toEqual(
@@ -501,6 +501,42 @@ describe("fastener configuration rules", () => {
         expect(count("opMateConnector(") + count("addSeatMateConnector(")).toBe(named.length);
         for (const id of named) expect(body).toContain(`id + "${id}"`);
         expect(body.includes("for (") || body.includes("while (")).toBe(false);
+    });
+});
+
+describe("rivets", () => {
+    const INCH = 0.0254;
+
+    it("lists every grip of every size, longer than its grip by the tail", () => {
+        expect(MANIFEST.rivetSizes.map((size: any) => size.id)).toEqual(["IN_1_8", "IN_5_32", "IN_3_16"]);
+        const sizes = new Map<string, any>(MANIFEST.rivetSizes.map((size: any) => [size.id, size]));
+        for (const rivet of MANIFEST.rivets) {
+            const size = sizes.get(rivet.size);
+            expect(rivet.grips.map((grip: any) => grip.id)).toEqual(["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"]);
+            for (const grip of rivet.grips) {
+                expect(grip.minGrip).toBeLessThan(grip.maxGrip);
+                expect(grip.length).toBeCloseTo(grip.maxGrip + 1.2 * size.diameter, 9);
+            }
+            for (const [shorter, longer] of rivet.grips.slice(1).map((grip: any, i: number) => [rivet.grips[i], grip])) {
+                expect(longer.minGrip).toBeCloseTo(shorter.maxGrip, 9);
+            }
+            expect(size.holeDiameter).toBeGreaterThan(size.diameter);
+        }
+        expect(sizes.get("IN_3_16").holeDiameter).toBeCloseTo(0.191 * INCH, 9);
+    });
+
+    it("has one studio record per size and grip, in aluminum", () => {
+        const records = MANIFEST.studios.rivet.records;
+        expect(records).toHaveLength(15);
+        expect(records.every((record: any) => !("vendor" in record.values) && record.material === "Aluminum - 6061")).toBe(true);
+        expect(records.find((record: any) => record.values.size === "IN_3_16" && record.values.grip === "GRIP_1_4").name).toBe(
+            "3/16 in Rivet (3/16 to 1/4 in grip)"
+        );
+    });
+
+    it("is FRC's alone", () => {
+        expect(FTC_MANIFEST.rivets ?? []).toEqual([]);
+        expect(FTC_MANIFEST.studios.rivet).toBeUndefined();
     });
 });
 

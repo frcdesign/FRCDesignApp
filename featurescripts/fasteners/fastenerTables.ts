@@ -1204,6 +1204,88 @@ export function retainerName(type: string, size: string): string {
     return `${RetainerSize.names![size]} ${RETAINER_NAMES[type]}`;
 }
 
+// Rivets: FRC's aluminum blind rivets, dome headed with a steel mandrel, by diameter and grip range. Dimensions are
+// IFI-114's nominal ones, not measured from a vendor's model: a body 1.2 diameters longer than its longest grip
+
+export class RivetDimensions {
+    constructor(
+        readonly diameter: Fraction,
+        readonly headDiameter: number,
+        readonly headHeight: number,
+        /** The drill its hole takes, which it fits through */
+        readonly holeDiameter: number,
+        /** Of the mandrel's stem, whose broken end sits in the head */
+        readonly mandrelDiameter: number
+    ) {}
+
+    /** What its body stands past its longest grip, to make its tail. */
+    get tailAllowance(): number {
+        return 1.2 * this.diameter.toNumber();
+    }
+}
+
+export const RIVET_SIZES: Record<string, RivetDimensions> = {
+    // #30, #20, and #11 drills
+    IN_1_8: new RivetDimensions(F(1, 8), 0.25, 0.04, 0.1285, 0.077),
+    IN_5_32: new RivetDimensions(F(5, 32), 0.312, 0.05, 0.161, 0.09),
+    IN_3_16: new RivetDimensions(F(3, 16), 0.375, 0.06, 0.191, 0.11)
+};
+export const RivetSize = new Enum("RivetSize", Object.keys(RIVET_SIZES), { IN_1_8: "1/8 in", IN_5_32: "5/32 in", IN_3_16: "3/16 in" });
+
+/** The thickness of what a rivet holds together: past the last range's longest, up to its own. */
+export class RivetGripRange {
+    constructor(
+        readonly min: Fraction,
+        readonly max: Fraction
+    ) {}
+
+    get name(): string {
+        return `${this.min.toString()} to ${this.max.toString()} in`;
+    }
+}
+
+// Each named for its longest grip, as IFI-114's dash numbers are
+export const RIVET_GRIPS: Record<string, RivetGripRange> = {
+    GRIP_1_8: new RivetGripRange(F(1, 32), F(1, 8)),
+    GRIP_3_16: new RivetGripRange(F(1, 8), F(3, 16)),
+    GRIP_1_4: new RivetGripRange(F(3, 16), F(1, 4)),
+    GRIP_3_8: new RivetGripRange(F(1, 4), F(3, 8)),
+    GRIP_1_2: new RivetGripRange(F(3, 8), F(1, 2))
+};
+export const RivetGrip = new Enum(
+    "RivetGrip",
+    Object.keys(RIVET_GRIPS),
+    Object.fromEntries(Object.entries(RIVET_GRIPS).map(([id, grip]) => [id, grip.name]))
+);
+
+/** A rivet's body, under its head: its longest grip and its tail. */
+export function rivetLength(size: string, grip: string): number {
+    return RIVET_GRIPS[grip]!.max.toNumber() + RIVET_SIZES[size]!.tailAllowance;
+}
+
+// Aluminum bodies; the mandrel's steel left in the head is too little to weigh
+export const RIVET_MATERIAL = MATERIALS.Aluminum!;
+export const RIVET_FINISH = "ALUMINUM";
+
+// By vendor, size, and grip. Generic alone, without part numbers, makes every one
+export const RIVET_STOCK = new KeyMap<Key, Stock>(
+    keyOf,
+    Object.keys(RIVET_SIZES).flatMap((size) =>
+        Object.keys(RIVET_GRIPS).map((grip): [Key, Stock] => [["GENERIC", size, grip], new Stock(null, null, RIVET_MATERIAL)])
+    )
+);
+
+export const RivetVendor = new Enum(
+    "RivetVendor",
+    FastenerVendor.values.filter((vendor) => RIVET_STOCK.keys().some((key) => key[0] === vendor)),
+    FastenerVendor.names
+);
+
+/** e.g. `3/16 in Rivet (1/8 to 3/16 in grip)`. */
+export function rivetName(size: string, grip: string): string {
+    return `${RivetSize.names![size]} Rivet (${RIVET_GRIPS[grip]!.name} grip)`;
+}
+
 // What each part is called and sold as: the features set these, and FRCDesignApp indexes the same records
 
 export const SIZES_BY_ID: Record<string, Size | MetricSize> = Object.fromEntries(ALL_SIZES.map((size) => [size.id, size]));
@@ -1308,6 +1390,8 @@ export interface Defaults {
     nut: [string, string, string, string];
     washer: [string, string, string, string];
     retainer: [string, string, string];
+    /** FRC's alone: FTC's part sets make no rivets. */
+    rivet?: [string, string, string];
 }
 
 type RecordKey = readonly (string | boolean)[];
@@ -1325,10 +1409,12 @@ export class Catalog {
     readonly nuts: KeyMap<Key, Stock>;
     readonly washers: KeyMap<Key, Washer>;
     readonly retainers: KeyMap<Key, Stock>;
+    readonly rivets: KeyMap<Key, Stock>;
     readonly screwTable: LookupTable;
     readonly nutTable: LookupTable;
     readonly washerTable: LookupTable;
     readonly retainerTable: LookupTable;
+    readonly rivetTable: LookupTable | null;
     readonly studios: Record<string, ConfiguredStudio>;
     readonly records: Record<string, Records>;
 
@@ -1358,6 +1444,8 @@ export class Catalog {
         this.nutTable = new LookupTable(["vendor", "size", "type", "finish"], this.nuts.keys());
         this.washerTable = new LookupTable(["vendor", "size", "type", "finish"], this.washers.keys());
         this.retainerTable = new LookupTable(["vendor", "type", "size"], this.retainers.keys());
+        this.rivets = nutsMap(defaults.rivet ? RIVET_STOCK.items() : []);
+        this.rivetTable = defaults.rivet ? new LookupTable(["vendor", "size", "grip"], this.rivets.keys()) : null;
         this.studios = {
             // Nearly every length is in one finish, so Length's conditions are smallest split by finish first
             screw: new ConfiguredStudio({
@@ -1382,14 +1470,30 @@ export class Catalog {
                 tab: "Retention ring",
                 mateConnector: "mateConnector",
                 topMateConnector: "topMateConnector"
-            })
+            }),
+            ...(defaults.rivet
+                ? {
+                      rivet: new ConfiguredStudio({
+                          name: "rivet",
+                          feature: "fastenerRivet",
+                          inputs: this.rivetInputs(defaults.rivet),
+                          mateConnector: "mateConnector"
+                      })
+                  }
+                : {})
         };
         this.records = {
             screw: this.screwRecords(),
             nut: this.nutRecords(),
             washer: this.washerRecords(),
-            retainer: this.retainerRecords()
+            retainer: this.retainerRecords(),
+            rivet: this.rivetRecords()
         };
+    }
+
+    /** The fastener kinds it has studios for: FTC's has no rivet. */
+    get kinds(): string[] {
+        return FASTENER_KINDS.filter((kind) => kind in this.studios);
     }
 
     private screwInputs([vendor, size, head, finish, length]: Defaults["screw"]): Input[] {
@@ -1449,6 +1553,15 @@ export class Catalog {
             table.input(list("vendor", "Vendor", RetainerVendor, "vendor", vendor)),
             table.input(list("type", "Type", RetainerType, "retainerType", type)),
             table.input(list("size", "Shaft size", RetainerSize, "size", size))
+        ];
+    }
+
+    private rivetInputs([vendor, size, grip]: [string, string, string]): Input[] {
+        const table = this.rivetTable!;
+        return [
+            table.input(list("vendor", "Vendor", RivetVendor, "vendor", vendor)),
+            table.input(list("size", "Size", RivetSize, "size", size)),
+            table.input(list("grip", "Grip", RivetGrip, "grip", grip))
         ];
     }
 
@@ -1516,6 +1629,15 @@ export class Catalog {
         );
     }
 
+    private rivetRecords(): Records {
+        return recordsMap(
+            this.rivets.items().map(([key, stock]): [RecordKey, Record_] => {
+                const [vendor, size, grip] = key as [string, string, string];
+                return [key, new Record_(this.rivetTable!.shown(key), rivetName(size, grip), vendor, stock, RIVET_FINISH)];
+            })
+        );
+    }
+
     washerFinishes(vendor: string, size: string, type: string): string[] {
         return this.washers.keys().filter(([v, s, t]) => v === vendor && s === size && t === type).map((key) => key[3]!);
     }
@@ -1534,7 +1656,9 @@ export const FRC = new Catalog(IMPERIAL, {
     nut: ["MCMASTER", "NO_10_32", "NYLOCK", FRC_NUT_FINISH],
     washer: ["MCMASTER", "NO_10_32", "OD_7_16_X_0_03", "STAINLESS"],
     // FRCDesign's E-Clip's size
-    retainer: ["GENERIC", "E_CLIP", "IN_1_2"]
+    retainer: ["GENERIC", "E_CLIP", "IN_1_2"],
+    // Through a 1/8 in plate and a 1/8 in tube wall
+    rivet: ["GENERIC", "IN_3_16", "GRIP_1_4"]
 });
 // FTC's, from what's inserted most from ConfigLib (docs/featurescripts/ftc-fasteners.md): M4 socket heads, nylocks and washers, from the
 // first vendor making each, in its cheapest finish; ConfigLib doesn't count lengths
@@ -1556,9 +1680,9 @@ export const SCREW_TABLE = FRC.screwTable;
 export const NUT_TABLE = FRC.nutTable;
 export const WASHER_TABLE = FRC.washerTable;
 // Which studios each kind of part set releases: fasteners into the fasteners documents, retainers into the shafts'
-export const FASTENER_KINDS = ["screw", "nut", "washer"];
+export const FASTENER_KINDS = ["screw", "nut", "washer", "rivet"];
 export const RETAINER_KINDS = ["retainer"];
-export const STUDIOS = Object.fromEntries(FASTENER_KINDS.map((kind) => [kind, FRC.studios[kind]!]));
+export const STUDIOS = Object.fromEntries(FRC.kinds.map((kind) => [kind, FRC.studios[kind]!]));
 export const RECORDS = FRC.records;
 export const SCREW_RECORDS = RECORDS.screw!;
 export const NUT_RECORDS = RECORDS.nut!;
@@ -1732,6 +1856,9 @@ export const CONTENTS = [
     RetainerType,
     RetainerVendor,
     RetainerSize,
+    RivetVendor,
+    RivetSize,
+    RivetGrip,
     new Constant("FASTENER_SIZES", map(ALL_SIZES.map((size) => [FastenerSize.get(size.id), sizeFields(size)]), 8)),
     new Constant(
         "SCREW_HEADS",
@@ -1789,6 +1916,44 @@ export const CONTENTS = [
             [RetainerVendor, RetainerType, RetainerSize],
             retainerFields
         )
+    ),
+    documented(
+        "Each rivet size's body, head, the drill its hole takes, and its mandrel.",
+        "RIVET_SIZES",
+        map(
+            Object.entries(RIVET_SIZES).map(([id, size]) => [
+                RivetSize.get(id),
+                fields({
+                    name: string(RivetSize.names![id]!),
+                    diameter: inches(size.diameter),
+                    headDiameter: inches(size.headDiameter),
+                    headHeight: inches(size.headHeight),
+                    holeDiameter: inches(size.holeDiameter),
+                    mandrelDiameter: inches(size.mandrelDiameter)
+                })
+            ]),
+            8
+        )
+    ),
+    documented(
+        "The thickness each grip range holds together.",
+        "RIVET_GRIPS",
+        map(
+            Object.entries(RIVET_GRIPS).map(([id, grip]) => [
+                RivetGrip.get(id),
+                fields({ name: string(grip.name), minGrip: inches(grip.min), maxGrip: inches(grip.max) })
+            ]),
+            8
+        )
+    ),
+    documented(
+        "What each vendor makes, by vendor, size, and grip: each rivet's body length under its head, and its properties.",
+        "RIVETS",
+        nested(
+            ALL_RECORDS.rivet!.items().map(([key, record]): [RecordKey, [RecordKey, Record_]] => [key, [key, record]]),
+            [RivetVendor, RivetSize, RivetGrip],
+            ([key, record]) => fields({ length: inches(rivetLength(key[1] as string, key[2] as string)), ...record.fields() })
+        )
     )
 ];
 
@@ -1837,7 +2002,7 @@ export function manifest(
     const screwFinishes = [...first, ...ScrewFinish.values.filter((finish) => !first.includes(finish))];
     return {
         source: `featurescripts/fasteners/${source}`,
-        studios: studioManifests(catalog, FASTENER_KINDS, locations),
+        studios: studioManifests(catalog, catalog.kinds, locations),
         vendors: FastenerVendor.values.filter((id) => vendors.has(id)).map((id) => ({ id, name: FastenerVendor.names![id] })),
         sizes: sizes.map((size) => ({
             id: size.id,
@@ -1908,7 +2073,35 @@ export function manifest(
                 outerDiameter: meters(washer.outerDiameter, washer.unit),
                 thickness: meters(washer.thickness, washer.unit),
                 finishes: catalog.washerFinishes(vendor!, size!, type!)
+            })),
+        ...(catalog.rivetTable ? rivetCatalog(catalog) : {})
+    };
+}
+
+/** The rivets' sizes and grips, which Auto Assembly picks a rivet for each hole by. */
+function rivetCatalog(catalog: Catalog): Record<string, unknown> {
+    const bySize = new KeyMap<Key, Key[]>(keyOf);
+    for (const key of catalog.rivets.keys()) bySize.setDefault(key.slice(0, 2), () => []).push(key);
+    return {
+        rivetSizes: Object.entries(RIVET_SIZES).map(([id, size]) => ({
+            id,
+            name: RivetSize.names![id],
+            diameter: meters(size.diameter),
+            holeDiameter: meters(size.holeDiameter),
+            headDiameter: meters(size.headDiameter),
+            headHeight: meters(size.headHeight)
+        })),
+        rivets: bySize.items().map(([[vendor, size], keys]) => ({
+            vendor,
+            size,
+            grips: keys.map(([, , grip]) => ({
+                id: grip,
+                name: RivetGrip.names![grip!],
+                minGrip: meters(RIVET_GRIPS[grip!]!.min),
+                maxGrip: meters(RIVET_GRIPS[grip!]!.max),
+                length: meters(rivetLength(size!, grip!))
             }))
+        }))
     };
 }
 
