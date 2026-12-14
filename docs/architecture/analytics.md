@@ -1196,7 +1196,8 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   which is the app being opened rather than the page it resumes into, a
   version run, which acts on the Onshape document the app was launched from,
   an Auto Assembly run, which acts on the assembly it was launched in,
-  a FeatureScript add, and a report about the app itself or the FeatureScripts. A report from somebody signed out has
+  a FeatureScript add, and a report about the app itself or the FeatureScripts.
+- A report or a generated part's download from somebody signed out has
   `user_id` `signed-out` (`SIGNED_OUT_USER_ID`).
 
 **D1**, in `features/analytics/schema.ts` (kept apart from `db/schema.ts`, since
@@ -1221,6 +1222,9 @@ no foreign key crosses between them):
   `daily_target_metrics` and `daily_insertable_metrics` split by `UseTarget`:
   an insert's target tab type (`PARTSTUDIO`, `ASSEMBLY`, the same strings as
   `ElementType`), or `DOWNLOAD`. The targets sum to the uses.
+- A signed-out use writes every library rollup but those that name a person:
+  `daily_user_activity`, `user_stats`, `daily_insertable_users` and
+  `daily_feature_users`. It makes no `users` record.
 - `insertable_stats` and `user_stats` count every use in `insert_count`, and
   `insertable_stats` dates them in `first_inserted_at` and `last_inserted_at`;
   the code reads them as `useCount`, `firstUsedAt` and `lastUsedAt`.
@@ -1671,6 +1675,9 @@ value.
   for them together. A separate set of download rollups would leave every part
   and option looking less used than it is. `UseTarget` keeps downloads apart
   where the split matters, without a column per kind.
+- **Signed out is nobody.** A generated part downloads signed out, and the use
+  counts toward the part and the library. One shared `signed-out` id would read
+  as a single, very busy person, so it is left out of every count of people.
 - **Uses count parts, not actions.** The headline numbers say how much of the
   library ends up in people's work, so a run that places 120 screws adds 120,
   and grows them as automation places more. A part's counts, its rank and its

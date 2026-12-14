@@ -33,8 +33,8 @@ export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
         return null;
     }
 
-    // The export runs as the caller, since Onshape refuses an unsigned one.
-    if (!signedIn) {
+    // Onshape's export runs as the caller; a generated part's file needs nothing of Onshape.
+    if (!signedIn && !insertable.isGenerated) {
         return (
             <Button
                 variant="filled"

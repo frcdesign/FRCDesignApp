@@ -367,7 +367,6 @@
     "downloadStepFailed": "Unexpectedly failed to download {name}.",
     "downloadStepPreparing": "Preparing {name}...",
     "downloadStepUnbuildable": "Failed to build {name} in this configuration.",
-    "downloadStepRenderFailed": "Failed to save {name}'s STEP file.",
     "dashboardMetricUses": "Total uses",
     "dashboardMetricIntoAssembly": "Into an assembly",
     "dashboardMetricOfUses": "% of uses",

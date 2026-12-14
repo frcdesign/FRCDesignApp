@@ -11,6 +11,7 @@ import {
     stepExportFilePath
 } from "@backend/features/download/contract";
 import { type InsertableOut } from "@backend/features/library/contract";
+import { PartFileKind } from "@backend/features/generated-parts/render-contract";
 import { UseSource } from "@backend/features/analytics/usage";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -30,7 +31,7 @@ vi.mock("../../../lib/library", () => ({
 
 vi.mock("../../generated-parts/renderer", async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    renderMissing: vi.fn(() => Promise.resolve())
+    renderMissing: vi.fn(() => Promise.resolve({}))
 }));
 
 vi.mock("../../../lib/api-client", () => ({
@@ -125,14 +126,17 @@ function launchInOnshape() {
 
 describe("DownloadStepButton", () => {
     let savedFiles: string[];
+    let savedNames: string[];
 
     beforeEach(() => {
         savedFiles = [];
+        savedNames = [];
         // Access data stays what each test seeds.
         mockExportStates();
         vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(
             function (this: HTMLAnchorElement) {
                 savedFiles.push(this.getAttribute("href") ?? "");
+                if (this.download) savedNames.push(this.download);
             }
         );
     });
@@ -209,14 +213,45 @@ describe("DownloadStepButton", () => {
         expect(statusPolls()).toBe(0);
     });
 
-    it("renders a generated part's missing file here, then saves the stored one", async () => {
+    it("renders a generated part's missing file here and saves it, signed out", async () => {
         const user = userEvent.setup();
-        vi.mocked(apiPost)
-            .mockResolvedValueOnce({ kind: StepExportKind.RENDER })
-            .mockResolvedValueOnce({
-                kind: StepExportKind.STORED,
-                url: "/api/step-file/insertable/ins?v=mv"
-            });
+        const step = new TextEncoder().encode("ISO-10303-21;");
+        vi.mocked(renderMissing).mockResolvedValueOnce({
+            [PartFileKind.STEP]: step
+        });
+        vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:step");
+        vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.RENDER,
+            url: "/api/step-file/insertable/ins?v=mv"
+        });
+        seedAccess(false);
+        renderWithProviders(
+            <DownloadStepButton
+                insertable={{ ...INSERTABLE, isGenerated: true }}
+                selection={{ size: "2" }}
+                isFavorite
+                source={UseSource.SEARCH}
+            />,
+            queryClient
+        );
+
+        await user.click(screen.getByText("Download STEP"));
+
+        await waitFor(() => expect(savedFiles).toEqual(["blob:step"]));
+        expect(savedNames).toEqual(["Bearing.step"]);
+        expect(renderMissing).toHaveBeenCalledWith("ins", { size: "2" });
+        expect(apiPost).toHaveBeenCalledTimes(1);
+        expect(statusPolls()).toBe(0);
+    });
+
+    it("saves the stored file when the cache had a render's STEP file", async () => {
+        const user = userEvent.setup();
+        vi.mocked(renderMissing).mockResolvedValueOnce({});
+        vi.mocked(apiPost).mockResolvedValue({
+            kind: StepExportKind.RENDER,
+            url: "/api/step-file/insertable/ins?v=mv"
+        });
         seedAccess(true);
         renderWithProviders(
             <DownloadStepButton
@@ -233,9 +268,7 @@ describe("DownloadStepButton", () => {
         await waitFor(() =>
             expect(savedFiles).toEqual(["/api/step-file/insertable/ins?v=mv"])
         );
-        expect(renderMissing).toHaveBeenCalledWith("ins", { size: "2" });
-        expect(apiPost).toHaveBeenCalledTimes(2);
-        expect(statusPolls()).toBe(0);
+        expect(apiPost).toHaveBeenCalledTimes(1);
     });
 
     it("is a menu item inside Onshape instead", async () => {
@@ -265,6 +298,25 @@ describe("DownloadStepButton", () => {
                 source: UseSource.BROWSE
             }
         });
+    });
+
+    it("offers a generated part's download inside Onshape, signed out", () => {
+        launchInOnshape();
+        seedAccess(false);
+        renderWithProviders(
+            <Menu opened>
+                <Menu.Dropdown>
+                    <DownloadStepMenuSection
+                        insertable={{ ...INSERTABLE, isGenerated: true }}
+                        isFavorite={false}
+                        source={UseSource.BROWSE}
+                    />
+                </Menu.Dropdown>
+            </Menu>,
+            queryClient
+        );
+
+        expect(screen.getByText("Download STEP")).toBeTruthy();
     });
 
     it("leaves the menu to the footer button outside Onshape", () => {

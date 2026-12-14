@@ -116,8 +116,12 @@ export async function recordInserts(
     );
 }
 
-/** As `trackInsert`, for a STEP export Onshape has accepted. */
-export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
+/** As `trackInsert`, for a STEP export Onshape has accepted, or a generated part's file served or rendered. */
+export function trackDownload(
+    c: AppContext,
+    event: UseEvent,
+    signedIn: boolean
+): Promise<void> {
     return runInBackground(c, "record a download", async () =>
         record(
             c.env,
@@ -125,7 +129,7 @@ export function trackDownload(c: AppContext, event: UseEvent): Promise<void> {
                 ...columnsOfUse(
                     EventType.DOWNLOAD,
                     event,
-                    await c.var.getUserId()
+                    signedIn ? await c.var.getUserId() : SIGNED_OUT_USER_ID
                 ),
                 targetElementType: null,
                 isQuickInsert: null,

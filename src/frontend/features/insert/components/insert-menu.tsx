@@ -139,7 +139,8 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         <>
             <AppModalTop>
                 <Stack gap="sm">
-                    <GetAppCallout />
+                    {/* A generated part downloads without the app. */}
+                    {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}

@@ -195,8 +195,8 @@ Onshape for nothing:
 4. The files are kept in Cache Storage. With a ticket, each missing kind is
    uploaded: `PUT /api/generated-parts/files/<kind>`, with the ticket and the
    body's SHA-256. Without one, the insert menu's preview shows the large
-   file from this browser (`loadRenderedHere`), and the server's cache
-   stays as it was.
+   file from this browser (`loadRenderedHere`), a download saves its STEP
+   file, and the server's cache stays as it was.
 5. The server accepts an upload only when all of these hold:
     - the session is valid;
     - the ticket was signed by the Worker, hasn't expired, and hasn't been
@@ -328,8 +328,9 @@ insert and fasten switch. The library list's rows don't mark it.
 - **A Worker never renders.** OpenCascade's heap exceeds an isolate's 128 MB.
   The browser renders on demand, and a Container fills gaps.
 - **Signed out renders, but doesn't upload.** The render needs nothing of
-  Onshape, so a signed-out preview shows the configuration picked. An upload
-  writes a file nobody can replace, so it takes a signed-in writer.
+  Onshape, so a signed-out preview shows the configuration picked, and a
+  signed-out download saves the file drawn ([download.md](./download.md)). An
+  upload writes a file nobody can replace, so it takes a signed-in writer.
 - **Browser uploads are trusted.** A ticket names the exact key, and the Worker
   signs it. The server checks the session, the hash and the file's kind. A bad
   upload can only fill a key nobody had rendered, and the first write wins.
