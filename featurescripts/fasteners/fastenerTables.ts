@@ -1254,7 +1254,15 @@ export const RIVET_SIZES: Record<string, RivetDimensions> = {
     IN_5_32: new RivetDimensions(F(5, 32), 0.312, 0.05, 0.161, 0.09),
     IN_3_16: new RivetDimensions(F(3, 16), 0.375, 0.06, 0.191, 0.11)
 };
-export const RivetSize = new Enum("RivetSize", Object.keys(RIVET_SIZES), { IN_1_8: "1/8 in", IN_5_32: "5/32 in", IN_3_16: "3/16 in" });
+const RIVET_DIAMETER_NAMES: Record<string, string> = { IN_1_8: "1/8 in", IN_5_32: "5/32 in", IN_3_16: "3/16 in" };
+// The screw whose clearance hole each fits, which is how FRC names a hole
+const RIVET_HOLE_NAMES: Record<string, string> = { IN_1_8: "#4", IN_5_32: "#8", IN_3_16: "#10" };
+/** e.g. `3/16 in (#10)`. */
+export const RivetSize = new Enum(
+    "RivetSize",
+    Object.keys(RIVET_SIZES),
+    Object.fromEntries(Object.keys(RIVET_SIZES).map((id) => [id, `${RIVET_DIAMETER_NAMES[id]} (${RIVET_HOLE_NAMES[id]})`]))
+);
 
 /** The thickness of what a rivet holds together. */
 export class RivetGripRange {
@@ -1381,7 +1389,7 @@ export const RivetVendor = new Enum(
 
 /** e.g. `3/16 in Rivet (1/8 to 3/16 in grip)`. */
 export function rivetName(size: string, grip: string): string {
-    return `${RivetSize.names![size]} Rivet (${RIVET_GRIPS[grip]!.name} grip)`;
+    return `${RIVET_DIAMETER_NAMES[size]} Rivet (${RIVET_GRIPS[grip]!.name} grip)`;
 }
 
 // What each part is called and sold as: the features set these, and FRCDesignApp indexes the same records

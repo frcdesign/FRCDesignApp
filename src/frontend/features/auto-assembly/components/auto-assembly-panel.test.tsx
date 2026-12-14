@@ -859,7 +859,7 @@ describe("AutoAssemblyPanel", () => {
             SETTLED
         );
 
-        await choose("Size", "5/32 in");
+        await choose("Size", "5/32 in (#8)");
         useAutoAssemblyStore.getState().followRivet({ size: "IN_1_8" });
         expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
     });
@@ -910,7 +910,7 @@ describe("AutoAssemblyPanel", () => {
             options: { fastener: FastenerType.RIVET, rivet: { size: "IN_1_8" } }
         });
 
-        await choose("Size", "5/32 in");
+        await choose("Size", "5/32 in (#8)");
         useAutoAssemblyStore.getState().followRivet({ size: "IN_1_8" });
         expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
     });

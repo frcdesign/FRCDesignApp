@@ -156,6 +156,7 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
 2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
 
 `fastenerRivet` makes FRC's blind rivets: dome headed, 1/8, 5/32, and 3/16 in. Its dialog asks Vendor, Size, and Grip.
+Each Size names the screw clearance hole it fits, as FRC names holes: `1/8 in (#4)`, `5/32 in (#8)`, `3/16 in (#10)`.
 
 - Generic makes every size in five grip ranges, with no part numbers, named for their longest grip as IFI-114's dash
   numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).

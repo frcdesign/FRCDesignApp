@@ -780,7 +780,9 @@ describe("planHoles with rivets", () => {
         expect(other.madeFor).toBe("IN_1_8");
 
         const loose = rivetPlan([hole("top", 0, 0.125, 0.25)]).planned;
-        expect(loose.warning).toBe("The hole is loose for a 3/16 in rivet.");
+        expect(loose.warning).toBe(
+            "The hole is loose for a 3/16 in (#10) rivet."
+        );
     });
 
     it("skips a face's holes made for another size", () => {

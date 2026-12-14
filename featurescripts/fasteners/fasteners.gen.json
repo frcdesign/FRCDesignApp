@@ -23307,7 +23307,7 @@
   "rivetSizes": [
     {
       "id": "IN_1_8",
-      "name": "1/8 in",
+      "name": "1/8 in (#4)",
       "diameter": 0.003175,
       "holeDiameter": 0.0032639,
       "headDiameter": 0.00635,
@@ -23315,7 +23315,7 @@
     },
     {
       "id": "IN_5_32",
-      "name": "5/32 in",
+      "name": "5/32 in (#8)",
       "diameter": 0.00396875,
       "holeDiameter": 0.0040894,
       "headDiameter": 0.0079248,
@@ -23323,7 +23323,7 @@
     },
     {
       "id": "IN_3_16",
-      "name": "3/16 in",
+      "name": "3/16 in (#10)",
       "diameter": 0.0047625,
       "holeDiameter": 0.0048514,
       "headDiameter": 0.009525,

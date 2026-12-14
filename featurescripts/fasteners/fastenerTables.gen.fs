@@ -364,11 +364,11 @@ export enum RivetVendor
 
 export enum RivetSize
 {
-    annotation { "Name" : "1/8 in" }
+    annotation { "Name" : "1/8 in (#4)" }
     IN_1_8,
-    annotation { "Name" : "5/32 in" }
+    annotation { "Name" : "5/32 in (#8)" }
     IN_5_32,
-    annotation { "Name" : "3/16 in" }
+    annotation { "Name" : "3/16 in (#10)" }
     IN_3_16
 }
 
@@ -3030,9 +3030,9 @@ export const RETAINERS = {
 
 /** Each rivet size's body, head, the drill its hole takes, and its mandrel. */
 export const RIVET_SIZES = {
-            RivetSize.IN_1_8 : { "name" : "1/8 in", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch },
-            RivetSize.IN_5_32 : { "name" : "5/32 in", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch },
-            RivetSize.IN_3_16 : { "name" : "3/16 in", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch }
+            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch },
+            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch },
+            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch }
         };
 
 /** The thickness each grip range holds together. */

@@ -25,9 +25,9 @@ const INCH = 0.0254;
 
 /** As `fastenerTables.ts` makes them: Generic's, every size in every grip. */
 const RIVET_SIZES: CatalogRivetSize[] = [
-    ["IN_1_8", "1/8 in", 1 / 8, 0.1285, 0.25, 0.04],
-    ["IN_5_32", "5/32 in", 5 / 32, 0.161, 0.312, 0.05],
-    ["IN_3_16", "3/16 in", 3 / 16, 0.191, 0.375, 0.06]
+    ["IN_1_8", "1/8 in (#4)", 1 / 8, 0.1285, 0.25, 0.04],
+    ["IN_5_32", "5/32 in (#8)", 5 / 32, 0.161, 0.312, 0.05],
+    ["IN_3_16", "3/16 in (#10)", 3 / 16, 0.191, 0.375, 0.06]
 ].map(([id, name, diameter, hole, head, height]) => ({
     id: id as string,
     name: name as string,
