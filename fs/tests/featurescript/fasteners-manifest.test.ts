@@ -100,13 +100,11 @@ describe("fasteners manifest", () => {
         expect(zinc!.variant).toEqual(new Variant("ZINC_PLATED"));
     });
 
-    it("the stores' snapshot holds only catalog screws", () => {
-        const snapshot = JSON.parse(fs.readFileSync(DEFINITION.STORES_SNAPSHOT, "utf8"));
-        expect(
-            snapshot.products.every(
-                (product: any) => DEFINITION.storeScrew(product) !== null || DEFINITION.metricStoreScrew(product) !== null
-            )
-        ).toBe(true);
+    it("reads screws from the stores' synced products, a length in thousandths as its sixty-fourth", () => {
+        const screws = DEFINITION.storeProducts().filter((product) => DEFINITION.storeScrew(product) !== null);
+        expect(new Set(screws.map((product) => product.store))).toEqual(new Set(["wcproducts.com", "andymark.com"]));
+        expect(DEFINITION.nominalInches(F(313, 1000))).toEqual(F(5, 16));
+        expect(DEFINITION.nominalInches(F(3, 10))).toEqual(F(3, 10));
     });
 
     it("screws come from the snapshot", () => {
@@ -512,26 +510,56 @@ describe("rivets", () => {
         const sizes = new Map<string, any>(MANIFEST.rivetSizes.map((size: any) => [size.id, size]));
         for (const rivet of MANIFEST.rivets) {
             const size = sizes.get(rivet.size);
-            expect(rivet.grips.map((grip: any) => grip.id)).toEqual(["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"]);
             for (const grip of rivet.grips) {
                 expect(grip.minGrip).toBeLessThan(grip.maxGrip);
                 expect(grip.length).toBeCloseTo(grip.maxGrip + 1.2 * size.diameter, 9);
             }
+            expect(size.holeDiameter).toBeGreaterThan(size.diameter);
+        }
+        const generic = MANIFEST.rivets.filter((rivet: any) => rivet.vendor === "GENERIC");
+        expect(generic.map((rivet: any) => rivet.size)).toEqual(["IN_1_8", "IN_5_32", "IN_3_16"]);
+        for (const rivet of generic) {
+            expect(rivet.grips.map((grip: any) => grip.id)).toEqual(["GRIP_1_8", "GRIP_3_16", "GRIP_1_4", "GRIP_3_8", "GRIP_1_2"]);
             for (const [shorter, longer] of rivet.grips.slice(1).map((grip: any, i: number) => [rivet.grips[i], grip])) {
                 expect(longer.minGrip).toBeCloseTo(shorter.maxGrip, 9);
             }
-            expect(size.holeDiameter).toBeGreaterThan(size.diameter);
         }
         expect(sizes.get("IN_3_16").holeDiameter).toBeCloseTo(0.191 * INCH, 9);
     });
 
-    it("has one studio record per size and grip, in aluminum", () => {
+    it("sells each vendor's rivets in the grips its store lists, Vendor first", () => {
+        expect(MANIFEST.rivets.map((rivet: any) => `${rivet.vendor} ${rivet.size}`)).toEqual([
+            "GENERIC IN_1_8",
+            "GENERIC IN_5_32",
+            "GENERIC IN_3_16",
+            "REV IN_3_16",
+            "WCP IN_5_32",
+            "WCP IN_3_16",
+            "ANDYMARK IN_1_8",
+            "ANDYMARK IN_3_16"
+        ]);
         const records = MANIFEST.studios.rivet.records;
-        expect(records).toHaveLength(15);
-        expect(records.every((record: any) => !("vendor" in record.values) && record.material === "Aluminum - 6061")).toBe(true);
-        expect(records.find((record: any) => record.values.size === "IN_3_16" && record.values.grip === "GRIP_1_4").name).toBe(
-            "3/16 in Rivet (3/16 to 1/4 in grip)"
-        );
+        const record = (vendor: string, size: string, grip: string) =>
+            records.find(
+                (each: any) =>
+                    (each.values.vendor ?? "GENERIC") === vendor &&
+                    (each.values.size ?? "IN_3_16") === size &&
+                    each.values.grip === grip
+            );
+        expect(record("GENERIC", "IN_3_16", "GRIP_1_4")).toMatchObject({
+            name: "3/16 in Rivet (3/16 to 1/4 in grip)",
+            material: "Aluminum - 6061"
+        });
+        expect(record("WCP", "IN_3_16", "GRIP_125_250")).toMatchObject({
+            name: "3/16 in Rivet (0.125 to 0.250 in grip)",
+            partNumber: "WCP-0449"
+        });
+        expect(record("REV", "IN_3_16", "GRIP_251_375").partNumber).toBe("REV-29-2972-PK100");
+        // AndyMark sells this grip in aluminum and steel, and the other two 3/16 in grips in steel alone
+        expect(record("ANDYMARK", "IN_1_8", "GRIP_251_312")).toMatchObject({ partNumber: "am-1363", material: "Aluminum - 6061" });
+        expect(record("ANDYMARK", "IN_3_16", "GRIP_126_250")).toMatchObject({ partNumber: "am-1226", material: "Steel" });
+        // WCP's structural rivets are another kind
+        expect(records.some((each: any) => each.partNumber === "WCP-0452")).toBe(false);
     });
 
     it("is FRC's alone", () => {

@@ -13041,6 +13041,19 @@
           "values": {
             "vendor": "WCP",
             "size": "NO_10_32",
+            "head": "SOCKET",
+            "length": "IN_6"
+          },
+          "name": "#10-32 x 6 in Socket Head Screw",
+          "vendor": "WCP",
+          "partNumber": "WCP-1381",
+          "url": "https://wcproducts.com/products/wcp-1381",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "NO_10_32",
             "head": "BUTTON",
             "finish": "BLACK",
             "length": "IN_0_25"
@@ -13064,6 +13077,20 @@
           "partNumber": "WCP-2110",
           "url": "https://wcproducts.com/products/wcp-2110",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "NO_10_32",
+            "head": "BUTTON",
+            "finish": "BLACK",
+            "length": "IN_0_3125"
+          },
+          "name": "#10-32 x 5/16 in Button Head Screw",
+          "vendor": "WCP",
+          "partNumber": "WCP-1632",
+          "url": "https://wcproducts.com/products/wcp-1632",
+          "material": "Steel"
         },
         {
           "values": {
@@ -13800,6 +13827,19 @@
             "vendor": "ANDYMARK",
             "size": "NO_10_32",
             "head": "FLAT",
+            "length": "IN_0_375"
+          },
+          "name": "#10-32 x 3/8 in Flat Head Screw",
+          "vendor": "AndyMark",
+          "partNumber": "am-1798",
+          "url": "https://andymark.com/products/10-32-x-0375-in-hex-drive-flat-head-cap-screw-with-nylon-patch",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "NO_10_32",
+            "head": "FLAT",
             "length": "IN_0_5"
           },
           "name": "#10-32 x 1/2 in Flat Head Screw",
@@ -13845,6 +13885,19 @@
           "vendor": "AndyMark",
           "partNumber": "am-1324",
           "url": "https://andymark.com/products/10-32-x-1-in-flat-head-cap-screw-1",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "NO_10_32",
+            "head": "FLAT",
+            "length": "IN_1_25"
+          },
+          "name": "#10-32 x 1-1/4 in Flat Head Screw",
+          "vendor": "AndyMark",
+          "partNumber": "am-1790",
+          "url": "https://andymark.com/products/10-32-x-125-in-flat-head-cap-screw",
           "material": "Steel"
         },
         {
@@ -14863,6 +14916,7 @@
       "records": [
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_1_8",
             "grip": "GRIP_1_8"
           },
@@ -14871,6 +14925,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_1_8",
             "grip": "GRIP_3_16"
           },
@@ -14879,6 +14934,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_1_8",
             "grip": "GRIP_1_4"
           },
@@ -14887,6 +14943,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_1_8",
             "grip": "GRIP_3_8"
           },
@@ -14895,6 +14952,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_1_8",
             "grip": "GRIP_1_2"
           },
@@ -14903,6 +14961,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
             "grip": "GRIP_1_8"
           },
@@ -14911,6 +14970,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
             "grip": "GRIP_3_16"
           },
@@ -14919,6 +14979,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
             "grip": "GRIP_1_4"
           },
@@ -14927,6 +14988,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
             "grip": "GRIP_3_8"
           },
@@ -14935,6 +14997,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
             "grip": "GRIP_1_2"
           },
@@ -14943,6 +15006,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
             "grip": "GRIP_1_8"
           },
@@ -14951,6 +15015,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
             "grip": "GRIP_3_16"
           },
@@ -14959,6 +15024,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
             "grip": "GRIP_1_4"
           },
@@ -14967,6 +15033,7 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
             "grip": "GRIP_3_8"
           },
@@ -14975,10 +15042,201 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
             "grip": "GRIP_1_2"
           },
           "name": "3/16 in Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "grip": "GRIP_126_250"
+          },
+          "name": "3/16 in Rivet (0.126 to 0.250 in grip)",
+          "vendor": "REV",
+          "partNumber": "REV-29-2971-PK100",
+          "url": "https://www.revrobotics.com/3/16in-Rivets/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Rivet (0.251 to 0.375 in grip)",
+          "vendor": "REV",
+          "partNumber": "REV-29-2972-PK100",
+          "url": "https://www.revrobotics.com/3/16in-Rivets/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "GRIP_030_125"
+          },
+          "name": "5/32 in Rivet (0.030 to 0.125 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0445",
+          "url": "https://wcproducts.com/products/wcp-0445",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "GRIP_125_188"
+          },
+          "name": "5/32 in Rivet (0.125 to 0.188 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0446",
+          "url": "https://wcproducts.com/products/wcp-0446",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_5_32",
+            "grip": "GRIP_159_250"
+          },
+          "name": "5/32 in Rivet (0.159 to 0.250 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0447",
+          "url": "https://wcproducts.com/products/wcp-0447",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "GRIP_090_159"
+          },
+          "name": "3/16 in Rivet (0.090 to 0.159 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0448",
+          "url": "https://wcproducts.com/products/wcp-0448",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "GRIP_125_250"
+          },
+          "name": "3/16 in Rivet (0.125 to 0.250 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0449",
+          "url": "https://wcproducts.com/products/wcp-0449",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "GRIP_250_438"
+          },
+          "name": "3/16 in Rivet (0.250 to 0.438 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0450",
+          "url": "https://wcproducts.com/products/wcp-0450",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "size": "IN_3_16",
+            "grip": "GRIP_375_500"
+          },
+          "name": "3/16 in Rivet (0.375 to 0.500 in grip)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0451",
+          "url": "https://wcproducts.com/products/wcp-0451",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_1_8",
+            "grip": "GRIP_188_250"
+          },
+          "name": "1/8 in Rivet (0.188 to 0.250 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1128",
+          "url": "https://andymark.com/products/1-8-in-diameter-0-188-to-0-25-in-grip-aluminum-rivet",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_1_8",
+            "grip": "GRIP_251_312"
+          },
+          "name": "1/8 in Rivet (0.251 to 0.312 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1363",
+          "url": "https://andymark.com/products/1-8-in-diameter-0-251-to-0-312-in-grip-aluminum-rivet",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_1_8",
+            "grip": "GRIP_313_375"
+          },
+          "name": "1/8 in Rivet (0.313 to 0.375 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1410",
+          "url": "https://andymark.com/products/1-8-in-diameter-0-313-to-0-375-in-grip-aluminum-rivet",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "grip": "GRIP_126_250"
+          },
+          "name": "3/16 in Rivet (0.126 to 0.250 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1226",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Rivet (0.251 to 0.375 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1528",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "grip": "GRIP_376_500"
+          },
+          "name": "3/16 in Rivet (0.376 to 0.500 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1340",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-376-to-0-5-in-grip-aluminum-rivet",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "grip": "GRIP_876_1000"
+          },
+          "name": "3/16 in Rivet (0.876 to 1.000 in grip)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1353",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet",
           "material": "Aluminum - 6061"
         }
       ]
@@ -21702,6 +21960,12 @@
           "name": "5 in",
           "length": 0.127,
           "fullThreadChoice": false
+        },
+        {
+          "id": "IN_6",
+          "name": "6 in",
+          "length": 0.1524,
+          "fullThreadChoice": false
         }
       ]
     },
@@ -21715,6 +21979,12 @@
           "id": "IN_0_25",
           "name": "1/4 in",
           "length": 0.00635,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "IN_0_3125",
+          "name": "5/16 in",
+          "length": 0.0079375,
           "fullThreadChoice": false
         },
         {
@@ -22134,6 +22404,12 @@
       "finish": "BLACK",
       "lengths": [
         {
+          "id": "IN_0_375",
+          "name": "3/8 in",
+          "length": 0.009525,
+          "fullThreadChoice": false
+        },
+        {
           "id": "IN_0_5",
           "name": "1/2 in",
           "length": 0.0127,
@@ -22155,6 +22431,12 @@
           "id": "IN_1",
           "name": "1 in",
           "length": 0.0254,
+          "fullThreadChoice": false
+        },
+        {
+          "id": "IN_1_25",
+          "name": "1-1/4 in",
+          "length": 0.03175,
           "fullThreadChoice": false
         },
         {
@@ -23169,6 +23451,148 @@
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
           "length": 0.018415
+        }
+      ]
+    },
+    {
+      "vendor": "REV",
+      "size": "IN_3_16",
+      "grips": [
+        {
+          "id": "GRIP_126_250",
+          "name": "0.126 to 0.250 in",
+          "minGrip": 0.0032004,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_251_375",
+          "name": "0.251 to 0.375 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        }
+      ]
+    },
+    {
+      "vendor": "WCP",
+      "size": "IN_5_32",
+      "grips": [
+        {
+          "id": "GRIP_030_125",
+          "name": "0.030 to 0.125 in",
+          "minGrip": 0.000762,
+          "maxGrip": 0.003175,
+          "length": 0.0079375
+        },
+        {
+          "id": "GRIP_125_188",
+          "name": "0.125 to 0.188 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047752,
+          "length": 0.0095377
+        },
+        {
+          "id": "GRIP_159_250",
+          "name": "0.159 to 0.250 in",
+          "minGrip": 0.0040386,
+          "maxGrip": 0.00635,
+          "length": 0.0111125
+        }
+      ]
+    },
+    {
+      "vendor": "WCP",
+      "size": "IN_3_16",
+      "grips": [
+        {
+          "id": "GRIP_090_159",
+          "name": "0.090 to 0.159 in",
+          "minGrip": 0.002286,
+          "maxGrip": 0.0040386,
+          "length": 0.0097536
+        },
+        {
+          "id": "GRIP_125_250",
+          "name": "0.125 to 0.250 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_250_438",
+          "name": "0.250 to 0.438 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.0111252,
+          "length": 0.0168402
+        },
+        {
+          "id": "GRIP_375_500",
+          "name": "0.375 to 0.500 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        }
+      ]
+    },
+    {
+      "vendor": "ANDYMARK",
+      "size": "IN_1_8",
+      "grips": [
+        {
+          "id": "GRIP_188_250",
+          "name": "0.188 to 0.250 in",
+          "minGrip": 0.0047752,
+          "maxGrip": 0.00635,
+          "length": 0.01016
+        },
+        {
+          "id": "GRIP_251_312",
+          "name": "0.251 to 0.312 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.0079248,
+          "length": 0.0117348
+        },
+        {
+          "id": "GRIP_313_375",
+          "name": "0.313 to 0.375 in",
+          "minGrip": 0.0079502,
+          "maxGrip": 0.009525,
+          "length": 0.013335
+        }
+      ]
+    },
+    {
+      "vendor": "ANDYMARK",
+      "size": "IN_3_16",
+      "grips": [
+        {
+          "id": "GRIP_126_250",
+          "name": "0.126 to 0.250 in",
+          "minGrip": 0.0032004,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_251_375",
+          "name": "0.251 to 0.375 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_376_500",
+          "name": "0.376 to 0.500 in",
+          "minGrip": 0.0095504,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        },
+        {
+          "id": "GRIP_876_1000",
+          "name": "0.876 to 1.000 in",
+          "minGrip": 0.0222504,
+          "maxGrip": 0.0254,
+          "length": 0.031115
         }
       ]
     }

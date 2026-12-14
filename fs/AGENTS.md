@@ -13,7 +13,9 @@ Ask before anything that calls Onshape, and run it only once the user says yes, 
 MCP's tools, and every `fs` command that talks to Onshape (`push`, `pull`, `sync`, `status`, `release`, `build`,
 `publish`, `deprecate`, `post`, `releases --run`, `configuration`, `features`, `pull-std`, `update-std`, and the rest). Each call
 spends the user's Onshape API allocation, and a write to a released document can't be undone. Offline work needs no
-asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and the tests, which run against fakes. Nor does regenerating the API reference (`npx tsx fs/src/onshape-api/reference/generate.ts`): it downloads Onshape's
+asking: `fs gen`, `check`, `format`, `audit`, `ui`, `eval`, `table`, and the tests, which run against fakes. Nor does
+`fs stores`, which reads vendors' stores, not Onshape: find vendors' products with `fs stores search`, and refresh them
+with `fs stores sync`, rather than browsing their sites (`docs/featurescripts/stores.md`). Nor does regenerating the API reference (`npx tsx fs/src/onshape-api/reference/generate.ts`): it downloads Onshape's
 OpenAPI definition unsigned, which spends no allocation. When the
 user runs a command themselves, say exactly what to run.
 

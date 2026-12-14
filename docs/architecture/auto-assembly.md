@@ -1384,7 +1384,7 @@ The groups:
       _Sizing_ in place of its Length: **Automatic** (the default) picks a
       length for each hole, and **Manual** shows the studio's Length, and,
       beside a length sold both ways, its Fully threaded.
-    - A rivet: the rivet studio's Size, then _Sizing_ in place of its Grip:
+    - A rivet: the rivet studio's Vendor and Size, then _Sizing_ in place of its Grip:
       **Automatic** picks a grip for each hole, and **Manual** shows the
       studio's Grip. The groups below are gone, and _Select by_ offers
       Existing rivets in place of Existing screws (`shownParameter`).

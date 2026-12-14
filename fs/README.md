@@ -117,6 +117,7 @@ npm run test:fs                  # run the tests
   and the std library
 - [docs/featurescripts/testing.md](../docs/featurescripts/testing.md): testing FeatureScript with the evaluator, and running the tests
 - [docs/featurescripts/featurescript-style.md](../docs/featurescripts/featurescript-style.md): conventions for writing FeatureScripts
+- [docs/featurescripts/stores.md](../docs/featurescripts/stores.md): vendors' stores, synced for part tables and searched offline
 - [docs/featurescripts/feature-writeups.md](../docs/featurescripts/feature-writeups.md) and [docs/featurescripts/icons.md](../docs/featurescripts/icons.md): features' writeups and
   icons
 - [fs/vscode-extension/README.md](vscode-extension/README.md): the extension's features, and developing it

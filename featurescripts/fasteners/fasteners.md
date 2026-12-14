@@ -5,9 +5,10 @@
 FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them from the library and into assemblies: `fastenerScrew`,
 `fastenerWasher`, `fastenerNut`, and `fastenerRivet`, each built in a Part Studio of its own whose configuration sets every
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
-group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API, with WCP's and AndyMark's screws from
-their stores in `vendor/stores.json`, both refreshed by `npx tsx featurescripts/fasteners/fastenerTables.ts
-fetch`: the enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
+group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API and refreshed by `npx tsx
+featurescripts/fasteners/fastenerTables.ts fetch`, with WCP's and AndyMark's screws and WCP's, AndyMark's, and REV's
+rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md): the
+enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
 
@@ -154,10 +155,18 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
    (`retainingRingHole`): its fillets are computed (`filletToCircle`), not solved or added after.
 2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
 
-`fastenerRivet` makes FRC's blind rivets: aluminum, dome headed, 1/8, 5/32, and 3/16 in, each in five grip ranges
-named for their longest grip, as IFI-114's dash numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in). Generic alone makes
-them, with no part numbers. Its dialog asks Vendor, Size, and Grip; Vendor has one option, so the configuration leaves
-it out. The default is 3/16 in, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its dimensions are
+`fastenerRivet` makes FRC's blind rivets: dome headed, 1/8, 5/32, and 3/16 in. Its dialog asks Vendor, Size, and Grip.
+
+- Generic makes every size in five grip ranges, with no part numbers, named for their longest grip as IFI-114's dash
+  numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
+- WCP, AndyMark, and REV make the sizes and grips their stores list (`storeRivets`, `STORE_RIVETS`), named in
+  thousandths as they write them, like 0.126 to 0.250 in. Their ids are the ends in thousandths (`GRIP_126_250`).
+- AndyMark's 3/16 in rivets up to 3/8 in grip are steel, zinc plated; every other rivet is aluminum. Where AndyMark
+  sells a grip in both, the aluminum one is offered.
+- WCP's High Strength rivets are structural rivets, and AndyMark's push rivets plastic ones: neither is offered.
+- McMaster-Carr's aren't offered yet: it publishes no catalog to sync, and its tables are transcribed by hand.
+
+The default is Generic's 3/16 in, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its dimensions are
 IFI-114's nominal ones (`RIVET_SIZES`): head diameter and height, the drill its hole takes (#30, #20, and #11), and the
 mandrel's stem. It's built unset, its body 1.2 diameters longer than its longest grip (`rivetLength`), as sold.
 
@@ -173,7 +182,9 @@ There are no `try`s.
 
 ## Issues found
 
-- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model.
+- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model, and
+  a vendor's rivet is as long as its grip and the tail allowance, not as its store lists (AndyMark's 3/16 in, 0.126 to
+  0.250 in grip is 0.45 in; this makes it 0.475 in).
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.

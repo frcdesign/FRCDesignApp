@@ -353,7 +353,13 @@ export enum RetainerSize
 export enum RivetVendor
 {
     annotation { "Name" : "Generic" }
-    GENERIC
+    GENERIC,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "WCP" }
+    WCP,
+    annotation { "Name" : "AndyMark" }
+    ANDYMARK
 }
 
 export enum RivetSize
@@ -368,16 +374,44 @@ export enum RivetSize
 
 export enum RivetGrip
 {
+    annotation { "Name" : "0.030 to 0.125 in" }
+    GRIP_030_125,
     annotation { "Name" : "1/32 to 1/8 in" }
     GRIP_1_8,
+    annotation { "Name" : "0.090 to 0.159 in" }
+    GRIP_090_159,
     annotation { "Name" : "1/8 to 3/16 in" }
     GRIP_3_16,
+    annotation { "Name" : "0.125 to 0.188 in" }
+    GRIP_125_188,
+    annotation { "Name" : "0.125 to 0.250 in" }
+    GRIP_125_250,
+    annotation { "Name" : "0.126 to 0.250 in" }
+    GRIP_126_250,
+    annotation { "Name" : "0.159 to 0.250 in" }
+    GRIP_159_250,
     annotation { "Name" : "3/16 to 1/4 in" }
     GRIP_1_4,
+    annotation { "Name" : "0.188 to 0.250 in" }
+    GRIP_188_250,
+    annotation { "Name" : "0.251 to 0.312 in" }
+    GRIP_251_312,
     annotation { "Name" : "1/4 to 3/8 in" }
     GRIP_3_8,
+    annotation { "Name" : "0.251 to 0.375 in" }
+    GRIP_251_375,
+    annotation { "Name" : "0.313 to 0.375 in" }
+    GRIP_313_375,
+    annotation { "Name" : "0.250 to 0.438 in" }
+    GRIP_250_438,
     annotation { "Name" : "3/8 to 1/2 in" }
-    GRIP_1_2
+    GRIP_1_2,
+    annotation { "Name" : "0.375 to 0.500 in" }
+    GRIP_375_500,
+    annotation { "Name" : "0.376 to 0.500 in" }
+    GRIP_376_500,
+    annotation { "Name" : "0.876 to 1.000 in" }
+    GRIP_876_1000
 }
 
 export const FASTENER_SIZES = {
@@ -2286,12 +2320,14 @@ export const SCREWS = {
                         ScrewLength.IN_3_5 : { "standard" : { "name" : "#10-32 x 3-1/2 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0272", "url" : "https://wcproducts.com/products/wcp-0272", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4 : { "standard" : { "name" : "#10-32 x 4 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0273", "url" : "https://wcproducts.com/products/wcp-0273", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_4_5 : { "standard" : { "name" : "#10-32 x 4-1/2 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0274", "url" : "https://wcproducts.com/products/wcp-0274", "material" : STEEL, "appearance" : BLACK } },
-                        ScrewLength.IN_5 : { "standard" : { "name" : "#10-32 x 5 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0275", "url" : "https://wcproducts.com/products/wcp-0275", "material" : STEEL, "appearance" : BLACK } }
+                        ScrewLength.IN_5 : { "standard" : { "name" : "#10-32 x 5 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0275", "url" : "https://wcproducts.com/products/wcp-0275", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_6 : { "standard" : { "name" : "#10-32 x 6 in Socket Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1381", "url" : "https://wcproducts.com/products/wcp-1381", "material" : STEEL, "appearance" : BLACK } }
                     }
                 },
                 ScrewHead.BUTTON : {
                     ScrewFinish.BLACK : {
                         ScrewLength.IN_0_25 : { "standard" : { "name" : "#10-32 x 1/4 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0251", "url" : "https://wcproducts.com/products/wcp-0251", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_0_3125 : { "standard" : { "name" : "#10-32 x 5/16 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1632", "url" : "https://wcproducts.com/products/wcp-1632", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0252", "url" : "https://wcproducts.com/products/wcp-0252", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-0253", "url" : "https://wcproducts.com/products/wcp-0253", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Button Head Screw", "vendor" : "WCP", "partNumber" : "WCP-1631", "url" : "https://wcproducts.com/products/wcp-1631", "material" : STEEL, "appearance" : BLACK } },
@@ -2396,10 +2432,12 @@ export const SCREWS = {
                 },
                 ScrewHead.FLAT : {
                     ScrewFinish.BLACK : {
+                        ScrewLength.IN_0_375 : { "standard" : { "name" : "#10-32 x 3/8 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1798", "url" : "https://andymark.com/products/10-32-x-0375-in-hex-drive-flat-head-cap-screw-with-nylon-patch", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_5 : { "standard" : { "name" : "#10-32 x 1/2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1404", "url" : "https://andymark.com/products/10-32-x-0-5-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_625 : { "standard" : { "name" : "#10-32 x 5/8 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1252", "url" : "https://andymark.com/products/10-32-x-0-625-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_0_75 : { "standard" : { "name" : "#10-32 x 3/4 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1170", "url" : "https://andymark.com/products/10-32-x-0-75-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1 : { "standard" : { "name" : "#10-32 x 1 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1324", "url" : "https://andymark.com/products/10-32-x-1-in-flat-head-cap-screw-1", "material" : STEEL, "appearance" : BLACK } },
+                        ScrewLength.IN_1_25 : { "standard" : { "name" : "#10-32 x 1-1/4 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1790", "url" : "https://andymark.com/products/10-32-x-125-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_1_5 : { "standard" : { "name" : "#10-32 x 1-1/2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1756", "url" : "https://andymark.com/products/10-32-x-1-500-in-flat-head-cap-screw", "material" : STEEL, "appearance" : BLACK } },
                         ScrewLength.IN_2 : { "standard" : { "name" : "#10-32 x 2 in Flat Head Screw", "vendor" : "AndyMark", "partNumber" : "am-1383", "url" : "https://andymark.com/products/10-32-x-2-in-flat-head-cap-screw-black-oxide", "material" : STEEL, "appearance" : BLACK } }
                     }
@@ -2999,11 +3037,25 @@ export const RIVET_SIZES = {
 
 /** The thickness each grip range holds together. */
 export const RIVET_GRIPS = {
+            RivetGrip.GRIP_030_125 : { "name" : "0.030 to 0.125 in", "minGrip" : 0.03 * inch, "maxGrip" : 0.125 * inch },
             RivetGrip.GRIP_1_8 : { "name" : "1/32 to 1/8 in", "minGrip" : 0.03125 * inch, "maxGrip" : 0.125 * inch },
+            RivetGrip.GRIP_090_159 : { "name" : "0.090 to 0.159 in", "minGrip" : 0.09 * inch, "maxGrip" : 0.159 * inch },
             RivetGrip.GRIP_3_16 : { "name" : "1/8 to 3/16 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.1875 * inch },
+            RivetGrip.GRIP_125_188 : { "name" : "0.125 to 0.188 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.188 * inch },
+            RivetGrip.GRIP_125_250 : { "name" : "0.125 to 0.250 in", "minGrip" : 0.125 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_126_250 : { "name" : "0.126 to 0.250 in", "minGrip" : 0.126 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_159_250 : { "name" : "0.159 to 0.250 in", "minGrip" : 0.159 * inch, "maxGrip" : 0.25 * inch },
             RivetGrip.GRIP_1_4 : { "name" : "3/16 to 1/4 in", "minGrip" : 0.1875 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_188_250 : { "name" : "0.188 to 0.250 in", "minGrip" : 0.188 * inch, "maxGrip" : 0.25 * inch },
+            RivetGrip.GRIP_251_312 : { "name" : "0.251 to 0.312 in", "minGrip" : 0.251 * inch, "maxGrip" : 0.312 * inch },
             RivetGrip.GRIP_3_8 : { "name" : "1/4 to 3/8 in", "minGrip" : 0.25 * inch, "maxGrip" : 0.375 * inch },
-            RivetGrip.GRIP_1_2 : { "name" : "3/8 to 1/2 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch }
+            RivetGrip.GRIP_251_375 : { "name" : "0.251 to 0.375 in", "minGrip" : 0.251 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_313_375 : { "name" : "0.313 to 0.375 in", "minGrip" : 0.313 * inch, "maxGrip" : 0.375 * inch },
+            RivetGrip.GRIP_250_438 : { "name" : "0.250 to 0.438 in", "minGrip" : 0.25 * inch, "maxGrip" : 0.438 * inch },
+            RivetGrip.GRIP_1_2 : { "name" : "3/8 to 1/2 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_375_500 : { "name" : "0.375 to 0.500 in", "minGrip" : 0.375 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_376_500 : { "name" : "0.376 to 0.500 in", "minGrip" : 0.376 * inch, "maxGrip" : 0.5 * inch },
+            RivetGrip.GRIP_876_1000 : { "name" : "0.876 to 1.000 in", "minGrip" : 0.876 * inch, "maxGrip" : 1 * inch }
         };
 
 /** What each vendor makes, by vendor, size, and grip: each rivet's body length under its head, and its properties. */
@@ -3029,6 +3081,38 @@ export const RIVETS = {
                     RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
                     RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
                     RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                }
+            },
+            RivetVendor.REV : {
+                RivetSize.IN_3_16 : {
+                    RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2971-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2972-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                }
+            },
+            RivetVendor.WCP : {
+                RivetSize.IN_5_32 : {
+                    RivetGrip.GRIP_030_125 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (0.030 to 0.125 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0445", "url" : "https://wcproducts.com/products/wcp-0445", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_125_188 : { "length" : 0.3755 * inch, "name" : "5/32 in Rivet (0.125 to 0.188 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0446", "url" : "https://wcproducts.com/products/wcp-0446", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_159_250 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (0.159 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0447", "url" : "https://wcproducts.com/products/wcp-0447", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetGrip.GRIP_090_159 : { "length" : 0.384 * inch, "name" : "3/16 in Rivet (0.090 to 0.159 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0448", "url" : "https://wcproducts.com/products/wcp-0448", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_125_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.125 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0449", "url" : "https://wcproducts.com/products/wcp-0449", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_250_438 : { "length" : 0.663 * inch, "name" : "3/16 in Rivet (0.250 to 0.438 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0450", "url" : "https://wcproducts.com/products/wcp-0450", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_375_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.375 to 0.500 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0451", "url" : "https://wcproducts.com/products/wcp-0451", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                }
+            },
+            RivetVendor.ANDYMARK : {
+                RivetSize.IN_1_8 : {
+                    RivetGrip.GRIP_188_250 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1128", "url" : "https://andymark.com/products/1-8-in-diameter-0-188-to-0-25-in-grip-aluminum-rivet", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_251_312 : { "length" : 0.462 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1363", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-to-0-312-in-grip-aluminum-rivet", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_313_375 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1410", "url" : "https://andymark.com/products/1-8-in-diameter-0-313-to-0-375-in-grip-aluminum-rivet", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
+                },
+                RivetSize.IN_3_16 : {
+                    RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1226", "url" : "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet", "material" : STEEL, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1528", "url" : "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet", "material" : STEEL, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1340", "url" : "https://andymark.com/products/3-16-in-diameter-0-376-to-0-5-in-grip-aluminum-rivet", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY },
+                    RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1353", "url" : "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet", "material" : ALUMINUM, "appearance" : MEDIUM_GRAY }
                 }
             }
         };
