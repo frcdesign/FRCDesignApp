@@ -414,6 +414,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
                 mesh={meshQuery.data}
                 {...heightAndWidth}
                 isUpdating={meshQuery.isPlaceholderData}
+                fill
             >
                 {image}
             </PartModel>

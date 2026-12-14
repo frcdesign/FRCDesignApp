@@ -92,9 +92,10 @@ the FeatureScripts of the release the record names:
   Container runs the renderer under Node, behind the `PartRenderer` Durable
   Object, which writes the cache.
 
-The `mesh` file is the part's mesh as `pageMesh` encodes it, about the size
-of its large thumbnail. The thumbnails are drawn from the same mesh, so writing
-it costs a render a few milliseconds. It isn't copied into `BLOB`:
+The `mesh` file is the part's mesh as `pageMesh` encodes it. `meshPart`
+meshes it fine enough to zoom into, at tens of kilobytes gzipped for a
+fastener. The thumbnails are drawn from the same mesh, so writing it costs a
+render a few milliseconds. It isn't copied into `BLOB`:
 `GET /api/generated-parts/mesh` serves it from the parts cache, at the url a
 render ticket names (`meshUrl`).
 
@@ -109,6 +110,8 @@ the large thumbnail:
    Otherwise it fetches the ticket's `meshUrl`.
 3. The thumbnail shows until the model is drawn. `PartViewer` opens from the
    thumbnail's view, fitted the same way, so the swap doesn't move the part.
+   In the insert preview it draws across the whole card, so a zoomed model
+   reaches the card's edges.
 4. Dragging turns the model, and scrolling zooms it. A 360 mark in the
    frame's bottom-right corner says it turns. A spinner takes its place while
    the next configuration loads. The model is drawn only when it moves.

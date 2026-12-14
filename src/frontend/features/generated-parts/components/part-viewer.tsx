@@ -15,7 +15,6 @@ import {
     OrthographicCamera,
     Scene,
     SRGBColorSpace,
-    Vector2,
     Vector3,
     WebGLRenderer
 } from "three";
@@ -24,8 +23,11 @@ import type { PageMesh } from "../../../../../fs/src/cli/page-mesh.ts";
 
 export interface PartViewerProps {
     mesh: PageMesh;
+    /** The thumbnail's size, which the model opens at. */
     width: number;
     height: number;
+    /** Draws across the nearest positioned frame, so a zoomed model reaches its edges. */
+    fill?: boolean;
     /** Shown when this browser has no WebGL. */
     fallback: ReactNode;
 }
@@ -104,7 +106,6 @@ function dispose(object: Object3D): void {
 
 interface Framing {
     target: Vector3;
-    halfWidth: number;
     halfHeight: number;
     depth: number;
 }
@@ -141,7 +142,7 @@ function frame(part: Group, aspect: number): Framing {
         }
     });
     if (minAcross > maxAcross) {
-        return { target: new Vector3(), halfWidth: 1, halfHeight: 1, depth: 1 };
+        return { target: new Vector3(), halfHeight: 1, depth: 1 };
     }
     const width = Math.max(maxAcross - minAcross, 1e-6);
     const height = Math.max(maxUp - minUp, 1e-6);
@@ -154,7 +155,6 @@ function frame(part: Group, aspect: number): Framing {
     const depth = Math.hypot(width, height, maxToward - minToward);
     return {
         target,
-        halfWidth: (scale * aspect) / 2,
         halfHeight: scale / 2,
         depth
     };
@@ -168,7 +168,7 @@ interface Stage {
     draw: () => void;
 }
 
-function createStage(width: number, height: number): Stage | undefined {
+function createStage(): Stage | undefined {
     let renderer;
     try {
         renderer = new WebGLRenderer({ antialias: true, alpha: true });
@@ -176,7 +176,6 @@ function createStage(width: number, height: number): Stage | undefined {
         return undefined;
     }
     renderer.setPixelRatio(window.devicePixelRatio || 1);
-    renderer.setSize(width, height);
     renderer.domElement.style.display = "block";
     renderer.domElement.style.cursor = "grab";
     const scene = new Scene();
@@ -197,23 +196,37 @@ function createStage(width: number, height: number): Stage | undefined {
     return { renderer, scene, camera, controls, draw };
 }
 
-function show(stage: Stage, part: Group): void {
-    const { renderer, camera, controls } = stage;
-    const size = renderer.getSize(new Vector2());
-    const framing = frame(part, size.x / Math.max(size.y, 1));
-    camera.left = -framing.halfWidth;
-    camera.right = framing.halfWidth;
-    camera.top = framing.halfHeight;
-    camera.bottom = -framing.halfHeight;
+/** Aims the camera as the thumbnail was drawn, returning the scale it was drawn at, in units a pixel. */
+function show(
+    stage: Stage,
+    part: Group,
+    width: number,
+    height: number
+): number {
+    const { camera, controls } = stage;
+    const framing = frame(part, width / Math.max(height, 1));
     camera.near = -framing.depth * 10;
     camera.far = framing.depth * 10;
     camera.zoom = 1;
     camera.position
         .copy(framing.target)
         .addScaledVector(VIEW_FROM, framing.depth * 2);
-    camera.updateProjectionMatrix();
     controls.target.copy(framing.target);
     controls.update();
+    return (framing.halfHeight * 2) / Math.max(height, 1);
+}
+
+/** Sizes the canvas to its box, keeping the part's scale, turn and zoom. */
+function resize(stage: Stage, box: HTMLElement, scale: number): void {
+    const { renderer, camera } = stage;
+    const width = box.clientWidth;
+    const height = box.clientHeight;
+    renderer.setSize(width, height);
+    camera.left = (-width / 2) * scale;
+    camera.right = (width / 2) * scale;
+    camera.top = (height / 2) * scale;
+    camera.bottom = (-height / 2) * scale;
+    camera.updateProjectionMatrix();
     stage.draw();
 }
 
@@ -227,7 +240,7 @@ function hasWebGL(): boolean {
 
 /** A generated part's model, turned by dragging and zoomed by scrolling. Drawn only when it moves. */
 export default function PartViewer(props: PartViewerProps): ReactNode {
-    const { mesh, width, height, fallback } = props;
+    const { mesh, width, height, fill = false, fallback } = props;
     const boxRef = useRef<HTMLDivElement>(null);
     const [isDrawable] = useState(hasWebGL);
 
@@ -235,16 +248,21 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
         if (!isDrawable) {
             return;
         }
-        const stage = createStage(width, height);
+        const stage = createStage();
         if (stage === undefined) {
             return;
         }
+        const box = boxRef.current!;
         const canvas = stage.renderer.domElement;
-        boxRef.current!.appendChild(canvas);
+        box.appendChild(canvas);
         const part = buildPart(mesh);
         stage.scene.add(part);
-        show(stage, part);
+        const scale = show(stage, part, width, height);
+        resize(stage, box, scale);
+        const observer = new ResizeObserver(() => resize(stage, box, scale));
+        observer.observe(box);
         return () => {
+            observer.disconnect();
             canvas.remove();
             dispose(part);
             stage.controls.dispose();
@@ -257,5 +275,13 @@ export default function PartViewer(props: PartViewerProps): ReactNode {
     if (!isDrawable) {
         return fallback;
     }
-    return <div ref={boxRef} style={{ width, height }} />;
+    if (!fill) {
+        return <div ref={boxRef} style={{ width, height }} />;
+    }
+    // The thumbnail's footprint holds the frame's size.
+    return (
+        <div style={{ width, height }}>
+            <div ref={boxRef} style={{ position: "absolute", inset: 0 }} />
+        </div>
+    );
 }
