@@ -107,14 +107,19 @@ interface FirstList {
 }
 
 /** The list each way of selecting starts with, the one people pick into. */
-function firstList(mode: SelectionMode): FirstList {
+function firstList(mode: SelectionMode, isRivet: boolean): FirstList {
     switch (mode) {
         case SelectionMode.FACES:
             return { label: m.autoAssemblyFaces, accepts: isFace };
         case SelectionMode.LOCATIONS:
             return { label: m.autoAssemblyCircularEdges, accepts: isEdge };
         case SelectionMode.SCREWS:
-            return { label: m.autoAssemblyScrewsToUpdate, accepts: isBody };
+            return {
+                label: isRivet
+                    ? m.autoAssemblyRivetsToUpdate
+                    : m.autoAssemblyScrewsToUpdate,
+                accepts: isBody
+            };
     }
 }
 
@@ -240,6 +245,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
         holeSize,
         isHoleCountersunk,
         existingScrew,
+        existingRivet,
         isChecking,
         hold
     } = usePickProblems(checkBody);
@@ -277,6 +283,11 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             followParts(existingScrew);
         }
     }, [existingScrew, set, followScrew, followParts]);
+    useEffect(() => {
+        if (existingRivet) {
+            followRivet(existingRivet);
+        }
+    }, [existingRivet, followRivet]);
 
     const isRunning = job?.state === AssemblyJobState.RUNNING;
     const problem = (entity: OnshapeSelection) =>
@@ -292,7 +303,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
     useEffect(
         () =>
             onUnfocusedPick((added) => {
-                const list = firstList(mode);
+                const list = firstList(mode, isRivet);
                 if (added.some(list.accepts)) {
                     showInfoToast(
                         m.autoAssemblyActivateList({
@@ -302,7 +313,7 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                     );
                 }
             }),
-        [mode]
+        [mode, isRivet]
     );
 
     const insert = () => {
@@ -376,7 +387,11 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                                 <QueryList
                                     id="auto-assembly-replaced"
                                     autoFocus
-                                    label={m.autoAssemblyScrewsToUpdate()}
+                                    label={
+                                        isRivet
+                                            ? m.autoAssemblyRivetsToUpdate()
+                                            : m.autoAssemblyScrewsToUpdate()
+                                    }
                                     entities={replaced}
                                     onChange={setReplaced}
                                     accepts={isBody}
@@ -384,9 +399,13 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
                                     problem={problem}
                                     isChecking={isChecking}
                                     describe={(_entity, index) =>
-                                        m.autoAssemblyScrewRow({
-                                            index: index + 1
-                                        })
+                                        isRivet
+                                            ? m.autoAssemblyRivetRow({
+                                                  index: index + 1
+                                              })
+                                            : m.autoAssemblyScrewRow({
+                                                  index: index + 1
+                                              })
                                     }
                                 />
                             </FullWidthRow>

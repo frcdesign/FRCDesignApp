@@ -58,7 +58,7 @@ export interface FastenerOptions {
     rivet?: RivetChoice;
 }
 
-/** What the picks are: faces to fasten every hole in, the holes' own edges, or library screws to replace. */
+/** What the picks are: faces to fasten every hole in, the holes' own edges, or library screws or rivets to replace. */
 export enum SelectionMode {
     FACES = "faces",
     LOCATIONS = "locations",
@@ -87,7 +87,7 @@ export interface AutoAssemblyIn {
     targets: SelectedEntity[];
     /** The edges of holes in `targets` to leave out; faces only. */
     excluded: SelectedEntity[];
-    /** Picks on library screws to take out, with their washers and nuts, and fasten again. */
+    /** Picks on library screws to take out, with their washers and nuts, or on rivets, by `options.fastener`; each is fastened again. */
     replaced: SelectedEntity[];
     /** The planar face `StopCondition.FACE` stops at; only with it. */
     stopFace?: SelectedEntity;
@@ -169,6 +169,8 @@ export interface PickCheckOut {
     isHoleCountersunk?: boolean;
     /** The first screw to update and what's on it: what the form follows until it's chosen by hand. */
     existingScrew?: ExistingScrew;
+    /** The first rivet to update, as its studio's inputs: what the form follows until it's chosen by hand. */
+    existingRivet?: Selection;
 }
 
 /** A library screw in the assembly and the washers and nut on its axis, each as its studio's inputs; absent where there's none. */

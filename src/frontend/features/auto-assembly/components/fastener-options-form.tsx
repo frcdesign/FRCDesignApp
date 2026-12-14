@@ -27,12 +27,7 @@ import {
     type OnshapeSelection
 } from "../../../lib/selection";
 import { StatusColor } from "../../../lib/style-constants";
-import {
-    Part,
-    PART_KIND,
-    selectionMode,
-    type SettledChoices
-} from "../options";
+import { Part, PART_KIND, type SettledChoices } from "../options";
 import {
     FORM_PARAMETERS,
     FormInput,
@@ -51,7 +46,7 @@ interface FormInputRowProps {
     settled: SettledChoices;
 }
 
-/** A rivet goes in holes, so Select by offers no screws to update. */
+/** On a rivet run, Select by updates existing rivets. */
 function shownParameter(
     id: FormInput,
     settled: SettledChoices
@@ -66,8 +61,10 @@ function shownParameter(
     }
     return {
         ...parameter,
-        options: parameter.options.filter(
-            (option) => option.id !== SelectionMode.SCREWS
+        options: parameter.options.map((option) =>
+            option.id === SelectionMode.SCREWS
+                ? { ...option, name: m.autoAssemblyRivets() }
+                : option
         )
     };
 }
@@ -79,11 +76,7 @@ export function FormInputRow(props: FormInputRowProps): ReactNode {
     return (
         <ParameterInput
             parameter={shownParameter(id, settled)}
-            value={
-                id === FormInput.SELECT_BY
-                    ? selectionMode(settled)
-                    : settled.form[id]
-            }
+            value={settled.form[id]}
             selection={settled.form}
             parameters={FORM_PARAMETERS}
             onValueChange={(value) => value !== undefined && setForm(id, value)}

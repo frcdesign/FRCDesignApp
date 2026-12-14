@@ -625,7 +625,10 @@ describe("AutoAssemblyPanel", () => {
         renderPanel(queryClient);
         useAutoAssemblyStore
             .getState()
-            .updateScrew({ ...face("S"), entityType: "BODY" });
+            .updateFastener(
+                { ...face("S"), entityType: "BODY" },
+                FastenerType.SCREW
+            );
         await userEvent.click(
             await screen.findByRole("checkbox", { name: "Add nut washer" })
         );
@@ -796,6 +799,9 @@ describe("AutoAssemblyPanel", () => {
         expect(
             screen.queryByRole("option", { name: "Existing screws" })
         ).toBeNull();
+        expect(
+            screen.getByRole("option", { name: "Existing rivets" })
+        ).toBeTruthy();
         await userEvent.click(
             await screen.findByRole("option", { name: "Circular edges" })
         );
@@ -858,13 +864,80 @@ describe("AutoAssemblyPanel", () => {
         expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
     });
 
+    it("updates the rivets picked, sized as the first until Size is chosen by hand", async () => {
+        const queryClient = createTestQueryClient();
+        renderPanel(queryClient);
+        await choose("Fastener type", "Rivet");
+        await choose("Select by", "Existing rivets");
+        expect(
+            screen.getByText("Rivets to update", { selector: "p" })
+        ).toBeTruthy();
+        select({ ...face("R"), entityType: "BODY" });
+        const settled = settleChoices(
+            FASTENER_SET,
+            useAutoAssemblyStore.getState()
+        );
+        queryClient.setQueryData(
+            pickCheckQueryKey({
+                assembly: ASSEMBLY,
+                selectionMode: SelectionMode.SCREWS,
+                targets: [],
+                excluded: [],
+                replaced: toSelectedEntities(
+                    useAutoAssemblyStore.getState().replaced
+                ),
+                options: fastenerOptions(settled),
+                followed: Object.values(StudioInput)
+            }),
+            { problems: [], existingRivet: { size: "IN_1_8" } }
+        );
+        await waitFor(
+            () =>
+                expect(useAutoAssemblyStore.getState().rivet.size).toBe(
+                    "IN_1_8"
+                ),
+            SETTLED
+        );
+        await userEvent.click(screen.getByRole("button", { name: "Replace" }));
+
+        const body = vi.mocked(apiPost).mock.calls.at(-1)?.[1]?.body as
+            | AutoAssemblyIn
+            | undefined;
+        expect(body).toMatchObject({
+            selectionMode: SelectionMode.SCREWS,
+            targets: [],
+            replaced: [{ entityId: "R", entityType: "BODY" }],
+            options: { fastener: FastenerType.RIVET, rivet: { size: "IN_1_8" } }
+        });
+
+        await choose("Size", "5/32 in");
+        useAutoAssemblyStore.getState().followRivet({ size: "IN_1_8" });
+        expect(useAutoAssemblyStore.getState().rivet.size).toBe("IN_5_32");
+    });
+
+    it("clears the fasteners to update when the fastener type changes", () => {
+        useAutoAssemblyStore
+            .getState()
+            .updateFastener(
+                { ...face("S"), entityType: "BODY" },
+                FastenerType.SCREW
+            );
+        useAutoAssemblyStore
+            .getState()
+            .setForm(FormInput.FASTENER, FastenerType.RIVET);
+        expect(useAutoAssemblyStore.getState().replaced).toEqual([]);
+    });
+
     it("updates existing screws as screws", () => {
         useAutoAssemblyStore
             .getState()
             .setForm(FormInput.FASTENER, FastenerType.RIVET);
         useAutoAssemblyStore
             .getState()
-            .updateScrew({ ...face("S"), entityType: "BODY" });
+            .updateFastener(
+                { ...face("S"), entityType: "BODY" },
+                FastenerType.SCREW
+            );
         expect(useAutoAssemblyStore.getState().form).toMatchObject({
             [FormInput.FASTENER]: FastenerType.SCREW,
             [FormInput.SELECT_BY]: SelectionMode.SCREWS

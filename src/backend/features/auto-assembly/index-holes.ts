@@ -16,9 +16,16 @@ import {
     withoutExcluded,
     type PartOccurrence
 } from "./assembly";
-import { FastenerKind, type FastenerSet, type StackKind } from "./studios";
+import {
+    FastenerKind,
+    type FastenerSet,
+    type StackKind,
+    studioOf
+} from "./studios";
 import {
     type ExistingScrew,
+    type FastenerOptions,
+    FastenerType,
     HoleStatus,
     type PlannedHole,
     type SelectedEntity,
@@ -53,9 +60,9 @@ export interface IndexedHoles {
     circularEdges: AssemblyCircularEdge[];
     holes: AssemblyHole[];
     placed: PlacedScrew[];
-    /** Each target that gave no circular edge, and each screw to replace that can't be, and why. */
+    /** Each target that gave no circular edge, and each fastener to replace that can't be, and why. */
     unfound: PlannedHole[];
-    /** The screws to replace, whose holes are among `circularEdges`. */
+    /** The screws or rivets to replace, whose holes are among `circularEdges`. */
     replacements: Replacement[];
     /** The circular edges' keys each pick gave, by `pickKey`; none for one in `unfound`. */
     pickEdges: Record<string, string[]>;
@@ -65,6 +72,31 @@ export interface IndexedHoles {
     stopFaceProblem?: string;
     /** The first screw to replace and what's on it, their studios' defaults filled in. */
     firstScrew?: ExistingScrew;
+    /** The first rivet to replace, its studio's defaults filled in. */
+    firstRivet?: Selection;
+}
+
+/** The library fasteners a run takes out and plans again: screws, with their stacks, or rivets. */
+export interface Replaced {
+    kind: FastenerKind.SCREW | FastenerKind.RIVET;
+    /** Picks on the fasteners. */
+    picks: SelectedEntity[];
+}
+
+const NOTHING_REPLACED: Replaced = { kind: FastenerKind.SCREW, picks: [] };
+
+/** What a request's `replaced` picks are on: the fastener its options put in. */
+export function replacedOf(request: {
+    replaced: SelectedEntity[];
+    options?: FastenerOptions;
+}): Replaced {
+    return {
+        kind:
+            request.options?.fastener === FastenerType.RIVET
+                ? FastenerKind.RIVET
+                : FastenerKind.SCREW,
+        picks: request.replaced
+    };
 }
 
 /** Which holes are fastened from their far end. */
@@ -100,7 +132,7 @@ interface IndexRequest {
     targets: SelectedEntity[];
     excluded: SelectedEntity[];
     fasteners: FastenerSet | undefined;
-    replaced: SelectedEntity[];
+    replaced: Replaced;
     stopFace?: SelectedEntity;
     flips: Flips;
     scope: IndexScope;
@@ -114,8 +146,7 @@ export async function indexHoles(
     excluded: SelectedEntity[],
     // Fasteners already placed, which have no holes to fasten through; none before the library loads them
     fasteners: FastenerSet | undefined,
-    /** Picks on screws whose stacks are taken out and their holes planned again. */
-    replaced: SelectedEntity[] = [],
+    replaced: Replaced = NOTHING_REPLACED,
     /** The planar face to stop at, scanned for its plane. */
     stopFace?: SelectedEntity,
     flips: Flips = { flipped: [], flipScrews: false },
@@ -273,50 +304,59 @@ async function indexRead(
         ];
     });
 
-    const replacing = screwsToReplace(replaced, byPath, fasteners);
-    const seats = replacing.screws.flatMap(
-        (screw): { screw: PartOccurrence; seat: AssemblyCircularEdge }[] => {
+    const isRivet = replaced.kind === FastenerKind.RIVET;
+    const replacing = fastenersToReplace(replaced, byPath, fasteners);
+    const seats = replacing.parts.flatMap(
+        (
+            fastener
+        ): { fastener: PartOccurrence; seat: AssemblyCircularEdge }[] => {
             const seat =
                 fasteners &&
                 seatEdge(
-                    placedScrew(screw),
+                    placedScrew(fastener),
                     holes,
-                    maxWasherThickness(fasteners)
+                    // A rivet sits on its hole's edge, with no washer under it
+                    isRivet ? 0 : maxWasherThickness(fasteners)
                 );
-            return seat ? [{ screw, seat }] : [];
+            return seat ? [{ fastener, seat }] : [];
         }
     );
     const seatByPath = new Map(
-        seats.map(({ screw, seat }) => [pathKey(screw.path), seat.key])
+        seats.map(({ fastener, seat }) => [pathKey(fastener.path), seat.key])
     );
     const seated = new Set(seatByPath.keys());
-    const screwPaths = new Set(
-        replacing.screws.map((screw) => pathKey(screw.path))
+    const pickedPaths = new Set(
+        replacing.parts.map((fastener) => pathKey(fastener.path))
     );
     const unseated: PlannedHole[] = [];
-    for (const pick of replaced) {
+    for (const pick of replaced.picks) {
         const path = pathKey(pick.occurrencePath);
         const seat = seatByPath.get(path);
         if (seat) {
             pickEdges[pickKey(pick)] = [seat];
-        } else if (screwPaths.has(path)) {
+        } else if (pickedPaths.has(path)) {
             unseated.push({
                 key: pickKey(pick),
                 status: HoleStatus.NO_FIT,
-                reason: "Couldn't find the hole this screw is in."
+                reason: isRivet
+                    ? "Couldn't find the hole this rivet is in."
+                    : "Couldn't find the hole this screw is in."
             });
         }
     }
-    const replacements = seats.map(({ screw, seat }): Replacement => {
-        const length = fasteners && screwLength(fasteners, screw);
+    const replacements = seats.map(({ fastener, seat }): Replacement => {
+        const length =
+            fasteners && !isRivet
+                ? screwLength(fasteners, fastener)
+                : undefined;
         const stack =
             fasteners && length !== undefined
-                ? stackParts(screw, length, occurrences, fasteners)
+                ? stackParts(fastener, length, occurrences, fasteners)
                 : [];
         return {
             key: seat.key,
             // Only top-level instances are deleted, as only they are inserted
-            instanceIds: [screw, ...stack]
+            instanceIds: [fastener, ...stack]
                 .filter((part) => part.path.length === 1)
                 .map((part) => part.path[0])
         };
@@ -352,10 +392,13 @@ async function indexRead(
             : circularEdge
     );
     const pickedKeys = new Set(picked.map((circularEdge) => circularEdge.key));
+    const first = fasteners && replacing.parts[0];
     const firstScrew =
-        replacing.screws[0] &&
-        fasteners &&
-        existingScrew(fasteners, replacing.screws[0], occurrences);
+        first && !isRivet && existingScrew(fasteners, first, occurrences);
+    const firstRivet =
+        first && isRivet
+            ? studioSelection(fasteners, FastenerKind.RIVET, first)
+            : undefined;
 
     return {
         circularEdges: [
@@ -380,19 +423,20 @@ async function indexRead(
         pickEdges,
         ...(stopPlane ? { stopPlane } : {}),
         ...(stopFaceProblem ? { stopFaceProblem } : {}),
-        ...(firstScrew ? { firstScrew } : {})
+        ...(firstScrew ? { firstScrew } : {}),
+        ...(firstRivet ? { firstRivet } : {})
     };
 }
 
 /** A placed fastener's configuration, each input it leaves out at its studio's default. */
 function studioSelection(
     fasteners: FastenerSet,
-    kind: StackKind,
+    kind: FastenerKind,
     occurrence: PartOccurrence
 ): Selection {
     const chosen = decodeConfiguration(occurrence.source.configuration ?? "");
     return Object.fromEntries(
-        fasteners.studios[kind].parameters.map((parameter) => [
+        studioOf(fasteners, kind).parameters.map((parameter) => [
             parameter.id,
             chosen[parameter.id] ?? parameter.default
         ])
@@ -430,13 +474,27 @@ function maxWasherThickness(fasteners: FastenerSet): number {
     );
 }
 
-/** The library screws picked, each once, and why any other pick isn't one. */
-function screwsToReplace(
-    picks: SelectedEntity[],
+const REPLACED_WORDING = {
+    [FastenerKind.SCREW]: {
+        notOne: "Not a screw from FRCDesignLib's Fasteners group.",
+        inSubassembly:
+            "This screw is in a subassembly, which Auto Assembly doesn't change."
+    },
+    [FastenerKind.RIVET]: {
+        notOne: "Not a rivet from FRCDesignLib's Fasteners group.",
+        inSubassembly:
+            "This rivet is in a subassembly, which Auto Assembly doesn't change."
+    }
+};
+
+/** The library fasteners picked, each once, and why any other pick isn't one. */
+function fastenersToReplace(
+    { kind, picks }: Replaced,
     byPath: Map<string, PartOccurrence>,
     fasteners: FastenerSet | undefined
-): { screws: PartOccurrence[]; unfound: PlannedHole[] } {
-    const screws = new Map<string, PartOccurrence>();
+): { parts: PartOccurrence[]; unfound: PlannedHole[] } {
+    const wording = REPLACED_WORDING[kind];
+    const parts = new Map<string, PartOccurrence>();
     const unfound: PlannedHole[] = [];
     for (const pick of picks) {
         const occurrence = byPath.get(pathKey(pick.occurrencePath));
@@ -444,15 +502,11 @@ function screwsToReplace(
         if (!occurrence) {
             reason = "Couldn't find this part in the assembly.";
         } else if (
-            !isFromStudio(
-                occurrence,
-                fasteners?.studios[FastenerKind.SCREW].location
-            )
+            !isFromStudio(occurrence, fasteners?.studios[kind]?.location)
         ) {
-            reason = "Not a screw from FRCDesignLib's Fasteners group.";
+            reason = wording.notOne;
         } else if (occurrence.path.length > 1) {
-            reason =
-                "This screw is in a subassembly, which Auto Assembly doesn't change.";
+            reason = wording.inSubassembly;
         }
         if (reason || !occurrence) {
             unfound.push({
@@ -462,9 +516,9 @@ function screwsToReplace(
             });
             continue;
         }
-        screws.set(pathKey(occurrence.path), occurrence);
+        parts.set(pathKey(occurrence.path), occurrence);
     }
-    return { screws: [...screws.values()], unfound };
+    return { parts: [...parts.values()], unfound };
 }
 
 function byPathValues(

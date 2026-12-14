@@ -26,7 +26,7 @@ const ADDED = "added";
 interface AutoAssemblyState extends Choices {
     targets: OnshapeSelection[];
     excluded: OnshapeSelection[];
-    /** Screws to take out and fasten again. */
+    /** Screws or rivets to take out and fasten again. */
     replaced: OnshapeSelection[];
     /** The planar face the Face stop condition stops at: one at most. */
     stopFace: OnshapeSelection[];
@@ -48,8 +48,8 @@ interface AutoAssemblyState extends Choices {
     followScrew: (screw: Record<string, string>) => void;
     /** Each washer and the nut added as the existing screw has it, configured as its own, but for what's specified. */
     followParts: (existing: ExistingScrew) => void;
-    /** Updates this screw alone, with nothing specified, so everything follows it. */
-    updateScrew: (screw: OnshapeSelection) => void;
+    /** Updates this screw or rivet alone, with nothing specified, so everything follows it. */
+    updateFastener: (part: OnshapeSelection, fastener: FastenerType) => void;
     /** Picks cleared, and nothing specified, after a run starts. */
     finishRun: () => void;
     setPart: (part: Part, id: string, value: string) => void;
@@ -138,6 +138,10 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                     // Picks of one kind mean nothing as the other
                     ...(id === FormInput.SELECT_BY && state.form[id] !== value
                         ? { targets: [], excluded: [], replaced: [] }
+                        : {}),
+                    // Screws to update aren't rivets to update
+                    ...(id === FormInput.FASTENER && state.form[id] !== value
+                        ? { replaced: [] }
                         : {})
                 })),
             setMode: (mode) => set({ mode }),
@@ -190,16 +194,16 @@ export const useAutoAssemblyStore = create<AutoAssemblyState>()(
                 }),
             followParts: (existing) =>
                 set((state) => followedParts(state, existing) ?? {}),
-            updateScrew: (screw) =>
+            updateFastener: (part, fastener) =>
                 set((state) => ({
                     form: {
                         ...state.form,
                         [FormInput.SELECT_BY]: SelectionMode.SCREWS,
-                        [FormInput.FASTENER]: FastenerType.SCREW
+                        [FormInput.FASTENER]: fastener
                     },
                     targets: [],
                     excluded: [],
-                    replaced: [screw],
+                    replaced: [part],
                     specified: []
                 })),
             finishRun: () =>

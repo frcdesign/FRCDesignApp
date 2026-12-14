@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { EditCheckOut } from "@backend/features/edit-parts/contract";
-import { SelectionMode } from "@backend/features/auto-assembly/contract";
+import {
+    FastenerType,
+    SelectionMode
+} from "@backend/features/auto-assembly/contract";
 import { FastenerKind } from "@backend/features/auto-assembly/studios";
 import {
     type ConfigurationParameter,
@@ -196,20 +199,23 @@ describe("edit parts", () => {
         );
     });
 
-    it("updates a library screw in Auto Assembly", async () => {
+    it.each([
+        [FastenerKind.SCREW, FastenerType.SCREW],
+        [FastenerKind.RIVET, FastenerType.RIVET]
+    ])("updates a library %s in Auto Assembly", async (kind, fastener) => {
         const picked = {
             assembly: ASSEMBLY,
-            parts: toSelectedEntities([body("screw")])
+            parts: toSelectedEntities([body("fastener")])
         };
         queryClient.setQueryData(editCheckQueryKey(picked), {
             ...CHECK,
-            fastener: FastenerKind.SCREW
+            fastener: kind
         });
         renderWithProviders(<ContextBar isLibrary />, queryClient);
         await userEvent.click(
             screen.getByRole("button", { name: "Edit parts" })
         );
-        selectInOnshape(body("screw"));
+        selectInOnshape(body("fastener"));
         await waitFor(() =>
             expect(screen.getByRole("button", { name: "Edit" })).toHaveProperty(
                 "disabled",
@@ -226,7 +232,8 @@ describe("edit parts", () => {
         expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.AUTO_ASSEMBLY);
         const autoAssembly = useAutoAssemblyStore.getState();
         expect(autoAssembly.form.selectBy).toBe(SelectionMode.SCREWS);
-        expect(autoAssembly.replaced).toEqual([body("screw")]);
+        expect(autoAssembly.form.fastener).toBe(fastener);
+        expect(autoAssembly.replaced).toEqual([body("fastener")]);
         expect(useEditPicks.getState().parts).toEqual([]);
     });
 

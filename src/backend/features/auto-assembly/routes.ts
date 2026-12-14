@@ -28,7 +28,7 @@ import { getFastenerSet } from "./fastener-set";
 import { getJobStatus, reportJob } from "./jobs";
 import { declaredPart, MAX_DECLARED_PARTS } from "./declared";
 import { indexDeclared } from "./index-declared";
-import { IndexScope, indexHoles } from "./index-holes";
+import { IndexScope, indexHoles, replacedOf } from "./index-holes";
 import { planHoles } from "./planner";
 import { isFollowing, pickedHole, pickProblems } from "./check";
 import { trackAssemblyCheck } from "../analytics/tracking";
@@ -142,19 +142,6 @@ const optionsSchema = z
         "A rivet goes with the Rivet type."
     );
 
-/** Existing screws are updated with screws, not rivets. */
-function isRivetPickable(body: {
-    selectionMode: SelectionMode;
-    options?: { fastener?: FastenerType };
-}): boolean {
-    return !(
-        body.options?.fastener === FastenerType.RIVET &&
-        body.selectionMode === SelectionMode.SCREWS
-    );
-}
-
-const RIVET_PICK_MESSAGE = "Rivets go in holes, not in place of screws.";
-
 /** An assembly in a workspace: fasteners are only ever added to one. */
 const assemblySchema = z.object({
     documentId: z.string().min(1),
@@ -205,10 +192,9 @@ const insertBody = z
     .refine(isConsistentPick, INCONSISTENT_PICK_MESSAGE)
     .refine(isFlipPicked, FLIP_MESSAGE)
     .refine(hasStopFace, STOP_FACE_MESSAGE)
-    .refine(isRivetPickable, RIVET_PICK_MESSAGE)
     .refine(
         (body) => body.targets.length > 0 || body.replaced.length > 0,
-        "Select holes to fasten or screws to update."
+        "Select holes to fasten or fasteners to update."
     );
 
 const checkBody = z
@@ -226,8 +212,7 @@ const checkBody = z
     })
     .refine(isConsistentPick, INCONSISTENT_PICK_MESSAGE)
     .refine(isFlipPicked, FLIP_MESSAGE)
-    .refine(hasStopFace, STOP_FACE_MESSAGE)
-    .refine(isRivetPickable, RIVET_PICK_MESSAGE);
+    .refine(hasStopFace, STOP_FACE_MESSAGE);
 
 /**
  * POST /api/auto-assembly/prepare — reads the assembly and scans every Part
@@ -279,7 +264,7 @@ autoAssemblyRoutes.post(
             targets,
             excluded,
             set,
-            replaced,
+            replacedOf(request),
             request.stopFace,
             { flipped: request.flipped, flipScrews: request.flipScrews },
             // Nothing is planned, so only the picks' own edges matter
@@ -305,7 +290,10 @@ autoAssemblyRoutes.post(
             : undefined;
         const follow = {
             ...(planned ? pickedHole(request, indexed, planned) : {}),
-            ...(indexed.firstScrew ? { existingScrew: indexed.firstScrew } : {})
+            ...(indexed.firstScrew
+                ? { existingScrew: indexed.firstScrew }
+                : {}),
+            ...(indexed.firstRivet ? { existingRivet: indexed.firstRivet } : {})
         };
         // The form takes another screw and checks again; what this one found is about to change
         if (canPlan && isFollowing(set, options, request.followed, follow)) {

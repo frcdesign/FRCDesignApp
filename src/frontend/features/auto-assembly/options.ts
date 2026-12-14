@@ -197,11 +197,7 @@ export function fastenerOptions(settled: SettledChoices): FastenerOptions {
     };
 }
 
-/** How picks are made; a rivet goes in holes, so never in place of screws. */
+/** How picks are made. */
 export function selectionMode(settled: SettledChoices): SelectionMode {
-    const mode = settled.form[FormInput.SELECT_BY] as SelectionMode;
-    return settled.fastener === FastenerType.RIVET &&
-        mode === SelectionMode.SCREWS
-        ? SelectionMode.LOCATIONS
-        : mode;
+    return settled.form[FormInput.SELECT_BY] as SelectionMode;
 }

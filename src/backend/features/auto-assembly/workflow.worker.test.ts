@@ -681,6 +681,29 @@ describe("AutoAssemblyWorkflow", () => {
             });
         });
 
+        it("takes out a replaced rivet in an edit saying so", async () => {
+            const status = await run("replaced-rivet", {
+                sessionId: "session",
+                userId: "user",
+                request: {
+                    ...BODY,
+                    options: {
+                        ...BODY.options,
+                        fastener: FastenerType.RIVET,
+                        rivet: {
+                            vendor: "GENERIC",
+                            size: "IN_3_16",
+                            grip: "GRIP_1_4"
+                        },
+                        nut: undefined
+                    }
+                }
+            });
+
+            expect(deleted()[0][3]).toBe("Auto Assembly: update rivets");
+            expect(status.result).toMatchObject({ inserted: 1, replaced: 1 });
+        });
+
         it("keeps a replaced screw whose hole has no new plan", async () => {
             vi.spyOn(Planner, "planHoles").mockReturnValue([]);
             const status = await run("kept", {

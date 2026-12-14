@@ -1,7 +1,11 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as FastenerSets from "./fastener-set";
-import { FASTENER_SET } from "../../../__test_utils__/fastener-set";
+import {
+    FASTENER_SET,
+    FASTENERS_VERSION
+} from "../../../__test_utils__/fastener-set";
+import { toTranslation } from "../../lib/onshape/objects/transform";
 import {
     createTestApp,
     jsonRequest,
@@ -10,6 +14,7 @@ import {
 import {
     ASSEMBLY,
     BODY,
+    DEFINITION,
     mockAssemblyReads,
     workspaceElements
 } from "../../../__test_utils__/auto-assembly-fixtures";
@@ -162,7 +167,7 @@ describe("POST /api/auto-assembly/insert", () => {
         ).toBe(400);
     });
 
-    it("takes a rivet only with the Rivet type, and only into holes", async () => {
+    it("takes a rivet only with the Rivet type, in a size it's made in", async () => {
         publish();
         const rivet = { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" };
         const insert = (body: object, options: object) =>
@@ -174,24 +179,6 @@ describe("POST /api/auto-assembly/insert", () => {
         expect((await insert({}, { rivet })).status).toBe(400);
         expect(
             (await insert({}, { fastener: FastenerType.RIVET })).status
-        ).toBe(400);
-        expect(
-            (
-                await insert(
-                    {
-                        selectionMode: SelectionMode.SCREWS,
-                        targets: [],
-                        replaced: [
-                            {
-                                occurrencePath: ["plate"],
-                                entityId: "S",
-                                entityType: SelectedEntityType.BODY
-                            }
-                        ]
-                    },
-                    { fastener: FastenerType.RIVET, rivet }
-                )
-            ).status
         ).toBe(400);
         expect(
             (
@@ -581,6 +568,84 @@ describe("POST /api/auto-assembly/check, as the screw follows the picks", () => 
                 }
             ]
         });
+    });
+});
+
+describe("POST /api/auto-assembly/check, updating rivets", () => {
+    const rivetPick = {
+        occurrencePath: ["rivet"],
+        entityId: "R",
+        entityType: SelectedEntityType.BODY
+    };
+    const platePick = { ...rivetPick, occurrencePath: ["top"] };
+    /** A 1/8 in. rivet in the top plate's hole, its grip left at the studio's default. */
+    function mockRivetedPlates() {
+        publish();
+        mockAssemblyReads().assembly.mockResolvedValue({
+            ...DEFINITION,
+            rootAssembly: {
+                ...DEFINITION.rootAssembly,
+                instances: [
+                    ...DEFINITION.rootAssembly.instances,
+                    {
+                        id: "rivet",
+                        type: "Part",
+                        documentId: FASTENERS_VERSION.documentId,
+                        documentVersion: FASTENERS_VERSION.versionId,
+                        elementId: "rivetStudio",
+                        partId: "R",
+                        configuration: "size=IN_1_8"
+                    }
+                ],
+                occurrences: [
+                    ...(DEFINITION.rootAssembly.occurrences ?? []),
+                    { path: ["rivet"], transform: toTranslation([0, 0, 0]) }
+                ]
+            }
+        });
+    }
+    const check = (followed: StudioInput[]) =>
+        post("/auto-assembly/check", {
+            assembly: ASSEMBLY,
+            selectionMode: SelectionMode.SCREWS,
+            replaced: [rivetPick, platePick],
+            options: {
+                ...BODY.options,
+                fastener: FastenerType.RIVET,
+                rivet: { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" }
+            },
+            followed
+        });
+
+    it("answers the first rivet picked, and follows it where the form does", async () => {
+        mockRivetedPlates();
+
+        const body = await (
+            await check([StudioInput.SIZE])
+        ).json<PickCheckOut>();
+
+        expect(body).toMatchObject({
+            isFollowing: true,
+            problems: [],
+            existingRivet: { size: "IN_1_8", grip: "GRIP_1_4" }
+        });
+    });
+
+    it("says a pick that isn't a library rivet won't be updated", async () => {
+        mockRivetedPlates();
+
+        const body = await (await check([])).json<PickCheckOut>();
+
+        expect(body.isFollowing).toBeUndefined();
+        expect(body.problems).toContainEqual({
+            key: "top|R",
+            message: "Not a rivet from FRCDesignLib's Fasteners group.",
+            severity: ProblemSeverity.ERROR,
+            kind: ProblemKind.NOT_A_SCREW
+        });
+        expect(body.problems.map((problem) => problem.key)).not.toContain(
+            "rivet|R"
+        );
     });
 });
 

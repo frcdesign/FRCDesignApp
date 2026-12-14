@@ -1,6 +1,5 @@
 /** Why each pick won't do what it was picked for, from a run's own indexing and plans. Pure. */
 import {
-    type ExistingScrew,
     type FastenerOptions,
     FastenerType,
     HoleStatus,
@@ -16,6 +15,7 @@ import { pickKey } from "./picked";
 import {
     type FastenerSet,
     headForHole,
+    settleRivet,
     settleScrew,
     StudioInput
 } from "./studios";
@@ -229,23 +229,42 @@ export function pickProblems(
 }
 
 /**
- * Whether the form will follow what's picked to another screw before it runs:
- * the hole's size and countersink, or the first screw to update, each for an
- * input not set by hand. Settled as the form settles it.
+ * Whether the form will follow what's picked to another screw or rivet before
+ * it runs: the hole's size and countersink, or the first fastener to update,
+ * each for an input not set by hand. Settled as the form settles it.
  */
 export function isFollowing(
     set: FastenerSet,
     options: FastenerOptions,
     followed: StudioInput[],
-    follow: Pick<PickCheckOut, "holeSize" | "isHoleCountersunk"> & {
-        existingScrew?: ExistingScrew;
-    }
+    follow: Pick<
+        PickCheckOut,
+        "holeSize" | "isHoleCountersunk" | "existingScrew" | "existingRivet"
+    >
 ): boolean {
+    const isFollowed = (changes: Record<string, string | undefined>) =>
+        Object.fromEntries(
+            Object.entries(changes).filter(
+                (entry): entry is [string, string] =>
+                    entry[1] !== undefined &&
+                    followed.includes(entry[0] as StudioInput)
+            )
+        );
     if (options.fastener === FastenerType.RIVET) {
+        const current: Record<string, string> = { ...options.rivet };
+        const rivet = settleRivet(set, {
+            ...current,
+            ...isFollowed({
+                [StudioInput.SIZE]: follow.holeSize,
+                ...follow.existingRivet
+            })
+        });
+        const settled: Record<string, string> = { ...rivet };
         return (
-            followed.includes(StudioInput.SIZE) &&
-            follow.holeSize !== undefined &&
-            follow.holeSize !== options.rivet?.size
+            rivet !== undefined &&
+            Object.values(StudioInput).some(
+                (input) => settled[input] !== current[input]
+            )
         );
     }
     const { screw } = options;
@@ -258,13 +277,7 @@ export function isFollowing(
         [StudioInput.HEAD]: head,
         ...follow.existingScrew?.screw
     };
-    const applied = Object.fromEntries(
-        Object.entries(changes).filter(
-            (entry): entry is [string, string] =>
-                entry[1] !== undefined &&
-                followed.includes(entry[0] as StudioInput)
-        )
-    );
+    const applied = isFollowed(changes);
     if (Object.keys(applied).length === 0) {
         return false;
     }
