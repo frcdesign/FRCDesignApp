@@ -2,6 +2,8 @@ import {
     cloudflareTest,
     readD1Migrations
 } from "@cloudflare/vitest-pool-workers";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { alias } from "./vite.config";
@@ -53,6 +55,26 @@ function phosphorIconPerModule(): Plugin {
     };
 }
 
+/**
+ * Resolves an import of a file in `public/` by its absolute path (`/part-studio.svg`) to that path, as Vite's build
+ * does. Left to Vitest, Windows reads it as `file:///part-studio.svg`, a url with no drive, and fails the file.
+ */
+function publicAssets(): Plugin {
+    const PREFIX = "\0public-asset:";
+    return {
+        name: "public-assets",
+        enforce: "pre",
+        resolveId(id) {
+            if (/^\/[^/]/.test(id) && existsSync(join("public", id)))
+                return PREFIX + id;
+        },
+        load(id) {
+            if (id.startsWith(PREFIX))
+                return `export default ${JSON.stringify(id.slice(PREFIX.length))};`;
+        }
+    };
+}
+
 export default defineConfig({
     test: {
         // Tests must pass in any order; a run prints the seed that reproduces it.
@@ -61,7 +83,7 @@ export default defineConfig({
         projects: [
             {
                 resolve: { alias },
-                plugins: [phosphorIconPerModule()],
+                plugins: [phosphorIconPerModule(), publicAssets()],
                 test: {
                     name: "node",
                     environment: "node",
@@ -72,7 +94,7 @@ export default defineConfig({
             {
                 // Components, rendered into a DOM the way the app renders them.
                 resolve: { alias },
-                plugins: [phosphorIconPerModule()],
+                plugins: [phosphorIconPerModule(), publicAssets()],
                 test: {
                     name: "dom",
                     environment: "jsdom",
