@@ -1,0 +1,3619 @@
+{
+  "source": "featurescripts/spacers/spacerTables.ts",
+  "studios": {
+    "spacer": {
+      "name": "Spacer",
+      "feature": "librarySpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_8",
+            "length": "IN_5_8"
+          },
+          "name": "#8 Aluminum Spacer (5/8 in L, 1/4 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1530",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_8",
+            "length": "IN_3_4"
+          },
+          "name": "#8 Aluminum Spacer (3/4 in L, 1/4 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3743",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "STEEL"
+          },
+          "name": "#10 Steel Spacer (1/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1726",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_1_8"
+          },
+          "name": "#10 Nylon Spacer (1/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1732",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_4"
+          },
+          "name": "#10 Aluminum Spacer (1/4 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4209",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_1_4"
+          },
+          "name": "#10 Nylon Spacer (1/4 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1700",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_3_8"
+          },
+          "name": "#10 Nylon Spacer (3/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4107",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_1_2"
+          },
+          "name": "#10 Nylon Spacer (1/2 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1697",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_5_16",
+            "length": "IN_5_8"
+          },
+          "name": "#10 Aluminum Spacer (5/8 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2919a",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_5_8"
+          },
+          "name": "#10 Aluminum Spacer (5/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1731",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_5_16",
+            "length": "IN_11_16"
+          },
+          "name": "#10 Aluminum Spacer (11/16 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1682",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_11_16"
+          },
+          "name": "#10 Nylon Spacer (11/16 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1255",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_5_16",
+            "length": "IN_1"
+          },
+          "name": "#10 Aluminum Spacer (1 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1683",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1"
+          },
+          "name": "#10 Aluminum Spacer (1 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3876",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "NYLON",
+            "length": "IN_1"
+          },
+          "name": "#10 Nylon Spacer (1 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1696",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_5_16"
+          },
+          "name": "#10 Aluminum Spacer (1-5/16 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1601",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_5_16",
+            "length": "IN_1_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1-1/2 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1503",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1-1/2 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1599",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "ALUMINUM",
+            "outerDiameter": "OD_5_16",
+            "length": "IN_2"
+          },
+          "name": "#10 Aluminum Spacer (2 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1582",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "NO_10",
+            "material": "BRASS"
+          },
+          "name": "#10 Brass Spacer (2.140 in L, 1/4 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-0602",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1"
+          },
+          "name": "#10 Aluminum Spacer (1 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0204",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_8"
+          },
+          "name": "#10 Aluminum Spacer (1/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0307",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_4"
+          },
+          "name": "#10 Aluminum Spacer (1/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0308",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_3_8"
+          },
+          "name": "#10 Aluminum Spacer (3/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0309",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_7_16"
+          },
+          "name": "#10 Aluminum Spacer (7/16 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0329",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1/2 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0202",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_5_8"
+          },
+          "name": "#10 Aluminum Spacer (5/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0203",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_3_4"
+          },
+          "name": "#10 Aluminum Spacer (3/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0217",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_1_8"
+          },
+          "name": "#10 Aluminum Spacer (1-1/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0226",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_1_4"
+          },
+          "name": "#10 Aluminum Spacer (1-1/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0222",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_3_8"
+          },
+          "name": "#10 Aluminum Spacer (1-3/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0388",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1-1/2 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0205",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_3_4"
+          },
+          "name": "#10 Aluminum Spacer (1-3/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0206",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_7_8"
+          },
+          "name": "#10 Aluminum Spacer (1-7/8 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0387",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_2"
+          },
+          "name": "#10 Aluminum Spacer (2 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0207",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_1_2"
+          },
+          "name": "#10 Aluminum Spacer (2 in L, 1/2 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0566",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_2_1_4"
+          },
+          "name": "#10 Aluminum Spacer (2-1/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0310",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_2_1_2"
+          },
+          "name": "#10 Aluminum Spacer (2-1/2 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0208",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_2_3_4"
+          },
+          "name": "#10 Aluminum Spacer (2-3/4 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0311",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_3"
+          },
+          "name": "#10 Aluminum Spacer (3 in L, 3/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0209",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_1_8"
+          },
+          "name": "#10 Nylon Spacer (1/8 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2085",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_1_4"
+          },
+          "name": "#10 Nylon Spacer (1/4 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2085",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_3_8"
+          },
+          "name": "#10 Nylon Spacer (3/8 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2087",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_1_2"
+          },
+          "name": "#10 Nylon Spacer (1/2 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2088",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_3_4"
+          },
+          "name": "#10 Nylon Spacer (3/4 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2089",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_1"
+          },
+          "name": "#10 Nylon Spacer (1 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2090",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_1_1_8"
+          },
+          "name": "#10 Nylon Spacer (1-1/8 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2095",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "ROUND",
+            "length": "IN_2"
+          },
+          "name": "#10 Nylon Spacer (2 in L, 0.380 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2092",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_16"
+          },
+          "name": "#10 Aluminum Spacer (1/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A392",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3_32"
+          },
+          "name": "#10 Aluminum Spacer (3/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A559",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_8"
+          },
+          "name": "#10 Aluminum Spacer (1/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A640",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_5_32"
+          },
+          "name": "#10 Aluminum Spacer (5/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A257",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3_16"
+          },
+          "name": "#10 Aluminum Spacer (3/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A641",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_7_32"
+          },
+          "name": "#10 Aluminum Spacer (7/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A261",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_4"
+          },
+          "name": "#10 Aluminum Spacer (1/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A642",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_9_32"
+          },
+          "name": "#10 Aluminum Spacer (9/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A265",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_5_16"
+          },
+          "name": "#10 Aluminum Spacer (5/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A643",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_11_32"
+          },
+          "name": "#10 Aluminum Spacer (11/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A269",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3_8"
+          },
+          "name": "#10 Aluminum Spacer (3/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A644",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_13_32"
+          },
+          "name": "#10 Aluminum Spacer (13/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A273",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_7_16"
+          },
+          "name": "#10 Aluminum Spacer (7/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A277",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_15_32"
+          },
+          "name": "#10 Aluminum Spacer (15/32 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A281",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1/2 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A645",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_9_16"
+          },
+          "name": "#10 Aluminum Spacer (9/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A285",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_5_8"
+          },
+          "name": "#10 Aluminum Spacer (5/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A646",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_11_16"
+          },
+          "name": "#10 Aluminum Spacer (11/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A289",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3_4"
+          },
+          "name": "#10 Aluminum Spacer (3/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A647",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_13_16"
+          },
+          "name": "#10 Aluminum Spacer (13/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A293",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_7_8"
+          },
+          "name": "#10 Aluminum Spacer (7/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A648",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_15_16"
+          },
+          "name": "#10 Aluminum Spacer (15/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A004",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1"
+          },
+          "name": "#10 Aluminum Spacer (1 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A649",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_1_8"
+          },
+          "name": "#10 Aluminum Spacer (1-1/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A008",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_3_16"
+          },
+          "name": "#10 Aluminum Spacer (1-3/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A012",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_1_4"
+          },
+          "name": "#10 Aluminum Spacer (1-1/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A650",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_5_16"
+          },
+          "name": "#10 Aluminum Spacer (1-5/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A016",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_3_8"
+          },
+          "name": "#10 Aluminum Spacer (1-3/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A020",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_7_16"
+          },
+          "name": "#10 Aluminum Spacer (1-7/16 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A024",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_1_2"
+          },
+          "name": "#10 Aluminum Spacer (1-1/2 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A651",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_5_8"
+          },
+          "name": "#10 Aluminum Spacer (1-5/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A672",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_3_4"
+          },
+          "name": "#10 Aluminum Spacer (1-3/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A028",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_7_8"
+          },
+          "name": "#10 Aluminum Spacer (1-7/8 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A673",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2"
+          },
+          "name": "#10 Aluminum Spacer (2 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A032",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_1_4"
+          },
+          "name": "#10 Aluminum Spacer (2-1/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A434",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_1_2"
+          },
+          "name": "#10 Aluminum Spacer (2-1/2 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A438",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_3_4"
+          },
+          "name": "#10 Aluminum Spacer (2-3/4 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A572",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3"
+          },
+          "name": "#10 Aluminum Spacer (3 in L, 3/8 in OD)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A573",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_5_16"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1/4 in L, 5/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3424",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_1_2",
+            "length": "IN_0_297"
+          },
+          "name": "1/4 in ID Aluminum Spacer (0.297 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1665",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_1_2",
+            "length": "IN_0_438"
+          },
+          "name": "1/4 in ID Aluminum Spacer (0.438 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1664",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_1_2",
+            "length": "IN_1_2"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1/2 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2264",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_5_8"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1/2 in L, 5/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3720",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_0_594"
+          },
+          "name": "1/4 in ID Aluminum Spacer (0.594 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1290",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_7_8"
+          },
+          "name": "1/4 in ID Aluminum Spacer (7/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1513",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_1_2",
+            "length": "IN_1_1_8"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1-1/8 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3944",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_172"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1.172 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3406",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_1_2",
+            "length": "IN_1_1_2"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1-1/2 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-23591",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_4",
+            "outerDiameter": "OD_3_8",
+            "length": "IN_1_7_8"
+          },
+          "name": "1/4 in ID Aluminum Spacer (1-7/8 in L, 3/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1571",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "NYLON",
+            "length": "IN_0_320"
+          },
+          "name": "3/8 in ID Nylon Spacer (0.320 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1519",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "NYLON",
+            "length": "IN_7_16"
+          },
+          "name": "3/8 in ID Nylon Spacer (7/16 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3337",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "ALUMINUM",
+            "length": "IN_1_2"
+          },
+          "name": "3/8 in ID Aluminum Spacer (1/2 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1590-0500",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "NYLON",
+            "length": "IN_11_16"
+          },
+          "name": "3/8 in ID Nylon Spacer (11/16 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1611",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "ALUMINUM",
+            "length": "IN_13_16"
+          },
+          "name": "3/8 in ID Aluminum Spacer (13/16 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1590-0813",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "BRASS",
+            "length": "IN_7_8"
+          },
+          "name": "3/8 in ID Brass Spacer (7/8 in L, 7/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3713",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "ALUMINUM",
+            "length": "IN_1_3_16"
+          },
+          "name": "3/8 in ID Aluminum Spacer (1-3/16 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1590-1188",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "ALUMINUM",
+            "length": "IN_1_1_2"
+          },
+          "name": "3/8 in ID Aluminum Spacer (1-1/2 in L, 1/2 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1590-1500",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "BRASS",
+            "length": "IN_2"
+          },
+          "name": "3/8 in ID Brass Spacer (2 in L, 7/16 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3709",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND",
+            "size": "IN_1_2"
+          },
+          "name": "1/2 in ID Nylon Spacer (5/8 in L, 5/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3551",
+          "material": "Nylon"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_1_16"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (1/16 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-063",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_0_100"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (0.100 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-100",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_1_8"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (1/8 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-125",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_3_16"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (3/16 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-188",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_1_4"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (1/4 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-250",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_3_8"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (3/8 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-375",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_1_2"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (1/2 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-500",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYPROPYLENE"
+          },
+          "name": "1/2 in Hex Polypropylene Spacer (0.570 in L, 1-1/8 in OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1305",
+          "material": "Polypropylene"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "material": "POLYCARBONATE",
+            "length": "IN_1"
+          },
+          "name": "1/2 in Hex Polycarbonate Spacer (1 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3948-1000",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1_32"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/32 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0786",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1_16"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/16 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0787",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1_8"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/8 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0788",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1_4"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/4 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0789",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/2 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0790",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_1"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0791",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_1_2",
+            "length": "IN_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (2 in L, 3/4 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0792",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "HEX",
+            "length": "IN_1_16"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/16 in L, 0.720 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2003",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "HEX",
+            "length": "IN_1_8"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/8 in L, 0.720 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2004",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "HEX",
+            "length": "IN_1_4"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/4 in L, 0.720 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2005",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "bore": "HEX",
+            "length": "IN_1_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/2 in L, 0.720 in OD)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2006",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "length": "IN_1_16"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/16 in L, 0.76 in OD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0017-1/16",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "length": "IN_1_8"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/8 in L, 0.76 in OD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0017-1/8",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "length": "IN_1_4"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/4 in L, 0.76 in OD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0017-1/4",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "length": "IN_1_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/2 in L, 0.76 in OD)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0017-1/2",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_1_16"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/16 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0001",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_1_8"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/8 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0002",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_1_4"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/4 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0003",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_1_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1/2 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0004",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_1"
+          },
+          "name": "1/2 in Hex Acetal Spacer (1 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0005",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_1_2",
+            "length": "IN_2"
+          },
+          "name": "1/2 in Hex Acetal Spacer (2 in L, 0.770 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-0006",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_16"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (1/16 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-063",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_0_100"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (0.100 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-100",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_8"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (1/8 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-125",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_3_16"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (3/16 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-188",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_4"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (1/4 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-250",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_3_8"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (3/8 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-375",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_2"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (1/2 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-500",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1"
+          },
+          "name": "3/8 in Hex Polycarbonate Spacer (1 in L, 20 mm OD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3947-1000",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_32"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/32 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0955",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_16"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/16 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0956",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_8"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/8 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0957",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_4"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/4 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0958",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1_2"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/2 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0959",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_1"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0960",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX",
+            "size": "IN_3_8",
+            "length": "IN_2"
+          },
+          "name": "3/8 in Hex Acetal Spacer (2 in L, 5/8 in OD)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0961",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_1_16"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/16 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1001",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_1_8"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/8 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1002",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_1_4"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/4 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1003",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_1_2"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1/2 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1004",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_1"
+          },
+          "name": "3/8 in Hex Acetal Spacer (1 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1005",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "size": "IN_3_8",
+            "length": "IN_2"
+          },
+          "name": "3/8 in Hex Acetal Spacer (2 in L, 0.630 in OD)",
+          "vendor": "Swyft Robotics",
+          "partNumber": "SPC-1006",
+          "material": "Acetal"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
+    },
+    {
+      "id": "MCMASTER",
+      "name": "McMaster-Carr"
+    }
+  ],
+  "spacers": [
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.00635,
+      "length": 0.015875,
+      "outerDiameterId": "OD_1_4",
+      "lengthId": "IN_5_8",
+      "partNumber": "am-1530"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.00635,
+      "length": 0.01905,
+      "outerDiameterId": "OD_1_4",
+      "lengthId": "IN_3_4",
+      "partNumber": "am-3743"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "STEEL",
+      "outerDiameter": 0.009525,
+      "length": 0.003175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_8",
+      "partNumber": "am-1726"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.003175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_8",
+      "partNumber": "am-1732"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_4",
+      "partNumber": "am-4209"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.00635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_4",
+      "partNumber": "am-1700"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.009525,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_8",
+      "partNumber": "am-4107"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.0127,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-1697"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.015875,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_5_8",
+      "partNumber": "am-2919a"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.015875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_5_8",
+      "partNumber": "am-1731"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.0174625,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_11_16",
+      "partNumber": "am-1682"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.0174625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_11_16",
+      "partNumber": "am-1255"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.0254,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_1",
+      "partNumber": "am-1683"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0254,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1",
+      "partNumber": "am-3876"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009525,
+      "length": 0.0254,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1",
+      "partNumber": "am-1696"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0333375,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_5_16",
+      "partNumber": "am-1601"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.0381,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "am-1503"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0381,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "am-1599"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.0508,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_2",
+      "partNumber": "am-1582"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "BRASS",
+      "outerDiameter": 0.00635,
+      "length": 0.054356,
+      "outerDiameterId": "OD_1_4",
+      "lengthId": "IN_2_140",
+      "partNumber": "am-0602"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0254,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1",
+      "partNumber": "WCP-0204"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.003175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_8",
+      "partNumber": "WCP-0307"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_4",
+      "partNumber": "WCP-0308"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.009525,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_8",
+      "partNumber": "WCP-0309"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0111125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_7_16",
+      "partNumber": "WCP-0329"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0127,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_2",
+      "partNumber": "WCP-0202"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.015875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_5_8",
+      "partNumber": "WCP-0203"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.01905,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_4",
+      "partNumber": "WCP-0217"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.028575,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_8",
+      "partNumber": "WCP-0226"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.03175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_4",
+      "partNumber": "WCP-0222"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.034925,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_3_8",
+      "partNumber": "WCP-0388"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0381,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "WCP-0205"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.04445,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_3_4",
+      "partNumber": "WCP-0206"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.047625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_7_8",
+      "partNumber": "WCP-0387"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0508,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2",
+      "partNumber": "WCP-0207"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0508,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_2",
+      "partNumber": "WCP-0566"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.05715,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_1_4",
+      "partNumber": "WCP-0310"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_1_2",
+      "partNumber": "WCP-0208"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.06985,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_3_4",
+      "partNumber": "WCP-0311"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0762,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3",
+      "partNumber": "WCP-0209"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.003175,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_1_8",
+      "partNumber": "REV-21-2085"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.00635,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_1_4",
+      "partNumber": "REV-21-2085"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.009525,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_3_8",
+      "partNumber": "REV-21-2087"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.0127,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_1_2",
+      "partNumber": "REV-21-2088"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.01905,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_3_4",
+      "partNumber": "REV-21-2089"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.0254,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_1",
+      "partNumber": "REV-21-2090"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.028575,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_1_1_8",
+      "partNumber": "REV-21-2095"
+    },
+    {
+      "vendor": "REV",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "NYLON",
+      "outerDiameter": 0.009652,
+      "length": 0.0508,
+      "outerDiameterId": "OD_0_380",
+      "lengthId": "IN_2",
+      "partNumber": "REV-21-2092"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_16",
+      "partNumber": "92510A392"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00238125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_32",
+      "partNumber": "92510A559"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.003175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_8",
+      "partNumber": "92510A640"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00396875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_5_32",
+      "partNumber": "92510A257"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0047625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_16",
+      "partNumber": "92510A641"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00555625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_7_32",
+      "partNumber": "92510A261"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_4",
+      "partNumber": "92510A642"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00714375,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_9_32",
+      "partNumber": "92510A265"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0079375,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_5_16",
+      "partNumber": "92510A643"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.00873125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_11_32",
+      "partNumber": "92510A269"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.009525,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_8",
+      "partNumber": "92510A644"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.01031875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_13_32",
+      "partNumber": "92510A273"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0111125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_7_16",
+      "partNumber": "92510A277"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.01190625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_15_32",
+      "partNumber": "92510A281"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0127,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_2",
+      "partNumber": "92510A645"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0142875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_9_16",
+      "partNumber": "92510A285"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.015875,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_5_8",
+      "partNumber": "92510A646"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0174625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_11_16",
+      "partNumber": "92510A289"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.01905,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3_4",
+      "partNumber": "92510A647"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0206375,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_13_16",
+      "partNumber": "92510A293"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.022225,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_7_8",
+      "partNumber": "92510A648"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0238125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_15_16",
+      "partNumber": "92511A004"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0254,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1",
+      "partNumber": "92510A649"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.028575,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_8",
+      "partNumber": "92511A008"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0301625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_3_16",
+      "partNumber": "92511A012"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.03175,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_4",
+      "partNumber": "92510A650"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0333375,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_5_16",
+      "partNumber": "92511A016"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.034925,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_3_8",
+      "partNumber": "92511A020"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0365125,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_7_16",
+      "partNumber": "92511A024"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0381,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "92510A651"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.041275,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_5_8",
+      "partNumber": "92510A672"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.04445,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_3_4",
+      "partNumber": "92511A028"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.047625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_7_8",
+      "partNumber": "92510A673"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0508,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2",
+      "partNumber": "92511A032"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.05715,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_1_4",
+      "partNumber": "92510A434"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0635,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_1_2",
+      "partNumber": "92510A438"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.06985,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_2_3_4",
+      "partNumber": "92510A572"
+    },
+    {
+      "vendor": "MCMASTER",
+      "bore": "ROUND",
+      "size": "NO_10",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0762,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_3",
+      "partNumber": "92510A573"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0079375,
+      "length": 0.00635,
+      "outerDiameterId": "OD_5_16",
+      "lengthId": "IN_1_4",
+      "partNumber": "am-3424"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0075438,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_0_297",
+      "partNumber": "am-1665"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0111252,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_0_438",
+      "partNumber": "am-1664"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0127,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-2264"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.015875,
+      "length": 0.0127,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-3720"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0150876,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_0_594",
+      "partNumber": "am-1290"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.022225,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_7_8",
+      "partNumber": "am-1513"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.028575,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_1_8",
+      "partNumber": "am-3944"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.0297688,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_172",
+      "partNumber": "am-3406"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0381,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "am-23591"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_4",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.009525,
+      "length": 0.047625,
+      "outerDiameterId": "OD_3_8",
+      "lengthId": "IN_1_7_8",
+      "partNumber": "am-1571"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "NYLON",
+      "outerDiameter": 0.0127,
+      "length": 0.008128,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_0_320",
+      "partNumber": "am-1519"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "NYLON",
+      "outerDiameter": 0.0127,
+      "length": 0.0111125,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_7_16",
+      "partNumber": "am-3337"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0127,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-1590-0500"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "NYLON",
+      "outerDiameter": 0.0127,
+      "length": 0.0174625,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_11_16",
+      "partNumber": "am-1611"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0206375,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_13_16",
+      "partNumber": "am-1590-0813"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "BRASS",
+      "outerDiameter": 0.0111125,
+      "length": 0.022225,
+      "outerDiameterId": "OD_7_16",
+      "lengthId": "IN_7_8",
+      "partNumber": "am-3713"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0301625,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_3_16",
+      "partNumber": "am-1590-1188"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "ALUMINUM",
+      "outerDiameter": 0.0127,
+      "length": 0.0381,
+      "outerDiameterId": "OD_1_2",
+      "lengthId": "IN_1_1_2",
+      "partNumber": "am-1590-1500"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_3_8",
+      "material": "BRASS",
+      "outerDiameter": 0.0111125,
+      "length": 0.0508,
+      "outerDiameterId": "OD_7_16",
+      "lengthId": "IN_2",
+      "partNumber": "am-3709"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "ROUND",
+      "size": "IN_1_2",
+      "material": "NYLON",
+      "outerDiameter": 0.015875,
+      "length": 0.015875,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_5_8",
+      "partNumber": "am-3551"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0015875,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_16",
+      "partNumber": "am-3948-063"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.00254,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_0_100",
+      "partNumber": "am-3948-100"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.003175,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_8",
+      "partNumber": "am-3948-125"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0047625,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_3_16",
+      "partNumber": "am-3948-188"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.00635,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_4",
+      "partNumber": "am-3948-250"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.009525,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_3_8",
+      "partNumber": "am-3948-375"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0127,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-3948-500"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYPROPYLENE",
+      "outerDiameter": 0.028575,
+      "length": 0.014478,
+      "outerDiameterId": "OD_1_1_8",
+      "lengthId": "IN_0_570",
+      "partNumber": "am-1305"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0254,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1",
+      "partNumber": "am-3948-1000"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.00079375,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1_32",
+      "partNumber": "WCP-0786"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1_16",
+      "partNumber": "WCP-0787"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.003175,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1_8",
+      "partNumber": "WCP-0788"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.00635,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1_4",
+      "partNumber": "WCP-0789"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.0127,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1_2",
+      "partNumber": "WCP-0790"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.0254,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_1",
+      "partNumber": "WCP-0791"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.01905,
+      "length": 0.0508,
+      "outerDiameterId": "OD_3_4",
+      "lengthId": "IN_2",
+      "partNumber": "WCP-0792"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.018288,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_0_720",
+      "lengthId": "IN_1_16",
+      "partNumber": "REV-21-2003"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.018288,
+      "length": 0.003175,
+      "outerDiameterId": "OD_0_720",
+      "lengthId": "IN_1_8",
+      "partNumber": "REV-21-2004"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.018288,
+      "length": 0.00635,
+      "outerDiameterId": "OD_0_720",
+      "lengthId": "IN_1_4",
+      "partNumber": "REV-21-2005"
+    },
+    {
+      "vendor": "REV",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.018288,
+      "length": 0.0127,
+      "outerDiameterId": "OD_0_720",
+      "lengthId": "IN_1_2",
+      "partNumber": "REV-21-2006"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019304,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_0_76",
+      "lengthId": "IN_1_16",
+      "partNumber": "TTB-0017-1/16"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019304,
+      "length": 0.003175,
+      "outerDiameterId": "OD_0_76",
+      "lengthId": "IN_1_8",
+      "partNumber": "TTB-0017-1/8"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019304,
+      "length": 0.00635,
+      "outerDiameterId": "OD_0_76",
+      "lengthId": "IN_1_4",
+      "partNumber": "TTB-0017-1/4"
+    },
+    {
+      "vendor": "THRIFTYBOT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019304,
+      "length": 0.0127,
+      "outerDiameterId": "OD_0_76",
+      "lengthId": "IN_1_2",
+      "partNumber": "TTB-0017-1/2"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_1_16",
+      "partNumber": "SPC-0001"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.003175,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_1_8",
+      "partNumber": "SPC-0002"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.00635,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_1_4",
+      "partNumber": "SPC-0003"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.0127,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_1_2",
+      "partNumber": "SPC-0004"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.0254,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_1",
+      "partNumber": "SPC-0005"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_1_2",
+      "material": "ACETAL",
+      "outerDiameter": 0.019558,
+      "length": 0.0508,
+      "outerDiameterId": "OD_0_770",
+      "lengthId": "IN_2",
+      "partNumber": "SPC-0006"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0015875,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_16",
+      "partNumber": "am-3947-063"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.00254,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_0_100",
+      "partNumber": "am-3947-100"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.003175,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_8",
+      "partNumber": "am-3947-125"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0047625,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_3_16",
+      "partNumber": "am-3947-188"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.00635,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_4",
+      "partNumber": "am-3947-250"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.009525,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_3_8",
+      "partNumber": "am-3947-375"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0127,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1_2",
+      "partNumber": "am-3947-500"
+    },
+    {
+      "vendor": "ANDYMARK",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "POLYCARBONATE",
+      "outerDiameter": 0.02,
+      "length": 0.0254,
+      "outerDiameterId": "MM_20",
+      "lengthId": "IN_1",
+      "partNumber": "am-3947-1000"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.00079375,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_32",
+      "partNumber": "WCP-0955"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_16",
+      "partNumber": "WCP-0956"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.003175,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_8",
+      "partNumber": "WCP-0957"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.00635,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_4",
+      "partNumber": "WCP-0958"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.0127,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1_2",
+      "partNumber": "WCP-0959"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.0254,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_1",
+      "partNumber": "WCP-0960"
+    },
+    {
+      "vendor": "WCP",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.015875,
+      "length": 0.0508,
+      "outerDiameterId": "OD_5_8",
+      "lengthId": "IN_2",
+      "partNumber": "WCP-0961"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.0015875,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_1_16",
+      "partNumber": "SPC-1001"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.003175,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_1_8",
+      "partNumber": "SPC-1002"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.00635,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_1_4",
+      "partNumber": "SPC-1003"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.0127,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_1_2",
+      "partNumber": "SPC-1004"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.0254,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_1",
+      "partNumber": "SPC-1005"
+    },
+    {
+      "vendor": "SWYFT",
+      "bore": "HEX",
+      "size": "IN_3_8",
+      "material": "ACETAL",
+      "outerDiameter": 0.016002,
+      "length": 0.0508,
+      "outerDiameterId": "OD_0_630",
+      "lengthId": "IN_2",
+      "partNumber": "SPC-1006"
+    }
+  ]
+}

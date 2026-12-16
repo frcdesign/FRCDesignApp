@@ -336,7 +336,7 @@ describe("fastener configuration rules", () => {
         sameSet(DEFINITION.FRC.screws.keys().map((key) => key[1]), DEFINITION.IMPERIAL);
         sameSet(DEFINITION.FTC.screws.keys().map((key) => key[1]), DEFINITION.METRIC);
         expect(FTC_MANIFEST.sizes.map((size: any) => size.id)).toEqual(["M3", "M4"]);
-        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
+        sameSet(Object.keys(DEFINITION.STUDIOS), ["screw", "nut", "washer", "rivet"]);
         sameSet(Object.keys(FTC_DEFINITION.STUDIOS), ["screw", "nut", "washer"]);
         const retainers = (catalog: typeof DEFINITION.FRC) => new Set(catalog.retainers.keys().map((key) => joined(key.slice(1))));
         expect(retainers(DEFINITION.FRC)).toEqual(
@@ -366,6 +366,42 @@ describe("fastener configuration rules", () => {
         expect(Object.keys(manifest.studios)).toEqual(["retainer"]);
         expect(manifest.studios.retainer.records.length).toBe(CATALOGS[catalog].records.retainer!.size);
         expect(Object.values(MANIFESTS).every((each) => !("retainer" in each.studios))).toBe(true);
+    });
+
+    it("rivets are FRC's, read from FRCDesign's records", () => {
+        const studio = DEFINITION.RIVET_STUDIO;
+        expect(studio.problems()).toEqual([]);
+        expect(studio.inputs.map((input) => input.id)).toEqual(["vendor", "size", "head", "material", "mandrel", "grip"]);
+        expect(MANIFEST.studios.rivet.records).toHaveLength(DEFINITION.RIVETS.size);
+        expect("rivet" in FTC_MANIFEST.studios).toBe(false);
+        const records = MANIFEST.studios.rivet.records.map((record: any) => JSON.stringify(record.values));
+        sameSet(records, studio.combinations().map((each) => JSON.stringify(each)));
+
+        const rivet = (key: string[]) => DEFINITION.RIVETS.get(key)!;
+        // FRCDesign's own sleeve for it, and a steel mandrel where its name says so
+        const dome = rivet(["MCMASTER", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_126_TO_0_25"]);
+        expect([dome.stock.partNumber, dome.length]).toEqual(["97447A050", 0.425]);
+        expect(rivet(["MCMASTER", "IN_3_16", "DOME", "ALUMINUM", "STEEL", "IN_0_188_TO_0_25"]).stock.partNumber).toBe("97517A050");
+        expect(rivet(["MCMASTER", "IN_3_16", "DOME", "STEEL", "STEEL", "IN_0_062_TO_0_125"]).stock.partNumber).toBe("97519A045");
+        // Others' sleeves run 0.175 in past their grip, 5/32 in ones' 0.15 in
+        expect(rivet(["WCP", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_25_TO_0_438"]).length).toBe(0.613);
+        expect(rivet(["WCP", "IN_5_32", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_03_TO_0_125"]).length).toBe(0.275);
+        expect(rivet(["MCMASTER", "IN_3_16", "COUNTERSUNK", "ALUMINUM", "ALUMINUM", "IN_0_188_TO_0_25"]).stock.partNumber).toBe("97447A230");
+        // Each vendor's published length and head, where it publishes one
+        expect(dome.head).toEqual(new DEFINITION.RivetHeadDimensions(0.393, 0.063, 0.01));
+        const long = rivet(["MCMASTER", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_751_TO_0_875"]);
+        expect([long.length, long.head.diameter, long.head.height]).toEqual([1.075, 0.375, 0.053]);
+        expect(rivet(["MCMASTER", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_876_TO_1"]).length).toBe(1.175);
+        const flush = rivet(["MCMASTER", "IN_3_16", "COUNTERSUNK", "ALUMINUM", "ALUMINUM", "IN_0_751_TO_0_875"]);
+        expect([flush.length, flush.head]).toEqual([1.05, new DEFINITION.RivetHeadDimensions(0.348, 0.071, null, 120)]);
+        const rev = rivet(["REV", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_126_TO_0_25"]);
+        expect([rev.stock.partNumber, rev.length, rev.head.diameter, rev.head.height]).toEqual(["REV-29-2971", 0.25, 0.394, 0.063]);
+        expect(rivet(["WCP", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_25_TO_0_438"]).head).toBe(DEFINITION.RIVET_HEADS.IN_3_16);
+        // Generic makes each as its first vendor does, with no part number
+        const generic = rivet(["GENERIC", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_126_TO_0_25"]);
+        expect([generic.length, generic.stock.partNumber]).toEqual([0.425, null]);
+        const highStrength = DEFINITION.RIVET_RECORDS.get(["WCP", "IN_3_16", "DOME", "ALUMINUM", "ALUMINUM", "IN_0_188_TO_0_438"])!;
+        expect(highStrength.name).toBe("3/16 in High Strength Blind Rivet (0.188-0.438 in grip, Aluminum)");
     });
 
     it("each studio keeps to the configuration rules", () => {
