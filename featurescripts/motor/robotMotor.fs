@@ -39,6 +39,11 @@ predicate showBlockMotor(definition is map)
     definition.hasBlockModel;
 }
 
+const INDEXED_POSITION_COUNT = { (unitless) : [1, 3, 20] } as IntegerBoundSpec;
+const INDEXED_POSITION_STEP = { (meter) : [0.000001, 0.000127, 1], (inch) : 0.005, (millimeter) : 0.127 } as LengthBoundSpec;
+const INDEXED_BOLT_COUNT = { (unitless) : [2, 3, 3] } as IntegerBoundSpec;
+const INDEXED_CLOCK_STEP = { (degree) : [-180, 30, 180] } as AngleBoundSpec;
+
 const HOLE_INDEX_BOUNDS = { (unitless) : [1, 1, 1e5] } as IntegerBoundSpec;
 
 /**
@@ -122,6 +127,32 @@ export const robotMotor = defineFeature(function(context is Context, id is Id, d
 
             holeMergeScopePredicate(definition);
 
+            annotation { "Name" : "Indexed mounting positions",
+                "Description" : "Cut the selected motor or gearbox bolt pattern at multiple tension positions." }
+            definition.indexedMount is boolean;
+
+            if (definition.indexedMount)
+            {
+                annotation { "Name" : "Belt or tension line", "Filter" : (EntityType.EDGE && GeometryType.LINE && SketchObject.YES) ||
+                            (EntityType.BODY && (BodyType.SOLID || BodyType.SHEET || BodyType.WIRE)), "MaxNumberOfPicks" : 1 }
+                definition.tensionInput is Query;
+
+                annotation { "Name" : "Reverse adjustment", "UIHint" : ["OPPOSITE_DIRECTION"] }
+                definition.reverseAdjustment is boolean;
+
+                annotation { "Name" : "Number of positions", "Description" : "Includes the nominal motor position." }
+                isInteger(definition.positionCount, INDEXED_POSITION_COUNT);
+
+                annotation { "Name" : "Offset per position" }
+                isLength(definition.positionStep, INDEXED_POSITION_STEP);
+
+                annotation { "Name" : "Clocking per position", "Description" : "Rotate each successive bolt pattern around its shifted shaft center." }
+                isAngle(definition.clockStep, INDEXED_CLOCK_STEP);
+
+                annotation { "Name" : "Bolts per position" }
+                isInteger(definition.indexedBoltCount, INDEXED_BOLT_COUNT);
+            }
+
             annotation { "Name" : "Skip holes" }
             definition.skipHoles is boolean;
 
@@ -193,7 +224,7 @@ export const robotMotor = defineFeature(function(context is Context, id is Id, d
         if (!hasScope)
         {
             // A block motor alone needs nothing to cut
-            if (!buildBlock)
+            if (!buildBlock || (definition.indexedMount ?? false))
             {
                 throw regenError(ErrorStringEnum.HOLE_EMPTY_SCOPE, ["scope"]);
             }
@@ -217,7 +248,8 @@ export const robotMotor = defineFeature(function(context is Context, id is Id, d
             buildBlockMotor(context, id + "block", face, plane, declaration);
         }
 
-        cleanup(context, id + "delete", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        const sketches = qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES);
+        cleanup(context, id + "delete", qSubtraction(sketches, qCreatedBy(id + "cut" + "positionMarks", EntityType.BODY)));
     });
 
 /**
@@ -411,13 +443,26 @@ function cutMountingFace(context is Context, id is Id, definition is map, face i
         throw regenError("The parts to cut aren't behind the sketch point. Flip the primary axis.", ["oppositeDirection", "scope"], definition.scope);
     }
 
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
     const pilotDiameter = face.pilotDiameter + boreFitClearance(definition, face.pilotDiameter);
-    skCircle(sketch, "pilot", { "center" : vector(0, 0) * meter, "radius" : pilotDiameter / 2 });
     const screwDiameter = fastenerHoleDiameter(definition, face.screw);
-    for (var i, position in positions)
+    var pilotTravel = vector(0, 0) * meter;
+    var layout;
+    if (definition.indexedMount ?? false)
     {
-        skCircle(sketch, "hole" ~ i, { "center" : position, "radius" : screwDiameter / 2 });
+        layout = indexedBoltLayout(positions, indexedDirection(context, definition, plane, plane.origin), definition,
+            screwDiameter / 2, pilotDiameter / 2);
+        pilotTravel = layout.pilotTravel;
+    }
+
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
+    sketchIndexedPilot(sketch, pilotTravel, pilotDiameter / 2);
+    const holes = layout == undefined ? mapArrayIndices(positions, function(i)
+        {
+            return { "center" : positions[i], "holeIndex" : i };
+        }) : layout.holes;
+    for (var hole in holes)
+    {
+        skCircle(sketch, "hole" ~ hole.holeIndex, { "center" : hole.center, "radius" : screwDiameter / 2 });
     }
     skSolve(sketch);
 
@@ -442,6 +487,240 @@ function cutMountingFace(context is Context, id is Id, definition is map, face i
         // A failed boolean changes nothing, so the holes are still there to show
         throw regenError("Failed to cut the mounting holes.", ["scope"], tools);
     }
+    if (layout != undefined)
+    {
+        sketchIndexedPositionMarks(context, id + "positionMarks", plane, layout.holes, screwDiameter / 2);
+        const skipped = size(positions) * definition.positionCount - size(layout.holes);
+        if (skipped > 0)
+        {
+            reportFeatureInfo(context, id, "Omitted " ~ skipped ~ " bolt holes to keep the selected count and spacing.");
+        }
+    }
+}
+
+function indexedBoltLayout(positions is array, direction is Vector, definition is map,
+    screwRadius is ValueWithUnits, pilotRadius is ValueWithUnits) returns map
+{
+    const travel = (definition.positionCount - 1) * definition.positionStep;
+    const diameter = 2 * screwRadius;
+    const boltCount = definition.indexedBoltCount ?? 3;
+    var groups = [];
+    var thresholds = {};
+    for (var station = 0; station < definition.positionCount; station += 1)
+    {
+        const angle = station * definition.clockStep;
+        const shift = station * definition.positionStep * direction;
+        var candidates = [];
+        for (var bolt, nominal in positions)
+        {
+            const center = shift + vector(cos(angle) * nominal[0] - sin(angle) * nominal[1],
+                                       sin(angle) * nominal[0] + cos(angle) * nominal[1]);
+            const along = max(0 * meter, min(travel, dot(center, direction)));
+            if (tolerantGreaterThan(norm(center - along * direction), screwRadius + pilotRadius))
+            {
+                candidates = append(candidates, { "center" : center, "station" : station,
+                            "holeIndex" : station * size(positions) + bolt });
+            }
+        }
+        const choices = indexedBoltChoices(candidates, boltCount, diameter);
+        if (choices == [])
+        {
+            throw regenError("Position " ~ (station + 1) ~ " cannot fit " ~ boltCount ~ " clear bolts. Change the spacing or clocking, restore skipped bolts, or select two bolts per position.",
+                ["positionStep", "clockStep", "indexedBoltCount"]);
+        }
+        groups = append(groups, choices);
+        for (var choice in choices)
+        {
+            thresholds[choice.spacing] = true;
+        }
+    }
+
+    const budget = new box(8000);
+    var holes = chooseIndexedBolts(groups, 0, [], diameter, 0, budget);
+    if (holes == undefined)
+    {
+        const detail = budget[] <= 0 ? "The layout search could not find " : "The layout cannot fit ";
+        throw regenError(detail ~ boltCount ~ " clear bolts at every position. Try fewer positions, different clocking, or two bolts per position.",
+            ["positionCount", "positionStep", "clockStep", "indexedBoltCount"]);
+    }
+
+    // Maximize the shortest distance between two bolts within any position.
+    var spacings = [];
+    for (var threshold in thresholds)
+    {
+        spacings = append(spacings, threshold.key);
+    }
+    var low = 0;
+    var high = size(spacings) - 1;
+    while (low <= high && budget[] > 0)
+    {
+        const mid = floor((low + high) / 2);
+        const trial = chooseIndexedBolts(groups, 0, [], diameter, spacings[mid], budget);
+        if (trial == undefined)
+        {
+            high = mid - 1;
+        }
+        else
+        {
+            holes = trial;
+            low = mid + 1;
+        }
+    }
+    return { "holes" : holes, "pilotTravel" : travel * direction };
+}
+
+function indexedBoltChoices(candidates is array, boltCount is number, diameter is ValueWithUnits) returns array
+{
+    var ranked = {};
+    for (var i, first in candidates)
+    {
+        for (var j = i + 1; j < size(candidates); j += 1)
+        {
+            const second = candidates[j];
+            const distance = norm(first.center - second.center);
+            if (!tolerantGreaterThan(distance, diameter))
+            {
+                continue;
+            }
+            if (boltCount == 2)
+            {
+                const spacing = distance / meter;
+                ranked[[-spacing, -spacing, i, j, 0]] = { "spacing" : spacing, "holes" : [first, second] };
+                continue;
+            }
+            for (var k = j + 1; k < size(candidates); k += 1)
+            {
+                const third = candidates[k];
+                const toFirst = norm(first.center - third.center);
+                const toSecond = norm(second.center - third.center);
+                if (tolerantGreaterThan(min(toFirst, toSecond), diameter))
+                {
+                    const spacing = min(distance, min(toFirst, toSecond)) / meter;
+                    const total = (distance + toFirst + toSecond) / meter;
+                    ranked[[-spacing, -total, i, j, k]] = { "spacing" : spacing, "holes" : [first, second, third] };
+                }
+            }
+        }
+    }
+    var choices = [];
+    for (var entry in ranked)
+    {
+        choices = append(choices, entry.value);
+    }
+    return choices;
+}
+
+function chooseIndexedBolts(groups is array, station is number, chosen is array, diameter is ValueWithUnits,
+    minimumSpacing is number, budget is box)
+{
+    if (station == size(groups))
+    {
+        return chosen;
+    }
+    for (var choice in groups[station])
+    {
+        if (choice.spacing < minimumSpacing || budget[] <= 0)
+        {
+            break;
+        }
+        budget[] -= 1;
+        var clear = true;
+        for (var candidate in choice.holes)
+        {
+            for (var hole in chosen)
+            {
+                if (tolerantLessThanOrEqual(norm(candidate.center - hole.center), diameter))
+                {
+                    clear = false;
+                    break;
+                }
+            }
+            if (!clear)
+            {
+                break;
+            }
+        }
+        if (clear)
+        {
+            const solution = chooseIndexedBolts(groups, station + 1, concatenateArrays([chosen, choice.holes]),
+                diameter, minimumSpacing, budget);
+            if (solution != undefined)
+            {
+                return solution;
+            }
+        }
+    }
+    return undefined;
+}
+
+// Each mark uses one tick per position number, placed just outside its bolt circle.
+function sketchIndexedPositionMarks(context is Context, id is Id, plane is Plane, holes is array, radius is ValueWithUnits)
+{
+    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : plane });
+    for (var hole in holes)
+    {
+        const outward = normalize(hole.center);
+        const lateral = vector(-outward[1], outward[0]);
+        const spacing = radius / max(3, hole.station);
+        for (var tick = 0; tick <= hole.station; tick += 1)
+        {
+            const start = hole.center + 1.35 * radius * outward + (tick - hole.station / 2) * spacing * lateral;
+            skLineSegment(sketch, "mark" ~ hole.holeIndex ~ "_" ~ tick, {
+                        "start" : start, "end" : start + 0.45 * radius * outward
+                    });
+        }
+    }
+    skSolve(sketch);
+}
+
+function sketchIndexedPilot(sketch is Sketch, travel is Vector, radius is ValueWithUnits)
+{
+    const origin = vector(0, 0) * meter;
+    if (tolerantEqualsZero(norm(travel)))
+    {
+        skCircle(sketch, "pilot", { "center" : origin, "radius" : radius });
+        return;
+    }
+    const axis = normalize(travel);
+    const side = radius * vector(-axis[1], axis[0]);
+    skLineSegment(sketch, "pilotSideA", { "start" : side, "end" : travel + side });
+    skArc(sketch, "pilotEnd", { "start" : travel + side, "mid" : travel + radius * axis, "end" : travel - side });
+    skLineSegment(sketch, "pilotSideB", { "start" : travel - side, "end" : -side });
+    skArc(sketch, "pilotStart", { "start" : -side, "mid" : -radius * axis, "end" : side });
+}
+
+function indexedDirection(context is Context, definition is map, mountPlane is Plane, pivot is Vector) returns Vector
+{
+    const input = verifyNonemptyQuery(context, definition, "tensionInput", "Select a Robot belt or a straight tension sketch line.")[0];
+    var axis;
+    if (!isQueryEmpty(context, qGeometry(qEntityFilter(input, EntityType.EDGE), GeometryType.LINE)))
+    {
+        axis = evEdgeTangentLine(context, { "edge" : input, "parameter" : 0.5 }).direction;
+    }
+    else
+    {
+        // Robot belt and Robot tensioner share the robotLoop attribute.
+        const loop = getAttribute(context, { "entity" : input, "name" : "robotLoop" });
+        if (loop == undefined || loop.coordSystem.coordSystem == undefined)
+        {
+            throw regenError("Select a modeled Robot belt or a straight tension sketch line.", ["tensionInput"], input);
+        }
+        if (size(loop.circles) != 2)
+        {
+            throw regenError("For a belt with more than two pulleys, select a straight tension sketch line.", ["tensionInput"], input);
+        }
+        const beltPlane = plane(loop.coordSystem.coordSystem);
+        const first = planeToWorld(beltPlane, loop.circles[0].location);
+        const second = planeToWorld(beltPlane, loop.circles[1].location);
+        const motorAtFirst = norm(pivot - first) <= norm(pivot - second);
+        axis = normalize(motorAtFirst ? first - second : second - first);
+    }
+    const local = vector(dot(axis, mountPlane.x), dot(axis, cross(mountPlane.normal, mountPlane.x)));
+    if (tolerantEqualsZero(norm(local)))
+    {
+        throw regenError("The adjustment direction must have a component along the mounting face.", ["tensionInput"], input);
+    }
+    return normalize(local) * ((definition.reverseAdjustment ?? false) ? -1 : 1);
 }
 
 /**

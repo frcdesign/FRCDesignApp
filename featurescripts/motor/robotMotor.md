@@ -2,7 +2,9 @@
 
 Cuts an FRC or FTC motor's or gearbox's mounting face into parts at a sketch point: a hole for each of its screws, in
 the hole pattern chosen for faces with several (any of which can be skipped, by clicking them, as std's patterns skip
-instances), and one for its pilot. For motors with a block model, it can also bring in a block motor: FRCDesign's Block
+instances), and one for its pilot. Indexed mounting positions repeat that bolt pattern along a belt's or tension line's
+direction, shifting and optionally clocking each position, and keep only the holes which stay clear at every one. For
+motors with a block model, it can also bring in a block motor: FRCDesign's Block
 Motor, derived from its document, or for motors it doesn't have (the Minion and Yellow Jackets), an envelope of our
 own; either way one part with a mate connector on its face. Each FRC motor and gearbox is declared for FRCDesignApp's
 Auto Assembly as the library's own (see `docs/featurescripts/auto-assembly.md`): on the part it's mounted to, and on its block motor,
@@ -25,6 +27,11 @@ which is its Auto Assembly body. In a simplified Part Studio, it leaves out the 
 
 Unreleased.
 
+- Indexed mounting positions: cut the chosen bolt pattern at several positions along a belt or a straight tension
+  line, each offset from the last and optionally turned around its shifted shaft center. The holes kept are those
+  clear of the pilot and of the other positions; a sketch marks each kept hole with its position's number. The Auto
+  Assembly declaration, simplification, and block motor are unchanged.
+
 ## Strings
 
 | String | Where |
@@ -45,6 +52,13 @@ materials. An undeclared one keeps FRCDesign's Block Motor's appearance, or ours
 | Auto assembly body | Model a simple body where the part goes, which FRCDesign's Auto Assembly swaps for the part. (`core/autoAssembly.fs`'s): here, the block motor |
 | Allow simplification | Build less while the Part Studio's Simplified configuration is on. (`core/simplify.fs`'s) |
 | Fit, Bore fit, and their clearances | `core/fit.fs`'s |
+| Indexed mounting positions | Cut the selected motor or gearbox bolt pattern at multiple tension positions. |
+| Belt or tension line | A modeled Robot belt, or a straight line in a sketch, whose direction the positions follow. |
+| Reverse adjustment | Reverse that direction. |
+| Number of positions | How many bolt patterns there are, including the nominal one. |
+| Offset per position | How far each position moves along the direction after the last. |
+| Clocking per position | How far each position's bolt pattern turns around its shifted shaft center. |
+| Bolts per position | How many of the pattern's holes each position keeps: two opposite ones, or three. |
 
 Has block model is hidden: editing logic sets it (its "Set By" function, `motorHasBlockModel`), whether the chosen
 motor has a block model, and Auto Assembly body only shows when it does (conditions can't read lookup tables). Editing logic
@@ -65,6 +79,12 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
 | The parts to cut aren't behind the sketch point. Flip the primary axis. | error | no part of the merge scope is behind the sketch point (against the motor's axis) | `oppositeDirection`, `scope`, the merge scope |
 | Failed to cut the mounting holes. | error | subtracting the holes from the merge scope fails | `scope`, the holes |
 | Failed to bring in FRCDesign's Block Motor. | error | instantiating it fails (like a document that can't be read) | `autoAssemblyBody` |
+| Select a modeled Robot belt or a straight tension sketch line. | error | Indexed mounting positions is on without a belt or line | `tensionInput` |
+| For a belt with more than two pulleys, select a straight tension sketch line. | error | the selected belt has more than two pulleys, so it doesn't give one direction | `tensionInput` |
+| The adjustment direction must have a component along the mounting face. | error | the selected belt or line runs along the face's normal | `tensionInput` |
+| Position `<n>` cannot fit `<bolts>` clear bolts. Change the spacing or clocking, restore skipped bolts, or select two bolts per position. | error | a position's bolt pattern has no choice of clear holes | `positionStep`, `clockStep`, `indexedBoltCount` |
+| The layout cannot fit `<bolts>` clear bolts at every position. Try fewer positions, different clocking, or two bolts per position. | error | no choice of holes clears every position, within the search's budget | `positionCount`, `positionStep`, `clockStep`, `indexedBoltCount` |
+| Omitted `<n>` bolt holes to keep the selected count and spacing. | info | the layout drops holes which would overlap at another position | |
 
 ## How it works
 
@@ -95,7 +115,11 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
    5. The cut (`cutMountingFace`): how far the merge scope goes behind the plane (from its bounding box, in the plane's
       coordinates; an error if it doesn't), then a sketch of the pilot's hole (its pilot, plus Bore fit's clearance)
       and the holes which aren't skipped (std's clearance hole for the screw, as Fit chooses), extruded that far
-      behind the plane and subtracted from the merge scope in one boolean. Declared, the part it's mounted to
+      behind the plane and subtracted from the merge scope in one boolean. With Indexed mounting positions, the
+      layout (`indexedBoltLayout`) tries each position's shifted and clocked bolts, keeps those clear of the pilot,
+      chooses Bolts per position holes which clear each other at every position, and maximizes the shortest distance
+      between them; the pilot becomes a slot from the first position to the last, and a sketch marks each kept hole
+      with its position's number. Declared, the part it's mounted to
       (`partBehind`, `core/autoAssembly.fs`: of the merge scope's parts, the one reaching nearest the plane from behind, found by where they
       are, as nothing in their history says) gets the `face` connector (`declarePart`, `faceConnector`: the face's
       center, its z axis into the motor, its x axis the drawing's right), carrying the declaration.
@@ -108,7 +132,7 @@ also sets the shown Merge scope and Flip primary axis (see How it works).
       (`makeAutoAssemblyBody`: named for the library part, excluded from the bill of materials, translucent, with its own
       `face` connector carrying the declaration); otherwise it's named for the motor, colored, and given a mate
       connector on the plane.
-   7. Sketches are deleted.
+   7. Sketches are deleted, except the indexed layout's position marks.
 3. **Manipulator change function** (`robotMotorManipulatorChange`): toggling a hole sets Holes to skip to the
    selected holes (from 1); dragging the offset sets Starting offset's depth and its Opposite direction
    (`startOffsetManipulatorChange`); dragging the angle sets Angle and its Opposite direction
@@ -168,3 +192,5 @@ boolean changes nothing, so they're still there); and around instantiating FRCDe
   body then reports it rather than building the wrong thing.
 - Swyft's motors, and REV's HD Hex and Core Hex motors, aren't listed yet.
 - The Minion's other two M4 holes (on a 32 mm bolt circle) aren't in any pattern: which motor's they are isn't known.
+- Indexed mounting hasn't run in Onshape either. Its layout search is capped at 8000 trials, so a dense pattern can
+  report that the search couldn't find a layout; the marks' size and placement are only reasoned out.
