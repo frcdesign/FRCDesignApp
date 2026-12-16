@@ -336,6 +336,8 @@
     "appCrashedSending": "Sending…",
     "appCrashedTryAgain": "Try again",
     "appCrashedReportTitle": "Crash: {error}",
+    "appLoadFailed": "Failed to load the app.",
+    "appLoadFailedReload": "Reload",
     "appNotFound": "Failed to find page.",
     "appNotFoundGoHome": "Go home",
     "signInErrorTitle": "Onshape couldn't sign you in.",

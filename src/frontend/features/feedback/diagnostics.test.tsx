@@ -10,6 +10,7 @@ import {
 } from "@backend/features/feedback/contract";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { RootCrash } from "../../components/root-error";
+import { reloadOnStaleBuild } from "../../lib/stale-build";
 import { collectDiagnostics } from "./diagnostics";
 
 const DOCUMENT = "0123456789abcdef01234567";
@@ -111,5 +112,29 @@ describe("RootCrash", () => {
         await user.click(screen.getByRole("button", { name: "Try again" }));
         expect(await screen.findByText(/Report sent!/)).toBeTruthy();
         expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it("offers a reload, not a report, for a lazy import a reload didn't fix", () => {
+        const stop = reloadOnStaleBuild(vi.fn());
+        const error = new TypeError(
+            "Failed to fetch dynamically imported module"
+        );
+        for (let i = 0; i < 2; i++) {
+            window.dispatchEvent(
+                Object.assign(
+                    new Event("vite:preloadError", { cancelable: true }),
+                    { payload: error }
+                )
+            );
+        }
+        stop();
+
+        render(<RootCrash error={error} />);
+
+        expect(screen.getByText("Failed to load the app.")).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Reload" })).toBeTruthy();
+        expect(
+            screen.queryByRole("button", { name: "Send report" })
+        ).toBeNull();
     });
 });
