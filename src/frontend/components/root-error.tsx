@@ -8,7 +8,12 @@ import {
 import { type CSSProperties, ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Button, Group } from "@mantine/core";
-import { DiscordLogoIcon, FlagIcon, HouseIcon } from "@phosphor-icons/react";
+import {
+    ArrowsClockwiseIcon,
+    DiscordLogoIcon,
+    FlagIcon,
+    HouseIcon
+} from "@phosphor-icons/react";
 import { IconSize } from "../lib/style-constants";
 import { Status } from "../lib/status";
 import { openUrlInNewTab } from "../lib/url";
@@ -21,6 +26,9 @@ import {
 } from "../features/feedback/crash-report";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import { isFailedChunkLoad } from "../lib/stale-build";
+
+const reloadPage = () => window.location.reload();
 
 interface RootAppErrorProps {
     error: unknown;
@@ -28,6 +36,23 @@ interface RootAppErrorProps {
 
 export function RootAppError(props: RootAppErrorProps): ReactNode {
     const report = useCrashReport(props.error);
+
+    if (isFailedChunkLoad(props.error)) {
+        return (
+            <PageError
+                title={m.appLoadFailed()}
+                error={props.error}
+                action={
+                    <Button
+                        leftSection={<ArrowsClockwiseIcon />}
+                        onClick={reloadPage}
+                    >
+                        {m.appLoadFailedReload()}
+                    </Button>
+                }
+            />
+        );
+    }
 
     if (report.status === CrashReportStatus.SENT) {
         return (
@@ -111,6 +136,18 @@ interface RootCrashProps {
 /** The root route's errorComponent. */
 export function RootCrash(props: RootCrashProps): ReactNode {
     const report = useCrashReport(props.error);
+
+    if (isFailedChunkLoad(props.error)) {
+        return (
+            <div style={CRASH_PAGE_STYLE}>
+                <p style={{ margin: 0 }}>{m.appLoadFailed()}</p>
+                <button style={CRASH_BUTTON_STYLE} onClick={reloadPage}>
+                    {m.appLoadFailedReload()}
+                </button>
+            </div>
+        );
+    }
+
     const invite = (
         <a href={forumInvite(CRASH_TOPIC)} target="_blank" rel="noreferrer">
             {m.feedbackOpenDiscord()}

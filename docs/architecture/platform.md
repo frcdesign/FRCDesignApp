@@ -31,7 +31,7 @@ their Onshape calls and link here for how those calls behave.
 | `src/frontend/lib/versions.ts`                    | `getVersionsQuery`, `ensureVersions`: every cache version in one query; `setLibraryVersion` and `setFeatureScriptsVersion` apply a push |
 | `src/frontend/lib/errors.ts`                      | `AppError`, `handleAppError`, `getAppErrorHandler`                                                                                      |
 | `src/frontend/lib/rate-limit-holds.ts`            | `HoldScope`, `unlessHeld`, `useRateLimitHold`: a feature stops calling after a 429 until its wait is over                               |
-| `src/frontend/lib/stale-build.ts`                 | `reloadOnStaleBuild`: reloads a tab whose build a deploy removed                                                                        |
+| `src/frontend/lib/stale-build.ts`                 | `reloadOnStaleBuild`: reloads a tab whose build a deploy removed; `isFailedChunkLoad`                                                   |
 | `src/frontend/lib/notifications.tsx`              | `showLoadingToast`, `showSuccessToast`, `showInfoToast`, `showErrorToast`                                                               |
 | `src/frontend/lib/query-client.ts`                | TanStack Query defaults, including retry                                                                                                |
 | `src/frontend/lib/push-socket.ts`, `push-sync.ts` | The client's WebSocket, and applying pushes to the cache                                                                                |
@@ -118,8 +118,10 @@ beside **Send a report**. See [feedback.md](./feedback.md). Images use
 A tab opened two deploys back fails its next lazy import, since only the
 previous release's chunks are kept. Vite reports that as `vite:preloadError`, and
 `reloadOnStaleBuild` reloads the tab to fetch the new build, at most once in
-10 s (`sessionStorage`), so a chunk still missing after the reload reaches the
-crash page.
+10 s (`sessionStorage`). A chunk still missing after the reload reaches the
+crash page, which `isFailedChunkLoad` turns into "Failed to load the app." with
+a Reload button. A dropped connection fails an import the same way, though the
+chunk is there.
 
 A background run (the version manager's, Auto Assembly's) has no response to
 carry a body, so each feature makes a `runFailures(marker)`. A step that fails
