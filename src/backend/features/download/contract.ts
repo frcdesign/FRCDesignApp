@@ -12,7 +12,7 @@ export enum StepExportKind {
     TRANSLATION = "translation",
     /** A generated part's file from the parts cache, stored and ready. */
     STORED = "stored",
-    /** A generated part's file the parts cache lacks: the browser renders it (`render-contract.ts`), then asks again. */
+    /** A generated part's file the parts cache lacks: the browser renders it (`render-contract.ts`) and saves its own. */
     RENDER = "render"
 }
 
@@ -23,11 +23,10 @@ export type StepExportOut =
           translationId: string;
       }
     | {
-          kind: StepExportKind.STORED;
-          /** The route serving it, which the browser navigates to. */
+          kind: StepExportKind.STORED | StepExportKind.RENDER;
+          /** The route serving it, which the browser navigates to; for a render, once uploaded. */
           url: string;
-      }
-    | { kind: StepExportKind.RENDER };
+      };
 
 export interface StepExportStatus {
     state: StepExportState;

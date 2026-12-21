@@ -577,7 +577,7 @@ describe("tracking", () => {
         }
 
         it("logs a download with no target tab", async () => {
-            await trackDownload(fakeContext(), downloadEvent());
+            await trackDownload(fakeContext(), downloadEvent(), true);
 
             expect(loggedEvents()[0]).toMatchObject({
                 type: EventType.DOWNLOAD,
@@ -591,7 +591,7 @@ describe("tracking", () => {
 
         it("counts as a use beside an insert, and as a download of its own", async () => {
             await trackInsert(fakeContext(), insertEvent());
-            await trackDownload(fakeContext(), downloadEvent());
+            await trackDownload(fakeContext(), downloadEvent(), true);
 
             const stats = await db.select().from(insertableStats).get();
             expect(stats?.useCount).toBe(2);
@@ -634,7 +634,8 @@ describe("tracking", () => {
                 downloadEvent({
                     selection: toSelection({ size: "large" }, SIZE_PARAMETERS),
                     parameters: SIZE_PARAMETERS
-                })
+                }),
+                true
             );
 
             const sizes = await db

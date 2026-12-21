@@ -17,8 +17,6 @@ Onshape.
 
 It is not a way to try a fork's pull request: forks get no Preview.
 
-The owner's one-time setup is [staging-runbook.md](../staging-runbook.md).
-
 ## Code map
 
 `src/backend/features/environments/environment.ts`
@@ -444,8 +442,6 @@ The seed's tooling:
 - `scripts/environments/seed-manifest.ts` resolves it to document ids.
 - `src/backend/features/environments/synthetic-analytics.ts` makes up 90 days
   of usage for the seed's dashboard.
-- `scripts/environments/match-staging-groups.ts` gives staging production's
-  groups, unloaded, as SQL.
 - `scripts/environments/restore-seed-local.sh` restores the seed into local D1.
 
 ## Storage
@@ -555,8 +551,7 @@ A Preview's Workflow binding would run the base Worker's code, so
 3. On the seed Preview's `/seed` page, **Build seed** copies production's
    releases from its `GET /api/releases` (`releases/copy.ts`), then loads
    `seed.toml`'s groups, forced, as the owner. The loads place the released
-   sets. A production that answers 404 has none to copy; any other failure
-   fails the build.
+   sets. A failure to copy fails the build.
 4. **Finish and archive** finalizes the seed, and copies each released set's
    render source and its thumbnails to the archive. That marks it `archived`.
 5. Rebuild seed sees `archived`, exports the D1 and puts it in the archive as

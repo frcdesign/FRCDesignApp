@@ -16,7 +16,7 @@ import type {
 import { EventType, UseTarget, type UseSource } from "./usage";
 import { type LoggedEvent } from "./schema";
 
-/** Who sent a report, when they weren't signed in. */
+/** Who sent a report or downloaded a generated part, when they weren't signed in. */
 export const SIGNED_OUT_USER_ID = "signed-out";
 
 /** What every event carries, whatever kind of event it is. */

@@ -16,8 +16,8 @@ export function isLibraryTab(tab: AppTab): tab is LibraryId {
     return Object.values(LibraryId).includes(tab as LibraryId);
 }
 
-/** A page for another Onshape extension, filed apart from the app's own tools. */
-export function isExtensionTab(tab: UtilityTab): boolean {
+/** A page for a partner's Onshape extension, filed apart from the app's own tools. */
+export function isPartnerTab(tab: UtilityTab): boolean {
     return tab === UtilityTab.FRCSHAPER;
 }
 

@@ -819,14 +819,6 @@ interface AutoAssemblyUsageOut {
 }
 ```
 
-`scripts/migrate-analytics/`, run once: the legacy app's log, from BigQuery
-into D1's `events` table and the rollups; see Imported history
-
-```text
-export.py      BigQuery to JSONL, one row per logged insert or app open
-build-sql.ts   JSONL to SQL files, each a run of days applied as one import
-```
-
 `src/backend/features/download/routes.ts` and `src/backend/features/entry/routes.ts`,
 two of the routes that record
 
@@ -1198,7 +1190,8 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   which is the app being opened rather than the page it resumes into, a
   version run, which acts on the Onshape document the app was launched from,
   an Auto Assembly run, which acts on the assembly it was launched in,
-  a FeatureScript add, and a report about the app itself or the FeatureScripts. A report from somebody signed out has
+  a FeatureScript add, and a report about the app itself or the FeatureScripts.
+- A report or a generated part's download from somebody signed out has
   `user_id` `signed-out` (`SIGNED_OUT_USER_ID`).
 
 **D1**, in `features/analytics/schema.ts` (kept apart from `db/schema.ts`, since
@@ -1223,6 +1216,9 @@ no foreign key crosses between them):
   `daily_target_metrics` and `daily_insertable_metrics` split by `UseTarget`:
   an insert's target tab type (`PARTSTUDIO`, `ASSEMBLY`, the same strings as
   `ElementType`), or `DOWNLOAD`. The targets sum to the uses.
+- A signed-out use writes every library rollup but those that name a person:
+  `daily_user_activity`, `user_stats`, `daily_insertable_users` and
+  `daily_feature_users`. It makes no `users` record.
 - `insertable_stats` and `user_stats` count every use in `insert_count`, and
   `insertable_stats` dates them in `first_inserted_at` and `last_inserted_at`;
   the code reads them as `useCount`, `firstUsedAt` and `lastUsedAt`.
@@ -1351,19 +1347,8 @@ no foreign key crosses between them):
 Before the Worker, the Cloud Run app logged each insert and app open to Cloud
 Logging, tagged `source: frc-design-app-data` and routed to a log bucket that
 BigQuery links as `frc-design-lib.frc_design_app_data`. That log, 2025-11-14 to
-2026-09-23, was imported once by `scripts/migrate-analytics/`:
-
-1. `export.py` reads the inserts and app opens from BigQuery, deduplicated by
-   `insert_id`.
-2. `build-sql.ts` turns each into the `LoggedEvent` `trackInsert` or
-   `trackAppOpen` would have written, and runs it through `rollupWrites` into a
-   scratch SQLite database in the target's schema, so the rollups are the live
-   write path's own.
-3. It writes one SQL file per run of days: the events as plain inserts, then
-   each rollup row as an upsert that merges with what the target holds, as the
-   table's `onConflict` in `rollups.ts` would.
-4. Each file is applied with `wrangler d1 execute --file`, which D1 runs as one
-   import that lands whole or not at all.
+2026-09-23, was imported once into `events` and the rollups, as the live
+write path would have recorded it. Its rows carry `LEGACY_SCHEMA_VERSION`.
 
 The legacy log never recorded where an insert started, so every imported use
 has `UseSource.UNKNOWN`. It logged an enum by its option's name, which is
@@ -1377,8 +1362,6 @@ written, so their logged element ids no longer exist. A logged element the
 library no longer holds is credited to the one part in that library with a
 name it was inserted under, compared case-insensitively; with no such part, or
 more than one, it keeps its own id and counts only in the totals.
-
-`scripts/migrate-analytics/README.md` has the run's numbers.
 
 ### Days and seasons
 
@@ -1674,6 +1657,9 @@ value.
   for them together. A separate set of download rollups would leave every part
   and option looking less used than it is. `UseTarget` keeps downloads apart
   where the split matters, without a column per kind.
+- **Signed out is nobody.** A generated part downloads signed out, and the use
+  counts toward the part and the library. One shared `signed-out` id would read
+  as a single, very busy person, so it is left out of every count of people.
 - **Uses count parts, not actions.** The headline numbers say how much of the
   library ends up in people's work, so a run that places 120 screws adds 120,
   and grows them as automation places more. A part's counts, its rank and its

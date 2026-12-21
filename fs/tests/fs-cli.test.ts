@@ -2470,6 +2470,27 @@ describe("release records", () => {
         expect(posts).toEqual([]);
     });
 
+    it("post --all skips a hard release whose Feature Studio the frontend's workspace no longer has", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        expect(await run(onshape, "release", "robotFrame", "--patch", "-y", "--hard")).toBe(0);
+        const front = onshape.studios("front", "fw");
+        const [elementId] = [...front].find(([, studio]) => studio.name === "robotFrame.fs")!;
+        // Deleted from the workspace; the frontend's version still holds it
+        front.delete(elementId);
+        posts = [];
+        capsys.readouterr();
+
+        expect(await run(onshape, "post", "--all", "--to", "production")).toBe(0);
+
+        const { out } = capsys.readouterr();
+        expect(out).toContain("Skipped Robot frame - v0.1.1: The ");
+        expect(out).toContain("Posted 0 releases to production; skipped 1 the frontend no longer has.");
+        expect(posts).toEqual([]);
+    });
+
     it("post names one release, or --all", async () => {
         await releasedFrame();
         capsys.readouterr();

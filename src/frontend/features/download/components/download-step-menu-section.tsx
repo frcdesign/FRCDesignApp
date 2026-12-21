@@ -33,7 +33,7 @@ export function DownloadStepMenuSection(
 
     return (
         <MenuSection label={m.downloadStepMenuSection()}>
-            {signedIn ? (
+            {signedIn || insertable.isGenerated ? (
                 <Menu.Item
                     leftSection={<DownloadSimpleIcon />}
                     onClick={() => exportMutation.mutate()}

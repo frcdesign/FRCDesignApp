@@ -16,7 +16,8 @@ import {
 import { toElementPath } from "../../lib/onshape/path";
 import { getInsertableParam, insertableRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
-import { requireSignInMiddleware } from "../auth/guards";
+import { requireSignIn, requireSignInMiddleware } from "../auth/guards";
+import { isSignedIn } from "../auth/request-auth";
 import { trackDownload } from "../analytics/tracking";
 import { CLIENT_USE_SOURCES, UseSource } from "../analytics/usage";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
@@ -50,10 +51,9 @@ const stepExportBody = z.object({
     source: z.enum(CLIENT_USE_SOURCES).default(UseSource.BROWSE)
 });
 
-/** POST /api/step-export/insertable/:insertableId */
+/** POST /api/step-export/insertable/:insertableId. Signed out, only for a generated part, which needs nothing of Onshape. */
 downloadRoutes.post(
     "/step-export" + insertableRoute(),
-    requireSignInMiddleware,
     validate("json", stepExportBody),
     async (c) => {
         const insertableId = getInsertableParam(c);
@@ -75,6 +75,9 @@ downloadRoutes.post(
         if (!row) {
             throw internalError("Insertable not found", HttpStatus.NOT_FOUND);
         }
+        if (!row.isGenerated) {
+            await requireSignIn(c);
+        }
 
         const body = c.req.valid("json");
         const { selection, parameters } = await readSelection(
@@ -82,16 +85,20 @@ downloadRoutes.post(
             insertableId,
             body.selection
         );
-        const track = () =>
-            trackDownload(c, {
-                libraryId: row.libraryId,
-                path: toElementPath(row),
-                insertableId,
-                selection,
-                parameters,
-                isSaved: body.isSaved,
-                source: body.source
-            });
+        const track = async () =>
+            trackDownload(
+                c,
+                {
+                    libraryId: row.libraryId,
+                    path: toElementPath(row),
+                    insertableId,
+                    selection,
+                    parameters,
+                    isSaved: body.isSaved,
+                    source: body.source
+                },
+                await isSignedIn(c)
+            );
 
         // A generated part's file comes from the parts cache, never Onshape; one it lacks, the browser renders
         if (row.isGenerated) {
@@ -101,19 +108,10 @@ downloadRoutes.post(
             const stored = await c.env.BLOB.head(
                 exportKey(row.elementId, row.microversionId, key)
             );
-            if (stored) {
-                await track();
-                return c.json({
-                    kind: StepExportKind.STORED,
-                    url: storedStepFilePath(
-                        insertableId,
-                        row.microversionId,
-                        key
-                    )
-                } satisfies StepExportOut);
-            }
+            await track();
             return c.json({
-                kind: StepExportKind.RENDER
+                kind: stored ? StepExportKind.STORED : StepExportKind.RENDER,
+                url: storedStepFilePath(insertableId, row.microversionId, key)
             } satisfies StepExportOut);
         }
 
@@ -143,10 +141,9 @@ const storedFileQuery = z.object({
     configurationKey: z.string().default(DEFAULT_CONFIGURATION_KEY)
 });
 
-/** GET /api/step-file/insertable/:insertableId?v={microversionId}&configurationKey= */
+/** GET /api/step-file/insertable/:insertableId?v={microversionId}&configurationKey=: a generated part's, open to anyone. */
 downloadRoutes.get(
     "/step-file" + insertableRoute(),
-    requireSignInMiddleware,
     validate("query", storedFileQuery),
     async (c) => {
         const row = await getDb(c.env.DB)

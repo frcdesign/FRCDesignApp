@@ -26,7 +26,8 @@ import {
     type LoggedFeatureAdd,
     type LoggedUse,
     type LoggedReport,
-    type LoggedVersionRun
+    type LoggedVersionRun,
+    SIGNED_OUT_USER_ID
 } from "./logged-event";
 import type { LibraryId } from "../library/library-id";
 import {
@@ -72,6 +73,7 @@ export function rollupWrites(
 
 /** Whether the event puts its user in a rollup that names people: activity, an open, a feature's users. */
 export function namesPerson(event: LoggedEvent): boolean {
+    if (event.userId === SIGNED_OUT_USER_ID) return false;
     return (
         featuresOf(event).length > 0 ||
         event.type === EventType.APP_OPEN ||
@@ -121,10 +123,16 @@ function kindWrites(
         return [];
     }
     const libraryId = event.libraryId;
+    // Somebody signed out is counted, but is nobody among the users.
+    const isPerson = event.userId !== SIGNED_OUT_USER_ID;
     const writes = [
         countDay(db, event, libraryId),
-        markUserActive(db, event, libraryId),
-        countUser(db, event, libraryId)
+        ...(isPerson
+            ? [
+                  markUserActive(db, event, libraryId),
+                  countUser(db, event, libraryId)
+              ]
+            : [])
     ];
     const use = asUse(event);
     if (!use) return writes;
@@ -134,7 +142,7 @@ function kindWrites(
         countSource(db, use),
         countTarget(db, use),
         countPartDay(db, use),
-        markPartUser(db, use),
+        ...(isPerson ? [markPartUser(db, use)] : []),
         countPartLifetime(db, use),
         ...countValues(db, use, parameters)
     ];

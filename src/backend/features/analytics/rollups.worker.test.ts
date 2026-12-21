@@ -221,7 +221,7 @@ describe("rollupWrites", () => {
                     fastenable: true
                 })
             );
-            await trackDownload(fakeContext("downloader"), insertEvent());
+            await trackDownload(fakeContext("downloader"), insertEvent(), true);
             await trackFrcShaperClick(fakeContext("shopper"));
             await trackVersionRun(env, {
                 userId: "pusher",

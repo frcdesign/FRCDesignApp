@@ -92,9 +92,10 @@ the FeatureScripts of the release the record names:
   Container runs the renderer under Node, behind the `PartRenderer` Durable
   Object, which writes the cache.
 
-The `mesh` file is the part's mesh as `pageMesh` encodes it, about the size
-of its large thumbnail. The thumbnails are drawn from the same mesh, so writing
-it costs a render a few milliseconds. It isn't copied into `BLOB`:
+The `mesh` file is the part's mesh as `pageMesh` encodes it. `meshPart`
+meshes it fine enough to zoom into, at tens of kilobytes gzipped for a
+fastener. The thumbnails are drawn from the same mesh, so writing it costs a
+render a few milliseconds. It isn't copied into `BLOB`:
 `GET /api/generated-parts/mesh` serves it from the parts cache, at the url a
 render ticket names (`meshUrl`).
 
@@ -109,6 +110,8 @@ the large thumbnail:
    Otherwise it fetches the ticket's `meshUrl`.
 3. The thumbnail shows until the model is drawn. `PartViewer` opens from the
    thumbnail's view, fitted the same way, so the swap doesn't move the part.
+   In the insert preview it draws across the whole card, so a zoomed model
+   reaches the card's edges.
 4. Dragging turns the model, and scrolling zooms it. A 360 mark in the
    frame's bottom-right corner says it turns. A spinner takes its place while
    the next configuration loads. The model is drawn only when it moves.
@@ -195,8 +198,8 @@ Onshape for nothing:
 4. The files are kept in Cache Storage. With a ticket, each missing kind is
    uploaded: `PUT /api/generated-parts/files/<kind>`, with the ticket and the
    body's SHA-256. Without one, the insert menu's preview shows the large
-   file from this browser (`loadRenderedHere`), and the server's cache
-   stays as it was.
+   file from this browser (`loadRenderedHere`), a download saves its STEP
+   file, and the server's cache stays as it was.
 5. The server accepts an upload only when all of these hold:
     - the session is valid;
     - the ticket was signed by the Worker, hasn't expired, and hasn't been
@@ -328,8 +331,9 @@ insert and fasten switch. The library list's rows don't mark it.
 - **A Worker never renders.** OpenCascade's heap exceeds an isolate's 128 MB.
   The browser renders on demand, and a Container fills gaps.
 - **Signed out renders, but doesn't upload.** The render needs nothing of
-  Onshape, so a signed-out preview shows the configuration picked. An upload
-  writes a file nobody can replace, so it takes a signed-in writer.
+  Onshape, so a signed-out preview shows the configuration picked, and a
+  signed-out download saves the file drawn ([download.md](./download.md)). An
+  upload writes a file nobody can replace, so it takes a signed-in writer.
 - **Browser uploads are trusted.** A ticket names the exact key, and the Worker
   signs it. The server checks the session, the hash and the file's kind. A bad
   upload can only fill a key nobody had rendered, and the first write wins.
