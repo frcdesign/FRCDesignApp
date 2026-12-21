@@ -14,6 +14,7 @@ import { SortableListId, useIsReordering } from "../../../../lib/reordering";
 import { ItemTable } from "../../../../components/item-row";
 import { m } from "../../../../paraglide/messages";
 import { SavedIcon } from "../../../../features/saved-parts/components/save-button";
+import { AppIcon } from "../../../../components/app-icon";
 import { SearchResults } from "../../../../features/search/components/search-results";
 import { UseSource } from "@backend/features/analytics/usage";
 import {
@@ -212,6 +213,7 @@ function LibraryList() {
     if (groupOrder.length <= 0) {
         return (
             <SectionNotice
+                icon={<AppIcon icon={BooksIcon} size={IconSize.SECTION} />}
                 title={m.libraryNoGroups()}
                 action={
                     <RequireAccessLevel>

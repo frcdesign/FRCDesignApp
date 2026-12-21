@@ -8,16 +8,19 @@ import type { FeedbackTopic } from "@backend/features/feedback/contract";
 import { toReportedError } from "../features/feedback/diagnostics";
 import { m } from "../paraglide/messages";
 
-const ERROR_ICON = (
-    <StatusIcon status={Status.ERROR} size={IconSize.PAGE} raised={false} />
-);
+/** A failure's icon, which {@link SectionError} and {@link PageError} default to. */
+export function ErrorIcon(): ReactNode {
+    return (
+        <StatusIcon status={Status.ERROR} size={IconSize.PAGE} raised={false} />
+    );
+}
 
 interface NoticeProps {
     /** Ends with a period whenever there is a description. */
     title: string;
     description?: ReactNode;
-    /** @default a red cross */
-    icon?: ReactNode;
+    /** Takes the library's color unless it sets its own. */
+    icon: ReactNode;
     action?: ReactNode;
     className?: string;
     /** Left puts the icon beside the text rather than above it. @default center */
@@ -31,7 +34,7 @@ export function SectionNotice(props: NoticeProps): ReactNode {
     const {
         title,
         description,
-        icon = ERROR_ICON,
+        icon,
         action,
         className,
         align,
@@ -64,7 +67,9 @@ export function SectionLoading(props: SectionLoadingProps): ReactNode {
     return <SectionNotice title={props.title} icon={<Loader />} />;
 }
 
-interface ErrorProps extends Omit<NoticeProps, "description"> {
+interface ErrorProps extends Omit<NoticeProps, "description" | "icon"> {
+    /** @default a red cross */
+    icon?: ReactNode;
     /** What failed, which the report carries. */
     error?: unknown;
     /** What the report is about. @default FeedbackTopic.APP */
@@ -73,9 +78,10 @@ interface ErrorProps extends Omit<NoticeProps, "description"> {
 
 /** The notice's own action, then a report of the failure. */
 function withReport(props: ErrorProps): NoticeProps {
-    const { error, topic, action, ...notice } = props;
+    const { error, topic, action, icon = <ErrorIcon />, ...notice } = props;
     return {
         ...notice,
+        icon,
         description: m.feedbackIfPersists(),
         action: (
             <Group gap="xs" justify="center" wrap="wrap">

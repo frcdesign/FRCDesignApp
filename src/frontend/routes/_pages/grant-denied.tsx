@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { OpenUrlButton } from "../../components/open-url-button";
-import { PageNotice } from "../../components/app-notice";
+import { PageNotice, ErrorIcon } from "../../components/app-notice";
 import { APPLICATIONS_PATH } from "../../lib/url";
 import { useOnshapeOrigin } from "../../lib/onshape-params";
 
@@ -20,6 +20,7 @@ function GrantDenied(): JSX.Element {
 
     return (
         <PageNotice
+            icon={<ErrorIcon />}
             title="Grant Denied"
             description="You denied the FRCDesignApp access to your documents."
             action={applicationAccessButton}

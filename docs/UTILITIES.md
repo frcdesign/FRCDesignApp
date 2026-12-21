@@ -77,7 +77,8 @@ place, never a blank page or an error. Check each of these, in this order:
    first step, as `VersionManagerZeroState` does.
 
 Each notice takes the same icon: the utility's own, as an `AppIcon` at
-`IconSize.PAGE` in `PrimaryColor.FILLED`. Declare it once as `PAGE_ICON` at the
+`IconSize.PAGE`. A notice's icon takes the library's color unless it sets one
+(`EmptyState` in `src/frontend/theme.ts`). Declare it once as `PAGE_ICON` at the
 top of the route file. A loading or failed read uses `PageLoading` and
 `PageError`, with the feature's `FeedbackTopic` if it has one.
 

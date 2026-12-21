@@ -49,15 +49,15 @@ export function DashboardState(props: DashboardStateProps): ReactNode {
 
 interface DashboardEmptyProps {
     title: string;
-    /** @default a dimmed chart */
+    /** @default a chart */
     icon?: Icon;
-    /** @default StatusColor.DIMMED */
+    /** @default the library's color */
     color?: StatusColor;
 }
 
 /** What a section shows when it loaded and there is nothing to draw. */
 export function DashboardEmpty(props: DashboardEmptyProps): ReactNode {
-    const { title, icon = ChartBarIcon, color = StatusColor.DIMMED } = props;
+    const { title, icon = ChartBarIcon, color } = props;
     return (
         <SectionNotice
             title={title}

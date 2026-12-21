@@ -1,7 +1,11 @@
 import { Button, Group, Stack, Text, Title } from "@mantine/core";
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
-import { PageNotice, SectionLoading } from "../../components/app-notice";
+import {
+    PageNotice,
+    SectionLoading,
+    ErrorIcon
+} from "../../components/app-notice";
 import {
     archiveSeedPage,
     buildSeed,
@@ -22,7 +26,8 @@ function Seed(): ReactNode {
     const { data, isPending, isError, refetch } = useSeedStatus();
     const [working, setWorking] = useState(false);
     if (isPending) return <SectionLoading title={m.seedLoading()} />;
-    if (isError) return <PageNotice title={m.seedFailed()} />;
+    if (isError)
+        return <PageNotice icon={<ErrorIcon />} title={m.seedFailed()} />;
 
     const run = async (work: () => Promise<void>) => {
         setWorking(true);

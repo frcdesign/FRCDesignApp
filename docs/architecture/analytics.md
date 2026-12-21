@@ -875,9 +875,9 @@ interface DashboardStateProps {
 
 interface DashboardEmptyProps {
     title: string;
-    /** @default a dimmed chart */
+    /** @default a chart */
     icon?: Icon;
-    /** @default StatusColor.DIMMED */
+    /** @default the library's color */
     color?: StatusColor;
 }
 ```
