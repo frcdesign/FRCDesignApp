@@ -1,19 +1,11 @@
 /** The configuration dialog's inputs, for any `ConfigurationParameter`: the insert menu's, and Auto Assembly's. */
-import {
-    Checkbox,
-    ColorInput,
-    ColorSwatch,
-    type ComboboxProps,
-    Group,
-    Select,
-    Stack,
-    TextInput
-} from "@mantine/core";
+import { Checkbox, type ComboboxProps, Select, TextInput } from "@mantine/core";
 import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
     type BooleanParameter,
     type ConfigurationParameter,
     type EnumParameter,
+    ParameterRole,
     ParameterType,
     type QuantityParameter,
     type Selection,
@@ -26,18 +18,20 @@ import {
     resolveSelectedOption
 } from "@backend/features/configurations/utils";
 import {
+    colorChannels,
     isColorText,
     isDerivationVariable
 } from "@backend/features/configurations/roles";
 import {
-    parseColor,
-    STANDARD_COLORS,
-    StandardColor,
-    standardColorOf
+    colorText,
+    parseRgba,
+    type Rgba
 } from "@backend/features/configurations/colors";
+import { QuantityType } from "@backend/features/configurations/enums";
 import { evaluateExpression } from "@backend/features/configurations/input-parser";
 import { useUnitInfo } from "../lib/unit-info";
 import { m } from "../paraglide/messages";
+import { ColorPickerInput } from "./color-picker-input";
 import { InfoTooltip } from "./info-tooltip";
 import classes from "./parameter-input.module.css";
 
@@ -117,6 +111,10 @@ export interface ParameterInputProps<
     parameters: ConfigurationParameter[];
     /** Its control's id, unique on the page; the parameter's own by default. */
     inputId?: string;
+    /** Whether a color takes an opacity, as a FeatureScript-generated part's does. */
+    withAlpha?: boolean;
+    /** Sets several parameters at once, which a color's channels need; without it they're shown one by one. */
+    onSelectionChange?: (selection: Selection) => void;
 }
 
 function inputIdOf(props: ParameterInputProps): string {
@@ -143,6 +141,12 @@ export function ParameterInput(props: ParameterInputProps): ReactNode {
         case ParameterType.STRING:
             return <StringInput {...props} parameter={parameter} />;
         case ParameterType.QUANTITY:
+            if (
+                parameter.role === ParameterRole.COLOR_CHANNEL &&
+                props.onSelectionChange
+            ) {
+                return <ColorChannelsInput {...props} parameter={parameter} />;
+            }
             return <QuantityInput {...props} parameter={parameter} />;
     }
 }
@@ -232,176 +236,82 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
     );
 }
 
-const CUSTOM_COLOR = "custom";
-
-function standardColorName(color: StandardColor): string {
-    switch (color) {
-        case StandardColor.PRINTED_GREEN:
-            return m.parameterColorPrintedGreen();
-        case StandardColor.GENERAL_WHITE:
-            return m.parameterColorGeneralWhite();
-        case StandardColor.LIGHT_GREY:
-            return m.parameterColorLightGrey();
-        case StandardColor.MEDIUM_GREY:
-            return m.parameterColorMediumGrey();
-        case StandardColor.STEEL_GREY:
-            return m.parameterColorSteelGrey();
-        case StandardColor.LIGHTER_BLACK:
-            return m.parameterColorLighterBlack();
-        case StandardColor.GENERAL_BLACK:
-            return m.parameterColorGeneralBlack();
-        case StandardColor.DARK_BLACK:
-            return m.parameterColorDarkBlack();
-        case StandardColor.MACHINED_BRASS_YELLOW:
-            return m.parameterColorMachinedBrassYellow();
-        case StandardColor.BRASS_YELLOW:
-            return m.parameterColorBrassYellow();
-        case StandardColor.BRASS_GOLD:
-            return m.parameterColorBrassGold();
-        case StandardColor.DARK_YELLOW:
-            return m.parameterColorDarkYellow();
-        case StandardColor.REV_ORANGE:
-            return m.parameterColorRevOrange();
-        case StandardColor.RED:
-            return m.parameterColorRed();
-        case StandardColor.DARK_RED:
-            return m.parameterColorDarkRed();
-        case StandardColor.PCB_GREEN:
-            return m.parameterColorPcbGreen();
-        case StandardColor.COPPER:
-            return m.parameterColorCopper();
-        case StandardColor.BEARING_RECESS:
-            return m.parameterColorBearingRecess();
-        case StandardColor.CAN_HIGH:
-            return m.parameterColorCanHigh();
-        case StandardColor.CAN_LOW:
-            return m.parameterColorCanLow();
-        case StandardColor.BLUE_NITRILE:
-            return m.parameterColorBlueNitrile();
-        case StandardColor.LIMELIGHT_LENS:
-            return m.parameterColorLimelightLens();
-        case StandardColor.STATUS_LIGHT:
-            return m.parameterColorStatusLight();
-        case StandardColor.YELLOWED_PLASTIC:
-            return m.parameterColorYellowedPlastic();
-        case StandardColor.WCP_ALUMINUM_GEARS:
-            return m.parameterColorWcpAluminumGears();
-        case StandardColor.REDLINE_BODY:
-            return m.parameterColorRedlineBody();
-        case StandardColor.ANDYMARK_ALUMINUM_GEARS:
-            return m.parameterColorAndymarkAluminumGears();
-        case StandardColor.ZINC_COATED_STEEL:
-            return m.parameterColorZincCoatedSteel();
-        case StandardColor.DARK_GREY:
-            return m.parameterColorDarkGrey();
-        case StandardColor.ALUMINUM_GEARS:
-            return m.parameterColorAluminumGears();
-        case StandardColor.WEDGETOP_TREAD:
-            return m.parameterColorWedgetopTread();
-        case StandardColor.BRONZE_BUSHINGS:
-            return m.parameterColorBronzeBushings();
-        case StandardColor.BRASS_PNEUMATICS:
-            return m.parameterColorBrassPneumatics();
-    }
-}
-
-const COLOR_OPTIONS = [
-    ...Object.values(StandardColor).map((color) => ({
-        value: color,
-        label: standardColorName(color)
-    })),
-    { value: CUSTOM_COLOR, label: m.parameterColorCustom() }
-];
-
-/** A swatch of a hex code, or of nothing where there's none. */
-function swatch(hex: string | undefined): ReactNode {
-    return (
-        <ColorSwatch
-            size={14}
-            color={hex === undefined ? "transparent" : `#${hex}`}
-        />
-    );
-}
-
-/**
- * A color typed in as text, offered as the standard colors and Custom, which
- * takes a hex code. Each is sent as its hex code, as `4DD188`.
- */
+/** A color typed in as text, sent as `colorText` spells it, as `4DD188`. */
 function ColorTextInput(
     props: ParameterInputProps<StringParameter>
 ): ReactNode {
-    const { parameter, value, onValueChange } = props;
-    const [pickedCustom, setPickedCustom] = useState(false);
-    // Sent once it's left, as a quantity is: Mantine ends a change at every valid keystroke.
-    const [typed, setTyped] = useState<string | undefined>(undefined);
-
-    const current = value ?? parameter.default;
-    const hex = parseColor(current);
-    const standard = standardColorOf(current);
-    const custom = pickedCustom || standard === undefined;
-
-    const submit = (text: string) => {
-        setTyped(undefined);
-        const parsed = parseColor(text);
-        if (parsed !== undefined) {
-            onValueChange(parsed);
-        }
-    };
-
+    const { parameter, value, onValueChange, withAlpha = false } = props;
     return (
         <ParameterCells parameter={parameter} inputId={inputIdOf(props)}>
-            <Stack gap="xs">
-                <Select
-                    id={inputIdOf(props)}
-                    data={COLOR_OPTIONS}
-                    value={custom ? CUSTOM_COLOR : standard}
-                    allowDeselect={false}
-                    searchable
-                    checkIconPosition="right"
-                    maxDropdownHeight={250}
-                    comboboxProps={DROPDOWN_PROPS}
-                    leftSection={swatch(hex)}
-                    renderOption={({ option }) => (
-                        <Group gap="xs" wrap="nowrap">
-                            {swatch(
-                                option.value === CUSTOM_COLOR
-                                    ? undefined
-                                    : STANDARD_COLORS[
-                                          option.value as StandardColor
-                                      ]
-                            )}
-                            {option.label}
-                        </Group>
-                    )}
-                    onChange={(next) => {
-                        if (next === CUSTOM_COLOR) {
-                            setPickedCustom(true);
-                        } else if (next !== null) {
-                            setPickedCustom(false);
-                            onValueChange(
-                                STANDARD_COLORS[next as StandardColor]
-                            );
-                        }
-                    }}
-                />
-                {custom && (
-                    <ColorInput
-                        format="hex"
-                        withEyeDropper={false}
-                        value={
-                            typed ?? (hex === undefined ? current : `#${hex}`)
-                        }
-                        onChange={setTyped}
-                        onBlur={(event) => submit(event.currentTarget.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === "Enter") {
-                                event.currentTarget.blur();
-                            }
-                        }}
-                    />
-                )}
-            </Stack>
+            <ColorPickerInput
+                id={inputIdOf(props)}
+                value={parseRgba(value ?? parameter.default)}
+                withAlpha={withAlpha}
+                onColorChange={(color) => onValueChange(colorText(color))}
+            />
         </ParameterCells>
+    );
+}
+
+/** A channel's value as 0 to 255, whether the part counts it to 255 or to 1. */
+function channelScale(parameter: QuantityParameter): number {
+    return parameter.max <= 1 ? 1 : 255;
+}
+
+function channelValue(parameter: QuantityParameter, value: number): string {
+    const scaled = (value / 255) * channelScale(parameter);
+    return String(
+        parameter.quantityType === QuantityType.INTEGER
+            ? Math.round(scaled)
+            : Number(scaled.toFixed(4))
+    );
+}
+
+/** A color spelled out as red, green and blue parameters: one picker in the first's row, and nothing in the others'. */
+function ColorChannelsInput(
+    props: ParameterInputProps<QuantityParameter>
+): ReactNode {
+    const { parameter, selection, parameters, onSelectionChange } = props;
+    const channels = colorChannels(parameters);
+    if (channels?.[0]?.id !== parameter.id) {
+        return null;
+    }
+
+    const rgb = channels.map((channel) => {
+        const counted = Number(selection[channel.id] ?? channel.default);
+        return Math.round(
+            Math.min(255, Math.max(0, (counted / channelScale(channel)) * 255))
+        );
+    });
+    const color = rgb.every(Number.isFinite)
+        ? ([...rgb, 1] as Rgba)
+        : undefined;
+
+    return (
+        <LabeledRow
+            label={m.parameterColorChannels()}
+            inputId={inputIdOf(props)}
+        >
+            <ColorPickerInput
+                id={inputIdOf(props)}
+                value={color}
+                withAlpha={false}
+                onColorChange={(picked) => {
+                    const next = { ...selection };
+                    channels.forEach((channel, index) => {
+                        next[channel.id] = channelValue(channel, picked[index]);
+                    });
+                    if (
+                        channels.some(
+                            (channel) =>
+                                next[channel.id] !== selection[channel.id]
+                        )
+                    ) {
+                        onSelectionChange?.(next);
+                    }
+                }}
+            />
+        </LabeledRow>
     );
 }
 

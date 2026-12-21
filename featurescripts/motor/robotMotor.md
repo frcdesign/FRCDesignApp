@@ -34,7 +34,7 @@ Unreleased.
 | `<library part's name>`: the FRCDesignLib part it declares (Kraken X60 Brushless Motor, NEO Brushless Motor, ...) | a declared block motor's part name (an Auto Assembly body's) |
 | `<motor's name>`: Yellow Jackets' as goBILDA names them (5203 Series Yellow Jacket (13.7:1, 435 RPM)) | an undeclared (FTC) block motor's part name |
 
-A declared block motor is an Auto Assembly body: Auto Assembly blue, half transparent (`AUTO_ASSEMBLY_BLUE`), and excluded from the bill of
+A declared block motor is an Auto Assembly body: construction blue, half transparent (`CONSTRUCTION_BLUE`), and excluded from the bill of
 materials. An undeclared one keeps FRCDesign's Block Motor's appearance, or ours, General black (`BLACK` in
 `core/robotProperties.fs`). None sets a material: they're envelopes, so their masses would be wrong.
 

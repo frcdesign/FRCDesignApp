@@ -1,61 +1,58 @@
-import * as fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-    parseColor,
-    STANDARD_COLORS,
-    StandardColor,
-    standardColorOf
-} from "./colors";
-
-const ROBOT_COLOR = new URL(
-    "../../../../featurescripts/color/robotColor.fs",
-    import.meta.url
-);
+import { colorText, parseColor, parseRgba } from "./colors";
 
 describe("parseColor", () => {
-    it.each(["4DD188", "#4dd188", " #4DD188 ", "#4D8"])(
-        "reads the hex code %s",
-        (text) => {
-            expect(parseColor(text)).toBe(
-                text === "#4D8" ? "44DD88" : "4DD188"
-            );
-        }
-    );
+    it.each([
+        ["4DD188", "4DD188"],
+        ["#4dd188", "4DD188"],
+        [" #4DD188 ", "4DD188"],
+        ["#4D8", "44DD88"],
+        ["#4DD18880", "4DD18880"],
+        ["#4D88", "44DD8888"],
+        ["#4DD188FF", "4DD188"]
+    ])("reads the hex code %s", (text, color) => {
+        expect(parseColor(text)).toBe(color);
+    });
 
     it.each([
         "77, 209, 136",
         "77 209 136",
         "rgb(77, 209, 136)",
-        "RGB(77 209 136)"
+        "RGB(77 209 136)",
+        "rgba(77, 209, 136, 1)"
     ])("reads the channels %s", (text) => {
         expect(parseColor(text)).toBe("4DD188");
     });
 
-    it.each(["", "#", "4DD18", "#GGGGGG", "256, 0, 0", "77, 77", "green"])(
-        "reads no color in %s",
+    it.each(["77, 209, 136, 0.5", "rgba(77, 209, 136, .5)"])(
+        "reads the opacity in %s",
         (text) => {
-            expect(parseColor(text)).toBeUndefined();
+            expect(parseColor(text)).toBe("4DD18880");
         }
     );
+
+    it.each([
+        "",
+        "#",
+        "4DD18",
+        "4DD1888",
+        "#GGGGGG",
+        "256, 0, 0",
+        "77, 77",
+        "77, 77, 77, 2",
+        "green"
+    ])("reads no color in %s", (text) => {
+        expect(parseColor(text)).toBeUndefined();
+    });
 });
 
-describe("standard colors", () => {
-    it("are robotColor.fs's opaque standard colors, after printed green", () => {
-        const source = fs.readFileSync(ROBOT_COLOR, "utf8");
-        const standards = [
-            ...source.matchAll(
-                /StandardColor\.([A-Z_]+) : hexColor\("#([0-9A-F]{6})"\)/g
-            )
-        ].map(([, id, hex]) => [id, hex]);
-        expect(Object.entries(STANDARD_COLORS)).toEqual([
-            [StandardColor.PRINTED_GREEN, "4DD188"],
-            ...standards
-        ]);
+describe("colorText", () => {
+    it("spells an opacity only when there is one", () => {
+        expect(colorText([77, 209, 136, 1])).toBe("4DD188");
+        expect(colorText([230, 230, 230, 0.8])).toBe("E6E6E6CC");
     });
 
-    it("are found however they're spelled", () => {
-        expect(standardColorOf("#c90202")).toBe(StandardColor.RED);
-        expect(standardColorOf("201, 2, 2")).toBe(StandardColor.RED);
-        expect(standardColorOf("123456")).toBeUndefined();
+    it("spells what parseRgba reads", () => {
+        expect(parseRgba("E6E6E6CC")).toEqual([230, 230, 230, 0.8]);
     });
 });

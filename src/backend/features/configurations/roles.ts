@@ -2,7 +2,8 @@
 import {
     type ConfigurationParameter,
     ParameterRole,
-    ParameterType
+    ParameterType,
+    type QuantityParameter
 } from "./contract";
 
 /** A color's channels, when a part spells one out as three parameters. */
@@ -64,6 +65,30 @@ export function isColorText(parameter: ConfigurationParameter): boolean {
         parameter.role === ParameterRole.COLOR &&
         parameter.type === ParameterType.STRING
     );
+}
+
+/** A color's red, green and blue parameters, in that order, when a part spells one out as three numbers. */
+export function colorChannels(
+    parameters: ConfigurationParameter[]
+): QuantityParameter[] | undefined {
+    for (const set of COLOR_CHANNELS) {
+        const channels = set.map((name) =>
+            parameters.find(
+                (parameter) =>
+                    parameter.role === ParameterRole.COLOR_CHANNEL &&
+                    normalizedName(parameter) === name
+            )
+        );
+        if (
+            channels.every(
+                (channel): channel is QuantityParameter =>
+                    channel?.type === ParameterType.QUANTITY
+            )
+        ) {
+            return channels;
+        }
+    }
+    return undefined;
 }
 
 export function isDerivationVariable(

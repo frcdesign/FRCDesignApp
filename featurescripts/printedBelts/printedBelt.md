@@ -78,9 +78,10 @@ back (Robot belt's `insideThickness` plus `outsideThickness`), and 3 lines at le
 take the load.
 
 Color is typed in as text, `4DD188` (printed green) by default: a configuration variable (`kind: "text"`), which the
-feature's `isAnything` parameter reads as `#color`. The feature reads it with `parseColor` (`color/robotColor.fs`): a
-hex code, with or without its `#`, or red, green and blue from 0 to 255. FRCDesign offers it as its standard colors
-and Custom (docs/architecture/configurations.md), and sends a hex code.
+feature's `isAnything` parameter reads as `#color`. The feature reads it with `parseColor` (`color/colors.fs`): a
+hex code, with or without its `#` and with an optional opacity, or red, green and blue from 0 to 255 and an optional
+opacity from 0 to 1. The default is `PRINTED_GREEN`'s, from `color/colorTables.ts`. FRCDesign offers a color picker
+with the preset colors as swatches, opacity included (docs/architecture/configurations.md), and sends a hex code.
 
 A record is one belt type, width and back thickness, with no teeth or color, so it names every belt of those: 12 for
 FRC and 12 for FTC. FRCDesign never indexes a parameter named Color, and keys a thumbnail by it but not a name.

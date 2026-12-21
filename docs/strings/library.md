@@ -69,13 +69,12 @@ The live preview of the configuration picked, at the top of the insert menu:
 
 The insert menu's parameters, and Auto Assembly's:
 `ParameterInput` in `src/frontend/components/parameter-input.tsx`. A
-parameter's own name labels its row.
+parameter's own name labels its row. A color's picker shows hex codes and swatches, and no text of its own.
 
-| String                                                                      | Kind             | Where                       | When                                                                                   | Review    |
-| --------------------------------------------------------------------------- | ---------------- | --------------------------- | -------------------------------------------------------------------------------------- | --------- |
-| "Printed green" / "General white" / "Light grey" / ... / "Brass pneumatics" | Dropdown options | A Color row                 | A part's Color is typed in as text: printed green, then FRCDesignLib's standard colors | **⚑** New |
-| "Custom"                                                                    | Dropdown option  | Last in the same dropdown   | Same; chosen, a hex code field shows under it                                          | **⚑** New |
-| "Filled with a unique value, so each derive is its own configuration."      | Tooltip          | A derivation variable's row | A part has a derivation variable                                                       |           |
+| String                                                                 | Kind      | Where                         | When                                                                         | Review    |
+| ---------------------------------------------------------------------- | --------- | ----------------------------- | ---------------------------------------------------------------------------- | --------- |
+| "Color"                                                                | Row label | A color's red, green and blue | A part spells a color out as three parameters: one picker in the first's row | **⚑** New |
+| "Filled with a unique value, so each derive is its own configuration." | Tooltip   | A derivation variable's row   | A part has a derivation variable                                             |           |
 
 ## Group page
 

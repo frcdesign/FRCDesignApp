@@ -21,7 +21,7 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
  * is where it seats, so it has no other.
  *
  * Every ball bearing's colors are the same, as WCP's models color them, whatever its vendor's: steel grey races, and
- * shields of `SHIELD_COLOR` or black seals between them.
+ * shields of `BEARING_RECESS` or black seals between them.
  */
 
 // Each race's thickness, of the distance from the bore's corners to the outer diameter, as REV's and AndyMark's models
@@ -29,8 +29,6 @@ export import(path : "bearings/bearingTables.gen.fs", version : "");
 const RACE_FRACTION = 0.3;
 // How far the shields or seals between the races sit in from the faces, of the bearing's width
 const SHIELD_RECESS = 1 / 16;
-// WCP-0785's model's shields
-const SHIELD_COLOR = color(171 / 255, 169 / 255, 156 / 255);
 
 annotation { "Feature Type Name" : "Bearing",
         "Feature Type Description" : "A bearing from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -129,7 +127,7 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
             setProperty(context, {
                         "entities" : seals,
                         "propertyType" : PropertyType.APPEARANCE,
-                        "value" : definition.seal == BearingSeal.SEALED ? BLACK : SHIELD_COLOR
+                        "value" : definition.seal == BearingSeal.SEALED ? BLACK : BEARING_RECESS
                     });
         }
     });

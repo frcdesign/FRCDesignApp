@@ -21,7 +21,7 @@ or the load that probes Onshape ([loading.md](./loading.md)); both consume it.
 | `src/backend/features/configurations/input-parser.ts`                     | Parses and evaluates typed quantity expressions (`(2 + 3) in`), and masses  |
 | `src/backend/features/configurations/combinations.ts`                     | Indexing limits and bands, enumeration and counting of combinations         |
 | `src/backend/features/configurations/roles.ts`                            | Recognizes parameter roles by name (derivation variable, color, ...)        |
-| `src/backend/features/configurations/colors.ts`                           | The standard colors a Color offers, and `parseColor`                        |
+| `src/backend/features/configurations/colors.ts`                           | `parseRgba`, `parseColor` and `colorText`: a color's one spelling           |
 | `src/backend/features/configurations/instances.ts`                        | Splits a parameter by the choices that filter it, for reporting             |
 | `src/backend/features/configurations/units.ts`                            | A workspace's display units, cached in KV                                   |
 | `src/backend/features/configurations/part-number.ts`                      | Placeholder and meaningless part numbers                                    |
@@ -152,11 +152,19 @@ its manifest's records, whatever its count, and its indexing isn't configurable
 3. The panel gives each derivation variable still at its default a unique
    value (`fillDerivationValues`), so each derive is its own configuration.
    An insert that skips the menu leaves it at its default.
-4. A color typed in as text (`isColorText`) is offered as a dropdown:
-   printed green, FRCDesignLib's standard colors (`StandardColor`), and
-   **Custom**, which shows a hex code field. Each is sent as six hex digits,
-   `4DD188`, the spelling robotColor.fs's `parseColor` and the libraries'
-   Color defaults share. A typed code is sent once the field is left.
+4. A color is one picker (`ColorPickerInput` in
+   `src/frontend/components/color-picker-input.tsx`): Mantine's `ColorInput`,
+   with FRCDesign's preset colors as swatches. Two kinds of parameter get it:
+    - a Color typed in as text (`isColorText`), sent as `colorText` spells it:
+      six hex digits, then two of its opacity if it has one (`4DD188`,
+      `E6E6E6CC`);
+    - red, green and blue parameters (`colorChannels`), shown as one row in the
+      first's place and set together, counted to 255 or to 1 as the part's
+      maximum says.
+      A part set's part (`isGenerated`) takes an opacity, so its picker has an
+      alpha slider and the see-through presets. Any other part's drops one.
+      A picked swatch or color is sent at once; a typed one once the field is
+      left.
 5. The panel reports the selection and its key; the key drives the preview
    thumbnail.
 6. On insert, the server makes the selection whole (`toSelection`) and sends
@@ -230,11 +238,15 @@ record for a selection, since records name only what enumeration varied.
   comparisons use `canonicalValues`.
 - **Roles by name.** Onshape doesn't mark a parameter's purpose, so recognized
   names are stored as `role` at load.
-- **A color is text in Onshape and a dropdown here.** Onshape's Text input
-  takes any color and feeds one parsing function, so a part needs no list of
-  colors. The panel offers the standard ones by name, and Custom for the rest.
-  The standard colors are robotColor.fs's; `colors.test.ts` checks the two
-  agree.
+- **A color is text in Onshape and a picker here.** Onshape's Text input
+  takes any color and feeds one parsing function (`parseColor` in
+  `featurescripts/color/colors.fs`), so a part needs no list of colors.
+  The picker's swatches are `colorPresets.gen.json`, which `fs gen` writes
+  from `featurescripts/color/colorTables.ts`, the standard colors every
+  FeatureScript part takes its appearance from. The app imports the file, so
+  the two can't disagree.
+- **Only a generated part's color takes an opacity.** Its FeatureScript reads
+  one; a library Part Studio's own Color may not.
 - **A color is left out of property lookups, not out of the key.** A record
   names a part for every color, and the load renders each record at the
   default one, so a name or mass is found for any color. The picture and the

@@ -5,7 +5,7 @@ import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 // parseColor, which reads the Color text
-import(path : "color/robotColor.fs", version : "");
+import(path : "color/colors.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "printedBelts/printedBeltTables.gen.fs", version : "");
 // Robot belt's teeth: each belt type's pitch and tooth shape

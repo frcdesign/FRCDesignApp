@@ -108,7 +108,7 @@ the part's outside diameter, with its bore, and a flanged part's flange.
 
 Every Auto Assembly body is named as its product, so the Part Studio's parts list reads as the hardware does. It's
 excluded from the bill of materials (`PropertyType.EXCLUDE_FROM_BOM`), since the bill counts the real part once it's
-placed, and all Auto Assembly bodies share one translucent appearance (`AUTO_ASSEMBLY_BLUE`), so none is mistaken for a
+placed, and all Auto Assembly bodies share one translucent appearance (`CONSTRUCTION_BLUE`), so none is mistaken for a
 part to make.
 
 ### An Auto Assembly body's mate connectors map to the real part's

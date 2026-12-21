@@ -126,6 +126,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         parameters = (
             <ConfigurationWrapper
                 insertableId={insertable.id}
+                isGenerated={insertable.isGenerated}
                 microversionId={insertable.microversionId}
                 selection={selection}
                 setSelection={setSelection}

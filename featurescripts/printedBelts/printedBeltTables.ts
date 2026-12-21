@@ -16,6 +16,7 @@ import { Enum, mm } from "../../fs/src/cli/tables.ts";
 import { basename } from "../../fs/src/util/path.ts";
 import { KeyMap, pyIntOrFloat, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { colorText, standardColor } from "../color/colorTables.ts";
 import { BeltType } from "../released/belt/robotBeltTables.ts";
 
 const BELT_TYPE_NAMES: Record<string, string> = {
@@ -65,8 +66,7 @@ export const BACK_THICKNESSES_MM: Record<string, number[]> = {
 const ALL_BACK_THICKNESSES_MM = [...new Set(Object.values(BACK_THICKNESSES_MM).flat())].sort((a, b) => a - b);
 export const backId = (thickness: number): string => `MM_${pyIntOrFloat(thickness).replace(".", "_")}`;
 
-// Printed green (`PRINTED_GREEN` in core/robotProperties.fs), spelled as ConfigLib's custom pulleys' Color is
-export const DEFAULT_COLOR = "4DD188";
+export const DEFAULT_COLOR = colorText(standardColor("PRINTED_GREEN"));
 
 /** (belt type, width, back thickness), each its option's id */
 export type Key = readonly string[];
