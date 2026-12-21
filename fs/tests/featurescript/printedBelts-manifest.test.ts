@@ -2,7 +2,7 @@
 
 import * as fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FRC, FTC, teethRange } from "../../../featurescripts/printedBelts/printedBeltTables.ts";
+import { FRC, FTC } from "../../../featurescripts/printedBelts/printedBeltTables.ts";
 import { type ConfiguredStudio, inputShows, shows } from "../../src/cli/configured-studios.ts";
 
 const FOLDER = new URL("../../../featurescripts/printedBelts/", import.meta.url);
@@ -11,6 +11,13 @@ const MANIFESTS = {
     FTC: JSON.parse(fs.readFileSync(new URL("ftcPrintedBelts.gen.json", FOLDER), "utf8"))
 };
 const STUDIOS = { FRC: FRC.studios.printedBelt!, FTC: FTC.studios.printedBelt! };
+
+interface ManifestRecord {
+    values: Record<string, string>;
+    name: string;
+    vendor: string;
+    material: string;
+}
 
 function shown(studio: ConfiguredStudio, inputId: string, selection: Record<string, string>): string[] {
     const input = studio.inputs.find((each) => each.id === inputId)!;
@@ -22,50 +29,76 @@ function sortedJson(value: Record<string, string>): string {
     return JSON.stringify(Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))));
 }
 
+function records(catalog: "FRC" | "FTC"): ManifestRecord[] {
+    return MANIFESTS[catalog].studios.printedBelt.records;
+}
+
+// A record names its belt for any teeth and color
+function recordValues(values: Record<string, string>): Record<string, string> {
+    return Object.fromEntries(Object.entries(values).filter(([id]) => id !== "color" && id !== "teeth"));
+}
+
 describe("printed belts manifest", () => {
-    it("asks belt type, width, teeth and back thickness, with the catalog fixed", () => {
-        expect(STUDIOS.FRC.configuredInputs().map((input) => input.id)).toEqual(["beltType", "width", "teeth", "backThickness"]);
+    it("asks belt type, width, teeth, back thickness and color, with the catalog fixed", () => {
+        expect(STUDIOS.FRC.configuredInputs().map((input) => input.id)).toEqual(["beltType", "width", "teeth", "backThickness", "color"]);
         // FTC prints each type in one width
-        expect(STUDIOS.FTC.configuredInputs().map((input) => input.id)).toEqual(["beltType", "teeth", "backThickness"]);
+        expect(STUDIOS.FTC.configuredInputs().map((input) => input.id)).toEqual(["beltType", "teeth", "backThickness", "color"]);
         for (const [catalog, studio] of Object.entries(STUDIOS)) {
             const input = studio.inputs.find((each) => each.id === "catalog")!;
             expect(input.fixed).toBe(true);
             expect(input.options[0]!.id).toBe(catalog);
             expect(studio.problems()).toEqual([]);
+            expect(studio.tab).toBe("Printed Belt (Custom)");
         }
     });
 
-    it("defaults to a 60T 5mm HTD belt, 9 mm wide", () => {
-        expect(STUDIOS.FRC.defaults()).toEqual({ beltType: "_5_MM_HTD", width: "MM_9", teeth: "T_60", backThickness: "MM_1_6" });
-        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "T_60", backThickness: "MM_1_6" });
+    it("types teeth in, from 10 to 500", () => {
+        const teeth = STUDIOS.FRC.inputs.find((input) => input.id === "teeth")!;
+        expect([teeth.kind, teeth.min, teeth.max, teeth.default]).toEqual(["variable", 10, 500, "60"]);
+        expect(teeth.takes("87")).toBe(true);
+        expect(teeth.takes("9")).toBe(false);
+        expect(teeth.takes("60.5")).toBe(false);
     });
 
-    it("shows width only where there's a choice, and each type's teeth", () => {
+    it("defaults to a 60T green 5mm HTD belt, 9 mm wide", () => {
+        expect(STUDIOS.FRC.defaults()).toEqual({
+            beltType: "_5_MM_HTD",
+            width: "MM_9",
+            teeth: "60",
+            backThickness: "MM_2_4",
+            color: "GREEN"
+        });
+        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "60", backThickness: "MM_2_4", color: "GREEN" });
+    });
+
+    it("shows width only where there's a choice, and each type's backs, thinnest first", () => {
         expect(shown(STUDIOS.FRC, "width", { beltType: "_5_MM_HTD" })).toEqual(["MM_9", "MM_15"]);
         expect(shown(STUDIOS.FRC, "width", { beltType: "RT25" })).toEqual([]);
-        const teeth = shown(STUDIOS.FRC, "teeth", { beltType: "_5_MM_HTD", width: "MM_15" });
-        expect(teeth[0]).toBe("T_24");
-        expect(teeth[teeth.length - 1]).toBe("T_130");
-        expect(shown(STUDIOS.FTC, "teeth", { beltType: "_2_MM_GT2" })).toEqual(teethRange("_2_MM_GT2").map((count) => `T_${count}`));
-        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_2_MM_GT2", teeth: "T_100" })).toEqual(["MM_1_2", "MM_1_6", "MM_2"]);
+        expect(shown(STUDIOS.FRC, "backThickness", { beltType: "_5_MM_HTD", width: "MM_15" })).toEqual(["MM_2_4", "MM_2_8", "MM_3_2"]);
+        expect(shown(STUDIOS.FRC, "backThickness", { beltType: "RT25" })).toEqual(["MM_2", "MM_2_4", "MM_2_8"]);
+        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_2_MM_GT2" })).toEqual(["MM_1_2", "MM_1_6", "MM_2"]);
+        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_3_MM_HTD" })).toEqual(["MM_1_6", "MM_2", "MM_2_4"]);
     });
 
-    it("tooth counts run from a 120 mm loop to the largest that prints on a 256 mm bed", () => {
-        expect(teethRange("_5_MM_HTD")).toHaveLength(130 - 24 + 1);
-        expect(teethRange("RT25")[0]).toBe(19);
-        expect(teethRange("_3_MM_GT2").at(-1)).toBe(216);
-    });
-
-    it("lists one record per configuration, each named for itself", () => {
+    it("lists a Custom record per belt type, width and back, for any teeth and color", () => {
         for (const catalog of ["FRC", "FTC"] as const) {
-            const records = MANIFESTS[catalog].studios.printedBelt.records as { values: Record<string, string>; name: string }[];
-            expect(records.map((record) => sortedJson(record.values)).sort()).toEqual(STUDIOS[catalog].combinations().map(sortedJson).sort());
-            expect(new Set(records.map((record) => record.name)).size).toBe(records.length);
+            const greens = STUDIOS[catalog]
+                .combinations()
+                .filter((combination) => combination.color === "GREEN")
+                .map((combination) => sortedJson(recordValues(combination)));
+            expect(
+                records(catalog)
+                    .map((record) => sortedJson(record.values))
+                    .sort()
+            ).toEqual(greens.sort());
+            expect(new Set(records(catalog).map((record) => record.name)).size).toBe(records(catalog).length);
+            expect(records(catalog).every((record) => record.vendor === "Custom" && record.name.endsWith(" (Custom)"))).toBe(true);
         }
-        const records = MANIFESTS.FRC.studios.printedBelt.records as { values: Record<string, string>; name: string; material: string }[];
-        expect(records.find((record) => sortedJson(record.values) === sortedJson(STUDIOS.FRC.defaults()))).toEqual({
-            values: STUDIOS.FRC.defaults(),
-            name: "60T 5mm HTD Printed Belt (9 mm wide, 1.6 mm back)",
+        const defaults = recordValues(STUDIOS.FRC.defaults());
+        expect(records("FRC").find((record) => sortedJson(record.values) === sortedJson(defaults))).toEqual({
+            values: defaults,
+            name: "5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
+            vendor: "Custom",
             material: "TPU 95A"
         });
     });

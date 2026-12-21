@@ -63,8 +63,9 @@ export function testTooFewTeethIsAnError()
 
 export function testNamesMatchTheRecords()
 {
-    expectEqual(printedBeltName(BeltType._5_MM_HTD, 9 * millimeter, 60, 1.6 * millimeter), "60T 5mm HTD Printed Belt (9 mm wide, 1.6 mm back)");
-    expectEqual(printedBeltName(BeltType.RT25, 0.5 * inch, 19, 2 * millimeter), "19T RT25 Printed Belt (12.7 mm wide, 2 mm back)");
+    expectEqual(printedBeltName(BeltType._5_MM_HTD, 9 * millimeter, 60, 2.4 * millimeter),
+        "60T 5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)");
+    expectEqual(printedBeltName(BeltType.RT25, 0.5 * inch, 19, 2 * millimeter), "19T RT25 Printed Belt, 12.7 mm wide, 2 mm back (Custom)");
 }
 
 export function testAHiddenWidthIsTheOneItsCatalogPrints()

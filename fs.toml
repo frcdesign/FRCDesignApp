@@ -64,6 +64,14 @@ url = "https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e"
 role = "frontend"
 url = "https://cad.onshape.com/documents/51595963ff8376d871dc5832"
 
+[documents.frcdesignlib-pulleys]   # FRCDesignLib's Pulleys & Belt Accessories
+role = "frontend"
+url = "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe"
+
+[documents.configlib-pulleys]   # ConfigLib's (FTC's) Pulleys & Sprockets
+role = "frontend"
+url = "https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c"
+
 # Held back from release to a frontend, with why: `fs release`, release files and `fs publish` refuse them (see
 # docs/featurescripts/fs-cli.md#holding-a-release).
 [held]
@@ -125,16 +133,18 @@ title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
 
-# 3D printed belts: Robot belt's teeth around a closed loop, printed flat in TPU. Not released yet: give it its
-# FRCDesignLib document as its frontend.
+# 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
+# the pulleys they go on
 [parts.printedBelts]
 title = "Printed Belts"
 folder = "printedBelts"
 definition = "printedBeltTables.ts"
+frontend = "frcdesignlib-pulleys"
 
-# FTC's printed belts: the same Feature Studio and tables, configured with goBILDA's and REV's belt types. Not released
-# yet: give it its ConfigLib document as its frontend.
+# FTC's printed belts: the same Feature Studio and tables, configured with goBILDA's and REV's belt types, released into
+# ConfigLib
 [parts.ftcPrintedBelts]
 title = "FTC Printed Belts"
 folder = "printedBelts"
 definition = "ftcPrintedBeltTables.ts"
+frontend = "configlib-pulleys"

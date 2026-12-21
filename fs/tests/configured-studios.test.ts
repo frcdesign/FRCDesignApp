@@ -348,6 +348,30 @@ describe("configured studios", () => {
         expect(length.values[0].value).toEqual({ btType: "BTMParameterQuantity-147", parameterId: "", expression: "1 in" });
     });
 
+    it("a variable is an integer typed in, which the feature's parameter reads", () => {
+        const teeth = I("teeth", "Teeth", "teeth", [], { kind: "variable", min: 10, max: 500, default: "60" });
+        const belt = new ConfiguredStudio({ name: "belt", feature: "belt", inputs: [studio().inputs[0]!, teeth] });
+        expect(belt.configurationBody().configurationParameters[1]).toEqual({
+            btType: "BTMConfigurationParameterQuantity-1826",
+            parameterId: "teeth",
+            parameterName: "Teeth",
+            quantityType: "INTEGER",
+            rangeAndDefault: { btType: "BTQuantityRange-181", units: "", minValue: 10, maxValue: 500, defaultValue: 60 }
+        });
+        expect((belt.configuredParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "teeth",
+            expression: "#teeth"
+        });
+        expect(belt.combinations()).toEqual([{ size: "A" }, { size: "B" }]);
+        expect(belt.defaults()).toEqual({ size: "A", teeth: "60" });
+        expect([teeth.takes("10"), teeth.takes("500"), teeth.takes("501"), teeth.takes("1.5")]).toEqual([true, true, false, false]);
+        expect(() => I("teeth", "Teeth", "teeth", [], { kind: "variable", min: 10, max: 500, default: "5" })).toThrow(/default/);
+        expect(() => I("teeth", "Teeth", "teeth", [O("A", "A", "A")], { kind: "variable", min: 1, max: 2, default: "1" })).toThrow(
+            /no options/
+        );
+    });
+
     it("combinations are what the configuration shows", () => {
         // L1 shows with any size, L2 only with B, L3 with either
         expect(studio().combinations()).toEqual([

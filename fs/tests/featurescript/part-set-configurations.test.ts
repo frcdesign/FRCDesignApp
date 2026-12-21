@@ -27,9 +27,15 @@ for (const partSet of CONFIG.parts) {
 
 it.each(studios)("each configuration shows its own choices: %s", (_, studio) => {
     const configuration = parseConfiguration(studio.configurationBody());
+    // A variable has no options to combine, so shows its default
+    const variables = studio
+        .configuredInputs()
+        .filter((input) => input.kind === "variable")
+        .map((input) => [input.id, input.defaultOption]);
     for (const combination of studio.combinations()) {
         const state = configuration.state(new Map(Object.entries(combination)));
-        expect(Object.fromEntries(state.map((item) => [item.input.id, item.value]))).toEqual(combination);
+        const expected = { ...combination, ...Object.fromEntries(variables) };
+        expect(Object.fromEntries(state.map((item) => [item.input.id, item.value]))).toEqual(expected);
     }
 });
 

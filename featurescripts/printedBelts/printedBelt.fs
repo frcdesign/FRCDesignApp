@@ -22,7 +22,7 @@ const SKETCH_PLANE = plane(WORLD_ORIGIN, Z_DIRECTION, X_DIRECTION);
 
 const WIDTH_BOUNDS = { (meter) : [1e-3, 0.009, 1], (inch) : 0.375, (millimeter) : 9 } as LengthBoundSpec;
 const BACK_THICKNESS_BOUNDS = { (meter) : [1e-4, 0.0016, 0.05], (inch) : 0.0625, (millimeter) : 1.6 } as LengthBoundSpec;
-const TEETH_BOUNDS = { (unitless) : [3, 60, 1e4] } as IntegerBoundSpec;
+const TEETH_BOUNDS = { (unitless) : [10, 60, 500] } as IntegerBoundSpec;
 
 annotation { "Feature Type Name" : "Printed belt",
         "Feature Type Description" : "A 3D printed timing belt, its teeth inward, centered on the origin." ~ CREDIT }
@@ -40,6 +40,9 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
 
         annotation { "Name" : "Back thickness", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.backThickness, BACK_THICKNESS_BOUNDS);
+
+        annotation { "Name" : "Color", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.color is PrintedBeltColor;
 
         annotation { "Name" : "Catalog", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.catalog is PrintedBeltCatalog;
@@ -81,8 +84,13 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
                     "propertyType" : PropertyType.NAME,
                     "value" : printedBeltName(beltType, width, definition.teeth, definition.backThickness)
                 });
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : PRINTED_BELT_VENDOR });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : TPU });
-        setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : PRINTED_GREEN });
+        setProperty(context, {
+                    "entities" : body,
+                    "propertyType" : PropertyType.APPEARANCE,
+                    "value" : PRINTED_BELT_COLORS[definition.color]
+                });
     });
 
 /**
@@ -96,13 +104,14 @@ export function printedBeltWidth(definition is map) returns ValueWithUnits
 }
 
 /**
- * A printed belt's name, as its records name it: `60T 5mm HTD Printed Belt (9 mm wide, 1.6 mm back)`.
+ * A printed belt's name, as its records name it but for its teeth: `60T 5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)`.
  */
 export function printedBeltName(beltType is BeltType, width is ValueWithUnits, teeth is number, backThickness is ValueWithUnits) returns string
 {
     const widthMm = roundToPrecision(width / millimeter, 2);
     const backMm = roundToPrecision(backThickness / millimeter, 2);
-    return teeth ~ "T " ~ getBeltTypeName(beltType) ~ " Printed Belt (" ~ widthMm ~ " mm wide, " ~ backMm ~ " mm back)";
+    return teeth ~ "T " ~ getBeltTypeName(beltType) ~ " Printed Belt, " ~ widthMm ~ " mm wide, " ~ backMm ~ " mm back (" ~
+        PRINTED_BELT_VENDOR ~ ")";
 }
 
 /**

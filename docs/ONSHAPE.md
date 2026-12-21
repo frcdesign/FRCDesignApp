@@ -157,6 +157,11 @@ the app makes of them.
 - **Onshape names a render by the value it computes from what it is sent**, so
   the same length spelled in other units, or rounded, can render separately —
   _observed_.
+- **An integer quantity parameter** (`BTMConfigurationParameterQuantity-1826`,
+  `quantityType` `INTEGER`) holds its range and default in `rangeAndDefault`,
+  as ConfigLib's custom pulleys' Teeth does — _observed_. A feature parameter
+  reads it by the expression `#<parameterId>`. Writing one as `fs build` does
+  (`rangeAndDefault` as `BTQuantityRange-181`, `units` empty) — _unverified_.
 - **Inserting a part studio** with an empty configuration is refused; an
   assembly's is fine — _observed_.
 - **Metadata** (`GET /metadata/...`) with computed properties is slow, which

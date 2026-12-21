@@ -554,12 +554,19 @@ FRCDesignApp reads for its library fasteners).
 
 ### Configured Part Studios
 
-A Part Studio can expose a feature through its configuration: an input per parameter (a List of enum values, lengths
-or integers, or for a boolean a checkbox or a `switch`, a List of `false` and `true`), each configuring that parameter, with a List's options shown
-only for some combinations of the inputs before it (a lookup table, laid out as a configuration). A whole input can be
-shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps whatever value it was last
-set to. A List of one option is fixed: it's left out of the configuration, and its parameter set to that option when
-the feature's inserted.
+A Part Studio can expose a feature through its configuration: an input per parameter, each configuring that
+parameter. An input is one of:
+
+- a List, of enum values or lengths, its options shown only for some combinations of the inputs before it (a lookup
+  table, laid out as a configuration);
+- for a boolean, a checkbox, or a `switch`: a List of `false` and `true`;
+- a variable (`kind: "variable"`): an integer typed in, from `min` to `max`. Onshape names it a configuration variable;
+  the feature's parameter reads it by expression (`#teeth`), and it always shows.
+
+A whole input can be shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps
+whatever value it was last set to. A variable is left out of `combinations()` too, as it has no options: what reads
+the studio outside Onshape lists records that hold any value of it. A List of one option is fixed: it's left out of
+the configuration, and its parameter set to that option when the feature's inserted.
 
 A `LookupTable` lays a table out by these rules, from what's made, each thing a combination of its inputs' options
 (the fasteners' `SCREW_TABLE`, say, of vendor, size, head, finish, and length):

@@ -46,7 +46,7 @@ export interface OptionFields {
     id: string;
     /** The name shown, like `#10-32`. */
     name: string;
-    /** The configured parameter's value for it: an enum value's name, or an expression for a quantity (`0.5 in`, `60`). */
+    /** The configured parameter's value for it: an enum value's name, or an expression for a quantity (`0.5 in`). */
     value: string;
     /** The combinations of earlier inputs' options which show it; every combination shows it when undefined. */
     shownWhen?: Combinations | undefined;
@@ -71,7 +71,7 @@ export class Option implements OptionFields {
     }
 }
 
-export type InputKind = "enum" | "length" | "integer" | "switch" | "boolean";
+export type InputKind = "enum" | "length" | "switch" | "boolean" | "variable";
 
 export interface InputFields {
     /** The input's id, which configurations are encoded with (`size=NO_10_32;washer=true`). */
@@ -81,11 +81,14 @@ export interface InputFields {
     parameter: string;
     options?: readonly Option[] | undefined;
     /**
-     * A List of `options` configuring an enum (`enumName` its type), a length, an integer, or a boolean (`switch`: options
-     * `false` and `true`, which unlike a checkbox's can show by any number of conditions), or a checkbox configuring a
-     * boolean.
+     * A List of `options` configuring an enum (`enumName` its type), a length, or a boolean (`switch`: options `false`
+     * and `true`, which unlike a checkbox's can show by any number of conditions), a checkbox configuring a boolean, or
+     * a variable: an integer typed in, from `min` to `max`, which the feature's parameter reads (`#<id>`).
      */
     kind?: InputKind | undefined;
+    /** A variable's range. */
+    min?: number | undefined;
+    max?: number | undefined;
     enumName?: string | undefined;
     default?: string | undefined;
     /**
@@ -105,6 +108,8 @@ export class Input {
     readonly enumName?: string | undefined;
     readonly default?: string | undefined;
     readonly shownWhen?: Combinations | undefined;
+    readonly min?: number | undefined;
+    readonly max?: number | undefined;
 
     constructor(fields: InputFields) {
         this.id = fields.id;
@@ -115,6 +120,8 @@ export class Input {
         this.enumName = fields.enumName ?? undefined;
         this.default = fields.default ?? undefined;
         this.shownWhen = fields.shownWhen ?? undefined;
+        this.min = fields.min ?? undefined;
+        this.max = fields.max ?? undefined;
         this.check();
     }
 
@@ -123,6 +130,19 @@ export class Input {
         if (this.kind === "boolean") {
             if (this.options.length || ![undefined, "true", "false"].includes(this.default)) {
                 throw new Error(`Input ${this.id} is a checkbox: it has no options, and defaults to true or false`);
+            }
+            return;
+        }
+        if (this.kind === "variable") {
+            const [min, max] = [this.min, this.max];
+            if (this.options.length || this.shownWhen !== undefined) {
+                throw new Error(`Input ${this.id} is a variable: it has no options, and always shows`);
+            }
+            if (min === undefined || max === undefined || !Number.isInteger(min) || !Number.isInteger(max) || min > max) {
+                throw new Error(`Input ${this.id} is a variable, so it needs an integer min and max`);
+            }
+            if (!isIntegerIn(this.default, min, max)) {
+                throw new Error(`Input ${this.id} has default ${repr(this.default)}, which isn't an integer from ${min} to ${max}`);
             }
             return;
         }
@@ -148,6 +168,7 @@ export class Input {
 
     get defaultOption(): string {
         if (this.kind === "boolean") return this.default || "false";
+        if (this.kind === "variable") return this.default!;
         return this.default || this.options[0]!.id;
     }
 
@@ -157,7 +178,14 @@ export class Input {
 
     /** Whether it's a List of one option, which the configuration leaves out. */
     get fixed(): boolean {
-        return this.kind !== "boolean" && this.options.length === 1;
+        return this.kind !== "boolean" && this.kind !== "variable" && this.options.length === 1;
+    }
+
+    /** Whether `value` is one the input takes: a variable's integer in range, or one of a List's options. */
+    takes(value: string): boolean {
+        if (this.kind === "variable") return isIntegerIn(value, this.min!, this.max!);
+        if (this.kind === "boolean") return value === "true" || value === "false";
+        return this.optionIds().has(value);
     }
 
     replace(changes: Partial<InputFields>): Input {
@@ -235,7 +263,7 @@ export class ConfiguredStudio {
                     for (const [id, value] of Object.entries(combination)) {
                         const parent = earlier.get(id);
                         if (parent === undefined) throw new Error(`${this.name}: ${what} shows by ${id}, which isn't before it`);
-                        if (parent.kind === "boolean" || !parent.optionIds().has(value)) {
+                        if (parent.kind === "boolean" || parent.kind === "variable" || !parent.optionIds().has(value)) {
                             throw new Error(`${this.name}: ${what} shows with unknown ${id}=${value}`);
                         }
                         if (parent.fixed) throw new Error(`${this.name}: ${what} shows by ${id}, which is fixed`);
@@ -255,7 +283,7 @@ export class ConfiguredStudio {
                 }
             }
             // With none of its options shown, a List is hidden
-            const shown = input.kind !== "boolean" && input.options.some((option) => shows(option, defaults));
+            const shown = input.kind !== "boolean" && input.kind !== "variable" && input.options.some((option) => shows(option, defaults));
             if (shown && inputShows(input, defaults)) {
                 const fallback = optionOf(input, input.defaultOption);
                 if (!shows(fallback, defaults)) {
@@ -301,7 +329,7 @@ export class ConfiguredStudio {
         const configured = this.configuredInputs();
         for (const combination of this.combinations()) {
             configured.forEach((input, index) => {
-                if (input.kind === "boolean" || !inputShows(input, combination)) return;
+                if (input.kind === "boolean" || input.kind === "variable" || !inputShows(input, combination)) return;
                 const shown = input.options.filter((option) => shows(option, combination)).map((option) => option.id);
                 const ids = configured.slice(0, index).map((each) => each.id);
                 const before = Object.fromEntries(Object.entries(combination).filter(([id]) => ids.includes(id)));
@@ -317,11 +345,12 @@ export class ConfiguredStudio {
 
     /**
      * Every combination of its inputs' options the configuration shows, earliest input first. A hidden input is left
-     * out, as FRCDesign enumerates it.
+     * out, as FRCDesign enumerates it, and so is a variable, which has no options to enumerate.
      */
     combinations(): Record<string, string>[] {
         let combinations: Record<string, string>[] = [{}];
         for (const input of this.configuredInputs()) {
+            if (input.kind === "variable") continue;
             const choices = input.kind === "boolean" ? ["false", "true"] : input.options.map((option) => option.id);
             const next: Record<string, string>[] = [];
             for (const combination of combinations) {
@@ -481,6 +510,12 @@ export class LookupTable {
     }
 }
 
+function isIntegerIn(value: string | undefined, min: number, max: number): boolean {
+    if (value === undefined || !/^\s*-?\d+\s*$/.test(value)) return false;
+    const number = Number(value);
+    return number >= min && number <= max;
+}
+
 function optionOf(input: Input, id: string): Option {
     const found = input.options.find((option) => option.id === id);
     if (found === undefined) throw new Error(`Input ${input.id} has no option ${id}`);
@@ -503,6 +538,21 @@ function matches(shownWhen: Combinations | undefined, selection: Readonly<Record
 }
 
 function configurationParameter(input: Input, order: readonly string[]): Json {
+    if (input.kind === "variable") {
+        return {
+            btType: "BTMConfigurationParameterQuantity-1826",
+            parameterId: input.id,
+            parameterName: input.name,
+            quantityType: "INTEGER",
+            rangeAndDefault: {
+                btType: "BTQuantityRange-181",
+                units: "",
+                minValue: input.min,
+                maxValue: input.max,
+                defaultValue: Number(input.defaultOption)
+            }
+        };
+    }
     if (input.kind === "boolean") {
         let visibility = {};
         if (input.shownWhen !== undefined) {
@@ -706,8 +756,14 @@ function productCondition(product: Product): Json {
     };
 }
 
-/** Configured by its input. Onshape refuses a configured value naming the parameter, which only the whole names. */
+/**
+ * Configured by its input. Onshape refuses a configured value naming the parameter, which only the whole names. A
+ * variable isn't a configured parameter: the parameter's expression reads it.
+ */
 function configuredParameter(input: Input, namespace = ""): Json {
+    if (input.kind === "variable") {
+        return { btType: "BTMParameterQuantity-147", parameterId: input.parameter, expression: `#${input.id}` };
+    }
     const values =
         input.kind === "boolean"
             ? [false, true].map((state) => ({
@@ -731,6 +787,9 @@ function configuredParameter(input: Input, namespace = ""): Json {
 }
 
 function defaultParameter(input: Input, namespace: string): Json {
+    if (input.kind === "variable") {
+        return { btType: "BTMParameterQuantity-147", parameterId: input.parameter, expression: input.defaultOption };
+    }
     if (input.kind === "boolean") {
         return { btType: "BTMParameterBoolean-144", parameterId: input.parameter, value: input.defaultOption === "true" };
     }

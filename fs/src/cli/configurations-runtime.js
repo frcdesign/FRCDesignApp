@@ -56,6 +56,8 @@ function renderList(settings) {
     let control;
     if (input.kind === "boolean") {
       control = fill(TEMPLATES.checkbox[values[input.id] === "true" ? "true" : "false"], { "%ID%": input.id });
+    } else if (input.kind === "variable") {
+      control = fill(TEMPLATES.typed, { "%ID%": input.id, "%VALUE%": values[input.id] });
     } else {
       const options = shownOptions(input, values);
       if (!options.length) {

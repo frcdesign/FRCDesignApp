@@ -138,6 +138,27 @@ describe("configurations", () => {
         expect(JSON.parse(context.results as string)).toEqual(cases.map((each) => inputsHtml(configuration.state(settings(each)))));
     });
 
+    it("a variable is a field typed in, drawn by the script as by TypeScript", () => {
+        const typed = new ConfiguredStudio({
+            name: "belt",
+            feature: "belt",
+            inputs: [
+                studio().inputs[0]!,
+                new Input({ id: "teeth", name: "Teeth", parameter: "teeth", kind: "variable", min: 10, max: 500, default: "60" })
+            ]
+        });
+        const configuration = parseConfiguration(typed.configurationBody());
+        expect(shown(configuration, {})).toEqual({ vendor: "A", teeth: "60" });
+        expect(configurationPage("Belt", configuration, settings({ teeth: "87" }))).toContain("value='87' data-set='teeth'");
+        const cases: Record<string, string>[] = [{}, { teeth: "87" }];
+        const context: Record<string, unknown> = { cases };
+        runInNewContext(
+            `${configurationScript(configuration)}\nglobalThis.results = JSON.stringify(cases.map((s) => renderList(s).html));\n`,
+            context
+        );
+        expect(JSON.parse(context.results as string)).toEqual(cases.map((each) => inputsHtml(configuration.state(settings(each)))));
+    });
+
     it("part set views are the studios using a file's features", () => {
         const files = new MemoryFiles({
             "/tmp/parts/parts.fs": "export const feature = defineFeature(function(context, id, definition) {});\n",
