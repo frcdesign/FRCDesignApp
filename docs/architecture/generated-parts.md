@@ -39,7 +39,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `fs/src/cli/render-part.ts`                                        | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
 | `fs/src/cli/render-source.ts`                                      | `renderSource`: the render source a release record carries                                    |
 | `fs/src/cli/page-mesh.ts`                                          | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                              |
-| `src/backend/features/mass-analysis/generated-mass.ts`             | `withGeneratedMasses`: a generated part's mass from its render                                |
+| `src/backend/features/mass-analysis/generated-mass.ts`             | `withGeneratedMasses`: a generated part's mass from its render, at its default color          |
 | `src/backend/features/releases/place.ts`                           | `placeReleasedSets`: each studio placed from its set's release record                         |
 | `src/backend/features/load/load-insertable.ts`                     | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                   |
 | `src/backend/features/generated-parts/studios.ts`                  | `StudioLocation`; client-safe                                                                 |

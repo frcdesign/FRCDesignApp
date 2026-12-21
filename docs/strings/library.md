@@ -65,6 +65,18 @@ The live preview of the configuration picked, at the top of the insert menu:
 | "The thumbnail could not be loaded."                                | Notice              | In the preview    | The render failed or timed out                 |        |
 | "You can still insert the part." / "You can still derive the part." | Notice description  | Under that notice | Inside Onshape, in an assembly / a Part Studio |        |
 
+## Configuration panel
+
+The insert menu's parameters, and Auto Assembly's:
+`ParameterInput` in `src/frontend/components/parameter-input.tsx`. A
+parameter's own name labels its row.
+
+| String                                                                      | Kind             | Where                       | When                                                                                   | Review    |
+| --------------------------------------------------------------------------- | ---------------- | --------------------------- | -------------------------------------------------------------------------------------- | --------- |
+| "Printed green" / "General white" / "Light grey" / ... / "Brass pneumatics" | Dropdown options | A Color row                 | A part's Color is typed in as text: printed green, then FRCDesignLib's standard colors | **⚑** New |
+| "Custom"                                                                    | Dropdown option  | Last in the same dropdown   | Same; chosen, a hex code field shows under it                                          | **⚑** New |
+| "Filled with a unique value, so each derive is its own configuration."      | Tooltip          | A derivation variable's row | A part has a derivation variable                                                       |           |
+
 ## Group page
 
 | String                                    | Kind                           | Where                 | When                                                      | Review                              |

@@ -52,7 +52,9 @@ describe("printed belts manifest", () => {
         }
     });
 
-    it("types teeth in, from 10 to 500", () => {
+    it("types teeth in, from 10 to 500, and color as text", () => {
+        const color = STUDIOS.FRC.inputs.find((input) => input.id === "color")!;
+        expect([color.kind, color.default]).toEqual(["text", "4DD188"]);
         const teeth = STUDIOS.FRC.inputs.find((input) => input.id === "teeth")!;
         expect([teeth.kind, teeth.min, teeth.max, teeth.default]).toEqual(["variable", 10, 500, "60"]);
         expect(teeth.takes("87")).toBe(true);
@@ -60,15 +62,15 @@ describe("printed belts manifest", () => {
         expect(teeth.takes("60.5")).toBe(false);
     });
 
-    it("defaults to a 60T green 5mm HTD belt, 9 mm wide", () => {
+    it("defaults to a 60T printed green 5mm HTD belt, 9 mm wide", () => {
         expect(STUDIOS.FRC.defaults()).toEqual({
             beltType: "_5_MM_HTD",
             width: "MM_9",
             teeth: "60",
             backThickness: "MM_2_4",
-            color: "GREEN"
+            color: "4DD188"
         });
-        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "60", backThickness: "MM_2_4", color: "GREEN" });
+        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "60", backThickness: "MM_2_4", color: "4DD188" });
     });
 
     it("shows width only where there's a choice, and each type's backs, thinnest first", () => {
@@ -82,15 +84,12 @@ describe("printed belts manifest", () => {
 
     it("lists a Custom record per belt type, width and back, for any teeth and color", () => {
         for (const catalog of ["FRC", "FTC"] as const) {
-            const greens = STUDIOS[catalog]
-                .combinations()
-                .filter((combination) => combination.color === "GREEN")
-                .map((combination) => sortedJson(recordValues(combination)));
+            const combinations = STUDIOS[catalog].combinations().map(sortedJson);
             expect(
                 records(catalog)
                     .map((record) => sortedJson(record.values))
                     .sort()
-            ).toEqual(greens.sort());
+            ).toEqual(combinations.sort());
             expect(new Set(records(catalog).map((record) => record.name)).size).toBe(records(catalog).length);
             expect(records(catalog).every((record) => record.vendor === "Custom" && record.name.endsWith(" (Custom)"))).toBe(true);
         }

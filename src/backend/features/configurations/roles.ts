@@ -50,6 +50,22 @@ export function withRoles(
     });
 }
 
+/** Whether a parameter can change a part's properties: its name, part number or mass. A color changes only how it looks. */
+export function affectsProperties(parameter: ConfigurationParameter): boolean {
+    return (
+        parameter.role !== ParameterRole.COLOR &&
+        parameter.role !== ParameterRole.COLOR_CHANNEL
+    );
+}
+
+/** A color typed in as text, which the insert menu offers as the standard colors. */
+export function isColorText(parameter: ConfigurationParameter): boolean {
+    return (
+        parameter.role === ParameterRole.COLOR &&
+        parameter.type === ParameterType.STRING
+    );
+}
+
 export function isDerivationVariable(
     parameter: ConfigurationParameter
 ): boolean {

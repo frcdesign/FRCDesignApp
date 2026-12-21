@@ -4,6 +4,8 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+// parseColor, which reads the Color text
+import(path : "color/robotColor.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "printedBelts/printedBeltTables.gen.fs", version : "");
 // Robot belt's teeth: each belt type's pitch and tooth shape
@@ -41,14 +43,20 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Back thickness", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.backThickness, BACK_THICKNESS_BOUNDS);
 
-        annotation { "Name" : "Color", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.color is PrintedBeltColor;
+        // An expression, so the configuration's Color text sets it (`#color`)
+        annotation { "Name" : "Color", "Default" : "\"4DD188\"", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAnything(definition.color);
 
         annotation { "Name" : "Catalog", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.catalog is PrintedBeltCatalog;
     }
     {
         const beltType = BELT_TYPES[definition.beltType];
+        const appearance = definition.color is string ? parseColor(definition.color) : undefined;
+        if (appearance == undefined)
+        {
+            throw regenError("Unknown color, enter a hex code like 4DD188.", ["color"]);
+        }
         const width = printedBeltWidth(definition);
         const profile = printedBeltProfile(beltType, definition.teeth, definition.backThickness);
 
@@ -89,7 +97,7 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
         setProperty(context, {
                     "entities" : body,
                     "propertyType" : PropertyType.APPEARANCE,
-                    "value" : PRINTED_BELT_COLORS[definition.color]
+                    "value" : appearance
                 });
     });
 

@@ -114,7 +114,7 @@ describe("configurations", () => {
         const configuration = parseConfiguration(body);
         expect(configuration.state(new Map()).map((item) => item.input.id)).toEqual(["on", "pick"]);
         expect(configuration.state(settings({ on: "false" })).map((item) => item.input.id)).toEqual(["on"]);
-        const unknown = { configurationParameters: [{ btType: "BTMConfigurationParameterString-872", parameterId: "s" }] };
+        const unknown = { configurationParameters: [{ btType: "BTMConfigurationParameterUnknown-0", parameterId: "s" }] };
         expect(() => parseConfiguration(unknown)).toThrow(ConfigurationError);
         expect(() => parseConfiguration(unknown)).toThrow(/can't show/);
     });

@@ -65,21 +65,8 @@ export const BACK_THICKNESSES_MM: Record<string, number[]> = {
 const ALL_BACK_THICKNESSES_MM = [...new Set(Object.values(BACK_THICKNESSES_MM).flat())].sort((a, b) => a - b);
 export const backId = (thickness: number): string => `MM_${pyIntOrFloat(thickness).replace(".", "_")}`;
 
-/** A color a belt is printed in: its option id, the name shown, and its RGB. */
-export const COLORS: [string, string, [number, number, number]][] = [
-    ["GREEN", "Green", [77, 209, 136]],
-    ["BLACK", "Black", [55, 55, 55]],
-    ["WHITE", "White", [255, 255, 255]],
-    ["RED", "Red", [201, 2, 2]],
-    ["BLUE", "Blue", [45, 93, 197]],
-    ["ORANGE", "Orange", [254, 139, 0]],
-    ["YELLOW", "Yellow", [255, 193, 14]]
-];
-export const PrintedBeltColor = new Enum(
-    "PrintedBeltColor",
-    COLORS.map(([id]) => id),
-    Object.fromEntries(COLORS.map(([id, name]) => [id, name]))
-);
+// Printed green (`PRINTED_GREEN` in core/robotProperties.fs), spelled as ConfigLib's custom pulleys' Color is
+export const DEFAULT_COLOR = "4DD188";
 
 /** (belt type, width, back thickness), each its option's id */
 export type Key = readonly string[];
@@ -184,13 +171,7 @@ export class Catalog {
                         default: String(DEFAULT_TEETH)
                     }),
                     table[2]!,
-                    new Input({
-                        id: "color",
-                        name: "Color",
-                        parameter: "color",
-                        options: COLORS.map(([id, name]) => new Option({ id, name, value: id })),
-                        enumName: PrintedBeltColor.name
-                    }),
+                    new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: DEFAULT_COLOR }),
                     // Fixed, so never shown: the feature's set to it on insertion
                     new Input({
                         id: "catalog",
@@ -282,7 +263,6 @@ export const CONTENTS = [
     new Import("released/belt/robotBeltTables.gen.fs"),
     PrintedBeltType,
     PrintedBeltCatalog,
-    PrintedBeltColor,
     new Code(
         "/** Robot belt's type for each, whose teeth a printed belt has. */\nexport const BELT_TYPES = {\n" +
             PrintedBeltType.values.map((value) => `    ${PrintedBeltType.get(value)} : ${BeltType.get(value)}`).join(",\n") +
@@ -294,14 +274,7 @@ export const CONTENTS = [
             [FRC, FTC].map(widthsCode).join(",\n") +
             "\n};"
     ),
-    new Code(`/** Every printed belt's vendor. */\nexport const PRINTED_BELT_VENDOR = "${VENDOR}";`),
-    new Code(
-        "/** Each color's appearance. */\nexport const PRINTED_BELT_COLORS = {\n" +
-            COLORS.map(
-                ([id, , rgb]) => `    ${PrintedBeltColor.get(id)} : color(${rgb.map((channel) => `${channel} / 255`).join(", ")})`
-            ).join(",\n") +
-            "\n};"
-    )
+    new Code(`/** Every printed belt's vendor. */\nexport const PRINTED_BELT_VENDOR = "${VENDOR}";`)
 ];
 
 export const EXPORTS = {

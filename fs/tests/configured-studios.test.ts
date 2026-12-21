@@ -372,6 +372,30 @@ describe("configured studios", () => {
         );
     });
 
+    it("text is typed in, which an isAnything parameter reads", () => {
+        const color = I("color", "Color", "color", [], { kind: "text", default: "4DD188" });
+        const belt = new ConfiguredStudio({ name: "belt", feature: "belt", inputs: [studio().inputs[0]!, color] });
+        expect(belt.configurationBody().configurationParameters[1]).toEqual({
+            btType: "BTMConfigurationParameterString-872",
+            parameterId: "color",
+            parameterName: "Color",
+            defaultValue: "4DD188"
+        });
+        expect((belt.configuredParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "color",
+            expression: "#color"
+        });
+        expect(belt.combinations()).toEqual([{ size: "A" }, { size: "B" }]);
+        expect((belt.defaultParameters() as Json[])[1]).toEqual({
+            btType: "BTMParameterQuantity-147",
+            parameterId: "color",
+            expression: '"4DD188"'
+        });
+        expect(color.takes("anything")).toBe(true);
+        expect(() => I("color", "Color", "color", [], { kind: "text" })).toThrow(/default/);
+    });
+
     it("combinations are what the configuration shows", () => {
         // L1 shows with any size, L2 only with B, L3 with either
         expect(studio().combinations()).toEqual([

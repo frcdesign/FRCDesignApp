@@ -4,7 +4,7 @@
 
 3D printed timing belts, generated for FRCDesignApp: `printedBelt`, a closed loop of belt with Robot belt's teeth,
 built flat in one Part Studio whose configuration sets every parameter. Files: `printedBelt.fs` (the feature),
-`printedBeltTables.ts` (FRC's catalog and the generated enums, widths and colors in `printedBeltTables.gen.fs`, the
+`printedBeltTables.ts` (FRC's catalog and the generated enums and widths in `printedBeltTables.gen.fs`, the
 Part Studio's configuration, and FRCDesign's manifest `printedBelts.gen.json`), and `ftcPrintedBeltTables.ts` (FTC's
 configuration and manifest, `ftcPrintedBelts.gen.json`).
 
@@ -28,6 +28,7 @@ The description ends with the credit.
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
 | Too few teeth for this belt type, add teeth. (error) | Neighboring teeth's fillets meet, leaving no land between them | Teeth | none |
+| Unknown color, enter a hex code like 4DD188. (error) | Color isn't a hex code or R, G, B (`parseColor`) | Color | none |
 
 The configuration takes 10 teeth and up, so 3mm GT2 shows this at 10 and 11 teeth; every other type builds from 10.
 
@@ -76,11 +77,13 @@ Each is a multiple of a 0.4 mm nozzle's line. The first is the first at least 0.
 back (Robot belt's `insideThickness` plus `outsideThickness`), and 3 lines at least: a printed belt has no cords to
 take the load.
 
-Color is a List of seven (`PrintedBeltColor`): Green (the default, the library's printed green), Black, White, Red,
-Blue, Orange and Yellow. Each sets the part's appearance (`PRINTED_BELT_COLORS`).
+Color is typed in as text, `4DD188` (printed green) by default: a configuration variable (`kind: "text"`), which the
+feature's `isAnything` parameter reads as `#color`. The feature reads it with `parseColor` (`color/robotColor.fs`): a
+hex code, with or without its `#`, or red, green and blue from 0 to 255. FRCDesign offers it as its standard colors
+and Custom (docs/architecture/configurations.md), and sends a hex code.
 
 A record is one belt type, width and back thickness, with no teeth or color, so it names every belt of those: 12 for
-FRC and 12 for FTC. FRCDesign never indexes a parameter named Color.
+FRC and 12 for FTC. FRCDesign never indexes a parameter named Color, and keys a thumbnail by it but not a name.
 
 The catalog is a fixed input, `PrintedBeltCatalog`, as the bearings' is. It's there for width: the width input is hidden
 where the catalog prints a type in one width, and a hidden input keeps whatever it was set to before.
@@ -111,7 +114,7 @@ There are no `try`s.
 
 - Not yet tried in Onshape: none of it has regenerated there. A 500 tooth belt sketches 2,000 arcs, which may be slow
   to regenerate.
-- `fs build` writes the Teeth variable in a shape read from ConfigLib's pulleys, never yet written
-  (docs/ONSHAPE.md, "Configurations").
+- `fs build` writes the Teeth and Color variables in shapes read from ConfigLib's pulleys, never yet written, and
+  Color's `#color` assumes a Text input is a variable an expression reads (docs/ONSHAPE.md, "Configurations").
 - The part's name formats its width and back thickness with FeatureScript's number formatting (`12.7`, `2`), as the
   evaluator does. Onshape's could differ from the records' names.

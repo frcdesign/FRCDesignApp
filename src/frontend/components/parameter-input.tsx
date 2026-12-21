@@ -1,5 +1,14 @@
 /** The configuration dialog's inputs, for any `ConfigurationParameter`: the insert menu's, and Auto Assembly's. */
-import { Checkbox, type ComboboxProps, Select, TextInput } from "@mantine/core";
+import {
+    Checkbox,
+    ColorInput,
+    ColorSwatch,
+    type ComboboxProps,
+    Group,
+    Select,
+    Stack,
+    TextInput
+} from "@mantine/core";
 import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
     type BooleanParameter,
@@ -16,9 +25,19 @@ import {
     getVisibleOptions,
     resolveSelectedOption
 } from "@backend/features/configurations/utils";
-import { isDerivationVariable } from "@backend/features/configurations/roles";
+import {
+    isColorText,
+    isDerivationVariable
+} from "@backend/features/configurations/roles";
+import {
+    parseColor,
+    STANDARD_COLORS,
+    StandardColor,
+    standardColorOf
+} from "@backend/features/configurations/colors";
 import { evaluateExpression } from "@backend/features/configurations/input-parser";
 import { useUnitInfo } from "../lib/unit-info";
+import { m } from "../paraglide/messages";
 import { InfoTooltip } from "./info-tooltip";
 import classes from "./parameter-input.module.css";
 
@@ -183,11 +202,11 @@ function BooleanInput(props: ParameterInputProps<BooleanParameter>): ReactNode {
     );
 }
 
-const DERIVATION_VARIABLE_NOTE =
-    "Filled with a unique value, so each derive is its own configuration.";
-
 function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
     const { parameter, value, onValueChange } = props;
+    if (isColorText(parameter)) {
+        return <ColorTextInput {...props} />;
+    }
     if (isDerivationVariable(parameter)) {
         return (
             <ParameterCells parameter={parameter} inputId={inputIdOf(props)}>
@@ -196,7 +215,7 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
                     value={value ?? parameter.default}
                     readOnly
                     rightSection={
-                        <InfoTooltip label={DERIVATION_VARIABLE_NOTE} />
+                        <InfoTooltip label={m.parameterDerivationNote()} />
                     }
                 />
             </ParameterCells>
@@ -209,6 +228,179 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
                 value={value ?? parameter.default}
                 onChange={(event) => onValueChange(event.currentTarget.value)}
             />
+        </ParameterCells>
+    );
+}
+
+const CUSTOM_COLOR = "custom";
+
+function standardColorName(color: StandardColor): string {
+    switch (color) {
+        case StandardColor.PRINTED_GREEN:
+            return m.parameterColorPrintedGreen();
+        case StandardColor.GENERAL_WHITE:
+            return m.parameterColorGeneralWhite();
+        case StandardColor.LIGHT_GREY:
+            return m.parameterColorLightGrey();
+        case StandardColor.MEDIUM_GREY:
+            return m.parameterColorMediumGrey();
+        case StandardColor.STEEL_GREY:
+            return m.parameterColorSteelGrey();
+        case StandardColor.LIGHTER_BLACK:
+            return m.parameterColorLighterBlack();
+        case StandardColor.GENERAL_BLACK:
+            return m.parameterColorGeneralBlack();
+        case StandardColor.DARK_BLACK:
+            return m.parameterColorDarkBlack();
+        case StandardColor.MACHINED_BRASS_YELLOW:
+            return m.parameterColorMachinedBrassYellow();
+        case StandardColor.BRASS_YELLOW:
+            return m.parameterColorBrassYellow();
+        case StandardColor.BRASS_GOLD:
+            return m.parameterColorBrassGold();
+        case StandardColor.DARK_YELLOW:
+            return m.parameterColorDarkYellow();
+        case StandardColor.REV_ORANGE:
+            return m.parameterColorRevOrange();
+        case StandardColor.RED:
+            return m.parameterColorRed();
+        case StandardColor.DARK_RED:
+            return m.parameterColorDarkRed();
+        case StandardColor.PCB_GREEN:
+            return m.parameterColorPcbGreen();
+        case StandardColor.COPPER:
+            return m.parameterColorCopper();
+        case StandardColor.BEARING_RECESS:
+            return m.parameterColorBearingRecess();
+        case StandardColor.CAN_HIGH:
+            return m.parameterColorCanHigh();
+        case StandardColor.CAN_LOW:
+            return m.parameterColorCanLow();
+        case StandardColor.BLUE_NITRILE:
+            return m.parameterColorBlueNitrile();
+        case StandardColor.LIMELIGHT_LENS:
+            return m.parameterColorLimelightLens();
+        case StandardColor.STATUS_LIGHT:
+            return m.parameterColorStatusLight();
+        case StandardColor.YELLOWED_PLASTIC:
+            return m.parameterColorYellowedPlastic();
+        case StandardColor.WCP_ALUMINUM_GEARS:
+            return m.parameterColorWcpAluminumGears();
+        case StandardColor.REDLINE_BODY:
+            return m.parameterColorRedlineBody();
+        case StandardColor.ANDYMARK_ALUMINUM_GEARS:
+            return m.parameterColorAndymarkAluminumGears();
+        case StandardColor.ZINC_COATED_STEEL:
+            return m.parameterColorZincCoatedSteel();
+        case StandardColor.DARK_GREY:
+            return m.parameterColorDarkGrey();
+        case StandardColor.ALUMINUM_GEARS:
+            return m.parameterColorAluminumGears();
+        case StandardColor.WEDGETOP_TREAD:
+            return m.parameterColorWedgetopTread();
+        case StandardColor.BRONZE_BUSHINGS:
+            return m.parameterColorBronzeBushings();
+        case StandardColor.BRASS_PNEUMATICS:
+            return m.parameterColorBrassPneumatics();
+    }
+}
+
+const COLOR_OPTIONS = [
+    ...Object.values(StandardColor).map((color) => ({
+        value: color,
+        label: standardColorName(color)
+    })),
+    { value: CUSTOM_COLOR, label: m.parameterColorCustom() }
+];
+
+/** A swatch of a hex code, or of nothing where there's none. */
+function swatch(hex: string | undefined): ReactNode {
+    return (
+        <ColorSwatch
+            size={14}
+            color={hex === undefined ? "transparent" : `#${hex}`}
+        />
+    );
+}
+
+/**
+ * A color typed in as text, offered as the standard colors and Custom, which
+ * takes a hex code. Each is sent as its hex code, as `4DD188`.
+ */
+function ColorTextInput(
+    props: ParameterInputProps<StringParameter>
+): ReactNode {
+    const { parameter, value, onValueChange } = props;
+    const [pickedCustom, setPickedCustom] = useState(false);
+    // Sent once it's left, as a quantity is: Mantine ends a change at every valid keystroke.
+    const [typed, setTyped] = useState<string | undefined>(undefined);
+
+    const current = value ?? parameter.default;
+    const hex = parseColor(current);
+    const standard = standardColorOf(current);
+    const custom = pickedCustom || standard === undefined;
+
+    const submit = (text: string) => {
+        setTyped(undefined);
+        const parsed = parseColor(text);
+        if (parsed !== undefined) {
+            onValueChange(parsed);
+        }
+    };
+
+    return (
+        <ParameterCells parameter={parameter} inputId={inputIdOf(props)}>
+            <Stack gap="xs">
+                <Select
+                    id={inputIdOf(props)}
+                    data={COLOR_OPTIONS}
+                    value={custom ? CUSTOM_COLOR : standard}
+                    allowDeselect={false}
+                    searchable
+                    checkIconPosition="right"
+                    maxDropdownHeight={250}
+                    comboboxProps={DROPDOWN_PROPS}
+                    leftSection={swatch(hex)}
+                    renderOption={({ option }) => (
+                        <Group gap="xs" wrap="nowrap">
+                            {swatch(
+                                option.value === CUSTOM_COLOR
+                                    ? undefined
+                                    : STANDARD_COLORS[
+                                          option.value as StandardColor
+                                      ]
+                            )}
+                            {option.label}
+                        </Group>
+                    )}
+                    onChange={(next) => {
+                        if (next === CUSTOM_COLOR) {
+                            setPickedCustom(true);
+                        } else if (next !== null) {
+                            setPickedCustom(false);
+                            onValueChange(
+                                STANDARD_COLORS[next as StandardColor]
+                            );
+                        }
+                    }}
+                />
+                {custom && (
+                    <ColorInput
+                        format="hex"
+                        withEyeDropper={false}
+                        value={
+                            typed ?? (hex === undefined ? current : `#${hex}`)
+                        }
+                        onChange={setTyped}
+                        onBlur={(event) => submit(event.currentTarget.value)}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                                event.currentTarget.blur();
+                            }
+                        }}
+                    />
+                )}
+            </Stack>
         </ParameterCells>
     );
 }

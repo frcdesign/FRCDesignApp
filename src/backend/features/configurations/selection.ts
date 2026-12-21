@@ -12,7 +12,8 @@ import {
     type Selection
 } from "./contract";
 import { getUnitDisplayStr } from "./enums";
-import { isDerivationVariable } from "./roles";
+import { parseColor } from "./colors";
+import { affectsProperties, isColorText, isDerivationVariable } from "./roles";
 import {
     DEFAULT_QUANTITY_PRECISION,
     encodeConfiguration,
@@ -105,11 +106,17 @@ function isShown(
     );
 }
 
-/** Quantities in base units, so "1in", "1 in" and "25.4 mm" agree. */
+/**
+ * Quantities in base units, so "1in", "1 in" and "25.4 mm" agree, and a color
+ * as its hex code, so "#4dd188" and "77, 209, 136" agree.
+ */
 export function canonicalValue(
     parameter: ConfigurationParameter,
     value: string
 ): string {
+    if (isColorText(parameter)) {
+        return parseColor(value) ?? value;
+    }
     if (parameter.type !== ParameterType.QUANTITY) {
         return value;
     }
@@ -216,6 +223,24 @@ export function toKey(
         }
     }
     return encodeConfiguration(canonical);
+}
+
+/**
+ * The selection with each parameter that can't change a part's properties at
+ * its default: what a part's name and metadata are looked up by, where its
+ * thumbnail's key holds them all.
+ */
+export function propertySelection(
+    selection: Selection,
+    parameters: ConfigurationParameter[]
+): Selection {
+    const values = { ...selection };
+    for (const parameter of parameters) {
+        if (!affectsProperties(parameter)) {
+            values[parameter.id] = parameter.default;
+        }
+    }
+    return values;
 }
 
 /** Gives each derivation variable still at its default a unique value, so each derive is its own configuration. */

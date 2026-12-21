@@ -16,6 +16,7 @@ import {
     normalizeSelection,
     onshapeOverrides,
     partStudioInsertOverrides,
+    propertySelection,
     toKey,
     toSelection,
     toStoredSelection,
@@ -25,6 +26,7 @@ import { QuantityType, Unit } from "./enums";
 import { decodeConfiguration } from "./utils";
 import {
     boolParam,
+    colorParam,
     enumParam,
     quantityParam,
     derivationParam
@@ -114,6 +116,29 @@ describe("toSelection", () => {
     it("is unchanged by a second pass", () => {
         const once = select({ size: "l", length: "2 in" });
         expect(select(once)).toEqual(once);
+    });
+});
+
+describe("colors", () => {
+    const color = colorParam("color");
+    const withColor = [size, color];
+
+    it("key every spelling of one color alike", () => {
+        const keys = ["#c90202", "C90202", "201, 2, 2"].map((value) =>
+            toKey(select({ color: value }, withColor), withColor)
+        );
+        expect(new Set(keys)).toEqual(new Set(["color=C90202"]));
+        expect(toKey(select({ color: "#4dd188" }, withColor), withColor)).toBe(
+            DEFAULT_CONFIGURATION_KEY
+        );
+    });
+
+    it("are left at their defaults where properties are looked up", () => {
+        const selection = select({ size: "l", color: "C90202" }, withColor);
+        expect(propertySelection(selection, withColor)).toEqual({
+            size: "l",
+            color: "4DD188"
+        });
     });
 });
 

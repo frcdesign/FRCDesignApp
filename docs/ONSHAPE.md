@@ -162,6 +162,13 @@ the app makes of them.
   as ConfigLib's custom pulleys' Teeth does — _observed_. A feature parameter
   reads it by the expression `#<parameterId>`. Writing one as `fs build` does
   (`rangeAndDefault` as `BTQuantityRange-181`, `units` empty) — _unverified_.
+- **A text parameter** (`BTMConfigurationParameterString-872`) holds its
+  default in `defaultValue`, as ConfigLib's custom pulleys' Color does
+  (`4DD188`) — _observed_. An `isAnything` feature parameter reads it by the
+  expression `#<parameterId>`, as any expression reads a variable
+  (fsdoc/uispec.md) — _documented_. That a Text input is such a variable, and
+  `fs build` storing the parameter as a `BTMParameterQuantity-147` expression
+  — _unverified_.
 - **Inserting a part studio** with an empty configuration is refused; an
   assembly's is fine — _observed_.
 - **Metadata** (`GET /metadata/...`) with computed properties is slow, which

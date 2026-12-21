@@ -37,7 +37,7 @@ export type ConfigurationOption = readonly [id: string, name: string];
 /** Each a condition and the options it shows: an option shows while a rule controlling it holds. */
 export type Rule = readonly [condition: Condition, controlled: ReadonlySet<string>];
 
-/** A configuration input: a List (`options`, each its id and name, shown by `rules`), a checkbox, or a variable typed in. */
+/** A configuration input: a List (`options`, each its id and name, shown by `rules`), a checkbox, or a variable typed in (a number or text). */
 export class ConfigurationInput {
     constructor(
         public readonly id: string,
@@ -215,6 +215,8 @@ export function parseConfiguration(data: Json): Configuration {
             inputs.push(new ConfigurationInput(id, name, "list", fallback, options, rules, visibility));
         } else if (kind === "BTMConfigurationParameterBoolean") {
             inputs.push(new ConfigurationInput(id, name, "boolean", text(get(parameter, "defaultValue", false)), [], [], visibility));
+        } else if (kind === "BTMConfigurationParameterString") {
+            inputs.push(new ConfigurationInput(id, name, "variable", str(get(parameter, "defaultValue", "")), [], [], visibility));
         } else if (kind === "BTMConfigurationParameterQuantity") {
             const range = (get(parameter, "rangeAndDefault") || {}) as Json;
             const units = str(get(range, "units", ""));
@@ -277,8 +279,13 @@ function checkbox(id: string, on: boolean): string {
     );
 }
 
+// The dialog's number style needs a flex holder; in the panel it sits level with a dropdown's text
 function typed(id: string, value: string): string {
-    return `<input class='os-param-number os-param-form-item' type='text' value='${htmlEscape(value)}' data-set='${htmlEscape(id)}'>`;
+    return (
+        "<div class='quantity-autocomplete-holder'>" +
+        "<input class='os-param-number os-param-form-item' type='text' style='height: 21px; padding: 0 0 0 5px; text-align: left'" +
+        ` value='${htmlEscape(value)}' data-set='${htmlEscape(id)}'></div>`
+    );
 }
 
 function table(rows: string): string {

@@ -128,7 +128,7 @@ function combinationsFor(ref: StudioRef, choices: Readonly<Record<string, string
 function everyCombination(ref: StudioRef, choices: Readonly<Record<string, string>>): Combination[] {
     const own = ownChoices(ref, choices);
     if (Object.keys(own).length) configuration(ref.studio, own);
-    const variables = new Set(ref.studio.configuredInputs().filter((input) => input.kind === "variable").map((input) => input.id));
+    const variables = new Set(ref.studio.configuredInputs().filter((input) => input.typed).map((input) => input.id));
     const typed = Object.fromEntries(Object.entries(own).filter(([id]) => variables.has(id)));
     return ref.studio
         .combinations()
@@ -147,7 +147,7 @@ function ownChoices(ref: StudioRef, choices: Readonly<Record<string, string>>): 
  */
 function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string, string>>, each: readonly string[] = []): void {
     for (const input of refs.flatMap((ref) => ref.studio.configuredInputs())) {
-        if (input.kind !== "variable") continue;
+        if (!input.typed) continue;
         if (each.includes(input.id)) throw new RenderError(`${input.id} is typed in, so it has no options for --each: --set it`);
         const value = choices[input.id];
         if (value !== undefined && !input.takes(value)) {

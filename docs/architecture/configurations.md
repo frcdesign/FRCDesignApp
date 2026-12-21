@@ -21,6 +21,7 @@ or the load that probes Onshape ([loading.md](./loading.md)); both consume it.
 | `src/backend/features/configurations/input-parser.ts`                     | Parses and evaluates typed quantity expressions (`(2 + 3) in`), and masses  |
 | `src/backend/features/configurations/combinations.ts`                     | Indexing limits and bands, enumeration and counting of combinations         |
 | `src/backend/features/configurations/roles.ts`                            | Recognizes parameter roles by name (derivation variable, color, ...)        |
+| `src/backend/features/configurations/colors.ts`                           | The standard colors a Color offers, and `parseColor`                        |
 | `src/backend/features/configurations/instances.ts`                        | Splits a parameter by the choices that filter it, for reporting             |
 | `src/backend/features/configurations/units.ts`                            | A workspace's display units, cached in KV                                   |
 | `src/backend/features/configurations/part-number.ts`                      | Placeholder and meaningless part numbers                                    |
@@ -77,9 +78,9 @@ link reopens it.
 - **Configuration key** (`ConfigurationKey`): derived from a selection only to
   name what is stored of a configuration: its thumbnail and, for a generated
   part, its STEP file ([download.md](./download.md)). It holds what the
-  selection overrides, canonically spelled (base units, hidden parameters and
-  derivation variables left out), so selections that render the same part
-  share a render and a file. A parameter is hidden
+  selection overrides, canonically spelled (base units, a color as its hex
+  code, hidden parameters and derivation variables left out), so selections
+  that render the same part share a render and a file. A parameter is hidden
   when its condition doesn't hold, or when it's a list none of whose options
   show (`appliedValues`).
   `DEFAULT_CONFIGURATION_KEY` is the empty string.
@@ -109,7 +110,8 @@ every row there opens on the defaults.
 2. `withRoles` marks parameters whose names say they are a derivation variable,
    a color or its channels, or tessellation. A parameter with a role is never
    indexed; no list or checkbox in the libraries has one yet, so today that
-   excludes nothing.
+   excludes nothing. A color or its channels can't change a part's properties
+   (`affectsProperties`).
 3. The parameters are stored on the `configurations` row.
 
 ### Indexing
@@ -150,9 +152,14 @@ its manifest's records, whatever its count, and its indexing isn't configurable
 3. The panel gives each derivation variable still at its default a unique
    value (`fillDerivationValues`), so each derive is its own configuration.
    An insert that skips the menu leaves it at its default.
-4. The panel reports the selection and its key; the key drives the preview
+4. A color typed in as text (`isColorText`) is offered as a dropdown:
+   printed green, FRCDesignLib's standard colors (`StandardColor`), and
+   **Custom**, which shows a hex code field. Each is sent as six hex digits,
+   `4DD188`, the spelling robotColor.fs's `parseColor` and the libraries'
+   Color defaults share. A typed code is sent once the field is left.
+5. The panel reports the selection and its key; the key drives the preview
    thumbnail.
-5. On insert, the server makes the selection whole (`toSelection`) and sends
+6. On insert, the server makes the selection whole (`toSelection`) and sends
    only the overrides (`onshapeOverrides`). Onshape refuses a part studio's
    empty configuration (an assembly's is fine), so a part studio left on its
    defaults is sent its first parameter at its default
@@ -187,6 +194,10 @@ record for a selection, since records name only what enumeration varied.
   measured against, and the analytics log keeps the canonical values an insert
   applied, as a fact about that moment.
 - Parameters with a role are never indexed.
+- A color can't change a part's properties. A part's name and its rendered
+  metadata, such as its mass, are looked up with every color at its default
+  (`propertySelection`). Its key holds the color, so each color has its own
+  thumbnail and STEP file.
 - The load and the admin UI decide the indexing band with the same
   `combinations.ts` functions.
 
@@ -219,6 +230,15 @@ record for a selection, since records name only what enumeration varied.
   comparisons use `canonicalValues`.
 - **Roles by name.** Onshape doesn't mark a parameter's purpose, so recognized
   names are stored as `role` at load.
+- **A color is text in Onshape and a dropdown here.** Onshape's Text input
+  takes any color and feeds one parsing function, so a part needs no list of
+  colors. The panel offers the standard ones by name, and Custom for the rest.
+  The standard colors are robotColor.fs's; `colors.test.ts` checks the two
+  agree.
+- **A color is left out of property lookups, not out of the key.** A record
+  names a part for every color, and the load renders each record at the
+  default one, so a name or mass is found for any color. The picture and the
+  STEP file do change, so they stay keyed by it.
 - **Derivation variables are filled in the menu.** Onshape takes a repeated
   derive of the same configuration; the unique value only keeps each derive
   distinct, which is the menu's concern, not the server's.

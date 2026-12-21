@@ -560,8 +560,9 @@ parameter. An input is one of:
 - a List, of enum values or lengths, its options shown only for some combinations of the inputs before it (a lookup
   table, laid out as a configuration);
 - for a boolean, a checkbox, or a `switch`: a List of `false` and `true`;
-- a variable (`kind: "variable"`): an integer typed in, from `min` to `max`. Onshape names it a configuration variable;
-  the feature's parameter reads it by expression (`#teeth`), and it always shows.
+- a variable, typed in: an integer from `min` to `max` (`kind: "variable"`), or text (`kind: "text"`). Onshape names
+  it a configuration variable. The feature's parameter reads it by expression (`#teeth`), an `isAnything` parameter for
+  text, and it always shows.
 
 A whole input can be shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps
 whatever value it was last set to. A variable is left out of `combinations()` too, as it has no options: what reads
