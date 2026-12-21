@@ -5,7 +5,11 @@ import { type ReactNode, useState } from "react";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { type PreviewSettings } from "@backend/features/environments/picker-contract";
 import { InputRow } from "../../../components/input-row";
-import { SectionLoading, SectionNotice } from "../../../components/app-notice";
+import {
+    SectionLoading,
+    SectionNotice,
+    ErrorIcon
+} from "../../../components/app-notice";
 import { AppError } from "../../../lib/errors";
 import { showSuccessToast } from "../../../lib/notifications";
 import { startSignIn } from "../../auth/sign-in";
@@ -33,7 +37,12 @@ export function FeatureScriptDocumentSetting(): ReactNode {
         );
     }
     if (error) {
-        return <SectionNotice title={m.testingSettingsFailed()} />;
+        return (
+            <SectionNotice
+                icon={<ErrorIcon />}
+                title={m.testingSettingsFailed()}
+            />
+        );
     }
     if (!data) {
         return <SectionLoading title={m.testingSettingsLoading()} />;

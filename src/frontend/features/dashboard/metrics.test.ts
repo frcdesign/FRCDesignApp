@@ -32,7 +32,7 @@ function day(index: number, overrides: Partial<DailyMetricPoint> = {}) {
         uses: 0,
         appOpens: 0,
         activeUsers: 0,
-        favoriteUses: 0,
+        savedUses: 0,
         // Every use a part-studio insert, unless a test splits them itself.
         targets: targets(overrides.uses ?? 0, 0),
         ...overrides
@@ -139,14 +139,14 @@ describe("rangeValue", () => {
                 uses: 10,
                 appOpens: 4,
                 activeUsers: 6,
-                favoriteUses: 5,
+                savedUses: 5,
                 targets: targets(6, 4)
             }),
             day(1, {
                 uses: 30,
                 appOpens: 6,
                 activeUsers: 8,
-                favoriteUses: 5,
+                savedUses: 5,
                 targets: targets(24, 6)
             })
         ];

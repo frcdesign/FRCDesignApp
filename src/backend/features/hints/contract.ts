@@ -3,7 +3,8 @@ export enum Hint {
     /** Spelled as records already hold them, so nobody who used one sees its dot again. */
     OPENED_AUTO_ASSEMBLY = "opened-auto-assembly",
     OPENED_INSERT_LOCATION = "added-insert-location",
-    OPENED_SET_DEFAULT_CONFIGURATION = "opened-set-default-configuration",
+    /** The insert menu's save popover, which a saved part's menu dots until opened. */
+    OPENED_SAVE_MENU = "opened-set-default-configuration",
     OPENED_REPORT_ISSUE = "opened-report-issue",
     OPENED_FRCSHAPER = "opened-frcshaper",
     /** Seen once an insert has fastened to picked circular edges, rather than on opening. */

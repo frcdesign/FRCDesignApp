@@ -138,7 +138,7 @@ is the only place either is built:
   parameter's own unit, to the precision values are compared at — `(2 + 3) in`
   is `5 in`, `1/3 in` is `0.33333333 in`, never `0.127 m` — so one
   configuration has one spelling. `toSelection` makes one out of whatever
-  arrived — a search hit's values, a stored favorite, a request body, the url —
+  arrived — a search hit's values, a stored saved part, a request body, the url —
   and every boundary calls it. The selection is what is stored, what the url
   carries, and what Onshape is sent (`onshapeOverrides`), so a derived feature
   shows the collapsed value.
@@ -243,7 +243,7 @@ and in code; "inserts" means only the ones that went into Onshape.
 # Architecture docs
 
 `docs/architecture/` holds one document per feature area, indexed in its
-`README.md`: thumbnails, configurations, loading, favorites, recents, insert and
+`README.md`: thumbnails, configurations, loading, saved parts, recents, insert and
 fasten, auth (with access levels and environment variables), search,
 analytics, build issues and the admin card, the Version Manager, Auto Assembly,
 Mass Analysis, editing parts, and generated parts. Each states the area's

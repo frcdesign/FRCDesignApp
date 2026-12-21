@@ -38,7 +38,7 @@ export interface AnalyticsTotals {
     appOpens: number;
     uniqueUsers: number;
     /** A subset of `uses`. */
-    favoriteUses: number;
+    savedUses: number;
     /** A subset of the inserts, from a row's own Insert or Derive button. */
     quickInserts: number;
     /** Into an assembly, of a part offering insert and fasten when it was inserted; the base of the next two. */
@@ -48,8 +48,8 @@ export interface AnalyticsTotals {
     /** Placed by Auto Assembly; also its entry of the sources. */
     autoAssemblyInserts: number;
     targets: UseTargets;
-    /** Current, not over the range: a favorite is state, not an event. */
-    favorites: number;
+    /** Current, not over the range: a saved part is state, not an event. */
+    savedParts: number;
 }
 
 /** One day of the range chart; `counts` is keyed by library id. */
@@ -66,7 +66,7 @@ export interface DailyMetricPoint {
     appOpens: number;
     /** Distinct users active that day; not summable across days. */
     activeUsers: number;
-    favoriteUses: number;
+    savedUses: number;
     targets: UseTargets;
 }
 
@@ -273,8 +273,8 @@ export interface PartUsageOut {
     useCount: number;
     /** The window's uses scaled to a month; see {@link usesPerMonth}. */
     usesPerMonth: number;
-    /** Users who have it favorited now, whatever the window. */
-    favorites: number;
+    /** Users who have it saved now, whatever the window. */
+    savers: number;
     /** Daily uses over the last {@link MONTH_DAYS}, oldest first. */
     recent: number[];
 }
@@ -311,8 +311,8 @@ export interface InsertableReportOut {
     /** Lifetime uses scaled to a month; see {@link usesPerMonth}. */
     usesPerMonth: number;
     uniqueUsers: number;
-    /** How many users currently have this part favorited. */
-    favorites: number;
+    /** How many users currently have this part saved. */
+    savers: number;
     /** Uses by where the part went: derived, inserted or downloaded. */
     targets: UseTargets;
     parameters: ConfigurationParameterUsage[];

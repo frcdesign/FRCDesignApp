@@ -271,7 +271,7 @@ places. It calls Onshape for nothing.
    every `released` set whose `frontend` is its document. A contributor
    document's group shows every `branch` set.
 2. For each, upsert the insertable by group, set and studio key. Its id stays
-   across releases, so favorites, recents and analytics carry over.
+   across releases, so saved parts, recents and analytics carry over.
 3. Store its configuration, records, vendors, metadata and fasten info, as a
    load stores a generated tab's today.
 4. Copy the parts cache's files for it, and queue the Container for what's

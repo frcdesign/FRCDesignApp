@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "078166b5-bde1-4120-be09-7ffd84bcb1da",
+    "id": "825beecd-509e-44ec-9c3f-7e94b372f231",
     "prevId": "bf097c8f-1f9e-4a3c-9068-dc5a3f6146fa",
     "tables": {
         "configurations": {
@@ -36,105 +36,6 @@
                 "configurations_insertable_id_insertables_id_fk": {
                     "name": "configurations_insertable_id_insertables_id_fk",
                     "tableFrom": "configurations",
-                    "tableTo": "insertables",
-                    "columnsFrom": ["insertable_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "favorites": {
-            "name": "favorites",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "user_id": {
-                    "name": "user_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "library_id": {
-                    "name": "library_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "insertable_id": {
-                    "name": "insertable_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "default_selection": {
-                    "name": "default_selection",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "sort_order": {
-                    "name": "sort_order",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": 0
-                },
-                "created_at": {
-                    "name": "created_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "favorites_insertable_idx": {
-                    "name": "favorites_insertable_idx",
-                    "columns": ["insertable_id"],
-                    "isUnique": false
-                },
-                "favorites_user_id_library_id_insertable_id_unique": {
-                    "name": "favorites_user_id_library_id_insertable_id_unique",
-                    "columns": ["user_id", "library_id", "insertable_id"],
-                    "isUnique": true
-                }
-            },
-            "foreignKeys": {
-                "favorites_user_id_users_id_fk": {
-                    "name": "favorites_user_id_users_id_fk",
-                    "tableFrom": "favorites",
-                    "tableTo": "users",
-                    "columnsFrom": ["user_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "no action",
-                    "onUpdate": "no action"
-                },
-                "favorites_library_id_libraries_id_fk": {
-                    "name": "favorites_library_id_libraries_id_fk",
-                    "tableFrom": "favorites",
-                    "tableTo": "libraries",
-                    "columnsFrom": ["library_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "no action",
-                    "onUpdate": "no action"
-                },
-                "favorites_insertable_id_insertables_id_fk": {
-                    "name": "favorites_insertable_id_insertables_id_fk",
-                    "tableFrom": "favorites",
                     "tableTo": "insertables",
                     "columnsFrom": ["insertable_id"],
                     "columnsTo": ["id"],
@@ -454,13 +355,6 @@
                     "notNull": false,
                     "autoincrement": false
                 },
-                "suggested_featurescript_id": {
-                    "name": "suggested_featurescript_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
                 "part_set": {
                     "name": "part_set",
                     "type": "text",
@@ -515,15 +409,6 @@
                     "columnsFrom": ["library_id"],
                     "columnsTo": ["id"],
                     "onDelete": "no action",
-                    "onUpdate": "no action"
-                },
-                "insertables_suggested_featurescript_id_featurescripts_id_fk": {
-                    "name": "insertables_suggested_featurescript_id_featurescripts_id_fk",
-                    "tableFrom": "insertables",
-                    "tableTo": "featurescripts",
-                    "columnsFrom": ["suggested_featurescript_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "set null",
                     "onUpdate": "no action"
                 }
             },
@@ -813,6 +698,112 @@
                     "name": "releases_kind_name_track_pk"
                 }
             },
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
+        "saved_parts": {
+            "name": "saved_parts",
+            "columns": {
+                "id": {
+                    "name": "id",
+                    "type": "text",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "user_id": {
+                    "name": "user_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "library_id": {
+                    "name": "library_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "insertable_id": {
+                    "name": "insertable_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "name": {
+                    "name": "name",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "selection": {
+                    "name": "selection",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "sort_order": {
+                    "name": "sort_order",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": 0
+                },
+                "created_at": {
+                    "name": "created_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {
+                "saved_parts_user_library_idx": {
+                    "name": "saved_parts_user_library_idx",
+                    "columns": ["user_id", "library_id"],
+                    "isUnique": false
+                },
+                "saved_parts_insertable_idx": {
+                    "name": "saved_parts_insertable_idx",
+                    "columns": ["insertable_id"],
+                    "isUnique": false
+                }
+            },
+            "foreignKeys": {
+                "saved_parts_user_id_users_id_fk": {
+                    "name": "saved_parts_user_id_users_id_fk",
+                    "tableFrom": "saved_parts",
+                    "tableTo": "users",
+                    "columnsFrom": ["user_id"],
+                    "columnsTo": ["id"],
+                    "onDelete": "no action",
+                    "onUpdate": "no action"
+                },
+                "saved_parts_library_id_libraries_id_fk": {
+                    "name": "saved_parts_library_id_libraries_id_fk",
+                    "tableFrom": "saved_parts",
+                    "tableTo": "libraries",
+                    "columnsFrom": ["library_id"],
+                    "columnsTo": ["id"],
+                    "onDelete": "no action",
+                    "onUpdate": "no action"
+                },
+                "saved_parts_insertable_id_insertables_id_fk": {
+                    "name": "saved_parts_insertable_id_insertables_id_fk",
+                    "tableFrom": "saved_parts",
+                    "tableTo": "insertables",
+                    "columnsFrom": ["insertable_id"],
+                    "columnsTo": ["id"],
+                    "onDelete": "cascade",
+                    "onUpdate": "no action"
+                }
+            },
+            "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
@@ -2288,8 +2279,12 @@
     "enums": {},
     "_meta": {
         "schemas": {},
-        "tables": {},
-        "columns": {}
+        "tables": {
+            "\"favorites\"": "\"saved_parts\""
+        },
+        "columns": {
+            "\"saved_parts\".\"default_selection\"": "\"saved_parts\".\"selection\""
+        }
     },
     "internal": {
         "indexes": {}

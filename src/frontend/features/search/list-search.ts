@@ -7,9 +7,11 @@ import {
 } from "@backend/features/search/contract";
 import { doSearch, type SearchHit } from "./search";
 
-/** One row of a list someone keeps, such as favorites, in the configuration it opens on. */
+/** One row of a list someone keeps, such as saved parts, in the configuration it opens on. */
 export interface ListRow {
     id: string;
+    /** The name the row shows, when it isn't the element's own. */
+    title?: string;
     insertable: InsertableOut;
     groupName: string;
     /** The row's own configuration's part, whose number it is searched by. */
@@ -37,8 +39,12 @@ export function searchList<T extends ListRow>(
             groupId: row.insertable.groupId,
             isVisible: row.insertable.isVisible,
             vendors: row.insertable.vendors,
-            name: row.insertable.name,
-            groupName: row.groupName,
+            name: row.title ?? row.insertable.name,
+            // A renamed row still turns up for the element's own name, ranked as low as its group's.
+            groupName:
+                row.title === undefined || row.title === row.insertable.name
+                    ? row.groupName
+                    : `${row.groupName} ${row.insertable.name}`,
             partNumbers: row.record?.partNumber ?? "",
             records: row.record ? [row.record] : []
         }))

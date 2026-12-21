@@ -250,17 +250,18 @@ export const releaseStudios = sqliteTable(
 export const users = sqliteTable("users", {
     id: text("id").primaryKey(),
     // Unused, but SQLite can't drop a column in a foreign key, and D1 won't
-    // rebuild the table while favorites reference it.
+    // rebuild the table while saved parts reference it.
     libraryId: libraryId()
         .default(DEFAULT_LIBRARY)
         .references(() => libraries.id),
-    // When they were first seen: their first tracked event, or first favorite.
+    // When they were first seen: their first tracked event, or first saved part.
     // Null for a row older than the column that no analytics rollup names.
     createdAt: integer("created_at", { mode: "timestamp_ms" })
 });
 
-export const favorites = sqliteTable(
-    "favorites",
+/** A part a user saved, under a name of their choosing; a part can be saved any number of times. */
+export const savedParts = sqliteTable(
+    "saved_parts",
     {
         id: text("id")
             .primaryKey()
@@ -272,8 +273,9 @@ export const favorites = sqliteTable(
         insertableId: text("insertable_id")
             .notNull()
             .references(() => insertables.id, { onDelete: "cascade" }),
+        name: text("name").notNull(),
         // Null for an insertable with nothing to configure.
-        defaultSelection: text("default_selection", {
+        selection: text("selection", {
             mode: "json"
         }).$type<PartialSelection | null>(),
         sortOrder: integer("sort_order").notNull().default(0),
@@ -281,9 +283,9 @@ export const favorites = sqliteTable(
         createdAt: integer("created_at", { mode: "timestamp_ms" })
     },
     (t) => [
-        unique().on(t.userId, t.libraryId, t.insertableId),
-        // Counting a part's favorites would otherwise scan every favorite.
-        index("favorites_insertable_idx").on(t.insertableId)
+        index("saved_parts_user_library_idx").on(t.userId, t.libraryId),
+        // Counting a part's saves would otherwise scan every saved part.
+        index("saved_parts_insertable_idx").on(t.insertableId)
     ]
 );
 

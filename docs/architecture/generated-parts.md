@@ -9,7 +9,7 @@ configuration and the feature's data from one definition. The library's
 fasteners (screws, washers and nuts) are the first.
 
 They're ordinary insertables in ordinary groups, so browsing, search,
-favorites, thumbnails and the insert menu treat them like any other part. Only
+saved parts, thumbnails and the insert menu treat them like any other part. Only
 their source differs: each is placed from the set's release record, which
 `fs` posts to the app, rather than loaded from Onshape. So they have no
 indexing limit and no admin indexing controls. A load leaves the tabs a
@@ -319,7 +319,7 @@ insert and fasten switch. The library list's rows don't mark it.
 - **No check of the configuration against the records.** `fs release`
   writes both in one record, so they can't disagree.
 - **In the library's documents, not a library of their own.** Generated parts
-  are found, favorited and inserted like any part, so they share all of it.
+  are found, saved and inserted like any part, so they share all of it.
 - **Posted, not synced or evaluated.** Onshape's FeatureScript evaluation only
   sees std, so the app can't ask the feature for its table. Posted by `fs`,
   the records need no app deploy, and a new part set needs no app change.

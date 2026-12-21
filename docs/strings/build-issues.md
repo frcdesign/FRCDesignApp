@@ -42,29 +42,29 @@ sits in an info tooltip at the callout's end.
 
 ## Settings section
 
-| String                                                                                   | Kind               | Where             | When                                                               | Review    |
-| ---------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------------------------------------------------ | --------- |
-| "Visible to users"                                                                       | Switch label       | Element settings  | Always                                                             |           |
-| "Hide elements"                                                                          | Confirm title      | Modal             | Switching an element off, or hiding a whole document from its menu |           |
-| "Hide these elements from users? Their favorites are kept for when they're shown again." | Confirm body       | Modal             | Same                                                               |           |
-| "Showing part(s)..." / "Hiding part(s)..."                                               | Loading toast      |                   | While the write runs; singular for one part                        |           |
-| "Part(s) shown." / "Part(s) hidden."                                                     | Success toast      |                   | The write landed                                                   |           |
-| "Unexpectedly failed to modify visibility."                                              | Error toast        |                   | The write failed                                                   |           |
-| "Insert and fasten"                                                                      | Switch label       | Element settings  | Always                                                             |           |
-| "No mate connector found"                                                                | Switch description | Under the label   | The load found no connector, so the switch is disabled             |           |
-| "Enabling insert and fasten..." / "Disabling insert and fasten..."                       | Loading toast      |                   | While the write runs                                               |           |
-| "Enabled insert and fasten." / "Disabled insert and fasten."                             | Success toast      |                   | The write landed                                                   |           |
-| "Unexpectedly failed to update insert and fasten."                                       | Error toast        |                   | The write failed                                                   |           |
-| "Vendors"                                                                                | Row label          | Element settings  | Always                                                             |           |
-| "None found"                                                                             | Row value          | Beside Vendors    | No vendors parsed                                                  |           |
-| "Suggested FeatureScript"                                                                | Row label          | Element settings  | A part that isn't generated                                        | **⚑** New |
-| "None"                                                                                   | Select placeholder | Beside it         | No suggestion set                                                  | **⚑** New |
-| "Failed to set the suggested FeatureScript."                                             | Error toast        |                   | The write failed                                                   | **⚑** New |
-| "Sort alphabetically"                                                                    | Switch label       | Document settings | Always                                                             |           |
-| "Unexpectedly failed to update sort order."                                              | Error toast        |                   | The write failed                                                   |           |
-| "Show folders"                                                                           | Switch label       | Document settings | Always                                                             |           |
-| "Divides the group by the document's top-level folders."                                 | Switch description | Under the label   | Always                                                             |           |
-| "Unexpectedly failed to update folders."                                                 | Error toast        |                   | The write failed                                                   |           |
+| String                                                                                     | Kind               | Where             | When                                                               | Review                |
+| ------------------------------------------------------------------------------------------ | ------------------ | ----------------- | ------------------------------------------------------------------ | --------------------- |
+| "Visible to users"                                                                         | Switch label       | Element settings  | Always                                                             |                       |
+| "Hide elements"                                                                            | Confirm title      | Modal             | Switching an element off, or hiding a whole document from its menu |                       |
+| "Hide these elements from users? Their saved parts are kept for when they're shown again." | Confirm body       | Modal             | Same                                                               | **⚑** Was "favorites" |
+| "Showing part(s)..." / "Hiding part(s)..."                                                 | Loading toast      |                   | While the write runs; singular for one part                        |                       |
+| "Part(s) shown." / "Part(s) hidden."                                                       | Success toast      |                   | The write landed                                                   |                       |
+| "Unexpectedly failed to modify visibility."                                                | Error toast        |                   | The write failed                                                   |                       |
+| "Insert and fasten"                                                                        | Switch label       | Element settings  | Always                                                             |                       |
+| "No mate connector found"                                                                  | Switch description | Under the label   | The load found no connector, so the switch is disabled             |                       |
+| "Enabling insert and fasten..." / "Disabling insert and fasten..."                         | Loading toast      |                   | While the write runs                                               |                       |
+| "Enabled insert and fasten." / "Disabled insert and fasten."                               | Success toast      |                   | The write landed                                                   |                       |
+| "Unexpectedly failed to update insert and fasten."                                         | Error toast        |                   | The write failed                                                   |                       |
+| "Vendors"                                                                                  | Row label          | Element settings  | Always                                                             |                       |
+| "None found"                                                                               | Row value          | Beside Vendors    | No vendors parsed                                                  |                       |
+| "Suggested FeatureScript"                                                                  | Row label          | Element settings  | A part that isn't generated                                        | **⚑** New             |
+| "None"                                                                                     | Select placeholder | Beside it         | No suggestion set                                                  | **⚑** New             |
+| "Failed to set the suggested FeatureScript."                                               | Error toast        |                   | The write failed                                                   | **⚑** New             |
+| "Sort alphabetically"                                                                      | Switch label       | Document settings | Always                                                             |                       |
+| "Unexpectedly failed to update sort order."                                                | Error toast        |                   | The write failed                                                   |                       |
+| "Show folders"                                                                             | Switch label       | Document settings | Always                                                             |                       |
+| "Divides the group by the document's top-level folders."                                   | Switch description | Under the label   | Always                                                             |                       |
+| "Unexpectedly failed to update folders."                                                   | Error toast        |                   | The write failed                                                   |                       |
 
 ## Configuration section
 
@@ -87,10 +87,10 @@ sits in an info tooltip at the callout's end.
 
 ## Usage section
 
-| String                             | Kind        | Where                          | When                                                  | Review                             |
-| ---------------------------------- | ----------- | ------------------------------ | ----------------------------------------------------- | ---------------------------------- |
-| "Open in dashboard"                | Tooltip     | The chart button in the header | Always; a part's report, or the library's for a group | **⚑** Was a link under the numbers |
-| "Uses" / "Per month" / "Favorites" | Stat labels | Under each number              | Always; uses count inserts and downloads              | **⚑** "Uses" was "Inserts"         |
+| String                            | Kind        | Where                          | When                                                  | Review                                                    |
+| --------------------------------- | ----------- | ------------------------------ | ----------------------------------------------------- | --------------------------------------------------------- |
+| "Open in dashboard"               | Tooltip     | The chart button in the header | Always; a part's report, or the library's for a group | **⚑** Was a link under the numbers                        |
+| "Uses" / "Per month" / "Saved by" | Stat labels | Under each number              | Always; uses count inserts and downloads              | **⚑** "Uses" was "Inserts"; "Favorites" is now "Saved by" |
 
 ## Settings menu
 

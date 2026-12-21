@@ -1,10 +1,6 @@
 import { Button } from "@mantine/core";
-import {
-    FunnelXIcon,
-    HeartBreakIcon,
-    MagnifyingGlassIcon
-} from "@phosphor-icons/react";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { FunnelXIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { IconSize } from "../../../lib/style-constants";
 import { ReactNode } from "react";
 import { Callout, CalloutButton } from "../../../components/callout";
 import { ClearFiltersButton } from "../../settings/components/vendor-filters";
@@ -14,7 +10,7 @@ import { FilterResult } from "../search";
 /** What a narrowed-down list is called to the user. */
 type ObjectLabel =
     | "element"
-    | "favorite"
+    | "saved part"
     | "recently used part"
     | "search result";
 
@@ -26,6 +22,7 @@ import { SectionNotice } from "../../../components/app-notice";
 import { useLibraryId } from "../../../lib/library";
 import { AppIcon } from "../../../components/app-icon";
 import { RecentIcon } from "../../recents/components/recent-icon";
+import { SavedIcon } from "../../saved-parts/components/save-button";
 
 function getGroupString(filtered: FilterResult, objectLabel: ObjectLabel) {
     if (filtered.byGroup > 1) {
@@ -101,23 +98,11 @@ export function NoSearchResultError(
 
     let icon: ReactNode;
     if (objectLabel === "search result") {
-        icon = (
-            <AppIcon
-                icon={MagnifyingGlassIcon}
-                size={IconSize.SECTION}
-                color={StatusColor.WARNING}
-            />
-        );
+        icon = <AppIcon icon={MagnifyingGlassIcon} size={IconSize.SECTION} />;
     } else if (objectLabel === "recently used part") {
         icon = <RecentIcon size={IconSize.SECTION} />;
     } else {
-        icon = (
-            <AppIcon
-                icon={HeartBreakIcon}
-                size={IconSize.SECTION}
-                color={StatusColor.ERROR}
-            />
-        );
+        icon = <SavedIcon filled={false} size={IconSize.SECTION} />;
     }
 
     if (filtered.byGroup > 0) {

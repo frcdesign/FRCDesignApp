@@ -21,7 +21,8 @@ export enum Theme {
 
 /** Every folding section whose open state is remembered, on a page or in a card. */
 export enum SectionId {
-    FAVORITES = "favorites",
+    /** Spelled as browsers already hold it. */
+    SAVED = "favorites",
     RECENTS = "recents",
     LIBRARY = "library",
     /** The Version Manager's two lists. */
@@ -37,9 +38,9 @@ export enum SectionId {
     TESTING = "testing"
 }
 
-/** Until someone opens or closes it. Favorites and Configuration are long, and wanted less. */
+/** Until someone opens or closes it. Saved and Configuration are long, and wanted less. */
 const OPENED_BY_DEFAULT: Record<SectionId, boolean> = {
-    [SectionId.FAVORITES]: false,
+    [SectionId.SAVED]: false,
     [SectionId.RECENTS]: true,
     [SectionId.LIBRARY]: true,
     [SectionId.PARENTS]: true,
@@ -73,7 +74,7 @@ interface UiState {
     /** So a relaunch can reopen the insert menu. */
     openInsertableId?: string;
     openSelection?: PartialSelection;
-    openFavoriteId?: string;
+    openSavedPartId?: string;
     /** Hints dismissed in this browser, which a refetch of the server's list can't bring back. */
     seenHints: Hint[];
 }
@@ -109,7 +110,7 @@ export function migrateUiState(persisted: unknown, version: number): UiState {
     } = state;
     const sections: Partial<Record<SectionId, boolean>> = {};
     const carried: [SectionId, unknown][] = [
-        [SectionId.FAVORITES, isFavoritesOpen],
+        [SectionId.SAVED, isFavoritesOpen],
         [SectionId.RECENTS, isRecentsOpen],
         [SectionId.LIBRARY, isLibraryOpen],
         [SectionId.PARENTS, isParentsOpen],

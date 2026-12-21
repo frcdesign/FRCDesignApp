@@ -7,7 +7,12 @@ import {
     useParams
 } from "@tanstack/react-router";
 import { Box, Button, Group } from "@mantine/core";
-import { ArrowLeftIcon, ArrowUUpLeftIcon } from "@phosphor-icons/react";
+import {
+    ArrowLeftIcon,
+    ArrowUUpLeftIcon,
+    EyeSlashIcon
+} from "@phosphor-icons/react";
+import { AppIcon } from "../../../../../components/app-icon";
 import { StatusIcon } from "../../../../../components/status-icon";
 import { Status } from "../../../../../lib/status";
 import { IconSize } from "../../../../../lib/style-constants";
@@ -27,7 +32,8 @@ import {
     SectionNotice,
     SectionLoading,
     SectionError,
-    PageNotice
+    PageNotice,
+    ErrorIcon
 } from "../../../../../components/app-notice";
 import { ClearFiltersButton } from "../../../../../features/settings/components/vendor-filters";
 import { useVendorFilters } from "../../../../../features/settings/vendor-filters";
@@ -78,6 +84,7 @@ function GroupList(): ReactNode {
     if (!group) {
         return (
             <PageNotice
+                icon={<ErrorIcon />}
                 title={m.groupPageNotFound()}
                 justifyUp
                 action={
@@ -189,9 +196,13 @@ function GroupListContent(props: GroupListCardsProps): ReactNode {
             return <SectionLoading title={m.groupPageLoadingDocument()} />;
         }
         return group.isLoaded ? (
-            <SectionNotice title={m.groupPageNoVisibleElements()} />
+            <SectionNotice
+                icon={<AppIcon icon={EyeSlashIcon} size={IconSize.SECTION} />}
+                title={m.groupPageNoVisibleElements()}
+            />
         ) : (
             <SectionNotice
+                icon={<ErrorIcon />}
                 title={m.groupPageDocumentFailed()}
                 description={m.groupPageDocumentFailedHelp()}
             />

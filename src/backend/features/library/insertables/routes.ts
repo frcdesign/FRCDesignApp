@@ -318,7 +318,7 @@ const targetPathSchema = z.object({
 const insertBody = z.object({
     targetPath: targetPathSchema,
     selection: selectionSchema,
-    isFavorite: z.boolean().default(false),
+    isSaved: z.boolean().default(false),
     isQuickInsert: z.boolean().default(false),
     // Defaulted so an older client can't fail the tracking batch on NOT NULL.
     source: z.enum(CLIENT_USE_SOURCES).default(UseSource.BROWSE)
@@ -414,7 +414,7 @@ insertableRoutes.post(
                     targetElementType: ElementType.PART_STUDIO,
                     selection,
                     parameters,
-                    isFavorite: body.isFavorite,
+                    isSaved: body.isSaved,
                     isQuickInsert: body.isQuickInsert,
                     source: body.source,
                     // Insert-and-fasten is only offered for assembly targets.
@@ -517,7 +517,7 @@ insertableRoutes.post(
                             targetElementType: ElementType.ASSEMBLY,
                             selection,
                             parameters,
-                            isFavorite: body.isFavorite,
+                            isSaved: body.isSaved,
                             isQuickInsert: body.isQuickInsert,
                             source: body.source,
                             fasten,

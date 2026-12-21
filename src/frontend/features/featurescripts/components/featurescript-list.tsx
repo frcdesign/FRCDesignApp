@@ -13,7 +13,7 @@ import {
 import { ItemTable } from "../../../components/item-row";
 import { IconSize, PrimaryColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { FavoriteIcon } from "../../favorites/components/favorite-button";
+import { SavedIcon } from "../../saved-parts/components/save-button";
 import { categoryName, groupByCategory } from "../categories";
 import {
     useFeatureScriptFavoritesQuery,
@@ -56,7 +56,7 @@ function FeatureScriptRows(props: FeatureScriptRowsProps): ReactNode {
     );
 }
 
-/** Favorites, then each category, filtered by the navbar's search. */
+/** Saved, then each category, filtered by the navbar's search. */
 export function FeatureScriptList(): ReactNode {
     const { data, isPending, isError } = useFeatureScriptsQuery();
     const favorites = useFeatureScriptFavoritesQuery();
@@ -96,8 +96,8 @@ export function FeatureScriptList(): ReactNode {
     if (!query && favorited.length > 0) {
         sections.unshift({
             value: FAVORITES_SECTION,
-            name: m.featureScriptsFavorites(),
-            icon: <FavoriteIcon size={IconSize.MEDIUM} />,
+            name: m.featureScriptsSaved(),
+            icon: <SavedIcon size={IconSize.MEDIUM} />,
             features: favorited
         });
     }

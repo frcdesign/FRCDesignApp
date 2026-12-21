@@ -10,7 +10,7 @@ import {
     PERSONAL_SIGN_IN_PARAM,
     SIGN_IN_ATTEMPTED_PARAM
 } from "@backend/features/entry/access-problem";
-import { PageNotice } from "../../components/app-notice";
+import { PageNotice, ErrorIcon } from "../../components/app-notice";
 import { OpenUrlButton } from "../../components/open-url-button";
 import { APPLICATIONS_PATH, toOnshapeOrigin } from "../../lib/url";
 import { ReportButton } from "../../features/feedback/components/report-button";
@@ -46,6 +46,7 @@ function DocumentAccess(): ReactNode {
     if (problem === AccessProblem.CLASSROOM) {
         return (
             <PageNotice
+                icon={<ErrorIcon />}
                 title={title}
                 description={m.documentAccessClassroom()}
                 action={
@@ -72,6 +73,7 @@ function DocumentAccess(): ReactNode {
     ) {
         return (
             <PageNotice
+                icon={<ErrorIcon />}
                 title={title}
                 description={
                     problem === AccessProblem.OTHER_ACCOUNT_AGAIN
@@ -96,6 +98,7 @@ function DocumentAccess(): ReactNode {
     }
     return (
         <PageNotice
+            icon={<ErrorIcon />}
             title={title}
             description={m.documentAccessViewOnly()}
             action={

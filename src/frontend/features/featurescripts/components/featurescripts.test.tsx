@@ -204,7 +204,7 @@ const LISTED: FeatureScriptOut[] = [
     feature("extrude", "Multi extrude", FeatureScriptCategory.UTILITIES)
 ];
 
-const SECTIONS = /^(Favorites|Lightening|Parts|Utilities|Other)$/;
+const SECTIONS = /^(Saved|Lightening|Parts|Utilities|Other)$/;
 
 /** Seeded before rendering, so the list never shows loading. */
 function renderList(
@@ -258,36 +258,36 @@ describe("FeatureScriptList", () => {
         vi.restoreAllMocks();
     });
 
-    it("shows favorites, then each category in order, the uncategorized last", async () => {
+    it("shows saved features, then each category in order, the uncategorized last", async () => {
         renderList(["frame"]);
 
-        await screen.findByText("Favorites");
+        await screen.findByText("Saved");
         expect(sectionNames()).toEqual([
-            "Favorites",
+            "Saved",
             "Lightening",
             "Parts",
             "Utilities",
             "Other"
         ]);
-        // In Favorites and in Parts.
+        // In Saved and in Parts.
         expect(screen.getAllByText("Robot frame")).toHaveLength(2);
     });
 
-    it("favorites a feature from its row, which shows it in Favorites at once", async () => {
+    it("saves a feature from its row, which shows it in Saved at once", async () => {
         const user = userEvent.setup();
         renderList([]);
         await screen.findByText("Quick rib");
-        expect(screen.queryByText("Favorites")).toBeNull();
+        expect(screen.queryByText("Saved")).toBeNull();
 
-        // The server's answer to the refetch once the favorite lands.
+        // The server's answer to the refetch once the save lands.
         apiGet.mockResolvedValue({ featureScriptIds: ["rib"] });
         const rib = screen.getByText("Quick rib").closest("tr");
         await user.click(
-            within(rib as HTMLElement).getByRole("button", { name: "Favorite" })
+            within(rib as HTMLElement).getByRole("button", { name: "Save" })
         );
 
         expect(apiPost).toHaveBeenCalledWith("/featurescripts/rib/favorite");
-        expect(await screen.findByText("Favorites")).toBeTruthy();
+        expect(await screen.findByText("Saved")).toBeTruthy();
         expect(screen.getAllByText("Quick rib")).toHaveLength(2);
     });
 
@@ -382,7 +382,7 @@ describe("FeatureScriptList", () => {
             await screen.findByRole("menuitem", { name: "Get FeatureScript" })
         ).toBeTruthy();
         // Favoriting and adding are the row's own buttons, not menu items.
-        expect(screen.queryByRole("menuitem", { name: "Favorite" })).toBeNull();
+        expect(screen.queryByRole("menuitem", { name: "Save" })).toBeNull();
         expect(
             screen.queryByRole("menuitem", { name: "Add to Part Studio" })
         ).toBeNull();
@@ -413,10 +413,10 @@ describe("FeatureScriptList", () => {
         expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
     });
 
-    it("searches every category, without repeating favorites", async () => {
+    it("searches every category, without repeating saved features", async () => {
         const user = userEvent.setup();
         renderList(["rib"]);
-        await screen.findByText("Favorites");
+        await screen.findByText("Saved");
 
         await user.type(
             screen.getByPlaceholderText("Search FeatureScripts..."),

@@ -28,13 +28,13 @@ export function getInsertableParam(c: AppContext): string {
     return id;
 }
 
-export function favoriteRoute(): string {
-    return "/favorite/:favoriteId";
+export function savedPartRoute(): string {
+    return "/saved-part/:savedPartId";
 }
 
-export function getFavoriteParam(c: AppContext): string {
-    const id = c.req.param("favoriteId");
-    if (!id) throw new Error("Missing favoriteId route param");
+export function getSavedPartParam(c: AppContext): string {
+    const id = c.req.param("savedPartId");
+    if (!id) throw new Error("Missing savedPartId route param");
     return id;
 }
 

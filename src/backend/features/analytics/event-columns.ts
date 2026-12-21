@@ -51,8 +51,8 @@ export const eventColumns = sqliteTable("events", {
     selection: text("selection", {
         mode: "json"
     }).$type<Selection | null>(),
-    // Favorited at the time of the use; `source` says where the use started.
-    isFavorite: integer("is_favorite", { mode: "boolean" }),
+    // Saved at the time of the use; `source` says where the use started.
+    isSaved: integer("is_favorite", { mode: "boolean" }),
     isQuickInsert: integer("is_quick_insert", { mode: "boolean" }),
     source: text("source").$type<UseSource>(),
     // Insert-and-fasten, which Onshape only offers for assembly targets.
