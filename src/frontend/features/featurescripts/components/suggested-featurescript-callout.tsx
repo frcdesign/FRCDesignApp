@@ -1,8 +1,6 @@
 import { type ReactNode } from "react";
 import { type InsertableOut } from "@backend/features/library/contract";
-import { ElementType } from "@backend/lib/onshape/element-type";
 import { Callout, CalloutButton } from "../../../components/callout";
-import { useTargetElement } from "../../../lib/onshape-params";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { openFeatureScriptMenu } from "../open-featurescript-menu";
@@ -15,7 +13,7 @@ interface SuggestedFeatureScriptCalloutProps {
     onOpen: () => void;
 }
 
-/** Points a part a released FeatureScript makes at that feature; an assembly takes no feature, so none there. */
+/** Points a part a released FeatureScript makes at that feature. */
 export function SuggestedFeatureScriptCallout(
     props: SuggestedFeatureScriptCalloutProps
 ): ReactNode {
@@ -24,9 +22,8 @@ export function SuggestedFeatureScriptCallout(
         insertable.documentId,
         insertable.elementId
     );
-    const target = useTargetElement();
 
-    if (!feature || target?.elementType === ElementType.ASSEMBLY) {
+    if (!feature) {
         return null;
     }
 

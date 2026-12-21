@@ -485,23 +485,26 @@ be added to Part Studios.
 
 ### Suggesting a feature for a part
 
-A library part a released feature can make, such as a hex shaft spacer or a
+A library part a released feature can make, such as a custom spacer or a
 box tube, points at that feature from the top of its insert menu.
 
 1. `suggestions.ts` lists the parts each feature makes, by feature type. A
    part is named by its document and tab, which outlast versions. It covers
    FRCDesign Lib and Config Lib, not MKCAD.
-2. A part is listed only when the feature makes all of it. Pinions with a
-   motor bore and shifter gears are left out, since robotGear and robotPulley
-   cut only hex, round and spline bores.
+2. A part is listed only when the feature makes it as the library does.
+   robotSpacer and robotPulley build custom parts, so only the libraries'
+   custom spacers and pulleys are listed, not a vendor's. robotGear builds
+   only custom gears, which the libraries have none of. Config Lib's Custom
+   Belt waits for frcBeltCalculator's next release.
 3. The insert menu's `SuggestedFeatureScriptCallout` looks the part up with
    `suggestedFeatureType`. Only for a listed part does it read the
    FeatureScripts list, under its cache version, to find the feature.
 4. It shows "There's a FeatureScript for this part: {name}." with an **Open**
    button. **Open** closes the insert menu and opens the feature's popup
    (`openFeatureScriptMenu`), where it can be added.
-5. Nothing shows for a feature not in the list, a feature hidden from the
-   caller, or in an assembly, which takes no Part Studio feature.
+5. Nothing shows for a feature not in the list, or one hidden from the
+   caller. It shows in an assembly too, where the popup's **Add to Part
+   Studio** is disabled.
 
 Every entry point to a part (browsing, search, favorites, recents) opens the
 same insert menu, so each shows the callout.
@@ -696,8 +699,8 @@ Type Description"` is already written for every released feature, and is
 - **Suggested, not converted.** The library parts a feature makes stay as
   they are, modeled by hand. The callout points at the feature instead of
   backing those parts with it.
-- **No callout in an assembly.** Someone inserting into an assembly wants the
-  part, and the feature could only be added to a Part Studio.
+- **A callout in an assembly too.** It tells someone the feature exists
+  wherever they meet the part, though it can only be added to a Part Studio.
 - **A suggestion's add is a plain add.** Opening the popup from a part isn't
   counted, as no open is; an add from it records `FEATURE_ADD` like any
   other.

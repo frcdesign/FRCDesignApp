@@ -524,15 +524,11 @@ describe("SuggestedFeatureScriptCallout", () => {
         expect(openFeatureScriptMenu).toHaveBeenCalledWith(SPACER);
     });
 
-    it("shows standalone", () => {
+    it("shows standalone and in an assembly", () => {
         renderCallout(SPACER_PART);
-        expect(screen.getByRole("button", { name: "Open" })).toBeTruthy();
-    });
-
-    it("shows nothing in an assembly, which takes no feature", () => {
         useOnshapeLaunch.setState(ASSEMBLY);
         renderCallout(SPACER_PART);
-        expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
+        expect(screen.getAllByRole("button", { name: "Open" })).toHaveLength(2);
     });
 
     it("shows nothing for a part no feature makes, or a feature a user can't see", () => {
