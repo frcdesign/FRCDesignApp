@@ -554,8 +554,8 @@ FRCDesignApp reads for its library fasteners).
 
 ### Configured Part Studios
 
-A Part Studio can expose a feature through its configuration: an input per parameter (a List, or for a boolean a
-checkbox or a `switch`, a List of `false` and `true`), each configuring that parameter, with a List's options shown
+A Part Studio can expose a feature through its configuration: an input per parameter (a List of enum values, lengths
+or integers, or for a boolean a checkbox or a `switch`, a List of `false` and `true`), each configuring that parameter, with a List's options shown
 only for some combinations of the inputs before it (a lookup table, laid out as a configuration). A whole input can be
 shown only for some combinations too; hidden, it's left out of `combinations()`, and keeps whatever value it was last
 set to. A List of one option is fixed: it's left out of the configuration, and its parameter set to that option when

@@ -46,7 +46,7 @@ export interface OptionFields {
     id: string;
     /** The name shown, like `#10-32`. */
     name: string;
-    /** The configured parameter's value for it: an enum value's name, or an expression for a quantity (`0.5 in`). */
+    /** The configured parameter's value for it: an enum value's name, or an expression for a quantity (`0.5 in`, `60`). */
     value: string;
     /** The combinations of earlier inputs' options which show it; every combination shows it when undefined. */
     shownWhen?: Combinations | undefined;
@@ -71,7 +71,7 @@ export class Option implements OptionFields {
     }
 }
 
-export type InputKind = "enum" | "length" | "switch" | "boolean";
+export type InputKind = "enum" | "length" | "integer" | "switch" | "boolean";
 
 export interface InputFields {
     /** The input's id, which configurations are encoded with (`size=NO_10_32;washer=true`). */
@@ -81,8 +81,9 @@ export interface InputFields {
     parameter: string;
     options?: readonly Option[] | undefined;
     /**
-     * A List of `options` configuring an enum (`enumName` its type), a length, or a boolean (`switch`: options `false`
-     * and `true`, which unlike a checkbox's can show by any number of conditions), or a checkbox configuring a boolean.
+     * A List of `options` configuring an enum (`enumName` its type), a length, an integer, or a boolean (`switch`: options
+     * `false` and `true`, which unlike a checkbox's can show by any number of conditions), or a checkbox configuring a
+     * boolean.
      */
     kind?: InputKind | undefined;
     enumName?: string | undefined;

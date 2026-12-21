@@ -124,3 +124,17 @@ definition = "bushingTables.ts"
 title = "Bearing Hats"
 folder = "bearingHats"
 definition = "hatTables.ts"
+
+# 3D printed belts: Robot belt's teeth around a closed loop, printed flat in TPU. Not released yet: give it its
+# FRCDesignLib document as its frontend.
+[parts.printedBelts]
+title = "Printed Belts"
+folder = "printedBelts"
+definition = "printedBeltTables.ts"
+
+# FTC's printed belts: the same Feature Studio and tables, configured with goBILDA's and REV's belt types. Not released
+# yet: give it its ConfigLib document as its frontend.
+[parts.ftcPrintedBelts]
+title = "FTC Printed Belts"
+folder = "printedBelts"
+definition = "ftcPrintedBeltTables.ts"

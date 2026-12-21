@@ -102,7 +102,12 @@ function expression(input: Input, chosen: string): string {
     if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
     const option = input.options.find((item) => item.id === chosen);
     if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);
-    return input.kind === "enum" ? `${input.enumName}.${option.value}` : quantity(option.value);
+    if (input.kind === "enum") return `${input.enumName}.${option.value}`;
+    if (input.kind === "integer") {
+        if (!/^\d+$/.test(option.value)) throw new RenderError(`Can't read the integer ${JSON.stringify(option.value)}`);
+        return option.value;
+    }
+    return quantity(option.value);
 }
 
 /** The feature's parameters for a configuration, as FeatureScript expressions: a hidden input's default, a fixed input's one option. */
