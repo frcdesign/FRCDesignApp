@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
 import { FunnelXIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { IconSize } from "../../../lib/style-constants";
 import { ReactNode } from "react";
 import { Callout, CalloutButton } from "../../../components/callout";
 import { ClearFiltersButton } from "../../settings/components/vendor-filters";
@@ -98,13 +98,7 @@ export function NoSearchResultError(
 
     let icon: ReactNode;
     if (objectLabel === "search result") {
-        icon = (
-            <AppIcon
-                icon={MagnifyingGlassIcon}
-                size={IconSize.SECTION}
-                color={StatusColor.WARNING}
-            />
-        );
+        icon = <AppIcon icon={MagnifyingGlassIcon} size={IconSize.SECTION} />;
     } else if (objectLabel === "recently used part") {
         icon = <RecentIcon size={IconSize.SECTION} />;
     } else {
