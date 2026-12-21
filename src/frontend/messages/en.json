@@ -1288,51 +1288,15 @@
     "dashboardAssemblyProblemScrewNoFit": "Screw's hole won't fit",
     "environmentMenuPr": "PR #{number}",
     "environmentMenuStaging": "Staging",
-    "environmentMenuSeed": "Seed",
     "environmentMenuPullRequest": "Pull request",
-    "environmentMenuBuildSeed": "Build seed",
     "environmentMenuBackToStaging": "Back to staging",
     "environmentMenuOpenInPanel": "Open in this panel",
-    "environmentMenuOwner": "Owner",
     "environmentMenuPrTitle": "#{number}: {title}",
     "environmentMenuNone": "No pull request has a Preview",
     "environmentMenuLoading": "Loading builds...",
     "environmentMenuFailed": "Failed to load builds",
     "environmentMenuRateLimited": "GitHub rate limit reached",
     "environmentMenuSignIn": "Sign in to choose a build",
-    "seedTitle": "Seed",
-    "seedLoading": "Loading the seed...",
-    "seedFailed": "Failed to load the seed",
-    "seedArchived": "Archived. Rebuild seed exports it next.",
-    "seedLoadingGroups": [
-        {
-            "declarations": [
-                "input count",
-                "local countPlural = count: plural"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Loading {count} group...",
-                "countPlural=other": "Loading {count} groups..."
-            }
-        }
-    ],
-    "seedGroups": [
-        {
-            "declarations": [
-                "input count",
-                "input failed",
-                "local countPlural = count: plural"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "{count} group, {failed} failed",
-                "countPlural=other": "{count} groups, {failed} failed"
-            }
-        }
-    ],
-    "seedBuild": "Build seed",
-    "seedFinish": "Finish and archive",
     "pushFeatureScripts": "Push FeatureScripts",
     "pushFeatureScriptsDone": "Created {created: number}, updated {updated: number}",
     "pushFeatureScriptsFailed": "Failed to push FeatureScripts",

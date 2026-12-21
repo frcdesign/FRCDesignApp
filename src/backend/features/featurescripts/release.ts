@@ -4,10 +4,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
 import { insertables, releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
-import type {
-    ExampleRecord,
-    FeatureScriptRecord
-} from "../../../../fs/src/cli/release-record.ts";
+import type { FeatureScriptRecord } from "../../../../fs/src/cli/release-record.ts";
 import { bumpLibraryVersion } from "../library/db";
 import { pushFeatureScriptsChanged } from "../push/notify";
 import type { StoredExample, StoredFeatureScript } from "../releases/record";
@@ -70,34 +67,6 @@ export const EXAMPLE_THUMBNAIL_SIZES = {
 
 function fromBase64(text: string): ArrayBuffer {
     return Uint8Array.from(atob(text), (char) => char.charCodeAt(0)).buffer;
-}
-
-function toBase64(bytes: ArrayBuffer): string {
-    let text = "";
-    for (const byte of new Uint8Array(bytes)) {
-        text += String.fromCharCode(byte);
-    }
-    return btoa(text);
-}
-
-/** A stored example's thumbnails as its record carries them; undefined if either is gone. */
-export async function exampleThumbnails(
-    blob: R2Bucket,
-    example: StoredExample
-): Promise<ExampleRecord["thumbnails"] | undefined> {
-    const thumbnails: Partial<ExampleRecord["thumbnails"]> = {};
-    for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
-        const object = await blob.get(
-            thumbnailKey(example.elementId, example.microversionId, size)
-        );
-        if (object === null) {
-            return undefined;
-        }
-        thumbnails[key as keyof ExampleRecord["thumbnails"]] = toBase64(
-            await object.arrayBuffer()
-        );
-    }
-    return thumbnails as ExampleRecord["thumbnails"];
 }
 
 /**

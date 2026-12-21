@@ -6,13 +6,10 @@ import { groups, releases, releaseStudios } from "../../db/schema";
 import { renderSourceKey } from "../generated-parts/render-contract";
 import type { GeneratedFeature } from "../generated-parts/manifest";
 import type {
-    FeatureScriptRecord,
     PartSetRecord,
     ReleaseRecord,
     StudioRecord
 } from "../../../../fs/src/cli/release-record.ts";
-import { exampleThumbnails } from "../featurescripts/release";
-import { iconKey } from "../featurescripts/store";
 import type {
     ReleaseTrackName,
     StoredPartSet,
@@ -372,68 +369,4 @@ export async function releasedFrontendTabs(
                 : [[row.studioKey, row.frontendElementId]]
         )
     );
-}
-
-/**
- * Every released record as it was posted, its studios, render source, icon
- * and example's thumbnails put back. A part set whose render source is gone
- * is left out, as is an example whose thumbnails are.
- */
-export async function releasedRecords(
-    db: Db,
-    parts: R2Bucket,
-    blob: R2Bucket
-): Promise<ReleaseRecord[]> {
-    const rows = await db
-        .select({ record: recordOf<StoredRelease>() })
-        .from(releases)
-        .where(eq(releases.track, "released"));
-    const studios = await db
-        .select()
-        .from(releaseStudios)
-        .where(eq(releaseStudios.track, "released"));
-    const records: ReleaseRecord[] = [];
-    for (const { record } of rows) {
-        if (record.kind === "parts") {
-            const source = await parts.get(renderSourceKey(record.partFiles));
-            if (source === null) {
-                console.error(`No render source for ${record.set}`);
-                continue;
-            }
-            records.push({
-                ...record,
-                studios: Object.fromEntries(
-                    studios
-                        .filter((row) => row.set === record.set)
-                        .map((row) => [row.studioKey, row.studio])
-                ),
-                renderSource: await source.json()
-            } as PartSetRecord);
-            continue;
-        }
-        const { iconHash, example, ...rest } = record;
-        const icon =
-            iconHash === undefined
-                ? undefined
-                : await (await blob.get(iconKey(iconHash)))?.text();
-        const thumbnails =
-            example && (await exampleThumbnails(blob, example));
-        records.push({
-            ...rest,
-            ...(icon !== undefined && { icon }),
-            ...(example && thumbnails && { example: { ...example, thumbnails } })
-        } as FeatureScriptRecord);
-    }
-    return records;
-}
-
-/** Each released set's parts cache folder, which holds its render source. */
-export async function releasedPartFiles(db: Db): Promise<string[]> {
-    const rows = await db
-        .select({ record: partSetRecord })
-        .from(releases)
-        .where(
-            and(eq(releases.kind, "parts"), eq(releases.track, "released"))
-        );
-    return rows.map((row) => row.record.partFiles);
 }

@@ -19,16 +19,10 @@ describe("preview names", () => {
         expect(prNumberOf(name)).toBe(12);
     });
 
-    it("knows the seed's Preview, which has no pull request", () => {
-        expect(
-            previewOfOrigin(previewOrigin("seed", SUBDOMAIN), SUBDOMAIN)
-        ).toBe("seed");
-        expect(prNumberOf("seed")).toBeUndefined();
-    });
-
     it("refuses anything else", () => {
         expect(toPreviewName("pr-0")).toBeUndefined();
         expect(toPreviewName("main")).toBeUndefined();
+        expect(toPreviewName("seed")).toBeUndefined();
         expect(
             previewOfOrigin("https://staging.frcdesign.org", SUBDOMAIN)
         ).toBeUndefined();

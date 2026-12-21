@@ -35,7 +35,7 @@ function main(): void {
     const name = toPreviewName(first);
     if (!name || !second || !third || !fourth) {
         throw new Error(
-            "Usage: preview-config.ts <pr-N|seed> <d1-id> <kv-id> <build-dir>"
+            "Usage: preview-config.ts <pr-N> <d1-id> <kv-id> <build-dir>"
         );
     }
     const ids = { d1Id: second, kvId: third };
