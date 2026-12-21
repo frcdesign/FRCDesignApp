@@ -328,6 +328,12 @@ enum MateLocation {
    shows as gone after the next insert.
    Once it adds one, the button turns green and reads **Insert location
    added** for as long as the bar is up.
+    - A new marker goes 10 cm above the origin (`MARKER_START` in
+      `placement.ts`), or just past the nearest face of the assembly's
+      bounding box when that covers the point. Off the origin, a part
+      inserted on it visibly lands there.
+    - Adding one drops the tab's last read (`forgetLatestRead`), since that
+      read predates the marker. The next ask reads the assembly afresh.
     - A part that can insert and fasten (`useCanFasten`) has a plugs icon
       after its name (`FastenMark`). It's grey with nothing picked. While
       picks are held it's filled in Preselection's blue, so the part reads
@@ -449,6 +455,8 @@ In [strings/fasten.md](../strings/fasten.md).
   on focus read the assembly after nearly every insert, since each one moves
   it, only to learn whether the marker was deleted. An insert that lands on
   the marker reads the assembly anyway, so a deleted one is found there.
+  The last read before adding a marker lacks it, so adding one drops that
+  read. Kept, the next ask answered no marker, and inserts landed at the origin.
 - **No Replicate.** Onshape accepts a Replicate added through the API (200,
   `featureStatus` OK, listed by the features endpoint) but makes no copies,
   and the assembly shows nothing for it. Each edge gets its own instance and
