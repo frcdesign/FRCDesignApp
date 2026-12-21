@@ -1,16 +1,9 @@
 # Releases
 
-**Status: proposed.** Steps 1 to 8 of [Building it](#building-it) are built.
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
 The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
-A Preview's push builds a branch's sets in the contributor's document and places them
-([What's built](#whats-built)). Emulate Onshape is described in
-[environments.md](./environments.md#emulating-onshape). The rest of the rollout is in
-[staging-runbook.md](../staging-runbook.md); steps 7 and 8 reach production in
-[its step 3](../staging-runbook.md#3-ship-the-rest-to-main). Once the rest is built,
-[generated-parts.md](./generated-parts.md),
-[featurescripts.md](./featurescripts.md) and
-[environments.md](./environments.md) take it in, and this document goes.
+A Preview's push builds a branch's sets in the contributor's document and places them.
+Emulate Onshape is in [environments.md](./environments.md#emulating-onshape).
 
 ## Purpose
 
@@ -39,9 +32,8 @@ Under this design:
 - A contributor tests a branch in a **document of their own**. A Preview's
   Push FeatureScripts writes the branch there, builds its part sets, versions
   it, and places them in a group of the Preview's library.
-- The library document and demo mode go. **Emulate Onshape** answers for a
-  fake document from recorded data, outside production. See
-  [Emulating Onshape](#emulating-onshape).
+- **Emulate Onshape** answers for a fake document outside production. See
+  [environments.md](./environments.md#emulating-onshape).
 
 The released tabs stay in Onshape. Inserting a part and adding a feature need
 a version to derive from, and people use ConfigLib's and the FeatureScripts
@@ -127,9 +119,6 @@ scratch studios, are never loaded: the app knows only the tabs a record names.
 **A Preview** uses the contributor's own document. See
 [Contributor documents](#contributor-documents).
 
-The library document, `library` in `fs.toml`, goes. See
-[Emulating Onshape](#emulating-onshape).
-
 ## Contributor documents
 
 Each contributor tests in a FeatureScript document of their own, in their own
@@ -186,51 +175,6 @@ started from the seed.
   starts with them, as it starts with the seed's groups.
 - **A branch's own changes** reach its Preview through Push FeatureScripts,
   which runs in that Preview. It needs no token.
-
-## Emulating Onshape
-
-The library document, the FRCDesignLib test document, has three jobs today.
-Each goes:
-
-- **Test releases** go, replaced by contributor documents.
-- **The seed's first group** is replaced by production documents, chosen to
-  cover every kind of part the app loads.
-- **Demo mode's document** goes with demo mode.
-
-Demo mode opens the panel outside Onshape on a real, public document, and
-refuses every write. Emulate Onshape does the same on placeholder ids, whose
-every read fails. They become one feature: Emulate Onshape on a fake document,
-whose reads and writes are answered from recorded data.
-
-1. Settings' **Testing** section offers **Emulate Onshape**, Part Studio or
-   Assembly, on staging, in a Preview and in development, outside Onshape,
-   signed in or not. Production never offers it.
-2. Choosing one opens the panel as if Onshape had launched it in that tab of
-   the emulated document, as it does now on placeholder ids.
-3. Every Onshape call passes `OnshapeApi._call` and `OnshapeApi.send`. One
-   naming the emulated document is answered by `EmulatedOnshape` there, and
-   never sent. A production Worker sets no `EmulatedOnshape`, so nothing is
-   answered.
-4. `EmulatedOnshape` answers from a model of the emulated document, written in
-   TypeScript: a Part Studio of a few configured parts, and an Assembly of
-   instances of them. Each endpoint the app calls has a function building
-   Onshape's response from that model, typed by the app's own Onshape
-   response types. A call none covers is a handled error naming the
-   endpoint, so a gap shows.
-5. A write, such as an insert or a fasten, answers as Onshape would and
-   changes nothing.
-6. The model holds a parent and a child document too. Testing's **Add links**
-   links them to the emulated one, so the Version Manager has links to show;
-   unlinking them shows its welcome page.
-
-Nothing is recorded from Onshape. A new page that calls a new endpoint adds a
-function for it, and the model grows with what the pages need. Tests can
-answer from the same model.
-
-`refuseReadOnlyWrite`, the `demo-document` store, `DemoDocument` and the demo
-strings go. The library document's `fs.toml` entry, its role, its `seed.toml`
-group, staging's test group, and the runbook's demo and test-release steps
-go with them.
 
 ## Storage
 
@@ -446,9 +390,7 @@ so it emulates nothing.
 **No analytics event.** Posting a release isn't something a person does in the
 app. Uses of placed parts, and adds of features, are recorded as now.
 
-## What's built
-
-Steps 2 to 5's code (step 6's is listed below):
+## Code map
 
 | Path                                                  | Role                                                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -487,8 +429,7 @@ What it does beyond the design above:
   is built from HEAD.
 - The seed archive holds the released sets' render sources, and a Preview's
   restore copies them in before the thumbnails.
-- Building the seed copies no records when production answers 404, from a
-  deploy before it served them. Any other failure fails the build.
+- Building the seed fails when production doesn't answer its records.
 
 - The endpoint takes only `released` records. It answers 400 to a `branch`
   one, and 503 where `RELEASE_TOKEN` is unset. A FeatureScript's answers 503
@@ -507,28 +448,18 @@ What it does beyond the design above:
   read the document's tabs. A placement load puts it after the rest.
 - Fasten detection reads released studios' features
   (`releasedStudioFeatures`).
-- `insertables.is_generated` and `generated_sets` are gone. A load reads no
-  `*.parts.json` manifest: a set with no stored release isn't placed, and its
-  tabs load as hand-made ones.
+- A load reads no `*.parts.json` manifest: a set with no stored release isn't
+  placed, and its tabs load as hand-made ones.
 - `fs release` writes no `*.parts.json`, `*.render.json`, `featurescripts.json`
   or icon tab. It deletes them where the frontend has them, as `fs deprecate`
   does a feature's. The fs `Remote` reads and writes no file tab.
 
-For Emulate Onshape, step 6 ([environments.md](./environments.md#emulating-onshape)):
+For Emulate Onshape ([environments.md](./environments.md#emulating-onshape)):
 
 - `src/backend/lib/onshape/emulated/` holds `EmulatedOnshape`, its model of
   the document, and a function for each endpoint the guarded pages call.
 - Every Onshape call passes through `OnshapeApi`, which hands one naming an
   emulated id to the emulator. Production sets none.
-- Demo mode is gone: `demo.ts`, `read-only.ts` and the demo strings.
-
-For removing the old path, step 7:
-
-- The library document is gone: its `fs.toml` entry, the `library` role and
-  its `seed.toml` group. The seed's other groups cover the part sets; no
-  production document replaces the hand-made parts it covered.
-- Staging's group of it is deleted by hand, in
-  [step 3](../staging-runbook.md#3-ship-the-rest-to-main).
 
 For contributor documents:
 
@@ -567,49 +498,7 @@ For FeatureScripts ([featurescripts.md](./featurescripts.md)):
   `featurescripts_document` holds only the example's workspace and the cache
   version.
 - The list is only records, and a feature with no record isn't listed.
-- The FeatureScripts webhook is gone. `0021_remove_old_path` deletes its
-  `onshape_webhooks` row, so Onshape deactivates it at its next delivery.
-- The FeatureScripts load is gone, with its Workflow, claim, status and
-  **Reload**. `0022_featurescript-records` drops the columns it wrote.
+- Nothing loads FeatureScripts from Onshape, and no webhook watches their
+  document.
 - Icons are stored under their SVG's hash, and example thumbnails under their
   element and microversion, from the record.
-
-## Building it
-
-Each step is a pull request, and leaves every environment working.
-
-1. **`fs` writes records.** `fs release`, `fs publish` and `fs deprecate` also
-   write each record to a file. A part set's soft release also builds into
-   the backend's main workspace before versioning it. `fs post` exists,
-   writing to a file only. The tabs are still written.
-2. **The endpoint, and part sets.** `releases`, `release_studios`,
-   `RELEASE_TOKEN`, `POST /api/releases` for part sets, and placement loads. A
-   load skips released tabs only for sets with a stored release, and keeps
-   reading manifests for the rest. Placement adopts an existing generated
-   insertable on the group's `frontendElementId`, keeping its id.
-3. **FeatureScripts.** The endpoint takes FeatureScript records, and the tab
-   reads them. Its load keeps reading `featurescripts.json` for a feature with
-   no stored release.
-4. **Posting.** The Onshape workflow posts after each soft release and
-   publish. Run `fs post` for every released set and feature, against staging
-   and production. The seed copies production's releases.
-5. **Contributor documents.** **Create document**, the Preview's build bundling
-   records, `fs`'s build running in the Worker, the push's Workflow, `branch`
-   records and the contributor document's group. `fs` on a branch pushes to
-   `FS_DOCUMENT`.
-6. **Emulating Onshape.** `EmulatedOnshape`, its model, and a function for
-   each endpoint the guarded pages call. Emulate Onshape outside production only. Demo mode
-   goes. Independent of the steps before it.
-7. **Removing the old path.** Merge it only once the step 4 rollout's backfill
-   has given every set and feature a record, on staging and production. A set
-   released before soft releases built into the backend has no studios there,
-   so it needs a new release first. The loads' manifest branches, `generated_sets`,
-   the FeatureScripts webhook and the adoption go.
-   `fs` stops writing the tabs, and deletes them at each release. Test
-   releases to a library go, and the library document with them: its
-   `fs.toml` entry and role, its `seed.toml` group, staging's test group and
-   the runbook's test-release steps.
-8. **No FeatureScripts load.** A FeatureScript's record carries its example,
-   and `categories.ts` arranges the tab. The load, its Workflow, claim, status
-   and **Reload** go. Production's records are posted again once it's there
-   ([the runbook's step 3](../staging-runbook.md#3-ship-the-rest-to-main)).

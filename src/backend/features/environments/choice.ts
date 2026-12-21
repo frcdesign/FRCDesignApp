@@ -25,7 +25,7 @@ export function isPreview(c: AppContext): boolean {
     return toEnvironmentKind(c.env.ENVIRONMENT) === EnvironmentKind.PREVIEW;
 }
 
-/** The account's workers.dev subdomain, from staging's vars; undefined until the runbook sets it. */
+/** The account's workers.dev subdomain, from staging's vars; undefined elsewhere. */
 export function previewsSubdomain(c: AppContext): string | undefined {
     return toWorkersSubdomain(c.env.WORKERS_SUBDOMAIN);
 }
