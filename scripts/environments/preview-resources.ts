@@ -8,11 +8,9 @@ import {
     type PreviewName,
     PREVIEW_WORKER_NAME,
     previewOrigin,
+    toPreviewName,
     toWorkersSubdomain
 } from "../../src/backend/features/environments/names.ts";
-
-/** The seed archive every Preview binds as SEED: `d1.sql`, and thumbnails under `blob/`. */
-export const SEED_ARCHIVE_BUCKET = `${PREVIEW_WORKER_NAME}-seed`;
 
 export interface PreviewResources {
     d1: string;
@@ -32,11 +30,37 @@ export function previewResources(name: PreviewName): PreviewResources {
     };
 }
 
+const RESOURCE = new RegExp(
+    `^${PREVIEW_WORKER_NAME}-(pr-[1-9][0-9]*)(?:-db|-blob|-parts)?$`
+);
+
+/** The Preview a D1, KV namespace or bucket is one of `previewResources`; undefined for anything else. */
+export function previewOfResource(resource: string): PreviewName | undefined {
+    return toPreviewName(RESOURCE.exec(resource)?.[1]);
+}
+
 type Json = Record<string, unknown>;
 
-function stagingVars(base: Json): Json {
+function staging(base: Json): Json {
     const env = (base.env ?? {}) as Record<string, Json | undefined>;
-    return (env.staging?.vars ?? {}) as Json;
+    return env.staging ?? {};
+}
+
+function stagingVars(base: Json): Json {
+    return (staging(base).vars ?? {}) as Json;
+}
+
+/** Staging's bucket bound as `binding`, from wrangler.jsonc. */
+function stagingBucket(base: Json, binding: string): string {
+    const buckets = (staging(base).r2_buckets ?? []) as {
+        binding: string;
+        bucket_name: string;
+    }[];
+    const bucket = buckets.find((each) => each.binding === binding);
+    if (bucket === undefined) {
+        throw new Error(`Bind ${binding} in wrangler.jsonc's staging`);
+    }
+    return bucket.bucket_name;
 }
 
 /** The account's workers.dev subdomain, from wrangler.jsonc's staging vars. */
@@ -140,7 +164,8 @@ export function previewMigrationsConfig(
 /**
  * One Preview's config: the base Worker, with no Workflows, deploying the
  * build as it is, and a `previews` block pointing at this Preview's D1, KV
- * and R2. Its Workflows run in `PREVIEW_WORKFLOW_RUNNER`.
+ * and R2, and at staging's buckets to read. Its Workflows run in
+ * `PREVIEW_WORKFLOW_RUNNER`.
  */
 export function previewConfig(
     base: Json,
@@ -196,7 +221,14 @@ export function previewConfig(
             r2_buckets: [
                 { binding: "BLOB", bucket_name: resources.blob },
                 { binding: "PARTS", bucket_name: resources.parts },
-                { binding: "SEED", bucket_name: SEED_ARCHIVE_BUCKET }
+                {
+                    binding: "STAGING_BLOB",
+                    bucket_name: stagingBucket(base, "BLOB")
+                },
+                {
+                    binding: "STAGING_PARTS",
+                    bucket_name: stagingBucket(base, "PARTS")
+                }
             ],
             durable_objects: durableObjects
         }

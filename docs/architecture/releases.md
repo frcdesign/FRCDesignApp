@@ -1,7 +1,7 @@
 # Releases
 
 `fs` writes each record to a file and posts it to the app ([fs-cli.md](../featurescripts/fs-cli.md#release-records)).
-The app takes a part set's record and places it, lists a FeatureScript's, and serves them all to the seed.
+The app takes a part set's record and places it, and lists a FeatureScript's.
 A Preview's push builds a branch's sets in the contributor's document and places them.
 Emulate Onshape is in [environments.md](./environments.md#emulating-onshape).
 
@@ -162,17 +162,14 @@ FeatureScripts it bundles now. The push fills in the tab ids and `source`.
 Building studios runs in the Worker, so `fs`'s build code runs there as its
 renderer does: no `node:*` imports, files through the `Files` interface.
 
-## Previews and the seed
+## Previews
 
-A Preview is a pull request's own copy of the app, with its own D1 and R2,
-started from the seed.
+A Preview is a pull request's own copy of the app, with its own D1 and R2
+([environments.md](./environments.md#a-pull-requests-preview)).
 
-- **The seed** copies production's releases when it is built: each record, and
-  each part set's render source. It reads them from production's
-  `GET /api/releases`, which needs no Onshape call and no token. The records
-  are in the seed's D1. The render sources go to the seed archive under
-  `parts/`, and into each new Preview's parts cache. A pull request's Preview
-  starts with them, as it starts with the seed's groups.
+- **Staging's releases** are in the copy of staging's D1 a new Preview starts
+  with. Their render sources are read from staging's parts cache, for a key
+  the Preview's own lacks.
 - **A branch's own changes** reach its Preview through Push FeatureScripts,
   which runs in that Preview. It needs no token.
 
@@ -214,8 +211,7 @@ record rather than copied by a load. A branch push's folder is
 
 **R2** `featurescript-icons/<hash>.svg`: a feature's icon, and
 `thumbnails/default/…`: its example's thumbnails, each written with the record
-that brings it. The `releases` row leaves the thumbnails out, and
-`GET /api/releases` puts them back.
+that brings it. The `releases` row leaves the thumbnails out.
 
 **Onshape**: nothing the app reads is written by `fs` any more. The
 `*.parts.json`, `*.render.json`, `featurescripts.json` and icon tabs go.
@@ -378,9 +374,6 @@ environment is enough. A Preview needs none: its pushes run inside it.
 its old name's release has the same key as its new one. Refusing the older
 record keeps a stray post from putting an old release back.
 
-**The seed copies production.** The seed stands for production. Copying its
-records through its API spends no Onshape calls, and needs no token.
-
 **Emulation over demo mode.** Demo mode depends on a public document someone
 keeps, and only shows its reads. A generated document needs no document in
 Onshape, shows writes too, and changes with the code: a new endpoint or field
@@ -392,31 +385,26 @@ app. Uses of placed parts, and adds of features, are recorded as now.
 
 ## Code map
 
-| Path                                                  | Role                                                                                           |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `fs/src/cli/records.ts`                               | `writeRecords`, `postRecord`: a release's records, written and posted                          |
-| `src/backend/features/releases/routes.ts`             | `POST /api/releases`: the token, the record, the placement loads; `GET`: every released record |
-| `src/backend/features/releases/store.ts`              | `storePartSet`, `releasedStudiosOf`, `branchStudiosOf`, `releasedTabsOf`, `releasedRecords`    |
-| `src/backend/features/releases/copy.ts`               | `copyReleases`: another environment's records, for the seed                                    |
-| `src/backend/features/releases/place.ts`              | `placeReleasedSets`, `planPlacement`: placing a group's released sets                          |
-| `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                                  |
-| `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                                |
-| `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row                    |
-| `src/backend/features/featurescripts/categories.ts`   | `CATEGORIES`, `placementOf`: the FeatureScripts tab's categories and order                     |
-| `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle                   |
-| `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles                             |
-| `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement                           |
-| `src/backend/features/featurescript-push/fs-api.ts`   | `FsApi`: the app's Onshape client as `fs`'s `Api`                                              |
-| `src/backend/features/releases/contributor.ts`        | `ensureContributorGroups`: the contributor document's group in each library                    |
-| `fs/src/cli/branches.ts`                              | `branchDocument`: `FS_DOCUMENT` on a branch                                                    |
-| `src/__test_utils__/release-fixtures.ts`              | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record                 |
+| Path                                                  | Role                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `fs/src/cli/records.ts`                               | `writeRecords`, `postRecord`: a release's records, written and posted          |
+| `src/backend/features/releases/routes.ts`             | `POST /api/releases`: the token, the record, the placement loads               |
+| `src/backend/features/releases/store.ts`              | `storePartSet`, `releasedStudiosOf`, `branchStudiosOf`, `releasedTabsOf`       |
+| `src/backend/features/releases/place.ts`              | `placeReleasedSets`, `planPlacement`: placing a group's released sets          |
+| `src/backend/features/load/workflows.ts`              | `placeOnly`: a placement load                                                  |
+| `src/backend/features/load/load-group.ts`             | `isPlaced`: the rows a load leaves to placement                                |
+| `src/backend/features/featurescripts/release.ts`      | `storeFeatureScript`, `releasedValues`: a FeatureScript's record as its row    |
+| `src/backend/features/featurescripts/categories.ts`   | `CATEGORIES`, `placementOf`: the FeatureScripts tab's categories and order     |
+| `scripts/branch-records.ts`                           | A branch's changed sets and features, built offline for the Preview's bundle   |
+| `src/backend/features/featurescript-push/bundle.ts`   | `FeatureScriptBundle`, `branchPartFiles`: what the Preview bundles             |
+| `src/backend/features/featurescript-push/workflow.ts` | `PushBranchWorkflow`: a push's build, version, records and placement           |
+| `src/backend/features/featurescript-push/fs-api.ts`   | `FsApi`: the app's Onshape client as `fs`'s `Api`                              |
+| `src/backend/features/releases/contributor.ts`        | `ensureContributorGroups`: the contributor document's group in each library    |
+| `fs/src/cli/branches.ts`                              | `branchDocument`: `FS_DOCUMENT` on a branch                                    |
+| `src/__test_utils__/release-fixtures.ts`              | `partSetRecord`, `featureScriptRecord`: a fasteners and a Multi extrude record |
 
 What it does beyond the design above:
 
-- `GET /api/releases` answers every `released` record as it was posted, its
-  studios, render source, icon and example thumbnails put back, deprecated
-  features too. It leaves out a part set whose render source is gone, and an
-  example whose thumbnails are. It needs no token.
 - `fs` posts after writing the file. A failed post, or an unset token, prints
   the `fs post` that sends it again, and the release still succeeds.
   `fs post` itself fails without one.
@@ -427,9 +415,6 @@ What it does beyond the design above:
   another commit than HEAD isn't posted: `--all` prints the `git checkout` and
   `fs post` for each, by commit. A release from before records names none, and
   is built from HEAD.
-- The seed archive holds the released sets' render sources, and a Preview's
-  restore copies them in before the thumbnails.
-- Building the seed fails when production doesn't answer its records.
 
 - The endpoint takes only `released` records. It answers 400 to a `branch`
   one, and 503 where `RELEASE_TOKEN` is unset. A FeatureScript's answers 503

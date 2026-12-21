@@ -4,6 +4,7 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import type { AppBindings } from "../context";
+import { withStagingReads } from "../staging-reads";
 import { queueEvent, type RunStore, runOnce } from "./engine";
 import { PREVIEW_WORKFLOWS, type PreviewWorkflowName } from "./workflows";
 
@@ -115,7 +116,7 @@ export class PreviewWorkflowRunner extends DurableObject<AppBindings> {
         }
         await this.setStatus("running");
         const Workflow = PREVIEW_WORKFLOWS[meta.workflow];
-        const env = withPreviewWorkflows(this.env);
+        const env = withStagingReads(withPreviewWorkflows(this.env));
         // A WorkflowEntrypoint reads only `env` of what it's constructed with.
         const instance = new Workflow(
             this.ctx as unknown as ExecutionContext,

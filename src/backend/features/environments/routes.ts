@@ -19,8 +19,8 @@ environmentRoutes.get("/environment", cacheMiddleware(), (c) => {
         emulatesOnshape: emulatesOnshape(kind)
     };
     const preview = toPreviewName(c.env.PREVIEW_NAME);
-    const prNumber = preview && prNumberOf(preview);
-    if (kind === EnvironmentKind.PREVIEW && prNumber !== undefined) {
+    if (kind === EnvironmentKind.PREVIEW && preview !== undefined) {
+        const prNumber = prNumberOf(preview);
         info.pr = { number: prNumber, url: pullRequestUrl(prNumber) };
     }
     return c.json(info);

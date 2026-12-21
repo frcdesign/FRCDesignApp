@@ -4,7 +4,7 @@ import { EnvironmentKind } from "./environment";
 /** GET /api/environment: which deployment this is, for the banner and Emulate Onshape. */
 export interface EnvironmentInfo {
     kind: EnvironmentKind;
-    /** A Preview's pull request; undefined for the seed's Preview. */
+    /** A Preview's pull request; undefined elsewhere. */
     pr?: {
         number: number;
         url: string;
