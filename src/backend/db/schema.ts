@@ -25,6 +25,7 @@ import type {
     StoredRelease
 } from "../features/releases/record";
 import type { StudioRecord } from "../../../fs/src/cli/release-record.ts";
+import { featureScripts } from "../features/featurescripts/schema";
 
 /** A JSON column whose stored rows may predate its current shape. */
 function upgradedJson<T>(upgrade: (stored: T) => T) {
@@ -182,6 +183,11 @@ export const insertables = sqliteTable(
         partMetadata: text("part_metadata", {
             mode: "json"
         }).$type<PartMetadata | null>(),
+        // Set by an admin; kept across reloads, and cleared with the FeatureScript it names.
+        suggestedFeatureScriptId: text("suggested_featurescript_id").references(
+            () => featureScripts.id,
+            { onDelete: "set null" }
+        ),
         // The part set and studio a Part Studio `fs` generates is; null for one modeled by hand
         partSet: text("part_set"),
         studioKey: text("studio_key"),

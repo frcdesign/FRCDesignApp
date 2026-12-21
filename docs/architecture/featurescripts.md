@@ -12,8 +12,8 @@ signed-in person favorite it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
 GitHub, and takes feedback on it, as a part's **Report an issue** does. A
-library part that a released feature makes points at that feature from its
-insert menu. What it
+library part an admin links to a released feature points at that feature
+from its insert menu. What it
 knows of each feature comes from its release record, which `fs` posts to the
 app ([releases.md](./releases.md)). A released feature is added from its
 record's `source`, and shows the example its record names. Its category and
@@ -98,18 +98,6 @@ const CATEGORIES: readonly CategoryFeatures[];
 function placementOf(featureType: string): Placement;
 ```
 
-`src/backend/features/featurescripts/suggestions.ts`
-
-```ts
-// Feature type → document → the part's name → its tab: the library parts each feature makes.
-const SUGGESTED_FEATURESCRIPTS: Readonly<Record<string, PartsByDocument>>;
-// The type of the feature that makes a part, by its document and tab.
-function suggestedFeatureType(
-    documentId: string,
-    elementId: string
-): string | undefined;
-```
-
 `src/backend/lib/onshape/objects/custom-feature.ts`
 
 ```ts
@@ -143,8 +131,6 @@ interface FeatureScriptOut {
     elementId: string;
     /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`. */
     addedFrom: VersionedStudio;
-    /** The exported constant, e.g. `robotFrame`, which `categories.ts` and `suggestions.ts` name it by. */
-    featureType: string;
     name: string;
     description: string;
     /** Absent for a feature no category lists. */
@@ -201,10 +187,9 @@ interface AddFeatureScriptOut {
 
 ```ts
 function useFeatureScriptsQuery(): UseQueryResult<FeatureScriptsOut>;
-// The released feature that makes a library part, if the caller sees it; fetched only for such a part.
+// The released feature an admin suggested for a part, if the caller sees it; fetched only for such a part.
 function useSuggestedFeatureScript(
-    documentId: string,
-    elementId: string
+    featureScriptId: string | undefined
 ): FeatureScriptOut | undefined;
 // Posts the add, then sends Onshape `openFeatureDialog` for the new feature.
 function useAddFeatureScriptMutation(
@@ -280,8 +265,8 @@ Under `src/frontend/features/featurescripts/components/`:
   open and close with the admin card's, as one setting. Nothing for anyone
   else.
 - `suggested-featurescript-callout.tsx` — `SuggestedFeatureScriptCallout`,
-  the callout at the top of a part's insert menu naming the feature that
-  makes it, with an **Open** button.
+  the callout at the top of a part's insert menu naming the feature an admin
+  suggested for it, with an **Open** button.
 - `featurescript-icon.tsx` — the icon as an `<img>`, or the generic puzzle
   piece.
 
@@ -339,8 +324,10 @@ thumbnails left out ([releases.md](./releases.md#storage)).
 
 **Source**: `categories.ts`, the categories and each one's features in order,
 bundled with the Worker. Each environment shows its own branch's arrangement.
-`suggestions.ts`, the library parts each feature makes, bundled with the
-client.
+
+**D1** `insertables.suggested_featurescript_id`: the feature an admin suggested
+for a library part, referencing `featurescripts.id`. `ON DELETE SET NULL`, so
+deleting a feature's row clears every link to it.
 
 **Configuration**: `FEATURESCRIPTS_DOCUMENT_ID`, the frontend document, in
 `wrangler.jsonc`'s vars.
@@ -391,7 +378,10 @@ browsing it in Onshape, and the app reads none of them.
     - the feature's `featurescripts` row, upserted by `element_id`;
     - the document row, with the example's workspace and the cache version bumped.
 4. `featurescripts-changed` to every client.
-5. Thumbnails and icons no row names, past an hour's grace. Never fatal.
+5. For a deprecated record, the cache version of each library with a part
+   linked to it is bumped. Deleting the row cleared those links, so no
+   cached library still names it.
+6. Thumbnails and icons no row names, past an hour's grace. Never fatal.
 
 The row takes the record's fields, and keeps its `id` and `is_visible`. A
 `branch` record, which names no example, keeps the example the row shows. A
@@ -485,26 +475,33 @@ be added to Part Studios.
 
 ### Suggesting a feature for a part
 
-A library part a released feature can make, such as a custom spacer or a
-box tube, points at that feature from the top of its insert menu.
+An admin can link a library part to a released feature that makes it, such as
+a custom spacer to Robot spacer or a box tube to Robot frame. The part's insert
+menu then points at that feature.
 
-1. `suggestions.ts` lists the parts each feature makes, by feature type. A
-   part is named by its document and tab, which outlast versions. It covers
-   FRCDesign Lib and Config Lib, not MKCAD.
-2. A part is listed only when the feature makes it as the library does.
-   robotSpacer and robotPulley build custom parts, so only the libraries'
-   custom spacers and pulleys are listed, not a vendor's. robotGear builds
-   only custom gears, which the libraries have none of. Config Lib's Custom
-   Belt waits for frcBeltCalculator's next release.
-3. The insert menu's `SuggestedFeatureScriptCallout` looks the part up with
-   `suggestedFeatureType`. Only for a listed part does it read the
-   FeatureScripts list, under its cache version, to find the feature.
-4. It shows "There's a FeatureScript for this part: {name}." with an **Open**
-   button. **Open** closes the insert menu and opens the feature's popup
-   (`openFeatureScriptMenu`), where it can be added.
-5. Nothing shows for a feature not in the list, or one hidden from the
-   caller. It shows in an assembly too, where the popup's **Add to Part
-   Studio** is disabled.
+1. In the part's admin card, **Suggested FeatureScript** lists every released
+   feature. Choosing one, or clearing it, posts
+   `POST /api/suggested-featurescript/library/:libraryId/insertable/:insertableId`
+   with `featureScriptId`, null to clear. The route needs an editor, refuses a
+   feature with no row, and bumps the library's cache version.
+2. A link is kept across reloads, as the card's other settings are. Deleting a
+   feature's row, as deprecating it does, clears its links.
+3. The library response carries the link as the part's
+   `suggestedFeatureScriptId`. The insert menu's
+   `SuggestedFeatureScriptCallout` reads the FeatureScripts list, under its
+   cache version, only for a part with one.
+4. It shows "This part can also be made using the {name} FeatureScript." with
+   an **Open** button. **Open** closes the insert menu and opens the
+   feature's popup (`openFeatureScriptMenu`), where it can be added.
+5. Nothing shows for a feature hidden from the caller. It shows in an assembly
+   too, where the popup's **Add to Part Studio** is disabled.
+
+The migration that added the column linked FRCDesign Lib's and Config Lib's
+parts that a feature makes as the library does: box tube, channel, angle and
+extrusion to Robot frame; hex and spline shafts to Robot shaft; the custom
+spacers and pulleys to Robot spacer and Robot pulley; nut strips; and
+bearing hats. Robot gear builds only custom gears, which the libraries have
+none of.
 
 Every entry point to a part (browsing, search, favorites, recents) opens the
 same insert menu, so each shows the callout.
@@ -617,8 +614,9 @@ short has little use for them.
   it.
 - A feature's category and place are its `categories.ts` entry's; nothing
   else sets them.
-- A part's suggested feature is its `suggestions.ts` entry's, and names only
-  a feature `categories.ts` lists. A part is listed under one feature at most.
+- A part suggests at most one feature, and only one with a `featurescripts`
+  row: the foreign key clears a link when its row is deleted.
+- Only an editor sets a part's suggestion, and no load writes it.
 - Favorites are a person's own: every favorite route answers for the caller
   alone, and the list is never cached.
 - Only the owner shows or hides a feature, and no record writes
@@ -634,7 +632,7 @@ short has little use for them.
 | An example is modeled after its release         | The old thumbnail                                   | Release again, or `fs post`                                 |
 | A record has no icon                            | `NO_ICON`; the generic icon                         | Its next release writes it                                  |
 | A feature is new to the list                    | Last, under **Other**, with `NO_CATEGORY`           | Add it to `categories.ts`                                   |
-| A library tab a suggestion names is remade      | Its new tab shows no callout                        | Put the new tab's id in `suggestions.ts`                    |
+| A library tab with a suggestion is remade       | Its new part has no suggestion                      | Set it in the part's admin card                             |
 | A record is posted before examples were in them | The row keeps no example: `NO_EXAMPLE`              | `fs post --all`                                             |
 | Onshape refuses the feature at its defaults     | The add fails, toasted                              | Unverified; see the open questions                          |
 
@@ -691,11 +689,10 @@ Type Description"` is already written for every released feature, and is
   the client then opens its dialog with `openFeatureDialog`, which leaves the
   person where clicking the feature in Onshape's toolbar would.
 - **Filtered on the client.** A few dozen features need no search index.
-- **Suggestions in source, matched on the client.** The parts each feature
-  makes change only when a feature or a library does, and want review like
-  `categories.ts`. Matching in the client keeps the libraries' cached
-  responses unchanged, and leaves the FeatureScripts list unread for every
-  other part.
+- **A suggestion is an admin's setting, linked to the feature.** Which parts
+  a feature replaces is a judgment about the library, like its other admin
+  settings. A foreign key, not the feature's type, so deprecating a feature
+  takes its links with it rather than leaving names nothing resolves.
 - **Suggested, not converted.** The library parts a feature makes stay as
   they are, modeled by hand. The callout points at the feature instead of
   backing those parts with it.

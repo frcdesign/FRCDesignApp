@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { configurations, insertables } from "../../../db/schema";
+import { configurations, insertables, libraries } from "../../../db/schema";
+import { featureScripts } from "../../featurescripts/schema";
 import { dailyConfigurationMetrics } from "../../analytics/schema";
 import { UseSource } from "../../analytics/usage";
 import { ElementType } from "../../../lib/onshape/element-type";
@@ -226,6 +227,50 @@ describe("insertable routes", () => {
         expect(JSON.stringify(spy.mock.calls[0][2])).toContain(
             "AT_MATE_CONNECTOR"
         );
+    });
+
+    it("POST /suggested-featurescript links a released FeatureScript, clears it, and refuses one not released", async () => {
+        await seedPartStudio(db);
+        await db.insert(featureScripts).values({
+            id: "spacer",
+            elementId: "e-spacer",
+            sourceDocumentId: "backend",
+            sourceVersionId: "v-1",
+            sourceElementId: "b-spacer",
+            microversionId: "mv-spacer",
+            featureType: "robotSpacer",
+            name: "Robot spacer",
+            description: "Generate spacers."
+        });
+        const suggest = (featureScriptId: string | null) =>
+            createTestApp().request(
+                `/api/suggested-featurescript/library/${TEST_LIBRARY_ID}/insertable/${TEST_PART_STUDIO_ID}`,
+                jsonRequest("POST", { featureScriptId }),
+                env
+            );
+        const cacheVersion = async () =>
+            (
+                await db
+                    .select({ cacheVersion: libraries.cacheVersion })
+                    .from(libraries)
+                    .where(eq(libraries.id, TEST_LIBRARY_ID))
+                    .get()
+            )?.cacheVersion;
+        const before = await cacheVersion();
+
+        expect((await suggest("spacer")).status).toBe(200);
+        expect((await readInsertable(db))?.suggestedFeatureScriptId).toBe(
+            "spacer"
+        );
+        expect(await cacheVersion()).toBeGreaterThan(before ?? 0);
+
+        expect((await suggest("unreleased")).status).toBe(400);
+        expect((await readInsertable(db))?.suggestedFeatureScriptId).toBe(
+            "spacer"
+        );
+
+        expect((await suggest(null)).status).toBe(200);
+        expect((await readInsertable(db))?.suggestedFeatureScriptId).toBeNull();
     });
 
     it("POST /indexing applies a switch and exclusions in one reindex", async () => {

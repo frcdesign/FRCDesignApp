@@ -5,7 +5,6 @@ import { THUMBNAIL_SIZES } from "../../../../fs/src/cli/release-record.ts";
 import { ThumbnailSize } from "../thumbnails/contract";
 import { CATEGORIES, placementOf } from "./categories";
 import { FeatureScriptCategory } from "./contract";
-import { SUGGESTED_FEATURESCRIPTS, suggestedFeatureType } from "./suggestions";
 
 function releasedFeatureTypes(dir: string): string[] {
     return readdirSync(dir, { recursive: true, encoding: "utf8" })
@@ -50,37 +49,5 @@ it("stores an example's thumbnails at the sizes fs renders them", () => {
     expect(THUMBNAIL_SIZES).toEqual({
         small: ThumbnailSize.SMALL,
         large: ThumbnailSize.LARGE
-    });
-});
-
-describe("the parts each FeatureScript makes", () => {
-    const parts = Object.values(SUGGESTED_FEATURESCRIPTS).flatMap((documents) =>
-        Object.entries(documents).flatMap(([documentId, byName]) =>
-            Object.values(byName).map(
-                (elementId) => `${documentId}/${elementId}`
-            )
-        )
-    );
-
-    it("name only features the tab lists, and each part once", () => {
-        const listed = CATEGORIES.flatMap((each) => each.featureTypes);
-        expect(
-            Object.keys(SUGGESTED_FEATURESCRIPTS).filter(
-                (type) => !listed.includes(type)
-            )
-        ).toEqual([]);
-        expect(new Set(parts).size).toBe(parts.length);
-    });
-
-    it("find a part's feature by its document and tab", () => {
-        expect(
-            suggestedFeatureType(
-                "c4dcc85e670893bc8e75e785",
-                "026c5b9ce07c8175d44cd6f1"
-            )
-        ).toBe("robotSpacer");
-        expect(
-            suggestedFeatureType("c4dcc85e670893bc8e75e785", "unknown")
-        ).toBeUndefined();
     });
 });

@@ -32,8 +32,6 @@ export interface FeatureScriptOut {
     elementId: string;
     /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`. */
     addedFrom: VersionedStudio;
-    /** The exported constant, e.g. `robotFrame`, which `categories.ts` and `suggestions.ts` name it by. */
-    featureType: string;
     name: string;
     description: string;
     /** Absent for a feature no category lists. */

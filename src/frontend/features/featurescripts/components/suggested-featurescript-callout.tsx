@@ -13,14 +13,13 @@ interface SuggestedFeatureScriptCalloutProps {
     onOpen: () => void;
 }
 
-/** Points a part a released FeatureScript makes at that feature. */
+/** Points a part at the FeatureScript an admin suggested for it. */
 export function SuggestedFeatureScriptCallout(
     props: SuggestedFeatureScriptCalloutProps
 ): ReactNode {
     const { insertable, onOpen } = props;
     const feature = useSuggestedFeatureScript(
-        insertable.documentId,
-        insertable.elementId
+        insertable.suggestedFeatureScriptId
     );
 
     if (!feature) {

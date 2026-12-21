@@ -44,7 +44,8 @@ stopped. One reload holds a library at a time.
   null when there is none or fastening is off. Written by every load and by
   the insert-and-fasten switch.
 - `insertables.fasten_disabled`, `is_visible`, `index_configurations`,
-  `excluded_parameter_ids`, and `groups.show_folders` — an admin's choices,
+  `excluded_parameter_ids`, `suggested_featurescript_id`, and
+  `groups.show_folders` — an admin's choices,
   which a load reads but never writes.
 - `insertables.folder` — the outermost folder holding the tab; null at the
   document's top level. Written by every load, as `sort_order` is.

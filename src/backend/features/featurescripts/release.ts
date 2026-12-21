@@ -2,12 +2,13 @@
 import { eq, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
-import { releases } from "../../db/schema";
+import { insertables, releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
 import type {
     ExampleRecord,
     FeatureScriptRecord
 } from "../../../../fs/src/cli/release-record.ts";
+import { bumpLibraryVersion } from "../library/db";
 import { pushFeatureScriptsChanged } from "../push/notify";
 import type { StoredExample, StoredFeatureScript } from "../releases/record";
 import { ThumbnailSize } from "../thumbnails/contract";
@@ -102,8 +103,8 @@ export async function exampleThumbnails(
 /**
  * Stores the icon and the example's thumbnails, then the record and the
  * feature's row in one batch with a bumped cache version, and tells every
- * client. A deprecated record deletes the row. A branch record with no
- * example keeps the one its row shows.
+ * client. A deprecated record deletes the row, which clears the parts
+ * suggesting it. A branch record with no example keeps the one its row shows.
  */
 export async function storeFeatureScript(
     env: AppBindings,
@@ -155,6 +156,15 @@ export async function storeFeatureScript(
               }
             : undefined;
     const values = releasedValues(stored, storedExample ?? kept);
+    // The libraries whose cached parts still name it, read before the delete clears them.
+    const suggestingLibraries =
+        record.deprecated && previous
+            ? await db
+                  .selectDistinct({ libraryId: insertables.libraryId })
+                  .from(insertables)
+                  .where(eq(insertables.suggestedFeatureScriptId, previous.id))
+                  .all()
+            : [];
 
     const row = {
         kind: record.kind,
@@ -197,6 +207,9 @@ export async function storeFeatureScript(
             })
     ];
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+    for (const { libraryId } of suggestingLibraries) {
+        await bumpLibraryVersion(db, libraryId);
+    }
     await pushFeatureScriptsChanged(env, await getCacheVersion(db));
 
     // Not fatal: what's left behind goes with a later record's cleanup.

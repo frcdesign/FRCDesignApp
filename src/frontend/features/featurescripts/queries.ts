@@ -16,7 +16,6 @@ import {
     type FeatureScriptsOut,
     type FeatureScriptStatsOut
 } from "@backend/features/featurescripts/contract";
-import { suggestedFeatureType } from "@backend/features/featurescripts/suggestions";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
@@ -68,24 +67,20 @@ export function useFeatureScriptsQuery() {
     return useQuery(getFeatureScriptsQuery(version.data ?? 0));
 }
 
-/** The released feature that makes a library part, if the caller sees it; fetched only for such a part. */
+/** The released feature an admin suggested for a part, if the caller sees it; fetched only for such a part. */
 export function useSuggestedFeatureScript(
-    documentId: string,
-    elementId: string
+    featureScriptId: string | undefined
 ): FeatureScriptOut | undefined {
-    const featureType = suggestedFeatureType(documentId, elementId);
     const isOwner = useIsOwner();
     const version = useQuery({
         ...getFeatureScriptsVersionQuery(),
-        enabled: featureType !== undefined
+        enabled: featureScriptId !== undefined
     });
     const { data } = useQuery({
         ...getFeatureScriptsQuery(version.data ?? 0),
-        enabled: featureType !== undefined && version.data !== undefined
+        enabled: featureScriptId !== undefined && version.data !== undefined
     });
-    const feature = data?.features.find(
-        (each) => each.featureType === featureType
-    );
+    const feature = data?.features.find((each) => each.id === featureScriptId);
     return feature && (isOwner || !isHidden(feature)) ? feature : undefined;
 }
 

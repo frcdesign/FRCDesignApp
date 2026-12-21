@@ -6,6 +6,7 @@ import {
     configurations,
     groups,
     insertables,
+    libraries,
     releases,
     releaseStudios
 } from "../../db/schema";
@@ -505,6 +506,26 @@ describe("POST /api/releases for a FeatureScript", () => {
         expect((await listed()).features).toEqual([]);
         const [row] = await db.select().from(releases).all();
         expect(row.record).toMatchObject({ deprecated: true });
+    });
+
+    it("clears the parts suggesting a deprecated feature, and bumps their library", async () => {
+        await post(featureScriptRecord());
+        const feature = await db.select().from(featureScripts).get();
+        await seedGroup(db);
+        await seedInsertable(db, { suggestedFeatureScriptId: feature?.id });
+        const cacheVersion = async () =>
+            (await db.select().from(libraries).get())?.cacheVersion ?? 0;
+        const before = await cacheVersion();
+
+        await post(featureScriptRecord({ deprecated: true }));
+
+        const part = await db
+            .select()
+            .from(insertables)
+            .where(eq(insertables.id, TEST_PART_STUDIO_ID))
+            .get();
+        expect(part?.suggestedFeatureScriptId).toBeNull();
+        expect(await cacheVersion()).toBeGreaterThan(before);
     });
 
     it("refuses a branch's record", async () => {

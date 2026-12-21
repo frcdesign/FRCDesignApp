@@ -59,7 +59,6 @@ const FRAME: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
     addedFrom: { documentId: "frontend", versionId: "v-1", elementId: "e-frame" },
-    featureType: "robotFrame",
     name: "Robot frame",
     description: "Add tube along an edge.\nOr extrude it from a point.",
     isVisible: true,
@@ -188,7 +187,6 @@ function feature(
             versionId: "v-1",
             elementId: `e-${id}`
         },
-        featureType: id,
         name,
         description: `${name}.`,
         category,
@@ -457,18 +455,18 @@ describe("loadFeatureScripts", () => {
 });
 
 describe("SuggestedFeatureScriptCallout", () => {
-    // FRCDesign Lib's Custom Spacer, which Robot spacer makes.
+    const SPACER = feature("spacer", "Robot spacer", FeatureScriptCategory.PARTS);
     const SPACER_PART: InsertableOut = {
         id: "ins",
-        elementId: "026c5b9ce07c8175d44cd6f1",
+        elementId: "el",
         groupId: "group",
-        documentId: "c4dcc85e670893bc8e75e785",
+        documentId: "doc",
         versionId: "ver",
         path: {
-            documentId: "c4dcc85e670893bc8e75e785",
+            documentId: "doc",
             instanceType: "v",
             instanceId: "ver",
-            elementId: "026c5b9ce07c8175d44cd6f1"
+            elementId: "el"
         },
         name: "Custom Spacer",
         microversionId: "mv",
@@ -477,11 +475,8 @@ describe("SuggestedFeatureScriptCallout", () => {
         elementType: ElementType.PART_STUDIO,
         isConfigurable: true,
         isGenerated: false,
-        vendors: []
-    };
-    const SPACER: FeatureScriptOut = {
-        ...feature("spacer", "Robot spacer", FeatureScriptCategory.PARTS),
-        featureType: "robotSpacer"
+        vendors: [],
+        suggestedFeatureScriptId: "spacer"
     };
 
     function renderCallout(
@@ -509,14 +504,14 @@ describe("SuggestedFeatureScriptCallout", () => {
         openFeatureScriptMenu.mockReset();
     });
 
-    it("opens the FeatureScript that makes the part, closing the menu first", async () => {
+    it("opens the FeatureScript suggested for the part, closing the menu first", async () => {
         const user = userEvent.setup();
         useOnshapeLaunch.setState(PART_STUDIO);
         const onOpen = renderCallout(SPACER_PART);
 
         expect(
             screen.getByText(
-                "There's a FeatureScript for this part: Robot spacer."
+                "This part can also be made using the Robot spacer FeatureScript."
             )
         ).toBeTruthy();
         await user.click(screen.getByRole("button", { name: "Open" }));
@@ -531,8 +526,8 @@ describe("SuggestedFeatureScriptCallout", () => {
         expect(screen.getAllByRole("button", { name: "Open" })).toHaveLength(2);
     });
 
-    it("shows nothing for a part no feature makes, or a feature a user can't see", () => {
-        renderCallout({ ...SPACER_PART, elementId: "other" });
+    it("shows nothing for a part with no suggestion, or a feature a user can't see", () => {
+        renderCallout({ ...SPACER_PART, suggestedFeatureScriptId: undefined });
         renderCallout(SPACER_PART, [{ ...SPACER, isVisible: false }]);
         renderCallout(SPACER_PART, []);
         expect(screen.queryByRole("button", { name: "Open" })).toBeNull();

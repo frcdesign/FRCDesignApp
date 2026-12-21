@@ -116,7 +116,6 @@ describe("featurescripts routes", () => {
                 versionId: "v-1",
                 elementId: "e-belt"
             },
-            featureType: "robotBelt",
             name: "Robot belt",
             description: "Add a belt.",
             isVisible: true,
@@ -127,7 +126,6 @@ describe("featurescripts routes", () => {
             ]
         });
         expect(body.features[0]).toMatchObject({
-            featureType: "robotFrame",
             addedFrom: {
                 documentId: "backend",
                 versionId: "bv-1",

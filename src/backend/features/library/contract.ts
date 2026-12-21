@@ -28,6 +28,8 @@ export interface InsertableOut {
     isGenerated: boolean;
     /** The document folder it is shown under, when its group is shown by folder. */
     folder?: string;
+    /** The FeatureScript an admin suggested for it: a `FeatureScriptOut`'s `id`. */
+    suggestedFeatureScriptId?: string;
 }
 
 export interface GroupOut {

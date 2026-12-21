@@ -19,6 +19,7 @@ import {
     requireSignInMiddleware
 } from "../../auth/guards";
 import { insertables, configurations } from "../../../db/schema";
+import { featureScripts } from "../../featurescripts/schema";
 import { bumpLibraryVersion, rebuildSearchDb } from "../db";
 import { type InsertOut } from "../contract";
 import type { LibraryId } from "../library-id";
@@ -178,6 +179,48 @@ insertableRoutes.post(
             getInsertableParam(c),
             c.req.valid("json")
         );
+        return c.json({ success: true });
+    }
+);
+
+/** Null clears it. */
+const suggestedFeatureScriptBody = z.object({
+    featureScriptId: z.string().min(1).nullable()
+});
+
+/** POST /api/suggested-featurescript/library/:libraryId/insertable/:insertableId */
+insertableRoutes.post(
+    "/suggested-featurescript" + libraryRoute() + insertableRoute(),
+    requireEditorMiddleware,
+    validate("json", suggestedFeatureScriptBody),
+    async (c) => {
+        const db = getDb(c.env.DB);
+        const libraryId = getLibraryParam(c);
+        const insertableId = getInsertableParam(c);
+        const { featureScriptId } = c.req.valid("json");
+
+        if (featureScriptId !== null) {
+            const feature = await db
+                .select({ id: featureScripts.id })
+                .from(featureScripts)
+                .where(eq(featureScripts.id, featureScriptId))
+                .get();
+            if (!feature) {
+                throw handledError(
+                    "That FeatureScript isn't released.",
+                    HttpStatus.BAD_REQUEST
+                );
+            }
+        }
+        const updated = await db
+            .update(insertables)
+            .set({ suggestedFeatureScriptId: featureScriptId })
+            .where(inLibrary(libraryId, insertableId))
+            .returning({ id: insertables.id });
+        if (updated.length === 0)
+            throw internalError("Insertable not found", HttpStatus.NOT_FOUND);
+
+        await bumpLibraryVersion(db, libraryId);
         return c.json({ success: true });
     }
 );
