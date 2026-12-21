@@ -24,8 +24,6 @@ export interface EnvironmentList {
     previews: LivePreview[];
     /** The Preview this browser opens; undefined for staging. */
     chosen?: PreviewName;
-    /** The seed's Preview is offered to the owner alone. */
-    canOpenSeed: boolean;
 }
 
 export const EnvironmentChoice = z.object({
