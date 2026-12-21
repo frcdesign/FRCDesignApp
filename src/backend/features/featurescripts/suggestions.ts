@@ -64,8 +64,7 @@ export const SUGGESTED_FEATURESCRIPTS: Readonly<
         [SPACERS_AND_STANDOFFS]: {
             "Custom Spacer": "026c5b9ce07c8175d44cd6f1",
             "Custom Round ID Spacer": "63e04ec3d41109c45fe72517",
-            "Custom Snap-On Hex Shaft Spacer": "0f28aa1406ce60249a1b89d1",
-            "Custom Spacer Stack": "cd611ff763c41a516c3ecde9"
+            "Custom Snap-On Hex Shaft Spacer": "0f28aa1406ce60249a1b89d1"
         }
     },
     robotShaft: {

@@ -1,3 +1,4 @@
+import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
 import { type InsertableOut } from "@backend/features/library/contract";
 import { Callout, CalloutButton } from "../../../components/callout";
@@ -5,7 +6,6 @@ import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { openFeatureScriptMenu } from "../open-featurescript-menu";
 import { useSuggestedFeatureScript } from "../queries";
-import { FeatureScriptIcon } from "./featurescript-icon";
 
 interface SuggestedFeatureScriptCalloutProps {
     insertable: InsertableOut;
@@ -32,12 +32,7 @@ export function SuggestedFeatureScriptCallout(
             text={m.featureScriptsSuggested({ name: feature.name })}
             action={
                 <CalloutButton
-                    icon={
-                        <FeatureScriptIcon
-                            iconUrl={feature.iconUrl}
-                            size={IconSize.SMALL}
-                        />
-                    }
+                    icon={<ArrowSquareOutIcon size={IconSize.SMALL} />}
                     onClick={() => {
                         onOpen();
                         openFeatureScriptMenu(feature);

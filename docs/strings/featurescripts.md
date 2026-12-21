@@ -38,10 +38,10 @@ messages.
 
 ## A part's insert menu
 
-| String                                           | Kind           | Where                          | When                              | Review    |
-| ------------------------------------------------ | -------------- | ------------------------------ | --------------------------------- | --------- |
-| "There's a FeatureScript for this part: {name}." | Callout        | Top of a part's insert menu    | A released feature makes the part | **⚑** New |
-| "Open"                                           | Callout button | In it, with the feature's icon | Same; opens the feature's popup   | **⚑** New |
+| String                                           | Kind           | Where                       | When                              | Review    |
+| ------------------------------------------------ | -------------- | --------------------------- | --------------------------------- | --------- |
+| "There's a FeatureScript for this part: {name}." | Callout        | Top of a part's insert menu | A released feature makes the part | **⚑** New |
+| "Open"                                           | Callout button | In it, with the launch icon | Same; opens the feature's popup   | **⚑** New |
 
 ## The owner's card
 
