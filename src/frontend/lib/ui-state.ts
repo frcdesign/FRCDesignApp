@@ -19,6 +19,12 @@ export enum Theme {
     LIGHT = "light"
 }
 
+/** How the insert menu picks a generated part's configuration: by its parameters, or from a list of every one. */
+export enum ConfigurationView {
+    FORM = "form",
+    LIST = "list"
+}
+
 /** Every folding section whose open state is remembered, on a page or in a card. */
 export enum SectionId {
     FAVORITES = "favorites",
@@ -63,6 +69,7 @@ interface UiState {
     /** Per library; a library with no entry has every vendor active. */
     vendorFilters: Partial<Record<LibraryId, Vendor[]>>;
     searchQuery: string;
+    configurationView: ConfigurationView;
     fasten: boolean;
     /** What an insert and fasten's picks are: circular edges, or faces with edges to exclude. */
     fastenSelectionMode: SelectionMode;
@@ -86,6 +93,7 @@ export const useUiState = create<UiState>()(
             sections: {},
             vendorFilters: {},
             searchQuery: "",
+            configurationView: ConfigurationView.FORM,
             fasten: true,
             seenHints: [],
             fastenSelectionMode: SelectionMode.LOCATIONS,

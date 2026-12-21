@@ -1,0 +1,216 @@
+/**
+ * A generated studio's configurations as a catalog: a row per part, a column
+ * per list parameter, as McMaster-Carr lays out a product's sizes.
+ */
+import {
+    type ConfigurationKey,
+    type ConfigurationResult,
+    type EnumParameter,
+    ParameterType,
+    type Selection
+} from "@backend/features/configurations/contract";
+import {
+    appliedValues,
+    toSelection
+} from "@backend/features/configurations/selection";
+import { getVendorName, type Vendor } from "@backend/features/library/vendors";
+
+/** The column a studio without a Vendor parameter shows its one vendor in. */
+export const VENDOR_COLUMN_ID = "vendor";
+
+export interface CatalogColumn {
+    id: string;
+    name: string;
+    /** Every option's name, in the parameter's order. */
+    options: string[];
+}
+
+export interface CatalogRow {
+    /** Unique within its studio. */
+    id: string;
+    selection: Selection;
+    configurationKey: ConfigurationKey;
+    name?: string;
+    partNumber?: string;
+    url?: string;
+    /** Each column's option name; absent where the parameter is hidden. */
+    cells: Partial<Record<string, string>>;
+    /** Each cell's position among its column's options, which it sorts by. */
+    ranks: Partial<Record<string, number>>;
+}
+
+export interface Catalog {
+    columns: CatalogColumn[];
+    rows: CatalogRow[];
+}
+
+function isVendorParameter(parameter: { name: string }): boolean {
+    return parameter.name.toLowerCase() === "vendor";
+}
+
+/** The column of a part's vendor, whether a parameter or the studio's one vendor. */
+export function isVendorColumn(column: CatalogColumn): boolean {
+    return column.id === VENDOR_COLUMN_ID || isVendorParameter(column);
+}
+
+/** The id of the row for a configuration. */
+export function catalogRowId(configurationKey: ConfigurationKey): string {
+    // The default's key is empty.
+    return configurationKey || "default";
+}
+
+/**
+ * List parameters are what a part is chosen by; a role (color, tessellation)
+ * says how it's drawn, and a quantity is typed rather than picked.
+ */
+function catalogParameters(result: ConfigurationResult): EnumParameter[] {
+    return result.parameters.filter(
+        (parameter): parameter is EnumParameter =>
+            parameter.type === ParameterType.ENUM &&
+            parameter.role === undefined
+    );
+}
+
+/** `vendors` names the vendor of a studio with no Vendor parameter, when it has one. */
+export function toCatalog(
+    result: ConfigurationResult,
+    vendors: Vendor[]
+): Catalog {
+    const parameters = catalogParameters(result);
+    const fixedVendor =
+        !parameters.some(isVendorParameter) && vendors.length === 1
+            ? getVendorName(vendors[0])
+            : undefined;
+
+    const columns: CatalogColumn[] = [
+        ...(fixedVendor
+            ? [{ id: VENDOR_COLUMN_ID, name: "Vendor", options: [fixedVendor] }]
+            : []),
+        ...parameters.map((parameter) => ({
+            id: parameter.id,
+            name: parameter.name,
+            options: parameter.options.map((option) => option.name)
+        }))
+    ];
+    // Vendor goes first, wherever the studio declares it.
+    columns.sort(
+        (a, b) => Number(isVendorColumn(b)) - Number(isVendorColumn(a))
+    );
+
+    const rows = result.records.map((record): CatalogRow => {
+        const selection = toSelection(record.values, result.parameters);
+        const applied = appliedValues(selection, result.parameters);
+        const cells: CatalogRow["cells"] = {};
+        const ranks: CatalogRow["ranks"] = {};
+        if (fixedVendor) {
+            cells[VENDOR_COLUMN_ID] = fixedVendor;
+            ranks[VENDOR_COLUMN_ID] = 0;
+        }
+        for (const parameter of parameters) {
+            const value = applied[parameter.id];
+            const index = parameter.options.findIndex(
+                (option) => option.id === value
+            );
+            if (index >= 0) {
+                cells[parameter.id] = parameter.options[index].name;
+                ranks[parameter.id] = index;
+            }
+        }
+        return {
+            id: catalogRowId(record.configurationKey),
+            selection,
+            configurationKey: record.configurationKey,
+            name: record.name,
+            partNumber: record.partNumber,
+            url: record.url,
+            cells,
+            ranks
+        };
+    });
+
+    return { columns, rows: rows.sort((a, b) => compareRows(columns, a, b)) };
+}
+
+/** By each column's option order in turn, as a catalog lists sizes; hidden cells last. */
+function compareRows(
+    columns: CatalogColumn[],
+    a: CatalogRow,
+    b: CatalogRow
+): number {
+    for (const column of columns) {
+        const difference =
+            (a.ranks[column.id] ?? Infinity) - (b.ranks[column.id] ?? Infinity);
+        if (difference !== 0 && !Number.isNaN(difference)) return difference;
+    }
+    return 0;
+}
+
+/** The rows whose name, part number or cells hold every word of `query`. */
+export function searchCatalogRows(
+    catalog: Catalog,
+    query: string
+): CatalogRow[] {
+    const words = query
+        .toLowerCase()
+        .split(/\s+/)
+        .filter((word) => word.length > 0);
+    if (words.length === 0) return catalog.rows;
+    return catalog.rows.filter((row) => {
+        const text = [row.name, row.partNumber, ...Object.values(row.cells)]
+            .join(" ")
+            .toLowerCase();
+        return words.every((word) => text.includes(word));
+    });
+}
+
+/** Columns with more than one value among `rows`: the rest say nothing a row doesn't share. */
+export function varyingColumns(
+    columns: CatalogColumn[],
+    rows: CatalogRow[]
+): CatalogColumn[] {
+    return columns.filter(
+        (column) => new Set(rows.map((row) => row.cells[column.id])).size > 1
+    );
+}
+
+/** Each filtered column's chosen options; a column choosing none keeps every row. */
+export type CatalogChoices = Partial<Record<string, string[]>>;
+
+/** The rows holding one of each column's chosen options, but for `except`'s. */
+export function chosenRows(
+    rows: CatalogRow[],
+    choices: CatalogChoices,
+    except?: string
+): CatalogRow[] {
+    const chosen = Object.entries(choices).filter(
+        (entry): entry is [string, string[]] =>
+            entry[0] !== except && !!entry[1] && entry[1].length > 0
+    );
+    return rows.filter((row) =>
+        chosen.every(([id, options]) => {
+            const cell = row.cells[id];
+            return cell !== undefined && options.includes(cell);
+        })
+    );
+}
+
+export interface OptionCount {
+    option: string;
+    count: number;
+}
+
+/** How many of `rows` hold each of a column's options, for those some row holds, in the parameter's order. */
+export function optionCounts(
+    column: CatalogColumn,
+    rows: CatalogRow[]
+): OptionCount[] {
+    const counts = new Map<string, number>();
+    for (const row of rows) {
+        const cell = row.cells[column.id];
+        if (cell !== undefined) counts.set(cell, (counts.get(cell) ?? 0) + 1);
+    }
+    return column.options.flatMap((option) => {
+        const count = counts.get(option);
+        return count ? [{ option, count }] : [];
+    });
+}

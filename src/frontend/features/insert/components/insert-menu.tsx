@@ -2,7 +2,14 @@ import { ReactNode, useCallback, useEffect, useState } from "react";
 import { type Favorite } from "@backend/features/favorites/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { Button, Group, Stack, Tooltip } from "@mantine/core";
+import {
+    Box,
+    Button,
+    Group,
+    SegmentedControl,
+    Stack,
+    Tooltip
+} from "@mantine/core";
 import { PlusIcon } from "@phosphor-icons/react";
 import {
     AppModalBody,
@@ -36,7 +43,13 @@ import {
     Selection
 } from "@backend/features/configurations/contract";
 import { useFavorite } from "../../favorites/queries";
-import { updateUiState, useUiState } from "../../../lib/ui-state";
+import {
+    ConfigurationView,
+    updateUiState,
+    useUiState
+} from "../../../lib/ui-state";
+import { insertMenuSize, offersList } from "../insert-menu-size";
+import { ConfigurationList } from "../../generated-parts/components/configuration-list";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { useIsSignedIn } from "../../auth/access-level";
 import { Hint } from "@backend/features/hints/contract";
@@ -82,6 +95,9 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
     const { insertable, onSelectionChange, onInsert, source } = props;
     const favorite = useFavorite(insertable.id);
     const modal = useAppModal();
+    const configurationView = useUiState((state) => state.configurationView);
+    const isList =
+        offersList(insertable) && configurationView === ConfigurationView.LIST;
 
     const [selection, setSelection] = useState<
         PartialSelection | Selection | undefined
@@ -113,6 +129,11 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         setIsEdited(true);
     }, []);
 
+    const { setSize } = modal;
+    useEffect(() => {
+        setSize(insertMenuSize(insertable, configurationView));
+    }, [setSize, insertable, configurationView]);
+
     // So a relaunch reopens the configuration on screen.
     useEffect(() => {
         if (report) {
@@ -135,42 +156,90 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         );
     }
 
+    let body: ReactNode;
+    if (isList) {
+        body = (
+            <>
+                <ConfigurationList
+                    insertable={insertable}
+                    selectedKey={report?.configurationKey}
+                    onSelect={(picked) => {
+                        onEdit();
+                        setSelection(picked);
+                    }}
+                />
+                {canFasten && (
+                    <ParameterGrid>
+                        <FastenSection insertable={insertable} />
+                    </ParameterGrid>
+                )}
+                {/* Still settles the selection and reports it, for the title and the buttons. */}
+                <Box display="none">{parameters}</Box>
+            </>
+        );
+    } else if (canFasten) {
+        // Beside Fasten, the configuration is a group of its own
+        body = (
+            <ParameterGrid>
+                {parameters && (
+                    <ParameterGroup title={m.insertMenuConfiguration()}>
+                        {parameters}
+                    </ParameterGroup>
+                )}
+                <FastenSection insertable={insertable} />
+            </ParameterGrid>
+        );
+    } else {
+        body = parameters;
+    }
+
     return (
         <>
             <AppModalTop>
                 <Stack gap="sm">
+                    {offersList(insertable) && (
+                        <SegmentedControl
+                            size="xs"
+                            fullWidth
+                            value={configurationView}
+                            onChange={(value) =>
+                                updateUiState({
+                                    configurationView: value
+                                })
+                            }
+                            data={[
+                                {
+                                    value: ConfigurationView.FORM,
+                                    label: m.insertMenuViewForm()
+                                },
+                                {
+                                    value: ConfigurationView.LIST,
+                                    label: m.insertMenuViewList()
+                                }
+                            ]}
+                        />
+                    )}
                     {/* A generated part downloads without the app. */}
                     {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}
                     />
-                    <PreviewImageCard
-                        path={insertable.path}
-                        insertableId={insertable.id}
-                        microversionId={insertable.microversionId}
-                        largeThumbnailUrl={insertable.largeThumbnailUrl}
-                        configurationKey={configurationKey}
-                        selection={report?.selection ?? selection ?? {}}
-                        isGenerated={insertable.isGenerated}
-                    />
+                    {/* The list's rows say what each part is, and need the height. */}
+                    {!isList && (
+                        <PreviewImageCard
+                            path={insertable.path}
+                            insertableId={insertable.id}
+                            microversionId={insertable.microversionId}
+                            largeThumbnailUrl={insertable.largeThumbnailUrl}
+                            configurationKey={configurationKey}
+                            selection={report?.selection ?? selection ?? {}}
+                            isGenerated={insertable.isGenerated}
+                        />
+                    )}
                 </Stack>
             </AppModalTop>
-            <AppModalBody>
-                {canFasten ? (
-                    // Beside Fasten, the configuration is a group of its own
-                    <ParameterGrid>
-                        {parameters && (
-                            <ParameterGroup title={m.insertMenuConfiguration()}>
-                                {parameters}
-                            </ParameterGroup>
-                        )}
-                        <FastenSection insertable={insertable} />
-                    </ParameterGrid>
-                ) : (
-                    parameters
-                )}
-            </AppModalBody>
+            <AppModalBody>{body}</AppModalBody>
             <InsertMenuFooter
                 insertable={insertable}
                 favorite={favorite}

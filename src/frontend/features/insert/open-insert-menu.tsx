@@ -13,6 +13,7 @@ import {
     showInfoToast
 } from "../../lib/notifications";
 import { InsertMenuContent } from "./components/insert-menu";
+import { insertMenuSize } from "./insert-menu-size";
 import { MenuTitle } from "../../components/app-title";
 import { UseSource } from "@backend/features/analytics/usage";
 
@@ -54,7 +55,7 @@ export function openInsertMenu(props: OpenInsertMenuProps) {
     });
     openAppModal({
         title: <MenuTitle name={insertable.name} />,
-        size: 500,
+        size: insertMenuSize(insertable),
         onClose: () => {
             updateUiState(NO_OPEN_MENU);
             if (!didInsert) {

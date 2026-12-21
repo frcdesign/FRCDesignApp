@@ -34,6 +34,7 @@ export function openAppModal(props: OpenAppModalProps): void {
 
 interface AppModalControls {
     setTitle: (title: ReactNode) => void;
+    setSize: (size: string | number) => void;
     close: () => void;
 }
 
@@ -44,6 +45,9 @@ export function useAppModal(): AppModalControls {
         () => ({
             setTitle: (title) => {
                 if (modalId) modals.updateModal({ modalId, title });
+            },
+            setSize: (size) => {
+                if (modalId) modals.updateModal({ modalId, size });
             },
             close: () => {
                 if (modalId) modals.close(modalId);

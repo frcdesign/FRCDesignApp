@@ -19,32 +19,35 @@ Parts modeled by hand aren't generated, whatever their configuration.
 
 ## Code map
 
-| Path                                                               | Role                                                                                          |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `src/backend/features/generated-parts/manifest.ts`                 | `parseRecords`, `GeneratedFeature`: a studio's records and feature, as its release holds them |
-| `src/backend/features/generated-parts/records.ts`                  | `generatedConfiguration`: a studio's records as placement stores them                         |
-| `src/backend/features/generated-parts/render-contract.ts`          | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe   |
-| `src/backend/features/generated-parts/parts-cache.ts`              | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`    |
-| `src/backend/features/generated-parts/generated-part.ts`           | `generatedPartOf`: an insertable's release and studio                                         |
-| `src/backend/features/generated-parts/render-routes.ts`            | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache  |
-| `src/backend/features/generated-parts/render-ticket.ts`            | `signTicket`, `verifyTicket`, `spendTicket`                                                   |
-| `src/backend/features/generated-parts/renderer-container.ts`       | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`             |
-| `containers/renderer/`                                             | The renderer Container's image and server                                                     |
-| `src/frontend/features/generated-parts/renderer.ts`                | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in      |
-| `src/frontend/features/generated-parts/queries.ts`                 | `useMeshQuery`: a configuration's model, rendered here on a miss                              |
-| `src/frontend/features/generated-parts/components/part-model.tsx`  | `PartModel`, `PartModelPreview`: the model in place of the large thumbnail                    |
-| `src/frontend/features/generated-parts/components/part-viewer.tsx` | `PartViewer`: the three.js viewer, loaded with the first model shown                          |
-| `src/frontend/features/generated-parts/worker-client.ts`           | `renderInWorker`: the shared worker, replaced after a crash                                   |
-| `src/frontend/features/generated-parts/render-worker.ts`           | The Web Worker running the renderer                                                           |
-| `fs/src/cli/render-part.ts`                                        | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`         |
-| `fs/src/cli/render-source.ts`                                      | `renderSource`: the render source a release record carries                                    |
-| `fs/src/cli/page-mesh.ts`                                          | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                              |
-| `src/backend/features/mass-analysis/generated-mass.ts`             | `withGeneratedMasses`: a generated part's mass from its render                                |
-| `src/backend/features/releases/place.ts`                           | `placeReleasedSets`: each studio placed from its set's release record                         |
-| `src/backend/features/load/load-insertable.ts`                     | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                   |
-| `src/backend/features/generated-parts/studios.ts`                  | `StudioLocation`; client-safe                                                                 |
-| `src/frontend/components/generated-badge.tsx`                      | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header             |
-| `src/frontend/features/build-status/components/build-status.tsx`   | Leaves out the configuration section for a generated part, which indexes every configuration  |
+| Path                                                                      | Role                                                                                              |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/backend/features/generated-parts/manifest.ts`                        | `parseRecords`, `GeneratedFeature`: a studio's records and feature, as its release holds them     |
+| `src/backend/features/generated-parts/records.ts`                         | `generatedConfiguration`: a studio's records as placement stores them                             |
+| `src/backend/features/generated-parts/render-contract.ts`                 | The parts cache's keys, `RENDERER_VERSION`, and the ticket and upload contract; client-safe       |
+| `src/backend/features/generated-parts/parts-cache.ts`                     | `cachedConfigurations`, `missingKinds`, `putPartFile`, `serveCachedFile`, `cachedMetadata`        |
+| `src/backend/features/generated-parts/generated-part.ts`                  | `generatedPartOf`: an insertable's release and studio                                             |
+| `src/backend/features/generated-parts/render-routes.ts`                   | Render tickets, uploads, and the render source, meshes and OpenCascade served from the cache      |
+| `src/backend/features/generated-parts/render-ticket.ts`                   | `signTicket`, `verifyTicket`, `spendTicket`                                                       |
+| `src/backend/features/generated-parts/renderer-container.ts`              | `PartRenderer`, the Durable Object running the renderer Container; `queueRenders`                 |
+| `containers/renderer/`                                                    | The renderer Container's image and server                                                         |
+| `src/frontend/features/generated-parts/renderer.ts`                       | `renderMissing`: the browser's render, kept in Cache Storage and uploaded when signed in          |
+| `src/frontend/features/generated-parts/queries.ts`                        | `useMeshQuery`: a configuration's model, rendered here on a miss                                  |
+| `src/frontend/features/generated-parts/components/part-model.tsx`         | `PartModel`, `PartModelPreview`: the model in place of the large thumbnail                        |
+| `src/frontend/features/generated-parts/components/part-viewer.tsx`        | `PartViewer`: the three.js viewer, loaded with the first model shown                              |
+| `src/frontend/features/generated-parts/worker-client.ts`                  | `renderInWorker`: the shared worker, replaced after a crash                                       |
+| `src/frontend/features/generated-parts/catalog.ts`                        | `toCatalog`, `searchCatalogRows`, `chosenRows`, `optionCounts`: a studio's configurations as rows |
+| `src/frontend/features/generated-parts/components/configuration-list.tsx` | `ConfigurationList`: the insert menu's List, on `@mantine/data-grid`                              |
+| `src/frontend/features/insert/insert-menu-size.ts`                        | `offersList`, `insertMenuSize`: which parts offer List, and the menu's width for each view        |
+| `src/frontend/features/generated-parts/render-worker.ts`                  | The Web Worker running the renderer                                                               |
+| `fs/src/cli/render-part.ts`                                               | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`             |
+| `fs/src/cli/render-source.ts`                                             | `renderSource`: the render source a release record carries                                        |
+| `fs/src/cli/page-mesh.ts`                                                 | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                                  |
+| `src/backend/features/mass-analysis/generated-mass.ts`                    | `withGeneratedMasses`: a generated part's mass from its render                                    |
+| `src/backend/features/releases/place.ts`                                  | `placeReleasedSets`: each studio placed from its set's release record                             |
+| `src/backend/features/load/load-insertable.ts`                            | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                       |
+| `src/backend/features/generated-parts/studios.ts`                         | `StudioLocation`; client-safe                                                                     |
+| `src/frontend/components/generated-badge.tsx`                             | `GeneratedBadge`: the FeatureScript mark, blue, in the build status card's header                 |
+| `src/frontend/features/build-status/components/build-status.tsx`          | Leaves out the configuration section for a generated part, which indexes every configuration      |
 
 Each set's definition is a TypeScript module beside its FeatureScript. For the fasteners it's
 `featurescripts/fasteners/fastenerTables.ts`, which writes three things from
@@ -162,6 +165,9 @@ uploaded, by `<ticket id>:<kind>`, for the ticket's 15 minutes.
 **Cache Storage** `generated-parts`, in each browser: the files it rendered,
 kept so a failed upload needn't render again.
 
+**UI state** `configurationView`, in each browser: whether the insert menu
+opens a generated part on Configure or List.
+
 ## Flows
 
 ### Placing a generated set
@@ -264,6 +270,42 @@ or microversion. A release rebuilds every studio, which changes each.
    [parts.md](../featurescripts/parts.md)). Each group of its frontend document
    is placed again, and Auto Assembly reads the new catalog, with no deploy.
 
+### Picking from a list
+
+The insert menu of a configurable generated part offers **Configure** and
+**List** at its top (`offersList`). The choice is `configurationView` in the UI
+state, so the next such part opens on it. List lays the part's configurations
+out as McMaster-Carr does:
+
+1. The menu widens to 860 (`insertMenuSize`), and drops the preview. It opens
+   at that width when List was the last choice.
+2. `toCatalog` makes a row of each record, from `GET /api/configuration`,
+   which a generated part answers with every configuration. Each list
+   parameter without a role is a column, its cells the option names. A cell
+   is empty where the parameter is hidden.
+3. A studio without a Vendor parameter, made by one vendor, gets a Vendor
+   column naming it. Vendor is the first column, and shows each row's vendor
+   as a tag: a known vendor's code, or Generic.
+4. Rows sort by each column's option order in turn, and so does a clicked
+   column: 1/2 in before 1-1/4 in.
+5. The filters sit beside the rows, or above them, two to a row, in a narrow
+   panel. A search box keeps the rows holding every word
+   (`searchCatalogRows`). Vendor is always a filter; any other column is
+   while the search leaves it more than one value.
+6. Each filter lists the options some row holds, counting the rows each
+   would keep under the other filters (`optionCounts`). A column shows only
+   while the rows shown still differ in it, but Vendor always shows.
+7. Clicking a row sets the menu's selection to the row's. The parameters,
+   hidden, settle it as Configure would, and the row they settle on is
+   marked. Insert, Download and Favorite act on it as in Configure.
+
+With Fasten on offer, its section follows the list. A list of more than 200
+rows is virtualized.
+
+Each row starts with an image icon. Hovering it shows that row's preview, as
+Configure shows it. Rows show no thumbnails of their own: a miss would start
+a render per row, where a hover starts one.
+
 ### Indicator
 
 The build status carries `isGenerated`. It puts `GeneratedBadge` beside the
@@ -294,6 +336,11 @@ insert and fasten switch. The library list's rows don't mark it.
   renderer Container, writes the parts cache.
 - A file under a renderer version is that renderer's: a browser or Container
   running another writes nothing.
+- A list row is one record, and picking it sets the menu's selection to that
+  record's. The list's columns are its studio's list parameters, Vendor first
+  and the rest in Onshape's order.
+- The hidden parameters settle every pick, so List and Configure insert the
+  same selection for the same row.
 
 ## Failure and recovery
 
@@ -325,6 +372,13 @@ insert and fasten switch. The library list's rows don't mark it.
   the records need no app deploy, and a new part set needs no app change.
 - **The catalog is stored with the release.** What Auto Assembly offers is the
   last release posted, with no load.
+- **The list reads the configuration, not the release.** A row is what
+  `GET /api/configuration` answers, so any generated part set gets a list
+  with no app change. Its columns are the studio's parameters, so a part
+  set's dialog and its list can't disagree.
+- **List is a view of the insert menu, not of the group.** Picking a part
+  starts from the menu either way, and its buttons stay the same. A pick
+  records no use of its own: the insert or download it leads to does.
 - **Rendered by the app's own renderer, never Onshape.** The files are what
   `fs render` draws from the release's FeatureScripts. A part looks and
   measures the same everywhere, and costs no API calls.
