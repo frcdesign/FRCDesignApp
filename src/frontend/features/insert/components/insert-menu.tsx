@@ -21,6 +21,7 @@ import { FavoriteButton } from "../../favorites/components/favorite-button";
 import { MenuButton } from "../../../components/app-menu";
 import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
+import { SuggestedFeatureScriptCallout } from "../../featurescripts/components/suggested-featurescript-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
 import { ConfigurationWrapper, type SelectionReport } from "./configurations";
 import { ResetConfigurationButton } from "./reset-configuration-button";
@@ -143,6 +144,10 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
                         insertableId={insertable.id}
+                        onOpen={() => modal.close()}
+                    />
+                    <SuggestedFeatureScriptCallout
+                        insertable={insertable}
                         onOpen={() => modal.close()}
                     />
                     <PreviewImageCard

@@ -68,6 +68,7 @@ const FEATURE: FeatureScriptOut = {
         versionId: "v-1",
         elementId: "e-frame"
     },
+    featureType: "robotFrame",
     name: "Robot frame",
     description: "Add tube.",
     isVisible: true,

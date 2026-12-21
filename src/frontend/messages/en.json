@@ -1113,6 +1113,8 @@
     "featureScriptsUnfavoriteFailed": "Failed to unfavorite {name}.",
     "featureScriptsAddShort": "Add",
     "featureScriptsAddInAssembly": "FeatureScripts can only be added to Part Studios.",
+    "featureScriptsSuggested": "There's a FeatureScript for this part: {name}.",
+    "featureScriptsSuggestedOpen": "Open",
     "insertQuickInsert": "Insert",
     "insertQuickDerive": "Derive",
     "insertCannotDeriveAssembly": "Assemblies can't be derived into a Part Studio.",

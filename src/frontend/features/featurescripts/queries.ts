@@ -8,6 +8,7 @@ import {
     useQueryClient
 } from "@tanstack/react-query";
 import {
+    isHidden,
     type AddFeatureScriptIn,
     type AddFeatureScriptOut,
     type FeatureScriptFavoritesOut,
@@ -15,6 +16,7 @@ import {
     type FeatureScriptsOut,
     type FeatureScriptStatsOut
 } from "@backend/features/featurescripts/contract";
+import { suggestedFeatureType } from "@backend/features/featurescripts/suggestions";
 import { AccessLevel } from "@backend/features/auth/access-level";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
@@ -64,6 +66,27 @@ export function useFeatureScriptsQuery() {
     // Loaded by the route before anything reading this renders.
     const version = useQuery(getFeatureScriptsVersionQuery());
     return useQuery(getFeatureScriptsQuery(version.data ?? 0));
+}
+
+/** The released feature that makes a library part, if the caller sees it; fetched only for such a part. */
+export function useSuggestedFeatureScript(
+    documentId: string,
+    elementId: string
+): FeatureScriptOut | undefined {
+    const featureType = suggestedFeatureType(documentId, elementId);
+    const isOwner = useIsOwner();
+    const version = useQuery({
+        ...getFeatureScriptsVersionQuery(),
+        enabled: featureType !== undefined
+    });
+    const { data } = useQuery({
+        ...getFeatureScriptsQuery(version.data ?? 0),
+        enabled: featureType !== undefined && version.data !== undefined
+    });
+    const feature = data?.features.find(
+        (each) => each.featureType === featureType
+    );
+    return feature && (isOwner || !isHidden(feature)) ? feature : undefined;
 }
 
 /** The Feature Studio in the version its feature is added from. */

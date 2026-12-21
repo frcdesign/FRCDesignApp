@@ -11,7 +11,9 @@ grouped by category, such as Lightening or Parts. It shows each one by its icon 
 signed-in person favorite it, opens it onto
 its example Part Studio's thumbnail as a hero image, adds its feature to the
 open Part Studio in one click, opens its Feature Studio or its source on
-GitHub, and takes feedback on it, as a part's **Report an issue** does. What it
+GitHub, and takes feedback on it, as a part's **Report an issue** does. A
+library part that a released feature makes points at that feature from its
+insert menu. What it
 knows of each feature comes from its release record, which `fs` posts to the
 app ([releases.md](./releases.md)). A released feature is added from its
 record's `source`, and shows the example its record names. Its category and
@@ -96,6 +98,18 @@ const CATEGORIES: readonly CategoryFeatures[];
 function placementOf(featureType: string): Placement;
 ```
 
+`src/backend/features/featurescripts/suggestions.ts`
+
+```ts
+// Feature type → document → the part's name → its tab: the library parts each feature makes.
+const SUGGESTED_FEATURESCRIPTS: Readonly<Record<string, PartsByDocument>>;
+// The type of the feature that makes a part, by its document and tab.
+function suggestedFeatureType(
+    documentId: string,
+    elementId: string
+): string | undefined;
+```
+
 `src/backend/lib/onshape/objects/custom-feature.ts`
 
 ```ts
@@ -129,6 +143,8 @@ interface FeatureScriptOut {
     elementId: string;
     /** What a Part Studio adds and **Get FeatureScript** opens: its release's `source`. */
     addedFrom: VersionedStudio;
+    /** The exported constant, e.g. `robotFrame`, which `categories.ts` and `suggestions.ts` name it by. */
+    featureType: string;
     name: string;
     description: string;
     /** Absent for a feature no category lists. */
@@ -185,6 +201,11 @@ interface AddFeatureScriptOut {
 
 ```ts
 function useFeatureScriptsQuery(): UseQueryResult<FeatureScriptsOut>;
+// The released feature that makes a library part, if the caller sees it; fetched only for such a part.
+function useSuggestedFeatureScript(
+    documentId: string,
+    elementId: string
+): FeatureScriptOut | undefined;
 // Posts the add, then sends Onshape `openFeatureDialog` for the new feature.
 function useAddFeatureScriptMutation(
     feature: FeatureScriptOut
@@ -258,6 +279,9 @@ Under `src/frontend/features/featurescripts/components/`:
   `GET /api/featurescripts/stats`, fetched only while it is open. The sections
   open and close with the admin card's, as one setting. Nothing for anyone
   else.
+- `suggested-featurescript-callout.tsx` — `SuggestedFeatureScriptCallout`,
+  the callout at the top of a part's insert menu naming the feature that
+  makes it, with an **Open** button.
 - `featurescript-icon.tsx` — the icon as an `<img>`, or the generic puzzle
   piece.
 
@@ -315,6 +339,8 @@ thumbnails left out ([releases.md](./releases.md#storage)).
 
 **Source**: `categories.ts`, the categories and each one's features in order,
 bundled with the Worker. Each environment shows its own branch's arrangement.
+`suggestions.ts`, the library parts each feature makes, bundled with the
+client.
 
 **Configuration**: `FEATURESCRIPTS_DOCUMENT_ID`, the frontend document, in
 `wrangler.jsonc`'s vars.
@@ -457,6 +483,29 @@ is. In an assembly the row's **Add**, the popup's **Add to Part Studio** and the
 menu item are disabled, the buttons saying on hover that FeatureScripts can only
 be added to Part Studios.
 
+### Suggesting a feature for a part
+
+A library part a released feature can make, such as a hex shaft spacer or a
+box tube, points at that feature from the top of its insert menu.
+
+1. `suggestions.ts` lists the parts each feature makes, by feature type. A
+   part is named by its document and tab, which outlast versions. It covers
+   FRCDesign Lib and Config Lib, not MKCAD.
+2. A part is listed only when the feature makes all of it. Pinions with a
+   motor bore and shifter gears are left out, since robotGear and robotPulley
+   cut only hex, round and spline bores.
+3. The insert menu's `SuggestedFeatureScriptCallout` looks the part up with
+   `suggestedFeatureType`. Only for a listed part does it read the
+   FeatureScripts list, under its cache version, to find the feature.
+4. It shows "There's a FeatureScript for this part: {name}." with an **Open**
+   button. **Open** closes the insert menu and opens the feature's popup
+   (`openFeatureScriptMenu`), where it can be added.
+5. Nothing shows for a feature not in the list, a feature hidden from the
+   caller, or in an assembly, which takes no Part Studio feature.
+
+Every entry point to a part (browsing, search, favorites, recents) opens the
+same insert menu, so each shows the callout.
+
 ### Opening the example
 
 **Open example** opens the example Part Studio in the frontend workspace the
@@ -565,6 +614,8 @@ short has little use for them.
   it.
 - A feature's category and place are its `categories.ts` entry's; nothing
   else sets them.
+- A part's suggested feature is its `suggestions.ts` entry's, and names only
+  a feature `categories.ts` lists. A part is listed under one feature at most.
 - Favorites are a person's own: every favorite route answers for the caller
   alone, and the list is never cached.
 - Only the owner shows or hides a feature, and no record writes
@@ -580,6 +631,7 @@ short has little use for them.
 | An example is modeled after its release         | The old thumbnail                                   | Release again, or `fs post`                                 |
 | A record has no icon                            | `NO_ICON`; the generic icon                         | Its next release writes it                                  |
 | A feature is new to the list                    | Last, under **Other**, with `NO_CATEGORY`           | Add it to `categories.ts`                                   |
+| A library tab a suggestion names is remade      | Its new tab shows no callout                        | Put the new tab's id in `suggestions.ts`                    |
 | A record is posted before examples were in them | The row keeps no example: `NO_EXAMPLE`              | `fs post --all`                                             |
 | Onshape refuses the feature at its defaults     | The add fails, toasted                              | Unverified; see the open questions                          |
 
@@ -636,6 +688,19 @@ Type Description"` is already written for every released feature, and is
   the client then opens its dialog with `openFeatureDialog`, which leaves the
   person where clicking the feature in Onshape's toolbar would.
 - **Filtered on the client.** A few dozen features need no search index.
+- **Suggestions in source, matched on the client.** The parts each feature
+  makes change only when a feature or a library does, and want review like
+  `categories.ts`. Matching in the client keeps the libraries' cached
+  responses unchanged, and leaves the FeatureScripts list unread for every
+  other part.
+- **Suggested, not converted.** The library parts a feature makes stay as
+  they are, modeled by hand. The callout points at the feature instead of
+  backing those parts with it.
+- **No callout in an assembly.** Someone inserting into an assembly wants the
+  part, and the feature could only be added to a Part Studio.
+- **A suggestion's add is a plain add.** Opening the popup from a part isn't
+  counted, as no open is; an add from it records `FEATURE_ADD` like any
+  other.
 - **Categories from the document's folders.** The frontend document is what
   people browse in Onshape too, and its folders already sort it; reading them
   keeps one arrangement for both, with no list of categories to keep in step in

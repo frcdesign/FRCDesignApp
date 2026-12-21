@@ -36,6 +36,13 @@ messages.
 | "Failed to add {name}."                                                          | Error toast       |                            | Onshape refused it, without a worded reason          | **⚑** New |
 | "Onshape timed out while adding. If your feature doesn't appear, file a report." | Error toast       |                            | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
 
+## A part's insert menu
+
+| String                                           | Kind           | Where                          | When                                                                | Review    |
+| ------------------------------------------------ | -------------- | ------------------------------ | ------------------------------------------------------------------- | --------- |
+| "There's a FeatureScript for this part: {name}." | Callout        | Top of a part's insert menu    | A released feature makes the part, and the target isn't an assembly | **⚑** New |
+| "Open"                                           | Callout button | In it, with the feature's icon | Same; opens the feature's popup                                     | **⚑** New |
+
 ## The owner's card
 
 A status icon beside each row's name and in the popup's footer, opening a hover

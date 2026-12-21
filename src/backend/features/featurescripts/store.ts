@@ -73,6 +73,7 @@ function featureScriptOut(
             versionId: row.sourceVersionId,
             elementId: row.sourceElementId
         },
+        featureType: row.featureType,
         name: row.name,
         description: row.description,
         category,

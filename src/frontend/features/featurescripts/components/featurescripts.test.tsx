@@ -11,6 +11,7 @@ import {
 } from "@backend/features/featurescripts/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import { type InsertableOut } from "@backend/features/library/contract";
 import {
     createTestQueryClient,
     renderWithProviders
@@ -42,10 +43,15 @@ vi.mock("../../../lib/api-client", () => ({
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
 }));
+// Opened through Mantine's modals, which these renders have no provider for.
+const openFeatureScriptMenu = vi.hoisted(() => vi.fn());
+vi.mock("../open-featurescript-menu", () => ({ openFeatureScriptMenu }));
 const { FeatureScriptMenu } = await import("./featurescript-menu");
 const { FeatureScriptList } = await import("./featurescript-list");
 const { FeatureScriptSearchBar } = await import("./featurescript-search-bar");
 const { loadFeatureScripts } = await import("../queries");
+const { SuggestedFeatureScriptCallout } =
+    await import("./suggested-featurescript-callout");
 const { queryClient: appQueryClient } =
     await import("../../../lib/query-client");
 
@@ -53,6 +59,7 @@ const FRAME: FeatureScriptOut = {
     id: "frame",
     elementId: "e-frame",
     addedFrom: { documentId: "frontend", versionId: "v-1", elementId: "e-frame" },
+    featureType: "robotFrame",
     name: "Robot frame",
     description: "Add tube along an edge.\nOr extrude it from a point.",
     isVisible: true,
@@ -181,6 +188,7 @@ function feature(
             versionId: "v-1",
             elementId: `e-${id}`
         },
+        featureType: id,
         name,
         description: `${name}.`,
         category,
@@ -445,5 +453,92 @@ describe("loadFeatureScripts", () => {
         expect(apiGet).toHaveBeenCalledWith("/featurescripts", {
             cacheId: 3
         });
+    });
+});
+
+describe("SuggestedFeatureScriptCallout", () => {
+    // FRCDesign Lib's Custom Spacer, which Robot spacer makes.
+    const SPACER_PART: InsertableOut = {
+        id: "ins",
+        elementId: "026c5b9ce07c8175d44cd6f1",
+        groupId: "group",
+        documentId: "c4dcc85e670893bc8e75e785",
+        versionId: "ver",
+        path: {
+            documentId: "c4dcc85e670893bc8e75e785",
+            instanceType: "v",
+            instanceId: "ver",
+            elementId: "026c5b9ce07c8175d44cd6f1"
+        },
+        name: "Custom Spacer",
+        microversionId: "mv",
+        isVisible: true,
+        supportsFasten: false,
+        elementType: ElementType.PART_STUDIO,
+        isConfigurable: true,
+        isGenerated: false,
+        vendors: []
+    };
+    const SPACER: FeatureScriptOut = {
+        ...feature("spacer", "Robot spacer", FeatureScriptCategory.PARTS),
+        featureType: "robotSpacer"
+    };
+
+    function renderCallout(
+        insertable: InsertableOut,
+        features: FeatureScriptOut[] = [SPACER]
+    ) {
+        const onOpen = vi.fn();
+        const queryClient = createTestQueryClient();
+        seedVersions(queryClient);
+        queryClient.setQueryData<FeatureScriptsOut>(
+            featureScriptsQueryKey(0),
+            { documentId: "frontend", workspaceId: "w-1", features }
+        );
+        renderWithProviders(
+            <SuggestedFeatureScriptCallout
+                insertable={insertable}
+                onOpen={onOpen}
+            />,
+            queryClient
+        );
+        return onOpen;
+    }
+
+    afterEach(() => {
+        openFeatureScriptMenu.mockReset();
+    });
+
+    it("opens the FeatureScript that makes the part, closing the menu first", async () => {
+        const user = userEvent.setup();
+        useOnshapeLaunch.setState(PART_STUDIO);
+        const onOpen = renderCallout(SPACER_PART);
+
+        expect(
+            screen.getByText(
+                "There's a FeatureScript for this part: Robot spacer."
+            )
+        ).toBeTruthy();
+        await user.click(screen.getByRole("button", { name: "Open" }));
+        expect(onOpen).toHaveBeenCalled();
+        expect(openFeatureScriptMenu).toHaveBeenCalledWith(SPACER);
+    });
+
+    it("shows standalone", () => {
+        renderCallout(SPACER_PART);
+        expect(screen.getByRole("button", { name: "Open" })).toBeTruthy();
+    });
+
+    it("shows nothing in an assembly, which takes no feature", () => {
+        useOnshapeLaunch.setState(ASSEMBLY);
+        renderCallout(SPACER_PART);
+        expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
+    });
+
+    it("shows nothing for a part no feature makes, or a feature a user can't see", () => {
+        renderCallout({ ...SPACER_PART, elementId: "other" });
+        renderCallout(SPACER_PART, [{ ...SPACER, isVisible: false }]);
+        renderCallout(SPACER_PART, []);
+        expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
     });
 });
