@@ -543,6 +543,9 @@ export async function featureScriptRecordAt(
     const document = frontendDocument(workspace);
     const remote = workspace.remoteFor(document);
     const named = (studio: RemoteStudio): boolean => studio.name === studioName || studio.name === deprecatedName(studioName);
+    // A studio taken out of the frontend's workspace is still in the versions before
+    const current = (await remote.listStudios(await workspace.instanceOf(document))).find(named);
+    if (current === undefined) throw new NoFrontendStudioError(document, studioName);
     let source: InstancePath;
     let sourceVersion = backendVersion;
     let sourceStudio: RemoteStudio | undefined;
@@ -550,7 +553,7 @@ export async function featureScriptRecordAt(
     if (app === App.STAGING) {
         source = backendInstance;
         sourceStudio = backendStudio;
-        frontendStudio = (await remote.listStudios(await workspace.instanceOf(document))).find(named);
+        frontendStudio = current;
     } else {
         sourceVersion = await frontendVersionOf(workspace, document, backendVersion);
         source = atVersion(await workspace.instanceOf(document), sourceVersion);

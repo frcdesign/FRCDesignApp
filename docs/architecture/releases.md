@@ -302,8 +302,10 @@ holds both tokens.
 `fs post NAME --to <app>` posts a release again, rebuilt from its version:
 for a post that failed, or an environment that missed one. `fs post --all
 --to <app>` posts every release the app has, as the first posts did. It
-skips a FeatureScript whose Feature Studio the frontend no longer has under
-that release's name, such as a feature renamed since.
+skips a FeatureScript whose Feature Studio the frontend's workspace no
+longer has under that release's name, such as a feature renamed or deleted
+since. Production's skips it too, though the version it was released at
+holds it.
 
 ### Pushing from a Preview
 

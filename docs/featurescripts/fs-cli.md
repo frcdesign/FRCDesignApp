@@ -299,8 +299,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   production's, and for a part set's, 1 per Part Studio to read its configuration. A FeatureScript's: up to 3 more to
   find its example (the frontend's tabs and Part Studios) and 2 for its thumbnails, which `fs publish` spends again for
   staging's.
-- `fs post`: as a release record, plus 1 or 2 to list versions, 1 to list a version's tabs and 1 to read a FeatureScript's
-  code. `--all`: that for each release, and 1 to list each frontend's versions for production.
+- `fs post`: as a release record, plus 1 or 2 to list versions, 1 or 2 to list tabs (the frontend workspace's, and
+  production's version's) and 1 to read a FeatureScript's code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -765,8 +765,9 @@ The release is done in Onshape before its record is made, so a record that fails
 with the command that sends it again, and the release still succeeds. That command, `fs post`, makes the record again
 from NAME's latest release (production's: the latest its frontend has), writes it, and posts it. `--all` does that for
 every FeatureScript and part set the app has a release of, deprecated ones too, going on past one that fails; it's
-how the apps were given the releases made before posting. It skips a FeatureScript whose Feature Studio the frontend no
-longer has, under that release's name: one renamed or taken out since. The app can't list it.
+how the apps were given the releases made before posting. It skips a FeatureScript whose Feature Studio the frontend's
+workspace no longer has, under that release's name: one renamed or taken out since, even if the version it was released
+at holds it. The app can't list it.
 
 ```
 npm run fs -- post fasteners --to staging
