@@ -24,7 +24,7 @@
  * length is sold both ways, and is partly threaded otherwise. The screws of vendors whose stores list them (`STORES`:
  * WCP and AndyMark) come from their stores instead (vendor/stores.json), since a store is current where the group may
  * not be. `npx tsx featurescripts/fasteners/fastenerTables.ts fetch` refreshes both. Generic offers every screw length
- * any vendor makes, and every washer any vendor makes besides SAE ones, without part numbers.
+ * any vendor makes, black and stainless, and every washer any vendor makes besides SAE ones, without part numbers.
  *
  * Each part has one mate connector, where it seats: FRCDesign fastens a screw or nut to the top edge of the washer it
  * sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
@@ -491,12 +491,21 @@ function stockedScrews(): Screws {
             }
         }
     }
-    // Generic: every length anyone makes, in the standard variant alone
+    // Generic: every length anyone makes, in each of its finishes
     for (const [[, size, head], lengths] of stocked.items()) {
         const generic = stocked.setDefault(["GENERIC", size!, head!], lengthsMap);
-        for (const length of lengths.keys()) generic.set(length, variantsMap([[STANDARD, new Stock()]]));
+        for (const length of lengths.keys()) generic.set(length, genericVariants());
     }
     return sortedScrews(stocked, variantOrder);
+}
+
+// Generic's screws' finishes, in both programs
+export const GENERIC_SCREW_FINISHES = ["BLACK", "STAINLESS"];
+
+function genericVariants(): Variants {
+    return variantsMap(
+        GENERIC_SCREW_FINISHES.map((finish) => [new Variant(finish), new Stock(null, null, finish === "STAINLESS" ? MATERIALS["Stainless Steel"]! : STEEL)])
+    );
 }
 
 export const SNAPSHOT = readJson(SNAPSHOT_PATH);
@@ -639,7 +648,7 @@ function andymarkMetricScrews(): Screws {
 export const METRIC_SCREW_FINISHES = ["STAINLESS", "ZINC_PLATED", "BLACK"];
 export const METRIC_FINISHES = ["ZINC_PLATED", "STAINLESS", "BLACK"];
 
-/** Generic offers every length any vendor makes, in the first finish alone. */
+/** Generic offers every length any vendor makes, stainless and black. */
 function metricScrews(): Screws {
     const stocked = screwsMap();
     for (const each of [mcmasterScrews(), gobildaScrews(), revScrews(), andymarkMetricScrews()]) {
@@ -647,9 +656,7 @@ function metricScrews(): Screws {
     }
     for (const [[, size, head], lengths] of stocked.items()) {
         const generic = stocked.setDefault(["GENERIC", size!, head!], lengthsMap);
-        for (const length of lengths.keys()) {
-            generic.set(length, variantsMap([[new Variant(METRIC_SCREW_FINISHES[0]), new Stock(null, null, STAINLESS)]]));
-        }
+        for (const length of lengths.keys()) generic.set(length, genericVariants());
     }
     return sortedScrews(stocked, (variant) => [indexOf(METRIC_SCREW_FINISHES, variant.finish), variant.fullThread]);
 }
@@ -1214,7 +1221,7 @@ export const METRIC_PLAIN_FINISH = "ZINC_PLATED";
 
 /**
  * e.g. `#10-32 x 1/2 in Button Head Screw`, or `... Socket Head Screw (Fully threaded)` beyond the standard. A metric
- * one is by its size alone, and says its finish but for Generic's, which comes in one: `M4 x 10 mm Socket Head Screw
+ * one is by its size alone, and says its finish but for Generic's stainless: `M4 x 10 mm Socket Head Screw
  * (Stainless steel)`.
  */
 export function screwName(size: string, head: string, length: Length, variant: Variant = STANDARD, vendor = "GENERIC"): string {
@@ -1223,7 +1230,8 @@ export function screwName(size: string, head: string, length: Length, variant: V
         return String(variant) === String(STANDARD) ? name : `${name} (${variant.name})`;
     }
     const name = `${SIZES_BY_ID[size]!.holeTableSize} x ${lengthName(length)} ${HEAD_NAMES[head]} Screw`;
-    const words = [...(vendor === "GENERIC" ? [] : [FINISH_NAMES[variant.finish]!]), ...(variant.fullThread ? ["fully threaded"] : [])].map(
+    const plain = vendor === "GENERIC" && variant.finish === METRIC_SCREW_FINISHES[0];
+    const words = [...(plain ? [] : [FINISH_NAMES[variant.finish]!]), ...(variant.fullThread ? ["fully threaded"] : [])].map(
         (word, index) => (index === 0 ? word.slice(0, 1).toUpperCase() + word.slice(1) : word)
     );
     return words.length ? `${name} (${words.join(", ")})` : name;
