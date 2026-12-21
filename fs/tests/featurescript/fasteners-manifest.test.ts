@@ -532,6 +532,7 @@ describe("rivets", () => {
             "GENERIC IN_1_8",
             "GENERIC IN_5_32",
             "GENERIC IN_3_16",
+            "MCMASTER IN_3_16",
             "REV IN_3_16",
             "WCP IN_5_32",
             "WCP IN_3_16",
@@ -548,7 +549,12 @@ describe("rivets", () => {
             );
         expect(record("GENERIC", "IN_3_16", "GRIP_1_4")).toMatchObject({
             name: "3/16 in Rivet (3/16 to 1/4 in grip)",
-            material: "Aluminum - 6061"
+            material: "Aluminum - 5052"
+        });
+        expect(record("MCMASTER", "IN_3_16", "GRIP_876_1000")).toMatchObject({
+            name: "3/16 in Rivet (0.876 to 1.000 in grip)",
+            partNumber: "97447A072",
+            url: "https://www.mcmaster.com/97447A072/"
         });
         expect(record("WCP", "IN_3_16", "GRIP_125_250")).toMatchObject({
             name: "3/16 in Rivet (0.125 to 0.250 in grip)",
@@ -556,8 +562,8 @@ describe("rivets", () => {
         });
         expect(record("REV", "IN_3_16", "GRIP_251_375").partNumber).toBe("REV-29-2972-PK100");
         // AndyMark sells this grip in aluminum and steel, and the other two 3/16 in grips in steel alone
-        expect(record("ANDYMARK", "IN_1_8", "GRIP_251_312")).toMatchObject({ partNumber: "am-1363", material: "Aluminum - 6061" });
-        expect(record("ANDYMARK", "IN_3_16", "GRIP_126_250")).toMatchObject({ partNumber: "am-1226", material: "Steel" });
+        expect(record("ANDYMARK", "IN_1_8", "GRIP_251_312")).toMatchObject({ partNumber: "am-1363", material: "Aluminum - 5052" });
+        expect(record("ANDYMARK", "IN_3_16", "GRIP_126_250")).toMatchObject({ partNumber: "am-1226", material: "Carbon Steel" });
         // WCP's structural rivets are another kind
         expect(records.some((each: any) => each.partNumber === "WCP-0452")).toBe(false);
     });

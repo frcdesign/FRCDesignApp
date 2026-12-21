@@ -7,7 +7,8 @@ FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them fr
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API and refreshed by `npx tsx
 featurescripts/fasteners/fastenerTables.ts fetch`, with WCP's and AndyMark's screws and WCP's, AndyMark's, and REV's
-rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md): the
+rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
+McMaster-Carr's rivets from FRCDesignLib's: the
 enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
 FRCDesignApp, beside the code that reads its answer.
@@ -162,10 +163,12 @@ Each Size names the screw clearance hole it fits, as FRC names holes: `1/8 in (#
   numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
 - WCP, AndyMark, and REV make the sizes and grips their stores list (`storeRivets`, `STORE_RIVETS`), named in
   thousandths as they write them, like 0.126 to 0.250 in. Their ids are the ends in thousandths (`GRIP_126_250`).
-- AndyMark's 3/16 in rivets up to 3/8 in grip are steel, zinc plated; every other rivet is aluminum. Where AndyMark
-  sells a grip in both, the aluminum one is offered.
+- McMaster-Carr makes 3/16 in aluminum rivets (97447A) in eight grips, 0.062 to 0.125 in up to 0.876 to 1.000 in, as
+  FRCDesignLib's 3/16" Blind Rivet (MCM) lists them (`MCMASTER_RIVETS`). Its steel and steel mandrel rivets aren't
+  offered.
+- AndyMark's 3/16 in rivets up to 3/8 in grip are carbon steel, zinc plated; every other rivet is 5052 aluminum, as
+  FRCDesignLib's are. Where AndyMark sells a grip in both, the aluminum one is offered.
 - WCP's High Strength rivets are structural rivets, and AndyMark's push rivets plastic ones: neither is offered.
-- McMaster-Carr's aren't offered yet: it publishes no catalog to sync, and its tables are transcribed by hand.
 
 The default is Generic's 3/16 in, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its dimensions are
 IFI-114's nominal ones (`RIVET_SIZES`): head diameter and height, the drill its hole takes (#30, #20, and #11), and the

@@ -25,8 +25,8 @@
  * WCP and AndyMark) come from their stores instead (featurescripts/stores, which `fs stores sync` refreshes), since a
  * store is current where the group may not be. `npx tsx featurescripts/fasteners/fastenerTables.ts fetch` refreshes
  * the group's. Generic offers every screw length any vendor makes, and every washer any vendor makes besides SAE ones,
- * without part numbers. Rivets are WCP's, AndyMark's and REV's, from their stores, and Generic's in every size and
- * grip.
+ * without part numbers. Rivets are WCP's, AndyMark's and REV's, from their stores, McMaster-Carr's 3/16 in, from
+ * FRCDesignLib's, and Generic's in every size and grip.
  *
  * Each part has one mate connector, where it seats: FRCDesign fastens a screw or nut to the top edge of the washer it
  * sits on, or to the hole's own edge, so any washer goes under any screw or nut of its size.
@@ -1295,8 +1295,9 @@ const GENERIC_GRIPS = [
     [F(3, 8), F(1, 2)]
 ].map(([min, max]) => new RivetGripRange(min!, max!, `GRIP_${max!.numerator}_${max!.denominator}`));
 
-// Aluminum bodies; the mandrel's steel left in the head is too little to weigh
-export const RIVET_MATERIAL = MATERIALS.Aluminum!;
+// Aluminum bodies, 5052 as FRCDesignLib's are; the mandrel's steel left in the head is too little to weigh. The
+// table defines its constant.
+export const RIVET_MATERIAL = new Material("Aluminum - 5052", "ALUMINUM_5052");
 export const RIVET_FINISH = "ALUMINUM";
 
 /** A store's rivet: its vendor, size, grip, and stock, from its title. */
@@ -1333,7 +1334,7 @@ export function storeRivets(): StoreRivet[] {
                 const size = groups && RIVET_DIAMETERS[groups.size!];
                 if (!groups || !size || !variant.sku) continue;
                 const grip = new RivetGripRange(Fraction.from(groups.min!), Fraction.from(groups.max!));
-                const material = groups.material === "Steel" ? STEEL : RIVET_MATERIAL;
+                const material = groups.material === "Steel" ? CARBON_STEEL : RIVET_MATERIAL;
                 const rivet = { vendor, size, grip, stock: new Stock(variant.sku, product.url, material) };
                 const slot = keyOf([vendor, size, grip.id]);
                 if (!chosen.has(slot) || chosen.get(slot)!.stock.material !== RIVET_MATERIAL) chosen.set(slot, rivet);
@@ -1343,7 +1344,29 @@ export function storeRivets(): StoreRivet[] {
     return [...chosen.values()];
 }
 
-const STORE_RIVET_LIST = storeRivets();
+// McMaster-Carr's 3/16 in aluminum blind rivets (97447A), by grip in thousandths, as FRCDesignLib's 3/16" Blind Rivet
+// (MCM) lists them
+const MCMASTER_RIVETS: [string, string, string][] = [
+    [".062", ".125", "97447A045"],
+    [".126", ".250", "97447A050"],
+    [".251", ".375", "97447A055"],
+    [".376", ".500", "97447A060"],
+    [".501", ".625", "97447A065"],
+    [".626", ".750", "97447A070"],
+    [".751", ".875", "97447A071"],
+    [".876", "1", "97447A072"]
+];
+
+function mcmasterRivets(): StoreRivet[] {
+    return MCMASTER_RIVETS.map(([min, max, part]) => ({
+        vendor: "MCMASTER",
+        size: "IN_3_16",
+        grip: new RivetGripRange(Fraction.from(min), Fraction.from(max)),
+        stock: new Stock(part, mcmasterUrl(part), RIVET_MATERIAL)
+    }));
+}
+
+const STORE_RIVET_LIST = [...mcmasterRivets(), ...storeRivets()];
 
 // Every grip any vendor sells, shortest first: the Grip option's ids
 export const RIVET_GRIPS: Record<string, RivetGripRange> = Object.fromEntries(
@@ -2017,6 +2040,7 @@ export const CONTENTS = [
         map(RetainerSize.values.map((id) => [RetainerSize.get(id), fields({ metric: String(METRIC_E_CLIP_SIZES.has(id)) })]), 8)
     ),
     new Constant("CARBON_STEEL", 'material("Carbon Steel", 0.284 * pound / inch ^ 3)'),
+    new Constant("ALUMINUM_5052", 'material("Aluminum - 5052", 0.097 * pound / inch ^ 3)'),
     new Constant(
         "RETAINERS",
         nested(
