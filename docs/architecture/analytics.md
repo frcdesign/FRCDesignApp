@@ -817,14 +817,6 @@ interface AutoAssemblyUsageOut {
 }
 ```
 
-`scripts/migrate-analytics/`, run once: the legacy app's log, from BigQuery
-into D1's `events` table and the rollups; see Imported history
-
-```text
-export.py      BigQuery to JSONL, one row per logged insert or app open
-build-sql.ts   JSONL to SQL files, each a run of days applied as one import
-```
-
 `src/backend/features/download/routes.ts` and `src/backend/features/entry/routes.ts`,
 two of the routes that record
 
@@ -1353,19 +1345,8 @@ no foreign key crosses between them):
 Before the Worker, the Cloud Run app logged each insert and app open to Cloud
 Logging, tagged `source: frc-design-app-data` and routed to a log bucket that
 BigQuery links as `frc-design-lib.frc_design_app_data`. That log, 2025-11-14 to
-2026-09-23, was imported once by `scripts/migrate-analytics/`:
-
-1. `export.py` reads the inserts and app opens from BigQuery, deduplicated by
-   `insert_id`.
-2. `build-sql.ts` turns each into the `LoggedEvent` `trackInsert` or
-   `trackAppOpen` would have written, and runs it through `rollupWrites` into a
-   scratch SQLite database in the target's schema, so the rollups are the live
-   write path's own.
-3. It writes one SQL file per run of days: the events as plain inserts, then
-   each rollup row as an upsert that merges with what the target holds, as the
-   table's `onConflict` in `rollups.ts` would.
-4. Each file is applied with `wrangler d1 execute --file`, which D1 runs as one
-   import that lands whole or not at all.
+2026-09-23, was imported once into `events` and the rollups, as the live
+write path would have recorded it. Its rows carry `LEGACY_SCHEMA_VERSION`.
 
 The legacy log never recorded where an insert started, so every imported use
 has `UseSource.UNKNOWN`. It logged an enum by its option's name, which is
@@ -1379,8 +1360,6 @@ written, so their logged element ids no longer exist. A logged element the
 library no longer holds is credited to the one part in that library with a
 name it was inserted under, compared case-insensitively; with no such part, or
 more than one, it keeps its own id and counts only in the totals.
-
-`scripts/migrate-analytics/README.md` has the run's numbers.
 
 ### Days and seasons
 
