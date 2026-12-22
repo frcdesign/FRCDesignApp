@@ -273,6 +273,25 @@ export function catalogCategories(
     );
 }
 
+/** The part whose picture stands for a category: its first, but a quarter of the way up its lengths, as the shortest screw is nearly all head. */
+export function categoryExample(
+    columns: CatalogColumn[],
+    rows: CatalogRow[]
+): CatalogRow {
+    const [first] = rows;
+    const isLength = (column: CatalogColumn) =>
+        column.name.toLowerCase() === "length";
+    if (!columns.some(isLength)) return first;
+    const lengths = rows.filter((row) =>
+        columns.every(
+            (column) =>
+                isLength(column) ||
+                row.cells[column.id] === first.cells[column.id]
+        )
+    );
+    return lengths[Math.floor(lengths.length / 4)];
+}
+
 /** `choices` narrowed to one category, keeping the other columns' choices. */
 export function chooseCategory(
     choices: CatalogChoices,

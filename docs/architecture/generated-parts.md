@@ -273,10 +273,11 @@ or microversion. A release rebuilds every studio, which changes each.
 
 ### Picking from a list
 
-The insert menu of a configurable generated part offers **Configure** and
-**List** at its top (`offersList`). The choice is `configurationView` in the UI
-state, so the next such part opens on it. List lays the part's configurations
-out as McMaster-Carr does:
+The insert menu of a configurable generated part that some vendor sells offers
+**Configure** and **List** at its top (`offersList`). A printed belt, the
+Custom vendor's, offers only its form. The choice is `configurationView` in
+the UI state, so the next such part opens on it. List lays the part's
+configurations out as McMaster-Carr does:
 
 1. The menu widens to 860 (`insertMenuSize`), and drops the preview. It opens
    at that width when List was the last choice.
@@ -295,8 +296,8 @@ out as McMaster-Carr does:
    stays at the top of the menu as it scrolls, beside a button that shows
    or hides the filters.
 6. The filters sit beside the rows, in a pane dragged wider or narrower. In
-   a narrow panel they sit under the search box, two to a row, and scroll
-   past 220 pixels. Vendor is always a filter; any other column is while
+   a narrow panel they sit above the rows, two to a row, in a pane dragged
+   taller or shorter. Vendor is always a filter; any other column is while
    the search leaves it more than one value.
 7. Each filter chooses one option, from those some row holds, counting the
    rows each would keep under the other filters (`optionCounts`). Five
@@ -307,11 +308,12 @@ out as McMaster-Carr does:
    (`catalogCategories`), as McMaster-Carr splits screws by head. A category
    is the rows' Head or Type, then Size (`isCategoryColumn`), split only by
    those that still differ.
-9. A card shows its first row's thumbnail, its options, its vendors' tags
-   and its count. Clicking it sets those columns' filters (`chooseCategory`).
-   The rows list once one category is left, however many it holds, or once
-   the filters leave 50 or fewer. The card of the configuration on screen is
-   marked.
+9. A card shows its options on one line, its vendors' tags and its count. Its
+   thumbnail is its first row's, but a quarter of the way up that part's
+   lengths (`categoryExample`), so a screw shows its shank and not just its
+   head. Clicking it sets those columns' filters (`chooseCategory`). The rows
+   list once one category is left, however many it holds, or once the filters
+   leave 50 or fewer. The card of the configuration on screen is marked.
 10. Clicking a row sets the menu's selection to the row's. The parameters,
     hidden, settle it as Configure would, and the row they settle on is
     marked. Insert, Download and Save act on it as in Configure.
@@ -398,6 +400,10 @@ insert and fasten switch. The library list's rows don't mark it.
   Type, then Size, are what a fastener is chosen by first in every part set,
   as Vendor is recognized by its name. A part set with none of them lists its
   rows at any count.
+- **List is for parts to buy.** A list compares what vendors stock. A part the
+  team makes is sized rather than picked: a printed belt's tooth count is
+  typed, so its rows couldn't say which belt they are. The vendors tell the
+  two apart, so a new part set needs no setting.
 - **List is a view of the insert menu, not of the group.** Picking a part
   starts from the menu either way, and its buttons stay the same. A pick
   records no use of its own. The insert or download it leads to keeps its

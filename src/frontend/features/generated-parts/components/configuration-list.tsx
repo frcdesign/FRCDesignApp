@@ -7,7 +7,6 @@ import {
     Card,
     Center,
     Chip,
-    Collapse,
     Group,
     Input,
     Loader,
@@ -59,6 +58,7 @@ import {
     type CatalogColumn,
     type CatalogRow,
     catalogRowId,
+    categoryExample,
     chooseCategory,
     chosenRows,
     isVendorColumn,
@@ -79,8 +79,11 @@ const GRID_HEIGHT = 420;
 /** Few enough options to show as pills, as a head type's are. */
 const MAX_PILL_OPTIONS = 5;
 
-/** The filters' height in a narrow panel, which scroll past it so the rows stay in sight. */
-const COMPACT_FILTERS_HEIGHT = 220;
+/** The results pane's, less the grid's border: the grid's own wrappers pass no percentage down. */
+const PANE_HEIGHT = "calc(100cqh - 2px)";
+
+/** The filters over the rows in a narrow panel: what the menu's title, search box and buttons leave of it. */
+const STACKED_HEIGHT = "clamp(320px, calc(100dvh - 325px), 640px)";
 
 /** More rows than draw at once without lag: a studio's screws, not its nuts. */
 const VIRTUALIZED_ROWS = 200;
@@ -254,12 +257,14 @@ function CatalogList(props: CatalogListProps): ReactNode {
         </Stack>
     );
 
+    const resultsHeight = showFilters ? PANE_HEIGHT : GRID_HEIGHT;
     const results = categories ? (
         <CategoryCards
             insertable={insertable}
             catalog={catalog}
             categories={categories}
             selectedKey={selectedKey}
+            height={resultsHeight}
             onChoose={(category) =>
                 setChoices((current) => chooseCategory(current, category))
             }
@@ -270,42 +275,51 @@ function CatalogList(props: CatalogListProps): ReactNode {
             catalog={catalog}
             rows={shown}
             selectedKey={selectedKey}
+            height={resultsHeight}
             onSelect={onSelect}
         />
     );
 
-    if (!isWide) {
-        return (
-            <Stack gap="xs">
-                <Stack gap="xs" className={classes.header}>
-                    {header}
-                    <Collapse expanded={showFilters}>
-                        <ScrollArea.Autosize mah={COMPACT_FILTERS_HEIGHT}>
-                            {filterPanel}
-                        </ScrollArea.Autosize>
-                    </Collapse>
-                </Stack>
-                {results}
-            </Stack>
+    let body = results;
+    if (showFilters && isWide) {
+        body = (
+            <Splitter key="wide" h={GRID_HEIGHT}>
+                <Splitter.Pane defaultSize="220px" min="160px" max="50%">
+                    <ScrollArea h="100%" pr="sm">
+                        {filterPanel}
+                    </ScrollArea>
+                </Splitter.Pane>
+                <Splitter.Pane
+                    defaultSize={100}
+                    pl="sm"
+                    className={classes.results}
+                >
+                    {results}
+                </Splitter.Pane>
+            </Splitter>
+        );
+    } else if (showFilters) {
+        body = (
+            <Splitter key="stacked" orientation="vertical" h={STACKED_HEIGHT}>
+                <Splitter.Pane defaultSize="180px" min="60px" max="70%">
+                    <ScrollArea h="100%" pb="sm">
+                        {filterPanel}
+                    </ScrollArea>
+                </Splitter.Pane>
+                <Splitter.Pane
+                    defaultSize={100}
+                    pt="sm"
+                    className={classes.results}
+                >
+                    {results}
+                </Splitter.Pane>
+            </Splitter>
         );
     }
     return (
         <Stack gap="xs">
             <Box className={classes.header}>{header}</Box>
-            {showFilters ? (
-                <Splitter h={GRID_HEIGHT}>
-                    <Splitter.Pane defaultSize="220px" min="160px" max="50%">
-                        <ScrollArea h="100%" pr="sm">
-                            {filterPanel}
-                        </ScrollArea>
-                    </Splitter.Pane>
-                    <Splitter.Pane defaultSize={100} pl="sm">
-                        {results}
-                    </Splitter.Pane>
-                </Splitter>
-            ) : (
-                results
-            )}
+            {body}
         </Stack>
     );
 }
@@ -412,24 +426,31 @@ interface CategoryCardsProps {
     categories: CatalogCategory[];
     /** The configuration on screen, whose category is marked. */
     selectedKey: ConfigurationKey | undefined;
+    /** The most it takes before it scrolls. */
+    height: number | string;
     onChoose: (category: CatalogCategory) => void;
 }
 
 /** Too many rows to list: a card per kind of part, which narrows the filters to it. */
 function CategoryCards(props: CategoryCardsProps): ReactNode {
-    const { insertable, catalog, categories, selectedKey, onChoose } = props;
+    const { insertable, catalog, categories, selectedKey, height, onChoose } =
+        props;
     const vendorColumn = catalog.columns.find(isVendorColumn);
     const selectedId =
         selectedKey === undefined ? undefined : catalogRowId(selectedKey);
 
     return (
-        <ScrollArea.Autosize mah={GRID_HEIGHT}>
+        <ScrollArea.Autosize mah={height}>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
                 {categories.map((category) => (
                     <CategoryCard
                         key={category.id}
                         insertable={insertable}
                         category={category}
+                        example={categoryExample(
+                            catalog.columns,
+                            category.rows
+                        )}
                         vendorColumn={vendorColumn}
                         isSelected={category.rows.some(
                             (row) => row.id === selectedId
@@ -445,16 +466,23 @@ function CategoryCards(props: CategoryCardsProps): ReactNode {
 interface CategoryCardProps {
     insertable: InsertableOut;
     category: CatalogCategory;
+    /** The part its thumbnail shows. */
+    example: CatalogRow;
     vendorColumn: CatalogColumn | undefined;
     isSelected: boolean;
     onChoose: () => void;
 }
 
 function CategoryCard(props: CategoryCardProps): ReactNode {
-    const { insertable, category, vendorColumn, isSelected, onChoose } = props;
+    const {
+        insertable,
+        category,
+        example,
+        vendorColumn,
+        isSelected,
+        onChoose
+    } = props;
     const [title, ...details] = category.cells;
-    // Its first part in catalog order stands for it, as a section's photo does.
-    const [first] = category.rows;
     const vendors = vendorColumn
         ? [
               ...new Set(
@@ -473,7 +501,7 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
             data-selected={isSelected || undefined}
             onClick={onChoose}
         >
-            <Group gap="sm" align="flex-start">
+            <Group gap="sm" wrap="nowrap">
                 <CardThumbnail
                     smallThumbnailUrl={insertable.smallThumbnailUrl}
                     largeThumbnailUrl={insertable.largeThumbnailUrl}
@@ -481,22 +509,25 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
                         elementId: insertable.elementId,
                         microversionId: insertable.microversionId,
                         configurationKey:
-                            first.configurationKey || DEFAULT_CONFIGURATION_KEY,
+                            example.configurationKey ||
+                            DEFAULT_CONFIGURATION_KEY,
                         isGenerated: insertable.isGenerated,
                         renderSource: {
                             insertableId: insertable.id,
-                            selection: first.selection,
+                            selection: example.selection,
                             isGenerated: insertable.isGenerated
                         }
                     }}
                 />
                 <Stack gap={2} miw={0}>
-                    <Text fw={500}>{title?.option ?? insertable.name}</Text>
-                    {details.map(({ column, option }) => (
-                        <Text key={column.id} size="xs" c={StatusColor.DIMMED}>
-                            {option}
-                        </Text>
-                    ))}
+                    <Group gap={6} align="baseline">
+                        <Text fw={500}>{title?.option ?? insertable.name}</Text>
+                        {details.map(({ column, option }) => (
+                            <Text key={column.id} c={StatusColor.DIMMED}>
+                                {option}
+                            </Text>
+                        ))}
+                    </Group>
                     {vendors.length > 0 && (
                         <Group gap={4} wrap="wrap" mt={2}>
                             {vendors.map((vendor) => (
@@ -580,11 +611,12 @@ interface CatalogGridProps {
     /** What the filters keep. */
     rows: CatalogRow[];
     selectedKey: ConfigurationKey | undefined;
+    height: number | string;
     onSelect: (selection: Selection) => void;
 }
 
 function CatalogGrid(props: CatalogGridProps): ReactNode {
-    const { insertable, catalog, rows, selectedKey, onSelect } = props;
+    const { insertable, catalog, rows, selectedKey, height, onSelect } = props;
 
     const columns = useMemo(
         (): DataGridColumnDef<CatalogRow>[] => [
@@ -683,7 +715,7 @@ function CatalogGrid(props: CatalogGridProps): ReactNode {
             classNames={{ tr: classes.row, virtualRow: classes.row }}
             virtualize={rows.length > VIRTUALIZED_ROWS ? "rows" : undefined}
             tableLayout="auto"
-            height={GRID_HEIGHT}
+            height={height}
             stickyHeader
             highlightOnHover
             withTableBorder

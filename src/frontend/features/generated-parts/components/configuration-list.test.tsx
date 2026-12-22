@@ -16,7 +16,11 @@ import {
     renderWithProviders
 } from "../../../../__test_utils__/render";
 import { configurationQueryKey } from "../../../lib/query-keys";
-import { ConfigurationView, getUiState } from "../../../lib/ui-state";
+import {
+    ConfigurationView,
+    getUiState,
+    updateUiState
+} from "../../../lib/ui-state";
 import { InsertMenuContent } from "../../insert/components/insert-menu";
 import { ConfigurationList } from "./configuration-list";
 
@@ -57,6 +61,7 @@ function insertable(id: string, vendors: Vendor[]): InsertableOut {
 const SCREW = insertable("screw", [Vendor.MCM]);
 const BOLT = insertable("bolt", [Vendor.MCM]);
 const NUT = insertable("nut", [Vendor.MCM]);
+const PRINTED_BELT = insertable("belt", [Vendor.CUSTOM]);
 
 const SCREW_PARAMETERS = [
     enumParam("vendor", ["GENERIC", "MCMASTER"], {
@@ -164,6 +169,10 @@ function seededClient() {
     queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), SCREWS);
     queryClient.setQueryData(configurationQueryKey(NUT.id, "mv"), NUTS);
     queryClient.setQueryData(configurationQueryKey(BOLT.id, "mv"), BOLTS);
+    queryClient.setQueryData(
+        configurationQueryKey(PRINTED_BELT.id, "mv"),
+        NUTS
+    );
     return queryClient;
 }
 
@@ -332,6 +341,22 @@ describe("ConfigurationList", () => {
         );
 
         expect(screen.getByText("No parts match")).not.toBeNull();
+    });
+
+    it("isn't offered for a part no vendor sells, even once List was chosen", async () => {
+        updateUiState({ configurationView: ConfigurationView.LIST });
+        renderWithProviders(
+            <InsertMenuContent
+                insertable={PRINTED_BELT}
+                onDone={vi.fn()}
+                source={UseSource.BROWSE}
+            />,
+            seededClient()
+        );
+
+        expect(await screen.findByText("Type")).toBeDefined();
+        expect(screen.queryByText("List")).toBeNull();
+        expect(screen.queryByPlaceholderText("Search")).toBeNull();
     });
 
     it("is offered in the insert menu, where a picked row becomes the configuration", async () => {
