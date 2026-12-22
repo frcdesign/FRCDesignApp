@@ -1,10 +1,9 @@
+import { LIBRARY_PROGRAM, Program } from "../library/program";
 import { describe, expect, it } from "vitest";
 import {
     baselineWindow,
     currentSeason,
     lastCompleteSeason,
-    LIBRARY_PROGRAM,
-    Program,
     seasonOf,
     seasonWindow,
     seasonsBetween

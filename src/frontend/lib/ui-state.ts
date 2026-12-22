@@ -13,6 +13,7 @@ import type { PartialSelection } from "@backend/features/configurations/contract
 import type { Hint } from "@backend/features/hints/contract";
 import type { AppTab } from "./app-tab";
 import { SelectionMode } from "@backend/features/auto-assembly/contract";
+import { Program } from "@backend/features/library/program";
 
 export enum Theme {
     DARK = "dark",
@@ -61,6 +62,8 @@ const OPENED_BY_DEFAULT: Record<SectionId, boolean> = {
 
 interface UiState {
     theme: Theme;
+    /** The competition the page menu lists libraries for, and Auto Assembly builds for. */
+    program: Program;
     /** Undefined until one is picked, which the welcome asks for. */
     tabId?: AppTab;
     /** The group last opened in that tab; undefined for the tab itself. */
@@ -91,6 +94,7 @@ export const useUiState = create<UiState>()(
     persist(
         (): UiState => ({
             theme: Theme.DARK,
+            program: Program.FRC,
             sections: {},
             vendorFilters: {},
             searchQuery: "",

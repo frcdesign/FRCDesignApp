@@ -11,7 +11,6 @@ import {
 } from "@backend/features/configurations/contract";
 import { QuantityType, Unit } from "@backend/features/configurations/enums";
 import { quantityDefault } from "@backend/features/configurations/selection";
-import { Program } from "@backend/features/auto-assembly/catalog";
 import { m } from "../../paraglide/messages";
 import {
     FastenerMode,
@@ -21,7 +20,6 @@ import {
 
 export enum FormInput {
     SELECT_BY = "selectBy",
-    PROGRAM = "program",
     STOP = "stop",
     MAX_LENGTH = "maxLength",
     MAX_THREAD_DEPTH = "maxThreadDepth"
@@ -66,10 +64,6 @@ export const FORM_PARAMETERS: ConfigurationParameter[] = [
         { id: SelectionMode.LOCATIONS, name: m.autoAssemblyCircularEdges() },
         { id: SelectionMode.FACES, name: m.autoAssemblyFaces() },
         { id: SelectionMode.SCREWS, name: m.autoAssemblyScrews() }
-    ]),
-    enumParameter(FormInput.PROGRAM, m.autoAssemblyProgram(), [
-        { id: Program.FRC, name: "FRC" },
-        { id: Program.FTC, name: "FTC" }
     ]),
     enumParameter(FormInput.STOP, m.autoAssemblyStopCondition(), [
         { id: StopCondition.ALL_HOLES, name: m.autoAssemblyStopAllHoles() },

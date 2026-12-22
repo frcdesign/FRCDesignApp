@@ -581,16 +581,11 @@ interface DayRange {
     from: string;
     to: string;
 }
-
-/** Usage is compared by season: a Jan–Apr competition's year is nothing like a calendar one. */
-enum Program {
-    FRC = "FRC",
-    FTC = "FTC"
-}
-
-/** Which competition each library serves. */
-const LIBRARY_PROGRAM: Record<LibraryId, Program>;
 ```
+
+Season spans are keyed by `Program`. `Program` and `LIBRARY_PROGRAM`, which
+competition each library serves, are in
+`src/backend/features/library/program.ts`.
 
 `src/backend/features/analytics/contract.ts`, a leaf module the frontend also
 imports: everything the routes return

@@ -1,4 +1,5 @@
 /** A stubbed assembly for Auto Assembly's worker tests: two 1/4 in. plates, each in its own Part Studio. */
+import { Program } from "@backend/features/library/program";
 import { vi } from "vitest";
 import * as Assemblies from "@backend/lib/onshape/endpoints/assemblies";
 import * as Documents from "@backend/lib/onshape/endpoints/documents";
@@ -8,7 +9,6 @@ import {
     type OnshapeAssemblyDefinition,
     type OnshapeFeatureScriptValue
 } from "@backend/lib/onshape/types";
-import { Program } from "@backend/features/auto-assembly/catalog";
 import {
     DEFAULT_MAX_THREAD_DEPTH,
     FastenerMode,

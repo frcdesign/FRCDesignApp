@@ -24,6 +24,13 @@ fixed wording, kept in the code.
 | "Visualize the distribution of weight in an assembly"   | Card description | Mass Analysis's card              | Always | **⚑** New |
 | "An Onshape extension that inserts and mates FRC parts" | Card description | FRCShaper's card                  | Always | **⚑** New |
 
+## Navbar
+
+| String        | Kind              | Where                       | When   | Review    |
+| ------------- | ----------------- | --------------------------- | ------ | --------- |
+| "FRC" / "FTC" | Segmented control | Beside the page picker      | Always | **⚑** New |
+| "FRC" / "FTC" | Menu heading      | Page picker, over libraries | Always |           |
+
 ## Menus
 
 | String                                                                                        | Kind                | Where                                         | When                                                  | Review                                                                                                              |

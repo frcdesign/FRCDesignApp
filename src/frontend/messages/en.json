@@ -852,7 +852,6 @@
     "autoAssemblyScrewTypeAndSizeUpdated": "Screw type and size updated",
     "autoAssemblyFastener": "Fastener",
     "autoAssemblyLength": "Length",
-    "autoAssemblyProgram": "Program",
     "autoAssemblyFtcUnavailable": "FTC fasteners aren't available yet.",
     "autoAssemblySizing": "Sizing",
     "autoAssemblySizingAutomatic": "Automatic",
