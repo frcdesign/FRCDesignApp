@@ -687,7 +687,9 @@ describe("project", () => {
     it("duplicate top-level symbols", () => {
         write(
             "core/shapes.fs",
-            "FeatureScript 2909;\nexport const SIZE = 1;\nexport function area(x is number) returns number { return x; }\n"
+            "FeatureScript 2909;\nexport const SIZE = 1;\nexport function area(x is number) returns number { return x; }\n" +
+                "export const libraryPart = defineFeature(function(context is Context, id is Id, definition is map)\n" +
+                "    precondition {}\n    {});\n"
         );
         const path = write(
             "feature2.fs",
@@ -700,7 +702,9 @@ describe("project", () => {
                 // Overloads, std names common.fs doesn't export, and std enum members are fine
                 "function area(x is string) returns string { return x; }\n" +
                 "enum TransformType { ONE }\n" +
-                "const BLACK = 3;\n"
+                "const BLACK = 3;\n" +
+                // A feature is a constant, so a function can't share its name
+                "function libraryPart(x is number) returns number { return x; }\n"
         );
         const source = project.module(path)!.parsed.source;
         const problems = codes(project.check(project.module(path)!), "duplicate-symbol");
@@ -709,7 +713,8 @@ describe("project", () => {
         ).toEqual([
             ["LENGTH_BOUNDS", "the std library (valueBounds.fs)"],
             ["SIZE", "core/shapes.fs"],
-            ["WIDTH", "this file (line 6)"]
+            ["WIDTH", "this file (line 6)"],
+            ["libraryPart", "core/shapes.fs"]
         ]);
     });
 

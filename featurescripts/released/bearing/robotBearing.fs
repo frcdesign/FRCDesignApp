@@ -60,7 +60,7 @@ export const robotBearing = defineFeature(function(context is Context, id is Id,
         }
     }
     {
-        const part = libraryBearing(definition);
+        const part = chosenBearing(definition);
         const planes = bearingPlanes(context, definition);
         var bore = {
             "diameter" : part.outerDiameter + boreFitClearance(definition, part.outerDiameter),
@@ -82,7 +82,7 @@ export const robotBearing = defineFeature(function(context is Context, id is Id,
  * The bearing chosen, as FRCDesign's bearings part set makes it: its sizes and flange from the set's `BEARINGS`, and its
  * hole at its bore's corners (`boreRadius`).
  */
-function libraryBearing(definition is map) returns BearingPart
+function chosenBearing(definition is map) returns BearingPart
 {
     const entry = getLookupTable(robotBearingTable, definition.bearing);
     if (entry.product == undefined)

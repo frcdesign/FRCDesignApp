@@ -9,15 +9,15 @@ the hole's names, ids and icons.
 | File | What it is |
 | --- | --- |
 | `robotBearing.fs` | The feature: its dialog, the bearing chosen, and its counterbore |
-| `../core/bearing.fs` | The placement Robot bushing shares: the locations and direction, the bores, and the declarations |
-| `../core/stdHole.fs` | Std's hole's Merge scope and Start plane, and where a hole starts (`holeStartPlane`) |
-| `../released/bearing/robotBearingTables.ts` | The bearings part set's FRC bearings (`robotBearingTable`), from `../bearings/bearingTables.ts` |
-| `../bearings/bearings.fs`, `bearingTables.gen.fs` | FRCDesign's bearings part set: the bearings' sizes, flanges and bores (`BEARINGS`, `BEARING_BORES`, `boreRadius`) |
-| `../core/autoAssembly.fs` | Declarations |
+| `../../core/bearing.fs` | The placement Robot bushing shares: the locations and direction, the bores, and the declarations |
+| `../../core/stdHole.fs` | Std's hole's Merge scope and Start plane, and where a hole starts (`holeStartPlane`) |
+| `robotBearingTables.ts` | The bearings part set's FRC bearings (`robotBearingTable`), from `../../bearings/bearingTables.ts` |
+| `../../bearings/bearings.fs`, `bearingTables.gen.fs` | FRCDesign's bearings part set: the bearings' sizes, flanges and bores (`BEARINGS`, `BEARING_BORES`, `boreRadius`) |
+| `../../core/autoAssembly.fs` | Declarations |
 
 ## Changelog
 
-Unreleased.
+First release.
 
 ## Strings
 
@@ -60,7 +60,7 @@ which shows Style. Editing logic also sets Counterbore diameter and Counterbore 
    3. `bearingEditLogic`: std's hole heuristics, with a sketch point at every location, set the Merge scope and
       Opposite direction, unless they've been set.
 2. **Body**:
-   1. The bearing (`libraryBearing`): its `robotBearingTable` entry's enums (Vendor, Type, Bore, Size, Dimensions, and
+   1. The bearing (`chosenBearing`): its `robotBearingTable` entry's enums (Vendor, Type, Bore, Size, Dimensions, and
       Seal, skipping a level with one option), looked up in the bearings set's `BEARINGS` for its outside diameter,
       width and flange, with its hole at its bore's corners (`boreRadius`), as a `BearingPart`.
    2. The planes (`bearingPlanes`): each location's, flipped by Opposite direction. Each normal points out of the face
