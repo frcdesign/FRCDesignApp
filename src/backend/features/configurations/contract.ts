@@ -82,6 +82,8 @@ export interface SearchRecord {
     url?: string;
     /** The enumerated values producing it; empty for the element's defaults. */
     values: PartialSelection;
+    /** `ConfigurationRecord.locked`. */
+    locked?: PartialSelection;
     /** Those values' key, which is only for naming its thumbnail. */
     configurationKey: ConfigurationKey;
 }
@@ -169,6 +171,8 @@ export interface PartMetadata {
 export interface ConfigurationRecord extends PartMetadata {
     /** The enum and boolean values enumeration chose; empty for the defaults. */
     values: PartialSelection;
+    /** A generated part's parameters its configuration hides, each the one option it's made in: shown, never applied. */
+    locked?: PartialSelection;
 }
 
 /** Mirrors the `configurations` row. */

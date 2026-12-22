@@ -119,6 +119,25 @@ describe("catalog", () => {
         expect(catalog.rows[0].id).toBe("default");
     });
 
+    it("shows the option a hidden parameter is locked to", () => {
+        const catalog = toCatalog(
+            {
+                ...SCREWS,
+                records: [
+                    record(
+                        { vendor: "MCMASTER" },
+                        { locked: { length: "IN_1_25" } }
+                    )
+                ]
+            },
+            []
+        );
+
+        expect(catalog.rows.map((row) => row.cells)).toEqual([
+            { vendor: "McMaster-Carr", length: "1-1/4 in" }
+        ]);
+    });
+
     it("shows a studio without a Vendor parameter its one vendor", () => {
         const nuts: ConfigurationResult = {
             parameters: [enumParam("size", ["NO_10_32"], { name: "Size" })],

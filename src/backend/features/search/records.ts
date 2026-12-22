@@ -97,6 +97,7 @@ export function toSearchRecords(
             name,
             url: getPartUrl({ ...record, partNumber }, vendors),
             values: record.values,
+            locked: record.locked,
             configurationKey: toKey(
                 toSelection(record.values, parameters),
                 parameters

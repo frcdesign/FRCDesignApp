@@ -33,7 +33,7 @@ export interface CatalogRow {
     name?: string;
     partNumber?: string;
     url?: string;
-    /** Each column's option name; absent where the parameter is hidden. */
+    /** Each column's option name; absent where the parameter is hidden, unless it's locked to one. */
     cells: Partial<Record<string, string>>;
     /** Each cell's position among its column's options, which it sorts by. */
     ranks: Partial<Record<string, number>>;
@@ -107,7 +107,8 @@ export function toCatalog(
             ranks[VENDOR_COLUMN_ID] = 0;
         }
         for (const parameter of parameters) {
-            const value = applied[parameter.id];
+            const value =
+                record.locked?.[parameter.id] ?? applied[parameter.id];
             const index = parameter.options.findIndex(
                 (option) => option.id === value
             );
