@@ -178,6 +178,11 @@ describe("selectInsertablesToLoad", () => {
         expect(toLoad[0].insertableId).toBe("row-e1");
     });
 
+    it("never reloads a replaced element, even on forceReload", () => {
+        const replaced = { ...storedRow("e1"), replacedById: "row-e2" };
+        expect(select([tab("e1", "mv-2")], [replaced], true)).toEqual([]);
+    });
+
     it("seeds sortOrder from the tab position", () => {
         const toLoad = select([tab("e1"), tab("e2")], [], false);
         expect(
@@ -752,12 +757,17 @@ describe("loadGroup", () => {
         expect(rows.map((row) => row.elementId)).toEqual(["e1"]);
     });
 
-    it("keeps a replaced insertable whose tab is gone, at its last version", async () => {
+    it("leaves a replaced insertable at its last version, its tab changed, deprecated or gone", async () => {
         mockContents([
             tab("e1"),
-            { ...tab("e2", "mv-2"), name: "Old gearbox (deprecated)" }
+            { ...tab("e2", "mv-2"), name: "Old gearbox (deprecated)" },
+            tab("e4", "mv-2")
         ]);
-        for (const elementId of ["e1", "e2", "e3"]) {
+        const configurationSpy = vi.spyOn(
+            ConfigurationEndpoints,
+            "getConfiguration"
+        );
+        for (const elementId of ["e1", "e2", "e3", "e4"]) {
             await seedInsertable(db, {
                 id: `ins-${elementId}`,
                 elementId,
@@ -770,10 +780,16 @@ describe("loadGroup", () => {
         const result = await loadGroup(CTX, LOADED_TARGET, false);
 
         expect(result).toMatchObject({ loadedElements: 0, deletedElements: 0 });
+        expect(configurationSpy).not.toHaveBeenCalled();
         const rows = await db.select().from(insertables).all();
         expect(
             Object.fromEntries(rows.map((row) => [row.id, row.versionId]))
-        ).toEqual({ "ins-e1": "v-2", "ins-e2": "inst-1", "ins-e3": "inst-1" });
+        ).toEqual({
+            "ins-e1": "v-2",
+            "ins-e2": "inst-1",
+            "ins-e3": "inst-1",
+            "ins-e4": "inst-1"
+        });
     });
 
     it("makes room in the tab order for a newly added tab", async () => {

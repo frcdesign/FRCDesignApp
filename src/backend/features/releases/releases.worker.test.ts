@@ -332,6 +332,28 @@ describe("POST /api/releases", () => {
         ]);
     });
 
+    it("leaves a replaced studio's row as it is", async () => {
+        await postAndPlace();
+        const [placed, other] = await placedRows();
+        await db
+            .update(insertables)
+            .set({
+                isVisible: false,
+                replacedById: other.id,
+                microversionId: "replaced-at"
+            })
+            .where(eq(insertables.id, placed.id));
+
+        await postAndPlace();
+
+        const rows = await placedRows();
+        expect(rows).toHaveLength(2);
+        expect(rows.find((row) => row.id === placed.id)).toMatchObject({
+            microversionId: "replaced-at",
+            isVisible: false
+        });
+    });
+
     it("keeps a replaced row on a released frontend tab", async () => {
         await postAndPlace();
         const [placed] = await placedRows();

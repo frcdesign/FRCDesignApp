@@ -71,16 +71,6 @@ function useReplacePartsMutation();
 function openReplaceMenu(insertableId: string): void;
 ```
 
-`src/backend/features/load/load-group.ts`
-
-```ts
-// Replaced rows whose tab left the document, kept for their usage and saved parts.
-function findRetiredInsertables(
-    insertableTabs: InsertableTab[],
-    storedInsertables: StoredInsertable[]
-): string[];
-```
-
 ## Storage
 
 **D1** `insertables.replaced_by_id`: the insertable that replaced this one,
@@ -136,16 +126,20 @@ They stay on the replaced part. The **Saved** list still shows them, marked
 
 ### Loading
 
-A load deletes the row of a tab that was deleted or named "deprecated"
-([loading.md](./loading.md)), but not a replaced part's. That row keeps the
-version it was last loaded at, which still holds the tab. Placement keeps it
-too ([releases.md](./releases.md)). So the order to retire a part in is to
-replace it, then rename its tab.
+A replaced part is frozen: its row stays as it was when it was replaced.
+
+- A load never reads its tab from Onshape again, not even a forced one.
+- It keeps its version, which still holds the tab.
+- Its row stays when its tab is deleted or named "deprecated", which deletes
+  any other part's ([loading.md](./loading.md)). So its tab needs no renaming.
+- Placement neither updates nor deletes it ([releases.md](./releases.md)).
 
 ### Undoing
 
 Showing a replaced part clears its `replaced_by_id`. Saves that moved stay with
-the replacement. A group's **Show all elements** skips replaced parts.
+the replacement. Loads read the part again from its document's next version. If
+its tab is gone or deprecated by then, that load deletes it. A group's **Show
+all elements** skips replaced parts.
 
 ## User-facing strings
 
@@ -161,8 +155,9 @@ In [strings/build-issues.md](../strings/build-issues.md), and the Saved row's in
   that is ambiguous, or would lose a typed value, stays.
 - A save changed between the plan and the write isn't moved: the write
   compares the stored selection.
-- A load or a placement never deletes a replaced part's row, so its usage stays
-  in the parts table and the usage breakdown.
+- A load or a placement never reads, updates or deletes a replaced part, but for
+  its order and folder. So its usage stays in the parts table and the usage
+  breakdown.
 
 ## Failure and recovery
 
@@ -182,6 +177,8 @@ In [strings/build-issues.md](../strings/build-issues.md), and the Saved row's in
   numbers aren't found on another vendor's configurations of one part.
 - **Leftovers are listed, not guessed.** Moving a save to something close would
   insert the wrong part without saying so.
+- **The tab isn't renamed.** The app ignores a replaced part's tab whatever its
+  name, so writing to the library's document would gain nothing here.
 - **Documents aren't touched.** Swapping parts in people's documents would need
   write access to each, and could break their mates.
 - **It isn't tracked.** It is an editor's setting, like hiding, not a use of

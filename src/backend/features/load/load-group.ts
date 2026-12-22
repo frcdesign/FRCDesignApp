@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, notInArray, or } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { type Db, getDb } from "../../db/client";
 import { chunkForInArray } from "../../db/chunk";
@@ -104,10 +104,6 @@ export async function loadGroup(
         insertableTabs,
         handMade
     );
-    const retiredInsertableIds = findRetiredInsertables(
-        insertableTabs,
-        handMade
-    );
     const movedInsertables = findMovedInsertables(insertableTabs, handMade);
 
     const failed = await loadInsertables(ctx, insertablesToLoad);
@@ -123,7 +119,6 @@ export async function loadGroup(
         saveGroup(getDb(ctx.env.DB), target, {
             thumbnailUrls,
             removedInsertableIds,
-            retiredInsertableIds,
             movedInsertables,
             failed,
             placedSets: released.sets
@@ -260,8 +255,6 @@ interface SaveGroupInput {
     thumbnailUrls: ThumbnailUrls | null;
     /** Stored insertables whose tab left the document. */
     removedInsertableIds: string[];
-    /** Replaced ones whose tab left the document. */
-    retiredInsertableIds: string[];
     /** Stored insertables the document's tab order or folders moved, and where to. */
     movedInsertables: InsertablePlace[];
     failed: FailedInsertable[];
@@ -325,8 +318,8 @@ async function saveGroup(
                 .where(
                     and(
                         eq(insertables.groupId, target.groupId),
-                        // Their last version still has their tab.
-                        sql`${insertables.id} not in (select value from json_each(${JSON.stringify(input.retiredInsertableIds)}))`,
+                        // Never read again, so a later version may not hold its tab.
+                        isNull(insertables.replacedById),
                         or(
                             isNull(insertables.partSet),
                             notInArray(insertables.partSet, input.placedSets)
@@ -423,7 +416,7 @@ export interface StoredInsertable {
     sortOrder: number;
     folder: string | null;
     partSet: string | null;
-    /** The part an admin replaced it with, which keeps the row without its tab. */
+    /** The part an admin replaced it with, which freezes the row as it is. */
     replacedById: string | null;
 }
 
@@ -457,7 +450,7 @@ async function fetchStoredInsertables(
 /**
  * New tabs, changed ones, and ones the last load failed on: a failure writes no
  * microversion, so the tab would otherwise look unchanged. `skipped`: the tabs
- * a release names, which placement writes.
+ * a release names, which placement writes. A replaced part's is never read.
  */
 export function selectInsertablesToLoad(
     target: GroupTarget,
@@ -473,7 +466,7 @@ export function selectInsertablesToLoad(
     const insertableTargets: InsertableTarget[] = [];
     insertableTabs.forEach((tab, sortOrder) => {
         const storedRow = storedByElementId.get(tab.id);
-        if (skipped.has(tab.id)) {
+        if (skipped.has(tab.id) || storedRow?.replacedById) {
             return;
         }
         if (
@@ -506,32 +499,17 @@ export function selectInsertablesToLoad(
     return insertableTargets;
 }
 
-/** Stored rows whose tab left the document, to delete. */
+/** Stored rows to delete, their tab gone; a replaced part's is kept for its usage and saved parts. */
 export function findRemovedInsertables(
     insertableTabs: InsertableTab[],
     storedInsertables: StoredInsertable[]
 ): string[] {
-    return withoutTab(insertableTabs, storedInsertables)
-        .filter((row) => row.replacedById === null)
-        .map((row) => row.id);
-}
-
-/** Replaced rows whose tab left the document, kept for their usage and saved parts. */
-export function findRetiredInsertables(
-    insertableTabs: InsertableTab[],
-    storedInsertables: StoredInsertable[]
-): string[] {
-    return withoutTab(insertableTabs, storedInsertables)
-        .filter((row) => row.replacedById !== null)
-        .map((row) => row.id);
-}
-
-function withoutTab(
-    insertableTabs: InsertableTab[],
-    storedInsertables: StoredInsertable[]
-): StoredInsertable[] {
     const tabIds = new Set(insertableTabs.map((tab) => tab.id));
-    return storedInsertables.filter((row) => !tabIds.has(row.elementId));
+    return storedInsertables
+        .filter(
+            (row) => !tabIds.has(row.elementId) && row.replacedById === null
+        )
+        .map((row) => row.id);
 }
 
 /** A stored insertable's new position in the document's tab order, and its folder. */

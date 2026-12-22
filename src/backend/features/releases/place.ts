@@ -228,6 +228,10 @@ export async function planPlacement(
     const plan: PlacementPlan = { targets: [], moved: [], removed: [] };
     for (const { set, track, studioKey, studio, release } of studios) {
         const row = byStudio.get(`${set}/${studioKey}`);
+        // A replaced part stays as it is, as in a load
+        if (row?.replacedById) {
+            continue;
+        }
         const insertableId = row?.id ?? crypto.randomUUID();
         kept.add(insertableId);
         const tab = tabPlaces?.[studio.frontendElementId];
@@ -260,7 +264,6 @@ export async function planPlacement(
         .filter(
             (row) =>
                 !kept.has(row.id) &&
-                // A replaced part's row outlives its tab, as in a load
                 row.replacedById === null &&
                 ((row.partSet !== null && releasedSets.has(row.partSet)) ||
                     frontendTabs.has(row.elementId))

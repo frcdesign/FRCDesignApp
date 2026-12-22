@@ -134,14 +134,14 @@ the reload's limiters:
 1. Reads the document's contents and the group's stored insertables. A tab
    whose name contains "deprecated", in any case, or any tab inside a folder
    so named, is dropped from the contents (`withoutDeprecated`), so everything
-   after treats it as deleted. A replaced part's row is kept without its tab,
-   at the version it was last loaded at ([replacements.md](./replacements.md)).
+   after treats it as deleted. A replaced part's row is kept without its tab
+   ([replacements.md](./replacements.md)).
 2. Reads the tabs the stored releases for the document name, and the rows
    placement owns (`releasedTabsOf`, `isPlaced`). It leaves both alone.
 3. Selects tabs to load: new ones, changed ones (microversion differs), ones
-   whose last load failed, or all when forced. Removed tabs, and tabs moved in
-   order or between folders, are computed from the same lists
-   (`findMovedInsertables`).
+   whose last load failed, or all when forced. A replaced part's tab is never
+   loaded. Removed tabs, and tabs moved in order or between folders, are
+   computed from the same lists (`findMovedInsertables`).
 4. Loads each selected tab (`loadInsertable`) in parallel under the reload's
    limiter (`LOAD_CONCURRENCY`, 30, shared by every group). A tab that fails is
    recorded with its error's message (`failureReason`), and the rest carry on.
@@ -292,8 +292,7 @@ approval. A failed load leaves the hold in place.
   only when there is none.
 - A load never writes an admin's choices; it reads them to decide what it
   writes.
-- A load never deletes a replaced part's row, nor moves its version once its tab
-  is gone.
+- A load never reads a replaced part's tab, moves its version or deletes its row.
 
 ## Failure and recovery
 
