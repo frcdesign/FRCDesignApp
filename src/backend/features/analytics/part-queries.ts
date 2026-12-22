@@ -1,8 +1,8 @@
-import { and, count, countDistinct, eq, gte, lte, sql, sum } from "drizzle-orm";
+import { and, countDistinct, eq, gte, lte, sql, sum } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     configurations,
-    favorites,
+    savedParts,
     groups,
     insertables
 } from "../../db/schema";
@@ -28,7 +28,7 @@ export interface PartRow {
     versionId: string;
     isVisible: boolean;
     firstUsedAt: Date | null;
-    favorites: number;
+    savers: number;
 }
 
 /** From `insertables`, so unused parts list at zero and removed ones don't list. */
@@ -44,7 +44,7 @@ export function getPartRows(db: Db, libraryId: LibraryId): Promise<PartRow[]> {
                 versionId: insertables.versionId,
                 isVisible: insertables.isVisible,
                 firstUsedAt: insertableStats.firstUsedAt,
-                favorites: sql<number>`(select count(*) from ${favorites} where ${favorites.insertableId} = ${insertables.id})`
+                savers: sql<number>`(select count(distinct ${savedParts.userId}) from ${savedParts} where ${savedParts.insertableId} = ${insertables.id})`
             })
             .from(insertables)
             .leftJoin(
@@ -85,7 +85,7 @@ export function toWindowedPart(
             useCount === 0 ? undefined : firstUsed,
             to
         ),
-        favorites: row.favorites,
+        savers: row.savers,
         recent: series.get(row.elementId) ?? emptySparkline()
     };
 }
@@ -291,15 +291,15 @@ export function sumPartTargets(
         .all();
 }
 
-export function countPartFavorites(
+export function countPartSavers(
     db: Db,
     libraryId: LibraryId,
     elementId: string
 ) {
     return db
-        .select({ value: count() })
-        .from(favorites)
-        .innerJoin(insertables, eq(insertables.id, favorites.insertableId))
+        .select({ value: countDistinct(savedParts.userId) })
+        .from(savedParts)
+        .innerJoin(insertables, eq(insertables.id, savedParts.insertableId))
         .where(
             and(
                 eq(insertables.libraryId, libraryId),

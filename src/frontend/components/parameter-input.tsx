@@ -345,7 +345,7 @@ function QuantityInput(
         }
     }, [focused]);
 
-    // A value this box didn't submit came from elsewhere, such as a favorite.
+    // A value this box didn't submit came from elsewhere, such as a saved part.
     const [emitted, setEmitted] = useState(value);
     if (value !== emitted) {
         setEmitted(value);

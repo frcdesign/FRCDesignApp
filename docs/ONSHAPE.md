@@ -58,7 +58,7 @@ them and the urls they become.
   highest such name — _observed_.
   Whether two versions of a document may share a name is _unverified_: a
   Preview's push adds " (2)" to a name already taken
-  ([releases.md](./architecture/releases.md#whats-built)).
+  ([releases.md](./architecture/releases.md#code-map)).
 - **A new document** is made by `POST /documents` with its `name` and
   `isPublic`, owned by the signed-in user, and answers it with its `id` —
   _unverified_: the trimmed spec in `fs/src/onshape-api/reference/` leaves it out. Create document uses it with `isPublic: false`

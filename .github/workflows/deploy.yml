@@ -14,7 +14,6 @@ on:
             - releases/**
             - fs.toml
             - fs-studios.json
-            - seed.toml
             - .github/workflows/featurescripts.yml
             - .github/workflows/onshape.yml
     # For the first deploy of a branch, or one again; only staging and main deploy.

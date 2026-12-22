@@ -22,12 +22,12 @@ describe("requireSignInMiddleware", () => {
     it("blocks sign-in-only routes with 401 when not signed in", async () => {
         const app = createTestApp({ signedIn: false });
 
-        const favorites = await app.request(
-            "/api/favorites/library/" + LibraryId.FRC_DESIGN_LIB,
+        const savedParts = await app.request(
+            "/api/saved-parts/library/" + LibraryId.FRC_DESIGN_LIB,
             jsonRequest("GET"),
             env
         );
-        expect(favorites.status).toBe(401);
+        expect(savedParts.status).toBe(401);
 
         const appOpen = await app.request(
             "/api/app-open",
@@ -41,12 +41,12 @@ describe("requireSignInMiddleware", () => {
         await seedLibrary(db);
         const app = createTestApp({ signedIn: true });
 
-        const favorites = await app.request(
-            "/api/favorites/library/" + LibraryId.FRC_DESIGN_LIB,
+        const savedParts = await app.request(
+            "/api/saved-parts/library/" + LibraryId.FRC_DESIGN_LIB,
             jsonRequest("GET"),
             env
         );
-        expect(favorites.status).toBe(200);
+        expect(savedParts.status).toBe(200);
     });
 });
 

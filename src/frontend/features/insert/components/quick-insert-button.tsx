@@ -18,7 +18,7 @@ interface QuickInsertButtonProps {
     insertable: InsertableOut;
     /** The configuration the row shows; the element's default without one. */
     selection?: PartialSelection;
-    isFavorite: boolean;
+    isSaved: boolean;
     source: UseSource;
 }
 
@@ -28,13 +28,13 @@ interface QuickInsertButtonProps {
  * nothing to insert into.
  */
 export function QuickInsertButton(props: QuickInsertButtonProps): ReactNode {
-    const { insertable, selection, isFavorite, source } = props;
+    const { insertable, selection, isSaved, source } = props;
     const targetElementType = useTargetElementType();
     const isAssemblyInPartStudio = useIsAssemblyInPartStudio(
         insertable.elementType
     );
     const insertMutation = useInsertMutation(insertable, selection, {
-        isFavorite,
+        isSaved,
         isQuickInsert: true,
         source
     });

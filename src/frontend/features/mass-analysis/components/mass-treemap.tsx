@@ -2,7 +2,10 @@ import { type ReactNode } from "react";
 import { type MassNode } from "@backend/features/mass-analysis/contract";
 import { AppTreemap } from "../../../components/app-treemap";
 import { AppBreadcrumbs } from "../../../components/breadcrumbs";
+import { ScalesIcon } from "@phosphor-icons/react";
 import { SectionNotice } from "../../../components/app-notice";
+import { AppIcon } from "../../../components/app-icon";
+import { IconSize } from "../../../lib/style-constants";
 import { AppColor } from "../../../theme";
 import { m } from "../../../paraglide/messages";
 import {
@@ -63,7 +66,10 @@ export function MassTreemap({
                 />
             )}
             {tiles.length === 0 ? (
-                <SectionNotice title={m.massAnalysisChartEmpty()} />
+                <SectionNotice
+                    icon={<AppIcon icon={ScalesIcon} size={IconSize.SECTION} />}
+                    title={m.massAnalysisChartEmpty()}
+                />
             ) : (
                 <AppTreemap
                     nodes={tiles}

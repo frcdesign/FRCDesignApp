@@ -13,12 +13,12 @@ messages.
 | "FeatureScripts"                                                      | Page name       | The page picker, under Utilities                                   | Always                                                           | **⚑** New                               |
 | "Search FeatureScripts..."                                            | Placeholder     | The navbar's second row                                            | Always                                                           | **⚑** New                               |
 | "Get FeatureScript" / "Open example" / "View code"                    | Menu items      | A card's ⋯ menu; the popup's ⋯ has Get FeatureScript and View code | Open example with an example; View code with a source            | **⚑** New: Get FeatureScript, View code |
-| "Add"                                                                 | Outlined button | Each row, before the heart                                         | In a Part Studio or an assembly; none standalone                 | **⚑** New                               |
+| "Add"                                                                 | Outlined button | Each row, before the bookmark                                      | In a Part Studio or an assembly; none standalone                 | **⚑** New                               |
 | "FeatureScripts can only be added to Part Studios."                   | Tooltip         | On the disabled Add, row or popup                                  | In an assembly                                                   | **⚑** New                               |
-| "Favorites"                                                           | Section title   | Top of the list                                                    | Signed in, with a favorite, not searching                        | **⚑** New                               |
-| "Lightening" / "Parts" / "Profiles" / "Belts" / "Utilities" / "Other" | Section titles  | The list, after Favorites                                          | Each category in `categories.ts`; Other for what it doesn't list | **⚑** New                               |
-| "Favorite" / "Unfavorite"                                             | Button title    | A card's heart; the popup's heart                                  | Signed in                                                        | **⚑** New                               |
-| "Failed to favorite {name}." / "Failed to unfavorite {name}."         | Error toast     |                                                                    | The toggle failed, without a worded reason                       | **⚑** New                               |
+| "Saved"                                                               | Section title   | Top of the list                                                    | Signed in, with a saved feature, not searching                   | **⚑** New                               |
+| "Lightening" / "Parts" / "Profiles" / "Belts" / "Utilities" / "Other" | Section titles  | The list, after Saved                                              | Each category in `categories.ts`; Other for what it doesn't list | **⚑** New                               |
+| "Save" / "Unsave"                                                     | Button title    | A card's bookmark; the popup's bookmark                            | Signed in                                                        | **⚑** New                               |
+| "Failed to save {name}." / "Failed to unsave {name}."                 | Error toast     |                                                                    | The toggle failed, without a worded reason                       | **⚑** New                               |
 | "Loading FeatureScripts..."                                           | Loading         | In place of the list                                               | The list is being read                                           | **⚑** New                               |
 | "Failed to load FeatureScripts."                                      | Page error      | In place of the list                                               | The list couldn't be read                                        | **⚑** New                               |
 | "No FeatureScripts yet" / "No FeatureScripts match your search"       | Empty notice    | In place of the list                                               | Nothing loaded / no match                                        | **⚑** New                               |
@@ -35,6 +35,13 @@ messages.
 | "Added {name}."                                                                  | Success toast     |                            | The add landed; its dialog opens in Onshape          | **⚑** New |
 | "Failed to add {name}."                                                          | Error toast       |                            | Onshape refused it, without a worded reason          | **⚑** New |
 | "Onshape timed out while adding. If your feature doesn't appear, file a report." | Error toast       |                            | Onshape gave no answer in 60 s; worded by the server | **⚑** New |
+
+## A part's insert menu
+
+| String                                                       | Kind           | Where                       | When                                  | Review    |
+| ------------------------------------------------------------ | -------------- | --------------------------- | ------------------------------------- | --------- |
+| "This part can also be made using the {name} FeatureScript." | Callout        | Top of a part's insert menu | An admin suggested a released feature | **⚑** New |
+| "Open"                                                       | Callout button | In it, with the launch icon | Same; opens the feature's popup       | **⚑** New |
 
 ## The owner's card
 
@@ -56,7 +63,7 @@ card with a part's admin card's sections. The owner's alone.
 | "Version"                                                                                  | Row label       | In it                     | Always                                     | **⚑** New      |
 | "v{version}" / "Unknown"                                                                   | Row value       | Beside it                 | The manifest gave one / didn't             | **⚑** New      |
 | "Usage"                                                                                    | Section title   | The card                  | Always                                     | **⚑** New      |
-| "Adds" / "Users" / "Favorites"                                                             | Stat labels     | In it, under each number  | Always, all time                           | **⚑** New      |
+| "Adds" / "Users" / "Saved by"                                                              | Stat labels     | In it, under each number  | Always, all time                           | **⚑** New      |
 | "Failed to hide {name}." / "Failed to show {name}."                                        | Error toast     |                           | The switch failed, without a worded reason | **⚑** New      |
 
 ## Feedback

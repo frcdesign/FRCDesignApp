@@ -8,7 +8,7 @@ describe("migrateUiState", () => {
             0
         );
         expect(migrated.sections).toEqual({
-            [SectionId.FAVORITES]: true,
+            [SectionId.SAVED]: true,
             [SectionId.CHILDREN]: false
         });
         expect(migrated.theme).toBe("light");

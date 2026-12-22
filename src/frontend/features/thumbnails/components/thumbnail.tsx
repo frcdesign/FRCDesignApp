@@ -24,7 +24,7 @@ import {
     type PartialSelection
 } from "@backend/features/configurations/contract";
 import { thumbnailUrl } from "@backend/features/thumbnails/keys";
-import { SectionNotice } from "../../../components/app-notice";
+import { SectionNotice, ErrorIcon } from "../../../components/app-notice";
 import { RENDER_BACKGROUND } from "../../../lib/style-constants";
 import { useTargetElementType } from "../../insert/insert-hooks";
 import { useIsFetchingConfiguration } from "../../insert/queries";
@@ -380,6 +380,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
             return (
                 <PreviewBox heightAndWidth={heightAndWidth}>
                     <SectionNotice
+                        icon={<ErrorIcon />}
                         title={m.insertPreviewNoPart()}
                         description={m.insertPreviewNoPartDescription()}
                     />
@@ -394,6 +395,7 @@ function PreviewImage(props: PreviewImageProps): ReactNode {
         return (
             <PreviewBox heightAndWidth={heightAndWidth}>
                 <SectionNotice
+                    icon={<ErrorIcon />}
                     title={m.insertPreviewFailed()}
                     description={isConnected ? canStill : undefined}
                 />

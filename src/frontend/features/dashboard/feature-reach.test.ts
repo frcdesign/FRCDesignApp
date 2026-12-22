@@ -415,9 +415,7 @@ describe("featureOrder", () => {
 
         expect([...order].sort()).toEqual(
             Object.values(AppFeature)
-                .filter(
-                    (feature) => feature !== AppFeature.DEFAULT_CONFIGURATION
-                )
+                .filter((feature) => feature !== AppFeature.SAVED_CONFIGURATION)
                 .sort()
         );
         expect(order[0]).toBe(NUDGES[0].feature);

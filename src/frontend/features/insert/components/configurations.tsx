@@ -38,7 +38,7 @@ export interface SelectionReport {
     selection: Selection;
     /** What the url keeps. */
     overrides: PartialSelection;
-    /** What a favorite keeps: the whole selection, less its derivation variables. */
+    /** What a saved part keeps: the whole selection, less its derivation variables. */
     stored: PartialSelection;
     /** Names the selection's thumbnail. */
     configurationKey: ConfigurationKey;

@@ -26,19 +26,22 @@ fixed wording, kept in the code.
 
 ## Menus
 
-| String                                     | Kind          | Where                                         | When                                                  | Review    |
-| ------------------------------------------ | ------------- | --------------------------------------------- | ----------------------------------------------------- | --------- |
-| "Configuration" / "Favorites" / "Document" | Menu sections | A part's menu; a favorite's and a recent's    | As each applies                                       |           |
-| "Update references"                        | Menu item     | The Admin section of a part's or group's menu | An editor or above                                    | **⚑** New |
-| "Updating references..."                   | Loading toast |                                               | While the update runs                                 | **⚑** New |
-| "Updated references."                      | Success toast |                                               | Something moved                                       | **⚑** New |
-| "References are already up to date."       | Success toast |                                               | Nothing was out of date                               | **⚑** New |
-| "Failed to update references."             | Error toast   |                                               | The update failed for a reason the server didn't word | **⚑** New |
+| String                                                                                        | Kind                | Where                                         | When                                                  | Review                                                                                                              |
+| --------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| "Saved" / "Document"                                                                          | Menu sections       | A part's menu; a saved part's and a recent's  | As each applies                                       | **⚑** "Saved" was "Favorites"; "Configuration" is gone                                                              |
+| "Update references"                                                                           | Menu item           | The Admin section of a part's or group's menu | An editor or above                                    | **⚑** New                                                                                                           |
+| "Reorder..."                                                                                  | Menu item           | The Admin section of a group's menu           | On the library's home page                            | **⚑** New                                                                                                           |
+| "Show all elements" / "Hide all elements"                                                     | Menu items          | The Admin section of a group's menu           | An editor or above                                    |                                                                                                                     |
+| "Delete group" / "Are you sure you want to delete {name}? This is a very destructive action." | Confirm title, body | Modal                                         | **Delete** in a group's Admin menu                    | **⚑** Was "Are you sure you want to delete {name}? All saved parts which reference it will be permanently deleted." |
+| "Updating references..."                                                                      | Loading toast       |                                               | While the update runs                                 | **⚑** New                                                                                                           |
+| "Updated references."                                                                         | Success toast       |                                               | Something moved                                       | **⚑** New                                                                                                           |
+| "References are already up to date."                                                          | Success toast       |                                               | Nothing was out of date                               | **⚑** New                                                                                                           |
+| "Failed to update references."                                                                | Error toast         |                                               | The update failed for a reason the server didn't word | **⚑** New                                                                                                           |
 
 ## Row buttons
 
-Every part row (a group's, Favorites', Recently Used's) carries the same
-outlined button, before its heart and ⋯; the button is
+Every part row (a group's, Saved's, Recently Used's) carries the same
+outlined button, before its bookmark and ⋯; the button is
 `src/frontend/features/insert/components/quick-insert-button.tsx`. It is the
 only quick insert: the menus offer none. In an assembly it fastens wherever
 the part has a mate connector, whatever the insert menu's **Fasten** is set to.
@@ -75,6 +78,19 @@ parameter's own name labels its row. A color's picker shows hex codes and swatch
 | ---------------------------------------------------------------------- | --------- | ----------------------------- | ---------------------------------------------------------------------------- | --------- |
 | "Color"                                                                | Row label | A color's red, green and blue | A part spells a color out as three parameters: one picker in the first's row | **⚑** New |
 | "Filled with a unique value, so each derive is its own configuration." | Tooltip   | A derivation variable's row   | A part has a derivation variable                                             |           |
+
+## Home page
+
+A library's sections and its list of groups:
+`src/frontend/routes/app/library/$libraryId/index.tsx`. The Saved section's
+strings are in [saved-parts.md](./saved-parts.md).
+
+| String                                         | Kind                                 | Where                               | When                           | Review                       |
+| ---------------------------------------------- | ------------------------------------ | ----------------------------------- | ------------------------------ | ---------------------------- |
+| "Recently Used" / "Search Results"             | Section titles                       | The home page                       | Always / while searching       |                              |
+| "Loading groups..." / "Failed to load groups." | Notice                               | In place of the groups              | Loading / it failed            |                              |
+| "No groups found"                              | Notice, with Add group for an editor | Same                                | The library has no groups      |                              |
+| "Drag to reorder" / "Save order"               | Bar label, button                    | The bar at the bottom of the screen | After a group's **Reorder...** | **⚑** New; shared with Saved |
 
 ## Group page
 

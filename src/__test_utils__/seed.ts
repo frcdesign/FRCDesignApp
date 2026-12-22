@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { type Db } from "@backend/db/client";
 import {
     configurations,
-    favorites,
+    savedParts,
     recentInserts,
     releases,
     releaseStudios,
@@ -75,7 +75,7 @@ export const TEST_PARAMETERS: ConfigurationParameter[] = [
 export async function resetDb(db: Db): Promise<void> {
     // One batch, one round trip: this runs before nearly every test.
     await db.batch([
-        db.delete(favorites),
+        db.delete(savedParts),
         db.delete(recentInserts),
         db.delete(configurations),
         db.delete(insertables),
@@ -191,21 +191,23 @@ export async function seedAssembly(db: Db): Promise<string> {
     });
 }
 
-export async function seedFavorite(
+export async function seedSavedPart(
     db: Db,
     insertableId: string,
     userId: string = TEST_USER_ID,
-    sortOrder = 0
+    sortOrder = 0,
+    name = "Saved part"
 ): Promise<string> {
     const id = crypto.randomUUID();
     await seedUser(db, userId);
     await db
-        .insert(favorites)
+        .insert(savedParts)
         .values({
             id,
             userId,
             libraryId: TEST_LIBRARY_ID,
             insertableId,
+            name,
             sortOrder
         })
         .onConflictDoNothing();
@@ -226,12 +228,12 @@ export async function seedConfiguration(
         .onConflictDoNothing();
 }
 
-/** A library, a user, a group, a part studio, an assembly, and a favorite on each. */
+/** A library, a user, a group, a part studio, an assembly, and a saved part of each. */
 export async function seedTestData(db: Db): Promise<void> {
     await seedLibrary(db);
     await seedGroup(db);
     await seedPartStudio(db);
     await seedAssembly(db);
-    await seedFavorite(db, TEST_PART_STUDIO_ID, TEST_USER_ID, 0);
-    await seedFavorite(db, TEST_ASSEMBLY_ID, TEST_USER_ID, 1);
+    await seedSavedPart(db, TEST_PART_STUDIO_ID, TEST_USER_ID, 0);
+    await seedSavedPart(db, TEST_ASSEMBLY_ID, TEST_USER_ID, 1);
 }

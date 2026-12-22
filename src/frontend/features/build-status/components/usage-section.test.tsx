@@ -45,13 +45,13 @@ const parts = [
         elementId: "other",
         useCount: 3,
         usesPerMonth: 5,
-        favorites: 2
+        savers: 2
     }),
     partUsage({
         elementId: "e1",
         useCount: 1240,
         usesPerMonth: 85,
-        favorites: 42
+        savers: 42
     })
 ];
 

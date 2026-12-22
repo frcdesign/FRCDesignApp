@@ -33,8 +33,8 @@ import { HoldScope, unlessHeld } from "../../lib/rate-limit-holds";
 const SLOW_INSERT_MS = 15_000;
 
 interface InsertArgs {
-    /** Whether the part is favorited — see `source` for where the insert began. */
-    isFavorite: boolean;
+    /** Whether the part is saved — see `source` for where the insert began. */
+    isSaved: boolean;
     source: UseSource;
     isQuickInsert?: boolean;
 }
@@ -90,7 +90,7 @@ export function useInsertMutation(
         const common = {
             targetPath,
             selection,
-            isFavorite: insertArgs.isFavorite,
+            isSaved: insertArgs.isSaved,
             isQuickInsert: insertArgs.isQuickInsert ?? false,
             source: insertArgs.source
         };

@@ -114,8 +114,8 @@ function kindWrites(
     if (report) {
         return [countReportDay(db, report)];
     }
-    // Not activity either: setting up a favorite places nothing.
-    if (event.type === EventType.DEFAULT_SELECTION) {
+    // Not activity either: setting up a saved part places nothing.
+    if (event.type === EventType.SAVED_SELECTION) {
         return [];
     }
     // Every other rollup is keyed by library.
@@ -409,7 +409,7 @@ function countAppOpenDay(db: Db, event: LoggedEvent) {
 
 /** The library's day: each flag counter a subset of the day's total. */
 function countDay(db: Db, event: LoggedEvent, libraryId: LibraryId) {
-    const favorite = event.isFavorite ? 1 : 0;
+    const saved = event.isSaved ? 1 : 0;
     const fasten = event.fasten ? 1 : 0;
     const quickInsert = event.isQuickInsert ? 1 : 0;
     // Only an assembly is fastened to, so a derive isn't a fastenable insert
@@ -431,7 +431,7 @@ function countDay(db: Db, event: LoggedEvent, libraryId: LibraryId) {
             libraryId,
             type: event.type,
             count: 1,
-            favoriteCount: favorite,
+            savedCount: saved,
             fastenCount: fasten,
             quickInsertCount: quickInsert,
             fastenableCount: fastenable,
@@ -446,7 +446,7 @@ function countDay(db: Db, event: LoggedEvent, libraryId: LibraryId) {
             ],
             set: {
                 count: increment(dailyMetrics.count),
-                favoriteCount: increment(dailyMetrics.favoriteCount, favorite),
+                savedCount: increment(dailyMetrics.savedCount, saved),
                 fastenCount: increment(dailyMetrics.fastenCount, fasten),
                 quickInsertCount: increment(
                     dailyMetrics.quickInsertCount,

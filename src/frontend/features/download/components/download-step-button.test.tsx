@@ -93,7 +93,7 @@ function renderButton() {
         <DownloadStepButton
             insertable={INSERTABLE}
             selection={{ size: "2" }}
-            isFavorite
+            isSaved
             source={UseSource.SEARCH}
         />,
         queryClient
@@ -107,7 +107,7 @@ function renderMenuSection() {
                 <DownloadStepMenuSection
                     insertable={INSERTABLE}
                     selection={{ size: "2" }}
-                    isFavorite={false}
+                    isSaved={false}
                     source={UseSource.BROWSE}
                 />
             </Menu.Dropdown>
@@ -188,7 +188,7 @@ describe("DownloadStepButton", () => {
         expect(apiPost).toHaveBeenCalledWith("/step-export/insertable/ins", {
             body: {
                 selection: { size: "2" },
-                isFavorite: true,
+                isSaved: true,
                 source: UseSource.SEARCH
             }
         });
@@ -230,7 +230,7 @@ describe("DownloadStepButton", () => {
             <DownloadStepButton
                 insertable={{ ...INSERTABLE, isGenerated: true }}
                 selection={{ size: "2" }}
-                isFavorite
+                isSaved
                 source={UseSource.SEARCH}
             />,
             queryClient
@@ -257,7 +257,7 @@ describe("DownloadStepButton", () => {
             <DownloadStepButton
                 insertable={{ ...INSERTABLE, isGenerated: true }}
                 selection={{ size: "2" }}
-                isFavorite
+                isSaved
                 source={UseSource.SEARCH}
             />,
             queryClient
@@ -294,7 +294,7 @@ describe("DownloadStepButton", () => {
         expect(apiPost).toHaveBeenCalledWith("/step-export/insertable/ins", {
             body: {
                 selection: { size: "2" },
-                isFavorite: false,
+                isSaved: false,
                 source: UseSource.BROWSE
             }
         });
@@ -308,7 +308,7 @@ describe("DownloadStepButton", () => {
                 <Menu.Dropdown>
                     <DownloadStepMenuSection
                         insertable={{ ...INSERTABLE, isGenerated: true }}
-                        isFavorite={false}
+                        isSaved={false}
                         source={UseSource.BROWSE}
                     />
                 </Menu.Dropdown>

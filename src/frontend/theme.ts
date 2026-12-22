@@ -4,6 +4,7 @@ import {
     Button,
     Card,
     createTheme,
+    EmptyState,
     Group,
     HoverCard,
     Input,
@@ -31,6 +32,7 @@ import {
     FILLED_SHADE,
     FontWeight,
     IconSize,
+    PrimaryColor,
     StatusColor
 } from "./lib/style-constants";
 
@@ -182,6 +184,14 @@ export function createAppTheme(primaryColor: string) {
                 }
             }),
             Input: Input.extend({ styles: { section: ICON_SECTION } }),
+            // Mantine dims an icon that sets no color; ours take the library's.
+            EmptyState: EmptyState.extend({
+                vars: () => ({
+                    root: {
+                        "--empty-state-indicator-color": PrimaryColor.FILLED
+                    }
+                })
+            }),
             Modal: Modal.extend({ defaultProps: { centered: true } }),
             // Its list opens against the field, with no arrow between them
             Select: Select.extend({

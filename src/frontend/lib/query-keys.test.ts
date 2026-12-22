@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     buildStatusQueryKey,
-    favoritesQueryKey,
+    savedPartsQueryKey,
     isVersionedLibraryQuery,
     jobStatusQueryKey,
     libraryDataQueryKey,
@@ -24,7 +24,7 @@ describe("isVersionedLibraryQuery", () => {
     });
 
     it.each([
-        ["favorites", favoritesQueryKey(LIBRARY)],
+        ["saved parts", savedPartsQueryKey(LIBRARY)],
         ["recents", recentsQueryKey(LIBRARY)],
         ["job status", jobStatusQueryKey(LIBRARY)],
         ["versions", versionsQueryKey()]

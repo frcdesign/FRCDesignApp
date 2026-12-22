@@ -6,7 +6,7 @@ import { IconSize } from "../../../lib/style-constants";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { openFeatureScriptMenu } from "../open-featurescript-menu";
 import { FeatureScriptAddButton } from "./featurescript-add-button";
-import { FeatureScriptFavoriteButton } from "./featurescript-favorite-button";
+import { FeatureScriptSaveButton } from "./featurescript-save-button";
 import { FeatureScriptIcon } from "./featurescript-icon";
 import { FeatureScriptMenuItems } from "./featurescript-menu-items";
 import { FeatureScriptStatus } from "./featurescript-status";
@@ -38,7 +38,7 @@ export function FeatureScriptCard(props: FeatureScriptCardProps): ReactNode {
                 <Group gap={4} wrap="nowrap">
                     <FeatureScriptAddButton feature={feature} />
                     <RequireSignIn>
-                        <FeatureScriptFavoriteButton feature={feature} />
+                        <FeatureScriptSaveButton feature={feature} />
                     </RequireSignIn>
                 </Group>
             }

@@ -239,7 +239,7 @@ editPartsRoutes.post(
                     selection: parameters.length > 0 ? selection : undefined,
                     parameters,
                     // Not looked up: an edit starts from the assembly, not a list
-                    isFavorite: false,
+                    isSaved: false,
                     isQuickInsert: false,
                     source: UseSource.EDIT,
                     fasten: false,

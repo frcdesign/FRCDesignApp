@@ -6,6 +6,7 @@ import {
     configurations,
     groups,
     insertables,
+    libraries,
     releases,
     releaseStudios
 } from "../../db/schema";
@@ -41,8 +42,6 @@ import {
 import type { LoadContext } from "../load/context";
 import * as Jobs from "../load/jobs";
 import type { ReloadParams } from "../load/jobs";
-import type { ReleasesOut } from "./contract";
-import { copyReleases } from "./copy";
 import { placeReleasedSets } from "./place";
 import {
     FeatureScriptCategory,
@@ -507,6 +506,26 @@ describe("POST /api/releases for a FeatureScript", () => {
         expect(row.record).toMatchObject({ deprecated: true });
     });
 
+    it("clears the parts suggesting a deprecated feature, and bumps their library", async () => {
+        await post(featureScriptRecord());
+        const feature = await db.select().from(featureScripts).get();
+        await seedGroup(db);
+        await seedInsertable(db, { suggestedFeatureScriptId: feature?.id });
+        const cacheVersion = async () =>
+            (await db.select().from(libraries).get())?.cacheVersion ?? 0;
+        const before = await cacheVersion();
+
+        await post(featureScriptRecord({ deprecated: true }));
+
+        const part = await db
+            .select()
+            .from(insertables)
+            .where(eq(insertables.id, TEST_PART_STUDIO_ID))
+            .get();
+        expect(part?.suggestedFeatureScriptId).toBeNull();
+        expect(await cacheVersion()).toBeGreaterThan(before);
+    });
+
     it("refuses a branch's record", async () => {
         const res = await post(
             featureScriptRecord({
@@ -610,64 +629,5 @@ describe("placeReleasedSets", () => {
         expect(
             parseThumbnailUrl(placed.largeThumbnailUrl ?? "")?.renderer
         ).toBe(RENDERER_VERSION);
-    });
-});
-
-describe("GET /api/releases", () => {
-    const get = async (): Promise<ReleasesOut> => {
-        const res = await createTestApp().request("/api/releases", {}, env);
-        expect(res.status).toBe(200);
-        return res.json();
-    };
-    const byKind = (out: ReleasesOut) =>
-        [...out.records].sort((a, b) => a.kind.localeCompare(b.kind));
-
-    beforeEach(() => {
-        vi.spyOn(Notify, "pushFeatureScriptsChanged").mockResolvedValue();
-    });
-
-    it("answers every released record as it was posted, with no token", async () => {
-        await postAndPlace();
-        await post(featureScriptRecord());
-        await post(
-            featureScriptRecord({
-                frontendElementId: "revolve",
-                featureType: "multiRevolve",
-                name: "Multi revolve",
-                icon: undefined
-            })
-        );
-
-        expect(byKind(await get())).toEqual([
-            featureScriptRecord(),
-            featureScriptRecord({
-                frontendElementId: "revolve",
-                featureType: "multiRevolve",
-                name: "Multi revolve",
-                icon: undefined
-            }),
-            partSetRecord()
-        ]);
-    });
-
-    it("is copied whole into another environment", async () => {
-        await postAndPlace();
-        await post(featureScriptRecord());
-        const served = await get();
-        vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json(served));
-        await resetDb(db);
-        await env.PARTS.delete(renderSourceKey(RELEASE_PART_FILES));
-        await env.BLOB.delete(
-            (await env.BLOB.list()).objects.map((object) => object.key)
-        );
-
-        expect(await copyReleases(env, "https://production.test")).toBe(2);
-
-        expect(globalThis.fetch).toHaveBeenCalledWith(
-            "https://production.test/api/releases"
-        );
-        vi.mocked(globalThis.fetch).mockRestore();
-        expect(byKind(await get())).toEqual(byKind(served));
-        expect(await db.select().from(featureScripts).all()).toHaveLength(1);
     });
 });

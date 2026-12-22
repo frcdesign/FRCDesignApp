@@ -106,8 +106,8 @@ function useInsertMutation(
 function useFastenCircularEdgesTip(): (fasten: boolean) => void;
 
 interface InsertArgs {
-    /** Whether the part is favorited — see `source` for where the insert began. */
-    isFavorite: boolean;
+    /** Whether the part is saved — see `source` for where the insert began. */
+    isSaved: boolean;
     source: InsertSource;
     isQuickInsert?: boolean;
 }

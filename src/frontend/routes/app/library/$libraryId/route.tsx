@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { queryClient } from "../../../../lib/query-client";
-import { prefetchFavorites } from "../../../../features/favorites/queries";
+import { prefetchSavedParts } from "../../../../features/saved-parts/queries";
 import { prefetchRecents } from "../../../../features/recents/queries";
 import {
     ensureLibraryVersion,
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/app/library/$libraryId")({
         void queryClient.prefetchQuery(
             getSearchDbQuery(libraryId, cacheVersion)
         );
-        void prefetchFavorites(libraryId);
+        void prefetchSavedParts(libraryId);
         void prefetchRecents(libraryId);
     }
 });

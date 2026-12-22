@@ -239,7 +239,7 @@ describe("fasten picks", () => {
         const menu = (insertable: InsertableOut) => (
             <InsertMenuContent
                 insertable={insertable}
-                onInsert={vi.fn()}
+                onDone={vi.fn()}
                 source={"library" as never}
             />
         );

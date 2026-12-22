@@ -158,7 +158,7 @@ export function useIsGroupLoading(groupId: string): boolean {
     return useLoadingGroupIds().includes(groupId);
 }
 
-/** Deleting cascades to insertables and their favorites. */
+/** Deleting cascades to insertables and their saved parts. */
 export function useDeleteGroupMutation(groupId: string) {
     const libraryId = useLibraryId();
     const refreshLibrary = useRefreshLibrary();

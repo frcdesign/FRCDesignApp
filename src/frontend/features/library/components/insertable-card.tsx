@@ -1,18 +1,16 @@
 import { Group } from "@mantine/core";
 import { PropsWithChildren, ReactNode } from "react";
-import { Favorite } from "@backend/features/favorites/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import {
     type ConfigurationKey,
     DEFAULT_CONFIGURATION_KEY,
     type PartialSelection
 } from "@backend/features/configurations/contract";
-import { SetDefaultConfigurationItem } from "../../favorites/components/set-default-configuration-item";
 import type { SelectionReport } from "../../insert/components/configurations";
 import {
-    FavoriteButton,
-    FavoriteInsertableItem
-} from "../../favorites/components/favorite-button";
+    SavePartButton,
+    SavePartItem
+} from "../../saved-parts/components/save-button";
 import { useIsInsertableHidden } from "../visibility";
 import { CardThumbnail } from "../../thumbnails/components/thumbnail";
 import { InsertableStatusBadge } from "../../build-status/components/build-status";
@@ -33,7 +31,7 @@ import { ConfigurationHoverCard } from "../../insert/components/configuration-ho
 import { openCannotDeriveAssemblyAlert } from "../../../components/alerts";
 import { useIsAssemblyInPartStudio } from "../../insert/insert-hooks";
 import { openInsertMenu } from "../../insert/open-insert-menu";
-import { useFavorite } from "../../favorites/queries";
+import { useSavedPartsFor } from "../../saved-parts/queries";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { UseSource } from "@backend/features/analytics/usage";
 import { Hint } from "@backend/features/hints/contract";
@@ -60,7 +58,7 @@ interface InsertableCardProps extends PropsWithChildren {
 export function InsertableCard(props: InsertableCardProps): ReactNode {
     const { insertable, match, source = UseSource.BROWSE } = props;
 
-    const favorite = useFavorite(insertable.id);
+    const isSaved = useSavedPartsFor(insertable.id).length > 0;
 
     const isHidden = useIsInsertableHidden(insertable);
 
@@ -162,24 +160,25 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
                     <QuickInsertButton
                         insertable={insertable}
                         selection={hitSelection}
-                        isFavorite={favorite !== undefined}
+                        isSaved={isSaved}
                         source={source}
                     />
                     <RequireSignIn>
-                        <FavoriteButton
-                            favorite={favorite}
+                        <SavePartButton
                             insertable={insertable}
                             selection={hitSelection}
                             configurationKey={match?.configurationKey}
+                            source={source}
                         />
                     </RequireSignIn>
                 </Group>
             }
             menuItems={
                 <InsertableMenuItems
-                    favorite={favorite}
+                    isSaved={isSaved}
                     insertable={insertable}
                     selection={hitSelection}
+                    configurationKey={match?.configurationKey}
                     source={source}
                 />
             }
@@ -188,15 +187,17 @@ export function InsertableCard(props: InsertableCardProps): ReactNode {
 }
 
 interface InsertableMenuItemsProps {
-    favorite: Favorite | undefined;
+    /** Whether the part is saved at all, for the log. */
+    isSaved: boolean;
     insertable: InsertableOut;
+    /** Inside the insert menu, whose own bookmark saves. */
     inInsertMenu?: boolean;
     /** A search hit's values on a card; the selected configuration inside the menu. */
     selection?: PartialSelection;
-    /** That selection's key, so favoriting can name its thumbnail. */
+    /** That selection's key, so saving can name its thumbnail. */
     configurationKey?: ConfigurationKey;
     source: UseSource;
-    /** Inside the insert menu: the configuration on screen, which a favorite can open with. */
+    /** Inside the insert menu: the configuration on screen, which a report names. */
     report?: SelectionReport;
 }
 
@@ -204,7 +205,7 @@ export function InsertableMenuItems(
     props: InsertableMenuItemsProps
 ): ReactNode {
     const {
-        favorite,
+        isSaved,
         insertable,
         inInsertMenu,
         selection,
@@ -218,27 +219,21 @@ export function InsertableMenuItems(
             <DownloadStepMenuSection
                 insertable={insertable}
                 selection={selection}
-                isFavorite={favorite !== undefined}
+                isSaved={isSaved}
                 source={source}
             />
-            <RequireSignIn>
-                {favorite && report && (
-                    <MenuSection label={m.libraryMenuConfiguration()}>
-                        <SetDefaultConfigurationItem
-                            favorite={favorite}
-                            report={report}
+            {!inInsertMenu && (
+                <RequireSignIn>
+                    <MenuSection label={m.libraryMenuSaved()}>
+                        <SavePartItem
+                            insertable={insertable}
+                            selection={selection}
+                            configurationKey={configurationKey}
+                            source={source}
                         />
                     </MenuSection>
-                )}
-                <MenuSection label={m.libraryMenuFavorites()}>
-                    <FavoriteInsertableItem
-                        favorite={favorite}
-                        insertable={insertable}
-                        selection={selection}
-                        configurationKey={configurationKey}
-                    />
-                </MenuSection>
-            </RequireSignIn>
+                </RequireSignIn>
+            )}
             <MenuSection label={m.libraryMenuDocument()}>
                 <OpenDocumentItems
                     path={insertable.path}

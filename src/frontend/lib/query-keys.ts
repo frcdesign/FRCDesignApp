@@ -58,8 +58,8 @@ export function searchDbQueryKey(libraryId: LibraryId, cacheVersion: number) {
     return [...libraryQueryKey(libraryId), SEARCH_DB, cacheVersion];
 }
 
-export function favoritesQueryKey(libraryId: LibraryId) {
-    return [...libraryQueryKey(libraryId), "favorites"];
+export function savedPartsQueryKey(libraryId: LibraryId) {
+    return [...libraryQueryKey(libraryId), "saved-parts"];
 }
 
 export function recentsQueryKey(libraryId: LibraryId) {

@@ -112,7 +112,7 @@ export default defineConfig({
                                     RELEASE_TOKEN: "test-release-token"
                                 },
                                 // Bound in Previews alone, which wrangler.jsonc doesn't declare.
-                                r2Buckets: ["SEED"]
+                                r2Buckets: ["STAGING_BLOB", "STAGING_PARTS"]
                             }
                         };
                     })

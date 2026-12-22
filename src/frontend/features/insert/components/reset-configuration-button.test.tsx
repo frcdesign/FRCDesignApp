@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { Favorite } from "@backend/features/favorites/contract";
+import type { SavedPart } from "@backend/features/saved-parts/contract";
 import { LibraryId } from "@backend/features/library/library-id";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { SelectionReport } from "./configurations";
@@ -20,21 +20,22 @@ function report(
     };
 }
 
-const FAVORITE: Favorite = {
-    id: "fav",
+const SAVED_PART: SavedPart = {
+    id: "saved",
     insertableId: "ins",
     libraryId: LibraryId.FRC_DESIGN_LIB,
-    defaultSelection: { size: "large" }
+    name: "Large",
+    selection: { size: "large" }
 };
 
 function renderButton(
-    favorite: Favorite | undefined,
+    savedPart: SavedPart | undefined,
     onScreen: SelectionReport | undefined
 ) {
     const onReset = vi.fn();
     renderWithProviders(
         <ResetConfigurationButton
-            favorite={favorite}
+            savedPart={savedPart}
             report={onScreen}
             onReset={onReset}
         />
@@ -55,10 +56,10 @@ describe("resetting the configuration", () => {
         expect(onReset).toHaveBeenCalledWith({});
     });
 
-    it("goes back to what the favorite opens with", async () => {
+    it("goes back to what the saved part opens with", async () => {
         const user = userEvent.setup();
         const { onReset, button } = renderButton(
-            FAVORITE,
+            SAVED_PART,
             report({ size: "small" })
         );
 
@@ -72,17 +73,17 @@ describe("resetting the configuration", () => {
         expect(button).toHaveProperty("disabled", true);
     });
 
-    // The favorite's configuration is the default, not the element's.
-    it("is off on the favorite's configuration, though it overrides the element's", () => {
+    // The saved part's configuration is the default, not the element's.
+    it("is off on the saved part's configuration, though it overrides the element's", () => {
         const { button } = renderButton(
-            FAVORITE,
+            SAVED_PART,
             report({ size: "large" }, { size: "large" })
         );
         expect(button).toHaveProperty("disabled", true);
     });
 
     it("is off until the panel settles", () => {
-        const { button } = renderButton(FAVORITE, undefined);
+        const { button } = renderButton(SAVED_PART, undefined);
         expect(button).toHaveProperty("disabled", true);
     });
 });

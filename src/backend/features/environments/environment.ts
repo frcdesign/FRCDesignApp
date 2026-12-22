@@ -4,7 +4,7 @@ export enum EnvironmentKind {
     PRODUCTION = "production",
     /** staging.frcdesign.org: the picker, and the backend holding every non-production token. */
     STAGING = "staging",
-    /** One Worker Preview: a pull request's, or the seed's. */
+    /** One pull request's Worker Preview. */
     PREVIEW = "preview",
     /** `npm run dev`. */
     DEVELOPMENT = "development"

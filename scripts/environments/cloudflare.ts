@@ -1,19 +1,24 @@
 /**
- * Makes and deletes a Preview's D1, KV and R2, through Cloudflare's API. Reads
- * CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, the `pr` GitHub
- * Environment's, which only workflows on the default branch can read. Each
- * command writes `key=value` lines to $GITHUB_OUTPUT when it's set, and to
- * stdout. See docs/architecture/environments.md.
+ * Makes and deletes a Preview's D1, KV and R2, through Cloudflare's API, and
+ * finds those left by closed pull requests. Reads CLOUDFLARE_API_TOKEN and
+ * CLOUDFLARE_ACCOUNT_ID, the `pr` GitHub Environment's, which only workflows on
+ * the default branch can read; `stale` reads GITHUB_TOKEN and
+ * GITHUB_REPOSITORY too. Each command writes `key=value` lines to
+ * $GITHUB_OUTPUT when it's set, and to stdout. See
+ * docs/architecture/environments.md.
  *
  *     npx tsx scripts/environments/cloudflare.ts provision pr-12   # d1_id, kv_id, fresh
  *     npx tsx scripts/environments/cloudflare.ts teardown pr-12
+ *     npx tsx scripts/environments/cloudflare.ts stale             # previews
  */
 import { appendFileSync } from "node:fs";
 import {
     type PreviewName,
+    PREVIEW_WORKER_NAME,
+    prNumberOf,
     toPreviewName
 } from "../../src/backend/features/environments/names.ts";
-import { SEED_ARCHIVE_BUCKET, previewResources } from "./preview-resources.ts";
+import { previewOfResource, previewResources } from "./preview-resources.ts";
 
 type Fetch = typeof fetch;
 
@@ -76,7 +81,7 @@ export class Cloudflare {
 export interface Provisioned {
     d1Id: string;
     kvId: string;
-    /** The D1 was made just now, so the seed is still to restore. */
+    /** The D1 was made just now, so staging's is still to copy in. */
     fresh: boolean;
 }
 
@@ -102,12 +107,40 @@ async function findNamespace(
     return namespaces.find((each) => each.title === title);
 }
 
+/** Whether a D1 holds no group, so it has no copy of staging's. */
+async function holdsNoGroups(
+    cloudflare: Cloudflare,
+    uuid: string
+): Promise<boolean> {
+    try {
+        const [result] = await cloudflare.call<{ results: { n: number }[] }[]>(
+            "POST",
+            `/d1/database/${uuid}/query`,
+            { sql: "SELECT COUNT(*) AS n FROM groups" }
+        );
+        return result.results[0]?.n === 0;
+    } catch (error) {
+        if (
+            error instanceof CloudflareError &&
+            error.message.includes("no such table")
+        ) {
+            return true;
+        }
+        throw error;
+    }
+}
+
+/** Makes what the Preview lacks. A D1 holding no group is made again, to be copied into. */
 export async function provision(
     cloudflare: Cloudflare,
     name: PreviewName
 ): Promise<Provisioned> {
     const resources = previewResources(name);
     let database = await findDatabase(cloudflare, resources.d1);
+    if (database && (await holdsNoGroups(cloudflare, database.uuid))) {
+        await cloudflare.remove(`/d1/database/${database.uuid}`);
+        database = undefined;
+    }
     const fresh = database === undefined;
     database ??= await cloudflare.call("POST", "/d1/database", {
         name: resources.d1
@@ -119,11 +152,7 @@ export async function provision(
             "/storage/kv/namespaces",
             { title: resources.kv }
         ));
-    for (const bucket of [
-        resources.blob,
-        resources.parts,
-        SEED_ARCHIVE_BUCKET
-    ]) {
+    for (const bucket of [resources.blob, resources.parts]) {
         try {
             await cloudflare.call("GET", `/r2/buckets/${bucket}`);
         } catch (error) {
@@ -136,15 +165,55 @@ export async function provision(
     return { d1Id: database!.uuid, kvId: namespace.id, fresh };
 }
 
-/** The buckets must be empty, which the Preview's own teardown route sees to first. */
+/** Expires every object a day after it was written, so a bucket nothing empties can be deleted later. */
+const EXPIRE_ALL = {
+    rules: [
+        {
+            id: "expire-all",
+            enabled: true,
+            conditions: { prefix: "" },
+            deleteObjectsTransition: {
+                condition: { type: "Age", maxAge: 24 * 3600 }
+            }
+        }
+    ]
+};
+
+export interface TornDown {
+    deleted: string[];
+    /** Buckets still holding objects, set to expire them; the next teardown deletes them. */
+    expiring: string[];
+}
+
+/**
+ * Deletes the Preview's D1, KV and R2. A bucket must be empty to delete, which
+ * the Preview's own teardown route sees to first; one it couldn't empty is
+ * set to expire its objects instead.
+ */
 export async function teardown(
     cloudflare: Cloudflare,
     name: PreviewName
-): Promise<string[]> {
+): Promise<TornDown> {
     const resources = previewResources(name);
     const deleted: string[] = [];
+    const expiring: string[] = [];
     const remove = async (what: string, path: string) => {
         if (await cloudflare.remove(path)) deleted.push(what);
+    };
+    const removeBucket = async (bucket: string) => {
+        try {
+            await remove(`R2 ${bucket}`, `/r2/buckets/${bucket}`);
+        } catch (error) {
+            if (!(error instanceof CloudflareError && error.status === 409)) {
+                throw error;
+            }
+            await cloudflare.call(
+                "PUT",
+                `/r2/buckets/${bucket}/lifecycle`,
+                EXPIRE_ALL
+            );
+            expiring.push(`R2 ${bucket}`);
+        }
     };
     const database = await findDatabase(cloudflare, resources.d1);
     if (database) {
@@ -157,9 +226,70 @@ export async function teardown(
             `/storage/kv/namespaces/${namespace.id}`
         );
     }
-    await remove(`R2 ${resources.blob}`, `/r2/buckets/${resources.blob}`);
-    await remove(`R2 ${resources.parts}`, `/r2/buckets/${resources.parts}`);
-    return deleted;
+    await removeBucket(resources.blob);
+    await removeBucket(resources.parts);
+    return { deleted, expiring };
+}
+
+/** Every Preview with a D1, KV namespace or bucket in the account. */
+export async function previewsWithResources(
+    cloudflare: Cloudflare
+): Promise<PreviewName[]> {
+    const databases = await cloudflare.call<{ name: string }[]>(
+        "GET",
+        "/d1/database?per_page=10000"
+    );
+    const namespaces = await cloudflare.call<{ title: string }[]>(
+        "GET",
+        "/storage/kv/namespaces?per_page=1000"
+    );
+    const { buckets } = await cloudflare.call<{ buckets: { name: string }[] }>(
+        "GET",
+        `/r2/buckets?per_page=1000&name_contains=${PREVIEW_WORKER_NAME}-`
+    );
+    const names = [
+        ...databases.map((each) => each.name),
+        ...namespaces.map((each) => each.title),
+        ...buckets.map((each) => each.name)
+    ];
+    const previews = new Set(
+        names.flatMap((each) => previewOfResource(each) ?? [])
+    );
+    return [...previews].sort((a, b) => prNumberOf(a) - prNumberOf(b));
+}
+
+/** The Previews whose pull requests aren't open. */
+export function stalePreviews(
+    previews: PreviewName[],
+    openPullRequests: number[]
+): PreviewName[] {
+    const open = new Set(openPullRequests);
+    return previews.filter((each) => !open.has(prNumberOf(each)));
+}
+
+/** This repository's open pull requests, a page of 100 at a time. */
+export async function openPullRequests(
+    repository: string,
+    token: string,
+    fetcher: Fetch = fetch
+): Promise<number[]> {
+    const numbers: number[] = [];
+    for (let page = 1; ; page++) {
+        const res = await fetcher(
+            `https://api.github.com/repos/${repository}/pulls?state=open&per_page=100&page=${page}`,
+            {
+                headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: `Bearer ${token}`,
+                    "User-Agent": "frc-design-app-ci"
+                }
+            }
+        );
+        if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+        const pulls = (await res.json()) as { number: number }[];
+        numbers.push(...pulls.map((pull) => pull.number));
+        if (pulls.length < 100) return numbers;
+    }
 }
 
 export function output(values: Record<string, string>): void {
@@ -175,7 +305,7 @@ export function output(values: Record<string, string>): void {
 function previewName(argument: string | undefined): PreviewName {
     const name = toPreviewName(argument);
     if (name === undefined) {
-        throw new Error(`Name a Preview, pr-<number> or seed, not ${argument}`);
+        throw new Error(`Name a Preview, pr-<number>, not ${argument}`);
     }
     return name;
 }
@@ -199,16 +329,38 @@ async function main(): Promise<void> {
             return;
         }
         case "teardown": {
-            const deleted = await teardown(cloudflare, previewName(argument));
+            const { deleted, expiring } = await teardown(
+                cloudflare,
+                previewName(argument)
+            );
             console.log(
                 deleted.length
                     ? `Deleted ${deleted.join(", ")}`
                     : "Nothing left to delete"
             );
+            if (expiring.length) {
+                console.log(
+                    `Not empty, so set to expire: ${expiring.join(", ")}`
+                );
+            }
+            return;
+        }
+        case "stale": {
+            const { GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
+            if (!GITHUB_TOKEN || !GITHUB_REPOSITORY) {
+                throw new Error("Set GITHUB_TOKEN and GITHUB_REPOSITORY");
+            }
+            const stale = stalePreviews(
+                await previewsWithResources(cloudflare),
+                await openPullRequests(GITHUB_REPOSITORY, GITHUB_TOKEN)
+            );
+            output({ previews: stale.join(" ") });
             return;
         }
         default:
-            throw new Error("Commands: provision <name>, teardown <name>");
+            throw new Error(
+                "Commands: provision <name>, teardown <name>, stale"
+            );
     }
 }
 

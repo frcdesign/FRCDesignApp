@@ -13,29 +13,29 @@ or the load that probes Onshape ([loading.md](./loading.md)); both consume it.
 
 ## Code map
 
-| Path                                                                      | Role                                                                        |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `src/backend/features/configurations/contract.ts`                         | Parameter, `Selection`, `ConfigurationKey`, record and result types         |
-| `src/backend/features/configurations/selection.ts`                        | The only place a selection or key is built; see the invariants              |
-| `src/backend/features/configurations/utils.ts`                            | Visibility conditions, option resolution, configuration text encodings      |
-| `src/backend/features/configurations/input-parser.ts`                     | Parses and evaluates typed quantity expressions (`(2 + 3) in`), and masses  |
-| `src/backend/features/configurations/combinations.ts`                     | Indexing limits and bands, enumeration and counting of combinations         |
-| `src/backend/features/configurations/roles.ts`                            | Recognizes parameter roles by name (derivation variable, color, ...)        |
-| `src/backend/features/configurations/colors.ts`                           | `parseRgba`, `parseColor` and `colorText`: a color's one spelling           |
-| `src/backend/features/configurations/instances.ts`                        | Splits a parameter by the choices that filter it, for reporting             |
-| `src/backend/features/configurations/units.ts`                            | A workspace's display units, cached in KV                                   |
-| `src/backend/features/configurations/part-number.ts`                      | Placeholder and meaningless part numbers                                    |
-| `src/backend/features/configurations/stored-selections.ts`                | Reads a selection a favorite or recent stored against the part as it is now |
-| `src/backend/features/configurations/routes.ts`                           | `GET /api/configuration/...`, `GET /api/unit-info`                          |
-| `src/backend/features/load/parse-configuration.ts`                        | Onshape's configuration response to our parameters, roles attached          |
-| `src/backend/features/load/parse-configuration-records.ts`                | `decideIndexing`, probing each combination into a record                    |
-| `src/backend/features/search/records.ts`                                  | Records to search records, each with its thumbnail key                      |
-| `src/frontend/features/insert/components/configurations.tsx`              | The parameter panel in the insert menu                                      |
-| `src/frontend/components/parameter-input.tsx`                             | `ParameterInput` and `ParameterGrid`: each parameter's row, shared          |
-| `src/frontend/lib/unit-info.ts`                                           | `useUnitInfo`: the document's units, which quantities show in               |
-| `src/frontend/features/insert/components/configuration-hover-card.tsx`    | A row's icon whose card lists the configuration it opens on                 |
-| `src/frontend/features/build-status/components/configuration-section.tsx` | The admin card's parameter table and indexing controls                      |
-| `src/frontend/features/build-status/indexing-draft.ts`                    | Indexing edits held until saved                                             |
+| Path                                                                      | Role                                                                          |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `src/backend/features/configurations/contract.ts`                         | Parameter, `Selection`, `ConfigurationKey`, record and result types           |
+| `src/backend/features/configurations/selection.ts`                        | The only place a selection or key is built; see the invariants                |
+| `src/backend/features/configurations/utils.ts`                            | Visibility conditions, option resolution, configuration text encodings        |
+| `src/backend/features/configurations/input-parser.ts`                     | Parses and evaluates typed quantity expressions (`(2 + 3) in`), and masses    |
+| `src/backend/features/configurations/combinations.ts`                     | Indexing limits and bands, enumeration and counting of combinations           |
+| `src/backend/features/configurations/roles.ts`                            | Recognizes parameter roles by name (derivation variable, color, ...)          |
+| `src/backend/features/configurations/colors.ts`                           | `parseRgba`, `parseColor` and `colorText`: a color's one spelling             |
+| `src/backend/features/configurations/instances.ts`                        | Splits a parameter by the choices that filter it, for reporting               |
+| `src/backend/features/configurations/units.ts`                            | A workspace's display units, cached in KV                                     |
+| `src/backend/features/configurations/part-number.ts`                      | Placeholder and meaningless part numbers                                      |
+| `src/backend/features/configurations/stored-selections.ts`                | Reads a selection a saved part or recent stored against the part as it is now |
+| `src/backend/features/configurations/routes.ts`                           | `GET /api/configuration/...`, `GET /api/unit-info`                            |
+| `src/backend/features/load/parse-configuration.ts`                        | Onshape's configuration response to our parameters, roles attached            |
+| `src/backend/features/load/parse-configuration-records.ts`                | `decideIndexing`, probing each combination into a record                      |
+| `src/backend/features/search/records.ts`                                  | Records to search records, each with its thumbnail key                        |
+| `src/frontend/features/insert/components/configurations.tsx`              | The parameter panel in the insert menu                                        |
+| `src/frontend/components/parameter-input.tsx`                             | `ParameterInput` and `ParameterGrid`: each parameter's row, shared            |
+| `src/frontend/lib/unit-info.ts`                                           | `useUnitInfo`: the document's units, which quantities show in                 |
+| `src/frontend/features/insert/components/configuration-hover-card.tsx`    | A row's icon whose card lists the configuration it opens on                   |
+| `src/frontend/features/build-status/components/configuration-section.tsx` | The admin card's parameter table and indexing controls                        |
+| `src/frontend/features/build-status/indexing-draft.ts`                    | Indexing edits held until saved                                               |
 
 ## Storage
 
@@ -72,7 +72,7 @@ link reopens it.
   collapsing never changes a value's canonical form, its thumbnail key, or how
   analytics counts it. It is what is stored, what the url carries, and what
   Onshape is sent, so a derived feature in Onshape shows the collapsed value.
-  `toSelection` makes one from anything: a search hit, a favorite, a request
+  `toSelection` makes one from anything: a search hit, a saved part, a request
   body, the url. A value that doesn't evaluate is left as given, so the input
   can say why.
 - **Configuration key** (`ConfigurationKey`): derived from a selection only to
@@ -93,10 +93,10 @@ option name, quantities in their own unit, each marked when at its default.
 
 ### Showing a row's configuration
 
-A favorite, recent or search-result row of a configurable part shows a sliders
+A saved, recent or search-result row of a configurable part shows a sliders
 icon beside its title (`ConfigurationHoverCard`). Hovering it fetches the
 part's parameters with the insert menu's own query, keyed on the microversion,
-and lists `displayedValues` of the selection the row opens on: the favorite's
+and lists `displayedValues` of the selection the row opens on: the saved part's
 saved one, the recent's, or the hit's matched record, else the defaults.
 Values changed from their default are bold. Browsing a group shows no icon, since
 every row there opens on the defaults.
@@ -190,11 +190,11 @@ record for a selection, since records name only what enumeration varied.
   to Onshape as a configuration, a render's included: Onshape names a render by
   the value it computes from what it is sent, which a key's base units round.
 - Every boundary that receives a configuration (request body, url, stored
-  favorite or recent, search hit) passes it through `toSelection`, so quantities
+  saved part or recent, search hit) passes it through `toSelection`, so quantities
   are collapsed wherever a selection is held.
 - Collapsing a quantity never changes its `canonicalValue`.
 - Stored and shared selections omit derivation variables (`toStoredSelection`).
-- Nothing derived from a person's selection is stored beside it (a favorite, a
+- Nothing derived from a person's selection is stored beside it (a saved part, a
   recent): no key, canonical values or identity column. A reload can move the
   defaults and parameters a derived value was measured against, so it is
   derived again on each read. Two stores differ for a reason: a load's records
@@ -211,12 +211,12 @@ record for a selection, since records name only what enumeration varied.
 
 ## Failure and recovery
 
-| Failure                                         | Result                                                               | Recovery                                               |
-| ----------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ |
-| A combination doesn't regenerate in Onshape     | That probe fails; the batch retries, then the load flags the element | Fix the part in Onshape; the next version reloads it   |
-| Too many combinations                           | Not indexed; build issue                                             | Uncheck parameters in the card's Configuration section |
-| Units change in a workspace                     | Cached units drop via webhook, or expire in a week                   | Automatic                                              |
-| A parameter is added after a favorite was saved | Favorite's selection is short one parameter                          | `toSelection` defaults it on read                      |
+| Failure                                     | Result                                                               | Recovery                                               |
+| ------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ |
+| A combination doesn't regenerate in Onshape | That probe fails; the batch retries, then the load flags the element | Fix the part in Onshape; the next version reloads it   |
+| Too many combinations                       | Not indexed; build issue                                             | Uncheck parameters in the card's Configuration section |
+| Units change in a workspace                 | Cached units drop via webhook, or expire in a week                   | Automatic                                              |
+| A parameter is added after a part was saved | Saved part's selection is short one parameter                        | `toSelection` defaults it on read                      |
 
 ## Decisions
 
@@ -227,7 +227,7 @@ record for a selection, since records name only what enumeration varied.
   a generated studio's records leave it out, and match exactly without it.
 
 - **Quantities collapse, in their own unit.** One configuration then has one
-  spelling everywhere it is held: a favorite, a recent, the url, the insert
+  spelling everywhere it is held: a saved part, a recent, the url, the insert
   menu. Onshape's derived feature shows `5 in` rather than the `(2 + 3) in`
   that was typed, which is the cost. Base units would read `0.127 m` there, so
   the parameter's own unit is used, and full precision keeps the canonical form
