@@ -1215,19 +1215,7 @@
     "versionManagerQuickRecursivePullTip": "Tip: Quick recursive pull in a link's ⋯ menu does this in one click, without opening the form.",
     "massAnalysisTabName": "Mass Analysis",
     "frcShaperTabName": "FRCShaper",
-    "pagePickerLibraries": [
-        {
-            "declarations": [
-                "input count",
-                "local countPlural = count: plural"
-            ],
-            "selectors": ["countPlural"],
-            "match": {
-                "countPlural=one": "Library",
-                "countPlural=other": "Libraries"
-            }
-        }
-    ],
+    "pagePickerLibraries": "Libraries",
     "pagePickerPartners": "Partners",
     "pagePickerUtilities": "Utilities",
     "massAnalysisOpenAssemblyTitle": "Open an assembly to weigh it",

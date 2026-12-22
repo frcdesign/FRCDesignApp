@@ -129,8 +129,11 @@ export function AppNavbar(): ReactNode {
     return (
         <Stack gap={0}>
             <NavbarRow>
-                <ProgramSelect />
-                <PagePicker />
+                {/* The picker's own padding already sets it off from the select */}
+                <Group gap={4}>
+                    <ProgramSelect />
+                    <PagePicker />
+                </Group>
                 <Group gap="xs" ml="auto" className={styles.noShrink}>
                     <EnvironmentMenu />
                     <SignInButton />
@@ -187,10 +190,9 @@ function useAppPages(): AppPage[] {
     const isFrcShaperNew = useIsFrcShaperNew();
     const program = useUiState((state) => state.program);
 
-    const programIds = programLibraries(program);
-    const libraries = programIds.map((libraryId) => ({
+    const libraries = programLibraries(program).map((libraryId) => ({
         tab: libraryId,
-        group: m.pagePickerLibraries({ count: programIds.length }),
+        group: m.pagePickerLibraries(),
         icon: BooksIcon,
         color: getLibraryColor(libraryId),
         badge: (
@@ -279,13 +281,9 @@ function ProgramSelect(): ReactNode {
     };
 
     return (
-        // Its track is the navbar's own color, so an outline sets it apart
         <SegmentedControl
             size="xs"
             my="auto"
-            p={2}
-            bg="transparent"
-            bd="1px solid var(--mantine-color-border)"
             className={styles.noShrink}
             value={program}
             onChange={selectProgram}
