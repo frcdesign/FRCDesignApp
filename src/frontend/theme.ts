@@ -194,18 +194,14 @@ export function createAppTheme(primaryColor: string) {
                 })
             }),
             Modal: Modal.extend({ defaultProps: { centered: true } }),
-            // Mantine's track is the navbar's own gray, and its white pick the modals' white
+            // Mantine's track is the navbar's own gray, and its pick white on a white modal
             SegmentedControl: SegmentedControl.extend({
                 vars: () => ({
-                    root: {
-                        "--sc-color": PrimaryColor.FILLED,
-                        "--sc-label-color": PrimaryColor.CONTRAST
-                    }
+                    root: { "--sc-shadow": "var(--mantine-shadow-xs)" }
                 }),
                 styles: {
                     root: {
-                        backgroundColor: "transparent",
-                        border: "1px solid var(--mantine-color-border)"
+                        backgroundColor: "var(--mantine-color-border-subtle)"
                     }
                 }
             }),
