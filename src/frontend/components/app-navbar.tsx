@@ -171,7 +171,7 @@ export function SignInButton(): ReactNode {
 /** One of the app's top-level pages, as the page picker lists it. */
 interface AppPage {
     tab: AppTab;
-    /** The heading the menu lists it under: its program, the utilities or the partners. */
+    /** The heading the menu lists it under: the libraries, the utilities or the partners. */
     group: string;
     /** A book for a library. */
     icon: Icon;
@@ -187,9 +187,10 @@ function useAppPages(): AppPage[] {
     const isFrcShaperNew = useIsFrcShaperNew();
     const program = useUiState((state) => state.program);
 
-    const libraries = programLibraries(program).map((libraryId) => ({
+    const programIds = programLibraries(program);
+    const libraries = programIds.map((libraryId) => ({
         tab: libraryId,
-        group: program,
+        group: m.pagePickerLibraries({ count: programIds.length }),
         icon: BooksIcon,
         color: getLibraryColor(libraryId),
         badge: (
@@ -278,9 +279,13 @@ function ProgramSelect(): ReactNode {
     };
 
     return (
+        // Its track is the navbar's own color, so an outline sets it apart
         <SegmentedControl
             size="xs"
             my="auto"
+            p={2}
+            bg="transparent"
+            bd="1px solid var(--mantine-color-border)"
             className={styles.noShrink}
             value={program}
             onChange={selectProgram}

@@ -26,10 +26,10 @@ fixed wording, kept in the code.
 
 ## Navbar
 
-| String        | Kind              | Where                       | When   | Review    |
-| ------------- | ----------------- | --------------------------- | ------ | --------- |
-| "FRC" / "FTC" | Segmented control | Beside the page picker      | Always | **⚑** New |
-| "FRC" / "FTC" | Menu heading      | Page picker, over libraries | Always |           |
+| String                  | Kind              | Where                                     | When               | Review    |
+| ----------------------- | ----------------- | ----------------------------------------- | ------------------ | --------- |
+| "FRC" / "FTC"           | Segmented control | Beside the page picker                    | Always             | **⚑** New |
+| "Library" / "Libraries" | Menu heading      | Page picker, over the program's libraries | One library / more | **⚑** New |
 
 ## Menus
 
