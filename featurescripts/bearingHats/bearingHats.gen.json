@@ -6,7 +6,10 @@
       "feature": "libraryBearingHat",
       "mateConnector": "mateConnector",
       "topMateConnector": "topMateConnector",
-      "location": null,
+      "location": {
+        "documentId": "871d0cad06b1c23db69c5d1e",
+        "elementId": "e8df399a1b2167e8c4a352d0"
+      },
       "records": [
         {
           "values": {
