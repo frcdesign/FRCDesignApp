@@ -1,6 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "bearing/robotBearing.fs", version : "");
+import(path : "released/bearing/robotBearing.fs", version : "");
 import(path : "released/bearing/robotBearingRetention.fs", version : "");
 import(path : "bearings/bearingTables.gen.fs", version : "");
 import(path : "bearingHats/bearingHats.fs", version : "");

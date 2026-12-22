@@ -174,12 +174,12 @@ generated part set never changes a released option id (`AGENTS.md`).
 
 ### Where the products come from
 
-- **Generated part sets**, for bearings, bushings and WCP's bearing hats (`featurescripts/bearings/`,
+- **Generated part sets**, for bearings, bushings and bearing hats (`featurescripts/bearings/`,
   `featurescripts/bushings/`, `featurescripts/bearingHats/`), and screws and nuts (`featurescripts/fasteners/`). Each
   studio has its connector where the convention says, and one catalog writes the feature's table, the studios'
   configurations and the manifest, so a feature knows a part's sizes, as Robot bearing retention knows a hat's thickness. Until
-  a set is released, its parts have no document, and the features declare nothing and say so. The hats' sizes are
-  estimates until confirmed against FRCDesignLib's model.
+  a set is released, its parts have no document, and the features declare nothing and say so. After a set's first
+  release, run `fs gen`, so the features' tables name its studios, and release the features after that.
 - **The library's own studios**, for Robot motor's motors, from a snapshot of FRCDesignLib (`fs/src/cli/library.ts`). A
   studio whose connector a configuration loses is caught by the library's load as it is today
   (`UNSTABLE_MATE_CONNECTOR`).
@@ -416,7 +416,7 @@ hole. Its screw and nut are lookup tables of the fasteners part set's #10-32s, a
 
 ### Robot bushing
 
-Robot bearing's placement, with the bushings part set's bushings: `featurescripts/bushing/`.
+Robot bearing's placement, with the bushings part set's bushings: `featurescripts/released/bushing/`.
 
 The bushings part set (`featurescripts/bushings/`, `libraryBushing`, in a Bushing Part Studio) is built as the bearings'
 is, from FRCDesignLib's Flanged Bushing records, with flanges from The Thrifty Bot's STEP files and FRCDesignLib's
