@@ -41,7 +41,7 @@ export interface FeatureScriptOut {
     /** Absent without an icon. */
     iconUrl?: string;
     exampleElementId?: string;
-    /** Absent without an example. */
+    /** Absent without an example, or until a record brings its thumbnails. */
     thumbnailUrls?: ThumbnailUrls;
     /** e.g. "1.3.0"; shown to the owner alone. */
     releaseVersion?: string;

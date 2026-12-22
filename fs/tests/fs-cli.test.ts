@@ -2436,6 +2436,31 @@ describe("release records", () => {
         expect(postedTo("https://app.test/api/releases")).toEqual([production]);
     });
 
+    it("a first release whose new example has no thumbnail yet sends its record without one", async () => {
+        gitRepo();
+        await appFrame();
+        commitAll("Frame");
+        onshape.unrenderable.add("fw");
+        capsys.readouterr();
+        expect(await run(onshape, "release", "robotFrame", "--minor", "-y")).toBe(0);
+        const { out, err } = capsys.readouterr();
+        expect(out).toContain("Robot frame's release record goes without its example's thumbnail");
+        expect(err).not.toContain("Failed to send");
+        const [exampleId] = onshape.partStudiosOf("front", "fw").values();
+        const [first] = postedTo("https://staging.test/api/releases");
+        expect(first).toMatchObject({ version: "0.1.0", example: { workspaceId: "fw", elementId: exampleId } });
+        expect(first).not.toHaveProperty("example.thumbnails");
+
+        // Modeled since, publishing sends staging its thumbnails
+        onshape.unrenderable.clear();
+        onshape.model();
+        posts = [];
+        expect(await run(onshape, "publish", "-y")).toBe(0);
+        expect(postedTo("https://staging.test/api/releases")).toEqual([
+            expect.objectContaining({ example: expect.objectContaining({ thumbnails: expect.anything() }) })
+        ]);
+    });
+
     it("a failed post leaves the release done, and says how to send it again", async () => {
         gitRepo();
         await appFrame();

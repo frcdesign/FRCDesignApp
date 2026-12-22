@@ -27,10 +27,13 @@ interface FeatureScriptHeroProps {
     feature: FeatureScriptOut;
 }
 
-/** The example's thumbnail across the top, or the app's empty state without one. */
+/** The example's thumbnail across the top, or the app's empty state without an example. */
 function FeatureScriptHero(props: FeatureScriptHeroProps): ReactNode {
     const { feature } = props;
     if (!feature.thumbnailUrls) {
+        if (feature.exampleElementId) {
+            return undefined;
+        }
         return (
             <SectionNotice
                 icon={

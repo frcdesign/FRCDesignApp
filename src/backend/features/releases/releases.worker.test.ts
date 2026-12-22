@@ -440,6 +440,41 @@ describe("POST /api/releases for a FeatureScript", () => {
         expect(Notify.pushFeatureScriptsChanged).toHaveBeenCalledOnce();
     });
 
+    it("lists a feature whose example has no thumbnails yet, and keeps those it had", async () => {
+        const unrendered = { ...FEATURE_EXAMPLE, thumbnails: undefined };
+        expect(
+            (await post(featureScriptRecord({ example: unrendered }))).status
+        ).toBe(200);
+        const [first] = (await listed()).features;
+        expect(first).toMatchObject({
+            exampleElementId: FEATURE_EXAMPLE.elementId,
+            problems: []
+        });
+        expect(first.thumbnailUrls).toBeUndefined();
+
+        await post(featureScriptRecord());
+        const { thumbnailUrls } = (await listed()).features[0];
+        expect(thumbnailUrls).toBeDefined();
+
+        await post(
+            featureScriptRecord({
+                example: { ...unrendered, microversionId: "fmv-example-2" }
+            })
+        );
+        expect((await listed()).features[0].thumbnailUrls).toEqual(
+            thumbnailUrls
+        );
+
+        await post(
+            featureScriptRecord({
+                example: { ...unrendered, elementId: "another-example" }
+            })
+        );
+        expect(
+            (await listed()).features[0].thumbnailUrls
+        ).toBeUndefined();
+    });
+
     it("keeps the owner's choice across releases, taking each record's example", async () => {
         await post(featureScriptRecord());
         const [before] = await db.select().from(featureScripts).all();

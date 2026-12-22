@@ -53,10 +53,8 @@ function featureScriptOut(
     row: FeatureScriptRow,
     category: FeatureScriptOut["category"]
 ): FeatureScriptOut {
-    const hasExample =
-        row.exampleElementId !== null && row.exampleMicroversionId !== null;
     const problems: FeatureScriptProblem[] = [];
-    if (!hasExample) {
+    if (row.exampleElementId === null) {
         problems.push(FeatureScriptProblem.NO_EXAMPLE);
     }
     if (row.iconHash === null) {
@@ -81,9 +79,10 @@ function featureScriptOut(
         isVisible: row.isVisible,
         iconUrl: row.iconHash ? iconUrl(row.iconHash) : undefined,
         exampleElementId: row.exampleElementId ?? undefined,
-        thumbnailUrls: hasExample
-            ? thumbnailUrls(row.exampleElementId!, row.exampleMicroversionId!)
-            : undefined,
+        thumbnailUrls:
+            row.exampleElementId && row.exampleMicroversionId
+                ? thumbnailUrls(row.exampleElementId, row.exampleMicroversionId)
+                : undefined,
         problems
     };
 }

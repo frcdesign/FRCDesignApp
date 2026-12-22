@@ -82,11 +82,6 @@ function releasedValues(
 ): FeatureScriptValues;
 // The SHA-256 hex of an icon's SVG, which names it in R2.
 function iconHash(svg: string): Promise<string>;
-// A stored example's thumbnails as its record carries them, for `GET /api/releases`.
-function exampleThumbnails(
-    blob: R2Bucket,
-    example: StoredExample
-): Promise<ExampleRecord["thumbnails"] | undefined>;
 ```
 
 `src/backend/features/featurescripts/categories.ts`
@@ -140,7 +135,7 @@ interface FeatureScriptOut {
     /** Absent without an icon. */
     iconUrl?: string;
     exampleElementId?: string;
-    /** Absent without an example. */
+    /** Absent without an example, or until a record brings its thumbnails. */
     thumbnailUrls?: ThumbnailUrls;
     /** e.g. "1.3.0"; shown to the owner alone. */
     releaseVersion?: string;
@@ -300,7 +295,7 @@ them, and they hold no foreign key into the rest; added to
 | `release_version`         | From the record, e.g. `1.3.0`; shown to the owner alone                                  |
 | `source_url`              | From the record: the file on GitHub's main branch                                        |
 | `example_element_id`      | Its example Part Studio in the frontend, from the record; null without one               |
-| `example_microversion_id` | Its microversion, which names its thumbnail; null with it                                |
+| `example_microversion_id` | The microversion its thumbnails are stored under; null without any                       |
 | `icon_hash`               | The SHA-256 hex of its icon's SVG, which names its R2 object; null without an icon       |
 | `is_visible`              | The owner's choice, true for a new feature; a record never writes it                     |
 
@@ -351,6 +346,8 @@ and keeps only its example in the frontend document:
 3. The record names the example: its tab, its microversion, and both
    thumbnails as Onshape renders them. Staging's record takes them from the
    frontend workspace; production's from the frontend version it adds from.
+   Onshape may not have rendered an example made moments ago. The record then
+   goes without thumbnails.
 4. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version. It posts each feature's
@@ -373,7 +370,8 @@ browsing it in Onshape, and the app reads none of them.
 `storeFeatureScript` stores it:
 
 1. The icon, under its SVG's hash, unless that object is there already.
-2. The example's thumbnails, under its element and microversion.
+2. The example's thumbnails, if the record has them, under its element and
+   microversion.
 3. One batch:
     - the `releases` row, less the icon and the thumbnails, with its `iconHash`;
     - the feature's `featurescripts` row, upserted by `element_id`;
@@ -385,7 +383,8 @@ browsing it in Onshape, and the app reads none of them.
 6. Thumbnails and icons no row names, past an hour's grace. Never fatal.
 
 The row takes the record's fields, and keeps its `id` and `is_visible`. A
-`branch` record, which names no example, keeps the example the row shows. A
+`branch` record, which names no example, keeps the example the row shows. An
+example with no thumbnails keeps those the row has of the same Part Studio. A
 record with `deprecated: true` deletes the row instead. Posting calls Onshape
 for nothing.
 
@@ -449,9 +448,9 @@ place, so only step 1 can find its example.
    and the release's **Version**) and **Usage**.
 9. A click on the row opens the popup (`openFeatureScriptMenu`), sized and
    titled as the insert menu is: the example's large thumbnail as a hero
-   image across the top (or, without an example, a `SectionNotice` with the
-   theme's puzzle piece), then the whole description, and the
-   footer. **Add to Part Studio** there closes the popup once sent, so the
+   image across the top, then the whole description, and the footer. Without
+   an example, a `SectionNotice` with the theme's puzzle piece stands in for
+   the image. An example with no thumbnail yet shows neither. **Add to Part Studio** there closes the popup once sent, so the
    feature's dialog in Onshape is what shows.
 
 ### Adding a feature — `POST /api/featurescripts/:featureId/add`
@@ -632,6 +631,7 @@ short has little use for them.
 | An example is renamed, moved or deleted         | `NO_EXAMPLE`, or the next Part Studio in its folder | Name it for the feature, or move it after it; release again |
 | An example is left empty                        | `fs publish` holds the feature back                 | Model it                                                    |
 | An example is modeled after its release         | The old thumbnail                                   | Release again, or `fs post`                                 |
+| Onshape has no thumbnail of an example yet      | The popup shows no picture, or the last one it had  | `fs publish`, or `fs post`                                  |
 | A record has no icon                            | `NO_ICON`; the generic icon                         | Its next release writes it                                  |
 | A feature is new to the list                    | Last, under **Other**, with `NO_CATEGORY`           | Add it to `categories.ts`                                   |
 | A library tab with a suggestion is remade       | Its new part has no suggestion                      | Set it in the part's admin card                             |
@@ -656,6 +656,9 @@ short has little use for them.
 - **The example in the record.** `fs` already reads the frontend to find the
   example, so it renders the thumbnails and posts them. The app calls Onshape
   for nothing, and has no load to run, claim or report.
+- **A thumbnail is never required.** A first release makes its example empty,
+  to be modeled before it is hard, so its picture is worth nothing yet. The
+  feature is listed without one, and `fs publish` brings the modeled one.
 - **Its own area, on shared plumbing.** A library's tables, metrics and pages
   assume parts: configurations, admin teams, uses. FeatureScripts are measured
   and shown differently, so they get their own tables, event and pages, and the

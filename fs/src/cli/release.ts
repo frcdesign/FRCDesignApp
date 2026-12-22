@@ -607,8 +607,8 @@ export async function featureScriptRecordAt(
 }
 
 /**
- * A feature's example in the frontend as `instance` holds it, with its thumbnails; undefined without one. A thumbnail
- * Onshape won't render at a version is taken from the workspace.
+ * A feature's example in the frontend as `instance` holds it; undefined without one. A thumbnail Onshape won't render at
+ * a version is taken from the workspace, and the example goes without thumbnails where it has none there either.
  */
 async function exampleOf(
     remote: Remote,
@@ -631,11 +631,18 @@ async function exampleOf(
         }
         return Buffer.from(bytes).toString("base64");
     };
+    let thumbnails: ExampleRecord["thumbnails"];
+    try {
+        thumbnails = { small: await thumbnail(THUMBNAIL_SIZES.small), large: await thumbnail(THUMBNAIL_SIZES.large) };
+    } catch (error) {
+        if (!(error instanceof ApiError)) throw error;
+        console.log(`${name}'s release record goes without its example's thumbnail, as Onshape gave none: ${error.message}`);
+    }
     return {
         workspaceId: workspace.instanceId,
         elementId: tab.elementId,
         microversionId: partStudio.microversionId,
-        thumbnails: { small: await thumbnail(THUMBNAIL_SIZES.small), large: await thumbnail(THUMBNAIL_SIZES.large) }
+        thumbnails
     };
 }
 
