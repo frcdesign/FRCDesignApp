@@ -1,0 +1,3 @@
+name = "printedBelts"
+bump = "minor"
+description = "Adds 3D printed belts"
