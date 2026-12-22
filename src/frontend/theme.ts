@@ -198,8 +198,8 @@ export function createAppTheme(primaryColor: string) {
             SegmentedControl: SegmentedControl.extend({
                 vars: () => ({
                     root: {
-                        "--sc-color": PrimaryColor.LIGHT,
-                        "--sc-label-color": PrimaryColor.LIGHT_TEXT
+                        "--sc-color": PrimaryColor.FILLED,
+                        "--sc-label-color": PrimaryColor.CONTRAST
                     }
                 }),
                 styles: {
