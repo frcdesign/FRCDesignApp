@@ -19,7 +19,7 @@ export function partUsage({
         isVisible: true,
         useCount: 0,
         usesPerMonth: 0,
-        favorites: 0,
+        savers: 0,
         recent: [],
         ...overrides
     };

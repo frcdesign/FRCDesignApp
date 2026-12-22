@@ -58,7 +58,7 @@ them and the urls they become.
   highest such name — _observed_.
   Whether two versions of a document may share a name is _unverified_: a
   Preview's push adds " (2)" to a name already taken
-  ([releases.md](./architecture/releases.md#whats-built)).
+  ([releases.md](./architecture/releases.md#code-map)).
 - **A new document** is made by `POST /documents` with its `name` and
   `isPublic`, owned by the signed-in user, and answers it with its `id` —
   _unverified_: the trimmed spec in `fs/src/onshape-api/reference/` leaves it out. Create document uses it with `isPublic: false`
@@ -157,6 +157,18 @@ the app makes of them.
 - **Onshape names a render by the value it computes from what it is sent**, so
   the same length spelled in other units, or rounded, can render separately —
   _observed_.
+- **An integer quantity parameter** (`BTMConfigurationParameterQuantity-1826`,
+  `quantityType` `INTEGER`) holds its range and default in `rangeAndDefault`,
+  as ConfigLib's custom pulleys' Teeth does — _observed_. A feature parameter
+  reads it by the expression `#<parameterId>`. Writing one as `fs build` does
+  (`rangeAndDefault` as `BTQuantityRange-181`, `units` empty) — _unverified_.
+- **A text parameter** (`BTMConfigurationParameterString-872`) holds its
+  default in `defaultValue`, as ConfigLib's custom pulleys' Color does
+  (`4DD188`) — _observed_. An `isAnything` feature parameter reads it by the
+  expression `#<parameterId>`, as any expression reads a variable
+  (fsdoc/uispec.md) — _documented_. That a Text input is such a variable, and
+  `fs build` storing the parameter as a `BTMParameterQuantity-147` expression
+  — _unverified_.
 - **Inserting a part studio** with an empty configuration is refused; an
   assembly's is fine — _observed_.
 - **Metadata** (`GET /metadata/...`) with computed properties is slow, which

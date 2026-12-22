@@ -97,6 +97,7 @@ export function EditMenuContent(props: EditMenuContentProps): ReactNode {
                 {insertable.isConfigurable && (
                     <ConfigurationWrapper
                         insertableId={insertable.id}
+                        isGenerated={insertable.isGenerated}
                         microversionId={insertable.microversionId}
                         selection={selection}
                         setSelection={setSelection}

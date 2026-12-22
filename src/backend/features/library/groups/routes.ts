@@ -86,7 +86,7 @@ groupRoutes.post(
         // "Hide all" can name more ids than one statement binds.
         const writes: BatchItem<"sqlite">[] = [];
         for (const insertableIds of chunkForInArray(body.insertableIds)) {
-            // Favorites are kept, and come back when the part is shown again.
+            // Saved parts are kept, and come back when the part is shown again.
             if (!body.isVisible) {
                 writes.push(
                     db
@@ -319,7 +319,7 @@ groupRoutes.delete(
             .from(insertables)
             .where(eq(insertables.groupId, groupId));
 
-        // Cascade deletes insertables → favorites, and configurations automatically
+        // Cascade deletes insertables → saved parts, and configurations automatically
         const [deleted] = await db
             .delete(groups)
             .where(and(eq(groups.id, groupId), eq(groups.libraryId, libraryId)))

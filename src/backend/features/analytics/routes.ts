@@ -25,7 +25,7 @@ import { toElementPath } from "../../lib/onshape/path";
 import { getHealthCounts } from "./health";
 import { buildParameterUsage } from "./parameter-usage";
 import {
-    countPartFavorites,
+    countPartSavers,
     countPartUsers,
     getConfigurationCounts,
     getPartInsertable,
@@ -265,14 +265,14 @@ analyticsRoutes.get(
             valueRows,
             uniqueUsers,
             targetRows,
-            favoriteCount
+            saverCount
         ] = await Promise.all([
             getPartStats(db, libraryId, elementId),
             getPartInsertable(db, libraryId, elementId),
             getConfigurationCounts(db, libraryId, range, elementId),
             countPartUsers(db, libraryId, elementId, range),
             sumPartTargets(db, libraryId, elementId, range),
-            countPartFavorites(db, libraryId, elementId)
+            countPartSavers(db, libraryId, elementId)
         ]);
 
         const targets = toTargets(targetRows);
@@ -308,7 +308,7 @@ analyticsRoutes.get(
                 windowEnd
             ),
             uniqueUsers: uniqueUsers?.value ?? 0,
-            favorites: favoriteCount?.value ?? 0,
+            savers: saverCount?.value ?? 0,
             targets,
             parameters: buildParameterUsage(parameters, valueRows)
         };

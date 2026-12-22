@@ -57,7 +57,7 @@ function renderButton(insertable: InsertableOut = SHAFT) {
     renderWithProviders(
         <QuickInsertButton
             insertable={insertable}
-            isFavorite={false}
+            isSaved={false}
             source={UseSource.BROWSE}
         />
     );

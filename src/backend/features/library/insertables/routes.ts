@@ -19,6 +19,7 @@ import {
     requireSignInMiddleware
 } from "../../auth/guards";
 import { insertables, configurations } from "../../../db/schema";
+import { featureScripts } from "../../featurescripts/schema";
 import { bumpLibraryVersion, rebuildSearchDb } from "../db";
 import { type InsertOut } from "../contract";
 import type { LibraryId } from "../library-id";
@@ -182,6 +183,48 @@ insertableRoutes.post(
     }
 );
 
+/** Null clears it. */
+const suggestedFeatureScriptBody = z.object({
+    featureScriptId: z.string().min(1).nullable()
+});
+
+/** POST /api/suggested-featurescript/library/:libraryId/insertable/:insertableId */
+insertableRoutes.post(
+    "/suggested-featurescript" + libraryRoute() + insertableRoute(),
+    requireEditorMiddleware,
+    validate("json", suggestedFeatureScriptBody),
+    async (c) => {
+        const db = getDb(c.env.DB);
+        const libraryId = getLibraryParam(c);
+        const insertableId = getInsertableParam(c);
+        const { featureScriptId } = c.req.valid("json");
+
+        if (featureScriptId !== null) {
+            const feature = await db
+                .select({ id: featureScripts.id })
+                .from(featureScripts)
+                .where(eq(featureScripts.id, featureScriptId))
+                .get();
+            if (!feature) {
+                throw handledError(
+                    "That FeatureScript isn't released.",
+                    HttpStatus.BAD_REQUEST
+                );
+            }
+        }
+        const updated = await db
+            .update(insertables)
+            .set({ suggestedFeatureScriptId: featureScriptId })
+            .where(inLibrary(libraryId, insertableId))
+            .returning({ id: insertables.id });
+        if (updated.length === 0)
+            throw internalError("Insertable not found", HttpStatus.NOT_FOUND);
+
+        await bumpLibraryVersion(db, libraryId);
+        return c.json({ success: true });
+    }
+);
+
 /** Probes before writing anything, so a failure writes nothing. */
 async function reindex(
     c: AppContext,
@@ -275,7 +318,7 @@ const targetPathSchema = z.object({
 const insertBody = z.object({
     targetPath: targetPathSchema,
     selection: selectionSchema,
-    isFavorite: z.boolean().default(false),
+    isSaved: z.boolean().default(false),
     isQuickInsert: z.boolean().default(false),
     // Defaulted so an older client can't fail the tracking batch on NOT NULL.
     source: z.enum(CLIENT_USE_SOURCES).default(UseSource.BROWSE)
@@ -371,7 +414,7 @@ insertableRoutes.post(
                     targetElementType: ElementType.PART_STUDIO,
                     selection,
                     parameters,
-                    isFavorite: body.isFavorite,
+                    isSaved: body.isSaved,
                     isQuickInsert: body.isQuickInsert,
                     source: body.source,
                     // Insert-and-fasten is only offered for assembly targets.
@@ -474,7 +517,7 @@ insertableRoutes.post(
                             targetElementType: ElementType.ASSEMBLY,
                             selection,
                             parameters,
-                            isFavorite: body.isFavorite,
+                            isSaved: body.isSaved,
                             isQuickInsert: body.isQuickInsert,
                             source: body.source,
                             fasten,

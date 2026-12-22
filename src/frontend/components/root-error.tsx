@@ -1,5 +1,5 @@
 import { RequireAccessLevel } from "../features/auth/components/require-access";
-import { PageError, PageNotice } from "./app-notice";
+import { PageError, PageNotice, ErrorIcon } from "./app-notice";
 import { m } from "../paraglide/messages";
 import {
     forumInvite,
@@ -85,6 +85,7 @@ export function RootAppError(props: RootAppErrorProps): ReactNode {
     const failed = report.status === CrashReportStatus.FAILED;
     return (
         <PageNotice
+            icon={<ErrorIcon />}
             title={m.appCrashed()}
             description={failed ? report.failure : m.appCrashedPleaseReport()}
             action={

@@ -4,6 +4,7 @@ import { AppTitle } from "./app-title";
 import { Status } from "../lib/status";
 import { IconSize, StatusColor } from "../lib/style-constants";
 import { StatusIcon } from "./status-icon";
+import { m } from "../paraglide/messages";
 
 interface OpenWarningAlertProps {
     title: string;
@@ -77,7 +78,7 @@ export function openCannotDeriveAssemblyAlert(): void {
 
 export function openCannotReorderAlert(): void {
     openWarningAlert({
-        title: "Cannot reorder favorites",
-        text: "To prevent confusion, favorites cannot be reordered while filters are active."
+        title: m.savedPartsCannotReorder(),
+        text: m.savedPartsCannotReorderBody()
     });
 }

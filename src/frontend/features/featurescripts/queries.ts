@@ -8,6 +8,7 @@ import {
     useQueryClient
 } from "@tanstack/react-query";
 import {
+    isHidden,
     type AddFeatureScriptIn,
     type AddFeatureScriptOut,
     type FeatureScriptFavoritesOut,
@@ -64,6 +65,23 @@ export function useFeatureScriptsQuery() {
     // Loaded by the route before anything reading this renders.
     const version = useQuery(getFeatureScriptsVersionQuery());
     return useQuery(getFeatureScriptsQuery(version.data ?? 0));
+}
+
+/** The released feature an admin suggested for a part, if the caller sees it; fetched only for such a part. */
+export function useSuggestedFeatureScript(
+    featureScriptId: string | undefined
+): FeatureScriptOut | undefined {
+    const isOwner = useIsOwner();
+    const version = useQuery({
+        ...getFeatureScriptsVersionQuery(),
+        enabled: featureScriptId !== undefined
+    });
+    const { data } = useQuery({
+        ...getFeatureScriptsQuery(version.data ?? 0),
+        enabled: featureScriptId !== undefined && version.data !== undefined
+    });
+    const feature = data?.features.find((each) => each.id === featureScriptId);
+    return feature && (isOwner || !isHidden(feature)) ? feature : undefined;
 }
 
 /** The Feature Studio in the version its feature is added from. */
@@ -208,8 +226,8 @@ export function useToggleFavoriteMutation(feature: FeatureScriptOut) {
             handleAppError(
                 error,
                 favorite
-                    ? m.featureScriptsFavoriteFailed({ name: feature.name })
-                    : m.featureScriptsUnfavoriteFailed({ name: feature.name })
+                    ? m.featureScriptsSaveFailed({ name: feature.name })
+                    : m.featureScriptsUnsaveFailed({ name: feature.name })
             ),
         onSettled: () => queryClient.invalidateQueries({ queryKey })
     });

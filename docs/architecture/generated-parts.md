@@ -9,7 +9,7 @@ configuration and the feature's data from one definition. The library's
 fasteners (screws, washers and nuts) are the first.
 
 They're ordinary insertables in ordinary groups, so browsing, search,
-favorites, thumbnails and the insert menu treat them like any other part. Only
+saved parts, thumbnails and the insert menu treat them like any other part. Only
 their source differs: each is placed from the set's release record, which
 `fs` posts to the app, rather than loaded from Onshape. So they have no
 indexing limit and no admin indexing controls. A load leaves the tabs a
@@ -42,7 +42,7 @@ Parts modeled by hand aren't generated, whatever their configuration.
 | `fs/src/cli/render-part.ts`                                               | The renderer every renderer runs: `renderPart`, `sourceEvaluator`, `RENDERER_VERSION`             |
 | `fs/src/cli/render-source.ts`                                             | `renderSource`: the render source a release record carries                                        |
 | `fs/src/cli/page-mesh.ts`                                                 | `pageMesh`: the `mesh` file, as the fs parts viewer loads it too                                  |
-| `src/backend/features/mass-analysis/generated-mass.ts`                    | `withGeneratedMasses`: a generated part's mass from its render                                    |
+| `src/backend/features/mass-analysis/generated-mass.ts`                    | `withGeneratedMasses`: a generated part's mass from its render, at its default color              |
 | `src/backend/features/releases/place.ts`                                  | `placeReleasedSets`: each studio placed from its set's release record                             |
 | `src/backend/features/load/load-insertable.ts`                            | `cachePartFilesSteps`: a placed studio's files, copied from the parts cache                       |
 | `src/backend/features/generated-parts/studios.ts`                         | `StudioLocation`; client-safe                                                                     |
@@ -297,7 +297,7 @@ out as McMaster-Carr does:
    while the rows shown still differ in it, but Vendor always shows.
 7. Clicking a row sets the menu's selection to the row's. The parameters,
    hidden, settle it as Configure would, and the row they settle on is
-   marked. Insert, Download and Favorite act on it as in Configure.
+   marked. Insert, Download and Save act on it as in Configure.
 
 With Fasten on offer, its section follows the list. A list of more than 200
 rows is virtualized.
@@ -366,7 +366,7 @@ insert and fasten switch. The library list's rows don't mark it.
 - **No check of the configuration against the records.** `fs release`
   writes both in one record, so they can't disagree.
 - **In the library's documents, not a library of their own.** Generated parts
-  are found, favorited and inserted like any part, so they share all of it.
+  are found, saved and inserted like any part, so they share all of it.
 - **Posted, not synced or evaluated.** Onshape's FeatureScript evaluation only
   sees std, so the app can't ask the feature for its table. Posted by `fs`,
   the records need no app deploy, and a new part set needs no app change.

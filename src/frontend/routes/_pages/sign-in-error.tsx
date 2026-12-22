@@ -3,7 +3,7 @@ import { SignInIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { SignInErrorSearch } from "@backend/features/auth/sign-in-error";
-import { PageNotice } from "../../components/app-notice";
+import { PageNotice, ErrorIcon } from "../../components/app-notice";
 import { ReportButton } from "../../features/feedback/components/report-button";
 import { parseSearch } from "../../lib/search-params";
 import { m } from "../../paraglide/messages";
@@ -20,6 +20,7 @@ function SignInError(): ReactNode {
 
     return (
         <PageNotice
+            icon={<ErrorIcon />}
             title={title}
             description={
                 description

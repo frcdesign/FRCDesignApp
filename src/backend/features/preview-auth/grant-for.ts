@@ -1,6 +1,5 @@
 import type { AppContext } from "../../lib/context";
-import { forbiddenError } from "../../lib/api-error";
-import { type PreviewName, SEED_PREVIEW } from "../environments/names";
+import { type PreviewName } from "../environments/names";
 import { getPreviewSettings } from "../environments/settings";
 import type { PreviewGrant } from "./grants";
 
@@ -10,13 +9,6 @@ export async function grantFor(
     preview: PreviewName
 ): Promise<PreviewGrant> {
     const userId = await c.var.getUserId();
-    // The seed loads its documents as the owner.
-    if (
-        preview === SEED_PREVIEW &&
-        (!c.env.OWNER_USER_ID || userId !== c.env.OWNER_USER_ID)
-    ) {
-        throw forbiddenError("Only the owner opens the seed's Preview.");
-    }
     const settings = await getPreviewSettings(c.env.DB, userId);
     return {
         userId,

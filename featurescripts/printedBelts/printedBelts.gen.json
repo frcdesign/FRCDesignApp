@@ -1,0 +1,171 @@
+{
+  "source": "featurescripts/printedBelts/printedBeltTables.ts",
+  "studios": {
+    "printedBelt": {
+      "name": "Printed Belt (Custom)",
+      "feature": "printedBelt",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_9",
+            "backThickness": "THIN"
+          },
+          "name": "5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_9",
+            "backThickness": "STANDARD"
+          },
+          "name": "5mm HTD Printed Belt, 9 mm wide, 2.8 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_9",
+            "backThickness": "THICK"
+          },
+          "name": "5mm HTD Printed Belt, 9 mm wide, 3.2 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_15",
+            "backThickness": "THIN"
+          },
+          "name": "5mm HTD Printed Belt, 15 mm wide, 2.4 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_15",
+            "backThickness": "STANDARD"
+          },
+          "name": "5mm HTD Printed Belt, 15 mm wide, 2.8 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "width": "MM_15",
+            "backThickness": "THICK"
+          },
+          "name": "5mm HTD Printed Belt, 15 mm wide, 3.2 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "backThickness": "THIN"
+          },
+          "name": "3mm GT2 Printed Belt, 9 mm wide, 1.6 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "backThickness": "STANDARD"
+          },
+          "name": "3mm GT2 Printed Belt, 9 mm wide, 2 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "backThickness": "THICK"
+          },
+          "name": "3mm GT2 Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "backThickness": "THIN"
+          },
+          "name": "RT25 Printed Belt, 12.7 mm wide, 2 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "backThickness": "STANDARD"
+          },
+          "name": "RT25 Printed Belt, 12.7 mm wide, 2.4 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "backThickness": "THICK"
+          },
+          "name": "RT25 Printed Belt, 12.7 mm wide, 2.8 mm back (Custom)",
+          "vendor": "Custom",
+          "material": "TPU 95A"
+        }
+      ]
+    }
+  },
+  "belts": [
+    {
+      "beltType": "_5_MM_HTD",
+      "pitch": 0.005,
+      "widths": [
+        0.009,
+        0.015
+      ],
+      "backThicknesses": [
+        0.0024,
+        0.0028,
+        0.0032
+      ]
+    },
+    {
+      "beltType": "_3_MM_GT2",
+      "pitch": 0.003,
+      "widths": [
+        0.009
+      ],
+      "backThicknesses": [
+        0.0016,
+        0.002,
+        0.0024
+      ]
+    },
+    {
+      "beltType": "RT25",
+      "pitch": 0.00635,
+      "widths": [
+        0.0127
+      ],
+      "backThicknesses": [
+        0.002,
+        0.0024,
+        0.0028
+      ]
+    }
+  ],
+  "teeth": {
+    "min": 10,
+    "max": 500,
+    "default": 60
+  }
+}

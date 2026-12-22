@@ -3,9 +3,9 @@ import { useRouter } from "@tanstack/react-router";
 import { queryClient } from "./query-client";
 import {
     accessDataQueryKey,
-    favoritesQueryKey,
     isVersionedLibraryQuery,
     libraryQueryKey,
+    savedPartsQueryKey,
     versionsQueryKey
 } from "./query-keys";
 import { useLibraryId } from "./library";
@@ -57,13 +57,13 @@ export function useRefreshLibrary(): (
     );
 }
 
-/** Refreshes just the current user's favorites, which aren't version-keyed. */
-export function useRefreshFavorites(): () => Promise<void> {
+/** Refreshes just the current user's saved parts, which aren't version-keyed. */
+export function useRefreshSavedParts(): () => Promise<void> {
     const router = useRouter();
     const libraryId = useLibraryId();
     return useCallback(async () => {
         await queryClient.invalidateQueries({
-            queryKey: favoritesQueryKey(libraryId)
+            queryKey: savedPartsQueryKey(libraryId)
         });
         await router.invalidate();
     }, [router, libraryId]);

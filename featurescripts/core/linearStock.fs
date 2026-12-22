@@ -348,9 +348,6 @@ const TIED_HOLE_COUNT_BOUNDS = { (unitless) : [1, 3, 1e3] } as IntegerBoundSpec;
 
 const TIE_LENGTH_BOUNDS = { (meter) : [0, 0.0254, 500], (inch) : 1, (millimeter) : 25 } as LengthBoundSpec;
 
-/** The color of tied holes (and the end) when they're colored (see `colorTiedHoles`). */
-const TIED_HOLE_COLOR = color(0.25, 0.5, 1);
-
 /**
  * Whether to tie holes to the end, and which (see `getTie`), which go at the end of the feature: the half of them
  * nearest the end, those within a length of it, or a number of them. Tied holes can be shown, highlighted while the
@@ -895,7 +892,7 @@ export function placeStock(context is Context, id is Id, definition is map, part
         const shown = qUnion([built.endFace, built.tiedHoles]);
         if (definition.colorTiedHoles)
         {
-            setProperty(context, { "entities" : shown, "propertyType" : PropertyType.APPEARANCE, "value" : TIED_HOLE_COLOR });
+            setProperty(context, { "entities" : shown, "propertyType" : PropertyType.APPEARANCE, "value" : HIGHLIGHT_BLUE });
         }
         else
         {

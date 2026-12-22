@@ -5,19 +5,13 @@
 
 export const STAGING_URL = "https://staging.frcdesign.org";
 
-/** Production, whose releases the seed copies. */
-export const PRODUCTION_URL = "https://app.frcdesign.org";
-
 export const GITHUB_REPOSITORY = "frcdesign/FRCDesignApp";
 
 /** The base Worker every Preview is a Preview of. */
 export const PREVIEW_WORKER_NAME = "frc-design-app-preview";
 
-/** The Preview Rebuild seed builds the seed in. */
-export const SEED_PREVIEW = "seed";
-
-/** `pr-<number>` for a pull request's Preview, or the seed's. */
-export type PreviewName = `pr-${number}` | typeof SEED_PREVIEW;
+/** `pr-<number>`: a pull request's Preview. */
+export type PreviewName = `pr-${number}`;
 
 export function prPreviewName(prNumber: number): PreviewName {
     if (!Number.isInteger(prNumber) || prNumber <= 0) {
@@ -26,7 +20,7 @@ export function prPreviewName(prNumber: number): PreviewName {
     return `pr-${prNumber}`;
 }
 
-const PREVIEW_NAME = /^(?:pr-([1-9][0-9]*)|seed)$/;
+const PREVIEW_NAME = /^pr-([1-9][0-9]*)$/;
 
 export function toPreviewName(
     value: string | undefined
@@ -36,10 +30,9 @@ export function toPreviewName(
         : undefined;
 }
 
-/** The pull request a Preview is for; undefined for the seed's. */
-export function prNumberOf(name: PreviewName): number | undefined {
-    const match = PREVIEW_NAME.exec(name);
-    return match?.[1] === undefined ? undefined : Number(match[1]);
+/** The pull request a Preview is for. */
+export function prNumberOf(name: PreviewName): number {
+    return Number(name.slice("pr-".length));
 }
 
 const WORKERS_SUBDOMAIN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -64,7 +57,7 @@ export function previewOfOrigin(
 ): PreviewName | undefined {
     if (toWorkersSubdomain(subdomain) === undefined) return undefined;
     const pattern = new RegExp(
-        `^https://(pr-[1-9][0-9]*|seed)-${PREVIEW_WORKER_NAME}\\.${subdomain}\\.workers\\.dev$`
+        `^https://(pr-[1-9][0-9]*)-${PREVIEW_WORKER_NAME}\\.${subdomain}\\.workers\\.dev$`
     );
     return pattern.exec(origin)?.[1] as PreviewName | undefined;
 }

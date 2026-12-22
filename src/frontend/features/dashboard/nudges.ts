@@ -51,7 +51,7 @@ export const NUDGES: readonly Nudge[] = [
         day: "2026-10-29"
     },
     {
-        feature: AppFeature.DEFAULT_CONFIGURATION,
+        feature: AppFeature.SAVED_CONFIGURATION,
         kind: NudgeKind.DOT,
         change: NudgeChange.ADDED,
         day: "2026-10-29"
@@ -149,7 +149,7 @@ export interface Release {
 export const RELEASES: readonly Release[] = [
     { feature: AppFeature.INSERT_LOCATION, day: "2026-09-17" },
     { feature: AppFeature.VERSION_MANAGER, day: "2026-10-29" },
-    { feature: AppFeature.DEFAULT_CONFIGURATION, day: "2026-10-29" },
+    { feature: AppFeature.SAVED_CONFIGURATION, day: "2026-10-29" },
     { feature: AppFeature.RECENTS, day: "2026-11-06" },
     { feature: AppFeature.REPORT, day: "2026-11-06" },
     { feature: AppFeature.DOWNLOAD, day: "2026-11-07" },

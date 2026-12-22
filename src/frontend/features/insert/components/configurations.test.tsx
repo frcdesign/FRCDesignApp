@@ -48,6 +48,7 @@ function Host(props: HostProps) {
         <ConfigurationWrapper
             insertableId="i1"
             microversionId="mv1"
+            isGenerated={false}
             selection={selection}
             setSelection={setSelection}
             onReport={props.onReport}

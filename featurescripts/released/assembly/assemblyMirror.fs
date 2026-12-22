@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 
 /**
  * An enum defining the output of the Assembly mirror feature.
@@ -149,11 +150,10 @@ function applyTransforms(context is Context, id is Id, definition is map)
             opExtractSurface(context, id + "surfaceCopy", {
                         "faces" : qCreatedBy(id + "result", EntityType.FACE)
                     });
-            const BLUE = color(41 / 255, 4 / 255, 166 / 255);
             setProperty(context, {
                         "entities" : qCreatedBy(id + "surfaceCopy", EntityType.BODY),
                         "propertyType" : PropertyType.APPEARANCE,
-                        "value" : BLUE
+                        "value" : CONSTRUCTION_BLUE
                     });
             setProperty(context, {
                         "entities" : qCreatedBy(id + "surfaceCopy", EntityType.BODY),

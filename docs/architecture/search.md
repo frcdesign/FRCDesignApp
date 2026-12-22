@@ -102,9 +102,11 @@ Results come back highest score first, capped at a list's worth.
 
 ### Searching a kept list
 
-Favorites and recents are searched by `searchList`, which indexes the list's
-own rows with `SEARCH_OPTIONS`: one document per row, holding the part's name,
-its group's name, and the part number of the configuration that row opens on.
+Saved parts and recents are searched by `searchList`, which indexes the list's
+own rows with `SEARCH_OPTIONS`: one document per row, holding the name the row
+shows, its group's name, and the part number of the configuration that row
+opens on. A saved part renamed away from its part's name is found by both: the
+part's name is indexed with the group's, so it ranks below the row's own name.
 A row is found by its own part number and never by another configuration's,
 and the results are ranked and underlined as the library's are. Visibility and
 vendors are then applied by the list, as when it is browsed.

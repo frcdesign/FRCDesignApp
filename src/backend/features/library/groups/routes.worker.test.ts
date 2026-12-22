@@ -1,7 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { favorites, groups, insertables } from "../../../db/schema";
+import { groups, insertables, savedParts } from "../../../db/schema";
 import {
     TEST_GROUP_ID,
     TEST_LIBRARY_ID,
@@ -43,7 +43,7 @@ describe("group admin routes", () => {
         await resetDb(db);
     });
 
-    it("POST /set-insertable-visibility hides an insertable and keeps its favorites", async () => {
+    it("POST /set-insertable-visibility hides an insertable and keeps its saved parts", async () => {
         await seedTestData(db);
 
         const res = await createTestApp().request(
@@ -65,8 +65,8 @@ describe("group admin routes", () => {
 
         const kept = await db
             .select()
-            .from(favorites)
-            .where(eq(favorites.insertableId, TEST_PART_STUDIO_ID))
+            .from(savedParts)
+            .where(eq(savedParts.insertableId, TEST_PART_STUDIO_ID))
             .all();
         expect(kept).toHaveLength(1);
     });

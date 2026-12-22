@@ -1,0 +1,21 @@
+.root {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.preview {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    cursor: inherit;
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--mantine-color-default-border);
+    background-color: var(--mantine-color-default);
+    padding: 4px 8px;
+}

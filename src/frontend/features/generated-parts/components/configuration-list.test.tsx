@@ -247,7 +247,7 @@ describe("ConfigurationList", () => {
         renderWithProviders(
             <InsertMenuContent
                 insertable={SCREW}
-                onInsert={vi.fn()}
+                onDone={vi.fn()}
                 source={UseSource.BROWSE}
             />,
             seededClient()

@@ -82,7 +82,7 @@ const PART_SET: BundledPartSet = {
         release: PART_FILES,
         codeDir: "featurescripts",
         stdDir: "std",
-        files: {},
+        files: ["featurescripts/fasteners/fasteners.fs"],
         studios: {
             nut: {
                 featureModule: "featurescripts/fasteners/fasteners.fs",
@@ -101,6 +101,9 @@ function pushBundle(
         files: [],
         paths: ["fasteners/fasteners.fs", "released/multiExtrude.fs"],
         partSets: [PART_SET],
+        sourceFiles: {
+            "featurescripts/fasteners/fasteners.fs": "// fasteners"
+        },
         features: [],
         ...overrides
     };
@@ -320,9 +323,10 @@ describe("Push FeatureScripts' build", () => {
             source: { documentId: DOCUMENT, versionId: "v1" },
             partFiles: PART_FILES
         });
-        expect(
-            await env.PARTS.head(renderSourceKey(PART_FILES))
-        ).not.toBeNull();
+        const source = await env.PARTS.get(renderSourceKey(PART_FILES));
+        expect(await source?.json()).toMatchObject({
+            files: { "featurescripts/fasteners/fasteners.fs": "// fasteners" }
+        });
 
         const contributor = await db
             .select()

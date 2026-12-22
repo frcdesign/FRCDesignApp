@@ -16,13 +16,13 @@ const TOTALS: AnalyticsTotals = {
     uses: 20,
     appOpens: 0,
     uniqueUsers: 1,
-    favoriteUses: 0,
+    savedUses: 0,
     quickInserts: 5,
     fastenableInserts: 10,
     preselectedInserts: 2,
     autoAssemblyInserts: 3,
     targets: { ...emptyTargets(), [UseTarget.ASSEMBLY]: 20 },
-    favorites: 0
+    savedParts: 0
 };
 
 describe("insert breakdowns", () => {

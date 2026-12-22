@@ -115,7 +115,7 @@ export function makeAutoAssemblyBody(context is Context, id is Id, definition is
     const declaration = definition.declaration;
     setProperty(context, { "entities" : definition.body, "propertyType" : PropertyType.NAME, "value" : declaration == undefined ? definition.name : declaration.name });
     setProperty(context, { "entities" : definition.body, "propertyType" : PropertyType.EXCLUDE_FROM_BOM, "value" : true });
-    setProperty(context, { "entities" : definition.body, "propertyType" : PropertyType.APPEARANCE, "value" : AUTO_ASSEMBLY_BLUE });
+    setProperty(context, { "entities" : definition.body, "propertyType" : PropertyType.APPEARANCE, "value" : CONSTRUCTION_BLUE });
     if (declaration == undefined)
     {
         return;

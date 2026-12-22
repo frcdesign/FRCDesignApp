@@ -91,7 +91,7 @@ function saveRendered(bytes: Uint8Array, name: string): void {
 
 /** What a download records beside the part, as an insert does. */
 export interface DownloadArgs {
-    isFavorite: boolean;
+    isSaved: boolean;
     source: UseSource;
 }
 

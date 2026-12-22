@@ -71,6 +71,16 @@ export function stringParam(id: string): StringParameter {
     return { id, name: id, default: "", type: ParameterType.STRING };
 }
 
+/** A text parameter recognized, as a load would, as a color. */
+export function colorParam(id: string, color = "4DD188"): StringParameter {
+    return {
+        ...stringParam(id),
+        name: "Color",
+        default: color,
+        role: ParameterRole.COLOR
+    };
+}
+
 /** A text parameter recognized, as a load would, as a derivation variable. */
 export function derivationParam(id: string): StringParameter {
     return {

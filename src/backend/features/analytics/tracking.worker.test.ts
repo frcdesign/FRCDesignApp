@@ -106,7 +106,7 @@ function insertEvent(overrides: Partial<InsertEvent> = {}): InsertEvent {
         targetElementType: ElementType.PART_STUDIO,
         selection: undefined,
         parameters: [],
-        isFavorite: false,
+        isSaved: false,
         isQuickInsert: false,
         source: UseSource.BROWSE,
         fasten: false,
@@ -362,12 +362,12 @@ describe("tracking", () => {
         it("counts the flag subsets against the day's uses", async () => {
             await trackInsert(
                 fakeContext(),
-                insertEvent({ isFavorite: true, fasten: true })
+                insertEvent({ isSaved: true, fasten: true })
             );
             await trackInsert(
                 fakeContext(),
                 insertEvent({
-                    isFavorite: true,
+                    isSaved: true,
                     isQuickInsert: true
                 })
             );
@@ -376,7 +376,7 @@ describe("tracking", () => {
             const daily = await db.select().from(dailyMetrics).get();
             expect(daily).toMatchObject({
                 count: 3,
-                favoriteCount: 2,
+                savedCount: 2,
                 fastenCount: 1,
                 quickInsertCount: 1
             });
@@ -490,7 +490,7 @@ describe("tracking", () => {
             );
             await trackInsert(
                 fakeContext(),
-                insertEvent({ source: UseSource.FAVORITES })
+                insertEvent({ source: UseSource.SAVED })
             );
 
             const rows = await db.select().from(dailySourceMetrics).all();
@@ -502,7 +502,7 @@ describe("tracking", () => {
             );
             expect(bySource).toEqual({
                 [UseSource.SEARCH]: { count: 2, quick: 1 },
-                [UseSource.FAVORITES]: { count: 1, quick: 0 }
+                [UseSource.SAVED]: { count: 1, quick: 0 }
             });
         });
 
@@ -529,19 +529,19 @@ describe("tracking", () => {
             });
         });
 
-        it("keeps a favorited part inserted from search attributed to search", async () => {
-            // isFavorite is about the part; source is where the insert began.
+        it("keeps a saved part inserted from search attributed to search", async () => {
+            // isSaved is about the part; source is where the insert began.
             await trackInsert(
                 fakeContext(),
                 insertEvent({
-                    isFavorite: true,
+                    isSaved: true,
                     source: UseSource.SEARCH
                 })
             );
 
             const event = loggedEvents()[0];
             expect(event).toMatchObject({
-                isFavorite: true,
+                isSaved: true,
                 source: UseSource.SEARCH
             });
 
@@ -570,7 +570,7 @@ describe("tracking", () => {
                 insertableId: TEST_PART_STUDIO_ID,
                 selection: undefined,
                 parameters: [],
-                isFavorite: true,
+                isSaved: true,
                 source: UseSource.SEARCH,
                 ...overrides
             };
@@ -584,7 +584,7 @@ describe("tracking", () => {
                 targetElementType: null,
                 isQuickInsert: null,
                 fasten: null,
-                isFavorite: true,
+                isSaved: true,
                 source: UseSource.SEARCH
             });
         });

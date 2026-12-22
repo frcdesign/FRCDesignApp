@@ -37,8 +37,13 @@ export interface BundledPartSet {
     studios: Record<string, BundledStudio>;
     catalog: Record<string, unknown>;
     /** Holds each studio's fields, which the push builds it from, and its Feature Studio. */
-    renderSource: RenderSource;
+    renderSource: BundledRenderSource;
 }
+
+/** A render source whose files are paths into the bundle's `sourceFiles`, which sets sharing a folder share. */
+export type BundledRenderSource = Omit<RenderSource, "files"> & {
+    files: string[];
+};
 
 /** A feature the branch changed: its record's fields, less where the push put it. */
 export interface BundledFeature {
@@ -65,8 +70,29 @@ export interface FeatureScriptBundle {
     paths: string[];
     /** The part sets the branch changed; none on staging and main. */
     partSets: BundledPartSet[];
+    /** Every file the part sets' render sources read, by path from the repo root. */
+    sourceFiles: Record<string, string>;
     /** The features the branch changed; none on staging and main. */
     features: BundledFeature[];
+}
+
+/** A part set's render source whole, as its release record stores it. */
+export function renderSourceOf(
+    bundle: FeatureScriptBundle,
+    partSet: BundledPartSet
+): RenderSource {
+    return {
+        ...partSet.renderSource,
+        files: Object.fromEntries(
+            partSet.renderSource.files.map((path) => {
+                const code = bundle.sourceFiles[path];
+                if (code === undefined) {
+                    throw new Error(`The bundle has no ${path}`);
+                }
+                return [path, code];
+            })
+        )
+    };
 }
 
 /** What `scripts/branch-records.ts` is asked to build. */

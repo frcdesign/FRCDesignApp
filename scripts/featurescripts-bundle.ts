@@ -99,9 +99,10 @@ function changedSets(fsToml: FsToml, changed: ReadonlySet<string>): string[] {
 function branchRecords(request: BranchRecordsRequest): {
     partSets: BundledPartSet[];
     features: BundledFeature[];
+    sourceFiles: Record<string, string>;
 } {
     if (!request.sets.length && !request.features.length) {
-        return { partSets: [], features: [] };
+        return { partSets: [], features: [], sourceFiles: {} };
     }
     const dir = mkdtempSync(join(tmpdir(), "branch-records-"));
     try {
@@ -125,6 +126,7 @@ function branchRecords(request: BranchRecordsRequest): {
         return JSON.parse(readFileSync(outPath, "utf-8")) as {
             partSets: BundledPartSet[];
             features: BundledFeature[];
+            sourceFiles: Record<string, string>;
         };
     } finally {
         rmSync(dir, { recursive: true, force: true });
@@ -257,19 +259,37 @@ export async function buildBundle(root: string): Promise<FeatureScriptBundle> {
         commit,
         files,
         partSets: records.partSets,
+        sourceFiles: records.sourceFiles,
         features: records.features,
         paths: [...studioPaths, ...Object.values(studios.images ?? {})].sort()
     };
 }
 
-/** The Vite plugin serving the bundle; the build and the backend tests use it. */
-export function featureScriptsBundle(): Plugin {
+const EMPTY_BUNDLE: FeatureScriptBundle = {
+    branch: "",
+    commit: "",
+    files: [],
+    paths: [],
+    partSets: [],
+    sourceFiles: {},
+    features: []
+};
+
+/**
+ * The Vite plugin serving the bundle: the branch's to the build, and with
+ * `empty` one with nothing in it, for the backend tests, which build their own.
+ */
+export function featureScriptsBundle(
+    options: { empty?: boolean } = {}
+): Plugin {
     return {
         name: "featurescripts-bundle",
         resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : undefined),
         async load(id) {
             if (id !== RESOLVED_ID) return undefined;
-            const bundle = await buildBundle(process.cwd());
+            const bundle = options.empty
+                ? EMPTY_BUNDLE
+                : await buildBundle(process.cwd());
             return `export default ${JSON.stringify(bundle)};`;
         }
     };

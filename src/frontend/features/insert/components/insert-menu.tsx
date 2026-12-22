@@ -1,5 +1,8 @@
 import { ReactNode, useCallback, useEffect, useState } from "react";
-import { type Favorite } from "@backend/features/favorites/contract";
+import {
+    MAX_SAVED_PART_NAME_LENGTH,
+    type SavedPart
+} from "@backend/features/saved-parts/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import {
@@ -10,7 +13,7 @@ import {
     Stack,
     Tooltip
 } from "@mantine/core";
-import { PlusIcon } from "@phosphor-icons/react";
+import { FloppyDiskIcon, PlusIcon } from "@phosphor-icons/react";
 import {
     AppModalBody,
     AppModalFooter,
@@ -24,10 +27,11 @@ import {
     useThumbnailWaitTip
 } from "../insert-tips";
 import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
-import { FavoriteButton } from "../../favorites/components/favorite-button";
+import { SavePopover } from "../../saved-parts/components/save-popover";
 import { MenuButton } from "../../../components/app-menu";
 import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
+import { SuggestedFeatureScriptCallout } from "../../featurescripts/components/suggested-featurescript-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
 import { ConfigurationWrapper, type SelectionReport } from "./configurations";
 import { ResetConfigurationButton } from "./reset-configuration-button";
@@ -42,7 +46,14 @@ import {
     type PartialSelection,
     Selection
 } from "@backend/features/configurations/contract";
-import { useFavorite } from "../../favorites/queries";
+import {
+    useSavedPart,
+    useSavedPartsFor,
+    useSavePart,
+    useUpdateSavedPartMutation
+} from "../../saved-parts/queries";
+import { InsertMenuMode } from "../insert-menu-mode";
+import { showSuccessToast } from "../../../lib/notifications";
 import {
     ConfigurationView,
     updateUiState,
@@ -51,7 +62,6 @@ import {
 import { insertMenuSize, offersList } from "../insert-menu-size";
 import { ConfigurationList } from "../../generated-parts/components/configuration-list";
 import { RequireSignIn } from "../../auth/components/require-access";
-import { useIsSignedIn } from "../../auth/access-level";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenHint, useMarkHintSeen } from "../../hints/queries";
 import { useCanFasten, useTargetElementType } from "../insert-hooks";
@@ -70,13 +80,21 @@ interface UseMenuTitleProps extends Omit<MenuTitleProps, "name"> {
 
 /** Updates the modal's header, which belongs to the modal rather than the content. */
 function useMenuTitle(props: UseMenuTitleProps): void {
-    const { name, record, icon } = props;
+    const { name, record, icon, onRename, maxNameLength } = props;
     const { setTitle } = useAppModal();
     useEffect(() => {
         if (name !== undefined) {
-            setTitle(<MenuTitle name={name} record={record} icon={icon} />);
+            setTitle(
+                <MenuTitle
+                    name={name}
+                    record={record}
+                    icon={icon}
+                    onRename={onRename}
+                    maxNameLength={maxNameLength}
+                />
+            );
         }
-    }, [setTitle, name, record, icon]);
+    }, [setTitle, name, record, icon, onRename, maxNameLength]);
 }
 
 interface InsertMenuContentProps {
@@ -86,18 +104,31 @@ interface InsertMenuContentProps {
     initialConfigurationKey?: ConfigurationKey;
     /** Every selection the menu settles on, the last being what it closed on. */
     onSelectionChange?: (selection: Selection) => void;
-    /** Before the menu closes itself. */
-    onInsert: () => void;
+    /** After an insert or a save, before the menu closes itself. */
+    onDone: () => void;
     source: UseSource;
+    /** The saved part it was opened from, which it can update and reset to. */
+    savedPartId?: string;
+    /** @default InsertMenuMode.INSERT */
+    mode?: InsertMenuMode;
 }
 
 export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
-    const { insertable, onSelectionChange, onInsert, source } = props;
-    const favorite = useFavorite(insertable.id);
+    const { insertable, onSelectionChange, onDone, source } = props;
+    const isSaving = props.mode === InsertMenuMode.SAVE;
+    const [savedPartId, setSavedPartId] = useState(props.savedPartId);
+    const savedPart = useSavedPart(savedPartId);
+    const isSaved = useSavedPartsFor(insertable.id).length > 0;
+    const [saveName, setSaveName] = useState(insertable.name);
+    const savePart = useSavePart();
+    const { mutate: updateSavedPart } = useUpdateSavedPartMutation();
     const modal = useAppModal();
     const configurationView = useUiState((state) => state.configurationView);
+    // Saving keeps the form, whose preview shows what is saved.
     const isList =
-        offersList(insertable) && configurationView === ConfigurationView.LIST;
+        !isSaving &&
+        offersList(insertable) &&
+        configurationView === ConfigurationView.LIST;
 
     const [selection, setSelection] = useState<
         PartialSelection | Selection | undefined
@@ -119,9 +150,23 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         !insertable.isConfigurable
     ).data?.records[0];
 
+    const renameSavedPart = useCallback(
+        (name: string) => {
+            if (savedPartId) updateSavedPart({ savedPartId, name });
+        },
+        [savedPartId, updateSavedPart]
+    );
+    let title = savedPart?.name ?? insertable.name;
+    let onRename = savedPart ? renameSavedPart : undefined;
+    if (isSaving) {
+        title = saveName;
+        onRename = setSaveName;
+    }
     useMenuTitle({
-        name: insertable.name,
-        record: report?.record ?? soleRecord
+        name: title,
+        record: report?.record ?? soleRecord,
+        onRename,
+        maxNameLength: MAX_SAVED_PART_NAME_LENGTH
     });
     useSignInPreviewTip(isEdited, insertable.isGenerated);
 
@@ -131,8 +176,13 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
 
     const { setSize } = modal;
     useEffect(() => {
-        setSize(insertMenuSize(insertable, configurationView));
-    }, [setSize, insertable, configurationView]);
+        setSize(
+            insertMenuSize(
+                insertable,
+                isList ? ConfigurationView.LIST : ConfigurationView.FORM
+            )
+        );
+    }, [setSize, insertable, isList]);
 
     // So a relaunch reopens the configuration on screen.
     useEffect(() => {
@@ -142,11 +192,29 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         }
     }, [report, onSelectionChange]);
 
+    const onSaved = useCallback((id: string) => {
+        setSavedPartId(id);
+        updateUiState({ openSavedPartId: id });
+    }, []);
+
+    const saveAndClose = () => {
+        savePart({
+            insertable,
+            name: saveName,
+            selection: report?.selection ?? selection,
+            configurationKey
+        });
+        showSuccessToast(m.savedPartsSaved({ name: saveName }));
+        onDone();
+        modal.close();
+    };
+
     let parameters: ReactNode = null;
     if (insertable.isConfigurable) {
         parameters = (
             <ConfigurationWrapper
                 insertableId={insertable.id}
+                isGenerated={insertable.isGenerated}
                 microversionId={insertable.microversionId}
                 selection={selection}
                 setSelection={setSelection}
@@ -177,7 +245,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 <Box display="none">{parameters}</Box>
             </>
         );
-    } else if (canFasten) {
+    } else if (canFasten && !isSaving) {
         // Beside Fasten, the configuration is a group of its own
         body = (
             <ParameterGrid>
@@ -197,14 +265,15 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         <>
             <AppModalTop>
                 <Stack gap="sm">
-                    {offersList(insertable) && (
+                    {offersList(insertable) && !isSaving && (
                         <SegmentedControl
                             size="xs"
                             fullWidth
                             value={configurationView}
                             onChange={(value) =>
                                 updateUiState({
-                                    configurationView: value
+                                    configurationView:
+                                        value as ConfigurationView
                                 })
                             }
                             data={[
@@ -225,6 +294,10 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}
                     />
+                    <SuggestedFeatureScriptCallout
+                        insertable={insertable}
+                        onOpen={() => modal.close()}
+                    />
                     {/* The list's rows say what each part is, and need the height. */}
                     {!isList && (
                         <PreviewImageCard
@@ -240,74 +313,92 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 </Stack>
             </AppModalTop>
             <AppModalBody>{body}</AppModalBody>
-            <InsertMenuFooter
-                insertable={insertable}
-                favorite={favorite}
-                selection={selection}
-                report={report}
-                onResetSelection={setSelection}
-                configurationKey={configurationKey}
-                source={source}
-                onInsert={() => {
-                    onInsert();
-                    modal.close();
-                }}
-            />
+            {isSaving ? (
+                <AppModalFooter>
+                    {insertable.isConfigurable && (
+                        <ResetConfigurationButton
+                            savedPart={undefined}
+                            report={report}
+                            onReset={setSelection}
+                        />
+                    )}
+                    <Button
+                        variant="filled"
+                        ml="auto"
+                        leftSection={<FloppyDiskIcon />}
+                        onClick={saveAndClose}
+                    >
+                        {m.savedPartsSave()}
+                    </Button>
+                </AppModalFooter>
+            ) : (
+                <InsertMenuFooter
+                    insertable={insertable}
+                    savedPart={savedPart}
+                    isSaved={isSaved}
+                    selection={selection}
+                    report={report}
+                    onResetSelection={setSelection}
+                    onSaved={onSaved}
+                    configurationKey={configurationKey}
+                    source={source}
+                    onInsert={() => {
+                        onDone();
+                        modal.close();
+                    }}
+                />
+            )}
         </>
     );
 }
 
 interface InsertMenuFooterProps {
     insertable: InsertableOut;
-    favorite: Favorite | undefined;
+    /** The saved part the menu is open on. */
+    savedPart: SavedPart | undefined;
+    /** Whether the part is saved at all, for the log. */
+    isSaved: boolean;
     selection?: PartialSelection;
     /** Undefined until the panel settles, or for a part with nothing to configure. */
     report: SelectionReport | undefined;
     onResetSelection: (selection: PartialSelection) => void;
+    onSaved: (savedPartId: string) => void;
     configurationKey: ConfigurationKey;
     /** Where the insert began, which the menu and the buttons both record. */
     source: UseSource;
     onInsert: () => void;
 }
 
-/** Favoriting and the row's own menu, then the buttons that do the inserting. */
+/** Saving and the row's own menu, then the buttons that do the inserting. */
 function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
     const {
         insertable,
-        favorite,
+        savedPart,
+        isSaved,
         selection,
         report,
         onResetSelection,
+        onSaved,
         configurationKey,
         source,
         onInsert
     } = props;
-    const isSignedIn = useIsSignedIn();
-    const hasOpenedSetDefault = useHasSeenHint(
-        Hint.OPENED_SET_DEFAULT_CONFIGURATION
-    );
-    const markSetDefaultOpened = useMarkHintSeen(
-        Hint.OPENED_SET_DEFAULT_CONFIGURATION
-    );
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
     const markReportOpened = useMarkHintSeen(Hint.OPENED_REPORT_ISSUE);
-    // The menu offers it only to a signed-in favorite with a configuration on screen.
-    const offersSetDefault = isSignedIn && !!favorite && !!report;
     return (
         <AppModalFooter>
             <Group gap={4}>
                 <RequireSignIn>
-                    <FavoriteButton
-                        favorite={favorite}
+                    <SavePopover
                         insertable={insertable}
-                        selection={selection}
-                        configurationKey={configurationKey}
-                        large
+                        savedPart={savedPart}
+                        report={report}
+                        onSaved={onSaved}
                     />
                 </RequireSignIn>
                 {insertable.isConfigurable && (
                     <ResetConfigurationButton
-                        favorite={favorite}
+                        savedPart={savedPart}
                         report={report}
                         onReset={onResetSelection}
                     />
@@ -315,17 +406,11 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 <MenuButton
                     large
                     wide
-                    isNew={
-                        (offersSetDefault && !hasOpenedSetDefault) ||
-                        !hasOpenedReport
-                    }
-                    onClose={() => {
-                        if (offersSetDefault) markSetDefaultOpened();
-                        markReportOpened();
-                    }}
+                    isNew={!hasOpenedReport}
+                    onClose={markReportOpened}
                 >
                     <InsertableMenuItems
-                        favorite={favorite}
+                        isSaved={isSaved}
                         insertable={insertable}
                         inInsertMenu
                         report={report}
@@ -338,14 +423,14 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
             <InsertButtons
                 insertable={insertable}
                 selection={selection}
-                isFavorite={favorite !== undefined}
+                isSaved={isSaved}
                 source={source}
                 onInsert={onInsert}
             />
             <DownloadStepButton
                 insertable={insertable}
                 selection={selection}
-                isFavorite={favorite !== undefined}
+                isSaved={isSaved}
                 source={source}
             />
         </AppModalFooter>
@@ -355,17 +440,17 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
 interface InsertButtonsProps {
     insertable: InsertableOut;
     selection?: PartialSelection;
-    isFavorite: boolean;
+    isSaved: boolean;
     onInsert: () => void;
     source: UseSource;
 }
 
 function InsertButtons(props: InsertButtonsProps): ReactNode {
-    const { insertable, selection, isFavorite, source, onInsert } = props;
+    const { insertable, selection, isSaved, source, onInsert } = props;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
-        isFavorite,
+        isSaved,
         source
     });
     const fasten = useUiState((state) => state.fasten);

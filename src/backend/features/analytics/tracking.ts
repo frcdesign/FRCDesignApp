@@ -57,8 +57,8 @@ export interface UseEvent {
     selection: Selection | undefined;
     /** Passed in, since the route already loaded them. */
     parameters: ConfigurationParameter[];
-    /** Whether the part was favorited, not where the use came from. */
-    isFavorite: boolean;
+    /** Whether the part was saved, not where the use came from. */
+    isSaved: boolean;
     source: UseSource;
 }
 
@@ -158,7 +158,7 @@ function columnsOfUse(
         ...event.path,
         insertableId: event.insertableId,
         selection: appliedSelection(event.selection, event.parameters),
-        isFavorite: event.isFavorite,
+        isSaved: event.isSaved,
         source: event.source
     };
 }
@@ -377,24 +377,24 @@ export function trackFeatureAdd(
     );
 }
 
-/** A favorite's default configuration, saved; `path` is its part in the loaded version. */
-export interface DefaultSelectionEvent {
+/** A saved part's configuration, updated; `path` is its part in the loaded version. */
+export interface SavedSelectionEvent {
     libraryId: LibraryId;
     path: ElementPath;
     insertableId: string;
 }
 
 /** As `trackInsert`, once the default is saved. Not a use: nothing was placed. */
-export function trackDefaultSelection(
+export function trackSavedSelection(
     c: AppContext,
-    event: DefaultSelectionEvent
+    event: SavedSelectionEvent
 ): Promise<void> {
     return runInBackground(c, "record a default configuration", async () =>
         record(
             c.env,
             {
                 ...eventCore(
-                    EventType.DEFAULT_SELECTION,
+                    EventType.SAVED_SELECTION,
                     event.libraryId,
                     await c.var.getUserId()
                 ),

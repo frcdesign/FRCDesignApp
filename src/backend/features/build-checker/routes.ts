@@ -53,6 +53,8 @@ buildStatusRoutes.get(
                     fastenInfo: insertables.fastenInfo,
                     indexConfigurations: insertables.indexConfigurations,
                     excludedParameterIds: insertables.excludedParameterIds,
+                    suggestedFeatureScriptId:
+                        insertables.suggestedFeatureScriptId,
                     isGenerated: isNotNull(insertables.partSet).mapWith(
                         Boolean
                     ),
@@ -113,6 +115,8 @@ buildStatusRoutes.get(
                 fastenDisabled: ins.fastenDisabled,
                 indexConfigurations: ins.indexConfigurations,
                 excludedParameterIds: ins.excludedParameterIds,
+                suggestedFeatureScriptId:
+                    ins.suggestedFeatureScriptId ?? undefined,
                 isGenerated: ins.isGenerated,
                 vendors: ins.vendors,
                 parameters: parametersById.get(ins.id) ?? [],

@@ -96,7 +96,9 @@ export default defineConfig({
                 // Real, per-test isolated D1/R2/KV bindings from wrangler.jsonc.
                 resolve: { alias },
                 plugins: [
-                    featureScriptsBundle(),
+                    // The branch's would make what's tested depend on its diff, and can outgrow
+                    // the test runtime's module messages.
+                    featureScriptsBundle({ empty: true }),
                     cloudflareTest(async () => {
                         const migrations = await readD1Migrations("./drizzle");
                         return {
@@ -110,7 +112,7 @@ export default defineConfig({
                                     RELEASE_TOKEN: "test-release-token"
                                 },
                                 // Bound in Previews alone, which wrangler.jsonc doesn't declare.
-                                r2Buckets: ["SEED"]
+                                r2Buckets: ["STAGING_BLOB", "STAGING_PARTS"]
                             }
                         };
                     })

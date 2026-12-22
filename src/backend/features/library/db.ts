@@ -109,7 +109,8 @@ export async function getLibraryOut(
             isGenerated: ins.partSet !== null,
             folder: showingFolders.has(ins.groupId)
                 ? (ins.folder ?? undefined)
-                : undefined
+                : undefined,
+            suggestedFeatureScriptId: ins.suggestedFeatureScriptId ?? undefined
         } satisfies InsertableOut;
     }
 

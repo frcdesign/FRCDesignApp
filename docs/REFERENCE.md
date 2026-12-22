@@ -26,7 +26,7 @@ The app uses five Cloudflare products. Each one is declared as a **binding** in 
 
 ### D1 — The Database (`c.env.DB`)
 
-D1 is Cloudflare's managed SQLite database. It is the app's primary persistent store — everything about libraries, groups, parts, users, favorites, and recently inserted parts lives here.
+D1 is Cloudflare's managed SQLite database. It is the app's primary persistent store — everything about libraries, groups, parts, users, saved parts, and recently inserted parts lives here.
 
 Queries go through **Drizzle ORM** so you write TypeScript instead of raw SQL. The schema is defined in `src/backend/db/schema.ts`. SQL migration files live in `drizzle/` and are applied automatically on deploy.
 
@@ -81,19 +81,19 @@ The asset binding is configured with `single-page-application` mode, which means
 
 Onshape opens the app at `/init`, which sends a caller without a working session through Onshape sign-in and back, checks that the grant can edit the document (sending one that can't to `/document-access`), then hands off to the SPA at `/`. `/` resumes the last tab and group from `localStorage`. The sign-in flow, sessions and access are in [architecture/auth.md](./architecture/auth.md).
 
-Staging, the pull requests' Previews, and how staging signs them in and hands them access tokens are in [architecture/environments.md](./architecture/environments.md). The owner's one-time setup for them is [staging-runbook.md](./staging-runbook.md).
+Staging, the pull requests' Previews, and how staging signs them in and hands them access tokens are in [architecture/environments.md](./architecture/environments.md).
 
 The `/app` route reads Onshape's parameters off the url once per page load, into `ui-state` (`src/frontend/routes/app/route.tsx`). From then on the store is what the app reads, and in-app navigation keeps only the app's own parameters (`q`, `part`, `config`, `favorite`) in the url.
 
 ## Storage at a Glance
 
-| Store              | What it holds                                                                         | Lifetime                                                | Who reads/writes it                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **D1**             | Library data, groups, parts (insertables), configurations, users, favorites, recents  | Permanent (until explicitly changed)                    | Backend Worker on every API request                                                           |
-| **KV**             | Session tokens, borrowable admin sessions, workspace units                            | Sessions: 30 days. Units: a week.                       | Backend Worker, through a `kvStore` per key prefix                                            |
-| **R2**             | Thumbnail images and per-library search indexes                                       | Until a load orphans them; indexes rewritten on rebuild | Backend Worker in `src/backend/features/thumbnails/` and `src/backend/features/library/db.ts` |
-| **localStorage**   | UI state: theme, last tab and group, open/closed panels, search query, vendor filters | Persists across browser sessions                        | Frontend only, via `src/frontend/lib/ui-state.ts`                                             |
-| **sessionStorage** | Not used                                                                              | —                                                       | —                                                                                             |
+| Store              | What it holds                                                                          | Lifetime                                                | Who reads/writes it                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **D1**             | Library data, groups, parts (insertables), configurations, users, saved parts, recents | Permanent (until explicitly changed)                    | Backend Worker on every API request                                                           |
+| **KV**             | Session tokens, borrowable admin sessions, workspace units                             | Sessions: 30 days. Units: a week.                       | Backend Worker, through a `kvStore` per key prefix                                            |
+| **R2**             | Thumbnail images and per-library search indexes                                        | Until a load orphans them; indexes rewritten on rebuild | Backend Worker in `src/backend/features/thumbnails/` and `src/backend/features/library/db.ts` |
+| **localStorage**   | UI state: theme, last tab and group, open/closed panels, search query, vendor filters  | Persists across browser sessions                        | Frontend only, via `src/frontend/lib/ui-state.ts`                                             |
+| **sessionStorage** | Not used                                                                               | —                                                       | —                                                                                             |
 
 ## Codebase Map
 
@@ -135,7 +135,7 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
     - `generated-parts/` — library parts FeatureScript generates, whose records `fs release` writes and loads index; see [architecture/generated-parts.md](./architecture/generated-parts.md)
     - `feedback/` — reports posted to the FRCDesign Discord; see [architecture/feedback.md](./architecture/feedback.md)
     - `download/` — STEP downloads for the standalone app, exported by Onshape as the signed-in caller; see [architecture/download.md](./architecture/download.md)
-    - `favorites/`, `recents/`, `search/`, `analytics/`, `insert-location/`
+    - `saved-parts/`, `recents/`, `search/`, `analytics/`, `insert-location/`
 
 ### `src/frontend/`
 
@@ -143,7 +143,7 @@ owns, `lib/` for cross-cutting plumbing, and a small set of files at the root.
 - `routes/` — file-based TanStack Router routes
 - `lib/` — cross-cutting helpers: `api-client.ts` (fetch wrappers), `query-keys.ts` (every query key in one place), `query-client.ts`, `ui-state.ts` (the Zustand store kept in localStorage), `onshape-params.ts` (the tab's Onshape launch, in sessionStorage), `refresh.ts`, `notifications.tsx`
 - `components/` — UI used by more than one feature, plus the app shell (`app-navbar.tsx`, `alerts.tsx`, `root-error.tsx`)
-- `features/` — `library/`, `favorites/`, `recents/`, `insert/`, `insert-location/`, `search/`, `settings/`, `thumbnails/`, `build-status/`, `admin-team/`, `dashboard/`, `auth/`, each with its queries and a `components/` directory
+- `features/` — `library/`, `saved-parts/`, `recents/`, `insert/`, `insert-location/`, `search/`, `settings/`, `thumbnails/`, `build-status/`, `admin-team/`, `dashboard/`, `auth/`, each with its queries and a `components/` directory
 
 Other top-level files:
 
@@ -156,4 +156,4 @@ Four levels, per library: **owner** (the user `OWNER_USER_ID` names), **admin** 
 
 ## Architecture
 
-Each area's design, invariants and failure modes live in [architecture/](./architecture/README.md): thumbnails, configurations, loading, favorites, recents, and auth.
+Each area's design, invariants and failure modes live in [architecture/](./architecture/README.md): thumbnails, configurations, loading, saved parts, recents, and auth.

@@ -13,24 +13,24 @@ configuration and are read only by their owner.
 
 ## Code map
 
-| Path                                                        | Role                                                           |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| `src/backend/features/recents/contract.ts`                  | `RecentInsert`, `RecentsData`, `MAX_RECENTS`                   |
-| `src/backend/features/recents/store.ts`                     | `recordRecentInsert`, `writeRecentInsert`: record one insert   |
-| `src/backend/features/recents/routes.ts`                    | List the caller's recents                                      |
-| `src/backend/features/configurations/stored-selections.ts`  | Reading a stored selection back, with its key and record       |
-| `src/backend/features/library/insertables/routes.ts`        | The insert routes, which record each insert                    |
-| `src/frontend/features/recents/queries.ts`                  | The query, its prefetch, and removing one                      |
-| `src/frontend/features/recents/components/recents-list.tsx` | The **Recently Used** section, under Favorites, and its search |
-| `src/frontend/features/recents/components/recent-card.tsx`  | One row and its menu                                           |
-| `src/frontend/routes/app/library/$libraryId/index.tsx`      | Where the section is stacked                                   |
-| `src/frontend/features/search/list-search.ts`               | `searchList`: the rows searched by their own part numbers      |
+| Path                                                        | Role                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| `src/backend/features/recents/contract.ts`                  | `RecentInsert`, `RecentsData`, `MAX_RECENTS`                 |
+| `src/backend/features/recents/store.ts`                     | `recordRecentInsert`, `writeRecentInsert`: record one insert |
+| `src/backend/features/recents/routes.ts`                    | List the caller's recents                                    |
+| `src/backend/features/configurations/stored-selections.ts`  | Reading a stored selection back, with its key and record     |
+| `src/backend/features/library/insertables/routes.ts`        | The insert routes, which record each insert                  |
+| `src/frontend/features/recents/queries.ts`                  | The query, its prefetch, and removing one                    |
+| `src/frontend/features/recents/components/recents-list.tsx` | The **Recently Used** section, under Saved, and its search   |
+| `src/frontend/features/recents/components/recent-card.tsx`  | One row and its menu                                         |
+| `src/frontend/routes/app/library/$libraryId/index.tsx`      | Where the section is stacked                                 |
+| `src/frontend/features/search/list-search.ts`               | `searchList`: the rows searched by their own part numbers    |
 
 ## Storage
 
 **D1** `recent_inserts`: `id`, `user_id`, `library_id`, `insertable_id`
 (cascade on delete), `selection` (a stored selection, empty for a part with
-nothing to configure), `inserted_at`. The same shape as a favorite: only the
+nothing to configure), `inserted_at`. The same shape as a saved part: only the
 selection, collapsed by `toSelection`, with nothing derived from it. Unique on
 user, insertable and selection: a collapsed selection has one spelling, so that
 is one row per configuration. Indexed on user, library and time for the list. At most `MAX_RECENTS` (100) rows per user
@@ -57,17 +57,17 @@ and library.
 ### Reading
 
 `GET /api/recents/library/:libraryId` returns the caller's recents, newest
-first. Like a favorite, each stored selection is made whole against the
+first. Like a saved part, each stored selection is made whole against the
 insertable's current parameters, and its configuration key and record are
 derived per response (`resolveStoredSelection`).
 
-The frontend shows the section only while signed in, like Favorites. Rows are
+The frontend shows the section only while signed in, like Saved. Rows are
 resolved against the library's insertables, so a part the user may not see
-drops out, and narrowed by the vendor filters like the favorites list.
+drops out, and narrowed by the vendor filters like the Saved list.
 
 ### Searching
 
-While a search is typed, the section stays, between Favorites and the search
+While a search is typed, the section stays, between Saved and the search
 results, narrowed to the rows the query matches and ranked as every search
 result is. It is searched by `searchList` (see [search.md](./search.md)): each
 row by its part's name and group and by its own configuration's part number,
@@ -81,8 +81,8 @@ A row opens the insert menu on the stored selection, with
 configuration's render (see [thumbnails.md](./thumbnails.md)), and the icon
 beside its title lists that configuration on hover (see
 [configurations.md](./configurations.md)). The row's **Insert** (or
-**Derive**) button inserts with that selection, and its heart and menu
-favorite it; a recent can't be
+**Derive**) button inserts with that selection, and its bookmark and menu
+save it (see [saved-parts.md](./saved-parts.md)); a recent can't be
 removed by hand, since later inserts push it out.
 
 ## Invariants

@@ -2,12 +2,10 @@
 import { eq, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
-import { releases } from "../../db/schema";
+import { insertables, releases } from "../../db/schema";
 import type { AppBindings } from "../../lib/context";
-import type {
-    ExampleRecord,
-    FeatureScriptRecord
-} from "../../../../fs/src/cli/release-record.ts";
+import type { FeatureScriptRecord } from "../../../../fs/src/cli/release-record.ts";
+import { bumpLibraryVersion } from "../library/db";
 import { pushFeatureScriptsChanged } from "../push/notify";
 import type { StoredExample, StoredFeatureScript } from "../releases/record";
 import { ThumbnailSize } from "../thumbnails/contract";
@@ -71,39 +69,11 @@ function fromBase64(text: string): ArrayBuffer {
     return Uint8Array.from(atob(text), (char) => char.charCodeAt(0)).buffer;
 }
 
-function toBase64(bytes: ArrayBuffer): string {
-    let text = "";
-    for (const byte of new Uint8Array(bytes)) {
-        text += String.fromCharCode(byte);
-    }
-    return btoa(text);
-}
-
-/** A stored example's thumbnails as its record carries them; undefined if either is gone. */
-export async function exampleThumbnails(
-    blob: R2Bucket,
-    example: StoredExample
-): Promise<ExampleRecord["thumbnails"] | undefined> {
-    const thumbnails: Partial<ExampleRecord["thumbnails"]> = {};
-    for (const [key, size] of Object.entries(EXAMPLE_THUMBNAIL_SIZES)) {
-        const object = await blob.get(
-            thumbnailKey(example.elementId, example.microversionId, size)
-        );
-        if (object === null) {
-            return undefined;
-        }
-        thumbnails[key as keyof ExampleRecord["thumbnails"]] = toBase64(
-            await object.arrayBuffer()
-        );
-    }
-    return thumbnails as ExampleRecord["thumbnails"];
-}
-
 /**
  * Stores the icon and the example's thumbnails, then the record and the
  * feature's row in one batch with a bumped cache version, and tells every
- * client. A deprecated record deletes the row. A branch record with no
- * example keeps the one its row shows.
+ * client. A deprecated record deletes the row, which clears the parts
+ * suggesting it. A branch record with no example keeps the one its row shows.
  */
 export async function storeFeatureScript(
     env: AppBindings,
@@ -155,6 +125,15 @@ export async function storeFeatureScript(
               }
             : undefined;
     const values = releasedValues(stored, storedExample ?? kept);
+    // The libraries whose cached parts still name it, read before the delete clears them.
+    const suggestingLibraries =
+        record.deprecated && previous
+            ? await db
+                  .selectDistinct({ libraryId: insertables.libraryId })
+                  .from(insertables)
+                  .where(eq(insertables.suggestedFeatureScriptId, previous.id))
+                  .all()
+            : [];
 
     const row = {
         kind: record.kind,
@@ -197,6 +176,9 @@ export async function storeFeatureScript(
             })
     ];
     await db.batch(writes as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+    for (const { libraryId } of suggestingLibraries) {
+        await bumpLibraryVersion(db, libraryId);
+    }
     await pushFeatureScriptsChanged(env, await getCacheVersion(db));
 
     // Not fatal: what's left behind goes with a later record's cleanup.
