@@ -105,7 +105,11 @@ groupRoutes.post(
             writes.push(
                 db
                     .update(insertables)
-                    .set({ isVisible: body.isVisible })
+                    .set({
+                        isVisible: body.isVisible,
+                        // Shown again, it is no longer replaced.
+                        replacedById: body.isVisible ? null : undefined
+                    })
                     .where(
                         and(
                             eq(insertables.libraryId, libraryId),

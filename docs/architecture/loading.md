@@ -44,7 +44,7 @@ stopped. One reload holds a library at a time.
   null when there is none or fastening is off. Written by every load and by
   the insert-and-fasten switch.
 - `insertables.fasten_disabled`, `is_visible`, `index_configurations`,
-  `excluded_parameter_ids`, `suggested_featurescript_id`, and
+  `excluded_parameter_ids`, `suggested_featurescript_id`, `replaced_by_id`, and
   `groups.show_folders` — an admin's choices,
   which a load reads but never writes.
 - `insertables.folder` — the outermost folder holding the tab; null at the
@@ -134,7 +134,8 @@ the reload's limiters:
 1. Reads the document's contents and the group's stored insertables. A tab
    whose name contains "deprecated", in any case, or any tab inside a folder
    so named, is dropped from the contents (`withoutDeprecated`), so everything
-   after treats it as deleted.
+   after treats it as deleted. A replaced part's row is kept without its tab,
+   at the version it was last loaded at ([replacements.md](./replacements.md)).
 2. Reads the tabs the stored releases for the document name, and the rows
    placement owns (`releasedTabsOf`, `isPlaced`). It leaves both alone.
 3. Selects tabs to load: new ones, changed ones (microversion differs), ones
@@ -291,6 +292,8 @@ approval. A failed load leaves the hold in place.
   only when there is none.
 - A load never writes an admin's choices; it reads them to decide what it
   writes.
+- A load never deletes a replaced part's row, nor moves its version once its tab
+  is gone.
 
 ## Failure and recovery
 
@@ -327,7 +330,7 @@ approval. A failed load leaves the hold in place.
 - **"Deprecated" in a name deletes the tab.** Authors retire a part by
   renaming it or moving it into a deprecated folder, keeping it in the
   document for anything that still references it; the library drops it as it
-  would a deleted tab. Configuration options are not filtered.
+  would a deleted tab, unless an editor replaced the part first. Configuration options are not filtered.
 - **Fastening is on wherever there is a mate connector.** An author adds one
   to say where the part attaches, so finding it is the signal, for part
   studios and assemblies alike; an admin only ever turns it off. That costs

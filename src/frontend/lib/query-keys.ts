@@ -6,6 +6,7 @@ import {
     assemblyKey,
     type PickCheckIn
 } from "@backend/features/auto-assembly/contract";
+import type { ReplacementIn } from "@backend/features/replacements/contract";
 import { ElementPath, InstancePath } from "@backend/lib/onshape/path";
 
 /** Access is per library; without one, the prefix every library's shares. */
@@ -90,6 +91,14 @@ export function documentChangesQueryKey(
     const key = [...libraryQueryKey(libraryId), "document-changes", documentId];
     // Left out, the key is a prefix of the document's queries with and without tabs.
     return includeElements === undefined ? key : [...key, includeElements];
+}
+
+/** Under the library, so saves are counted again once it changes. */
+export function replacementPreviewQueryKey(
+    libraryId: LibraryId,
+    replacement: ReplacementIn | undefined
+) {
+    return [...libraryQueryKey(libraryId), "replacement-preview", replacement];
 }
 
 export function jobStatusQueryKey(libraryId: LibraryId) {

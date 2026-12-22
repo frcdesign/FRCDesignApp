@@ -1,4 +1,5 @@
 import {
+    type AnySQLiteColumn,
     sqliteTable,
     text,
     integer,
@@ -188,13 +189,22 @@ export const insertables = sqliteTable(
             () => featureScripts.id,
             { onDelete: "set null" }
         ),
+        // The part an admin replaced it with, which hides it; its row then outlives its tab.
+        replacedById: text("replaced_by_id").references(
+            (): AnySQLiteColumn => insertables.id,
+            { onDelete: "set null" }
+        ),
         // The part set and studio a Part Studio `fs` generates is; null for one modeled by hand
         partSet: text("part_set"),
         studioKey: text("studio_key"),
         buildIssues: buildIssues(),
         lastLoadedAt: lastLoadedAt()
     },
-    (t) => [unique().on(t.groupId, t.partSet, t.studioKey)]
+    (t) => [
+        unique().on(t.groupId, t.partSet, t.studioKey),
+        // Deleting a part would otherwise scan every other for ones it replaced.
+        index("insertables_replaced_by_idx").on(t.replacedById)
+    ]
 );
 
 // Its own table because `parameters` and `records` are large and would slow

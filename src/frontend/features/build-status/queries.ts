@@ -110,7 +110,9 @@ export function useSetVisibilityMutation(insertableIds: string[]) {
             return patchQuery<LibraryBuildStatus>(key, (status) => {
                 for (const id of insertableIds) {
                     const insertable = status.insertables[id];
-                    if (insertable) insertable.isVisible = isVisible;
+                    if (!insertable) continue;
+                    insertable.isVisible = isVisible;
+                    if (isVisible) insertable.replacedById = undefined;
                 }
             });
         },

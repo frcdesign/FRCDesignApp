@@ -5,6 +5,7 @@ import { Notifications } from "@mantine/notifications";
 import type { SavedPartsData } from "@backend/features/saved-parts/contract";
 import type { InsertableOut } from "@backend/features/library/contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import { UseSource } from "@backend/features/analytics/usage";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { savedPartsQueryKey } from "../../../lib/query-keys";
@@ -56,12 +57,23 @@ const SHAFT: InsertableOut = {
     vendors: []
 };
 
+const OLD_SHAFT: InsertableOut = {
+    ...SHAFT,
+    id: "old",
+    name: "Round shaft",
+    isVisible: false,
+    replacedById: "ins"
+};
+
+const openInsertMenu = vi.hoisted(() => vi.fn());
+vi.mock("../../insert/open-insert-menu", () => ({ openInsertMenu }));
+
 vi.mock("../../library/queries", () => ({
     useLibraryQuery: () => ({
         isPending: false,
         isError: false,
         data: {
-            insertables: { ins: SHAFT },
+            insertables: { ins: SHAFT, old: OLD_SHAFT },
             groups: { group: { name: "Shafts" } }
         }
     })
@@ -94,6 +106,17 @@ function seed(): void {
         },
         order: ["a", "b"]
     });
+}
+
+/** Makes a save of the replaced shaft out of the second. */
+function seedReplaced(): void {
+    queryClient.setQueryData<SavedPartsData>(queryKey, (data) => ({
+        ...data!,
+        savedParts: {
+            ...data!.savedParts,
+            b: { ...data!.savedParts.b, insertableId: "old" }
+        }
+    }));
 }
 
 function renderList() {
@@ -136,6 +159,23 @@ describe("the Saved list", () => {
 
         expect(within(rowOf("Two inch")).getByText("Hex shaft")).toBeTruthy();
         expect(within(rowOf("Long shaft")).getByText("Hex shaft")).toBeTruthy();
+    });
+
+    it("marks a save of a replaced part, and opens what replaced it at its defaults", async () => {
+        const user = userEvent.setup();
+        seedReplaced();
+        renderList();
+
+        expect(
+            within(rowOf("Long shaft")).getByText("Replaced by Hex shaft")
+        ).toBeTruthy();
+        await user.click(screen.getByText("Long shaft"));
+
+        expect(openInsertMenu).toHaveBeenLastCalledWith({
+            insertable: SHAFT,
+            savedPartId: "b",
+            source: UseSource.SAVED
+        });
     });
 
     it("renames a saved part in its row from the right-click menu", async () => {
@@ -316,7 +356,39 @@ describe("the insert menu's save popover", () => {
         await user.click(update());
 
         expect(api.apiPost).toHaveBeenCalledWith("/saved-part/b", {
-            body: { name: undefined, selection: { length: "8 in" } }
+            body: { insertableId: "ins", selection: { length: "8 in" } }
+        });
+    });
+
+    it("offers Update to a replaced part's save at once, moving it to this part", async () => {
+        const user = userEvent.setup();
+        seedReplaced();
+        renderWithProviders(
+            <SavePopover
+                insertable={SHAFT}
+                savedPart={
+                    queryClient.getQueryData<SavedPartsData>(queryKey)!
+                        .savedParts.b
+                }
+                report={report("6 in")}
+                onSaved={vi.fn()}
+            />,
+            queryClient
+        );
+
+        await user.click(screen.getByTitle("Save another"));
+        await user.click(
+            screen.getByRole("button", { name: 'Update "Long shaft"' })
+        );
+
+        expect(api.apiPost).toHaveBeenCalledWith("/saved-part/b", {
+            body: { insertableId: "ins", selection: { length: "6 in" } }
+        });
+        expect(
+            queryClient.getQueryData<SavedPartsData>(queryKey)!.savedParts.b
+        ).toMatchObject({
+            insertableId: "ins",
+            selection: { length: "6 in" }
         });
     });
 });

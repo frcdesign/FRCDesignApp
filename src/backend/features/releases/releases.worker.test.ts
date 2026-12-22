@@ -332,6 +332,24 @@ describe("POST /api/releases", () => {
         ]);
     });
 
+    it("keeps a replaced row on a released frontend tab", async () => {
+        await postAndPlace();
+        const [placed] = await placedRows();
+        await seedInsertable(db, {
+            id: "replaced-nut",
+            elementId: NUT_TAB,
+            documentId: RELEASE_FRONTEND,
+            isVisible: false,
+            replacedById: placed.id
+        });
+
+        await postAndPlace();
+
+        expect((await placedRows()).map((row) => row.id)).toContain(
+            "replaced-nut"
+        );
+    });
+
     it.each([
         ["a part set", partSetRecord],
         ["a FeatureScript", featureScriptRecord]

@@ -56,12 +56,20 @@ export function SavePopover(props: SavePopoverProps): ReactNode {
         onSaved(id);
     };
 
+    // A replaced part's save moves to this part, even one with nothing to configure.
+    const isMoving = savedPart && savedPart.insertableId !== insertable.id;
+    let canUpdate = report && !isOpeningConfiguration(savedPart, report);
+    if (isMoving) {
+        canUpdate = report !== undefined || !insertable.isConfigurable;
+    }
+
     const update = () => {
-        if (!savedPart || !report) return;
+        if (!savedPart || !canUpdate) return;
         updateMutation.mutate({
             savedPartId: savedPart.id,
-            selection: report.selection,
-            configurationKey: report.configurationKey
+            insertableId: insertable.id,
+            selection: report?.selection ?? {},
+            configurationKey: report?.configurationKey
         });
         setOpened(false);
     };
@@ -123,10 +131,7 @@ export function SavePopover(props: SavePopoverProps): ReactNode {
                     {savedPart && (
                         <Button
                             variant="light"
-                            disabled={
-                                !report ||
-                                isOpeningConfiguration(savedPart, report)
-                            }
+                            disabled={!canUpdate}
                             onClick={update}
                         >
                             {m.savedPartsUpdate({ name: savedPart.name })}

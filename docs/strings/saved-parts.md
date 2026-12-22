@@ -19,6 +19,7 @@ A part row's bookmark, its menu's **Save**, and the insert menu's footer
 | "Saved {name}."                                                   | Success toast           |                                           | A save went through                              | **⚑** New                            |
 | "Saved part updated."                                             | Success toast           |                                           | **Update** went through                          | **⚑** New                            |
 | "Cannot save a hidden part."                                      | Error toast             |                                           | Saving a part hidden from users                  | **⚑** New                            |
+| "This saved part has moved. Open it again to update it."          | Error toast             |                                           | **Update**, after an editor replaced the part    | **⚑** New                            |
 | "Failed to save {name}." / "Failed to update saved part."         | Error toast             |                                           | The write failed without a worded reason         | **⚑** New                            |
 
 ## The Saved list
@@ -31,6 +32,7 @@ The **Saved** section of a library
 | "Saved"                                                                                        | Section title      | Top of a library                       | Signed in, with a saved part                 | **⚑** Was "Favorites" |
 | "Loading saved parts..." / "Failed to load saved parts."                                       | Notice             | In place of the list                   | Loading / it failed                          | **⚑** New             |
 | "Delete"                                                                                       | Button title       | A saved row's filled bookmark          | Always                                       | **⚑** New             |
+| "Replaced by {name}"                                                                           | Text               | Under a saved row's name               | Its part was replaced, and it didn't move    | **⚑** New             |
 | "Rename" / "Duplicate" / "Reorder..." / "Delete"                                               | Menu items         | A saved row's menu, under **Saved**    | Always                                       | **⚑** New             |
 | "{name} copy"                                                                                  | Default name       | The row **Duplicate** adds             | Duplicating                                  | **⚑** New             |
 | "Deleted {name}." / "Undo"                                                                     | Info toast, button |                                        | A delete went through                        | **⚑** New             |

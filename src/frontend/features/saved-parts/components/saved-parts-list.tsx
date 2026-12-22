@@ -36,6 +36,8 @@ import { SavedPartCard, SavedPartTitle } from "./saved-part-card";
 interface SavedRow {
     savedPart: SavedPart;
     insertable: InsertableOut;
+    /** What the element was replaced with, which the row opens. */
+    replacement?: InsertableOut;
     hit?: SearchHit;
 }
 
@@ -89,7 +91,14 @@ export function SavedPartsList(): ReactNode {
         const savedPart = savedParts[id];
         const insertable =
             savedPart && library.insertables[savedPart.insertableId];
-        return insertable?.isVisible ? [{ savedPart, insertable }] : [];
+        if (!insertable) return [];
+        if (insertable.isVisible) return [{ savedPart, insertable }];
+        const replacement = insertable.replacedById
+            ? library.insertables[insertable.replacedById]
+            : undefined;
+        return replacement?.isVisible
+            ? [{ savedPart, insertable, replacement }]
+            : [];
     });
 
     if (isReordering && canReorder) {
@@ -165,6 +174,7 @@ function SavedPartRow(props: SavedPartRowProps): ReactNode {
     return (
         <SavedPartCard
             insertable={row.insertable}
+            replacement={row.replacement}
             savedPart={row.savedPart}
             searchHit={row.hit}
             order={order}

@@ -1,4 +1,5 @@
-import { and, asc, count, eq, gte, max, sql } from "drizzle-orm";
+import { and, asc, count, eq, gte, max, or, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/sqlite-core";
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
 import { cacheMiddleware } from "../../lib/cache";
@@ -57,7 +58,9 @@ const createBody = z.object({
 
 const updateBody = z.object({
     name: savedPartName.optional(),
-    selection: selectionBody.optional()
+    selection: selectionBody.optional(),
+    /** The part the selection is of: a replaced part's save moves to its replacement. */
+    insertableId: z.string().min(1).optional()
 });
 
 const orderBody = z.object({
@@ -70,6 +73,14 @@ function ownedBy(userId: string, libraryId: LibraryId) {
         eq(savedParts.libraryId, libraryId)
     );
 }
+
+const replacement = alias(insertables, "replacement");
+
+/** A part's saves are listed while it, or what replaced it, is shown. */
+const isListed = or(
+    eq(insertables.isVisible, true),
+    eq(replacement.isVisible, true)
+);
 
 async function getSavedParts(
     db: Db,
@@ -86,7 +97,8 @@ async function getSavedParts(
         })
         .from(savedParts)
         .innerJoin(insertables, eq(insertables.id, savedParts.insertableId))
-        .where(and(ownedBy(userId, libraryId), eq(insertables.isVisible, true)))
+        .leftJoin(replacement, eq(replacement.id, insertables.replacedById))
+        .where(and(ownedBy(userId, libraryId), isListed))
         .orderBy(asc(savedParts.sortOrder))
         .all();
 
@@ -193,15 +205,14 @@ savedPartRoutes.post(
             .onConflictDoNothing();
 
         // Hidden parts' saves don't count toward the cap, since nobody can remove them.
-        const visible = await db
-            .select({
-                value: count(sql`case when ${insertables.isVisible} then 1 end`)
-            })
+        const listed = await db
+            .select({ value: count() })
             .from(savedParts)
             .innerJoin(insertables, eq(insertables.id, savedParts.insertableId))
-            .where(ownedBy(userId, libraryId))
+            .leftJoin(replacement, eq(replacement.id, insertables.replacedById))
+            .where(and(ownedBy(userId, libraryId), isListed))
             .get();
-        if ((visible?.value ?? 0) >= MAX_SAVED_PARTS) {
+        if ((listed?.value ?? 0) >= MAX_SAVED_PARTS) {
             throw handledError(
                 `You can keep up to ${MAX_SAVED_PARTS} saved parts in a library. Delete one to save another.`,
                 HttpStatus.CONFLICT
@@ -240,7 +251,7 @@ savedPartRoutes.post(
     validate("json", updateBody),
     async (c) => {
         const savedPartId = getSavedPartParam(c);
-        const { name, selection } = c.req.valid("json");
+        const { name, selection, insertableId } = c.req.valid("json");
         const userId = await c.var.getUserId();
 
         const db = getDb(c.env.DB);
@@ -253,9 +264,7 @@ savedPartRoutes.post(
             .select({
                 insertableId: savedParts.insertableId,
                 libraryId: insertables.libraryId,
-                documentId: insertables.documentId,
-                versionId: insertables.versionId,
-                elementId: insertables.elementId
+                replacedById: insertables.replacedById
             })
             .from(savedParts)
             .innerJoin(insertables, eq(insertables.id, savedParts.insertableId))
@@ -265,23 +274,43 @@ savedPartRoutes.post(
             return c.json({ success: true });
         }
 
+        const savedId = (selection && insertableId) || row.insertableId;
+        // Replaced since the client read it, the save is of another part than the selection.
+        if (savedId !== row.insertableId && savedId !== row.replacedById) {
+            throw handledError(
+                "This saved part has moved. Open it again to update it.",
+                HttpStatus.CONFLICT
+            );
+        }
         await db
             .update(savedParts)
             .set({
                 name,
+                insertableId: savedId,
                 selection: selection
                     ? toSavedSelection(
                           selection,
-                          await getParametersFor(db, row.insertableId)
+                          await getParametersFor(db, savedId)
                       )
                     : undefined
             })
             .where(owned);
-        if (selection) {
+        const saved =
+            selection &&
+            (await db
+                .select({
+                    documentId: insertables.documentId,
+                    versionId: insertables.versionId,
+                    elementId: insertables.elementId
+                })
+                .from(insertables)
+                .where(eq(insertables.id, savedId))
+                .get());
+        if (saved) {
             await trackSavedSelection(c, {
                 libraryId: row.libraryId,
-                path: toElementPath(row),
-                insertableId: row.insertableId
+                path: toElementPath(saved),
+                insertableId: savedId
             });
         }
 

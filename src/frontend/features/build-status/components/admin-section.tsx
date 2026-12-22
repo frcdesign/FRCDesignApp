@@ -1,4 +1,13 @@
-import { Badge, Group, Select, Stack, Text } from "@mantine/core";
+import {
+    Badge,
+    Button,
+    Group,
+    Select,
+    Stack,
+    Text,
+    useHoverCardContext
+} from "@mantine/core";
+import { SwapIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { ReactNode } from "react";
 import {
@@ -18,6 +27,8 @@ import {
     useToggleShowFoldersMutation,
     useToggleSortOrderMutation
 } from "../queries";
+import { useLibraryQuery } from "../../library/queries";
+import { openReplaceMenu } from "../../replacements/open-replace-menu";
 import { SwitchRow } from "./sections";
 import { HoverBubbleRow } from "../../../components/app-hover-bubble";
 import { m } from "../../../paraglide/messages";
@@ -46,6 +57,10 @@ export function InsertableSettings(props: InsertableSettingsProps): ReactNode {
                     value={status.suggestedFeatureScriptId}
                 />
             )}
+            <ReplacementRow
+                insertableId={insertableId}
+                replacedById={status.replacedById}
+            />
             <HoverBubbleRow label={m.adminCardVendors()}>
                 <VendorBadges vendors={status.vendors} />
             </HoverBubbleRow>
@@ -123,6 +138,40 @@ function SuggestedFeatureScriptSelect(
                 disabled={mutation.isPending}
                 onChange={(id) => mutation.mutate(id ?? undefined)}
             />
+        </HoverBubbleRow>
+    );
+}
+
+interface ReplacementRowProps {
+    insertableId: string;
+    replacedById: string | undefined;
+}
+
+/** Showing the part again undoes a replacement, so a replaced one only says by what. */
+function ReplacementRow(props: ReplacementRowProps): ReactNode {
+    const { insertableId, replacedById } = props;
+    const library = useLibraryQuery().data;
+    const card = useHoverCardContext();
+    if (replacedById) {
+        return (
+            <HoverBubbleRow label={m.adminCardReplacedBy()}>
+                <Text>{library?.insertables[replacedById]?.name}</Text>
+            </HoverBubbleRow>
+        );
+    }
+    return (
+        <HoverBubbleRow label={m.adminCardReplacement()}>
+            <Button
+                size="xs"
+                leftSection={<SwapIcon />}
+                onClick={() => {
+                    // The card would sit over the menu.
+                    card.closeDropdown();
+                    openReplaceMenu(insertableId);
+                }}
+            >
+                {m.adminCardReplaceWith()}
+            </Button>
         </HoverBubbleRow>
     );
 }

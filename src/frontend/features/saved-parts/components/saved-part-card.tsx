@@ -1,4 +1,4 @@
-import { ActionIcon, Group, Menu } from "@mantine/core";
+import { ActionIcon, Group, Menu, Text } from "@mantine/core";
 import {
     CopyIcon,
     PencilSimpleIcon,
@@ -6,6 +6,7 @@ import {
     ArrowsDownUpIcon
 } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { DEFAULT_CONFIGURATION_KEY } from "@backend/features/configurations/contract";
 import {
@@ -20,6 +21,7 @@ import {
     ItemRow,
     type RowMatch
 } from "../../../components/item-row";
+import { PartNumber } from "../../../components/part-number";
 import { OpenDocumentItems } from "../../../components/open-document-items";
 import { QuickInsertButton } from "../../insert/components/quick-insert-button";
 import { ConfigurationHoverCard } from "../../insert/components/configuration-hover-card";
@@ -80,8 +82,34 @@ function toRowMatch(
     };
 }
 
+interface ReplacedByProps {
+    /** The replacement's. */
+    name: string;
+    savedPart: SavedPart;
+}
+
+/** In place of the part's name, beside the part number to look for in its replacement. */
+function ReplacedBy(props: ReplacedByProps): ReactNode {
+    const { name, savedPart } = props;
+    const record = savedPart.record;
+    return (
+        <Group gap={4} miw={0} wrap="nowrap" fz="xs" lh="xs">
+            <Text truncate inherit miw={0} c={StatusColor.WARNING}>
+                {m.savedPartsReplacedBy({ name })}
+            </Text>
+            {record?.partNumber && (
+                <PartNumber partNumber={record.partNumber} url={record.url}>
+                    {record.partNumber}
+                </PartNumber>
+            )}
+        </Group>
+    );
+}
+
 interface SavedPartCardProps {
     insertable: InsertableOut;
+    /** What the element was replaced with, which the row opens to be configured again. */
+    replacement?: InsertableOut;
     savedPart: SavedPart;
     searchHit?: SearchHit;
     /** The list's order, which the move items change. */
@@ -91,10 +119,10 @@ interface SavedPartCardProps {
 }
 
 export function SavedPartCard(props: SavedPartCardProps): ReactNode {
-    const { insertable, savedPart, searchHit } = props;
+    const { insertable, replacement, savedPart, searchHit } = props;
 
     const isAssemblyInPartStudio = useIsAssemblyInPartStudio(
-        insertable.elementType
+        (replacement ?? insertable).elementType
     );
     const isRenaming = useSavedPartsEditing(
         (state) => state.renamingId === savedPart.id
@@ -130,6 +158,14 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
                             selection={savedPart.selection}
                         />
                     }
+                    subtitle={
+                        replacement && (
+                            <ReplacedBy
+                                name={replacement.name}
+                                savedPart={savedPart}
+                            />
+                        )
+                    }
                     match={toRowMatch(insertable, savedPart, searchHit)}
                 />
             </EditableName>
@@ -145,9 +181,13 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
                     return;
                 }
                 openInsertMenu({
-                    insertable,
-                    initialSelection: savedPart.selection,
-                    configurationKey: savedPart.configurationKey,
+                    ...(replacement
+                        ? { insertable: replacement }
+                        : {
+                              insertable,
+                              initialSelection: savedPart.selection,
+                              configurationKey: savedPart.configurationKey
+                          }),
                     savedPartId: savedPart.id,
                     source: UseSource.SAVED
                 });
@@ -155,12 +195,14 @@ export function SavedPartCard(props: SavedPartCardProps): ReactNode {
             left={left}
             actions={
                 <Group gap={4} wrap="nowrap">
-                    <QuickInsertButton
-                        insertable={insertable}
-                        selection={savedPart.selection}
-                        isSaved
-                        source={UseSource.SAVED}
-                    />
+                    {!replacement && (
+                        <QuickInsertButton
+                            insertable={insertable}
+                            selection={savedPart.selection}
+                            isSaved
+                            source={UseSource.SAVED}
+                        />
+                    )}
                     {/* On a saved part, the bookmark is that one save: clicking it deletes. */}
                     <ActionIcon
                         title={m.savedPartsDelete()}

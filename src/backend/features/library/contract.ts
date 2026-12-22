@@ -30,6 +30,8 @@ export interface InsertableOut {
     folder?: string;
     /** The FeatureScript an admin suggested for it: a `FeatureScriptOut`'s `id`. */
     suggestedFeatureScriptId?: string;
+    /** The insertable an admin replaced it with, which hides it. */
+    replacedById?: string;
 }
 
 export interface GroupOut {

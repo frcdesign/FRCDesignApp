@@ -57,14 +57,18 @@ export function useRestoreInsertMenu(): void {
             ? savedPartsQuery.data?.savedParts[openSavedPartId]
             : undefined;
 
+        // A replaced part's save opens its replacement, which its selection isn't of.
+        const opening =
+            savedPart?.insertableId === insertable.id ? savedPart : undefined;
+
         // The url wins: it's what was on screen.
         openInsertMenu({
             insertable,
             ...(openSelection
                 ? { initialSelection: openSelection }
                 : {
-                      initialSelection: savedPart?.selection,
-                      configurationKey: savedPart?.configurationKey
+                      initialSelection: opening?.selection,
+                      configurationKey: opening?.configurationKey
                   }),
             savedPartId: savedPart?.id,
             source: savedPart ? UseSource.SAVED : UseSource.BROWSE

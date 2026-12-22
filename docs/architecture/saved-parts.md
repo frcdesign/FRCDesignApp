@@ -49,7 +49,8 @@ inserts the user first if they have no row yet.
 ### Reading
 
 `GET /api/saved-parts/library/:libraryId` returns the caller's saved parts in
-order. It leaves out those of a hidden insertable. For each it makes the stored
+order. It leaves out those of a hidden insertable, unless what replaced it is
+shown (see [replacements.md](./replacements.md)). For each it makes the stored
 selection whole against the insertable's current parameters (`toSelection`).
 It **derives** the configuration key and matching record rather than storing
 them: a reload can move the defaults a key is measured against, and the record
@@ -79,8 +80,8 @@ selection.
   variables removed).
 - `before` places it in front of another of the caller's saved parts, moving
   the rest down. Without one, or naming someone else's, it goes last.
-- Past `MAX_SAVED_PARTS` (250) it answers 409. The cap counts only saved parts
-  of visible insertables.
+- Past `MAX_SAVED_PARTS` (250) it answers 409. The cap counts only the saved parts
+  the list would show.
 
 ### Opening a saved part
 
@@ -94,7 +95,8 @@ reset button returns to the saved configuration, and is off while it is on
 screen. The bookmark's popover adds **Update**, which saves the configuration
 on screen to this saved part. It records a `SAVED_SELECTION` event
 (`default_selection` in the log) for the dashboard's Feature usage (see
-[analytics.md](./analytics.md)). Until the user first opens the popover from a
+[analytics.md](./analytics.md)). A saved part of a replaced insertable opens
+its replacement instead, and **Update** moves it there. Until the user first opens the popover from a
 saved part, a blue dot marks it (`Hint.OPENED_SAVE_MENU`, see
 [auth.md](./auth.md)).
 
@@ -136,8 +138,10 @@ In [strings/saved-parts.md](../strings/saved-parts.md).
 - A name is never blank: the server trims it and refuses an empty one.
 - On a part row the bookmark saves; only a Saved row's bookmark deletes.
 - Deleting an insertable deletes its saved parts.
-- Hiding an insertable keeps its saved parts. They are never sent while it is
-  hidden, and return when it is shown.
+- Hiding an insertable keeps its saved parts. They are sent only while it, or
+  what replaced it, is shown.
+- A saved part moves to another insertable only when an editor replaces its
+  own, or its owner updates it from the replacement.
 
 ## Failure and recovery
 

@@ -401,7 +401,12 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 </RequireSignIn>
                 {insertable.isConfigurable && (
                     <ResetConfigurationButton
-                        savedPart={savedPart}
+                        savedPart={
+                            // A replaced part's save has no configuration of this one yet
+                            savedPart?.insertableId === insertable.id
+                                ? savedPart
+                                : undefined
+                        }
                         report={report}
                         onReset={onResetSelection}
                     />

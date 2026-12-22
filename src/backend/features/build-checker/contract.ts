@@ -37,6 +37,8 @@ export interface InsertableBuildStatus extends IndexingSettings {
     isGenerated: boolean;
     /** The FeatureScript an admin suggested for it; undefined for none. */
     suggestedFeatureScriptId?: string;
+    /** The insertable an admin replaced it with; undefined for none. */
+    replacedById?: string;
     vendors: Vendor[];
     /** Empty for an element without configurations. */
     parameters: ConfigurationParameter[];

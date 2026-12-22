@@ -206,6 +206,7 @@ export async function planPlacement(
             studioKey: insertables.studioKey,
             sortOrder: insertables.sortOrder,
             folder: insertables.folder,
+            replacedById: insertables.replacedById,
             buildIssues: insertables.buildIssues,
             largeThumbnailUrl: insertables.largeThumbnailUrl
         })
@@ -259,6 +260,8 @@ export async function planPlacement(
         .filter(
             (row) =>
                 !kept.has(row.id) &&
+                // A replaced part's row outlives its tab, as in a load
+                row.replacedById === null &&
                 ((row.partSet !== null && releasedSets.has(row.partSet)) ||
                     frontendTabs.has(row.elementId))
         )

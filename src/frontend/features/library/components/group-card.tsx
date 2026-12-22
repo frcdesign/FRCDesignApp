@@ -170,7 +170,13 @@ interface AllElementsVisibilityProps {
 }
 
 function ShowAllElementsMenuItem(props: AllElementsVisibilityProps): ReactNode {
-    const mutation = useSetVisibilityMutation(props.insertableOrder);
+    const status = useBuildStatusQuery().data;
+    // Showing a replaced part undoes its replacement, which is done one at a time.
+    const mutation = useSetVisibilityMutation(
+        props.insertableOrder.filter(
+            (id) => !status?.insertables[id]?.replacedById
+        )
+    );
     return (
         <Menu.Item
             color={StatusColor.INFO}

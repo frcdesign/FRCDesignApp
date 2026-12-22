@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
+import { HoverCard } from "@mantine/core";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { renderWithProviders } from "../../../../__test_utils__/render";
@@ -24,6 +25,12 @@ vi.mock("../../../lib/api-client", () => ({
 vi.mock("../../../lib/library", () => ({
     useLibraryId: () => DEFAULT_LIBRARY
 }));
+vi.mock("../../library/queries", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    useLibraryQuery: () => ({
+        data: { insertables: { i2: { name: "Screw" } } }
+    })
+}));
 vi.mock("../../../lib/refresh", () => ({
     useRefreshLibrary: () => () => Promise.resolve()
 }));
@@ -42,7 +49,13 @@ const { queryClient } = await import("../../../lib/query-client");
 function Settings(): ReactNode {
     const { data } = useBuildStatusQuery();
     const status = data?.insertables.i1;
-    return status && <InsertableSettings insertableId="i1" status={status} />;
+    return (
+        status && (
+            <HoverCard>
+                <InsertableSettings insertableId="i1" status={status} />
+            </HoverCard>
+        )
+    );
 }
 
 describe("visibility switch", () => {
@@ -127,5 +140,29 @@ describe("suggested FeatureScript", () => {
         await waitFor(() =>
             expect(screen.getByDisplayValue("Robot spacer")).toBeTruthy()
         );
+    });
+});
+
+describe("replacement", () => {
+    afterEach(() => queryClient.clear());
+
+    it("names what replaced the part, in place of replacing it again", () => {
+        const seed = (replacedById?: string) =>
+            queryClient.setQueryData<LibraryBuildStatus>(
+                buildStatusQueryKey(DEFAULT_LIBRARY, 0),
+                {
+                    groups: {},
+                    insertables: { i1: insertableBuildStatus({ replacedById }) }
+                }
+            );
+        seed();
+        const { unmount } = renderWithProviders(<Settings />, queryClient);
+        expect(screen.getByText("Replace with...")).toBeTruthy();
+        unmount();
+
+        seed("i2");
+        renderWithProviders(<Settings />, queryClient);
+        expect(screen.getByText("Screw")).toBeTruthy();
+        expect(screen.queryByText("Replace with...")).toBeNull();
     });
 });

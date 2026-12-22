@@ -216,6 +216,8 @@ interface InsertableBuildStatus extends IndexingSettings {
     versionCreatedAt?: number;
     /** The FeatureScript an admin suggested for it; undefined for none. */
     suggestedFeatureScriptId?: string;
+    /** The insertable an admin replaced it with; undefined for none. */
+    replacedById?: string;
 }
 ```
 
@@ -328,6 +330,7 @@ by the writes above. Kept until the next write replaces them.
 `insertables.is_visible`, `insertables.fasten_disabled`,
 `insertables.index_configurations`, `insertables.excluded_parameter_ids`,
 `insertables.suggested_featurescript_id` ([featurescripts.md](./featurescripts.md)),
+`insertables.replaced_by_id` ([replacements.md](./replacements.md)),
 `groups.sort_alphabetically` and `groups.show_folders`.
 
 **HTTP cache** the build status, private to the editor, keyed by the library's
@@ -378,6 +381,8 @@ Admin settings start open; Configuration starts closed.
 4. **Settings** writes at once: each toggle patches the cached status, posts,
    and refetches when it settles. Hiding asks first. A part that isn't
    generated also picks its suggested FeatureScript from the released ones.
+   **Replace with...** opens the replace menu, and a replaced part names its
+   replacement there ([replacements.md](./replacements.md)).
 5. **Configuration** lists every parameter with its type and whether search
    indexes it; an enum's badge opens a bubble listing its options, the
    default starred in the library's color. Edits

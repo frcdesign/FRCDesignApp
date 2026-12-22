@@ -112,7 +112,8 @@ function storedRow(
         buildIssues,
         sortOrder,
         folder: null,
-        partSet: null
+        partSet: null,
+        replacedById: null
     };
 }
 
@@ -749,6 +750,30 @@ describe("loadGroup", () => {
         expect(configurationSpy).not.toHaveBeenCalled();
         const rows = await db.select().from(insertables).all();
         expect(rows.map((row) => row.elementId)).toEqual(["e1"]);
+    });
+
+    it("keeps a replaced insertable whose tab is gone, at its last version", async () => {
+        mockContents([
+            tab("e1"),
+            { ...tab("e2", "mv-2"), name: "Old gearbox (deprecated)" }
+        ]);
+        for (const elementId of ["e1", "e2", "e3"]) {
+            await seedInsertable(db, {
+                id: `ins-${elementId}`,
+                elementId,
+                microversionId: "mv-1",
+                versionId: "inst-1",
+                replacedById: elementId === "e1" ? null : "ins-e1"
+            });
+        }
+
+        const result = await loadGroup(CTX, LOADED_TARGET, false);
+
+        expect(result).toMatchObject({ loadedElements: 0, deletedElements: 0 });
+        const rows = await db.select().from(insertables).all();
+        expect(
+            Object.fromEntries(rows.map((row) => [row.id, row.versionId]))
+        ).toEqual({ "ins-e1": "v-2", "ins-e2": "inst-1", "ins-e3": "inst-1" });
     });
 
     it("makes room in the tab order for a newly added tab", async () => {

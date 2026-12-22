@@ -97,7 +97,8 @@ function useCreateSavedPartMutation() {
     return useMutation<unknown, Error, CreateSavedPartArgs & { id: string }>({
         mutationKey: ["create-saved-part"],
         mutationFn: async (args) => {
-            if (!args.insertable.isVisible) {
+            // A replaced part's saves are listed, so one can be duplicated or put back.
+            if (!args.insertable.isVisible && !args.insertable.replacedById) {
                 throw appError(m.savedPartsSaveHidden());
             }
             return apiPost("/saved-parts" + toLibraryPath(libraryId), {
@@ -171,6 +172,8 @@ interface UpdateSavedPartArgs {
     savedPartId: string;
     name?: string;
     selection?: PartialSelection;
+    /** With a selection, the part it is of: a replaced part's save moves to its replacement. */
+    insertableId?: string;
     /** With a selection, so the row names the right thumbnail before the refetch. */
     configurationKey?: ConfigurationKey;
 }
@@ -182,11 +185,17 @@ export function useUpdateSavedPartMutation() {
     const queryKey = savedPartsQueryKey(libraryId);
     return useMutation<unknown, Error, UpdateSavedPartArgs>({
         mutationKey: ["update-saved-part"],
-        mutationFn: async ({ savedPartId, name, selection }) =>
+        mutationFn: async ({ savedPartId, name, selection, insertableId }) =>
             apiPost(toSavedPartPath(savedPartId), {
-                body: { name, selection }
+                body: { name, selection, insertableId }
             }),
-        onMutate: ({ savedPartId, name, selection, configurationKey }) =>
+        onMutate: ({
+            savedPartId,
+            name,
+            selection,
+            insertableId,
+            configurationKey
+        }) =>
             patchQuery<SavedPartsData>(queryKey, (data) => {
                 const saved = data.savedParts[savedPartId];
                 if (!saved) return;
@@ -196,6 +205,11 @@ export function useUpdateSavedPartMutation() {
                 if (selection) {
                     saved.selection = namedValues(selection);
                     saved.configurationKey = configurationKey;
+                    if (insertableId && insertableId !== saved.insertableId) {
+                        saved.insertableId = insertableId;
+                        // The replaced part's, which the refetch answers anew.
+                        saved.record = undefined;
+                    }
                 }
             }),
         onError: (error, { selection }) => {

@@ -25,6 +25,7 @@ read and comment on, the ones a branch changed first with their diffs; the
 | [configurations.md](./configurations.md)   | Parameters, selections, configuration keys, indexing and enumeration               |
 | [loading.md](./loading.md)                 | Loading a document into the library: jobs, the load workflow, webhooks             |
 | [saved-parts.md](./saved-parts.md)         | Per-user saved parts: names, configurations, order                                 |
+| [replacements.md](./replacements.md)       | Replacing library parts with another: moving saved parts, keeping their usage      |
 | [recents.md](./recents.md)                 | Per-user recently inserted parts, and the configuration each was inserted with     |
 | [fasten.md](./fasten.md)                   | Insert and fasten: fasten mates to picked circular edges or faces                  |
 | [auth.md](./auth.md)                       | Onshape OAuth, sessions, access levels, and the environment variables              |

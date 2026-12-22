@@ -433,7 +433,8 @@ What it does beyond the design above:
 - A placed studio's `version_created_at` is its record's `releasedAt`.
 - Placement keeps the id of the group's row of the studio's set and key. A
   row of a released set that no release names is deleted, as is any other row
-  on a released frontend tab.
+  on a released frontend tab, unless an editor replaced its part
+  ([replacements.md](./replacements.md)).
 - A new placed studio takes its frontend tab's place and folder when a load
   read the document's tabs. A placement load puts it after the rest.
 - Fasten detection reads released studios' features

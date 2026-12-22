@@ -157,6 +157,61 @@
     "adminCardSuggestedFeatureScript": "Suggested FeatureScript",
     "adminCardSuggestedFeatureScriptNone": "None",
     "adminCardSuggestedFeatureScriptFailed": "Failed to set the suggested FeatureScript.",
+    "adminCardReplacement": "Replacement",
+    "adminCardReplaceWith": "Replace with...",
+    "adminCardReplacedBy": "Replaced by",
+    "replaceMenuTitle": "Replace parts",
+    "replaceMenuParts": "Parts to replace",
+    "replaceMenuReplacement": "Replacement",
+    "replaceMenuNoMatch": "No matching part.",
+    "replaceMenuNoSaves": "Nobody has saved these parts.",
+    "replaceMenuMoving": [
+        {
+            "declarations": [
+                "input moving",
+                "input count",
+                "input name",
+                "local countPlural = count: plural",
+                "local movingNumber = moving: number",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{movingNumber} of {formatted} saved part will move to {name}.",
+                "countPlural=other": "{movingNumber} of {formatted} saved parts will move to {name}."
+            }
+        }
+    ],
+    "replaceMenuStaying": "The rest are marked as replaced, for people to configure again.",
+    "replaceMenuPreviewFailed": "Failed to count saved parts.",
+    "replaceMenuConfirm": "Replace",
+    "replaceMenuReplacing": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Replacing part...",
+                "countPlural=other": "Replacing parts..."
+            }
+        }
+    ],
+    "replaceMenuReplaced": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Part replaced.",
+                "countPlural=other": "Parts replaced."
+            }
+        }
+    ],
+    "replaceMenuFailed": "Failed to replace parts.",
     "adminCardNoVendors": "None found",
     "adminCardSortAlphabetically": "Sort alphabetically",
     "adminCardSortFailed": "Unexpectedly failed to update sort order.",
@@ -736,6 +791,7 @@
     "savedPartsRenameFailed": "Failed to rename saved part.",
     "savedPartsDeleteFailed": "Failed to delete {name}.",
     "savedPartsReorderFailed": "Failed to reorder saved parts.",
+    "savedPartsReplacedBy": "Replaced by {name}",
     "savedPartsCannotReorder": "Cannot reorder saved parts",
     "savedPartsCannotReorderBody": "Clear the search and filters to reorder saved parts.",
     "reorderBarLabel": "Drag to reorder",
