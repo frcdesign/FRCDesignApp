@@ -427,6 +427,8 @@ changed since its merge-base with staging. Each carries its `contentHash` at the
 merge-base. On staging and main it carries every FeatureScript. It also
 carries the commit, and the records of the part sets and FeatureScripts the
 branch changed, from `scripts/branch-records.ts`.
+The part sets' source files are carried once each, in `sourceFiles`. The
+backend tests get a bundle with nothing in it, and build their own.
 
 `src/frontend/features/environments/components/environment-menu.tsx` is the
 navbar's build menu, and the picker on staging.

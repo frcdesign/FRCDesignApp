@@ -170,6 +170,11 @@ configuration, catalog and render source. The Preview's build makes them, as
 `fs` would, from the branch alone and offline, and bundles them beside the
 FeatureScripts it bundles now. The push fills in the tab ids and `source`.
 
+Sets in one folder, such as the fasteners' four, read the same files. The
+bundle holds each file once, in `sourceFiles`. A set's render source lists
+its files' paths, and the push rebuilds it whole for the record
+(`renderSourceOf` in `featurescript-push/bundle.ts`).
+
 Building studios runs in the Worker, so `fs`'s build code runs there as its
 renderer does: no `node:*` imports, files through the `Files` interface.
 

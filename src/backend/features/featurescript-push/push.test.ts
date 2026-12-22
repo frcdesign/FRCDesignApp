@@ -96,6 +96,7 @@ function bundle(
         paths: [...files.map((each) => each.path), ...unchanged],
         commit: "c0ffee",
         partSets: [],
+        sourceFiles: {},
         features: []
     };
 }

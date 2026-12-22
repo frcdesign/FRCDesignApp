@@ -3,7 +3,8 @@
  * from the checkout as `fs release` builds them: each changed part set's
  * studios, catalog and render source, and each changed feature's fields and
  * icon. `featurescripts-bundle.ts` runs it in its own process, since it loads
- * definitions and OpenCascade.
+ * definitions and OpenCascade. Sets in one folder read the same files, so
+ * each file is written once, in `sourceFiles`.
  *
  * Usage: `node --import tsx scripts/branch-records.ts <request.json> <out.json>`
  */
@@ -35,6 +36,7 @@ const request = JSON.parse(
 const config = loadConfig(nodeFiles, request.root);
 
 const partSets: BundledPartSet[] = [];
+const sourceFiles: Record<string, string> = {};
 for (const { set, partFiles } of request.sets) {
     const partSet = config.findPartSet(set);
     if (partSet.frontend === null) continue;
@@ -46,8 +48,12 @@ for (const { set, partFiles } of request.sets) {
         partFiles,
         studios: offline.studios as unknown as BundledPartSet["studios"],
         catalog: offline.catalog,
-        renderSource: offline.renderSource
+        renderSource: {
+            ...offline.renderSource,
+            files: Object.keys(offline.renderSource.files)
+        }
     });
+    Object.assign(sourceFiles, offline.renderSource.files);
 }
 
 const studioFiles = Object.fromEntries(loadStudioFiles(config.studiosPath));
@@ -77,4 +83,4 @@ for (const path of request.features) {
     });
 }
 
-writeFileSync(outPath, JSON.stringify({ partSets, features }));
+writeFileSync(outPath, JSON.stringify({ partSets, features, sourceFiles }));
