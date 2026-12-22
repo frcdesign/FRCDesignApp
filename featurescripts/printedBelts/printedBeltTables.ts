@@ -54,8 +54,16 @@ export const WIDTHS: Record<string, Width> = {
     IN_0_5: new Width("IN_0_5", "1/2 in", "0.5 in", 12.7)
 };
 
-// From the land between the teeth to the back, the first default: multiples of a 0.4 mm nozzle's line, from the first
-// at least 0.4 mm thicker than the molded belt's back (Robot belt's insideThickness + outsideThickness), and 3 lines
+export const PrintedBeltBack = new Enum("PrintedBeltBack", ["THIN", "STANDARD", "THICK"], {
+    THIN: "Thin",
+    STANDARD: "Standard",
+    THICK: "Thick"
+});
+export const DEFAULT_BACK = "STANDARD";
+
+// Thin, standard and thick, from the land between the teeth to the back: multiples of a 0.4 mm nozzle's line, from the
+// first at least 0.4 mm thicker than the molded belt's back (Robot belt's insideThickness + outsideThickness), and 3
+// lines at least
 export const BACK_THICKNESSES_MM: Record<string, number[]> = {
     _2_MM_GT2: [1.2, 1.6, 2],
     _3_MM_GT2: [1.6, 2, 2.4],
@@ -63,8 +71,8 @@ export const BACK_THICKNESSES_MM: Record<string, number[]> = {
     RT25: [2, 2.4, 2.8],
     _5_MM_HTD: [2.4, 2.8, 3.2]
 };
-const ALL_BACK_THICKNESSES_MM = [...new Set(Object.values(BACK_THICKNESSES_MM).flat())].sort((a, b) => a - b);
-export const backId = (thickness: number): string => `MM_${pyIntOrFloat(thickness).replace(".", "_")}`;
+export const backThicknessMm = (beltType: string, back: string): number =>
+    BACK_THICKNESSES_MM[beltType]![PrintedBeltBack.values.indexOf(back)]!;
 
 export const DEFAULT_COLOR = colorText(standardColor("PRINTED_GREEN"));
 
@@ -120,7 +128,7 @@ export class Catalog {
     constructor(readonly spec: CatalogSpec) {
         for (const [beltType, widths] of spec.types) {
             for (const width of widths) {
-                for (const back of BACK_THICKNESSES_MM[beltType]!) this.belts.push([beltType, width, backId(back)]);
+                for (const back of PrintedBeltBack.values) this.belts.push([beltType, width, back]);
             }
         }
         this.table = new LookupTable(COLUMNS, this.belts);
@@ -147,11 +155,11 @@ export class Catalog {
                 id: "backThickness",
                 name: "Back thickness",
                 parameter: "backThickness",
-                kind: "length",
-                options: ALL_BACK_THICKNESSES_MM.map(
-                    (back) => new Option({ id: backId(back), name: `${pyIntOrFloat(back)} mm`, value: `${pyIntOrFloat(back)} mm` })
+                options: PrintedBeltBack.values.map(
+                    (id) => new Option({ id, name: PrintedBeltBack.names![id]!, value: id })
                 ),
-                default: backId(BACK_THICKNESSES_MM[defaultType]![0]!)
+                enumName: PrintedBeltBack.name,
+                default: DEFAULT_BACK
             })
         ].map((input) => this.table.input(input));
         this.studios = {
@@ -219,8 +227,7 @@ export class Catalog {
 }
 
 function recordName([beltType, width, back]: Key): string {
-    const thickness = ALL_BACK_THICKNESSES_MM.find((each) => backId(each) === back)!;
-    return beltName(beltType!, WIDTHS[width!]!.mm, thickness);
+    return beltName(beltType!, WIDTHS[width!]!.mm, backThicknessMm(beltType!, back!));
 }
 
 // Robot belt's widths for each: FRC's 5mm HTD comes in 9 and 15 mm, from WCP, AndyMark and The Thrifty Bot; FTC's are
@@ -263,6 +270,7 @@ export const CONTENTS = [
     new Import("released/belt/robotBeltTables.gen.fs"),
     PrintedBeltType,
     PrintedBeltCatalog,
+    PrintedBeltBack,
     new Code(
         "/** Robot belt's type for each, whose teeth a printed belt has. */\nexport const BELT_TYPES = {\n" +
             PrintedBeltType.values.map((value) => `    ${PrintedBeltType.get(value)} : ${BeltType.get(value)}`).join(",\n") +
@@ -272,6 +280,21 @@ export const CONTENTS = [
         "/** The widths each catalog prints each belt type in: the width input shows only where there's more than one. */\n" +
             "export const PRINTED_BELT_WIDTHS = {\n" +
             [FRC, FTC].map(widthsCode).join(",\n") +
+            "\n};"
+    ),
+    new Code(
+        "/** Each belt type's thin, standard and thick backs, from the land between the teeth to the back. */\n" +
+            "export const PRINTED_BELT_BACKS = {\n" +
+            PrintedBeltType.values
+                .map(
+                    (beltType) =>
+                        `    ${PrintedBeltType.get(beltType)} : { ` +
+                        PrintedBeltBack.values
+                            .map((back) => `${PrintedBeltBack.get(back)} : ${mm(backThicknessMm(beltType, back))}`)
+                            .join(", ") +
+                        " }"
+                )
+                .join(",\n") +
             "\n};"
     ),
     new Code(`/** Every printed belt's vendor. */\nexport const PRINTED_BELT_VENDOR = "${VENDOR}";`)

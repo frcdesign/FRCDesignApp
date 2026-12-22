@@ -34,8 +34,8 @@ The configuration takes 10 teeth and up, so 3mm GT2 shows this at 10 and 11 teet
 
 | Part | Name |
 | --- | --- |
-| Printed belt | `<teeth>T <belt type> Printed Belt, <width> mm wide, <back thickness> mm back (Custom)`: `60T 5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)` |
-| Record | The same without its teeth: `5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)` |
+| Printed belt | `<teeth>T <belt type> Printed Belt, <width> mm wide, <back thickness> mm back (Custom)`: `60T 5mm HTD Printed Belt, 9 mm wide, 2.8 mm back (Custom)` |
+| Record | The same without its teeth: `5mm HTD Printed Belt, 9 mm wide, 2.8 mm back (Custom)` |
 
 Every belt is the Custom vendor's (`PRINTED_BELT_VENDOR`), set as its Vendor property and in its records. It's TPU 95A
 (`TPU` in `core/robotProperties.fs`), and has no part number.
@@ -62,20 +62,21 @@ only for FRC's 5mm HTD.
 Teeth is typed in, any whole number from 10 to 500: a configuration variable (`kind: "variable"`), which the feature's
 parameter reads as `#teeth`.
 
-Back thickness runs from the land between the teeth to the back. Each type offers its own three, the thinnest first
-and the default:
+Back thickness runs from the land between the teeth to the back. It's Thin, Standard (the default) or Thick
+(`PrintedBeltBack`), and the belt type decides how thick each is (`PRINTED_BELT_BACKS`). The part's name gives it in
+millimeters.
 
-| Belt type | Molded back | Back thicknesses |
-| --- | --- | --- |
-| 2mm GT2 | 0.63 mm | 1.2, 1.6, 2 mm |
-| 3mm GT2 | 1.19 mm | 1.6, 2, 2.4 mm |
-| 3mm HTD | 1.08 mm | 1.6, 2, 2.4 mm |
-| RT25 | 1.27 mm | 2, 2.4, 2.8 mm |
-| 5mm HTD | 1.73 mm | 2.4, 2.8, 3.2 mm |
+| Belt type | Molded back | Thin | Standard | Thick |
+| --- | --- | --- | --- | --- |
+| 2mm GT2 | 0.63 mm | 1.2 mm | 1.6 mm | 2 mm |
+| 3mm GT2 | 1.19 mm | 1.6 mm | 2 mm | 2.4 mm |
+| 3mm HTD | 1.08 mm | 1.6 mm | 2 mm | 2.4 mm |
+| RT25 | 1.27 mm | 2 mm | 2.4 mm | 2.8 mm |
+| 5mm HTD | 1.73 mm | 2.4 mm | 2.8 mm | 3.2 mm |
 
-Each is a multiple of a 0.4 mm nozzle's line. The first is the first at least 0.4 mm thicker than the molded belt's
-back (Robot belt's `insideThickness` plus `outsideThickness`), and 3 lines at least: a printed belt has no cords to
-take the load.
+Each is a multiple of a 0.4 mm nozzle's line. Thin is the first at least 0.4 mm thicker than the molded belt's back
+(Robot belt's `insideThickness` plus `outsideThickness`), and 3 lines at least: a printed belt has no cords to take the
+load. Standard and Thick are a line and two thicker.
 
 Color is typed in as text, `4DD188` (printed green) by default: a configuration variable (`kind: "text"`), which the
 feature's `isAnything` parameter reads as `#color`. The feature reads it with `parseColor` (`color/colors.fs`): a
@@ -96,9 +97,9 @@ belt or pulley in FRCDesignLib or ConfigLib offers one, and TPU is what belts pr
 
 1. Maps the belt type to Robot belt's (`BELT_TYPES`) and resolves the width (`printedBeltWidth`): the one width the
    catalog prints the type in, else the width given. A type the catalog doesn't print takes any width, so the
-   feature's own dialog builds any belt.
+   feature's own dialog builds any belt. Looks up the back's thickness for the type (`PRINTED_BELT_BACKS`).
 2. Works out the section (`printedBeltProfile`). The pitch circle is `teeth * pitch / 2π` round. The lands are
-   `insideThickness` inside it, and the back `backThickness` outside the lands. Each tooth is a circle of
+   `insideThickness` inside it, and the back that thickness outside the lands. Each tooth is a circle of
    `toothRadius`, centered `toothOffset` inside the pitch circle. A fillet of `toothFilletRadius` joins it to the land
    on each side: its center is inside the land circle and outside the tooth, tangent to both. It throws where the
    fillets of neighboring teeth would meet. The first tooth's points are found along X, then turned round the origin

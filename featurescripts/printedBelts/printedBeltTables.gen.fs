@@ -26,6 +26,16 @@ export enum PrintedBeltCatalog
     FTC
 }
 
+export enum PrintedBeltBack
+{
+    annotation { "Name" : "Thin" }
+    THIN,
+    annotation { "Name" : "Standard" }
+    STANDARD,
+    annotation { "Name" : "Thick" }
+    THICK
+}
+
 /** Robot belt's type for each, whose teeth a printed belt has. */
 export const BELT_TYPES = {
     PrintedBeltType._2_MM_GT2 : BeltType._2_MM_GT2,
@@ -48,6 +58,15 @@ export const PRINTED_BELT_WIDTHS = {
         PrintedBeltType._2_MM_GT2 : [6 * millimeter],
         PrintedBeltType._3_MM_GT2 : [9 * millimeter]
     }
+};
+
+/** Each belt type's thin, standard and thick backs, from the land between the teeth to the back. */
+export const PRINTED_BELT_BACKS = {
+    PrintedBeltType._2_MM_GT2 : { PrintedBeltBack.THIN : 1.2 * millimeter, PrintedBeltBack.STANDARD : 1.6 * millimeter, PrintedBeltBack.THICK : 2 * millimeter },
+    PrintedBeltType._3_MM_GT2 : { PrintedBeltBack.THIN : 1.6 * millimeter, PrintedBeltBack.STANDARD : 2 * millimeter, PrintedBeltBack.THICK : 2.4 * millimeter },
+    PrintedBeltType._3_MM_HTD : { PrintedBeltBack.THIN : 1.6 * millimeter, PrintedBeltBack.STANDARD : 2 * millimeter, PrintedBeltBack.THICK : 2.4 * millimeter },
+    PrintedBeltType._5_MM_HTD : { PrintedBeltBack.THIN : 2.4 * millimeter, PrintedBeltBack.STANDARD : 2.8 * millimeter, PrintedBeltBack.THICK : 3.2 * millimeter },
+    PrintedBeltType.RT25 : { PrintedBeltBack.THIN : 2 * millimeter, PrintedBeltBack.STANDARD : 2.4 * millimeter, PrintedBeltBack.THICK : 2.8 * millimeter }
 };
 
 /** Every printed belt's vendor. */

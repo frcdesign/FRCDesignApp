@@ -23,7 +23,6 @@ import(path : "released/belt/robotBeltCommon.fs", version : "");
 const SKETCH_PLANE = plane(WORLD_ORIGIN, Z_DIRECTION, X_DIRECTION);
 
 const WIDTH_BOUNDS = { (meter) : [1e-3, 0.009, 1], (inch) : 0.375, (millimeter) : 9 } as LengthBoundSpec;
-const BACK_THICKNESS_BOUNDS = { (meter) : [1e-4, 0.0016, 0.05], (inch) : 0.0625, (millimeter) : 1.6 } as LengthBoundSpec;
 const TEETH_BOUNDS = { (unitless) : [10, 60, 500] } as IntegerBoundSpec;
 
 annotation { "Feature Type Name" : "Printed belt",
@@ -40,8 +39,8 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Teeth", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isInteger(definition.teeth, TEETH_BOUNDS);
 
-        annotation { "Name" : "Back thickness", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        isLength(definition.backThickness, BACK_THICKNESS_BOUNDS);
+        annotation { "Name" : "Back thickness", "Default" : PrintedBeltBack.STANDARD, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.backThickness is PrintedBeltBack;
 
         // An expression, so the configuration's Color text sets it (`#color`)
         annotation { "Name" : "Color", "Default" : "\"4DD188\"", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
@@ -58,7 +57,8 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
             throw regenError("Unknown color, enter a hex code like 4DD188.", ["color"]);
         }
         const width = printedBeltWidth(definition);
-        const profile = printedBeltProfile(beltType, definition.teeth, definition.backThickness);
+        const backThickness = PRINTED_BELT_BACKS[definition.beltType][definition.backThickness];
+        const profile = printedBeltProfile(beltType, definition.teeth, backThickness);
 
         // 1. Sketch the ring: its back, and the loop of teeth, fillets, and lands inside it
         const sketchId = id + "profile";
@@ -90,7 +90,7 @@ export const printedBelt = defineFeature(function(context is Context, id is Id, 
         setProperty(context, {
                     "entities" : body,
                     "propertyType" : PropertyType.NAME,
-                    "value" : printedBeltName(beltType, width, definition.teeth, definition.backThickness)
+                    "value" : printedBeltName(beltType, width, definition.teeth, backThickness)
                 });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : PRINTED_BELT_VENDOR });
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : TPU });

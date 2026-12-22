@@ -11,7 +11,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_9",
-            "backThickness": "MM_2_4"
+            "backThickness": "THIN"
           },
           "name": "5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
           "vendor": "Custom",
@@ -21,7 +21,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_9",
-            "backThickness": "MM_2_8"
+            "backThickness": "STANDARD"
           },
           "name": "5mm HTD Printed Belt, 9 mm wide, 2.8 mm back (Custom)",
           "vendor": "Custom",
@@ -31,7 +31,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_9",
-            "backThickness": "MM_3_2"
+            "backThickness": "THICK"
           },
           "name": "5mm HTD Printed Belt, 9 mm wide, 3.2 mm back (Custom)",
           "vendor": "Custom",
@@ -41,7 +41,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_15",
-            "backThickness": "MM_2_4"
+            "backThickness": "THIN"
           },
           "name": "5mm HTD Printed Belt, 15 mm wide, 2.4 mm back (Custom)",
           "vendor": "Custom",
@@ -51,7 +51,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_15",
-            "backThickness": "MM_2_8"
+            "backThickness": "STANDARD"
           },
           "name": "5mm HTD Printed Belt, 15 mm wide, 2.8 mm back (Custom)",
           "vendor": "Custom",
@@ -61,7 +61,7 @@
           "values": {
             "beltType": "_5_MM_HTD",
             "width": "MM_15",
-            "backThickness": "MM_3_2"
+            "backThickness": "THICK"
           },
           "name": "5mm HTD Printed Belt, 15 mm wide, 3.2 mm back (Custom)",
           "vendor": "Custom",
@@ -70,7 +70,7 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "backThickness": "MM_1_6"
+            "backThickness": "THIN"
           },
           "name": "3mm GT2 Printed Belt, 9 mm wide, 1.6 mm back (Custom)",
           "vendor": "Custom",
@@ -79,7 +79,7 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "backThickness": "MM_2"
+            "backThickness": "STANDARD"
           },
           "name": "3mm GT2 Printed Belt, 9 mm wide, 2 mm back (Custom)",
           "vendor": "Custom",
@@ -88,7 +88,7 @@
         {
           "values": {
             "beltType": "_3_MM_GT2",
-            "backThickness": "MM_2_4"
+            "backThickness": "THICK"
           },
           "name": "3mm GT2 Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
           "vendor": "Custom",
@@ -97,7 +97,7 @@
         {
           "values": {
             "beltType": "RT25",
-            "backThickness": "MM_2"
+            "backThickness": "THIN"
           },
           "name": "RT25 Printed Belt, 12.7 mm wide, 2 mm back (Custom)",
           "vendor": "Custom",
@@ -106,7 +106,7 @@
         {
           "values": {
             "beltType": "RT25",
-            "backThickness": "MM_2_4"
+            "backThickness": "STANDARD"
           },
           "name": "RT25 Printed Belt, 12.7 mm wide, 2.4 mm back (Custom)",
           "vendor": "Custom",
@@ -115,7 +115,7 @@
         {
           "values": {
             "beltType": "RT25",
-            "backThickness": "MM_2_8"
+            "backThickness": "THICK"
           },
           "name": "RT25 Printed Belt, 12.7 mm wide, 2.8 mm back (Custom)",
           "vendor": "Custom",

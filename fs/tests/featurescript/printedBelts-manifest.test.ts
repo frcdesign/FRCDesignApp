@@ -2,7 +2,7 @@
 
 import * as fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FRC, FTC } from "../../../featurescripts/printedBelts/printedBeltTables.ts";
+import { backThicknessMm, FRC, FTC } from "../../../featurescripts/printedBelts/printedBeltTables.ts";
 import { type ConfiguredStudio, inputShows, shows } from "../../src/cli/configured-studios.ts";
 
 const FOLDER = new URL("../../../featurescripts/printedBelts/", import.meta.url);
@@ -67,19 +67,26 @@ describe("printed belts manifest", () => {
             beltType: "_5_MM_HTD",
             width: "MM_9",
             teeth: "60",
-            backThickness: "MM_2_4",
+            backThickness: "STANDARD",
             color: "4DD188"
         });
-        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "60", backThickness: "MM_2_4", color: "4DD188" });
+        expect(STUDIOS.FTC.defaults()).toEqual({ beltType: "_5_MM_HTD", teeth: "60", backThickness: "STANDARD", color: "4DD188" });
     });
 
-    it("shows width only where there's a choice, and each type's backs, thinnest first", () => {
+    it("shows width only where there's a choice, and thin, standard and thick backs", () => {
         expect(shown(STUDIOS.FRC, "width", { beltType: "_5_MM_HTD" })).toEqual(["MM_9", "MM_15"]);
         expect(shown(STUDIOS.FRC, "width", { beltType: "RT25" })).toEqual([]);
-        expect(shown(STUDIOS.FRC, "backThickness", { beltType: "_5_MM_HTD", width: "MM_15" })).toEqual(["MM_2_4", "MM_2_8", "MM_3_2"]);
-        expect(shown(STUDIOS.FRC, "backThickness", { beltType: "RT25" })).toEqual(["MM_2", "MM_2_4", "MM_2_8"]);
-        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_2_MM_GT2" })).toEqual(["MM_1_2", "MM_1_6", "MM_2"]);
-        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_3_MM_HTD" })).toEqual(["MM_1_6", "MM_2", "MM_2_4"]);
+        expect(shown(STUDIOS.FRC, "backThickness", { beltType: "RT25" })).toEqual(["THIN", "STANDARD", "THICK"]);
+        expect(shown(STUDIOS.FTC, "backThickness", { beltType: "_2_MM_GT2" })).toEqual(["THIN", "STANDARD", "THICK"]);
+    });
+
+    it("names each back's thickness, which its belt type decides", () => {
+        expect(backThicknessMm("_5_MM_HTD", "THIN")).toBe(2.4);
+        expect(backThicknessMm("_5_MM_HTD", "THICK")).toBe(3.2);
+        expect(backThicknessMm("_2_MM_GT2", "STANDARD")).toBe(1.6);
+        const names = records("FRC").map((record) => record.name);
+        expect(names).toContain("5mm HTD Printed Belt, 15 mm wide, 3.2 mm back (Custom)");
+        expect(names).toContain("RT25 Printed Belt, 12.7 mm wide, 2 mm back (Custom)");
     });
 
     it("lists a Custom record per belt type, width and back, for any teeth and color", () => {
@@ -96,7 +103,7 @@ describe("printed belts manifest", () => {
         const defaults = recordValues(STUDIOS.FRC.defaults());
         expect(records("FRC").find((record) => sortedJson(record.values) === sortedJson(defaults))).toEqual({
             values: defaults,
-            name: "5mm HTD Printed Belt, 9 mm wide, 2.4 mm back (Custom)",
+            name: "5mm HTD Printed Belt, 9 mm wide, 2.8 mm back (Custom)",
             vendor: "Custom",
             material: "TPU 95A"
         });
