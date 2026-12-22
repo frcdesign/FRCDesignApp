@@ -54,7 +54,7 @@ import {
     type SemVersion,
     type VersionType
 } from "./versions.ts";
-import { Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
+import { listUntilFound, Status, type Studio, UsageError, type Workspace } from "./workspace.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { basename, comparePaths, dirname, join } from "../util/path.ts";
@@ -352,6 +352,14 @@ async function oldFiles(plan: PartReleasePlan): Promise<string[]> {
     return names;
 }
 
+/** The Feature Studio with this id as Onshape lists it now, waiting for one just created to be listed. */
+export async function listedStudio(remote: Remote, instance: InstancePath, elementId: string): Promise<RemoteStudio> {
+    const studios = await listUntilFound(() => remote.listStudios(instance), new Set([elementId]));
+    const found = studios.find((each) => each.elementId === elementId);
+    if (found === undefined) throw new UsageError(`Onshape doesn't list the Feature Studio just pushed (${elementId}) yet.`);
+    return found;
+}
+
 /** Where a release's render source comes from; tests, whose repos have no std, replace it. */
 export const releaseSources = { renderSource };
 
@@ -381,7 +389,7 @@ export async function runPartRelease(
     log(`Updating ${name} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
     // Its microversion as pushed, which the Part Studios insert its features at
-    const pushed = (await remote.listStudios(plan.target)).find((each) => each.elementId === targetStudio.elementId)!;
+    const pushed = await listedStudio(remote, plan.target, targetStudio.elementId);
     const built: [string, Record<string, Built>][] = [];
     for (const [definition, studios] of plan.definitions) {
         built.push([

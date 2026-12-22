@@ -2344,7 +2344,7 @@ async function featuresCommand(workspace: Workspace, args: Args): Promise<number
 
 /** `fs build SET`: a part set's test Part Studios, in the backend or (`--to`) another backend. */
 async function buildCommand(workspace: Workspace, args: Args): Promise<number> {
-    const { partSetScript, runBuild, runDiagnose } = await import("./parts.ts");
+    const { listedStudio, partSetScript, runBuild, runDiagnose } = await import("./parts.ts");
     const config = workspace.config;
     const partSet = config.findPartSet(args.part_set);
     const document = args.to
@@ -2388,7 +2388,7 @@ async function buildCommand(workspace: Workspace, args: Args): Promise<number> {
         print(`Pushing ${plan.studios.map((tab) => tab.path).join(", ")} to ${document.name}...`);
         await runPushTo(remote, plan);
         const pushed = plan.studios.find((tab) => resolve(tab.file) === resolve(script))!;
-        feature = (await remote.listStudios(instance)).find((each) => each.elementId === pushed.elementId);
+        feature = await listedStudio(remote, instance, pushed.elementId!);
     }
     for (const [studio, built] of await runBuild(workspace, partSet, remote, instance, feature)) {
         print(

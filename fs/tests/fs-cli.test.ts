@@ -1148,6 +1148,22 @@ describe("part sets", () => {
         expect(capsys.readouterr().err).toContain("not a backend document");
     });
 
+    it("a part set's first release waits for onshape to list its new feature studio", async () => {
+        await partSet();
+        const list = onshape.listStudios.bind(onshape);
+        let missed = 0;
+        onshape.listStudios = async (instance) => {
+            const studios = await list(instance);
+            if (instance.documentId !== PART_FRONTEND || !studios.length || missed) return studios;
+            missed++;
+            return [];
+        };
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(missed).toBe(1);
+        expect([...onshape.partStudiosOf(PART_FRONTEND, "lw").keys()]).toEqual(["Screw"]);
+    });
+
     it("a part set's configurations are diagnosed", async () => {
         await partSet();
         withOtherBackends();
