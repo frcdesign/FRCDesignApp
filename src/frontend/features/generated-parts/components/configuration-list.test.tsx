@@ -55,6 +55,7 @@ function insertable(id: string, vendors: Vendor[]): InsertableOut {
 }
 
 const SCREW = insertable("screw", [Vendor.MCM]);
+const BOLT = insertable("bolt", [Vendor.MCM]);
 const NUT = insertable("nut", [Vendor.MCM]);
 
 const SCREW_PARAMETERS = [
@@ -121,10 +122,48 @@ const NUTS: ConfigurationResult = {
     ]
 };
 
+const LENGTH_IDS = Array.from({ length: 15 }, (_, i) => `L${i}`);
+const BOLT_PARAMETERS = [
+    enumParam("head", ["SOCKET", "BUTTON"], {
+        name: "Head",
+        options: [
+            { id: "SOCKET", name: "Socket head" },
+            { id: "BUTTON", name: "Button head" }
+        ]
+    }),
+    enumParam("size", ["N8", "N10"], {
+        name: "Size",
+        options: [
+            { id: "N8", name: "#8-32" },
+            { id: "N10", name: "#10-32" }
+        ]
+    }),
+    enumParam("length", LENGTH_IDS, { name: "Length" })
+];
+// Sixty parts, more than a list holds.
+const BOLTS: ConfigurationResult = {
+    parameters: BOLT_PARAMETERS,
+    records: ["SOCKET", "BUTTON"].flatMap((head) =>
+        ["N8", "N10"].flatMap((size) =>
+            LENGTH_IDS.map((length) => {
+                const values = { head, size, length };
+                return {
+                    values,
+                    configurationKey: toKey(
+                        toSelection(values, BOLT_PARAMETERS),
+                        BOLT_PARAMETERS
+                    )
+                };
+            })
+        )
+    )
+};
+
 function seededClient() {
     const queryClient = createTestQueryClient();
     queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), SCREWS);
     queryClient.setQueryData(configurationQueryKey(NUT.id, "mv"), NUTS);
+    queryClient.setQueryData(configurationQueryKey(BOLT.id, "mv"), BOLTS);
     return queryClient;
 }
 
@@ -144,11 +183,9 @@ function renderList(
 }
 
 function filterLabels(): string[] {
-    return screen
-        .getAllByRole("combobox")
-        .map((input) => input.closest("[class*=MultiSelect-root]"))
-        .map((root) => root?.querySelector("label")?.textContent ?? "")
-        .filter((label) => label.length > 0);
+    return [...document.querySelectorAll("[class*=InputWrapper-label]")].map(
+        (label) => label.textContent ?? ""
+    );
 }
 
 function rows(): HTMLElement[] {
@@ -192,13 +229,12 @@ describe("ConfigurationList", () => {
         const user = userEvent.setup();
         renderList();
 
-        await user.click(
-            await screen.findByRole("combobox", { name: "Vendor" })
-        );
-        // Each option counts the rows it would keep.
-        const option = screen.getByRole("option", { name: /McMaster-Carr/ });
-        expect(option.textContent).toBe("McMaster-Carr1");
-        await user.click(option);
+        // A few options show as pills, each counting the rows it would keep.
+        const pill = await screen.findByRole<HTMLInputElement>("radio", {
+            name: /McMaster-Carr/
+        });
+        expect(pill.labels?.[0].textContent).toBe("McMaster-Carr1");
+        await user.click(pill);
 
         expect(rows()).toHaveLength(1);
         // Every row left shares its length, so the column says nothing.
@@ -206,8 +242,31 @@ describe("ConfigurationList", () => {
             screen.queryByRole("columnheader", { name: /Length/ })
         ).toBeNull();
 
+        // Clicking a chosen pill again takes it back.
+        await user.click(pill);
+        expect(rows()).toHaveLength(3);
+
+        await user.click(pill);
         await user.click(screen.getByTitle("Clear filters"));
         expect(rows()).toHaveLength(3);
+    });
+
+    it("hides and shows the filters", async () => {
+        const user = userEvent.setup();
+        renderList();
+        await screen.findByRole("radio", { name: /McMaster-Carr/ });
+
+        await user.click(screen.getByTitle("Filters"));
+        await vi.waitFor(() =>
+            expect(
+                screen.queryByRole("radio", { name: /McMaster-Carr/ })
+            ).toBeNull()
+        );
+
+        await user.click(screen.getByTitle("Filters"));
+        expect(
+            await screen.findByRole("radio", { name: /McMaster-Carr/ })
+        ).toBeDefined();
     });
 
     it("picks a row's configuration, and marks the one on screen", async () => {
@@ -228,6 +287,39 @@ describe("ConfigurationList", () => {
             vendor: "GENERIC",
             length: "IN_0_5"
         });
+    });
+
+    it("shows more parts than a list holds as a card per head and size, listing a card's parts once picked", async () => {
+        const user = userEvent.setup();
+        renderList(BOLT);
+
+        const cards = await vi.waitFor(() => {
+            const found = document.querySelectorAll("[data-category-id]");
+            if (found.length === 0) throw new Error("No cards");
+            return [...found] as HTMLElement[];
+        });
+        expect(cards.map((card) => card.textContent)).toEqual([
+            "Socket head#8-32MCM15 parts",
+            "Socket head#10-32MCM15 parts",
+            "Button head#8-32MCM15 parts",
+            "Button head#10-32MCM15 parts"
+        ]);
+        expect(screen.queryAllByRole("row")).toEqual([]);
+        // Two heads are pills; fifteen lengths, a dropdown.
+        expect(
+            screen.getByRole("radio", { name: /Button head/ })
+        ).toBeDefined();
+        expect(screen.getByRole("combobox", { name: "Length" })).toBeDefined();
+
+        await user.click(cards[2]);
+
+        await vi.waitFor(() => expect(rows()).not.toHaveLength(0));
+        expect(document.querySelector("[data-category-id]")).toBeNull();
+        expect(
+            screen.getByRole("radio", { name: /Button head/ })
+        ).toHaveProperty("checked", true);
+        // A list of one category says nothing its filters don't.
+        expect(rows()[0].textContent).toBe("MCML0");
     });
 
     it("says when the search leaves no parts", async () => {

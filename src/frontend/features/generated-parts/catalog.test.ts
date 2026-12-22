@@ -7,14 +7,46 @@ import {
 import { Vendor } from "@backend/features/library/vendors";
 import { enumParam } from "../../../__test_utils__/configuration-fixtures";
 import {
+    catalogCategories,
     catalogRowId,
+    chooseCategory,
     chosenRows,
+    MAX_LIST_ROWS,
     optionCounts,
     searchCatalogRows,
     toCatalog,
     VENDOR_COLUMN_ID,
     varyingColumns
 } from "./catalog";
+
+/** Socket and button heads in #8-32 and #10-32, `lengths` long each. */
+function headsAndSizes(lengths: number): ConfigurationResult {
+    const lengthIds = Array.from({ length: lengths }, (_, i) => `L${i}`);
+    const parameters = [
+        enumParam("head", ["SOCKET", "BUTTON"], {
+            name: "Head",
+            options: [
+                { id: "SOCKET", name: "Socket head" },
+                { id: "BUTTON", name: "Button head" }
+            ]
+        }),
+        enumParam("length", lengthIds, { name: "Length" }),
+        // Declared after Head, as a studio may, though a card names its head first.
+        enumParam("size", ["N8", "N10"], {
+            name: "Size",
+            options: [
+                { id: "N8", name: "#8-32" },
+                { id: "N10", name: "#10-32" }
+            ]
+        })
+    ];
+    const records = ["SOCKET", "BUTTON"].flatMap((head) =>
+        ["N8", "N10"].flatMap((size) =>
+            lengthIds.map((length) => record({ head, size, length }))
+        )
+    );
+    return { parameters, records };
+}
 
 function record(
     values: Record<string, string>,
@@ -128,23 +160,23 @@ describe("catalog", () => {
         expect(searchCatalogRows(catalog, "  ")).toHaveLength(4);
     });
 
-    it("keeps the rows holding a chosen option of each column", () => {
+    it("keeps the rows holding each column's chosen option", () => {
         const { rows } = toCatalog(SCREWS, []);
 
-        expect(chosenRows(rows, { length: ["1-1/4 in"] })).toHaveLength(2);
+        expect(chosenRows(rows, { length: "1-1/4 in" })).toHaveLength(2);
         expect(
-            chosenRows(rows, { length: ["1-1/4 in"], vendor: ["Generic"] })
+            chosenRows(rows, { length: "1-1/4 in", vendor: "Generic" })
         ).toHaveLength(1);
         // A column's own choice is left out when counting its options.
         expect(
             chosenRows(
                 rows,
-                { length: ["1-1/4 in"], vendor: ["Generic"] },
+                { length: "1-1/4 in", vendor: "Generic" },
                 "vendor"
             )
         ).toHaveLength(2);
         // Nothing chosen keeps everything.
-        expect(chosenRows(rows, { length: [] })).toHaveLength(4);
+        expect(chosenRows(rows, { length: undefined })).toHaveLength(4);
     });
 
     it("offers a filter for each column whose rows differ, counting its options in order", () => {
@@ -164,5 +196,56 @@ describe("catalog", () => {
             { option: "Generic", count: 2 }
         ]);
         expect(catalogRowId("")).toBe("default");
+    });
+
+    it("splits more parts than a list holds by head, then size, in option order", () => {
+        const catalog = toCatalog(headsAndSizes(15), []);
+        const categories = catalogCategories(catalog.columns, catalog.rows);
+
+        expect(
+            categories?.map((category) =>
+                category.cells.map((cell) => cell.option)
+            )
+        ).toEqual([
+            ["Socket head", "#8-32"],
+            ["Socket head", "#10-32"],
+            ["Button head", "#8-32"],
+            ["Button head", "#10-32"]
+        ]);
+        expect(categories?.map((category) => category.rows.length)).toEqual([
+            15, 15, 15, 15
+        ]);
+    });
+
+    it("lists the parts once they're few enough or all of one category", () => {
+        const few = toCatalog(headsAndSizes(MAX_LIST_ROWS / 4), []);
+        expect(catalogCategories(few.columns, few.rows)).toBeUndefined();
+
+        const many = toCatalog(headsAndSizes(60), []);
+        const smallSockets = chosenRows(many.rows, {
+            head: "Socket head",
+            size: "#8-32"
+        });
+        expect(smallSockets.length).toBeGreaterThan(MAX_LIST_ROWS);
+        expect(catalogCategories(many.columns, smallSockets)).toBeUndefined();
+        // Split only by what still differs.
+        const sockets = chosenRows(many.rows, { head: "Socket head" });
+        expect(
+            catalogCategories(many.columns, sockets)?.map((category) =>
+                category.cells.map((cell) => cell.option)
+            )
+        ).toEqual([["#8-32"], ["#10-32"]]);
+    });
+
+    it("chooses a category's options, keeping the other filters' choices", () => {
+        const catalog = toCatalog(headsAndSizes(15), []);
+        const [, largeSockets] =
+            catalogCategories(catalog.columns, catalog.rows) ?? [];
+
+        expect(chooseCategory({ length: "L0" }, largeSockets)).toEqual({
+            length: "L0",
+            head: "Socket head",
+            size: "#10-32"
+        });
     });
 });

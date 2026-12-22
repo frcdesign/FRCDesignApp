@@ -5,3 +5,26 @@
 .row[data-selected] {
     background-color: var(--mantine-primary-color-light);
 }
+
+.category {
+    cursor: pointer;
+}
+
+.category:hover {
+    background-color: var(--mantine-color-default-hover);
+}
+
+.category[data-selected] {
+    border-color: var(--mantine-primary-color-filled);
+}
+
+/* Held at the top of the menu's scrolling body, over the rows. */
+.header {
+    position: sticky;
+    top: calc(-1 * var(--mantine-spacing-sm));
+    z-index: 2;
+    margin-top: calc(-1 * var(--mantine-spacing-sm));
+    padding-top: var(--mantine-spacing-sm);
+    padding-bottom: var(--mantine-spacing-xs);
+    background-color: var(--mantine-color-body);
+}

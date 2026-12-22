@@ -4,31 +4,40 @@ import {
     Anchor,
     Badge,
     Box,
+    Card,
     Center,
-    Flex,
+    Chip,
+    Collapse,
     Group,
+    Input,
     Loader,
-    MultiSelect,
+    ScrollArea,
+    Select,
     SimpleGrid,
+    Splitter,
     Stack,
     Text,
-    TextInput
+    TextInput,
+    useMantineTheme
 } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import {
     DataGrid,
     type DataGridColumnDef,
     useDataGrid
 } from "@mantine/data-grid";
 import {
+    FunnelIcon,
     FunnelXIcon,
     ImageIcon,
     MagnifyingGlassIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
 import type { InsertableOut } from "@backend/features/library/contract";
-import type {
-    ConfigurationKey,
-    Selection
+import {
+    type ConfigurationKey,
+    DEFAULT_CONFIGURATION_KEY,
+    type Selection
 } from "@backend/features/configurations/contract";
 import { parseVendor } from "@backend/features/library/vendors";
 import { useConfigurationQuery } from "../../insert/queries";
@@ -38,16 +47,19 @@ import {
     PrimaryColor,
     StatusColor
 } from "../../../lib/style-constants";
-import { AppHoverCard } from "../../../components/app-hover-card";
 import { AppIcon } from "../../../components/app-icon";
-import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
+import { CardThumbnail } from "../../thumbnails/components/thumbnail";
+import { updateUiState, useUiState } from "../../../lib/ui-state";
 import { m } from "../../../paraglide/messages";
 import {
     type Catalog,
+    catalogCategories,
+    type CatalogCategory,
     type CatalogChoices,
     type CatalogColumn,
     type CatalogRow,
     catalogRowId,
+    chooseCategory,
     chosenRows,
     isVendorColumn,
     optionCounts,
@@ -63,6 +75,12 @@ const PREVIEW_COLUMN_WIDTH = 36;
 
 /** The grid's height, which a virtualized grid needs. */
 const GRID_HEIGHT = 420;
+
+/** Few enough options to show as pills, as a head type's are. */
+const MAX_PILL_OPTIONS = 5;
+
+/** The filters' height in a narrow panel, which scroll past it so the rows stay in sight. */
+const COMPACT_FILTERS_HEIGHT = 220;
 
 /** More rows than draw at once without lag: a studio's screws, not its nuts. */
 const VIRTUALIZED_ROWS = 200;
@@ -144,6 +162,9 @@ interface CatalogListProps {
 
 function CatalogList(props: CatalogListProps): ReactNode {
     const { insertable, catalog, selectedKey, onSelect } = props;
+    const theme = useMantineTheme();
+    const isWide = useMediaQuery(`(min-width: ${theme.breakpoints.xs})`);
+    const showFilters = useUiState((state) => state.catalogFilters);
     const [search, setSearch] = useState("");
     const [choices, setChoices] = useState<CatalogChoices>({});
 
@@ -155,6 +176,10 @@ function CatalogList(props: CatalogListProps): ReactNode {
         () => chosenRows(searched, choices),
         [searched, choices]
     );
+    const categories = useMemo(
+        () => catalogCategories(catalog.columns, shown),
+        [catalog.columns, shown]
+    );
     // Vendor is always a filter; any other column is while the search leaves it more than one value.
     const filters = useMemo(() => {
         const varying = new Set(varyingColumns(catalog.columns, searched));
@@ -163,65 +188,154 @@ function CatalogList(props: CatalogListProps): ReactNode {
         );
     }, [catalog.columns, searched]);
 
+    const filterOf = (column: CatalogColumn) => (
+        <ColumnFilter
+            key={column.id}
+            column={column}
+            rows={chosenRows(searched, choices, column.id)}
+            chosen={choices[column.id]}
+            onChange={(option) =>
+                setChoices((current) => ({ ...current, [column.id]: option }))
+            }
+        />
+    );
+
     const hasFilters =
         search !== "" ||
-        Object.values(choices).some((options) => options && options.length > 0);
+        Object.values(choices).some((option) => option !== undefined);
 
-    return (
-        <Flex direction={{ base: "column", xs: "row" }} gap="sm">
-            <Stack gap="xs" w={{ base: "100%", xs: 180 }} flex="none">
-                <Group gap="xs" wrap="nowrap">
-                    <TextInput
-                        size="xs"
-                        flex={1}
-                        placeholder={m.catalogSearch()}
-                        leftSection={<MagnifyingGlassIcon />}
-                        value={search}
-                        onChange={(event) =>
-                            setSearch(event.currentTarget.value)
-                        }
-                    />
-                    <ActionIcon
-                        size="input-xs"
-                        variant="default"
-                        title={m.catalogClearFilters()}
-                        disabled={!hasFilters}
-                        onClick={() => {
-                            setSearch("");
-                            setChoices({});
-                        }}
-                    >
-                        <FunnelXIcon />
-                    </ActionIcon>
-                </Group>
-                {/* Two to a row in a narrow panel, so the grid isn't pushed out of sight. */}
-                <SimpleGrid cols={{ base: 2, xs: 1 }} spacing="xs">
-                    {filters.map((column) => (
-                        <ColumnFilter
-                            key={column.id}
-                            column={column}
-                            rows={chosenRows(searched, choices, column.id)}
-                            chosen={choices[column.id] ?? []}
-                            onChange={(options) =>
-                                setChoices((current) => ({
-                                    ...current,
-                                    [column.id]: options
-                                }))
-                            }
-                        />
-                    ))}
-                </SimpleGrid>
+    const header = (
+        <Group gap="xs" wrap="nowrap">
+            <TextInput
+                size="xs"
+                flex={1}
+                placeholder={m.catalogSearch()}
+                leftSection={<MagnifyingGlassIcon />}
+                value={search}
+                onChange={(event) => setSearch(event.currentTarget.value)}
+            />
+            <ActionIcon
+                size="input-xs"
+                variant={showFilters ? "filled" : "default"}
+                title={m.catalogFilters()}
+                onClick={() => updateUiState({ catalogFilters: !showFilters })}
+            >
+                <FunnelIcon />
+            </ActionIcon>
+            <ActionIcon
+                size="input-xs"
+                variant="default"
+                title={m.catalogClearFilters()}
+                disabled={!hasFilters}
+                onClick={() => {
+                    setSearch("");
+                    setChoices({});
+                }}
+            >
+                <FunnelXIcon />
+            </ActionIcon>
+        </Group>
+    );
+
+    const filterPanel = (
+        <Stack gap="xs">
+            {filters.map(
+                (column) =>
+                    isPillFilter(column, searched, choices) && filterOf(column)
+            )}
+            {/* Two to a row in a narrow panel, so fewer scroll out of sight. */}
+            <SimpleGrid cols={isWide ? 1 : 2} spacing="xs">
+                {filters.map(
+                    (column) =>
+                        !isPillFilter(column, searched, choices) &&
+                        filterOf(column)
+                )}
+            </SimpleGrid>
+        </Stack>
+    );
+
+    const results = categories ? (
+        <CategoryCards
+            insertable={insertable}
+            catalog={catalog}
+            categories={categories}
+            selectedKey={selectedKey}
+            onChoose={(category) =>
+                setChoices((current) => chooseCategory(current, category))
+            }
+        />
+    ) : (
+        <CatalogGrid
+            insertable={insertable}
+            catalog={catalog}
+            rows={shown}
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+        />
+    );
+
+    if (!isWide) {
+        return (
+            <Stack gap="xs">
+                <Stack gap="xs" className={classes.header}>
+                    {header}
+                    <Collapse expanded={showFilters}>
+                        <ScrollArea.Autosize mah={COMPACT_FILTERS_HEIGHT}>
+                            {filterPanel}
+                        </ScrollArea.Autosize>
+                    </Collapse>
+                </Stack>
+                {results}
             </Stack>
-            <Box flex={1} miw={0}>
-                <CatalogGrid
-                    insertable={insertable}
-                    catalog={catalog}
-                    rows={shown}
-                    selectedKey={selectedKey}
-                    onSelect={onSelect}
-                />
-            </Box>
-        </Flex>
+        );
+    }
+    return (
+        <Stack gap="xs">
+            <Box className={classes.header}>{header}</Box>
+            {showFilters ? (
+                <Splitter h={GRID_HEIGHT}>
+                    <Splitter.Pane defaultSize="220px" min="160px" max="50%">
+                        <ScrollArea h="100%" pr="sm">
+                            {filterPanel}
+                        </ScrollArea>
+                    </Splitter.Pane>
+                    <Splitter.Pane defaultSize={100} pl="sm">
+                        {results}
+                    </Splitter.Pane>
+                </Splitter>
+            ) : (
+                results
+            )}
+        </Stack>
+    );
+}
+
+/** Whether a filter's options, under the other filters, are few enough to show as pills. */
+function isPillFilter(
+    column: CatalogColumn,
+    rows: CatalogRow[],
+    choices: CatalogChoices
+): boolean {
+    return (
+        filterOptions(
+            column,
+            chosenRows(rows, choices, column.id),
+            choices[column.id]
+        ).length <= MAX_PILL_OPTIONS
+    );
+}
+
+/** The options some row holds, and the chosen one, so a choice the other filters empty can be taken back. */
+function filterOptions(
+    column: CatalogColumn,
+    rows: CatalogRow[],
+    chosen: string | undefined
+): string[] {
+    const held = new Set(
+        optionCounts(column, rows).map(({ option }) => option)
+    );
+    return column.options.filter(
+        (option) => held.has(option) || option === chosen
     );
 }
 
@@ -229,26 +343,55 @@ interface ColumnFilterProps {
     column: CatalogColumn;
     /** The rows the other filters keep, which its options count. */
     rows: CatalogRow[];
-    chosen: string[];
-    onChange: (options: string[]) => void;
+    chosen: string | undefined;
+    onChange: (option: string | undefined) => void;
 }
 
 function ColumnFilter(props: ColumnFilterProps): ReactNode {
     const { column, rows, chosen, onChange } = props;
-    const counts = optionCounts(column, rows);
-    const countOf = new Map(counts.map(({ option, count }) => [option, count]));
-    // A chosen option the other filters leave no row of stays, so it can be taken out.
-    const data = column.options.filter(
-        (option) => countOf.has(option) || chosen.includes(option)
+    const countOf = new Map(
+        optionCounts(column, rows).map(({ option, count }) => [option, count])
     );
+    const data = filterOptions(column, rows, chosen);
+
+    if (data.length <= MAX_PILL_OPTIONS) {
+        return (
+            <Input.Wrapper size="xs" label={columnLabel(column)}>
+                <Chip.Group
+                    value={chosen ?? null}
+                    onChange={(option) => onChange(option)}
+                >
+                    <Group gap={6} wrap="wrap">
+                        {data.map((option) => (
+                            <Chip
+                                key={option}
+                                value={option}
+                                size="sm"
+                                // A radio doesn't uncheck itself, so a second click takes the choice back.
+                                onClick={() => {
+                                    if (option === chosen) onChange(undefined);
+                                }}
+                            >
+                                {option}
+                                {/* Faded, not dimmed, so it reads on a checked pill's fill too */}
+                                <Text span size="xs" ml={6} opacity={0.6}>
+                                    {countOf.get(option) ?? 0}
+                                </Text>
+                            </Chip>
+                        ))}
+                    </Group>
+                </Chip.Group>
+            </Input.Wrapper>
+        );
+    }
 
     return (
-        <MultiSelect
+        <Select
             size="xs"
             label={columnLabel(column)}
             data={data}
-            value={chosen}
-            onChange={onChange}
+            value={chosen ?? null}
+            onChange={(option) => onChange(option ?? undefined)}
             searchable
             clearable
             renderOption={({ option }) => (
@@ -260,6 +403,115 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
                 </Group>
             )}
         />
+    );
+}
+
+interface CategoryCardsProps {
+    insertable: InsertableOut;
+    catalog: Catalog;
+    categories: CatalogCategory[];
+    /** The configuration on screen, whose category is marked. */
+    selectedKey: ConfigurationKey | undefined;
+    onChoose: (category: CatalogCategory) => void;
+}
+
+/** Too many rows to list: a card per kind of part, which narrows the filters to it. */
+function CategoryCards(props: CategoryCardsProps): ReactNode {
+    const { insertable, catalog, categories, selectedKey, onChoose } = props;
+    const vendorColumn = catalog.columns.find(isVendorColumn);
+    const selectedId =
+        selectedKey === undefined ? undefined : catalogRowId(selectedKey);
+
+    return (
+        <ScrollArea.Autosize mah={GRID_HEIGHT}>
+            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
+                {categories.map((category) => (
+                    <CategoryCard
+                        key={category.id}
+                        insertable={insertable}
+                        category={category}
+                        vendorColumn={vendorColumn}
+                        isSelected={category.rows.some(
+                            (row) => row.id === selectedId
+                        )}
+                        onChoose={() => onChoose(category)}
+                    />
+                ))}
+            </SimpleGrid>
+        </ScrollArea.Autosize>
+    );
+}
+
+interface CategoryCardProps {
+    insertable: InsertableOut;
+    category: CatalogCategory;
+    vendorColumn: CatalogColumn | undefined;
+    isSelected: boolean;
+    onChoose: () => void;
+}
+
+function CategoryCard(props: CategoryCardProps): ReactNode {
+    const { insertable, category, vendorColumn, isSelected, onChoose } = props;
+    const [title, ...details] = category.cells;
+    // Its first part in catalog order stands for it, as a section's photo does.
+    const [first] = category.rows;
+    const vendors = vendorColumn
+        ? [
+              ...new Set(
+                  category.rows.flatMap(
+                      (row) => row.cells[vendorColumn.id] ?? []
+                  )
+              )
+          ]
+        : [];
+
+    return (
+        <Card
+            p="xs"
+            className={classes.category}
+            data-category-id={category.id}
+            data-selected={isSelected || undefined}
+            onClick={onChoose}
+        >
+            <Group gap="sm" align="flex-start">
+                <CardThumbnail
+                    smallThumbnailUrl={insertable.smallThumbnailUrl}
+                    largeThumbnailUrl={insertable.largeThumbnailUrl}
+                    target={{
+                        elementId: insertable.elementId,
+                        microversionId: insertable.microversionId,
+                        configurationKey:
+                            first.configurationKey || DEFAULT_CONFIGURATION_KEY,
+                        isGenerated: insertable.isGenerated,
+                        renderSource: {
+                            insertableId: insertable.id,
+                            selection: first.selection,
+                            isGenerated: insertable.isGenerated
+                        }
+                    }}
+                />
+                <Stack gap={2} miw={0}>
+                    <Text fw={500}>{title?.option ?? insertable.name}</Text>
+                    {details.map(({ column, option }) => (
+                        <Text key={column.id} size="xs" c={StatusColor.DIMMED}>
+                            {option}
+                        </Text>
+                    ))}
+                    {vendors.length > 0 && (
+                        <Group gap={4} wrap="wrap" mt={2}>
+                            {vendors.map((vendor) => (
+                                <VendorBadge key={vendor} name={vendor} />
+                            ))}
+                        </Group>
+                    )}
+                    <Text size="xs" c={StatusColor.DIMMED}>
+                        {m.catalogCategoryParts({
+                            count: category.rows.length
+                        })}
+                    </Text>
+                </Stack>
+            </Group>
+        </Card>
     );
 }
 
@@ -278,9 +530,11 @@ function VendorBadge(props: VendorBadgeProps): ReactNode {
     return (
         <Badge
             size="sm"
-            color={parseVendor(name) ? StatusColor.INFO : "gray"}
+            color={StatusColor.INFO}
             variant="light"
             title={name}
+            // Its label ellipsizes, which otherwise lets a narrow grid squeeze its column.
+            miw="max-content"
         >
             {vendorBadgeText(name)}
         </Badge>
@@ -292,36 +546,31 @@ interface RowPreviewProps {
     row: CatalogRow;
 }
 
-/** An icon whose card shows the row's part, rendered only once hovered: a render per row would be too many. */
+/** An icon whose hover shows the row's part, as a card's thumbnail does, rendered only once hovered: a render per row would be too many. */
 function RowPreview(props: RowPreviewProps): ReactNode {
     const { insertable, row } = props;
     return (
-        <AppHoverCard
-            position="right"
-            middlewares={{ flip: false, shift: { crossAxis: true } }}
-            openDelay={150}
-            closeDelay={50}
-            arrowSize={20}
-            padding="xs"
-            // Held open while the model is turned.
-            interactive
-            target={
+        <CardThumbnail
+            largeThumbnailUrl={insertable.largeThumbnailUrl}
+            target={{
+                elementId: insertable.elementId,
+                microversionId: insertable.microversionId,
+                configurationKey: row.configurationKey,
+                isGenerated: insertable.isGenerated,
+                renderSource: {
+                    insertableId: insertable.id,
+                    selection: row.selection,
+                    isGenerated: insertable.isGenerated
+                }
+            }}
+            trigger={
                 <AppIcon
                     icon={ImageIcon}
                     size={IconSize.SMALL}
                     color={PrimaryColor.FILLED}
                 />
             }
-        >
-            <PreviewImageCard
-                path={insertable.path}
-                insertableId={insertable.id}
-                microversionId={insertable.microversionId}
-                configurationKey={row.configurationKey}
-                selection={row.selection}
-                isGenerated={insertable.isGenerated}
-            />
-        </AppHoverCard>
+        />
     );
 }
 

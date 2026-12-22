@@ -82,11 +82,13 @@ interface CardThumbnailProps {
     largeThumbnailUrl?: string;
     /** Omit for the element's default. */
     target?: ThumbnailTarget;
+    /** Hovered in place of the small thumbnail, as a list row's icon is: no small render is fetched. */
+    trigger?: ReactNode;
 }
 
 /** Both sizes come from one configuration, so a row and its hover never disagree. */
 export function CardThumbnail(props: CardThumbnailProps): ReactNode {
-    const { smallThumbnailUrl, largeThumbnailUrl, target } = props;
+    const { smallThumbnailUrl, largeThumbnailUrl, target, trigger } = props;
 
     // Always asked for by key, so a row that can't start a render still shows one
     // that something else started.
@@ -149,13 +151,18 @@ export function CardThumbnail(props: CardThumbnailProps): ReactNode {
             // Held open while the model is turned.
             interactive={modelSource !== undefined}
             target={
-                <Thumbnail
-                    url={urlFor(ThumbnailSize.SMALL, smallThumbnailUrl)}
-                    fallbackUrl={fallbackFor(smallThumbnailUrl)}
-                    heightAndWidth={getHeightAndWidth(ThumbnailSize.SMALL, 0.8)}
-                    spinnerSize={25}
-                    loadRendered={loaderFor(PartFileKind.SMALL)}
-                />
+                trigger ?? (
+                    <Thumbnail
+                        url={urlFor(ThumbnailSize.SMALL, smallThumbnailUrl)}
+                        fallbackUrl={fallbackFor(smallThumbnailUrl)}
+                        heightAndWidth={getHeightAndWidth(
+                            ThumbnailSize.SMALL,
+                            0.8
+                        )}
+                        spinnerSize={25}
+                        loadRendered={loaderFor(PartFileKind.SMALL)}
+                    />
+                )
             }
         >
             <PartModelPreview source={modelSource} {...largeSize}>

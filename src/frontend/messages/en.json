@@ -385,8 +385,23 @@
     "insertMenuViewForm": "Configure",
     "insertMenuViewList": "List",
     "catalogSearch": "Search",
+    "catalogFilters": "Filters",
     "catalogClearFilters": "Clear filters",
     "catalogNoParts": "No parts match",
+    "catalogCategoryParts": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "1 part",
+                "countPlural=other": "{formatted} parts"
+            }
+        }
+    ],
     "catalogLoadFailed": "Failed to load parts",
     "catalogVendor": "Vendor",
     "catalogPartNumber": "Part number",

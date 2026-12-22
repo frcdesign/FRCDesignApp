@@ -74,6 +74,8 @@ interface UiState {
     vendorFilters: Partial<Record<LibraryId, Vendor[]>>;
     searchQuery: string;
     configurationView: ConfigurationView;
+    /** Whether the insert menu's list shows its filters. */
+    catalogFilters: boolean;
     fasten: boolean;
     /** What an insert and fasten's picks are: circular edges, or faces with edges to exclude. */
     fastenSelectionMode: SelectionMode;
@@ -99,6 +101,7 @@ export const useUiState = create<UiState>()(
             vendorFilters: {},
             searchQuery: "",
             configurationView: ConfigurationView.FORM,
+            catalogFilters: true,
             fasten: true,
             seenHints: [],
             fastenSelectionMode: SelectionMode.LOCATIONS,

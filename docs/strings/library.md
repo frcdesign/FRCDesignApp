@@ -118,15 +118,17 @@ the toggle in `src/frontend/features/insert/components/insert-menu.tsx`,
 messages keyed `catalog…` and `insertMenuView…`. The columns and filters show
 their parameters' and options' names, from Onshape, and a vendor tag its code.
 
-| String                 | Kind                       | Where                         | When                                               | Review    |
-| ---------------------- | -------------------------- | ----------------------------- | -------------------------------------------------- | --------- |
-| "Configure" / "List"   | Segmented control          | The top of the insert menu    | A configurable generated part                      | **⚑** New |
-| "Search"               | Placeholder                | Over the filters              | List                                               | **⚑** New |
-| "Clear filters"        | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |
-| "Vendor"               | Filter label, column title | First filter and first column | A Vendor parameter, or a studio made by one vendor | **⚑** New |
-| "Part number"          | Column title               | Last column                   | Some row shown has a part number                   | **⚑** New |
-| "No parts match"       | Empty state                | In place of the rows          | The filters leave none                             | **⚑** New |
-| "Failed to load parts" | Notice, with report        | In place of the list          | The configurations failed to load                  | **⚑** New |
+| String                     | Kind                       | Where                         | When                                               | Review    |
+| -------------------------- | -------------------------- | ----------------------------- | -------------------------------------------------- | --------- |
+| "Configure" / "List"       | Segmented control          | The top of the insert menu    | A configurable generated part                      | **⚑** New |
+| "Search"                   | Placeholder                | Top of the list               | List                                               | **⚑** New |
+| "Filters"                  | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |
+| "Clear filters"            | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |
+| "Vendor"                   | Filter label, column title | First filter and first column | A Vendor parameter, or a studio made by one vendor | **⚑** New |
+| "Part number"              | Column title               | Last column                   | Some row shown has a part number                   | **⚑** New |
+| "1 part" / "{count} parts" | Card text                  | Each category card, last      | More than 50 parts across categories               | **⚑** New |
+| "No parts match"           | Empty state                | In place of the rows          | The filters leave none                             | **⚑** New |
+| "Failed to load parts"     | Notice, with report        | In place of the list          | The configurations failed to load                  | **⚑** New |
 
 ## Reloading documents
 

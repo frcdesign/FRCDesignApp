@@ -173,24 +173,21 @@ export function varyingColumns(
     );
 }
 
-/** Each filtered column's chosen options; a column choosing none keeps every row. */
-export type CatalogChoices = Partial<Record<string, string[]>>;
+/** Each filtered column's chosen option; a column choosing none keeps every row. */
+export type CatalogChoices = Partial<Record<string, string>>;
 
-/** The rows holding one of each column's chosen options, but for `except`'s. */
+/** The rows holding each column's chosen option, but for `except`'s. */
 export function chosenRows(
     rows: CatalogRow[],
     choices: CatalogChoices,
     except?: string
 ): CatalogRow[] {
     const chosen = Object.entries(choices).filter(
-        (entry): entry is [string, string[]] =>
-            entry[0] !== except && !!entry[1] && entry[1].length > 0
+        (entry): entry is [string, string] =>
+            entry[0] !== except && entry[1] !== undefined
     );
     return rows.filter((row) =>
-        chosen.every(([id, options]) => {
-            const cell = row.cells[id];
-            return cell !== undefined && options.includes(cell);
-        })
+        chosen.every(([id, option]) => row.cells[id] === option)
     );
 }
 
@@ -213,4 +210,77 @@ export function optionCounts(
         const count = counts.get(option);
         return count ? [{ option, count }] : [];
     });
+}
+
+/** What a part is chosen by first, in the order a card names it: a screw's head or a nut's type, then its size. */
+const CATEGORY_COLUMN_NAMES = ["head", "type", "size", "shaft size"];
+
+function categoryOrder(column: CatalogColumn): number {
+    return CATEGORY_COLUMN_NAMES.indexOf(column.name.toLowerCase());
+}
+
+/** The most rows listed at once; more are split into categories first, as McMaster-Carr splits screws by head. */
+export const MAX_LIST_ROWS = 50;
+
+export function isCategoryColumn(column: CatalogColumn): boolean {
+    return categoryOrder(column) >= 0;
+}
+
+export interface CategoryCell {
+    column: CatalogColumn;
+    option: string;
+}
+
+export interface CatalogCategory {
+    id: string;
+    /** Its option of each category column the rows differ in, head or type first. */
+    cells: CategoryCell[];
+    /** In catalog order. */
+    rows: CatalogRow[];
+}
+
+/** `rows` split by the category columns they differ in; undefined while they're few enough to list, or all of one category. */
+export function catalogCategories(
+    columns: CatalogColumn[],
+    rows: CatalogRow[]
+): CatalogCategory[] | undefined {
+    if (rows.length <= MAX_LIST_ROWS) return undefined;
+    const splitBy = varyingColumns(columns.filter(isCategoryColumn), rows).sort(
+        (a, b) => categoryOrder(a) - categoryOrder(b)
+    );
+    if (splitBy.length === 0) return undefined;
+
+    const categories = new Map<string, CatalogCategory>();
+    for (const row of rows) {
+        const cells = splitBy.flatMap((column): CategoryCell[] => {
+            const option = row.cells[column.id];
+            return option === undefined ? [] : [{ column, option }];
+        });
+        const id = JSON.stringify(
+            splitBy.map((column) => row.cells[column.id])
+        );
+        const category = categories.get(id);
+        if (category) {
+            category.rows.push(row);
+        } else {
+            categories.set(id, { id, cells, rows: [row] });
+        }
+    }
+    // By head, then size, each in its option order.
+    return [...categories.values()].sort((a, b) =>
+        compareRows(splitBy, a.rows[0], b.rows[0])
+    );
+}
+
+/** `choices` narrowed to one category, keeping the other columns' choices. */
+export function chooseCategory(
+    choices: CatalogChoices,
+    category: CatalogCategory
+): CatalogChoices {
+    return {
+        ...choices,
+        ...Object.fromEntries(
+            category.cells.map(({ column, option }) => [column.id, option])
+        )
+    };
 }
