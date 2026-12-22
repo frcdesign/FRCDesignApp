@@ -60,6 +60,7 @@ function insertable(id: string, vendors: Vendor[]): InsertableOut {
 
 const SCREW = insertable("screw", [Vendor.MCM]);
 const BOLT = insertable("bolt", [Vendor.MCM]);
+const LENGTH_FIRST = insertable("length-first", [Vendor.MCM]);
 const NUT = insertable("nut", [Vendor.MCM]);
 const PRINTED_BELT = insertable("belt", [Vendor.CUSTOM]);
 
@@ -169,6 +170,12 @@ function seededClient() {
     queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), SCREWS);
     queryClient.setQueryData(configurationQueryKey(NUT.id, "mv"), NUTS);
     queryClient.setQueryData(configurationQueryKey(BOLT.id, "mv"), BOLTS);
+    // The bolts, with their lengths declared first.
+    const [head, size, length] = BOLT_PARAMETERS;
+    queryClient.setQueryData(configurationQueryKey(LENGTH_FIRST.id, "mv"), {
+        ...BOLTS,
+        parameters: [length, head, size]
+    });
     queryClient.setQueryData(
         configurationQueryKey(PRINTED_BELT.id, "mv"),
         NUTS
@@ -258,6 +265,20 @@ describe("ConfigurationList", () => {
         await user.click(pill);
         await user.click(screen.getByTitle("Clear filters"));
         expect(rows()).toHaveLength(3);
+    });
+
+    it("keeps the filters' order, whether pills or a dropdown", async () => {
+        const user = userEvent.setup();
+        renderList(LENGTH_FIRST);
+
+        // Fifteen lengths are a dropdown, between two filters of pills.
+        expect(
+            await screen.findByRole("combobox", { name: "Length" })
+        ).toBeDefined();
+        expect(filterLabels()).toEqual(["Vendor", "Length", "Head", "Size"]);
+
+        await user.click(screen.getByRole("radio", { name: /Button head/ }));
+        expect(filterLabels()).toEqual(["Vendor", "Length", "Head", "Size"]);
     });
 
     it("hides and shows the filters", async () => {

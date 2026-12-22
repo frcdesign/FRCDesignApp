@@ -192,6 +192,31 @@ export function chosenRows(
     );
 }
 
+export interface CatalogFilter {
+    column: CatalogColumn;
+    /** The rows the other filters keep, which its options come from. */
+    rows: CatalogRow[];
+}
+
+/** In column order: Vendor always, and each other column that's chosen or would narrow what the other filters keep. */
+export function catalogFilters(
+    columns: CatalogColumn[],
+    rows: CatalogRow[],
+    choices: CatalogChoices
+): CatalogFilter[] {
+    return columns
+        .map((column) => ({
+            column,
+            rows: chosenRows(rows, choices, column.id)
+        }))
+        .filter(
+            (filter) =>
+                isVendorColumn(filter.column) ||
+                choices[filter.column.id] !== undefined ||
+                varyingColumns([filter.column], filter.rows).length > 0
+        );
+}
+
 export interface OptionCount {
     option: string;
     count: number;

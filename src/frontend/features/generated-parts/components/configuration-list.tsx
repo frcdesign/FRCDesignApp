@@ -53,6 +53,7 @@ import { m } from "../../../paraglide/messages";
 import {
     type Catalog,
     catalogCategories,
+    catalogFilters,
     type CatalogCategory,
     type CatalogChoices,
     type CatalogColumn,
@@ -84,6 +85,9 @@ const PANE_HEIGHT = "calc(100cqh - 2px)";
 
 /** The filters over the rows in a narrow panel: what the menu's title, search box and buttons leave of it. */
 const STACKED_HEIGHT = "clamp(320px, calc(100dvh - 325px), 640px)";
+
+/** A dropdown filter's least width: two fit side by side in a narrow panel, one in the wide layout's pane. */
+const SELECT_WIDTH = 140;
 
 /** More rows than draw at once without lag: a studio's screws, not its nuts. */
 const VIRTUALIZED_ROWS = 200;
@@ -183,24 +187,9 @@ function CatalogList(props: CatalogListProps): ReactNode {
         () => catalogCategories(catalog.columns, shown),
         [catalog.columns, shown]
     );
-    // Vendor is always a filter; any other column is while the search leaves it more than one value.
-    const filters = useMemo(() => {
-        const varying = new Set(varyingColumns(catalog.columns, searched));
-        return catalog.columns.filter(
-            (column) => isVendorColumn(column) || varying.has(column)
-        );
-    }, [catalog.columns, searched]);
-
-    const filterOf = (column: CatalogColumn) => (
-        <ColumnFilter
-            key={column.id}
-            column={column}
-            rows={chosenRows(searched, choices, column.id)}
-            chosen={choices[column.id]}
-            onChange={(option) =>
-                setChoices((current) => ({ ...current, [column.id]: option }))
-            }
-        />
+    const filters = useMemo(
+        () => catalogFilters(catalog.columns, searched, choices),
+        [catalog.columns, searched, choices]
     );
 
     const hasFilters =
@@ -241,20 +230,22 @@ function CatalogList(props: CatalogListProps): ReactNode {
     );
 
     const filterPanel = (
-        <Stack gap="xs">
-            {filters.map(
-                (column) =>
-                    isPillFilter(column, searched, choices) && filterOf(column)
-            )}
-            {/* Two to a row in a narrow panel, so fewer scroll out of sight. */}
-            <SimpleGrid cols={isWide ? 1 : 2} spacing="xs">
-                {filters.map(
-                    (column) =>
-                        !isPillFilter(column, searched, choices) &&
-                        filterOf(column)
-                )}
-            </SimpleGrid>
-        </Stack>
+        <Group gap="xs" align="flex-start" wrap="wrap">
+            {filters.map(({ column, rows }) => (
+                <ColumnFilter
+                    key={column.id}
+                    column={column}
+                    rows={rows}
+                    chosen={choices[column.id]}
+                    onChange={(option) =>
+                        setChoices((current) => ({
+                            ...current,
+                            [column.id]: option
+                        }))
+                    }
+                />
+            ))}
+        </Group>
     );
 
     const resultsHeight = showFilters ? PANE_HEIGHT : GRID_HEIGHT;
@@ -324,21 +315,6 @@ function CatalogList(props: CatalogListProps): ReactNode {
     );
 }
 
-/** Whether a filter's options, under the other filters, are few enough to show as pills. */
-function isPillFilter(
-    column: CatalogColumn,
-    rows: CatalogRow[],
-    choices: CatalogChoices
-): boolean {
-    return (
-        filterOptions(
-            column,
-            chosenRows(rows, choices, column.id),
-            choices[column.id]
-        ).length <= MAX_PILL_OPTIONS
-    );
-}
-
 /** The options some row holds, and the chosen one, so a choice the other filters empty can be taken back. */
 function filterOptions(
     column: CatalogColumn,
@@ -370,7 +346,11 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
 
     if (data.length <= MAX_PILL_OPTIONS) {
         return (
-            <Input.Wrapper size="xs" label={columnLabel(column)}>
+            <Input.Wrapper
+                size="xs"
+                label={columnLabel(column)}
+                flex="1 1 100%"
+            >
                 <Chip.Group
                     value={chosen ?? null}
                     onChange={(option) => onChange(option)}
@@ -402,6 +382,7 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
     return (
         <Select
             size="xs"
+            flex={`1 1 ${SELECT_WIDTH}px`}
             label={columnLabel(column)}
             data={data}
             value={chosen ?? null}
@@ -520,7 +501,7 @@ function CategoryCard(props: CategoryCardProps): ReactNode {
                     }}
                 />
                 <Stack gap={2} miw={0}>
-                    <Group gap={6} align="baseline">
+                    <Group gap={6} align="baseline" wrap="wrap">
                         <Text fw={500}>{title?.option ?? insertable.name}</Text>
                         {details.map(({ column, option }) => (
                             <Text key={column.id} c={StatusColor.DIMMED}>

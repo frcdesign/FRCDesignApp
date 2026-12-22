@@ -296,13 +296,13 @@ configurations out as McMaster-Carr does:
    stays at the top of the menu as it scrolls, beside a button that shows
    or hides the filters.
 6. The filters sit beside the rows, in a pane dragged wider or narrower. In
-   a narrow panel they sit above the rows, two to a row, in a pane dragged
-   taller or shorter. Vendor is always a filter; any other column is while
-   the search leaves it more than one value.
+   a narrow panel they sit above the rows, in a pane dragged taller or
+   shorter. Vendor is always a filter. Any other column is one while the rows
+   the search and the other filters keep differ in it, or while it's chosen
+   (`catalogFilters`). Filters keep the columns' order.
 7. Each filter chooses one option, from those some row holds, counting the
    rows each would keep under the other filters (`optionCounts`). Five
-   options or fewer show as pills, above the rest, and clicking a chosen one
-   takes it back. More show as a searchable dropdown. A column shows only
+   options or fewer show as pills, and clicking a chosen one takes it back. More show as a searchable dropdown. A column shows only
    while the rows shown still differ in it, but Vendor always shows.
 8. More than `MAX_LIST_ROWS` rows (50) show as a card per category instead
    (`catalogCategories`), as McMaster-Carr splits screws by head. A category
