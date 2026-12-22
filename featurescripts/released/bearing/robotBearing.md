@@ -60,7 +60,7 @@ which shows Style. Editing logic also sets Counterbore diameter and Counterbore 
    3. `bearingEditLogic`: std's hole heuristics, with a sketch point at every location, set the Merge scope and
       Opposite direction, unless they've been set.
 2. **Body**:
-   1. The bearing (`libraryBearing`): its `robotBearingTable` entry's enums (Vendor, Type, Bore, Size, Dimensions, and
+   1. The bearing (`chosenBearing`): its `robotBearingTable` entry's enums (Vendor, Type, Bore, Size, Dimensions, and
       Seal, skipping a level with one option), looked up in the bearings set's `BEARINGS` for its outside diameter,
       width and flange, with its hole at its bore's corners (`boreRadius`), as a `BearingPart`.
    2. The planes (`bearingPlanes`): each location's, flipped by Opposite direction. Each normal points out of the face
