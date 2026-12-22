@@ -765,7 +765,8 @@ first builds the set's Part Studios in the backend's main workspace (see [parts.
 A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
 version, its icon's SVG, and its example: the Part Studio's tab and microversion, and its small and large thumbnails as
 Onshape renders them. Staging's example is the frontend workspace's, and production's the frontend version's, falling
-back to the workspace's thumbnail where the version's fails. `fs publish` posts each feature's record to staging again
+back to the workspace's thumbnail where the version's fails. An example Onshape has no thumbnail of yet, as one a first
+release just made may not have, goes without, and the release says so. `fs publish` posts each feature's record to staging again
 too, so staging shows the example as modeled since its soft release. A deprecation's says `deprecated: true`, with no
 example.
 

@@ -16,7 +16,11 @@ import {
     renderWithProviders
 } from "../../../../__test_utils__/render";
 import { configurationQueryKey } from "../../../lib/query-keys";
-import { ConfigurationView, getUiState } from "../../../lib/ui-state";
+import {
+    ConfigurationView,
+    getUiState,
+    updateUiState
+} from "../../../lib/ui-state";
 import { InsertMenuContent } from "../../insert/components/insert-menu";
 import { ConfigurationList } from "./configuration-list";
 
@@ -56,7 +60,9 @@ function insertable(id: string, vendors: Vendor[]): InsertableOut {
 
 const SCREW = insertable("screw", [Vendor.MCM]);
 const BOLT = insertable("bolt", [Vendor.MCM]);
+const LENGTH_FIRST = insertable("length-first", [Vendor.MCM]);
 const NUT = insertable("nut", [Vendor.MCM]);
+const PRINTED_BELT = insertable("belt", [Vendor.CUSTOM]);
 
 const SCREW_PARAMETERS = [
     enumParam("vendor", ["GENERIC", "MCMASTER"], {
@@ -164,6 +170,16 @@ function seededClient() {
     queryClient.setQueryData(configurationQueryKey(SCREW.id, "mv"), SCREWS);
     queryClient.setQueryData(configurationQueryKey(NUT.id, "mv"), NUTS);
     queryClient.setQueryData(configurationQueryKey(BOLT.id, "mv"), BOLTS);
+    // The bolts, with their lengths declared first.
+    const [head, size, length] = BOLT_PARAMETERS;
+    queryClient.setQueryData(configurationQueryKey(LENGTH_FIRST.id, "mv"), {
+        ...BOLTS,
+        parameters: [length, head, size]
+    });
+    queryClient.setQueryData(
+        configurationQueryKey(PRINTED_BELT.id, "mv"),
+        NUTS
+    );
     return queryClient;
 }
 
@@ -251,6 +267,20 @@ describe("ConfigurationList", () => {
         expect(rows()).toHaveLength(3);
     });
 
+    it("keeps the filters' order, whether pills or a dropdown", async () => {
+        const user = userEvent.setup();
+        renderList(LENGTH_FIRST);
+
+        // Fifteen lengths are a dropdown, between two filters of pills.
+        expect(
+            await screen.findByRole("combobox", { name: "Length" })
+        ).toBeDefined();
+        expect(filterLabels()).toEqual(["Vendor", "Length", "Head", "Size"]);
+
+        await user.click(screen.getByRole("radio", { name: /Button head/ }));
+        expect(filterLabels()).toEqual(["Vendor", "Length", "Head", "Size"]);
+    });
+
     it("hides and shows the filters", async () => {
         const user = userEvent.setup();
         renderList();
@@ -332,6 +362,22 @@ describe("ConfigurationList", () => {
         );
 
         expect(screen.getByText("No parts match")).not.toBeNull();
+    });
+
+    it("isn't offered for a part no vendor sells, even once List was chosen", async () => {
+        updateUiState({ configurationView: ConfigurationView.LIST });
+        renderWithProviders(
+            <InsertMenuContent
+                insertable={PRINTED_BELT}
+                onDone={vi.fn()}
+                source={UseSource.BROWSE}
+            />,
+            seededClient()
+        );
+
+        expect(await screen.findByText("Type")).toBeDefined();
+        expect(screen.queryByText("List")).toBeNull();
+        expect(screen.queryByPlaceholderText("Search")).toBeNull();
     });
 
     it("is offered in the insert menu, where a picked row becomes the configuration", async () => {

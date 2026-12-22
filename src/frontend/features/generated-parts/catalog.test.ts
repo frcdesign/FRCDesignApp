@@ -8,7 +8,9 @@ import { Vendor } from "@backend/features/library/vendors";
 import { enumParam } from "../../../__test_utils__/configuration-fixtures";
 import {
     catalogCategories,
+    catalogFilters,
     catalogRowId,
+    categoryExample,
     chooseCategory,
     chosenRows,
     MAX_LIST_ROWS,
@@ -254,6 +256,66 @@ describe("catalog", () => {
                 category.cells.map((cell) => cell.option)
             )
         ).toEqual([["#8-32"], ["#10-32"]]);
+    });
+
+    it("filters by what the other filters leave a choice of, in column order", () => {
+        const parameters = [
+            enumParam("size", ["N8", "N10"], { name: "Size" }),
+            enumParam("threaded", ["YES", "NO"], { name: "Fully threaded" }),
+            enumParam("head", ["SOCKET", "FLAT"], { name: "Head" })
+        ];
+        // Only #10 sockets are sold both ways.
+        const { columns, rows } = toCatalog(
+            {
+                parameters,
+                records: [
+                    record({ size: "N8", head: "SOCKET" }),
+                    record({ size: "N8", head: "FLAT" }),
+                    record({ size: "N10", head: "SOCKET", threaded: "YES" }),
+                    record({ size: "N10", head: "SOCKET", threaded: "NO" })
+                ].map((each) => ({
+                    ...each,
+                    locked: each.values.threaded ? undefined : { threaded: "" }
+                }))
+            },
+            []
+        );
+        const filtersFor = (choices: Record<string, string>) =>
+            catalogFilters(columns, rows, choices).map(
+                ({ column }) => column.id
+            );
+
+        expect(filtersFor({})).toEqual(["size", "threaded", "head"]);
+        expect(filtersFor({ size: "N8" })).toEqual(["size", "head"]);
+        // A choice stays, to be taken back, though it's the only one left.
+        expect(filtersFor({ size: "N8", head: "FLAT" })).toEqual([
+            "size",
+            "head"
+        ]);
+        expect(filtersFor({ threaded: "YES" })).toEqual(["threaded"]);
+    });
+
+    it("pictures a category by its first part, a quarter of the way up its lengths", () => {
+        const { columns, rows } = toCatalog(headsAndSizes(20), []);
+        const categories = catalogCategories(columns, rows) ?? [];
+
+        expect(
+            categories.map(({ rows }) => categoryExample(columns, rows).cells)
+        ).toEqual([
+            { head: "Socket head", size: "#8-32", length: "L5" },
+            { head: "Socket head", size: "#10-32", length: "L5" },
+            { head: "Button head", size: "#8-32", length: "L5" },
+            { head: "Button head", size: "#10-32", length: "L5" }
+        ]);
+
+        // Another vendor's lengths don't count toward the first's.
+        const screws = toCatalog(SCREWS, []);
+        expect(categoryExample(screws.columns, screws.rows)).toBe(
+            screws.rows[0]
+        );
+
+        const unsized = columns.filter((column) => column.id !== "length");
+        expect(categoryExample(unsized, rows)).toBe(rows[0]);
     });
 
     it("chooses a category's options, keeping the other filters' choices", () => {

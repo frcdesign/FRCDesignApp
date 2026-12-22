@@ -33,7 +33,7 @@ export const robotBushing = defineFeature(function(context is Context, id is Id,
         }
     }
     {
-        const part = libraryBushing(definition);
+        const part = chosenBushing(definition);
         const planes = bearingPlanes(context, definition);
         // A COTS bushing is pressed in: its bore is its outside diameter
         placeBearings(context, id + "place", definition, planes, part, {
@@ -46,7 +46,7 @@ export const robotBushing = defineFeature(function(context is Context, id is Id,
  * The bushing chosen, as FRCDesign's bushings part set makes it: its sizes and flange from the set's `BUSHINGS`,
  * and its body's hole at its bore's corners (`boreRadius`).
  */
-function libraryBushing(definition is map) returns BearingPart
+function chosenBushing(definition is map) returns BearingPart
 {
     const entry = getLookupTable(bushingTable, definition.bushing);
     if (entry.product == undefined)

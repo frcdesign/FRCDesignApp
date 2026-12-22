@@ -120,7 +120,7 @@ their parameters' and options' names, from Onshape, and a vendor tag its code.
 
 | String                     | Kind                       | Where                         | When                                               | Review    |
 | -------------------------- | -------------------------- | ----------------------------- | -------------------------------------------------- | --------- |
-| "Configure" / "List"       | Segmented control          | The top of the insert menu    | A configurable generated part                      | **⚑** New |
+| "Configure" / "List"       | Segmented control          | The top of the insert menu    | A configurable generated part some vendor sells    | **⚑** New |
 | "Search"                   | Placeholder                | Top of the list               | List                                               | **⚑** New |
 | "Filters"                  | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |
 | "Clear filters"            | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |

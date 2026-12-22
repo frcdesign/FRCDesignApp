@@ -192,6 +192,31 @@ export function chosenRows(
     );
 }
 
+export interface CatalogFilter {
+    column: CatalogColumn;
+    /** The rows the other filters keep, which its options come from. */
+    rows: CatalogRow[];
+}
+
+/** In column order: Vendor always, and each other column that's chosen or would narrow what the other filters keep. */
+export function catalogFilters(
+    columns: CatalogColumn[],
+    rows: CatalogRow[],
+    choices: CatalogChoices
+): CatalogFilter[] {
+    return columns
+        .map((column) => ({
+            column,
+            rows: chosenRows(rows, choices, column.id)
+        }))
+        .filter(
+            (filter) =>
+                isVendorColumn(filter.column) ||
+                choices[filter.column.id] !== undefined ||
+                varyingColumns([filter.column], filter.rows).length > 0
+        );
+}
+
 export interface OptionCount {
     option: string;
     count: number;
@@ -271,6 +296,25 @@ export function catalogCategories(
     return [...categories.values()].sort((a, b) =>
         compareRows(splitBy, a.rows[0], b.rows[0])
     );
+}
+
+/** The part whose picture stands for a category: its first, but a quarter of the way up its lengths, as the shortest screw is nearly all head. */
+export function categoryExample(
+    columns: CatalogColumn[],
+    rows: CatalogRow[]
+): CatalogRow {
+    const [first] = rows;
+    const isLength = (column: CatalogColumn) =>
+        column.name.toLowerCase() === "length";
+    if (!columns.some(isLength)) return first;
+    const lengths = rows.filter((row) =>
+        columns.every(
+            (column) =>
+                isLength(column) ||
+                row.cells[column.id] === first.cells[column.id]
+        )
+    );
+    return lengths[Math.floor(lengths.length / 4)];
 }
 
 /** `choices` narrowed to one category, keeping the other columns' choices. */

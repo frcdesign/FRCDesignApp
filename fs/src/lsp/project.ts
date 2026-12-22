@@ -42,7 +42,7 @@ const FEATURE_TYPES: NodeTypes = new Set(["FeatureDeclaration"]);
 const IMPLICIT_NAMES = new Set(["silent"]);
 // Kinds of top-level declarations which can't share a name with anything else; functions,
 // predicates, and operators can be overloaded
-const UNIQUE_KINDS = new Set(["variable", "enum", "type"]);
+const UNIQUE_KINDS = new Set(["variable", "feature", "enum", "type"]);
 const STD_UNIQUE_KINDS = new Set(["constant", "enum", "type", "unit"]);
 // Annotation keys whose values name a function (in the file, or one it imports) by its name
 const FUNCTION_ANNOTATION_KEYS = new Set(["Manipulator Change Function", "Editing Logic Function"]);

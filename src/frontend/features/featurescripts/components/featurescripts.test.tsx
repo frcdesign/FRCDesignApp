@@ -106,6 +106,15 @@ describe("FeatureScriptMenu", () => {
         ).toBeNull();
     });
 
+    it("opens an example with no thumbnail yet", () => {
+        renderMenu({ ...FRAME, exampleElementId: "e-example" });
+
+        expect(screen.queryByText("No example yet")).toBeNull();
+        expect(
+            screen.getByRole("button", { name: "Open example" })
+        ).toBeTruthy();
+    });
+
     it("disables adding in an assembly, saying why", async () => {
         const user = userEvent.setup();
         useOnshapeLaunch.setState(ASSEMBLY);

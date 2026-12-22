@@ -18,6 +18,11 @@
     border-color: var(--mantine-primary-color-filled);
 }
 
+/* What the grid's height is measured against. */
+.results {
+    container-type: size;
+}
+
 /* Held at the top of the menu's scrolling body, over the rows. */
 .header {
     position: sticky;

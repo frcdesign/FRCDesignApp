@@ -92,7 +92,8 @@ parameter is the same whichever path made it.
 - `example`: its example Part Studio in the frontend, or none: `workspaceId`,
   `elementId` and `microversionId`, and both `thumbnails`, base64, as Onshape
   renders them. Staging's comes from the frontend workspace, and production's
-  from the version it adds from. A `branch` record has none.
+  from the version it adds from. A `branch` record has none. `thumbnails` is
+  absent until Onshape has rendered them.
 
 `fs deprecate` posts the same record with `deprecated: true`, which takes the
 feature out of the list.
