@@ -77,6 +77,19 @@ describe("a Color typed in as text", () => {
         expect(onSelectionChange).toHaveBeenLastCalledWith({ color: "123ABC" });
     });
 
+    it("is selected whole on a click, so typing replaces it", async () => {
+        const user = userEvent.setup();
+        const onSelectionChange = vi.fn();
+        renderWithProviders(
+            <Panel parameters={[COLOR]} onSelectionChange={onSelectionChange} />
+        );
+
+        await user.click(screen.getByLabelText("Color"));
+        await user.keyboard("#123abc{Enter}");
+
+        expect(onSelectionChange).toHaveBeenLastCalledWith({ color: "123ABC" });
+    });
+
     it("is sent at once when a swatch is picked", async () => {
         const user = userEvent.setup();
         const onSelectionChange = vi.fn();

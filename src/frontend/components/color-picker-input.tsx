@@ -5,6 +5,7 @@ import {
     parseRgba,
     type Rgba
 } from "@backend/features/configurations/colors";
+import { useSelectAllOnFocus } from "../lib/select-all";
 import presets from "../../../featurescripts/color/colorPresets.gen.json";
 
 const SWATCHES = presets.map((preset) => `#${preset.text}`);
@@ -30,6 +31,7 @@ export function ColorPickerInput(props: ColorPickerInputProps): ReactNode {
     const [typed, setTyped] = useState<string | undefined>(undefined);
     // Set for the rest of a keystroke's event, so only the picker's changes are sent at once.
     const typing = useRef(false);
+    const selectAll = useSelectAllOnFocus();
 
     const submit = (text: string) => {
         setTyped(undefined);
@@ -46,6 +48,7 @@ export function ColorPickerInput(props: ColorPickerInputProps): ReactNode {
 
     return (
         <ColorInput
+            {...selectAll}
             id={id}
             format={withAlpha ? "hexa" : "hex"}
             swatches={withAlpha ? SWATCHES : OPAQUE_SWATCHES}
