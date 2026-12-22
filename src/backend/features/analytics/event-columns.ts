@@ -54,6 +54,8 @@ export const eventColumns = sqliteTable("events", {
     // Saved at the time of the use; `source` says where the use started.
     isSaved: integer("is_favorite", { mode: "boolean" }),
     isQuickInsert: integer("is_quick_insert", { mode: "boolean" }),
+    // Picked from the insert menu's list rather than configured; null before schema version 6.
+    fromList: integer("from_list", { mode: "boolean" }),
     source: text("source").$type<UseSource>(),
     // Insert-and-fasten, which Onshape only offers for assembly targets.
     fasten: integer("fasten", { mode: "boolean" }),

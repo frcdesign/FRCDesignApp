@@ -235,7 +235,8 @@ export function getPartInsertable(
             id: insertables.id,
             name: insertables.name,
             documentId: insertables.documentId,
-            versionId: insertables.versionId
+            versionId: insertables.versionId,
+            partSet: insertables.partSet
         })
         .from(insertables)
         .where(
@@ -278,7 +279,8 @@ export function sumPartTargets(
     return db
         .select({
             targetElementType: dailyInsertableMetrics.targetElementType,
-            total: sum(dailyInsertableMetrics.count)
+            total: sum(dailyInsertableMetrics.count),
+            listTotal: sum(dailyInsertableMetrics.listCount)
         })
         .from(dailyInsertableMetrics)
         .where(

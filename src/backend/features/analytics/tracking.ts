@@ -59,6 +59,8 @@ export interface UseEvent {
     parameters: ConfigurationParameter[];
     /** Whether the part was saved, not where the use came from. */
     isSaved: boolean;
+    /** Picked from the insert menu\'s list rather than configured. */
+    fromList: boolean;
     source: UseSource;
 }
 
@@ -159,6 +161,7 @@ function columnsOfUse(
         insertableId: event.insertableId,
         selection: appliedSelection(event.selection, event.parameters),
         isSaved: event.isSaved,
+        fromList: event.fromList,
         source: event.source
     };
 }

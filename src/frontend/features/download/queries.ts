@@ -93,6 +93,8 @@ function saveRendered(bytes: Uint8Array, name: string): void {
 export interface DownloadArgs {
     isSaved: boolean;
     source: UseSource;
+    /** Picked from the insert menu's list. */
+    fromList?: boolean;
 }
 
 export function useStepExportMutation(

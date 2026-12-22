@@ -315,6 +315,10 @@ export interface InsertableReportOut {
     savers: number;
     /** Uses by where the part went: derived, inserted or downloaded. */
     targets: UseTargets;
+    /** A generated part's insert menu offers a list of its configurations. */
+    isGenerated: boolean;
+    /** Uses picked from that list. */
+    listUses: number;
     parameters: ConfigurationParameterUsage[];
 }
 

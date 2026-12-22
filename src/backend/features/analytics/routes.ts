@@ -310,6 +310,11 @@ analyticsRoutes.get(
             uniqueUsers: uniqueUsers?.value ?? 0,
             savers: saverCount?.value ?? 0,
             targets,
+            isGenerated: insertable.partSet !== null,
+            listUses: targetRows.reduce(
+                (total, row) => total + Number(row.listTotal ?? 0),
+                0
+            ),
             parameters: buildParameterUsage(parameters, valueRows)
         };
         return c.json(out);

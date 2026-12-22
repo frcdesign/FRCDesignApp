@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 5;
+export const EVENT_SCHEMA_VERSION = 6;
 
 /** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;

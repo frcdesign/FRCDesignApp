@@ -139,6 +139,12 @@ function ReportBody({
                         report.useCount
                     )}
                 />
+                {report.isGenerated && (
+                    <SummaryCard
+                        label={m.dashboardPartFromList()}
+                        value={formatFraction(report.listUses, report.useCount)}
+                    />
+                )}
             </SimpleGrid>
 
             <div>

@@ -378,7 +378,8 @@ insert and fasten switch. The library list's rows don't mark it.
   set's dialog and its list can't disagree.
 - **List is a view of the insert menu, not of the group.** Picking a part
   starts from the menu either way, and its buttons stay the same. A pick
-  records no use of its own: the insert or download it leads to does.
+  records no use of its own. The insert or download it leads to keeps its
+  source and adds `fromList`, which the Part dashboard shows as a share.
 - **Rendered by the app's own renderer, never Onshape.** The files are what
   `fs render` draws from the release's FeatureScripts. A part looks and
   measures the same everywhere, and costs no API calls.

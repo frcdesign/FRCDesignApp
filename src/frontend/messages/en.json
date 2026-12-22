@@ -424,6 +424,7 @@
     "dashboardOverviewHowUsed": "How people use the app",
     "dashboardPartUniqueUsers": "Unique users",
     "dashboardPartSavers": "Saved by",
+    "dashboardPartFromList": "Picked from the list",
     "dashboardPartConfigurationValues": "Configuration values",
     "dashboardPartSearch": "Search parts…",
     "dashboardPartNoParts": "This library has no parts.",

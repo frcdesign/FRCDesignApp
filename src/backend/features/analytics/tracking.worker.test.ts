@@ -107,6 +107,7 @@ function insertEvent(overrides: Partial<InsertEvent> = {}): InsertEvent {
         selection: undefined,
         parameters: [],
         isSaved: false,
+        fromList: false,
         isQuickInsert: false,
         source: UseSource.BROWSE,
         fasten: false,
@@ -529,6 +530,19 @@ describe("tracking", () => {
             });
         });
 
+        it("counts a part's uses picked from the list among its day's uses", async () => {
+            await trackInsert(fakeContext(), insertEvent({ fromList: true }));
+            await trackInsert(fakeContext(), insertEvent());
+
+            expect(loggedEvents().map((event) => event.fromList)).toEqual([
+                true,
+                false
+            ]);
+            expect(
+                await db.select().from(dailyInsertableMetrics).get()
+            ).toMatchObject({ count: 2, listCount: 1 });
+        });
+
         it("keeps a saved part inserted from search attributed to search", async () => {
             // isSaved is about the part; source is where the insert began.
             await trackInsert(
@@ -571,6 +585,7 @@ describe("tracking", () => {
                 selection: undefined,
                 parameters: [],
                 isSaved: true,
+                fromList: false,
                 source: UseSource.SEARCH,
                 ...overrides
             };

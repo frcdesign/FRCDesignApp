@@ -56,6 +56,7 @@ export async function recordRunInserts(
                 parameters: studio.parameters,
                 // Not looked up: a run picks parts by size, not from saved parts
                 isSaved: false,
+                fromList: false,
                 isQuickInsert: false,
                 source: UseSource.AUTO_ASSEMBLY,
                 fasten: mated.has(index),
@@ -91,6 +92,7 @@ export async function recordDeclaredInserts(
                           ),
                           parameters: product.parameters,
                           isSaved: false,
+                          fromList: false,
                           isQuickInsert: false,
                           source: UseSource.FEATURESCRIPT_PARTS,
                           fasten: mated.has(index),

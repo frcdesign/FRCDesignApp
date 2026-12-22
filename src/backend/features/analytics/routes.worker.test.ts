@@ -116,6 +116,8 @@ interface SeedInsertOptions {
     configuration?: Record<string, string>;
     /** Where the uses went; left out of the split when absent. */
     target?: UseTarget;
+    /** Of the uses, how many were picked from the insert menu's list. */
+    listCount?: number;
 }
 
 /** The rollups these uses would leave, which is all any endpoint reads. */
@@ -128,7 +130,8 @@ async function seedInserts(
         element = elementId,
         userId = "user-a",
         configuration = {},
-        target
+        target,
+        listCount = 0
     } = options;
     await db
         .insert(dailyInsertableMetrics)
@@ -137,7 +140,8 @@ async function seedInserts(
             libraryId: TEST_LIBRARY_ID,
             elementId: element,
             targetElementType: target ?? UseTarget.PART_STUDIO,
-            count
+            count,
+            listCount
         })
         .onConflictDoUpdate({
             target: [
@@ -146,7 +150,10 @@ async function seedInserts(
                 dailyInsertableMetrics.day,
                 dailyInsertableMetrics.targetElementType
             ],
-            set: { count: sql`${dailyInsertableMetrics.count} + ${count}` }
+            set: {
+                count: sql`${dailyInsertableMetrics.count} + ${count}`,
+                listCount: sql`${dailyInsertableMetrics.listCount} + ${listCount}`
+            }
         });
 
     await db
@@ -1678,6 +1685,21 @@ describe("analytics routes", () => {
                 [UseTarget.ASSEMBLY]: 1,
                 [UseTarget.DOWNLOAD]: 0
             });
+        });
+
+        it("counts the uses picked from the insert menu's list, whatever their target", async () => {
+            await seedPartStudio(db);
+            await seedInserts(3, { target: UseTarget.ASSEMBLY, listCount: 2 });
+            await seedInserts(1, { target: UseTarget.DOWNLOAD, listCount: 1 });
+
+            const res = await anonymousGet(
+                `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
+            );
+            const body: InsertableReportOut = await res.json();
+
+            expect(body.listUses).toBe(3);
+            // A part modeled by hand offers no list.
+            expect(body.isGenerated).toBe(false);
         });
 
         it("rates uses over the span the part has been in use", async () => {

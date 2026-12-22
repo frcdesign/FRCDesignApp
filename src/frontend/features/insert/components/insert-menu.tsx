@@ -272,8 +272,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             value={configurationView}
                             onChange={(value) =>
                                 updateUiState({
-                                    configurationView:
-                                        value as ConfigurationView
+                                    configurationView: value
                                 })
                             }
                             data={[
@@ -342,6 +341,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     onSaved={onSaved}
                     configurationKey={configurationKey}
                     source={source}
+                    fromList={isList}
                     onInsert={() => {
                         onDone();
                         modal.close();
@@ -366,6 +366,8 @@ interface InsertMenuFooterProps {
     configurationKey: ConfigurationKey;
     /** Where the insert began, which the menu and the buttons both record. */
     source: UseSource;
+    /** The configuration came from the list, which the buttons record. */
+    fromList: boolean;
     onInsert: () => void;
 }
 
@@ -381,6 +383,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
         onSaved,
         configurationKey,
         source,
+        fromList,
         onInsert
     } = props;
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
@@ -425,6 +428,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 selection={selection}
                 isSaved={isSaved}
                 source={source}
+                fromList={fromList}
                 onInsert={onInsert}
             />
             <DownloadStepButton
@@ -432,6 +436,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 selection={selection}
                 isSaved={isSaved}
                 source={source}
+                fromList={fromList}
             />
         </AppModalFooter>
     );
@@ -443,15 +448,18 @@ interface InsertButtonsProps {
     isSaved: boolean;
     onInsert: () => void;
     source: UseSource;
+    fromList: boolean;
 }
 
 function InsertButtons(props: InsertButtonsProps): ReactNode {
-    const { insertable, selection, isSaved, source, onInsert } = props;
+    const { insertable, selection, isSaved, source, fromList, onInsert } =
+        props;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
         isSaved,
-        source
+        source,
+        fromList
     });
     const fasten = useUiState((state) => state.fasten);
     const showFastenCircularEdgesTip = useFastenCircularEdgesTip();

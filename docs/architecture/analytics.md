@@ -1150,8 +1150,9 @@ table, `analytics.events`, to the R2 bucket `frc-design-app-<env>-events`:
   `0016_drop_events.sql` dropped that table.
 - An event's columns are `eventColumns`. Every event has an id, type, time, day key,
   user and schema version, and the library where it has one; a use adds the
-  element path, insertable, canonical selection, source and saved flag (`is_favorite`), and
-  an insert also its target tab type and the quick-insert, fasten, fastenable
+  element path, insertable, canonical selection, source, saved flag
+  (`is_favorite`) and list flag (`from_list`, picked from the insert menu's
+  list), and an insert also its target tab type and the quick-insert, fasten, fastenable
   (the part offered insert and fasten), preselected (fastened to picks made
   beforehand) and insert-location flags, which a download leaves null; an Auto
   Assembly run's inserts have source `auto_assembly`, a FeatureScript parts
@@ -1216,6 +1217,9 @@ no foreign key crosses between them):
   `daily_target_metrics` and `daily_insertable_metrics` split by `UseTarget`:
   an insert's target tab type (`PARTSTUDIO`, `ASSEMBLY`, the same strings as
   `ElementType`), or `DOWNLOAD`. The targets sum to the uses.
+- `daily_insertable_metrics.list_count` counts, of each row's uses, those
+  picked from the insert menu's list (`from_list`), an insert or a download
+  alike.
 - A signed-out use writes every library rollup but those that name a person:
   `daily_user_activity`, `user_stats`, `daily_insertable_users` and
   `daily_feature_users`. It makes no `users` record.
@@ -1274,7 +1278,8 @@ no foreign key crosses between them):
   matching `featuresOf`, before that table was dropped.
 
     `at_insert_location` and `default_selection` begin with schema version 4,
-    and `assembly_run` and `assembly_check` with version 5.
+    `assembly_run` and `assembly_check` with version 5, and `from_list` with
+    version 6.
 
 - `users`, in `db/schema.ts`, is each person's record. `record` creates it,
   dated `created_at`, in the same batch as their first event that names a
@@ -1406,7 +1411,8 @@ panel. Its routes read only rollups and return only aggregates:
   build issues by severity, hidden elements left out), its parts table, its reports' totals, and its most reported parts.
 - **Part** — one element's history, the share of its uses that went
   into an assembly, and usage of each configuration option, split per way
-  the option is shown (`toParameterInstances`).
+  the option is shown (`toParameterInstances`). A generated part also shows
+  the share picked from the insert menu's list (`listUses`).
 - **Auto Assembly** — `GET /api/analytics/auto-assembly`, over the navbar's
   range, with no library. Every breakdown lists each key, even at zero. Four
   sections:
