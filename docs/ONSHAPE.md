@@ -117,6 +117,9 @@ The testbench's **Copy tab** tries both
   are ignored — _observed_.
 - A part studio's thumbnail is rendered when it is saved, and can still be
   being written out just after — _observed_.
+- A document's list of elements can leave out a tab created seconds before,
+  though the create call returned its id and writes to it work: `fs` lists
+  again after a pause (`listUntilFound`) — _observed_.
 - **A Hole feature attributes every face it makes** with a `HoleAttribute`:
   the hole's cylinder and a countersink's cone alike. Its `holeType` is the
   hole's style (`SIMPLE`, `C_BORE`, `C_SINK`), and a tapped hole's says

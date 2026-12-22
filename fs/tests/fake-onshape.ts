@@ -70,6 +70,9 @@ export class FakeOnshape implements Remote {
     pulls = 0;
     /** Every API call made, by method */
     calls = new Calls();
+    /** How many listings leave out a Feature Studio just created, as Onshape's can. */
+    listingLag = 0;
+    private unlisted = new Map<string, number>();
     foldersError: Error | null = null;
     /** (document id, instance id) -> element id -> image tab */
     imageTabs = new Map<string, Map<string, FakeImage>>();
@@ -150,9 +153,12 @@ export class FakeOnshape implements Remote {
 
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
         this.calls.add("list_studios");
-        return [...this.studios(instance.documentId, instance.instanceId)].map(
-            ([id, studio]) => new RemoteStudio(id, studio.name, studio.mv)
-        );
+        const listed = [...this.studios(instance.documentId, instance.instanceId)].filter(([id]) => {
+            const lag = this.unlisted.get(id) ?? 0;
+            if (lag > 0) this.unlisted.set(id, lag - 1);
+            return lag === 0;
+        });
+        return listed.map(([id, studio]) => new RemoteStudio(id, studio.name, studio.mv));
     }
 
     async listPartStudios(instance: InstancePath): Promise<RemoteStudio[]> {
@@ -198,6 +204,7 @@ export class FakeOnshape implements Remote {
     async create(instance: InstancePath, name: string): Promise<RemoteStudio> {
         this.calls.add("create");
         const elementId = this.add(name, "", { document: instance.documentId, instance: instance.instanceId });
+        if (this.listingLag > 0) this.unlisted.set(elementId, this.listingLag);
         return new RemoteStudio(elementId, name, this.studios(instance.documentId, instance.instanceId).get(elementId)!.mv);
     }
 

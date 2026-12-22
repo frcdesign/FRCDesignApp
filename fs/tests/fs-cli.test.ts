@@ -1198,6 +1198,14 @@ describe("part sets", () => {
         expect(onshape.calls.has("pull")).toBe(false);
     });
 
+    it("a part set release waits for its new frontend tab to list", async () => {
+        await partSet();
+        onshape.listingLag = 2;
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect([...onshape.partStudiosOf(PART_FRONTEND, "lw").keys()]).toEqual(["Screw"]);
+    });
+
     it("a part set release pushes its featurescript over onshape", async () => {
         await partSet();
         write("Parts/partMaker.fs", PART_MAKER + "// edited\n");
