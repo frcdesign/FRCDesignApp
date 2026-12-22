@@ -6,13 +6,13 @@ Assembly (see `docs/featurescripts/auto-assembly.md`), with an Auto Assembly bod
 | File | What it is |
 | --- | --- |
 | `robotBushing.fs` | The feature: its dialog |
-| `../core/bearing.fs` | The locations, start and direction, the bores, the declarations, and the Auto Assembly bodies, shared with Robot bearing |
-| `../released/bearing/robotBearingTables.ts` | The bushings part set's bushings (`bushingTable`), from `../bushings/bushingTables.ts` |
-| `../bushings/bushings.fs`, `bushingTables.gen.fs` | FRCDesign's bushings part set: the bushings' sizes, flanges, steps and bores (`BUSHINGS`, `BUSHING_BORES`) |
+| `../../core/bearing.fs` | The locations, start and direction, the bores, the declarations, and the Auto Assembly bodies, shared with Robot bearing |
+| `../bearing/robotBearingTables.ts` | The bushings part set's bushings (`bushingTable`), from `../../bushings/bushingTables.ts` |
+| `../../bushings/bushings.fs`, `bushingTables.gen.fs` | FRCDesign's bushings part set: the bushings' sizes, flanges, steps and bores (`BUSHINGS`, `BUSHING_BORES`) |
 
 ## Changelog
 
-Unreleased.
+First release.
 
 ## Strings
 
@@ -51,4 +51,4 @@ Style or Bore fit: a COTS bushing is pressed in, so its bore is its outside diam
 ## Issues found
 
 - None of the geometry has run in Onshape.
-- Only the bushings the set offers (see `../bushings/bushings.md`).
+- Only the bushings the set offers (see `../../bushings/bushings.md`).

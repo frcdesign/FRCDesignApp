@@ -1,0 +1,3 @@
+name = "robotBushing"
+bump = "major"
+description = "First release: cuts bores for bushings, and declares them for Auto Assembly"
