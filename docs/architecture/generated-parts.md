@@ -302,8 +302,9 @@ configurations out as McMaster-Carr does:
    (`catalogFilters`). Filters keep the columns' order.
 7. Each filter chooses one option, from those some row holds, counting the
    rows each would keep under the other filters (`optionCounts`). Five
-   options or fewer show as pills, and clicking a chosen one takes it back. More show as a searchable dropdown. A column shows only
-   while the rows shown still differ in it, but Vendor always shows.
+   options or fewer show as pills, and clicking a chosen one takes it back.
+   More show as a searchable dropdown. A column shows only while the rows
+   shown still differ in it, but Vendor always shows.
 8. More than `MAX_LIST_ROWS` rows (50) show as a card per category instead
    (`catalogCategories`), as McMaster-Carr splits screws by head. A category
    is the rows' Head or Type, then Size (`isCategoryColumn`), split only by

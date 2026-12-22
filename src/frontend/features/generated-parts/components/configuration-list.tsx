@@ -360,7 +360,7 @@ function ColumnFilter(props: ColumnFilterProps): ReactNode {
                             <Chip
                                 key={option}
                                 value={option}
-                                size="sm"
+                                size="xs"
                                 // A radio doesn't uncheck itself, so a second click takes the choice back.
                                 onClick={() => {
                                     if (option === chosen) onChange(undefined);
