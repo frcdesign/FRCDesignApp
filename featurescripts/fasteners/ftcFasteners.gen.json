@@ -7434,6 +7434,10 @@
             "size": "M3",
             "length": "MM_6"
           },
+          "locked": {
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 6 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0003-0006",
@@ -7445,6 +7449,10 @@
             "vendor": "GOBILDA",
             "size": "M3",
             "length": "MM_8"
+          },
+          "locked": {
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 8 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7458,6 +7466,10 @@
             "size": "M3",
             "length": "MM_10"
           },
+          "locked": {
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 10 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0003-0010",
@@ -7469,6 +7481,10 @@
             "vendor": "GOBILDA",
             "size": "M3",
             "length": "MM_12"
+          },
+          "locked": {
+            "head": "SOCKET",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 12 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7483,6 +7499,9 @@
             "head": "SOCKET",
             "length": "MM_5"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 5 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0005",
@@ -7495,6 +7514,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_6"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 6 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7509,6 +7531,9 @@
             "head": "SOCKET",
             "length": "MM_7"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 7 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0007",
@@ -7521,6 +7546,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_8"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 8 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7535,6 +7563,9 @@
             "head": "SOCKET",
             "length": "MM_9"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 9 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0009",
@@ -7547,6 +7578,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_10"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 10 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7561,6 +7595,9 @@
             "head": "SOCKET",
             "length": "MM_11"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 11 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0011",
@@ -7573,6 +7610,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_12"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 12 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7587,6 +7627,9 @@
             "head": "SOCKET",
             "length": "MM_14"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 14 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0014",
@@ -7599,6 +7642,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_16"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 16 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7613,6 +7659,9 @@
             "head": "SOCKET",
             "length": "MM_18"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 18 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0018",
@@ -7625,6 +7674,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_20"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 20 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7639,6 +7691,9 @@
             "head": "SOCKET",
             "length": "MM_22"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 22 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0022",
@@ -7651,6 +7706,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_25"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 25 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7665,6 +7723,9 @@
             "head": "SOCKET",
             "length": "MM_30"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 30 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0030",
@@ -7677,6 +7738,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_35"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 35 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7691,6 +7755,9 @@
             "head": "SOCKET",
             "length": "MM_40"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 40 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0040",
@@ -7703,6 +7770,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_45"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 45 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7717,6 +7787,9 @@
             "head": "SOCKET",
             "length": "MM_50"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 50 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0050",
@@ -7729,6 +7802,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_55"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 55 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7743,6 +7819,9 @@
             "head": "SOCKET",
             "length": "MM_60"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 60 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2800-0004-0060",
@@ -7755,6 +7834,9 @@
             "size": "M4",
             "head": "SOCKET",
             "length": "MM_75"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 75 mm Socket Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7769,6 +7851,9 @@
             "head": "BUTTON",
             "length": "MM_5"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 5 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0005",
@@ -7781,6 +7866,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_6"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 6 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7795,6 +7883,9 @@
             "head": "BUTTON",
             "length": "MM_8"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 8 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0008",
@@ -7807,6 +7898,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_10"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 10 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7821,6 +7915,9 @@
             "head": "BUTTON",
             "length": "MM_12"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 12 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0012",
@@ -7833,6 +7930,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_14"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 14 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7847,6 +7947,9 @@
             "head": "BUTTON",
             "length": "MM_16"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 16 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0016",
@@ -7859,6 +7962,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_18"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 18 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7873,6 +7979,9 @@
             "head": "BUTTON",
             "length": "MM_20"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 20 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0020",
@@ -7885,6 +7994,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_22"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 22 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7899,6 +8011,9 @@
             "head": "BUTTON",
             "length": "MM_25"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 25 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0025",
@@ -7911,6 +8026,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_30"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 30 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7925,6 +8043,9 @@
             "head": "BUTTON",
             "length": "MM_35"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 35 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0035",
@@ -7937,6 +8058,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_40"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 40 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7951,6 +8075,9 @@
             "head": "BUTTON",
             "length": "MM_45"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 45 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0045",
@@ -7963,6 +8090,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_50"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 50 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -7977,6 +8107,9 @@
             "head": "BUTTON",
             "length": "MM_55"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 55 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2802-0004-0055",
@@ -7989,6 +8122,9 @@
             "size": "M4",
             "head": "BUTTON",
             "length": "MM_60"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 60 mm Button Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -8003,6 +8139,9 @@
             "head": "HEX",
             "length": "MM_8"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 8 mm Hex Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2813-0004-0008",
@@ -8015,6 +8154,9 @@
             "size": "M4",
             "head": "HEX",
             "length": "MM_10"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 x 10 mm Hex Head Screw (Zinc plated)",
           "vendor": "goBILDA",
@@ -8029,6 +8171,9 @@
             "head": "HEX",
             "length": "MM_12"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 12 mm Hex Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2813-0004-0012",
@@ -8042,6 +8187,9 @@
             "head": "HEX",
             "length": "MM_16"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 x 16 mm Hex Head Screw (Zinc plated)",
           "vendor": "goBILDA",
           "partNumber": "2813-0004-0016",
@@ -8052,6 +8200,11 @@
           "values": {
             "vendor": "REV",
             "length": "MM_6"
+          },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 6 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
@@ -8064,6 +8217,11 @@
             "vendor": "REV",
             "length": "MM_8"
           },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 8 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
           "partNumber": "REV-41-1359",
@@ -8074,6 +8232,11 @@
           "values": {
             "vendor": "REV",
             "length": "MM_10"
+          },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 10 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
@@ -8086,6 +8249,11 @@
             "vendor": "REV",
             "length": "MM_16"
           },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 16 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
           "partNumber": "REV-41-1360",
@@ -8096,6 +8264,11 @@
           "values": {
             "vendor": "REV",
             "length": "MM_20"
+          },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 20 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
@@ -8108,6 +8281,11 @@
             "vendor": "REV",
             "length": "MM_25"
           },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 25 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
           "partNumber": "REV-41-1715",
@@ -8118,6 +8296,11 @@
           "values": {
             "vendor": "REV",
             "length": "MM_35"
+          },
+          "locked": {
+            "size": "M3",
+            "head": "HEX",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 35 mm Hex Head Screw (Zinc plated)",
           "vendor": "REV",
@@ -8272,6 +8455,9 @@
             "head": "FLAT",
             "length": "MM_5"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 5 mm Flat Head Screw (Zinc plated)",
           "vendor": "AndyMark",
           "partNumber": "am-1724",
@@ -8285,6 +8471,9 @@
             "head": "FLAT",
             "length": "MM_8"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 x 8 mm Flat Head Screw (Zinc plated)",
           "vendor": "AndyMark",
           "partNumber": "am-1723",
@@ -8297,6 +8486,9 @@
             "size": "M3",
             "head": "FLAT",
             "length": "MM_12"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 x 12 mm Flat Head Screw (Zinc plated)",
           "vendor": "AndyMark",
@@ -8395,6 +8587,9 @@
             "head": "SOCKET",
             "finish": "BLACK"
           },
+          "locked": {
+            "length": "MM_55"
+          },
           "name": "M4 x 55 mm Socket Head Screw (Black)",
           "vendor": "AndyMark",
           "partNumber": "am-1251",
@@ -8406,6 +8601,10 @@
             "vendor": "ANDYMARK",
             "size": "M4",
             "head": "BUTTON"
+          },
+          "locked": {
+            "finish": "BLACK",
+            "length": "MM_35"
           },
           "name": "M4 x 35 mm Button Head Screw (Black)",
           "vendor": "AndyMark",
@@ -8430,6 +8629,9 @@
             "size": "M3",
             "type": "NYLOCK"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 Nylock Nut",
           "material": "Steel"
         },
@@ -8438,6 +8640,9 @@
             "vendor": "GENERIC",
             "size": "M3",
             "type": "HEX"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 Hex Nut",
           "material": "Steel"
@@ -8448,6 +8653,9 @@
             "size": "M4",
             "type": "NYLOCK"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 Nylock Nut",
           "material": "Steel"
         },
@@ -8456,6 +8664,9 @@
             "vendor": "GENERIC",
             "size": "M4",
             "type": "HEX"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 Hex Nut",
           "material": "Steel"
@@ -8621,6 +8832,10 @@
             "vendor": "GOBILDA",
             "type": "NYLOCK"
           },
+          "locked": {
+            "size": "M4",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 Nylock Nut",
           "vendor": "goBILDA",
           "partNumber": "2812-0004-0007",
@@ -8631,6 +8846,10 @@
           "values": {
             "vendor": "GOBILDA",
             "type": "HEX"
+          },
+          "locked": {
+            "size": "M4",
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 Hex Nut",
           "vendor": "goBILDA",
@@ -8643,6 +8862,10 @@
             "vendor": "GOBILDA",
             "type": "SQUARE"
           },
+          "locked": {
+            "size": "M4",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 Square Nut",
           "vendor": "goBILDA",
           "partNumber": "2803-0007-0007",
@@ -8654,6 +8877,10 @@
             "vendor": "REV",
             "type": "NYLOCK"
           },
+          "locked": {
+            "size": "M3",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 Nylock Nut",
           "vendor": "REV",
           "partNumber": "REV-41-1361",
@@ -8664,6 +8891,10 @@
           "values": {
             "vendor": "REV",
             "type": "HEX"
+          },
+          "locked": {
+            "size": "M3",
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 Hex Nut",
           "vendor": "REV",
@@ -8677,6 +8908,9 @@
             "size": "M3",
             "type": "NYLOCK"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 Nylock Nut",
           "vendor": "AndyMark",
           "partNumber": "am-1023",
@@ -8688,6 +8922,9 @@
             "vendor": "ANDYMARK",
             "size": "M3",
             "type": "HEX"
+          },
+          "locked": {
+            "finish": "ZINC_PLATED"
           },
           "name": "M3 Hex Nut",
           "vendor": "AndyMark",
@@ -8701,6 +8938,9 @@
             "size": "M3",
             "type": "THIN_HEX"
           },
+          "locked": {
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 Thin Hex Nut",
           "vendor": "AndyMark",
           "partNumber": "am-1405",
@@ -8711,6 +8951,10 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "M4"
+          },
+          "locked": {
+            "type": "NYLOCK",
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 Nylock Nut",
           "vendor": "AndyMark",
@@ -8735,6 +8979,10 @@
             "vendor": "GENERIC",
             "size": "M3"
           },
+          "locked": {
+            "type": "MM_7_X_0_5",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M3 Washer (7 mm OD x 0.5 mm)",
           "material": "Steel"
         },
@@ -8742,6 +8990,10 @@
           "values": {
             "vendor": "GENERIC",
             "size": "M4"
+          },
+          "locked": {
+            "type": "MM_9_X_0_8",
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 Washer (9 mm OD x 0.8 mm)",
           "material": "Steel"
@@ -8751,6 +9003,9 @@
             "vendor": "MCMASTER",
             "size": "M3",
             "finish": "ZINC_PLATED"
+          },
+          "locked": {
+            "type": "MM_7_X_0_5"
           },
           "name": "M3 Washer (7 mm OD x 0.5 mm)",
           "vendor": "McMaster-Carr",
@@ -8764,6 +9019,9 @@
             "size": "M3",
             "finish": "STAINLESS"
           },
+          "locked": {
+            "type": "MM_7_X_0_5"
+          },
           "name": "M3 Washer (7 mm OD x 0.5 mm, Stainless steel)",
           "vendor": "McMaster-Carr",
           "partNumber": "93475A210",
@@ -8775,6 +9033,9 @@
             "vendor": "MCMASTER",
             "size": "M3",
             "finish": "BLACK"
+          },
+          "locked": {
+            "type": "MM_7_X_0_5"
           },
           "name": "M3 Washer (7 mm OD x 0.5 mm, Black)",
           "vendor": "McMaster-Carr",
@@ -8788,6 +9049,9 @@
             "size": "M4",
             "finish": "ZINC_PLATED"
           },
+          "locked": {
+            "type": "MM_9_X_0_9"
+          },
           "name": "M4 Washer (9 mm OD x 0.9 mm)",
           "vendor": "McMaster-Carr",
           "partNumber": "91166A230",
@@ -8799,6 +9063,9 @@
             "vendor": "MCMASTER",
             "size": "M4",
             "finish": "STAINLESS"
+          },
+          "locked": {
+            "type": "MM_9_X_0_9"
           },
           "name": "M4 Washer (9 mm OD x 0.9 mm, Stainless steel)",
           "vendor": "McMaster-Carr",
@@ -8812,6 +9079,9 @@
             "size": "M4",
             "finish": "BLACK"
           },
+          "locked": {
+            "type": "MM_9_X_0_9"
+          },
           "name": "M4 Washer (9 mm OD x 0.9 mm, Black)",
           "vendor": "McMaster-Carr",
           "partNumber": "98687A141",
@@ -8822,6 +9092,10 @@
           "values": {
             "vendor": "GOBILDA",
             "type": "MM_8_X_1"
+          },
+          "locked": {
+            "size": "M4",
+            "finish": "ZINC_PLATED"
           },
           "name": "M4 Washer (8 mm OD x 1 mm)",
           "vendor": "goBILDA",
@@ -8834,6 +9108,10 @@
             "vendor": "GOBILDA",
             "type": "MM_10_9_X_1_5"
           },
+          "locked": {
+            "size": "M4",
+            "finish": "ZINC_PLATED"
+          },
           "name": "M4 Washer (10.9 mm OD x 1.5 mm)",
           "vendor": "goBILDA",
           "partNumber": "2801-0004-0011",
@@ -8843,6 +9121,11 @@
         {
           "values": {
             "vendor": "REV"
+          },
+          "locked": {
+            "size": "M3",
+            "type": "MM_7_X_0_5",
+            "finish": "STAINLESS"
           },
           "name": "M3 Washer (7 mm OD x 0.5 mm, Stainless steel)",
           "vendor": "REV",

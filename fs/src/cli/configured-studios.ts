@@ -489,6 +489,12 @@ export class LookupTable {
         return Object.fromEntries(context);
     }
 
+    /** The choices making `key` that its configuration hides, each the one option made there. */
+    locked(key: readonly string[]): Record<string, string> {
+        const shown = this.shown(key);
+        return Object.fromEntries(this.ids.flatMap((id, index) => (id in shown ? [] : [[id, key[index]!]])));
+    }
+
     /**
      * `spec`, one of the table's inputs with every option it could offer, as the configuration offers what's made:
      * each option shown where it's made beside another, the rest dropped. Never shown, it's fixed to its default, or

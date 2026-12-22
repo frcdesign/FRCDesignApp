@@ -483,6 +483,9 @@ describe("configured studios", () => {
         expect(TABLE.shown(["B", "S1", "BLACK"])).toEqual({ vendor: "B" });
         expect(TABLE.shown(["A", "S2", "BLACK"])).toEqual({ vendor: "A", size: "S2" });
         expect(TABLE.shown(["A", "S1", "ZINC"])).toEqual({ vendor: "A", size: "S1", finish: "ZINC" });
+        // What it hides is locked to what's made
+        expect(TABLE.locked(["B", "S1", "BLACK"])).toEqual({ size: "S1", finish: "BLACK" });
+        expect(TABLE.locked(["A", "S1", "ZINC"])).toEqual({});
         const table = S([vendor, size, finish]);
         const keys = [
             ["A", "S1", "BLACK"],

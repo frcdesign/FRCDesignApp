@@ -282,8 +282,10 @@ out as McMaster-Carr does:
    at that width when List was the last choice.
 2. `toCatalog` makes a row of each record, from `GET /api/configuration`,
    which a generated part answers with every configuration. Each list
-   parameter without a role is a column, its cells the option names. A cell
-   is empty where the parameter is hidden.
+   parameter without a role is a column, its cells the option names. Where
+   the configuration hides a parameter, the cell shows the one option the
+   part is made in, from the record's `locked` (`LookupTable.locked`), and
+   is empty where the record has none.
 3. A studio without a Vendor parameter, made by one vendor, gets a Vendor
    column naming it. Vendor is the first column, and shows each row's vendor
    as a tag: a known vendor's code, or Generic.

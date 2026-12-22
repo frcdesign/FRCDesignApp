@@ -16,6 +16,9 @@
             "vendor": "GENERIC",
             "size": "MM_8"
           },
+          "locked": {
+            "type": "E_CLIP"
+          },
           "name": "8 mm E-Clip",
           "material": "Carbon Steel"
         },
@@ -24,12 +27,19 @@
             "vendor": "GENERIC",
             "size": "MM_12"
           },
+          "locked": {
+            "type": "E_CLIP"
+          },
           "name": "12 mm E-Clip",
           "material": "Carbon Steel"
         },
         {
           "values": {
             "vendor": "MCMASTER"
+          },
+          "locked": {
+            "type": "E_CLIP",
+            "size": "MM_8"
           },
           "name": "8 mm E-Clip",
           "vendor": "McMaster-Carr",
@@ -42,6 +52,9 @@
             "vendor": "GOBILDA",
             "size": "MM_8"
           },
+          "locked": {
+            "type": "E_CLIP"
+          },
           "name": "8 mm E-Clip",
           "vendor": "goBILDA",
           "material": "Carbon Steel"
@@ -50,6 +63,9 @@
           "values": {
             "vendor": "GOBILDA",
             "size": "MM_12"
+          },
+          "locked": {
+            "type": "E_CLIP"
           },
           "name": "12 mm E-Clip",
           "vendor": "goBILDA",

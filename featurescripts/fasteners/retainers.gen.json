@@ -142,6 +142,9 @@
             "vendor": "WCP",
             "type": "E_CLIP"
           },
+          "locked": {
+            "size": "MM_2"
+          },
           "name": "2 mm E-Clip",
           "vendor": "WCP",
           "partNumber": "WCP-0227",
@@ -174,6 +177,9 @@
             "vendor": "ANDYMARK",
             "size": "IN_3_16"
           },
+          "locked": {
+            "type": "E_CLIP"
+          },
           "name": "3/16 in E-Clip",
           "vendor": "AndyMark",
           "partNumber": "am-1155",
@@ -184,6 +190,9 @@
             "vendor": "ANDYMARK",
             "size": "IN_3_8"
           },
+          "locked": {
+            "type": "E_CLIP"
+          },
           "name": "3/8 in E-Clip",
           "vendor": "AndyMark",
           "partNumber": "am-1124",
@@ -193,6 +202,9 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_1_2"
+          },
+          "locked": {
+            "type": "E_CLIP"
           },
           "name": "1/2 in E-Clip",
           "vendor": "AndyMark",

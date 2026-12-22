@@ -1269,7 +1269,9 @@ export class Record_ {
         readonly stock: Stock,
         readonly finish: string = STANDARD_FINISH,
         /** robotProperties.fs's constant, when not its finish's */
-        readonly appearance: string | null = null
+        readonly appearance: string | null = null,
+        /** The inputs its configuration hides, each the one option it's made in, for FRCDesignApp's list to show. */
+        readonly locked: Record<string, string> = {}
     ) {}
 
     /** What the FeatureScript table holds for it, which the feature sets as the part's properties. */
@@ -1289,6 +1291,7 @@ export class Record_ {
         const vendor = vendorName(this.vendor);
         return {
             values: this.values,
+            ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...stockJson(this.stock),
@@ -1478,7 +1481,9 @@ export class Catalog {
                             screwName(size!, head!, length, variant, vendor),
                             vendor!,
                             stock,
-                            variant.finish
+                            variant.finish,
+                            null,
+                            this.screwTable.locked([vendor!, size!, head!, variant.finish, lengthId(length)])
                         )
                     ])
                 )
@@ -1499,7 +1504,8 @@ export class Catalog {
                         vendor,
                         stock,
                         finish,
-                        finish === FRC_NUT_FINISH ? NUT_APPEARANCE : null
+                        finish === FRC_NUT_FINISH ? NUT_APPEARANCE : null,
+                        this.nutTable.locked(key)
                     )
                 ];
             })
@@ -1510,7 +1516,18 @@ export class Catalog {
         return recordsMap(
             this.washers.items().map(([key, washer]): [RecordKey, Record_] => {
                 const [vendor, size, type, finish] = key as [string, string, string, string];
-                return [key, new Record_(this.washerTable.shown(key), washerName(size, type, finish), vendor, washer.stock, finish)];
+                return [
+                    key,
+                    new Record_(
+                        this.washerTable.shown(key),
+                        washerName(size, type, finish),
+                        vendor,
+                        washer.stock,
+                        finish,
+                        null,
+                        this.washerTable.locked(key)
+                    )
+                ];
             })
         );
     }
@@ -1519,7 +1536,18 @@ export class Catalog {
         return recordsMap(
             this.retainers.items().map(([key, stock]): [RecordKey, Record_] => {
                 const [vendor, type, size] = key as [string, string, string];
-                return [key, new Record_(this.retainerTable.shown(key), retainerName(type, size), vendor, stock)];
+                return [
+                    key,
+                    new Record_(
+                        this.retainerTable.shown(key),
+                        retainerName(type, size),
+                        vendor,
+                        stock,
+                        STANDARD_FINISH,
+                        null,
+                        this.retainerTable.locked(key)
+                    )
+                ];
             })
         );
     }
