@@ -546,7 +546,9 @@ which its own buckets don't hold.
 
 `preview-cleanup.yml` runs when a pull request into the default branch
 closes, and daily. It runs from the default branch, and checks out nothing of
-the pull request's.
+the pull request's. GitHub blocks `pull_request_target` in a public
+repository unless an Actions event policy allows it, so the repository's
+policy allows it for this workflow.
 
 1. `cloudflare.ts stale` lists every Preview with a D1, KV namespace or bucket
    in the account, and the repository's open pull requests. Each Preview whose
@@ -735,18 +737,19 @@ Beside **Emulate Onshape**, the **Testing** section holds:
 
 ## Failure and recovery
 
-| What                                                                    | What happens                                                                                | Put right by                                   |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| A handle expires                                                        | Staging's token route answers 401; the Preview signs in again through staging               | Open the panel again                           |
-| The staging session can't refresh                                       | Staging's token route fails with a 401                                                      | Sign in on staging again                       |
-| Staging is down                                                         | A Preview can't sign in, refresh once its token expires, or save its FeatureScript document | Wait for staging                               |
-| GitHub rate-limits the picker's listing                                 | The menu says "GitHub rate limit reached"; `/init` keeps the choice                         | Set `GITHUB_TOKEN` on staging                  |
-| A file imports a tab its document lacks                                 | The push fails naming it                                                                    | Push it with `fs push NAME --to` that document |
-| A Preview's step fails past its retries                                 | The instance is `errored`, as a Workflow's would be                                         | Fix the step; start another                    |
-| Copying staging's D1 fails                                              | The deploy fails, and deletes the new D1, KV and R2                                         | Run the deploy again                           |
-| A closed pull request's cleanup didn't run                              | Its Preview stays up until the daily cleanup                                                | Nothing; or run Preview cleanup                |
-| A Preview's bucket won't empty                                          | Cleanup sets its objects to expire after a day                                              | Nothing; a later cleanup deletes it            |
-| A thumbnail or search index named by the copied D1 is gone from staging | The Preview shows it missing                                                                | Reload the group in the Preview                |
+| What                                                                        | What happens                                                                                | Put right by                                                                      |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| A handle expires                                                            | Staging's token route answers 401; the Preview signs in again through staging               | Open the panel again                                                              |
+| The staging session can't refresh                                           | Staging's token route fails with a 401                                                      | Sign in on staging again                                                          |
+| Staging is down                                                             | A Preview can't sign in, refresh once its token expires, or save its FeatureScript document | Wait for staging                                                                  |
+| GitHub rate-limits the picker's listing                                     | The menu says "GitHub rate limit reached"; `/init` keeps the choice                         | Set `GITHUB_TOKEN` on staging                                                     |
+| A file imports a tab its document lacks                                     | The push fails naming it                                                                    | Push it with `fs push NAME --to` that document                                    |
+| A Preview's step fails past its retries                                     | The instance is `errored`, as a Workflow's would be                                         | Fix the step; start another                                                       |
+| Copying staging's D1 fails                                                  | The deploy fails, and deletes the new D1, KV and R2                                         | Run the deploy again                                                              |
+| A closed pull request's cleanup didn't run                                  | Its Preview stays up until the daily cleanup                                                | Nothing; or run Preview cleanup                                                   |
+| GitHub blocks the close's run: no event policy allows `pull_request_target` | The run ends in a startup failure; the daily cleanup deletes the Preview                    | Allow `pull_request_target` for `preview-cleanup.yml` in the Actions event policy |
+| A Preview's bucket won't empty                                              | Cleanup sets its objects to expire after a day                                              | Nothing; a later cleanup deletes it                                               |
+| A thumbnail or search index named by the copied D1 is gone from staging     | The Preview shows it missing                                                                | Reload the group in the Preview                                                   |
 
 ## Decisions
 
