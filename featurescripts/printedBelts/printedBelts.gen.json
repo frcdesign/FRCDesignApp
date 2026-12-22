@@ -5,7 +5,10 @@
       "name": "Printed Belt (Custom)",
       "feature": "printedBelt",
       "mateConnector": "mateConnector",
-      "location": null,
+      "location": {
+        "documentId": "7348c911d6b36d3b222c1dfe",
+        "elementId": "078f1163b731d86c56abc970"
+      },
       "records": [
         {
           "values": {
