@@ -5,7 +5,14 @@ import {
 } from "@backend/features/saved-parts/contract";
 import { InsertableOut } from "@backend/features/library/contract";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { Button, Group, Stack, Tooltip } from "@mantine/core";
+import {
+    Box,
+    Button,
+    Group,
+    SegmentedControl,
+    Stack,
+    Tooltip
+} from "@mantine/core";
 import { FloppyDiskIcon, PlusIcon } from "@phosphor-icons/react";
 import {
     AppModalBody,
@@ -47,7 +54,13 @@ import {
 } from "../../saved-parts/queries";
 import { InsertMenuMode } from "../insert-menu-mode";
 import { showSuccessToast } from "../../../lib/notifications";
-import { updateUiState, useUiState } from "../../../lib/ui-state";
+import {
+    ConfigurationView,
+    updateUiState,
+    useUiState
+} from "../../../lib/ui-state";
+import { insertMenuSize, offersList } from "../insert-menu-size";
+import { ConfigurationList } from "../../generated-parts/components/configuration-list";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenHint, useMarkHintSeen } from "../../hints/queries";
@@ -110,6 +123,12 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
     const savePart = useSavePart();
     const { mutate: updateSavedPart } = useUpdateSavedPartMutation();
     const modal = useAppModal();
+    const configurationView = useUiState((state) => state.configurationView);
+    // Saving keeps the form, whose preview shows what is saved.
+    const isList =
+        !isSaving &&
+        offersList(insertable) &&
+        configurationView === ConfigurationView.LIST;
 
     const [selection, setSelection] = useState<
         PartialSelection | Selection | undefined
@@ -155,6 +174,16 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         setIsEdited(true);
     }, []);
 
+    const { setSize } = modal;
+    useEffect(() => {
+        setSize(
+            insertMenuSize(
+                insertable,
+                isList ? ConfigurationView.LIST : ConfigurationView.FORM
+            )
+        );
+    }, [setSize, insertable, isList]);
+
     // So a relaunch reopens the configuration on screen.
     useEffect(() => {
         if (report) {
@@ -195,10 +224,69 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         );
     }
 
+    let body: ReactNode;
+    if (isList) {
+        body = (
+            <>
+                <ConfigurationList
+                    insertable={insertable}
+                    selectedKey={report?.configurationKey}
+                    onSelect={(picked) => {
+                        onEdit();
+                        setSelection(picked);
+                    }}
+                />
+                {canFasten && (
+                    <ParameterGrid>
+                        <FastenSection insertable={insertable} />
+                    </ParameterGrid>
+                )}
+                {/* Still settles the selection and reports it, for the title and the buttons. */}
+                <Box display="none">{parameters}</Box>
+            </>
+        );
+    } else if (canFasten && !isSaving) {
+        // Beside Fasten, the configuration is a group of its own
+        body = (
+            <ParameterGrid>
+                {parameters && (
+                    <ParameterGroup title={m.insertMenuConfiguration()}>
+                        {parameters}
+                    </ParameterGroup>
+                )}
+                <FastenSection insertable={insertable} />
+            </ParameterGrid>
+        );
+    } else {
+        body = parameters;
+    }
+
     return (
         <>
             <AppModalTop>
                 <Stack gap="sm">
+                    {offersList(insertable) && !isSaving && (
+                        <SegmentedControl
+                            size="xs"
+                            fullWidth
+                            value={configurationView}
+                            onChange={(value) =>
+                                updateUiState({
+                                    configurationView: value
+                                })
+                            }
+                            data={[
+                                {
+                                    value: ConfigurationView.FORM,
+                                    label: m.insertMenuViewForm()
+                                },
+                                {
+                                    value: ConfigurationView.LIST,
+                                    label: m.insertMenuViewList()
+                                }
+                            ]}
+                        />
+                    )}
                     {/* A generated part downloads without the app. */}
                     {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
@@ -209,32 +297,21 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         insertable={insertable}
                         onOpen={() => modal.close()}
                     />
-                    <PreviewImageCard
-                        path={insertable.path}
-                        insertableId={insertable.id}
-                        microversionId={insertable.microversionId}
-                        largeThumbnailUrl={insertable.largeThumbnailUrl}
-                        configurationKey={configurationKey}
-                        selection={report?.selection ?? selection ?? {}}
-                        isGenerated={insertable.isGenerated}
-                    />
+                    {/* The list's rows say what each part is, and need the height. */}
+                    {!isList && (
+                        <PreviewImageCard
+                            path={insertable.path}
+                            insertableId={insertable.id}
+                            microversionId={insertable.microversionId}
+                            largeThumbnailUrl={insertable.largeThumbnailUrl}
+                            configurationKey={configurationKey}
+                            selection={report?.selection ?? selection ?? {}}
+                            isGenerated={insertable.isGenerated}
+                        />
+                    )}
                 </Stack>
             </AppModalTop>
-            <AppModalBody>
-                {canFasten && !isSaving ? (
-                    // Beside Fasten, the configuration is a group of its own
-                    <ParameterGrid>
-                        {parameters && (
-                            <ParameterGroup title={m.insertMenuConfiguration()}>
-                                {parameters}
-                            </ParameterGroup>
-                        )}
-                        <FastenSection insertable={insertable} />
-                    </ParameterGrid>
-                ) : (
-                    parameters
-                )}
-            </AppModalBody>
+            <AppModalBody>{body}</AppModalBody>
             {isSaving ? (
                 <AppModalFooter>
                     {insertable.isConfigurable && (
@@ -264,6 +341,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     onSaved={onSaved}
                     configurationKey={configurationKey}
                     source={source}
+                    fromList={isList}
                     onInsert={() => {
                         onDone();
                         modal.close();
@@ -288,6 +366,8 @@ interface InsertMenuFooterProps {
     configurationKey: ConfigurationKey;
     /** Where the insert began, which the menu and the buttons both record. */
     source: UseSource;
+    /** The configuration came from the list, which the buttons record. */
+    fromList: boolean;
     onInsert: () => void;
 }
 
@@ -303,6 +383,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
         onSaved,
         configurationKey,
         source,
+        fromList,
         onInsert
     } = props;
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
@@ -347,6 +428,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 selection={selection}
                 isSaved={isSaved}
                 source={source}
+                fromList={fromList}
                 onInsert={onInsert}
             />
             <DownloadStepButton
@@ -354,6 +436,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 selection={selection}
                 isSaved={isSaved}
                 source={source}
+                fromList={fromList}
             />
         </AppModalFooter>
     );
@@ -365,15 +448,18 @@ interface InsertButtonsProps {
     isSaved: boolean;
     onInsert: () => void;
     source: UseSource;
+    fromList: boolean;
 }
 
 function InsertButtons(props: InsertButtonsProps): ReactNode {
-    const { insertable, selection, isSaved, source, onInsert } = props;
+    const { insertable, selection, isSaved, source, fromList, onInsert } =
+        props;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
         isSaved,
-        source
+        source,
+        fromList
     });
     const fasten = useUiState((state) => state.fasten);
     const showFastenCircularEdgesTip = useFastenCircularEdgesTip();

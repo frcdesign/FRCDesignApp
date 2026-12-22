@@ -1,3 +1,4 @@
+import { LIBRARY_PROGRAM, Program } from "@backend/features/library/program";
 import { type ReactNode } from "react";
 import { LibraryUsesChart, MetricDetailChart } from "./trend-chart";
 import { pickChartGranularity } from "./series";
@@ -6,7 +7,6 @@ import type {
     DailyMetricPoint
 } from "@backend/features/analytics/contract";
 import { LibraryId } from "@backend/features/library/library-id";
-import { LIBRARY_PROGRAM, Program } from "@backend/features/analytics/seasons";
 import { METRICS, toTrend } from "./metrics";
 import { SectionCard } from "../../components/section";
 import { m } from "../../paraglide/messages";

@@ -554,6 +554,7 @@ function countTarget(db: Db, event: LoggedUse) {
 
 /** {@link countTarget} for one part. */
 function countPartDay(db: Db, event: LoggedUse) {
+    const fromList = event.fromList ? 1 : 0;
     return db
         .insert(dailyInsertableMetrics)
         .values({
@@ -561,7 +562,8 @@ function countPartDay(db: Db, event: LoggedUse) {
             libraryId: event.libraryId,
             elementId: event.elementId,
             targetElementType: event.target,
-            count: 1
+            count: 1,
+            listCount: fromList
         })
         .onConflictDoUpdate({
             target: [
@@ -570,7 +572,10 @@ function countPartDay(db: Db, event: LoggedUse) {
                 dailyInsertableMetrics.day,
                 dailyInsertableMetrics.targetElementType
             ],
-            set: { count: increment(dailyInsertableMetrics.count) }
+            set: {
+                count: increment(dailyInsertableMetrics.count),
+                listCount: increment(dailyInsertableMetrics.listCount, fromList)
+            }
         });
 }
 

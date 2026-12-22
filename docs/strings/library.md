@@ -24,6 +24,13 @@ fixed wording, kept in the code.
 | "Visualize the distribution of weight in an assembly"   | Card description | Mass Analysis's card              | Always | **⚑** New |
 | "An Onshape extension that inserts and mates FRC parts" | Card description | FRCShaper's card                  | Always | **⚑** New |
 
+## Navbar
+
+| String        | Kind              | Where                                     | When   | Review    |
+| ------------- | ----------------- | ----------------------------------------- | ------ | --------- |
+| "FRC" / "FTC" | Segmented control | Beside the page picker                    | Always | **⚑** New |
+| "Libraries"   | Menu heading      | Page picker, over the program's libraries | Always | **⚑** New |
+
 ## Menus
 
 | String                                                                                        | Kind                | Where                                         | When                                                  | Review                                                                                                              |
@@ -102,6 +109,24 @@ strings are in [saved-parts.md](./saved-parts.md).
 | "Reload outdated documents to try again." | Notice description             | Under it              | Same                                                      | **⚑** Dropped "or delete the group" |
 | "This group has no visible elements"      | Notice                         | Same                  | It loaded, but every element is hidden from users         |                                     |
 | "All elements are hidden by filters"      | Notice, with Clear filters     | Same                  | The vendor filters leave nothing                          |                                     |
+
+## Insert menu list
+
+A generated part's configurations as rows, in the insert menu:
+`src/frontend/features/generated-parts/components/configuration-list.tsx` and
+the toggle in `src/frontend/features/insert/components/insert-menu.tsx`,
+messages keyed `catalog…` and `insertMenuView…`. The columns and filters show
+their parameters' and options' names, from Onshape, and a vendor tag its code.
+
+| String                 | Kind                       | Where                         | When                                               | Review    |
+| ---------------------- | -------------------------- | ----------------------------- | -------------------------------------------------- | --------- |
+| "Configure" / "List"   | Segmented control          | The top of the insert menu    | A configurable generated part                      | **⚑** New |
+| "Search"               | Placeholder                | Over the filters              | List                                               | **⚑** New |
+| "Clear filters"        | Icon button's tooltip      | Beside the search box         | List                                               | **⚑** New |
+| "Vendor"               | Filter label, column title | First filter and first column | A Vendor parameter, or a studio made by one vendor | **⚑** New |
+| "Part number"          | Column title               | Last column                   | Some row shown has a part number                   | **⚑** New |
+| "No parts match"       | Empty state                | In place of the rows          | The filters leave none                             | **⚑** New |
+| "Failed to load parts" | Notice, with report        | In place of the list          | The configurations failed to load                  | **⚑** New |
 
 ## Reloading documents
 

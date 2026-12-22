@@ -240,6 +240,7 @@ editPartsRoutes.post(
                     parameters,
                     // Not looked up: an edit starts from the assembly, not a list
                     isSaved: false,
+                    fromList: false,
                     isQuickInsert: false,
                     source: UseSource.EDIT,
                     fasten: false,

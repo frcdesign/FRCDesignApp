@@ -1,6 +1,6 @@
 /** What Auto Assembly's routes take and answer. A leaf module: the client imports it. */
+import type { Program } from "../library/program";
 import { type ElementPath } from "../../lib/onshape/path";
-import { type Program } from "./catalog";
 import { type Selection } from "../configurations/contract";
 import { type PartChoice, type ScrewChoice, type StudioInput } from "./studios";
 

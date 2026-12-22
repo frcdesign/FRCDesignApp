@@ -1,18 +1,5 @@
-import { LibraryId } from "../library/library-id";
+import { Program } from "../library/program";
 import { addDays } from "./day";
-
-/** Usage is compared by season: a Jan–Apr competition's year is nothing like a calendar one. */
-export enum Program {
-    FRC = "FRC",
-    FTC = "FTC"
-}
-
-/** Which competition each library serves. */
-export const LIBRARY_PROGRAM: Record<LibraryId, Program> = {
-    [LibraryId.FRC_DESIGN_LIB]: Program.FRC,
-    [LibraryId.MKCAD]: Program.FRC,
-    [LibraryId.CONFIG_LIB]: Program.FTC
-};
 
 /** Inclusive. FTC's season opens at its kickoff, and spans New Year. */
 const SPANS: Record<

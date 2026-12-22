@@ -108,7 +108,7 @@ export function testEveryScrewIsANumber10WithItsLengthOrAutomatic()
         }
     }
     // Every head's lengths start with Automatic, which leaves the length to Auto Assembly
-    const socket = screwTable.entries["Generic"].entries["Socket head"].entries;
+    const socket = screwTable.entries["Generic"].entries["Socket head"].entries["Black"].entries;
     expectEqual(socket["Automatic"].product.configuration.length, undefined);
     expectEqual(socket["1/2 in"].product.configuration.length, "IN_0_5");
 }

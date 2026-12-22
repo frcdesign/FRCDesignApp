@@ -1,3 +1,4 @@
+import { Program } from "@backend/features/library/program";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -50,6 +51,7 @@ import { JobDetails, JobDetailsTitle } from "./job-details";
 import { AssembleDialog } from "./assemble-dialog";
 import { AutoAssemblyCallout } from "./auto-assembly-callout";
 import { UtilityTab } from "../../../lib/app-tab";
+import { updateUiState } from "../../../lib/ui-state";
 import {
     FASTENER_LIBRARY,
     FastenerKind,
@@ -369,7 +371,7 @@ describe("AutoAssemblyPanel", () => {
                 targets: toSelectedEntities([edge]),
                 excluded: [],
                 replaced: [],
-                options: fastenerOptions(settled),
+                options: fastenerOptions(settled, Program.FRC),
                 followed: followedInputs()
             }),
             {
@@ -450,7 +452,7 @@ describe("AutoAssemblyPanel", () => {
                 ),
                 excluded: [],
                 replaced: [],
-                options: fastenerOptions(settled),
+                options: fastenerOptions(settled, Program.FRC),
                 followed: followedInputs()
             }),
             { problems: [], holeSize: "QUARTER_20" }
@@ -498,7 +500,8 @@ describe("AutoAssemblyPanel", () => {
                     excluded: [],
                     replaced: [],
                     options: fastenerOptions(
-                        settleChoices(FASTENER_SET, state)
+                        settleChoices(FASTENER_SET, state),
+                        Program.FRC
                     ),
                     followed: followedInputs()
                 }),
@@ -593,7 +596,7 @@ describe("AutoAssemblyPanel", () => {
                 replaced: toSelectedEntities(
                     useAutoAssemblyStore.getState().replaced
                 ),
-                options: fastenerOptions(settled),
+                options: fastenerOptions(settled, Program.FRC),
                 followed: followedInputs()
             }),
             {
@@ -629,7 +632,10 @@ describe("AutoAssemblyPanel", () => {
                 targets: [],
                 excluded: [],
                 replaced: toSelectedEntities(state.replaced),
-                options: fastenerOptions(settleChoices(FASTENER_SET, state)),
+                options: fastenerOptions(
+                    settleChoices(FASTENER_SET, state),
+                    Program.FRC
+                ),
                 followed: followedInputs()
             }),
             {
@@ -702,6 +708,15 @@ describe("AutoAssemblyPanel", () => {
         await userEvent.click(chevron as HTMLElement);
         expect(nut().checked).toBe(true);
         expect(type()).toBeNull();
+    });
+
+    it("asks for no screw while the app is set to FTC", () => {
+        updateUiState({ program: Program.FTC });
+        renderPanel();
+        expect(
+            screen.getByText("FTC fasteners aren't available yet.")
+        ).toBeDefined();
+        expect(screen.queryByText("Add screw washer")).toBeNull();
     });
 
     it("has no screw washer under a flat head", () => {

@@ -8,15 +8,16 @@ import {
     Group,
     HoverCard,
     Input,
-    type MantineColorsTuple,
     Menu,
     Modal,
     Popover,
     rem,
+    SegmentedControl,
+    Select,
     Table,
     Text,
     Tooltip,
-    Select
+    type MantineColorsTuple
 } from "@mantine/core";
 import {
     useDashboardLibraryId,
@@ -193,6 +194,21 @@ export function createAppTheme(primaryColor: string) {
                 })
             }),
             Modal: Modal.extend({ defaultProps: { centered: true } }),
+            // Mantine's track is the navbar's own gray, and its white pick the modals' white
+            SegmentedControl: SegmentedControl.extend({
+                vars: () => ({
+                    root: {
+                        "--sc-color": PrimaryColor.LIGHT,
+                        "--sc-label-color": PrimaryColor.LIGHT_TEXT
+                    }
+                }),
+                styles: {
+                    root: {
+                        backgroundColor: "transparent",
+                        border: "1px solid var(--mantine-color-border)"
+                    }
+                }
+            }),
             // Its list opens against the field, with no arrow between them
             Select: Select.extend({
                 defaultProps: {

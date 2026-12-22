@@ -106,7 +106,9 @@ export const dailyInsertableMetrics = sqliteTable(
         targetElementType: text("target_element_type")
             .notNull()
             .$type<UseTarget>(),
-        count: integer("count").notNull().default(0)
+        count: integer("count").notNull().default(0),
+        /** Of `count`, those picked from the insert menu's list. */
+        listCount: integer("list_count").notNull().default(0)
     },
     (t) => [
         primaryKey({

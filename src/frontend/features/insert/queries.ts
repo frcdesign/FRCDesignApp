@@ -37,6 +37,8 @@ interface InsertArgs {
     isSaved: boolean;
     source: UseSource;
     isQuickInsert?: boolean;
+    /** Picked from the insert menu's list. */
+    fromList?: boolean;
 }
 
 /** Pinned to the microversion, so it never refetches mid-configuration. */
@@ -92,6 +94,7 @@ export function useInsertMutation(
             selection,
             isSaved: insertArgs.isSaved,
             isQuickInsert: insertArgs.isQuickInsert ?? false,
+            fromList: insertArgs.fromList ?? false,
             source: insertArgs.source
         };
         // Read at the click, since picks land as Onshape reports them.

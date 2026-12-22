@@ -1,14 +1,10 @@
+import { LIBRARY_PROGRAM, Program } from "../library/program";
 import { and, eq, gte, inArray, lte, sql, sum } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { dailyAppOpens, dailyMetrics } from "./schema";
 import { LibraryId } from "../library/library-id";
 import { USE_EVENT_TYPES } from "./usage";
-import {
-    baselineWindow,
-    LIBRARY_PROGRAM,
-    Program,
-    seasonWindow
-} from "./seasons";
+import { baselineWindow, seasonWindow } from "./seasons";
 import {
     ChangeUnavailable,
     type GrowthOut,

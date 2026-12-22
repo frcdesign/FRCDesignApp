@@ -1,0 +1,168 @@
+import { describe, expect, it } from "vitest";
+import {
+    type ConfigurationResult,
+    ParameterRole,
+    type SearchRecord
+} from "@backend/features/configurations/contract";
+import { Vendor } from "@backend/features/library/vendors";
+import { enumParam } from "../../../__test_utils__/configuration-fixtures";
+import {
+    catalogRowId,
+    chosenRows,
+    optionCounts,
+    searchCatalogRows,
+    toCatalog,
+    VENDOR_COLUMN_ID,
+    varyingColumns
+} from "./catalog";
+
+function record(
+    values: Record<string, string>,
+    extra: Partial<SearchRecord> = {}
+): SearchRecord {
+    return {
+        values,
+        configurationKey: Object.values(values).join("-"),
+        ...extra
+    };
+}
+
+const SCREWS: ConfigurationResult = {
+    parameters: [
+        enumParam("vendor", ["GENERIC", "MCMASTER"], {
+            name: "Vendor",
+            options: [
+                { id: "GENERIC", name: "Generic" },
+                { id: "MCMASTER", name: "McMaster-Carr" }
+            ]
+        }),
+        enumParam("length", ["IN_0_5", "IN_1_25"], {
+            name: "Length",
+            options: [
+                { id: "IN_0_5", name: "1/2 in" },
+                { id: "IN_1_25", name: "1-1/4 in" }
+            ]
+        }),
+        enumParam("color", ["DEFAULT"], {
+            name: "Color",
+            role: ParameterRole.COLOR
+        })
+    ],
+    records: [
+        // The default, as `searchRecordsOf` puts it first with no values.
+        record({}, { configurationKey: "", name: "#10-32 x 1/2 in" }),
+        record(
+            { vendor: "MCMASTER", length: "IN_1_25" },
+            { name: "#10-32 x 1-1/4 in", partNumber: "92196A275" }
+        ),
+        record(
+            { vendor: "MCMASTER", length: "IN_0_5" },
+            { name: "#10-32 x 1/2 in", partNumber: "92196A269" }
+        ),
+        record({ vendor: "GENERIC", length: "IN_1_25" })
+    ]
+};
+
+describe("catalog", () => {
+    it("lays a studio's list parameters out as columns and its records as rows, in option order", () => {
+        const catalog = toCatalog(SCREWS, []);
+
+        // A role draws a part, so it's no column.
+        expect(catalog.columns.map((column) => column.id)).toEqual([
+            "vendor",
+            "length"
+        ]);
+        expect(catalog.rows.map((row) => row.cells)).toEqual([
+            { vendor: "Generic", length: "1/2 in" },
+            { vendor: "Generic", length: "1-1/4 in" },
+            { vendor: "McMaster-Carr", length: "1/2 in" },
+            { vendor: "McMaster-Carr", length: "1-1/4 in" }
+        ]);
+        // The default's values are its parameters' defaults, and its id isn't empty.
+        expect(catalog.rows[0].selection).toEqual({
+            vendor: "GENERIC",
+            length: "IN_0_5",
+            color: "DEFAULT"
+        });
+        expect(catalog.rows[0].id).toBe("default");
+    });
+
+    it("shows a studio without a Vendor parameter its one vendor", () => {
+        const nuts: ConfigurationResult = {
+            parameters: [enumParam("size", ["NO_10_32"], { name: "Size" })],
+            records: [record({ size: "NO_10_32" })]
+        };
+
+        const catalog = toCatalog(nuts, [Vendor.MCM]);
+
+        expect(catalog.columns[0].id).toBe(VENDOR_COLUMN_ID);
+        expect(catalog.rows[0].cells[VENDOR_COLUMN_ID]).toBe("McMaster-Carr");
+        // Several vendors can't say which made each part.
+        expect(toCatalog(nuts, [Vendor.MCM, Vendor.WCP]).columns).toHaveLength(
+            1
+        );
+    });
+
+    it("puts Vendor first, wherever the studio declares it", () => {
+        const [vendor, length, color] = SCREWS.parameters;
+        const catalog = toCatalog(
+            { ...SCREWS, parameters: [length, color, vendor] },
+            []
+        );
+
+        expect(catalog.columns.map((column) => column.id)).toEqual([
+            "vendor",
+            "length"
+        ]);
+    });
+
+    it("keeps the rows holding every word searched for", () => {
+        const catalog = toCatalog(SCREWS, []);
+
+        expect(
+            searchCatalogRows(catalog, "MCMASTER 1-1/4").map(
+                (row) => row.partNumber
+            )
+        ).toEqual(["92196A275"]);
+        expect(searchCatalogRows(catalog, "92196a269")).toHaveLength(1);
+        expect(searchCatalogRows(catalog, "  ")).toHaveLength(4);
+    });
+
+    it("keeps the rows holding a chosen option of each column", () => {
+        const { rows } = toCatalog(SCREWS, []);
+
+        expect(chosenRows(rows, { length: ["1-1/4 in"] })).toHaveLength(2);
+        expect(
+            chosenRows(rows, { length: ["1-1/4 in"], vendor: ["Generic"] })
+        ).toHaveLength(1);
+        // A column's own choice is left out when counting its options.
+        expect(
+            chosenRows(
+                rows,
+                { length: ["1-1/4 in"], vendor: ["Generic"] },
+                "vendor"
+            )
+        ).toHaveLength(2);
+        // Nothing chosen keeps everything.
+        expect(chosenRows(rows, { length: [] })).toHaveLength(4);
+    });
+
+    it("offers a filter for each column whose rows differ, counting its options in order", () => {
+        const catalog = toCatalog(SCREWS, []);
+        const generic = catalog.rows.filter(
+            (row) => row.cells.vendor === "Generic"
+        );
+
+        expect(
+            varyingColumns(catalog.columns, generic).map((column) => column.id)
+        ).toEqual(["length"]);
+        expect(optionCounts(catalog.columns[1], catalog.rows)).toEqual([
+            { option: "1/2 in", count: 2 },
+            { option: "1-1/4 in", count: 2 }
+        ]);
+        expect(optionCounts(catalog.columns[0], generic)).toEqual([
+            { option: "Generic", count: 2 }
+        ]);
+        expect(catalogRowId("")).toBe("default");
+    });
+});

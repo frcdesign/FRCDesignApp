@@ -91,6 +91,7 @@ function insertEvent(overrides: Partial<InsertEvent> = {}): InsertEvent {
         selection: undefined,
         parameters: [],
         isSaved: false,
+        fromList: false,
         isQuickInsert: false,
         source: UseSource.BROWSE,
         fasten: false,

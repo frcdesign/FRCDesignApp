@@ -116,12 +116,14 @@ describe("fasteners manifest", () => {
         expect(revButton.get(F(3, 8))!.get(new Variant("ZINC_PLATED"))!.partNumber).toBe("REV-29-1221-PK100");
         // REV only makes #10-32
         sameSet(screws.keys().filter(([vendor]) => vendor === "REV").map(([, size]) => size), ["NO_10_32"]);
-        // Generic makes every length anyone does, without part numbers, and only in the standard variant
+        // Generic makes every length anyone does, without part numbers, black and stainless
         const generic = screws.get(["GENERIC", "NO_10_32", "BUTTON"])!;
         const genericLengths = new Set(generic.keys().map(String));
+        const stainless = new Variant("STAINLESS");
         expect(revButton.keys().every((length) => genericLengths.has(String(length)))).toBe(true);
-        expect(generic.values().every((variants) => joined(variants.keys()) === joined([STANDARD]))).toBe(true);
-        expect(generic.values().every((variants) => variants.get(STANDARD)!.partNumber === null)).toBe(true);
+        expect(generic.values().every((variants) => joined(variants.keys()) === joined([STANDARD, stainless]))).toBe(true);
+        expect(generic.values().every((variants) => variants.values().every((stock) => stock.partNumber === null))).toBe(true);
+        expect(generic.get(F(1, 2))!.get(stainless)!.material.name).toBe("Stainless Steel");
     });
 
     it("McMaster-Carr's long socket heads come fully threaded too", () => {
@@ -158,9 +160,8 @@ describe("fasteners manifest", () => {
         const screw = DEFINITION.STUDIOS.screw!;
         expect(screw.inputs.map((input) => input.id)).toEqual(["vendor", "size", "head", "finish", "length", "fullyThreaded"]);
         const finish = screw.inputs[3]!;
-        // Generic's are black alone
         const generic = { vendor: "GENERIC", size: "NO_10_32", head: "BUTTON" };
-        expect(finish.options.filter((option) => shows(option, generic)).map((option) => option.id)).toEqual([]);
+        expect(finish.options.filter((option) => shows(option, generic)).map((option) => option.id)).toEqual(["BLACK", "STAINLESS"]);
         const mcmaster = { vendor: "MCMASTER", size: "NO_10_32", head: "BUTTON" };
         expect(finish.options.filter((option) => shows(option, mcmaster)).map((option) => option.id)).toEqual([
             "BLACK",
@@ -283,9 +284,11 @@ describe("fasteners manifest", () => {
         const full = records.get(joined(["MCMASTER", "NO_8_32", "SOCKET", "BLACK", "IN_2", "true"]));
         expect([full.name, full.partNumber]).toEqual(["#8-32 x 2 in Socket Head Screw (Fully threaded)", "90044A113"]);
         expect(records.get(joined(["MCMASTER", "NO_8_32", "SOCKET", "BLACK", "IN_2", "false"])).partNumber).toBe("91251A205");
-        // Generic parts have no vendor or part number, and only one finish, which is hidden
-        const generic = records.get(joined(["GENERIC", "NO_10_32", "BUTTON", "IN_0_5"]));
+        // Generic parts have no vendor or part number
+        const generic = records.get(joined(["GENERIC", "NO_10_32", "BUTTON", "BLACK", "IN_0_5"]));
         expect("vendor" in generic || "partNumber" in generic).toBe(false);
+        const stainless = records.get(joined(["GENERIC", "NO_10_32", "BUTTON", "STAINLESS", "IN_0_5"]));
+        expect([stainless.name, stainless.material]).toEqual(["#10-32 x 1/2 in Button Head Screw (Stainless steel)", "Stainless Steel"]);
     });
 });
 
@@ -554,14 +557,15 @@ describe("FTC fasteners", () => {
         expect(metric(product("M3-0.5 x 12 mm Phillips Pan Head Screw", "am-1557"))).toBeNull();
     });
 
-    it("FTC screws name their finish, but Generic's", () => {
+    it("FTC screws name their finish, but Generic's stainless", () => {
         const records = recordsByValues(FTC_MANIFEST, "screw");
         expect(records.get(joined(["MCMASTER", "M4", "SOCKET", "STAINLESS", "MM_10"])).name).toBe(
             "M4 x 10 mm Socket Head Screw (Stainless steel)"
         );
         const full = records.get(joined(["MCMASTER", "M4", "SOCKET", "BLACK", "MM_30", "true"]));
         expect([full.name, full.partNumber]).toEqual(["M4 x 30 mm Socket Head Screw (Black, fully threaded)", "91290A172"]);
-        expect(records.get(joined(["GENERIC", "M4", "SOCKET", "MM_10"])).name).toBe("M4 x 10 mm Socket Head Screw");
+        expect(records.get(joined(["GENERIC", "M4", "SOCKET", "STAINLESS", "MM_10"])).name).toBe("M4 x 10 mm Socket Head Screw");
+        expect(records.get(joined(["GENERIC", "M4", "SOCKET", "BLACK", "MM_10"])).name).toBe("M4 x 10 mm Socket Head Screw (Black)");
         // REV makes M3 hex heads alone, so its size and head are fixed
         const rev = records.get(joined(["REV", "MM_8"]));
         expect([rev.name, rev.partNumber]).toEqual(["M3 x 8 mm Hex Head Screw (Zinc plated)", "REV-41-1359"]);

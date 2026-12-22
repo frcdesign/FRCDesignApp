@@ -134,8 +134,11 @@ const SIZING_PARAMETER: EnumParameter;
 const useAutoAssemblyStore: UseBoundStore<StoreApi<AutoAssemblyState>>;
 // Every studio's selection normalized, and each part into the screw's size.
 function settleChoices(set: FastenerSet, choices: Choices): SettledChoices;
-// The run's options, its quantities in metres.
-function fastenerOptions(settled: SettledChoices): FastenerOptions;
+// The run's options, its quantities in metres, for the navbar's program.
+function fastenerOptions(
+    settled: SettledChoices,
+    program: Program
+): FastenerOptions;
 
 interface AutoAssemblyState extends Choices {
     targets: OnshapeSelection[];
@@ -188,7 +191,6 @@ interface SettledChoices {
 
 enum FormInput {
     SELECT_BY = "selectBy",
-    PROGRAM = "program",
     STOP = "stop",
     MAX_LENGTH = "maxLength",
     MAX_THREAD_DEPTH = "maxThreadDepth"
@@ -808,11 +810,6 @@ interface PartChoice {
     finish?: string;
 }
 
-enum Program {
-    FRC = "frc",
-    FTC = "ftc"
-}
-
 interface AssemblyCircularEdge {
     key: string;
     occurrencePath: string[];
@@ -1160,6 +1157,8 @@ vectors, Onshape's 4×4 transforms and `LINEAR_TOLERANCE`.
 - **localStorage** `autoAssembly` (version 1) — the choices as entered: the
   form's own values, the mode, each part's values and which are added. An
   earlier version's are dropped.
+- **localStorage** `uiState.program` — FRC or FTC, from the navbar's program
+  select (`ProgramSelect` in `src/frontend/components/app-navbar.tsx`).
 - **Memory** — what's picked, only while the page is open.
 
 ## Flows
@@ -1297,8 +1296,9 @@ The groups:
 1. **Selections**, first, so the picks can decide the screw: _Select by_
    (Circular edges, the default, Faces, or Existing screws), and its query
    lists, the first focused.
-2. **Fastener**: Program, then the screw studio's Vendor, Size, Head and
-   Finish. Then comes _Sizing_ in place of its Length: **Automatic** (the default)
+2. **Fastener**: the screw studio's Vendor, Size, Head and Finish. With the
+   navbar's program on FTC, the group only says FTC fasteners aren't
+   available yet, and the rest of the form is gone. Then comes _Sizing_ in place of its Length: **Automatic** (the default)
    picks a length for each hole, and **Manual** shows the studio's Length, and,
    beside a length sold both ways, its Fully threaded.
 3. **Length**, only when sized automatically: _Stop condition_ (**All holes**,
@@ -1877,6 +1877,9 @@ In [strings/auto-assembly.md](../strings/auto-assembly.md).
 
 ## Decisions
 
+- **The program is the app's, not the form's.** The navbar's FRC/FTC select
+  already decides which libraries someone sees. Auto Assembly follows it, so
+  a team picks its program once.
 - **FeatureScript parts go on their host connectors, with nothing picked.**
   A feature puts a connector carrying its part's declaration on the part it
   cut, so the part goes there with no mates to make. Auto Assembly bodies, the

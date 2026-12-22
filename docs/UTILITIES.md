@@ -39,7 +39,7 @@ compile. The steps below cover the places a `switch` doesn't reach.
 
 `useAppPages` in `src/frontend/components/app-navbar.tsx` lists every page the
 picker offers. Add the utility under Utilities, and add its `useIs<Feature>`
-check to `PagePicker`'s `current`.
+check to `useCurrentTab`.
 
 List it everywhere, standalone included. A page that cannot run without
 Onshape says so itself (step 5), so the picker never hides a page.

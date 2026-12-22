@@ -81,6 +81,8 @@ export enum PrimaryColor {
     FILLED = "var(--mantine-primary-color-filled)",
     /** The same color as a tint, to sit content on. */
     LIGHT = "var(--mantine-primary-color-light)",
+    /** Text on that tint, as a light button's label. */
+    LIGHT_TEXT = "var(--mantine-primary-color-light-color)",
     /** What reads on top of it, typically white. */
     CONTRAST = "var(--mantine-primary-color-contrast)"
 }

@@ -8,10 +8,10 @@
  * longest screw made, the maximum length, or the face to stop at, by the stop
  * condition. A screw goes no deeper into threads than the maximum thread depth.
  */
+import { Program } from "../library/program";
 import {
     type Catalog,
     type CatalogSize,
-    Program,
     getHead,
     getLengths,
     getNut,

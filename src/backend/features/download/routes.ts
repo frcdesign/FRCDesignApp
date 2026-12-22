@@ -48,6 +48,7 @@ downloadRoutes.use("/step-file/*", cacheMiddleware());
 const stepExportBody = z.object({
     selection: selectionSchema,
     isSaved: z.boolean().default(false),
+    fromList: z.boolean().default(false),
     source: z.enum(CLIENT_USE_SOURCES).default(UseSource.BROWSE)
 });
 
@@ -95,6 +96,7 @@ downloadRoutes.post(
                     selection,
                     parameters,
                     isSaved: body.isSaved,
+                    fromList: body.fromList,
                     source: body.source
                 },
                 await isSignedIn(c)

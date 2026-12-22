@@ -1,3 +1,4 @@
+import { Program } from "@backend/features/library/program";
 import { Text } from "@mantine/core";
 import { type ReactNode } from "react";
 import {
@@ -5,7 +6,6 @@ import {
     ParameterType,
     type Selection
 } from "@backend/features/configurations/contract";
-import { Program } from "@backend/features/auto-assembly/catalog";
 import {
     FastenerMode,
     StopCondition
@@ -37,6 +37,7 @@ import {
     ParameterGroup
 } from "../../../components/parameter-group";
 import { m } from "../../../paraglide/messages";
+import { useUiState } from "../../../lib/ui-state";
 
 interface FormInputRowProps {
     id: FormInput;
@@ -73,12 +74,11 @@ export function FastenerOptionsForm(
     props: FastenerOptionsFormProps
 ): ReactNode {
     const { settled, problem, isChecking } = props;
-    const isFtc = settled.form[FormInput.PROGRAM] === Program.FTC;
+    const isFtc = useUiState((state) => state.program) === Program.FTC;
 
     return (
         <>
             <ParameterGroup title={m.autoAssemblyFastener()}>
-                <FormInputRow id={FormInput.PROGRAM} settled={settled} />
                 {isFtc ? (
                     <FullWidthRow>
                         <Text size="sm" c={StatusColor.DIMMED}>

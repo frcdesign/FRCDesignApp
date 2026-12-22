@@ -78,6 +78,7 @@ export const NOT_A_USE: UseColumns = {
     selection: null,
     isSaved: null,
     isQuickInsert: null,
+    fromList: null,
     source: null,
     fasten: null,
     fastenable: null,

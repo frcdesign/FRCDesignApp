@@ -13,10 +13,17 @@ import type { PartialSelection } from "@backend/features/configurations/contract
 import type { Hint } from "@backend/features/hints/contract";
 import type { AppTab } from "./app-tab";
 import { SelectionMode } from "@backend/features/auto-assembly/contract";
+import { Program } from "@backend/features/library/program";
 
 export enum Theme {
     DARK = "dark",
     LIGHT = "light"
+}
+
+/** How the insert menu picks a generated part's configuration: by its parameters, or from a list of every one. */
+export enum ConfigurationView {
+    FORM = "form",
+    LIST = "list"
 }
 
 /** Every folding section whose open state is remembered, on a page or in a card. */
@@ -55,6 +62,8 @@ const OPENED_BY_DEFAULT: Record<SectionId, boolean> = {
 
 interface UiState {
     theme: Theme;
+    /** The competition the page menu lists libraries for, and Auto Assembly builds for. */
+    program: Program;
     /** Undefined until one is picked, which the welcome asks for. */
     tabId?: AppTab;
     /** The group last opened in that tab; undefined for the tab itself. */
@@ -64,6 +73,7 @@ interface UiState {
     /** Per library; a library with no entry has every vendor active. */
     vendorFilters: Partial<Record<LibraryId, Vendor[]>>;
     searchQuery: string;
+    configurationView: ConfigurationView;
     fasten: boolean;
     /** What an insert and fasten's picks are: circular edges, or faces with edges to exclude. */
     fastenSelectionMode: SelectionMode;
@@ -84,9 +94,11 @@ export const useUiState = create<UiState>()(
     persist(
         (): UiState => ({
             theme: Theme.DARK,
+            program: Program.FRC,
             sections: {},
             vendorFilters: {},
             searchQuery: "",
+            configurationView: ConfigurationView.FORM,
             fasten: true,
             seenHints: [],
             fastenSelectionMode: SelectionMode.LOCATIONS,
