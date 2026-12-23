@@ -27,6 +27,8 @@ import { markHintSeen } from "../hints/queries";
 import { clearFastenPicks, useFastenPicks } from "./fasten-picks";
 import { toSelectedEntities } from "../../lib/selection";
 import { SelectionMode } from "@backend/features/auto-assembly/contract";
+import { ClientTiming } from "@backend/features/performance/contract";
+import { timed } from "../../lib/timing";
 import { HoldScope, unlessHeld } from "../../lib/rate-limit-holds";
 
 /** Most inserts answer within 10 s; a slower one shouldn't look stuck. */
@@ -103,6 +105,7 @@ export function useInsertMutation(
         const isFaces = fastenSelectionMode === SelectionMode.FACES;
         return elementType === ElementType.ASSEMBLY
             ? {
+                  timing: ClientTiming.INSERT,
                   endpoint: "/add-to-assembly",
                   body: {
                       ...common,
@@ -114,14 +117,18 @@ export function useInsertMutation(
                           fasten && isFaces ? toSelectedEntities(excluded) : []
                   }
               }
-            : { endpoint: "/add-to-part-studio", body: common };
+            : {
+                  timing: ClientTiming.DERIVE,
+                  endpoint: "/add-to-part-studio",
+                  body: common
+              };
     };
 
     return useMutation({
         mutationKey: ["insert", insertable.id],
         mutationFn: (fasten: boolean) =>
             unlessHeld(HoldScope.INSERT, async () => {
-                const { endpoint, body } = toRequest(fasten);
+                const { timing, endpoint, body } = toRequest(fasten);
                 await queryClient.cancelQueries({
                     queryKey: renderQueryPrefix()
                 });
@@ -138,9 +145,11 @@ export function useInsertMutation(
                     SLOW_INSERT_MS
                 );
                 try {
-                    return await apiPost<InsertOut>(
-                        endpoint + toInsertablePath(insertable.id),
-                        { body }
+                    return await timed(timing, () =>
+                        apiPost<InsertOut>(
+                            endpoint + toInsertablePath(insertable.id),
+                            { body }
+                        )
                     );
                 } finally {
                     clearTimeout(slow);

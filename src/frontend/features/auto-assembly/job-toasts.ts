@@ -14,6 +14,7 @@ import {
     showSuccessToast,
     showWarningToast
 } from "../../lib/notifications";
+import { reportRun } from "../../lib/timing";
 import { useTargetAssembly } from "../../lib/onshape-params";
 import { jobHeadline } from "./job-report";
 import { openJobDetails } from "./open-job-details";
@@ -68,5 +69,7 @@ export function useAssemblyJobToasts(): void {
             showLoadingToast(m.autoAssemblyInserting(), JOB_TOAST_ID);
         }
         wasRunning.current = isRunning ? key : undefined;
+        const outcome = assemblyJobOutcome(data);
+        if (outcome) reportRun(data?.jobId, outcome);
     }, [data, assembly]);
 }

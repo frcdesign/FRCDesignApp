@@ -36,52 +36,68 @@ import { feedbackRoutes } from "./features/feedback/routes";
 import { downloadRoutes } from "./features/download/routes";
 import { renderRoutes } from "./features/generated-parts/render-routes";
 import { releaseRoutes } from "./features/releases/routes";
+import { performanceRoutes } from "./features/performance/routes";
 import { serveAsset } from "./lib/assets";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
 import { errorHandler } from "./lib/errors";
+import { type Feature, telemetryMiddleware } from "./lib/telemetry";
 
-const apiRoutes = [
-    accessRoutes,
-    appOpenRoutes,
-    libraryRoutes,
-    groupRoutes,
-    insertableRoutes,
-    insertLocationRoutes,
-    configurationRoutes,
-    thumbnailRoutes,
-    replacementRoutes,
-    savedPartRoutes,
-    recentRoutes,
-    buildStatusRoutes,
-    analyticsRoutes,
-    webhookRoutes,
-    webhookProbeRoutes,
-    testbenchRoutes,
-    pushRoutes,
-    adminTeamRoutes,
-    loadRoutes,
-    versionManagerRoutes,
-    hintRoutes,
-    feedbackRoutes,
-    autoAssemblyRoutes,
-    massAnalysisRoutes,
-    frcShaperRoutes,
-    editPartsRoutes,
-    downloadRoutes,
-    renderRoutes,
-    releaseRoutes,
-    featureScriptRoutes,
-    environmentRoutes,
-    previewAuthRoutes,
-    previewRoutes,
-    pickerRoutes,
-    featureScriptPushRoutes
+type FeatureRoutes = ReturnType<typeof getApp>;
+
+/** Each with the feature its timings and Onshape calls count toward. */
+const apiRoutes: [Feature, FeatureRoutes][] = [
+    ["auth", accessRoutes],
+    ["entry", appOpenRoutes],
+    ["library", libraryRoutes],
+    ["library", groupRoutes],
+    ["insert", insertableRoutes],
+    ["insert-location", insertLocationRoutes],
+    ["configurations", configurationRoutes],
+    ["thumbnails", thumbnailRoutes],
+    ["replacements", replacementRoutes],
+    ["saved-parts", savedPartRoutes],
+    ["recents", recentRoutes],
+    ["build-checker", buildStatusRoutes],
+    ["analytics", analyticsRoutes],
+    ["webhooks", webhookRoutes],
+    ["testbench", webhookProbeRoutes],
+    ["testbench", testbenchRoutes],
+    ["push", pushRoutes],
+    ["admin-team", adminTeamRoutes],
+    ["load", loadRoutes],
+    ["version-manager", versionManagerRoutes],
+    ["hints", hintRoutes],
+    ["feedback", feedbackRoutes],
+    ["auto-assembly", autoAssemblyRoutes],
+    ["mass-analysis", massAnalysisRoutes],
+    ["frcshaper", frcShaperRoutes],
+    ["edit-parts", editPartsRoutes],
+    ["download", downloadRoutes],
+    ["generated-parts", renderRoutes],
+    ["releases", releaseRoutes],
+    ["featurescripts", featureScriptRoutes],
+    ["environments", environmentRoutes],
+    ["auth", previewAuthRoutes],
+    ["environments", previewRoutes],
+    ["environments", pickerRoutes],
+    ["featurescript-push", featureScriptPushRoutes],
+    ["performance", performanceRoutes]
 ];
 
 export function createApp(resolveAuth: AuthResolver) {
     const app = getApp();
+    const features = new Map<string, Feature>();
+
+    /** Mounts a feature's routes, remembering whose each one is. */
+    const mount = (base: string, feature: Feature, routes: FeatureRoutes) => {
+        const mounted = app.routes.length;
+        app.route(base, routes);
+        for (const { method, path } of app.routes.slice(mounted)) {
+            features.set(`${method} ${path}`, feature);
+        }
+    };
 
     // Before the middleware, so a chunk costs no auth lookup or log line.
     app.get("/assets/*", serveAsset);
@@ -89,18 +105,25 @@ export function createApp(resolveAuth: AuthResolver) {
     // To Workers Logs; the build's assets aren't logged.
     app.use("*", logger());
 
+    app.use(
+        "*",
+        telemetryMiddleware(({ method, path }) =>
+            features.get(`${method} ${path}`)
+        )
+    );
+
     app.use("*", bindAuth(resolveAuth));
 
-    for (const routes of apiRoutes) {
-        app.route("/api", routes);
+    for (const [feature, routes] of apiRoutes) {
+        mount("/api", feature, routes);
     }
 
     // Per-request redirects carrying OAuth state; never reusable.
     app.use("/auth/*", cacheMiddleware());
-    app.route("/auth", authRoutes);
-    app.route("/auth", previewSignInRoutes);
+    mount("/auth", "auth", authRoutes);
+    mount("/auth", "auth", previewSignInRoutes);
 
-    app.route("/", entryRoutes);
+    mount("/", "entry", entryRoutes);
 
     app.onError(errorHandler);
 

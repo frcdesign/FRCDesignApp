@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+    endpointOf,
+    OAuthApi,
     OnshapeApi,
     OnshapeApiError,
     OnshapeRateLimitError,
-    OnshapeTimeoutError
+    type OnshapeRequest,
+    OnshapeTimeoutError,
+    setOnshapeObserver
 } from "./client";
 
 /** Minimal concrete client whose `_request` returns a canned response. */
@@ -117,5 +121,69 @@ describe("OnshapeApi error handling", () => {
         await expect(request).rejects.toBeInstanceOf(OnshapeApiError);
         await expect(request).rejects.not.toBeInstanceOf(OnshapeRateLimitError);
         await expect(request).rejects.toMatchObject({ status: 500 });
+    });
+});
+
+describe("endpointOf", () => {
+    it.each([
+        ["/documents/0123456789abcdef01234567", "/documents/:id"],
+        ["/documents/d/abc/w/def/elements", "/documents/d/:id/w/:id/elements"],
+        ["/thumbnails/d/a/v/b/s/300x300", "/thumbnails/d/:id/v/:id/s/300x300"],
+        [
+            "/assemblies/d/a/w/b/e/c/features/featureid/MxY%2F1",
+            "/assemblies/d/:id/w/:id/e/:id/features/featureid/:id"
+        ]
+    ])("names %s without its ids", (path, endpoint) => {
+        expect(endpointOf(path)).toBe(endpoint);
+    });
+});
+
+describe("the Onshape observer", () => {
+    const observed: OnshapeRequest[] = [];
+
+    function observe(...answers: (Response | Error)[]) {
+        observed.length = 0;
+        setOnshapeObserver((request) => observed.push(request));
+        const fetchMock = vi.fn();
+        for (const answer of answers) {
+            if (answer instanceof Error)
+                fetchMock.mockRejectedValueOnce(answer);
+            else fetchMock.mockResolvedValueOnce(answer);
+        }
+        vi.stubGlobal("fetch", fetchMock);
+        return new OAuthApi("old", () => Promise.resolve("new"));
+    }
+
+    afterEach(() => {
+        setOnshapeObserver(undefined);
+        vi.unstubAllGlobals();
+    });
+
+    it("is told of both requests of a call retried after a 401", async () => {
+        const api = observe(
+            new Response("", { status: 401 }),
+            Response.json({ ok: true })
+        );
+        await api.get("/documents/d/abc123/versions");
+        expect(observed).toEqual([
+            {
+                method: "GET",
+                endpoint: "/documents/d/:id/versions",
+                status: "401",
+                durationMs: expect.any(Number) as number
+            },
+            expect.objectContaining({ status: "200" })
+        ]);
+    });
+
+    it("is told of a request that never answered", async () => {
+        const timeout = new DOMException("too slow", "TimeoutError");
+        const api = observe(timeout, new Error("network"));
+        await expect(api.get("/x")).rejects.toThrow(OnshapeTimeoutError);
+        await expect(api.get("/x")).rejects.toThrow("network");
+        expect(observed.map((each) => each.status)).toEqual([
+            "timeout",
+            "failed"
+        ]);
     });
 });

@@ -38,7 +38,7 @@ import { reportJob } from "./jobs";
 import { planTasks } from "./tasks";
 import { trackVersionRun } from "../analytics/tracking";
 import { forgetChanges } from "./workspace-cache";
-import { failFastOnLongLimits } from "../../lib/workflow-steps";
+import { countWorkflow, failFastOnLongLimits } from "../../lib/workflow-steps";
 
 interface JobParamsBase {
     /** Whose Onshape session the run borrows; see the load workflow. */
@@ -116,7 +116,20 @@ export class VersionManagerWorkflow extends WorkflowEntrypoint<
     AppBindings,
     VersionJobParams
 > {
-    async run(
+    run(
+        event: WorkflowEvent<VersionJobParams>,
+        step: WorkflowStep
+    ): Promise<VersionJobResult> {
+        return countWorkflow(
+            this.env,
+            "version-manager",
+            "version-manager",
+            step,
+            (counted) => this.runJob(event, counted)
+        );
+    }
+
+    private async runJob(
         event: WorkflowEvent<VersionJobParams>,
         step: WorkflowStep
     ): Promise<VersionJobResult> {
