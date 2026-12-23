@@ -103,6 +103,20 @@
     document.querySelectorAll(".mate").forEach((b, j) => b.setAttribute("aria-pressed", String(j === state.selected)));
   }
 
+  // Draws a cosmetic thread on its face (THREAD_SHADER, from cosmetic-thread.ts)
+  function threaded(material, thread) {
+    const vector = (v) => ({ value: new THREE.Vector3(...v) });
+    const uniforms = { threadOrigin: vector(thread.origin), threadAxis: vector(thread.axis), threadXAxis: vector(thread.xAxis),
+      threadPitch: { value: thread.pitch }, threadDepth: { value: thread.depth } };
+    const after = (source, parts) => Object.entries(parts).reduce((code, [name, part]) => code.replace(`#include <${name}>`, (line) => `${line}\n${part}`), source);
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = after(shader.vertexShader, THREAD_SHADER.vertex);
+      shader.fragmentShader = after(shader.fragmentShader, THREAD_SHADER.fragment);
+    };
+    return material;
+  }
+
   function show(index) {
     const entries = state.data.parts;
     index = (index + entries.length) % entries.length;
@@ -130,8 +144,9 @@
       geometry.setIndex(new THREE.BufferAttribute(ints(p.indices), 1));
       const color = new THREE.Color().setRGB(p.color[0], p.color[1], p.color[2]).convertSRGBToLinear();
       const shine = mesh.metallic ? { specular: 0x5c5c5c, shininess: 48 } : { specular: 0x262626, shininess: 30 };
-      part.add(new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ color, ...shine,
-        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide })));
+      const material = new THREE.MeshPhongMaterial({ color, ...shine,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+      part.add(new THREE.Mesh(geometry, p.thread ? threaded(material, p.thread) : material));
     }
     edges = new THREE.Group();
     if (mesh.edges) {

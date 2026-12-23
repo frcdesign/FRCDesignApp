@@ -7,7 +7,8 @@
 
 import type { Value } from "../eval/values.ts";
 import { toPlain, type Body, type GeometryModel } from "../eval/geometry.ts";
-import { norm, sub, type Vec3 } from "../eval/vectors.ts";
+import { norm, sub, unit, type Vec3 } from "../eval/vectors.ts";
+import type { CosmeticThread } from "./cosmetic-thread.ts";
 
 export type Color = [number, number, number, number];
 
@@ -19,6 +20,8 @@ export interface Primitive {
     positions: number[];
     normals: number[];
     indices: number[];
+    /** Its faces' cosmetic thread */
+    thread?: CosmeticThread;
 }
 
 export interface MateConnector {
@@ -62,6 +65,22 @@ function mateConnectors(model: GeometryModel): MateConnector[] {
     }));
 }
 
+/** Each face's cosmetic thread, as std's `addCosmeticThreadAttribute` sets it, by the face's transient id. */
+function cosmeticThreads(model: GeometryModel): Map<string, CosmeticThread> {
+    const found = new Map<string, CosmeticThread>();
+    for (const { entity, name, value } of model.attributes) {
+        if (name !== "cosmeticThreadAttribute") continue;
+        const data = toPlain(value) as {
+            threadOriginCoordSys: { coordSystem: { origin: Vec3; xAxis: Vec3; zAxis: Vec3 } };
+            threadPitch: number;
+            tappedDepth: number;
+        };
+        const { origin, xAxis, zAxis } = data.threadOriginCoordSys.coordSystem;
+        found.set(entity, { origin, axis: unit(zAxis), xAxis: unit(xAxis), pitch: data.threadPitch, depth: data.tappedDepth });
+    }
+    return found;
+}
+
 const METALS = ["steel", "aluminum", "aluminium", "brass", "bronze", "iron", "titanium", "zinc", "copper", "metal"];
 
 /** Meshes a built part's parts, within a deflection relative to its size (`quality` > 1 finer). Fine enough to zoom into a preview's model. */
@@ -70,6 +89,7 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
     const bounds = boundsOf(model, parts);
     const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075 / quality;
     const groups = new Map<string, Primitive>();
+    const threads = cosmeticThreads(model);
     const edges: Vec3[][] = [];
     for (const body of parts) {
         const solid = body.shape!.solid!;
@@ -79,8 +99,9 @@ export function meshPart(model: GeometryModel, quality = 1): PartMesh {
             const color = colorOf(model.faceProperties.get(tid)?.get("APPEARANCE")) ?? bodyColor;
             const { positions, normals, indices } = meshes.get(model.entities.get(tid)!.handle)!;
             if (!indices.length) continue;
-            const key = color.join(",");
-            const group = groups.get(key) ?? { color, positions: [], normals: [], indices: [] };
+            const thread = threads.get(tid);
+            const key = JSON.stringify([color, thread]);
+            const group = groups.get(key) ?? { color, positions: [], normals: [], indices: [], ...(thread && { thread }) };
             groups.set(key, group);
             const base = group.positions.length / 3;
             for (const c of positions) group.positions.push(c);

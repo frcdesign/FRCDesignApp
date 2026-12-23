@@ -9,6 +9,10 @@ import path from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { PICTURE_VIEWS } from "../../src/cli/audit.ts";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
+import { type CosmeticThread, threadAt } from "../../src/cli/cosmetic-thread.ts";
+import { pageMesh } from "../../src/cli/page-mesh.ts";
+import { meshPart } from "../../src/cli/part-mesh.ts";
+import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
@@ -68,6 +72,41 @@ it.each([
     expect(Math.abs(hi[2] - lo[2] - overall / 1000)).toBeLessThan(0.05e-3);
     expect(Math.abs(hi[0] - lo[0] - headDiameter / 1000)).toBeLessThan(0.05e-3);
 }, 60_000);
+
+it("draws a screw's cosmetic thread as far up its shank as it's threaded, and a nut's in its bore", async () => {
+    const fasteners = await partSetStudios(config, "fasteners");
+    const mesh = (name: string, choices: Record<string, string>) => {
+        const ref = fasteners.find((each) => each.studio.name === name)!;
+        return meshPart(build(evaluator, ref, configuration(ref.studio, { size: "NO_10_32", ...choices })));
+    };
+    const screw = mesh("screw", { head: "SOCKET", length: "IN_3" });
+    const threads = screw.primitives.flatMap((primitive) => primitive.thread ?? []);
+    expect(threads).toHaveLength(1);
+    const thread = threads[0]!;
+    expect(thread.pitch).toBeCloseTo(0.0254 / 32, 9);
+    expect(thread.axis).toEqual([0, 0, 1]);
+    expect(thread.depth).toBeGreaterThan(0.02);
+    expect(thread.depth).toBeLessThan(0.03);
+    // The viewers draw it from the mesh file
+    expect(pageMesh(screw).primitives.flatMap((primitive) => primitive.thread ?? [])).toEqual([thread]);
+    const plain = { ...screw, primitives: screw.primitives.map((primitive) => ({ ...primitive, thread: undefined })) };
+    expect(draw(screw, "iso", 300).pixels).not.toEqual(draw(plain, "iso", 300).pixels);
+    // Too fine to see, it's left out rather than drawn as noise
+    expect(draw(screw, "iso", 70, 40).pixels).toEqual(draw(plain, "iso", 70, 40).pixels);
+
+    expect(mesh("nut", { type: "HEX" }).primitives.filter((primitive) => primitive.thread)).toHaveLength(1);
+}, 60_000);
+
+it("shades a cosmetic thread right-handed, and nothing past its ends", () => {
+    const thread: CosmeticThread = { origin: [0, 0, 0], axis: [0, 0, 1], xAxis: [1, 0, 0], pitch: 1, depth: 5 };
+    const start = threadAt(thread, 1, 0, 1.1)!;
+    // A quarter turn counterclockwise, seen from the end of its axis, rises a quarter pitch
+    const quarter = threadAt(thread, 0, 1, 1.35)!;
+    expect(quarter.tilt).toBeCloseTo(start.tilt, 9);
+    expect(quarter.shade).toBeCloseTo(start.shade, 9);
+    expect(threadAt(thread, 1, 0, -0.1)).toBeUndefined();
+    expect(threadAt(thread, 1, 0, 5.1)).toBeUndefined();
+});
 
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");

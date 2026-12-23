@@ -7,6 +7,7 @@
 
 import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
+import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
 import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
 import { EDGE_COLOR, type PartMesh } from "./part-mesh.ts";
 
@@ -39,6 +40,10 @@ interface Surface {
     normals: ArrayLike<number>;
     x: Float64Array;
     y: Float64Array;
+    positions: ArrayLike<number>;
+    thread?: CosmeticThread;
+    /** How strongly the thread shows at this scale */
+    strength: number;
 }
 
 /** The view's axes: right, up, and toward the viewer. */
@@ -103,14 +108,18 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
     // Depth first, so only each sample's nearest triangle is shaded
     const nearest = new Int32Array(nx * ny).fill(-1);
     const triangles: { a: number; b: number; c: number; surface: Surface }[] = [];
-    for (const { color, positions, normals, indices } of mesh.primitives) {
+    for (const { color, positions, normals, indices, thread } of mesh.primitives) {
         const count = positions.length / 3;
         const surface: Surface = {
             // Lit in linear light
             color: color.slice(0, 3).map((c) => c ** 2.2) as Vec3,
             normals,
             x: new Float64Array(count),
-            y: new Float64Array(count)
+            y: new Float64Array(count),
+            positions,
+            thread,
+            // A turn's height on the image, in pixels
+            strength: thread ? threadStrength((thread.pitch * fit * Math.hypot(dot(thread.axis, right), dot(thread.axis, up))) / supersample) : 0
         };
         const { x: sx, y: sy } = surface;
         const sz = new Float64Array(count);
@@ -153,7 +162,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         if (nearest[index]! < 0) continue;
         covered[index] = 1;
         const { a, b, c, surface } = triangles[nearest[index]!]!;
-        const { x: sx, y: sy, normals, color } = surface;
+        const { x: sx, y: sy, normals, color, positions, thread, strength } = surface;
         const gx = (index % nx) + 0.5;
         const gy = Math.floor(index / nx) + 0.5;
         const area = (sx[b]! - sx[a]!) * (sy[c]! - sy[a]!) - (sy[b]! - sy[a]!) * (sx[c]! - sx[a]!);
@@ -169,6 +178,24 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         n0 *= facing;
         n1 *= facing;
         n2 *= facing;
+        let shade = 1;
+        if (thread && strength > 0) {
+            const at = threadAt(
+                thread,
+                positions[a * 3]! * w0 + positions[b * 3]! * w1 + positions[c * 3]! * w2,
+                positions[a * 3 + 1]! * w0 + positions[b * 3 + 1]! * w1 + positions[c * 3 + 1]! * w2,
+                positions[a * 3 + 2]! * w0 + positions[b * 3 + 2]! * w1 + positions[c * 3 + 2]! * w2
+            );
+            if (at) {
+                // The axis is square to the face's normal
+                const tilt = at.tilt * strength;
+                const flank = Math.sqrt(1 + tilt * tilt);
+                n0 = (n0 + thread.axis[0] * tilt) / flank;
+                n1 = (n1 + thread.axis[1] * tilt) / flank;
+                n2 = (n2 + thread.axis[2] * tilt) / flank;
+                shade = 1 + (at.shade - 1) * strength;
+            }
+        }
         const diffuse =
             0.62 * clamp(n0 * lightA[0] + n1 * lightA[1] + n2 * lightA[2]) + 0.22 * clamp(n0 * lightB[0] + n1 * lightB[1] + n2 * lightB[2]);
         const ambient = 0.2 + 0.08 * Math.max(-1, Math.min(1, n2));
@@ -177,7 +204,7 @@ export function render(mesh: PartMesh, view = "iso", width = 640, height = width
         // To the 24th power on metal, and the 40th on the rest
         const specular = metallic ? highlight4 ** 3 * 0.45 : highlight4 ** 5 * 0.22;
         for (let k = 0; k < 3; k++) {
-            const base = color[k]! * (ambient + diffuse * (1 - 0.35 * metallic));
+            const base = color[k]! * shade * (ambient + diffuse * (1 - 0.35 * metallic));
             const tint = color[k]! * metallic + (1 - metallic);
             image[index * 3 + k] = encoded(clamp(base + specular * tint));
         }
