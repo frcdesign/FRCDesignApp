@@ -2,19 +2,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { InsertableOut } from "@backend/features/library/contract";
+import { UseSource } from "@backend/features/analytics/usage";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { SelectionMode } from "@backend/features/auto-assembly/contract";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import { ContextBar } from "../../../components/context-bar";
 import { SelectingActionBar } from "../../../components/selecting-action-bar";
-import { ParameterGrid } from "../../../components/parameter-input";
 import { apiGet, apiPost } from "../../../lib/api-client";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { queryClient } from "../../../lib/query-client";
-import {
-    configurationQueryKey,
-    insertLocationQueryKey
-} from "../../../lib/query-keys";
+import { insertLocationQueryKey } from "../../../lib/query-keys";
 import {
     type OnshapeSelection,
     useOnshapeSelection
@@ -25,7 +22,6 @@ import {
     setFastenTargets,
     useFastenPicks
 } from "../fasten-picks";
-import { enumParam } from "../../../../__test_utils__/configuration-fixtures";
 import { FastenMark } from "./fasten-mark";
 import { InsertMenuContent } from "./insert-menu";
 import { FastenSection } from "./fasten-section";
@@ -107,9 +103,7 @@ function seedInsertLocation(instanceId?: string) {
 
 function renderInMenu(insertable: InsertableOut) {
     return renderWithProviders(
-        <ParameterGrid>
-            <FastenSection insertable={insertable} />
-        </ParameterGrid>,
+        <FastenSection insertable={insertable} />,
         queryClient
     );
 }
@@ -121,6 +115,14 @@ function renderBar() {
 /** Passes the wait for the picks to settle, so a check that can be sent is. */
 const settlePicks = () =>
     act(() => vi.advanceTimersByTimeAsync(PICK_CHECK_DELAY_MS));
+
+const modeInput = (name: string) => screen.getByRole("radio", { name });
+
+/** The Fasten mode the menu shows. */
+const modeOn = () =>
+    screen
+        .getAllByRole<HTMLInputElement>("radio")
+        .find((input) => input.checked)?.labels?.[0].textContent;
 
 const preselection = () => screen.getByRole("button", { name: /Preselection/ });
 
@@ -166,35 +168,114 @@ describe("fasten picks", () => {
         expect(screen.queryByText("Edge 3")).toBeNull();
     });
 
-    it("picks faces, and edges to exclude, in faces mode", () => {
-        updateUiState({ fastenSelectionMode: SelectionMode.FACES });
+    it("picks faces, and edges to exclude, in faces mode", async () => {
         renderInMenu(SCREW);
+        await userEvent.click(modeInput("Faces"));
         selectInOnshape(face("JF1"), edge("JH1"));
 
         expect(useFastenPicks.getState().targets).toEqual([face("JF1")]);
         expect(screen.getByText("Edges to exclude")).toBeTruthy();
     });
 
-    it("drops its lists once Fasten is unticked, and opens again when ticked", async () => {
+    it("turns on Edges with a pick, and goes back to After insert without one", () => {
+        // Last used for faces, a face selected in passing still isn't one to fasten to
+        updateUiState({ fastenSelectionMode: SelectionMode.FACES });
         renderInMenu(SCREW);
-        expect(screen.getByText("Select by")).toBeTruthy();
-
-        await userEvent.click(screen.getByRole("checkbox"));
-        expect(getUiState().fasten).toBe(false);
-        expect(screen.queryByText("Select by")).toBeNull();
-
-        await userEvent.click(screen.getByRole("checkbox"));
-        expect(screen.getByText("Select by")).toBeTruthy();
-    });
-
-    it("keeps taking picks while folded from its header", async () => {
-        renderInMenu(SCREW);
-        const header = document.querySelector("[data-group-header]");
-        await userEvent.click(header as HTMLElement);
-        expect(screen.getByRole("checkbox", { name: "Fasten" })).toBeTruthy();
+        expect(modeOn()).toBe("After insert");
+        selectInOnshape(face("JF1"));
+        expect(modeOn()).toBe("After insert");
 
         selectInOnshape(edge("JH1"));
+        expect(modeOn()).toBe("Edges");
+        expect(getUiState().fastenSelectionMode).toBe(SelectionMode.LOCATIONS);
+
+        // Deselected in Onshape
+        act(() => useOnshapeSelection.getState().receive([]));
+        expect(modeOn()).toBe("After insert");
+    });
+
+    it("keeps a mode someone chose when its picks run out, and limits picks to it", async () => {
+        renderInMenu(SCREW);
+        await userEvent.click(modeInput("Faces"));
+        expect(useOnshapeSelection.getState().active).toBe(
+            "insert-fasten-targets"
+        );
+        selectInOnshape(face("JF1"));
+        act(() => useOnshapeSelection.getState().receive([]));
+        expect(modeOn()).toBe("Faces");
+
+        await userEvent.click(modeInput("After insert"));
+        expect(useOnshapeSelection.getState().active).toBeUndefined();
+        selectInOnshape(edge("JH1"));
+        expect(modeOn()).toBe("Edges");
+    });
+
+    it("takes no picks while Off, and keeps those it had", async () => {
+        renderInMenu(SCREW);
+        selectInOnshape(edge("JH1"));
+        await userEvent.click(modeInput("Off"));
+        expect(getUiState().fasten).toBe(false);
+        selectInOnshape(edge("JH2"));
         expect(useFastenPicks.getState().targets).toEqual([edge("JH1")]);
+
+        await userEvent.click(modeInput("Edges"));
+        expect(screen.getByText("Edge 1")).toBeTruthy();
+    });
+
+    it("inserts from Edges only once an edge is picked, and from the rest as they say", async () => {
+        const addedWith = () =>
+            vi
+                .mocked(apiPost)
+                .mock.calls.filter(([path]) =>
+                    path.startsWith("/add-to-assembly")
+                )
+                .map(([, options]) => options?.body);
+        const openMenu = () =>
+            renderWithProviders(
+                <InsertMenuContent
+                    insertable={{ ...SCREW, isConfigurable: false }}
+                    onDone={vi.fn()}
+                    source={UseSource.BROWSE}
+                />,
+                queryClient
+            );
+        const insert = () =>
+            userEvent.click(screen.getByRole("button", { name: "Insert" }));
+
+        vi.mocked(apiGet).mockImplementation((path) =>
+            path.includes("configuration")
+                ? Promise.resolve({ parameters: [], records: [] })
+                : new Promise(() => undefined)
+        );
+        const { unmount } = openMenu();
+        await insert();
+        await waitFor(() => expect(addedWith()).toHaveLength(1));
+        expect(addedWith()[0]).toMatchObject({ fasten: true, targets: [] });
+
+        await userEvent.click(modeInput("Edges"));
+        await insert();
+        expect(addedWith()).toHaveLength(1);
+        expect(await screen.findByText("Select a circular edge.")).toBeTruthy();
+
+        selectInOnshape(edge("JH1"));
+        await insert();
+        await waitFor(() => expect(addedWith()).toHaveLength(2));
+        expect(addedWith()[1]).toMatchObject({
+            fasten: true,
+            targets: [{ entityId: "JH1" }]
+        });
+
+        await userEvent.click(modeInput("Off"));
+        await insert();
+        await waitFor(() => expect(addedWith()).toHaveLength(3));
+        expect(addedWith()[2]).toMatchObject({ fasten: false, targets: [] });
+
+        // The next menu doesn't open waiting for a pick
+        act(() => clearFastenPicks());
+        await userEvent.click(modeInput("Edges"));
+        unmount();
+        openMenu();
+        expect(modeOn()).toBe("After insert");
     });
 
     it("marks a part that can fasten, filled while picks are held for it", async () => {
@@ -223,46 +304,6 @@ describe("fasten picks", () => {
         useOnshapeLaunch.setState({ elementType: ElementType.PART_STUDIO });
         renderWithProviders(<FastenMark insertable={SCREW} />, queryClient);
         expect(document.querySelector("svg")).toBeNull();
-    });
-
-    it("groups the menu's configuration beside Fasten, and only there", async () => {
-        const configuration = {
-            parameters: [enumParam("size", ["small", "large"])],
-            records: []
-        };
-        queryClient.setQueryData(
-            configurationQueryKey("ins", "mv"),
-            configuration
-        );
-        queryClient.setQueryData(
-            configurationQueryKey("tube", "mv"),
-            configuration
-        );
-        const menu = (insertable: InsertableOut) => (
-            <InsertMenuContent
-                insertable={insertable}
-                onDone={vi.fn()}
-                source={"library" as never}
-            />
-        );
-        const { unmount } = renderWithProviders(menu(SCREW), queryClient);
-        const title = screen.getByText("Configuration");
-        expect(
-            title.compareDocumentPosition(screen.getByText("Fasten")) &
-                Node.DOCUMENT_POSITION_FOLLOWING
-        ).toBeTruthy();
-        // Folded, its rows are hidden, not gone
-        const size = () =>
-            screen.queryByRole("textbox", { name: "size" }) ??
-            screen.queryByRole("combobox", { name: "size" });
-        expect(size()).toBeTruthy();
-        await userEvent.click(title);
-        expect(size()).toBeNull();
-        unmount();
-
-        renderWithProviders(menu(TUBE), queryClient);
-        expect(screen.queryByText("Configuration")).toBeNull();
-        expect(screen.getByLabelText("size")).toBeTruthy();
     });
 
     it("has no section for a part that can't fasten, or in a Part Studio", () => {
@@ -418,9 +459,7 @@ describe("fasten picks", () => {
         rerender(
             <>
                 <ContextBar isLibrary />
-                <ParameterGrid>
-                    <FastenSection insertable={SCREW} />
-                </ParameterGrid>
+                <FastenSection insertable={SCREW} />
             </>
         );
         expect(document.querySelectorAll("[data-focused]")).toHaveLength(1);

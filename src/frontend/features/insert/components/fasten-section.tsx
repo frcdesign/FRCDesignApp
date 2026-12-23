@@ -1,4 +1,12 @@
-import { ReactNode, useMemo } from "react";
+import {
+    Box,
+    Group,
+    SegmentedControl,
+    Stack,
+    Text,
+    useMantineTheme
+} from "@mantine/core";
+import { ReactNode, useEffect, useMemo } from "react";
 import { InsertableOut } from "@backend/features/library/contract";
 import {
     type PickCheckIn,
@@ -8,11 +16,12 @@ import {
     type EnumParameter,
     ParameterType
 } from "@backend/features/configurations/contract";
+import { FullWidthRow } from "../../../components/parameter-group";
+import { InfoTooltip } from "../../../components/info-tooltip";
 import {
-    FullWidthRow,
-    ParameterGroup
-} from "../../../components/parameter-group";
-import { ParameterInput } from "../../../components/parameter-input";
+    ParameterGrid,
+    ParameterInput
+} from "../../../components/parameter-input";
 import { QueryList } from "../../../components/query-list";
 import { Callout } from "../../../components/callout";
 import { Status } from "../../../lib/status";
@@ -24,17 +33,22 @@ import {
     selectionKey,
     toSelectedEntities
 } from "../../../lib/selection";
+import styles from "../../../lib/styles.module.css";
 import { updateUiState, useUiState } from "../../../lib/ui-state";
 import { m } from "../../../paraglide/messages";
 import { usePickProblems } from "../../auto-assembly/queries";
 import { useCanFasten } from "../insert-hooks";
 import {
     acceptsTarget,
+    chooseFastenMode,
+    FastenMode,
+    stopPicking,
     targetFilter,
     FASTEN_EXCLUDED_LIST,
     FASTEN_TARGETS_LIST,
     setFastenExcluded,
     setFastenTargets,
+    useFastenMode,
     useFastenPicks,
     useFastenPicksForMode
 } from "../fasten-picks";
@@ -58,31 +72,117 @@ interface FastenSectionProps {
 }
 
 /**
- * In the insert menu's `ParameterGrid`: whether an insert into the open
- * assembly also fastens the part, and what it fastens to. Nothing for a part
- * that can't fasten.
+ * Pinned above the insert menu's footer: how an insert into the open assembly
+ * fastens the part, and what it fastens to. Nothing for a part that can't
+ * fasten.
  */
 export function FastenSection(props: FastenSectionProps): ReactNode {
     const canFasten = useCanFasten(props.insertable);
-    const fasten = useUiState((state) => state.fasten);
+    const mode = useFastenMode();
+    const { primaryColor } = useMantineTheme();
+
+    // The next menu starts from what's picked
+    useEffect(() => stopPicking, []);
+
     if (!canFasten) {
         return null;
     }
+    const isAfterInsert = mode === FastenMode.AFTER_INSERT;
+    const selectionMode =
+        mode === FastenMode.FACES
+            ? SelectionMode.FACES
+            : SelectionMode.LOCATIONS;
+
+    const onTargetsChange = (targets: OnshapeSelection[]) => {
+        // An edge picked after Faces was last used turns on Edges
+        updateUiState({ fastenSelectionMode: selectionMode });
+        setFastenTargets(targets);
+    };
+
     return (
-        <ParameterGroup
-            title={m.placementFasten()}
-            checked={fasten}
-            onCheckedChange={(checked) => updateUiState({ fasten: checked })}
+        <Stack
+            p="sm"
+            gap="sm"
+            // In a short panel the configuration shrinks first, then its picks scroll
+            flex="0 0.001 auto"
+            mih={0}
+            mah="30dvh"
+            className={`${styles.frame} ${styles.dividerTop}`}
         >
-            <FastenPicks />
-        </ParameterGroup>
+            <Group gap="xs" wrap="wrap" className={styles.noShrink}>
+                <Text size="sm" fw={600}>
+                    {m.placementFasten()}
+                </Text>
+                <InfoTooltip label={m.fastenModeInfo()} />
+                <SegmentedControl
+                    size="xs"
+                    // Onto its own line where it would be clipped
+                    flex="1 0 auto"
+                    color={primaryColor}
+                    autoContrast
+                    value={mode}
+                    onChange={chooseFastenMode}
+                    data={[
+                        { value: FastenMode.OFF, label: m.fastenModeOff() },
+                        {
+                            value: FastenMode.AFTER_INSERT,
+                            label: m.fastenModeAfterInsert()
+                        },
+                        { value: FastenMode.EDGES, label: m.fastenModeEdges() },
+                        { value: FastenMode.FACES, label: m.fastenFaces() }
+                    ]}
+                />
+            </Group>
+            {mode !== FastenMode.OFF && (
+                // Hidden by display alone: its list still takes picks, which turn on Edges
+                <Box
+                    display={isAfterInsert ? "none" : undefined}
+                    mih={0}
+                    style={{ overflowY: "auto" }}
+                >
+                    <ParameterGrid>
+                        <FastenLists
+                            mode={selectionMode}
+                            onTargetsChange={onTargetsChange}
+                        />
+                    </ParameterGrid>
+                </Box>
+            )}
+        </Stack>
     );
 }
 
-/** What an insert and fasten mates to: how it's picked, and the query lists taking the picks. */
+/** Preselection's picks: how they're picked, and the query lists taking them. */
 export function FastenPicks(): ReactNode {
-    const assembly = useTargetAssembly();
     const mode = useUiState((state) => state.fastenSelectionMode);
+    return (
+        <>
+            <ParameterInput
+                parameter={SELECT_BY}
+                value={mode}
+                selection={{}}
+                parameters={PARAMETERS}
+                onValueChange={(value) =>
+                    value !== undefined &&
+                    updateUiState({
+                        fastenSelectionMode: value as SelectionMode
+                    })
+                }
+            />
+            <FastenLists mode={mode} onTargetsChange={setFastenTargets} />
+        </>
+    );
+}
+
+interface FastenListsProps {
+    mode: SelectionMode;
+    onTargetsChange: (targets: OnshapeSelection[]) => void;
+}
+
+/** The query lists of what an insert and fasten mates to. */
+function FastenLists(props: FastenListsProps): ReactNode {
+    const { mode, onTargetsChange } = props;
+    const assembly = useTargetAssembly();
     const targets = useFastenPicks((state) => state.targets);
     const excluded = useFastenPicks((state) => state.excluded);
     const isFaces = mode === SelectionMode.FACES;
@@ -119,18 +219,6 @@ export function FastenPicks(): ReactNode {
                     <Callout status={Status.ERROR} text={hold} />
                 </FullWidthRow>
             )}
-            <ParameterInput
-                parameter={SELECT_BY}
-                value={mode}
-                selection={{}}
-                parameters={PARAMETERS}
-                onValueChange={(value) =>
-                    value !== undefined &&
-                    updateUiState({
-                        fastenSelectionMode: value as SelectionMode
-                    })
-                }
-            />
             <FullWidthRow>
                 <QueryList
                     id={FASTEN_TARGETS_LIST}
@@ -138,7 +226,7 @@ export function FastenPicks(): ReactNode {
                     isPassive
                     label={isFaces ? m.fastenFaces() : m.fastenCircularEdges()}
                     entities={targets}
-                    onChange={setFastenTargets}
+                    onChange={onTargetsChange}
                     accepts={acceptsTarget(mode)}
                     filter={targetFilter(mode)}
                     autoFocus
