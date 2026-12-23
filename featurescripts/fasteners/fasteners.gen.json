@@ -20526,7 +20526,10 @@
       "name": "Rivet",
       "feature": "fastenerRivet",
       "mateConnector": "mateConnector",
-      "location": null,
+      "location": {
+        "documentId": "77461d97ef7c9d816f0c7351",
+        "elementId": "812eb2b6c1ab2d562e7e892b"
+      },
       "records": [
         {
           "values": {
