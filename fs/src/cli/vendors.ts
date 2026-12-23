@@ -1,22 +1,21 @@
-// Every part set's vendors: the table in docs/featurescripts/featurescript-style.md ("Vendor ids and names"), which a
-// test checks against this.
+// The vendors part sets share, spelled as the released sets (bearings, bushings, bearing hats) spell them.
 import { Enum } from "./tables.ts";
 
 export interface Vendor {
     /** The option id in every part set's vendor enum. */
     id: string;
-    /** The option's name, and the part's Vendor property. */
+    /** The option's name. */
     name: string;
-    /** Who the vendor is, spelled out. */
+    /** Who the vendor is, spelled out: the part's Vendor property. */
     company: string;
 }
 
 export const VENDORS = {
     WCP: { id: "WCP", name: "WCP", company: "West Coast Products" },
-    AM: { id: "AM", name: "AndyMark", company: "AndyMark" },
+    ANDYMARK: { id: "ANDYMARK", name: "AndyMark", company: "AndyMark" },
     REV: { id: "REV", name: "REV", company: "REV Robotics" },
-    TTB: { id: "TTB", name: "ThriftyBot", company: "The Thrifty Bot" },
-    SWYFT: { id: "SWYFT", name: "Swyft", company: "Swyft Robotics" },
+    THRIFTYBOT: { id: "THRIFTYBOT", name: "ThriftyBot", company: "The Thrifty Bot" },
+    SWYFT: { id: "SWYFT", name: "Swyft", company: "SWYFT Robotics" },
     SDS: { id: "SDS", name: "SDS", company: "Swerve Drive Specialties" },
     LAI: { id: "LAI", name: "LAI", company: "Last Anvil Innovations" },
     CTRE: { id: "CTRE", name: "CTRE", company: "CTR Electronics" },
