@@ -346,8 +346,8 @@ and keeps only its example in the frontend document:
 3. The record names the example: its tab, its microversion, and both
    thumbnails as Onshape renders them. Staging's record takes them from the
    frontend workspace; production's from the frontend version it adds from.
-   Onshape may not have rendered an example made moments ago. The record then
-   goes without thumbnails.
+   An example the release just made is empty, so the record names it without
+   thumbnails. So does one Onshape has no thumbnail of.
 4. A release on staging is soft. Once it reaches main, `fs publish` versions the
    frontend, holding back a feature whose example has no features, so an
    empty example is never in a frontend version. It posts each feature's
@@ -631,7 +631,7 @@ short has little use for them.
 | An example is renamed, moved or deleted         | `NO_EXAMPLE`, or the next Part Studio in its folder | Name it for the feature, or move it after it; release again |
 | An example is left empty                        | `fs publish` holds the feature back                 | Model it                                                    |
 | An example is modeled after its release         | The old thumbnail                                   | Release again, or `fs post`                                 |
-| Onshape has no thumbnail of an example yet      | The popup shows no picture, or the last one it had  | `fs publish`, or `fs post`                                  |
+| An example is empty, or has no thumbnail        | The popup shows no picture, or the last one it had  | `fs publish`, or `fs post`                                  |
 | A record has no icon                            | `NO_ICON`; the generic icon                         | Its next release writes it                                  |
 | A feature is new to the list                    | Last, under **Other**, with `NO_CATEGORY`           | Add it to `categories.ts`                                   |
 | A library tab with a suggestion is remade       | Its new part has no suggestion                      | Set it in the part's admin card                             |

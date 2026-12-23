@@ -713,7 +713,7 @@ side (`fs/src/cli/frontend.ts`):
   one after its studio in the same folder; otherwise the first Part Studio after its studio in its folder, so features
   sharing an example sit before it in one folder. Deprecated tabs and folders are skipped. A feature with none gets an
   empty one, named for it, at the top level, and `fs publish` holds it back until the example has features, so an empty
-  example is never in a frontend version. Its record names the example, with both its thumbnails.
+  example is never in a frontend version. Its record names the example, with both its thumbnails unless the release just made it.
 - **The icon**, which its record holds: the `.svg` its `"Icon"` imports, itself or through a studio it imports (as
   `core/robotFeature.fs` exports `RobotIcon`, the robot icon of features without their own). A feature with none
   gets `default_icon` in `fs.toml` (here `core/robotIcon.svg`, the robot icon); only with neither has it none,
@@ -765,8 +765,9 @@ first builds the set's Part Studios in the backend's main workspace (see [parts.
 A FeatureScript's record holds what the app shows of it (above), its Feature Studio in the frontend and in the
 version, its icon's SVG, and its example: the Part Studio's tab and microversion, and its small and large thumbnails as
 Onshape renders them. Staging's example is the frontend workspace's, and production's the frontend version's, falling
-back to the workspace's thumbnail where the version's fails. An example Onshape has no thumbnail of yet, as one a first
-release just made may not have, goes without, and the release says so. `fs publish` posts each feature's record to staging again
+back to the workspace's thumbnail where the version's fails. The empty example a first
+release makes goes without thumbnails, taken from Onshape's answer to making it, as the list of tabs can lag behind.
+One Onshape has no thumbnail of goes without too, and `fs` says so. `fs publish` posts each feature's record to staging again
 too, so staging shows the example as modeled since its soft release. A deprecation's says `deprecated: true`, with no
 example.
 

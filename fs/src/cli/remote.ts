@@ -150,8 +150,8 @@ export interface Remote {
     hasFeatures(instance: InstancePath, elementId: string): Promise<boolean>;
     /** The id of a Part Studio's one feature of a type, or undefined without one. */
     featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined>;
-    /** Creates an empty Part Studio at the top level; returns its element id. */
-    createPartStudio(instance: InstancePath, name: string): Promise<string>;
+    /** Creates an empty Part Studio at the top level. */
+    createPartStudio(instance: InstancePath, name: string): Promise<RemoteStudio>;
     /** Makes a configured Part Studio in a workspace, from a Feature Studio there (4 or 5 calls). */
     buildStudio(
         instance: InstancePath,
@@ -299,8 +299,9 @@ export class OnshapeRemote implements Remote {
         return features.find((feature) => feature.featureType === featureType)?.featureId;
     }
 
-    async createPartStudio(instance: InstancePath, name: string): Promise<string> {
-        return (await createPartStudio(this.api, instance, name)).id;
+    async createPartStudio(instance: InstancePath, name: string): Promise<RemoteStudio> {
+        const response = await createPartStudio(this.api, instance, name);
+        return new RemoteStudio(response.id, response.name, response.microversionId);
     }
 
     async buildStudio(

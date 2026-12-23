@@ -70,9 +70,9 @@ export class FakeOnshape implements Remote {
     pulls = 0;
     /** Every API call made, by method */
     calls = new Calls();
-    /** How many listings leave out a Feature Studio just created, as Onshape's can. */
+    /** How many listings leave out a studio just created, as Onshape's can. */
     listingLag = 0;
-    private unlisted = new Map<string, number>();
+    unlisted = new Map<string, number>();
     foldersError: Error | null = null;
     /** (document id, instance id) -> element id -> image tab */
     imageTabs = new Map<string, Map<string, FakeImage>>();
@@ -151,13 +151,16 @@ export class FakeOnshape implements Remote {
 
     // Remote
 
+    /** Whether a listing holds a studio, counting down its lag. */
+    private isListed(elementId: string): boolean {
+        const lag = this.unlisted.get(elementId) ?? 0;
+        if (lag > 0) this.unlisted.set(elementId, lag - 1);
+        return lag === 0;
+    }
+
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
         this.calls.add("list_studios");
-        const listed = [...this.studios(instance.documentId, instance.instanceId)].filter(([id]) => {
-            const lag = this.unlisted.get(id) ?? 0;
-            if (lag > 0) this.unlisted.set(id, lag - 1);
-            return lag === 0;
-        });
+        const listed = [...this.studios(instance.documentId, instance.instanceId)].filter(([id]) => this.isListed(id));
         return listed.map(([id, studio]) => new RemoteStudio(id, studio.name, studio.mv));
     }
 
@@ -364,7 +367,7 @@ export class FakeOnshape implements Remote {
             ...[...this.studios(instance.documentId, instance.instanceId)].map(
                 ([id, studio]) => new FrontendTab(id, studio.name, "FEATURESTUDIO", studio.folders)
             ),
-            ...[...(this.partStudios.get(at) ?? [])].map(
+            ...[...(this.partStudios.get(at) ?? [])].filter(([, id]) => this.isListed(id)).map(
                 ([name, id]) => new FrontendTab(id, name, "PARTSTUDIO", this.partStudioFolders.get(id) ?? [])
             ),
             ...[...this.images(instance.documentId, instance.instanceId)].map(([id, image]) => new FrontendTab(id, image.name, "BLOB")),
@@ -396,9 +399,11 @@ export class FakeOnshape implements Remote {
         return "F" + elementId;
     }
 
-    async createPartStudio(instance: InstancePath, name: string): Promise<string> {
+    async createPartStudio(instance: InstancePath, name: string): Promise<RemoteStudio> {
         this.calls.add("create_part_studio");
-        return this.addPartStudio(name, [], instance.documentId, instance.instanceId);
+        const id = this.addPartStudio(name, [], instance.documentId, instance.instanceId);
+        if (this.listingLag > 0) this.unlisted.set(id, this.listingLag);
+        return new RemoteStudio(id, name, this.partStudioMvs.get(id) ?? "m" + id);
     }
 
     async readFile(instance: InstancePath, name: string): Promise<Uint8Array | null> {

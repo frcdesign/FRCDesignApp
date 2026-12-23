@@ -213,9 +213,9 @@ the app makes of them.
 
 - The element thumbnail endpoint is unreliable in its version form and reliable
   in its workspace form — _observed_.
-- A Part Studio just made may have no thumbnail for its first seconds: the
-  workspace form answered 404, "No thumbnail found with that ID.", 1.4 s after
-  one was made, and answered 1.9 s after another — _observed_.
+- An empty Part Studio may have no thumbnail: the workspace form answered 404,
+  "No thumbnail found with that ID.", moments after one was made, and still
+  hours later — _observed_.
 - Asked with `Accept: image/*`, a thumbnail still rendering answers 406 rather
   than 404; `*/*` gets the 404 — _observed_.
 - **A configuration's thumbnail.** On a version, `insertables` with
