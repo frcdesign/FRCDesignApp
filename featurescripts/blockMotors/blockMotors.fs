@@ -52,16 +52,17 @@ export const blockMotor = defineFeature(function(context is Context, id is Id, d
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
-        setMotorProperties(context, body, BLOCK_MOTORS[definition.motor]);
+        setMotorProperties(context, body, BLOCK_MOTORS[definition.motor], definition.powerpoleBoard);
     });
 
-function setMotorProperties(context is Context, body is Query, motor is map)
+function setMotorProperties(context is Context, body is Query, motor is map, powerpoleBoard is boolean)
 {
+    const boardMass = powerpoleBoard && motor.boardMass != undefined ? motor.boardMass : 0 * kilogram;
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : motor.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : motor.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : motor.partNumber });
     // Its housing's; its published weight overrides what that would weigh
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : ALUMINUM });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : motor.mass });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : motor.mass + boardMass });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
 }
