@@ -1,192 +1,124 @@
 /**
- * Mecanum and vectored intake wheels, built by `buildMecanumWheel` (mecanumWheel.fs): AndyMark's HD, SR and MK mecanum
- * wheels, and AndyMark's, The Thrifty Bot's and WCP's vectored intake wheels. Each is every solid of its vendor's STEP
- * file, measured once by `lib/measureMecanum.ts` into `vendor/mecanum/`, and those it couldn't, measured by hand
- * (`HAND_MEASURED`).
+ * Mecanum and vectored intake wheels, built by `buildRollerWheel` (rollerWheel.fs): AndyMark's HD, SR and MK mecanum
+ * wheels, and AndyMark's, The Thrifty Bot's and WCP's vectored intake wheels.
  */
 
-import { fsFields } from "../../../fs/src/cli/part-sets.ts";
-import { number, string } from "../../../fs/src/cli/tables.ts";
-import { definitionFiles, modulePath } from "../../../fs/src/cli/definitions.ts";
-import { dirname, join } from "../../../fs/src/util/path.ts";
-import { sectionEntity, type SectionEntity } from "../../core/lib/sections.ts";
 import type { WheelKind } from "./kind.ts";
-import { HAND_MEASURED } from "./mecanumHand.ts";
+import { rollerWheelFields, type RollerWheel } from "./rollers.ts";
 
-type Vec = [number, number, number];
-type Face = SectionEntity[][];
+/** How a hand's rollers lean. AndyMark's and WCP's left hands lean one way, and The Thrifty Bot's the other. */
+const LEFT = 45;
+const RIGHT = -45;
 
-/** An extrude of a section in its frame's XY plane, from `bottom` to `top` along its Z. */
-export interface Prism {
-    bottom: number;
-    top: number;
-    faces: Face[];
-}
+type Hand = (tilt: number) => RollerWheel;
 
-/**
- * A shape in a solid's frame, in mm: the revolve of `revolve`, a profile in its XZ plane, X across its axis and Z along
- * it (sketched as (x, z)), turned all the way or `angle` degrees from X towards Y, or the union of the prisms in
- * `extrude`.
- */
-export type MecanumShape = { revolve: Face[]; angle?: number } | { extrude: Prism[] };
+const row = (radius: number, count: number, tilt: number) => [{ radius, z: 0, count, angle: 0, tilt }];
 
-/**
- * A cut or common shape placed in its own frame, in the wheel's, with `copies` spaced round the wheel's axis: a
- * roller's cradle, turned about the roller's axis, cut from a hub.
- */
-export interface PlacedShape {
-    shape: MecanumShape;
-    origin: Vec;
-    x: Vec;
-    z: Vec;
-    copies: number;
-}
+/** AndyMark's 4 in HD mecanum wheel: a molded hub between steel plates. Its bores' models differ in width too. */
+const hd4 =
+    (across: number, width: number, volume: number): Hand =>
+    (tilt) => ({
+        diameter: 101.6,
+        width,
+        volume,
+        roller: { radius: 9.525, endRadius: 6.85, half: 22.225, axleRadius: 2.381, axleHalf: 26.5 },
+        rows: row(41.275, 9, tilt),
+        hub: [[0, width / 2], [27.78, width / 2], [27.78, 0]],
+        windows: { inner: 13, outer: 24.5, spoke: 4, count: 6, angle: 30 },
+        bore: { shape: "hex", across },
+        plate: { inner: 25.52, outer: 46.5, bottom: 21.285, top: 23.571 },
+        arm: { start: 22.6, end: 24.886, inner: 8, outer: 3.9 }
+    });
 
-/** One of a model's solids, and its copies round the wheel's axis, in the wheel's frame: its axis on Z, its middle at the origin. */
-export interface MecanumSolid {
-    /** The solid's index in its STEP file, and what it's called, where it was measured by hand. */
-    index: number;
-    name?: string;
-    color?: string;
-    volume: number;
-    shape: MecanumShape;
-    /** Its frame: where its origin is, and its X and Z axes. */
-    origin: Vec;
-    x: Vec;
-    z: Vec;
-    /** How many copies are spaced round the wheel's axis, this one first. */
-    copies: number;
-    /** What's cut from it: prisms in its frame, or shapes placed in their own. */
-    cuts?: (Prism | PlacedShape)[];
-    /** A shape it's cut down to, in its frame or placed in its own: a nut's chamfered hex, say. */
-    common?: MecanumShape | PlacedShape;
-    /** Whether it's a roller, colored as the wheel's rollers. Otherwise, a tilted turned solid as wide as one is. */
-    roller?: boolean;
-    /** Whether it's part of a molded hub between metal plates, colored as the wheel's `moldedColor`. */
-    molded?: boolean;
-}
-
-export interface MecanumModel {
-    diameter: number;
-    width: number;
-    /** Every solid's volume, in mm³. */
-    volume: number;
-    /** The wheel's frame in the file's: its middle, and its X, Y and Z axes. */
-    fileFrame: { center: Vec; axes: [Vec, Vec, Vec] };
-    solids: MecanumSolid[];
-}
-
-const FOLDER = join(dirname(dirname(modulePath(import.meta.url))), "vendor", "mecanum");
-
-export function mecanumModel(model: string): MecanumModel {
-    return JSON.parse(definitionFiles().readText(join(FOLDER, `${model.replace("/", "-")}.json`))) as MecanumModel;
-}
-
-/** Every solid of a model: what was measured of its STEP file, and what was measured by hand. */
-export function mecanumSolids(model: string): MecanumSolid[] {
-    return [...mecanumModel(model).solids, ...(HAND_MEASURED[model] ?? [])];
-}
-
-const vector = (v: readonly number[]): string => `vector(${v.map((c) => number(c)).join(", ")})`;
-
-/** A shape's fields, with `extra` fields added. */
-const withFields = (shape: string, extra: Record<string, string>): string =>
-    shape.replace(/\s*}$/, ", " + Object.entries(extra).map(([key, value]) => `${string(key)} : ${value}`).join(", ") + " }");
-
-const frameFields = (placed: { origin: Vec; x: Vec; z: Vec; copies: number }): Record<string, string> => ({
-    origin: vector(placed.origin),
-    x: vector(placed.x),
-    z: vector(placed.z),
-    copies: String(placed.copies)
+/** AndyMark's 6 in SR mecanum wheel: two dished steel plates back to back, round a bearing. */
+const sr6: Hand = (tilt) => ({
+    diameter: 151.777,
+    width: 52.388,
+    volume: 312861.387,
+    roller: { radius: 9.74, endRadius: 8.03, half: 21.59, axleRadius: 2.363, axleHalf: 29 },
+    rows: row(66.144, 15, tilt),
+    hub: [[0, 3.175], [28.2, 3.175], [44, 24.6], [53, 24.6], [53, 20.6], [46.5, 20.6], [31.5, 0]],
+    bore: { shape: "round", across: 28.575 },
+    // As far out as its rivets' heads, which are left out
+    plate: { inner: 42.88, outer: 70.39, bottom: 23.019, top: 26.194 },
+    arm: { start: 22.1, end: 25.275, inner: 11.3, outer: 3.7 }
 });
 
-/** A cut's or common's fields: each prism of an extrude its own, where it's placed. */
-function placedFields(shape: Prism | MecanumShape | PlacedShape): string[] {
-    if ("faces" in shape) return shapeFields({ extrude: [shape] });
-    if ("shape" in shape) return shapeFields(shape.shape).map((each) => withFields(each, frameFields(shape)));
-    return shapeFields(shape);
-}
-/** Where an entity starts and ends. */
-function ends(entity: SectionEntity): [[number, number], [number, number]] | undefined {
-    if ("line" in entity) return [[entity.line[0], entity.line[1]], [entity.line[2], entity.line[3]]];
-    if ("arc" in entity) return [[entity.arc[0], entity.arc[1]], [entity.arc[4], entity.arc[5]]];
-    if ("spline" in entity) return [entity.spline[0]!, entity.spline.at(-1)!];
-    return undefined;
-}
+/** AndyMark's 8 in MK mecanum wheel: a molded hub between steel plates, round a bearing. */
+const mk8: Hand = (tilt) => ({
+    diameter: 203.2,
+    width: 88.9,
+    volume: 1096126.483,
+    roller: { radius: 15.875, endRadius: 12.28, half: 36.83, axleRadius: 3.226, axleHalf: 44 },
+    rows: row(85.725, 12, tilt),
+    hub: [[0, 44.45], [25.1, 44.45], [25.1, 37.2], [52, 37.2], [52, 0]],
+    windows: { inner: 27, outer: 45.3, spoke: 8, count: 6, angle: 30 },
+    bore: { shape: "round", across: 28.575 },
+    plate: { inner: 50.8, outer: 87.51, bottom: 35.53, top: 38.855 },
+    arm: { start: 38.1, end: 41.275, inner: 19.05, outer: 7.5 }
+});
 
-/** `entity`, starting at `start`. */
-function startingAt(entity: SectionEntity, [x, y]: [number, number]): SectionEntity {
-    if ("line" in entity) return { line: [x, y, entity.line[2], entity.line[3]] };
-    if ("arc" in entity) return { arc: [x, y, ...(entity.arc.slice(2) as [number, number, number, number])] };
-    if ("spline" in entity) return { spline: [[x, y], ...entity.spline.slice(1)] };
-    return entity;
-}
+/** AndyMark's 2.25 in HD vectored intake wheel: a molded hub between steel plates. */
+const hd225: Hand = (tilt) => ({
+    diameter: 57.15,
+    width: 44.45,
+    volume: 54694.917,
+    roller: { radius: 7.938, endRadius: 4.45, half: 18.542, axleRadius: 1.13, axleHalf: 22 },
+    rows: row(20.6375, 6, tilt),
+    hub: [[0, 22.225], [9.4, 22.225], [9.4, 18.5], [11.05, 18.5], [11.05, 0]],
+    bore: { shape: "hex", across: 12.827 },
+    plate: { inner: 10.2, outer: 22.46, bottom: 17.383, top: 19.669 },
+    arm: { start: 19.05, end: 21.336, inner: 6, outer: 2.9 }
+});
 
-/** A loop's entities, each starting where the one before ends: measured ends are rounded apart, which leaves it open. */
-const closedLoop = (loop: SectionEntity[]): SectionEntity[] =>
-    loop.map((entity, i) => {
-        const before = ends(loop[(i + loop.length - 1) % loop.length]!);
-        return before === undefined || ends(entity) === undefined ? entity : startingAt(entity, before[1]);
-    });
+/** The Thrifty Bot's 2 in vectored intake wheel: a molded hub. */
+const ttb2: Hand = (tilt) => ({
+    diameter: 51.611,
+    width: 22.451,
+    volume: 32356.33,
+    roller: { radius: 6.35, endRadius: 4.763, half: 11.113, chamfer: 1.588, axleRadius: 1.524, axleHalf: 12.6 },
+    rows: row(19.05, 6, tilt),
+    hub: [[0, 11.113], [12, 11.113], [12, 0]],
+    arm: { start: 11.5, end: 13.2, inner: 15.5, outer: 2.4, side: 2.3 },
+    bore: { shape: "hex", across: 12.776 }
+});
 
-const entities = (faces: Face[]): string => "[" + faces.flatMap((face) => face.flatMap(closedLoop)).map(sectionEntity).join(", ") + "]";
+/** WCP's 2 in vectored intake wheel: a molded hub. */
+const wcp2: Hand = (tilt) => ({
+    diameter: 52.733,
+    width: 25.4,
+    volume: 29593.032,
+    roller: { radius: 6.35, endRadius: 4.763, half: 12.7, chamfer: 1.588, axleRadius: 2.381, axleHalf: 13.8 },
+    rows: row(19.05, 6, tilt),
+    hub: [[0, 12.7], [12.2, 12.7], [12.2, 0]],
+    arm: { start: 13, end: 14.6, inner: 16, outer: 2.7, side: 2.9 },
+    bore: { shape: "hex", across: 12.776 }
+});
 
-/** A roller: turned about an axis tilted from the wheel's, as wide as a tenth of the wheel's radius or more. */
-function isRoller(solid: MecanumSolid, radius: number): boolean {
-    if (solid.roller !== undefined) return solid.roller;
-    if (!("revolve" in solid.shape)) return false;
-    const tilt = Math.abs(solid.z[2]);
-    const reach = Math.max(...solid.shape.revolve.flat(2).flatMap((entity) => ("line" in entity ? [entity.line[0], entity.line[2]] : "arc" in entity ? [entity.arc[0], entity.arc[2], entity.arc[4]] : "circle" in entity ? [entity.circle[0] + entity.circle[2]] : entity.spline.map(([x]) => x))));
-    return tilt > 0.1 && tilt < 0.95 && reach >= radius / 10;
-}
+const HALF_INCH_4 = hd4(12.7, 48.73, 186240.335);
+const THREE_EIGHTHS_4 = hd4(9.525, 49.174, 196702.792);
 
-/** A shape's fields, as `mecanumShape` takes them: one per prism of an extrude. */
-function shapeFields(shape: MecanumShape): string[] {
-    if ("revolve" in shape)
-        return [fsFields({ shape: string("revolve"), section: entities(shape.revolve), ...(shape.angle === undefined ? {} : { angle: number(shape.angle) }) })];
-    return shape.extrude.map((prism) => fsFields({ shape: string("extrude"), section: entities(prism.faces), bottom: number(prism.bottom), top: number(prism.top) }));
-}
-
-export function mecanumFields(model: string): Record<string, string> {
-    const measured = mecanumModel(model);
-    const solids = mecanumSolids(model).flatMap((solid) => {
-        const roller = isRoller(solid, measured.diameter / 2);
-        const cuts = (solid.cuts ?? []).flatMap(placedFields);
-        const common = solid.common === undefined ? [] : placedFields(solid.common);
-        if (common.length > 1) throw new Error(`${model}: solid ${solid.index}'s common shape is one revolve or one prism`);
-        // An extrude of several prisms is a solid per prism, each with the solid's cuts
-        return shapeFields(solid.shape).map((shape) =>
-            withFields(shape, {
-                ...frameFields(solid),
-                cuts: "[" + cuts.join(", ") + "]",
-                ...(common.length ? { common: common[0]! } : {}),
-                roller: String(roller),
-                molded: String(solid.molded === true)
-            })
-        );
-    });
-    return { solids: "[" + solids.join(", ") + "]" };
-}
+const MECANUMS: Record<string, RollerWheel> = {
+    "am/am-3918L": HALF_INCH_4(LEFT),
+    "am/am-3918R": HALF_INCH_4(RIGHT),
+    "am/am-4763L": THREE_EIGHTHS_4(LEFT),
+    "am/am-4763R": THREE_EIGHTHS_4(RIGHT),
+    "am/am-3479L": sr6(LEFT),
+    "am/am-3479R": sr6(RIGHT),
+    "am/am-3340L": mk8(LEFT),
+    "am/am-3340R": mk8(RIGHT),
+    "am/am-4418L": hd225(LEFT),
+    "am/am-4418R": hd225(RIGHT),
+    "ttb/TTB-0010-LH": ttb2(RIGHT),
+    "ttb/TTB-0010-RH": ttb2(LEFT),
+    "wcp/WCP-0353": wcp2(LEFT),
+    "wcp/WCP-0354": wcp2(RIGHT)
+};
 
 export const MECANUM: WheelKind = {
     id: "mecanum",
-    models: [
-        "am/am-3918L",
-        "am/am-3918R",
-        "am/am-4763L",
-        "am/am-4763R",
-        "am/am-3479L",
-        "am/am-3479R",
-        "am/am-3340L",
-        "am/am-3340R",
-        "am/am-4418L",
-        "am/am-4418R",
-        "ttb/TTB-0010-LH",
-        "ttb/TTB-0010-RH",
-        "wcp/WCP-0353",
-        "wcp/WCP-0354"
-    ],
-    fields: (_, wheel) => mecanumFields(wheel.model),
-    // Splines in profiles are sampled
-    tolerance: 0.02
+    models: Object.keys(MECANUMS),
+    sizes: MECANUMS,
+    fields: (_, wheel) => rollerWheelFields(MECANUMS[wheel.model]!),
+    tolerance: 0.4
 };

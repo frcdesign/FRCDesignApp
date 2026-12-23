@@ -7,10 +7,9 @@ export import(path : "wheels/wheelTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
 import(path : "wheels/flexWheel.fs", version : "");
 import(path : "wheels/flywheel.fs", version : "");
-import(path : "wheels/mecanumWheel.fs", version : "");
 import(path : "wheels/moldedWheel.fs", version : "");
-import(path : "wheels/omniWheel.fs", version : "");
 import(path : "wheels/revolvedWheel.fs", version : "");
+import(path : "wheels/rollerWheel.fs", version : "");
 import(path : "wheels/starWheel.fs", version : "");
 import(path : "wheels/stealthWheel.fs", version : "");
 
@@ -83,7 +82,7 @@ export const libraryWheel = defineFeature(function(context is Context, id is Id,
         {
             setTreadAppearance(context, body, model, wheel);
         }
-        if (model.rollers != undefined || model.kind == "mecanum")
+        if (model.rollers != undefined)
         {
             setRollerAppearance(context, id + "wheel", wheel);
         }
@@ -116,13 +115,9 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     {
         return buildMoldedWheel(context, id, model);
     }
-    if (model.kind == "omni")
+    if (model.kind == "omni" || model.kind == "mecanum")
     {
-        return buildOmniWheel(context, id, model);
-    }
-    if (model.kind == "mecanum")
-    {
-        return buildMecanumWheel(context, id, model);
+        return buildRollerWheel(context, id, model);
     }
     throw regenError("Wheel has no builder.");
 }
@@ -148,8 +143,8 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
 }
 
 /**
- * Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel` or `buildMecanumWheel`, over a hub
- * of another color, and a mecanum wheel's molded hub, built under `id + "molded"`.
+ * Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel`, over a hub of another color, and
+ * its molded hub between metal plates, built under `id + "molded"`.
  */
 function setRollerAppearance(context is Context, id is Id, wheel is map)
 {

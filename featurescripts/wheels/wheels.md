@@ -122,8 +122,8 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows, nut pockets and recesses round the hub |
 | `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
-| `omni` | `buildOmniWheel` | Two rows of barrel rollers across a hub, one turned from the other |
-| `mecanum` | `buildMecanumWheel` | Every solid of the vendor's model, each an exact revolve or extrude |
+| `omni` | `buildRollerWheel` | One or two rows of barrel rollers across a hub, one row turned from the other |
+| `mecanum` | `buildRollerWheel` | A ring of rollers tilted 45° round a hub, or between two side plates |
 
 Every model the catalog lists is built by its kind: `fs gen` fails on one no kind lists.
 
@@ -195,59 +195,25 @@ width to 0.05 mm, and its model's volume to the kind's `tolerance`.
 
 ### Roller wheels
 
-Omni wheels are built by `buildRollerWheel` (`rollerWheel.fs`), measured by `lib/rollers.ts`:
+Omni, mecanum and vectored intake wheels are built by `buildRollerWheel` (`rollerWheel.fs`). Their dimensions are
+written out in `lib/omni.ts` and `lib/mecanum.ts`, as a `RollerWheel` (`lib/rollers.ts`), and nothing is read from a
+model. Each is simplified to its hub, its rollers, and what holds them:
 
-1. The roller is the reduction's first kind of roller. Its barrel is an arc through its middle and its ends, fitted to
-   the outline between them. Each end is where the outline first falls below half its radius, short of any nuts. Its
-   axle is the narrowest the outline gets past each end. A roller with no axle of its own gets one of its bore's
-   radius, reaching 3 mm into the hub past its pocket.
-2. Its rows are the reduction's placements: their radius, height, count, and the roller's tilt from its tangent
-   towards Z. They're turned so a roller sits on X.
-3. The hub is the outline's layers, from the middle out, run together into bands while the outline's radius stays
-   within 2 mm. Each band is a disc of its largest radius, the last reaching the wheel's face where rollers don't.
-4. Each band gets a ring of windows, as many as a row's rollers, leaving it the model's area there less its rollers.
-   Its area is sampled on a 0.3 mm grid at heights 0.5 mm apart, less the bore and the pockets. The windows reach from the bore out to where the
-   axles meet the hub. Their spokes are solved for; where even 2 mm spokes leave too much, a band holding no axle
-   ends is narrowed to a solid disc of that area instead.
-5. The FeatureScript revolves the bands, cuts the windows, a pocket 0.5 mm round each roller's barrel, and the bore.
-   It builds a roller at the origin, patterns it to every place, and unites hub and rollers. The axles' ends lie in
-   the hub, so the union is one part.
-6. The rollers' faces are the wheel's color, and the rest is its hub's (`hubColor` in the catalog).
+1. The hub is a profile revolved, less a ring of windows where it has room for one.
+2. AndyMark's mecanum and 2.25 in vectored intake wheels have a side plate on each face, a flat ring. The hub between
+   them is `molded`: `moldedColor` in the catalog, black, as in AndyMark's photos.
+3. An arm holds each end of a roller's axle, a flat slab square to the axle. It reaches in to the hub, or up to the side
+   plate as the vendor's bent tab does. The 2 in dualies' hub is too narrow for arms to reach, so a post stands between
+   each two rollers.
+4. A roller is one profile revolved, axle and all: a barrel with an arc for its side, or The Thrifty Bot's and WCP's
+   straight, chamfered one. It's built at the origin, then patterned to every place in its rows.
+5. A row is a radius, a height, a count, and the rollers' tilt from their tangent towards Z: 0° on an omni wheel, 45° or
+   -45° on a mecanum one. The two hands differ only in that sign.
+6. The hub's parts are united, the bore is cut, and the rollers join last. Their axles' ends lie in the arms, so the
+   wheel is one part.
+7. The rollers' faces are the wheel's color, and the rest is its hub's (`hubColor` in the catalog).
 
-A model whose reduction holds rollers and hub together, as the dualies' does, has a
-`RollerLayout` in its kind's file: its roller, rows and hub discs, read off its sections. Its windows are still solved
-to its layers' area less the rollers. A hub disc too small to hold that area even solid is widened until it does.
-
-AndyMark's 3 in omni wheels and DuraOmni wheels are too slow to reduce whole, so their solids are measured one at a
-time (`fs/src/cli/measure-solids.ts`). Their layouts give each hub disc its solids' volume, and their model files hold
-only their size, bore and volume.
-
-### Mecanum wheels
-
-Mecanum and vectored intake wheels are built by `buildMecanumWheel` (`mecanumWheel.fs`) from every solid of their
-vendor's STEP file, each hand from its own:
-
-1. `lib/measureMecanum.ts` reads the file's solids into the wheel's frame: its axis on Z, its middle at the origin.
-   Solids alike in volume and area, as far out and as high, evenly round the axis, are one solid with its `copies`.
-2. It measures each solid once, exactly. A solid every face of which is turned about one axis is the revolve of its
-   profile through that axis (`measure-solids.ts`'s `~`). A prism, every face flat across one axis or along it, is the
-   extrude of its sections between its flat faces. It writes both to `vendor/mecanum/`, with the file's size and volume
-   to `vendor/models/`.
-   Turned solids on one axis, such as a roller's core, tire and caps, are fused first and measured as one: measured
-   apart, their shared faces nearly coincide, and the union drops solids there or takes minutes.
-3. A solid that's neither is measured by hand into `lib/mecanumHand/`, a family of wheels to a file, as a CAD drawing
-   would build it. A bent plate is its flat prism, each bend a partial revolve, each tab a prism in its own plane. A
-   molded hub is its turned profile less its pockets. A nut is its hex prism common its chamfered profile.
-4. The FeatureScript builds each solid in its frame, cuts it, copies it round the axis, and unites them all into one
-   part in one union. It deletes slivers under 0.01 mm³, left where copies a vendor placed off their pattern nearly meet.
-   Where a vendor leaves a clearance, as round a roller's axle, the hand-measured solid closes it. Where two lie flush
-   over a broad face, as a plate on a hub's flange, one reaches a fraction of a millimeter into the other, hidden.
-5. Turned solids tilted from the axis, as wide as a tenth of the wheel's radius or more, are its rollers: the wheel's
-   color. A molded hub held between metal plates, as on AndyMark's HD, MK and 2.25 in wheels, is `molded` in its hand
-   data, and its color is `moldedColor` in the catalog: black, as in AndyMark's photos. The rest is its hub's.
-
-Nothing is sliced: each solid is one revolve or one extrude, less its cuts, and stacked prisms only where the solid is
-one.
+Rollers are never pocketed into the hub: brepkit can't cut a tilted barrel out of a round hub exactly.
 
 ### The feature
 
@@ -336,55 +302,14 @@ operation fails the feature.
     it measures 9% over its model's volume.
   - WCP's Colson Wheel Hub, a hub; the tab named Solid Rubber Wheel (WCP), whose product isn't identified; and the
     Fairlane and MCM Fairlane-style solid rubber wheels, which have no STEP file to download.
-- Omni wheels are a simplified hub, with rollers like their models'. The hub's bands are discs with windows, not the
-  models' plates and tabs, so they match its volume, not its shape. Each builds as one part. Against its model's
-  volume:
-
-  | Model | Volume |
-  | --- | --- |
-  | REV-21-2472 (2 in. ION omni) | −1.62% |
-  | REV-21-2473 (3 in. ION omni) | +2.57% |
-  | REV-21-2474 (4 in. ION omni) | −2.06% |
-  | REV-21-2475 (5 in. ION omni) | −0.84% |
-  | REV-21-2476 (6 in. ION omni) | −0.73% |
-  | am-3951 (2 in. dualie, 1/2 in. hex) | −2.37% |
-  | am-3952 (2 in. dualie, 3/8 in. hex) | −4.10% |
-  | am-3902 (2 in. dualie, 14 mm hex) | −2.58% |
-  | am-4044 (2 in. dualie, 5 mm hex) | −2.14% |
-  | am-4967 (3 in. aluminum omni) | −3.28% |
-  | am-4967a (3 in. plastic omni) | −3.92% |
-  | am-3047 (4 in. DuraOmni) | −4.79% |
-  | am-3154 (6 in. DuraOmni) | −3.99% |
-
-  The hand-read layouts are lightest: their hubs build lighter than their windows are solved for.
-- Mecanum and vectored intake wheels are their models' solids, each built once from its STEP file. Each builds as one
-  part, its model's size within 0.05 mm. Against its model's volume:
-
-  | Model | Volume |
-  | --- | --- |
-  | am-3918L (4 in. HD mecanum) | +0.02% |
-  | am-3918R (4 in. HD mecanum) | +0.12% |
-  | am-4763L (4 in. HD mecanum) | −0.08% |
-  | am-4763R (4 in. HD mecanum) | −0.10% |
-  | am-3479L (6 in. SR mecanum) | +0.20% |
-  | am-3479R (6 in. SR mecanum) | −0.04% |
-  | am-3340L (8 in. MK mecanum) | −0.16% |
-  | am-3340R (8 in. MK mecanum) | −0.24% |
-  | am-4418L (vectored intake) | −0.88% |
-  | am-4418R (vectored intake) | +0.05% |
-  | TTB-0010-LH (vectored intake) | +0.20% |
-  | TTB-0010-RH (vectored intake) | +0.20% |
-  | WCP-0353 (vectored intake) | −1.14% |
-  | WCP-0354 (vectored intake) | −1.27% |
-
-  What the hand-measured solids leave out:
-  - Threads are plain cylinders at their minor diameter.
-  - A drafted pocket is a prism of its middle section.
-  - Fillets under a millimeter are square corners or short polylines.
-  - Clearances under 0.15 mm are closed, and flush faces overlap by up to 0.175 mm (step 4 above).
-  - WCP's plates fill the lofted rim they sit in.
-- Building a mecanum wheel offline takes from 7 s (The Thrifty Bot's) to 15 minutes (AndyMark's 8 in MK), almost all
-  of it OpenCascade's union of its solids.
+- Omni, mecanum and vectored intake wheels keep their vendors' diameter, width, bore, and their rollers' count, size,
+  place and tilt. The rest is simplified:
+  - Hubs, plates and arms have no lightening holes, ribs or fillets, only a ring of windows.
+  - Screws, nuts, rivets, pins and bearings are left out. AndyMark's 6 in SR wheel's side plates sit 0.8 mm further out,
+    where its rivets' heads are, to keep its width.
+  - A roller is solid, one color with its axle.
+  - Volumes differ from the vendors' models: by up to 9% for AndyMark's and WCP's wheels, up to 18% under for REV's, and
+    24% under for The Thrifty Bot's. Weights don't, as they're the vendors' published ones.
 - WCP publishes no weight for its vectored intake wheels (WCP-0353, WCP-0354), so they have no mass override.
 
 - Left out of the Omni/Mecanum folder: WCP's 2 in omni-directional intake wheel (WCP-0355). WCP publishes no CAD and no
