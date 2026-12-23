@@ -72,6 +72,7 @@ const ANDYMARK_POUNDS: Record<string, number> = {
     // Sushi rollers, then 2, 3 and 4 in Stealth wheels
     "am-4541": 0.03,
     "am-4590": 0.03,
+    "am-4592": 0.03,
     "am-3155": 0.1,
     "am-3436": 0.1,
     "am-3664": 0.1,

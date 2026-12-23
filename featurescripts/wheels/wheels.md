@@ -31,8 +31,9 @@ Compliant Wheels folder:
 From the Hard Rubber Wheels folder:
 
 - AndyMark's Stealth wheels and its Sushi rollers.
-- REV's 2 in ION grip wheels on hex.
-- The Thrifty Bot's 2 in and 3 in solid urethane wheels.
+- REV's ION grip wheels: 1 and 2 in on hex, and 2, 3, 4, 5 and 6 in on MAXSpline.
+- The Thrifty Bot's 1, 2, 3 and 4 in solid urethane wheels.
+- WCP's 3, 5 and 6 in Colson Performa wheels.
 
 From the Flywheels and Polybelt folders:
 
@@ -88,6 +89,7 @@ Its material is its own, at that material's usual density, since no vendor publi
 - TPU for AndyMark's.
 - TPE for REV's and The Thrifty Bot's squish wheels.
 - Urethane for The Thrifty Bot's solid wheels.
+- Rubber for WCP's Colson Performas, core and all.
 - Polycarbonate, its hub's, for a tread wheel, and for a polybelt pulley.
 - Its metal for a flywheel.
 
@@ -119,6 +121,7 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `flex` | `buildFlexWheel` | Windows between straight, tapered, swept or curved spokes; fins round the rim |
 | `star` | `buildStarWheel` | Tapered teeth round a hub |
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
+| `colson` | `buildColsonWheel` | A rounded tread on a wider core, recessed round its hub, with ribs |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows, nut pockets and recesses round the hub |
 | `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
 | `omni` | `buildRollerWheel` | One or two rows of barrel rollers across a hub, one row turned from the other |
@@ -159,11 +162,17 @@ dimensions, measured once off its vendor's STEP file:
 
 With an even count a tooth points along X; with an odd one, two teeth straddle X, as the vendors' models have them.
 
-`stealth` lists AndyMark's Stealth wheels, The Thrifty Bot's 3 in solid wheel and REV's 2 in ION grip wheels.
+`stealth` lists AndyMark's Stealth wheels, The Thrifty Bot's 3 and 4 in solid wheels and REV's ION grip wheels.
 `lib/stealth.ts` holds each size's rim, recess, pockets and holes, and each model's bore. `buildStealthWheel` revolves
 the rim and hub, recess and all. Then it cuts the pockets, leaving a boss round each hole they reach, then the holes and
 the bore. The recess's walls are straight, and stay clear of the pockets' edges: brepkit can't cut a filleted pocket
 beside a drafted wall.
+
+REV's MAXSpline grip wheels have rings of pockets in both faces, down to a web, and the 5 and 6 in ones have windows and
+holes through the web. Each ring is of windows between spokes, or of slots with parallel sides (`slotSection`).
+
+`colson` lists WCP's Colson Performas (`lib/colson.ts`). `buildColsonWheel` revolves the whole section, its recess's
+walls drafted, then joins the ribs across the recess and cuts the bore.
 
 `revolved`, `flywheel` and `molded` hold their wheels' dimensions written out, in `lib/revolved.ts`, `lib/flywheel.ts`
 and `lib/molded.ts`: each was measured once off its model, whose size and volume are beside it for the geometry test.
@@ -224,7 +233,7 @@ operation fails the feature.
 - REV-21-6555's spline bore measures r 12.6 to 16.0 mm, smaller than the MAXSpline bore it's built with, which REV's 3
   and 4 in wheels match.
 - Star wheels build within 2.6% of their models' volumes; REV's 6 in flap wheels are 2.5% over, its 4 in ones 1.7%
-  over, the rest under 2%. Stealth, solid and grip wheels build within 1%. What they leave out:
+  over, the rest under 2%. Stealth, solid, grip and Colson wheels build within 1%. What they leave out:
   - WCP's 9 and 2 tooth stars thin toward their tips in 0.3 mm terraces, built as a taper.
   - AndyMark's stars' flanks step 0.06 mm near r25, and its 5 in stars have 0.46 mm ribs across their flanks.
   - REV's flap wheels' tips are crowned, and their hubs stand 0.1 mm proud.
@@ -236,6 +245,9 @@ operation fails the feature.
     pockets 0.2 mm inside them.
   - AndyMark's Stealth wheels' hubs are flush with their treads, built 0.02 mm below them (`HUB_STEP`): flush faces merge
     into one, of one color.
+  - REV's MAXSpline grip wheels' lettering, 0.1 mm proud of each face. Their pockets' walls are drafted, built straight at
+    the radius halfway up, and the slots' pointed inner ends are arcs.
+  - The Colson Performas' fillets round the core, ribs and hub, and the 0.04 mm gap round WCP-1532's Delrin bushing.
   - The pockets' outer corners are square on The Thrifty Bot's 3 in wheel (filleted to 1 mm) and AndyMark's 3 in Stealth
     wheels (filleted to 0.5 mm).
 - Left out of the Compliant Wheels folder:
@@ -254,6 +266,7 @@ operation fails the feature.
     cut both on one cylinder.
   - AndyMark's Sushi rollers' hubs are flush with their treads, built 0.02 mm below them (`HUB_STEP`): flush faces merge
     into one, of one color.
+  - AndyMark's Sushi roller on 5 mm hex (am-4592) is one color: its hub's diameter hasn't been measured.
   - The rounded corners of the nut pockets in The Thrifty Bot's 3 in flywheel.
   - The crown of the Plaction wheels' tread groove, 0.4 mm on its radius, and the ring under each of its lips.
   - The taper at the mouths of the SmoothGrip's pockets.
@@ -266,6 +279,8 @@ operation fails the feature.
     weight with and without them.
   - The Thrifty Bot's crowned roller pulley (TTB-0096).
   - The Entrapption Star, which no vendor sells.
+- WCP's Colson Performas, The Thrifty Bot's 1 and 4 in solid wheels, and REV's 1 in and MAXSpline grip wheels have no mass
+  override yet: their vendors' pages haven't been checked for a weight.
 - REV gives its 4 in flap wheels' weight as 9.07 g (0.03 lb); the grams are used.
 - AndyMark's Stealth and Sushi Wheels list one weight per diameter, in the diameters' order (1, 2, 3 and 4 in); each
   is read as that diameter's.
@@ -293,18 +308,8 @@ operation fails the feature.
   writes it.
 - None of the geometry has run in Onshape.
 - Left out of the Hard Rubber Wheels folder:
-  - Wheels measured within 0.2% of their models' volumes, which don't build offline as one part near them:
-    - "The subtraction failed": REV's 3 and 5 in MAXSpline grip wheels.
-    - OpenCascade crashes building REV's 2 in MAXSpline grip wheel.
-    - Too many parts: WCP's Colson Performas WCP-1532 (3 parts) and WCP-1535 (4), REV's 4 and
-      6 in MAXSpline grip wheels (4 and 68, nearly empty), and The Thrifty Bot's 1 in solid wheel (2, 99% short).
-    - The Thrifty Bot's 4 in solid wheel builds nearly empty.
-    - Under volume: WCP's WCP-1536 builds 3.5% under, and REV's 1 in ION grip wheels on hex (REV-21-2048, -2047,
-      -2024) 4% under.
   - WCP's aluminum wheels (WCP-0074, WCP-0075, WCP-0213): their models are hubs without their tread, 2.75, 3.5 and
     5.5 in across where their listings say 3.25, 4 and 6 in.
-  - AndyMark's 1 in Sushi roller on 5 mm hex (am-4592): its barrel profile takes more layers than `SPLITS` allows, so
-    it measures 9% over its model's volume.
   - WCP's Colson Wheel Hub, a hub; the tab named Solid Rubber Wheel (WCP), whose product isn't identified; and the
     Fairlane and MCM Fairlane-style solid rubber wheels, which have no STEP file to download.
 - Omni, mecanum and vectored intake wheels keep their vendors' diameter, width, bore, and their rollers' count, size,

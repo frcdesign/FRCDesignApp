@@ -5,6 +5,7 @@ import(path : "core/robotFeature.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "wheels/wheelTables.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
+import(path : "wheels/colsonWheel.fs", version : "");
 import(path : "wheels/flexWheel.fs", version : "");
 import(path : "wheels/flywheel.fs", version : "");
 import(path : "wheels/moldedWheel.fs", version : "");
@@ -106,6 +107,10 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     if (model.kind == "stealth")
     {
         return buildStealthWheel(context, id, model);
+    }
+    if (model.kind == "colson")
+    {
+        return buildColsonWheel(context, id, model);
     }
     if (model.kind == "flywheel")
     {

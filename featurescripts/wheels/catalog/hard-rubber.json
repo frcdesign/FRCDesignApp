@@ -1,5 +1,9 @@
 {
     "vendors": {
+        "WCP": {
+            "name": "WCP",
+            "fullName": "West Coast Products"
+        },
         "AM": {
             "name": "AndyMark",
             "fullName": "AndyMark"
@@ -15,6 +19,7 @@
     },
     "types": {
         "SOLID_RUBBER": "Solid Rubber Wheel",
+        "COLSON": "Colson Performa",
         "GRIP": "Grip Wheel",
         "STEALTH": "Stealth Wheel",
         "SUSHI": "Sushi Roller"
@@ -23,7 +28,10 @@
         "HEX_1_2": "1/2 in hex",
         "HEX_3_8": "3/8 in hex",
         "HEX_5MM": "5 mm hex",
-        "NUB_8MM": "8 mm nub"
+        "NUB_8MM": "8 mm nub",
+        "MAX_SPLINE": "MAXSpline",
+        "ROUND_7_16": "7/16 in round",
+        "ROUND_1_1875": "1-3/16 in round"
     },
     "materials": {
         "TPU": {
@@ -37,6 +45,10 @@
         "URETHANE": {
             "name": "Urethane",
             "density": 1.2
+        },
+        "RUBBER": {
+            "name": "Rubber",
+            "density": 1.15
         }
     },
     "wheels": [
@@ -1112,6 +1124,353 @@
             "name": "3 Inch Solid Urethane Wheel - 60A durometer",
             "model": "ttb/solid-3in",
             "material": "URETHANE"
+        },
+        {
+            "vendor": "WCP",
+            "type": "COLSON",
+            "bore": "ROUND_7_16",
+            "size": {
+                "diameter": 3,
+                "width": 0.875
+            },
+            "partNumber": "WCP-1532",
+            "name": "Colson Performa (3\" x 0.875\", 0.4375\" Delrin Bore)",
+            "model": "wcp/WCP-1532",
+            "material": "RUBBER"
+        },
+        {
+            "vendor": "WCP",
+            "type": "COLSON",
+            "bore": "ROUND_1_1875",
+            "size": {
+                "diameter": 5,
+                "width": 1.5
+            },
+            "partNumber": "WCP-1535",
+            "name": "Colson Performa (5\" x 1.5\", 1.1875\" Bore)",
+            "model": "wcp/WCP-1535",
+            "material": "RUBBER"
+        },
+        {
+            "vendor": "WCP",
+            "type": "COLSON",
+            "bore": "ROUND_1_1875",
+            "size": {
+                "diameter": 6,
+                "width": 1.5
+            },
+            "partNumber": "WCP-1536",
+            "name": "Colson Performa (6\" x 1.5\", 1.1875\" Bore)",
+            "model": "wcp/WCP-1536",
+            "material": "RUBBER"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 0.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2048-PK4",
+            "name": "ION Grip Wheel - 1in - 1/2in Hex - Soft",
+            "model": "rev/REV-21-2048",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 0.5
+            },
+            "durometer": "A45",
+            "partNumber": "REV-21-2047-PK4",
+            "name": "ION Grip Wheel - 1in - 1/2in Hex - Medium",
+            "model": "rev/REV-21-2047",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 0.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2024-PK4",
+            "name": "ION Grip Wheel - 1in - 1/2in Hex - Hard",
+            "model": "rev/REV-21-2024",
+            "material": "TPE"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2432-PK4",
+            "name": "ION Grip Wheel - 2in - MAXSpline - Soft",
+            "model": "rev/Grip-Wheel-2in-MAXSpline",
+            "material": "TPE",
+            "color": "#BDBDBD"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "REV-21-2437-PK4",
+            "name": "ION Grip Wheel - 2in - MAXSpline - Medium",
+            "model": "rev/Grip-Wheel-2in-MAXSpline",
+            "material": "TPE",
+            "color": "#7F7F7F"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 2,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2442-PK4",
+            "name": "ION Grip Wheel - 2in - MAXSpline - Hard",
+            "model": "rev/Grip-Wheel-2in-MAXSpline",
+            "material": "TPE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1.5
+            },
+            "durometer": "A30",
+            "partNumber": "REV-21-2433",
+            "name": "ION Grip Wheel - 3in - MAXSpline - Soft",
+            "model": "rev/Grip-Wheel-3in-MAXSpline",
+            "material": "TPE",
+            "color": "#BDBDBD"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1.5
+            },
+            "durometer": "A45",
+            "partNumber": "REV-21-2438",
+            "name": "ION Grip Wheel - 3in - MAXSpline - Medium",
+            "model": "rev/Grip-Wheel-3in-MAXSpline",
+            "material": "TPE",
+            "color": "#7F7F7F"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 3,
+                "width": 1.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2443",
+            "name": "ION Grip Wheel - 3in - MAXSpline - Hard",
+            "model": "rev/Grip-Wheel-3in-MAXSpline",
+            "material": "TPE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 4,
+                "width": 1.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2444",
+            "name": "ION Grip Wheel - 4in - MAXSpline - Hard",
+            "model": "rev/Grip-Wheel-4in-MAXSpline",
+            "material": "TPE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 5,
+                "width": 1.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2445",
+            "name": "ION Grip Wheel - 5in - MAXSpline - Hard",
+            "model": "rev/Grip-Wheel-5in-MAXSpline",
+            "material": "TPE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "REV",
+            "type": "GRIP",
+            "bore": "MAX_SPLINE",
+            "size": {
+                "diameter": 6,
+                "width": 1.5
+            },
+            "durometer": "A60",
+            "partNumber": "REV-21-2446",
+            "name": "ION Grip Wheel - 6in - MAXSpline - Hard",
+            "model": "rev/Grip-Wheel-6in-MAXSpline",
+            "material": "TPE",
+            "color": "#373737"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A45",
+            "partNumber": "TTB-0333",
+            "name": "1 Inch Solid Urethane Wheel - 45A durometer",
+            "model": "ttb/solid-1in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0371",
+            "name": "1 Inch Solid Urethane Wheel - 60A durometer",
+            "model": "ttb/solid-1in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.5
+            },
+            "durometer": "A45",
+            "partNumber": "TTB-0106",
+            "name": "4\" Solid Urethane Wheel 1/2\" Hex Bore - 45A Durometer",
+            "model": "ttb/solid-4in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "TTB",
+            "type": "SOLID_RUBBER",
+            "bore": "HEX_1_2",
+            "size": {
+                "diameter": 4,
+                "width": 1.5
+            },
+            "durometer": "A60",
+            "partNumber": "TTB-0368",
+            "name": "4\" Solid Urethane Wheel 1/2\" Hex Bore - 60A Durometer",
+            "model": "ttb/solid-4in",
+            "material": "URETHANE"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A35",
+            "partNumber": "am-4592_green",
+            "name": "1 in. Sushi Roller, 5 mm Hex Bore, 35A Durometer",
+            "model": "am/am-4592",
+            "material": "TPU",
+            "color": "#2DB34A"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A40",
+            "partNumber": "am-4592_orange",
+            "name": "1 in. Sushi Roller, 5 mm Hex Bore, 40A Durometer",
+            "model": "am/am-4592",
+            "material": "TPU",
+            "color": "#F28C28"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A50",
+            "partNumber": "am-4592_blue",
+            "name": "1 in. Sushi Roller, 5 mm Hex Bore, 50A Durometer",
+            "model": "am/am-4592",
+            "material": "TPU",
+            "color": "#2B6CB0"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A60",
+            "partNumber": "am-4592_black",
+            "name": "1 in. Sushi Roller, 5 mm Hex Bore, 60A Durometer",
+            "model": "am/am-4592",
+            "material": "TPU",
+            "color": "#373737"
+        },
+        {
+            "vendor": "AM",
+            "type": "SUSHI",
+            "bore": "HEX_5MM",
+            "size": {
+                "diameter": 1,
+                "width": 1
+            },
+            "durometer": "A80",
+            "partNumber": "am-4592_gray",
+            "name": "1 in. Sushi Roller, 5 mm Hex Bore, 80A Durometer",
+            "model": "am/am-4592",
+            "material": "TPU",
+            "color": "#9A9A9A"
         }
     ]
 }
