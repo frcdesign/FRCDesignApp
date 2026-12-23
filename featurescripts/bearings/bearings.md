@@ -61,6 +61,10 @@ flanged bearings' uses, and 90% of its radial bearings'), and the flanged bearin
 standard whatever its vendor and seal, and each bearing is in exactly one of them. Both build `libraryBearing`, and the
 manifest lists both, each with its records. FTC's are few enough for one, Bearing.
 
+FRCDesignApp's list groups each studio's bearings by size and bore. A group holding one of the bearings used most
+(`FRC_COMMON`: 1,000 uses a year or more; `FTC_COMMON`: ConfigLib's two 8 x 14 x 5 mm flanged ones) goes under Common,
+which each of their records says (`common`), as each says what its configuration hides (`locked`).
+
 Each configuration asks Vendor, then Type (Flanged or Radial), Bore (Hex, Rounded hex, Round, or REX), Size
 (1/2 in and 3/8 in, then the rest from smallest), Dimensions (outer diameter by width), and Seal (Shielded, Sealed,
 or Open), each laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's "Configured Part Studios"): an

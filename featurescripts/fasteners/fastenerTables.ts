@@ -1738,6 +1738,9 @@ export class Record_ {
         readonly locked: Record<string, string> = {}
     ) {}
 
+    /** Whether FRCDesignApp's list puts its group under Common; its `Catalog` sets it. */
+    common = false;
+
     /** What the FeatureScript table holds for it, which the feature sets as the part's properties. */
     fields(): Record<string, string> {
         const vendor = vendorName(this.vendor);
@@ -1756,6 +1759,7 @@ export class Record_ {
         return {
             values: this.values,
             ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
+            ...(this.common ? { common: true } : {}),
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...stockJson(this.stock),
@@ -1796,6 +1800,7 @@ const recordsMap = (entries: Iterable<[RecordKey, Record_]> = []): Records => ne
 /**
  * One part set's studios, laid out from the parts made in its sizes, and their records: what FRCDesign indexes.
  *
+ * @param common Of each kind, the sizes most teams use, each with its head or type.
  * @param finishes The finishes' order in each studio, cheapest first, where it isn't the enums' own.
  */
 export class Catalog {
@@ -1818,6 +1823,7 @@ export class Catalog {
     constructor(
         sizes: Set<string>,
         defaults: Defaults,
+        common: Record<string, [string, string][]>,
         readonly screwFinishes: string[] | null = null,
         readonly finishes: string[] | null = null
     ) {
@@ -1920,6 +1926,14 @@ export class Catalog {
             rivet: this.rivetRecords(),
             shoulderScrew: this.shoulderScrewRecords()
         };
+        for (const [kind, chosen] of Object.entries(common)) {
+            const keys = new Set(chosen.map(keyOf));
+            const found = this.records[kind]!.items().filter(([key]) => keys.has(keyOf(key.slice(1, 3))));
+            if (new Set(found.map(([key]) => keyOf(key.slice(1, 3)))).size !== keys.size) {
+                throw new Error(`A common ${kind} isn't made`);
+            }
+            for (const [, record] of found) record.common = true;
+        }
     }
 
     /** The fastener kinds it has studios for: FTC's has no rivet or shoulder screw. */
@@ -2103,7 +2117,7 @@ export class Catalog {
             this.rivets.items().map(([key, stock]): [RecordKey, Record_] => {
                 const [vendor, size, head, material, grip] = key as [string, string, string, string, string];
                 const name = rivetName(size, head, material, grip);
-                return [key, new Record_(this.rivetTable!.shown(key), name, vendor, stock, RIVET_FINISHES[material])];
+                return [key, new Record_(this.rivetTable!.shown(key), name, vendor, stock, RIVET_FINISHES[material], null, this.rivetTable!.locked(key))];
             })
         );
     }
@@ -2143,6 +2157,27 @@ export const FRC = new Catalog(IMPERIAL, {
     rivet: ["GENERIC", "IN_3_16", "DOME", "ALUMINUM", "GRIP_1_4"],
     // FRCDesign's most inserted, on the thread FRC taps for its other screws
     shoulderScrew: ["MCMASTER", "IN_1_4", "STANDARD", "NO_10_32", lengthId(new Fraction(1, 2))]
+}, {
+    // Each inserted 1,000 times or more in a year from FRCDesign's library (`fs cots`, to 2026-12-23)
+    screw: [
+        ["NO_10_32", "BUTTON"], // 49,589
+        ["NO_10_32", "SOCKET"], // 17,224
+        ["NO_8_32", "BUTTON"], // 5,210
+        ["QUARTER_20", "BUTTON"], // 2,840
+        ["NO_10_32", "FLAT"], // 1,288
+        ["NO_4_40", "BUTTON"] // 1,212
+    ],
+    nut: [
+        ["NO_10_32", "NYLOCK"], // 23,400
+        ["NO_10_32", "THIN_NYLOCK"], // 3,449
+        ["QUARTER_20", "NYLOCK"] // 1,740
+    ],
+    washer: [
+        ["NO_10_32", "OD_5_8_X_0_031"], // 2,056
+        ["NO_10_32", "OD_7_16_X_0_03"], // 1,872
+        ["NO_10_32", "OD_3_8_X_0_012"] // 1,422
+    ],
+    rivet: [["IN_3_16", "DOME"]] // 23,570
 });
 // FTC's, from what's inserted most from ConfigLib (docs/featurescripts/ftc-fasteners.md): M4 socket heads, nylocks and washers, from the
 // first vendor making each, in its cheapest finish; ConfigLib doesn't count lengths
@@ -2155,6 +2190,13 @@ export const FTC = new Catalog(
         washer: ["GENERIC", "M4", "MM_9_X_0_8", METRIC_FINISHES[0]!],
         // goBILDA's usual shaft
         retainer: ["GENERIC", "E_CLIP", "MM_8"]
+    },
+    // 4,325 and 1,320 of ConfigLib's in a year; each of the rest under 300 (`fs cots`, to 2026-12-23)
+    {
+        screw: [
+            ["M4", "SOCKET"],
+            ["M4", "BUTTON"]
+        ]
     },
     METRIC_SCREW_FINISHES,
     METRIC_FINISHES

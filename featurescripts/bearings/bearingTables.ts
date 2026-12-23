@@ -626,7 +626,11 @@ export class Record_ {
         readonly name: string,
         readonly vendor: string,
         readonly stock: Stock,
-        readonly bearing: Bearing
+        readonly bearing: Bearing,
+        /** The inputs its configuration hides, each the one option it's made in, for FRCDesignApp's list to show. */
+        readonly locked: Record<string, string> = {},
+        /** Whether FRCDesignApp's list puts its group under Common. */
+        readonly common: boolean = false
     ) {}
 
     fields(): Record<string, string> {
@@ -645,6 +649,8 @@ export class Record_ {
         const vendor = vendorName(this.vendor);
         return {
             values: this.values,
+            ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
+            ...(this.common ? { common: true } : {}),
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...stockFields(this.stock),
@@ -731,6 +737,28 @@ export function isStandard(key: Key): boolean {
     return STANDARD.has(keyOf(key.slice(1, 5)));
 }
 
+// The bearings FRCDesignApp's list puts first, by type, bore, size, and dimensions: those inserted 1,000 times or more in
+// a year from each library (see `STANDARD`; ConfigLib's to 2026-12-23)
+export const FRC_COMMON = new Set(
+    [
+        ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313"],
+        ["FLANGED", "HEX", "IN_1_2", "OD_1_125_X_0_313"],
+        ["FLANGED", "ROUNDED_HEX", "IN_3_8", "OD_0_875_X_0_281"],
+        ["FLANGED", "ROUNDED_HEX", "IN_1_2", "OD_1_X_0_281"],
+        ["FLANGED", "HEX", "IN_3_8", "OD_1_125_X_0_313"],
+        ["FLANGED", "HEX", "IN_3_8", "OD_0_875_X_0_281"],
+        ["RADIAL", "ROUND", "IN_3_8", "OD_0_875_X_0_281"],
+        ["RADIAL", "ROUND", "IN_1_4", "OD_0_5_X_0_188"],
+        ["RADIAL", "ROUNDED_HEX", "IN_1_2", "OD_1_125_X_0_313"]
+    ].map(keyOf)
+);
+export const FTC_COMMON = new Set(
+    [
+        ["FLANGED", "ROUND", "MM_8", "MM_14_X_5"], // 2,014
+        ["FLANGED", "REX", "MM_8", "MM_14_X_5"] // 1,683
+    ].map(keyOf)
+);
+
 /**
  * A Part Studio of a part set: its name in the definition, its tab's, which of the set's bearings it offers, and its
  * inputs' defaults.
@@ -748,6 +776,7 @@ export interface StudioSpec {
  * One part set's studios, each laid out from the bearings it offers, and their records: what FRCDesign indexes. Each
  * bearing is in one studio.
  *
+ * @param common The bearings most teams use, by type, bore, size, and dimensions.
  * @param vendors The vendors' order in its studios, most used first, where it isn't the enum's own.
  */
 export class Catalog {
@@ -761,6 +790,7 @@ export class Catalog {
     constructor(
         readonly bearings: Bearings,
         specs: StudioSpec[],
+        common: Set<string>,
         vendors: string[] | null = null
     ) {
         this.vendors = vendors ?? [];
@@ -793,7 +823,15 @@ export class Catalog {
                 keyOf,
                 offered.map(([key, [bearing, stock]]): [Key, Record_] => [
                     key,
-                    new Record_(table.shown(key), bearingName(bearing), key[0]!, stock, bearing)
+                    new Record_(
+                        table.shown(key),
+                        bearingName(bearing),
+                        key[0]!,
+                        stock,
+                        bearing,
+                        table.locked(key),
+                        common.has(keyOf(key.slice(1, 5)))
+                    )
                 ])
             );
         }
@@ -830,10 +868,11 @@ export const FRC = new Catalog(FRC_BEARINGS, [
         offers: (key) => !isStandard(key),
         defaults: ["GENERIC", "FLANGED", "ROUND", "MM_8", "MM_22_X_7", "SHIELDED"]
     }
-]);
+], FRC_COMMON);
 export const FTC = new Catalog(
     FTC_BEARINGS,
     [{ name: "bearing", tab: "Bearing", catalog: "FTC", offers: () => true, defaults: ["GOBILDA", "FLANGED", "ROUND", "MM_8", "MM_14_X_5", "SHIELDED"] }],
+    FTC_COMMON,
     ["GOBILDA", "REV", "ANDYMARK", "MCMASTER"]
 );
 

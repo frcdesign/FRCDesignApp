@@ -111,6 +111,9 @@ nut is a #10-32 nylock, and the washer McMaster-Carr's #10 x 7/16 in OD stainles
 are M4 x 10 mm socket heads, M4 nylocks, and M4 washers, all Generic, ConfigLib's most
 inserted; its studios list their finishes cheapest first (stainless for screws, zinc plating for nuts and washers).
 
+FRCDesignApp's list puts the sizes inserted 1,000 times or more in a year from FRCDesign's library, and ConfigLib's M4
+socket and button heads, under Common: each `Catalog`'s `common`, which their records say.
+
 Fully threaded shows only where a length is sold both ways (McMaster-Carr's long socket heads, whose standard is partly
 threaded); a screw's table entry has its `standard` part and, there, its `fullThread` one, which the screw takes only
 when it's chosen. A part its vendor sells threaded its whole length (`fullyThreaded`: goBILDA's and REV's, and

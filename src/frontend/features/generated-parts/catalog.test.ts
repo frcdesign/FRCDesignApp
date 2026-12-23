@@ -173,12 +173,12 @@ describe("catalog", () => {
         const catalog = toCatalog(SCREWS, []);
 
         expect(
-            searchCatalogRows(catalog, "MCMASTER 1-1/4").map(
+            searchCatalogRows(catalog.rows, "MCMASTER 1-1/4").map(
                 (row) => row.partNumber
             )
         ).toEqual(["92196A275"]);
-        expect(searchCatalogRows(catalog, "92196a269")).toHaveLength(1);
-        expect(searchCatalogRows(catalog, "  ")).toHaveLength(4);
+        expect(searchCatalogRows(catalog.rows, "92196a269")).toHaveLength(1);
+        expect(searchCatalogRows(catalog.rows, "  ")).toHaveLength(4);
     });
 
     it("keeps the rows holding each column's chosen option", () => {
@@ -256,6 +256,80 @@ describe("catalog", () => {
                 category.cells.map((cell) => cell.option)
             )
         ).toEqual([["#8-32"], ["#10-32"]]);
+    });
+
+    it("splits what fits a shaft by size, then bore, folding small sizes together but for common ones", () => {
+        const parameters = [
+            enumParam("type", ["FLANGED", "RADIAL"], { name: "Type" }),
+            enumParam("bore", ["HEX", "ROUND"], { name: "Bore" }),
+            enumParam("size", ["IN_1_2", "MM_8", "MM_9", "MM_10"], {
+                name: "Size"
+            }),
+            enumParam("dimensions", ["D0"], { name: "Dimensions" })
+        ];
+        const some = (
+            count: number,
+            bore: string,
+            size: string,
+            extra: Partial<SearchRecord> = {}
+        ) =>
+            Array.from({ length: count }, (_, i) =>
+                record(
+                    { type: i % 2 ? "RADIAL" : "FLANGED", bore, size },
+                    { configurationKey: `${bore}-${size}-${i}`, ...extra }
+                )
+            );
+        const { columns, rows } = toCatalog(
+            {
+                parameters,
+                records: [
+                    ...some(30, "ROUND", "IN_1_2"),
+                    ...some(30, "HEX", "IN_1_2"),
+                    ...some(1, "HEX", "MM_8", { isCommon: true }),
+                    ...some(2, "ROUND", "MM_9"),
+                    ...some(1, "ROUND", "MM_10")
+                ]
+            },
+            []
+        );
+        const categories = catalogCategories(columns, rows) ?? [];
+
+        expect(
+            categories.map(({ cells, rows, isCommon, isOther }) => [
+                cells.map((cell) => cell.option).join(" "),
+                rows.length,
+                isCommon,
+                isOther
+            ])
+        ).toEqual([
+            ["IN_1_2 HEX", 30, false, false],
+            ["IN_1_2 ROUND", 30, false, false],
+            ["MM_8 HEX", 1, true, false],
+            ["", 3, false, true]
+        ]);
+    });
+
+    it("splits by one column where every column's would hold a part or two", () => {
+        const sizes = Array.from({ length: 6 }, (_, i) => `S${i}`);
+        const types = Array.from({ length: 10 }, (_, i) => `T${i}`);
+        const { columns, rows } = toCatalog(
+            {
+                parameters: [
+                    enumParam("type", types, { name: "Type" }),
+                    enumParam("size", sizes, { name: "Size" })
+                ],
+                records: types.flatMap((type) =>
+                    sizes.map((size) => record({ type, size }))
+                )
+            },
+            []
+        );
+
+        expect(
+            catalogCategories(columns, rows)?.map((category) =>
+                category.cells.map((cell) => cell.option)
+            )
+        ).toEqual(sizes.map((size) => [size]));
     });
 
     it("filters by what the other filters leave a choice of, in column order", () => {

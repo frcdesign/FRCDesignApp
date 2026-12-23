@@ -5,6 +5,7 @@ import {
     getFeatureScriptsQuery,
     getFeatureScriptsVersionQuery
 } from "../../featurescripts/queries";
+import { useSearchesSelects } from "../../../lib/layout";
 import { m } from "../../../paraglide/messages";
 
 interface FeatureScriptPickerProps {
@@ -17,6 +18,7 @@ export function FeatureScriptPicker(
     props: FeatureScriptPickerProps
 ): ReactNode {
     const { value, onChange } = props;
+    const searchable = useSearchesSelects();
     const version = useQuery(getFeatureScriptsVersionQuery());
     // Waits for the version, which the tab's route loads but the form may open without.
     const features = useQuery({
@@ -33,7 +35,7 @@ export function FeatureScriptPicker(
             }))}
             value={value ?? null}
             clearable
-            searchable
+            searchable={searchable}
             checkIconPosition="right"
             onChange={(id) => onChange(id ?? undefined)}
         />
