@@ -55,8 +55,10 @@ From their vendors' own STEP files (their product pages' CAD downloads), each ha
 
 From the Tread Pattern Wheels folder, AndyMark's:
 
-- The 6 in SmoothGrip wheel.
-- The 4, 6 and 8 in Plaction wheels, with no tread.
+- The 4 and 6 in HiGrip wheels, and the 6 and 8 in SmoothGrip wheels.
+- The 4, 6 and 8 in Plaction wheels, each with no tread, a Wedgetop tread or a blue nitrile tread.
+- The 4 in Performance wheels, on 1/2 in. hex and on a 1-1/8 in. bearing.
+- The 6 in pneumatic wheel, on its plastic hub.
 
 ## Strings
 
@@ -123,7 +125,9 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
 | `colson` | `buildColsonWheel` | A rounded tread on a wider core, recessed round its hub, with ribs |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows, nut pockets and recesses round the hub |
-| `molded` | `buildMoldedWheel` | A bearing hub and a grooved or chamfered rim, cut by windows, slots, holes and nut pockets |
+| `molded` | `buildMoldedWheel` | A bearing hub and a grooved, chamfered or treaded rim, cut by windows, slots, holes and nut pockets |
+| `performance` | `buildPerformanceWheel` | A hub dished from below, with windows, a plain tread, and a boss or a bearing's flange seat |
+| `pneumatic` | `buildPneumaticWheel` | A solid round tire on a flared rim, with nut pockets and windows |
 | `omni` | `buildRollerWheel` | One or two rows of barrel rollers across a hub, one row turned from the other |
 | `mecanum` | `buildRollerWheel` | A ring of rollers tilted 45° round a hub, or between two side plates |
 
@@ -229,6 +233,7 @@ operation fails the feature.
 ## Issues found
 
 - Every wheel is one part: a wheel and its core, or a tire and its hub, are united, and its material is its tread's.
+  AndyMark's tread wheels are of their hub's instead, but for the pneumatic one.
 - REV's catalog says its 2 in compliant wheels on hex are 1 in wide; their models measure 12.7 mm.
 - REV-21-6555's spline bore measures r 12.6 to 16.0 mm, smaller than the MAXSpline bore it's built with, which REV's 3
   and 4 in wheels match.
@@ -260,7 +265,8 @@ operation fails the feature.
   off their vendors' sites.
 - The flywheels' models are exported from the Wheels document, but WCP's 4 in stainless flywheel's, which is WCP's
   STEP file.
-- Revolved wheels build within 1% of their models' volumes, and flywheels and molded wheels within 1.2%. What they leave
+- Revolved wheels build within 1% of their models' volumes, and flywheels, molded, Performance and
+  pneumatic wheels within 1.4%. What they leave
   out:
   - The chamfer round SDS's brass flywheel's recess. Its windows are 0.2 mm short of the recess's walls: brepkit can't
     cut both on one cylinder.
@@ -269,12 +275,20 @@ operation fails the feature.
   - AndyMark's Sushi roller on 5 mm hex (am-4592) is one color: its hub's diameter hasn't been measured.
   - The rounded corners of the nut pockets in The Thrifty Bot's 3 in flywheel.
   - The crown of the Plaction wheels' tread groove, 0.4 mm on its radius, and the ring under each of its lips.
-  - The taper at the mouths of the SmoothGrip's pockets.
+  - The drafted walls of the HiGrip and SmoothGrip wheels' pockets, built straight at about their middle radius.
+  - The Wedgetop treads' pattern, two rows of wedges, built as straight grooves of the same volume.
+  - The thin gaps sealed under the Plaction wheels' treads, about 1 to 2% of the wheel, built solid.
+  - The Plaction hubs' small holes under the tread, 3.4 mm across.
+  - The 6 in HiGrip's crown, 0.4 mm on its radius.
+  - The Performance wheels' rounded rims, and the 0.3 mm gaps beside their treads.
+  - The pneumatic wheel's air, 8% of its volume, built solid, with its tire's 1.4 mm grooves, its valve hole and the
+    small screw holes in its spokes. Its hub's two halves are one.
 - Wheels whose vendor publishes no weight, so they have no mass override:
   - AndyMark's 4 in compliant wheels (am-3480, am-3562, am-3563): AndyMark gives a range, 0.228 to 0.269 lb.
   - AndyMark's compliant stars (am-5740, am-5123, am-5709, am-5124): AndyMark gives one weight, 0.085 lb, for its 3
     and 5 in stars.
-  - AndyMark's Plaction wheels and polybelt rollers.
+  - AndyMark's Plaction, HiGrip, Performance and 6 in pneumatic wheels, its 8 in SmoothGrip wheel, and its polybelt
+    rollers.
   - The Thrifty Bot's 3 in flywheel (TTB-0336): its kit holds two discs, and The Thrifty Bot gives only the wheel's
     weight with and without them.
   - The Thrifty Bot's crowned roller pulley (TTB-0096).
@@ -296,16 +310,7 @@ operation fails the feature.
     crashed, the second's STEP is open shells, and the third's cuts failed.
   - AndyMark's 6 in Performance wheels and its 8 in pneumatic wheels: their cuts failed, and the heavy duty
     pneumatics' solids fuse into an invalid one.
-  - AndyMark wheels that measure within 0.25% of their model but don't build offline:
-    - "The subtraction failed": the 4 in HiGrip, and the 4 and 6 in Wedgetop Plaction wheels.
-    - "The union failed": the 6 in HiGrip.
-    - No solid left to cut: the 8 in SmoothGrip.
-    - Timed out: the 8 in Wedgetop Plaction.
-    - Builds as more than one part: the blue nitrile Plaction wheels.
-    - About 70% over the model: the 4 in Performance wheels.
-    - No faces to extrude: the 6 in plastic hub pneumatic wheel.
-- Building the tread wheels offline segfaults at random, about one run in two. A wheel counts as building once a run
-  writes it.
+- The Performance and pneumatic wheels are one color each: no source gives their treads' or hubs' own.
 - None of the geometry has run in Onshape.
 - Left out of the Hard Rubber Wheels folder:
   - WCP's aluminum wheels (WCP-0074, WCP-0075, WCP-0213): their models are hubs without their tread, 2.75, 3.5 and

@@ -2726,7 +2726,30 @@
         {
           "values": {
             "vendor": "AM",
-            "wheelType": "SMOOTHGRIP"
+            "wheelType": "HIGRIP",
+            "size": "D4_W1_375"
+          },
+          "name": "4 in. HiGrip Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-2256",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "HIGRIP",
+            "size": "D6_W1_375"
+          },
+          "name": "6 in. HiGrip Wheel 80 Durometer White",
+          "vendor": "AndyMark",
+          "partNumber": "am-0940b",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "SMOOTHGRIP",
+            "size": "D6_W1_375"
           },
           "name": "6 in. SmoothGrip Wheel",
           "vendor": "AndyMark",
@@ -2736,8 +2759,30 @@
         {
           "values": {
             "vendor": "AM",
+            "wheelType": "SMOOTHGRIP",
+            "size": "D8_W1_5"
+          },
+          "name": "8 in. SmoothGrip Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-0420",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
             "wheelType": "PLACTION",
-            "size": "D4_W1_625"
+            "size": "D4_W1_625_BLUE_NITRILE"
+          },
+          "name": "4 in. Plaction Wheel with Blue Nitrile Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-3315",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D4_W1_625_NO_TREAD"
           },
           "name": "4 in. Plaction Wheel",
           "vendor": "AndyMark",
@@ -2748,7 +2793,29 @@
           "values": {
             "vendor": "AM",
             "wheelType": "PLACTION",
-            "size": "D6_W1_5"
+            "size": "D4_W1_625_WEDGETOP"
+          },
+          "name": "4 in. Plaction Wheel w/ Wedgetop Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-0436",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D6_W1_5_BLUE_NITRILE"
+          },
+          "name": "6 in. Plaction Wheel with Blue Nitrile Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-3316",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D6_W1_5_NO_TREAD"
           },
           "name": "6 in. Plaction Wheel",
           "vendor": "AndyMark",
@@ -2759,12 +2826,77 @@
           "values": {
             "vendor": "AM",
             "wheelType": "PLACTION",
-            "size": "D8_W1_625"
+            "size": "D6_W1_5_WEDGETOP"
+          },
+          "name": "6 in. Plaction Wheel w/ Wedgetop Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-0438",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D8_W1_625_BLUE_NITRILE"
+          },
+          "name": "8 in. Plaction Wheel with Blue Nitrile Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-3317",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D8_W1_625_NO_TREAD"
           },
           "name": "8 in. Plaction Wheel",
           "vendor": "AndyMark",
           "partNumber": "am-0512",
           "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PLACTION",
+            "size": "D8_W1_625_WEDGETOP"
+          },
+          "name": "8 in. Plaction Wheel with Wedgetop Tread",
+          "vendor": "AndyMark",
+          "partNumber": "am-0514",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PERFORMANCE",
+            "bore": "HEX_1_2"
+          },
+          "name": "4 in. Performance Wheel with 0.5 in. Hex Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-3608",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PERFORMANCE",
+            "bore": "BEARING_1_125"
+          },
+          "name": "4 in. Performance Wheel with 1.125 in. Bearing Bore",
+          "vendor": "AndyMark",
+          "partNumber": "am-3611",
+          "material": "Aluminum"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "wheelType": "PNEUMATIC"
+          },
+          "name": "6 in. Pneumatic Wheel",
+          "vendor": "AndyMark",
+          "partNumber": "am-4189",
+          "material": "Rubber"
         },
         {
           "values": {
@@ -5636,6 +5768,26 @@
     {
       "vendor": "AM",
       "bore": "BEARING_1_125",
+      "wheelType": "HIGRIP",
+      "size": "D4_W1_375",
+      "durometer": "A80",
+      "diameter": 0.1016,
+      "width": 0.034925,
+      "partNumber": "am-2256"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "HIGRIP",
+      "size": "D6_W1_375",
+      "durometer": "A80",
+      "diameter": 0.1524,
+      "width": 0.034925,
+      "partNumber": "am-0940b"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
       "wheelType": "SMOOTHGRIP",
       "size": "D6_W1_375",
       "durometer": "NONE",
@@ -5646,8 +5798,28 @@
     {
       "vendor": "AM",
       "bore": "BEARING_1_125",
+      "wheelType": "SMOOTHGRIP",
+      "size": "D8_W1_5",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.0381,
+      "partNumber": "am-0420"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
       "wheelType": "PLACTION",
-      "size": "D4_W1_625",
+      "size": "D4_W1_625_BLUE_NITRILE",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.041275,
+      "partNumber": "am-3315"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D4_W1_625_NO_TREAD",
       "durometer": "NONE",
       "diameter": 0.1016,
       "width": 0.041275,
@@ -5657,7 +5829,27 @@
       "vendor": "AM",
       "bore": "BEARING_1_125",
       "wheelType": "PLACTION",
-      "size": "D6_W1_5",
+      "size": "D4_W1_625_WEDGETOP",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.041275,
+      "partNumber": "am-0436"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D6_W1_5_BLUE_NITRILE",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "am-3316"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D6_W1_5_NO_TREAD",
       "durometer": "NONE",
       "diameter": 0.1524,
       "width": 0.0381,
@@ -5667,11 +5859,71 @@
       "vendor": "AM",
       "bore": "BEARING_1_125",
       "wheelType": "PLACTION",
-      "size": "D8_W1_625",
+      "size": "D6_W1_5_WEDGETOP",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0381,
+      "partNumber": "am-0438"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D8_W1_625_BLUE_NITRILE",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.041275,
+      "partNumber": "am-3317"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D8_W1_625_NO_TREAD",
       "durometer": "NONE",
       "diameter": 0.2032,
       "width": 0.041275,
       "partNumber": "am-0512"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PLACTION",
+      "size": "D8_W1_625_WEDGETOP",
+      "durometer": "NONE",
+      "diameter": 0.2032,
+      "width": 0.041275,
+      "partNumber": "am-0514"
+    },
+    {
+      "vendor": "AM",
+      "bore": "HEX_1_2",
+      "wheelType": "PERFORMANCE",
+      "size": "D4_W1_25",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.03175,
+      "partNumber": "am-3608"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PERFORMANCE",
+      "size": "D4_W1_125",
+      "durometer": "NONE",
+      "diameter": 0.1016,
+      "width": 0.028575,
+      "partNumber": "am-3611"
+    },
+    {
+      "vendor": "AM",
+      "bore": "BEARING_1_125",
+      "wheelType": "PNEUMATIC",
+      "size": "D6_W2_1875_PLASTIC",
+      "durometer": "NONE",
+      "diameter": 0.1524,
+      "width": 0.0555625,
+      "partNumber": "am-4189"
     },
     {
       "vendor": "REV",

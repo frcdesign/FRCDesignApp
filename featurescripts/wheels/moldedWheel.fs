@@ -5,13 +5,17 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/sketchData.fs", version : "");
 import(path : "wheels/wheelGeometry.fs", version : "");
 
+// How far a grooved tread reaches into its rim
+const TREAD_OVERLAP = 2 * millimeter;
+
 /**
- * AndyMark's molded Plaction and SmoothGrip wheels (`lib/molded.ts`): a profile revolved, with its pockets, windows and
- * holes cut from it, and its bore through it. Both its faces are alike.
+ * AndyMark's molded HiGrip, SmoothGrip and Plaction wheels (`lib/molded.ts`): a profile revolved, with its pockets,
+ * windows and holes cut from it, and its bore through it. Both its faces are alike.
  *
  * Its profile has a bearing seat each side of the bore, a hub as wide as the wheel, faces `faceWidth` apart out to
- * `faceDiameter`, and a rim `rimWidth` wide from `rimInnerDiameter`, its corners chamfered by `chamfer`. A `groove`
- * runs round the rim for a tread.
+ * `faceDiameter`, thinning to its `waist` if it has one, and a rim `rimWidth` wide from `rimInnerDiameter` to
+ * `rimDiameter`, crowned down to `edgeDiameter`, its corners chamfered by `chamfer`. A `band` runs round the rim: a
+ * groove for a tread, or a tread standing proud. A tread with `grooves` across it is added last (`addGroovedTread`).
  *
  * Each of its `cuts` is `count` copies of a section evenly round the axis, the first `angle` from X, cut through the
  * wheel, or into each face down to the height `floor`: a `"window"` between spokes (`windowSection`), a `"slot"` with
@@ -25,6 +29,10 @@ export function buildMoldedWheel(context is Context, id is Id, model is map) ret
     {
         cutPattern(context, id + ("cut" ~ i), body, cut, model.halfWidth);
     }
+    if (model.grooves != undefined)
+    {
+        addGroovedTread(context, id + "tread", body, model);
+    }
     cutWheelBore(context, id + "bore", body, model.bore, function(errorId is Id)
         {
             moldedBody(context, errorId, model);
@@ -34,7 +42,8 @@ export function buildMoldedWheel(context is Context, id is Id, model is map) ret
 
 function moldedBody(context is Context, id is Id, model is map) returns Query
 {
-    const outer = model.diameter / 2;
+    const outer = model.rimDiameter / 2;
+    const edge = model.edgeDiameter / 2;
     const rimHalf = model.rimWidth / 2;
     const seat = model.halfWidth - model.bearingDepth;
     var points = [
@@ -43,20 +52,26 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
         vector(model.bearingDiameter / 2, model.halfWidth),
         vector(model.hubDiameter / 2, model.halfWidth),
         vector(model.hubDiameter / 2, model.faceWidth / 2),
-        vector(model.faceDiameter / 2, model.faceWidth / 2),
-        vector(model.rimInnerDiameter / 2, rimHalf),
-        vector(outer - model.chamfer, rimHalf),
-        vector(outer, rimHalf - model.chamfer)
+        vector(model.faceDiameter / 2, model.faceWidth / 2)
     ];
-    if (model.groove == undefined)
+    if (model.waist != undefined)
+    {
+        points = append(points, vector(model.waist.diameter / 2, model.waist.width / 2));
+    }
+    points = concatenateArrays([points, [
+                    vector(model.rimInnerDiameter / 2, rimHalf),
+                    vector(edge - model.chamfer, rimHalf),
+                    vector(edge, rimHalf - model.chamfer)
+                ]]);
+    if (model.band == undefined || model.grooves != undefined)
     {
         points = append(points, vector(outer, 0 * meter));
     }
     else
     {
         points = concatenateArrays([points, [
-                        vector(outer, model.groove.width / 2),
-                        vector(model.groove.diameter / 2, model.groove.width / 2)
+                        vector(outer, model.band.width / 2),
+                        vector(model.band.diameter / 2, model.band.width / 2)
                     ]]);
     }
 
@@ -78,10 +93,30 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
         }
     }
 
+    return revolveOutline(context, id, loop);
+}
+
+/**
+ * Revolves a closed outline round the axis. Each of its `steps` is a point a line runs to, or an arc's `{ "mid", "end" }`,
+ * as distances from the axis and heights; the first is a point.
+ */
+export function revolveOutline(context is Context, id is Id, steps is array) returns Query
+{
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    for (var i = 0; i < size(loop); i += 1)
+    var from = steps[0];
+    for (var i = 1; i <= size(steps); i += 1)
     {
-        skLineSegment(sketch, "edge" ~ i, { "start" : loop[i], "end" : loop[(i + 1) % size(loop)] });
+        const step = steps[i % size(steps)];
+        if (step is Vector)
+        {
+            skLineSegment(sketch, "edge" ~ i, { "start" : from, "end" : step });
+            from = step;
+        }
+        else
+        {
+            skArc(sketch, "edge" ~ i, { "start" : from, "mid" : step.mid, "end" : step.end });
+            from = step.end;
+        }
     }
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
@@ -94,7 +129,7 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
 }
 
 /** Cuts `cut.count` copies of its section from `body`, `halfWidth` its height, the first centered at `cut.angle` from X. */
-function cutPattern(context is Context, id is Id, body is Query, cut is map, halfWidth is ValueWithUnits)
+export function cutPattern(context is Context, id is Id, body is Query, cut is map, halfWidth is ValueWithUnits)
 {
     const section = moldedSection(cut);
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
@@ -124,6 +159,54 @@ function cutPattern(context is Context, id is Id, body is Query, cut is map, hal
                     "operationType" : BooleanOperationType.SUBTRACTION
                 });
     }
+    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
+}
+
+/**
+ * Unites `body` with a tread `model.band` across and wide, cut by straight grooves. Its toothed ring is drawn whole and
+ * reaches into the rim, so that it only crosses the rim's plain sides.
+ */
+function addGroovedTread(context is Context, id is Id, body is Query, model is map)
+{
+    const grooves = model.grooves;
+    const outer = model.band.diameter / 2;
+    const floor = grooves.floorDiameter / 2;
+    const side = grooves.width / 2;
+    const pitch = 360 * degree / grooves.count;
+    const at = function(radius is ValueWithUnits, angle is ValueWithUnits) returns Vector
+        {
+            return radius * vector(cos(angle), sin(angle));
+        };
+
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+    skCircle(sketch, "inside", { "center" : vector(0, 0) * meter, "radius" : model.rimDiameter / 2 - TREAD_OVERLAP });
+    for (var k = 0; k < grooves.count; k += 1)
+    {
+        const middle = grooves.angle + k * pitch;
+        const atFloor = asin(side / floor);
+        const atOuter = asin(side / outer);
+        skArc(sketch, "floor" ~ k, { "start" : at(floor, middle - atFloor), "mid" : at(floor, middle), "end" : at(floor, middle + atFloor) });
+        skLineSegment(sketch, "start" ~ k, { "start" : at(outer, middle - atOuter), "end" : at(floor, middle - atFloor) });
+        skLineSegment(sketch, "end" ~ k, { "start" : at(floor, middle + atFloor), "end" : at(outer, middle + atOuter) });
+        skArc(sketch, "land" ~ k, {
+                    "start" : at(outer, middle + atOuter),
+                    "mid" : at(outer, middle + pitch / 2),
+                    "end" : at(outer, middle + pitch - atOuter)
+                });
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : Z_DIRECTION,
+                "startBound" : BoundingType.BLIND,
+                "startDepth" : model.band.width / 2,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : model.band.width / 2
+            });
+    opBoolean(context, id + "unite", {
+                "tools" : qUnion([body, qCreatedBy(id + "extrude", EntityType.BODY)]),
+                "operationType" : BooleanOperationType.UNION
+            });
     cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
 }
 
