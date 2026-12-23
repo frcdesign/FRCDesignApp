@@ -205,6 +205,7 @@ export predicate mateBorePredicate(definition is map)
  *              either encloses.
  *      @field outline {array} : @optional Its outline as measured from its vendor's model, as `skSection` draws it, in
  *              place of its shape's.
+ *      @field depth {ValueWithUnits} : @optional How far it's cut each way from its plane, in place of through everything.
  *      @field chamfer {ValueWithUnits} : @optional Its entrance chamfer's distance, if it has one.
  *      @field parameters {array} : The parameters which set it, for errors: its shape's, size's, and fit's.
  *      @field chamferParameters {array} : Its entrance chamfer's.
@@ -224,6 +225,7 @@ export predicate canBeBore(value)
     value.cornerRadius == undefined || isLength(value.cornerRadius);
     value.tipDiameter == undefined || isLength(value.tipDiameter);
     value.outline == undefined || value.outline is array;
+    value.depth == undefined || isLength(value.depth);
     value.chamfer == undefined || isLength(value.chamfer);
     value.parameters is array;
     value.chamferParameters is array;
@@ -389,7 +391,7 @@ function boreTools(context is Context, id is Id, bore is Bore, planes is array, 
 }
 
 /**
- * A bore's tool body, through everything both ways from `plane`: what `cutBores` cuts, for a part that cuts it itself.
+ * A bore's tool body, through everything both ways from `plane` (or `bore.depth`): what `cutBores` cuts, for a part that cuts it itself.
  */
 export function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
 {
@@ -446,8 +448,10 @@ export function boreTool(context is Context, id is Id, bore is Bore, plane is Pl
     opExtrude(context, id + "extrude", {
                 "entities" : region,
                 "direction" : plane.normal,
-                "endBound" : BoundingType.THROUGH_ALL,
-                "startBound" : BoundingType.THROUGH_ALL
+                "endBound" : bore.depth == undefined ? BoundingType.THROUGH_ALL : BoundingType.BLIND,
+                "endDepth" : bore.depth,
+                "startBound" : bore.depth == undefined ? BoundingType.THROUGH_ALL : BoundingType.BLIND,
+                "startDepth" : bore.depth
             });
     if (bore.outline == undefined && bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
     {
