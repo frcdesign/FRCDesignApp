@@ -251,6 +251,16 @@ export function chamferedEdge(context is Context, id is Id)
     return mm3(context, body);
 }
 
+/** A box's top edges, found as its end cap's, chamfered. */
+export function chamferedCap(context is Context, id is Id)
+{
+    const body = box(context, id + "box", vector(0, 0, 0), vector(10, 10, 10));
+    const edges = qCapEntity(id + "box", CapType.END, EntityType.EDGE);
+    const count = size(evaluateQuery(context, qCapEntity(id + "box", CapType.EITHER, EntityType.EDGE)));
+    opChamfer(context, id + "chamfer", { "entities" : edges, "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : 1 * millimeter });
+    return [count, mm3(context, body)];
+}
+
 /** A 20 by 10 mm block 10 mm high, its sides leaned in by 5 degrees from its bottom: its volume, its top's size, and that its walls are still found. */
 export function drafted(context is Context, id is Id)
 {
@@ -640,6 +650,7 @@ it.each<[string, number | number[]]>([
     ["wallsFacingIn", [6, 6]],
     ["filletedEdge", 1000 - (4 - Math.PI) * 10],
     ["chamferedEdge", 1000 - 5],
+    ["chamferedCap", [8, 900 + frustum(100, 64)]],
     ["drafted", [2000 - 3000 * LEAN + (4000 * LEAN ** 2) / 3, 20 - 20 * LEAN, 7]],
     ["chamferedHexagon", frustum(hexagon(4), hexagon(4 + 2 / Math.sqrt(3))) - hexagon(4) + 2.5],
     ["patterned", [3, 18, 11]],
