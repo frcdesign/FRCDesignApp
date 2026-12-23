@@ -204,6 +204,40 @@ export const shaped = defineFeature(function(context is Context, id is Id, defin
         setAttribute(context, { "entities" : qCapEntity(id + "extrude", CapType.END, EntityType.FACE), "name" : "top", "attribute" : true });
     });
 
+annotation { "Feature Type Name" : "Copied" }
+export const copied = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        // A 4 mm square lofted 3 mm up to a 2 mm one, its top painted, moved, then copied beside itself
+        for (var i, half in [2, 1])
+        {
+            const sketch = newSketchOnPlane(context, id + i + "sketch", { "sketchPlane" : plane(vector(0, 0, 3 * i) * millimeter, Z_DIRECTION, X_DIRECTION) });
+            skRectangle(sketch, "square", { "firstCorner" : vector(-half, -half) * millimeter, "secondCorner" : vector(half, half) * millimeter });
+            skSolve(sketch);
+        }
+        opLoft(context, id + "loft", { "profileSubqueries" : [qSketchRegion(id + 0 + "sketch"), qSketchRegion(id + 1 + "sketch")] });
+        opDeleteBodies(context, id + "delete", { "entities" : qSketchFilter(qCreatedBy(id, EntityType.BODY), SketchObject.YES) });
+        const body = qCreatedBy(id + "loft", EntityType.BODY);
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : "Frustum" });
+        const top = qCapEntity(id + "loft", CapType.END, EntityType.FACE);
+        setProperty(context, { "entities" : top, "propertyType" : PropertyType.APPEARANCE, "value" : color(1, 1, 1) });
+        opMateConnector(context, id + "mate", { "coordSystem" : coordSystem(vector(0, 0, 3) * millimeter, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        // Turned so its top faces +X, 10 mm out
+        opTransform(context, id + "move", {
+                    "bodies" : body,
+                    "transform" : transform(vector(10, 0, 0) * millimeter) * rotationAround(line(WORLD_ORIGIN, Y_DIRECTION), 90 * degree)
+                });
+        if (abs(evSurfaceDefinition(context, { "face" : top }).normal[0] - 1) > 1e-9)
+            throw regenError("Expected the top's query to find it, moved");
+        opPattern(context, id + "copy", {
+                    "entities" : body,
+                    "transforms" : [transform(vector(0, 20, 0) * millimeter)],
+                    "instanceNames" : ["1"]
+                });
+    });
+
 annotation { "Feature Type Name" : "Broken" }
 export const broken = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -343,6 +377,25 @@ it("draws a part's thumbnails at the size asked, the part fitted in them", () =>
         const span = (covered: boolean[]) => covered.lastIndexOf(true) - covered.indexOf(true) + 1;
         expect(Math.max(span(rows) / height, span(columns) / width)).toBeGreaterThan(0.88);
     }
+});
+
+it("lofts, moves a body with its mate connector, and copies it with its faces' colors", () => {
+    const model = buildFeature(evaluator, "parts.fs", "copied", {});
+    const parts = model.parts();
+    expect(parts.map((part) => part.properties.get("NAME"))).toEqual(["Frustum", "Frustum"]);
+    parts.forEach((part, i) => {
+        expect(volume(model, part)).toBeCloseTo(((4 ** 2 + 2 ** 2 + 4 * 2) * 3 * 1e-9) / 3, 15);
+        const [lo, hi] = model.solids.bounds([part.shape!.solid!]);
+        [10, 20 * i - 2, -2].forEach((edge, axis) => expect(lo[axis]).toBeCloseTo(edge / 1000, 9));
+        [13, 20 * i + 2, 2].forEach((edge, axis) => expect(hi[axis]).toBeCloseTo(edge / 1000, 9));
+        const painted = part.faces.filter((face) => model.faceProperties.has(face));
+        expect(painted).toHaveLength(1);
+        const surface = model.solids.surface(model.entities.get(painted[0]!)!.handle);
+        expect(surface.type === "plane" && surface.origin[0]).toBeCloseTo(13e-3, 9);
+    });
+    const [mate] = model.mateConnectors();
+    expect(mate?.owner).toBe(parts[0]!.tid);
+    [13e-3, 0, 0].forEach((value, axis) => expect(mate!.coordSystem![0][axis]).toBeCloseTo(value, 12));
 });
 
 it("reports a failing feature's error", () => {

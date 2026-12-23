@@ -743,6 +743,50 @@ function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: 
     for (const mate of mates) model.bodies.set(mate.tid, mate);
 }
 
+/** Lofts a solid through faces, one per profile, in order. */
+function loft(model: GeometryModel, op: FeatureId, profiles: readonly string[][]): void {
+    if (profiles.length < 2) throw new OperationError("A loft needs two profiles");
+    const sections = profiles.map((tids) => {
+        const [face, ...rest] = faces(model, tids);
+        if (rest.length) throw new OperationError("A loft's profile is one face");
+        return face!;
+    });
+    const cap = (face: number) => planesOf(model, [face], (p) => p);
+    newSolids(model, op, [model.solids.loft(sections)], { start: cap(sections[0]!), end: cap(sections.at(-1)!) });
+}
+
+/** A turn's rows, then the offset after it. */
+type Motion = [linear: [Vec3, Vec3, Vec3], offset: Vec3];
+
+/** A `Transform`, which only turns and moves. */
+function motionOf(value: Value | undefined): Motion {
+    const linear = untag(field(value, "linear"));
+    if (!(linear instanceof FSArray) || linear.items.length !== 3) throw new OperationError("expected a transform");
+    const rows = linear.items.map(vec3) as [Vec3, Vec3, Vec3];
+    const [x, y, z] = rows;
+    if (Math.abs(dot(cross(x, y), z) - 1) > POINT_TOLERANCE || rows.some((row) => Math.abs(norm(row) - 1) > POINT_TOLERANCE)) {
+        throw new OperationError("A transform which scales or mirrors isn't supported");
+    }
+    return [rows, vec3(field(value, "translation"))];
+}
+
+/** Copies solids once per transform, each a new body with its source's properties, and its faces theirs, if `properties`. */
+function pattern(model: GeometryModel, op: FeatureId, tids: readonly string[], transforms: readonly Motion[], properties: boolean): void {
+    const sources = [...new Set(tids.map((tid) => model.owner(tid)).filter((body) => body?.shape?.solid !== undefined) as Body[])];
+    if (!sources.length) throw new OperationError("Select solids to pattern");
+    for (const [linear, offset] of transforms) {
+        for (const source of sources) {
+            const shape = model.solids.shapeOf(model.solids.transformed(source.shape!.solid!, linear, offset));
+            const copy = model.addBody("SOLID", shape, op, properties ? { properties: new Map(source.properties) } : {});
+            if (!properties) continue;
+            source.faces.forEach((face, i) => {
+                const own = model.faceProperties.get(face);
+                if (own !== undefined) model.faceProperties.set(copy.faces[i]!, new Map(own));
+            });
+        }
+    }
+}
+
 /** Turns and moves bodies, with the mate connectors they own. Every face, edge and vertex keeps its identity. */
 function transform(model: GeometryModel, bodies: readonly string[], linear: [Vec3, Vec3, Vec3], offset: Vec3): void {
     const turned = (p: Vec3): Vec3 => linear.map((row) => dot(row, p)) as Vec3;
@@ -983,14 +1027,28 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         })
     );
     set(
+        "opLoft",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            if (enumName(d.getStr("bodyType")) === "SHEET") throw new OperationError("A sheet loft isn't supported");
+            loft(model, idParts(args[1]), items(d.getStr("profileSubqueries")).map((query) => ids(model, query)));
+            return undefined;
+        })
+    );
+    set(
+        "opPattern",
+        operation((_, model, args) => {
+            const d = definitionOf(args);
+            const properties = d.getStr("copyPropertiesAndAttributes") !== false;
+            pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), items(d.getStr("transforms")).map(motionOf), properties);
+            return undefined;
+        })
+    );
+    set(
         "opTransform",
         operation((_, model, args) => {
             const d = definitionOf(args);
-            const rows = untag(field(d.getStr("transform"), "linear"));
-            if (!(rows instanceof FSArray)) throw new OperationError("expected a transform");
-            const linear = rows.items.map(vec3) as [Vec3, Vec3, Vec3];
-            if (Math.abs(dot(linear[0], cross(linear[1], linear[2])) - 1) > 1e-9) throw new OperationError("A transform which scales or mirrors isn't supported");
-            transform(model, ids(model, d.getStr("bodies")), linear, vec3(field(d.getStr("transform"), "translation")));
+            transform(model, ids(model, d.getStr("bodies")), ...motionOf(d.getStr("transform")));
             return undefined;
         })
     );

@@ -181,6 +181,13 @@ export class Solids {
         return step === undefined ? undefined : this.kernel.importStep(new TextEncoder().encode(step))[0];
     }
 
+    /** Faces without holes joined in order by straight lines, as a solid. */
+    loft(faces: readonly number[]): number {
+        const wires = faces.map((face) => this.kernel.getFaceWires(face).length);
+        if (wires.some((count) => count !== 1)) throw new Error("A loft's profile with holes isn't supported");
+        return this.exactly("loft", () => this.kernel.loft([...faces]));
+    }
+
     private moved(face: number, matrix: number[]): number {
         const copy = this.kernel.copyFace(face);
         this.kernel.transformFace(copy, matrix);
