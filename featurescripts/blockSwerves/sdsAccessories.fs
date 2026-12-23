@@ -30,7 +30,7 @@ const L_PLATE_INNER_CENTER = vector(-2.625, 2.625) * inch;
 const L_PLATE_INNER_RADIUS = 2.1875 * inch;
 const L_PLATE_BLEND_CENTER = vector(0.21875, 4.5) * inch;
 const L_PLATE_BLEND_RADIUS = 1.21875 * inch;
-const L_PLATE_SCREWS = [4.5, 5.5, 6.5] * inch;
+const L_PLATE_SCREWS = inches([4.5, 5.5, 6.5]);
 const L_PLATE_SCREW_RADIUS = 0.1005 * inch;
 const L_PLATE_CORNER_SCREW_RADIUS = 0.098 * inch;
 const SCREW_HEAD_RADIUS = 0.16 * inch;
@@ -39,7 +39,7 @@ const STANDOFF_RADIUS = 0.15625 * inch;
 
 /** Radius of the holes the plates are screwed to the frame through, and their distances along each leg. */
 export const SDS_FRAME_HOLE_RADIUS = 0.0795 * inch;
-const SDS_FRAME_HOLES = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5] * inch;
+const SDS_FRAME_HOLES = inches([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5]);
 
 /** Thickness of the MK4i's and MK4n's top plate. */
 export const TOP_PLATE_THICKNESS = 0.25 * inch;
@@ -136,8 +136,8 @@ export function buildSdsAccessories(context is Context, id is Id, definition is 
     }
     const bottom = -spacing - L_PLATE_THICKNESS;
     buildLPlate(context, id + "lPlate", origin, bottom, bottom);
-    // A plate spaced within the module's step has no room for a standoff
-    if (tolerantGreaterThan(spacing, SDS_STEP_DEPTH))
+    // The corner block has its own standoff, and a plate spaced within the module's step has no room for one
+    if (definition.lPlate != SdsLPlate.TTB_CORNER_BLOCK && tolerantGreaterThan(spacing, SDS_STEP_DEPTH))
     {
         buildStandoff(context, id + "standoff", origin, -spacing, -SDS_STEP_DEPTH);
     }
@@ -195,11 +195,13 @@ function buildCornerBlock(context is Context, id is Id, origin is Vector)
             ]);
     extrudeOutline(context, id + "block" + "legs", origin, symmetricOutline(legs, { "join" : SDS_CORNER_ARC }), -TUBE_HEIGHT, flangeBottom);
     extrudeOutline(context, id + "block" + "flange", origin, symmetricOutline(flange, { "join" : SDS_CORNER_ARC }), flangeBottom, flangeTop);
+    // Joined before the screws' holes are cut, as they run into it
+    buildStandoff(context, id + "block" + "standoff", origin, -TUBE_HEIGHT, flangeTop);
 
     var screws = [];
-    for (var along in [0.5, 1] * inch)
+    for (var along in inches([0.5, 1]))
     {
-        for (var drop in [0.5, 1, 1.5] * inch)
+        for (var drop in inches([0.5, 1, 1.5]))
         {
             screws = append(screws, vector(along, -drop));
         }

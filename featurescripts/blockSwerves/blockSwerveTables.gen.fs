@@ -23,6 +23,14 @@ export enum SdsLPlate
 /** From an SDS module's plate to its L plate: a 2 in. tube, by default. */
 export const SDS_L_PLATE_SPACING_BOUNDS = { (inch) : [0, 2, 100], (millimeter) : 50 } as LengthBoundSpec;
 
+export enum SdsMk4nType
+{
+    annotation { "Name" : "A" }
+    A,
+    annotation { "Name" : "B" }
+    B
+}
+
 export enum SdsMk5DriveMotor
 {
     annotation { "Name" : "Kraken X60" }

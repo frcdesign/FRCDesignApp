@@ -9,6 +9,12 @@ import(path : "onshape/std/common.fs", version : "2960.0");
  * with x negative and y positive, and most outlines are symmetric across that quadrant's diagonal.
  */
 
+/** Each of `values`, in inches. */
+export function inches(values is array) returns array
+{
+    return mapArray(values, value => value * inch);
+}
+
 /** The shorter arc about `center` from the outline's last point to `end`. */
 export function arcTo(center is Vector, end is Vector) returns map
 {

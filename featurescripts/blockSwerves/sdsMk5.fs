@@ -277,8 +277,8 @@ function extrudeTurret(context is Context, id is Id, origin is Vector)
 function extrudeWheel(context is Context, id is Id, origin is Vector)
 {
     for (var name, wheel in {
-            "tread" : { "radius" : WHEEL_RADIUS, "halfWidth" : TREAD_HALF_WIDTH },
-            "hub" : { "radius" : HUB_RADIUS, "halfWidth" : HUB_HALF_WIDTH } })
+        "tread" : { "radius" : WHEEL_RADIUS, "halfWidth" : TREAD_HALF_WIDTH },
+        "hub" : { "radius" : HUB_RADIUS, "halfWidth" : HUB_HALF_WIDTH } })
     {
         // Its top is cut off inside the pad
         const height = PAD_BOTTOM - AXLE_HEIGHT + OVERLAP;
