@@ -31,6 +31,48 @@ export enum SdsMk4nType
     B
 }
 
+export enum SdsMk5DriveMotor
+{
+    annotation { "Name" : "Kraken X60" }
+    KRAKEN_X60,
+    annotation { "Name" : "NEO Vortex" }
+    NEO_VORTEX,
+    annotation { "Name" : "NEO V1.1" }
+    NEO,
+    annotation { "Name" : "None" }
+    NONE
+}
+
+export enum SdsMk5iSteerMotor
+{
+    annotation { "Name" : "Kraken X60" }
+    KRAKEN_X60,
+    annotation { "Name" : "Kraken X44" }
+    KRAKEN_X44,
+    annotation { "Name" : "NEO Vortex" }
+    NEO_VORTEX,
+    annotation { "Name" : "NEO V1.1" }
+    NEO,
+    annotation { "Name" : "None" }
+    NONE
+}
+
+export enum SdsMk5nType
+{
+    annotation { "Name" : "A" }
+    A,
+    annotation { "Name" : "B" }
+    B
+}
+
+export enum SdsMk5nSteerMotor
+{
+    annotation { "Name" : "Kraken X44" }
+    KRAKEN_X44,
+    annotation { "Name" : "None" }
+    NONE
+}
+
 export enum RevMaxSwerveDriveMotor
 {
     annotation { "Name" : "NEO Vortex" }

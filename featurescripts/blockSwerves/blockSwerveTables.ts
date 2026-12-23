@@ -12,6 +12,9 @@ import { sdsMk4 } from "./lib/sdsMk4.ts";
 import { sdsMk4c } from "./lib/sdsMk4c.ts";
 import { sdsMk4i } from "./lib/sdsMk4i.ts";
 import { SdsMk4nType, sdsMk4n } from "./lib/sdsMk4n.ts";
+import { SdsMk5DriveMotor } from "./lib/sdsMk5.ts";
+import { SdsMk5iSteerMotor, sdsMk5i } from "./lib/sdsMk5i.ts";
+import { SdsMk5nSteerMotor, SdsMk5nType, sdsMk5n } from "./lib/sdsMk5n.ts";
 import { ThriftySwerveMotor, thriftySwerve } from "./lib/thriftySwerve.ts";
 import { ThriftySwerveNarrowSide, thriftySwerveNarrow } from "./lib/thriftySwerveNarrow.ts";
 import { WcpX2Configuration, WcpX2EncoderOrientation, WcpX2Mount, wcpX2 } from "./lib/wcpX2.ts";
@@ -22,6 +25,8 @@ export const STUDIOS = {
     sdsMk4n,
     sdsMk4c,
     sdsMk4,
+    sdsMk5i,
+    sdsMk5n,
     revMaxSwerve,
     thriftySwerve,
     thriftySwerveNarrow,
@@ -32,6 +37,10 @@ export const STUDIOS = {
 export const CONTENTS = [
     ...SDS_CONTENTS,
     SdsMk4nType,
+    SdsMk5DriveMotor,
+    SdsMk5iSteerMotor,
+    SdsMk5nType,
+    SdsMk5nSteerMotor,
     RevMaxSwerveDriveMotor,
     RevMaxSwerveDirection,
     ThriftySwerveMotor,
