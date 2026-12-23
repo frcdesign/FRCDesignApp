@@ -39,7 +39,7 @@ Dialog
     [Auto assembly]
         Screw: Vendor | Head | Finish | Length
             "Automatic lets Auto Assembly choose each screw's length from what its hole goes through."
-        Nut: Nut
+        Nut: Nut vendor | Nut
             "The nut on each screw, where it comes out the far side."
 
 Messages

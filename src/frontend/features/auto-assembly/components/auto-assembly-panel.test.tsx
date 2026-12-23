@@ -49,7 +49,7 @@ import {
 } from "../options";
 import { FormInput } from "../parameters";
 import { PICK_CHECK_DELAY_MS } from "../queries";
-import { specifiedKey, useAutoAssemblyStore } from "../store";
+import { migrateChoices, specifiedKey, useAutoAssemblyStore } from "../store";
 import * as Notifications from "../../../lib/notifications";
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { AutoAssemblyPanel } from "./auto-assembly-panel";
@@ -539,7 +539,7 @@ describe("AutoAssemblyPanel", () => {
         expect(useAutoAssemblyStore.getState().screw.head).toBe("SOCKET");
     });
 
-    it("sets each part's vendor from the screw's, but a vendor set by hand", async () => {
+    it("sets each washer's vendor from the screw's, but a vendor set by hand, and leaves the nut's", async () => {
         renderPanel();
         await userEvent.click(
             screen.getByRole("checkbox", { name: "Add screw washer" })
@@ -561,7 +561,27 @@ describe("AutoAssemblyPanel", () => {
         );
 
         expect(vendorOf(Part.SCREW_WASHER)).toBe("WCP");
-        expect(vendorOf(Part.NUT)).toBe("MCMASTER");
+        expect(vendorOf(Part.NUT_WASHER)).toBe("MCMASTER");
+        expect(
+            useAutoAssemblyStore.getState().parts[Part.NUT].vendor
+        ).toBeUndefined();
+    });
+
+    it("drops the nut's vendor saved from the screw's, and keeps the other choices", () => {
+        const saved = {
+            ...defaultChoices(),
+            screw: { vendor: "WCP" },
+            parts: {
+                [Part.SCREW_WASHER]: { vendor: "WCP" },
+                [Part.NUT]: { vendor: "WCP", type: "HEX" },
+                [Part.NUT_WASHER]: { vendor: "WCP" }
+            }
+        };
+        expect(migrateChoices(saved, 1)).toEqual({
+            ...saved,
+            parts: { ...saved.parts, [Part.NUT]: { type: "HEX" } }
+        });
+        expect(migrateChoices(saved, 0)).toEqual(defaultChoices());
     });
 
     it("forgets what was set by hand once Insert is clicked, or the panel opens again", () => {

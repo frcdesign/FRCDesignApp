@@ -7,7 +7,7 @@ FRCDesign's library fasteners, generated for FRCDesignApp, which inserts them fr
 parameter. Files: `fasteners.fs` (the features), `fastenerTables.ts` (the catalog, from FRCDesign's Fasteners
 group in `vendor/frcdesign-fasteners.json`, read from FRCDesign's public API and refreshed by `npx tsx
 featurescripts/fasteners/fastenerTables.ts fetch`, with WCP's and AndyMark's screws and WCP's, AndyMark's, and REV's
-rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
+nuts and rivets from their stores, synced into `featurescripts/stores` by `fs stores sync` (docs/featurescripts/stores.md), and
 McMaster-Carr's screws, nuts, and rivets from its tables, transcribed in `vendor/mcmaster-inch.json`, and its shoulder screws in `vendor/mcmaster-shoulder-screws.json`: the
 enums and data in `fastenerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest
 `fasteners.gen.json`). The hole scan FRCDesignApp evaluates in the Part Studios of the parts it fastens lives in
@@ -92,12 +92,17 @@ So each Part Studio wires every parameter to a configuration input of the same o
 visibility conditions, not the dialog, show only what's made, laid out by `LookupTable` (see docs/featurescripts/fs-cli.md's
 "Configured Part Studios"): an input shows only where more than one of its options is made with the choices before it,
 so Length shows the lengths the chosen vendor makes in the chosen size, head, and finish, and Finish shows only where
-there's a choice of finish. An input with one option anywhere is fixed and left out: McMaster-Carr makes every nut, so
-the nut's configuration has no Vendor. A hidden input keeps whatever it was last set to, so the features resolve
+there's a choice of finish. An input with one option anywhere is fixed and left out: FRC's nuts come in one finish, so
+their configuration has no Finish. A hidden input keeps whatever it was last set to, so the features resolve
 each choice with `resolveChoices` to the one option made where only one is, and build from those: a screw's size and
 head as well as its part. The tables hold both sets' parts, and REV makes a #10-32 screw for FRC and an M3 one for FTC,
 so a hidden size resolves within its own set (imperial or metric), the only sizes its studio offers. Anything else not
 made is an error.
+
+Generic offers everything any vendor makes, which `fs gen` checks (docs/featurescripts/fs-cli.md's "Configured Part
+Studios"), with no part numbers: a screw in every length and every finish any vendor sells in its size and head, besides
+black and stainless, and fully threaded where one is sold both ways; every nut; and every washer, in the finishes it's
+sold in, besides black for FRC and SAE's or ISO 7089's own.
 
 FRC's default screw is McMaster-Carr's black #10-32 x 1/2 in button head. Its black screws make nearly every size, head
 and length, each with a part number, so the default holds when one changes. Half an inch takes a 1/8 in plate on a 1/8 in
@@ -156,8 +161,9 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
 dialog asks Vendor, Size, Head, Material, and Grip. Each Size names the screw clearance hole it fits, as FRC names holes:
 `1/8 in (#4)`, `5/32 in (#8)`, `3/16 in (#10)`.
 
-- Generic makes every size, head, and material in five grip ranges, with no part numbers, named for their longest grip
-  as IFI-114's dash numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
+- Generic makes every size, head, and material, with no part numbers, in grip ranges of its own, named for their longest
+  grip as IFI-114's dash numbers are: from 1/32 to 1/8 in, up to the longest any vendor sells in the size (7/8 in for
+  1/8 in rivets, 1/2 in for 5/32 in, and 1-1/4 in for 3/16 in). They needn't match vendors' ranges, only cover them.
 - WCP, AndyMark, and REV make the dome rivets their stores list (`storeRivets`, `STORE_RIVETS`), in the sizes, grips,
   and materials they name. Grips are named in thousandths as vendors write them, like 0.126 to 0.250 in, and their ids
   are the ends in thousandths (`GRIP_126_250`). No store sells a countersunk rivet.
@@ -228,8 +234,10 @@ There are no `try`s.
   its part number.
 - Some of McMaster-Carr's shortest flat heads (1/4 in long and under) have an undercut head, about a third shorter than
   the standard one they're built with.
-- FRC's thin hex nuts below 1/4-20 are McMaster-Carr's narrow ones, which are narrower as well as thinner.
-- FRC's nuts take the widths and heights McMaster-Carr lists. Nylocks are measured from its models in #6-32 and #10-32.
+- McMaster-Carr's and Generic's thin hex nuts below 1/4-20 are its narrow ones, which are narrower as well as thinner.
+- FRC's nuts take the widths and heights McMaster-Carr lists, but AndyMark's, which take its store's where it gives them.
+  It gives no height for its #10-32 jam nut (am-1612), which is modeled as tall as McMaster-Carr's hex nut of its width.
+  WCP gives no dimensions for its nuts. Nylocks are measured from McMaster-Carr's models in #6-32 and #10-32.
   The other sizes' nylock domes and inserts take the measured nylocks' proportions: a dome a sixth of the
   nut's height, and an insert 0.61 of its width across flats.
 - Not yet tried in Onshape: the nuts' chamfers, domes, and inserts, and the configurations' hidden inputs.

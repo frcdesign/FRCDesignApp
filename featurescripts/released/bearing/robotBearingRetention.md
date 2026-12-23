@@ -104,6 +104,6 @@ path changes.
 ## Issues found
 
 - None of the new geometry has run in Onshape: the screws' places, and the hat around the edge's diameter.
-- Every #10-32 nut the fasteners set has is McMaster-Carr's, so Nut asks only the type. FRCDesignApp's Auto Assembly
-  still uses the screw's vendor's nut where that vendor makes it.
+- The fasteners set's #10-32 nuts are McMaster-Carr's, Nut's default, and Generic's, REV's, WCP's and AndyMark's. REV and
+  WCP make thin nylocks alone, so theirs don't ask for a Nut.
 - Only #10 holes: the hole tables are #10's, as the hat's were.
