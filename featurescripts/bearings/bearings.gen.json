@@ -155,6 +155,21 @@
             "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_8",
+            "dimensions": "OD_0_875_X_0_219"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.219 in, Open)",
+          "partNumber": "FR6",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "IN_3_8",
             "dimensions": "OD_0_875_X_0_281",
             "seal": "SHIELDED"
           },
@@ -173,6 +188,20 @@
           },
           "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.281 in, Sealed)",
           "partNumber": "FR62RS",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "dimensions": "OD_1_X_0_281"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "3/8 in Round Flanged Bearing (1 in OD x 0.281 in)",
           "material": "Steel"
         },
         {
@@ -255,6 +284,90 @@
             "type": "FLANGED",
             "bore": "ROUND",
             "size": "MM_5",
+            "dimensions": "MM_8_X_2"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (8 mm OD x 2 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_9_X_2_5"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (9 mm OD x 2.5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_9_X_3"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (9 mm OD x 3 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_10_X_3"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (10 mm OD x 3 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_10_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (10 mm OD x 4 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_11_X_3"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (11 mm OD x 3 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
             "dimensions": "MM_11_X_4"
           },
           "locked": {
@@ -262,6 +375,20 @@
           },
           "name": "5 mm Round Flanged Bearing (11 mm OD x 4 mm)",
           "partNumber": "MF115ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_11_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (11 mm OD x 5 mm)",
           "material": "Steel"
         },
         {
@@ -284,6 +411,238 @@
             "vendor": "GENERIC",
             "type": "FLANGED",
             "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_14_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (14 mm OD x 5 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_14_X_5",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (14 mm OD x 5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_16_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (16 mm OD x 5 mm)",
+          "partNumber": "F625ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_16_X_5",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (16 mm OD x 5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_19_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (19 mm OD x 6 mm)",
+          "partNumber": "F1950ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_19_X_6",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_10_X_2_5"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Flanged Bearing (10 mm OD x 2.5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_10_X_3"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (10 mm OD x 3 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_12_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (12 mm OD x 4 mm)",
+          "partNumber": "F126ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_13_X_3_5"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Flanged Bearing (13 mm OD x 3.5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_13_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (13 mm OD x 5 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_15_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (15 mm OD x 5 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_15_X_5",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Flanged Bearing (15 mm OD x 5 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_17_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (17 mm OD x 6 mm)",
+          "partNumber": "F606ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_17_X_6",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Flanged Bearing (17 mm OD x 6 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_19_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (19 mm OD x 6 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_19_X_6",
+            "seal": "OPEN"
+          },
+          "name": "6 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_14_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (14 mm OD x 4 mm)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
             "size": "MM_8",
             "dimensions": "MM_14_X_5"
           },
@@ -299,6 +658,20 @@
             "type": "FLANGED",
             "bore": "ROUND",
             "size": "MM_8",
+            "dimensions": "MM_16_X_4"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Flanged Bearing (16 mm OD x 4 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
             "dimensions": "MM_16_X_5"
           },
           "locked": {
@@ -306,6 +679,145 @@
           },
           "name": "8 mm Round Flanged Bearing (16 mm OD x 5 mm)",
           "partNumber": "W688AZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_16_X_6_3"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)",
+          "partNumber": "F688Z",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_19_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm)",
+          "partNumber": "F698ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_19_X_6",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_22_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm)",
+          "partNumber": "F608ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_22_X_7",
+            "seal": "OPEN"
+          },
+          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm, Open)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "OD_0_875_X_0_281"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_9"
+          },
+          "locked": {
+            "dimensions": "MM_17_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "9 mm Round Flanged Bearing (17 mm OD x 5 mm)",
+          "partNumber": "F689ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_12"
+          },
+          "locked": {
+            "dimensions": "MM_24_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "12 mm Round Flanged Bearing (24 mm OD x 6 mm)",
+          "partNumber": "F6901ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_15"
+          },
+          "locked": {
+            "dimensions": "MM_21_X_4",
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Flanged Bearing (21 mm OD x 4 mm)",
+          "partNumber": "F6702ZZ",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_30"
+          },
+          "locked": {
+            "dimensions": "MM_42_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "30 mm Round Flanged Bearing (42 mm OD x 7 mm)",
+          "partNumber": "F6806ZZ",
           "material": "Steel"
         },
         {
@@ -391,6 +903,22 @@
             "type": "RADIAL",
             "bore": "ROUND",
             "size": "IN_1_2",
+            "dimensions": "OD_1_125_X_0_25"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.25 in, Open)",
+          "partNumber": "R8",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "IN_1_2",
             "dimensions": "OD_1_125_X_0_313",
             "seal": "SHIELDED"
           },
@@ -410,6 +938,38 @@
           },
           "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in, Sealed)",
           "partNumber": "R82RS",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "IN_1_2",
+            "dimensions": "OD_1_375_X_0_438"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "1/2 in Round Radial Bearing (1.375 in OD x 0.438 in)",
+          "partNumber": "1621ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "dimensions": "OD_0_875_X_0_219"
+          },
+          "locked": {
+            "seal": "OPEN"
+          },
+          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.219 in, Open)",
+          "partNumber": "R6",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -464,10 +1024,26 @@
             "vendor": "GENERIC",
             "type": "RADIAL",
             "bore": "ROUND",
-            "size": "IN_3_16"
+            "size": "IN_3_16",
+            "dimensions": "OD_0_5_X_0_156"
           },
           "locked": {
-            "dimensions": "OD_0_5_X_0_196",
+            "seal": "OPEN"
+          },
+          "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.156 in, Open)",
+          "partNumber": "R3",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "IN_3_16",
+            "dimensions": "OD_0_5_X_0_196"
+          },
+          "locked": {
             "seal": "SHIELDED"
           },
           "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)",
@@ -572,14 +1148,248 @@
             "vendor": "GENERIC",
             "type": "RADIAL",
             "bore": "ROUND",
-            "size": "MM_5"
+            "size": "IN_5_8"
           },
           "locked": {
-            "dimensions": "MM_13_X_4",
+            "dimensions": "OD_1_375_X_0_438",
+            "seal": "SHIELDED"
+          },
+          "name": "5/8 in Round Radial Bearing (1.375 in OD x 0.438 in)",
+          "partNumber": "1623ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_8_X_2_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (8 mm OD x 2.5 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_9_X_3"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (9 mm OD x 3 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_10_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (10 mm OD x 4 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_11_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (11 mm OD x 4 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_13_X_4"
+          },
+          "locked": {
             "seal": "SHIELDED"
           },
           "name": "5 mm Round Radial Bearing (13 mm OD x 4 mm)",
           "partNumber": "695ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_14_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (14 mm OD x 5 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_16_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (16 mm OD x 5 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_19_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (19 mm OD x 6 mm)",
+          "partNumber": "635ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_5",
+            "dimensions": "MM_19_X_6",
+            "seal": "OPEN"
+          },
+          "name": "5 mm Round Radial Bearing (19 mm OD x 6 mm, Open)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_12_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Radial Bearing (12 mm OD x 4 mm)",
+          "partNumber": "126ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_6",
+            "dimensions": "MM_17_X_6"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Radial Bearing (17 mm OD x 6 mm)",
+          "partNumber": "606ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_7",
+            "dimensions": "MM_14_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "7 mm Round Radial Bearing (14 mm OD x 5 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_7",
+            "dimensions": "MM_19_X_6"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "7 mm Round Radial Bearing (19 mm OD x 6 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_7",
+            "dimensions": "MM_22_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_7",
+            "dimensions": "MM_22_X_7",
+            "seal": "SEALED"
+          },
+          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm, Sealed)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_7",
+            "dimensions": "MM_22_X_7",
+            "seal": "OPEN"
+          },
+          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm, Open)",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -596,6 +1406,22 @@
           },
           "name": "8 mm Round Radial Bearing (16 mm OD x 5 mm)",
           "partNumber": "688ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_19_X_6"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Radial Bearing (19 mm OD x 6 mm)",
+          "partNumber": "R1980ZZ",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -631,6 +1457,195 @@
             "vendor": "GENERIC",
             "type": "RADIAL",
             "bore": "ROUND",
+            "size": "MM_10"
+          },
+          "locked": {
+            "dimensions": "MM_26_X_8",
+            "seal": "SHIELDED"
+          },
+          "name": "10 mm Round Radial Bearing (26 mm OD x 8 mm)",
+          "partNumber": "6000ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_12",
+            "dimensions": "MM_21_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "12 mm Round Radial Bearing (21 mm OD x 5 mm)",
+          "partNumber": "6801ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_12",
+            "dimensions": "MM_28_X_8"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "12 mm Round Radial Bearing (28 mm OD x 8 mm)",
+          "partNumber": "6001ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_15",
+            "dimensions": "MM_21_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Radial Bearing (21 mm OD x 4 mm)",
+          "partNumber": "6702ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_15",
+            "dimensions": "MM_24_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Radial Bearing (24 mm OD x 5 mm)",
+          "partNumber": "6802ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_15",
+            "dimensions": "MM_28_X_7"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Radial Bearing (28 mm OD x 7 mm)",
+          "partNumber": "6902ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_17",
+            "dimensions": "MM_23_X_4"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "17 mm Round Radial Bearing (23 mm OD x 4 mm)",
+          "partNumber": "6703ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_17",
+            "dimensions": "MM_26_X_5"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "17 mm Round Radial Bearing (26 mm OD x 5 mm)",
+          "partNumber": "6803ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_25",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "dimensions": "MM_37_X_7"
+          },
+          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm)",
+          "partNumber": "6805ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_25",
+            "seal": "OPEN"
+          },
+          "locked": {
+            "dimensions": "MM_37_X_7"
+          },
+          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm, Open)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_30",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "dimensions": "MM_42_X_7"
+          },
+          "name": "30 mm Round Radial Bearing (42 mm OD x 7 mm)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_30",
+            "seal": "OPEN"
+          },
+          "locked": {
+            "dimensions": "MM_42_X_7"
+          },
+          "name": "30 mm Round Radial Bearing (42 mm OD x 7 mm, Open)",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
             "size": "MM_35"
           },
           "locked": {
@@ -639,6 +1654,22 @@
           },
           "name": "35 mm Round Radial Bearing (47 mm OD x 7 mm)",
           "partNumber": "6807ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_80"
+          },
+          "locked": {
+            "dimensions": "MM_100_X_10",
+            "seal": "SEALED"
+          },
+          "name": "80 mm Round Radial Bearing (100 mm OD x 10 mm, Sealed)",
+          "partNumber": "68162RS",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -789,6 +1820,23 @@
             "type": "FLANGED",
             "bore": "ROUND",
             "size": "IN_3_8",
+            "dimensions": "OD_1_X_0_281"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "3/8 in Round Flanged Bearing (1 in OD x 0.281 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2060",
+          "url": "https://wcproducts.com/products/wcp-2060",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "IN_3_8",
             "dimensions": "OD_1_125_X_0_313"
           },
           "locked": {
@@ -839,16 +1887,67 @@
             "vendor": "WCP",
             "type": "FLANGED",
             "bore": "ROUND",
-            "size": "MM_8"
+            "size": "MM_8",
+            "dimensions": "MM_16_X_5"
           },
           "locked": {
-            "dimensions": "MM_16_X_5",
             "seal": "SHIELDED"
           },
           "name": "8 mm Round Flanged Bearing (16 mm OD x 5 mm)",
           "vendor": "WCP",
           "partNumber": "WCP-1508",
           "url": "https://wcproducts.com/products/wcp-1508",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "OD_0_875_X_0_281"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-2054",
+          "url": "https://wcproducts.com/products/wcp-2054",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_12"
+          },
+          "locked": {
+            "dimensions": "MM_24_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "12 mm Round Flanged Bearing (24 mm OD x 6 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1734",
+          "url": "https://wcproducts.com/products/wcp-1734",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_30"
+          },
+          "locked": {
+            "dimensions": "MM_42_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "30 mm Round Flanged Bearing (42 mm OD x 7 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0299",
+          "url": "https://wcproducts.com/products/wcp-0299",
           "material": "Steel"
         },
         {
@@ -1011,6 +2110,150 @@
           "vendor": "WCP",
           "partNumber": "WCP-0212",
           "url": "https://wcproducts.com/products/wcp-0212",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_6"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_12_X_4",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Radial Bearing (12 mm OD x 4 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0498",
+          "url": "https://wcproducts.com/products/wcp-0498",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_12"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_21_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "12 mm Round Radial Bearing (21 mm OD x 5 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1756",
+          "url": "https://wcproducts.com/products/wcp-1756",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_15",
+            "dimensions": "MM_24_X_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Radial Bearing (24 mm OD x 5 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0078",
+          "url": "https://wcproducts.com/products/wcp-0078",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_15",
+            "dimensions": "MM_28_X_7"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Radial Bearing (28 mm OD x 7 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0840",
+          "url": "https://wcproducts.com/products/wcp-0840",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_17",
+            "dimensions": "MM_23_X_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "17 mm Round Radial Bearing (23 mm OD x 4 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1660",
+          "url": "https://wcproducts.com/products/wcp-1660",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_17",
+            "dimensions": "MM_26_X_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "17 mm Round Radial Bearing (26 mm OD x 5 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0841",
+          "url": "https://wcproducts.com/products/wcp-0841",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_25"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_37_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0027",
+          "url": "https://wcproducts.com/products/wcp-0027",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "type": "RADIAL",
+            "size": "MM_80"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_100_X_10",
+            "seal": "SEALED"
+          },
+          "name": "80 mm Round Radial Bearing (100 mm OD x 10 mm, Sealed)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0036",
+          "url": "https://wcproducts.com/products/wcp-0036",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1186,6 +2429,74 @@
         {
           "values": {
             "vendor": "ANDYMARK",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_6"
+          },
+          "locked": {
+            "dimensions": "MM_12_X_4",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Flanged Bearing (12 mm OD x 4 mm)",
+          "vendor": "AndyMark",
+          "partNumber": "am-3377",
+          "url": "https://andymark.com/products/6-mm-id-12-mm-od-shielded-flanged-bearing-f126zz",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_19_X_6"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm)",
+          "vendor": "AndyMark",
+          "partNumber": "am-0931",
+          "url": "https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_8",
+            "dimensions": "MM_22_X_7"
+          },
+          "locked": {
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4457",
+          "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "MM_15"
+          },
+          "locked": {
+            "dimensions": "MM_21_X_4",
+            "seal": "SHIELDED"
+          },
+          "name": "15 mm Round Flanged Bearing (21 mm OD x 4 mm)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5536",
+          "url": "https://andymark.com/products/15-mm-id-21-mm-od-shielded-flanged-bearing-f6702zz",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
             "type": "RADIAL",
             "bore": "HEX",
             "size": "IN_1_2"
@@ -1343,6 +2654,24 @@
           "vendor": "AndyMark",
           "partNumber": "am-4724",
           "url": "https://andymark.com/products/5-mm-id-13-mm-od-shielded-bearing-695zz",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "type": "RADIAL",
+            "bore": "ROUND",
+            "size": "MM_6"
+          },
+          "locked": {
+            "dimensions": "MM_17_X_6",
+            "seal": "SHIELDED"
+          },
+          "name": "6 mm Round Radial Bearing (17 mm OD x 6 mm)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4454",
+          "url": "https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -1563,6 +2892,23 @@
             "vendor": "THRIFTYBOT",
             "type": "FLANGED",
             "bore": "ROUND",
+            "size": "MM_8"
+          },
+          "locked": {
+            "dimensions": "MM_16_X_6_3",
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0006",
+          "url": "https://www.thethriftybot.com/products/qty-5-8mm-x-16mm-x-5mm-flanged-round-bearing",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "type": "FLANGED",
+            "bore": "ROUND",
             "size": "MM_35"
           },
           "locked": {
@@ -1758,1726 +3104,6 @@
         {
           "values": {
             "vendor": "SDS",
-            "size": "IN_1_2"
-          },
-          "locked": {
-            "type": "RADIAL",
-            "bore": "ROUND",
-            "dimensions": "OD_1_125_X_0_313",
-            "seal": "SHIELDED"
-          },
-          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
-          "vendor": "SDS",
-          "partNumber": "R8ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "SDS",
-            "size": "IN_3_8"
-          },
-          "locked": {
-            "type": "RADIAL",
-            "bore": "ROUND",
-            "dimensions": "OD_0_875_X_0_281",
-            "seal": "SHIELDED"
-          },
-          "common": true,
-          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
-          "vendor": "SDS",
-          "partNumber": "R6ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "SDS",
-            "size": "IN_1_4",
-            "dimensions": "OD_0_5_X_0_188"
-          },
-          "locked": {
-            "type": "RADIAL",
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "common": true,
-          "name": "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)",
-          "vendor": "SDS",
-          "partNumber": "R188ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "SDS",
-            "size": "IN_1_4",
-            "dimensions": "OD_0_75_X_0_281"
-          },
-          "locked": {
-            "type": "RADIAL",
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)",
-          "vendor": "SDS",
-          "partNumber": "RA4ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "SDS",
-            "size": "MM_8"
-          },
-          "locked": {
-            "type": "RADIAL",
-            "bore": "ROUND",
-            "dimensions": "MM_16_X_5",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Radial Bearing (16 mm OD x 5 mm)",
-          "vendor": "SDS",
-          "partNumber": "688ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_11_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Flanged Bearing (11 mm OD x 4 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "57155K571",
-          "url": "https://www.mcmaster.com/57155K571/",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_13_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Flanged Bearing (13 mm OD x 4 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "57155K575",
-          "url": "https://www.mcmaster.com/57155K575/",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "FLANGED",
-            "size": "MM_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_16_X_5",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (16 mm OD x 5 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "57155K825",
-          "url": "https://www.mcmaster.com/57155K825/",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_1_2"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_1_125_X_0_313",
-            "seal": "SHIELDED"
-          },
-          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K291",
-          "url": "https://www.mcmaster.com/60355K291/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_0_875_X_0_281",
-            "seal": "SHIELDED"
-          },
-          "common": true,
-          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K283",
-          "url": "https://www.mcmaster.com/60355K283/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_3_16"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_0_5_X_0_196",
-            "seal": "SHIELDED"
-          },
-          "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K232",
-          "url": "https://www.mcmaster.com/60355K232/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_1_4",
-            "dimensions": "OD_0_625_X_0_196",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K246",
-          "url": "https://www.mcmaster.com/60355K246/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_1_4",
-            "dimensions": "OD_0_625_X_0_196",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in, Open)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K151",
-          "url": "https://www.mcmaster.com/60355K151/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "IN_1_4",
-            "dimensions": "OD_0_75_X_0_281"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "60355K271",
-          "url": "https://www.mcmaster.com/60355K271/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "MM_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_13_X_4",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (13 mm OD x 4 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "7804K108",
-          "url": "https://www.mcmaster.com/7804K108/",
-          "material": "Stainless Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "MM_8",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_22_X_7"
-          },
-          "name": "8 mm Round Radial Bearing (22 mm OD x 7 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "6661K12",
-          "url": "https://www.mcmaster.com/6661K12/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "MM_8",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_22_X_7"
-          },
-          "name": "8 mm Round Radial Bearing (22 mm OD x 7 mm, Open)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "5972K91",
-          "url": "https://www.mcmaster.com/5972K91/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "MCMASTER",
-            "type": "RADIAL",
-            "size": "MM_35"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_47_X_7",
-            "seal": "SHIELDED"
-          },
-          "name": "35 mm Round Radial Bearing (47 mm OD x 7 mm)",
-          "vendor": "McMaster-Carr",
-          "partNumber": "6656K216",
-          "url": "https://www.mcmaster.com/6656K216/",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        }
-      ]
-    },
-    "specialtyBearing": {
-      "name": "Specialty Bearing",
-      "feature": "libraryBearing",
-      "mateConnector": "mateConnector",
-      "topMateConnector": "topMateConnector",
-      "bottomMateConnector": "bottomMateConnector",
-      "location": {
-        "documentId": "836cd26e60025118646fa104",
-        "elementId": "2070b82192ea1635a32fe624"
-      },
-      "records": [
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "IN_3_8",
-            "dimensions": "OD_0_875_X_0_219"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "3/8 in Round Flanged Bearing (0.875 in OD x 0.219 in, Open)",
-          "partNumber": "FR6",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "IN_3_8",
-            "dimensions": "OD_1_X_0_281"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "3/8 in Round Flanged Bearing (1 in OD x 0.281 in)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_8_X_2"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "5 mm Round Flanged Bearing (8 mm OD x 2 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_9_X_2_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "5 mm Round Flanged Bearing (9 mm OD x 2.5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_9_X_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Flanged Bearing (9 mm OD x 3 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_10_X_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "5 mm Round Flanged Bearing (10 mm OD x 3 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_10_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Flanged Bearing (10 mm OD x 4 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_11_X_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "5 mm Round Flanged Bearing (11 mm OD x 3 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_11_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Flanged Bearing (11 mm OD x 5 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_14_X_5",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (14 mm OD x 5 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_14_X_5",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (14 mm OD x 5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_16_X_5",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (16 mm OD x 5 mm)",
-          "partNumber": "F625ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_16_X_5",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (16 mm OD x 5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_19_X_6",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (19 mm OD x 6 mm)",
-          "partNumber": "F1950ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_5",
-            "dimensions": "MM_19_X_6",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_10_X_2_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "6 mm Round Flanged Bearing (10 mm OD x 2.5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_10_X_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Flanged Bearing (10 mm OD x 3 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_12_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Flanged Bearing (12 mm OD x 4 mm)",
-          "partNumber": "F126ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_13_X_3_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "6 mm Round Flanged Bearing (13 mm OD x 3.5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_13_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Flanged Bearing (13 mm OD x 5 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_15_X_5",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (15 mm OD x 5 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_15_X_5",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (15 mm OD x 5 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_17_X_6",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (17 mm OD x 6 mm)",
-          "partNumber": "F606ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_17_X_6",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (17 mm OD x 6 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_19_X_6",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (19 mm OD x 6 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_6",
-            "dimensions": "MM_19_X_6",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "6 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_14_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (14 mm OD x 4 mm)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_16_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "8 mm Round Flanged Bearing (16 mm OD x 4 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_16_X_6_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)",
-          "partNumber": "F688Z",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_19_X_6",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm)",
-          "partNumber": "F698ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_19_X_6",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_22_X_7",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm)",
-          "partNumber": "F608ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_22_X_7",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm, Open)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "OD_0_875_X_0_281"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_9"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_17_X_5",
-            "seal": "SHIELDED"
-          },
-          "name": "9 mm Round Flanged Bearing (17 mm OD x 5 mm)",
-          "partNumber": "F689ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_12"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_24_X_6",
-            "seal": "SHIELDED"
-          },
-          "name": "12 mm Round Flanged Bearing (24 mm OD x 6 mm)",
-          "partNumber": "F6901ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_15"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_21_X_4",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Flanged Bearing (21 mm OD x 4 mm)",
-          "partNumber": "F6702ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "FLANGED",
-            "size": "MM_30"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_42_X_7",
-            "seal": "SHIELDED"
-          },
-          "name": "30 mm Round Flanged Bearing (42 mm OD x 7 mm)",
-          "partNumber": "F6806ZZ",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "IN_1_2",
-            "dimensions": "OD_1_125_X_0_25"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "OPEN"
-          },
-          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.25 in, Open)",
-          "partNumber": "R8",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "IN_1_2",
-            "dimensions": "OD_1_375_X_0_438"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "1/2 in Round Radial Bearing (1.375 in OD x 0.438 in)",
-          "partNumber": "1621ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_0_875_X_0_219",
-            "seal": "OPEN"
-          },
-          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.219 in, Open)",
-          "partNumber": "R6",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "IN_3_16"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_0_5_X_0_156",
-            "seal": "OPEN"
-          },
-          "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.156 in, Open)",
-          "partNumber": "R3",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "IN_5_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_1_375_X_0_438",
-            "seal": "SHIELDED"
-          },
-          "name": "5/8 in Round Radial Bearing (1.375 in OD x 0.438 in)",
-          "partNumber": "1623ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_8_X_2_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (8 mm OD x 2.5 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_9_X_3"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (9 mm OD x 3 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_10_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (10 mm OD x 4 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_11_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (11 mm OD x 4 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_14_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (14 mm OD x 5 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_16_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "5 mm Round Radial Bearing (16 mm OD x 5 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_19_X_6",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Radial Bearing (19 mm OD x 6 mm)",
-          "partNumber": "635ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_5",
-            "dimensions": "MM_19_X_6",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "5 mm Round Radial Bearing (19 mm OD x 6 mm, Open)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_6",
-            "dimensions": "MM_12_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Radial Bearing (12 mm OD x 4 mm)",
-          "partNumber": "126ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_6",
-            "dimensions": "MM_17_X_6"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Radial Bearing (17 mm OD x 6 mm)",
-          "partNumber": "606ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_7",
-            "dimensions": "MM_14_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "7 mm Round Radial Bearing (14 mm OD x 5 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_7",
-            "dimensions": "MM_19_X_6"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "7 mm Round Radial Bearing (19 mm OD x 6 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_7",
-            "dimensions": "MM_22_X_7",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_7",
-            "dimensions": "MM_22_X_7",
-            "seal": "SEALED"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm, Sealed)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_7",
-            "dimensions": "MM_22_X_7",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND"
-          },
-          "name": "7 mm Round Radial Bearing (22 mm OD x 7 mm, Open)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_19_X_6",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Radial Bearing (19 mm OD x 6 mm)",
-          "partNumber": "R1980ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_10"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_26_X_8",
-            "seal": "SHIELDED"
-          },
-          "name": "10 mm Round Radial Bearing (26 mm OD x 8 mm)",
-          "partNumber": "6000ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_12",
-            "dimensions": "MM_21_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "12 mm Round Radial Bearing (21 mm OD x 5 mm)",
-          "partNumber": "6801ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_12",
-            "dimensions": "MM_28_X_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "12 mm Round Radial Bearing (28 mm OD x 8 mm)",
-          "partNumber": "6001ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_15",
-            "dimensions": "MM_21_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Radial Bearing (21 mm OD x 4 mm)",
-          "partNumber": "6702ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_15",
-            "dimensions": "MM_24_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Radial Bearing (24 mm OD x 5 mm)",
-          "partNumber": "6802ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_15",
-            "dimensions": "MM_28_X_7"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Radial Bearing (28 mm OD x 7 mm)",
-          "partNumber": "6902ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_17",
-            "dimensions": "MM_23_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "17 mm Round Radial Bearing (23 mm OD x 4 mm)",
-          "partNumber": "6703ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_17",
-            "dimensions": "MM_26_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "17 mm Round Radial Bearing (26 mm OD x 5 mm)",
-          "partNumber": "6803ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_25",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_37_X_7"
-          },
-          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm)",
-          "partNumber": "6805ZZ",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_25",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_37_X_7"
-          },
-          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm, Open)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_30",
-            "seal": "SHIELDED"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_42_X_7"
-          },
-          "name": "30 mm Round Radial Bearing (42 mm OD x 7 mm)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_30",
-            "seal": "OPEN"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_42_X_7"
-          },
-          "name": "30 mm Round Radial Bearing (42 mm OD x 7 mm, Open)",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "GENERIC",
-            "type": "RADIAL",
-            "size": "MM_80"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_100_X_10",
-            "seal": "SEALED"
-          },
-          "name": "80 mm Round Radial Bearing (100 mm OD x 10 mm, Sealed)",
-          "partNumber": "68162RS",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "FLANGED",
-            "size": "IN_3_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_1_X_0_281",
-            "seal": "SHIELDED"
-          },
-          "name": "3/8 in Round Flanged Bearing (1 in OD x 0.281 in)",
-          "vendor": "WCP",
-          "partNumber": "WCP-2060",
-          "url": "https://wcproducts.com/products/wcp-2060",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "FLANGED",
-            "size": "MM_8"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "OD_0_875_X_0_281",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (0.875 in OD x 0.281 in)",
-          "vendor": "WCP",
-          "partNumber": "WCP-2054",
-          "url": "https://wcproducts.com/products/wcp-2054",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "FLANGED",
-            "size": "MM_12"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_24_X_6",
-            "seal": "SHIELDED"
-          },
-          "name": "12 mm Round Flanged Bearing (24 mm OD x 6 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-1734",
-          "url": "https://wcproducts.com/products/wcp-1734",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "FLANGED",
-            "size": "MM_30"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_42_X_7",
-            "seal": "SHIELDED"
-          },
-          "name": "30 mm Round Flanged Bearing (42 mm OD x 7 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0299",
-          "url": "https://wcproducts.com/products/wcp-0299",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_6"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_12_X_4",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Radial Bearing (12 mm OD x 4 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0498",
-          "url": "https://wcproducts.com/products/wcp-0498",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_12"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_21_X_5",
-            "seal": "SHIELDED"
-          },
-          "name": "12 mm Round Radial Bearing (21 mm OD x 5 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-1756",
-          "url": "https://wcproducts.com/products/wcp-1756",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_15",
-            "dimensions": "MM_24_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Radial Bearing (24 mm OD x 5 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0078",
-          "url": "https://wcproducts.com/products/wcp-0078",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_15",
-            "dimensions": "MM_28_X_7"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Radial Bearing (28 mm OD x 7 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0840",
-          "url": "https://wcproducts.com/products/wcp-0840",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_17",
-            "dimensions": "MM_23_X_4"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "17 mm Round Radial Bearing (23 mm OD x 4 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-1660",
-          "url": "https://wcproducts.com/products/wcp-1660",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_17",
-            "dimensions": "MM_26_X_5"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "17 mm Round Radial Bearing (26 mm OD x 5 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0841",
-          "url": "https://wcproducts.com/products/wcp-0841",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_25"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_37_X_7",
-            "seal": "SHIELDED"
-          },
-          "name": "25 mm Round Radial Bearing (37 mm OD x 7 mm)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0027",
-          "url": "https://wcproducts.com/products/wcp-0027",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "MM_80"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_100_X_10",
-            "seal": "SEALED"
-          },
-          "name": "80 mm Round Radial Bearing (100 mm OD x 10 mm, Sealed)",
-          "vendor": "WCP",
-          "partNumber": "WCP-0036",
-          "url": "https://wcproducts.com/products/wcp-0036",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "type": "FLANGED",
-            "size": "MM_6"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_12_X_4",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Flanged Bearing (12 mm OD x 4 mm)",
-          "vendor": "AndyMark",
-          "partNumber": "am-3377",
-          "url": "https://andymark.com/products/6-mm-id-12-mm-od-shielded-flanged-bearing-f126zz",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_19_X_6"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (19 mm OD x 6 mm)",
-          "vendor": "AndyMark",
-          "partNumber": "am-0931",
-          "url": "https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "type": "FLANGED",
-            "size": "MM_8",
-            "dimensions": "MM_22_X_7"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (22 mm OD x 7 mm)",
-          "vendor": "AndyMark",
-          "partNumber": "am-4457",
-          "url": "https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "type": "FLANGED",
-            "size": "MM_15"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "dimensions": "MM_21_X_4",
-            "seal": "SHIELDED"
-          },
-          "name": "15 mm Round Flanged Bearing (21 mm OD x 4 mm)",
-          "vendor": "AndyMark",
-          "partNumber": "am-5536",
-          "url": "https://andymark.com/products/15-mm-id-21-mm-od-shielded-flanged-bearing-f6702zz",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "type": "RADIAL"
-          },
-          "locked": {
-            "bore": "ROUND",
-            "size": "MM_6",
-            "dimensions": "MM_17_X_6",
-            "seal": "SHIELDED"
-          },
-          "name": "6 mm Round Radial Bearing (17 mm OD x 6 mm)",
-          "vendor": "AndyMark",
-          "partNumber": "am-4454",
-          "url": "https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz",
-          "material": "Steel",
-          "topMateConnector": "mateConnector"
-        },
-        {
-          "values": {
-            "vendor": "THRIFTYBOT"
-          },
-          "locked": {
-            "type": "FLANGED",
-            "bore": "ROUND",
-            "size": "MM_8",
-            "dimensions": "MM_16_X_6_3",
-            "seal": "SHIELDED"
-          },
-          "name": "8 mm Round Flanged Bearing (16 mm OD x 6.3 mm)",
-          "vendor": "ThriftyBot",
-          "partNumber": "TTB-0006",
-          "url": "https://www.thethriftybot.com/products/qty-5-8mm-x-16mm-x-5mm-flanged-round-bearing",
-          "material": "Steel"
-        },
-        {
-          "values": {
-            "vendor": "SDS",
             "type": "FLANGED"
           },
           "locked": {
@@ -3494,11 +3120,98 @@
         {
           "values": {
             "vendor": "SDS",
-            "type": "RADIAL"
+            "type": "RADIAL",
+            "size": "IN_1_2"
           },
           "locked": {
             "bore": "ROUND",
-            "size": "MM_15",
+            "dimensions": "OD_1_125_X_0_313",
+            "seal": "SHIELDED"
+          },
+          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
+          "vendor": "SDS",
+          "partNumber": "R8ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "type": "RADIAL",
+            "size": "IN_3_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "OD_0_875_X_0_281",
+            "seal": "SHIELDED"
+          },
+          "common": true,
+          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
+          "vendor": "SDS",
+          "partNumber": "R6ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "type": "RADIAL",
+            "size": "IN_1_4",
+            "dimensions": "OD_0_5_X_0_188"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "common": true,
+          "name": "1/4 in Round Radial Bearing (0.5 in OD x 0.188 in)",
+          "vendor": "SDS",
+          "partNumber": "R188ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "type": "RADIAL",
+            "size": "IN_1_4",
+            "dimensions": "OD_0_75_X_0_281"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)",
+          "vendor": "SDS",
+          "partNumber": "RA4ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "type": "RADIAL",
+            "size": "MM_8"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_16_X_5",
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Radial Bearing (16 mm OD x 5 mm)",
+          "vendor": "SDS",
+          "partNumber": "688ZZ",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "SDS",
+            "type": "RADIAL",
+            "size": "MM_15"
+          },
+          "locked": {
+            "bore": "ROUND",
             "dimensions": "MM_24_X_5",
             "seal": "SHIELDED"
           },
@@ -3615,6 +3328,23 @@
             "vendor": "MCMASTER",
             "type": "FLANGED",
             "size": "MM_5",
+            "dimensions": "MM_11_X_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (11 mm OD x 4 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "57155K571",
+          "url": "https://www.mcmaster.com/57155K571/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "FLANGED",
+            "size": "MM_5",
             "dimensions": "MM_11_X_5"
           },
           "locked": {
@@ -3625,6 +3355,23 @@
           "vendor": "McMaster-Carr",
           "partNumber": "57155K573",
           "url": "https://www.mcmaster.com/57155K573/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "FLANGED",
+            "size": "MM_5",
+            "dimensions": "MM_13_X_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Flanged Bearing (13 mm OD x 4 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "57155K575",
+          "url": "https://www.mcmaster.com/57155K575/",
           "material": "Steel"
         },
         {
@@ -3921,6 +3668,23 @@
             "vendor": "MCMASTER",
             "type": "FLANGED",
             "size": "MM_8",
+            "dimensions": "MM_16_X_5"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "8 mm Round Flanged Bearing (16 mm OD x 5 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "57155K825",
+          "url": "https://www.mcmaster.com/57155K825/",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "FLANGED",
+            "size": "MM_8",
             "dimensions": "MM_19_X_6",
             "seal": "SHIELDED"
           },
@@ -4005,11 +3769,11 @@
           "values": {
             "vendor": "MCMASTER",
             "type": "RADIAL",
-            "size": "IN_1_2"
+            "size": "IN_1_2",
+            "dimensions": "OD_1_125_X_0_25"
           },
           "locked": {
             "bore": "ROUND",
-            "dimensions": "OD_1_125_X_0_25",
             "seal": "OPEN"
           },
           "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.25 in, Open)",
@@ -4023,11 +3787,29 @@
           "values": {
             "vendor": "MCMASTER",
             "type": "RADIAL",
-            "size": "IN_3_8"
+            "size": "IN_1_2",
+            "dimensions": "OD_1_125_X_0_313"
           },
           "locked": {
             "bore": "ROUND",
-            "dimensions": "OD_0_875_X_0_219",
+            "seal": "SHIELDED"
+          },
+          "name": "1/2 in Round Radial Bearing (1.125 in OD x 0.313 in)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K291",
+          "url": "https://www.mcmaster.com/60355K291/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_3_8",
+            "dimensions": "OD_0_875_X_0_219"
+          },
+          "locked": {
+            "bore": "ROUND",
             "seal": "OPEN"
           },
           "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.219 in, Open)",
@@ -4041,17 +3823,108 @@
           "values": {
             "vendor": "MCMASTER",
             "type": "RADIAL",
-            "size": "IN_3_16"
+            "size": "IN_3_8",
+            "dimensions": "OD_0_875_X_0_281"
           },
           "locked": {
             "bore": "ROUND",
-            "dimensions": "OD_0_5_X_0_156",
+            "seal": "SHIELDED"
+          },
+          "common": true,
+          "name": "3/8 in Round Radial Bearing (0.875 in OD x 0.281 in)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K283",
+          "url": "https://www.mcmaster.com/60355K283/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_3_16",
+            "dimensions": "OD_0_5_X_0_156"
+          },
+          "locked": {
+            "bore": "ROUND",
             "seal": "OPEN"
           },
           "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.156 in, Open)",
           "vendor": "McMaster-Carr",
           "partNumber": "60355K132",
           "url": "https://www.mcmaster.com/60355K132/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_3_16",
+            "dimensions": "OD_0_5_X_0_196"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "3/16 in Round Radial Bearing (0.5 in OD x 0.196 in)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K232",
+          "url": "https://www.mcmaster.com/60355K232/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_1_4",
+            "dimensions": "OD_0_625_X_0_196",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND"
+          },
+          "name": "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K246",
+          "url": "https://www.mcmaster.com/60355K246/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_1_4",
+            "dimensions": "OD_0_625_X_0_196",
+            "seal": "OPEN"
+          },
+          "locked": {
+            "bore": "ROUND"
+          },
+          "name": "1/4 in Round Radial Bearing (0.625 in OD x 0.196 in, Open)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K151",
+          "url": "https://www.mcmaster.com/60355K151/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "IN_1_4",
+            "dimensions": "OD_0_75_X_0_281"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "1/4 in Round Radial Bearing (0.75 in OD x 0.281 in)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "60355K271",
+          "url": "https://www.mcmaster.com/60355K271/",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         },
@@ -4124,6 +3997,24 @@
           "vendor": "McMaster-Carr",
           "partNumber": "7804K107",
           "url": "https://www.mcmaster.com/7804K107/",
+          "material": "Stainless Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "MM_5",
+            "dimensions": "MM_13_X_4"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "seal": "SHIELDED"
+          },
+          "name": "5 mm Round Radial Bearing (13 mm OD x 4 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "7804K108",
+          "url": "https://www.mcmaster.com/7804K108/",
           "material": "Stainless Steel",
           "topMateConnector": "mateConnector"
         },
@@ -4287,6 +4178,42 @@
           "partNumber": "6153K114",
           "url": "https://www.mcmaster.com/6153K114/",
           "material": "Stainless Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "MM_8",
+            "seal": "SHIELDED"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_22_X_7"
+          },
+          "name": "8 mm Round Radial Bearing (22 mm OD x 7 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6661K12",
+          "url": "https://www.mcmaster.com/6661K12/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "MM_8",
+            "seal": "OPEN"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_22_X_7"
+          },
+          "name": "8 mm Round Radial Bearing (22 mm OD x 7 mm, Open)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "5972K91",
+          "url": "https://www.mcmaster.com/5972K91/",
+          "material": "Steel",
           "topMateConnector": "mateConnector"
         },
         {
@@ -4502,6 +4429,24 @@
           "vendor": "McMaster-Carr",
           "partNumber": "5972K217",
           "url": "https://www.mcmaster.com/5972K217/",
+          "material": "Steel",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "type": "RADIAL",
+            "size": "MM_35"
+          },
+          "locked": {
+            "bore": "ROUND",
+            "dimensions": "MM_47_X_7",
+            "seal": "SHIELDED"
+          },
+          "name": "35 mm Round Radial Bearing (47 mm OD x 7 mm)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "6656K216",
+          "url": "https://www.mcmaster.com/6656K216/",
           "material": "Steel",
           "topMateConnector": "mateConnector"
         }

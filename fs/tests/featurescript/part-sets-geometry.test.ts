@@ -43,7 +43,7 @@ function diameterAndWidth([lo, hi]: [Vec3, Vec3]): [number, number] {
 it.each([
     ["bearings/bearing", { vendor: "REV", type: "FLANGED", bore: "ROUNDED_HEX", size: "IN_1_2" }, "REV-21-1916.STEP"],
     ["bearings/bearing", { vendor: "WCP", type: "FLANGED", bore: "ROUND", size: "MM_35" }, "WCP-1471.STEP"],
-    ["bearings/specialtyBearing", { type: "FLANGED", size: "MM_30" }, "WCP-0299.STEP"]
+    ["bearings/bearing", { type: "FLANGED", bore: "ROUND", size: "MM_30" }, "WCP-0299.STEP"]
 ])("%s %j measures its vendor's model", async (label, choices, step) => {
     const ref = studios.get(label)!;
     const model = build(evaluator, ref, configuration(ref.studio, choices));
@@ -111,8 +111,8 @@ it("shades a cosmetic thread right-handed, and nothing past its ends", () => {
 it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STEP file, named in index.json", async () => {
     const output = fs.mkdtempSync(path.join(os.tmpdir(), "fs-render-")).replace(/\\/g, "/");
     const code = await renderCommand(config, {
-        targets: ["bearings/specialtyBearing"],
-        set: ["vendor=WCP", "type=FLANGED", "size=MM_30"],
+        targets: ["bearings/bearing"],
+        set: ["vendor=WCP", "type=FLANGED", "bore=ROUND", "size=MM_30"],
         all: true,
         checkAll: false,
         step: false,
@@ -127,7 +127,7 @@ it("writes a catalog FRCDesignApp loads: each configuration's thumbnails and STE
     };
     expect(index.configurations.length).toBeGreaterThan(0);
     for (const entry of index.configurations) {
-        expect(entry.studio).toBe("specialtyBearing");
+        expect(entry.studio).toBe("bearing");
         expect(entry.configuration).toMatchObject({ vendor: "WCP", type: "FLANGED", size: "MM_30" });
         expect(Object.keys(entry.files).sort()).toEqual(["300x300", "70x40", "json", "step"]);
         for (const [kind, size] of [["300x300", [300, 300]], ["70x40", [70, 40]]] as const) {
@@ -178,7 +178,6 @@ it("builds the part a configuration panel chooses, and an audit's parts", async 
     expect(parts.map((each) => [each.target, each.configuration.vendor])).toEqual([
         ["bearings/bearing", "WCP"],
         ["bearings/bearing", "GENERIC"],
-        ["bearings/specialtyBearing", "GENERIC"],
         ["ftcBearings/bearing", "GOBILDA"]
     ]);
     expect(Object.keys(open)).toEqual(["bearings/bearing"]);

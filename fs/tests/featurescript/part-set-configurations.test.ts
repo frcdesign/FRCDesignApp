@@ -41,7 +41,7 @@ it.each(studios)("each configuration shows its own choices: %s", (_, studio) => 
 
 it("a part set's feature studio previews its studios", async () => {
     const views = await loadPartSetViews(CONFIG, nodeFiles, join(CONFIG.codeDir, "bearings", "bearings.fs"));
-    expect(views.map((view) => view.label)).toEqual(["Bearings: Bearing", "Bearings: Specialty Bearing", "FTC Bearings: Bearing"]);
+    expect(views.map((view) => view.label)).toEqual(["Bearings: Bearing", "FTC Bearings: Bearing"]);
 });
 
 // The REV parts its store has no page for, whose links fall back to its search
