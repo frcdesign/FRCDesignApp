@@ -43,6 +43,7 @@ async function storeCatalog(withRivets = true) {
         ),
         ...(withRivets && {
             rivetSizes: FASTENER_SET.catalog.rivetSizes,
+            rivetHeads: FASTENER_SET.catalog.rivetHeads,
             rivets: FASTENER_SET.catalog.rivets
         })
     };

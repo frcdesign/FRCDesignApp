@@ -374,6 +374,22 @@ export enum RivetSize
     IN_3_16
 }
 
+export enum RivetHead
+{
+    annotation { "Name" : "Dome" }
+    DOME,
+    annotation { "Name" : "Countersunk" }
+    COUNTERSUNK
+}
+
+export enum RivetMaterial
+{
+    annotation { "Name" : "Aluminum" }
+    ALUMINUM,
+    annotation { "Name" : "Steel" }
+    STEEL
+}
+
 export enum RivetGrip
 {
     annotation { "Name" : "0.030 to 0.125 in" }
@@ -2988,6 +3004,8 @@ export const CARBON_STEEL = material("Carbon Steel", 0.284 * pound / inch ^ 3);
 
 export const ALUMINUM_5052 = material("Aluminum - 5052", 0.097 * pound / inch ^ 3);
 
+export const RIVET_COUNTERSINK_ANGLE = 120 * degree;
+
 export const RETAINERS = {
             RetainerVendor.GENERIC : {
                 RetainerType.E_CLIP : {
@@ -3040,11 +3058,11 @@ export const RETAINERS = {
             }
         };
 
-/** Each rivet size's body, head, the drill its hole takes, and its mandrel. */
+/** Each rivet size's body, dome and countersunk heads, the drill its hole takes, and its mandrel. */
 export const RIVET_SIZES = {
-            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch },
-            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch },
-            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch }
+            RivetSize.IN_1_8 : { "name" : "1/8 in (#4)", "diameter" : 0.125 * inch, "headDiameter" : 0.25 * inch, "headHeight" : 0.04 * inch, "holeDiameter" : 0.1285 * inch, "mandrelDiameter" : 0.077 * inch, "countersunkHeadDiameter" : 0.225 * inch },
+            RivetSize.IN_5_32 : { "name" : "5/32 in (#8)", "diameter" : 0.15625 * inch, "headDiameter" : 0.312 * inch, "headHeight" : 0.05 * inch, "holeDiameter" : 0.161 * inch, "mandrelDiameter" : 0.09 * inch, "countersunkHeadDiameter" : 0.286 * inch },
+            RivetSize.IN_3_16 : { "name" : "3/16 in (#10)", "diameter" : 0.1875 * inch, "headDiameter" : 0.375 * inch, "headHeight" : 0.06 * inch, "holeDiameter" : 0.191 * inch, "mandrelDiameter" : 0.11 * inch, "countersunkHeadDiameter" : 0.348 * inch }
         };
 
 /** The thickness each grip range holds together. */
@@ -3074,73 +3092,212 @@ export const RIVET_GRIPS = {
             RivetGrip.GRIP_876_1000 : { "name" : "0.876 to 1.000 in", "minGrip" : 0.876 * inch, "maxGrip" : 1 * inch }
         };
 
-/** What each vendor makes, by vendor, size, and grip: each rivet's body length under its head, and its properties. */
+/** What each vendor makes, by vendor, size, head, material, and grip: each rivet's body length, and its properties. */
 export const RIVETS = {
             RivetVendor.GENERIC : {
                 RivetSize.IN_1_8 : {
-                    RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.275 * inch, "name" : "1/8 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.3375 * inch, "name" : "1/8 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4 * inch, "name" : "1/8 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.525 * inch, "name" : "1/8 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.65 * inch, "name" : "1/8 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 },
                 RivetSize.IN_5_32 : {
-                    RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.3125 * inch, "name" : "5/32 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.375 * inch, "name" : "5/32 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.4375 * inch, "name" : "5/32 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.5625 * inch, "name" : "5/32 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.6875 * inch, "name" : "5/32 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 },
                 RivetSize.IN_3_16 : {
-                    RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Countersunk Rivet (1/32 to 1/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip)", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_1_8 : { "length" : 0.35 * inch, "name" : "3/16 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_16 : { "length" : 0.4125 * inch, "name" : "3/16 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_4 : { "length" : 0.475 * inch, "name" : "3/16 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_3_8 : { "length" : 0.6 * inch, "name" : "3/16 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_1_2 : { "length" : 0.725 * inch, "name" : "3/16 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 }
             },
             RivetVendor.MCMASTER : {
                 RivetSize.IN_3_16 : {
-                    RivetGrip.GRIP_062_125 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (0.062 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A045", "url" : "https://www.mcmaster.com/97447A045/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A050", "url" : "https://www.mcmaster.com/97447A050/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A055", "url" : "https://www.mcmaster.com/97447A055/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A060", "url" : "https://www.mcmaster.com/97447A060/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_501_625 : { "length" : 0.85 * inch, "name" : "3/16 in Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A065", "url" : "https://www.mcmaster.com/97447A065/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_626_750 : { "length" : 0.975 * inch, "name" : "3/16 in Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A070", "url" : "https://www.mcmaster.com/97447A070/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_751_875 : { "length" : 1.1 * inch, "name" : "3/16 in Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A071", "url" : "https://www.mcmaster.com/97447A071/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A072", "url" : "https://www.mcmaster.com/97447A072/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_062_125 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (0.062 to 0.125 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A045", "url" : "https://www.mcmaster.com/97447A045/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A050", "url" : "https://www.mcmaster.com/97447A050/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A055", "url" : "https://www.mcmaster.com/97447A055/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A060", "url" : "https://www.mcmaster.com/97447A060/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.85 * inch, "name" : "3/16 in Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A065", "url" : "https://www.mcmaster.com/97447A065/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.975 * inch, "name" : "3/16 in Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A070", "url" : "https://www.mcmaster.com/97447A070/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.1 * inch, "name" : "3/16 in Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A071", "url" : "https://www.mcmaster.com/97447A071/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A072", "url" : "https://www.mcmaster.com/97447A072/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_062_125 : { "length" : 0.35 * inch, "name" : "3/16 in Rivet (0.062 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A045", "url" : "https://www.mcmaster.com/97519A045/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A050", "url" : "https://www.mcmaster.com/97519A050/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A055", "url" : "https://www.mcmaster.com/97519A055/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A060", "url" : "https://www.mcmaster.com/97519A060/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.85 * inch, "name" : "3/16 in Rivet (0.501 to 0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A065", "url" : "https://www.mcmaster.com/97519A065/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.975 * inch, "name" : "3/16 in Rivet (0.626 to 0.750 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A070", "url" : "https://www.mcmaster.com/97519A070/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.1 * inch, "name" : "3/16 in Rivet (0.751 to 0.875 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A072", "url" : "https://www.mcmaster.com/97519A072/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A073", "url" : "https://www.mcmaster.com/97519A073/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    },
+                    RivetHead.COUNTERSUNK : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_188_250 : { "length" : 0.475 * inch, "name" : "3/16 in Countersunk Rivet (0.188 to 0.250 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A230", "url" : "https://www.mcmaster.com/97447A230/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Countersunk Rivet (0.251 to 0.375 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A240", "url" : "https://www.mcmaster.com/97447A240/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Countersunk Rivet (0.376 to 0.500 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A175", "url" : "https://www.mcmaster.com/97447A175/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.85 * inch, "name" : "3/16 in Countersunk Rivet (0.501 to 0.625 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A176", "url" : "https://www.mcmaster.com/97447A176/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.975 * inch, "name" : "3/16 in Countersunk Rivet (0.626 to 0.750 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A177", "url" : "https://www.mcmaster.com/97447A177/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_751_875 : { "length" : 1.1 * inch, "name" : "3/16 in Countersunk Rivet (0.751 to 0.875 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A178", "url" : "https://www.mcmaster.com/97447A178/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Countersunk Rivet (0.876 to 1.000 in grip)", "vendor" : "McMaster-Carr", "partNumber" : "97447A179", "url" : "https://www.mcmaster.com/97447A179/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_062_125 : { "length" : 0.35 * inch, "name" : "3/16 in Countersunk Rivet (0.062 to 0.125 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A234", "url" : "https://www.mcmaster.com/97519A234/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_188_250 : { "length" : 0.475 * inch, "name" : "3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A204", "url" : "https://www.mcmaster.com/97519A204/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Countersunk Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A208", "url" : "https://www.mcmaster.com/97519A208/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Countersunk Rivet (0.376 to 0.500 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A225", "url" : "https://www.mcmaster.com/97519A225/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_501_625 : { "length" : 0.85 * inch, "name" : "3/16 in Countersunk Rivet (0.501 to 0.625 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A226", "url" : "https://www.mcmaster.com/97519A226/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_626_750 : { "length" : 0.975 * inch, "name" : "3/16 in Countersunk Rivet (0.626 to 0.750 in grip, Steel)", "vendor" : "McMaster-Carr", "partNumber" : "97519A227", "url" : "https://www.mcmaster.com/97519A227/", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 }
             },
             RivetVendor.REV : {
                 RivetSize.IN_3_16 : {
-                    RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2971-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2972-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2971-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "REV", "partNumber" : "REV-29-2972-PK100", "url" : "https://www.revrobotics.com/3/16in-Rivets/", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 }
             },
             RivetVendor.WCP : {
                 RivetSize.IN_5_32 : {
-                    RivetGrip.GRIP_030_125 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (0.030 to 0.125 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0445", "url" : "https://wcproducts.com/products/wcp-0445", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_125_188 : { "length" : 0.3755 * inch, "name" : "5/32 in Rivet (0.125 to 0.188 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0446", "url" : "https://wcproducts.com/products/wcp-0446", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_159_250 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (0.159 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0447", "url" : "https://wcproducts.com/products/wcp-0447", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_030_125 : { "length" : 0.3125 * inch, "name" : "5/32 in Rivet (0.030 to 0.125 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0445", "url" : "https://wcproducts.com/products/wcp-0445", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_125_188 : { "length" : 0.3755 * inch, "name" : "5/32 in Rivet (0.125 to 0.188 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0446", "url" : "https://wcproducts.com/products/wcp-0446", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_159_250 : { "length" : 0.4375 * inch, "name" : "5/32 in Rivet (0.159 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0447", "url" : "https://wcproducts.com/products/wcp-0447", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 },
                 RivetSize.IN_3_16 : {
-                    RivetGrip.GRIP_090_159 : { "length" : 0.384 * inch, "name" : "3/16 in Rivet (0.090 to 0.159 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0448", "url" : "https://wcproducts.com/products/wcp-0448", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_125_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.125 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0449", "url" : "https://wcproducts.com/products/wcp-0449", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_250_438 : { "length" : 0.663 * inch, "name" : "3/16 in Rivet (0.250 to 0.438 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0450", "url" : "https://wcproducts.com/products/wcp-0450", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_375_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.375 to 0.500 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0451", "url" : "https://wcproducts.com/products/wcp-0451", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_090_159 : { "length" : 0.384 * inch, "name" : "3/16 in Rivet (0.090 to 0.159 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0448", "url" : "https://wcproducts.com/products/wcp-0448", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_125_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.125 to 0.250 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0449", "url" : "https://wcproducts.com/products/wcp-0449", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_250_438 : { "length" : 0.663 * inch, "name" : "3/16 in Rivet (0.250 to 0.438 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0450", "url" : "https://wcproducts.com/products/wcp-0450", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_375_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.375 to 0.500 in grip)", "vendor" : "WCP", "partNumber" : "WCP-0451", "url" : "https://wcproducts.com/products/wcp-0451", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 }
             },
             RivetVendor.ANDYMARK : {
                 RivetSize.IN_1_8 : {
-                    RivetGrip.GRIP_188_250 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1128", "url" : "https://andymark.com/products/1-8-in-diameter-0-188-to-0-25-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_251_312 : { "length" : 0.462 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1363", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-to-0-312-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_313_375 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1410", "url" : "https://andymark.com/products/1-8-in-diameter-0-313-to-0-375-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_188_250 : { "length" : 0.4 * inch, "name" : "1/8 in Rivet (0.188 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1128", "url" : "https://andymark.com/products/1-8-in-diameter-0-188-to-0-25-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_312 : { "length" : 0.462 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1363", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-to-0-312-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_313_375 : { "length" : 0.525 * inch, "name" : "1/8 in Rivet (0.313 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1410", "url" : "https://andymark.com/products/1-8-in-diameter-0-313-to-0-375-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_251_312 : { "length" : 0.462 * inch, "name" : "1/8 in Rivet (0.251 to 0.312 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1471", "url" : "https://andymark.com/products/1-8-in-diameter-0-251-0-312-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 },
                 RivetSize.IN_3_16 : {
-                    RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1226", "url" : "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1528", "url" : "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1340", "url" : "https://andymark.com/products/3-16-in-diameter-0-376-to-0-5-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
-                    RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1353", "url" : "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                    RivetHead.DOME : {
+                        RivetMaterial.ALUMINUM : {
+                            RivetGrip.GRIP_376_500 : { "length" : 0.725 * inch, "name" : "3/16 in Rivet (0.376 to 0.500 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1340", "url" : "https://andymark.com/products/3-16-in-diameter-0-376-to-0-5-in-grip-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_876_1000 : { "length" : 1.225 * inch, "name" : "3/16 in Rivet (0.876 to 1.000 in grip)", "vendor" : "AndyMark", "partNumber" : "am-1353", "url" : "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet", "material" : ALUMINUM_5052, "appearance" : MEDIUM_GRAY }
+                        },
+                        RivetMaterial.STEEL : {
+                            RivetGrip.GRIP_126_250 : { "length" : 0.475 * inch, "name" : "3/16 in Rivet (0.126 to 0.250 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1226", "url" : "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY },
+                            RivetGrip.GRIP_251_375 : { "length" : 0.6 * inch, "name" : "3/16 in Rivet (0.251 to 0.375 in grip, Steel)", "vendor" : "AndyMark", "partNumber" : "am-1528", "url" : "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet", "material" : CARBON_STEEL, "appearance" : MEDIUM_GRAY }
+                        }
+                    }
                 }
             }
         };

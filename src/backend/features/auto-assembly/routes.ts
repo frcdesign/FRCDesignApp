@@ -76,6 +76,8 @@ const partSchema = z.object({
 const rivetSchema = z.object({
     vendor: optionId,
     size: optionId,
+    head: optionId,
+    material: optionId,
     grip: optionId
 });
 

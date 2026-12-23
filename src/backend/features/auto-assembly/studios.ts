@@ -83,33 +83,46 @@ export function hasRivets(set: FastenerSet): boolean {
     );
 }
 
-/** Whether a head sits in a countersink, where no washer goes under it. */
-export function isCountersunk(set: FastenerSet, head: string): boolean {
-    const sizes = set.catalog.heads.find((each) => each.id === head)?.sizes;
+type HeadKind = FastenerKind.SCREW | FastenerKind.RIVET;
+
+function headsOf(set: FastenerSet, kind: HeadKind) {
+    return kind === FastenerKind.RIVET
+        ? set.catalog.rivetHeads
+        : set.catalog.heads;
+}
+
+/** Whether a screw's or rivet's head sits in a countersink, where no washer goes under it. */
+export function isCountersunk(
+    set: FastenerSet,
+    head: string,
+    kind: HeadKind = FastenerKind.SCREW
+): boolean {
+    const sizes = headsOf(set, kind).find((each) => each.id === head)?.sizes;
     return Object.values(sizes ?? {}).some((size) => size.countersunk);
 }
 
 /**
- * The head a hole asks for, where `head` isn't one: a flat head in a
+ * The head a hole asks for, where `head` isn't one: a countersunk head in a
  * countersink, else the studio's default. Undefined to leave `head` as it is.
  */
 export function headForHole(
     set: FastenerSet,
     head: string,
-    isHoleCountersunk: boolean
+    isHoleCountersunk: boolean,
+    kind: HeadKind = FastenerKind.SCREW
 ): string | undefined {
-    if (isCountersunk(set, head) === isHoleCountersunk) {
+    if (isCountersunk(set, head, kind) === isHoleCountersunk) {
         return undefined;
     }
-    const studioDefault = set.studios[FastenerKind.SCREW].parameters.find(
+    const studioDefault = set.studios[kind]?.parameters.find(
         (parameter) => parameter.id === StudioInput.HEAD
     )?.default;
     const candidates = [
         ...(studioDefault ? [studioDefault] : []),
-        ...set.catalog.heads.map((each) => each.id)
+        ...headsOf(set, kind).map((each) => each.id)
     ];
     return candidates.find(
-        (each) => isCountersunk(set, each) === isHoleCountersunk
+        (each) => isCountersunk(set, each, kind) === isHoleCountersunk
     );
 }
 
@@ -130,6 +143,8 @@ export enum StudioInput {
     TYPE = "type",
     /** A screw's, before its length, and a washer's, after its type. */
     FINISH = "finish",
+    /** A rivet's, its body's. */
+    MATERIAL = "material",
     /** A rivet's, the thickness it holds together. */
     GRIP = "grip"
 }
@@ -181,9 +196,21 @@ function madeParts(catalog: Catalog): Record<FastenerKind, Made> {
             parts: catalog.nuts.map((nut) => [nut.vendor, nut.size, nut.type])
         },
         [FastenerKind.RIVET]: {
-            inputs: [StudioInput.VENDOR, StudioInput.SIZE, StudioInput.GRIP],
+            inputs: [
+                StudioInput.VENDOR,
+                StudioInput.SIZE,
+                StudioInput.HEAD,
+                StudioInput.MATERIAL,
+                StudioInput.GRIP
+            ],
             parts: catalog.rivets.flatMap((rivet) =>
-                rivet.grips.map((grip) => [rivet.vendor, rivet.size, grip.id])
+                rivet.grips.map((grip) => [
+                    rivet.vendor,
+                    rivet.size,
+                    rivet.head,
+                    rivet.material,
+                    grip.id
+                ])
             )
         }
     };
@@ -249,10 +276,12 @@ export interface ScrewChoice {
     fullyThreaded: string;
 }
 
-/** A rivet: its vendor, size, and grip, which automatic sizing picks for each hole. */
+/** A rivet: its vendor, size, head, material, and grip, which automatic sizing picks for each hole. */
 export interface RivetChoice {
     vendor: string;
     size: string;
+    head: string;
+    material: string;
     grip: string;
 }
 

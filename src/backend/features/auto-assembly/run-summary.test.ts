@@ -190,7 +190,13 @@ describe("summarizeRun", () => {
     });
 
     it("counts a riveted hole on its own, under the rivet type, with no screw stack", () => {
-        const rivet = { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" };
+        const rivet = {
+            vendor: "GENERIC",
+            size: "IN_3_16",
+            head: "DOME",
+            material: "ALUMINUM",
+            grip: "GRIP_1_4"
+        };
         const summary = summarizeRun(
             {
                 ...BODY,

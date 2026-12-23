@@ -13,7 +13,9 @@ import {
 } from "@backend/features/auto-assembly/contract";
 import {
     type FastenerSet,
+    FastenerKind,
     headForHole,
+    settleRivet,
     settleScrew,
     StudioInput
 } from "@backend/features/auto-assembly/studios";
@@ -259,7 +261,23 @@ function AutoAssemblyForm(props: AutoAssemblyFormProps): ReactNode {
             return;
         }
         if (isRivet) {
-            followRivet({ [StudioInput.SIZE]: holeSize });
+            const rivet = settleRivet(
+                set,
+                useAutoAssemblyStore.getState().rivet
+            );
+            const head =
+                isHoleCountersunk === undefined || !rivet
+                    ? undefined
+                    : headForHole(
+                          set,
+                          rivet.head,
+                          isHoleCountersunk,
+                          FastenerKind.RIVET
+                      );
+            followRivet({
+                [StudioInput.SIZE]: holeSize,
+                ...(head ? { [StudioInput.HEAD]: head } : {})
+            });
             return;
         }
         const { screw } = useAutoAssemblyStore.getState();

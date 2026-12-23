@@ -217,6 +217,8 @@ describe("AutoAssemblyWorkflow", () => {
                     rivet: {
                         vendor: "GENERIC",
                         size: "IN_3_16",
+                        head: "DOME",
+                        material: "ALUMINUM",
                         grip: "GRIP_1_4"
                     },
                     nut: undefined
@@ -693,6 +695,8 @@ describe("AutoAssemblyWorkflow", () => {
                         rivet: {
                             vendor: "GENERIC",
                             size: "IN_3_16",
+                            head: "DOME",
+                            material: "ALUMINUM",
                             grip: "GRIP_1_4"
                         },
                         nut: undefined

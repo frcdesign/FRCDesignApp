@@ -111,6 +111,8 @@ describe("rivet placements", () => {
                     rivet: {
                         vendor: "GENERIC",
                         size: "IN_1_8",
+                        head: "DOME",
+                        material: "ALUMINUM",
                         grip: "GRIP_1_4"
                     }
                 }

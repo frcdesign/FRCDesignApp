@@ -357,3 +357,29 @@ function expectRetainerPoint(retainer is map, measured is Vector)
     }
     expectMatchesModel(nearest, measured);
 }
+export function testCountersunkRivetHeadMeetsBodyAtCountersinkAngle()
+{
+    const size = RIVET_SIZES[RivetSize.IN_3_16];
+    // 120 degrees
+    expectTolerantEquals(countersunkRivetHeadHeight(size), (0.348 - 0.1875) / 2 / tan(60 * degree) * inch);
+}
+
+export function testCountersunkRivetProfileIsFlushAndClosed()
+{
+    for (var sizeId, rivet in RIVET_SIZES)
+    {
+        const length = 0.5 * inch;
+        const points = countersunkRivetProfile(rivet, length);
+        const zero = 0 * meter;
+        // Closed, from its head's top edge at the origin's plane
+        expectEqual(points[0], points[size(points) - 1]);
+        expectEqual(points[0], vector(rivet.countersunkHeadDiameter / 2, zero));
+        expectTolerantEquals(points[1], vector(rivet.diameter / 2, -countersunkRivetHeadHeight(rivet)));
+        expectTrue(isIn(vector(zero, -length), points), "It reaches its tail on the axis.");
+        // Nothing stands above the top
+        for (var point in points)
+        {
+            expectTrue(point[1] <= zero, "It stands no higher than its top.");
+        }
+    }
+}

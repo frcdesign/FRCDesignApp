@@ -17,6 +17,7 @@ import {
     type CatalogSize,
     Program,
     getGrips,
+    getRivetHead,
     getHead,
     getRivetSize,
     getLengths,
@@ -234,15 +235,33 @@ export function holeSize(
     );
 }
 
-/** The deepest a flat head sits in its countersink, in any size. */
+/** The deepest a flat head or countersunk rivet sits in its countersink, in any size. */
 function countersinkAllowance(catalog: Catalog): number {
     return Math.max(
         0,
-        ...catalog.heads.flatMap((head) =>
+        ...[...catalog.heads, ...catalog.rivetHeads].flatMap((head) =>
             Object.values(head.sizes).map((each) =>
                 each.countersunk ? each.height : 0
             )
         )
+    );
+}
+
+/** The first hole into the part from the circular edge: at it, or below a countersink in the same part. */
+function firstSegment(
+    segments: Segment[],
+    circularEdge: AssemblyCircularEdge,
+    catalog: Catalog
+): Segment | undefined {
+    // A Hole feature's countersink is above its hole, as deep as a countersunk head is in any size, whatever head is chosen
+    const allowance = countersinkAllowance(catalog);
+    return segments.find(
+        (segment) =>
+            segment.far > LINEAR_TOLERANCE &&
+            (segment.near <= LINEAR_TOLERANCE ||
+                (segment.hole.countersunk === true &&
+                    segment.near <= allowance + LINEAR_TOLERANCE &&
+                    isSamePart(segment.hole, circularEdge)))
     );
 }
 
@@ -292,16 +311,7 @@ function planHole(
     }
 
     const segments = alongAxis(circularEdge, into, holes);
-    // A Hole feature's countersink is above its hole, as deep as a flat head is in any size, whatever head is chosen
-    const allowance = countersinkAllowance(options.catalog);
-    const first = segments.find(
-        (segment) =>
-            segment.far > LINEAR_TOLERANCE &&
-            (segment.near <= LINEAR_TOLERANCE ||
-                (segment.hole.countersunk === true &&
-                    segment.near <= allowance + LINEAR_TOLERANCE &&
-                    isSamePart(segment.hole, circularEdge)))
-    );
+    const first = firstSegment(segments, circularEdge, options.catalog);
     if (!first) {
         return plan({
             status: HoleStatus.NO_FIT,
@@ -837,10 +847,7 @@ function planRivetHole(
         return plan({ status: HoleStatus.FASTENED });
     }
     const segments = alongAxis(circularEdge, into, holes);
-    const first = segments.find(
-        (segment) =>
-            segment.near <= LINEAR_TOLERANCE && segment.far > LINEAR_TOLERANCE
-    );
+    const first = firstSegment(segments, circularEdge, options.catalog);
     if (!first) {
         return plan({
             status: HoleStatus.NO_FIT,
@@ -850,18 +857,23 @@ function planRivetHole(
     const choice = options.rivet;
     const size = choice && getRivetSize(options.catalog, choice.size);
     const madeFor = rivetHoleSize(first.hole, options.catalog);
+    const isCountersunk = first.near > LINEAR_TOLERANCE;
     const sized = (planned: Omit<PlannedHole, "key">): HolePlan =>
-        plan({ ...planned, ...(madeFor ? { madeFor: madeFor.id } : {}) });
+        plan({
+            ...planned,
+            ...(madeFor ? { madeFor: madeFor.id } : {}),
+            ...(isCountersunk ? { isCountersunk } : {})
+        });
     if (circularEdge.isFromFace && madeFor?.id !== choice?.size) {
         return sized({ status: HoleStatus.SKIPPED });
     }
-    const grips = choice
-        ? getGrips(options.catalog, choice.vendor, choice.size)
-        : [];
-    if (!choice || !size || grips.length === 0) {
+    const grips = choice ? getGrips(options.catalog, choice) : [];
+    const head =
+        choice && getRivetHead(options.catalog, choice.head, choice.size);
+    if (!choice || !size || !head || grips.length === 0) {
         return sized({
             status: HoleStatus.NO_FIT,
-            reason: "The vendor doesn't make this rivet size."
+            reason: "The vendor doesn't make this rivet."
         });
     }
     if (2 * first.hole.radius < size.diameter - LINEAR_TOLERANCE) {
@@ -907,7 +919,13 @@ function planRivetHole(
         madeFor && madeFor.id !== size.id
             ? `Made for a ${madeFor.name} rivet.`
             : undefined,
-        !madeFor ? `The hole is loose for a ${size.name} rivet.` : undefined
+        !madeFor ? `The hole is loose for a ${size.name} rivet.` : undefined,
+        head.countersunk && !isCountersunk
+            ? "The hole isn't countersunk for a countersunk rivet."
+            : undefined,
+        !head.countersunk && isCountersunk
+            ? "The hole is countersunk for a countersunk rivet."
+            : undefined
     ]
         .filter((each) => each !== undefined)
         .join(" ");

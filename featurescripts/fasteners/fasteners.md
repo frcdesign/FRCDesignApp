@@ -61,7 +61,7 @@ The configurations only offer what's made, so these show only in the features' o
 | Screw | `<size> x <length> <head> Screw`, e.g. `#10-32 x 1/2 in Button Head Screw`, with any finish but black, and fully threaded, after it: `... Socket Head Screw (Zinc plated)`, `... (Fully threaded)` |
 | Washer | `<size> Washer (<type>)`, e.g. `#10 Washer (1/2 in OD x 0.049 in)`, with any finish but black after the type: `(7/16 in OD x 0.03 in, Stainless steel)`, `(3/4 in OD x 0.062 in, Zinc plated)` |
 | Nut | `<size> <type> Nut`, e.g. `#10-32 Thin Nylock Nut` |
-| Rivet | `<size> Rivet (<grip> grip)`, e.g. `3/16 in Rivet (3/16 to 1/4 in grip)` |
+| Rivet | `<size> [Countersunk ]Rivet (<grip> grip[, Steel])`, e.g. `3/16 in Rivet (3/16 to 1/4 in grip)` or `3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)` |
 | FTC screw | `<size> x <length> <head> Screw (<finish>)`, by its size alone, with its finish but for Generic's: `M4 x 10 mm Socket Head Screw (Stainless steel)`, `M4 x 30 mm Socket Head Screw (Black, fully threaded)`, `M3 x 8 mm Hex Head Screw (Zinc plated)` |
 | FTC washer | As FRC's, with any finish but zinc plated after the type: `M3 Washer (7 mm OD x 0.5 mm, Stainless steel)` |
 | FTC nut | `<size> <type> Nut`, with any finish but zinc plated after it: `M4 Nylock Nut (Stainless steel)` |
@@ -156,29 +156,34 @@ Type: goBILDA's REX shafts', 8 mm and 12 mm (docs/featurescripts/ftc-fasteners.m
    (`retainingRingHole`): its fillets are computed (`filletToCircle`), not solved or added after.
 2. Adds a mate connector on each side, as a washer's, deletes the sketch, and names the part.
 
-`fastenerRivet` makes FRC's blind rivets: dome headed, 1/8, 5/32, and 3/16 in. Its dialog asks Vendor, Size, and Grip.
-Each Size names the screw clearance hole it fits, as FRC names holes: `1/8 in (#4)`, `5/32 in (#8)`, `3/16 in (#10)`.
+`fastenerRivet` makes FRC's blind rivets: 1/8, 5/32, and 3/16 in, dome headed or countersunk, aluminum or steel. Its
+dialog asks Vendor, Size, Head, Material, and Grip. Each Size names the screw clearance hole it fits, as FRC names holes:
+`1/8 in (#4)`, `5/32 in (#8)`, `3/16 in (#10)`.
 
-- Generic makes every size in five grip ranges, with no part numbers, named for their longest grip as IFI-114's dash
-  numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
-- WCP, AndyMark, and REV make the sizes and grips their stores list (`storeRivets`, `STORE_RIVETS`), named in
-  thousandths as they write them, like 0.126 to 0.250 in. Their ids are the ends in thousandths (`GRIP_126_250`).
-- McMaster-Carr makes 3/16 in aluminum rivets (97447A) in eight grips, 0.062 to 0.125 in up to 0.876 to 1.000 in, as
-  FRCDesignLib's 3/16" Blind Rivet (MCM) lists them (`MCMASTER_RIVETS`). Its steel and steel mandrel rivets aren't
-  offered.
-- AndyMark's 3/16 in rivets up to 3/8 in grip are carbon steel, zinc plated; every other rivet is 5052 aluminum, as
-  FRCDesignLib's are. Where AndyMark sells a grip in both, the aluminum one is offered.
+- Generic makes every size, head, and material in five grip ranges, with no part numbers, named for their longest grip
+  as IFI-114's dash numbers are (1/32 to 1/8 in up to 3/8 to 1/2 in).
+- WCP, AndyMark, and REV make the dome rivets their stores list (`storeRivets`, `STORE_RIVETS`), in the sizes, grips,
+  and materials they name. Grips are named in thousandths as vendors write them, like 0.126 to 0.250 in, and their ids
+  are the ends in thousandths (`GRIP_126_250`). No store sells a countersunk rivet.
+- McMaster-Carr makes 3/16 in rivets, as FRCDesignLib's 3/16" Blind Rivet (MCM) and 3/16" Flush-Mount Blind Rivets
+  (MCM) list them (`MCMASTER_RIVETS`): dome headed in aluminum (97447A) and steel (97519A), in eight grips each, and
+  countersunk in aluminum (seven grips) and steel (six). Its aluminum rivets with steel mandrels aren't offered.
+- Aluminum is 5052, and steel carbon steel, zinc plated, as FRCDesignLib's are (`RIVET_MATERIALS`).
 - WCP's High Strength rivets are structural rivets, and AndyMark's push rivets plastic ones: neither is offered.
 
-The default is Generic's 3/16 in, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its dimensions are
-IFI-114's nominal ones (`RIVET_SIZES`): head diameter and height, the drill its hole takes (#30, #20, and #11), and the
-mandrel's stem. It's built unset, its body 1.2 diameters longer than its longest grip (`rivetLength`), as sold.
+The default is Generic's 3/16 in dome aluminum, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its
+dimensions are IFI-114's nominal ones (`RIVET_SIZES`): each head's diameter, the dome's height, the drill its hole takes
+(#30, #20, and #11), and the mandrel's stem. A countersunk head is a 120 degree cone (`RIVET_COUNTERSINK_ANGLE`) from
+its diameter (0.225, 0.286, and 0.348 in) down to the body. It's built unset, its body 1.2 diameters longer than its
+longest grip (`rivetLength`), as sold: from under a dome, or from a countersunk head's top, since its grip includes the
+countersunk part.
 
-1. Revolves its profile (`rivetProfile`, in `PROFILE_PLANE`): its head above the origin, a short rim under a dome
-   (`rivetDome`, an arc centered on the axis), and its body below, its tail chamfered. The mandrel's stem breaks off in
-   a recess down the head, half the head's height deep.
-2. Adds the mate connector under its head, deletes the sketch, and names the part, aluminum in the aluminum finish's
-   medium grey.
+1. Revolves its profile, in `PROFILE_PLANE`. A dome head (`rivetProfile`) is above the origin: a short rim under a dome
+   (`rivetDome`, an arc centered on the axis). A countersunk head (`countersunkRivetProfile`) has its flat top at the
+   origin and its cone below. The body is below the head, its tail chamfered. The mandrel's stem breaks off in a recess
+   down the head, half the head's height deep.
+2. Adds the mate connector at the origin, deletes the sketch, and names the part: aluminum in the aluminum finish's
+   medium grey, steel in the zinc plated finish's.
 
 Threads are cosmetic: the parts are for fit and clearance.
 
@@ -186,9 +191,12 @@ There are no `try`s.
 
 ## Issues found
 
-- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model, and
-  a vendor's rivet is as long as its grip and the tail allowance, not as its store lists (AndyMark's 3/16 in, 0.126 to
-  0.250 in grip is 0.45 in; this makes it 0.475 in).
+- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model. The
+  countersunk heads' diameters are the common catalog values, and FRCDesignLib's generic countersunk rivet agrees at
+  3/16 in (0.348 in); its 0.071 in head height doesn't fit a 120 degree cone, which makes it 0.046 in. McMaster-Carr's
+  grips are as FRCDesignLib's configurations name them, not checked against its site. A vendor's rivet is as long as
+  its grip and the tail allowance, not as its store lists (AndyMark's 3/16 in, 0.126 to 0.250 in grip is 0.45 in; this
+  makes it 0.475 in).
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.

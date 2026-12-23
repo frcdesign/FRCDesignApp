@@ -825,7 +825,7 @@ describe("AutoAssemblyPanel", () => {
         expect(options).not.toHaveProperty("nut");
     });
 
-    it("sizes the rivet by the first hole picked, until Size is chosen by hand", async () => {
+    it("sizes the rivet by the first hole picked, and countersinks it, until Size is chosen by hand", async () => {
         const queryClient = createTestQueryClient();
         renderPanel(queryClient);
         await choose("Fastener type", "Rivet");
@@ -849,13 +849,14 @@ describe("AutoAssemblyPanel", () => {
                 options: fastenerOptions(settled),
                 followed: Object.values(StudioInput)
             }),
-            { problems: [], holeSize: "IN_1_8" }
+            { problems: [], holeSize: "IN_1_8", isHoleCountersunk: true }
         );
         await waitFor(
             () =>
-                expect(useAutoAssemblyStore.getState().rivet.size).toBe(
-                    "IN_1_8"
-                ),
+                expect(useAutoAssemblyStore.getState().rivet).toMatchObject({
+                    size: "IN_1_8",
+                    head: "COUNTERSUNK"
+                }),
             SETTLED
         );
 

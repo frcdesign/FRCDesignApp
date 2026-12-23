@@ -169,7 +169,13 @@ describe("POST /api/auto-assembly/insert", () => {
 
     it("takes a rivet only with the Rivet type, in a size it's made in", async () => {
         publish();
-        const rivet = { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" };
+        const rivet = {
+            vendor: "GENERIC",
+            size: "IN_3_16",
+            head: "DOME",
+            material: "ALUMINUM",
+            grip: "GRIP_1_4"
+        };
         const insert = (body: object, options: object) =>
             post("/auto-assembly/insert", {
                 ...BODY,
@@ -612,7 +618,13 @@ describe("POST /api/auto-assembly/check, updating rivets", () => {
             options: {
                 ...BODY.options,
                 fastener: FastenerType.RIVET,
-                rivet: { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" }
+                rivet: {
+                    vendor: "GENERIC",
+                    size: "IN_3_16",
+                    head: "DOME",
+                    material: "ALUMINUM",
+                    grip: "GRIP_1_4"
+                }
             },
             followed
         });

@@ -79,14 +79,12 @@ export interface CatalogWasher {
     finishes: string[];
 }
 
-/** A rivet's diameter, with what fits it: the drill its hole takes, and its head. */
+/** A rivet's diameter, with the drill its hole takes. */
 export interface CatalogRivetSize {
     id: string;
     name: string;
     diameter: number;
     holeDiameter: number;
-    headDiameter: number;
-    headHeight: number;
 }
 
 /** A thickness a rivet holds together, from just past `minGrip` to `maxGrip`. */
@@ -99,10 +97,12 @@ export interface CatalogGrip {
     length: number;
 }
 
-/** The grips a vendor makes a rivet size in, shortest first. */
+/** The grips a vendor makes a rivet size, head, and material in, shortest first. */
 export interface CatalogRivet {
     vendor: string;
     size: string;
+    head: string;
+    material: string;
     grips: CatalogGrip[];
 }
 
@@ -116,10 +116,22 @@ export interface Catalog {
     washers: CatalogWasher[];
     /** None in a catalog released before rivets. */
     rivetSizes: CatalogRivetSize[];
+    /** A dome and a countersunk head, each in every size. */
+    rivetHeads: CatalogHead[];
     rivets: CatalogRivet[];
 }
 
 const named = z.object({ id: z.string(), name: z.string() });
+const headSchema = named.extend({
+    sizes: z.record(
+        z.string(),
+        z.object({
+            diameter: z.number(),
+            height: z.number(),
+            countersunk: z.boolean()
+        })
+    )
+});
 const stocked = {
     partNumber: z.string().optional(),
     url: z.string().optional()
@@ -137,18 +149,7 @@ export const catalogSchema = z.object({
             freeClearanceDiameter: z.number()
         })
     ),
-    heads: z.array(
-        named.extend({
-            sizes: z.record(
-                z.string(),
-                z.object({
-                    diameter: z.number(),
-                    height: z.number(),
-                    countersunk: z.boolean()
-                })
-            )
-        })
-    ),
+    heads: z.array(headSchema),
     screws: z.array(
         z.object({
             vendor: z.string(),
@@ -190,17 +191,18 @@ export const catalogSchema = z.object({
         .array(
             named.extend({
                 diameter: z.number(),
-                holeDiameter: z.number(),
-                headDiameter: z.number(),
-                headHeight: z.number()
+                holeDiameter: z.number()
             })
         )
         .default([]),
+    rivetHeads: z.array(headSchema).default([]),
     rivets: z
         .array(
             z.object({
                 vendor: z.string(),
                 size: z.string(),
+                head: z.string(),
+                material: z.string(),
                 grips: z.array(
                     named.extend({
                         minGrip: z.number(),
@@ -278,15 +280,27 @@ export function getRivetSize(
     return catalog.rivetSizes.find((size) => size.id === sizeId);
 }
 
-/** The grips a vendor makes a rivet size in; none when it doesn't make it. */
+/** The grips a vendor makes a rivet in; none when it doesn't make it. */
 export function getGrips(
     catalog: Catalog,
-    vendor: string,
-    size: string
+    rivet: Pick<CatalogRivet, "vendor" | "size" | "head" | "material">
 ): CatalogGrip[] {
     return (
         catalog.rivets.find(
-            (rivet) => rivet.vendor === vendor && rivet.size === size
+            (each) =>
+                each.vendor === rivet.vendor &&
+                each.size === rivet.size &&
+                each.head === rivet.head &&
+                each.material === rivet.material
         )?.grips ?? []
     );
+}
+
+/** A rivet head's size, where it's made in it. */
+export function getRivetHead(
+    catalog: Catalog,
+    head: string,
+    size: string
+): CatalogHead["sizes"][string] | undefined {
+    return catalog.rivetHeads.find((each) => each.id === head)?.sizes[size];
 }

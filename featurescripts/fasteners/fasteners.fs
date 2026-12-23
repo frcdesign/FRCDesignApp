@@ -426,8 +426,9 @@ export const fastenerRetainer = defineFeature(function(context is Context, id is
     });
 
 /**
- * A blind rivet, as it's put in: its dome head above the origin, its body below, and the recess its mandrel breaks off in
- * down its head. Its body is as long as it's sold, unset: its longest grip and the tail that's pulled up to set it.
+ * A blind rivet, as it's put in: a dome head above the origin, or a countersunk head's top at it, its body below, and the
+ * recess its mandrel breaks off in down its head. Its body is as long as it's sold, unset: its longest grip and the tail
+ * that's pulled up to set it, from under a dome head or from a countersunk head's top.
  */
 annotation { "Feature Type Name" : "Rivet",
         "Feature Type Description" : "A blind rivet from FRCDesign's library, seated at the origin." ~ CREDIT }
@@ -440,11 +441,17 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Size", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.size is RivetSize;
 
+        annotation { "Name" : "Head", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.rivetHead is RivetHead;
+
+        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.material is RivetMaterial;
+
         annotation { "Name" : "Grip", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.grip is RivetGrip;
     }
     {
-        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "grip"]);
+        const choices = resolveChoices(RIVETS, definition, ["vendor", "size", "rivetHead", "material", "grip"]);
         if (choices.unmade != undefined)
         {
             throw regenError("Selected vendor does not make this rivet, change the grip.", ["grip"]);
@@ -455,8 +462,15 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
         // 1. Revolve its section
         const sketchId = id + "profile";
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
-        skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet.length) });
-        skArc(sketch, "dome", rivetDome(size));
+        if (choices.definition.rivetHead == RivetHead.COUNTERSUNK)
+        {
+            skPolyline(sketch, "profile", { "points" : countersunkRivetProfile(size, rivet.length) });
+        }
+        else
+        {
+            skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet.length) });
+            skArc(sketch, "dome", rivetDome(size));
+        }
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
                     "entities" : qSketchRegion(sketchId),
@@ -465,7 +479,7 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
                 });
         const body = qCreatedBy(id + "revolve", EntityType.BODY);
 
-        // 2. Seat it, under its head
+        // 2. Seat it, under a dome head or at a countersunk head's top
         addSeatMateConnector(context, id + "mateConnector", body);
 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
@@ -975,6 +989,28 @@ export function rivetProfile(size is map, length is ValueWithUnits) returns arra
     return [dome.end, vector(size.headDiameter / 2, zero), vector(radius, zero), vector(radius, -length + chamfer),
             vector(radius - chamfer, -length), vector(zero, -length), vector(zero, recess), vector(size.mandrelDiameter / 2, recess),
             dome.start];
+}
+
+/** How deep a countersunk rivet's head goes, from its top down to its body at `RIVET_COUNTERSINK_ANGLE`. */
+export function countersunkRivetHeadHeight(size is map) returns ValueWithUnits
+{
+    return (size.countersunkHeadDiameter - size.diameter) / 2 / tan(RIVET_COUNTERSINK_ANGLE / 2);
+}
+
+/**
+ * A countersunk rivet's closed profile in `PROFILE_PLANE`: from its head's top edge, down its cone and its body, up the
+ * axis into its mandrel's recess, and out along its flat top.
+ */
+export function countersunkRivetProfile(size is map, length is ValueWithUnits) returns array
+{
+    const zero = 0 * meter;
+    const radius = size.diameter / 2;
+    const chamfer = RIVET_TAIL_CHAMFER * size.diameter;
+    const headHeight = countersunkRivetHeadHeight(size);
+    const recess = -RIVET_RECESS * headHeight;
+    return [vector(size.countersunkHeadDiameter / 2, zero), vector(radius, -headHeight), vector(radius, -length + chamfer),
+            vector(radius - chamfer, -length), vector(zero, -length), vector(zero, recess), vector(size.mandrelDiameter / 2, recess),
+            vector(size.mandrelDiameter / 2, zero), vector(size.countersunkHeadDiameter / 2, zero)];
 }
 
 /**

@@ -831,11 +831,12 @@ function settleRivet(
 function hasRivets(set: FastenerSet): boolean;
 // A kind's studio; throws for the rivet's where none was loaded.
 function studioOf(set: FastenerSet, kind: FastenerKind): FastenerStudio;
-// The head a hole asks for, where `head` doesn't suit it; undefined to leave it.
+// The screw's or rivet's head a hole asks for, where `head` doesn't suit it; undefined to leave it.
 function headForHole(
     set: FastenerSet,
     head: string,
-    isHoleCountersunk: boolean
+    isHoleCountersunk: boolean,
+    kind?: FastenerKind.SCREW | FastenerKind.RIVET
 ): string | undefined;
 // A part's overrides of its studio's defaults, as inserted.
 function studioConfiguration(
@@ -863,6 +864,8 @@ interface PartChoice {
 interface RivetChoice {
     vendor: string;
     size: string;
+    head: string;
+    material: string;
     grip: string;
 }
 
@@ -955,13 +958,17 @@ interface Catalog {
     washers: CatalogWasher[];
     /** Empty in a release without rivets. */
     rivetSizes: CatalogRivetSize[];
+    /** A dome and a countersunk head, each in every rivet size. */
+    rivetHeads: CatalogHead[];
     rivets: CatalogRivet[];
 }
 
-/** Each grip range a vendor makes a size in, shortest first, in metres. */
+/** Each grip range a vendor makes a size, head and material in, shortest first, in metres. */
 interface CatalogRivet {
     vendor: string;
     size: string;
+    head: string;
+    material: string;
     grips: {
         id: string;
         name: string;
@@ -1384,7 +1391,7 @@ The groups:
       _Sizing_ in place of its Length: **Automatic** (the default) picks a
       length for each hole, and **Manual** shows the studio's Length, and,
       beside a length sold both ways, its Fully threaded.
-    - A rivet: the rivet studio's Vendor and Size, then _Sizing_ in place of its Grip:
+    - A rivet: the rivet studio's Vendor, Size, Head and Material, then _Sizing_ in place of its Grip:
       **Automatic** picks a grip for each hole, and **Manual** shows the
       studio's Grip. The groups below are gone, and _Select by_ offers
       Existing rivets in place of Existing screws (`shownParameter`).
@@ -1425,7 +1432,9 @@ clicking Insert each leave nothing specified (`open`, `finishRun`).
 - What's picked sets only the screw inputs that aren't specified
   (`followScrew`).
 - A rivet's Size follows the first hole picked made for a rivet size, unless
-  it's specified (`followRivet`). Every rivet input follows the first
+  it's specified (`followRivet`). Its Head follows that hole's countersink, as
+  a screw's does: Countersunk in a countersink, else the studio's default
+  (`headForHole` with `FastenerKind.RIVET`). Every rivet input follows the first
   existing rivet picked (`existingRivet`). Sizing is one choice, the screw's
   and the rivet's.
 - Where that changes the screw's settled head or size, a toast says so
@@ -1711,7 +1720,9 @@ recorded with why, and the steps after it are skipped.
 
         On a rivet run, `planRivetHole` plans each edge in place of all of that:
         1. A library screw or rivet already on its axis: **fastened**.
-        2. The first hole must start at the circular edge, as a screw's.
+        2. The first hole must start at the circular edge, or below a Hole
+           feature's countersink, as a screw's. The countersink's depth allows
+           for the deepest countersunk rivet head too.
         3. The rivet size it's drilled for (`rivetHoleSize`): from the
            rivet's diameter to a tenth over it. Every plan from here carries
            it (`madeFor`). A face's hole made for another size is
@@ -1724,7 +1735,9 @@ recorded with why, and the steps after it are skipped.
            thickness; manual takes the one chosen. Neither reaching it is
            **no fit**, saying how far short it is. A stack thinner than the
            grip's range is fastened with a warning, as is a hole made for
-           another size, or loose for this one.
+           another size, or loose for this one. So is a countersunk rivet over
+           no countersink, or a dome rivet in one. A countersunk rivet seats at
+           the countersink's rim, so its grip is measured from there.
 
     7. Stores each hole's plan with the status, and each pick with the problem
        the check would mark it with (`runPicks`, from `pickProblems`). With any
@@ -1739,7 +1752,8 @@ recorded with why, and the steps after it are skipped.
 3. **Insert parts** (`insert`): places each ready hole's parts (`placements`)
    in two stacks — the screw washer on the circular edge and the screw on it;
    the nut washer on the far side's edge and the nut on it, turned over; or a
-   rivet alone on the circular edge, its head out — and
+   rivet alone on the circular edge, its head out (a countersunk head's top
+   on the rim) — and
    inserts them all in one `transformedinstances` call, from each studio's
    released version, with its configuration. Skipped when no hole is ready.
    Each part is named as its studio's records name its configuration

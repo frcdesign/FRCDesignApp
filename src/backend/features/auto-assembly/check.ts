@@ -14,6 +14,7 @@ import { type IndexedHoles } from "./index-holes";
 import { pickKey } from "./picked";
 import {
     type FastenerSet,
+    FastenerKind,
     headForHole,
     settleRivet,
     settleScrew,
@@ -252,10 +253,20 @@ export function isFollowing(
         );
     if (options.fastener === FastenerType.RIVET) {
         const current: Record<string, string> = { ...options.rivet };
+        const head =
+            follow.isHoleCountersunk === undefined || !options.rivet
+                ? undefined
+                : headForHole(
+                      set,
+                      options.rivet.head,
+                      follow.isHoleCountersunk,
+                      FastenerKind.RIVET
+                  );
         const rivet = settleRivet(set, {
             ...current,
             ...isFollowed({
                 [StudioInput.SIZE]: follow.holeSize,
+                [StudioInput.HEAD]: head,
                 ...follow.existingRivet
             })
         });

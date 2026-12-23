@@ -709,7 +709,13 @@ describe("planScrews", () => {
 });
 
 describe("planHoles with rivets", () => {
-    const RIVET = { vendor: "GENERIC", size: "IN_3_16", grip: "GRIP_1_4" };
+    const RIVET = {
+        vendor: "GENERIC",
+        size: "IN_3_16",
+        head: "DOME",
+        material: "ALUMINUM",
+        grip: "GRIP_1_4"
+    };
 
     function rivetPlan(holes: AssemblyHole[], extra: ExtraOptions = {}) {
         return plan(holes, {
@@ -734,6 +740,32 @@ describe("planHoles with rivets", () => {
         });
         expect(planned.depth).toBeCloseTo(0.3 * INCH);
         expect(planned.warning).toBeUndefined();
+    });
+
+    it("takes a countersunk hole for a countersunk rivet, gripping the stack from the countersink's rim", () => {
+        const sunk = [
+            hole("top", 0.04, 0.125, 0.191, { countersunk: true }),
+            hole("bottom", 0.125, 0.25, 0.191)
+        ];
+        const countersunk = rivetPlan(sunk, {
+            rivet: { ...RIVET, head: "COUNTERSUNK" }
+        }).planned;
+        expect(countersunk).toMatchObject({
+            status: HoleStatus.READY,
+            isCountersunk: true,
+            rivet: { ...RIVET, head: "COUNTERSUNK", grip: "GRIP_1_4" }
+        });
+        expect(countersunk.depth).toBeCloseTo(0.25 * INCH);
+        expect(countersunk.warning).toBeUndefined();
+
+        expect(rivetPlan(sunk).planned.warning).toBe(
+            "The hole is countersunk for a countersunk rivet."
+        );
+        expect(
+            rivetPlan([hole("top", 0, 0.25, 0.191)], {
+                rivet: { ...RIVET, head: "COUNTERSUNK" }
+            }).planned.warning
+        ).toBe("The hole isn't countersunk for a countersunk rivet.");
     });
 
     it("holds a manual grip to the stack, too short or loose", () => {

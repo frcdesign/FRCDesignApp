@@ -14918,6 +14918,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_1_8",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_8"
           },
           "name": "1/8 in Rivet (1/32 to 1/8 in grip)",
@@ -14927,6 +14929,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_1_8",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_16"
           },
           "name": "1/8 in Rivet (1/8 to 3/16 in grip)",
@@ -14936,6 +14940,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_1_8",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_4"
           },
           "name": "1/8 in Rivet (3/16 to 1/4 in grip)",
@@ -14945,6 +14951,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_1_8",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_8"
           },
           "name": "1/8 in Rivet (1/4 to 3/8 in grip)",
@@ -14954,6 +14962,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_1_8",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_2"
           },
           "name": "1/8 in Rivet (3/8 to 1/2 in grip)",
@@ -14962,7 +14972,174 @@
         {
           "values": {
             "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "1/8 in Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "1/8 in Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "1/8 in Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "1/8 in Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "1/8 in Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_8"
+          },
+          "name": "1/8 in Countersunk Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_16"
+          },
+          "name": "1/8 in Countersunk Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_4"
+          },
+          "name": "1/8 in Countersunk Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_8"
+          },
+          "name": "1/8 in Countersunk Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_2"
+          },
+          "name": "1/8 in Countersunk Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "1/8 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "1/8 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "1/8 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "1/8 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_1_8",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "1/8 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
             "size": "IN_5_32",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_8"
           },
           "name": "5/32 in Rivet (1/32 to 1/8 in grip)",
@@ -14972,6 +15149,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_5_32",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_16"
           },
           "name": "5/32 in Rivet (1/8 to 3/16 in grip)",
@@ -14981,6 +15160,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_5_32",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_4"
           },
           "name": "5/32 in Rivet (3/16 to 1/4 in grip)",
@@ -14990,6 +15171,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_5_32",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_8"
           },
           "name": "5/32 in Rivet (1/4 to 3/8 in grip)",
@@ -14999,6 +15182,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_5_32",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_2"
           },
           "name": "5/32 in Rivet (3/8 to 1/2 in grip)",
@@ -15007,7 +15192,174 @@
         {
           "values": {
             "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "5/32 in Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "5/32 in Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "5/32 in Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "5/32 in Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "5/32 in Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_8"
+          },
+          "name": "5/32 in Countersunk Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_16"
+          },
+          "name": "5/32 in Countersunk Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_4"
+          },
+          "name": "5/32 in Countersunk Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_8"
+          },
+          "name": "5/32 in Countersunk Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_2"
+          },
+          "name": "5/32 in Countersunk Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "5/32 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "5/32 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "5/32 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "5/32 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_5_32",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "5/32 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
             "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_8"
           },
           "name": "3/16 in Rivet (1/32 to 1/8 in grip)",
@@ -15017,6 +15369,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_16"
           },
           "name": "3/16 in Rivet (1/8 to 3/16 in grip)",
@@ -15026,6 +15380,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_4"
           },
           "name": "3/16 in Rivet (3/16 to 1/4 in grip)",
@@ -15035,6 +15391,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_3_8"
           },
           "name": "3/16 in Rivet (1/4 to 3/8 in grip)",
@@ -15044,6 +15402,8 @@
           "values": {
             "vendor": "GENERIC",
             "size": "IN_3_16",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_1_2"
           },
           "name": "3/16 in Rivet (3/8 to 1/2 in grip)",
@@ -15051,7 +15411,174 @@
         },
         {
           "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "3/16 in Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "3/16 in Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "3/16 in Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "3/16 in Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "3/16 in Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_8"
+          },
+          "name": "3/16 in Countersunk Rivet (1/32 to 1/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_16"
+          },
+          "name": "3/16 in Countersunk Rivet (1/8 to 3/16 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_4"
+          },
+          "name": "3/16 in Countersunk Rivet (3/16 to 1/4 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_3_8"
+          },
+          "name": "3/16 in Countersunk Rivet (1/4 to 3/8 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_1_2"
+          },
+          "name": "3/16 in Countersunk Rivet (3/8 to 1/2 in grip)",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_8"
+          },
+          "name": "3/16 in Countersunk Rivet (1/32 to 1/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_16"
+          },
+          "name": "3/16 in Countersunk Rivet (1/8 to 3/16 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_4"
+          },
+          "name": "3/16 in Countersunk Rivet (3/16 to 1/4 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_3_8"
+          },
+          "name": "3/16 in Countersunk Rivet (1/4 to 3/8 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "GENERIC",
+            "size": "IN_3_16",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_1_2"
+          },
+          "name": "3/16 in Countersunk Rivet (3/8 to 1/2 in grip, Steel)",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_062_125"
           },
           "name": "3/16 in Rivet (0.062 to 0.125 in grip)",
@@ -15063,6 +15590,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_126_250"
           },
           "name": "3/16 in Rivet (0.126 to 0.250 in grip)",
@@ -15074,6 +15603,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_251_375"
           },
           "name": "3/16 in Rivet (0.251 to 0.375 in grip)",
@@ -15085,6 +15616,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_376_500"
           },
           "name": "3/16 in Rivet (0.376 to 0.500 in grip)",
@@ -15096,6 +15629,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_501_625"
           },
           "name": "3/16 in Rivet (0.501 to 0.625 in grip)",
@@ -15107,6 +15642,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_626_750"
           },
           "name": "3/16 in Rivet (0.626 to 0.750 in grip)",
@@ -15118,6 +15655,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_751_875"
           },
           "name": "3/16 in Rivet (0.751 to 0.875 in grip)",
@@ -15129,6 +15668,8 @@
         {
           "values": {
             "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "ALUMINUM",
             "grip": "GRIP_876_1000"
           },
           "name": "3/16 in Rivet (0.876 to 1.000 in grip)",
@@ -15136,6 +15677,279 @@
           "partNumber": "97447A072",
           "url": "https://www.mcmaster.com/97447A072/",
           "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_062_125"
+          },
+          "name": "3/16 in Rivet (0.062 to 0.125 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A045",
+          "url": "https://www.mcmaster.com/97519A045/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_126_250"
+          },
+          "name": "3/16 in Rivet (0.126 to 0.250 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A050",
+          "url": "https://www.mcmaster.com/97519A050/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Rivet (0.251 to 0.375 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A055",
+          "url": "https://www.mcmaster.com/97519A055/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_376_500"
+          },
+          "name": "3/16 in Rivet (0.376 to 0.500 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A060",
+          "url": "https://www.mcmaster.com/97519A060/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_501_625"
+          },
+          "name": "3/16 in Rivet (0.501 to 0.625 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A065",
+          "url": "https://www.mcmaster.com/97519A065/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_626_750"
+          },
+          "name": "3/16 in Rivet (0.626 to 0.750 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A070",
+          "url": "https://www.mcmaster.com/97519A070/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_751_875"
+          },
+          "name": "3/16 in Rivet (0.751 to 0.875 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A072",
+          "url": "https://www.mcmaster.com/97519A072/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "DOME",
+            "material": "STEEL",
+            "grip": "GRIP_876_1000"
+          },
+          "name": "3/16 in Rivet (0.876 to 1.000 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A073",
+          "url": "https://www.mcmaster.com/97519A073/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_188_250"
+          },
+          "name": "3/16 in Countersunk Rivet (0.188 to 0.250 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A230",
+          "url": "https://www.mcmaster.com/97447A230/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Countersunk Rivet (0.251 to 0.375 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A240",
+          "url": "https://www.mcmaster.com/97447A240/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_376_500"
+          },
+          "name": "3/16 in Countersunk Rivet (0.376 to 0.500 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A175",
+          "url": "https://www.mcmaster.com/97447A175/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_501_625"
+          },
+          "name": "3/16 in Countersunk Rivet (0.501 to 0.625 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A176",
+          "url": "https://www.mcmaster.com/97447A176/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_626_750"
+          },
+          "name": "3/16 in Countersunk Rivet (0.626 to 0.750 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A177",
+          "url": "https://www.mcmaster.com/97447A177/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_751_875"
+          },
+          "name": "3/16 in Countersunk Rivet (0.751 to 0.875 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A178",
+          "url": "https://www.mcmaster.com/97447A178/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "ALUMINUM",
+            "grip": "GRIP_876_1000"
+          },
+          "name": "3/16 in Countersunk Rivet (0.876 to 1.000 in grip)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97447A179",
+          "url": "https://www.mcmaster.com/97447A179/",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_062_125"
+          },
+          "name": "3/16 in Countersunk Rivet (0.062 to 0.125 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A234",
+          "url": "https://www.mcmaster.com/97519A234/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_188_250"
+          },
+          "name": "3/16 in Countersunk Rivet (0.188 to 0.250 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A204",
+          "url": "https://www.mcmaster.com/97519A204/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Countersunk Rivet (0.251 to 0.375 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A208",
+          "url": "https://www.mcmaster.com/97519A208/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_376_500"
+          },
+          "name": "3/16 in Countersunk Rivet (0.376 to 0.500 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A225",
+          "url": "https://www.mcmaster.com/97519A225/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_501_625"
+          },
+          "name": "3/16 in Countersunk Rivet (0.501 to 0.625 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A226",
+          "url": "https://www.mcmaster.com/97519A226/",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "head": "COUNTERSUNK",
+            "material": "STEEL",
+            "grip": "GRIP_626_750"
+          },
+          "name": "3/16 in Countersunk Rivet (0.626 to 0.750 in grip, Steel)",
+          "vendor": "McMaster-Carr",
+          "partNumber": "97519A227",
+          "url": "https://www.mcmaster.com/97519A227/",
+          "material": "Carbon Steel"
         },
         {
           "values": {
@@ -15247,6 +16061,7 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_1_8",
+            "material": "ALUMINUM",
             "grip": "GRIP_188_250"
           },
           "name": "1/8 in Rivet (0.188 to 0.250 in grip)",
@@ -15259,6 +16074,7 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_1_8",
+            "material": "ALUMINUM",
             "grip": "GRIP_251_312"
           },
           "name": "1/8 in Rivet (0.251 to 0.312 in grip)",
@@ -15271,6 +16087,7 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_1_8",
+            "material": "ALUMINUM",
             "grip": "GRIP_313_375"
           },
           "name": "1/8 in Rivet (0.313 to 0.375 in grip)",
@@ -15282,31 +16099,20 @@
         {
           "values": {
             "vendor": "ANDYMARK",
-            "size": "IN_3_16",
-            "grip": "GRIP_126_250"
+            "size": "IN_1_8",
+            "material": "STEEL"
           },
-          "name": "3/16 in Rivet (0.126 to 0.250 in grip)",
+          "name": "1/8 in Rivet (0.251 to 0.312 in grip, Steel)",
           "vendor": "AndyMark",
-          "partNumber": "am-1226",
-          "url": "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet",
+          "partNumber": "am-1471",
+          "url": "https://andymark.com/products/1-8-in-diameter-0-251-0-312-in-grip-steel-rivet",
           "material": "Carbon Steel"
         },
         {
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_3_16",
-            "grip": "GRIP_251_375"
-          },
-          "name": "3/16 in Rivet (0.251 to 0.375 in grip)",
-          "vendor": "AndyMark",
-          "partNumber": "am-1528",
-          "url": "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet",
-          "material": "Carbon Steel"
-        },
-        {
-          "values": {
-            "vendor": "ANDYMARK",
-            "size": "IN_3_16",
+            "material": "ALUMINUM",
             "grip": "GRIP_376_500"
           },
           "name": "3/16 in Rivet (0.376 to 0.500 in grip)",
@@ -15319,6 +16125,7 @@
           "values": {
             "vendor": "ANDYMARK",
             "size": "IN_3_16",
+            "material": "ALUMINUM",
             "grip": "GRIP_876_1000"
           },
           "name": "3/16 in Rivet (0.876 to 1.000 in grip)",
@@ -15326,6 +16133,32 @@
           "partNumber": "am-1353",
           "url": "https://andymark.com/products/3-16-in-diameter-0-876-1-in-grip-range-1-2-in-long-aluminum-rivet",
           "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "material": "STEEL",
+            "grip": "GRIP_126_250"
+          },
+          "name": "3/16 in Rivet (0.126 to 0.250 in grip, Steel)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1226",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-126-to-0-25-in-grip-steel-rivet",
+          "material": "Carbon Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "size": "IN_3_16",
+            "material": "STEEL",
+            "grip": "GRIP_251_375"
+          },
+          "name": "3/16 in Rivet (0.251 to 0.375 in grip, Steel)",
+          "vendor": "AndyMark",
+          "partNumber": "am-1528",
+          "url": "https://andymark.com/products/3-16-in-diameter-0-251-to-0-375-in-grip-steel-rivet",
+          "material": "Carbon Steel"
         }
       ]
     }
@@ -23397,31 +24230,200 @@
       "id": "IN_1_8",
       "name": "1/8 in (#4)",
       "diameter": 0.003175,
-      "holeDiameter": 0.0032639,
-      "headDiameter": 0.00635,
-      "headHeight": 0.001016
+      "holeDiameter": 0.0032639
     },
     {
       "id": "IN_5_32",
       "name": "5/32 in (#8)",
       "diameter": 0.00396875,
-      "holeDiameter": 0.0040894,
-      "headDiameter": 0.0079248,
-      "headHeight": 0.00127
+      "holeDiameter": 0.0040894
     },
     {
       "id": "IN_3_16",
       "name": "3/16 in (#10)",
       "diameter": 0.0047625,
-      "holeDiameter": 0.0048514,
-      "headDiameter": 0.009525,
-      "headHeight": 0.001524
+      "holeDiameter": 0.0048514
+    }
+  ],
+  "rivetHeads": [
+    {
+      "id": "DOME",
+      "name": "Dome",
+      "sizes": {
+        "IN_1_8": {
+          "diameter": 0.00635,
+          "height": 0.001016,
+          "countersunk": false
+        },
+        "IN_5_32": {
+          "diameter": 0.0079248,
+          "height": 0.00127,
+          "countersunk": false
+        },
+        "IN_3_16": {
+          "diameter": 0.009525,
+          "height": 0.001524,
+          "countersunk": false
+        }
+      }
+    },
+    {
+      "id": "COUNTERSUNK",
+      "name": "Countersunk",
+      "sizes": {
+        "IN_1_8": {
+          "diameter": 0.005715,
+          "height": 0.000733235,
+          "countersunk": true
+        },
+        "IN_5_32": {
+          "diameter": 0.0072644,
+          "height": 0.000951372,
+          "countersunk": true
+        },
+        "IN_3_16": {
+          "diameter": 0.0088392,
+          "height": 0.001176842,
+          "countersunk": true
+        }
+      }
     }
   ],
   "rivets": [
     {
       "vendor": "GENERIC",
       "size": "IN_1_8",
+      "head": "DOME",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.006985
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0085725
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01016
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.013335
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01651
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_1_8",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.006985
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0085725
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01016
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.013335
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01651
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_1_8",
+      "head": "COUNTERSUNK",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.006985
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0085725
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01016
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.013335
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01651
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_1_8",
+      "head": "COUNTERSUNK",
+      "material": "STEEL",
       "grips": [
         {
           "id": "GRIP_1_8",
@@ -23463,6 +24465,137 @@
     {
       "vendor": "GENERIC",
       "size": "IN_5_32",
+      "head": "DOME",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.0079375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.009525
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.0111125
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.0142875
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.0174625
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.0079375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.009525
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.0111125
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.0142875
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.0174625
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "COUNTERSUNK",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.0079375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.009525
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.0111125
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.0142875
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.0174625
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "COUNTERSUNK",
+      "material": "STEEL",
       "grips": [
         {
           "id": "GRIP_1_8",
@@ -23504,6 +24637,137 @@
     {
       "vendor": "GENERIC",
       "size": "IN_3_16",
+      "head": "DOME",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0104775
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_3_16",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0104775
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_3_16",
+      "head": "COUNTERSUNK",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.0104775
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_3_16",
+      "head": "COUNTERSUNK",
+      "material": "STEEL",
       "grips": [
         {
           "id": "GRIP_1_8",
@@ -23545,6 +24809,8 @@
     {
       "vendor": "MCMASTER",
       "size": "IN_3_16",
+      "head": "DOME",
+      "material": "ALUMINUM",
       "grips": [
         {
           "id": "GRIP_062_125",
@@ -23605,8 +24871,181 @@
       ]
     },
     {
+      "vendor": "MCMASTER",
+      "size": "IN_3_16",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_062_125",
+          "name": "0.062 to 0.125 in",
+          "minGrip": 0.0015748,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_126_250",
+          "name": "0.126 to 0.250 in",
+          "minGrip": 0.0032004,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_251_375",
+          "name": "0.251 to 0.375 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_376_500",
+          "name": "0.376 to 0.500 in",
+          "minGrip": 0.0095504,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        },
+        {
+          "id": "GRIP_501_625",
+          "name": "0.501 to 0.625 in",
+          "minGrip": 0.0127254,
+          "maxGrip": 0.015875,
+          "length": 0.02159
+        },
+        {
+          "id": "GRIP_626_750",
+          "name": "0.626 to 0.750 in",
+          "minGrip": 0.0159004,
+          "maxGrip": 0.01905,
+          "length": 0.024765
+        },
+        {
+          "id": "GRIP_751_875",
+          "name": "0.751 to 0.875 in",
+          "minGrip": 0.0190754,
+          "maxGrip": 0.022225,
+          "length": 0.02794
+        },
+        {
+          "id": "GRIP_876_1000",
+          "name": "0.876 to 1.000 in",
+          "minGrip": 0.0222504,
+          "maxGrip": 0.0254,
+          "length": 0.031115
+        }
+      ]
+    },
+    {
+      "vendor": "MCMASTER",
+      "size": "IN_3_16",
+      "head": "COUNTERSUNK",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_188_250",
+          "name": "0.188 to 0.250 in",
+          "minGrip": 0.0047752,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_251_375",
+          "name": "0.251 to 0.375 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_376_500",
+          "name": "0.376 to 0.500 in",
+          "minGrip": 0.0095504,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        },
+        {
+          "id": "GRIP_501_625",
+          "name": "0.501 to 0.625 in",
+          "minGrip": 0.0127254,
+          "maxGrip": 0.015875,
+          "length": 0.02159
+        },
+        {
+          "id": "GRIP_626_750",
+          "name": "0.626 to 0.750 in",
+          "minGrip": 0.0159004,
+          "maxGrip": 0.01905,
+          "length": 0.024765
+        },
+        {
+          "id": "GRIP_751_875",
+          "name": "0.751 to 0.875 in",
+          "minGrip": 0.0190754,
+          "maxGrip": 0.022225,
+          "length": 0.02794
+        },
+        {
+          "id": "GRIP_876_1000",
+          "name": "0.876 to 1.000 in",
+          "minGrip": 0.0222504,
+          "maxGrip": 0.0254,
+          "length": 0.031115
+        }
+      ]
+    },
+    {
+      "vendor": "MCMASTER",
+      "size": "IN_3_16",
+      "head": "COUNTERSUNK",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_062_125",
+          "name": "0.062 to 0.125 in",
+          "minGrip": 0.0015748,
+          "maxGrip": 0.003175,
+          "length": 0.00889
+        },
+        {
+          "id": "GRIP_188_250",
+          "name": "0.188 to 0.250 in",
+          "minGrip": 0.0047752,
+          "maxGrip": 0.00635,
+          "length": 0.012065
+        },
+        {
+          "id": "GRIP_251_375",
+          "name": "0.251 to 0.375 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.009525,
+          "length": 0.01524
+        },
+        {
+          "id": "GRIP_376_500",
+          "name": "0.376 to 0.500 in",
+          "minGrip": 0.0095504,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        },
+        {
+          "id": "GRIP_501_625",
+          "name": "0.501 to 0.625 in",
+          "minGrip": 0.0127254,
+          "maxGrip": 0.015875,
+          "length": 0.02159
+        },
+        {
+          "id": "GRIP_626_750",
+          "name": "0.626 to 0.750 in",
+          "minGrip": 0.0159004,
+          "maxGrip": 0.01905,
+          "length": 0.024765
+        }
+      ]
+    },
+    {
       "vendor": "REV",
       "size": "IN_3_16",
+      "head": "DOME",
+      "material": "ALUMINUM",
       "grips": [
         {
           "id": "GRIP_126_250",
@@ -23627,6 +25066,8 @@
     {
       "vendor": "WCP",
       "size": "IN_5_32",
+      "head": "DOME",
+      "material": "ALUMINUM",
       "grips": [
         {
           "id": "GRIP_030_125",
@@ -23654,6 +25095,8 @@
     {
       "vendor": "WCP",
       "size": "IN_3_16",
+      "head": "DOME",
+      "material": "ALUMINUM",
       "grips": [
         {
           "id": "GRIP_090_159",
@@ -23688,6 +25131,8 @@
     {
       "vendor": "ANDYMARK",
       "size": "IN_1_8",
+      "head": "DOME",
+      "material": "ALUMINUM",
       "grips": [
         {
           "id": "GRIP_188_250",
@@ -23714,7 +25159,46 @@
     },
     {
       "vendor": "ANDYMARK",
+      "size": "IN_1_8",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_251_312",
+          "name": "0.251 to 0.312 in",
+          "minGrip": 0.0063754,
+          "maxGrip": 0.0079248,
+          "length": 0.0117348
+        }
+      ]
+    },
+    {
+      "vendor": "ANDYMARK",
       "size": "IN_3_16",
+      "head": "DOME",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_376_500",
+          "name": "0.376 to 0.500 in",
+          "minGrip": 0.0095504,
+          "maxGrip": 0.0127,
+          "length": 0.018415
+        },
+        {
+          "id": "GRIP_876_1000",
+          "name": "0.876 to 1.000 in",
+          "minGrip": 0.0222504,
+          "maxGrip": 0.0254,
+          "length": 0.031115
+        }
+      ]
+    },
+    {
+      "vendor": "ANDYMARK",
+      "size": "IN_3_16",
+      "head": "DOME",
+      "material": "STEEL",
       "grips": [
         {
           "id": "GRIP_126_250",
@@ -23729,20 +25213,6 @@
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
           "length": 0.01524
-        },
-        {
-          "id": "GRIP_376_500",
-          "name": "0.376 to 0.500 in",
-          "minGrip": 0.0095504,
-          "maxGrip": 0.0127,
-          "length": 0.018415
-        },
-        {
-          "id": "GRIP_876_1000",
-          "name": "0.876 to 1.000 in",
-          "minGrip": 0.0222504,
-          "maxGrip": 0.0254,
-          "length": 0.031115
         }
       ]
     }
