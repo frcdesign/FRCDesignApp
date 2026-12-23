@@ -161,3 +161,9 @@ frontend = "configlib-pulleys"
 title = "Block Motors"
 folder = "blockMotors"
 definition = "blockMotorTables.ts"
+
+# Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
+[parts.blockSwerves]
+title = "Block Swerves"
+folder = "blockSwerves"
+definition = "blockSwerveTables.ts"
