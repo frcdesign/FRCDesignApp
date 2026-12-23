@@ -144,6 +144,7 @@ export function metadata(model: GeometryModel): Record<string, unknown> {
         const { volume, center } = model.solids.volume(body.shape!.solid!);
         const material = typeof properties.MATERIAL === "object" && properties.MATERIAL !== null ? (properties.MATERIAL as Record<string, unknown>) : undefined;
         const density = material?.density;
+        const override = properties.MASS_OVERRIDE;
         const appearance = properties.APPEARANCE;
         const faceAppearances = new Set<string>();
         for (const tid of body.faces) {
@@ -159,7 +160,7 @@ export function metadata(model: GeometryModel): Record<string, unknown> {
             density,
             appearance: typeof appearance === "object" && appearance !== null ? hex(appearance as Record<string, unknown>) : undefined,
             volume,
-            mass: typeof density === "number" ? volume * density : undefined,
+            mass: typeof override === "number" ? override : typeof density === "number" ? volume * density : undefined,
             centerOfMass: center,
             faceAppearances: [...faceAppearances].sort(),
             threads: threads(model, body)

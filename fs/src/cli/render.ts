@@ -151,7 +151,7 @@ function checkInputs(refs: readonly StudioRef[], choices: Readonly<Record<string
         if (each.includes(input.id)) throw new RenderError(`${input.id} is typed in, so it has no options for --each: --set it`);
         const value = choices[input.id];
         if (value !== undefined && !input.takes(value)) {
-            throw new RenderError(`${input.id}=${value} isn't an integer from ${input.min} to ${input.max}`);
+            throw new RenderError(`${input.id}=${value} isn't ${input.range}`);
         }
     }
     const have = new Set(refs.flatMap((ref) => ref.studio.configuredInputs().map((input) => input.id)));
