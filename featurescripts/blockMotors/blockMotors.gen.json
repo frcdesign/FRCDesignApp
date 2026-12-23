@@ -1,0 +1,93 @@
+{
+  "source": "featurescripts/blockMotors/blockMotorTables.ts",
+  "studios": {
+    "blockMotor": {
+      "name": "Block Motor",
+      "feature": "blockMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "motor": "KRAKEN_X60"
+          },
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940"
+        },
+        {
+          "values": {
+            "motor": "KRAKEN_X44"
+          },
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941"
+        },
+        {
+          "values": {
+            "motor": "NEO_VORTEX"
+          },
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652"
+        },
+        {
+          "values": {
+            "motor": "NEO_2_0"
+          },
+          "name": "NEO 2.0 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1653"
+        },
+        {
+          "values": {
+            "motor": "THRIFTY_PULSAR"
+          },
+          "name": "Thrifty Pulsar 775 Brushless Motor",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0350"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V1_V2"
+          },
+          "name": "Falcon 500 Brushless Motor (V1/2)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515"
+        },
+        {
+          "values": {
+            "motor": "FALCON_500_V3"
+          },
+          "name": "Falcon 500 Brushless Motor (V3)",
+          "vendor": "VEXpro",
+          "partNumber": "217-6515"
+        },
+        {
+          "values": {
+            "motor": "NEO"
+          },
+          "name": "NEO Brushless Motor V1.1",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650"
+        },
+        {
+          "values": {
+            "motor": "NEO_1_0"
+          },
+          "name": "NEO Brushless Motor V1.0",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650"
+        },
+        {
+          "values": {
+            "motor": "NEO_550"
+          },
+          "name": "NEO 550 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1651"
+        }
+      ]
+    }
+  }
+}

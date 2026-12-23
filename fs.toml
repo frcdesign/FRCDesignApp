@@ -161,3 +161,9 @@ title = "FTC Printed Belts"
 folder = "printedBelts"
 definition = "ftcPrintedBeltTables.ts"
 frontend = "configlib-pulleys"
+
+# FRC's motors as low-detail blocks, for block CAD: the block planetaries and swerves build theirs from the same function
+[parts.blockMotors]
+title = "Block Motors"
+folder = "blockMotors"
+definition = "blockMotorTables.ts"
