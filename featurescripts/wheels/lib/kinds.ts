@@ -6,11 +6,13 @@ import type { WheelKind } from "./kind.ts";
 import { MECANUM } from "./mecanum.ts";
 import { MOLDED } from "./molded.ts";
 import { OMNI } from "./omni.ts";
+import { PERFORMANCE } from "./performance.ts";
+import { PNEUMATIC } from "./pneumatic.ts";
 import { REVOLVED } from "./revolved.ts";
 import { STAR } from "./star.ts";
 import { STEALTH } from "./stealth.ts";
 
-export const KINDS: readonly WheelKind[] = [REVOLVED, FLEX, STAR, STEALTH, FLYWHEEL, MOLDED, OMNI, MECANUM];
+export const KINDS: readonly WheelKind[] = [REVOLVED, FLEX, STAR, STEALTH, FLYWHEEL, MOLDED, PERFORMANCE, PNEUMATIC, OMNI, MECANUM];
 
 const BY_MODEL = new Map<string, WheelKind>();
 for (const kind of KINDS) {

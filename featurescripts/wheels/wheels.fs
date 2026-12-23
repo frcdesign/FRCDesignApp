@@ -8,6 +8,8 @@ import(path : "core/choices.fs", version : "");
 import(path : "wheels/flexWheel.fs", version : "");
 import(path : "wheels/flywheel.fs", version : "");
 import(path : "wheels/moldedWheel.fs", version : "");
+import(path : "wheels/performanceWheel.fs", version : "");
+import(path : "wheels/pneumaticWheel.fs", version : "");
 import(path : "wheels/revolvedWheel.fs", version : "");
 import(path : "wheels/rollerWheel.fs", version : "");
 import(path : "wheels/starWheel.fs", version : "");
@@ -115,6 +117,14 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     {
         return buildMoldedWheel(context, id, model);
     }
+    if (model.kind == "performance")
+    {
+        return buildPerformanceWheel(context, id, model);
+    }
+    if (model.kind == "pneumatic")
+    {
+        return buildPneumaticWheel(context, id, model);
+    }
     if (model.kind == "omni" || model.kind == "mecanum")
     {
         return buildRollerWheel(context, id, model);
@@ -155,15 +165,19 @@ function setRollerAppearance(context is Context, id is Id, wheel is map)
     }
 }
 
-/** Colors a tread over a hub of another color: its faces past `treadDiameter`, the ring on each face and its crown. */
+/**
+ * Colors a tread over a hub of another color: its faces past `treadDiameter`, the ring on each side and its crown. Its
+ * sides are the wheel's faces, unless it has a `treadHalfWidth`.
+ */
 function setTreadAppearance(context is Context, body is Query, model is map, wheel is map)
 {
     const faces = qOwnedByBody(body, EntityType.FACE);
-    const ring = model.treadDiameter / 2 + 0.5 * millimeter;
+    const side = model.treadHalfWidth == undefined ? model.halfWidth : model.treadHalfWidth;
+    const ring = min(model.treadDiameter / 2 + 0.5 * millimeter, (model.treadDiameter + model.diameter) / 4);
     setProperty(context, {
                 "entities" : qUnion([
-                        faces->qContainsPoint(vector(ring, 0 * meter, -model.halfWidth)),
-                        faces->qContainsPoint(vector(ring, 0 * meter, model.halfWidth)),
+                        faces->qContainsPoint(vector(ring, 0 * meter, -side)),
+                        faces->qContainsPoint(vector(ring, 0 * meter, side)),
                         faces->qContainsPoint(vector(model.diameter / 2, 0 * meter, 0 * meter))
                     ]),
                 "propertyType" : PropertyType.APPEARANCE,
