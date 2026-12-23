@@ -117,7 +117,7 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | Kind | Builder | Shape |
 | --- | --- | --- |
 | `revolved` | `buildRevolvedWheel` | A solid disc or roller, crowned, with its bore |
-| `flex` | `buildFlexWheel` | Windows between straight or curved spokes; notches round the rim |
+| `flex` | `buildFlexWheel` | Windows between straight, tapered, swept or curved spokes; fins round the rim |
 | `star` | `buildStarWheel` | Tapered teeth round a hub |
 | `stealth` | `buildStealthWheel` | A crowned tread over a recessed, pocketed hub |
 | `flywheel` | `buildFlywheel` | A flat disc with a bolt circle, windows, nut pockets and recesses round the hub |
@@ -128,30 +128,27 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 Every model the catalog lists is built by its kind: `fs gen` fails on one no kind lists.
 
 `flex` lists WCP's straight flex wheels, AndyMark's compliant wheels, The Thrifty Bot's squish wheels, Swyft's wheels
-and REV's ION compliant wheels. `buildFlexWheel` revolves the model's outline, simplified to 0.05 mm, short of any
-lettering. Then it:
+and REV's ION compliant wheels. `lib/flex.ts` holds each one's dimensions, measured once off its vendor's STEP file.
+Wheels that differ only in durometer share one shape. `buildFlexWheel`:
 
-- cuts each ring of windows: one window, a loop of lines and arcs with its corners filleted (`flexWindowSection`),
-  patterned round the axis;
-- cuts each groove round the axis in a face, and the recess round WCP's 4 in wheels' windows, as an annulus of its area;
-- adds the lettering raised off each face, as an annulus of its area, as thick as its layer;
-- cuts the bore.
+1. Revolves a disc (`flexProfile`). Its hub is a step, as REV's are, or slopes to a narrower rim, as WCP's do.
+   Swyft's wheels are extruded instead, from the outline of a disc with fins round it (`finnedSection`).
+2. Cuts the counterbore in one face of AndyMark's 4 in wheels.
+3. Cuts each ring of windows, sketched together and extruded past the faces. Straight spokes' windows are
+   `windowSection`'s. The rest name their sides, lines and arcs, with a fillet between each two (`flexWindowSection`).
+4. Cuts the bore.
 
-`lib/flex.ts` measures a ring's window off the layers it runs through, each layer's loop started where it matches the
-first layer's:
+What the flex wheels leave out:
 
-- Where the window is narrowest in a middle layer and wider in every layer either side, as REV's molded wheels' are,
-  the window is drafted: the middle layer's, its sides moved out `draft` mm a mm off the middle. It's lofted from there
-  to each face. A middle layer whose ends match isn't split, so its one section is the window at its narrowest.
-- Where the windows are otherwise alike, as AndyMark's drafted ones are, it averages them.
+- Lettering raised off the faces. REV's 3 and 4 in wheels' mate connectors are on the faces themselves.
+- Edge rounds and chamfers under 1 mm, and REV's crown, 0.2 mm at most.
+- The 5° draft of REV's windows: each is its size halfway from its middle to a face.
 
-REV's 3 and 4 in windows both measure a draft of 0.088 mm a mm (5.0°). Its 2 in wheels' windows lie in one layer,
-which shows no draft, so they're given that one (`MOLDED_DRAFTS`): it brings REV-21-2029 from 3.95% over its model's
-volume to 0.24%.
+A cut edge that nearly touches another surface can't be modeled offline. So a WCP hub's slope starts up to 2 mm in from
+where it's measured, inside the spokes.
 
-A window's side drawn as two arcs round the axis is one circle. A short arc running on from the side before it is
-part of that side. Circles meeting at a corner with no fillet, which measure a hair apart, are sized to touch. Each
-wheel builds within 1.7% of its model's volume.
+Each builds within 0.5% of its model's volume, but REV's: its 2 in hex, and 3 and 4 in wheels build 1.2 to 1.6% over,
+without their edge rounds, crowns and windows' draft.
 
 `star` lists WCP's, AndyMark's and the Entrapption star wheels, and REV's flap wheels. A star's teeth are measured
 off its model's thickest layer of cuts, by sampling the section there:
@@ -173,11 +170,12 @@ recess, as WCP's 4 in stainless flywheel has in each face. Each of its walls is 
 straight draft with a fillet at the floor, by a grid search refined three times (`fitWall`). `cutRecess` revolves that
 profile and cuts it.
 
-A kind measures each model's dimensions from `vendor/models/<model>.json` when `fs gen` writes the tables. The
-bore's shape is the catalog's, and its size is the model's (`boreField`, in `lib/common.ts`). `lib/common.ts` also
-writes the bores `boreField` doesn't:
+A kind with `sizes` holds its models' dimensions. Any other measures them from `vendor/models/<model>.json` when
+`fs gen` writes the tables. The bore's shape is the catalog's, and its size is the model's (`boreField`, in
+`lib/common.ts`). `lib/common.ts` also writes the bores `boreField` doesn't:
 
-- `nubBoreField`: AndyMark's 8 mm nub, with the nub's holes, for a wheel whose builder doesn't cut them.
+- `hexBore`, `roundBore`, `maxSplineBore` and `nubBore`: a bore from its dimensions, for a kind that writes them out.
+  `nubBore` is AndyMark's 8 mm nub, with the nub's holes.
 - `roundNubBoreField`: the nub's round bore alone, for the Stealth wheels, which cut the holes themselves.
 - `outlineBoreField`: any loop of the model's, as a flywheel's triangle.
 
@@ -186,8 +184,8 @@ writes the bores `boreField` doesn't:
 - `cutWheelBore` cuts a bore through `cutBores` (`core/bore.fs`).
 - `cutWindows` cuts a ring of windows between spokes of one width, their corners filleted (`windowSection`).
 
-The geometry tests build one configuration of every model a kind lists. Each must be one part, its model's diameter and
-width to 0.05 mm, and its model's volume to the kind's `tolerance`.
+The geometry tests build wheels of each kind, one of each construction for `flex`. Each must be
+one part, its model's diameter and width to 0.05 mm, and its model's volume to the kind's `tolerance`.
 
 ### Roller wheels
 
@@ -256,7 +254,7 @@ operation fails the feature.
 - Every wheel is one part: a wheel and its core, or a tire and its hub, are united, and its material is its tread's.
 - REV's catalog says its 2 in compliant wheels on hex are 1 in wide; their models measure 12.7 mm.
 - REV-21-6555's spline bore measures r 12.6 to 16.0 mm, smaller than the MAXSpline bore it's built with, which REV's 3
-  and 4 in wheels match. It builds 1.0% under its model's volume.
+  and 4 in wheels match.
 - Star wheels build within 2.6% of their models' volumes; REV's 6 in flap wheels are 2.5% over, its 4 in ones 1.7%
   over, the rest under 2%. What they leave out:
   - WCP's 9 and 2 tooth stars thin toward their tips in 0.3 mm terraces, built as a taper.
@@ -308,8 +306,7 @@ operation fails the feature.
     - No faces to extrude: the 6 in plastic hub pneumatic wheel.
 - Building the tread wheels offline segfaults at random, about one run in two. A wheel counts as building once a run
   writes it.
-- None of the geometry has run in Onshape. Whether Onshape's loft of two profiles is ruled, as the drafted windows
-  need, is untried; the evaluator's is.
+- None of the geometry has run in Onshape.
 - Left out of the Hard Rubber Wheels folder:
   - Wheels measured within 0.2% of their models' volumes, which don't build offline as one part near them:
     - "The subtraction failed": REV's 3 and 5 in MAXSpline grip wheels.
