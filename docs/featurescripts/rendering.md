@@ -133,10 +133,14 @@ fails.
   regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
   which every part set's are.
 - **Operations**: extrude (blind, through all), revolve, boolean, transform, pattern, fillet, chamfer (equal offsets),
-  split by a plane, offset wire, mate connectors, deleting bodies, polylines, and construction planes and points. A
+  split by a plane, offset wire, offset face, mate connectors, deleting bodies, polylines, and construction planes and points. A
   boolean's result keeps the identity of what it changed (a union's first tool, a subtraction's targets). An
   intersection's is new. Faces it splits or trims keep their creator, found by the surface they're on, and tracking
   queries follow them.
+- **Offset face** (`offset-faces.ts`) moves the faces' surfaces, and every edge and corner to where they then meet. It
+  can't remove or add a face, as Onshape can: a face shrinking to nothing, or a rounded edge offset without the sides
+  it goes into, is an error. A freeform face has to be a spline extruded straight, and is written as a spline within
+  1e-7 mm of its offset.
 - **Queries**: std's, but for a few that name what isn't modeled. `queries.ts` lists them by query type.
 - **Evaluations**: planes, lines, axes, surfaces, curves and tangents, distances and boxes, lengths, areas and volumes,
   convexity, collisions, and raycasts at faces. `evaluations.ts` lists them.
@@ -146,8 +150,8 @@ fails.
 What it doesn't model is an error naming the built-in or query (`@opShell isn't available in the evaluator`), so a
 FeatureScript using something new fails loudly. The largest gaps:
 
-- `opOffsetFace`, `opDeleteFace`, `opMoveFace`, `opShell` and `opThicken`, which change a solid's existing faces.
-  Robot lighten, Robot edit, Robot print adapter and Robot spline profile need the first.
+- `opDeleteFace`, `opMoveFace`, `opShell` and `opThicken`, which change a solid's existing faces. Robot lighten needs
+  the first and third.
 - `opSweep`, `opLoft` and `opHelix`.
 - Extruding up to a face, body or vertex.
 - Sheet metal, sketch constraints, and parts derived from other documents (Robot motor's Block Motor).
@@ -167,7 +171,8 @@ Three things about brepkit shape how it's used:
 ## Checking it
 
 `fs/tests/geometry.test.ts` tests the operations, queries, evaluations, rollback and errors on FeatureScript of its
-own, against sizes worked out by hand. `fs/tests/featurescript/run-features.test.ts` runs Robot frame and Robot belt.
+own, against sizes worked out by hand. `fs/tests/featurescript/run-features.test.ts` runs Robot frame, Robot belt and
+Robot spline profile.
 Neither compares a feature with what Onshape makes of it.
 
 ## Rendering for FRCDesignApp

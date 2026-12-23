@@ -449,6 +449,30 @@ function patternCuts(model: GeometryModel, op: FeatureId, seeds: readonly Entity
     }
 }
 
+/** Moves solids' faces `distance` out of them, with what's around them going along. Every entity keeps its identity. */
+export function offsetFace(model: GeometryModel, tids: readonly string[], distance: number): void {
+    // A feature's own faces are often selected along with its sketch's, which Onshape passes over
+    const isMovable = (tid: string) => model.entities.get(tid)?.kind === "FACE" && model.owner(tid)?.sketch === undefined;
+    const faces = [...new Set(tids)].filter(isMovable).map((tid) => model.entity(tid));
+    if (!faces.length) throw new OperationError("Select faces to offset");
+    for (const [tid, moving] of Map.groupBy(faces, (face) => face.body)) {
+        const body = model.bodies.get(tid)!;
+        if (body.shape?.solid === undefined) throw new OperationError("Only a solid's faces can be offset");
+        const { shape, origins } = model.solids.offsetFaces(body.shape.solid, moving.map((face) => face.handle), distance);
+        const from = counterparts(model, body, body);
+        const { tid: _, bodyType, createdBy, shape: __, faces: ___, edges: ____, vertices: _____, ...fields } = body;
+        model.addBody(bodyType, shape, createdBy, {
+            ...fields,
+            tid,
+            lineage: (kind, handle) => {
+                const entity = from.get(`${kind}${origins[kind].get(handle)!}`)!;
+                // What cut a face that's moved would no longer cut it again where it's patterned
+                return { tid: entity.tid, from: moving.includes(entity) ? { ...entity, cutter: undefined } : entity };
+            }
+        });
+    }
+}
+
 // Edges and planes
 
 /** The edges selected, those around the faces selected, and with `propagate`, those that go on smoothly from them, by body. */

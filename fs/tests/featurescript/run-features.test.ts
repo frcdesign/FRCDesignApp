@@ -7,6 +7,7 @@ import { beforeAll, expect, it } from "vitest";
 import { loadConfig, type Config } from "../../src/cli/config.ts";
 import { runFeature, type FeatureRun } from "../../src/cli/run-feature.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
+import { geometryModel } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { resolve } from "../../src/util/node-io.ts";
@@ -56,6 +57,39 @@ it("runs Robot belt between two points: a belt around both pulleys", () => {
     const [, across, along] = sizes(made);
     // As much longer than it's wide as the pulleys are apart, 6 in., when they're the same size
     expect(along! - across!).toBeCloseTo(6, 1);
+}, 60_000);
+
+const SPLINES = "released/splineProfile/robotSplineProfile.fs";
+
+/** A solid's volume over its height, in square inches: a prism's profile's area. */
+function area(made: FeatureRun["model"]): number {
+    const [body] = made.parts();
+    const [lo, hi] = made.solids.bounds([body!.shape!.solid!]);
+    return made.solids.volume(body!.shape!.solid!).volume / (hi[2] - lo[2]) / INCH ** 2;
+}
+
+/** A profile splineProfiles.ts or boreProfiles.ts draws with its offset worked out, extruded. */
+function drawn(profile: string): number {
+    const context = evaluator.eval("newContextWithDefaults()");
+    evaluator.eval(`extrudeProfile(context, makeId("drawn"), ${profile})`, resolve("fs/tests/featurescript/scenes/point.fs"), { context });
+    return area(geometryModel(context)!);
+}
+
+it.each([
+    ["MAX_SPLINE", "INSIDE", "NONE", "MAX_SPLINE[ProfileSide.INSIDE]"],
+    ["SPLINE_XL", "INSIDE", "NONE", "SPLINE_XL[ProfileSide.INSIDE]"],
+    ["SPLINE_XS", "OUTSIDE", "CLOSE", "SPLINE_XS_BORES[Fit.CLOSE]"],
+    ["SPLINE_XS", "OUTSIDE", "FREE", "SPLINE_XS_BORES[Fit.FREE]"]
+])("runs Robot spline profile, offsetting %s's %s with fit %s to its drawn profile", (splineType, profileSide, fit, profile) => {
+    const { model } = run(SPLINES, "point", { splineType, profileSide, fit });
+    expect(model.parts()).toHaveLength(1);
+    expect(area(model)).toBeCloseTo(drawn(profile), 6);
+}, 60_000);
+
+it("cuts a spline bore with its fit out of a part", () => {
+    const { model } = run(SPLINES, "block", { operationType: "REMOVE", splineType: "SPLINE_XS", endBound: "THROUGH_ALL" });
+    expect(model.parts()).toHaveLength(1);
+    expect(area(model)).toBeCloseTo(1 - drawn("SPLINE_XS_BORES[Fit.FREE]"), 6);
 }, 60_000);
 
 it("runs a feature's editing logic for its choices, and says when a scene selects what isn't a parameter", () => {
