@@ -148,6 +148,26 @@
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
       part.add(new THREE.Mesh(geometry, p.thread ? threaded(material, p.thread) : material));
     }
+    // What the feature's error, warning or info highlights: seen through the part, errors over the rest
+    const highlights = mesh.highlights || { primitives: [], lines: [] };
+    const over = (color) => ({ color: new THREE.Color().setRGB(color[0], color[1], color[2]).convertSRGBToLinear(),
+      transparent: true, opacity: color[3], depthTest: false, depthWrite: false });
+    for (const p of highlights.primitives) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(floats(p.positions), 3));
+      geometry.setAttribute("normal", new THREE.BufferAttribute(floats(p.normals), 3));
+      geometry.setIndex(new THREE.BufferAttribute(ints(p.indices), 1));
+      const drawn = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ ...over(p.color), side: THREE.DoubleSide }));
+      drawn.renderOrder = p.color[3];
+      part.add(drawn);
+    }
+    for (const line of highlights.lines) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(floats(line.edges), 3));
+      const drawn = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ ...over(line.color), opacity: 1 }));
+      drawn.renderOrder = line.color[3];
+      part.add(drawn);
+    }
     edges = new THREE.Group();
     if (mesh.edges) {
       const geometry = new THREE.BufferGeometry();
@@ -295,7 +315,9 @@
     const mateList = mcs.length ? `<p class="section">Mate connectors</p><div class="mates">${mcs.map((m, i) =>
       `<button class="mate" type="button" data-mate="${i}" aria-pressed="false"><span class="glyph"></span><span class="mono">${esc(m.id)}</span><span class="where">z ${mm(m.origin[2])}</span></button>`).join("")}</div>
       <div class="axes"><span><i style="background:var(--x)"></i>X</span><span><i style="background:var(--y)"></i>Y</span><span><i style="background:var(--z)"></i>Z</span></div>` : "";
-    $("sheet").innerHTML = `<div><p class="studio">${esc(entry.studio)}</p><h2>${esc(p.name || entry.label)}</h2></div>`
+    const said = entry.mesh.status;
+    const message = said ? `<p class="said ${esc(said.type.toLowerCase())}">${esc(said.message)}</p>` : "";
+    $("sheet").innerHTML = `<div><p class="studio">${esc(entry.studio)}</p><h2>${esc(p.name || entry.label)}</h2></div>` + message
       + (chips ? `<div class="chips">${chips}</div>` : "") + `<dl>${rows.join("")}</dl>` + mateList;
     document.querySelectorAll(".mate").forEach((button) => button.addEventListener("click", () => {
       if (!state.mates) setToggle("mates", true);

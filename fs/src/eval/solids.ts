@@ -9,6 +9,7 @@
 
 import type * as Brepkit from "brepkit-wasm";
 import { OffsetError, offsetFaces, type Brep } from "./offset-faces.ts";
+import { joinedThrough } from "./joined-through.ts";
 import { boundFace, pointAt, reversed, type Piece, type Region, type RegionLoop } from "./regions.ts";
 import type { Point } from "./sketch.ts";
 import { revolvedStep } from "./revolved.ts";
@@ -26,6 +27,9 @@ const TOUCHING = 1e-5;
 const SMOOTH = 1e-3;
 /** How finely a solid is meshed to find its center of mass, in millimeters. Its volume is exact, whatever this is. */
 const MASS_DEFLECTION = 0.01;
+
+/** The fewest edges a face has for solids to be joined through it (`seated`) */
+const MANY_EDGES = 24;
 
 let brepkit: typeof Brepkit | undefined;
 
@@ -88,6 +92,19 @@ export interface FaceMesh {
     positions: Float64Array;
     normals: Float32Array;
     indices: Uint32Array;
+}
+
+/** The nearest point of an arc, which goes `sweep` counterclockwise around its axis from its start. */
+function nearestOnArc({ center, axis, radius, start, sweep }: { center: Vec3; axis: Vec3; radius: number; start: Vec3; sweep: number }, point: Vec3): Vec3 {
+    const from = sub(point, center);
+    const across = sub(from, scale(axis, dot(from, axis)));
+    if (norm(across) === 0) return start;
+    const out = unit(across);
+    const first = unit(sub(start, center));
+    const turned = Math.atan2(dot(cross(first, out), axis), dot(first, out));
+    if ((turned < 0 ? turned + 2 * Math.PI : turned) <= sweep) return add(center, scale(out, radius));
+    const end = rotated(start, [center, axis], sweep);
+    return norm(sub(point, start)) < norm(sub(point, end)) ? start : end;
 }
 
 function millimeters(p: Vec3): Vec3 {
@@ -457,6 +474,8 @@ export class Solids {
 
     /** A boolean's result, and the face of `a` or `b` each of its faces is (a piece of). */
     boolean(kind: BooleanKind, a: number, b: number): { solid: number; origins: Map<number, number> } {
+        const seated = kind === "UNION" ? (this.seated(a, b) ?? this.seated(b, a)) : undefined;
+        if (seated !== undefined) return seated;
         // Simplified, as it otherwise leaves faces cut where the other solid's planes would cross them. It reports what
         // each face came from only when it isn't, so that's found from where the faces are.
         const solid = this.exactly(kind.toLowerCase(), () => {
@@ -464,6 +483,51 @@ export class Solids {
             return kind === "SUBTRACTION" ? this.kernel.cutWithOptions(a, b, true) : this.kernel.intersectWithOptions(a, b, true);
         });
         return { solid, origins: this.origins(solid, [a, b]) };
+    }
+
+    /**
+     * The union of a solid and one it sits on, where all that touches is one flat face, of many edges, inside a flat face
+     * of the other: they join through it, which leaves its outline as a hole in the other's. Undefined for any others.
+     * brepkit tries each face of a gear or pulley on each, which is slow, and at some tooth counts fails.
+     */
+    private seated(solid: number, on: number): { solid: number; origins: Map<number, number> } | undefined {
+        const seat = [...this.kernel.getSolidFaces(solid)].flatMap((face) => {
+            const surface = this.surface(face);
+            if (surface.type !== "plane" || this.faceEdges(face).length < MANY_EDGES || this.faceLoops(face).length > 1) return [];
+            const beneath = [...this.kernel.getSolidFaces(on)].filter((other) => {
+                const plane = this.surface(other);
+                return (
+                    plane.type === "plane" &&
+                    dot(plane.normal, surface.normal) < -1 + 1e-12 &&
+                    Math.abs(dot(sub(plane.origin, surface.origin), surface.normal)) * MM < TOUCHING
+                );
+            });
+            return beneath.length === 1 && this.faceLoops(beneath[0]!).length === 1 ? [{ face, surface, beneath: beneath[0]! }] : [];
+        })[0];
+        if (seat === undefined) return undefined;
+        const { face, surface, beneath } = seat;
+        const { origin, normal } = surface;
+        // Everything else of each is on its own side of the face, or meets it at the face's edges
+        const clear = (of: number, contact: number, side: number) => {
+            const corners = new Set(this.kernel.getFaceVertices(contact));
+            return [...this.kernel.getSolidFaces(of)].every((each) => {
+                if (each === contact) return true;
+                const beside = [...this.kernel.getFaceVertices(each)].some((vertex) => corners.has(vertex));
+                return this.faceTriangles(each).points.every((p) => dot(sub(p, origin), normal) * side * MM > (beside ? -TOUCHING : TOUCHING));
+            });
+        };
+        if (!clear(solid, face, -1) || !clear(on, beneath, 1)) return undefined;
+        const x = perpendicular(normal);
+        const frame: Frame = { origin, x, y: cross(normal, x), normal };
+        const outlines = [beneath, face].map((each) => this.faceLoops(each)[0]!.map((edge) => this.outline(edge, frame)));
+        if (!boundFace(outlines)) return undefined;
+
+        const breps = [solid, on].map((each) => JSON.parse(this.kernel.toBrepJson(each)) as Brep) as [Brep, Brep];
+        const indexes = [[...this.kernel.getSolidFaces(solid)].indexOf(face), [...this.kernel.getSolidFaces(on)].indexOf(beneath)] as const;
+        const made = this.kernel.fromBREP(JSON.stringify(joinedThrough(...breps, ...indexes)));
+        if (this.kernel.validateSolid(made) > 0) return undefined;
+        const from = [...[...this.kernel.getSolidFaces(solid)].filter((each) => each !== face), ...this.kernel.getSolidFaces(on)];
+        return { solid: made, origins: new Map([...this.kernel.getSolidFaces(made)].map((each, i) => [each, from[i]!])) };
     }
 
     /** Every one of some solids united at once, and what each of its faces came from, as `boolean`'s. */
@@ -661,6 +725,8 @@ export class Solids {
     /** The nearest point of a face, edge or vertex. */
     nearest(kind: EntityKind, handle: number, point: Vec3): Vec3 {
         if (kind === "VERTEX") return this.vertex(handle);
+        const curve = kind === "EDGE" ? this.edgeCurve(handle) : undefined;
+        if (curve?.type === "circle") return nearestOnArc(curve, point);
         const p = millimeters(point);
         const [, x, y, z] = kind === "FACE" ? this.kernel.pointToFaceDistance(...p, handle) : this.kernel.pointToEdgeDistance(...p, handle);
         return meters([x!, y!, z!]);
@@ -722,8 +788,10 @@ export class Solids {
 
     /** How far a point is from a face, edge or vertex. */
     distance(kind: EntityKind, handle: number, point: Vec3): number {
-        const p = millimeters(point);
         if (kind === "VERTEX") return norm(sub(this.vertex(handle), point));
+        // brepkit measures some arcs to an end of theirs, from a point on them
+        if (kind === "EDGE" && this.edgeCurve(handle).type === "circle") return norm(sub(this.nearest(kind, handle, point), point));
+        const p = millimeters(point);
         return (kind === "FACE" ? this.kernel.pointToFaceDistance(...p, handle) : this.kernel.pointToEdgeDistance(...p, handle))[0]! / MM;
     }
 

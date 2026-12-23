@@ -346,16 +346,18 @@ function boreTools(context is Context, id is Id, bore is Bore, planes is array, 
         {
             setExternalDisambiguation(context, boreId, identities[i]);
         }
-        tools = append(tools, boreTool(context, boreId, bore, plane));
+        tools = append(tools, boreTool(context, boreId, bore, plane, undefined));
     }
     cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     return qUnion(tools);
 }
 
 /**
- * A bore's tool body, through everything both ways from `plane`.
+ * A bore's tool body, both ways from `plane`.
+ *
+ * @param depth : How far each way, or `undefined` for through everything.
  */
-function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) returns Query
+export function boreTool(context is Context, id is Id, bore is Bore, plane is Plane, depth) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane });
     if (bore.shape == BoreShape.HEX)
@@ -389,11 +391,14 @@ function boreTool(context is Context, id is Id, bore is Bore, plane is Plane) re
                 });
     }
     skSolve(sketch);
+    const bound = depth == undefined ? BoundingType.THROUGH_ALL : BoundingType.BLIND;
     opExtrude(context, id + "extrude", {
                 "entities" : qCreatedBy(id + "sketch", EntityType.FACE),
                 "direction" : plane.normal,
-                "endBound" : BoundingType.THROUGH_ALL,
-                "startBound" : BoundingType.THROUGH_ALL
+                "endBound" : bound,
+                "endDepth" : depth,
+                "startBound" : bound,
+                "startDepth" : depth
             });
     if (bore.shape == BoreShape.SPLINE && !isPresketchedSpline(bore) && !tolerantEqualsZero(bore.clearance))
     {

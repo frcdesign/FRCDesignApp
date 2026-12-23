@@ -21,7 +21,7 @@ export interface PageMesh {
     edges: string;
     /** What the feature shows with its status, its colors with their opacity. */
     highlights?: { primitives: PagePrimitive[]; lines: { color: number[]; edges: string }[] };
-    /** The feature's warning or info, each parameter an input of the configuration's. */
+    /** The feature's error, warning or info, each parameter an input of the configuration's. */
     status?: FeatureStatus;
     mateConnectors: PartMesh["mateConnectors"];
     bounds: PartMesh["bounds"];

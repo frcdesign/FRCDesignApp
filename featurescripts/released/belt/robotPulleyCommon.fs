@@ -133,16 +133,23 @@ export function getTwoBeltPulleyExtraWidth(beltType is BeltType, beltWidth is Va
 }
 
 /**
- * Sketches the toothed profile of a pulley for a belt of `beltType` with `teeth` teeth, centered on `plane`, and returns
- * its face. Each groove is the belt's tooth (as Robot belt models it: a circle `toothOffset` inside the pitch circle,
+ * A pulley's toothed profile: the lands between its grooves, the grooves, and the fillets rounding the lands' corners,
+ * all tangent. Each groove is the belt's tooth (as Robot belt models it: a circle `toothOffset` inside the pitch circle,
  * of `toothRadius`), between lands at the belt's inside (`insideThickness` inside the pitch circle), with the lands'
  * corners rounded by the belt's tooth fillet, so the belt's modeled teeth sit in the grooves.
  *
  * @param profileOffset : How far the profile is offset outward (inward, if negative): to make the pulley a little
  *          bigger or smaller, for a tighter or looser belt.
+ * @returns {{
+ *      @field landRadius {ValueWithUnits} : The lands' radius: how far out the teeth reach.
+ *      @field grooveCenterRadius {ValueWithUnits} : How far out each groove's center is.
+ *      @field grooveRadius {ValueWithUnits} : A groove's own radius. Not positive when the offset closes it.
+ *      @field filletRadius {ValueWithUnits} : A fillet's radius. Not positive when the offset closes it.
+ *      @field filletAngle {ValueWithUnits} : The angle about the pulley between a groove's center and its fillets', or
+ *              `undefined` when the grooves and fillets don't fit in the teeth's pitch.
+ * }}
  */
-export function sketchPulleyProfile(context is Context, id is Id, plane is Plane, beltType is BeltType, teeth is number,
-    profileOffset is ValueWithUnits) returns Query
+export function getPulleyProfile(beltType is BeltType, teeth is number, profileOffset is ValueWithUnits) returns map
 {
     const belt = getBeltModelInfo(beltType);
     const pitchRadius = getPulleyRadius(getBeltPitch(beltType), teeth);
@@ -151,21 +158,46 @@ export function sketchPulleyProfile(context is Context, id is Id, plane is Plane
     const grooveCenterRadius = pitchRadius - belt.toothOffset;
     const grooveRadius = belt.toothRadius - profileOffset;
     const filletRadius = belt.toothFilletRadius + profileOffset;
-    if (grooveRadius <= 0 * meter || filletRadius <= 0 * meter)
-    {
-        throw regenError("The profile offset is too large for this belt's teeth.", ["profileOffsetDistance"]);
-    }
 
     // Each fillet's center is tangent inside the lands' circle and outside the groove: the angle between it and the
     // groove's center, about the pulley's
     const toFillet = landRadius - filletRadius;
     const cosine = (grooveCenterRadius ^ 2 + toFillet ^ 2 - (grooveRadius + filletRadius) ^ 2) / (2 * grooveCenterRadius * toFillet);
-    const toothAngle = 360 * degree / teeth;
-    if (abs(cosine) > 1 || acos(cosine) >= toothAngle / 2)
+    const fits = abs(cosine) <= 1 && acos(cosine) < 180 * degree / teeth;
+    return {
+            "landRadius" : landRadius,
+            "grooveCenterRadius" : grooveCenterRadius,
+            "grooveRadius" : grooveRadius,
+            "filletRadius" : filletRadius,
+            "filletAngle" : fits ? acos(cosine) : undefined
+        };
+}
+
+/**
+ * Sketches the toothed profile of a pulley for a belt of `beltType` with `teeth` teeth (see `getPulleyProfile`),
+ * centered on `plane`, and returns its face.
+ *
+ * @param profileOffset : How far the profile is offset outward (see `getPulleyProfile`).
+ */
+export function sketchPulleyProfile(context is Context, id is Id, plane is Plane, beltType is BeltType, teeth is number,
+    profileOffset is ValueWithUnits) returns Query
+{
+    const profile = getPulleyProfile(beltType, teeth, profileOffset);
+    const landRadius = profile.landRadius;
+    const grooveCenterRadius = profile.grooveCenterRadius;
+    const grooveRadius = profile.grooveRadius;
+    const filletRadius = profile.filletRadius;
+    if (grooveRadius <= 0 * meter || filletRadius <= 0 * meter)
+    {
+        throw regenError("The profile offset is too large for this belt's teeth.", ["profileOffsetDistance"]);
+    }
+    if (profile.filletAngle == undefined)
     {
         throw regenError("A " ~ getBeltTypeName(beltType) ~ " pulley needs more teeth than " ~ teeth ~ ".", ["pulleyTeeth"]);
     }
-    const filletAngle = acos(cosine);
+    const filletAngle = profile.filletAngle;
+    const toFillet = landRadius - filletRadius;
+    const toothAngle = 360 * degree / teeth;
 
     const sketch = newSketchOnPlane(context, id, { "sketchPlane" : plane });
     const at = function(radius is ValueWithUnits, angle is ValueWithUnits) returns Vector

@@ -1,0 +1,175 @@
+{
+  "source": "featurescripts/customPulleys/customPulleyTables.ts",
+  "studios": {
+    "customPulley": {
+      "name": "Custom Pulley (Custom)",
+      "feature": "customPulley",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "HEX"
+          },
+          "name": "5mm HTD Pulley, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "ROUND"
+          },
+          "name": "5mm HTD Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "SPLINE_XS"
+          },
+          "name": "5mm HTD Pulley, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "SPLINE_XL"
+          },
+          "name": "5mm HTD Pulley, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "MAX_SPLINE"
+          },
+          "name": "5mm HTD Pulley, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_5_MM_HTD",
+            "bore": "NONE"
+          },
+          "name": "5mm HTD Pulley (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "HEX"
+          },
+          "name": "3mm GT2 Pulley, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "ROUND"
+          },
+          "name": "3mm GT2 Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "SPLINE_XS"
+          },
+          "name": "3mm GT2 Pulley, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "SPLINE_XL"
+          },
+          "name": "3mm GT2 Pulley, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "MAX_SPLINE"
+          },
+          "name": "3mm GT2 Pulley, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "_3_MM_GT2",
+            "bore": "NONE"
+          },
+          "name": "3mm GT2 Pulley (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "HEX"
+          },
+          "name": "RT25 Pulley, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "ROUND"
+          },
+          "name": "RT25 Pulley, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "SPLINE_XS"
+          },
+          "name": "RT25 Pulley, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "SPLINE_XL"
+          },
+          "name": "RT25 Pulley, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "MAX_SPLINE"
+          },
+          "name": "RT25 Pulley, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "beltType": "RT25",
+            "bore": "NONE"
+          },
+          "name": "RT25 Pulley (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        }
+      ]
+    }
+  }
+}

@@ -14,8 +14,10 @@ import {
     type ConfiguredStudioFields,
     type Input,
     inputShows,
+    parseQuantity,
     reviveStudio,
-    shows
+    shows,
+    UNITS
 } from "./configured-studios.ts";
 import { type PageMesh, pageMesh } from "./page-mesh.ts";
 import { highlightMesh, highlightsOf, meshPart, metadata, type PartMesh } from "./part-mesh.ts";
@@ -40,7 +42,7 @@ export class FeatureError extends RenderError {
     }
 
     get pageMesh(): PageMesh | undefined {
-        return this.mesh && pageMesh(this.mesh);
+        return this.mesh && pageMesh(this.mesh, this.status);
     }
 }
 
@@ -91,14 +93,10 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
     const combination: Record<string, string> = {};
     for (const input of inputs) {
         if (!inputShows(input, combination)) continue;
-        if (input.kind === "text") {
-            combination[input.id] = choices[input.id] ?? input.defaultOption;
-            continue;
-        }
-        if (input.kind === "variable") {
+        if (input.typed) {
             const typed = choices[input.id] ?? input.defaultOption;
-            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't an integer from ${input.min} to ${input.max}`);
-            combination[input.id] = String(Number(typed));
+            if (!input.takes(typed)) throw new RenderError(`${input.id}=${typed} isn't ${input.takesWhat()}`);
+            combination[input.id] = input.spelled(typed);
             continue;
         }
         const options = input.kind === "boolean" ? ["false", "true"] : input.options.filter((option) => shows(option, combination)).map((option) => option.id);
@@ -116,18 +114,17 @@ export function configuration(studio: ConfiguredStudio, choices: Readonly<Record
     return combination;
 }
 
-const UNITS: Record<string, string> = { in: "inch", inch: "inch", mm: "millimeter", cm: "centimeter", m: "meter", ft: "foot", deg: "degree", rad: "radian" };
-
 /** An Onshape quantity expression (`0.5 in`, `3 mm`) as FeatureScript (`0.5 * inch`). */
-function quantity(value: string): string {
-    const match = /^\s*([-+]?[\d.]+(?:e[-+]?\d+)?)\s*([a-z]+)\s*$/.exec(value);
-    if (match === null || UNITS[match[2]!] === undefined) throw new RenderError(`Can't read the quantity ${JSON.stringify(value)}`);
-    return `${match[1]} * ${UNITS[match[2]!]}`;
+function quantity(text: string): string {
+    const parsed = parseQuantity(text);
+    if (parsed === undefined) throw new RenderError(`Can't read the quantity ${JSON.stringify(text)}`);
+    return `${parsed.value} * ${UNITS[parsed.unit]!.name}`;
 }
 
 function expression(input: Input, chosen: string): string {
     if (input.kind === "boolean" || input.kind === "switch") return chosen === "true" ? "true" : "false";
     if (input.kind === "variable") return String(Number(chosen));
+    if (input.kind === "quantity") return quantity(chosen);
     if (input.kind === "text") return JSON.stringify(chosen);
     const option = input.options.find((item) => item.id === chosen);
     if (option === undefined) throw new RenderError(`${input.id}=${chosen} isn't an offered option`);
@@ -146,7 +143,7 @@ export function configurationName(studio: ConfiguredStudio, combination: Combina
             .configuredInputs()
             .flatMap((input) => combination[input.id] ?? [])
             // What's typed in can hold any character
-            .map((value) => value.replace(/[^\w.]+/g, "_"))
+            .map((value) => value.replace(/[^\w.-]+/g, "_"))
             .join("-") || "default"
     );
 }

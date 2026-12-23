@@ -34,7 +34,12 @@ type SurfaceParams =
 /** A face's surface to measure from: a freeform one is a spline wall, or can't be. */
 type Surface = Exclude<SurfaceParams, { surfaceType: "nurbs" }> | { surfaceType: "wall"; surfaceParams: Wall } | { surfaceType: "freeform" };
 
-export type BrepFace = SurfaceParams & { id: number; outerWireEdges: number[]; innerWires: { edges: number[] }[] };
+export type BrepFace = SurfaceParams & {
+    id: number;
+    outerWireEdges: number[];
+    outerWireOrientations: boolean[];
+    innerWires: { edges: number[]; orientations: boolean[] }[];
+};
 
 export interface BrepEdge {
     id: number;
