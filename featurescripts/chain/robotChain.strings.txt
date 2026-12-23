@@ -1,0 +1,64 @@
+Generated from robotChain.fs by `fs gen` -- DO NOT EDIT
+
+Robot chain
+===========
+Create #25, #35, and 8mm roller chain around sprockets and idlers, and check its length.
+See also the Robot sprocket and Robot tensioner FeatureScripts, which work with this feature directly.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Unit system: Inch | Metric
+    Sprockets
+        Each item: Sprocket, #chainSide #sprocketType
+        Location
+            "Its center (a sketch point, mate connector, or a circle or cylinder around it, like a sprocket's bore), its pitch circle, or a Robot sprocket."
+        Location type: Center | Pitch circle | Robot sprocket
+            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
+        Type: Sprocket | Idler
+        Teeth
+        Idler diameter
+            "The diameter the chain's rollers run on."
+        Chain side: Inside | Outside
+            "Which side of the chain it's on: inside its loop, or outside it."
+    Starting offset
+    [Starting offset]
+        Depth
+        Opposite direction
+        Start offset reference
+        Reference entity
+            "A reference point, planar edge, or plane to measure the offset from."
+    [Chain]
+        Chain type: #25 | #35 | 8mm (05B)
+        Links
+        Select closest links
+            "Sets Links to the even number of links nearest the length of the path around the sprockets."
+    [Other options]
+        Add mate connectors
+        Chain fit adjustment
+            "How much longer the path around the sprockets should be than the chain: positive for a looser chain."
+
+Messages
+    error:   Add the sprockets and idlers the chain goes around.
+    error:   Add at least two sprockets.
+    error:   Select the sprocket's or idler's center, pitch circle, or Robot sprocket.
+    error:   Select a sprocket made by Robot sprocket, or one of its mate connectors.
+    error:   Select a circle the size of the sprocket's pitch circle.
+    error:   The selected pitch circle is too small for the chain.
+    warning: A selected pitch circle isn't the size of a sprocket with a whole number of teeth: it's used as the nearest one.
+    warning: A selected Robot sprocket is for another type of chain.
+    warning: A selected sprocket or idler isn't lined up with the first: the chain goes around where it is in the first one's plane.
+    error:   Select a sketch point, mate connector, circle, or cylinder (or set the location type to Robot sprocket).
+    info:    The <links> link chain fits the sprockets. [An odd number of links needs an offset link.]
+    warning: The <links> link chain is <value> too <long|short> for the sprockets: <closest links> links are closest. Get the distance close, then use Robot tensioner to make it exact. [An odd number of links needs an offset link.]
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.

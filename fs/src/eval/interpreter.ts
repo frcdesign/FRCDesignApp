@@ -368,6 +368,8 @@ export class Interpreter {
     builtins: ReadonlyMap<string, BuiltinFunction> = BUILTINS;
     output: string[] = [];
     trace: string[] = [];
+    /** The error caught last by a `catch` */
+    caught: FSError | undefined;
     private typeCache = new WeakMap<ast.TypeRef, string | FSType>();
 
     constructor(
@@ -477,6 +479,9 @@ export class Interpreter {
         this.trace.push(at ? `${name} (${at[0]}:${at[1]})` : name);
         try {
             return compiled(args, scope, at);
+        } catch (caught) {
+            if (caught instanceof FSError) caught.calls.push(this.trace.at(-1)!);
+            throw caught;
         } finally {
             this.trace.pop();
         }
@@ -1114,6 +1119,7 @@ export class Compiler {
                 interpreter.trace.length = depth;
                 if (!(caught instanceof FSError)) throw caught;
                 if (catchBody === undefined) return undefined;
+                interpreter.caught = caught;
                 const inner = new Scope(scope);
                 if (catchName !== undefined) inner.vars.set(catchName, caught.value);
                 return catchBody(inner);

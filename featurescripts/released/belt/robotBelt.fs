@@ -534,6 +534,7 @@ function validateCenterToCenter(context is Context, id is Id, definition is map,
     // Doesn't end with a period, to make copying the distance easier:
     // To use this belt, update the part studio so the distance between your selections is 4.5 in
     const centerToCenterString = makeValueString(definition.unitSystem, idealCenterToCenter);
+    // fs check: ignore wording (no period, to copy the distance)
     reportFeatureWarning(context, id, "To use this belt, update the part studio so the distance between your selections is " ~ centerToCenterString);
     return false;
 }
@@ -556,6 +557,7 @@ function validateComplexBeltLength(context is Context, id is Id, definition is m
     const tooLong = idealLength > actualLength;
     // The selected belt is 0.25 in too long. To use this belt, get the distance close by selecting a smaller belt
     // and/or increasing the total perimeter, then use Robot tensioner to compute an exact solution.
+    // fs check: ignore wording (long, as there are several ways to fix it)
     reportFeatureWarning(context, id, "The selected belt is " ~ makeValueString(definition.unitSystem, abs(idealLength - actualLength)) ~
             " too " ~ (tooLong ? "long" : "short") ~ ". To use this belt, get the distance close by selecting a " ~
             (tooLong ? "smaller" : "larger") ~ " belt and/or " ~ (tooLong ? "increasing" : "decreasing") ~

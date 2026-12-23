@@ -1,545 +1,43 @@
 /**
  * Geometry for the evaluator: FeatureScript's operations, queries, evaluations, properties and attributes, modeled on
- * brepkit (`solids.ts`), so FeatureScript-backed parts build, measure and draw without Onshape.
+ * brepkit (`solids.ts`), so FeatureScripts build, measure and draw without Onshape.
  * `new Evaluator(files, root, { geometry: true })` adds these built-ins to its own; brepkit is loaded first, by
  * `loadGeometryKernel` in Node (`geometry-node.ts`) or `setGeometryKernel` elsewhere, so this module runs anywhere.
  *
- * Only what part sets use is modeled: sketches and their regions (with inner loops), extrude, revolve, union,
- * subtraction and intersection, mate connectors, construction planes and points, deletion, and the queries they find
- * things by. Anything else is still an error naming the built-in. See docs/featurescripts/rendering.md.
+ * Its parts: the model (`model.ts`), operations (`operations.ts`), queries (`queries.ts`) and evaluations
+ * (`evaluations.ts`). What isn't modeled is an error naming the built-in. See docs/featurescripts/rendering.md.
  *
  * A body's faces, edges and vertices are named by transient ids, as `qTransient` names them, and know the operation
  * that made them: new geometry is created by the operation's id, a boolean's result keeps the identity of the body it
  * changed (a union's first tool, a subtraction's targets), and so do the faces, edges and vertices it leaves or trims.
- * Of a face it splits, the first piece keeps the face's id, and the rest its creator.
+ * Of a face it splits, the first piece keeps the face's id, and the rest its creator. The faces a subtraction cuts are
+ * created by the subtraction.
  */
 
 import type { At } from "./ast.ts";
 import { FSError } from "./errors.ts";
-import { symbolValue, type Interpreter } from "./interpreter.ts";
+import type { Interpreter } from "./interpreter.ts";
+import { evaluations, type Operation } from "./evaluations.ts";
+import { boolean, coordSystem, enumName, field, idParts, items, line, makerOf, motion, number, OperationError, optionalNumber, plane, vec3, type FeatureId } from "./geometry-values.ts";
+import { keyOfId, modelOf, POINT_TOLERANCE, type GeometryModel } from "./model.ts";
+import { booleanOperation, chamfer, constructionPlane, extrude, fillet, offsetWire, pattern, revolve, splitBodies, transformBodies } from "./operations.ts";
+import { evaluateQuery, matches } from "./queries.ts";
 import { RecordedSketch } from "./sketch.ts";
 import { sketchRegions, toPiece } from "./regions.ts";
-import { Solids, type BooleanKind, type EntityKind, type Frame, type Shape } from "./solids.ts";
-import { add, cross, norm, perpendicular, rotated, scale, sub, unit, type Vec3 } from "./vectors.ts";
+import type { EntityKind, Frame } from "./solids.ts";
+import { add, cross, scale } from "./vectors.ts";
 import { Sketch } from "./builtins.ts";
-import { Context, EnumValue, FSArray, FSMap, equal, keyOf, tagOf, untag, type Value } from "./values.ts";
-import { join } from "../util/path.ts";
+import { FSArray, FSMap, keyOf, untag, type Value } from "./values.ts";
 
-export { hasGeometryKernel, setGeometryKernel } from "./solids.ts";
+export { toPlain, type FeatureId } from "./geometry-values.ts";
+export { geometryModel, modelOf, type Body, type BodyType, type Entity, type GeometryModel } from "./model.ts";
+export { evaluateQuery, geometryType } from "./queries.ts";
+export { hasGeometryKernel, setGeometryKernel, type EntityKind } from "./solids.ts";
 
-export type FeatureId = readonly string[];
-export type BodyType = "SOLID" | "SHEET" | "WIRE" | "POINT" | "MATE_CONNECTOR";
 type Builtin = (interp: Interpreter, args: Value[], at: At) => Value;
 
-const ENTITY_TYPES: readonly ("BODY" | EntityKind)[] = ["BODY", "FACE", "EDGE", "VERTEX"];
-const SUB_KINDS: readonly EntityKind[] = ["FACE", "EDGE", "VERTEX"];
 /** How far "through all" reaches */
 export const THROUGH_ALL = 10;
-/** How near a point must be to an entity to be on it (Onshape's zero length tolerance) */
-const POINT_TOLERANCE = 1e-8;
-
-// FeatureScript values as plain values: lengths in meters, angles in radians
-
-class OperationError extends Error {}
-
-function idParts(value: Value): FeatureId {
-    value = untag(value);
-    if (!(value instanceof FSArray)) throw new OperationError("expected an Id");
-    return value.items.map((item) => String(untag(item)));
-}
-
-function number(value: Value | undefined): number {
-    value = untag(value);
-    if (value instanceof FSMap) {
-        const inner = untag(value.getStr("value"));
-        if (typeof inner !== "number") throw new OperationError("expected a number or a value with units");
-        return inner;
-    }
-    if (typeof value !== "number") throw new OperationError(`expected a number`);
-    return value;
-}
-
-function optionalNumber(value: Value | undefined, fallback: number): number {
-    return value === undefined ? fallback : number(value);
-}
-
-function vec3(value: Value | undefined): Vec3 {
-    value = untag(value);
-    if (!(value instanceof FSArray) || value.items.length !== 3) throw new OperationError("expected a 3D vector");
-    return [number(value.items[0]), number(value.items[1]), number(value.items[2])];
-}
-
-function field(value: Value | undefined, key: string): Value | undefined {
-    value = untag(value);
-    if (!(value instanceof FSMap)) throw new OperationError(`expected a map with ${key}`);
-    return value.getStr(key);
-}
-
-/** A `Plane` as (origin, normal, x). */
-function plane(value: Value | undefined): [Vec3, Vec3, Vec3] {
-    const normal = vec3(field(value, "normal"));
-    const x = field(value, "x");
-    return [vec3(field(value, "origin")), unit(normal), unit(x === undefined ? perpendicular(normal) : vec3(x))];
-}
-
-/** A `Line` as (origin, direction). */
-function line(value: Value | undefined): [Vec3, Vec3] {
-    return [vec3(field(value, "origin")), unit(vec3(field(value, "direction")))];
-}
-
-/** A `CoordSystem` as (origin, xAxis, zAxis). */
-function coordSystem(value: Value | undefined): [Vec3, Vec3, Vec3] {
-    return [vec3(field(value, "origin")), unit(vec3(field(value, "xAxis"))), unit(vec3(field(value, "zAxis")))];
-}
-
-function enumName(value: Value | undefined): string | undefined {
-    value = untag(value);
-    if (value === undefined) return undefined;
-    if (value instanceof EnumValue) return value.name;
-    if (typeof value === "string") return value;
-    throw new OperationError("expected an enum value");
-}
-
-function enumNames(value: Value | undefined): string[] {
-    value = untag(value);
-    if (value instanceof FSArray) return value.items.map((item) => enumName(item)!);
-    const name = enumName(value);
-    return name === undefined ? [] : [name];
-}
-
-function boolean(value: Value | undefined): boolean {
-    value = untag(value);
-    return value !== undefined && value !== false;
-}
-
-/** A FeatureScript value as JSON: numbers with units in base units, enums by name, maps keyed by strings. */
-export function toPlain(value: Value): unknown {
-    value = untag(value);
-    if (value instanceof FSMap) {
-        const inner = value.getStr("value");
-        if (value.getStr("unit") !== undefined && inner !== undefined) return untag(inner);
-        return Object.fromEntries(value.sortedItems().map(([k, v]) => [String(toPlain(k)), toPlain(v)]));
-    }
-    if (value instanceof FSArray) return value.items.map(toPlain);
-    if (value instanceof EnumValue) return value.name;
-    return value;
-}
-
-/** Makes std's typed values (vectors with units, planes, cylinders, queries) with std's own constructors. */
-class Maker {
-    private symbols = new Map<string, Value>();
-
-    constructor(private interpreter: Interpreter) {}
-
-    call(file: string, name: string, ...args: Value[]): Value {
-        const key = `${file}:${name}`;
-        let found = this.symbols.get(key);
-        if (found === undefined) {
-            const module = this.interpreter.load(join(this.interpreter.stdDir, file));
-            const symbol = module.exportedSymbol(name);
-            if (symbol === undefined) throw new OperationError(`std's ${file} doesn't export ${name}`);
-            found = symbolValue(symbol);
-            this.symbols.set(key, found);
-        }
-        return this.interpreter.call(found, args);
-    }
-
-    private unit(name: string): Value {
-        const key = `units.fs:${name}`;
-        let found = this.symbols.get(key);
-        if (found === undefined) {
-            const symbol = this.interpreter.load(join(this.interpreter.stdDir, "units.fs")).exportedSymbol(name);
-            if (symbol === undefined) throw new OperationError(`std's units.fs doesn't export ${name}`);
-            found = symbolValue(symbol);
-            this.symbols.set(key, found);
-        }
-        return found;
-    }
-
-    length(meters: number): Value {
-        return this.interpreter.binary("*", meters, this.unit("meter"), undefined);
-    }
-
-    angle(radians: number): Value {
-        return this.interpreter.binary("*", radians, this.unit("radian"), undefined);
-    }
-
-    point(p: Vec3): Value {
-        return this.call("vector.fs", "vector", ...p.map((c) => this.length(c)));
-    }
-
-    direction(d: Vec3): Value {
-        return this.call("vector.fs", "vector", ...d);
-    }
-
-    coordSystem(origin: Vec3, x: Vec3, z: Vec3): Value {
-        return this.call("coordSystem.fs", "coordSystem", this.point(origin), this.direction(x), this.direction(z));
-    }
-
-    plane(origin: Vec3, normal: Vec3, x: Vec3): Value {
-        return this.call("surfaceGeometry.fs", "plane", this.point(origin), this.direction(normal), this.direction(x));
-    }
-
-    transient(tid: string): Value {
-        return this.call("query.fs", "qTransient", tid);
-    }
-}
-
-const makers = new WeakMap<Interpreter, Maker>();
-
-function makerOf(interpreter: Interpreter): Maker {
-    let maker = makers.get(interpreter);
-    if (maker === undefined) {
-        maker = new Maker(interpreter);
-        makers.set(interpreter, maker);
-    }
-    return maker;
-}
-
-// The model
-
-/** A face, edge, or vertex: its handle in the model's `solids`, the body it's in, who made it, and its role in that ("start", "end", "region"). */
-export interface Entity {
-    tid: string;
-    kind: EntityKind;
-    handle: number;
-    body: string;
-    createdBy: FeatureId;
-    role?: string;
-}
-
-export interface Body {
-    tid: string;
-    bodyType: BodyType;
-    shape?: Shape;
-    createdBy: FeatureId;
-    /** The sketch it's part of */
-    sketch?: FeatureId;
-    construction: boolean;
-    properties: ReadonlyMap<string, Value>;
-    /** A mate connector's (origin, x, z), and the body it's owned by */
-    coordSystem?: [Vec3, Vec3, Vec3];
-    owner?: string;
-    faces: readonly string[];
-    edges: readonly string[];
-    vertices: readonly string[];
-}
-
-function entitiesOf(body: Body, kind: EntityKind): readonly string[] {
-    return kind === "FACE" ? body.faces : kind === "EDGE" ? body.edges : body.vertices;
-}
-
-/** Where a face, edge or vertex of a new body comes from: the id it keeps, if any, who made it, and its role. */
-interface Lineage {
-    tid?: string;
-    createdBy?: FeatureId;
-    role?: string;
-}
-
-type BodyFields = Partial<Pick<Body, "sketch" | "construction" | "properties" | "coordSystem" | "owner">> & {
-    tid?: string;
-    lineage?: (kind: EntityKind, handle: number) => Lineage | undefined;
-};
-
-export interface SketchRegions {
-    regions: string[];
-    inner: string[];
-    plane: [Vec3, Vec3, Vec3];
-}
-
-/**
- * A Part Studio's geometry. Bodies are replaced, never changed: an operation which changes one makes a new `Body`
- * with the same transient id, so a feature's rollback (`abortFeature`) restores the bodies as they were at its start.
- */
-export class GeometryModel {
-    bodies = new Map<string, Body>();
-    readonly solids = new Solids();
-    entities = new Map<string, Entity>();
-    readonly statuses = new Map<string, FSMap>();
-    attributes: { entity: string; name: string | undefined; value: Value }[] = [];
-    faceProperties = new Map<string, Map<string, Value>>();
-    readonly sketches = new Map<string, SketchRegions>();
-    readonly errors: string[] = [];
-    private nextId = 1;
-    private snapshots = new Map<
-        string,
-        { bodies: Map<string, Body>; entities: Map<string, Entity>; faceProperties: Map<string, Map<string, Value>>; attributes: number }
-    >();
-
-    newId(prefix: string): string {
-        return `${prefix}${this.nextId++}`;
-    }
-
-    /**
-     * Adds a body (or replaces the one with `tid`), naming its faces, edges, and vertices: by `lineage`'s answer for
-     * each, or else as new, created by `createdBy`.
-     */
-    addBody(bodyType: BodyType, shape: Shape | undefined, createdBy: FeatureId, fields: BodyFields = {}): Body {
-        const { tid: given, lineage, ...rest } = fields;
-        const tid = given ?? this.newId("B");
-        const named = (kind: EntityKind, handles: readonly number[] = []): string[] =>
-            handles.map((handle) => {
-                const from = lineage?.(kind, handle);
-                const kept = from?.tid === undefined ? undefined : this.entities.get(from.tid);
-                const id = from?.tid ?? this.newId(kind[0]!);
-                const role = from?.role ?? kept?.role;
-                this.entities.set(id, {
-                    tid: id,
-                    kind,
-                    handle,
-                    body: tid,
-                    createdBy: from?.createdBy ?? kept?.createdBy ?? [...createdBy],
-                    ...(role === undefined ? {} : { role })
-                });
-                return id;
-            });
-        const [faces, edges, vertices] = [named("FACE", shape?.faces), named("EDGE", shape?.edges), named("VERTEX", shape?.vertices)];
-        const body: Body = {
-            tid,
-            bodyType,
-            shape,
-            createdBy: [...createdBy],
-            construction: false,
-            properties: new Map(),
-            ...rest,
-            faces,
-            edges,
-            vertices
-        };
-        this.bodies.set(tid, body);
-        return body;
-    }
-
-    removeBody(tid: string): void {
-        this.bodies.delete(tid);
-        for (const [mate, body] of [...this.bodies]) if (body.owner === tid) this.bodies.delete(mate);
-    }
-
-    /** The body an entity (or body) is in; none for an entity of a body since replaced, but not in it any more. */
-    owner(tid: string): Body | undefined {
-        const body = this.bodies.get(tid);
-        if (body !== undefined) return body;
-        const entity = this.entities.get(tid);
-        if (entity === undefined) return undefined;
-        const found = this.bodies.get(entity.body);
-        return found !== undefined && entitiesOf(found, entity.kind).includes(tid) ? found : undefined;
-    }
-
-    kind(tid: string): "BODY" | EntityKind | undefined {
-        return this.bodies.has(tid) ? "BODY" : this.entities.get(tid)?.kind;
-    }
-
-    creator(tid: string): FeatureId {
-        return this.bodies.get(tid)?.createdBy ?? this.entities.get(tid)?.createdBy ?? [];
-    }
-
-    alive(tid: string): boolean {
-        return this.owner(tid) !== undefined;
-    }
-
-    /** Every live entity of `kinds`, bodies first, then each body's faces, edges, and vertices in order. */
-    everything(kinds: readonly string[] = ENTITY_TYPES): string[] {
-        const found: string[] = [];
-        const bodies = [...this.bodies.values()];
-        if (kinds.includes("BODY")) found.push(...bodies.map((body) => body.tid));
-        for (const kind of SUB_KINDS) if (kinds.includes(kind)) for (const body of bodies) found.push(...entitiesOf(body, kind));
-        return found;
-    }
-
-    /** The parts: solids which aren't sketches or construction. */
-    parts(): Body[] {
-        return [...this.bodies.values()].filter((body) => body.bodyType === "SOLID" && body.sketch === undefined && !body.construction);
-    }
-
-    mateConnectors(): Body[] {
-        return [...this.bodies.values()].filter((body) => body.bodyType === "MATE_CONNECTOR");
-    }
-
-    snapshot(feature: FeatureId): void {
-        this.snapshots.set(keyOfId(feature), {
-            bodies: new Map(this.bodies),
-            entities: new Map(this.entities),
-            faceProperties: new Map(this.faceProperties),
-            attributes: this.attributes.length
-        });
-    }
-
-    end(feature: FeatureId): void {
-        this.snapshots.delete(keyOfId(feature));
-    }
-
-    abort(feature: FeatureId): void {
-        const saved = this.snapshots.get(keyOfId(feature));
-        if (saved === undefined) return;
-        this.snapshots.delete(keyOfId(feature));
-        this.bodies = new Map(saved.bodies);
-        this.entities = new Map(saved.entities);
-        this.faceProperties = new Map(saved.faceProperties);
-        this.attributes = this.attributes.slice(0, saved.attributes);
-    }
-}
-
-function keyOfId(id: FeatureId): string {
-    return JSON.stringify(id);
-}
-
-function startsWith(creator: FeatureId, prefix: FeatureId): boolean {
-    return prefix.every((part, i) => creator[i] === part);
-}
-
-export function modelOf(value: Value): GeometryModel {
-    const context = untag(value);
-    if (!(context instanceof Context)) throw new OperationError("expected a context");
-    if (!(context.model instanceof GeometryModel)) context.model = new GeometryModel();
-    return context.model as GeometryModel;
-}
-
-export function geometryModel(context: Value): GeometryModel | undefined {
-    const found = untag(context);
-    return found instanceof Context && found.model instanceof GeometryModel ? found.model : undefined;
-}
-
-// Queries
-
-class QueryError extends Error {}
-
-function unique(tids: Iterable<string>): string[] {
-    return [...new Set(tids)];
-}
-
-/** The transient ids a query (the map std's `q...` functions build) matches, in a stable order. */
-export function evaluateQuery(model: GeometryModel, value: Value | undefined): string[] {
-    value = untag(value);
-    if (value instanceof FSArray) return unique(value.items.flatMap((item) => evaluateQuery(model, item)));
-    if (!(value instanceof FSMap)) throw new QueryError("expected a query");
-    const kind = enumName(value.getStr("queryType"));
-    const handler = kind === undefined ? undefined : QUERIES[kind];
-    if (handler === undefined) throw new QueryError(`Queries of type ${kind} aren't supported by the evaluator's geometry`);
-    return handler(model, value).filter((tid) => model.alive(tid));
-}
-
-function kindsOf(query: FSMap, key = "entityType"): readonly string[] {
-    const name = enumName(query.getStr(key));
-    return name === undefined ? ENTITY_TYPES : [name];
-}
-
-function subquery(model: GeometryModel, query: FSMap, key = "subquery"): string[] {
-    return evaluateQuery(model, query.getStr(key));
-}
-
-function items(value: Value | undefined): Value[] {
-    value = untag(value);
-    return value instanceof FSArray ? [...value.items] : [];
-}
-
-const QUERIES: Record<string, (model: GeometryModel, query: FSMap) => string[]> = {
-    TRANSIENT: (model, query) => {
-        const tid = String(untag(query.getStr("transientId")));
-        return model.bodies.has(tid) || model.entities.has(tid) ? [tid] : [];
-    },
-    NOTHING: () => [],
-    EVERYTHING: (model, query) => {
-        const found = model.everything(kindsOf(query));
-        if (query.getStr("bodyType") === undefined) return found;
-        const allowed = enumNames(query.getStr("bodyType"));
-        return found.filter((tid) => allowed.includes(model.owner(tid)!.bodyType));
-    },
-    UNION: (model, query) => unique(items(query.getStr("subqueries")).flatMap((each) => evaluateQuery(model, each))),
-    INTERSECTION: (model, query) => {
-        const sets = items(query.getStr("subqueries")).map((each) => evaluateQuery(model, each));
-        if (!sets.length) return [];
-        const rest = sets.slice(1).map((each) => new Set(each));
-        return sets[0]!.filter((tid) => rest.every((each) => each.has(tid)));
-    },
-    SUBTRACTION: (model, query) => {
-        const removed = new Set(subquery(model, query, "query2"));
-        return subquery(model, query, "query1").filter((tid) => !removed.has(tid));
-    },
-    CREATED_BY: (model, query) => {
-        const prefix = idParts(query.getStr("featureId"));
-        return model.everything(kindsOf(query)).filter((tid) => startsWith(model.creator(tid), prefix));
-    },
-    SKETCH_REGION: (model, query) => {
-        const found = model.sketches.get(keyOfId(idParts(query.getStr("featureId"))));
-        if (found === undefined) return [];
-        return [...(boolean(query.getStr("filterInnerLoops")) ? found.inner : found.regions)];
-    },
-    CAP_ENTITY: (model, query) => {
-        const prefix = idParts(query.getStr("featureId"));
-        const cap = enumName(query.getStr("capType")) ?? "EITHER";
-        const roles = cap === "START" ? ["start"] : cap === "END" ? ["end"] : ["start", "end"];
-        let kinds = kindsOf(query);
-        if (kinds === ENTITY_TYPES) kinds = ["FACE"];
-        return model.everything(kinds).filter((tid) => {
-            const entity = model.entities.get(tid);
-            return entity !== undefined && roles.includes(entity.role ?? "") && startsWith(entity.createdBy, prefix);
-        });
-    },
-    BODY_TYPE: (model, query) => {
-        const allowed = enumNames(query.getStr("bodyType"));
-        return subquery(model, query).filter((tid) => allowed.includes(model.owner(tid)!.bodyType));
-    },
-    ENTITY_FILTER: (model, query) => {
-        const kinds = kindsOf(query);
-        return subquery(model, query).filter((tid) => kinds.includes(model.kind(tid)!));
-    },
-    OWNED_BY_PART: (model, query) => {
-        const owners = unique(subquery(model, query, "part").flatMap((tid) => model.owner(tid)?.tid ?? []));
-        const kinds = kindsOf(query);
-        const found: string[] = [];
-        for (const owner of owners) {
-            const body = model.bodies.get(owner)!;
-            for (const kind of SUB_KINDS) if (kinds.includes(kind)) found.push(...entitiesOf(body, kind));
-            if (kinds.includes("BODY") && query.getStr("entityType") !== undefined) found.push(owner);
-        }
-        if (query.getStr("subquery") === undefined) return found;
-        const allowed = new Set(found);
-        return subquery(model, query).filter((tid) => allowed.has(tid));
-    },
-    OWNER_PART: (model, query) => unique(subquery(model, query, "query").map((tid) => model.owner(tid)!.tid)),
-    SKETCH_OBJECT_FILTER: (model, query) => {
-        const wanted = enumName(query.getStr("sketchObjectFilter")) === "YES";
-        return subquery(model, query).filter((tid) => (model.owner(tid)!.sketch !== undefined) === wanted);
-    },
-    CONSTRUCTION_FILTER: (model, query) => {
-        const wanted = enumName(query.getStr("constructionFilter")) === "YES";
-        return subquery(model, query).filter((tid) => model.owner(tid)!.construction === wanted);
-    },
-    NTH_ELEMENT: (model, query) => {
-        const found = subquery(model, query);
-        let n = Math.trunc(number(query.getStr("n")));
-        if (n < 0) n += found.length;
-        return n >= 0 && n < found.length ? [found[n]!] : [];
-    },
-    GEOMETRY: (model, query) => {
-        const wanted = enumNames(query.getStr("geometryType"));
-        return subquery(model, query).filter((tid) => wanted.includes(geometryType(model, tid) ?? ""));
-    },
-    CONTAINS_POINT: (model, query) => {
-        const point = vec3(query.getStr("point"));
-        return subquery(model, query).filter((tid) => {
-            const entity = model.entities.get(tid);
-            if (entity !== undefined) return model.solids.distance(entity.kind, entity.handle, point) < POINT_TOLERANCE;
-            const { shape, coordSystem: system } = model.bodies.get(tid)!;
-            if (shape === undefined) return system !== undefined && norm(sub(system[0], point)) < POINT_TOLERANCE;
-            if (shape.solid !== undefined) return model.solids.holds(shape.solid, point, POINT_TOLERANCE);
-            const near = (kind: EntityKind, handles: readonly number[]) =>
-                handles.some((handle) => model.solids.distance(kind, handle, point) < POINT_TOLERANCE);
-            return near("FACE", shape.faces) || near("EDGE", shape.edges) || near("VERTEX", shape.vertices);
-        });
-    }
-};
-
-const SURFACE_TYPES = { plane: "PLANE", cylinder: "CYLINDER", cone: "CONE", sphere: "SPHERE", torus: "TORUS", other: "OTHER_SURFACE" } as const;
-
-/** A face's or edge's `GeometryType`. */
-export function geometryType(model: GeometryModel, tid: string): string | undefined {
-    const entity = model.entities.get(tid);
-    if (entity?.kind === "FACE") return SURFACE_TYPES[model.solids.surface(entity.handle).type];
-    return entity?.kind === "EDGE" ? model.solids.edgeType(entity.handle) : undefined;
-}
-
-// Sketches
 
 /**
  * A solved sketch as geometry, as Onshape makes it: a wire body of its curves on its plane, and a sheet body of the
@@ -552,186 +50,39 @@ function solveSketch(model: GeometryModel, sketchId: FeatureId, sketch: Sketch):
     const recorded = new RecordedSketch(sketch);
     const edges = recorded.curves.map((curve) => model.solids.edge(toPiece(curve), frame));
     const points = recorded.points.map((p) => add(origin, add(scale(x, p[0]), scale(frame.y, p[1]))));
-    if (edges.length || points.length) model.addBody("WIRE", model.solids.loose([], edges, points), sketchId, { sketch: sketchId });
+    let wires: readonly string[] = [];
+    if (edges.length || points.length) {
+        const names = new Map<string, string>();
+        recorded.curves.forEach(({ id }, i) => {
+            names.set(`EDGE${edges[i]!}`, id);
+            const [start, end] = model.solids.ends(edges[i]!);
+            if (start !== undefined) names.set(`VERTEX${start}`, `${id}.start`);
+            if (end !== undefined) names.set(`VERTEX${end}`, `${id}.end`);
+        });
+        const shape = model.solids.loose([], edges, points);
+        recorded.pointIds.forEach((id, i) => names.set(`VERTEX${shape.vertices.at(i - points.length)!}`, id));
+        const lineage = (kind: EntityKind, handle: number) => {
+            const name = names.get(kind + handle);
+            return name === undefined ? undefined : { sketchEntity: name };
+        };
+        wires = model.addBody("WIRE", shape, sketchId, { sketch: sketchId, lineage }).edges;
+    }
     const regions = sketchRegions(recorded.curves.filter((curve) => !curve.construction));
     let ids: readonly string[] = [];
     if (regions.length) {
         const faces = regions.map((region) => model.solids.regionFace(region, frame));
-        ids = model.addBody("SHEET", model.solids.loose(faces, []), sketchId, { sketch: sketchId, lineage: () => ({ role: "region" }) }).faces;
+        ids = model.addBody("SHEET", model.solids.loose(faces, []), sketchId, {
+            sketch: sketchId,
+            lineage: (kind, handle) => ({ role: "region", ...(kind === "EDGE" ? { parents: () => curvesAlong(model, wires, handle) } : {}) })
+        }).faces;
     }
-    model.sketches.set(keyOfId(sketchId), { regions: [...ids], inner: ids.filter((_, i) => !regions[i]!.nested), plane: [origin, normal, x] });
+    model.sketches.set(keyOfId(sketchId), { id: sketchId, regions: [...ids], inner: ids.filter((_, i) => !regions[i]!.nested), plane: [origin, normal, x] });
 }
 
-// Operations
-
-function faces(model: GeometryModel, tids: readonly string[]): number[] {
-    const found = tids.flatMap((tid) => {
-        const entity = model.entities.get(tid);
-        return entity?.kind === "FACE" ? [entity.handle] : [];
-    });
-    if (!found.length) throw new OperationError("Select faces to extrude or revolve");
-    return found;
-}
-
-/** The planes of the faces an extrude or revolve starts at, and of those it ends at. */
-interface Caps {
-    start: [Vec3, Vec3][];
-    end: [Vec3, Vec3][];
-}
-
-/** Adds what an extrude or revolve made, a body per solid, with their caps marked. */
-function newSolids(model: GeometryModel, op: FeatureId, made: readonly number[], caps: Caps): void {
-    const role = (face: number) => (["start", "end"] as const).find((each) => caps[each].some((cap) => model.solids.isOnPlane(face, ...cap)));
-    for (const solid of made) model.addBody("SOLID", model.solids.shapeOf(solid), op, { lineage: (kind, handle) => (kind === "FACE" ? { role: role(handle) } : undefined) });
-}
-
-/** The planes sketch regions or faces are on, moved by `move`. */
-function planesOf(model: GeometryModel, handles: readonly number[], move: (p: Vec3) => Vec3): [Vec3, Vec3][] {
-    return handles.map((handle) => {
-        const surface = model.solids.surface(handle);
-        if (surface.type !== "plane") throw new OperationError("Only planar faces can be extruded or revolved");
-        const origin = move(surface.origin);
-        return [origin, sub(move(add(surface.origin, surface.normal)), origin)];
-    });
-}
-
-/** Extrudes faces `endDepth` along `direction`, and `startDepth` back from them. */
-function extrude(model: GeometryModel, op: FeatureId, faceIds: string[], direction: Vec3, endDepth: number, startDepth: number): void {
-    direction = unit(direction);
-    if (Math.abs(endDepth + startDepth) < 1e-12) throw new OperationError("An extrude's depth is zero");
-    const from = faces(model, faceIds);
-    const along = (depth: number) => planesOf(model, from, (p) => add(p, scale(direction, depth)));
-    newSolids(model, op, model.solids.extrude(from, direction, startDepth, endDepth), { start: along(-startDepth), end: along(endDepth) });
-}
-
-function revolve(model: GeometryModel, op: FeatureId, faceIds: string[], axis: [Vec3, Vec3], forward: number, back: number): void {
-    if (forward + back <= 0) throw new OperationError("A revolve's angle is zero");
-    const from = faces(model, faceIds);
-    const full = forward + back >= 2 * Math.PI - 1e-12;
-    const turned = (angle: number) => (full ? [] : planesOf(model, from, (p) => rotated(p, axis, angle)));
-    newSolids(model, op, model.solids.revolve(from, axis, back, forward), { start: turned(-back), end: turned(forward) });
-}
-
-/**
- * For the faces, edges, and vertices of a boolean's result: which input's each is (a piece of). A face's is one of
- * the inputs' on its surface; an edge's, from the two faces it's between; a vertex's, from where it is.
- */
-class History {
-    private readonly faceIds: Map<number, string>;
-    private readonly edges = new Map<string, Entity[]>();
-    private readonly vertices = new Map<string, string>();
-    private readonly claimed = new Set<string>();
-
-    constructor(
-        private readonly model: GeometryModel,
-        inputs: readonly Body[],
-        /** The inputs the result replaces, whose entities it keeps */
-        private readonly replaced: ReadonlySet<string>
-    ) {
-        const entities = (tids: readonly string[]) => tids.map((tid) => model.entities.get(tid)!);
-        this.faceIds = new Map(inputs.flatMap((body) => entities(body.faces).map((face): [number, string] => [face.handle, face.tid])));
-        for (const body of inputs) {
-            const around = model.solids.edgeFaces(body.shape!.solid!);
-            for (const edge of entities(body.edges)) {
-                const key = this.between(around.get(edge.handle) ?? []);
-                if (key !== undefined) this.edges.set(key, [...(this.edges.get(key) ?? []), edge]);
-            }
-            for (const vertex of entities(body.vertices)) {
-                const key = placeKey(model.solids.vertex(vertex.handle));
-                if (!this.vertices.has(key)) this.vertices.set(key, vertex.tid);
-            }
-        }
-    }
-
-    /** Runs one step of the boolean, whose result's faces then stand for the inputs' they came from. */
-    step(kind: BooleanKind, a: number, b: number): number {
-        const { solid, origins } = this.model.solids.boolean(kind, a, b);
-        for (const [face, from] of origins) {
-            const tid = this.faceIds.get(from);
-            if (tid !== undefined) this.faceIds.set(face, tid);
-        }
-        return solid;
-    }
-
-    private between(faces: readonly number[]): string | undefined {
-        const tids = faces.map((face) => this.faceIds.get(face));
-        return tids.length === 0 || tids.includes(undefined) ? undefined : tids.sort().join();
-    }
-
-    lineage(solid: number): (kind: EntityKind, handle: number) => Lineage | undefined {
-        const around = this.model.solids.edgeFaces(solid);
-        return (kind, handle) => {
-            const tid = this.origin(kind, handle, around);
-            const from = tid === undefined ? undefined : this.model.entities.get(tid);
-            if (from === undefined) return undefined;
-            const keeps = this.replaced.has(from.body) && !this.claimed.has(from.tid);
-            this.claimed.add(from.tid);
-            return { createdBy: from.createdBy, ...(keeps ? { tid: from.tid } : {}) };
-        };
-    }
-
-    private origin(kind: EntityKind, handle: number, around: ReadonlyMap<number, number[]>): string | undefined {
-        if (kind === "FACE") return this.faceIds.get(handle);
-        if (kind === "VERTEX") return this.vertices.get(placeKey(this.model.solids.vertex(handle)));
-        const key = this.between(around.get(handle) ?? []);
-        const middle = this.model.solids.middle(handle);
-        return this.edges.get(key ?? "")?.find((edge) => this.model.solids.distance("EDGE", edge.handle, middle) < POINT_TOLERANCE)?.tid;
-    }
-}
-
-function placeKey(p: Vec3): string {
-    return p.map((c) => Math.round(c / POINT_TOLERANCE)).join();
-}
-
-function booleanOperation(model: GeometryModel, op: FeatureId, operation: string | undefined, tools: string[], targets: string[], keepTools: boolean): void {
-    const solidsOf = (tids: string[]) =>
-        tids.flatMap((tid) => {
-            const body = model.bodies.get(tid);
-            return body?.bodyType === "SOLID" && body.shape?.solid !== undefined ? [body] : [];
-        });
-    const toolBodies = solidsOf(tools);
-    const targetBodies = solidsOf(targets);
-    if (!toolBodies.length) throw new OperationError("Select solid bodies for the boolean's tools");
-    if (operation === "UNION") {
-        const group = [...toolBodies, ...targetBodies.filter((body) => !toolBodies.includes(body))];
-        if (group.length >= 2) combine(model, op, operation, group, new Set(group.map((body) => body.tid)), group[0]);
-    } else if (operation === "SUBTRACTION") {
-        if (!targetBodies.length) throw new OperationError("Select solid bodies for the subtraction's targets");
-        const consumed = keepTools ? [] : toolBodies.filter((tool) => !targetBodies.includes(tool)).map((tool) => tool.tid);
-        for (const target of targetBodies) combine(model, op, operation, [target, ...toolBodies], new Set([target.tid, ...consumed]), target);
-        for (const tid of consumed) model.removeBody(tid);
-    } else if (operation === "INTERSECTION") {
-        if (toolBodies.length < 2) throw new OperationError("Select at least two bodies to intersect");
-        combine(model, op, operation, toolBodies, new Set(toolBodies.map((body) => body.tid)), undefined);
-    } else {
-        throw new OperationError(`Boolean ${operation} isn't supported`);
-    }
-}
-
-/**
- * Combines bodies, each with what the ones before it made, replacing `replaced` with the result's pieces. The first
- * piece keeps `keep`'s identity and mate connectors.
- */
-function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: readonly Body[], replaced: ReadonlySet<string>, keep: Body | undefined): void {
-    const history = new History(model, group, replaced);
-    const solid = group.slice(1).reduce((made, body) => history.step(kind, made, body.shape!.solid!), group[0]!.shape!.solid!);
-    const pieces = model.solids.pieces(solid).map((piece) => ({ shape: model.solids.shapeOf(piece), lineage: history.lineage(piece) }));
-    const mates = [...model.bodies.values()].filter((body) => keep !== undefined && body.owner === keep.tid);
-    // A subtraction's tools are the caller's to remove, once every target is cut
-    for (const body of group) if (kind !== "SUBTRACTION" || body === keep) model.removeBody(body.tid);
-    pieces.forEach(({ shape, lineage }, i) => {
-        const kept = i === 0 && keep !== undefined ? { tid: keep.tid, properties: new Map(keep.properties) } : {};
-        model.addBody("SOLID", shape, i === 0 && keep !== undefined ? keep.createdBy : op, { ...kept, lineage });
-    });
-    for (const mate of mates) model.bodies.set(mate.tid, mate);
-}
-
-function constructionPlane(model: GeometryModel, op: FeatureId, origin: Vec3, normal: Vec3, x: Vec3, size = 0.15): void {
-    const half = size / 2;
-    const corners: [number, number][] = [[-half, -half], [half, -half], [half, half], [-half, half]];
-    const outer = corners.map((start, i) => ({ kind: "line" as const, start, end: corners[(i + 1) % 4]! }));
-    const face = model.solids.regionFace({ outer, holes: [], nested: false }, { origin, x, y: cross(normal, x), normal });
-    model.addBody("SHEET", model.solids.loose([face], []), op, { construction: true });
+/** The sketch curves a region's edge is along. */
+function curvesAlong(model: GeometryModel, curves: readonly string[], edge: number): string[] {
+    const { point } = model.solids.along(edge, 0.5);
+    return curves.filter((curve) => model.solids.distance("EDGE", model.entity(curve).handle, point) < POINT_TOLERANCE);
 }
 
 // Built-ins
@@ -746,16 +97,18 @@ function ids(model: GeometryModel, query: Value | undefined): string[] {
 }
 
 /** A built-in which runs an operation: what goes wrong is remembered on the model, and thrown as a regen error. */
-function operation(fn: (interp: Interpreter, model: GeometryModel, args: Value[]) => Value): Builtin {
+function operation(fn: Operation): Builtin {
     return (interp, args, at) => {
         const model = modelOf(args[0]);
         try {
-            return fn(interp, model, args);
+            return fn(interp, model, args, at);
         } catch (caught) {
             if (caught instanceof FSError) throw caught;
             const message = caught instanceof Error ? caught.message || caught.name : `brepkit failed (${String(caught)})`;
             model.errors.push(message);
-            throw new FSError(FSMap.of([["message", "REGEN_ERROR"], ["customMessage", message]]), at ? [`${at[0]}:${at[1]}`] : []);
+            const failed = new FSError(FSMap.of([["message", "REGEN_ERROR"], ["customMessage", message]]), at ? [`${at[0]}:${at[1]}`] : []);
+            failed.internal = true;
+            throw failed;
         }
     };
 }
@@ -769,44 +122,6 @@ function single(model: GeometryModel, query: Value | undefined, what: string): s
 function propertyKey(definition: FSMap): string {
     const type = enumName(definition.getStr("propertyType"));
     return type === "CUSTOM" ? `CUSTOM:${String(untag(definition.getStr("customPropertyId")))}` : type!;
-}
-
-function matches(value: Value, pattern: Value | undefined): boolean {
-    if (pattern === undefined) return true;
-    const patternTag = tagOf(pattern);
-    if (patternTag !== undefined && patternTag !== tagOf(value)) return false;
-    const plainPattern = untag(pattern);
-    const plainValue = untag(value);
-    if (plainPattern instanceof FSMap) {
-        if (!(plainValue instanceof FSMap)) return false;
-        return plainPattern.sortedItems().every(([k, v]) => equal(plainValue.get(k), v));
-    }
-    return true;
-}
-
-function surfaceDefinition(interp: Interpreter, model: GeometryModel, args: Value[]): Value {
-    const maker = makerOf(interp);
-    const tid = single(model, definitionOf(args, 1).getStr("face"), "face");
-    const entity = model.entities.get(tid);
-    if (entity?.kind !== "FACE") throw new OperationError("Select a face");
-    const surface = model.solids.surface(entity.handle);
-    const frame = (origin: Vec3, axis: Vec3): Value => maker.coordSystem(origin, perpendicular(axis), axis);
-    const make = (name: string, ...parts: Value[]): Value => maker.call("surfaceGeometry.fs", name, ...parts);
-    switch (surface.type) {
-        case "plane":
-            return maker.plane(surface.origin, surface.normal, perpendicular(surface.normal));
-        case "cylinder":
-            return make("cylinder", frame(surface.origin, surface.axis), maker.length(surface.radius));
-        case "cone":
-            // std's cone has its apex at the origin
-            return make("cone", frame(surface.apex, surface.axis), maker.angle(surface.halfAngle));
-        case "sphere":
-            return make("sphere", frame(surface.center, [0, 0, 1]), maker.length(surface.radius));
-        case "torus":
-            return make("torus", frame(surface.center, surface.axis), maker.length(surface.minorRadius), maker.length(surface.majorRadius));
-        case "other":
-            throw new OperationError("Evaluating this surface isn't supported");
-    }
 }
 
 const noop: Builtin = () => undefined;
@@ -844,9 +159,29 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         "setDimensionedEntities",
         "recordQuery",
         "setFeatureHiddenParameters",
-        "skipOrderDisambiguation"
+        "skipOrderDisambiguation",
+        "addManipulators",
+        "addAuxiliaryEntities",
+        "addReferenceCSysFrame",
+        "setPatternData",
+        "setFeaturePatternInstanceData",
+        "unsetFeaturePatternInstanceData",
+        "transferSubfeatureErrorDisplay"
     ]) {
         set(name, noop);
+    }
+    set("clearFeatureStatus", (_, args) => {
+        modelOf(args[0]).statuses.delete(keyOfId(idParts(args[1])));
+        return undefined;
+    });
+
+    // There are no tolerances or sheet metal, and no feature is in a feature pattern
+    set("getTolerantParameterIds", () => new FSMap());
+    set("queryContainsFlattenedSheetMetal", () => false);
+    set("isInFeaturePattern", () => false);
+    for (const name of ["getFullPatternTransform", "getRemainderPatternTransform"]) {
+        const rows = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((row) => new FSArray(row));
+        set(name, () => FSMap.of([["linear", new FSArray(rows)], ["translation", new FSArray([0, 0, 0])]]));
     }
 
     set("skSolve", (interp, args, at) => {
@@ -855,87 +190,143 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         if (!(sketch instanceof Sketch)) throw new FSError("Expected a sketch", at ? [`${at[0]}:${at[1]}`] : []);
         return operation((_, model) => {
             solveSketch(model, idParts(sketch.id), sketch);
+            model.lastOperation = idParts(sketch.id);
             return undefined;
         })(interp, [sketch.context], at);
     });
 
-    set(
-        "opExtrude",
-        operation((_, model, args) => {
-            const d = definitionOf(args);
-            const depth = (bound: string, value: Value | undefined): number => {
-                if (bound === "BLIND") return number(value);
-                if (bound === "THROUGH_ALL") return THROUGH_ALL;
-                throw new OperationError(`An extrude's ${bound} bound isn't supported`);
-            };
-            const end = depth(enumName(d.getStr("endBound")) ?? "BLIND", d.getStr("endDepth"));
-            const startBound = enumName(d.getStr("startBound"));
-            const start = startBound === undefined ? 0 : depth(startBound, d.getStr("startDepth"));
-            extrude(model, idParts(args[1]), ids(model, d.getStr("entities")), vec3(d.getStr("direction")), end, start);
-            return undefined;
-        })
-    );
-    set(
-        "opRevolve",
-        operation((_, model, args) => {
-            const d = definitionOf(args);
-            const forward = optionalNumber(d.getStr("angleForward"), 0);
-            const back = optionalNumber(d.getStr("angleBack"), 0);
-            revolve(model, idParts(args[1]), ids(model, d.getStr("entities")), line(d.getStr("axis")), forward, back);
-            return undefined;
-        })
-    );
-    set(
-        "opBoolean",
-        operation((_, model, args) => {
-            const d = definitionOf(args);
-            booleanOperation(
-                model,
-                idParts(args[1]),
-                enumName(d.getStr("operationType")),
-                ids(model, d.getStr("tools")),
-                ids(model, d.getStr("targets")),
-                boolean(d.getStr("keepTools"))
-            );
-            return undefined;
-        })
-    );
-    set(
-        "opMateConnector",
-        operation((_, model, args) => {
-            const d = definitionOf(args);
-            const owners = ids(model, d.getStr("owner"));
-            const owner = owners.length ? model.owner(owners[0]!)?.tid : undefined;
-            const system = coordSystem(d.getStr("coordSystem"));
-            model.addBody("MATE_CONNECTOR", undefined, idParts(args[1]), {
-                coordSystem: system,
-                ...(owner === undefined ? {} : { owner })
-            });
-            return undefined;
-        })
-    );
-    set(
-        "opDeleteBodies",
-        operation((_, model, args) => {
-            for (const tid of ids(model, definitionOf(args).getStr("entities"))) if (model.owner(tid)?.tid === tid) model.removeBody(tid);
-            return undefined;
-        })
-    );
-    set(
-        "opPoint",
-        operation((_, model, args) => {
-            const point = vec3(definitionOf(args).getStr("point"));
-            model.addBody("POINT", model.solids.loose([], [], [point]), idParts(args[1]), { construction: true });
-            return undefined;
-        })
-    );
-    set(
-        "opPlane",
-        operation((_, model, args) => {
-            constructionPlane(model, idParts(args[1]), ...plane(definitionOf(args).getStr("plane")));
-            return undefined;
-        })
-    );
+    const setOperation = (name: string, fn: Operation) =>
+        set(
+            name,
+            operation((interp, model, args, at) => {
+                const result = fn(interp, model, args, at);
+                model.lastOperation = idParts(args[1]);
+                return result;
+            })
+        );
+    setOperation("opExtrude", (_, model, args) => {
+        const d = definitionOf(args);
+        const depth = (bound: string, value: Value | undefined): number => {
+            if (bound === "BLIND") return number(value);
+            if (bound === "THROUGH_ALL") return THROUGH_ALL;
+            throw new OperationError(`An extrude's ${bound} bound isn't supported`);
+        };
+        const end = depth(enumName(d.getStr("endBound")) ?? "BLIND", d.getStr("endDepth"));
+        const startBound = enumName(d.getStr("startBound"));
+        const start = startBound === undefined ? 0 : depth(startBound, d.getStr("startDepth"));
+        extrude(model, idParts(args[1]), ids(model, d.getStr("entities")), vec3(d.getStr("direction")), end, start);
+        return undefined;
+    });
+    setOperation("opRevolve", (_, model, args) => {
+        const d = definitionOf(args);
+        for (const bound of ["startBound", "endBound"]) {
+            if ((enumName(d.getStr(bound)) ?? "BLIND") !== "BLIND" || optionalNumber(d.getStr(`${bound}Offset`), 0) !== 0) {
+                throw new OperationError("Only a revolve by angles is supported");
+            }
+        }
+        const end = optionalNumber(d.getStr("angleForward") ?? d.getStr("endBoundAngle"), 0);
+        const start = optionalNumber(d.getStr("angleBack") ?? d.getStr("startBoundAngle"), 0);
+        revolve(model, idParts(args[1]), ids(model, d.getStr("entities")), line(d.getStr("axis")), start, end);
+        return undefined;
+    });
+    setOperation("opBoolean", (_, model, args) => {
+        const d = definitionOf(args);
+        booleanOperation(
+            model,
+            idParts(args[1]),
+            enumName(d.getStr("operationType")),
+            ids(model, d.getStr("tools")),
+            ids(model, d.getStr("targets")),
+            boolean(d.getStr("keepTools"))
+        );
+        return undefined;
+    });
+    setOperation("opTransform", (_, model, args) => {
+        const d = definitionOf(args);
+        transformBodies(model, ids(model, d.getStr("bodies")), motion(d.getStr("transform")));
+        return undefined;
+    });
+    setOperation("opPattern", (_, model, args) => {
+        const d = definitionOf(args);
+        const names = items(d.getStr("instanceNames")).map((name) => String(untag(name)));
+        const motions = items(d.getStr("transforms")).map(motion);
+        if (names.length !== motions.length) throw new OperationError("A pattern needs a name for each transform");
+        const copyAttributes = d.getStr("copyPropertiesAndAttributes") === undefined || boolean(d.getStr("copyPropertiesAndAttributes"));
+        pattern(model, idParts(args[1]), ids(model, d.getStr("entities")), names.map((name, i) => ({ name, motion: motions[i]! })), copyAttributes);
+        return undefined;
+    });
+    setOperation("opFillet", (_, model, args) => {
+        const d = definitionOf(args);
+        for (const key of ["isVariable", "partialFilletBounds", "createDetachedSurface", "smoothCorners"]) {
+            if (boolean(d.getStr(key))) throw new OperationError(`A fillet's ${key} isn't supported`);
+        }
+        if ((enumName(d.getStr("crossSection")) ?? "CIRCULAR") !== "CIRCULAR") throw new OperationError("Only round fillets are supported");
+        const propagate = d.getStr("tangentPropagation") === undefined || boolean(d.getStr("tangentPropagation"));
+        fillet(model, idParts(args[1]), ids(model, d.getStr("entities")), number(d.getStr("radius")), propagate);
+        return undefined;
+    });
+    setOperation("opChamfer", (_, model, args) => {
+        const d = definitionOf(args);
+        const type = enumName(d.getStr("chamferType"));
+        // Two offsets, or an angle, are measured from one of an edge's faces, and which one Onshape takes isn't known
+        if (type !== "EQUAL_OFFSETS") throw new OperationError(`A chamfer by ${type} isn't supported`);
+        chamfer(model, idParts(args[1]), ids(model, d.getStr("entities")), number(d.getStr("width")), boolean(d.getStr("tangentPropagation")));
+        return undefined;
+    });
+    setOperation("opSplitPart", (_, model, args) => {
+        const d = definitionOf(args);
+        const tool = d.getStr("tool");
+        if (boolean(d.getStr("useTrimmed"))) throw new OperationError("Splitting by a face's own boundary isn't supported");
+        const tools = field(tool, "queryType") === undefined ? [] : ids(model, tool);
+        const face = tools.map((tid) => model.bodies.get(tid)?.faces[0] ?? tid)[0];
+        const surface = face === undefined ? undefined : model.solids.surface(model.entity(face).handle);
+        if (face !== undefined && surface?.type !== "plane") throw new OperationError("Only splitting by a plane is supported");
+        const [origin, normal] = surface?.type === "plane" ? [surface.origin, surface.normal] : plane(tool);
+        const keep = (enumName(d.getStr("keepType")) ?? "KEEP_ALL") as "KEEP_ALL" | "KEEP_FRONT" | "KEEP_BACK";
+        splitBodies(model, idParts(args[1]), ids(model, d.getStr("targets")), origin, normal, keep);
+        if (!boolean(d.getStr("keepTools"))) for (const tid of tools) if (model.bodies.has(tid)) model.removeBody(tid);
+        return undefined;
+    });
+    setOperation("opOffsetWire", (_, model, args) => {
+        const d = definitionOf(args);
+        const offsets = [optionalNumber(d.getStr("offset1"), 0), optionalNumber(d.getStr("offset2"), 0)];
+        const [outward, inward] = boolean(d.getStr("flip")) ? [offsets[1]!, offsets[0]!] : [offsets[0]!, offsets[1]!];
+        offsetWire(model, idParts(args[1]), ids(model, d.getStr("edges")), vec3(d.getStr("normal")), outward, inward, boolean(d.getStr("makeRegions")));
+        return undefined;
+    });
+    setOperation("opMateConnector", (_, model, args) => {
+        const d = definitionOf(args);
+        const owners = ids(model, d.getStr("owner"));
+        const owner = owners.length ? model.owner(owners[0]!)?.tid : undefined;
+        const system = coordSystem(d.getStr("coordSystem"));
+        model.addBody("MATE_CONNECTOR", undefined, idParts(args[1]), {
+            coordSystem: system,
+            ...(owner === undefined ? {} : { owner })
+        });
+        return undefined;
+    });
+    setOperation("opDeleteBodies", (_, model, args) => {
+        for (const tid of ids(model, definitionOf(args).getStr("entities"))) if (model.owner(tid)?.tid === tid) model.removeBody(tid);
+        return undefined;
+    });
+    setOperation("opPolyline", (_, model, args) => {
+        const d = definitionOf(args);
+        if (d.getStr("bendRadii") !== undefined) throw new OperationError("A polyline's bends aren't supported");
+        const points = items(d.getStr("points")).map((point) => vec3(point));
+        if (points.length < 2) throw new OperationError("A polyline needs at least two points");
+        const edges = points.slice(1).map((end, i) => model.solids.line(points[i]!, end));
+        model.addBody("WIRE", model.solids.loose([], edges), idParts(args[1]));
+        return undefined;
+    });
+    setOperation("opPoint", (_, model, args) => {
+        const point = vec3(definitionOf(args).getStr("point"));
+        model.addBody("POINT", model.solids.loose([], [], [point]), idParts(args[1]), { construction: true });
+        return undefined;
+    });
+    setOperation("opPlane", (_, model, args) => {
+        constructionPlane(model, idParts(args[1]), ...plane(definitionOf(args).getStr("plane")));
+        return undefined;
+    });
 
     set(
         "evaluateQuery",
@@ -952,7 +343,11 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
         "evaluateQueryCount",
         operation((_, model, args) => evaluateQuery(model, definitionOf(args, 1).getStr("query")).length)
     );
-    set("evSurfaceDefinition", operation(surfaceDefinition));
+    for (const [name, evaluate] of evaluations()) set(name, operation(evaluate));
+    set(
+        "lastOperationId",
+        operation((_, model) => new FSArray([...model.lastOperation]))
+    );
 
     set(
         "setProperty",
@@ -992,6 +387,13 @@ export function geometryBuiltins(base: ReadonlyMap<string, Builtin>): ReadonlyMa
                 if (attribute !== undefined) model.attributes.push({ entity: tid, name, value: attribute });
             }
             return undefined;
+        })
+    );
+    set(
+        "getAllAttributes",
+        operation((_, model, args) => {
+            const [entity] = ids(model, definitionOf(args, 1).getStr("entity"));
+            return FSMap.of(model.attributes.flatMap((each): [string, Value][] => (each.entity === entity && each.name !== undefined ? [[each.name, each.value]] : [])));
         })
     );
     set(

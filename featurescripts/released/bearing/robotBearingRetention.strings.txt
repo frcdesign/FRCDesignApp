@@ -1,0 +1,67 @@
+Generated from robotBearingRetention.fs by `fs gen` -- DO NOT EDIT
+
+Robot bearing retention
+=======================
+Retain a bearing with a hat or screws.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Retention type: Hat | Screws
+    Hat type: COTS | Standard hat | Custom hat
+    Screws type: Standard screws | Custom screws
+    [Selections]
+        Bearing edge to place retention
+        Flip primary axis
+        Reorient secondary axis
+        Angle reference
+        Angle
+        Opposite direction
+    [Bearing hat]
+        First mounting location
+        Second mounting location
+        Connect mounting locations
+        Hat: Vendor | Bore | Center to center | Style
+        Hat centers: 1.25 in | 1.5 in | 2 in
+        Cut mounting holes
+    [Screws]
+        Screw locations
+        Screw count: 2 | 3
+        Override hole circle
+        Hole circle diameter
+    [Mounting holes]
+        Hole table: Hole type | Fastener fit | Threads/inch
+        Hole table: Fastener fit
+        Hole table: Hole type | Fastener fit | Threads/inch
+        Hole diameter
+        Tap drill diameter
+    Auto assembly
+        "Declare a screw in each hole, for FRCDesign's Auto Assembly to insert."
+    [Auto assembly]
+        Screw: Vendor | Head | Finish | Length
+            "Automatic lets Auto Assembly choose each screw's length from what its hole goes through."
+        Nut: Nut vendor | Nut
+            "The nut on each screw, where it comes out the far side."
+
+Messages
+    error:   Select a bearing edge to use.
+    error:   The bearing edge must belong to a solid part.
+    error:   The bearing edge must be adjacent to a single hole.
+    error:   This hat is for a different bearing. Choose a <fitting> hat.
+    info:    FRCDesign's library doesn't have this hat yet, so it isn't declared for Auto Assembly.
+    error:   Select locations for the screws.
+    info:    FRCDesign's fasteners have no #10-24 screws, so the screws aren't declared.
+    info:    Parameters have been overridden. Check input.  (Onshape's)
+    error:   Select a location for the first mounting hole.
+    error:   Select a location for the second mounting hole.
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Messages from core/coreUtils.fs
+    error:   Parts or Surfaces must be present in the Part Studio.  (Onshape's)
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.

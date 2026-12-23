@@ -78,10 +78,10 @@ evaluates an expression from the command line, in std's scope or a file's (`-m`)
 Tests of geometry pass `{ geometry: true }` as the evaluator's third argument, after `await loadGeometryKernel()`
 (`fs/src/eval/geometry-node.ts`), which loads brepkit. Then
 operations, queries and evaluations model real geometry, as `fs render` builds parts with them (see
-[rendering.md](rendering.md)): sketches with their regions and inner loops, extrude, revolve, union, subtraction and
-intersection, mate connectors, properties and attributes. `buildFeature` (`fs/src/eval/build-part.ts`) builds a
+[rendering.md](rendering.md#how-it-works), which lists what's modeled). `buildFeature` (`fs/src/eval/build-part.ts`) builds a
 feature in a new Part Studio and returns its model, whose parts' shapes a test can measure (`volume` and
-`bounds` of `model.solids`). `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
+`bounds` of `model.solids`). `runFeature` (`fs/src/cli/run-feature.ts`) runs one with its dialog's defaults, its
+editing logic, and a scene's selections. `fs/tests/geometry.test.ts` tests the geometry on FeatureScript of its own, along with the STEP files and
 thumbnails `fs render` writes. `fs/tests/step-reader.ts` reads STEP files back with
 OpenCascade, and `fs/tests/regions.test.ts` tests the regions sketches bound.
 `fs/tests/featurescript/part-sets-geometry.test.ts` builds the part sets' bearings and

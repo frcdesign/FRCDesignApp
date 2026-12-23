@@ -1,0 +1,75 @@
+Generated from multiExtrude.fs by `fs gen` -- DO NOT EDIT
+
+Multi extrude
+=============
+Extrude distinct faces as new parts even when they're adjacent to each other.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Creation type
+    Creation type
+    Faces and sketch regions to extrude
+    Sketch curves to extrude
+    Faces and sketch regions to extrude
+    Mid plane
+    Thickness 1
+    Flip wall
+    Thickness 2
+    Thickness
+    End type
+    Opposite direction
+    Depth
+    Up to face
+    Up to surface or part
+    Up to vertex or mate connector
+    Offset distance
+        Column: Has offset
+    Offset distance
+    Opposite direction
+        Column: Offset opposite direction
+    Direction
+    [Direction]
+        Extrude direction
+    Starting offset
+    [Starting offset]
+        Starting offset bound
+        Depth
+            Column: Starting offset depth
+        Opposite direction
+            Column: Starting offset opposite direction
+        Entity
+            Column: Starting offset entity
+    Symmetric
+    Draft
+    Draft angle
+    Opposite direction
+        Column: Draft opposite direction
+    Second end position
+    [Second end position]
+        End type
+            Column: Second end type
+        Opposite direction
+            Column: Second opposite direction
+        Depth
+            Column: Second depth
+        Up to face
+            Column: Second up to face
+        Up to surface or part
+            Column: Second up to surface or part
+        Up to vertex or mate connector
+            Column: Second up to vertex or mate connector
+        Offset distance
+            Column: Second direction has offset
+        Offset distance
+            Column: Second offset distance
+        Opposite direction
+            Column: Second offset opposite direction
+        Draft
+            Column: Second draft
+        Draft angle
+            Column: Second draft angle
+        Opposite direction
+            Column: Second draft opposite direction
+
+Messages
+    error:   Select face or sketch region to extrude.  (Onshape's)

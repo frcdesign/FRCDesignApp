@@ -17,30 +17,22 @@ Unreleased.
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot edit | feature name |
-| Edit parts directly: change holes' diameters or tap them, or delete pockets. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotEdit.strings.txt](robotEdit.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Holes to modify | A face of each hole. |
-| Pockets to delete | A face of each pocket. Every face tangent to it is deleted too. |
+### Hidden parameters
 
 None are hidden. Hole diameter is set by editing logic from the hole table, and can be overridden.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select holes to modify. | error | no Holes to modify | `holes` |
-| Some selected faces aren't holes. | error | a selected cylinder faces away from its axis (a boss or shaft) | `holes`; the faces |
-| Counterbored and countersunk holes can't be modified. | error | a hole std's Hole made counterbored or countersunk | `holes`; the hole |
-| Failed to change the hole's diameter. | error | `opOffsetFace` fails (with its error display) | `holes`, `holeDiameter`; the hole |
-| Select pockets to delete. | error | no Pockets to delete | `pockets` |
-| Failed to delete pocket. | error | `opDeleteFace` fails (with its error display) | `pockets`; the faces it was to delete |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select holes to modify. | no Holes to modify | `holes` |
+| Some selected faces aren't holes. | a selected cylinder faces away from its axis (a boss or shaft) | `holes`; the faces |
+| Counterbored and countersunk holes can't be modified. | a hole std's Hole made counterbored or countersunk | `holes`; the hole |
+| Failed to change the hole's diameter. | `opOffsetFace` fails (with its error display) | `holes`, `holeDiameter`; the hole |
+| Select pockets to delete. | no Pockets to delete | `pockets` |
+| Failed to delete pocket. | `opDeleteFace` fails (with its error display) | `pockets`; the faces it was to delete |
 
 ## How it works
 

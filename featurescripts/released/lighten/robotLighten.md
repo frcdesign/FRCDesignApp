@@ -44,16 +44,9 @@ Unreleased.
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot lighten | feature name |
-| Quickly and robustly cut lightening patterns into parts. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotLighten.strings.txt](robotLighten.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Exact pockets | If false, created pockets will be adjusted a slight amount in order to prevent issues with non-manifold geometry. |
+### Hidden parameters
 
 None are hidden.
 
@@ -63,36 +56,36 @@ Errors show what's at fault in red, with the failed operation's own error displa
 where they come up, and show only once it's done; of several, the last of the most severe shows (see the style guide's
 "An id has one status at a time").
 
-| Message | Kind | When | Highlights | Closest std error |
-| --- | --- | --- | --- | --- |
-| Select a face to lighten. | error | no face to lighten | `face` | Select faces to mirror. |
-| Select faces to ignore. | error | Ignore faces is on, with none selected | `ignoredFaces` | Select faces to remove. |
-| Select bodies to cut. | error | Cut additional bodies is on, with no body selected but the face's part | `additionalBodies` | Select parts to copy. |
-| Override faces must be adjacent to the face to lighten. | error | a wall override's faces share no edge with the face to lighten | its Faces, the faces | Reference face must be adjacent to ruled surface path. |
-| Face to lighten must be parallel to the ribs. | error | a rib's sketch (as it'll be relative to the face, in a mirror or pattern) isn't parallel to the face | `face`, the rib parameters, the face and those ribs | Limit face must be parallel to face being moved. |
-| Cannot find a part to lighten where the feature is mirrored or patterned. | error | mirrored or patterned onto another part, there's no part with a face where the face goes | `face`, the face | Cannot find a unique, planar wall to split. |
-| Failed to extrude face to lighten, check input. | error | extruding the face fails | `face`, `depth`, the face | Failed to extrude selections, check input. |
-| Failed to ignore selected regions, check input. | error | extruding or cutting the regions to ignore fails | `ignoredFaces`, the regions | Failed to extrude selections, check input. |
-| Regions to ignore cover the whole face to lighten. | error | nothing's left of the pockets after cutting them (before the walls, or after rounding, without walls around them) | `ignoredFaces`, the face and the regions | The parts either do not intersect or are totally contained. |
-| Could not offset override faces as requested. | error | moving an override's sides fails | that override's parameters and faces, and the offset's error display | Could not offset selected faces as requested. |
-| Failed to create walls along highlighted faces. | error | moving the pockets' ends and sides along faces to ignore out fails | `wallThickness`, `filletRadius` (and `wallOverrides`), and those faces | Could not offset selected faces as requested. |
-| Failed to create walls around highlighted holes. | error | splitting the holes off the pockets fails | the same, and the holes' faces and edges on the face (or the face, if they're gone) | Could not pattern selected parts. |
-| Failed to fillet inside corners of walls. | error | the hair fillet on the pockets' concave edges and the holes' corners fails | the same, the edges, and the fillet's error display | Failed to fillet selections. |
-| Wall thickness is too large, decrease the value. | error | hollowing the pockets (their outlines) fails; "Wall thickness plus fillet radius is too large, decrease them." with Fillet corners | the same, and the face | Selected offset is too large, decrease the value. |
-| Wall thickness is too large for highlighted holes, decrease the value. | error | growing the holes fails; with Fillet corners, as above | the same, and the faces and edges on the face of the holes which fail to grow on their own (`holesFailingGrowth`) | Selected offset is too large, decrease the value. |
-| Failed to create pocket inside highlighted walls. | error | enclosing a hollowed pocket fails | the same, and that pocket | Failed to create a part from enclosed region. |
-| Walls around highlighted holes would make a non-manifold part. Try toggling the exact pockets option. | error | cutting the grown holes fails (`holesFailingCut` finds which) | the same and `exactPockets`, and those holes' faces and edges on the face, and the holes they meet | Boolean operation would result in non-manifold body. |
-| Failed to cut walls around holes from pockets. | error | cutting the grown holes fails, and no hole's cut fails on its own or after another's | the same, and the face | Boolean operation failed to return a valid part. |
-| Walls do not enclose a region for pockets, decrease the value. | error | hollowing encloses nothing: every pocket's narrower than twice the walls; "decrease them." with Fillet corners | the same, and the hollowed pockets | Selections do not enclose a region. |
-| Failed to create a rib from highlighted edge. | error | a rib's extrude, thicken, or cylinder fails | that rib's group's parameters, and its edge | Failed to create a rib from a selected profile. |
-| Failed to cut ribs from pockets. Try toggling the exact pockets option. | error | cutting them fails (as where a rib exactly meets a wall) | the rib parameters and `exactPockets`, and the ribs | Failed to merge ribs into parts. |
-| Walls and ribs do not leave room for pockets. | error | the ribs leave nothing of the pockets | the wall, fillet, and rib parameters, and the face and ribs (what was cut is used up) | Selections do not enclose a region. |
-| Failed to fillet highlighted pocket corner. | warning | a corner's fillet fails, and neither side next to it has another corner to round across to: it's left sharp | `filletRadius`, and the corner | Failed to fillet selections. |
-| Failed to fillet highlighted pocket. | warning | a full round across a failed corner's narrow side fails: the corner's left sharp, and the fillet it deleted is put back | `filletRadius`, the corner and the side | Failed to fillet selections. |
-| Could not offset pockets to fillet radius. Try toggling the exact pockets option. | warning | growing the rounded pockets back fails (as for a sliver left where walls and ribs exactly meet): they're cut smaller, by the fillet radius (the growth's error is copied for its display, then cleared, so it doesn't fail the feature) | `filletRadius` and `exactPockets`, the pockets, and the growth's error display | Could not offset selected faces as requested. |
-| Failed to cut pockets from part. Try toggling the exact pockets option. | error | cutting them from the part and the bodies to cut fails (with `booleanBodies`'s own message for sheet metal it can't cut) | `face` and `exactPockets`, and the pockets | Boolean operation failed to return a valid part. |
-| Weight reduced by `<percent>`%. | info | the pockets are cut, by the volume of the part and the bodies to cut (shown if nothing was reported before it, or after it) | | none |
-| Some parts are loose. | info | the cut leaves pieces free (ribs which touch no wall or other rib): reported after the weight's, so it shows instead | the loose parts, in blue (debug entities) | Hole operation split part into multiple parts. |
+| Message | When | Highlights | Closest std error |
+| --- | --- | --- | --- |
+| Select a face to lighten. | no face to lighten | `face` | Select faces to mirror. |
+| Select faces to ignore. | Ignore faces is on, with none selected | `ignoredFaces` | Select faces to remove. |
+| Select bodies to cut. | Cut additional bodies is on, with no body selected but the face's part | `additionalBodies` | Select parts to copy. |
+| Override faces must be adjacent to the face to lighten. | a wall override's faces share no edge with the face to lighten | its Faces, the faces | Reference face must be adjacent to ruled surface path. |
+| Face to lighten must be parallel to the ribs. | a rib's sketch (as it'll be relative to the face, in a mirror or pattern) isn't parallel to the face | `face`, the rib parameters, the face and those ribs | Limit face must be parallel to face being moved. |
+| Cannot find a part to lighten where the feature is mirrored or patterned. | mirrored or patterned onto another part, there's no part with a face where the face goes | `face`, the face | Cannot find a unique, planar wall to split. |
+| Failed to extrude face to lighten, check input. | extruding the face fails | `face`, `depth`, the face | Failed to extrude selections, check input. |
+| Failed to ignore selected regions, check input. | extruding or cutting the regions to ignore fails | `ignoredFaces`, the regions | Failed to extrude selections, check input. |
+| Regions to ignore cover the whole face to lighten. | nothing's left of the pockets after cutting them (before the walls, or after rounding, without walls around them) | `ignoredFaces`, the face and the regions | The parts either do not intersect or are totally contained. |
+| Could not offset override faces as requested. | moving an override's sides fails | that override's parameters and faces, and the offset's error display | Could not offset selected faces as requested. |
+| Failed to create walls along highlighted faces. | moving the pockets' ends and sides along faces to ignore out fails | `wallThickness`, `filletRadius` (and `wallOverrides`), and those faces | Could not offset selected faces as requested. |
+| Failed to create walls around highlighted holes. | splitting the holes off the pockets fails | the same, and the holes' faces and edges on the face (or the face, if they're gone) | Could not pattern selected parts. |
+| Failed to fillet inside corners of walls. | the hair fillet on the pockets' concave edges and the holes' corners fails | the same, the edges, and the fillet's error display | Failed to fillet selections. |
+| Wall thickness is too large, decrease the value. | hollowing the pockets (their outlines) fails; "Wall thickness plus fillet radius is too large, decrease them." with Fillet corners | the same, and the face | Selected offset is too large, decrease the value. |
+| Wall thickness is too large for highlighted holes, decrease the value. | growing the holes fails; with Fillet corners, as above | the same, and the faces and edges on the face of the holes which fail to grow on their own (`holesFailingGrowth`) | Selected offset is too large, decrease the value. |
+| Failed to create pocket inside highlighted walls. | enclosing a hollowed pocket fails | the same, and that pocket | Failed to create a part from enclosed region. |
+| Walls around highlighted holes would make a non-manifold part. Try toggling the exact pockets option. | cutting the grown holes fails (`holesFailingCut` finds which) | the same and `exactPockets`, and those holes' faces and edges on the face, and the holes they meet | Boolean operation would result in non-manifold body. |
+| Failed to cut walls around holes from pockets. | cutting the grown holes fails, and no hole's cut fails on its own or after another's | the same, and the face | Boolean operation failed to return a valid part. |
+| Walls do not enclose a region for pockets, decrease the value. | hollowing encloses nothing: every pocket's narrower than twice the walls; "decrease them." with Fillet corners | the same, and the hollowed pockets | Selections do not enclose a region. |
+| Failed to create a rib from highlighted edge. | a rib's extrude, thicken, or cylinder fails | that rib's group's parameters, and its edge | Failed to create a rib from a selected profile. |
+| Failed to cut ribs from pockets. Try toggling the exact pockets option. | cutting them fails (as where a rib exactly meets a wall) | the rib parameters and `exactPockets`, and the ribs | Failed to merge ribs into parts. |
+| Walls and ribs do not leave room for pockets. | the ribs leave nothing of the pockets | the wall, fillet, and rib parameters, and the face and ribs (what was cut is used up) | Selections do not enclose a region. |
+| Failed to fillet highlighted pocket corner. | a corner's fillet fails, and neither side next to it has another corner to round across to: it's left sharp | `filletRadius`, and the corner | Failed to fillet selections. |
+| Failed to fillet highlighted pocket. | a full round across a failed corner's narrow side fails: the corner's left sharp, and the fillet it deleted is put back | `filletRadius`, the corner and the side | Failed to fillet selections. |
+| Could not offset pockets to fillet radius. Try toggling the exact pockets option. | growing the rounded pockets back fails (as for a sliver left where walls and ribs exactly meet): they're cut smaller, by the fillet radius (the growth's error is copied for its display, then cleared, so it doesn't fail the feature) | `filletRadius` and `exactPockets`, the pockets, and the growth's error display | Could not offset selected faces as requested. |
+| Failed to cut pockets from part. Try toggling the exact pockets option. | cutting them from the part and the bodies to cut fails (with `booleanBodies`'s own message for sheet metal it can't cut) | `face` and `exactPockets`, and the pockets | Boolean operation failed to return a valid part. |
+| Weight reduced by `<percent>`%. | the pockets are cut, by the volume of the part and the bodies to cut (shown if nothing was reported before it, or after it) | | none |
+| Some parts are loose. | the cut leaves pieces free (ribs which touch no wall or other rib): reported after the weight's, so it shows instead | the loose parts, in blue (debug entities) | Hole operation split part into multiple parts. |
 
 ## UI
 

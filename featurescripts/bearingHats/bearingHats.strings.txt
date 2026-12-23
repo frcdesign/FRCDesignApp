@@ -1,0 +1,23 @@
+Generated from bearingHats.fs by `fs gen` -- DO NOT EDIT
+
+Bearing hat
+===========
+A bearing hat from FRCDesign's library, seated at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | AndyMark | REV
+    Type: Retention | Mount
+    Style: Center | End
+    Bearing size: 1.125 in | 0.875 in
+    Center to center: 2 in | 1.5 in | 1.25 in | 1 in | 0.5 in
+
+Messages
+    error:   Selected vendor does not make this type of plate, change the type.
+    error:   Selected vendor does not make this style of hat, change the style.
+    error:   Selected vendor does not make this hat in this size, change the size.
+    error:   Selected vendor does not make this hat with these centers, change the centers.
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.

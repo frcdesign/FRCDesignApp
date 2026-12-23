@@ -63,7 +63,7 @@ function lengthOf(piece: Piece): number {
 }
 
 /** The point `t` (0 to 1) of the way along a line or arc; a spline's, along its points. */
-function pointAt(piece: Piece, t: number): Point {
+export function pointAt(piece: Piece, t: number): Point {
     if (piece.kind === "arc") {
         const angle = angleAt(piece.center, piece.start) + piece.sweep * t;
         return [piece.center[0] + piece.radius * Math.cos(angle), piece.center[1] + piece.radius * Math.sin(angle)];
