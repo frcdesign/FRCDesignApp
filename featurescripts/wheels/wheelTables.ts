@@ -1,32 +1,25 @@
 /**
- * FRCDesign's library wheels, generated for FRCDesignApp: each vendor's wheels, each built by its kind (`lib/kinds.ts`) from
- * dimensions measured off what `fs/src/cli/reduce-model.ts` reads of its vendor's STEP file.
+ * FRCDesign's library wheels, generated for FRCDesignApp: each vendor's wheels, each built by its kind (`lib/kinds.ts`)
+ * from the dimensions written out for its model there.
  *
  * The catalog is `catalog/<folder>.json`, one per folder of FRCDesign's Wheels document (`CatalogFile`), so each folder's
  * wheels are added on their own. The studio asks Vendor, Type, Bore, Size and Durometer, each offering only what's made
  * with the choices above it, and shown only where that's more than one (`LookupTable`). A vendor's wheels of one kind
  * share a Type: AndyMark's compliant wheels are its Flex Wheels.
- *
- * The STEP files aren't kept: `vendor/models/<model>.json` holds what's read from each. Download them into a folder, each
- * in a subfolder named for its vendor as the catalog's models name it, then refresh them with
- * `npx tsx featurescripts/wheels/wheelTables.ts measure <folder> [model...]`, each in a process of its own. Each takes
- * half a minute to a few minutes.
  */
 
 import { ConfiguredStudio, Input, LookupTable, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
-import { definitionFiles, modulePath, scriptArguments } from "../../fs/src/cli/definitions.ts";
+import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
-import type { Reduced } from "../../fs/src/cli/reduce-model.ts";
-import { KINDS, kindOf } from "./lib/kinds.ts";
+import { kindOf } from "./lib/kinds.ts";
 import { TREADS } from "./lib/treads.ts";
 import { publishedMass } from "./lib/weights.ts";
 
 export const FOLDER = dirname(modulePath(import.meta.url));
-export const MODELS_FOLDER = join(FOLDER, "vendor", "models");
 export const CATALOG_FOLDER = join(FOLDER, "catalog");
 
 const INCH = 25.4;
@@ -51,7 +44,7 @@ export interface CatalogWheel {
     partNumber?: string;
     /** The vendor's name for it. */
     name: string;
-    /** Its model in `vendor/models`, as `<vendor folder>/<file>` without `.step`. */
+    /** The vendor's model it's built after, as its kind lists it: `<vendor folder>/<file>`. */
     model: string;
     /** Its material, a key of `CatalogFile.materials`. */
     material: string;
@@ -134,90 +127,7 @@ const fraction = (inches: number): string => {
 const sizeId = (size: Size): string => `D${String(size.diameter).replace(".", "_")}_W${String(size.width).replace(".", "_")}${size.variant ? `_${size.variant}` : ""}`;
 const sizeName = (size: Size): string => `${size.diameter} in x ${fraction(size.width)} in${size.variant ? `, ${VARIANTS[size.variant]}` : ""}`;
 
-// Measuring the vendors' STEP files
-
-/** What's read of a model: its size (mm) and colour, and its reduction. */
-export interface ModelMeasurements extends Reduced {
-    diameter: number;
-    width: number;
-    color?: string;
-}
-
-const modelPath = (model: string): string => join(MODELS_FOLDER, `${model.replace("/", "-")}.json`);
-
-/** Measures one model's STEP file in `folder` (`<vendor folder>/<file>.step`), writing what's read to `MODELS_FOLDER`. */
-async function measureModel(folder: string, model: string): Promise<void> {
-    const { mkdirSync, readFileSync, writeFileSync } = await import("node:fs");
-    const { bounds, loadKernel, mainColor, readModel, reduceWithRollers } = await import("../../fs/src/cli/reduce-model.ts");
-    const oc = await loadKernel();
-    mkdirSync(MODELS_FOLDER, { recursive: true });
-    const start = Date.now();
-    const bytes = readFileSync(join(folder, `${model}.step`));
-    const shape = readModel(oc, bytes);
-    const [lo, hi] = bounds(oc, shape);
-    const color = mainColor(bytes.toString("latin1"));
-    const measured: ModelMeasurements = {
-        diameter: pyRound(Math.max(hi[0]! - lo[0]!, hi[1]! - lo[1]!), 3),
-        width: pyRound(hi[2]! - lo[2]!, 3),
-        ...(color ? { color } : {}),
-        ...reduceWithRollers(oc, shape)
-    };
-    writeFileSync(modelPath(model), jsonDumps(measured) + "\n");
-    const error = ((measured.reducedVolume / measured.volume - 1) * 100).toFixed(2);
-    console.log(`${model}: ${measured.diameter} x ${measured.width} mm, ${error}% of its volume, ${(Date.now() - start) / 1000} s`);
-}
-
-// V8 crashes OpenCascade now and then unless it compiles WebAssembly once, with TurboFan (see geometry-node.ts); set
-// from a running process, as geometry-node.ts sets them, these don't always take, so each measuring process starts with them
-const V8_FLAGS = ["--no-liftoff", "--no-wasm-tier-up", "--no-wasm-dynamic-tiering", "--no-wasm-lazy-compilation"];
-
-// Models measured at once, each in a process of its own (each takes a gigabyte or more: several measures at once, at more
-// each, crashed a 64 GB machine), and how many times one is tried
-const PROCESSES = 2;
-const TRIES = 3;
-
-/** Measures each model named, or every model, each in a process of its own (see reduce-model.ts), retrying crashes. */
-async function measure(folder: string, models: string[]): Promise<void> {
-    if (models.length === 1) return measureModel(folder, models[0]!);
-    const { spawn } = await import("node:child_process");
-    const queue = models.length ? [...models] : [...new Set(CATALOG.map((wheel) => wheel.model))];
-    const failed: string[] = [];
-    const run = (model: string): Promise<boolean> =>
-        new Promise((resolve) => {
-            const child = spawn(process.execPath, [...V8_FLAGS, ...process.execArgv, modulePath(import.meta.url), "measure", folder, model], { stdio: "inherit" });
-            child.on("exit", (code) => resolve(code === 0));
-        });
-    const worker = async (): Promise<void> => {
-        for (let model = queue.shift(); model !== undefined; model = queue.shift()) {
-            let done = false;
-            for (let attempt = 0; attempt < TRIES && !done; attempt++) done = await run(model);
-            if (!done) failed.push(model);
-        }
-    };
-    await Promise.all(Array.from({ length: PROCESSES }, worker));
-    if (failed.length) throw new Error(`Couldn't measure ${failed.join(", ")}`);
-}
-
-const script = scriptArguments(import.meta.url);
-if (script !== null) {
-    if (script[0] !== "measure" || script.length < 2) {
-        console.error("Usage: npx tsx featurescripts/wheels/wheelTables.ts measure <folder of STEP files> [model...]");
-        process.exit(1);
-    }
-    await measure(script[1]!, script.slice(2));
-    process.exit(0);
-}
-
 // Tables
-
-const MEASURED: Record<string, ModelMeasurements> = Object.fromEntries(
-    [...new Set(CATALOG.map((wheel) => wheel.model))].flatMap((model) => {
-        const size = kindOf(model)?.sizes?.[model];
-        if (size) return [[model, size as ModelMeasurements]];
-        const path = modelPath(model);
-        return files.stat(path) === null ? [] : [[model, JSON.parse(files.readText(path)) as ModelMeasurements]];
-    })
-);
 
 const sizes = [...new Map(CATALOG.map((wheel) => [sizeId(wheel.size), wheel.size])).values()].sort(
     (a, b) => a.diameter - b.diameter || a.width - b.width || (a.variant ?? "").localeCompare(b.variant ?? "")
@@ -331,16 +241,8 @@ function nested(table: [Key, string][], enums: Enum[], indent = 0): string {
     return "{\n" + entries.join(",\n") + `\n${pad}}`;
 }
 
-for (const kind of KINDS) {
-    for (const model of kind.models) {
-        if (MEASURED[model] === undefined) throw new Error(`${kind.id} lists ${model}, which isn't measured`);
-    }
-}
-
 /** A model as its kind's builder takes it: its dimensions, numbers in millimeters. */
 function modelFields(model: string): string {
-    const measured = MEASURED[model];
-    if (measured === undefined) throw new Error(`${model} isn't measured: run measure (see wheelTables.ts)`);
     const kind = kindOf(model);
     if (kind === undefined) throw new Error(`${model} is in the catalog, but no kind builds it (add it to one in lib/kinds.ts)`);
     const wheels = CATALOG.filter((wheel) => wheel.model === model);
@@ -348,9 +250,9 @@ function modelFields(model: string): string {
     const tread = TREADS[model];
     return fields({
         kind: string(kind.id),
-        ...kind.fields(measured, wheels[0]!),
+        ...kind.fields(wheels[0]!),
         ...(tread === undefined ? {} : { treadDiameter: mm(tread.diameter) }),
-        halfWidth: mm(pyRound(measured.width / 2, 4))
+        halfWidth: mm(pyRound(kind.sizes[model]!.width / 2, 4))
     });
 }
 
@@ -363,8 +265,8 @@ const hexColor = (hex: string): string => {
 const STANDARD_COLORS: Record<string, string> = { "#000000": "#373737", "#0F0F0F": "#373737", "#202020": "#373737", "#4C4C4C": "#404040", "#C6C1BC": "#B3B3B3" };
 
 function wheelFields(wheel: CatalogWheel): string {
-    const measured = MEASURED[wheel.model]?.color;
-    const color = wheel.color ?? (measured === undefined ? "#373737" : (STANDARD_COLORS[measured.toUpperCase()] ?? measured));
+    const modelColor = kindOf(wheel.model)?.sizes[wheel.model]?.color;
+    const color = wheel.color ?? (modelColor === undefined ? "#373737" : (STANDARD_COLORS[modelColor.toUpperCase()] ?? modelColor));
     const mass = wheel.partNumber === undefined ? undefined : publishedMass(wheel.partNumber);
     const hubColor = TREADS[wheel.model]?.hubColor ?? wheel.hubColor;
     return fields({
@@ -398,7 +300,7 @@ export const CONTENTS = [
     new Code(
         "/** Each model, as its kind's builder takes it (see wheelTables.ts's `modelFields`). */\n" +
             "export const WHEEL_MODELS = {\n" +
-            Object.keys(MEASURED)
+            [...new Set(CATALOG.map((wheel) => wheel.model))]
                 .sort()
                 .map((model) => `    ${string(model)} : ${modelFields(model)}`)
                 .join(",\n") +
@@ -409,7 +311,6 @@ export const CONTENTS = [
             " wheelTables.ts). */\nexport const WHEELS = " +
             nested(
                 WHEELS.items()
-                    .filter(([, wheel]) => MEASURED[wheel.model] !== undefined)
                     .map(([key, wheel]): [Key, string] => [key, wheelFields(wheel)]),
                 [WheelVendor, WheelType, WheelBore, WheelSize, WheelDurometer]
             ) +

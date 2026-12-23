@@ -136,7 +136,7 @@ export const FLYWHEEL: WheelKind = {
     id: "flywheel",
     models: Object.keys(FLYWHEELS),
     sizes: FLYWHEELS,
-    fields(_measured, { model }) {
+    fields({ model }) {
         const { bore, windows, pockets, ...wheel } = FLYWHEELS[model]!;
         return {
             diameter: mm(wheel.diameter),

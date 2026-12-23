@@ -130,6 +130,6 @@ export const OMNI: WheelKind = {
     id: "omni",
     models: Object.keys(OMNIS),
     sizes: OMNIS,
-    fields: (_, wheel) => rollerWheelFields(OMNIS[wheel.model]!),
+    fields: (wheel) => rollerWheelFields(OMNIS[wheel.model]!),
     tolerance: 0.2
 };

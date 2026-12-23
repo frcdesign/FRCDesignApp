@@ -148,7 +148,7 @@ export const MOLDED: WheelKind = {
     id: "molded",
     models: Object.keys(WHEELS),
     sizes: WHEELS,
-    fields(_measured, { model }) {
+    fields({ model }) {
         const wheel = WHEELS[model]!;
         const rim = wheel.rim ?? { width: wheel.faceWidth, innerDiameter: wheel.diameter, chamfer: 0 };
         return {

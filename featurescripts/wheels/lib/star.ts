@@ -222,7 +222,7 @@ export const STAR: WheelKind = {
     id: "star",
     models: Object.keys(WHEELS),
     sizes: WHEELS,
-    fields(_measured, { model }) {
+    fields({ model }) {
         const wheel = WHEELS[model]!;
         const { recess, bore } = wheel;
         return {

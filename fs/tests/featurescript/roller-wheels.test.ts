@@ -46,7 +46,7 @@ it("gives a wheel's two hands rollers leaning opposite ways, and nothing else ap
     const hands = [...WHEELS.keys()].filter((name) => kindOf(name)!.id === "mecanum");
     expect(hands).toHaveLength(14);
     for (let i = 0; i < hands.length; i += 2) {
-        const [left, right] = [hands[i]!, hands[i + 1]!].map((name) => kindOf(name)!.fields(kindOf(name)!.sizes![name] as never, WHEELS.get(name)!.wheel));
+        const [left, right] = [hands[i]!, hands[i + 1]!].map((name) => kindOf(name)!.fields(WHEELS.get(name)!.wheel));
         const mirrored = JSON.stringify(left).replace(/(\\"tilt\\" : )(-?)45/g, (_, field: string, minus: string) => `${field}${minus ? "" : "-"}45`);
         expect(mirrored).toBe(JSON.stringify(right));
     }

@@ -119,6 +119,6 @@ export const MECANUM: WheelKind = {
     id: "mecanum",
     models: Object.keys(MECANUMS),
     sizes: MECANUMS,
-    fields: (_, wheel) => rollerWheelFields(MECANUMS[wheel.model]!),
+    fields: (wheel) => rollerWheelFields(MECANUMS[wheel.model]!),
     tolerance: 0.4
 };

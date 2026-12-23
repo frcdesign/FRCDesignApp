@@ -29,7 +29,7 @@ export const REVOLVED: WheelKind = {
     id: "revolved",
     models: Object.keys(WHEELS),
     sizes: WHEELS,
-    fields(_measured, { model }) {
+    fields({ model }) {
         const wheel = WHEELS[model]!;
         return {
             diameter: mm(wheel.diameter),

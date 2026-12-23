@@ -177,7 +177,7 @@ export const STEALTH: WheelKind = {
     id: "stealth",
     models: Object.keys(WHEELS),
     sizes: WHEELS,
-    fields(_measured, { model }) {
+    fields({ model }) {
         const wheel = WHEELS[model]!;
         const { hub, pocketed, nubHoles, bore } = wheel;
         return {

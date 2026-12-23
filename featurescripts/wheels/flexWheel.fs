@@ -6,27 +6,22 @@ import(path : "core/sketchData.fs", version : "");
 import(path : "wheels/wheelGeometry.fs", version : "");
 
 /**
- * Flex wheels (`lib/flex.ts`): WCP's flex, AndyMark's compliant and The Thrifty Bot's squish wheels, with straight
- * spokes; REV's ION compliant wheels, with curved spokes; and Swyft's, with notches round the rim.
+ * Flex wheels (`lib/flex.ts`): WCP's flex, AndyMark's compliant and The Thrifty Bot's squish wheels, with straight or
+ * tapered spokes; REV's ION compliant wheels, with curved ones; and Swyft's, with swept spokes and fins.
  *
- * Its `profile` revolved, less each ring of `windows` (`flexWindowSection`) and each of its `grooves`, an annulus
- * `inner` to `outer` between heights `bottom` and `top`, and its bore; with each of its `lettering`'s annuli, the
- * lettering raised off a face.
+ * A disc with its `hub`, or with `fins` round it, less its `counterbore`, each ring of `windows`, and its bore. Its
+ * middle is at the origin.
  */
 export function buildFlexWheel(context is Context, id is Id, model is map) returns Query
 {
     const body = flexBody(context, id + "body", model);
+    if (model.counterbore != undefined)
+    {
+        cutCounterbore(context, id + "counterbore", body, model.counterbore);
+    }
     for (var i, ring in model.windows)
     {
-        cutFlexWindows(context, id + ("windows" ~ i), body, ring);
-    }
-    for (var i, groove in model.grooves)
-    {
-        addBand(context, id + ("groove" ~ i), body, groove, BooleanOperationType.SUBTRACTION);
-    }
-    for (var i, band in model.lettering)
-    {
-        addBand(context, id + ("lettering" ~ i), body, band, BooleanOperationType.UNION);
+        cutWindowRing(context, id + ("windows" ~ i), body, ring);
     }
     cutWheelBore(context, id + "bore", body, model.bore, function(errorId is Id)
         {
@@ -35,16 +30,18 @@ export function buildFlexWheel(context is Context, id is Id, model is map) retur
     return body;
 }
 
+/** The wheel before anything is cut from it: a finned disc's outline extruded, or `flexProfile` revolved. */
 function flexBody(context is Context, id is Id, model is map) returns Query
 {
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    const count = size(model.profile);
-    for (var i = 0; i < count; i += 1)
+    if (model.fins != undefined)
     {
-        skLineSegment(sketch, "edge" ~ i, {
-                    "start" : vector(model.profile[i][0], model.profile[i][1]) * millimeter,
-                    "end" : vector(model.profile[(i + 1) % count][0], model.profile[(i + 1) % count][1]) * millimeter
-                });
+        return extrudeSections(context, id, [finnedSection(model.diameter / 2, model.fins)], -model.width / 2, model.width / 2);
+    }
+    const profile = flexProfile(model);
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
+    for (var i, point in profile)
+    {
+        skLineSegment(sketch, "edge" ~ i, { "start" : point, "end" : profile[(i + 1) % size(profile)] });
     }
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
@@ -57,161 +54,148 @@ function flexBody(context is Context, id is Id, model is map) returns Query
 }
 
 /**
- * Cuts `ring.count` windows (`flexWindowSection`) from `body`, the first turned `ring.angle`, from `ring.bottom` to
- * `ring.top`. One is built, and patterned: notches sketched together meet past the rim, closing a ring. A drafted
- * ring's window is narrowest at height `ring.waist`, its sides `ring.draft` farther out a millimeter off it: lofted
- * from there to each face.
+ * The points of half the wheel's section, as (radius, height): `diameter` across, `topDiameter` at its top where its rim
+ * is drafted, and `width` wide at the rim. Its hub, inside `hub.diameter`, is `hub.width` wide: a step from the rest,
+ * or where it's `hub.drafted`, sloping to the rim's width.
  */
-function cutFlexWindows(context is Context, id is Id, body is Query, ring is map)
+export function flexProfile(model is map) returns array
 {
-    const heights = ring.draft == undefined ? [ring.bottom] : [ring.bottom, ring.waist, ring.top];
-    for (var i, height in heights)
+    const zero = 0 * meter;
+    const rim = model.diameter / 2;
+    const topRim = model.topDiameter == undefined ? rim : model.topDiameter / 2;
+    const half = model.width / 2;
+    if (model.hub == undefined)
     {
-        windowSketch(context, id + "sketch" + ("s" ~ i), ring, height, ring.draft == undefined ? 0 : ring.draft * abs(height - ring.waist) / millimeter);
+        return [vector(zero, -half), vector(rim, -half), vector(topRim, half), vector(zero, half)];
     }
-    if (ring.draft == undefined)
+    const hub = model.hub.diameter / 2;
+    const hubHalf = model.hub.width / 2;
+    if (model.hub.drafted)
     {
-        opExtrude(context, id + "extrude", {
-                    "entities" : qSketchRegion(id + "sketch" + "s0"),
-                    "direction" : Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : ring.top - ring.bottom
-                });
+        return [vector(zero, -hubHalf), vector(hub, -hubHalf), vector(rim, -half), vector(topRim, half), vector(hub, hubHalf), vector(zero, hubHalf)];
     }
-    else
-    {
-        for (var i in [0, 1])
-        {
-            opLoft(context, id + "extrude" + ("loft" ~ i), {
-                        "profileSubqueries" : [qSketchRegion(id + "sketch" + ("s" ~ i)), qSketchRegion(id + "sketch" + ("s" ~ (i + 1)))],
-                        "bodyType" : ToolBodyType.SOLID
-                    });
-        }
-    }
-    var transforms = [];
-    var names = [];
-    for (var k = 1; k < ring.count; k += 1)
-    {
-        transforms = append(transforms, rotationAround(line(WORLD_ORIGIN, Z_DIRECTION), k * 360 * degree / ring.count));
-        names = append(names, "" ~ k);
-    }
-    opPattern(context, id + "pattern", {
-                "entities" : qCreatedBy(id + "extrude", EntityType.BODY),
-                "transforms" : transforms,
-                "instanceNames" : names
-            });
-    opBoolean(context, id + "cut", {
-                "tools" : qUnion([qCreatedBy(id + "extrude", EntityType.BODY), qCreatedBy(id + "pattern", EntityType.BODY)]),
-                "targets" : body,
-                "operationType" : BooleanOperationType.SUBTRACTION
-            });
-    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
-}
-
-/** Sketches a ring's window at `height`, its sides moved `offset` out (`offsetWindow`). */
-function windowSketch(context is Context, id is Id, ring is map, height is ValueWithUnits, offset is number)
-{
-    const sketch = newSketchOnPlane(context, id, { "sketchPlane" : plane(vector(0 * meter, 0 * meter, height), Z_DIRECTION, X_DIRECTION) });
-    skTurnedSection(sketch, "window", flexWindowSection(offset == 0 ? ring : offsetWindow(ring, offset)), ring.angle);
-    skSolve(sketch);
-}
-
-/** A window with its sides moved `offset` out, its own corners' fillets grown as much and the part's shrunk; the rim stays. */
-function offsetWindow(window is map, offset is number) returns map
-{
-    var curves = [];
-    for (var curve in window.curves)
-    {
-        if (curve.line != undefined)
-        {
-            // Its direction's right, away from the window
-            const away = vector(curve.line[3], -curve.line[2]) * offset / norm(vector(curve.line[2], curve.line[3]));
-            curves = append(curves, { "line" : [curve.line[0] + away[0], curve.line[1] + away[1], curve.line[2], curve.line[3]] });
-        }
-        else if (curve.circle != undefined)
-        {
-            curves = append(curves, mergeMaps(curve, { "circle" : [curve.circle[0], curve.circle[1], curve.circle[2] + (curve.inside ? offset : -offset)] }));
-        }
-        else
-        {
-            curves = append(curves, curve);
-        }
-    }
-    const fillets = mapArray(window.fillets, function(fillet)
-        {
-            return fillet > 0 ? fillet + offset : (fillet < 0 ? min(fillet + offset, 0) : 0);
-        });
-    return mergeMaps(window, { "curves" : curves, "fillets" : fillets });
-}
-
-/** Cuts an annulus from `body`, or unites one with it: `annulus.inner` to `annulus.outer`, between `annulus.bottom` and `annulus.top`. */
-function addBand(context is Context, id is Id, body is Query, annulus is map, operationType is BooleanOperationType)
-{
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    skRectangle(sketch, "band", { "firstCorner" : vector(annulus.inner, annulus.bottom), "secondCorner" : vector(annulus.outer, annulus.top) });
-    skSolve(sketch);
-    opRevolve(context, id + "revolve", {
-                "entities" : qSketchRegion(id + "sketch"),
-                "axis" : line(WORLD_ORIGIN, Z_DIRECTION),
-                "angleForward" : 2 * PI * radian
-            });
-    const band = qCreatedBy(id + "revolve", EntityType.BODY);
-    if (operationType == BooleanOperationType.UNION)
-    {
-        // The body goes first, so the union keeps it as the result
-        opBoolean(context, id + "boolean", { "tools" : qUnion([body, band]), "operationType" : operationType });
-    }
-    else
-    {
-        opBoolean(context, id + "boolean", { "tools" : band, "targets" : body, "operationType" : operationType });
-    }
-    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
+    return [
+            vector(zero, -hubHalf), vector(hub, -hubHalf), vector(hub, -half), vector(rim, -half),
+            vector(topRim, half), vector(hub, half), vector(hub, hubHalf), vector(zero, hubHalf)
+        ];
 }
 
 /**
- * One window, as a section: a loop of `window.curves`, counterclockwise, each followed by a fillet of radius
- * `window.fillets[i]` to the next. A curve is a `line`, a point and a direction with the window on its left; a `circle`,
- * center and radius, the window `inside` it or out; or a `rim`, the wheel's rim, which the window runs out past. A
- * positive fillet rounds the window's corner; a negative one rounds the part's, its center outside the window. Where a
- * line's fillets overlap, they meet without it. `window.center` is a point inside the window, picking which way curves
+ * The outline of a disc with `fins.count` fins round it, as a section: each a blade `fins.thickness` thick, its
+ * centerline passing `fins.offset` left of the axis on its way out at `fins.angle`. Its tip is a full round reaching
+ * `radius`, and its base is filleted to `fins.fillet` where it meets the disc, `fins.floor` in radius.
+ */
+export function finnedSection(radius is ValueWithUnits, fins is map) returns array
+{
+    const offset = fins.offset / millimeter;
+    const half = fins.thickness / millimeter / 2;
+    const fillet = fins.fillet / millimeter;
+    const floor = fins.floor / millimeter;
+    const tipRadius = radius / millimeter - half;
+    const tip = vector(sqrt(tipRadius ^ 2 - offset ^ 2), offset);
+
+    // Each side's fillet, in the fin's frame (its centerline along X), with where it meets the disc and the blade
+    const base = function(side is number) returns map
+        {
+            const y = offset + side * (half + fillet);
+            const center = vector(sqrt((floor + fillet) ^ 2 - y ^ 2), y);
+            return { "center" : center, "onDisc" : center * floor / (floor + fillet), "onBlade" : vector(center[0], offset + side * half) };
+        };
+    const right = base(-1);
+    const left = base(1);
+    const next = turned(right.onDisc, 360 * degree / fins.count);
+    const fin = [
+            sectionArc(right.onDisc, arcMiddle(right.center, fillet, right.onDisc, right.onBlade), right.onBlade),
+            sectionLine(right.onBlade, vector(tip[0], offset - half)),
+            sectionArc(vector(tip[0], offset - half), tip + vector(half, 0), vector(tip[0], offset + half)),
+            sectionLine(vector(tip[0], offset + half), left.onBlade),
+            sectionArc(left.onBlade, arcMiddle(left.center, fillet, left.onBlade, left.onDisc), left.onDisc),
+            sectionArc(left.onDisc, arcMiddle(vector(0, 0), floor, left.onDisc, next), next)
+        ];
+
+    var section = [];
+    for (var k = 0; k < fins.count; k += 1)
+    {
+        section = concatenateArrays([section, turnedSection(fin, fins.angle + k * 360 * degree / fins.count)]);
+    }
+    return section;
+}
+
+/** Cuts the annulus between radii `inner` and `outer`, from height `bottom` to `top`, from `body`. */
+function cutCounterbore(context is Context, id is Id, body is Query, counterbore is map)
+{
+    const circles = [[2, 0, 0, counterbore.outer / millimeter], [2, 0, 0, counterbore.inner / millimeter]];
+    cutSections(context, id, body, [circles], counterbore.bottom, counterbore.top);
+}
+
+/** Cuts `ring.count` windows from `body`, the first turned `ring.angle`, from height `ring.bottom` to `ring.top`. */
+function cutWindowRing(context is Context, id is Id, body is Query, ring is map)
+{
+    // Straight spokes' windows are `windowSection`'s; the rest name their sides
+    const section = ring.sides == undefined ? windowSection(ring) : flexWindowSection(ring);
+    var sections = [];
+    for (var k = 0; k < ring.count; k += 1)
+    {
+        sections = append(sections, turnedSection(section, ring.angle + k * 360 * degree / ring.count));
+    }
+    cutSections(context, id, body, sections, ring.bottom, ring.top);
+}
+
+function cutSections(context is Context, id is Id, body is Query, sections is array, bottom is ValueWithUnits, top is ValueWithUnits)
+{
+    const tools = extrudeSections(context, id, sections, bottom, top);
+    opBoolean(context, id + "cut", {
+                "tools" : tools,
+                "targets" : body,
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+}
+
+/** Extrudes `sections`, sketched together, from height `bottom` to `top`. */
+function extrudeSections(context is Context, id is Id, sections is array, bottom is ValueWithUnits, top is ValueWithUnits) returns Query
+{
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(0 * meter, 0 * meter, bottom), Z_DIRECTION, X_DIRECTION) });
+    for (var i, section in sections)
+    {
+        skSection(sketch, "section" ~ i ~ "_", section);
+    }
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch", true),
+                "direction" : Z_DIRECTION,
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : top - bottom
+            });
+    cleanup(context, id + "deleteSketch", qCreatedBy(id + "sketch", EntityType.BODY));
+    return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/**
+ * One window, as a section: a loop of `window.sides`, counterclockwise, each with a `fillet` to the next. A side is a
+ * line, out at `angle` and `offset` left of the axis, the window on its left; or an `arc`, its center and radius, the
+ * window `inside` it or out. `window.center` is how far along X a point in the window is, picking which way its sides
  * meet. Numbers are in millimeters.
  */
 export function flexWindowSection(window is map) returns array
 {
-    const curves = mapArray(window.curves, function(curve) { return flexCurve(curve); });
-    const count = size(curves);
+    const sides = mapArray(window.sides, function(side) { return windowSide(side); });
+    const count = size(sides);
     var corners = [];
     for (var i = 0; i < count; i += 1)
     {
-        corners = append(corners, flexCorner(curves[i], curves[(i + 1) % count], window.fillets[i], vector(window.center)));
-    }
-
-    // A line too short for its fillets: they meet at the point of the two nearest it
-    var skipped = makeArray(count, false);
-    for (var i = 0; i < count; i += 1)
-    {
-        const before = corners[(i + count - 1) % count];
-        const after = corners[i];
-        if (curves[i].direction != undefined && dot(after.start - before.end, curves[i].direction) < 0)
-        {
-            const meet = closestTo(circleCircle(before.center, before.radius, after.center, after.radius), before.end);
-            corners[(i + count - 1) % count].end = meet;
-            corners[i].start = meet;
-            skipped[i] = true;
-        }
+        corners = append(corners, windowCorner(sides[i], sides[(i + 1) % count], window.sides[i].fillet, vector(window.center, 0)));
     }
 
     var entities = [];
     for (var i = 0; i < count; i += 1)
     {
-        const start = corners[(i + count - 1) % count].end;
-        const end = corners[i].start;
-        if (!skipped[i] && !tolerantEquals(start * millimeter, end * millimeter))
-        {
-            entities = concatenateArrays([entities, curveEntities(curves[i], start, end)]);
-        }
+        const side = sides[i];
         const corner = corners[i];
-        if (corner.radius > 0 && !tolerantEquals(corner.start * millimeter, corner.end * millimeter))
+        const start = corners[(i + count - 1) % count].end;
+        entities = append(entities, side.direction != undefined
+                ? sectionLine(start, corner.start)
+                : sectionArc(start, arcMiddle(side.center, side.radius, start, corner.start), corner.start));
+        if (corner.radius > 0)
         {
             entities = append(entities, sectionArc(corner.start, arcMiddle(corner.center, corner.radius, corner.start, corner.end), corner.end));
         }
@@ -219,62 +203,50 @@ export function flexWindowSection(window is map) returns array
     return entities;
 }
 
-/** A curve as a map: a line's `point` and unit `direction`, or a circle's `center`, `radius` and side, `inside`. */
-function flexCurve(curve is map) returns map
+/** A side as a map: a line's `point`, unit `direction` and `left` normal, or a circle's `center`, `radius` and `inside`. */
+function windowSide(side is map) returns map
 {
-    if (curve.line != undefined)
+    if (side.arc != undefined)
     {
-        const direction = normalize(vector(curve.line[2], curve.line[3]));
-        return { "point" : vector(curve.line[0], curve.line[1]), "direction" : direction, "left" : vector(-direction[1], direction[0]), "rim" : false };
+        return { "center" : vector(side.arc[0], side.arc[1]), "radius" : side.arc[2], "inside" : side.inside };
     }
-    if (curve.rim != undefined)
-    {
-        return { "center" : vector(0, 0), "radius" : curve.rim, "inside" : true, "rim" : true };
-    }
-    return { "center" : vector(curve.circle[0], curve.circle[1]), "radius" : curve.circle[2], "inside" : curve.inside, "rim" : false };
+    const direction = vector(cos(side.angle), sin(side.angle));
+    const left = vector(-direction[1], direction[0]);
+    return { "point" : left * side.offset, "direction" : direction, "left" : left };
 }
 
-/** A curve moved `distance` toward the window. A rim's window runs out past it, so its rounds move in. */
-function offsetCurve(curve is map, distance is number) returns map
+/** A side moved `distance` into the window. */
+function movedSide(side is map, distance is number) returns map
 {
-    if (curve.direction != undefined)
+    if (side.direction != undefined)
     {
-        return mergeMaps(curve, { "point" : curve.point + curve.left * distance });
+        return mergeMaps(side, { "point" : side.point + side.left * distance });
     }
-    const inward = curve.inside || curve.rim;
-    return mergeMaps(curve, { "radius" : curve.radius + (inward ? -distance : distance) });
+    return mergeMaps(side, { "radius" : side.radius + (side.inside ? -distance : distance) });
 }
 
-/** Where two curves meet, rounded to `fillet`: its center and radius, and where it leaves the first and meets the second. */
-function flexCorner(first is map, second is map, fillet is number, hint is Vector) returns map
+/** Where two sides meet, rounded to `fillet`: its center and radius, and where it leaves the first and meets the second. */
+function windowCorner(first is map, second is map, fillet is number, hint is Vector) returns map
 {
+    const center = closestTo(meeting(movedSide(first, fillet), movedSide(second, fillet)), hint);
     if (fillet == 0)
     {
-        const point = closestTo(meeting(first, second), hint);
-        return { "center" : point, "radius" : 0, "start" : point, "end" : point };
+        return { "center" : center, "radius" : 0, "start" : center, "end" : center };
     }
-    // A part's corner is rounded from outside the window: from the far side of a line, inside a rim
-    const radius = abs(fillet);
-    const lineDistance = fillet > 0 ? radius : -radius;
-    const shift = function(curve is map) returns map
-        {
-            return offsetCurve(curve, curve.rim ? radius : lineDistance);
-        };
-    const center = closestTo(meeting(shift(first), shift(second)), hint);
-    return { "center" : center, "radius" : radius, "start" : nearestPoint(first, center), "end" : nearestPoint(second, center) };
+    return { "center" : center, "radius" : fillet, "start" : nearestPoint(first, center), "end" : nearestPoint(second, center) };
 }
 
-/** The point of a curve nearest `point`. */
-function nearestPoint(curve is map, point is Vector) returns Vector
+/** The point of a side nearest `point`. */
+function nearestPoint(side is map, point is Vector) returns Vector
 {
-    if (curve.direction != undefined)
+    if (side.direction != undefined)
     {
-        return curve.point + curve.direction * dot(point - curve.point, curve.direction);
+        return side.point + side.direction * dot(point - side.point, side.direction);
     }
-    return curve.center + normalize(point - curve.center) * curve.radius;
+    return side.center + normalize(point - side.center) * side.radius;
 }
 
-/** Where two curves cross. */
+/** Where two sides cross. */
 function meeting(first is map, second is map) returns array
 {
     if (first.direction != undefined && second.direction != undefined)
@@ -341,26 +313,32 @@ function arcMiddle(center is Vector, radius is number, start is Vector, end is V
     return center + normalize((start + end) / 2 - center) * radius;
 }
 
-/** A curve from `start` to `end`: a line or an arc, and a rim's run out past the rim and back. */
-function curveEntities(curve is map, start is Vector, end is Vector) returns array
+function sectionLine(start is Vector, end is Vector) returns array
 {
-    if (curve.direction != undefined)
-    {
-        return [[0, start[0], start[1], end[0], end[1]]];
-    }
-    if (curve.rim)
-    {
-        const out = (curve.radius + 1) / curve.radius;
-        return [
-                [0, start[0], start[1], start[0] * out, start[1] * out],
-                sectionArc(start * out, normalize(start + end) * (curve.radius + 1), end * out),
-                [0, end[0] * out, end[1] * out, end[0], end[1]]
-            ];
-    }
-    return [sectionArc(start, arcMiddle(curve.center, curve.radius, start, end), end)];
+    return [0, start[0], start[1], end[0], end[1]];
 }
 
 function sectionArc(start is Vector, middle is Vector, end is Vector) returns array
 {
     return [1, start[0], start[1], middle[0], middle[1], end[0], end[1]];
+}
+
+function turned(point is Vector, angle is ValueWithUnits) returns Vector
+{
+    return vector(point[0] * cos(angle) - point[1] * sin(angle), point[0] * sin(angle) + point[1] * cos(angle));
+}
+
+/** A section's lines and arcs, turned `angle` about the axis. */
+function turnedSection(section is array, angle is ValueWithUnits) returns array
+{
+    return mapArray(section, function(entity)
+        {
+            var result = [entity[0]];
+            for (var i = 1; i < size(entity); i += 2)
+            {
+                const point = turned(vector(entity[i], entity[i + 1]), angle);
+                result = concatenateArrays([result, [point[0], point[1]]]);
+            }
+            return result;
+        });
 }
