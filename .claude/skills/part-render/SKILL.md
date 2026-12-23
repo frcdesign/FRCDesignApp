@@ -30,7 +30,7 @@ calls no Onshape API, so it needs no asking. `docs/featurescripts/rendering.md` 
 4. After changing a part set's FeatureScript or tables, also run `npm run fs -- render <set> --check-all`, which builds
    every configuration and reports those that fail and why.
 
-Threads are cosmetic, as in Onshape, so they're listed, not drawn. Mate connectors are drawn as Onshape draws them;
+Threads are cosmetic, as in Onshape: shaded on their faces, and listed, but not in the STEP file. Mate connectors are drawn as Onshape draws them;
 tapping one shows its triad (red X, green Y, blue Z).
 
 If a build fails with "isn't available in the evaluator" or "aren't supported", the part uses an operation or query

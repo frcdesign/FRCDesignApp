@@ -3,11 +3,12 @@
  * reads it as a part file (`mesh`). A leaf with no page assets, so it runs in the browser's render worker.
  */
 
+import type { CosmeticThread } from "./cosmetic-thread.ts";
 import type { PartMesh } from "./part-mesh.ts";
 
 /** A mesh as the viewer loads it: each primitive's arrays, and its edges', base64 encoded. */
 export interface PageMesh {
-    primitives: { color: number[]; positions: string; normals: string; indices: string }[];
+    primitives: { color: number[]; positions: string; normals: string; indices: string; thread?: CosmeticThread }[];
     edges: string;
     mateConnectors: PartMesh["mateConnectors"];
     bounds: PartMesh["bounds"];
@@ -34,7 +35,8 @@ export function pageMesh(mesh: PartMesh): PageMesh {
             color: [...primitive.color],
             positions: floats(primitive.positions, 1e-6),
             normals: floats(primitive.normals, 1e-4),
-            indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer))
+            indices: base64(new Uint8Array(Uint32Array.from(primitive.indices).buffer)),
+            ...(primitive.thread && { thread: primitive.thread })
         })),
         edges: floats(edges, 1e-6),
         mateConnectors: mesh.mateConnectors,
