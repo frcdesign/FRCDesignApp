@@ -201,6 +201,10 @@ export interface AutoAssemblyUsageOut {
     maxLengths: AssemblySettingUsage[];
     /** Every hole a run planned, those it left out included. */
     holes: Record<HoleResult, number>;
+    /** Parts put in holes someone picked. */
+    pickedInserts: number;
+    /** Parts FeatureScripts declared, which no run summary counts. */
+    declaredInserts: number;
     /** Most inserted first. */
     stacks: AssemblyStackUsage[];
     /** The catalog's name for each vendor id in `stacks`; an id it no longer has stands for itself. */

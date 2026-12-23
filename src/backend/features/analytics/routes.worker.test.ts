@@ -1469,6 +1469,35 @@ describe("analytics routes", () => {
             expect(body.maxThreadDepths).toEqual([]);
         });
 
+        it("splits the parts put in picked holes from FeatureScript parts", async () => {
+            const day = "2026-03-01";
+            await db.insert(dailySourceMetrics).values([
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.AUTO_ASSEMBLY,
+                    count: 6
+                },
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.FEATURESCRIPT_PARTS,
+                    count: 4
+                },
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.SEARCH,
+                    count: 9
+                }
+            ]);
+
+            expect(await get()).toMatchObject({
+                pickedInserts: 6,
+                declaredInserts: 4
+            });
+        });
+
         it("keeps runs with nothing to fasten out of the runs and their breakdowns", async () => {
             vi.spyOn(FastenerSets, "getFastenerSet").mockResolvedValue(
                 FASTENER_SET
