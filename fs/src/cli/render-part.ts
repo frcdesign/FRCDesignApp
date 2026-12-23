@@ -41,8 +41,9 @@ export class FeatureError extends RenderError {
         super(message);
     }
 
-    get pageMesh(): PageMesh | undefined {
-        return this.mesh && pageMesh(this.mesh, this.status);
+    /** What a viewer shows for it: its status, over nothing where it shows no bodies. */
+    get pageMesh(): PageMesh {
+        return pageMesh(this.mesh ?? { primitives: [], edges: [], mateConnectors: [], bounds: [[0, 0, 0], [0, 0, 0]], metallic: 0 }, this.status);
     }
 }
 

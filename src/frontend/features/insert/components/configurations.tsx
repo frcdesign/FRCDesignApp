@@ -57,6 +57,8 @@ interface ConfigurationWrapperProps {
     onReport?: (report: SelectionReport) => void;
     /** A person changed a row, as opposed to the panel settling on load. */
     onEdit?: () => void;
+    /** The ids of the parameters at fault for an error, which are marked. */
+    faulty?: string[];
 }
 
 function useReportSelection(
@@ -91,7 +93,8 @@ export function ConfigurationWrapper(
         selection,
         setSelection,
         onReport,
-        onEdit
+        onEdit,
+        faulty
     } = props;
 
     const query = useConfigurationQuery(insertableId, microversionId);
@@ -154,6 +157,7 @@ export function ConfigurationWrapper(
             isGenerated={isGenerated}
             selection={whole}
             setSelection={editSelection}
+            faulty={faulty}
         />
     );
 }
@@ -163,12 +167,19 @@ interface ConfigurationParametersProps {
     isGenerated: boolean;
     selection: Selection;
     setSelection: Dispatch<Selection>;
+    faulty?: string[];
 }
 
 function ConfigurationParameters(
     props: ConfigurationParametersProps
 ): ReactNode {
-    const { configurationResult, isGenerated, selection, setSelection } = props;
+    const {
+        configurationResult,
+        isGenerated,
+        selection,
+        setSelection,
+        faulty
+    } = props;
 
     return (
         <ParameterGrid>
@@ -180,6 +191,7 @@ function ConfigurationParameters(
                     selection={selection}
                     setSelection={setSelection}
                     parameters={configurationResult.parameters}
+                    isFaulty={faulty?.includes(parameter.id)}
                 />
             ))}
         </ParameterGrid>
@@ -192,12 +204,19 @@ interface ParameterRowProps {
     selection: Selection;
     setSelection: Dispatch<Selection>;
     parameters: ConfigurationParameter[];
+    isFaulty?: boolean;
 }
 
 /** Its own component so its handler keeps a stable identity. */
 function ParameterRow(props: ParameterRowProps): ReactNode {
-    const { parameter, isGenerated, selection, setSelection, parameters } =
-        props;
+    const {
+        parameter,
+        isGenerated,
+        selection,
+        setSelection,
+        parameters,
+        isFaulty
+    } = props;
 
     const handleValueChange = useCallback(
         (newValue: string | undefined) => {
@@ -215,6 +234,7 @@ function ParameterRow(props: ParameterRowProps): ReactNode {
             onValueChange={handleValueChange}
             withAlpha={isGenerated}
             onSelectionChange={setSelection}
+            isFaulty={isFaulty}
         />
     );
 }

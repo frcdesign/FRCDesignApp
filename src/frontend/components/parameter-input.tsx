@@ -115,6 +115,8 @@ export interface ParameterInputProps<
     withAlpha?: boolean;
     /** Sets several parameters at once, which a color's channels need; without it they're shown one by one. */
     onSelectionChange?: (selection: Selection) => void;
+    /** Marked as what's wrong with the configuration. */
+    isFaulty?: boolean;
 }
 
 function inputIdOf(props: ParameterInputProps): string {
@@ -174,6 +176,7 @@ function EnumInput(props: ParameterInputProps<EnumParameter>): ReactNode {
                     label: option.name
                 }))}
                 value={currentOption.id}
+                error={props.isFaulty}
                 allowDeselect={false}
                 checkIconPosition="right"
                 maxDropdownHeight={250}
@@ -195,6 +198,7 @@ function BooleanInput(props: ParameterInputProps<BooleanParameter>): ReactNode {
             <Checkbox
                 id={inputIdOf(props)}
                 className={classes.checkbox}
+                error={props.isFaulty}
                 checked={(value ?? parameter.default) === "true"}
                 onChange={(event) =>
                     onValueChange(
@@ -230,6 +234,7 @@ function StringInput(props: ParameterInputProps<StringParameter>): ReactNode {
             <TextInput
                 id={inputIdOf(props)}
                 value={value ?? parameter.default}
+                error={props.isFaulty}
                 onChange={(event) => onValueChange(event.currentTarget.value)}
             />
         </ParameterCells>
@@ -246,6 +251,7 @@ function ColorTextInput(
             <ColorPickerInput
                 id={inputIdOf(props)}
                 value={parseRgba(value ?? parameter.default)}
+                isFaulty={props.isFaulty}
                 withAlpha={withAlpha}
                 onColorChange={(color) => onValueChange(colorText(color))}
             />
@@ -371,7 +377,7 @@ function QuantityInput(
                 id={inputIdOf(props)}
                 ref={inputRef}
                 value={focused ? box.expression : box.display}
-                error={box.errorMessage}
+                error={box.errorMessage ?? props.isFaulty}
                 onMouseDown={(event) => {
                     selectOnMouseUp.current =
                         document.activeElement !== event.currentTarget;

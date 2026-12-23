@@ -148,24 +148,31 @@
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
       part.add(new THREE.Mesh(geometry, p.thread ? threaded(material, p.thread) : material));
     }
-    // What the feature's error, warning or info highlights: seen through the part, errors over the rest
+    // What the feature's error, warning or info highlights: over the part, errors last. Each color's faces are measured on
+    // their own first, so only its nearest surface is blended, as raster.ts does, and what's under it still shows.
     const highlights = mesh.highlights || { primitives: [], lines: [] };
-    const over = (color) => ({ color: new THREE.Color().setRGB(color[0], color[1], color[2]).convertSRGBToLinear(),
-      transparent: true, opacity: color[3], depthTest: false, depthWrite: false });
-    for (const p of highlights.primitives) {
+    const over = (color) => ({ color: new THREE.Color().setRGB(color[0], color[1], color[2]).convertSRGBToLinear(), transparent: true });
+    [...highlights.primitives].sort((a, b) => a.color[3] - b.color[3]).forEach((p, i) => {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(floats(p.positions), 3));
       geometry.setAttribute("normal", new THREE.BufferAttribute(floats(p.normals), 3));
       geometry.setIndex(new THREE.BufferAttribute(ints(p.indices), 1));
-      const drawn = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ ...over(p.color), side: THREE.DoubleSide }));
-      drawn.renderOrder = p.color[3];
-      part.add(drawn);
-    }
+      const depth = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide }));
+      depth.renderOrder = 1 + i;
+      depth.onBeforeRender = (renderer) => {
+        // WebGL clears no depth while writing it is off, as the last faces left it
+        renderer.state.buffers.depth.setMask(true);
+        renderer.clearDepth();
+      };
+      const faces = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ ...over(p.color), opacity: p.color[3], depthWrite: false, side: THREE.DoubleSide }));
+      faces.renderOrder = 1.5 + i;
+      part.add(depth, faces);
+    });
     for (const line of highlights.lines) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(floats(line.edges), 3));
-      const drawn = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ ...over(line.color), opacity: 1 }));
-      drawn.renderOrder = line.color[3];
+      const drawn = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ ...over(line.color), depthTest: false }));
+      drawn.renderOrder = 1 + highlights.primitives.length + line.color[3];
       part.add(drawn);
     }
     edges = new THREE.Group();

@@ -39,6 +39,7 @@ function record(values: Record<string, string>, partNumber: string) {
 interface HostProps {
     initial: PartialSelection;
     onReport: (report: SelectionReport) => void;
+    faulty?: string[];
 }
 
 /** Holds the panel's selection the way the insert menu does. */
@@ -52,6 +53,7 @@ function Host(props: HostProps) {
             selection={selection}
             setSelection={setSelection}
             onReport={props.onReport}
+            faulty={props.faulty}
         />
     );
 }
@@ -72,6 +74,31 @@ function renderPanel(
 }
 
 describe("ConfigurationWrapper", () => {
+    it("marks the inputs an error is about, whatever their kind", () => {
+        const queryClient = createTestQueryClient();
+        queryClient.setQueryData(configurationQueryKey("i1", "mv1"), {
+            parameters: [size, reinforced, length, quantityParam("width")],
+            records: []
+        });
+        renderWithProviders(
+            <Host
+                initial={{ size: "large" }}
+                onReport={() => undefined}
+                faulty={["size", "reinforced", "length"]}
+            />,
+            queryClient
+        );
+
+        const marked = [...document.querySelectorAll("[data-error]")].map(
+            (each) => (each.querySelector("input") ?? each).id
+        );
+        expect([...new Set(marked)].filter(Boolean)).toEqual([
+            "size",
+            "reinforced",
+            "length"
+        ]);
+    });
+
     // Collapsed to its value, so every surface holds one spelling of it.
     it("collapses a typed expression to its value", async () => {
         const user = userEvent.setup();

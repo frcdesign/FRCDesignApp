@@ -1,9 +1,14 @@
 import type { PartFileKind } from "@backend/features/generated-parts/render-contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import type { RenderReply, RenderRequest } from "./worker-protocol";
 
 /** The configuration doesn't build, so no render of it will. */
 export class UnbuildableError extends Error {
-    constructor(message: string) {
+    constructor(
+        message: string,
+        /** The feature's own error, with what it shows of what's wrong; none where it broke instead. */
+        readonly refusal?: PageMesh
+    ) {
         super(message);
         this.name = "UnbuildableError";
         Object.setPrototypeOf(this, new.target.prototype);
@@ -22,7 +27,7 @@ const pending = new Map<number, Pending>();
 
 function replyError(reply: Extract<RenderReply, { error: string }>): Error {
     const error = reply.unbuildable
-        ? new UnbuildableError(reply.error)
+        ? new UnbuildableError(reply.error, reply.refusal)
         : new Error(reply.error);
     error.stack = reply.stack ?? error.stack;
     return error;

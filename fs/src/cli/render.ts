@@ -242,9 +242,8 @@ export function pageEntry(model: GeometryModel, ref: StudioRef, combination: Com
 }
 
 /** A configuration its feature refused, as the viewer page shows it: the error, and the bodies it shows. */
-function errorEntry(error: FeatureError, ref: StudioRef, combination: Combination): PageEntry | undefined {
+function errorEntry(error: FeatureError, ref: StudioRef, combination: Combination): PageEntry {
     const mesh = error.pageMesh;
-    if (mesh === undefined) return undefined;
     const [lo, hi] = mesh.bounds;
     return {
         ...pageHeading(ref, combination),
@@ -253,15 +252,14 @@ function errorEntry(error: FeatureError, ref: StudioRef, combination: Combinatio
     };
 }
 
-/** Builds a configuration for the viewer page: its part, or the error its feature reports of it, if it shows anything. */
+/** Builds a configuration for the viewer page: its part, or the error its feature reports of it. */
 function buildEntry(evaluator: Evaluator, ref: StudioRef, combination: Combination): PageEntry {
     try {
         const model = build(evaluator, ref, combination);
         return pageEntry(model, ref, combination, builtStatus(evaluator, model, ref.studio, combination));
     } catch (caught) {
-        const entry = caught instanceof FeatureError ? errorEntry(caught, ref, combination) : undefined;
-        if (entry === undefined) throw caught;
-        return entry;
+        if (caught instanceof FeatureError) return errorEntry(caught, ref, combination);
+        throw caught;
     }
 }
 
@@ -336,8 +334,7 @@ export async function renderCommand(config: Config, args: RenderArgs): Promise<n
             if (args.all || !(caught instanceof FeatureError) || caught.mesh === undefined) continue;
             mkdirs(output);
             writeBytes(join(output, `${stem}.png`), png(render(caught.mesh, args.view, args.size)));
-            const entry = args.noPage ? undefined : errorEntry(caught, ref, combination);
-            if (entry) entries.push(entry);
+            if (!args.noPage) entries.push(errorEntry(caught, ref, combination));
             continue;
         }
         const status = builtStatus(evaluator, model, ref.studio, combination);

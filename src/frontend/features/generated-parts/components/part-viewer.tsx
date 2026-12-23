@@ -4,12 +4,14 @@ import {
     BufferGeometry,
     Color,
     DirectionalLight,
+    DoubleSide,
     Group,
     HemisphereLight,
     LineBasicMaterial,
     LineSegments,
     type Material,
     Mesh,
+    MeshBasicMaterial,
     MeshStandardMaterial,
     type Object3D,
     OrthographicCamera,
@@ -83,21 +85,88 @@ function addThread(material: Material, thread: CosmeticThread): void {
     };
 }
 
+function lineGeometry(edges: string): BufferGeometry {
+    const geometry = new BufferGeometry();
+    geometry.setAttribute(
+        "position",
+        new BufferAttribute(new Float32Array(bytes(edges)), 3)
+    );
+    return geometry;
+}
+
+function faceGeometry(primitive: PageMesh["primitives"][number]) {
+    const geometry = lineGeometry(primitive.positions);
+    geometry.setAttribute(
+        "normal",
+        new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
+    );
+    geometry.setIndex(
+        new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
+    );
+    return geometry;
+}
+
+/** Drawn after the part, whose materials aren't transparent. */
+const HIGHLIGHT_ORDER = 1;
+
+/**
+ * Drawn over the part, errors last. Each color's faces are measured on their own first, so only its nearest surface is
+ * blended, as `raster.ts` does, and what's under it still shows.
+ */
+function addHighlights(
+    part: Group,
+    { primitives, lines }: NonNullable<PageMesh["highlights"]>
+): void {
+    const colorOf = ([r, g, b]: number[]) =>
+        new Color().setRGB(r, g, b, SRGBColorSpace);
+    const byOpacity = [...primitives].sort((a, b) => a.color[3] - b.color[3]);
+    byOpacity.forEach((primitive, index) => {
+        const geometry = faceGeometry(primitive);
+        const depth = new Mesh(
+            geometry,
+            new MeshBasicMaterial({
+                colorWrite: false,
+                transparent: true,
+                side: DoubleSide
+            })
+        );
+        depth.renderOrder = HIGHLIGHT_ORDER + index;
+        depth.onBeforeRender = (renderer) => {
+            // WebGL clears no depth while writing it is off, as the last faces left it.
+            renderer.state.buffers.depth.setMask(true);
+            renderer.clearDepth();
+        };
+        const faces = new Mesh(
+            geometry,
+            new MeshStandardMaterial({
+                color: colorOf(primitive.color),
+                opacity: primitive.color[3],
+                transparent: true,
+                depthWrite: false,
+                roughness: 0.42,
+                side: DoubleSide
+            })
+        );
+        faces.renderOrder = HIGHLIGHT_ORDER + index + 0.5;
+        part.add(depth, faces);
+    });
+    for (const { color, edges } of lines) {
+        const drawn = new LineSegments(
+            lineGeometry(edges),
+            new LineBasicMaterial({
+                color: colorOf(color),
+                transparent: true,
+                depthTest: false
+            })
+        );
+        drawn.renderOrder = HIGHLIGHT_ORDER + primitives.length + color[3];
+        part.add(drawn);
+    }
+}
+
 function buildPart(mesh: PageMesh): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute(
-            "position",
-            new BufferAttribute(new Float32Array(bytes(primitive.positions)), 3)
-        );
-        geometry.setAttribute(
-            "normal",
-            new BufferAttribute(new Float32Array(bytes(primitive.normals)), 3)
-        );
-        geometry.setIndex(
-            new BufferAttribute(new Uint32Array(bytes(primitive.indices)), 1)
-        );
         const [r = 0.7, g = 0.7, b = 0.7] = primitive.color;
         const material = new MeshStandardMaterial({
             color: new Color().setRGB(r, g, b, SRGBColorSpace),
@@ -111,20 +180,18 @@ function buildPart(mesh: PageMesh): Group {
         if (primitive.thread) {
             addThread(material, primitive.thread);
         }
-        part.add(new Mesh(geometry, material));
+        part.add(new Mesh(faceGeometry(primitive), material));
     }
     if (mesh.edges) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute(
-            "position",
-            new BufferAttribute(new Float32Array(bytes(mesh.edges)), 3)
-        );
         part.add(
             new LineSegments(
-                geometry,
+                lineGeometry(mesh.edges),
                 new LineBasicMaterial({ color: EDGE_COLOR })
             )
         );
+    }
+    if (mesh.highlights) {
+        addHighlights(part, mesh.highlights);
     }
     return part;
 }

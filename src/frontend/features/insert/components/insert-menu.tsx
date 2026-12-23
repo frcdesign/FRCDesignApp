@@ -60,6 +60,7 @@ import {
     useUiState
 } from "../../../lib/ui-state";
 import { insertMenuSize, offersList } from "../insert-menu-size";
+import { faultyParameters, usePartStatus } from "../../generated-parts/queries";
 import { ConfigurationList } from "../../generated-parts/components/configuration-list";
 import { RequireSignIn } from "../../auth/components/require-access";
 import { Hint } from "@backend/features/hints/contract";
@@ -145,6 +146,17 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
         report === undefined &&
         props.initialSelection !== undefined &&
         props.initialConfigurationKey === undefined;
+    const isSettled = report !== undefined || !insertable.isConfigurable;
+    const { status, refusal } = usePartStatus(
+        insertable.isGenerated && isSettled
+            ? {
+                  insertableId: insertable.id,
+                  microversionId: insertable.microversionId,
+                  configurationKey,
+                  selection: report?.selection ?? {}
+              }
+            : undefined
+    );
     useThumbnailWaitTip(configurationKey);
     const canFasten = useCanFasten(insertable);
     // What the preview stops following for a signed-out caller.
@@ -226,6 +238,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                 setSelection={setSelection}
                 onReport={setReport}
                 onEdit={onEdit}
+                faulty={faultyParameters(status)}
             />
         );
     }
@@ -314,6 +327,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             selection={report?.selection ?? selection ?? {}}
                             isGenerated={insertable.isGenerated}
                             isSettling={isSettling}
+                            status={status}
                         />
                     )}
                 </Stack>
@@ -349,6 +363,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                     configurationKey={configurationKey}
                     source={source}
                     fromList={isList}
+                    refusal={refusal}
                     onInsert={() => {
                         onDone();
                         modal.close();
@@ -375,6 +390,8 @@ interface InsertMenuFooterProps {
     source: UseSource;
     /** The configuration came from the list, which the buttons record. */
     fromList: boolean;
+    /** Why the part can't be built, which disables the buttons. */
+    refusal: string | undefined;
     onInsert: () => void;
 }
 
@@ -391,6 +408,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
         configurationKey,
         source,
         fromList,
+        refusal,
         onInsert
     } = props;
     const hasOpenedReport = useHasSeenHint(Hint.OPENED_REPORT_ISSUE);
@@ -441,6 +459,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 isSaved={isSaved}
                 source={source}
                 fromList={fromList}
+                refusal={refusal}
                 onInsert={onInsert}
             />
             <DownloadStepButton
@@ -449,6 +468,7 @@ function InsertMenuFooter(props: InsertMenuFooterProps): ReactNode {
                 isSaved={isSaved}
                 source={source}
                 fromList={fromList}
+                refusal={refusal}
             />
         </AppModalFooter>
     );
@@ -461,11 +481,19 @@ interface InsertButtonsProps {
     onInsert: () => void;
     source: UseSource;
     fromList: boolean;
+    refusal: string | undefined;
 }
 
 function InsertButtons(props: InsertButtonsProps): ReactNode {
-    const { insertable, selection, isSaved, source, fromList, onInsert } =
-        props;
+    const {
+        insertable,
+        selection,
+        isSaved,
+        source,
+        fromList,
+        refusal,
+        onInsert
+    } = props;
 
     const targetElementType = useTargetElementType();
     const insertMutation = useInsertMutation(insertable, selection, {
@@ -483,6 +511,7 @@ function InsertButtons(props: InsertButtonsProps): ReactNode {
 
     const canFasten = useCanFasten(insertable);
     const hold = useRateLimitHold(HoldScope.INSERT);
+    const disabledReason = refusal ?? hold;
 
     const handleClick = useCallback(() => {
         insertMutation.mutate(canFasten && fasten);
@@ -502,15 +531,15 @@ function InsertButtons(props: InsertButtonsProps): ReactNode {
 
     return (
         <Group gap="sm" align="center">
-            <Tooltip label={hold} disabled={!hold}>
-                {/* data-disabled, so the wait still shows on hover. */}
+            <Tooltip label={disabledReason} disabled={!disabledReason}>
+                {/* data-disabled, so the reason still shows on hover. */}
                 <Button
                     // Light would put green on pale green.
                     variant="filled"
                     leftSection={<PlusIcon />}
                     loading={isLoadingConfiguration || insertMutation.isPending}
-                    data-disabled={hold !== undefined || undefined}
-                    onClick={hold ? undefined : handleClick}
+                    data-disabled={disabledReason !== undefined || undefined}
+                    onClick={disabledReason ? undefined : handleClick}
                 >
                     {targetElementType === ElementType.ASSEMBLY
                         ? m.insertMenuInsert()

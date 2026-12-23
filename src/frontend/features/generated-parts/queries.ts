@@ -3,6 +3,7 @@ import type {
     ConfigurationKey,
     PartialSelection
 } from "@backend/features/configurations/contract";
+import type { FeatureStatus } from "../../../../fs/src/eval/build-part.ts";
 import { partMeshQueryKey } from "../../lib/query-keys";
 import { loadMesh } from "./renderer";
 
@@ -45,4 +46,31 @@ export function useMeshQuery(
             : undefined,
         enabled
     });
+}
+
+export interface PartStatus {
+    /** The feature's error, warning or info; the previous configuration's while this one loads. */
+    status: FeatureStatus | undefined;
+    /** Why the feature refuses this configuration, once it's known to. */
+    refusal: string | undefined;
+}
+
+/** What a generated part's feature says of a configuration. */
+export function usePartStatus(source: ModelSource | undefined): PartStatus {
+    const query = useMeshQuery(source, { keepPrevious: true });
+    const status = source && query.data?.status;
+    return {
+        status,
+        refusal:
+            status?.type === "ERROR" && !query.isPlaceholderData
+                ? status.message
+                : undefined
+    };
+}
+
+/** The inputs an error is about. A warning's part builds, so none of its inputs are marked. */
+export function faultyParameters(
+    status: FeatureStatus | undefined
+): string[] | undefined {
+    return status?.type === "ERROR" ? status.parameters : undefined;
 }

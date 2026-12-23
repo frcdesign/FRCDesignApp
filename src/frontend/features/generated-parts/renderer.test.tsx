@@ -7,6 +7,7 @@ import {
     RenderFailureStage,
     type RenderTicketOut
 } from "@backend/features/generated-parts/render-contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh";
 import { apiPost } from "../../lib/api-client";
 import { loadMesh, renderMissing } from "./renderer";
 import { renderInWorker, UnbuildableError } from "./worker-client";
@@ -332,5 +333,42 @@ describe("renderMissing failures", () => {
                 message: "length=IN_9 isn't an offered option"
             })
         ]);
+    });
+
+    it("hands back what a feature shows of its own error, reporting nothing and rendering it once", async () => {
+        const refusal: PageMesh = {
+            primitives: [],
+            edges: "",
+            status: {
+                type: "ERROR",
+                message: "Bore cuts into the teeth.",
+                parameters: ["boreDiameter"]
+            },
+            mateConnectors: [],
+            bounds: [
+                [0, 0, 0],
+                [1, 1, 1]
+            ],
+            metallic: 0
+        };
+        vi.mocked(renderInWorker).mockRejectedValue(
+            new UnbuildableError("pulley: too big", refusal)
+        );
+
+        expect(await loadMesh("ins", { bore: "2 in" })).toBe(refusal);
+        // The thumbnail's render, begun once the model's has ended
+        await expect(renderMissing("ins", { bore: "2 in" })).rejects.toThrow(
+            UnbuildableError
+        );
+
+        expect(renderInWorker).toHaveBeenCalledTimes(1);
+        expect(reports()).toEqual([]);
+
+        vi.mocked(apiPost).mockResolvedValue({
+            ...TICKET,
+            choices: { bore: "3 in" }
+        });
+        await loadMesh("ins", { bore: "3 in" });
+        expect(renderInWorker).toHaveBeenCalledTimes(2);
     });
 });

@@ -5,6 +5,7 @@
  */
 import type { Evaluator } from "../../../../fs/src/eval/index.ts";
 import {
+    FeatureError,
     RenderError,
     type RenderSource,
     renderPart,
@@ -63,7 +64,8 @@ async function handle(request: RenderRequest): Promise<RenderReply> {
             id: request.id,
             error: error instanceof Error ? error.message : String(error),
             stack: error instanceof Error ? error.stack : undefined,
-            unbuildable: error instanceof RenderError
+            unbuildable: error instanceof RenderError,
+            refusal: error instanceof FeatureError ? error.pageMesh : undefined
         };
     }
 }

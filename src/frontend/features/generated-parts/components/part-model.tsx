@@ -26,6 +26,14 @@ interface PartModelProps {
     fill?: boolean;
 }
 
+function drawsNothing({ primitives, highlights }: PageMesh): boolean {
+    return (
+        primitives.length === 0 &&
+        !highlights?.primitives.length &&
+        !highlights?.lines.length
+    );
+}
+
 /** Where the mark sits in the frame around the model. */
 const CORNER = 10;
 
@@ -35,6 +43,9 @@ const CORNER = 10;
  */
 export function PartModel(props: PartModelProps): ReactNode {
     const { mesh, width, height, children, isUpdating = false, fill } = props;
+    if (drawsNothing(mesh)) {
+        return children;
+    }
     return (
         <Suspense fallback={children}>
             <PartViewer
