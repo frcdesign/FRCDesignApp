@@ -266,8 +266,7 @@ operation fails the feature.
 - The flywheels' models are exported from the Wheels document, but WCP's 4 in stainless flywheel's, which is WCP's
   STEP file.
 - Revolved wheels build within 1% of their models' volumes, and flywheels, molded, Performance and
-  pneumatic wheels within 1.4%. What they leave
-  out:
+  pneumatic wheels within 1.4%. What they leave out:
   - The chamfer round SDS's brass flywheel's recess. Its windows are 0.2 mm short of the recess's walls: brepkit can't
     cut both on one cylinder.
   - AndyMark's Sushi rollers' hubs are flush with their treads, built 0.02 mm below them (`HUB_STEP`): flush faces merge
@@ -304,12 +303,11 @@ operation fails the feature.
   (solids under 1% of the largest, 5% for the 4 in Plaction wheel). The Plaction wheels were measured
   with their solids fused into one.
 - Left to do from the Tread Pattern Wheels folder:
-  - REV's ION Traction wheels: their treads are thousands of B-spline faces, which `reduce-model.ts` can't section,
-    and models reduced from a mesh of them have edges OpenCascade's booleans can't cut.
-  - WCP's 6 in Centipede and 8 in Diamond tires, and its 8 in SmoothGrip pneumatic wheel: measuring the first
-    crashed, the second's STEP is open shells, and the third's cuts failed.
-  - AndyMark's 6 in Performance wheels and its 8 in pneumatic wheels: their cuts failed, and the heavy duty
-    pneumatics' solids fuse into an invalid one.
+  - REV's ION Traction wheels: their treads are thousands of B-spline faces, which couldn't be measured.
+  - WCP's 6 in Centipede and 8 in Diamond tires, and its 8 in SmoothGrip pneumatic wheel: their models couldn't be
+    measured. The Diamond tire's STEP file is open shells.
+  - AndyMark's 6 in Performance wheels, 8 in pneumatic wheels and heavy duty pneumatic wheels: their models couldn't be
+    measured.
 - The Performance and pneumatic wheels are one color each: no source gives their treads' or hubs' own.
 - None of the geometry has run in Onshape.
 - Left out of the Hard Rubber Wheels folder:
@@ -326,6 +324,5 @@ operation fails the feature.
   - Volumes differ from the vendors' models: by up to 9% for AndyMark's and WCP's wheels, up to 18% under for REV's, and
     24% under for The Thrifty Bot's. Weights don't, as they're the vendors' published ones.
 - WCP publishes no weight for its vectored intake wheels (WCP-0353, WCP-0354), so they have no mass override.
-
 - Left out of the Omni/Mecanum folder: WCP's 2 in omni-directional intake wheel (WCP-0355). WCP publishes no CAD and no
   drawing for it.
