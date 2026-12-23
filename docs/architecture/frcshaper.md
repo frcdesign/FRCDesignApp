@@ -3,9 +3,7 @@
 ## Purpose
 
 Points people at FRCShaper, the Onshape extension, from a tab of its own. The
-page is FRCShaper's homepage hero: its name, one sentence, the **Add to
-Chrome** button with its browser menu, and the FRC parts you can throw,
-mate and assemble behind them. **Learn More** opens frcshaper.org.
+page is FRCShaper's homepage, framed from `www.frcshaper.org/frcdesign`.
 
 It is a link out, not a tool. It acts on nothing in Onshape, works standalone
 and signed out, and stores nothing but its click event.
@@ -22,6 +20,8 @@ function FrcShaperPage(): ReactNode;
 `src/frontend/features/frcshaper/queries.ts`
 
 ```ts
+/** FRCShaper's homepage made to be framed here, in the app's theme. */
+function frcShaperPageUrl(theme: Theme): string;
 /** What the FRCShaper page posts to the app when a store button is clicked. */
 const FRCSHAPER_CLICK_MESSAGE = "frcshaper-store-click";
 
@@ -57,17 +57,11 @@ const FrcShaperLogo: Icon;
 POST /api/frcshaper/click    204, signed in only
 ```
 
-`public/frcshaper/` holds the page itself: `index.html`, written for the app,
-and the site's own built `bg-parts.js` (the parts), `theme.js`, `nav.js` (the
-store button's menu), `site.css` and fonts, copied from
-`FRCShaper-site/site/dist`.
+The page itself is in FRCShaper's repository: `framedHome` in its
+`site/build.mjs` makes it from the homepage.
 
 ## Storage
 
-- `localStorage` `frcshaper-site-theme`: the page's theme, set from the app's
-  on every load.
-- `localStorage` `frcshaper-site-store`: the browser last picked from the store
-  button's menu, as the site keeps it.
 - The `FRCSHAPER_CLICK` event and its `daily_feature_users` row; see
   [analytics.md](./analytics.md).
 - KV `seen-hints:` — `Hint.OPENED_FRCSHAPER`, once the user has opened the
@@ -88,15 +82,11 @@ store button's menu), `site.css` and fonts, copied from
 
 ### The page
 
-1. `FrcShaperPage` fills the panel with an iframe of
-   `/frcshaper/index.html?theme=`, the app's theme. Changing the app's theme
-   loads it again.
-2. The page writes the theme where the site's `theme.js` reads it, so it draws
-   in FRCShaper Dark or Light to match.
-3. `bg-parts.js` runs the parts on a canvas behind the hero. The pill at its
-   foot (Assemble, Add part, Gravity) sends it the site's `frcshaper-parts`
-   window event, as the site does.
-4. The app themes itself in `AppColor.FRCSHAPER`, FRCShaper's red. It
+1. `FrcShaperPage` fills the panel with an iframe of `frcShaperPageUrl`, with
+   the app's theme as `?theme=`. Changing the app's theme loads it again.
+2. The page draws in FRCShaper Dark or Light to match. Its links open in a new
+   tab.
+3. The app themes itself in `AppColor.FRCSHAPER`, FRCShaper's red. It
    hides the library search (`AppNavbar`'s `isLibrary`).
 
 ### Recording a click
@@ -115,29 +105,27 @@ store button's menu), `site.css` and fonts, copied from
 
 ## Invariants
 
-- The page's words and behavior are the site's. Its files under
-  `public/frcshaper/` other than `index.html` are copies of the site's build,
-  never edited here.
+- The page's words and behavior are the site's. The app holds no copy of them.
+- The site and the app agree on three things: the `/frcdesign` path, the
+  `?theme=` parameter and `FRCSHAPER_CLICK_MESSAGE`.
 - Only a click on the store button is recorded, and only a signed-in one.
 - A click records at most one event, and a failure to record is dropped.
 - The tab has no feedback topic: reports from it go to the app's.
 
 ## Failure and recovery
 
-- **The site's code changes**: the copies here go stale. Copy
-  `js/bg-parts.js`, `js/theme.js`, `js/nav.js`, `site.css` (its `/fonts/` urls
-  rewritten to `/frcshaper/fonts/`) and `fonts/` from a fresh
-  `FRCShaper-site/site/dist`.
+- **The site is down, or refuses the frame**: the panel shows the browser's own
+  error. The site's `/frcdesign` policy (`frame-ancestors`) lists who may
+  frame it: the app's hosts, its Previews, `localhost:3000` and Onshape. A new
+  host for the app has to be added there.
 - **Recording fails**: nothing shows; the store opened anyway.
 
 ## Decisions
 
-- **An iframe of the site's own build, not a port.** The parts read the whole
-  window: its size, pointer, keys, scroll and `document.body`. In an iframe
-  they run unchanged, and the page matches the site.
-- **Files of the app's own origin, not frcshaper.org framed.** The site has no
-  page of the hero alone, and its own page would carry the rest of the
-  homepage.
+- **The site's page framed, not a copy or a port.** It changes with the site,
+  and its parts read the whole window, which an iframe gives them.
+- **A page of its own, not the homepage.** The homepage has the site's header,
+  and refuses to be framed.
 - **The app records the click, not the page.** The page posts a message and
   the app calls its API through `api-client.ts`, as every other call does.
 - **Signed-in clicks only.** A signed-out user counts nowhere on the
@@ -145,4 +133,4 @@ store button's menu), `site.css` and fonts, copied from
 - **A dot and a splash screen card, but no feedback topic.** It is an ad for
   another tool: both point people at it, but nobody reports on it here.
 
-_Last reviewed: 2026-12-06_
+_Last reviewed: 2026-12-15_
