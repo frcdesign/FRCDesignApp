@@ -245,7 +245,7 @@ function deleteSketches(context is Context, id is Id)
  * @param definition {{
  *      @field name {string}
  *      @field vendor {string}
- *      @field frameCorner {Vector} : Where the corner of the frame's top meets the module's plate, in 3D.
+ *      @field frameCorner {Vector} : The frame corner, on top of the frame, in 3D.
  * }}
  */
 export function finishModule(context is Context, id is Id, definition is map) returns Query
@@ -256,13 +256,11 @@ export function finishModule(context is Context, id is Id, definition is map) re
             });
     deleteSketches(context, id);
     const body = solidsOf(id);
-    for (var name, origin in { "mateConnector" : WORLD_ORIGIN, "frameMateConnector" : definition.frameCorner })
-    {
-        opMateConnector(context, id + name, {
-                    "coordSystem" : coordSystem(origin, X_DIRECTION, Z_DIRECTION),
-                    "owner" : body
-                });
-    }
+    opMateConnector(context, id + "mateConnector", { "coordSystem" : WORLD_COORD_SYSTEM, "owner" : body });
+    opMateConnector(context, id + "frameMateConnector", {
+                "coordSystem" : coordSystem(definition.frameCorner, X_DIRECTION, -Z_DIRECTION),
+                "owner" : body
+            });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : definition.name });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : definition.vendor });
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });

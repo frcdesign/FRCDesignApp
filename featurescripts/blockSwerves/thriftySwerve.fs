@@ -100,7 +100,7 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
         thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], 0.485 * inch), vector(sqrt(0.5), -sqrt(0.5)), FRAME_PLATE_BOTTOM));
 
     const module = finishModule(context, id, {
-                "name" : "Thrifty Swerve Module (Block)",
+                "name" : "Thrifty Swerve Module",
                 "vendor" : "The Thrifty Bot",
                 "frameCorner" : vector(0 * inch, 0 * inch, FRAME_PLATE_BOTTOM)
             });

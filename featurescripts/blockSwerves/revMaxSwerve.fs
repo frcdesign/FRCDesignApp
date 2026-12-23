@@ -155,7 +155,7 @@ export function buildRevMaxSwerve(context is Context, id is Id, definition is ma
     buildWheel(context, id + "wheel", side, WHEEL);
 
     return finishModule(context, id, {
-                "name" : "REV 3 in MAXSwerve Module (Block, " ~ (side == undefined ? "Left" : "Right") ~ ")",
+                "name" : "MAXSwerve Module",
                 "vendor" : "REV Robotics",
                 "frameCorner" : vector(0 * inch, 0 * inch, TOP_PLATE_BOTTOM)
             });

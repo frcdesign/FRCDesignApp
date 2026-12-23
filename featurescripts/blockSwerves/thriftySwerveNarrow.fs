@@ -50,8 +50,7 @@ const COVER_FLAT = 0.915 * inch;
  */
 export function buildThriftySwerveNarrow(context is Context, id is Id, definition is map) returns Query
 {
-    const isB = definition.moduleSide == ThriftySwerveNarrowSide.B;
-    const side = isB ? mirroredAbout(CORNER) : undefined;
+    const side = definition.moduleSide == ThriftySwerveNarrowSide.B ? mirroredAbout(CORNER) : undefined;
 
     // 1. The plates and the housing between them
     if (definition.bottomPlate)
@@ -76,7 +75,7 @@ export function buildThriftySwerveNarrow(context is Context, id is Id, definitio
         thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], -2.1167 * inch), normalize(vector(0.7271, 0.6866)), FRAME_PLATE_BOTTOM));
 
     return finishModule(context, id, {
-                "name" : "Thrifty Swerve Narrow Module (Block, " ~ (isB ? "B" : "A") ~ " Side)",
+                "name" : "Thrifty Swerve Narrow Module",
                 "vendor" : "The Thrifty Bot",
                 "frameCorner" : vector(CORNER[0], CORNER[1], FRAME_PLATE_BOTTOM)
             });

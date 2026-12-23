@@ -10,7 +10,7 @@ import(path : "blockSwerves/thriftySwerveNarrow.fs", version : "");
 
 /** REV's 3 in MAXSwerve module (see `buildRevMaxSwerve`), in a Part Studio whose configuration sets every parameter. */
 annotation { "Feature Type Name" : "Block MAXSwerve",
-        "Feature Type Description" : "A low-detail REV MAXSwerve module from FRCDesign's library, its frame corner at the origin." ~ CREDIT }
+        "Feature Type Description" : "A low-detail MAXSwerve module." ~ CREDIT }
 export const revMaxSwerveBlock = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -29,7 +29,7 @@ export const revMaxSwerveBlock = defineFeature(function(context is Context, id i
 
 /** The Thrifty Bot's Thrifty Swerve module (see `buildThriftySwerve`), in a Part Studio whose configuration sets every parameter. */
 annotation { "Feature Type Name" : "Block Thrifty Swerve",
-        "Feature Type Description" : "A low-detail Thrifty Swerve module from FRCDesign's library, its frame corner at the origin." ~ CREDIT }
+        "Feature Type Description" : "A low-detail Thrifty Swerve module." ~ CREDIT }
 export const thriftySwerveBlock = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -51,7 +51,7 @@ export const thriftySwerveBlock = defineFeature(function(context is Context, id 
 
 /** The Thrifty Bot's Thrifty Swerve Narrow module (see `buildThriftySwerveNarrow`), in a Part Studio whose configuration sets every parameter. */
 annotation { "Feature Type Name" : "Block Thrifty Swerve Narrow",
-        "Feature Type Description" : "A low-detail Thrifty Swerve Narrow module from FRCDesign's library." ~ CREDIT }
+        "Feature Type Description" : "A low-detail Thrifty Swerve Narrow module." ~ CREDIT }
 export const thriftySwerveNarrowBlock = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
