@@ -42,6 +42,8 @@ export interface Motor {
     partNumber: string;
     /** Its published weight, in kilograms. */
     mass: number;
+    /** What its powerpole board adds: WCP-1380 on an X60, WCP-1904 on an X44. */
+    boardMass?: number;
     shape: MotorShape;
 }
 
@@ -70,6 +72,7 @@ export const MOTORS: Record<string, Motor> = {
         partNumber: "WCP-0940",
         // FRCDesignLib's: WCP's and CTRE's store pages give none
         mass: 1.2 * POUND,
+        boardMass: 0.01996,
         shape: {
             frontDiameter: 60,
             frontLength: 75,
@@ -86,6 +89,7 @@ export const MOTORS: Record<string, Motor> = {
         partNumber: "WCP-0941",
         // FRCDesignLib's, as the X60's
         mass: 0.75 * POUND,
+        boardMass: 0.0186,
         shape: {
             frontDiameter: 44,
             frontLength: 75,
@@ -143,6 +147,7 @@ export const MOTORS: Record<string, Motor> = {
         name: "Falcon 500 Brushless Motor (V1/2)",
         vendor: VEX,
         partNumber: "217-6515",
+        // WCP's store's total, with a shaft
         mass: 1.1 * POUND,
         shape: {
             frontDiameter: 60,
@@ -158,7 +163,8 @@ export const MOTORS: Record<string, Motor> = {
         name: "Falcon 500 Brushless Motor (V3)",
         vendor: VEX,
         partNumber: "217-6515",
-        mass: 1.1 * POUND,
+        // FRCDesignLib's
+        mass: 1.25 * POUND,
         shape: {
             frontDiameter: 60,
             frontLength: 64.25,
@@ -255,7 +261,7 @@ function fields(values: Record<string, string | undefined>, indent: string): str
     return "{\n" + entries.map(([key, value]) => `${indent}    ${string(key)} : ${value}`).join(",\n") + `\n${indent}}`;
 }
 
-function motorFields({ name, vendor, partNumber, mass, shape }: Motor): string {
+function motorFields({ name, vendor, partNumber, mass, boardMass, shape }: Motor): string {
     const { back, flats, bump, slant, boss, shaft } = shape;
     return fields(
         {
@@ -263,6 +269,7 @@ function motorFields({ name, vendor, partNumber, mass, shape }: Motor): string {
             vendor: string(vendor),
             partNumber: string(partNumber),
             mass: `${pyRound(mass, 4)} * kilogram`,
+            boardMass: boardMass === undefined ? undefined : `${boardMass} * kilogram`,
             frontDiameter: mm(shape.frontDiameter),
             frontLength: mm(shape.frontLength),
             backDiameter: back && mm(back.diameter),
