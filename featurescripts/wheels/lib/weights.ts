@@ -55,7 +55,7 @@ const WCP_POUNDS: Record<string, number> = {
 
 /**
  * In pounds, from each family's Specifications (andymark.com/products/compliant-wheels, stealth-and-sushi-wheels,
- * smoothgrip-wheels, flywheels-for-stealth-wheel, sds-4-in-brass-flywheel, and the omni and mecanum wheels pages).
+ * smoothgrip-wheels, flywheels-for-stealth-wheel, and sds-4-in-brass-flywheel).
  * Stealth and Sushi Wheels list a weight for
  * each diameter, in the diameters' order.
  */
@@ -88,27 +88,7 @@ const ANDYMARK_POUNDS: Record<string, number> = {
     "am-0144a": 0.58,
     "am-5437": 0.38,
     "am-4685": 0.8,
-    "am-5564": 1.54,
-    // 2 in dualie omni wheels, 3 in omni wheels, then DuraOmni wheels: 4 and 6 in
-    "am-3951": 0.076,
-    "am-3952": 0.076,
-    "am-3902": 0.076,
-    "am-4044": 0.076,
-    "am-4967": 0.27,
-    "am-4967a": 0.27,
-    "am-3047": 0.59,
-    "am-3154": 0.99,
-    // Mecanum wheels: 4 in HD, 6 in SR, 8 in MK, then 2.25 in HD vectored intake wheels
-    "am-3918L": 0.9,
-    "am-3918R": 0.9,
-    "am-4763L": 0.9,
-    "am-4763R": 0.9,
-    "am-3479L": 2.2,
-    "am-3479R": 2.2,
-    "am-3340L": 4.58,
-    "am-3340R": 4.58,
-    "am-4418L": 0.22,
-    "am-4418R": 0.22
+    "am-5564": 1.54
 };
 
 /** In pounds, from each product's description on thethriftybot.com: a wheel's, where it's sold in packs. */
@@ -121,11 +101,10 @@ const THRIFTY_POUNDS: Record<string, number> = {
     "TTB-0332": 0.11,
     "TTB-0369": 0.11,
     "TTB-0334": 0.13,
-    "TTB-0367": 0.13,
-    "TTB-0010": 0.07
+    "TTB-0367": 0.13
 };
 
-/** In grams: REV's from revrobotics.com/ion-compliant-wheels, ion-flap-wheels, ion-grip-wheels and ion-omni-wheels, a wheel's; SWYFT's from its intake wheels' weight table and steel flywheels' page. */
+/** In grams: REV's from revrobotics.com/ion-compliant-wheels, ion-flap-wheels and ion-grip-wheels, a wheel's; SWYFT's from its intake wheels' weight table and steel flywheels' page. */
 const GRAMS: Record<string, number> = {
     "REV-21-2029-PK4": 18,
     "REV-21-2030-PK4": 18,
@@ -144,11 +123,6 @@ const GRAMS: Record<string, number> = {
     "REV-21-2044-PK4": 23.8,
     "REV-21-2043-PK4": 23.8,
     "REV-21-2026-PK4": 23.8,
-    "REV-21-2472": 39,
-    "REV-21-2473": 157,
-    "REV-21-2474": 267,
-    "REV-21-2475": 384,
-    "REV-21-2476": 490,
     "SR-INTAKEWHEEL-1.5in-0.5inHEX-02": 11,
     "SR-INTAKEWHEEL-2.5in-0.5inHEX-02": 18,
     "SR-INTAKEWHEEL-3.5in-0.5inHEX-02": 35,

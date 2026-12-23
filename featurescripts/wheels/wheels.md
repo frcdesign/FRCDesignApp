@@ -42,17 +42,6 @@ From the Flywheels and Polybelt folders:
   their bore.
 - AndyMark's polybelt rollers, and The Thrifty Bot's crowned roller pulley on 1-1/4 in. tube.
 
-From the Omni/Mecanum folder:
-
-- REV's 2, 3, 4, 5 and 6 in ION omni wheels, the 2 in on 1/2 in. hex and the rest on MAXSpline.
-- AndyMark's 2 in dualie omni wheels, on 5 mm, 3/8 in., 1/2 in. and 14 mm hex, each in 35A, 50A and 80A; its 3 in
-  omni wheels, aluminum and plastic, on 3/8 in. hex; and its 4 and 6 in DuraOmni wheels.
-
-From their vendors' own STEP files (their product pages' CAD downloads), each hand:
-
-- AndyMark's 4 in HD mecanum wheels, on 1/2 in. and 3/8 in. hex, and its 6 in SR and 8 in MK mecanum wheels.
-- The 2 in vectored intake wheels: AndyMark's 2.25 in, The Thrifty Bot's and WCP's.
-
 From the Tread Pattern Wheels folder, AndyMark's:
 
 - The 4 and 6 in HiGrip wheels, and the 6 and 8 in SmoothGrip wheels.
@@ -128,8 +117,6 @@ Each wheel is built by its model's kind: a FeatureScript builder for one shape o
 | `molded` | `buildMoldedWheel` | A bearing hub and a grooved, chamfered or treaded rim, cut by windows, slots, holes and nut pockets |
 | `performance` | `buildPerformanceWheel` | A hub dished from below, with windows, a plain tread, and a boss or a bearing's flange seat |
 | `pneumatic` | `buildPneumaticWheel` | A solid round tire on a flared rim, with nut pockets and windows |
-| `omni` | `buildRollerWheel` | One or two rows of barrel rollers across a hub, one row turned from the other |
-| `mecanum` | `buildRollerWheel` | A ring of rollers tilted 45° round a hub, or between two side plates |
 
 Every model the catalog lists is built by its kind: `fs gen` fails on one no kind lists.
 
@@ -201,28 +188,6 @@ and `lib/molded.ts`: each was measured once off its model, whose size and volume
 
 The geometry tests build wheels of each kind, one of each construction for `flex`. Each must be
 one part, its model's diameter and width to 0.05 mm, and its model's volume to the kind's `tolerance`.
-
-### Roller wheels
-
-Omni, mecanum and vectored intake wheels are built by `buildRollerWheel` (`rollerWheel.fs`). Their dimensions are
-written out in `lib/omni.ts` and `lib/mecanum.ts`, as a `RollerWheel` (`lib/rollers.ts`), and nothing is read from a
-model. Each is simplified to its hub, its rollers, and what holds them:
-
-1. The hub is a profile revolved, less a ring of windows where it has room for one.
-2. AndyMark's mecanum and 2.25 in vectored intake wheels have a side plate on each face, a flat ring. The hub between
-   them is `molded`: `moldedColor` in the catalog, black, as in AndyMark's photos.
-3. An arm holds each end of a roller's axle, a flat slab square to the axle. It reaches in to the hub, or up to the side
-   plate as the vendor's bent tab does. The 2 in dualies' hub is too narrow for arms to reach, so a post stands between
-   each two rollers.
-4. A roller is one profile revolved, axle and all: a barrel with an arc for its side, or The Thrifty Bot's and WCP's
-   straight, chamfered one. It's built at the origin, then patterned to every place in its rows.
-5. A row is a radius, a height, a count, and the rollers' tilt from their tangent towards Z: 0° on an omni wheel, 45° or
-   -45° on a mecanum one. The two hands differ only in that sign.
-6. The hub's parts are united, the bore is cut, and the rollers join last. Their axles' ends lie in the arms, so the
-   wheel is one part.
-7. The rollers' faces are the wheel's color, and the rest is its hub's (`hubColor` in the catalog).
-
-Rollers are never pocketed into the hub: brepkit can't cut a tilted barrel out of a round hub exactly.
 
 ### The feature
 
@@ -315,14 +280,4 @@ operation fails the feature.
     5.5 in across where their listings say 3.25, 4 and 6 in.
   - WCP's Colson Wheel Hub, a hub; the tab named Solid Rubber Wheel (WCP), whose product isn't identified; and the
     Fairlane and MCM Fairlane-style solid rubber wheels, which have no STEP file to download.
-- Omni, mecanum and vectored intake wheels keep their vendors' diameter, width, bore, and their rollers' count, size,
-  place and tilt. The rest is simplified:
-  - Hubs, plates and arms have no lightening holes, ribs or fillets, only a ring of windows.
-  - Screws, nuts, rivets, pins and bearings are left out. AndyMark's 6 in SR wheel's side plates sit 0.8 mm further out,
-    where its rivets' heads are, to keep its width.
-  - A roller is solid, one color with its axle.
-  - Volumes differ from the vendors' models: by up to 9% for AndyMark's and WCP's wheels, up to 18% under for REV's, and
-    24% under for The Thrifty Bot's. Weights don't, as they're the vendors' published ones.
-- WCP publishes no weight for its vectored intake wheels (WCP-0353, WCP-0354), so they have no mass override.
-- Left out of the Omni/Mecanum folder: WCP's 2 in omni-directional intake wheel (WCP-0355). WCP publishes no CAD and no
-  drawing for it.
+- The Omni/Mecanum folder is left out: omni, mecanum and vectored intake wheels.

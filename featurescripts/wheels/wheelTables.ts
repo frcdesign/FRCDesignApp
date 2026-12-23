@@ -50,10 +50,8 @@ export interface CatalogWheel {
     material: string;
     /** Its colour, as hex, where its model's main colour isn't it. */
     color?: string;
-    /** Its hub's colour, as hex, where its rollers are `color`. */
+    /** Its hub's colour, as hex, where its tread is `color`. */
     hubColor?: string;
-    /** Its molded hub's colour, as hex, where it's held between plates of `hubColor`. */
-    moldedColor?: string;
 }
 
 /**
@@ -277,7 +275,6 @@ function wheelFields(wheel: CatalogWheel): string {
         material: `WHEEL_MATERIALS[${string(wheel.material)}]`,
         appearance: hexColor(color),
         ...(hubColor === undefined ? {} : { hubAppearance: hexColor(hubColor) }),
-        ...(wheel.moldedColor === undefined ? {} : { moldedAppearance: hexColor(wheel.moldedColor) }),
         ...(mass === undefined ? {} : { mass })
     });
 }

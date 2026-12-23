@@ -12,7 +12,6 @@ import(path : "wheels/moldedWheel.fs", version : "");
 import(path : "wheels/performanceWheel.fs", version : "");
 import(path : "wheels/pneumaticWheel.fs", version : "");
 import(path : "wheels/revolvedWheel.fs", version : "");
-import(path : "wheels/rollerWheel.fs", version : "");
 import(path : "wheels/starWheel.fs", version : "");
 import(path : "wheels/stealthWheel.fs", version : "");
 
@@ -85,10 +84,6 @@ export const libraryWheel = defineFeature(function(context is Context, id is Id,
         {
             setTreadAppearance(context, body, model, wheel);
         }
-        if (model.rollers != undefined)
-        {
-            setRollerAppearance(context, id + "wheel", wheel);
-        }
     });
 
 /** Builds a model by its kind's builder (see lib/kinds.ts): one solid body, centered on the origin along Z. */
@@ -130,10 +125,6 @@ export function buildWheel(context is Context, id is Id, model is map) returns Q
     {
         return buildPneumaticWheel(context, id, model);
     }
-    if (model.kind == "omni" || model.kind == "mecanum")
-    {
-        return buildRollerWheel(context, id, model);
-    }
     throw regenError("Wheel has no builder.");
 }
 
@@ -155,19 +146,6 @@ function setWheelProperties(context is Context, body is Query, wheel is map)
                 "propertyType" : PropertyType.APPEARANCE,
                 "value" : wheel.hubAppearance != undefined ? wheel.hubAppearance : wheel.appearance
             });
-}
-
-/**
- * Colors a roller wheel's rollers, built under `id + "rollers"` by `buildRollerWheel`, over a hub of another color, and
- * its molded hub between metal plates, built under `id + "molded"`.
- */
-function setRollerAppearance(context is Context, id is Id, wheel is map)
-{
-    setProperty(context, { "entities" : qCreatedBy(id + "rollers", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.appearance });
-    if (wheel.moldedAppearance != undefined)
-    {
-        setProperty(context, { "entities" : qCreatedBy(id + "molded", EntityType.FACE), "propertyType" : PropertyType.APPEARANCE, "value" : wheel.moldedAppearance });
-    }
 }
 
 /**

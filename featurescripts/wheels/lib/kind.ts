@@ -25,16 +25,3 @@ export interface WheelKind {
     /** How far a built wheel's volume may stray from its model's, as a fraction. */
     tolerance: number;
 }
-
-/** A kind none of whose models is built yet: its builder in wheels.fs throws. */
-export function unbuilt(id: string): WheelKind {
-    return {
-        id,
-        models: [],
-        sizes: {},
-        fields: () => {
-            throw new Error(`${id} wheels aren't built yet`);
-        },
-        tolerance: 0
-    };
-}
