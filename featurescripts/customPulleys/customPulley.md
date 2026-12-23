@@ -42,8 +42,8 @@ these checks miss. The tests' sweep of each input's extremes reaches none of the
 
 | Part | Name |
 | --- | --- |
-| Pulley | `<teeth>T <belt type> Pulley, <width> mm wide, <bore> (Custom)`: `24T 5mm HTD Pulley, 11.11 mm wide, 3/8 in. hex bore (Custom)` |
-| Record | The same without its teeth and width: `5mm HTD Pulley, 3/8 in. hex bore (Custom)` |
+| Pulley | `<teeth>T <belt type> Pulley, <bore> (Custom)`: `24T 5mm HTD Pulley, 3/8 in. hex bore (Custom)` |
+| Record | The same without its teeth: `5mm HTD Pulley, 3/8 in. hex bore (Custom)` |
 
 A pulley with no bore leaves it out. Every pulley is the Custom vendor's and Onyx (`PLASTIC` in
 `core/robotProperties.fs`), and has no part number.

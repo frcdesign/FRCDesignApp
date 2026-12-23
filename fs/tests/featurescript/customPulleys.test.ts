@@ -82,12 +82,12 @@ describe("custom pulleys' configurations", () => {
         expect(FRC.records.customPulley!.find(({ values }) => values.beltType === beltType && values.boreType === boreType)!.name).toBe(
             "5mm HTD Pulley, 3/8 in. hex bore (Custom)"
         );
-        expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, 0.375 * inch, PulleyBore.HEX_3_8_IN)", "customPulleys/customPulley.fs")).toBe(
-            "24T 5mm HTD Pulley, 9.53 mm wide, 3/8 in. hex bore (Custom)"
+        expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, PulleyBore.HEX_3_8_IN)", "customPulleys/customPulley.fs")).toBe(
+            "24T 5mm HTD Pulley, 3/8 in. hex bore (Custom)"
         );
         expect(FRC.records.customPulley!.find(({ values }) => values.bore === "false")!.name).toBe("5mm HTD Pulley (Custom)");
-        expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, 0.375 * inch, undefined)", "customPulleys/customPulley.fs")).toBe(
-            "24T 5mm HTD Pulley, 9.53 mm wide (Custom)"
+        expect(evaluator.eval("pulleyName(BeltType._5_MM_HTD, 24, undefined)", "customPulleys/customPulley.fs")).toBe(
+            "24T 5mm HTD Pulley (Custom)"
         );
     });
 });

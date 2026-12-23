@@ -177,7 +177,7 @@ export const customPulley = defineFeature(function(context is Context, id is Id,
         setProperty(context, {
                     "entities" : pulley,
                     "propertyType" : PropertyType.NAME,
-                    "value" : pulleyName(beltType, definition.teeth, definition.width, definition.bore ? definition.boreType : undefined)
+                    "value" : pulleyName(beltType, definition.teeth, definition.bore ? definition.boreType : undefined)
                 });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.VENDOR, "value" : CUSTOM_PULLEY_VENDOR });
         setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.MATERIAL, "value" : PLASTIC });
@@ -205,14 +205,13 @@ function applyStandardSizes(definition is map, beltType is BeltType) returns map
 }
 
 /**
- * A pulley's name: `24T 5mm HTD Pulley, 10 mm wide, hex bore (Custom)`. Its record's is the same, less its teeth and width.
+ * A pulley's name: `24T 5mm HTD Pulley, 3/8 in. hex bore (Custom)`. Its record's is the same, less its teeth.
  * `boreType` is undefined with no bore.
  */
-export function pulleyName(beltType is BeltType, teeth is number, width is ValueWithUnits, boreType) returns string
+export function pulleyName(beltType is BeltType, teeth is number, boreType) returns string
 {
-    const widthMm = roundToPrecision(width / millimeter, 2);
     const boreName = boreType == undefined ? "" : ", " ~ BORE_NAMES[boreType];
-    return teeth ~ "T " ~ getBeltTypeName(beltType) ~ " Pulley, " ~ widthMm ~ " mm wide" ~ boreName ~ " (" ~ CUSTOM_PULLEY_VENDOR ~ ")";
+    return teeth ~ "T " ~ getBeltTypeName(beltType) ~ " Pulley" ~ boreName ~ " (" ~ CUSTOM_PULLEY_VENDOR ~ ")";
 }
 
 /**

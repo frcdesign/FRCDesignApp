@@ -132,7 +132,7 @@ export interface PulleyRecord {
     name: string;
 }
 
-/** A pulley's name, as the feature names it (`pulleyName`), less its teeth and width. `boreType` is undefined with no bore. */
+/** A pulley's name, as the feature names it (`pulleyName`), less its teeth. `boreType` is undefined with no bore. */
 export function recordName(beltType: string, boreType?: string): string {
     return `${BELT_TYPE_NAMES[beltType]} Pulley${boreType === undefined ? "" : `, ${BORE_NAMES[boreType]}`} (${VENDOR})`;
 }
