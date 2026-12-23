@@ -24301,35 +24301,35 @@
           "name": "1/32 to 1/8 in",
           "minGrip": 0.00079375,
           "maxGrip": 0.003175,
-          "length": 0.006985
+          "length": 0.00635
         },
         {
           "id": "GRIP_3_16",
           "name": "1/8 to 3/16 in",
           "minGrip": 0.003175,
           "maxGrip": 0.0047625,
-          "length": 0.0085725
+          "length": 0.0079375
         },
         {
           "id": "GRIP_1_4",
           "name": "3/16 to 1/4 in",
           "minGrip": 0.0047625,
           "maxGrip": 0.00635,
-          "length": 0.01016
+          "length": 0.009525
         },
         {
           "id": "GRIP_3_8",
           "name": "1/4 to 3/8 in",
           "minGrip": 0.00635,
           "maxGrip": 0.009525,
-          "length": 0.013335
+          "length": 0.0127
         },
         {
           "id": "GRIP_1_2",
           "name": "3/8 to 1/2 in",
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
-          "length": 0.01651
+          "length": 0.015875
         }
       ]
     },
@@ -24344,35 +24344,35 @@
           "name": "1/32 to 1/8 in",
           "minGrip": 0.00079375,
           "maxGrip": 0.003175,
-          "length": 0.006985
+          "length": 0.00635
         },
         {
           "id": "GRIP_3_16",
           "name": "1/8 to 3/16 in",
           "minGrip": 0.003175,
           "maxGrip": 0.0047625,
-          "length": 0.0085725
+          "length": 0.0079375
         },
         {
           "id": "GRIP_1_4",
           "name": "3/16 to 1/4 in",
           "minGrip": 0.0047625,
           "maxGrip": 0.00635,
-          "length": 0.01016
+          "length": 0.009525
         },
         {
           "id": "GRIP_3_8",
           "name": "1/4 to 3/8 in",
           "minGrip": 0.00635,
           "maxGrip": 0.009525,
-          "length": 0.013335
+          "length": 0.0127
         },
         {
           "id": "GRIP_1_2",
           "name": "3/8 to 1/2 in",
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
-          "length": 0.01651
+          "length": 0.015875
         }
       ]
     },
@@ -24387,35 +24387,35 @@
           "name": "1/32 to 1/8 in",
           "minGrip": 0.00079375,
           "maxGrip": 0.003175,
-          "length": 0.006985
+          "length": 0.00635
         },
         {
           "id": "GRIP_3_16",
           "name": "1/8 to 3/16 in",
           "minGrip": 0.003175,
           "maxGrip": 0.0047625,
-          "length": 0.0085725
+          "length": 0.0079375
         },
         {
           "id": "GRIP_1_4",
           "name": "3/16 to 1/4 in",
           "minGrip": 0.0047625,
           "maxGrip": 0.00635,
-          "length": 0.01016
+          "length": 0.009525
         },
         {
           "id": "GRIP_3_8",
           "name": "1/4 to 3/8 in",
           "minGrip": 0.00635,
           "maxGrip": 0.009525,
-          "length": 0.013335
+          "length": 0.0127
         },
         {
           "id": "GRIP_1_2",
           "name": "3/8 to 1/2 in",
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
-          "length": 0.01651
+          "length": 0.015875
         }
       ]
     },
@@ -24430,41 +24430,213 @@
           "name": "1/32 to 1/8 in",
           "minGrip": 0.00079375,
           "maxGrip": 0.003175,
-          "length": 0.006985
+          "length": 0.00635
         },
         {
           "id": "GRIP_3_16",
           "name": "1/8 to 3/16 in",
           "minGrip": 0.003175,
           "maxGrip": 0.0047625,
-          "length": 0.0085725
+          "length": 0.0079375
         },
         {
           "id": "GRIP_1_4",
           "name": "3/16 to 1/4 in",
           "minGrip": 0.0047625,
           "maxGrip": 0.00635,
-          "length": 0.01016
+          "length": 0.009525
         },
         {
           "id": "GRIP_3_8",
           "name": "1/4 to 3/8 in",
           "minGrip": 0.00635,
           "maxGrip": 0.009525,
-          "length": 0.013335
+          "length": 0.0127
         },
         {
           "id": "GRIP_1_2",
           "name": "3/8 to 1/2 in",
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
-          "length": 0.01651
+          "length": 0.015875
         }
       ]
     },
     {
       "vendor": "GENERIC",
       "size": "IN_5_32",
+      "head": "DOME",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00714375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.00873125
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01031875
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01349375
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01666875
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "DOME",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00714375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.00873125
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01031875
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01349375
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01666875
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "COUNTERSUNK",
+      "material": "ALUMINUM",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00714375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.00873125
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01031875
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01349375
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01666875
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_5_32",
+      "head": "COUNTERSUNK",
+      "material": "STEEL",
+      "grips": [
+        {
+          "id": "GRIP_1_8",
+          "name": "1/32 to 1/8 in",
+          "minGrip": 0.00079375,
+          "maxGrip": 0.003175,
+          "length": 0.00714375
+        },
+        {
+          "id": "GRIP_3_16",
+          "name": "1/8 to 3/16 in",
+          "minGrip": 0.003175,
+          "maxGrip": 0.0047625,
+          "length": 0.00873125
+        },
+        {
+          "id": "GRIP_1_4",
+          "name": "3/16 to 1/4 in",
+          "minGrip": 0.0047625,
+          "maxGrip": 0.00635,
+          "length": 0.01031875
+        },
+        {
+          "id": "GRIP_3_8",
+          "name": "1/4 to 3/8 in",
+          "minGrip": 0.00635,
+          "maxGrip": 0.009525,
+          "length": 0.01349375
+        },
+        {
+          "id": "GRIP_1_2",
+          "name": "3/8 to 1/2 in",
+          "minGrip": 0.009525,
+          "maxGrip": 0.0127,
+          "length": 0.01666875
+        }
+      ]
+    },
+    {
+      "vendor": "GENERIC",
+      "size": "IN_3_16",
       "head": "DOME",
       "material": "ALUMINUM",
       "grips": [
@@ -24507,7 +24679,7 @@
     },
     {
       "vendor": "GENERIC",
-      "size": "IN_5_32",
+      "size": "IN_3_16",
       "head": "DOME",
       "material": "STEEL",
       "grips": [
@@ -24550,7 +24722,7 @@
     },
     {
       "vendor": "GENERIC",
-      "size": "IN_5_32",
+      "size": "IN_3_16",
       "head": "COUNTERSUNK",
       "material": "ALUMINUM",
       "grips": [
@@ -24593,7 +24765,7 @@
     },
     {
       "vendor": "GENERIC",
-      "size": "IN_5_32",
+      "size": "IN_3_16",
       "head": "COUNTERSUNK",
       "material": "STEEL",
       "grips": [
@@ -24631,178 +24803,6 @@
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
           "length": 0.0174625
-        }
-      ]
-    },
-    {
-      "vendor": "GENERIC",
-      "size": "IN_3_16",
-      "head": "DOME",
-      "material": "ALUMINUM",
-      "grips": [
-        {
-          "id": "GRIP_1_8",
-          "name": "1/32 to 1/8 in",
-          "minGrip": 0.00079375,
-          "maxGrip": 0.003175,
-          "length": 0.00889
-        },
-        {
-          "id": "GRIP_3_16",
-          "name": "1/8 to 3/16 in",
-          "minGrip": 0.003175,
-          "maxGrip": 0.0047625,
-          "length": 0.0104775
-        },
-        {
-          "id": "GRIP_1_4",
-          "name": "3/16 to 1/4 in",
-          "minGrip": 0.0047625,
-          "maxGrip": 0.00635,
-          "length": 0.012065
-        },
-        {
-          "id": "GRIP_3_8",
-          "name": "1/4 to 3/8 in",
-          "minGrip": 0.00635,
-          "maxGrip": 0.009525,
-          "length": 0.01524
-        },
-        {
-          "id": "GRIP_1_2",
-          "name": "3/8 to 1/2 in",
-          "minGrip": 0.009525,
-          "maxGrip": 0.0127,
-          "length": 0.018415
-        }
-      ]
-    },
-    {
-      "vendor": "GENERIC",
-      "size": "IN_3_16",
-      "head": "DOME",
-      "material": "STEEL",
-      "grips": [
-        {
-          "id": "GRIP_1_8",
-          "name": "1/32 to 1/8 in",
-          "minGrip": 0.00079375,
-          "maxGrip": 0.003175,
-          "length": 0.00889
-        },
-        {
-          "id": "GRIP_3_16",
-          "name": "1/8 to 3/16 in",
-          "minGrip": 0.003175,
-          "maxGrip": 0.0047625,
-          "length": 0.0104775
-        },
-        {
-          "id": "GRIP_1_4",
-          "name": "3/16 to 1/4 in",
-          "minGrip": 0.0047625,
-          "maxGrip": 0.00635,
-          "length": 0.012065
-        },
-        {
-          "id": "GRIP_3_8",
-          "name": "1/4 to 3/8 in",
-          "minGrip": 0.00635,
-          "maxGrip": 0.009525,
-          "length": 0.01524
-        },
-        {
-          "id": "GRIP_1_2",
-          "name": "3/8 to 1/2 in",
-          "minGrip": 0.009525,
-          "maxGrip": 0.0127,
-          "length": 0.018415
-        }
-      ]
-    },
-    {
-      "vendor": "GENERIC",
-      "size": "IN_3_16",
-      "head": "COUNTERSUNK",
-      "material": "ALUMINUM",
-      "grips": [
-        {
-          "id": "GRIP_1_8",
-          "name": "1/32 to 1/8 in",
-          "minGrip": 0.00079375,
-          "maxGrip": 0.003175,
-          "length": 0.00889
-        },
-        {
-          "id": "GRIP_3_16",
-          "name": "1/8 to 3/16 in",
-          "minGrip": 0.003175,
-          "maxGrip": 0.0047625,
-          "length": 0.0104775
-        },
-        {
-          "id": "GRIP_1_4",
-          "name": "3/16 to 1/4 in",
-          "minGrip": 0.0047625,
-          "maxGrip": 0.00635,
-          "length": 0.012065
-        },
-        {
-          "id": "GRIP_3_8",
-          "name": "1/4 to 3/8 in",
-          "minGrip": 0.00635,
-          "maxGrip": 0.009525,
-          "length": 0.01524
-        },
-        {
-          "id": "GRIP_1_2",
-          "name": "3/8 to 1/2 in",
-          "minGrip": 0.009525,
-          "maxGrip": 0.0127,
-          "length": 0.018415
-        }
-      ]
-    },
-    {
-      "vendor": "GENERIC",
-      "size": "IN_3_16",
-      "head": "COUNTERSUNK",
-      "material": "STEEL",
-      "grips": [
-        {
-          "id": "GRIP_1_8",
-          "name": "1/32 to 1/8 in",
-          "minGrip": 0.00079375,
-          "maxGrip": 0.003175,
-          "length": 0.00889
-        },
-        {
-          "id": "GRIP_3_16",
-          "name": "1/8 to 3/16 in",
-          "minGrip": 0.003175,
-          "maxGrip": 0.0047625,
-          "length": 0.0104775
-        },
-        {
-          "id": "GRIP_1_4",
-          "name": "3/16 to 1/4 in",
-          "minGrip": 0.0047625,
-          "maxGrip": 0.00635,
-          "length": 0.012065
-        },
-        {
-          "id": "GRIP_3_8",
-          "name": "1/4 to 3/8 in",
-          "minGrip": 0.00635,
-          "maxGrip": 0.009525,
-          "length": 0.01524
-        },
-        {
-          "id": "GRIP_1_2",
-          "name": "3/8 to 1/2 in",
-          "minGrip": 0.009525,
-          "maxGrip": 0.0127,
-          "length": 0.018415
         }
       ]
     },
@@ -24817,56 +24817,56 @@
           "name": "0.062 to 0.125 in",
           "minGrip": 0.0015748,
           "maxGrip": 0.003175,
-          "length": 0.00889
+          "length": 0.0079375
         },
         {
           "id": "GRIP_126_250",
           "name": "0.126 to 0.250 in",
           "minGrip": 0.0032004,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         },
         {
           "id": "GRIP_376_500",
           "name": "0.376 to 0.500 in",
           "minGrip": 0.0095504,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         },
         {
           "id": "GRIP_501_625",
           "name": "0.501 to 0.625 in",
           "minGrip": 0.0127254,
           "maxGrip": 0.015875,
-          "length": 0.02159
+          "length": 0.0206375
         },
         {
           "id": "GRIP_626_750",
           "name": "0.626 to 0.750 in",
           "minGrip": 0.0159004,
           "maxGrip": 0.01905,
-          "length": 0.024765
+          "length": 0.0238125
         },
         {
           "id": "GRIP_751_875",
           "name": "0.751 to 0.875 in",
           "minGrip": 0.0190754,
           "maxGrip": 0.022225,
-          "length": 0.02794
+          "length": 0.0269875
         },
         {
           "id": "GRIP_876_1000",
           "name": "0.876 to 1.000 in",
           "minGrip": 0.0222504,
           "maxGrip": 0.0254,
-          "length": 0.031115
+          "length": 0.0301625
         }
       ]
     },
@@ -24881,56 +24881,56 @@
           "name": "0.062 to 0.125 in",
           "minGrip": 0.0015748,
           "maxGrip": 0.003175,
-          "length": 0.00889
+          "length": 0.0079375
         },
         {
           "id": "GRIP_126_250",
           "name": "0.126 to 0.250 in",
           "minGrip": 0.0032004,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         },
         {
           "id": "GRIP_376_500",
           "name": "0.376 to 0.500 in",
           "minGrip": 0.0095504,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         },
         {
           "id": "GRIP_501_625",
           "name": "0.501 to 0.625 in",
           "minGrip": 0.0127254,
           "maxGrip": 0.015875,
-          "length": 0.02159
+          "length": 0.0206375
         },
         {
           "id": "GRIP_626_750",
           "name": "0.626 to 0.750 in",
           "minGrip": 0.0159004,
           "maxGrip": 0.01905,
-          "length": 0.024765
+          "length": 0.0238125
         },
         {
           "id": "GRIP_751_875",
           "name": "0.751 to 0.875 in",
           "minGrip": 0.0190754,
           "maxGrip": 0.022225,
-          "length": 0.02794
+          "length": 0.0269875
         },
         {
           "id": "GRIP_876_1000",
           "name": "0.876 to 1.000 in",
           "minGrip": 0.0222504,
           "maxGrip": 0.0254,
-          "length": 0.031115
+          "length": 0.0301625
         }
       ]
     },
@@ -24945,49 +24945,49 @@
           "name": "0.188 to 0.250 in",
           "minGrip": 0.0047752,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         },
         {
           "id": "GRIP_376_500",
           "name": "0.376 to 0.500 in",
           "minGrip": 0.0095504,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         },
         {
           "id": "GRIP_501_625",
           "name": "0.501 to 0.625 in",
           "minGrip": 0.0127254,
           "maxGrip": 0.015875,
-          "length": 0.02159
+          "length": 0.0206375
         },
         {
           "id": "GRIP_626_750",
           "name": "0.626 to 0.750 in",
           "minGrip": 0.0159004,
           "maxGrip": 0.01905,
-          "length": 0.024765
+          "length": 0.0238125
         },
         {
           "id": "GRIP_751_875",
           "name": "0.751 to 0.875 in",
           "minGrip": 0.0190754,
           "maxGrip": 0.022225,
-          "length": 0.02794
+          "length": 0.0269875
         },
         {
           "id": "GRIP_876_1000",
           "name": "0.876 to 1.000 in",
           "minGrip": 0.0222504,
           "maxGrip": 0.0254,
-          "length": 0.031115
+          "length": 0.0301625
         }
       ]
     },
@@ -25002,42 +25002,42 @@
           "name": "0.062 to 0.125 in",
           "minGrip": 0.0015748,
           "maxGrip": 0.003175,
-          "length": 0.00889
+          "length": 0.0079375
         },
         {
           "id": "GRIP_188_250",
           "name": "0.188 to 0.250 in",
           "minGrip": 0.0047752,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         },
         {
           "id": "GRIP_376_500",
           "name": "0.376 to 0.500 in",
           "minGrip": 0.0095504,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         },
         {
           "id": "GRIP_501_625",
           "name": "0.501 to 0.625 in",
           "minGrip": 0.0127254,
           "maxGrip": 0.015875,
-          "length": 0.02159
+          "length": 0.0206375
         },
         {
           "id": "GRIP_626_750",
           "name": "0.626 to 0.750 in",
           "minGrip": 0.0159004,
           "maxGrip": 0.01905,
-          "length": 0.024765
+          "length": 0.0238125
         }
       ]
     },
@@ -25052,14 +25052,14 @@
           "name": "0.126 to 0.250 in",
           "minGrip": 0.0032004,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         }
       ]
     },
@@ -25074,21 +25074,21 @@
           "name": "0.030 to 0.125 in",
           "minGrip": 0.000762,
           "maxGrip": 0.003175,
-          "length": 0.0079375
+          "length": 0.00714375
         },
         {
           "id": "GRIP_125_188",
           "name": "0.125 to 0.188 in",
           "minGrip": 0.003175,
           "maxGrip": 0.0047752,
-          "length": 0.0095377
+          "length": 0.00874395
         },
         {
           "id": "GRIP_159_250",
           "name": "0.159 to 0.250 in",
           "minGrip": 0.0040386,
           "maxGrip": 0.00635,
-          "length": 0.0111125
+          "length": 0.01031875
         }
       ]
     },
@@ -25103,28 +25103,28 @@
           "name": "0.090 to 0.159 in",
           "minGrip": 0.002286,
           "maxGrip": 0.0040386,
-          "length": 0.0097536
+          "length": 0.0088011
         },
         {
           "id": "GRIP_125_250",
           "name": "0.125 to 0.250 in",
           "minGrip": 0.003175,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_250_438",
           "name": "0.250 to 0.438 in",
           "minGrip": 0.00635,
           "maxGrip": 0.0111252,
-          "length": 0.0168402
+          "length": 0.0158877
         },
         {
           "id": "GRIP_375_500",
           "name": "0.375 to 0.500 in",
           "minGrip": 0.009525,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         }
       ]
     },
@@ -25139,21 +25139,21 @@
           "name": "0.188 to 0.250 in",
           "minGrip": 0.0047752,
           "maxGrip": 0.00635,
-          "length": 0.01016
+          "length": 0.009525
         },
         {
           "id": "GRIP_251_312",
           "name": "0.251 to 0.312 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.0079248,
-          "length": 0.0117348
+          "length": 0.0110998
         },
         {
           "id": "GRIP_313_375",
           "name": "0.313 to 0.375 in",
           "minGrip": 0.0079502,
           "maxGrip": 0.009525,
-          "length": 0.013335
+          "length": 0.0127
         }
       ]
     },
@@ -25168,7 +25168,7 @@
           "name": "0.251 to 0.312 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.0079248,
-          "length": 0.0117348
+          "length": 0.0110998
         }
       ]
     },
@@ -25183,14 +25183,14 @@
           "name": "0.376 to 0.500 in",
           "minGrip": 0.0095504,
           "maxGrip": 0.0127,
-          "length": 0.018415
+          "length": 0.0174625
         },
         {
           "id": "GRIP_876_1000",
           "name": "0.876 to 1.000 in",
           "minGrip": 0.0222504,
           "maxGrip": 0.0254,
-          "length": 0.031115
+          "length": 0.0301625
         }
       ]
     },
@@ -25205,14 +25205,14 @@
           "name": "0.126 to 0.250 in",
           "minGrip": 0.0032004,
           "maxGrip": 0.00635,
-          "length": 0.012065
+          "length": 0.0111125
         },
         {
           "id": "GRIP_251_375",
           "name": "0.251 to 0.375 in",
           "minGrip": 0.0063754,
           "maxGrip": 0.009525,
-          "length": 0.01524
+          "length": 0.0142875
         }
       ]
     }

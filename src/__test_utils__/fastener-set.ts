@@ -95,7 +95,7 @@ const RIVETS: CatalogRivet[] = RIVET_SIZES.flatMap((size) =>
                 name,
                 minGrip: min * INCH,
                 maxGrip: max * INCH,
-                length: max * INCH + 1.2 * size.diameter
+                length: max * INCH + size.diameter
             }))
         }))
     )

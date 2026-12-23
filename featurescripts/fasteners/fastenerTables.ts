@@ -1229,7 +1229,8 @@ export function retainerName(type: string, size: string): string {
 }
 
 // Rivets: FRC's blind rivets, dome headed or countersunk, aluminum or steel, by diameter and grip range. Dimensions are
-// IFI-114's nominal ones, not measured from a vendor's model: a body 1.2 diameters longer than its longest grip
+// IFI-114's nominal ones, within 0.02 in of REV's model of its 3/16 in rivets. The body is one diameter past the longest
+// grip, between REV's model (0.85) and AndyMark's listed 3/16 in, 0.126 to 0.250 in rivet (1.07)
 
 export class RivetDimensions {
     constructor(
@@ -1251,7 +1252,7 @@ export class RivetDimensions {
 
     /** What its body stands past its longest grip, to make its tail. */
     get tailAllowance(): number {
-        return 1.2 * this.diameter.toNumber();
+        return this.diameter.toNumber();
     }
 }
 

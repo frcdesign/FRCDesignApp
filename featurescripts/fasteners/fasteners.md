@@ -174,7 +174,7 @@ dialog asks Vendor, Size, Head, Material, and Grip. Each Size names the screw cl
 The default is Generic's 3/16 in dome aluminum, 3/16 to 1/4 in grip: through a 1/8 in plate and a 1/8 in tube wall. Its
 dimensions are IFI-114's nominal ones (`RIVET_SIZES`): each head's diameter, the dome's height, the drill its hole takes
 (#30, #20, and #11), and the mandrel's stem. A countersunk head is a 120 degree cone (`RIVET_COUNTERSINK_ANGLE`) from
-its diameter (0.225, 0.286, and 0.348 in) down to the body. It's built unset, its body 1.2 diameters longer than its
+its diameter (0.225, 0.286, and 0.348 in) down to the body. It's built unset, its body one diameter longer than its
 longest grip (`rivetLength`), as sold: from under a dome, or from a countersunk head's top, since its grip includes the
 countersunk part.
 
@@ -191,12 +191,14 @@ There are no `try`s.
 
 ## Issues found
 
-- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, not measured from a vendor's model. The
-  countersunk heads' diameters are the common catalog values, and FRCDesignLib's generic countersunk rivet agrees at
-  3/16 in (0.348 in); its 0.071 in head height doesn't fit a 120 degree cone, which makes it 0.046 in. McMaster-Carr's
-  grips are as FRCDesignLib's configurations name them, not checked against its site. A vendor's rivet is as long as
-  its grip and the tail allowance, not as its store lists (AndyMark's 3/16 in, 0.126 to 0.250 in grip is 0.45 in; this
-  makes it 0.475 in).
+- Not yet tried in Onshape: rivets. Their dimensions are IFI-114's nominal ones, checked against REV's STEP models of
+  its 3/16 in rivets (REV-29-2971 and -2972): its body and mandrel match, and its dome is 0.394 in across and 0.063 in
+  tall (0.375 and 0.06 in here). Its bodies are 0.16 in past their longest grip, and AndyMark lists its 3/16 in, 0.126
+  to 0.250 in rivet at 0.45 in; this makes each one diameter past it, 0.1875 in.
+- Countersunk heads aren't checked against a model: McMaster-Carr refuses automated browsers, and no store sells one.
+  Their diameters are the common catalog values, and FRCDesignLib's generic countersunk rivet agrees at 3/16 in
+  (0.348 in); its 0.071 in head height doesn't fit a 120 degree cone, which makes it 0.046 in. McMaster-Carr's grips are
+  as FRCDesignLib's configurations name them.
 
 - Retainers are tried in Onshape (in a scratch document, from the feature's dialog): each vendor's sizes of each type
   regenerate as one part, named.

@@ -512,7 +512,7 @@ describe("rivets", () => {
             const size = sizes.get(rivet.size);
             for (const grip of rivet.grips) {
                 expect(grip.minGrip).toBeLessThan(grip.maxGrip);
-                expect(grip.length).toBeCloseTo(grip.maxGrip + 1.2 * size.diameter, 9);
+                expect(grip.length).toBeCloseTo(grip.maxGrip + size.diameter, 9);
             }
             expect(size.holeDiameter).toBeGreaterThan(size.diameter);
         }
