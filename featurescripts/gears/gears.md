@@ -29,17 +29,13 @@ them now; all of WCP-1191 to WCP-1216 are here, as in FRCDesignLib.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryGear` | Gear | A gear from FRCDesign's library, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [gears.strings.txt](gears.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this gear in this pitch, change the pitch. (error) | The vendor makes no gear of this pitch | Pitch | none |
-| Selected vendor does not make this gear with this bore, change the bore. (error) | The vendor makes no gear of this pitch with this bore | Bore | none |
-| Selected vendor does not make this gear with these teeth, change the teeth. (error) | No gear of these teeth has this bore | Teeth | none |
+| Selected vendor does not make this gear in this pitch, change the pitch. | The vendor makes no gear of this pitch | Pitch | none |
+| Selected vendor does not make this gear with this bore, change the bore. | The vendor makes no gear of this pitch with this bore | Bore | none |
+| Selected vendor does not make this gear with these teeth, change the teeth. | No gear of these teeth has this bore | Teeth | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

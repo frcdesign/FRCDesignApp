@@ -1,0 +1,112 @@
+Generated from robotBelt.fs by `fs gen` -- DO NOT EDIT
+
+Robot belt
+==========
+Create GT2, HTD, and RT25 belts and position and size them automatically based on model geometry.
+See also the Robot pulley and Robot tensioner FeatureScripts, which work with this feature directly.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Unit system: Inch | Metric
+    Belt mode: Simple | Complex | Open
+    Double sided belt
+    [Selections]
+        Standalone belt
+            "A belt on its own, with its pulleys as far apart as it puts them, rather than between selections."
+        Pulley one location
+            "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
+        Location type: Center | Robot pulley | Pitch circle
+            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
+        Pulley one teeth
+        Pulley two location
+            "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
+        Location type: Center | Robot pulley | Pitch circle
+            "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
+        Pulley two teeth
+        Start
+            "Where the belt starts: where its end is clamped."
+        Pulleys
+            Each item: Pulley, #beltSide pulley
+            Pulley location
+                "Its center (a sketch point, mate connector, or a circle around it), its pitch circle, or a Robot pulley."
+            Location type: Center | Robot pulley | Pitch circle
+                "What the location is. Set from what's selected: a circle the size of a pitch circle is one."
+            Belt side: Inside | Outside
+                "Which side of the belt it's on: its teeth's (inside), or its back (outside, an idler)."
+            Idler diameter
+            Pulley teeth
+        End
+            "Where the belt ends: where its other end is clamped."
+    Starting offset
+    [Starting offset]
+        Depth
+        Opposite direction
+        Start offset reference
+        Reference entity
+            "A reference point, planar edge, or plane to measure the offset from."
+    [Belt]
+        Belt type table: Belt type | Belt width
+        Belt table: Belt type | Belt supplier | Teeth | Belt width
+        Double belt table: Belt type | Belt width | Belt supplier | Teeth
+        Belt teeth
+        Select closest belt
+            "Sets the belt to the one which fits the selections best: of those its supplier sells, or any."
+        Model belt teeth
+    [Other options]
+        Add mate connectors
+        Center to center adjustment
+            "An adjustment to apply to the center to center distance. Useful for making slight adjustments to the tension of belts."
+        Belt fit adjustment
+            "An adjustment to apply to the fit of the belt. Useful for making slight adjustments to the tension of belts."
+        Disable belt validation
+            "Disable errors related to incorrect center to center distance and/or belt size."
+
+Messages
+    error:   Select where the belt ends.
+    error:   An open belt's teeth face its pulleys, and its back its idlers, so its pulleys must all be on one side of it, and its idlers on the other.
+    info:    The belt is <length> long: <value> teeth.
+    info:    The selected belt has a <center to center> center to center distance.
+    error:   Select a sketch point, circle, mate connector, or Robot pulley to use for pulley one.
+    error:   Select a sketch point, circle, mate connector, or Robot pulley to use for pulley two.
+    error:   A simple belt's pulleys are both inside it: select a pulley, not an idler.
+    error:   The selected pulleys are on the same axis.
+    warning: The selected pulleys aren't lined up with each other.
+    error:   Add pulley locations.
+    error:   Add at least two pulleys.
+    error:   Select a pulley location.
+    error:   Select where the belt starts.
+    warning: A selected Robot pulley isn't lined up with the belt.
+    info:    A Robot pulley is being used as an idler.
+    error:   The selected Robot pulley is an idler, which only goes on a single sided belt's outside.
+    error:   Select a pulley made by Robot pulley, or one of its mate connectors.
+    error:   A pulley for two belts has a mate connector for each: select one.
+    error:   Select a circle the size of the pulley's pitch circle.
+    warning: A selected pitch circle isn't the size of a pulley with a whole number of teeth: it's used as the nearest one.
+    warning: A selected Robot pulley is for another type of belt.
+    error:   Select a sketch point, circle, or mate connector.
+    warning: To use this belt, update the part studio so the distance between your selections is <center to center>
+    info:    Your selections match the selected <belt teeth>T belt. Note you may still want to design an adjustable tensioner to ensure proper fit.
+    warning: The selected belt is <value> too <long|short>. To use this belt, get the distance close by selecting a <smaller|larger> belt and/or <increasing|decreasing> the total perimeter, then use Robot tensioner to compute an exact solution.
+    error:   The selected belt is too small for its pulleys.
+    error:   There's no path around the selections.
+
+Messages from core/boundary.fs
+    error:   Two of the pulleys, sprockets, or circles the path goes around are in the same place.
+    error:   The path can't go around a pulley, sprocket, or circle inside another.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/loop.fs
+    error:   Two of the belt's points or pulleys are in the same place.
+    error:   The belt can't go around its pulleys: one's inside another, or its start or end is inside one.
+    error:   A pulley is too small for the belt to wrap around.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.
+
+Messages from released/belt/robotBeltModel.fs
+    error:   Failed to extrude belt. Check input.
+    error:   Failed to fillet belt teeth. Check input.

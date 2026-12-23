@@ -48,29 +48,22 @@ The three v1.0.0 outlines are generated now (`printAdapterProfiles.ts`), with th
 
 ## Strings
 
-| String | Where |
-| --- | --- |
-| Robot print adapter | feature name |
-| Cuts mounting holes for 3D print adapters. `<CREDIT>` | feature description |
+Its labels, descriptions and messages are in [robotPrintAdapter.strings.txt](robotPrintAdapter.strings.txt), which `fs gen` writes.
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Use boss (`useBoss`) | Leave room for the adapter's boss above the print, instead of sinking the whole adapter in. |
+### Hidden parameters
 
 No parameters are hidden. Editing logic sets the shown Merge scope and Opposite direction (see Execution order).
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select a sketch point, circle, or mate connector to use. | error | no location | `location` |
-| Failed to fit the print adapter's pocket. Is its clearance too large? | error | offsetting the pocket's sides fails | `fit`, `fitClearance`, the feature's bodies |
-| Failed to fit the bore. Is its clearance too large? | error | offsetting the bore's sides fails | `boreFit`, `boreFitClearance`, the feature's bodies |
-| std's `HOLE_EMPTY_SCOPE` | error | Merge scope is empty | `scope`, and the pocket (and bore) as error bodies |
-| std's extrude and boolean errors | error | the bore's extrude or the cut fails | (std's) |
-| Failed to chamfer bore. | error | the entrance chamfer fails | `chamferDistance`, the edges |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select a sketch point, circle, or mate connector to use. | no location | `location` |
+| Failed to fit the print adapter's pocket. Is its clearance too large? | offsetting the pocket's sides fails | `fit`, `fitClearance`, the feature's bodies |
+| Failed to fit the bore. Is its clearance too large? | offsetting the bore's sides fails | `boreFit`, `boreFitClearance`, the feature's bodies |
+| std's `HOLE_EMPTY_SCOPE` | Merge scope is empty | `scope`, and the pocket (and bore) as error bodies |
+| std's extrude and boolean errors | the bore's extrude or the cut fails | (std's) |
+| Failed to chamfer bore. | the entrance chamfer fails | `chamferDistance`, the edges |
 
 ## How it works
 

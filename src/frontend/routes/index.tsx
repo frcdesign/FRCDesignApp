@@ -7,6 +7,7 @@ import {
     toTargetWorkspace
 } from "../lib/onshape-launch";
 import { apiPost } from "../lib/api-client";
+import { startLaunch } from "../lib/timing";
 import { getUiState } from "../lib/ui-state";
 import { RootAppError } from "../components/root-error";
 
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/")({
         if ("documentId" in search) {
             // Signed out is refused, and there's no open to count.
             void apiPost("/app-open").catch(() => undefined);
+            if (isLibraryTab(tab)) startLaunch();
         }
         // Whatever Onshape launched with rides along; only the path is ours.
         // By `to`, since an `href` carries its own search and drops this one.

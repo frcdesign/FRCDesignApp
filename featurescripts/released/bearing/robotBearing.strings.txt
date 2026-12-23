@@ -1,0 +1,37 @@
+Generated from robotBearing.fs by `fs gen` -- DO NOT EDIT
+
+Robot bearing
+=============
+Cut bores for bearings.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Style: Simple | Counterbore
+    Sketch points to place bearings
+    Merge scope
+    Bearing: Vendor | Type | Bore | Size | Dimensions | Seal
+    Start plane: Start from sketch plane | Start from selected plane
+    Hole start plane or mate connector
+    Opposite direction
+    Bore fit: Free | Close | None | Custom
+    Bore clearance
+    Counterbore diameter
+    Counterbore depth
+
+Messages
+    error:   The counterbore must be wider than the bore.
+    error:   Choose a different bearing.
+
+Messages from core/bearing.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+    error:   No target parts selected for hole.  (Onshape's)
+    error:   The parts to cut aren't behind the sketch point. Check Opposite direction.
+    error:   Failed to cut the bore.
+    info:    FRCDesign's library doesn't have this part yet, so it isn't declared for Auto Assembly.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/stdHole.fs
+    error:   Select a start entity.  (Onshape's)
+    error:   Some Hole directions are not perpendicular to selected inputs.  (Onshape's)

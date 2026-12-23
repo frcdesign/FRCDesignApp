@@ -1,6 +1,8 @@
 # FeatureScripts: strings
 
-What [featurescripts.md](../architecture/featurescripts.md) shows a person.
+What [featurescripts.md](../architecture/featurescripts.md) shows a person, listed so
+its wording can be reviewed. Update it in the same commit as the messages it
+lists, and mark a new or reworded one **⚑** until it's been reviewed.
 Each is a message in `src/frontend/messages/en.json`, keyed `featureScripts…`;
 the section marked proposed isn't built yet. A feature's name and
 description come from its release record, or the manifest, and are parameters, not
@@ -68,7 +70,7 @@ card with a part's admin card's sections. The owner's alone.
 
 ## Feedback
 
-The form itself is [feedback.md](./feedback.md)'s; these are what a
+The form itself is [feedback.md](../architecture/feedback.md)'s; these are what a
 FeatureScript report adds to it.
 
 | String                                        | Kind                | Where                                                          | When                                                       | Review    |

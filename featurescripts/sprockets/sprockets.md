@@ -35,17 +35,13 @@ definition's `STUDIOS`, never by hand.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `librarySprocket` | Sprocket | A sprocket from FRCDesign's library, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [sprockets.strings.txt](sprockets.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this sprocket for this chain, change the chain. (error) | The vendor makes no sprocket for this chain | Chain | none |
-| Selected vendor does not make this sprocket with this bore, change the bore. (error) | It makes none for this chain with this bore | Bore | none |
-| Selected vendor does not make this sprocket with these teeth, change the teeth. (error) | It makes none for this chain on this bore with these teeth | Teeth | none |
+| Selected vendor does not make this sprocket for this chain, change the chain. | The vendor makes no sprocket for this chain | Chain | none |
+| Selected vendor does not make this sprocket with this bore, change the bore. | It makes none for this chain with this bore | Bore | none |
+| Selected vendor does not make this sprocket with these teeth, change the teeth. | It makes none for this chain on this bore with these teeth | Teeth | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

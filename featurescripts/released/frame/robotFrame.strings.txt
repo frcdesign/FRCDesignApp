@@ -1,0 +1,147 @@
+Generated from robotFrame.fs by `fs gen` -- DO NOT EDIT
+
+Robot frame
+===========
+Add tube, channel, angle, or extrusion along an edge, on a face, or between holes, or extrude it from a point.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Program: FRC | FTC
+    Source: COTS | Custom
+    [Frame]
+        Frame: Profile | Size | Top rows | Side rows
+        Width
+        Height
+        Add top holes
+        [Add top holes]
+            Top rows
+            Top row distance
+        Add side holes
+        [Add side holes]
+            Side rows
+            Side row distance
+        Top row distance
+        Side row distance
+        Wall thickness
+        Distance between holes
+        Frame: Vendor | Profile | Size | Wall | Pattern | Type | Finish
+        Frame: Vendor | Size | Finish
+        Hole diameter
+        Hole start distance
+            "The distance from the start of the frame to its first hole."
+    [Position]
+        Selection type: Edge | Face | Holes | Point
+        Edge to place frame
+        Face to place frame
+        Face at: Top | Middle | Bottom
+        Start hole
+        End hole
+        Holes at: Top | Middle | Bottom
+        Sketch point to place frame
+        End type: Blind | Up to next | Up to face | Up to vertex
+        Flip primary axis
+        Reorient secondary axis
+        Flip frame ends
+        Length
+        Up to face
+        Up to vertex or mate connector
+        Offset distance
+            Column: Has offset
+        Offset distance
+        Opposite direction
+            Column: Offset opposite direction
+        Direction
+        [Direction]
+            Extrude direction
+        Starting offset
+        [Starting offset]
+            Starting offset bound
+            Depth
+                Column: Starting offset depth
+            Opposite direction
+                Column: Starting offset opposite direction
+            Entity
+                Column: Starting offset entity
+        Symmetric
+        Second end position
+        [Second end position]
+            End type: Blind | Up to next | Up to face | Up to vertex
+                Column: Second end type
+            Opposite direction
+                Column: Second opposite direction
+            Length
+                Column: Second length
+            Up to face
+                Column: Second up to face
+            Up to vertex or mate connector
+                Column: Second up to vertex or mate connector
+            Offset distance
+                Column: Second direction has offset
+            Offset distance
+                Column: Second offset distance
+            Opposite direction
+                Column: Second offset opposite direction
+        [Ends]
+            Start offset
+                Column: Has start offset
+            Start offset
+            Opposite direction
+                Column: Start offset opposite direction
+            End offset
+                Column: Has end offset
+            End offset
+            Opposite direction
+                Column: End offset opposite direction
+    Trim frame ends
+    [Trim frame ends]
+        Faces to trim to
+        Parts to trim to
+    Tie holes to end
+    [Tie holes to end]
+        Tie hole method: Half | Length | Count
+        Length from end
+        Tied holes
+        Show tied holes
+        Color tied holes
+
+Messages
+    error:   This frame's holes are <hole diameter>, so holes can't be smaller.
+    error:   The walls are too thick for the frame.
+    error:   The rows of holes don't fit across the frame's faces.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/cutStock.fs
+    error:   Failed to trim to the selected part.
+
+Messages from core/linearStock.fs
+    error:   The holes' pattern doesn't repeat.
+    error:   The <name> has no length.
+    warning: The <name> exceeds the max length sold by the vendor (<longest>).
+    info:    The <name>'s length should be a multiple of <unit>.
+    info:    The <name>'s length should be <extra> more than a multiple of <unit>.
+    error:   Select a valid entity.  (Onshape's)
+    error:   Select an edge to use.
+    error:   Specified offsets are too long.
+    error:   The selected face does not intersect the <name>.
+    error:   Select a face to use.
+    error:   Select a face with straight edges.
+    error:   Select a start hole.
+    error:   Select an end hole.
+    error:   End hole must be parallel to start hole.
+    error:   Select an end hole apart from the start hole.
+    error:   The <name> has no holes facing the selected holes, reorient secondary axis.
+    warning: Selected holes are not a multiple of <pitch> apart.
+    error:   Select a hole's edge, a sketch point, or a mate connector to use.
+    error:   Select a vertex or mate connector to terminate the extrude.  (Onshape's)
+    error:   Select a face to terminate the extrude.  (Onshape's)
+    error:   Failed to extrude selections, check input.  (Onshape's)
+    error:   The <name>'s ends must be flat.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/stdExtrude.fs
+    error:   Select Extrude direction.  (Onshape's)
+    error:   Extrude direction entity is invalid.  (Onshape's)

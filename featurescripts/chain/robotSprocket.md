@@ -16,36 +16,29 @@ Unreleased.
 
 ## Strings
 
+Its labels, descriptions and messages are in [robotSprocket.strings.txt](robotSprocket.strings.txt), which `fs gen` writes.
+
 | String | Where |
 | --- | --- |
-| Robot sprocket | feature name |
-| Create #25, #35, and 8mm sprockets. `<br>`See also the Robot chain FeatureScript, which works with this feature directly. `<CREDIT>` | feature description |
 | `<teeth>`T `<#25, #35, or 8mm>` Sprocket | part name |
 
 Its material is Onyx, and its appearance printed green (as Robot pulley's).
 
-### Descriptions and hidden parameters
-
-| Parameter | Description |
-| --- | --- |
-| Curved chain faces or mate connectors (`chainSelections`) | A Robot chain's faces around its sprockets, or its mate connectors: a sprocket is made for each. |
-| Width (`hexWidth`) | Across the hex's flats. |
-| Diameter (`boreDiameter`) | The diameter of the shaft it goes on. |
-| Fit (`fit`), Clearance (`fitClearance`) | (`core/fit.fs`'s) |
+### Hidden parameters
 
 No parameters are hidden.
 
 ### Errors, warnings, and info
 
-| Message | Kind | When | Highlights |
-| --- | --- | --- | --- |
-| Select a sketch point, circle, or mate connector to use. | error | Manual, no location | `location` |
-| Select a Robot chain's curved faces or mate connectors. | error | Chain, nothing selected | `chainSelections` |
-| Select a curved face or mate connector of a chain made by Robot chain. | error | a selection without a `ChainFaceAttribute` | `chainSelections`, it |
-| The selection is around one of the chain's idlers, not a sprocket. | error | an idler's face | `chainSelections`, it |
-| The profile offset is too large for this chain. | error | the offset leaves no seating curve | `profileOffsetDistance` |
-| A `<teeth>` tooth sprocket's teeth don't fit this chain. | error | the flanks can't reach a tip | `teeth` |
-| Failed to cut bore. / The bore is bigger than the part. / Failed to chamfer bore. | error | (`core/bore.fs`) | the bore's parameters, and what failed; the sprockets in blue (built again, `createSprockets`, if the bore used them up) |
+| Message | When | Highlights |
+| --- | --- | --- |
+| Select a sketch point, circle, or mate connector to use. | Manual, no location | `location` |
+| Select a Robot chain's curved faces or mate connectors. | Chain, nothing selected | `chainSelections` |
+| Select a curved face or mate connector of a chain made by Robot chain. | a selection without a `ChainFaceAttribute` | `chainSelections`, it |
+| The selection is around one of the chain's idlers, not a sprocket. | an idler's face | `chainSelections`, it |
+| The profile offset is too large for this chain. | the offset leaves no seating curve | `profileOffsetDistance` |
+| A `<teeth>` tooth sprocket's teeth don't fit this chain. | the flanks can't reach a tip | `teeth` |
+| Failed to cut bore. / The bore is bigger than the part. / Failed to chamfer bore. | (`core/bore.fs`) | the bore's parameters, and what failed; the sprockets in blue (built again, `createSprockets`, if the bore used them up) |
 
 ## How it works
 

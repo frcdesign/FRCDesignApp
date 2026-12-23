@@ -583,6 +583,36 @@ describe("analytics routes", () => {
             expect(bySource[UseSource.UNKNOWN]).toBeUndefined();
         });
 
+        it("counts a FeatureScript parts run's uses as Auto Assembly", async () => {
+            await db.insert(dailySourceMetrics).values([
+                {
+                    day: "2026-03-01",
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.AUTO_ASSEMBLY,
+                    count: 6
+                },
+                {
+                    day: "2026-03-01",
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.FEATURESCRIPT_PARTS,
+                    count: 4
+                }
+            ]);
+
+            const res = await anonymousGet(
+                "/api/analytics/overview/sources?from=2026-03-01&to=2026-03-31"
+            );
+            const body: { source: UseSource; count: number }[] =
+                await res.json();
+
+            expect(
+                body.filter((row) => row.source === UseSource.AUTO_ASSEMBLY)
+            ).toMatchObject([{ count: 10 }]);
+            expect(body.map((row) => row.source)).not.toContain(
+                UseSource.FEATURESCRIPT_PARTS
+            );
+        });
+
         it("lists imported uses with no recorded source when the range has them", async () => {
             await db.insert(dailySourceMetrics).values({
                 day: "2026-03-01",
@@ -1437,6 +1467,35 @@ describe("analytics routes", () => {
             expect(body.checkProblems[ProblemKind.NO_FIT]).toBe(0);
             expect(body.stacks).toEqual([]);
             expect(body.maxThreadDepths).toEqual([]);
+        });
+
+        it("splits the parts put in picked holes from FeatureScript parts", async () => {
+            const day = "2026-03-01";
+            await db.insert(dailySourceMetrics).values([
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.AUTO_ASSEMBLY,
+                    count: 6
+                },
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.FEATURESCRIPT_PARTS,
+                    count: 4
+                },
+                {
+                    day,
+                    libraryId: TEST_LIBRARY_ID,
+                    source: UseSource.SEARCH,
+                    count: 9
+                }
+            ]);
+
+            expect(await get()).toMatchObject({
+                pickedInserts: 6,
+                declaredInserts: 4
+            });
         });
 
         it("keeps runs with nothing to fasten out of the runs and their breakdowns", async () => {

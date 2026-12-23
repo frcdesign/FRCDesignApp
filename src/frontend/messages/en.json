@@ -457,6 +457,9 @@
             }
         }
     ],
+    "catalogCommon": "Common",
+    "catalogLessCommon": "Less common",
+    "catalogOtherSizes": "Other sizes",
     "catalogLoadFailed": "Failed to load parts",
     "catalogVendor": "Vendor",
     "catalogPartNumber": "Part number",
@@ -464,7 +467,6 @@
     "dashboardSourceSaved": "Saved list",
     "dashboardSourceRecents": "Recently used list",
     "dashboardSourceEdit": "Edit parts",
-    "dashboardSourceFeatureScriptParts": "FeatureScript parts",
     "dashboardSourcesEmpty": "No uses recorded yet.",
     "dashboardAutoAssembly": "Auto Assembly",
     "dashboardSharesEmpty": "None recorded yet.",
@@ -1395,6 +1397,9 @@
     "dashboardAssemblyMaxLengthTitle": "Max length",
     "dashboardAssemblyInches": "{value: number} in",
     "dashboardAssemblyInchesDefault": "{value: number} in (default)",
+    "dashboardAssemblyPartSourceTitle": "Where parts came from",
+    "dashboardAssemblyPartSourcePicked": "Picked holes",
+    "dashboardAssemblyPartSourceDeclared": "FeatureScript parts",
     "dashboardAssemblyInsertionTitle": "Insertion results",
     "dashboardAssemblyLeftOutTitle": "Holes left out",
     "dashboardAssemblyScrewVendorsTitle": "Screw vendors",

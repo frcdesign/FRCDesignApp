@@ -5,6 +5,7 @@ import { parseOnshapeConfiguration } from "../load/parse-configuration";
 import { type OnshapeConfigurationResponse } from "../../lib/onshape/types";
 import { generatedConfiguration } from "./records";
 import { parseRecords } from "./manifest";
+import { searchRecordsOf } from "../search/records";
 
 const released = {
     records: parseRecords(NUT_MANIFEST.studios.nut.records, "fasteners/nut")
@@ -38,5 +39,24 @@ describe("generatedConfiguration", () => {
                     record.values.type === "NYLOCK"
             )?.partNumber
         ).toBe("90631A411");
+    });
+
+    it("keeps what the default's configuration hides, and that it's common", () => {
+        const { partMetadata } = generatedConfiguration(
+            parameters,
+            released.records.map((record) => ({
+                ...record,
+                locked: { finish: "ZINC_PLATED" },
+                common: true
+            }))
+        );
+        expect(
+            searchRecordsOf({
+                partMetadata,
+                parameters,
+                records: null,
+                vendors: []
+            })[0]
+        ).toMatchObject({ locked: { finish: "ZINC_PLATED" }, isCommon: true });
     });
 });

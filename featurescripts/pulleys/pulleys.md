@@ -20,18 +20,14 @@ built from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 
-| Feature | Name | Description |
-| --- | --- | --- |
-| `libraryPulley` | Pulley | A pulley from FRCDesign's library, centered on the origin. |
-
-The description ends with the credit.
+Its labels, descriptions and messages are in [pulleys.strings.txt](pulleys.strings.txt), which `fs gen` writes.
 
 | Message | When | Highlights | Closest std error |
 | --- | --- | --- | --- |
-| Selected vendor does not make this pulley for this belt, change the belt. (error) | The vendor makes none for this belt | Belt | none |
-| Selected vendor does not make this pulley with this bore, change the bore. (error) | None for this belt with this bore | Bore | none |
-| Selected vendor does not make this pulley with these teeth, change the teeth. (error) | None with this many teeth in this bore | Teeth | none |
-| Selected vendor does not make this pulley in this width, change the width. (error) | None this wide | Width | none |
+| Selected vendor does not make this pulley for this belt, change the belt. | The vendor makes none for this belt | Belt | none |
+| Selected vendor does not make this pulley with this bore, change the bore. | None for this belt with this bore | Bore | none |
+| Selected vendor does not make this pulley with these teeth, change the teeth. | None with this many teeth in this bore | Teeth | none |
+| Selected vendor does not make this pulley in this width, change the width. | None this wide | Width | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 

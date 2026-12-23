@@ -27,14 +27,22 @@ export function buildFeature(evaluator: Evaluator, module: string, feature: stri
     }
     const model = geometryModel(context);
     if (model === undefined) throw new BuildError("It made no geometry");
-    const status = model.statuses.get(JSON.stringify([feature]));
-    if (status !== undefined && text(status.getStr("statusType")) === "ERROR") {
-        const reason = status.getStr("statusMsg") ?? status.getStr("statusEnum");
-        let message = reason === undefined ? "the feature failed" : text(reason);
-        if (model.errors.length) message += ` (${model.errors.at(-1)})`;
-        throw new BuildError(message);
-    }
+    const failed = failure(evaluator, model, feature);
+    if (failed !== undefined) throw new BuildError(failed);
     return model;
+}
+
+/** Why a top level feature, by the name its id is made of, failed; or undefined if it didn't. */
+export function failure(evaluator: Evaluator, model: GeometryModel, feature: string): string | undefined {
+    const status = model.statuses.get(JSON.stringify([feature]));
+    if (status === undefined || text(status.getStr("statusType")) !== "ERROR") return undefined;
+    const reason = status.getStr("statusMsg") ?? status.getStr("statusEnum");
+    const message = reason === undefined ? "the feature failed" : text(reason);
+    // The feature's status doesn't say what an error of the language's own was, or where
+    const error = evaluator.interpreter.caught;
+    const detail = error?.internal ? [error.message, ...error.calls.slice(0, 4)].join(", in ") : model.errors.at(-1);
+    if (detail === undefined || detail === message) return message;
+    return detail.startsWith(message) ? detail : `${message} (${detail})`;
 }
 
 function text(value: Value): string {

@@ -221,13 +221,16 @@ export class Record_ {
         readonly name: string,
         readonly vendor: string,
         readonly stock: Stock,
-        readonly bushing: Bushing
+        readonly bushing: Bushing,
+        /** The inputs its configuration hides, each the one option it's made in, for FRCDesignApp's list to show. */
+        readonly locked: Record<string, string> = {}
     ) {}
 
     manifest(): Record<string, unknown> {
         const vendor = VENDOR_NAMES[this.vendor];
         return {
             values: this.values,
+            ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
             name: this.name,
             ...(vendor ? { vendor } : {}),
             ...(this.stock.partNumber ? { partNumber: this.stock.partNumber } : {}),
@@ -266,7 +269,8 @@ export const STUDIOS = {
         tab: "Bushing",
         mateConnector: SEAT_MATE_CONNECTOR,
         topMateConnector: "topMateConnector",
-        bottomMateConnector: "bottomMateConnector"
+        bottomMateConnector: "bottomMateConnector",
+        made: TABLE
     })
 };
 export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
@@ -274,7 +278,7 @@ export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
         keyOf,
         BUSHINGS.items().map(([key, [bushing, stock]]): [Key, Record_] => [
             key,
-            new Record_(TABLE.shown(key), bushingName(bushing), key[0]!, stock, bushing)
+            new Record_(TABLE.shown(key), bushingName(bushing), key[0]!, stock, bushing, TABLE.locked(key))
         ])
     )
 };

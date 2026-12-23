@@ -1,0 +1,100 @@
+Generated from bearings.fs by `fs gen` -- DO NOT EDIT
+
+Bearing
+=======
+A bearing from FRCDesign's library, seated at the origin.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: Generic | WCP | AndyMark | REV | ThriftyBot | Swyft | SDS | McMaster-Carr | goBILDA
+    Type: Flanged | Radial
+    Bore: Hex | Rounded hex | Round | REX
+    Size:
+        | 1/2 in
+        | 3/8 in
+        | 3/16 in
+        | #10 (0.19 in)
+        | 1/4 in
+        | 5/8 in
+        | 3/4 in
+        | 4 mm
+        | 5 mm
+        | 6 mm
+        | 7 mm
+        | 8 mm
+        | 9 mm
+        | 10 mm
+        | 12 mm
+        | 15 mm
+        | 17 mm
+        | 25 mm
+        | 30 mm
+        | 32 mm
+        | 35 mm
+        | 80 mm
+        | 120 mm
+    Dimensions:
+        | 0.375 in OD x 0.125 in
+        | 0.375 in OD x 0.156 in (extended inner race)
+        | 0.5 in OD x 0.156 in
+        | 0.5 in OD x 0.188 in
+        | 0.5 in OD x 0.196 in
+        | 0.625 in OD x 0.196 in
+        | 0.75 in OD x 0.281 in
+        | 0.875 in OD x 0.219 in
+        | 0.875 in OD x 0.281 in
+        | 1 in OD x 0.281 in
+        | 1.125 in OD x 0.25 in
+        | 1.125 in OD x 0.313 in
+        | 1.125 in OD x 0.375 in
+        | 1.375 in OD x 0.438 in
+        | 8 mm OD x 2 mm
+        | 8 mm OD x 2.5 mm
+        | 9 mm OD x 2.5 mm
+        | 9 mm OD x 3 mm
+        | 10 mm OD x 2.5 mm
+        | 10 mm OD x 3 mm
+        | 10 mm OD x 4 mm
+        | 11 mm OD x 3 mm
+        | 11 mm OD x 4 mm
+        | 11 mm OD x 5 mm
+        | 12 mm OD x 3.5 mm
+        | 12 mm OD x 4 mm
+        | 13 mm OD x 3.5 mm
+        | 13 mm OD x 4 mm
+        | 13 mm OD x 5 mm
+        | 14 mm OD x 4 mm
+        | 14 mm OD x 5 mm
+        | 15 mm OD x 5 mm
+        | 16 mm OD x 4 mm
+        | 16 mm OD x 5 mm
+        | 16 mm OD x 6.3 mm
+        | 17 mm OD x 5 mm
+        | 17 mm OD x 6 mm
+        | 19 mm OD x 6 mm
+        | 21 mm OD x 4 mm
+        | 21 mm OD x 5 mm
+        | 22 mm OD x 7 mm
+        | 23 mm OD x 4 mm
+        | 24 mm OD x 5 mm
+        | 24 mm OD x 6 mm
+        | 26 mm OD x 5 mm
+        | 26 mm OD x 8 mm
+        | 28 mm OD x 7 mm
+        | 28 mm OD x 8 mm
+        | 32 mm OD x 10 mm
+        | 37 mm OD x 7 mm
+        | 39 mm OD x 5 mm
+        | 42 mm OD x 7 mm
+        | 47 mm OD x 7 mm
+        | 100 mm OD x 10 mm
+        | 136 mm OD x 8 mm
+    Seal: Shielded | Sealed | Open
+    Catalog: FRC | FRC specialty | FTC
+
+Messages
+    error:   Selected vendor does not make this type of bearing, change the type.
+    error:   Selected vendor does not make this bearing with this bore, change the bore.
+    error:   Selected vendor does not make this bearing in this size, change the size.
+    error:   Selected vendor does not make this bearing, change the dimensions.
+    error:   Selected vendor does not make this bearing with this seal, change the seal.

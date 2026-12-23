@@ -1,0 +1,83 @@
+Generated from robotPulley.fs by `fs gen` -- DO NOT EDIT
+
+Robot pulley
+============
+Create GT2, HTD, and RT25 pulleys and idlers.
+See also the Robot belt FeatureScript, which works directly with this feature.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Unit system: Inch | Metric
+    Creation method: Manual | Belt
+    Sketch point to place pulley
+    Curved belt faces or mate connectors
+    [Pulley]
+        Type: Pulley | Idler
+            "A pulley, with teeth, or an idler, smooth, for a belt's back."
+        Belt type table: Belt type | Belt width
+        Pulley teeth
+        Idler diameter
+    Starting offset
+    [Starting offset]
+        Depth
+        Opposite direction
+        Start offset reference
+        Reference entity
+            "A reference point, planar edge, or plane to measure the offset from."
+    Add flanges
+    [Add flanges]
+        Flange size: Small | Medium | Large
+    Add bore
+    [Add bore]
+        Bore type: Hex | Hole | Spline
+        Width
+        Diameter
+            "The diameter of the shaft it goes on."
+        Spline type: MAXSpline | SplineXL | SplineXS
+        Fit: Free | Close | None | Custom
+        Clearance
+        Entrance chamfer
+        [Entrance chamfer]
+            Chamfer distance
+    Engrave tooth count
+    [Engrave tooth count]
+        Text size: Tiny | Small | Medium | Large
+        Bold text
+        Engrave both sides
+        Text position
+    [Other options]
+        Two belts
+        Flip side
+        Offset profile
+        Profile offset
+        Opposite direction
+        Add mate connectors
+
+Messages
+    error:   Select curved belt faces or belt mate connectors to use.
+    error:   Select a curved face or mate connector of a belt made by Robot belt (one made by an older Robot belt needs updating first).
+    error:   Failed to engrave text.
+    error:   The text doesn't reach the pulley.
+
+Messages from core/bore.fs
+    error:   Failed to cut bore.
+    error:   The bore is bigger than the part.
+    error:   Failed to chamfer bore.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/startOffset.fs
+    error:   Selected start offset bound entity is not planar.  (Onshape's)
+    error:   Start offset bound entity must be parallel to extruded entities.  (Onshape's)
+    error:   Select a valid start offset entity.
+
+Messages from released/belt/robotPulleyCommon.fs
+    error:   The profile offset is too large for this belt's teeth.
+    error:   A <2mm GT2|3mm GT2|3mm HTD|5mm HTD|RT25> pulley needs more teeth than <teeth>.
+
+Messages from released/splineProfile/splineProfileCommon.fs
+    error:   <spline name> shafts are solid, so have no inside profile.

@@ -294,12 +294,15 @@ const MATERIAL_NAMES: Record<Material, string> = { ALUMINUM: "Aluminum - 6061", 
 export class Record_ {
     constructor(
         readonly values: Record<string, string>,
-        readonly hat: Hat
+        readonly hat: Hat,
+        /** The inputs its configuration hides, each the one option it's made in, for FRCDesignApp's list to show. */
+        readonly locked: Record<string, string> = {}
     ) {}
 
     manifest(): Record<string, unknown> {
         return {
             values: this.values,
+            ...(Object.keys(this.locked).length ? { locked: this.locked } : {}),
             name: this.hat.name,
             vendor: VENDOR_NAMES[this.hat.vendor],
             partNumber: this.hat.partNumber,
@@ -342,7 +345,7 @@ export const STUDIOS = {
 export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
     bearingHat: new KeyMap(
         keyOf,
-        HATS.items().map(([key, hat]): [Key, Record_] => [key, new Record_(TABLE.shown(key), hat)])
+        HATS.items().map(([key, hat]): [Key, Record_] => [key, new Record_(TABLE.shown(key), hat, TABLE.locked(key))])
     )
 };
 

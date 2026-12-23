@@ -4,6 +4,7 @@ import { type ReactNode } from "react";
 import {
     type AnalyticsTotals,
     insertsOf,
+    type ListedUseSource,
     type UseSourceUsage
 } from "@backend/features/analytics/contract";
 import { UseSource, UseTarget } from "@backend/features/analytics/usage";
@@ -12,7 +13,7 @@ import { formatCount, formatFraction } from "./format";
 import { DashboardEmpty } from "./dashboard-state";
 import { m } from "../../paraglide/messages";
 
-function sourceLabel(source: UseSource): string {
+function sourceLabel(source: ListedUseSource): string {
     switch (source) {
         case UseSource.SEARCH:
             return m.dashboardSourceSearch();
@@ -26,8 +27,6 @@ function sourceLabel(source: UseSource): string {
             return m.dashboardSourceRecents();
         case UseSource.AUTO_ASSEMBLY:
             return m.dashboardAutoAssembly();
-        case UseSource.FEATURESCRIPT_PARTS:
-            return m.dashboardSourceFeatureScriptParts();
         case UseSource.UNKNOWN:
             return m.dashboardSourceUnknown();
         case UseSource.EDIT:
