@@ -116,8 +116,9 @@ fails.
   that crosses another curve is an error. `qSketchRegion`'s `filterInnerLoops` leaves out the
   regions inside another's hole. Sketches aren't solved: entities are built as given (see `fs/src/eval/sketch.ts`),
   which every part set's are.
-- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), mate connectors,
-  deleting bodies, and construction planes and points. A boolean's result keeps the identity of what it changed (a
+- **Operations**: extrude (blind, through all), revolve, boolean (union, subtraction, intersection), transform (turning
+  and moving, not scaling or mirroring), chamfer (equal offsets), draft (from a plane), mate connectors, deleting bodies,
+  and construction planes and points. A boolean's result keeps the identity of what it changed (a
   union's first tool, a subtraction's targets); an intersection's is new. Faces it splits or trims keep their creator,
   found by the surface they're on.
 - **Queries**: transient, nothing, everything, union, intersection, subtraction, created by, sketch region, cap

@@ -205,7 +205,12 @@ export class Solids {
             if (kind === "UNION") return this.kernel.fuseWithOptions(a, b, true);
             return kind === "SUBTRACTION" ? this.kernel.cutWithOptions(a, b, true) : this.kernel.intersectWithOptions(a, b, true);
         });
-        const inputs = [a, b].flatMap((each) => [...this.kernel.getSolidFaces(each)]).map((face) => ({ face, surface: this.surface(face) }));
+        return { solid, origins: this.origins(solid, [a, b]) };
+    }
+
+    /** The face of `from`'s solids each of a solid's faces is (a piece of), by the surface it's on. */
+    origins(solid: number, from: readonly number[]): Map<number, number> {
+        const inputs = from.flatMap((each) => [...this.kernel.getSolidFaces(each)]).map((face) => ({ face, surface: this.surface(face) }));
         const origins = new Map<number, number>();
         for (const face of this.kernel.getSolidFaces(solid)) {
             const surface = this.surface(face);
@@ -220,7 +225,27 @@ export class Solids {
             const most = Math.max(...hits);
             if (most > 0) origins.set(face, same[hits.indexOf(most)]!.face);
         }
-        return { solid, origins };
+        return origins;
+    }
+
+    /** A solid turned, then moved by `offset`, its faces, edges and vertices in the same order. */
+    transformed(solid: number, linear: readonly [Vec3, Vec3, Vec3], offset: Vec3): number {
+        const move = millimeters(offset);
+        return this.kernel.copyAndTransformSolid(solid, [...linear.flatMap((row, i) => [...row, move[i]!]), 0, 0, 0, 1]);
+    }
+
+    /** A solid with edges cut back by `distance` along each of their faces. */
+    chamfered(solid: number, edges: readonly number[], distance: number): number {
+        const made = this.exactly("chamfer", () => this.kernel.chamfer(solid, [...edges], distance * MM));
+        this.kernel.convertToElementary(made);
+        return made;
+    }
+
+    /** A solid with faces leaned in by `angle` along `pull`, turned about where the plane through `neutral` across it meets them. */
+    drafted(solid: number, faces: readonly number[], pull: Vec3, neutral: Vec3, angle: number): number {
+        const made = this.exactly("draft", () => this.kernel.draft(solid, [...faces], ...pull, ...millimeters(neutral), (angle * 180) / Math.PI));
+        this.kernel.convertToElementary(made);
+        return made;
     }
 
     private exactly<T>(what: string, build: () => T): T {
