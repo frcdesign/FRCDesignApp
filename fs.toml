@@ -140,6 +140,12 @@ folder = "bearingHats"
 definition = "hatTables.ts"
 frontend = "frcdesignlib-shafts"
 
+# Simplified MAXPlanetary and PlanetaryX, modeled after FRCDesignLib's block document. Not released yet, so no frontend.
+[parts.blockPlanetaries]
+title = "Block Planetaries"
+folder = "blockPlanetaries"
+definition = "blockPlanetaryTables.ts"
+
 # 3D printed belts, the Custom vendor's: Robot belt's teeth around a closed loop, printed flat in TPU, released beside
 # the pulleys they go on
 [parts.printedBelts]
